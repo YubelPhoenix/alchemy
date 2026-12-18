@@ -1,0 +1,18 @@
+{
+  "games/tbs/src/field/scenes.s": {
+    "before": "9f680a95d5e4877844a87c1d880afec48d37efc42730f6b6165a0a8212b2b30f",
+    "after": "84f46ace55a67640f3fc25d6e6433776227a4eaac2f55c9d521b2d8868e729a7"
+  },
+  "games/tbs/include/scene_ids.h": {
+    "before": "2dc1bf2410b9746a9bab13ab1e88f58795cbf92d5b5da4e7eca9a08c978ff493",
+    "after": "f6a8ba5e950fbc4679e4501ef4b3270dfde9054b65d82a04327e5bf3924212e6"
+  },
+  "games/tbs/src/scene/gaol.c": {
+    "before": "6c3cb617e300619c9894da40996463dc47adcc86bd68055489a16a99d9d9d425",
+    "after": "8892529e98978807f680fc950c4d9ab444551229574665c2b9cfbd282dcba353"
+  },
+  "games/tbs/src/overworld/overworld/sequence_manager.c": {
+    "before": "2eddca774489e2e4811d592cf0d244bed2877f305b39d9ce7fb9d67f4a7fd78c",
+    "after": "67e105fb7c2181e5c5c0c851e8318c54678b10affd46162f452e379f036e34e2"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "Lower Weyard defeat diagnostic baseline-ordinary",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LowerWorld",
+    "entrance": 201,
+    "xz": [
+      9180,
+      4356
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4"
+    ],
+    "clear": [
+      "0xb13",
+      "0xb14",
+      "0xb15",
+      "0x160",
+      "0x161"
+    ],
+    "injure": {
+      "hp": 1,
+      "pp": 0,
+      "gauge_hp": 1,
+      "gauge_pp": 0
+    }
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_LowerWorld",
+        "flags": {
+          "0xea0": 1,
+          "0xea1": 1,
+          "0xea4": 1,
+          "0xb13": 0,
+          "0xb14": 0,
+          "0xb15": 0
+        }
+      }
+    },
+    {
+      "shot": "field"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "RIGHT",
+      "hold": 0.6,
+      "wait": 0.5,
+      "max": 40
+    },
+    {
+      "wait": 2
+    },
+    {
+      "shot": "battle"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 120,
+        "settle": 5,
+        "plan": [
+          "defend"
+        ]
+      }
+    },
+    {
+      "shot": "defeat-return"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_TimberRoomsB",
+        "sequence_result": -1,
+        "flags": {
+          "0xea0": 1,
+          "0xea1": 1,
+          "0xea4": 1,
+          "0xb13": 0,
+          "0xb14": 0,
+          "0xb15": 0
+        }
+      }
+    }
+  ]
+}

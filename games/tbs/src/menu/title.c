@@ -150,8 +150,14 @@ s32 Title_Run(void) {
     // The intro without its prompt holds the title five seconds.
     Sound_PlaySong(MUS_TITLE_AFTER_PROLOGUE);
     Title_ShowIntro(0);
-    Party_EndChildhood();
-    Event_SetDestination((s32)&SceneId_Vale, VALE_FROM_TITLE);
+    if (gSaveBlock.entrance == TITLE_AFTER_ANOTHER_VALE) {
+      // Ashfall: after the playable prologue, the game's own opening.
+      Event_SetDestination((s32)&SceneId_CottageRoomsB,
+                           COTTAGE_ROOMS_B_FROM_VALE_PLAZA_SOUTHEAST);
+    } else {
+      Party_EndChildhood();
+      Event_SetDestination((s32)&SceneId_Vale, VALE_FROM_TITLE);
+    }
     Sound_PlaySong(SONG_FADE_OUT_BGM);
   }
   Sound_PlaySong(SONG_FADE_OUT_BGM);

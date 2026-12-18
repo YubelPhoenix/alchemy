@@ -1,0 +1,382 @@
+{
+  "scenario": "R337 Nexus west support (final south sockets)",
+  "rom_sha256": "4b47e42d89abbf15fc78df4f779ae784524699ed3c1bff1fca22a67edd2ba833",
+  "elf_sha256": "d103b117de3846e9f9c4458b3310301a0cdb6ec239a27b2c7e874d073bbde397",
+  "scenario_sha256": "66ec9e7c608e63fc2716226a970949f757aa57763d947136d4d61ae0ae6096e5",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralNexus",
+    "entrance": 1,
+    "xz": [
+      200,
+      360
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb6e",
+      "0xb6f"
+    ],
+    "clear": [
+      "0xbb2",
+      "0xbb3"
+    ],
+    "shortcut_l": "0x8c",
+    "shortcut_r": "0x8e"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "10": [
+              232,
+              360
+            ],
+            "11": [
+              408,
+              360
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 266,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 605,
+        "x": 200.0,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "10": [
+          232.0,
+          360.0
+        ],
+        "11": [
+          408.0,
+          360.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.13,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "west-before"
+      },
+      "file": "west-before.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "L",
+        "hold": 0.15,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "RIGHT",
+        "hold": 1.3,
+        "wait": 3
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "west-cast"
+      },
+      "file": "west-cast.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.5,
+        "reject_menu": true
+      },
+      "presses": 1
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbb2": 1,
+            "0xbb3": 0
+          },
+          "actor_near": {
+            "10": [
+              248,
+              360,
+              1
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbb2": 1,
+          "0xbb3": 0
+        },
+        "scene": 266,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1071,
+        "x": 206.4885711669922,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 11,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_near": {
+        "10": [
+          248.0,
+          360.0
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "west-aligned"
+      },
+      "file": "west-aligned.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          232,
+          328
+        ],
+        "tol": 5,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 266,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1175,
+        "x": 228.49317932128906,
+        "y": 0.0,
+        "z": 331.9767303466797,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 11,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          266,
+          206,
+          360
+        ],
+        [
+          266,
+          206,
+          337
+        ],
+        [
+          266,
+          224,
+          337
+        ],
+        [
+          266,
+          224,
+          332
+        ],
+        [
+          266,
+          228,
+          332
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "walk_to": [
+          328,
+          328
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 266,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1325,
+        "x": 324.6610870361328,
+        "y": 0.0,
+        "z": 331.9767303466797,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 11,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          266,
+          228,
+          332
+        ],
+        [
+          266,
+          263,
+          332
+        ],
+        [
+          266,
+          298,
+          332
+        ],
+        [
+          266,
+          319,
+          332
+        ],
+        [
+          266,
+          325,
+          332
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "west-crossing"
+      },
+      "file": "west-crossing.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r337-rift/West-final.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 266,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 200.0,
+    "y": 0.0,
+    "z": 360.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 11,
+    "state": {
+      "flags": {},
+      "scene": 266,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1325,
+      "x": 324.6610870361328,
+      "y": 0.0,
+      "z": 331.9767303466797,
+      "facing": 0,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 11,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "a8a84d7149d614a60abfaab3357e822131514b19adbc0b5460eac5ff85dc1db4",
+    "inputs": 54
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "base": "dfd5bf01d8deebb9a283b09b1e42c44e93a5714a",
+  "rom_sha256": "b0364170b20a2796a267d67a3298f3b2629a7ac16dfcd5d88afd370e4870e400",
+  "elf_sha256": "dda45b4d82b9c03b98b056d748395b55b19fecfae84f9131005f77dd4086087f",
+  "local": 15,
+  "legacy_prior": 2,
+  "legacy_current": 2,
+  "collision": 11,
+  "viewports": 20,
+  "host": 43,
+  "ashcol_candidates": 67,
+  "previous_ashcol_candidates": 68,
+  "acceptance": "scoped diagnostic; author review open"
+}

@@ -2,6 +2,7 @@
 /// A whole battle, Battle_Run, and the lists of the units in it.
 // Part of battle.c.
 
+#include "another_vale.h"
 #include "../battle_internal.h"
 
 /// Battle_Run's results besides the number of enemies defeated.
@@ -52,6 +53,61 @@
 #define ENEMY_UNIT_FIRST 0x80
 
 
+// Mercury's solo Menardi formation alone has a temporary level floor.
+// Store only level-up fields, not inventory, Djinn, conditions or HP/PP:
+// genuine battle consumption and reward processing must remain intact.
+#define FORMATION_MERCURY_MENARDI_SOLO 382
+#define MIA_DUEL_LEVEL_FLOOR 24
+struct MiaDuelProgression {
+  u32 experience;
+  s16 baseHp, basePp;
+  u16 baseAttack, baseDefense, baseAgility;
+  u8 level, baseLuck, baseActionCount, baseHpRegen, basePpRegen;
+};
+
+static s32 MiaDuel_Begin(s32 formation, struct MiaDuelProgression *saved) {
+  struct Unit *mia;
+  if (formation != FORMATION_MERCURY_MENARDI_SOLO ||
+      gSaveBlock.battleType != BATTLE_TYPE_SCRIPTED ||
+      GameFlag_GetFar(FLAG_LINK_BATTLE) ||
+      Party_CountMembersFar() != 1 || gSaveBlock.party[0] != MIA)
+    return 0;
+  mia = Unit_GetFar(MIA);
+  if (mia->level >= MIA_DUEL_LEVEL_FLOOR)
+    return 0;
+  saved->experience = mia->experience;
+  saved->baseHp = mia->baseHp;
+  saved->basePp = mia->basePp;
+  saved->baseAttack = mia->baseAttack;
+  saved->baseDefense = mia->baseDefense;
+  saved->baseAgility = mia->baseAgility;
+  saved->level = mia->level;
+  saved->baseLuck = mia->baseLuck;
+  saved->baseActionCount = mia->baseActionCount;
+  saved->baseHpRegen = mia->baseHpRegen;
+  saved->basePpRegen = mia->basePpRegen;
+  Unit_LevelUpToFar(MIA, MIA_DUEL_LEVEL_FLOOR);
+  Party_RestoreHpPpFar(0);
+  return 1;
+}
+
+static void MiaDuel_Restore(const struct MiaDuelProgression *saved) {
+  struct Unit *mia = Unit_GetFar(MIA);
+  mia->experience = saved->experience;
+  mia->baseHp = saved->baseHp;
+  mia->basePp = saved->basePp;
+  mia->baseAttack = saved->baseAttack;
+  mia->baseDefense = saved->baseDefense;
+  mia->baseAgility = saved->baseAgility;
+  mia->level = saved->level;
+  mia->baseLuck = saved->baseLuck;
+  mia->baseActionCount = saved->baseActionCount;
+  mia->baseHpRegen = saved->baseHpRegen;
+  mia->basePpRegen = saved->basePpRegen;
+  Unit_RefreshPsynergyFar(MIA);
+  Unit_CalculateFar(MIA);
+}
+
 s32 Battle_Run(s32 enemyGroup) {
   struct BattleCamera *camera;
   s32 *focus;
@@ -72,6 +128,8 @@ s32 Battle_Run(s32 enemyGroup) {
   UNUSED u8 unused[48]; // never used: the native frame keeps these 48 bytes
   // The fill word Dma_Fill32Cell reads its zero from.
   volatile u32 fill;
+  struct MiaDuelProgression miaProgression;
+  s32 miaBoosted = MiaDuel_Begin(enemyGroup, &miaProgression);
 
   // The battle's work areas. The actor system's sprite and layer pools
   // are taken here from EWRAM first: ActorSystem_InitializeFar's own requests
@@ -80,7 +138,11 @@ s32 Battle_Run(s32 enemyGroup) {
   camera = AllocHeapSlotEwram(HEAP_SLOT_CAMERA, sizeof(struct BattleCamera));
   battle = AllocHeapSlotEwram(HEAP_SLOT_BATTLE, sizeof(struct BattleWork));
   enemyUnits = AllocHeapSlotEwram(HEAP_SLOT_ENEMY_UNITS, ENEMY_UNITS_SIZE);
-  view = AllocHeapSlotEwram(HEAP_SLOT_BATTLE_BACKGROUND, 32);
+#if ASHFALL_DAY_NIGHT
+  view = AllocHeapSlotEwram(HEAP_SLOT_BATTLE_BACKGROUND, AshfallBattle_AmbientBytes());
+#else
+  view = AllocHeapSlotEwram(HEAP_SLOT_BATTLE_BACKGROUND, sizeof *view);
+#endif
   AllocHeapSlotEwram(11, 0x280);
   focus = camera->focus;
   /* FAKEMATCH(dead): result set to 0, a store no read sees, whose register
@@ -285,6 +347,8 @@ s32 Battle_Run(s32 enemyGroup) {
       Heap_GetRemainingEwram();
       // Ashfall: the end of her Gotterkanone turn in the "???" battle.
       PartyJoin_RunAfterAction();
+      if (AnotherVale_Finished())
+        goto won;
       if (BattleUnit_ListLiving(BATTLE_SIDE_MASK_PARTY, 0) == 0)
         goto party_lost;
       if (BattleUnit_ListLiving(BATTLE_SIDE_MASK_ENEMIES, 0) == 0) {
@@ -309,6 +373,9 @@ s32 Battle_Run(s32 enemyGroup) {
       WaitFrames(20);
       // Ashfall: the "???" battle's story between rounds (party_join.c).
       PartyJoin_RunRoundEnd();
+      AnotherVale_RunRoundEnd();
+      if (AnotherVale_Finished())
+        goto won;
     }
     if (GameFlag_GetFar(FLAG_DJINN_LESSON) == 0)
       continue;
@@ -333,7 +400,11 @@ won:
   // rewritten as that class to carry the name, bare: letter 26 is past every
   // edition's last (BattleUnit_Set). DEFEAT_BY_PARTY_MEMBER shows no line.
   Battle_ClearSerialTransferPayload();
-  if (GameFlag_GetFar(FLAG_DJINN_LESSON) == 0) {
+  if (AnotherVale_IsBattle()) {
+    // The prologue: no fanfare, no line, no spoils. Silence.
+    Sound_PlaySongFar(SONG_FADE_OUT_BGM);
+    WaitFrames(90);
+  } else if (GameFlag_GetFar(FLAG_DJINN_LESSON) == 0) {
     if (battle->isLink != 0)
       Sound_PlaySongFar(MUS_VICTORY);
     if (battle->spoils.defeated != 0) {
@@ -346,6 +417,11 @@ won:
         BattleMessage_ShowAndWaitFar(battle->defeatState + MsgDowned);
         BattleMessage_WaitForAdvance();
       }
+    }
+    // Award real experience against Mia's original level and growth.
+    if (miaBoosted) {
+      MiaDuel_Restore(&miaProgression);
+      miaBoosted = 0;
     }
     Battle_AwardSpoils();
   }
@@ -391,6 +467,9 @@ fled:
   result = BATTLE_OUTCOME_FLED;
 
 finished:
+  // Defeat, flight and aborted battles also discard the temporary growth.
+  if (miaBoosted)
+    MiaDuel_Restore(&miaProgression);
   // Every way out: Djinn recover one step, the next battle starts normally,
   // and the per-frame sorting and the affine scanlines (block 10) go.
   BattleParty_ResetActiveRuntimeFields();

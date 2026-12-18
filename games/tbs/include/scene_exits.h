@@ -20,6 +20,7 @@ enum {
   TITLE_AFTER_RUN = 2, ///< Title_Run
   TITLE_FROM_LEMURIAN_SHIP = 9,
   TITLE_FROM_WORLD_MAP = 10,
+  TITLE_AFTER_ANOTHER_VALE = 20, ///< the playable prologue ends
 };
 
 /// SceneId_FileScreen's entrances and exits.
@@ -146,6 +147,7 @@ enum {
   WORLD_MAP_FROM_VEILREST = 107,
   WORLD_MAP_FROM_AQUEDUCT = 108,
   WORLD_MAP_FROM_MOONLIGHT_VILLAGE = 109,
+  WORLD_MAP_FROM_OBSERVATORY = 110,
 };
 /// SceneId_WorldMap's exits.
 enum {
@@ -242,6 +244,7 @@ enum {
   WORLD_MAP_TO_VEILREST = 123,
   WORLD_MAP_TO_AQUEDUCT = 124,
   WORLD_MAP_TO_MOONLIGHT_VILLAGE = 125,
+  WORLD_MAP_TO_OBSERVATORY = 126,
 };
 
 /// SceneId_ValeStormyNight's entrances.
@@ -1620,6 +1623,7 @@ enum {
   BILIBIN_CAVE_ENTRANCE_FROM_WORLD_MAP = 1,
   BILIBIN_CAVE_ENTRANCE_FROM_BILIBIN_CAVE_RAPIER_SOUTH = 2,
   BILIBIN_CAVE_ENTRANCE_FROM_BILIBIN_CAVE_RAPIER_NORTH = 3,
+  BILIBIN_CAVE_ENTRANCE_AFTER_ASH_JENNA = 4,
 };
 /// SceneId_BilibinCaveEntrance's exits.
 enum {
@@ -2287,6 +2291,7 @@ enum {
          ///< river, its logs and the Nut floating over the water (its render)
   MOGALL_FOREST_SIGN_FROM_MOGALL_FOREST_SIDE_PATHS_EAST = 8,
   MOGALL_FOREST_SIGN_FROM_MOGALL_FOREST_QUARTZ = 9,
+  MOGALL_FOREST_SIGN_AFTER_KEGARE = 10,
 };
 /// SceneId_MogallForestSign's exits.
 enum {
@@ -3395,6 +3400,7 @@ enum {
   KALAY_DOCKS_FROM_TOLBI_SHIP_DECK = 2,
   KALAY_DOCKS_FROM_COTTAGE_ROOMS_E = 3,
   KALAY_DOCKS_FROM_WORLD_MAP_NORTH = 4,
+  KALAY_DOCKS_AFTER_AJA_DUEL = 5,
 };
 /// SceneId_KalayDocks's exits.
 enum {
@@ -5270,6 +5276,7 @@ enum {
           ///< standing in a pit (its render)
   TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_SOUTHWEST = 17,
   TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST = 18,
+  TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD = 19,
 };
 /// SceneId_TunnelRuinsGreatStatue's exits.
 enum {
@@ -5319,6 +5326,7 @@ enum {
           ///< into the floor once moved onto their columns (its render)
   TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHWEST = 17,
   TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST = 18,
+  TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD = 19,
 };
 
 /// SceneId_TunnelRuinsLadyStatues's entrances.

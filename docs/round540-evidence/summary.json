@@ -1,0 +1,40 @@
+{
+  "base": "7432cf05247df3e7e3b3871e01e0c3405d468097",
+  "scope": "Tret post-defense Laurel spoken guidance; no change to victory, confirmation or item-consumption rules. Seeded post-victory diagnostic only.",
+  "rom_sha256": "ce5d9d2e728232b490cfd0ac4713315ea2b5b5987f77faa35ac4694959faed62",
+  "elf_sha256": "dd15694490e00167c1159524f419b7309585d73bd543c4546ac96f7f18f6fa23",
+  "native_scenarios": 5,
+  "native_steps": 61,
+  "exact_rgb_replay_checks": 19,
+  "gif_samples": 146,
+  "host_tests": 4,
+  "flag_masks_tested": 64,
+  "static_story_contracts": 8531,
+  "alloc_errors": 0,
+  "alloc_warnings": 8,
+  "new_shared_allocations": 0,
+  "failed_extended_routes": {
+    "water": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x2032fbc', 'flags': 0, 'duration': 0}",
+    "water2": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x2032fbc', 'flags': 0, 'duration': 0}",
+    "water3": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x2032fbc', 'flags': 0, 'duration': 0}",
+    "cure": "until {'flags': {'0x845': 1}, 'item_count': {'0xb8': 0}} not reached in 180 presses: ['flag 0x845 != 1', 'item 0xb8 quantity 1 != 0']"
+  },
+  "limits": [
+    "Premature Water use preserves the item and confirmation flag in three attempted connected diagnostic routes. Later Mind Read did not trigger after walking to Laurel. Separate water-seeded local confirmation/Continue passes; reverse route after successful local confirmation did not trigger actual cure. Targeting or harness cause not established; no full cure or defeat/retry acceptance.",
+    "No natural playthrough, difficulty change, remote CI or shared allocation registry approval."
+  ],
+  "artifacts": {
+    "Ashfall-R540-native-contact-sheet.png": {
+      "bytes": 333367,
+      "sha256": "e394c4885135785c852685f9867b0519c34d2f3198e6916a7c2bfcf1610cf865"
+    },
+    "Ashfall-R540-native-laurel.gif": {
+      "bytes": 1995973,
+      "sha256": "b701715b0e101ccf4c4c97f7ec75f174bf20a21d11e3d35c2d914a6dbe8b942b"
+    },
+    "Ashfall-R540-native-overview.png": {
+      "bytes": 134606,
+      "sha256": "b5e2477020ef2aac7b62bd0350cc39b199f428f473ef73c29f6a4ea3effc94c9"
+    }
+  }
+}

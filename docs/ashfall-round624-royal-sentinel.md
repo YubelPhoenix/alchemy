@@ -1,0 +1,5 @@
+# Round 624 — Royal Sentinel
+
+R624: optional Royal Sentinel after royal proof and both Move seals; row191/formation429/zone129, pending/won flags 0xbf0-0xbf1. 4400 HP, level32, two actions, native gold golem donor. 6 exact-build seeded diagnostics/90 steps: locked, decline, legacy footprint, victory and Save/Continue, escape, lower-world defeat recovery. 25 focused tests and 256 C victory-latch inputs; allocation clean. Synthetic level45 victory and deliberately injured defeat; no natural balance, connected rematch, full native original rites regression or final art/animation acceptance. No prologue or Claude terrain edits. docs/round624-evidence/summary.json.
+
+The optional trial is independent of the existing offering and royal proof; escape and defeat clear pending state, victory alone removes the guardian. Provisional numerical tuning and final native art require review. The Battleforge automatic proposal was rejected as excessive (35,499 HP); a restrained 4,400 HP trial was chosen instead.

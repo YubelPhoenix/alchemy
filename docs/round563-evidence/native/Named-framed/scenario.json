@@ -1,0 +1,214 @@
+{
+  "name": "R563 Named-framed",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      80,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0xb96",
+      "0xb97",
+      "0xb98"
+    ],
+    "clear": [
+      "0xb99",
+      "0xb9a"
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb99": 0,
+          "0xb9a": 0
+        },
+        "actor_near": {
+          "10": [
+            296,
+            504,
+            2
+          ],
+          "13": [
+            536,
+            488,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb96",
+          "0xb97",
+          "0xb98",
+          "0xb99",
+          "0xb9a"
+        ]
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.11,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "choice"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 1.0,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "wait": 5
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 1.0,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 1,
+          "0xb98": 1,
+          "0xb99": 1,
+          "0xb9a": 1
+        },
+        "actor_near": {
+          "10": [
+            104,
+            504,
+            5
+          ],
+          "13": [
+            536,
+            488,
+            2
+          ]
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "after"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb96",
+          "0xb97",
+          "0xb98",
+          "0xb99",
+          "0xb9a"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_NorthroadEldermere",
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 1,
+          "0xb98": 1,
+          "0xb99": 1,
+          "0xb9a": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 1,
+          "0xb98": 1,
+          "0xb99": 1,
+          "0xb9a": 1
+        },
+        "actor_near": {
+          "10": [
+            104,
+            504,
+            2
+          ],
+          "13": [
+            536,
+            488,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shot": "persisted"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.08,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 1,
+          "0xb98": 1,
+          "0xb99": 1,
+          "0xb9a": 1
+        },
+        "actor_near": {
+          "10": [
+            104,
+            504,
+            2
+          ],
+          "13": [
+            536,
+            488,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shot": "repeat"
+    }
+  ]
+}

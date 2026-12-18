@@ -1,0 +1,6 @@
+ADVISORY resource_44f.elf: 29928/32768 bytes, 2840 bytes free
+ADVISORY resource_44f.elf: 29928/32768 bytes, 2840 bytes free
+ADVISORY resource_44f.elf     used=29928 free= 2840 growth=new
+arm-none-eabi-objcopy -O binary --pad-to 0x08800000 out/tbs-en/tbs-en.elf out/tbs-en/tbs-en.gba
+tools/out/ags-header out/tbs-en/tbs-en.gba --silent
+5267b2b89e3813ab891756432225107672705f899f8c78ede7504c91e9601872  out/tbs-en/tbs-en.gba

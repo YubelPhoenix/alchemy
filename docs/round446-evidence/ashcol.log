@@ -1,0 +1,3 @@
+Field_FabRiftNexus: 2 finding(s) | evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance
+  [heuristic] H5_isolated_walkable_island                  cell=(24,15)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)
+  [heuristic] H5_isolated_walkable_island                  cell=(35,15)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)

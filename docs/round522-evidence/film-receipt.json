@@ -1,0 +1,19 @@
+{
+  "rom_sha256": "ed1e272f229508d8826bca5d9e17260460b22b6f7aeb0a58cfb3bc72f7fc1aa7",
+  "sampled_frames": 138,
+  "rgb_checkpoint_matches": [
+    [
+      "connected2",
+      2577
+    ],
+    [
+      "connected2",
+      3600
+    ],
+    [
+      "decline",
+      2447
+    ]
+  ],
+  "source": "native mGBA 0.10.5, recorded controller route; labels outside viewport; GIF skips frame intervals"
+}

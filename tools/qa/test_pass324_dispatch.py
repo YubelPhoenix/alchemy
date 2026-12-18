@@ -3,7 +3,7 @@ import re,unittest
 from test_pass295_continuity import section,run_c,SC
 class Pass324(unittest.TestCase):
  def test_dispatch_states(self):
-  code=section('gondowan_cave.c','static s32 GondowanCave_DispatchPending(void) {','/// Leaving GondowanCave by GONDOWAN_CAVE_TO_WORLD_MAP_EAST')
+  code=section('gondowan_cave.c','static s32 GondowanCave_DispatchPending(void) {','// This encounter precedes Suhalla.')
   ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+)',code)))
   run_c('''#include <assert.h>
 #include <string.h>

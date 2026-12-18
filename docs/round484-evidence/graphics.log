@@ -1,0 +1,9 @@
+Loaded and learned from 297 map rows
+Checked row 200/297
+Checked row 225/297
+Checked row 250/297
+Checked row 275/297
+REVIEW village_item_shop (Field_Alderwatch_item_shop): {'broken-object': 2}
+REVIEW map_editor_parishshelter (Field_ParishShelter): {'broken-object': 2}
+REVIEW fab_eldermere (Field_FabEldermere): {'broken-object': 3}
+-- 69 maps, 0 errors (including unloadable maps); candidates need review, not automatic failure

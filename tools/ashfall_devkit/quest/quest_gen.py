@@ -23,8 +23,8 @@ exactly as the campaign's scripted battles do (survey_cavern.c, gaol.c): pending
 the enter hook turns pending into `<key>_won` only for the exact defeated count on the exact return scene and entrance.
 Mind Read: an NPC's `mind_read` block has the same shape as its talk block and is wired as a PSYNERGY_ON_ACTOR(ABILITY_MIND_READ) row.
 Stages: `stages` declares stage flags; step {"stage": s} sets one, conditions {"stage": s}/{"not_stage": s} test it.
-Items: give_item/take_item take `count`; giving more than one requires "stackable": true (the bag check is for one slot).
-Reward flags are set only after the item/coins are confirmed given. Config schema: README.md and examples/*.json."""
+Items: give_item/take_item take `count`; giving more than one requires "stackable": true.
+Multi-item gifts use a bounded synchronous inventory transaction before displaying the receipt or setting reward flags. Config schema: README.md and examples/*.json."""
 import difflib, json, re, sys
 from pathlib import Path
 LO, HI = 0xa0d, 0xee1; RETIRED = {0xa03, 0xa06, 0xa08, 0xa09}
@@ -88,6 +88,9 @@ ITEM = re.compile(r'^ITEM_[A-Z0-9_]+$'); KEY = re.compile(r'^[a-z][a-z0-9_]*$');
 STEPS = {'say', 'say_leader', 'ask', 'if', 'set', 'clear', 'stage', 'give_coins', 'take_coins', 'give_item', 'take_item', 'battle'}
 KINDS = {'talk': 'TRIGGER_TALK', 'mind_read': 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ)'}
 def posint(v): return isinstance(v, int) and not isinstance(v, bool) and v > 0
+# What each step may say besides its action; anything else is a spelling mistake that would be silently ignored.
+STEP_OPTIONS = {'ask': {'yes', 'no'}, 'if': {'then', 'else'}, 'give_coins': {'once_flag', 'repeatable'},
+                'give_item': {'count', 'stackable', 'once_flag', 'full_say', 'repeatable'}, 'take_item': {'count'}}
 def check_ops(ops, cfg, where, tail=True):
     """Validate a script. A battle step hands control to the battle, so it must be the last step of its branch."""
     if not isinstance(ops, list): die(f'{where}: script must be a list')
@@ -97,6 +100,9 @@ def check_ops(ops, cfg, where, tail=True):
         if 'mind_read' in op: die(f'{where}: mind_read is an NPC block, not a step')
         main = set(op) & STEPS
         if len(main) != 1: die(f'{where}: step needs exactly one action of {sorted(STEPS)}: {sorted(op)}')
+        extra = set(op) - main - STEP_OPTIONS.get(next(iter(main)), set()) - {'note'}
+        if extra: die(f'{where}: {next(iter(main))} has no option {sorted(extra)}; it takes {sorted(STEP_OPTIONS.get(next(iter(main)), ())) or "none"}')
+        if 'repeatable' in op and (op['repeatable'] is not True or 'once_flag' in op): die(f'{where}: "repeatable" is true or absent, and never beside a once_flag')
         for k in ('give_coins', 'take_coins'):
             if k in op and not posint(op[k]): die(f'{where}: {k} must be a positive integer')
         for k in ('give_item', 'take_item'):
@@ -104,7 +110,9 @@ def check_ops(ops, cfg, where, tail=True):
                 if not ITEM.match(str(op[k])): die(f'{where}: {k} must look like ITEM_NAME')
                 if 'count' in op and not posint(op['count']): die(f'{where}: {k} count must be a positive integer')
                 if k == 'give_item' and op.get('count', 1) > 1 and op.get('stackable') is not True:
-                    die(f'{where}: giving {op["count"]} x {op[k]} needs "stackable": true (the bag check covers one slot; a non-stacking item could be half given)')
+                    die(f'{where}: giving {op["count"]} x {op[k]} needs "stackable": true (multi-item gifts require a stackable native item)')
+                if k == 'give_item' and op.get('count', 1) > 240:
+                    die(f'{where}: a batch cannot exceed eight native stacks of 30')
         for k in ('say', 'say_leader', 'ask', 'full_say'):
             if k in op and op[k] not in cfg['messages']: die(f'{where}: unknown message "{op[k]}"')
         if 'stage' in op and op['stage'] not in cfg.get('stages', []): die(f'{where}: unknown stage "{op["stage"]}"')
@@ -354,10 +362,13 @@ class Gen:
                 full = s.code([{'say': op['full_say']}], actor, ind + 2) if op.get('full_say') else [P + '        /* no room: stay silent, nothing is marked given */']
                 once = op.get('once_flag'); setf = [f'{P}        GameFlag_Set({s.F(once)});'] if once else []
                 guard = f'!GameFlag_Get({s.F(once)})' if once else '1'; n = int(op.get('count', 1))
-                # The once-flag is set only after PartyInventory_GiveItem confirms (!= -1); a full bag or a failure leaves the reward claimable.
-                # More than one: the first add proves a slot (the rest stack onto it), so the flag is set then and a repeat cannot duplicate.
-                more = [f'{P}        {s.fn}_GiveMore({op["give_item"]}, {n - 1});'] if n > 1 else []
-                o += [f'{P}if ({guard}) {{', f'{P}    if (PartyInventory_HasSpace() == 0) {{', *full, f'{P}    }} else if (PartyInventory_GiveItem({op["give_item"]}, 0) != -1) {{', *setf, *more, f'{P}    }}', f'{P}}}']
+                if n > 1:
+                    # No interactive gift routine inside the transaction: each native Add must
+                    # succeed before flags or receipt text. A rejected batch restores all slots.
+                    o += [f'{P}if ({guard}) {{', f'{P}    if (!{s.fn}_GiveBatch({op["give_item"]}, {n})) {{', *full, f'{P}    }} else {{', *setf,
+                          f'{P}        {s.fn}_BatchReceipt({op["give_item"]});', f'{P}    }}', f'{P}}}']
+                else:
+                    o += [f'{P}if ({guard}) {{', f'{P}    if (PartyInventory_HasSpace() == 0) {{', *full, f'{P}    }} else if (PartyInventory_GiveItem({op["give_item"]}, 0) != -1) {{', *setf, f'{P}    }}', f'{P}}}']
             elif 'take_coins' in op: o.append(f'{P}Party_AdjustCoins(-{int(op["take_coins"])});')
             elif 'take_item' in op:
                 n = int(op.get('count', 1))
@@ -546,6 +557,15 @@ class Gen:
         return f + ['}']
     def check_symbols(s):
         """Names a battle uses must already exist: combat data is not generated here."""
+        if s.cfg.get('battles'):
+            # Quest completion compares the native defeated count exactly. Validate the
+            # requested formation and count in the target checkout, before allocating.
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'battleforge'))
+            from quest_binding import review
+            try:
+                s.battle_bindings = review(s.cfg['battles'], s.repo)
+            except (OSError, ValueError, KeyError) as exc:
+                die(str(exc))
         # staged copies first: a scene generated in the same transaction (Map Factory integrate) is declared there
         inc = '\n'.join(s.files.get(str(p.relative_to(s.repo))) or p.read_text(errors='replace')
                         for p in (s.repo / 'games/tbs/include').rglob('*.h')); src = '\n'.join(s.scene_sources())
@@ -563,7 +583,7 @@ class Gen:
         if any('give_coins' in op for op in ops):
             body.append(f'static void {fn}_Coins(s32 coins) {{ s32 before = gSaveBlock.coins; s32 got = Party_AdjustCoins(coins) - before; if (got > 0) {{ MessageArgument_Push(got, MESSAGE_ARGUMENT_NUMBER); FieldMessage_Show(MsgGotCoins, FIELD_MESSAGE_ZOOM); }} }}')
         if any('give_item' in op and op.get('count', 1) > 1 for op in ops):
-            body.append(f'static void {fn}_GiveMore(s32 item, s32 count) {{ while (count-- > 0) PartyInventory_Add(item); }}')
+            body += gift_batch_source(fn).splitlines()
         if any('take_item' in op and op.get('count', 1) > 1 for op in ops):
             body.append(f'static void {fn}_Take(s32 item, s32 count) {{ while (count-- > 0) PartyInventory_Remove(item); }}')
         for key, b in s.cfg.get('battles', {}).items(): body += s.battle_fn(key, b)
@@ -591,7 +611,7 @@ class Gen:
             name, f = s.handler(n, kind, b, rows); body += f
             rows_to_add.append((rel, n['table'], f'{{ {KINDS[kind]}, {n["actor"]}, CONDITION_ALWAYS, EVENT({name}) }},'))
         text = '\n'.join(body) + '\n'
-        heads = [h for h, need in (('item_ids.h', 'ITEM_' in text), ('heart_campaign.h', 'FORMATION_' in text), ('songs.h', 'SE_' in text)) if need and not re.search(r'#include\s+"' + h, '\n'.join(s.scene_sources()))]
+        heads = [h for h, need in (('item_ids.h', 'ITEM_' in text), ('heart_campaign.h', 'FORMATION_' in text), ('songs.h', 'SE_' in text or 'MUS_TREASURE_FOUND' in text), ('game/item.h', '_GiveBatch(' in text)) if need and not re.search(r'#include\s+"' + h, '\n'.join(s.scene_sources()))]
         text = ''.join(f'#include "{h}"\n' for h in heads) + text
         s.write(f'games/tbs/src/scene/quest_{s.cfg["id"]}.inc', text)
         s.add_imports(text)
@@ -633,6 +653,43 @@ class Gen:
         for p in sorted((s.repo / 'games/tbs/src/scene').glob('*')):
             if p.suffix in ('.c', '.inc') and re.search(r'struct Trigger ' + tbl + r'\[\]', p.read_text(errors='replace')): rel = str(p.relative_to(s.repo)); return rel, s.read(rel)
         die(f'trigger table {tbl} not found')
+def gift_batch_source(fn):
+    """Use the real synchronous PartyInventory_Add; never guess remaining stack capacity.
+
+    Inventory_AddItem changes only the packed inventory slots. No yielding event call,
+    flag, sound or message occurs until the entire batch has succeeded. Preserve the
+    existing full-bag refusal even if an existing stack could still accept items.
+    """
+    return f"""/* All-or-nothing multi-item reward; native Add handles stack caps and party order. */
+static s32 {fn}_GiveBatch(s32 item, s32 count) {{
+    s16 members[10];
+    u16 previous[8][INVENTORY_SLOTS];
+    s32 n, i, j;
+    if (count < 2 || count > 240 || !(Item_GetDirect(item)->flags & ITEM_STACKABLE) || !PartyInventory_HasSpace()) return 0;
+    n = Party_ListMembers(members);
+    if (n < 1 || n > 8) return 0;
+    for (i = 0; i < n; i++) {{
+        struct Unit *unit = Unit_Get(members[i]);
+        for (j = 0; j < INVENTORY_SLOTS; j++) previous[i][j] = unit->inventory[j];
+    }}
+    while (count-- > 0) {{
+        if (PartyInventory_Add(item) == -1) {{
+            for (i = 0; i < n; i++) {{
+                struct Unit *unit = Unit_Get(members[i]);
+                for (j = 0; j < INVENTORY_SLOTS; j++) unit->inventory[j] = previous[i][j];
+            }}
+            return 0;
+        }}
+    }}
+    return 1;
+}}
+/* Receipt is deliberately noninteractive until the whole batch has been granted. */
+static void {fn}_BatchReceipt(s32 item) {{
+    Sound_PlaySong(MUS_TREASURE_FOUND);
+    MessageArgument_Push(item, MESSAGE_ARGUMENT_ITEM);
+    FieldMessage_Show(MsgColossoIsaacGotItem, 3);
+}}"""
+
 def build(cfg, repo, owner):
     validate(cfg); g = Gen(cfg, repo, owner); g.generate(); return g
 def diff_of(g):
@@ -645,7 +702,13 @@ def run(argv):
     # The owner decides the flag range (claude 0xd00-0xebf, gpt 0xb13-0xcff); there is no default.
     owner = argv[argv.index('--owner') + 1] if '--owner' in argv else __import__('os').environ.get('ASHFALL_OWNER')
     if not owner: die('--owner claude|gpt is required (or ASHFALL_OWNER): flags are allocated only inside the owner\'s range')
-    g = build(json.loads(cfgp.read_text()), repo, owner)
+    cfg = json.loads(cfgp.read_text())
+    g = build(cfg, repo, owner)
+    if 'progression_review' in cfg:
+        from progression_review import review
+        result = review(cfg)
+        if result['status'] != 'static_pass':
+            die('progression review refused ' + mode + ': ' + json.dumps(result))
     if mode == 'plan':
         print(diff_of(g)); print(f'# plan: {sum(1 for r, n in g.files.items() if n != g.orig.get(r, ""))} files; flags {[(n, hex(v)) for n, v in g.flags.values()]}; messages {g.msgs}'); return 0
     for rel, new in g.files.items():

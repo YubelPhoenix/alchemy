@@ -1,0 +1,79 @@
+{
+  "name": "R492 woodland-from-gate",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11"
+    ],
+    "xz": [
+      312,
+      632
+    ]
+  },
+  "steps": [
+    {
+      "walk_to": [
+        312,
+        600
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "walk_to": [
+        88,
+        600
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "walk_to": [
+        88,
+        520
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "woodland-from-road"
+    },
+    {
+      "walk_to": [
+        88,
+        600
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "walk_to": [
+        312,
+        600
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "shot": "gate-return"
+    }
+  ]
+}

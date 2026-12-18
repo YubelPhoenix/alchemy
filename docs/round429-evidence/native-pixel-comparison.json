@@ -1,0 +1,12 @@
+{
+  "day_identical": true,
+  "night_changed_pixels": 37,
+  "night_difference_bounds": [
+    125,
+    32,
+    130,
+    42
+  ],
+  "native_view": "one of six authored windows",
+  "collision_metadata_identical": true
+}

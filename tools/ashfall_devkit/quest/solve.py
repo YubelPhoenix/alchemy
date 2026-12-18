@@ -15,7 +15,7 @@ PLAN.json:
            anywhere on that floor (Reveal). Solving opens and closes cells on any floor: one puzzle can drain
            water on another floor, which is how Hollow Roots' sluices work.
 
-The search tries puzzles in every order the map allows (breadth first over the set solved so far), so it finds a
+The search tries puzzles in every order the map allows (breadth first over solved keys, changed cells and the player's current connected component), so it finds a
 way if there is one and lists, when there is none, which puzzles were never reachable. Heights and slopes are not
 modelled (walkable: not a blocked cell, and for the cave brush not its raised ring or void); the emulator has the
 last word.
@@ -61,12 +61,15 @@ def walkable_now(base, plan, solved):
     return walk
 
 
-def reach(walk, plan):
+def reach(walk, plan, start=None):
     """Cells (floor, x, y) the party can reach from the start under the current walkable sets."""
     links = {}
     for a, ax, ay, b, bx, by in plan.get('links', []):
         links.setdefault((a, ax, ay), []).append((b, bx, by)); links.setdefault((b, bx, by), []).append((a, ax, ay))
-    start = tuple(plan['start']); seen = {start}; todo = deque([start])
+    start = tuple(plan['start']) if start is None else tuple(start)
+    if (start[1], start[2]) not in walk.get(start[0], ()):
+        return set()
+    seen = {start}; todo = deque([start])
     while todo:
         f, x, y = todo.popleft()
         nxt = [(f, x + 1, y), (f, x - 1, y), (f, x, y + 1), (f, x, y - 1)] + links.get((f, x, y), [])
@@ -76,29 +79,74 @@ def reach(walk, plan):
     return seen
 
 
-def can_cast(p, seen):
+def cast_cells(p, seen):
+    """Possible standing cells. Explicit cast_from restricts direction/range for authored puzzles."""
+    if 'cast_from' in p:
+        return seen & {(p['floor'], x, y) for x, y in p['cast_from']}
     if p.get('at') is None:
-        return any(c[0] == p['floor'] for c in seen)
+        return {c for c in seen if c[0] == p['floor']}
     x, y = p['at']
-    return any((p['floor'], x + dx, y + dy) in seen for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
+    return seen & {(p['floor'], x + dx, y + dy) for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))}
+
+
+def can_cast(p, seen):
+    return bool(cast_cells(p, seen))
 
 
 def solve(plan, base):
+    """Search actual post-cast components, not the original entrance. Apply state changes in cast order.
+
+    This is still a static, one-use puzzle model: no forced displacement, heights, resources or combat.
+    A cast that removes the player's standing cell requires an explicit future displacement model.
+    """
     keys = [p['key'] for p in plan['puzzles']]
-    start = frozenset(); todo = deque([(start, [])]); seen_states = {start}; ever = set()
+    if len(set(keys)) != len(keys):
+        raise ValueError('duplicate puzzle keys')
+    for p in plan['puzzles']:
+        if p['floor'] not in base or not set(p.get('requires', [])) <= set(keys):
+            raise ValueError(f"unknown floor or prerequisite for {p['key']}")
+    required = set(plan.get('goal_requires', []))
+    if not required <= set(keys):
+        raise ValueError('unknown goal prerequisite')
+    initial = walkable_now(base, plan, frozenset())
+    def fingerprint(walk):
+        return tuple((f, frozenset(g)) for f, g in sorted(walk.items()))
+    seen = reach(initial, plan)
+    if not seen:
+        return dict(solvable=False, order=None, unreachable=keys, reason='blocked start')
+    todo = deque([(frozenset(), [], initial, seen, [])]); visited = {(frozenset(), fingerprint(initial), min(seen))}
+    ever = set(); dead_ends = 0
     while todo:
-        solved, order = todo.popleft()
-        walk = walkable_now(base, plan, solved); seen = reach(walk, plan)
-        if tuple(plan['goal']) in seen:
-            return dict(solvable=True, order=order, unreachable=[])
+        solved, order, walk, seen, stands = todo.popleft()
+        if tuple(plan['goal']) in seen and required <= solved:
+            return dict(solvable=True, order=order, unreachable=[], cast_positions=stands, states=len(visited))
         for p in plan['puzzles']:
-            if p['key'] in solved or not set(p.get('requires', [])) <= solved or not can_cast(p, seen):
+            if p['key'] in solved or not set(p.get('requires', [])) <= solved:
+                continue
+            positions = cast_cells(p, seen)
+            if not positions:
                 continue
             ever.add(p['key'])
-            nxt = solved | {p['key']}
-            if nxt not in seen_states:
-                seen_states.add(nxt); todo.append((nxt, order + [p['key']]))
-    return dict(solvable=False, order=None, unreachable=[k for k in keys if k not in ever])
+            changed = {f: set(g) for f, g in walk.items()}
+            for f, rects in (p.get('opens') or {}).items():
+                changed[f] |= cells(rects)
+            for f, rects in (p.get('closes') or {}).items():
+                changed[f] -= cells(rects)
+            nxt = solved | {p['key']}; fp = fingerprint(changed)
+            # Different standing cells can land in different disconnected components after a cast.
+            # Only expand each distinct component once, and never teleport across the newly closed gate.
+            remaining = set(positions)
+            while remaining:
+                pos = min(remaining); component = reach(changed, plan, pos)
+                remaining -= component | {pos}
+                if not component:
+                    dead_ends += 1
+                    continue
+                state = (nxt, fp, min(component))
+                if state not in visited:
+                    visited.add(state)
+                    todo.append((nxt, order + [p['key']], changed, component, stands + [list(pos)]))
+    return dict(solvable=False, order=None, unreachable=[k for k in keys if k not in ever], states=len(visited), closed_cast_positions=dead_ends)
 
 
 def main(argv=None):

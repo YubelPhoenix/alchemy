@@ -1,0 +1,6 @@
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_LALIVERO_SARAH frames=8
+   0.0s  face ACTOR_LALIVERO_SARAH toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  ACTOR_PARTY_LEADER says MsgSarahAshFollowupIsaac
+   2.5s  wait 8 frames
+   2.6s  ACTOR_LALIVERO_SARAH says MsgSarahAshFollowupSarah
+about 5.1 s; ok

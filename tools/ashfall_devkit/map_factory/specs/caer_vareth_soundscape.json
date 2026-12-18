@@ -1,0 +1,60 @@
+{
+  "schema": 2,
+  "id": "caer-vareth-fountain-sound",
+  "map": "fab_caer_vareth",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 0,
+    "tiles": 0,
+    "palette": 0,
+    "blend": 0,
+    "audio": 1,
+    "work": 3
+  },
+  "effects": [
+    {
+      "id": "fountain-drops",
+      "kind": "soundscape",
+      "at": [
+        416,
+        104
+      ],
+      "radius": 80,
+      "layer": "audio",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        32,
+        160,
+        248
+      ],
+      "transition_frames": 1,
+      "intensity": 96,
+      "blocks_player": false,
+      "cost": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 1,
+        "work": 3
+      },
+      "song": "SE_DRIP"
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Finite native drop cue from existing fountain; no looping action-channel water effect.",
+  "soundscape": {
+    "cadence": 256,
+    "audio_player_policy": "all_non_bgm_idle"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "name": "Lalivero_AjaDownfall",
+  "doc": "Draft 2 section 5: mandatory before original farewell when execution witnessed; synchronized guard arrival and collective refusal. Seal/grave props and blade pose remain outstanding.",
+  "scene": "SceneId_Lalivero",
+  "map": "Field_Map159",
+  "actors": [
+    "ACTOR_AJA_DOWNFALL",
+    "ACTOR_WEST_SOLDIER",
+    "ACTOR_EAST_SOLDIER",
+    "ACTOR_VILLAGER_BLAMING_TOLBI",
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_GARET",
+    "ACTOR_IVAN",
+    "ACTOR_MIA",
+    "ACTOR_IODEM",
+    "ACTOR_DOWNFALL_GUARD_WEST",
+    "ACTOR_DOWNFALL_GUARD_EAST"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_AJA_DOWNFALL",
+      "msg": "MsgWeyardDownfallLoad",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "wait": 48
+    },
+    {
+      "say": "ACTOR_AJA_DOWNFALL",
+      "msg": "MsgWeyardDownfallOrders",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEST_SOLDIER",
+      "toward": "ACTOR_AJA_DOWNFALL"
+    },
+    {
+      "say": "ACTOR_WEST_SOLDIER",
+      "msg": "MsgWeyardDownfallBuried",
+      "window": "above"
+    },
+    {
+      "face": "ACTOR_EAST_SOLDIER",
+      "toward": "ACTOR_AJA_DOWNFALL"
+    },
+    {
+      "say": "ACTOR_EAST_SOLDIER",
+      "msg": "MsgWeyardDownfallBors",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_AJA_DOWNFALL",
+      "msg": "MsgWeyardDownfallWounded",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_VILLAGER_BLAMING_TOLBI",
+      "toward": "ACTOR_AJA_DOWNFALL"
+    },
+    {
+      "say": "ACTOR_VILLAGER_BLAMING_TOLBI",
+      "msg": "MsgWeyardDownfallTable",
+      "window": "above"
+    },
+    {
+      "together": [
+        {
+          "walk": "ACTOR_IODEM",
+          "to": [
+            152,
+            368
+          ]
+        },
+        {
+          "walk": "ACTOR_DOWNFALL_GUARD_WEST",
+          "to": [
+            104,
+            352
+          ]
+        },
+        {
+          "walk": "ACTOR_DOWNFALL_GUARD_EAST",
+          "to": [
+            104,
+            384
+          ]
+        }
+      ]
+    },
+    {
+      "face": "ACTOR_AJA_DOWNFALL",
+      "toward": "ACTOR_IODEM"
+    },
+    {
+      "say": "ACTOR_IODEM",
+      "msg": "MsgWeyardDownfallIodem",
+      "window": "above"
+    },
+    {
+      "face": "ACTOR_AJA_DOWNFALL",
+      "toward": "ACTOR_WEST_SOLDIER"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_AJA_DOWNFALL",
+      "toward": "ACTOR_VILLAGER_BLAMING_TOLBI"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_AJA_DOWNFALL",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        160,
+        376
+      ]
+    },
+    {
+      "together": [
+        {
+          "walk": "ACTOR_WEST_SOLDIER",
+          "to": [
+            208,
+            368
+          ]
+        },
+        {
+          "walk": "ACTOR_EAST_SOLDIER",
+          "to": [
+            208,
+            392
+          ]
+        },
+        {
+          "walk": "ACTOR_VILLAGER_BLAMING_TOLBI",
+          "to": [
+            176,
+            352
+          ]
+        }
+      ]
+    },
+    {
+      "wait": 18
+    },
+    {
+      "face": "ACTOR_AJA_DOWNFALL",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_AJA_DOWNFALL",
+      "msg": "MsgWeyardDownfallMany",
+      "window": "above",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardDownfallSeal",
+      "window": "above"
+    },
+    {
+      "wait": 30
+    },
+    {
+      "say": "ACTOR_AJA_DOWNFALL",
+      "msg": "MsgWeyardDownfallLittle",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "walk": "ACTOR_AJA_DOWNFALL",
+      "to": [
+        184,
+        360
+      ]
+    },
+    {
+      "walk": "ACTOR_AJA_DOWNFALL",
+      "to": [
+        280,
+        360
+      ]
+    },
+    {
+      "face": "ACTOR_GARET",
+      "toward": "ACTOR_IVAN"
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgWeyardDownfallGaret",
+      "window": "above"
+    },
+    {
+      "face": "ACTOR_IVAN",
+      "toward": "ACTOR_GARET"
+    },
+    {
+      "say": "ACTOR_IVAN",
+      "msg": "MsgWeyardDownfallIvan",
+      "window": "above"
+    }
+  ]
+}

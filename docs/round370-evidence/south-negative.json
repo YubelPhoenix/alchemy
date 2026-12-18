@@ -1,0 +1,87 @@
+{
+  "name": "R370 south ledge control",
+  "note": "Diagnostic fixture; ordinary native controller input, not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Altin",
+    "entrance": 5,
+    "xz": [
+      152,
+      320
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0x909",
+      "0xcf9",
+      "0xa21",
+      "0x881",
+      "0xa05",
+      "0x3"
+    ],
+    "clear": [
+      "0xb37",
+      "0x950",
+      "0x8e5",
+      "0xa24",
+      "0xbc1",
+      "0x87a",
+      "0x90a",
+      "0xa25",
+      "0xbc8",
+      "0xa0f",
+      "0xbcb",
+      "0xbcc"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "27": [
+            152,
+            296
+          ],
+          "28": [
+            200,
+            272
+          ]
+        },
+        "flags": {
+          "0xbc8": 0,
+          "0xa24": 0,
+          "0xbcb": 0,
+          "0xbcc": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbcc": 0,
+          "0xa24": 0
+        }
+      }
+    },
+    {
+      "shot": "lower-ledge-no-contact"
+    }
+  ]
+}

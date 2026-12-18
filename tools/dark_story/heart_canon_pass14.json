@@ -1,6 +1,6 @@
 {
   "source": "Weyard-Pass14-Narrative-Recovery.zip:source-overlay/games/tbs/text/en.po",
-  "catalogue_sha256": "048d153cb400cca989f30688ab48716f6b0b9518598684d648c7623593aa39d7",
+  "catalogue_sha256": "489eb353df4c7a80b3ad4c3a25ec90dfec4210f46d51c8fd1bb898f799e1337f",
   "messages": {
     "MsgDarkHeartShock": {
       "id": "10831",
@@ -8,7 +8,7 @@
     },
     "MsgDarkHeartIsaacName": {
       "id": "10832",
-      "text": "My name is Isaac.\\nI don't know Matthew.\\nYou've mistaken me.{end_wait}"
+      "text": "My name is {actor_name:1}.\\nI don't know Matthew.\\nYou've mistaken me.{end_wait}"
     },
     "MsgDarkHeartSameFace": {
       "id": "10833",
@@ -32,7 +32,7 @@
     },
     "MsgDarkHeartIsaacNotHim": {
       "id": "10838",
-      "text": "I didn't do that.\\nMy name is Isaac.\\nI'm sorry you were hurt.{end_wait}"
+      "text": "I didn't do that.\\nMy name is {actor_name:1}.\\nI'm sorry you were hurt.{end_wait}"
     },
     "MsgDarkHeartWorld": {
       "id": "10839",
@@ -80,7 +80,7 @@
     },
     "MsgDarkMystery10": {
       "id": "10943",
-      "text": "Not yet, Isaac.\\nNot for a long while.\\nThat is the point.{end_wait}"
+      "text": "Not yet, {actor_name:1}.\\nNot for a long while.\\nThat is the point.{end_wait}"
     },
     "MsgDarkMystery11": {
       "id": "10944",
@@ -116,7 +116,7 @@
     },
     "MsgDarkMystery19": {
       "id": "10952",
-      "text": "That you're worth\\nthe trouble, Isaac.{end_wait}"
+      "text": "That you're worth\\nthe trouble, {actor_name:1}.{end_wait}"
     },
     "MsgDarkMystery20": {
       "id": "10953",
@@ -136,7 +136,7 @@
     },
     "MsgDarkMystery24": {
       "id": "10957",
-      "text": "Thirty years, Isaac.\\nI will see you then.{end_wait}"
+      "text": "Thirty years, {actor_name:1}.\\nI will see you then.{end_wait}"
     },
     "MsgDarkMystery25": {
       "id": "10958",
@@ -144,7 +144,7 @@
     },
     "MsgDarkMysteryGaretBound": {
       "id": "10959",
-      "text": "Isaac! I can't move!\\nWhat did you do to us?{end_wait}"
+      "text": "{actor_name:1}! I can't move!\\nWhat did you do to us?{end_wait}"
     },
     "MsgDarkMysteryIvanBound": {
       "id": "10960",
@@ -152,7 +152,7 @@
     },
     "MsgDarkMysteryMiaBound": {
       "id": "10961",
-      "text": "She's been waiting for us.\\nIsaac, don't believe this\\nwas a chance meeting.{end_wait}"
+      "text": "She's been waiting for us.\\n{actor_name:1}, don't believe\\nthis was a chance meeting.{end_wait}"
     },
     "MsgDarkMysteryIsaacDefies": {
       "id": "10962",
@@ -160,7 +160,7 @@
     },
     "MsgDarkMysteryAnswerDefies": {
       "id": "10963",
-      "text": "They're unharmed.\\nBut they won't interfere.\\nThis is between us, Isaac.{page_break}Show me what you can do.{end_wait}"
+      "text": "They're unharmed. But they\\nwon't interfere. This is\\nbetween us, {actor_name:1}.{page_break}Show me what you can do.{end_wait}"
     },
     "MsgDarkMysteryMiaAfter": {
       "id": "10964",
@@ -172,7 +172,7 @@
     },
     "MsgDarkMysteryGaretAfter": {
       "id": "10966",
-      "text": "You scared the life\\nout of me, Isaac.\\nAre you all right?{end_wait}"
+      "text": "You scared the life\\nout of me, {actor_name:1}.\\nAre you all right?{end_wait}"
     },
     "MsgDarkMysteryIsaacChecksParty": {
       "id": "10967",
@@ -244,7 +244,7 @@
     },
     "MsgDarkRiftMaze002": {
       "id": "11009",
-      "text": "Isaac... Sol Sanctum?{end_wait}"
+      "text": "{actor_name:1}... Sol Sanctum?{end_wait}"
     },
     "MsgDarkRiftMaze003": {
       "id": "11010",
@@ -448,7 +448,7 @@
     },
     "MsgDarkRiftPre024": {
       "id": "11060",
-      "text": "My name is Isaac. I'm not\\nMatthew.{end_wait}"
+      "text": "My name is {actor_name:1}.\\nI'm not Matthew.{end_wait}"
     },
     "MsgDarkRiftPre025": {
       "id": "11061",
@@ -836,7 +836,7 @@
     },
     "MsgDarkRiftPost025": {
       "id": "11157",
-      "text": "Why is she so interested\\nin your Psynergy, Isaac?{end_wait}"
+      "text": "Why is she so interested\\nin your Psynergy, {actor_name:1}?{end_wait}"
     },
     "MsgDarkRiftPost026": {
       "id": "11158",
@@ -1092,7 +1092,7 @@
     },
     "MsgWeyardEarlyPairIsaac": {
       "id": "11466",
-      "text": "Do you know me?\\nMy name is Isaac.{end_wait}"
+      "text": "Do you know me?\\nMy name is {actor_name:1}.{end_wait}"
     },
     "MsgWeyardEarlyHeart2": {
       "id": "11467",
@@ -1112,11 +1112,11 @@
     },
     "MsgWeyardEarlyHeartRecall": {
       "id": "11475",
-      "text": "Isaac. That's the name\\nyou gave me. But you\\nhave Matthew's face.{end_wait}"
+      "text": "{actor_name:1}. That's the name\\nyou gave me. But you\\nhave Matthew's face.{end_wait}"
     },
     "MsgWeyardEarlyHeartRecallIsaac": {
       "id": "11476",
-      "text": "I told you before.\\nMy name is Isaac.\\nI don't know Matthew.{end_wait}"
+      "text": "I told you before.\\nMy name is {actor_name:1}.\\nI don't know Matthew.{end_wait}"
     },
     "MsgWeyardEarlyMysteryRecall": {
       "id": "11477",

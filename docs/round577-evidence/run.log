@@ -1,0 +1,6 @@
+{'native_frame': 6100, 'round_flags': 0, 'yaw': 16384, 'x': -80.0, 'y': 0.0, 'z': 0.0, 'ax': -80.0, 'az': 0.0, 'facing': 0, 'pose': 1, 'frame': 5, 'base': 5, 'step': 14, 'anim': 512}
+{'native_frame': 6324, 'round_flags': 0, 'yaw': 5989, 'x': -85.99606323242188, 'y': 7.2000274658203125, 'z': 0.0, 'ax': -80.0, 'az': 0.0, 'facing': 0, 'pose': 5, 'frame': 5, 'base': 5, 'step': 16, 'anim': 512}
+{'native_frame': 6652, 'round_flags': 2, 'yaw': 16384, 'x': -80.0, 'y': 0.0, 'z': 0.0, 'ax': -80.0, 'az': 0.0, 'facing': 0, 'pose': 3, 'frame': 5, 'base': 5, 'step': 14, 'anim': 512}
+{'native_frame': 8580, 'round_flags': 136, 'yaw': 8163, 'x': -80.0, 'y': 0.0, 'z': 0.0, 'ax': -80.0, 'az': 0.0, 'facing': 0, 'pose': 3, 'frame': 5, 'base': 5, 'step': 14, 'anim': 512}
+{'native_frame': 8724, 'round_flags': 136, 'yaw': 8163, 'x': -80.0, 'y': 0.0, 'z': 0.0, 'ax': -80.0, 'az': 0.0, 'facing': 0, 'pose': 7, 'frame': 5, 'base': 5, 'step': 16, 'anim': 512}
+finish (8, 20)

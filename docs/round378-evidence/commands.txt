@@ -1,0 +1,13 @@
+/tmp/buildkit/build-local.sh /tmp/ashfall /tmp/buildkit/tools
+python tools/ashfall_devkit/narrativeforge.py docs/round378-evidence/narrative-plan.json --out docs/round378-evidence/narrative.json
+for f in tools/ashfall_devkit/scene/plans/round378*.json; do python tools/ashfall_devkit/scene/eventforge.py check "$f"; python tools/ashfall_devkit/scene/eventforge.py c "$f"; done
+python tools/dark_story/check_heart_canon.py
+python tools/dark_story/check_story_contract.py
+python tools/dark_story/verify_effective_catalogue.py --report docs/round378-evidence/catalogue.json
+python -m pytest -q tools/qa/test_round378_editorial.py tools/qa/test_pass457_sheba_request.py tools/qa/test_pass326_altmiller.py tools/qa/test_pass367_altmiller.py tools/ashfall_devkit/scene/test_eventforge.py
+python tools/qa/beat_validator.py
+python tools/qa/encounter_ledger.py
+python tools/qa/tracker_report.py --check
+python tools/qa/master_tracker.py audit
+bash docs/round378-evidence/run.sh
+ASHFALL_MGBA_HOST=/tmp/buildkit/mgba-headless/mgba_host python tools/ashfall_devkit/runner/ashfall_runner.py tools/ashfall_devkit/runner/scenarios/pass459-babi-funded-reserve.json --rom out/tbs-en/tbs-en.gba --elf out/tbs-en/tbs-en.elf --backend headless --base-save /tmp/r372-base-boot/native-save-13.sav --out /tmp/r378/native/babi-funded

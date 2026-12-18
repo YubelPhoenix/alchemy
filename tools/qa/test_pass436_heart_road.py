@@ -27,7 +27,7 @@ static void Event_SetMessageId(int m){message=m;}
 static void Event_ShowMessageThenWait(int a,int f,int w){assert(!f);(void)w;logbuf[n]=message;actors[n++]=a;}
 static void Event_ShowMessageAndWait(int a,int f){Event_ShowMessageThenWait(a,f,0);}
 static void FieldMessage_ShowAtActor(int a,int f){Event_ShowMessageThenWait(a,f,0);}
-static void SuhallaDesert_HeartSays(void){Event_ShowMessageThenWait(ACTOR_DESERT_HEART,0,20);}
+static void SuhallaDesert_HeartSays(int framing){assert(!framing);Event_ShowMessageThenWait(ACTOR_DESERT_HEART,0,20);}
 static int Event_AskYesNoWithActorAnimation(int a,int f){assert(a==ACTOR_PARTY_LEADER&&!f);offers++;return answer;}
 '''+contact+'\nstatic void report(void){\n'+gate+'''}
 int main(void){

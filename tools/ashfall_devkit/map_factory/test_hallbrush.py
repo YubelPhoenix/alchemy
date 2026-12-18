@@ -63,3 +63,50 @@ def test_native_doorways_become_exits():
     assert not off and not unreached
     a, c = doors[0]['cells'][0], doors[1]['cells'][0]
     assert abs(a[0] - c[0]) + abs(a[1] - c[1]) > 8          # spread apart, not stacked in one room
+
+
+def test_art_edge_cache_preserves_native_and_directional_costs(monkeypatch):
+    """Identical artwork must not erase the coordinate-dependent native join bonus."""
+    m = hallbrush.Model(['map_009'])
+    a = ('map_009', 0, 0)
+    b = ('map_009', 1, 0)
+    assert m.seam(a, b, True) == hallbrush.SEAM_NATIVE
+    assert m.seam(a, a, True) >= hallbrush.NONNATIVE
+    samples = list(m.edge)[::max(1, len(m.edge) // 40)]
+    for first in samples:
+        for second in samples:
+            for horizontal in (True, False):
+                native = first[0] == second[0] and (
+                    (horizontal and second[1] == first[1] + 1 and second[2] == first[2]) or
+                    (not horizontal and second[2] == first[2] + 1 and second[1] == first[1]))
+                ea, eb = (m.edge[first]['r'], m.edge[second]['l']) if horizontal else (m.edge[first]['b'], m.edge[second]['t'])
+                expected = 0.0 if native else sum(abs(u - v) for pa, pb in zip(ea, eb) for u, v in zip(pa, pb)) / 12 + hallbrush.NONNATIVE
+                assert m.seam(first, second, horizontal) == expected
+    # The cache bound must not alter an uncached answer.
+    m._seam_costs.clear()
+    monkeypatch.setattr(hallbrush, 'SEAM_CACHE_LIMIT', 0)
+    assert m.seam(a, a, True) >= hallbrush.NONNATIVE
+    assert not m._seam_costs
+
+
+def test_draw_reuses_layout_candidates_without_mutating_pins(monkeypatch):
+    m = hallbrush.Model(['map_009', 'map_012'])
+    classes = {(x, y): hallbrush.VOID for y in range(10) for x in range(12)}
+    calls = []
+    original = m.candidates
+
+    def counted(walk, x, y):
+        calls.append((x, y))
+        return original(walk, x, y)
+
+    monkeypatch.setattr(m, 'candidates', counted)
+    m.quilt = False
+    pins = {(0, 0): next(p for p, k in m.walk_of.items() if k == hallbrush.VOID)}
+    copy = dict(pins)
+    result, level = hallbrush.draw(m, classes, 12, 10, seed=3, rounds=1, keep=pins)
+    assert len(calls) == 1
+    assert pins == copy and result[0, 0] == pins[0, 0] and level[0, 0] == -1
+    assert all(m.walk_of[p] == hallbrush.VOID for p in result.values())
+    # New draw must recompute candidates, not reuse lists from another pool or layout.
+    result2, _ = hallbrush.draw(m, classes, 12, 10, seed=3, rounds=1, pool=1, keep=pins)
+    assert len(calls) == 2 and result2[0, 0] == pins[0, 0]

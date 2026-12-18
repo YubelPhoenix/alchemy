@@ -1,0 +1,242 @@
+{
+  "samples": 208,
+  "checkpoints": [
+    802,
+    921,
+    1662
+  ],
+  "beats": [
+    {
+      "beat": 4,
+      "message": 13662,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "frame": 947,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 6,
+      "message": 13663,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "frame": 1019,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 8,
+      "message": 13664,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "frame": 1107,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 10,
+      "message": 13665,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1219,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 12,
+      "message": 13666,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "frame": 1335,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 14,
+      "message": 13667,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "frame": 1447,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 16,
+      "message": 13668,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1535,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 18,
+      "message": 13669,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "frame": 1591,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    }
+  ]
+}

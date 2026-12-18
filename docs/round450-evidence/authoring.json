@@ -1,0 +1,16 @@
+{
+  "map": "fab_caer_vareth",
+  "map_row": 280,
+  "source": [
+    416,
+    72
+  ],
+  "radius": 80,
+  "cadence": 256,
+  "song": "SE_DRIP",
+  "song_id": 106,
+  "player": 7,
+  "asset_sha256": "ad80f11bd351a7fc5a6e4a9809f6bef7638bbd18bf62670bbe727f7fe04c32bb",
+  "header_sha256": "0c4491ffc71acabf9e7b70eafe288ecea47d3383c017e7fc59390627586b3faf",
+  "status": "source_bound; native runtime verification separate"
+}

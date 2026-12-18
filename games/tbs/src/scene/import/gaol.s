@@ -18,10 +18,15 @@
 	.set import.Event_WaitTransitionFrames, 1
 	.set import.Actor_SetSpeedParameters, 1
 	.set import.Actor_SetPositionAndReset, 1
+	.set import.Import_ActorSetPosition, 1
 	.set import.Actor_ReleaseById, 1
 	.set import.FieldEffect_SpawnAttached, 1
 	.set import.GameFlag_GetByte, 1
 	.set import.GameFlag_SetByte, 1
 	.set import.Party_AdjustCoins, 1
 	.set import.MapGrid_SetCameraBounds, 1
+	.set import.FieldCamera_MoveWithinMapBounds, 1
+	.set import.FieldCamera_WaitForArrival, 1
+	.set import.FieldCamera_FollowActor, 1
+	.set import.MapGrid_GetMetatileBehaviorAt, 1
 	.include "games/tbs/src/system/overlay.inc"

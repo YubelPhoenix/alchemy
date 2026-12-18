@@ -1,0 +1,118 @@
+{
+  "name": "R364 same-visit Heart placement after actual command",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      136,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0x962",
+      "0xa1a",
+      "0xbaf",
+      "0xa22"
+    ],
+    "clear": [
+      "0xa1b",
+      "0x89f",
+      "0x9b8",
+      "0xa38",
+      "0xa0e",
+      "0xa00",
+      "0xa01",
+      "0x8dc",
+      "0xbc6"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "17": [
+            152,
+            248
+          ],
+          "18": [
+            168,
+            248
+          ],
+          "20": [
+            -64,
+            -64
+          ]
+        },
+        "flags": {
+          "0xbaf": 1,
+          "0xa1b": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 17
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa1b": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.9,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbaf": 1,
+          "0xa1b": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "20": [
+            144,
+            184
+          ]
+        },
+        "flags": {
+          "0xa1b": 1,
+          "0xbc6": 0
+        }
+      }
+    },
+    {
+      "shot": "heart-arrival"
+    }
+  ]
+}

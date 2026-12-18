@@ -1,0 +1,24 @@
+{
+  "name": "Mournhollow_drawing",
+  "doc": "Approved family story, full-party dialogue path. Existing flag and optional-member guards retained by integration.",
+  "scene": "SceneId_MournhollowCottage",
+  "map": "Field_EditorMournhollowCottage",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_GARET"
+  ],
+  "beats": [
+    {
+      "field_message": "MsgWeyardMournhollowCottage"
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgMournhollowDrawingGaret",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgMournhollowDrawingIsaac"
+    }
+  ]
+}

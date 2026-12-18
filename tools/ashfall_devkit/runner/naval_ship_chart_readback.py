@@ -19,8 +19,8 @@ def main():
     for key in ('rom','elf','base-save','out'): p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--port-visit',action='store_true',help='include Port Veylan arrival, local berth, save/Continue and departure')
     a=p.parse_args(); assert not a.out.exists(), 'fresh evidence required'
-    flags=['0x161','0x111','0x845','0x847','0x89e','0x96f','0x89f','0x8e2','0x9a7','0x9ba',hex(TRIAL)]
-    r=Run({'name':'ship chart and home berth','start':{'mode':'diagnostic','scene':'SceneId_WorldMap','entrance':30,'xz':list(MAIN_LAND),'flags':flags,'clear':[hex(OWNED),hex(EAST)]}},a.rom,a.elf,Path('/tmp'),a.out,a.base_save,'headless')
+    flags=['0x160','0x161','0x111','0x845','0x847','0x89e','0x96f','0x89f','0x8e2','0x950','0x9b8',hex(TRIAL)]
+    r=Run({'name':'ship chart and home berth','start':{'mode':'diagnostic','scene':'SceneId_WorldMap','entrance':30,'xz':list(MAIN_LAND),'flags':flags,'clear':['0x20','0x21','0x834','0x9a7','0x9ba','0xb40',hex(OWNED),hex(EAST)]}},a.rom,a.elf,Path('/tmp'),a.out,a.base_save,'headless')
     report=dict(ok=False,records=[],rom_sha256=r.rep['rom_sha256'],elf_sha256=r.rep['elf_sha256'],start='diagnostic initial save; native controller input; read-only bus')
     def persist(): (a.out/'chart-report.json').write_text(json.dumps(report,indent=2)+'\n')
     def state():
@@ -81,7 +81,8 @@ def main():
         r.s.hold(['LEFT'],320);r.s.run(10);away=xy();report['inland']=away;persist();assert abs(away[0]-MAIN_LAND[0])>128,away
         chart('inland-chart',MAIN_WATER)
         r.walk(*MAIN_LAND,tol=1,budget=60);assert max(abs(x-y) for x,y in zip(xy(),MAIN_LAND))<=2,xy()
-        r.s.press('A',.8);assert state()['mode']==3,state();chart('aboard-chart',xy())
+        r.s.press('RIGHT',wait=.2,hold=.06) # Face the mainland hull, as on the established R238 route.
+        r.s.press('A',1.5);assert state()['mode']==3,state();chart('aboard-chart',xy())
         r.s.hold(['RIGHT'],240);r.s.run(4);assert xy()[0]>MAIN_WATER[0]+250,xy();chart('at-sea-chart',xy())
         save_reload(10);chart('sea-after-continue',xy())
         # The proven outward route has 1336 right, then 740 down.

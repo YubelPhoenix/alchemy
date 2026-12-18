@@ -19,9 +19,10 @@
       "tracker": "ash-jenna",
       "canon_heading": "### Ash Jenna",
       "protected": [
-        "Vale is her permanent optional superboss location; existing narrative appearances and ordinary Suhalla optional battle retained."
+        "Vale is her permanent optional superboss location; existing narrative appearances and ordinary Suhalla optional battle retained.",
+        "Author-approved after R648: consciously chose evil after loss; glowing red eye is a consequence, never a cause or mind-control mechanism; later reveal, exact physical mechanism undecided. Another Vale locked."
       ],
-      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation; supersedes older location-only phrasing."
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation; supersedes older location-only phrasing. Author approval December 17, 2026, after R648."
     },
     {
       "id": "mystery",
@@ -33,7 +34,8 @@
         "tools/dark_story/phase118_mystery_leader.tsv",
         "solo encounter at the western approach outside Venus Lighthouse",
         "identity never revealed",
-        "Among the most powerful in Ashfall; intended to execute Heart for her betrayal."
+        "Among the most powerful in Ashfall; intended to execute Heart for her betrayal.",
+        "Author R367 clarification: knows events that will transpire; foreknowledge informs deliberate action, with identity, mechanism and scope concealed."
       ],
       "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
     },
@@ -45,7 +47,9 @@
       "protected": [
         "tools/dark_story/phase38_heart.tsv",
         "hatred concerns Matthew, not Isaac",
-        "Dark Dawn betrayal with Spade; facial disfigurement and missing horn; spared for usefulness."
+        "Dark Dawn betrayal with Spade; facial disfigurement and missing horn; spared for usefulness.",
+        "Always black overworld silhouette like ???; distinct portrait and approved battle appearance retained.",
+        "Retain Dark Dawn personality: vanity, pride and controlled contempt; do not make her fear an openly sympathetic confession."
       ],
       "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
     },
@@ -195,7 +199,8 @@
     "Forbidden Sanctum: beyond the Umbral Rift's optional Ritual room; never reveals ???'s identity (author, 2026-12-06)",
     "2026-12-06: earlier Ash Jenna stays in Vale wording refers only to the optional superboss location.",
     "2026-12-06: author approved Sunken Aqueduct architectural redesign direction: northern feeds, animated waterfalls, coherent stone channels, water-level puzzles, regulator and lower cistern. Earlier visual rejection remains historical; final visual approval is not granted. Claude owns implementation.",
-    "December 7 author authorization: Venus #11258 may be revised or removed. Pass457 unknown branch now uses anonymous behavioral foreshadowing; known branch and all other protected dialogue retained."
+    "December 7 author authorization: Venus #11258 may be revised or removed. Pass457 unknown branch now uses anonymous behavioral foreshadowing; known branch and all other protected dialogue retained.",
+    "2026-12-11, Round222–223: author confirmed Heart always appears as a black overworld silhouette like ???, and retains her Dark Dawn personality."
   ],
   "retired_terms": [
     "Tideglass",

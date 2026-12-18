@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "rom_sha256": "b447b70c87a933406fdaef4de3bc30293b1b8842ef43af4b004a91571fa338f9",
+  "elf_sha256": "c581e2d91d20396a926c44bcf2a10adb27e52f23c87719bbfef5e688b1e9e8c7",
+  "steps": 22,
+  "last_steps": [
+    {
+      "i": 18,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Xian",
+          "flags": {
+            "0xbd8": 0,
+            "0xbd9": 1,
+            "0xbda": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbd8": 0,
+          "0xbd9": 1,
+          "0xbda": 1
+        },
+        "scene": 72,
+        "entrance": 93,
+        "sequence_result": 1,
+        "frame": 15604,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 318.540283203125,
+        "facing": 49152,
+        "coins": 650,
+        "hpMax": 299,
+        "ppMax": 66,
+        "hp": 189,
+        "pp": 66,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 19,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xbd8",
+            "0xbd9",
+            "0xbda",
+            "0xb91"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-19.png",
+      "file_saved": "save-done-19.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "f6576b351891900c2cad90ca08f5fadbfbb6ebb65eee8f5841900d2062851fcd",
+        "after_sha256": "efdc992990a2670a65632c67ddac7a740a81d474f3c25c4d7e69e56f07a90e4c",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              14,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              0,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "f6576b351891900c2cad90ca08f5fadbfbb6ebb65eee8f5841900d2062851fcd"
+        },
+        "file": "native-save-19.sav"
+      },
+      "saved_file": {
+        "scene": 72,
+        "flags": {
+          "0xbd8": 0,
+          "0xbd9": 1,
+          "0xbda": 1,
+          "0xb91": 1
+        },
+        "coins": 650
+      }
+    },
+    {
+      "i": 20,
+      "step": {
+        "reload": {
+          "scene": "SceneId_Xian",
+          "flags": {
+            "0xbd8": 0,
+            "0xbd9": 1,
+            "0xbda": 1,
+            "0xb91": 1
+          }
+        }
+      },
+      "input_save_sha256": "efdc992990a2670a65632c67ddac7a740a81d474f3c25c4d7e69e56f07a90e4c",
+      "state": {
+        "flags": {},
+        "scene": 72,
+        "entrance": 93,
+        "sequence_result": 1,
+        "frame": 628,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 318.540283203125,
+        "facing": 49152,
+        "coins": 650,
+        "hpMax": 299,
+        "ppMax": 66,
+        "hp": 189,
+        "pp": 66,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 21,
+      "step": {
+        "shot": "continued"
+      },
+      "file": "continued.png"
+    }
+  ]
+}

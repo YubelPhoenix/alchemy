@@ -117,6 +117,7 @@
 #include "map_grid_scroll.h"
 #include "songs.h"
 #include "heart_campaign.h"
+#include "resource_ids.h"
 #include "audio_engine_symbols.h"
 
 // The rooms' floor switches, each set once flipped from its first position;
@@ -155,7 +156,7 @@ static void AltinPeak_RollCart(s32 id, s32 heading);
 static void AltinPeak_StartPaletteAnimation(void);
 
 /// Each room's water beast fight returns the party to this entrance.
-enum { ENTRANCE_AFTER_FLOOD_GUARD = 96, ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97, ENTRANCE_AFTER_SUPPLY = 95 };
+enum { ENTRANCE_AFTER_FLOOD_GUARD = 96, ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97, ENTRANCE_AFTER_SUPPLY = 95, ENTRANCE_AFTER_KEGARE = 94 };
 static struct Trigger sAltinPeak_RemnantsTriggers[];
 static s32 AltinPeak_RemnantsActive(void) {
   return GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_PENDING) &&
@@ -209,6 +210,7 @@ enum {
   ACTOR_WEST_EXIT_RELIEF_CHIEF,
   ACTOR_WEST_EXIT_RELIEF_THIEF_A,
   ACTOR_WEST_EXIT_RELIEF_THIEF_B,
+  ACTOR_WEST_EXIT_KEGARE,
 };
 
 // This new obligation is armed only by a fresh remnants win. Older saves
@@ -218,6 +220,79 @@ static s32 AltinPeak_SupplyActive(void) {
       !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
       !GameFlag_Get(FLAG_KALAY_REACHED) && !GameFlag_Get(FLAG_COLOSSO_OVER);
 }
+static s32 AltinPeak_KegareGateEligible(void) {
+  return GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
+      GameFlag_Get(FLAG_ALTIN_PEAK_LIFTING_GEM) &&
+      GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      !GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON) &&
+      !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_MET);
+}
+
+static void AltinPeak_UpdateKegareGate(void) {
+  if (AltinPeak_KegareGateEligible() && !AltinPeak_SupplyActive())
+    GameFlag_Set(FLAG_KEGARE_ALTIN_GATE_PENDING);
+  else
+    GameFlag_Clear(FLAG_KEGARE_ALTIN_GATE_PENDING);
+}
+
+static void AltinPeak_StageKegare(s32 visible) {
+  if (!Actor_GetById(ACTOR_WEST_EXIT_KEGARE)) return;
+  Actor_SetPosition(ACTOR_WEST_EXIT_KEGARE, PIXELS(visible ? 168 : -64),
+                    PIXELS(visible ? 120 : -64));
+  Actor_ConfigureSpriteColor(ACTOR_WEST_EXIT_KEGARE,
+      visible ? SPRITE_COLOR_NORMAL : SPRITE_COLOR_HIDDEN);
+}
+
+static void AltinPeak_ChallengeKegare(void) {
+  s16 oldSpecial, oldMusic;
+  if (!AltinPeak_KegareGateEligible() || AltinPeak_SupplyActive() ||
+      gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  if (!Actor_GetById(ACTOR_WEST_EXIT_KEGARE)) return;
+  Event_Start();
+  // Use the proven upper passage from the relief encounter, after it clears.
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 73, 190);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 64, 176);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 72, 160);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 104, 136);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 120, 120);
+  AltinPeak_StageKegare(1);
+  FieldCamera_MoveWithinMapBounds(PIXELS(144), 0, PIXELS(120), 0);
+  Event_WaitFrames(12);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ?
+      MsgKegareAltinRecall : MsgKegareAltinIntro);
+  Event_ShowMessageAndWait(ACTOR_WEST_EXIT_KEGARE | SPEAKER_WINDOW_ABOVE, 0);
+  Actor_FaceActor(ACTOR_WEST_EXIT_KEGARE, ACTOR_PARTY_LEADER, 8);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEST_EXIT_KEGARE, 8);
+  Event_SetMessageId(MsgKegareAltinThreat);
+  Event_ShowMessageAndWait(ACTOR_WEST_EXIT_KEGARE | SPEAKER_WINDOW_ABOVE, 0);
+  Event_SetMessageId(MsgKegareAltinIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+  Event_SetMessageId(MsgKegareAltinChallenge);
+  Event_ShowMessageAndWait(ACTOR_WEST_EXIT_KEGARE | SPEAKER_WINDOW_ABOVE, 0);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_KEGARE_MOGALL, 1);
+  if (gFieldWork->encounter == FORMATION_KEGARE_ALTIN) {
+    gSaveBlock.sequenceResult = 0;
+    gSaveBlock.battleMusic = MUS_BOSS_BATTLE;
+    gSaveBlock.special = (u16)(s32)&ResourceId_AltinPeakBackdrop;
+    Event_SetAfterBattleDestination((s32)&SceneId_AltinPeakWestExit, ENTRANCE_AFTER_KEGARE);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    AltinPeak_StageKegare(0);
+  }
+  Event_End();
+}
+
 static s32 AltinPeak_SupplyVictory(void) {
   return AltinPeak_SupplyActive() &&
       GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT) &&
@@ -2096,6 +2171,36 @@ static void AltinPeak_RestoreWestExitRoom(void) {
     GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
     if (!AltinPeak_SupplyActive()) GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_PENDING);
   }
+  // Keep the new gate independent of the existing relief supplies quest.
+  if (gSaveBlock.entrance == ENTRANCE_AFTER_KEGARE &&
+      gSaveBlock.sequenceResult == 1 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      AltinPeak_KegareGateEligible()) {
+    Event_Start();
+    AltinPeak_StageKegare(1);
+    FieldCamera_MoveWithinMapBounds(PIXELS(144), 0, PIXELS(120), 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Actor_FaceActor(ACTOR_WEST_EXIT_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEST_EXIT_KEGARE, 8);
+    Event_SetMessageId(MsgKegareAltinAfter);
+    Event_ShowMessageAndWait(ACTOR_WEST_EXIT_KEGARE | SPEAKER_WINDOW_ABOVE, 0);
+    Event_SetMessageId(MsgKegareAltinIsaacAfter);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+    AltinPeak_StageKegare(0);
+    GameFlag_Set(FLAG_KEGARE_ALTIN_GATE_WON);
+    GameFlag_Clear(FLAG_KEGARE_ALTIN_GATE_PENDING);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 104, 136);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 72, 160);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 64, 176);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 73, 190);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
+    Event_End();
+  } else {
+    AltinPeak_StageKegare(0);
+  }
+  AltinPeak_UpdateKegareGate();
+  Event_SetTriggers(gAltinPeak_WestExitTriggers);
   // Leave the actual relief crate for the miners; never add a quest item
   // to the party's bag or make inventory capacity a progression condition.
 }
@@ -3114,6 +3219,7 @@ struct SceneEntrance gAltinPeak_WestExitEntrances[] = {
     {ALTIN_PEAK_WEST_EXIT_CHEST_ROOM_FROM_TUNNEL, CONDITION_ALWAYS, 568, 0, 136, FACING_NORTH, 0, 480, 15, 684, 180, 0},
     {ALTIN_PEAK_WEST_EXIT_FROM_WORLD_MAP, CONDITION_ALWAYS, 73, 0, 190, FACING_NORTH, 0, 0, 0, 540, 590, 0},
     {ENTRANCE_AFTER_SUPPLY, CONDITION_ALWAYS, 73, 0, 190, FACING_SOUTH, 0, 0, 0, 540, 590, 0},
+    {ENTRANCE_AFTER_KEGARE, CONDITION_ALWAYS, 120, 0, 120, FACING_EAST, 0, 0, 0, 540, 590, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3290,6 +3396,8 @@ struct ActorTemplate gAltinPeak_WestExitActorTemplates[] = {
         TALK_FACING_KEEP, 0},
     {SPRITE_PERSON_IN_PURPLE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH,
         TALK_FACING_KEEP, 0},
+    {SPRITE_KEGARE, FLAG_KEGARE_ALTIN_GATE_WON, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_WEST,
+        TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3464,6 +3572,7 @@ struct Trigger gAltinPeak_WestExitTriggers[] = {
     {TRIGGER_EXIT, 3, CONDITION_ALWAYS,
      ALTIN_PEAK_WEST_EXIT_CHEST_ROOM_TO_TUNNEL},
     {TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), EVENT(AltinPeak_ChallengeSupplyGuard)},
+    {TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_KEGARE_ALTIN_GATE_PENDING), EVENT(AltinPeak_ChallengeKegare)},
     // A failed battle request must never silently let the relief theft be skipped.
     // RestoreWestExitRoom clears obsolete pending bits and genuine victory opens the route.
     {TRIGGER_EXIT, 4, FLAG_WEYARD_ALTIN_SUPPLY_PENDING, ALTIN_PEAK_WEST_EXIT_TO_WORLD_MAP},

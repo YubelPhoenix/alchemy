@@ -70,14 +70,15 @@ static void Scene_RunStepTriggerOrExit(int x){assert(x==10&&w.busy);logbuf[n++]=
 static void Field_RunPushCell(int x){assert(x==20);logbuf[n++]=2;}
 static void Leader_StopMoving(void){}
 static void Actor_Snapshot(void){}
-static void Field_StartEncounterTransition(int x){assert(x==w.encounter);logbuf[n++]=3;}
+/* The live scene must still own its terrain bank until the fade ends. */
+static void Field_StartEncounterTransition(int x){assert(x==w.encounter);assert(gSaveBlock.sceneId==314&&gSaveBlock.entrance==201);logbuf[n++]=3;}
 static void dispatch(void){'''+code+'''}
 int main(void){for(int mode=0;mode<3;mode++)for(int mask=0;mask<8;mask++){
- memset(&w,0,sizeof(w));memset(&gSaveBlock,0,sizeof(gSaveBlock));n=0;step_mode=mode;
+ memset(&w,0,sizeof(w));memset(&gSaveBlock,0,sizeof(gSaveBlock));gSaveBlock.sceneId=314;gSaveBlock.entrance=201;n=0;step_mode=mode;
  w.stepTrigger=(mask&1)?10:0;w.pushCell=(mask&2)?20:0;w.encounter=(mask&4)?123:0;w.encounterBias=4;gSaveBlock.encounterSteps=27;
  for(int i=0;i<4;i++)dispatch();
  int i=0;if(mask&1){assert(logbuf[i++]==1&&!w.stepTrigger&&!w.busy);if(mode==1){assert(n==i&&w.exit==42);continue;}}
  if(mask&2)assert(logbuf[i++]==2&&!w.pushCell);
- if((mask&4)||((mask&1)&&mode==2)){assert(logbuf[i++]==3&&w.exit==99&&!w.encounter&&!w.encounterBias&&!gSaveBlock.encounterSteps);assert(gSaveBlock.entrance==((mask&1)&&mode==2?321:123));}
+ if((mask&4)||((mask&1)&&mode==2)){assert(logbuf[i++]==3&&w.exit==99&&!w.encounter&&!w.encounterBias&&!gSaveBlock.encounterSteps);assert(gSaveBlock.sceneId==SEQUENCE_BATTLE&&gSaveBlock.entrance==((mask&1)&&mode==2?321:123));}
  assert(n==i);
 }return 0;}''')

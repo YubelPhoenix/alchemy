@@ -1,0 +1,292 @@
+{
+  "scenario": "R371 recall-yes",
+  "rom_sha256": "d671fa9f206994b2c5a92389d11bd7dc6a1a583417b47df2bcd406f72e8df53b",
+  "elf_sha256": "d970bbc8af99a266fa1b1003fafd916d7e425f73e8a5c5b7a5c88e614a12125e",
+  "scenario_sha256": "a69ef0f71ed73806b8faba82388c07120d7d3d801cf12b00b5c1f8b4649b55af",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      200,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0x8ed",
+      "0xbcd"
+    ],
+    "clear": [
+      "0xb39",
+      "0x8ee",
+      "0x8e6",
+      "0xaf1",
+      "0xb19",
+      "0x8e8",
+      "0x8eb"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "flags": {
+            "0xb39": 0,
+            "0xbcd": 1
+          },
+          "actor_xz": {
+            "27": [
+              176,
+              216
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb39": 0,
+          "0xbcd": 1
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 2,
+        "frame": 689,
+        "x": 200.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 16384,
+        "coins": 903,
+        "hpMax": 110,
+        "ppMax": 27,
+        "hp": 84,
+        "pp": 7,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "27": [
+          176.0,
+          216.0
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.3,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "hold": 0.2,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 2,
+        "frame": 831,
+        "x": 200.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 32768,
+        "coins": 903,
+        "hpMax": 110,
+        "ppMax": 27,
+        "hp": 84,
+        "pp": 7,
+        "talk_actor": 27,
+        "voice_sound": 268,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "first"
+      },
+      "file": "first.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "until": {
+          "flags": {
+            "0xb39": 1
+          }
+        },
+        "max": 65,
+        "wait": 1.1,
+        "hold": 0.16,
+        "shots": true
+      },
+      "presses": 14
+    },
+    {
+      "i": 7,
+      "step": {
+        "free": true,
+        "pre": "RIGHT",
+        "max": 65,
+        "wait": 0.8,
+        "reject_menu": true
+      },
+      "presses": 8
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "flags": {
+            "0xb39": 1,
+            "0xbcd": 1,
+            "0x8ee": 0
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8ee": 0,
+          "0xb39": 1,
+          "0xbcd": 1
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 2,
+        "frame": 2514,
+        "x": 200.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 32768,
+        "coins": 903,
+        "hpMax": 110,
+        "ppMax": 27,
+        "hp": 84,
+        "pp": 7,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "deferred"
+      },
+      "file": "deferred.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ash365/tools/ashfall_devkit/runner/scenarios/round371-recall-yes.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 178,
+    "entrance": 1,
+    "sequence_result": 2,
+    "frame": 581,
+    "x": 200.0,
+    "y": 0.0,
+    "z": 216.0,
+    "facing": 16384,
+    "coins": 903,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {},
+      "scene": 178,
+      "entrance": 1,
+      "sequence_result": 2,
+      "frame": 2514,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 216.0,
+      "facing": 32768,
+      "coins": 903,
+      "hpMax": 110,
+      "ppMax": 27,
+      "hp": 84,
+      "pp": 7,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "6a5185b2e15243ef0e7b44c37772a881d61baf238984b9e37ec5e71b72d66c1f",
+    "inputs": 96
+  }
+}

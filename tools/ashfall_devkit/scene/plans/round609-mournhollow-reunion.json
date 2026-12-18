@@ -1,0 +1,182 @@
+{
+  "name": "Veilrest_FamilyReunion",
+  "doc": "Full-party drawing and father-mark path; actual source adds guard/fallbacks and commits flag after movement.",
+  "scene": "SceneId_VeilrestFamilyHome",
+  "map": "Field_VeilrestFamilyHome",
+  "movement": "routed",
+  "actors": [
+    "ACTOR_VEILREST_TAM",
+    "ACTOR_VEILREST_NESSA",
+    "ACTOR_VEILREST_MOTHER",
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_GARET"
+  ],
+  "positions": {
+    "ACTOR_VEILREST_TAM": [
+      104,
+      168
+    ],
+    "ACTOR_VEILREST_NESSA": [
+      168,
+      120
+    ],
+    "ACTOR_VEILREST_MOTHER": [
+      200,
+      120
+    ],
+    "ACTOR_PARTY_LEADER": [
+      200,
+      144
+    ]
+  },
+  "beats": [
+    {
+      "camera": [
+        152,
+        132
+      ]
+    },
+    {
+      "walk": "ACTOR_VEILREST_TAM",
+      "to": [
+        88,
+        168
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_VEILREST_TAM",
+      "to": [
+        88,
+        136
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_VEILREST_TAM",
+      "to": [
+        136,
+        136
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_VEILREST_MOTHER",
+      "to": [
+        216,
+        104
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_VEILREST_MOTHER",
+      "toward": "ACTOR_VEILREST_TAM"
+    },
+    {
+      "face": "ACTOR_VEILREST_NESSA",
+      "toward": "ACTOR_VEILREST_TAM"
+    },
+    {
+      "face": "ACTOR_VEILREST_TAM",
+      "toward": "ACTOR_VEILREST_NESSA"
+    },
+    {
+      "emote": "ACTOR_VEILREST_MOTHER",
+      "kind": "EXCLAMATION"
+    },
+    {
+      "wait": 20
+    },
+    {
+      "say": "ACTOR_VEILREST_NESSA",
+      "msg": "MsgMournhollowReunionNessa"
+    },
+    {
+      "say": "ACTOR_VEILREST_TAM",
+      "msg": "MsgMournhollowReunionTam"
+    },
+    {
+      "walk": "ACTOR_VEILREST_NESSA",
+      "to": [
+        160,
+        136
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_VEILREST_NESSA",
+      "toward": "ACTOR_VEILREST_TAM"
+    },
+    {
+      "face": "ACTOR_VEILREST_TAM",
+      "toward": "ACTOR_VEILREST_NESSA"
+    },
+    {
+      "wait": 24
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgMournhollowReunionDrawing"
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgMournhollowReunionDoorQuestion",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_VEILREST_NESSA",
+      "msg": "MsgMournhollowReunionDoorAnswer"
+    },
+    {
+      "wait": 24
+    },
+    {
+      "say": "ACTOR_VEILREST_MOTHER",
+      "msg": "MsgMournhollowReunionHusband"
+    },
+    {
+      "face": "ACTOR_VEILREST_TAM",
+      "toward": "ACTOR_VEILREST_MOTHER"
+    },
+    {
+      "anim": "ACTOR_VEILREST_TAM",
+      "name": "SHAKE_HEAD"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgMournhollowReunionFatherKnown"
+    },
+    {
+      "anim": "ACTOR_VEILREST_MOTHER",
+      "name": "NOD"
+    },
+    {
+      "say": "ACTOR_VEILREST_MOTHER",
+      "msg": "MsgMournhollowReunionMotherDoor"
+    },
+    {
+      "say": "ACTOR_VEILREST_MOTHER",
+      "msg": "MsgMournhollowReunionMotherEat"
+    },
+    {
+      "walk": "ACTOR_VEILREST_NESSA",
+      "to": [
+        168,
+        120
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_VEILREST_MOTHER",
+      "to": [
+        200,
+        120
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_VEILREST_NESSA",
+      "toward": "ACTOR_VEILREST_MOTHER"
+    }
+  ]
+}

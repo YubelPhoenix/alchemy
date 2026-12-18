@@ -1,0 +1,35 @@
+{
+  "status": "detached editor grid roundtrip",
+  "edit_counts": {
+    "block": 1886,
+    "collision": 544,
+    "shape": 2974
+  },
+  "records": 16384,
+  "resolved_three_planes_equal": true,
+  "raw_encoded_grid_equal": false,
+  "raw_byte_differences": 14,
+  "raw_byte_offsets": [
+    32848,
+    32849,
+    33026,
+    33027,
+    34822,
+    34823,
+    39034,
+    39035,
+    41794,
+    41795,
+    45362,
+    45363,
+    47660,
+    47661
+  ],
+  "forge_grid_sha256": "efed87b718bb7ca76b346445a46b0e31c2379037095d3936b04bc8ad4dba1e5a",
+  "editor_grid_sha256": "37d971a1e95070b79563ae78f8d2eec6ec50b76c903a7600358bb31ed5b7d198",
+  "blocker": "Editor emits explicit 0xfff placeholders in seven metatile records; raw parity is not established.",
+  "native_resource_registration": false,
+  "editor_saved": [
+    "/tmp/r267-editor-stage-final/map.txt"
+  ]
+}

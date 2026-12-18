@@ -1,0 +1,27 @@
+   0.0s  wait 45 frames
+   0.8s  field message MsgAnotherValeLeavePlea
+   3.2s  wait 30 frames
+   3.8s  field message MsgAnotherValeLeaveAnger
+   6.2s  wait 55 frames
+   7.2s  face ACTOR_JENNA dir=WEST frames=35
+   7.2s  field message MsgAnotherValeNames
+   9.7s  wait 30 frames
+  10.2s  face ACTOR_JENNA dir=EAST frames=35
+  10.2s  field message MsgAnotherValeComeOut
+  12.7s  wait 65 frames
+  13.8s  face ACTOR_JENNA dir=SOUTH frames=25
+  13.8s  field message MsgAnotherValeComeOutAgain
+  16.2s  wait 70 frames
+  17.4s  field message MsgAnotherValeAbandoned
+  19.9s  wait 35 frames
+  20.5s  field message MsgAnotherValeDirection
+  23.0s  wait 40 frames
+  23.7s  anim ACTOR_JENNA name=NOD
+  23.7s  wait 74 frames
+  24.9s  field message MsgAnotherValeAlone
+  27.4s  wait 105 frames
+  29.1s  anim ACTOR_JENNA name=STAND
+  29.1s  wait 35 frames
+  29.7s  field message MsgAnotherValeResentment
+  32.2s  wait 75 frames
+about 33.5 s; ok

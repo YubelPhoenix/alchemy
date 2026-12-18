@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "report_sha256": [
+    "9348ec7432234b1cb761a3ee38d86f1f12ef772564443f1791cc3efd1bc5ad26",
+    "2b90381afa71a4890c528ec161e48c1fd5bf1d0ed9baabf9cdcd094f829cc74b"
+  ],
+  "rom_sha256": "523ca400253edb457ef0d2023c304453429f6ba6dd6717510df801b2133dcf9a",
+  "elf_sha256": "c65e2931e585ed785a3e04f31df5ca91f797e47ecf7974fb389c8bac035b4836",
+  "scope": "isolated synthetic level-35 party, blank cartridge, controller input, no user save",
+  "checkpoints": [
+    "entry",
+    "offer",
+    "declined",
+    "accepted",
+    "not-ready",
+    "victory",
+    "blocked",
+    "blocked-repeat",
+    "capacity-cleared",
+    "reward-retry",
+    "duplicate-blocked",
+    "watch-reward",
+    "trade"
+  ],
+  "receipt_count": 42,
+  "formation": 400,
+  "ending": "victory",
+  "sequence_result": 3,
+  "return_scene": 312,
+  "state_checks": {
+    "entry": {
+      "bombs": 29
+    },
+    "blocked": {
+      "bombs": 29
+    },
+    "blocked-repeat": {
+      "bombs": 29
+    },
+    "capacity-cleared": {
+      "bombs": 27
+    },
+    "reward-retry": {
+      "bombs": 30
+    },
+    "duplicate-blocked": {
+      "bombs": 30
+    },
+    "watch-reward": {
+      "coins": 112
+    },
+    "trade": {
+      "bombs": 28,
+      "coins": 142
+    }
+  }
+}

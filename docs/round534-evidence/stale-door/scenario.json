@@ -1,0 +1,54 @@
+{
+  "name": "R534 stale-door",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LunpaFortressGroundFloor",
+    "entrance": 9,
+    "xz": [
+      456,
+      200
+    ],
+    "flags": [
+      "0x35c"
+    ],
+    "clear": [
+      "0x35a",
+      "0x35b"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LunpaFortressGroundFloor",
+        "flags": {
+          "0x35a": 0,
+          "0x35b": 0,
+          "0x35c": 1
+        }
+      }
+    },
+    {
+      "shot": "north-door-closed"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 0.4
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LunpaFortressGroundFloor",
+        "flags": {
+          "0x35a": 0,
+          "0x35b": 0
+        }
+      }
+    }
+  ]
+}

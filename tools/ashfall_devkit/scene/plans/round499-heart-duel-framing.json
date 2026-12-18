@@ -1,0 +1,55 @@
+{
+  "name": "SuhallaDesert_HeartDuelFramingR499",
+  "doc": "Preserve original messages and conditional branches; sample original first-contact and aftermath framing, with bottom-band speakers. Generated beat sample integrated into existing shared dialogue helper and direct calls; battle and flag logic unchanged.",
+  "map": "Field_Map148",
+  "scene": "SceneId_SuhallaDesertSouth",
+  "actors": [
+    "ACTOR_DESERT_HEART",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "walk": "ACTOR_DESERT_HEART",
+      "to": [
+        456,
+        1176
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_DESERT_HEART",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 0
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_DESERT_HEART",
+      "frames": 0
+    },
+    {
+      "say": "ACTOR_DESERT_HEART",
+      "msg": "MsgDarkHeartShock",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgDarkHeartIsaacName",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_DESERT_HEART",
+      "msg": "MsgDarkHeartSameFace",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgDarkHeartIsaacReady",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_DESERT_HEART",
+      "msg": "MsgDarkHeartBeaten",
+      "window": "bottom"
+    }
+  ]
+}

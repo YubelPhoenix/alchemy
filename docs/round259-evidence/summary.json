@@ -1,0 +1,106 @@
+{
+  "base": "18ecf4677b70a6f12881c0e9abbb65ae78a63f56",
+  "scenarios": [
+    {
+      "scenario": "dice-mind",
+      "passed": true,
+      "steps": 7,
+      "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+      "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+      "report": "docs/round259-evidence/dice-mind-report.json"
+    },
+    {
+      "scenario": "dice-talk",
+      "passed": true,
+      "steps": 7,
+      "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+      "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+      "report": "docs/round259-evidence/dice-talk-report.json"
+    },
+    {
+      "scenario": "merchant-mind",
+      "passed": true,
+      "steps": 10,
+      "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+      "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+      "report": "docs/round259-evidence/merchant-mind-report.json"
+    },
+    {
+      "scenario": "mother-mind",
+      "passed": true,
+      "steps": 10,
+      "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+      "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+      "report": "docs/round259-evidence/mother-mind-report.json"
+    },
+    {
+      "scenario": "mother-talk",
+      "passed": true,
+      "steps": 7,
+      "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+      "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+      "report": "docs/round259-evidence/mother-talk-report.json"
+    },
+    {
+      "scenario": "soldier-after",
+      "passed": true,
+      "steps": 7,
+      "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+      "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+      "report": "docs/round259-evidence/soldier-after-report.json"
+    },
+    {
+      "scenario": "soldier-before",
+      "passed": true,
+      "steps": 7,
+      "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+      "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+      "report": "docs/round259-evidence/soldier-before-report.json"
+    }
+  ],
+  "initial_failed_attempts": [
+    {
+      "scenario": "mother-mind",
+      "error": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x0'}",
+      "initial_y": 32.0,
+      "resolved": "west approach on flat floor; no map change"
+    },
+    {
+      "scenario": "mother-talk",
+      "error": "expect: talk actor None != 15",
+      "initial_y": 32.0,
+      "resolved": "west approach on flat floor; no map change"
+    },
+    {
+      "scenario": "merchant-mind",
+      "error": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x0'}",
+      "initial_y": 32.0,
+      "resolved": "west approach on flat floor; no map change"
+    }
+  ],
+  "total_passed_steps": 55,
+  "native_replay": {
+    "frames": 49,
+    "reference_matches": {
+      "first-page": true,
+      "second-page": true
+    },
+    "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5"
+  },
+  "focused_host_tests": 28,
+  "protected_messages": 280,
+  "static_contract_checks": 8521,
+  "catalogue_rows": 6987,
+  "catalogue_messages": 13459,
+  "static_findings": {
+    "Kalay map_094": 209,
+    "Tolbi map_121": 46
+  },
+  "limitations": [
+    "diagnostic only; seeded level-35 party and Mind Read shortcut",
+    "room maps unchanged; static findings inherited, not adjudicated",
+    "native text readable but existing camera/textbox overlaps some actors",
+    "full narrative-engine test suite timed out, one failure indicator observed in combined run; unresolved",
+    "no full CI, no other edition build"
+  ]
+}

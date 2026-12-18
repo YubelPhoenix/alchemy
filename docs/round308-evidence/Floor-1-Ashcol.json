@@ -1,0 +1,525 @@
+{
+  "status": "unverified",
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 29,
+      "gz": 8,
+      "metatile": 3,
+      "why": "metatile 3 is walkable in 454/462 placements but blocked here",
+      "walkable_neighbours": 4
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 9,
+      "metatile": 3,
+      "why": "metatile 3 is walkable in 454/462 placements but blocked here",
+      "walkable_neighbours": 4
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 34,
+      "gz": 28,
+      "metatile": 3,
+      "why": "metatile 3 is walkable in 454/462 placements but blocked here",
+      "walkable_neighbours": 4
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 30,
+      "metatile": 3,
+      "why": "metatile 3 is walkable in 454/462 placements but blocked here",
+      "walkable_neighbours": 4
+    }
+  ],
+  "missing": [],
+  "probes": [
+    {
+      "name": "observe_29_8_E",
+      "from": [
+        28,
+        8
+      ],
+      "dir": "E",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        29,
+        8
+      ]
+    },
+    {
+      "name": "observe_29_8_S",
+      "from": [
+        29,
+        7
+      ],
+      "dir": "S",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        29,
+        8
+      ]
+    },
+    {
+      "name": "observe_29_8_W",
+      "from": [
+        30,
+        8
+      ],
+      "dir": "W",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        29,
+        8
+      ]
+    },
+    {
+      "name": "observe_29_8_N",
+      "from": [
+        29,
+        9
+      ],
+      "dir": "N",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        29,
+        8
+      ]
+    },
+    {
+      "name": "observe_29_8_SE",
+      "from": [
+        28,
+        7
+      ],
+      "dir": "SE",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        29,
+        8
+      ]
+    },
+    {
+      "name": "observe_29_8_SW",
+      "from": [
+        30,
+        7
+      ],
+      "dir": "SW",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        29,
+        8
+      ]
+    },
+    {
+      "name": "observe_29_8_NW",
+      "from": [
+        30,
+        9
+      ],
+      "dir": "NW",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        29,
+        8
+      ]
+    },
+    {
+      "name": "observe_29_8_NE",
+      "from": [
+        28,
+        9
+      ],
+      "dir": "NE",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        29,
+        8
+      ]
+    },
+    {
+      "name": "observe_6_9_E",
+      "from": [
+        5,
+        9
+      ],
+      "dir": "E",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "observe_6_9_S",
+      "from": [
+        6,
+        8
+      ],
+      "dir": "S",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "observe_6_9_W",
+      "from": [
+        7,
+        9
+      ],
+      "dir": "W",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "observe_6_9_N",
+      "from": [
+        6,
+        10
+      ],
+      "dir": "N",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "observe_6_9_SE",
+      "from": [
+        5,
+        8
+      ],
+      "dir": "SE",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "observe_6_9_SW",
+      "from": [
+        7,
+        8
+      ],
+      "dir": "SW",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "observe_6_9_NW",
+      "from": [
+        7,
+        10
+      ],
+      "dir": "NW",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "observe_6_9_NE",
+      "from": [
+        5,
+        10
+      ],
+      "dir": "NE",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "observe_34_28_E",
+      "from": [
+        33,
+        28
+      ],
+      "dir": "E",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        34,
+        28
+      ]
+    },
+    {
+      "name": "observe_34_28_S",
+      "from": [
+        34,
+        27
+      ],
+      "dir": "S",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        34,
+        28
+      ]
+    },
+    {
+      "name": "observe_34_28_W",
+      "from": [
+        35,
+        28
+      ],
+      "dir": "W",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        34,
+        28
+      ]
+    },
+    {
+      "name": "observe_34_28_N",
+      "from": [
+        34,
+        29
+      ],
+      "dir": "N",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        34,
+        28
+      ]
+    },
+    {
+      "name": "observe_34_28_SE",
+      "from": [
+        33,
+        27
+      ],
+      "dir": "SE",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        34,
+        28
+      ]
+    },
+    {
+      "name": "observe_34_28_SW",
+      "from": [
+        35,
+        27
+      ],
+      "dir": "SW",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        34,
+        28
+      ]
+    },
+    {
+      "name": "observe_34_28_NW",
+      "from": [
+        35,
+        29
+      ],
+      "dir": "NW",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        34,
+        28
+      ]
+    },
+    {
+      "name": "observe_34_28_NE",
+      "from": [
+        33,
+        29
+      ],
+      "dir": "NE",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        34,
+        28
+      ]
+    },
+    {
+      "name": "observe_6_30_E",
+      "from": [
+        5,
+        30
+      ],
+      "dir": "E",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        30
+      ]
+    },
+    {
+      "name": "observe_6_30_S",
+      "from": [
+        6,
+        29
+      ],
+      "dir": "S",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        30
+      ]
+    },
+    {
+      "name": "observe_6_30_W",
+      "from": [
+        7,
+        30
+      ],
+      "dir": "W",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        30
+      ]
+    },
+    {
+      "name": "observe_6_30_N",
+      "from": [
+        6,
+        31
+      ],
+      "dir": "N",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        30
+      ]
+    },
+    {
+      "name": "observe_6_30_SE",
+      "from": [
+        5,
+        29
+      ],
+      "dir": "SE",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        30
+      ]
+    },
+    {
+      "name": "observe_6_30_SW",
+      "from": [
+        7,
+        29
+      ],
+      "dir": "SW",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        30
+      ]
+    },
+    {
+      "name": "observe_6_30_NW",
+      "from": [
+        7,
+        31
+      ],
+      "dir": "NW",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        30
+      ]
+    },
+    {
+      "name": "observe_6_30_NE",
+      "from": [
+        5,
+        31
+      ],
+      "dir": "NE",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H1_blocked_but_same_art_walkable",
+      "target": [
+        6,
+        30
+      ]
+    }
+  ],
+  "unplanned": []
+}

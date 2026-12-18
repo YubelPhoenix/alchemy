@@ -1,0 +1,257 @@
+{
+  "name": "R250 freight yard landscaping and cargo approach",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      200,
+      312
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "near": [
+          200,
+          312,
+          3
+        ],
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "west-verge"
+    },
+    {
+      "walk_to": [
+        216,
+        312
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          216,
+          312,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "verge-entry"
+    },
+    {
+      "walk_to": [
+        232,
+        312
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          232,
+          312,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "north-of-rock"
+    },
+    {
+      "walk_to": [
+        248,
+        312
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          248,
+          312,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "east-of-rock"
+    },
+    {
+      "walk_to": [
+        264,
+        312
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          264,
+          312,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "freight-lane"
+    },
+    {
+      "walk_to": [
+        296,
+        312
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          296,
+          312,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "walk_to": [
+        312,
+        328
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          312,
+          328,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "cargo-west"
+    },
+    {
+      "walk_to": [
+        328,
+        328
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          328,
+          328,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "cargo-southwest"
+    },
+    {
+      "walk_to": [
+        360,
+        328
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          360,
+          328,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "cargo-south"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          360,
+          328,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "cargo-after-continue"
+    }
+  ]
+}

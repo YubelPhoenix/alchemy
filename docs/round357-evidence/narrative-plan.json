@@ -1,0 +1,56 @@
+{
+  "schema": 2,
+  "name": "R357 Jezera and Heart independent clash",
+  "scenes": [
+    "suhalla_desert.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "jezera-heart-desert",
+      "witness_flag": "FLAG_JEZERA_HEART_DESERT_MET",
+      "callbacks": [
+        "MsgJezeraHeartRecall",
+        "MsgJezeraHeartAnswer"
+      ],
+      "speaker_bindings": {
+        "MsgJezeraHeartRecall": [
+          "suhalla_desert.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgJezeraHeartAnswer": [
+          "suhalla_desert.c:ACTOR_DESERT_HEART"
+        ]
+      }
+    }
+  ],
+  "chronology": [
+    {
+      "id": "jezera-heart-witness",
+      "encounter": "jezera-heart-desert",
+      "flag": "FLAG_JEZERA_HEART_DESERT_MET",
+      "anchors": [
+        "suhalla_desert.c:SuhallaDesert_JezeraHeartExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_HEART_BEATEN"
+      ],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "jezera-heart-desert",
+      "scene": "suhalla_desert.c",
+      "function": "SuhallaDesert_JezeraHeartExchange",
+      "speakers": {
+        "ACTOR_DESERT_BURGUNDY": "jezera",
+        "ACTOR_DESERT_HEART": "heart",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

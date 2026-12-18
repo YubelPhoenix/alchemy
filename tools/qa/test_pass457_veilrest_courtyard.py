@@ -25,5 +25,5 @@ def test_exact_art_transaction():
 
 def test_native_terrain_model_keeps_garden_and_house_approaches():
     m=core.Map(ROOT,'Field_EditorVeilrestExterior')
-    seen,_=sim.reach(m,[(16,28)],dynamic_blocked=[(12,14),(21,11),(22,18),(13,24)])
-    assert {(17,11),(7,13),(6,22),(24,11),(25,22),(17,21),(15,14),(19,16),(12,17)}<=seen
+    seen,_=sim.reach(m,[(16,28)],strict=True,dynamic_blocked=[(12,13),(23,12),(22,18),(13,24)])
+    assert {(17,12),(7,14),(6,22),(24,12),(25,22),(17,21),(15,14),(19,16),(12,17)}<=seen

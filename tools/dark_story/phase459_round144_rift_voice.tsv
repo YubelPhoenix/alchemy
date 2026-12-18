@@ -1,0 +1,10 @@
+# Round 144: registered existing optional Rift dialogue, no ID allocations.
+12530	MsgWeyardSurveyRiftIsaac	Those records in Kalay...\nDid they lead you here?{end_wait}
+12531	MsgWeyardSurveyRiftReply	They ruled out one lead.\nThis place is a different\nmatter.{end_wait}
+12656	MsgRiftTraceIsaac	We saw two shadows.\nOne stopped. The other\nkept going. Was that you?{end_wait}
+12657	MsgRiftTraceMystery	Even after they pass,\nthis place holds a trace.\nThat is what interests me.{end_wait}
+12658	MsgRiftTraceHeart	A shadow has no face!\nYou can't know who it is.{end_wait}
+12850	MsgRiftFracturedVale	A room just like those\nin Vale... But no one\nis left inside.{end_wait}
+12851	MsgRiftFracturedKalay	A room like one in Kalay,\ntorn from its setting.\nThe light grows still.{end_wait}
+12985	MsgWeyardRiftHeartDebt	My lady, let me finish\nwhat I began at Suhalla!{end_wait}
+12986	MsgWeyardRiftHeartOrder	No, Heart. He lives.\nI have use for his power.{end_wait}

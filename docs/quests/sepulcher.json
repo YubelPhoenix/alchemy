@@ -1,0 +1,224 @@
+{
+  "id": "sepulcher",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_hollow_crown.inc",
+  "enter_hook": {
+    "file": "games/tbs/src/scene/northroad.c",
+    "after": "if (NORTHROAD_SCENE_IS(NorthroadHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }"
+  },
+  "flags": [
+    "east",
+    "west",
+    "descent",
+    "weight",
+    "proof",
+    "rewarded"
+  ],
+  "messages": {
+    "locked": "The names mean nothing without the inscription from Hollow Crown.",
+    "east": "The crown shall pass to the living. The dead have no claim upon it.",
+    "isaac_east": "This was their law of succession. Both epitaphs must be read to open the stair. The other lies west.",
+    "east_again": "The living inherit the crown. Both epitaphs guard the northern stair. The other lies west.",
+    "west": "Let the dead sleep in their own earth. No hand shall bring them back across the threshold.",
+    "isaac_west": "They feared something even then. Both epitaphs must be read to open the stair. The other lies east.",
+    "west_again": "No hand shall recall the dead. Both epitaphs guard the northern stair. The other lies east.",
+    "opened": "Stone grinds beneath the northern stair.",
+    "weight_hint": "A stone weight rests against the old burial mechanism. Stand directly south of the weight, face it and cast Force.",
+    "weight_opened": "The counterweight releases the inner passage.",
+    "memorial_locked": "The chamber is still sealed. The stone weight to the south holds the passage shut.",
+    "memorial": "Here rests the first crown. The royal line once guarded a threshold between lands unseen.",
+    "isaac_memorial": "Did someone open it to bring the king back?",
+    "memorial_end": "The inscription names no culprit. Beside it lies a small royal offering.",
+    "again": "The old oath forbade crossing the threshold.",
+    "full": "The Psy Crystal can wait. We need room in our packs."
+  },
+  "puzzles": {
+    "descent": {
+      "kind": "flag_cells",
+      "scene": "SceneId_NorthroadSepulcherF1",
+      "cells": [
+        11,
+        4,
+        2,
+        2
+      ],
+      "open_from": [
+        11,
+        2
+      ],
+      "flag": "descent"
+    },
+    "inner": {
+      "kind": "flag_cells",
+      "scene": "SceneId_NorthroadSepulcherF2",
+      "cells": [
+        13,
+        15,
+        2,
+        2
+      ],
+      "open_from": [
+        13,
+        12
+      ],
+      "flag": "weight"
+    },
+    "gallery": {
+      "kind": "flag_cells",
+      "scene": "SceneId_NorthroadSepulcherF2",
+      "cells": [
+        22,
+        9,
+        2,
+        2
+      ],
+      "open_from": [
+        13,
+        12
+      ],
+      "flag": "weight"
+    }
+  },
+  "npcs": [
+    {
+      "name": "east",
+      "table": "sNorthroadSepulcherF1Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "east"
+          },
+          "script": [
+            {
+              "say": "east_again"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "FLAG_HOLLOW_CROWN_PROOF"
+          },
+          "script": [
+            {
+              "say": "east"
+            },
+            {
+              "say_leader": "isaac_east"
+            },
+            {
+              "set": "east"
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "say": "locked"
+        }
+      ]
+    },
+    {
+      "name": "west",
+      "table": "sNorthroadSepulcherF1Triggers",
+      "actor": 9,
+      "when": [
+        {
+          "if": {
+            "flag": "west"
+          },
+          "script": [
+            {
+              "say": "west_again"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "FLAG_HOLLOW_CROWN_PROOF"
+          },
+          "script": [
+            {
+              "say": "west"
+            },
+            {
+              "say_leader": "isaac_west"
+            },
+            {
+              "set": "west"
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "say": "locked"
+        }
+      ]
+    },
+    {
+      "name": "memorial",
+      "table": "sNorthroadSepulcherF2Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "rewarded"
+          },
+          "script": [
+            {
+              "say": "again"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "weight"
+          },
+          "script": [
+            {
+              "if": {
+                "not_flag": "proof"
+              },
+              "then": [
+                {
+                  "say": "memorial"
+                },
+                {
+                  "say_leader": "isaac_memorial"
+                },
+                {
+                  "say": "memorial_end"
+                },
+                {
+                  "set": "proof"
+                }
+              ]
+            },
+            {
+              "give_item": "ITEM_PSY_CRYSTAL",
+              "once_flag": "rewarded",
+              "full_say": "full"
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "say": "memorial_locked"
+        }
+      ]
+    },
+    {
+      "name": "ram",
+      "table": "sNorthroadSepulcherF2Triggers",
+      "actor": 9,
+      "when": [],
+      "script": [
+        {
+          "say": "weight_hint"
+        }
+      ]
+    }
+  ]
+}

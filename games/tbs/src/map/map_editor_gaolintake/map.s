@@ -3,7 +3,7 @@
 	.balign 4
 	.global Field_EditorGaolIntake
 Field_EditorGaolIntake:
-	map_header 0, 0, 56, 46, 3, 1, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 56, 46, 3, 2, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 56, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 46, 16, 16, 0, 0, 255, 255

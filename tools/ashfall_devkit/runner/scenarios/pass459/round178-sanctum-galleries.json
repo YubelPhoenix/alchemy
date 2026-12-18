@@ -1,0 +1,315 @@
+{
+  "name": "round178-sanctum-galleries",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      632
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3"
+    ],
+    "clear": [
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3",
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ]
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0x18a"
+      ]
+    },
+    {
+      "remember_coins": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForbiddenSanctum",
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        376,
+        552
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        376,
+        440
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        312,
+        440
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        312,
+        376
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "west-gallery"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "shot": "west-record"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        312,
+        280
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "west-north-exit"
+    },
+    {
+      "walk_to": [
+        456,
+        280
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        456,
+        400
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        456,
+        376
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "east-gallery"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "shot": "east-record"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xce0",
+          "0xce1",
+          "0xce2",
+          "0xce3",
+          "0xce4",
+          "0xce5",
+          "0xce6"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForbiddenSanctum",
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "shot": "east-after-continue"
+    },
+    {
+      "walk_to": [
+        456,
+        440
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        376,
+        440
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        376,
+        552
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        376,
+        616
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForbiddenSanctum",
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        },
+        "item_delta": {
+          "0x18a": 0
+        },
+        "coins_delta": 0
+      }
+    },
+    {
+      "shot": "return-to-entry"
+    }
+  ]
+}

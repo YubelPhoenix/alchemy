@@ -1,0 +1,14 @@
+......................                                                   [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/test_environment_landscape.py::test_landscape_real_generation_and_replay
+tools/ashfall_devkit/test_environment_landscape.py::test_landscape_real_generation_and_replay
+tools/ashfall_devkit/test_environment_landscape.py::test_landscape_real_generation_and_replay
+tools/ashfall_devkit/test_environment_landscape.py::test_unfit_cluster_retains_failure_without_recipe
+tools/ashfall_devkit/test_environment_landscape.py::test_unfit_cluster_retains_failure_without_recipe
+tools/ashfall_devkit/test_environment_landscape.py::test_excluded_surface_refusal
+tools/ashfall_devkit/test_environment_landscape.py::test_excluded_surface_refusal
+  /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/composite.py:179: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 7 warnings in 21.35s

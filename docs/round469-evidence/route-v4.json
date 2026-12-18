@@ -1,0 +1,535 @@
+{
+  "name": "R469 detention repeat and reciprocal stairs",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      328,
+      600
+    ],
+    "flags": [
+      "0xbb9",
+      "0xb93"
+    ],
+    "clear": [
+      "0xbd0",
+      "0xbd1",
+      "0xbd2",
+      "0xbd3",
+      "0xbd4"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "flags": {
+          "0xbd0": 0,
+          "0xbd1": 0,
+          "0xbd2": 0,
+          "0xbd3": 0,
+          "0xbd4": 0
+        }
+      }
+    },
+    {
+      "shot": "entry"
+    },
+    {
+      "walk_to": [
+        312,
+        504
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "locked"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd2": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        472
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "ledger"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd0": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        568,
+        472
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "roster"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd1": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        312,
+        504
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "opened"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd2": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        328,
+        504
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        328,
+        360
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        328,
+        328
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        216,
+        328
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        200,
+        184
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        152,
+        184
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "prisoner"
+    },
+    {
+      "free": true,
+      "max": 80,
+      "wait": 0.8,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd3": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_near": {
+          "8": [
+            584,
+            152,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shot": "rescue-return"
+    },
+    {
+      "walk_to": [
+        200,
+        184
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        216,
+        328
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        504,
+        328
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        504,
+        232
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        552,
+        232
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        552,
+        168
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        584,
+        168
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "remember_items": [
+        "0xbd"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd4": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbd0",
+          "0xbd1",
+          "0xbd2",
+          "0xbd3",
+          "0xbd4"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "flags": {
+          "0xbd0": 1,
+          "0xbd1": 1,
+          "0xbd2": 1,
+          "0xbd3": 1,
+          "0xbd4": 1
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    },
+    {
+      "expect": {
+        "actor_near": {
+          "8": [
+            584,
+            152,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xbd"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "repeat-reward"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        552,
+        168
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        552,
+        232
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        504,
+        232
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        504,
+        328
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        328,
+        328
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        328,
+        504
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        328,
+        600
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.9,
+      "wait": 2.0
+    },
+    {
+      "shot": "lower-return"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.2,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention"
+      }
+    },
+    {
+      "shot": "detention-return"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "flags": {
+          "0xbd0": 1,
+          "0xbd1": 1,
+          "0xbd2": 1,
+          "0xbd3": 1,
+          "0xbd4": 1
+        },
+        "actor_near": {
+          "8": [
+            584,
+            152,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

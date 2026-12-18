@@ -79,6 +79,9 @@
 #include "djinn_ids.h"
 #include "character_ids.h"
 #include "songs.h"
+/* Vault's victory scene uses the open terrace north of the rope bridge. */
+#define SARAH_SCENE_SPEAKER_FLAGS (SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT)
+#define SARAH_SCENE_FRAME() Vault_SarahVictoryFrame()
 #include "sarah_fight.h"
 
 enum { VAULT_DRIFT_RATE = PIXELS(1) / 10 };
@@ -876,6 +879,32 @@ static void Vault_GiveBoneToDog(void) {
   Event_End();
 }
 
+/// Victory anchors on the open terrace, away from the bridge deck.
+enum {
+  VAULT_SARAH_VICTORY_LEADER_X = 392,
+  VAULT_SARAH_VICTORY_Z = 360,
+  VAULT_SARAH_VICTORY_X = 424,
+  VAULT_SARAH_EXIT_X = 440,
+  VAULT_SARAH_EXIT_Z = 280,
+  VAULT_SARAH_CAMERA_Z = 388
+};
+
+static void Vault_SarahVictoryFrame(void) {
+  FieldCamera_MoveWithinMapBounds(PIXELS(VAULT_SARAH_VICTORY_LEADER_X), -1,
+                                  PIXELS(VAULT_SARAH_CAMERA_Z), 1);
+  FieldCamera_WaitForArrival();
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VAULT_SARAH, 0);
+  Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_PARTY_LEADER, 0);
+}
+
+static void Vault_SarahLeave(void) {
+  Actor_WalkToAndWait(ACTOR_VAULT_SARAH, VAULT_SARAH_EXIT_X,
+                      VAULT_SARAH_VICTORY_Z);
+  Actor_WalkToAndWait(ACTOR_VAULT_SARAH, VAULT_SARAH_EXIT_X,
+                      VAULT_SARAH_EXIT_Z);
+  Actor_ConfigureSpriteColor(ACTOR_VAULT_SARAH, SPRITE_COLOR_HIDDEN);
+}
+
 /// Arriving in Vault: restores the dog's and Sap's places, sets the two
 /// children and the woman wanting the roof fixed stopping near the leader,
 /// and, while Ivan waits in Vault for the party, has him greet the two and
@@ -1010,12 +1039,15 @@ s32 Scene_Initialize(void) {
       }
     }
   }
-  // Back from Sarah's battle. Isaac stands just south of her, so she steps
-  // a cell east and walks south across the open square, off the screen.
+  // Return on open grass, not underneath the bridge's foreground railing.
   if (SARAH_PENDING_AT(0)) {
-    SARAH_AFTERMATH_BY(ACTOR_VAULT_SARAH, 392, 400, MsgDarkSarahVaultBeaten,
-                       FLAG_DARK_SARAH_VAULT_FOUGHT,
-                       SARAH_WALK_SOUTH(ACTOR_VAULT_SARAH, 16, 144));
+    if (SARAH_WON_RETURN()) {
+      Actor_SetPosition(ACTOR_VAULT_SARAH, PIXELS(VAULT_SARAH_VICTORY_X),
+                        PIXELS(VAULT_SARAH_VICTORY_Z));
+    }
+    SARAH_AFTERMATH_BY(ACTOR_VAULT_SARAH, VAULT_SARAH_VICTORY_LEADER_X,
+                       VAULT_SARAH_VICTORY_Z, MsgDarkSarahVaultBeaten,
+                       FLAG_DARK_SARAH_VAULT_FOUGHT, Vault_SarahLeave());
   }
   return 0;
 }
@@ -1024,32 +1056,43 @@ s32 Scene_Initialize(void) {
 /// optional spar are separate; refusing or losing never repeats the inquiry.
 static void Vault_TalkToSarah(void) {
   Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(376), -1, PIXELS(408), 1);
+  FieldCamera_WaitForArrival();
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_VAULT_MET)) {
     if (Actor_GetById(ACTOR_WELCOMING_YOUNG_MAN)) {
       /* She approaches the witness before addressing Isaac. */
       Actor_WalkToAndWait(ACTOR_VAULT_SARAH, 392, 360);
       Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_WELCOMING_YOUNG_MAN, 0);
       Actor_FaceActor(ACTOR_WELCOMING_YOUNG_MAN, ACTOR_VAULT_SARAH, 0);
-      SARAH_SAYS(ACTOR_VAULT_SARAH, MsgSarahVaultInquiry);
+      SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
+                 MsgSarahVaultInquiry);
       Event_SetMessageId(MsgSarahVaultWitnessReply);
-      Event_ShowMessageThenWait(ACTOR_WELCOMING_YOUNG_MAN, 0, 20);
-      SARAH_SAYS(ACTOR_VAULT_SARAH, MsgSarahVaultWitnessThanks);
+      Event_ShowMessageThenWait(ACTOR_WELCOMING_YOUNG_MAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT,
+                                 0, 20);
+      SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
+                 MsgSarahVaultWitnessThanks);
       Actor_FaceDirection(ACTOR_WELCOMING_YOUNG_MAN, FACING_SOUTHEAST, 0);
       Actor_WalkToAndWait(ACTOR_VAULT_SARAH, 392, 376);
     }
     Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_PARTY_LEADER, 0);
-    SARAH_SAYS(ACTOR_VAULT_SARAH, MsgDarkSarahVaultGreet);
-    SARAH_ISAAC_SAYS(MsgSarahVaultIsaac);
-    SARAH_SAYS(ACTOR_VAULT_SARAH, MsgSarahVaultParting);
+    SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
+                 MsgDarkSarahVaultGreet);
+    Event_SetMessageId(MsgSarahVaultIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT,
+                             0, 2);
+    SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
+                 MsgSarahVaultParting);
     GameFlag_Set(FLAG_WEYARD_SARAH_VAULT_MET);
   }
-  SARAH_SAYS(ACTOR_VAULT_SARAH, MsgSarahVaultSparOffer);
+  SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
+                 MsgSarahVaultSparOffer);
   Event_SetMessageId(MsgWeyardSarahSparChoice);
-  FieldMessage_ShowAtActor(ACTOR_VAULT_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_ABOVE, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
     SARAH_START_BATTLE(0, SceneId_Vault);
   } else {
-    SARAH_SAYS(ACTOR_VAULT_SARAH, MsgWeyardSarahListSparDefer);
+    SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
+                 MsgWeyardSarahListSparDefer);
   }
   Event_End();
 }

@@ -45,3 +45,33 @@ def test_link_prefixes_for_unedited_scenarios():
         write(t / 'runs/b/chain-report.json', {'name': 'Blank cartridge through Garet recruitment', 'status': 'passed', 'segments': []})
         index, _ = er.build(t / 'runs', tracker, [('natural-storm', 'vale'), ('Blank cartridge', 'vale'), ('x', 'nowhere')])
         assert all(r['assignments'] == ['vale'] for r in index['records'])
+
+
+def test_save_and_diagnostic_claims_do_not_prove_natural_start(tmp_path):
+    for name, mode, extra in [('continue','existing-save',{}),('seed','natural',{'diagnostic_build_stamp':{}}),('label','natural',{'evidence':{'start':'diagnostic fixture'}})]:
+        p=write(tmp_path/name/'report.json',dict(status='passed',start={'mode':mode},**extra))
+        assert not er.run_record(p,tmp_path)['natural_evidence']
+
+
+def test_chain_rechecks_segment_hash_and_save_lineage(tmp_path):
+    import hashlib
+    build=dict(rom_sha256='r',elf_sha256='e')
+    segments=[]
+    for i,mode in enumerate(('natural','existing-save')):
+        prior='save' if i else None
+        p=write(tmp_path/str(i)/'report.json',dict(build,status='passed',ok=True,start={'mode':mode},scenario_sha256=str(i),source_save_sha256=prior))
+        segments.append(dict(status='passed',report=str(p.relative_to(tmp_path)),report_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),scenario_sha256=str(i),input_save_sha256=prior,output_save_sha256='save' if not i else None))
+    path=write(tmp_path/'chain-report.json',dict(build,status='passed',segments=segments))
+    assert er.chain_record(path,tmp_path)['natural_evidence']
+    (tmp_path/'1/report.json').write_text('{}')
+    assert not er.chain_record(path,tmp_path)['natural_evidence']
+    path=write(path,dict(build,status='passed',segments=[]))
+    assert not er.chain_record(path,tmp_path)['natural_evidence']
+
+
+def test_legacy_replay_without_step_coverage_not_natural_evidence(tmp_path):
+    p=write(tmp_path/'report.json',dict(status='passed',start={'mode':'natural'},replay={'route_sha256':'test'}))
+    assert not er.run_record(p,tmp_path)['natural_evidence']
+    p=write(p,dict(status='passed',start={'mode':'natural'},replay={'coverage':{'required':1,'verified':1}},steps=[{'index':0}],visual_status='review-required'))
+    rec=er.run_record(p,tmp_path)
+    assert rec['natural_evidence'] and rec['visual_status']=='review-required'

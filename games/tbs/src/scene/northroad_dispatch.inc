@@ -15,96 +15,74 @@ static const struct SceneEntrance sNorthroadFallbackEntrance[] = {
     { SCENE_TABLE_END },
 };
 static const u32 sNorthroadFallbackExits[] = { SCENE_EXITS_END };
+/* One row a scene: its id and its four tables, named after it. All of these scenes are free of random encounters
+ * (Northroad_Initialize). scene_gen.py appends rows; a single table costs a third of the four if-chains it replaced. */
+struct NorthroadScene {
+    s32 scene;
+    const struct SceneEntrance *entrances;
+    const u32 *exits;
+    const struct ActorTemplate *actors;
+    const struct Trigger *triggers;
+};
+#define NORTHROAD_SCENE(n) { (s32)&SceneId_##n, s##n##Entrances, s##n##Exits, s##n##Actors, s##n##Triggers }
+static const struct NorthroadScene sNorthroadScenes[] = {
+    NORTHROAD_SCENE(NorthroadWaystation),
+    NORTHROAD_SCENE(NorthroadRefuge),
+    NORTHROAD_SCENE(NorthroadStorehouse),
+    NORTHROAD_SCENE(NorthroadHome),
+    NORTHROAD_SCENE(NorthroadPortVeylan),
+    NORTHROAD_SCENE(NorthroadVeylanStorehouse),
+    NORTHROAD_SCENE(NorthroadVeylanLodging),
+    NORTHROAD_SCENE(NorthroadVeylanNetmaker),
+    NORTHROAD_SCENE(NorthroadVeylanQuayHome),
+    NORTHROAD_SCENE(NorthroadVeylanPilotHome),
+    NORTHROAD_SCENE(NorthroadEldermere),
+    NORTHROAD_SCENE(NorthroadEldermereIn01),
+    NORTHROAD_SCENE(NorthroadEldermereIn02),
+    NORTHROAD_SCENE(NorthroadEldermereIn03),
+    NORTHROAD_SCENE(NorthroadEldermereIn04),
+    NORTHROAD_SCENE(NorthroadEldermereIn05),
+    NORTHROAD_SCENE(NorthroadEldermereIn06),
+    NORTHROAD_SCENE(NorthroadCaerVareth),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn01),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn02),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn03),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn04),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn05),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn06),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn07),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn08),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn09),
+    NORTHROAD_SCENE(NorthroadDunrathCitadelF1),
+    NORTHROAD_SCENE(NorthroadDunrathCitadelF2),
+    NORTHROAD_SCENE(NorthroadDunrathCitadelF3),
+    NORTHROAD_SCENE(NorthroadHollowCrownF1),
+    NORTHROAD_SCENE(NorthroadHollowCrownF2),
+    NORTHROAD_SCENE(NorthroadSepulcherF1),
+    NORTHROAD_SCENE(NorthroadSepulcherF2),
+    /* scene_gen rows end */
+};
+static const struct NorthroadScene *Northroad_FindScene(void) {
+    const struct NorthroadScene *row = sNorthroadScenes;
+    s32 i, scene = gSaveBlock.sceneId;
+    for (i = 0; i < (s32)(sizeof(sNorthroadScenes) / sizeof(sNorthroadScenes[0])); i++, row++)
+        if (row->scene == scene) return row;
+    return NULL;
+}
 const struct SceneEntrance *Scene_GetEntrances(void) {
-    if (NORTHROAD_SCENE_IS(NorthroadWaystation)) return sNorthroadWaystationEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadStorehouseEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) return sNorthroadPortVeylanEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) return sNorthroadVeylanStorehouseEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) return sNorthroadVeylanLodgingEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) return sNorthroadVeylanNetmakerEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) return sNorthroadVeylanQuayHomeEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) return sNorthroadVeylanPilotHomeEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) return sNorthroadMoonlightVillageEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) return sNorthroadMoonlightKeeperHomeEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) return sNorthroadMoonlightInnEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) return sNorthroadNytheraAccessEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) return sNorthroadNytheraReflectionEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) return sNorthroadNytheraSpillwayEntrances;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) return sNorthroadNytheraReceiverEntrances;
-    return sNorthroadFallbackEntrance;
+    const struct NorthroadScene *row = Northroad_FindScene();
+    return row ? row->entrances : sNorthroadFallbackEntrance;
 }
 const u32 *Scene_GetExits(void) {
-    if (NORTHROAD_SCENE_IS(NorthroadWaystation)) return sNorthroadWaystationExits;
-    if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeExits;
-    if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadStorehouseExits;
-    if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeExits;
-    if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) return sNorthroadPortVeylanExits;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) return sNorthroadVeylanStorehouseExits;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) return sNorthroadVeylanLodgingExits;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) return sNorthroadVeylanNetmakerExits;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) return sNorthroadVeylanQuayHomeExits;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) return sNorthroadVeylanPilotHomeExits;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) return sNorthroadMoonlightVillageExits;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) return sNorthroadMoonlightKeeperHomeExits;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) return sNorthroadMoonlightInnExits;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeExits;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeExits;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseExits;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) return sNorthroadNytheraAccessExits;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) return sNorthroadNytheraReflectionExits;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) return sNorthroadNytheraSpillwayExits;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) return sNorthroadNytheraReceiverExits;
-    return sNorthroadFallbackExits;
+    const struct NorthroadScene *row = Northroad_FindScene();
+    return row ? row->exits : sNorthroadFallbackExits;
 }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
-    if (NORTHROAD_SCENE_IS(NorthroadWaystation)) return sNorthroadWaystationActors;
-    if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeActors;
-    if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadStorehouseActors;
-    if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeActors;
-    if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) return sNorthroadPortVeylanActors;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) return sNorthroadVeylanStorehouseActors;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) return sNorthroadVeylanLodgingActors;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) return sNorthroadVeylanNetmakerActors;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) return sNorthroadVeylanQuayHomeActors;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) return sNorthroadVeylanPilotHomeActors;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) return sNorthroadMoonlightVillageActors;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) return sNorthroadMoonlightKeeperHomeActors;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) return sNorthroadMoonlightInnActors;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeActors;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeActors;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseActors;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) return sNorthroadNytheraAccessActors;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) return sNorthroadNytheraReflectionActors;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) return sNorthroadNytheraSpillwayActors;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) return sNorthroadNytheraReceiverActors;
-    return sNorthroadNoActors;
+    const struct NorthroadScene *row = Northroad_FindScene();
+    return row ? row->actors : sNorthroadNoActors;
 }
 const struct Trigger *Scene_GetTriggers(void) {
-    if (NORTHROAD_SCENE_IS(NorthroadWaystation)) return sNorthroadWaystationTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadStorehouseTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) return sNorthroadPortVeylanTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) return sNorthroadVeylanStorehouseTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) return sNorthroadVeylanLodgingTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) return sNorthroadVeylanNetmakerTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) return sNorthroadVeylanQuayHomeTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) return sNorthroadVeylanPilotHomeTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) return sNorthroadMoonlightVillageTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) return sNorthroadMoonlightKeeperHomeTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) return sNorthroadMoonlightInnTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) return sNorthroadNytheraAccessTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) return sNorthroadNytheraReflectionTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) return sNorthroadNytheraSpillwayTriggers;
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) return sNorthroadNytheraReceiverTriggers;
-    return sNorthroadNoTriggers;
+    const struct NorthroadScene *row = Northroad_FindScene();
+    return row ? row->triggers : sNorthroadNoTriggers;
 }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

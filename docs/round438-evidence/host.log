@@ -1,0 +1,28 @@
+........................................................................ [ 80%]
+.................                                                        [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_reflection_receiver_source_mask
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/test_reflection_fieldfx.py:15: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    assert sum(v!=0 for v in m.getdata())==1557
+
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_reflection_receiver_source_mask
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_stable_receiver_mask_is_conservative
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/composite.py:190: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_reflection_receiver_source_mask
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_stable_receiver_mask_is_conservative
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/atmosphere/reflection.py:78: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    return mask,dict(channels=len(anim['channels']),destination_tiles=len(anim['frames']),frame_tile_variants=sum(map(len,anim['frames'].values())),visible_pixels=sum(bool(v) for v in mask.getdata()),sha256=hashlib.sha256(mask.tobytes()).hexdigest())
+
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_reflection_receiver_source_mask
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/atmosphere/reflection.py:101: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    receipt=dict(status='detached_receiver_mask_only',map=plan['map'],map_row=s.row,rect=plan['rect'],visible_pixels=sum(v!=0 for v in mask.getdata()),animated_tiles=used,full_8px_receivers=full,mask_sha256=hashlib.sha256(mask.tobytes()).hexdigest(),animation_review=animation_review,runtime='not registered; animation-frame occlusion and shared renderer coordination pending')
+
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_stable_receiver_mask_is_conservative
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_stable_receiver_mask_is_conservative
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/test_reflection_fieldfx.py:50: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    assert r['visible_pixels']==1532 and all(not a or b for a,b in zip(m.getdata(),initial.getdata()))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+89 passed, 8 warnings in 6.04s

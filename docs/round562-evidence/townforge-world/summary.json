@@ -1,0 +1,80 @@
+{
+  "base_tree": "e8dbe97db9637941f1f3b70a48be33a3889c1f8f",
+  "synthetic_base_commit": "f62800dfb583a80440f05c71628c66b2c67b361a",
+  "build_exit": 0,
+  "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+  "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+  "native_reports": {
+    "aqueduct-redesign-waterfall-west": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 9
+    },
+    "hollow-roots-floor2-to-3": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 4
+    },
+    "pass459-waystation-connected": {
+      "ok": false,
+      "error": "walk_to: map_editor_northroadwaystation: no route from cell (13, 24) to cell (8, 11) in the collision model",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 2
+    },
+    "waystation-home": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 7
+    },
+    "waystation-home-roundtrip": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 11
+    },
+    "waystation-refuge": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 7
+    },
+    "waystation-refuge-roundtrip": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 11
+    },
+    "waystation-storehouse": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 7
+    },
+    "waystation-storehouse-roundtrip": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+      "steps": 11
+    }
+  },
+  "settlement_tests": "....................                                                     [100%]\n20 passed in 131.53s (0:02:11)",
+  "eldermere_detached": "{\"metatiles\": 330, \"shapes\": 9, \"rows\": 36}\n{\"seed\": 0, \"unreached\": 0, \"houses\": 5, \"plots\": 2, \"same_row\": 0, \"same_column\": 0, \"even_gaps\": 1, \"bare_screen\": 0.4, \"bare_mean\": 0.26, \"longest_straight\": 8, \"kinds\": 5, \"behind\": 0, \"merged\": 2, \"people\": 6, \"doors\": 5, \"tiles\": 660, \"rows\": 13, \"notes\": [\"5 of 6 houses fit\", \"no room for orchard\"]}",
+  "limits": [
+    "Native tests are diagnostic, not natural campaign acceptance.",
+    "No existing town replaced by generator. Eldermere example has five doors, not six; no orchard.",
+    "Full Aqueduct puzzles and Hollow Roots Frost crossing not covered. Waystation full quest, boundary sweep and Save/Continue remain open.",
+    "Exact original Git ancestry remains unrecovered; all tracked R561 files matched."
+  ]
+}

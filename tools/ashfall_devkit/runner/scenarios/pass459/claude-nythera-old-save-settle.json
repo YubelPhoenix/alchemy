@@ -1,12 +1,12 @@
 {
- "name": "Nythera rebuilt exterior: a kept position that is now the Moon Pool is settled at the arrival (diagnostic stand-in for an old save)",
+ "name": "Nythera cliffside exterior: a kept position that is now the river is settled at the arrival",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_NorthroadMoonlightVillage",
   "entrance": 1,
   "xz": [
-   264,
-   216
+   360,
+   488
   ],
   "flags": [
    "0x855",
@@ -24,8 +24,8 @@
    "expect": {
     "scene": "SceneId_NorthroadMoonlightVillage",
     "near": [
-     296,
-     488,
+     176,
+     840,
      6
     ]
    }

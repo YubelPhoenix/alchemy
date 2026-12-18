@@ -1,0 +1,24 @@
+{
+  "name": "GaolService_SupplyLedger",
+  "doc": "Isaac reads the confiscated supply record in the new lower wing.",
+  "actors": [
+    "GAOL_SUPPLY_LEDGER_ACTOR"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "GAOL_SUPPLY_LEDGER_ACTOR"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgGaolSupplyLedger"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgGaolSupplyIsaac"
+    }
+  ]
+}

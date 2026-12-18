@@ -1,0 +1,4 @@
+make -f tools/Makefile
+Install the libpng and utf8proc development packages (see INSTALL.md).
+make[1]: *** [tools/Makefile:26: dependencies] Error 1
+make: *** [Makefile:484: tools] Error 2

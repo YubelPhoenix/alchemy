@@ -1,0 +1,34 @@
+{
+  "base": "f28b3d612d8eccd2e5e6224066f56fdaec1cd37a",
+  "rom_sha256": "ccb6f7ca19a4152977d064f453a0781582b68fe782d223ca6e720dddc7206dbb",
+  "elf_sha256": "71dbb1f1c355fb2c02ce9a340736c995117dba1976fcec2d62dcba88f9b3e77a",
+  "native_steps": 163,
+  "native_ok": true,
+  "baseline_guard_steps": 10,
+  "baseline_guard_ok": true,
+  "new_walkable_cells": 49,
+  "old_walkable_cells_lost": 0,
+  "changed_cells": 85,
+  "static_tests": {
+    "passed": 18,
+    "baseline_matched_failures": [
+      "tools/qa/test_round343_dunrath_rescue.py::test_append_only_flags_and_messages",
+      "tools/qa/test_round343_dunrath_rescue.py::test_existing_shared_sections_and_royal_quest_unchanged",
+      "tools/qa/test_round344_dunrath_supplies.py::test_only_warder_talk_changed",
+      "tools/qa/test_round344_dunrath_supplies.py::test_append_only_messages_and_flags",
+      "tools/qa/test_round498_dunrath_departure.py::test_scope"
+    ]
+  },
+  "shared_files_changed": 0,
+  "evidence_scope": "Seeded diagnostic, author visual approval pending; no full natural arrival or measured exhaustive camera pixel coverage.",
+  "artifacts": {
+    "Ashfall-R526-native-traversal.gif": {
+      "bytes": 3950821,
+      "sha256": "73481cb50e033345ddb4b2b233d362f8aec64881109de83175a873a46c870b6d"
+    },
+    "Ashfall-R526-native-contact-sheet.png": {
+      "bytes": 256433,
+      "sha256": "d86440e0bd7337e64a8dfd7b2cf60f1bd049e3c6d507d34269f950d3576be9f0"
+    }
+  }
+}

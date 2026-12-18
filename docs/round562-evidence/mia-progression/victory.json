@@ -1,0 +1,432 @@
+{
+  "case": "victory",
+  "fixture": {
+    "level": 10,
+    "exp": 3226,
+    "base": [
+      1400,
+      64,
+      850,
+      700,
+      45
+    ],
+    "hp": 105,
+    "psynergy": [
+      32861,
+      0,
+      32961,
+      0,
+      32942,
+      0,
+      32867,
+      0,
+      32792,
+      0,
+      32793,
+      0,
+      32795,
+      0,
+      32804,
+      0,
+      32896,
+      0,
+      32798,
+      0,
+      32801,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "rom_sha256": "2c3e344ef82b45265c6e21968aee411aa8773dd78674e7751854533d74c1acda",
+  "elf_sha256": "b993960ea18cd59ac653eef85bd5e9fc07829072803c49d48f1398f0316853aa",
+  "scope": "seeded extreme stats; not natural playthrough or balance evidence",
+  "before": {
+    "level": 10,
+    "exp": 3226,
+    "base": [
+      1400,
+      64,
+      850,
+      700,
+      45
+    ],
+    "hp": 105,
+    "psynergy": [
+      32861,
+      0,
+      32961,
+      0,
+      32942,
+      0,
+      32867,
+      0,
+      32792,
+      0,
+      32793,
+      0,
+      32795,
+      0,
+      32804,
+      0,
+      32896,
+      0,
+      32798,
+      0,
+      32801,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "battle": {
+    "active": true,
+    "scene": 510,
+    "formation": 382,
+    "playback_phase": 0,
+    "party": [
+      {
+        "inventory": {
+          "57": 1,
+          "104": 1,
+          "128": 1,
+          "157": 1,
+          "180": 1,
+          "187": 1,
+          "188": 1
+        },
+        "unit": 3,
+        "level": 24,
+        "hp": 1506,
+        "hp_max": 1506,
+        "pp": 152,
+        "pp_max": 152,
+        "attack": 928,
+        "defense": 757,
+        "agility": 99,
+        "enemy_id": null
+      }
+    ],
+    "enemies": [
+      {
+        "inventory": {},
+        "unit": 128,
+        "level": 24,
+        "hp": 600,
+        "hp_max": 600,
+        "pp": 120,
+        "pp_max": 120,
+        "attack": 120,
+        "defense": 40,
+        "agility": 40,
+        "enemy_id": 140
+      }
+    ]
+  },
+  "boosted": {
+    "level": 24,
+    "exp": 55944,
+    "base": [
+      1506,
+      117,
+      896,
+      727,
+      99
+    ],
+    "hp": 1506,
+    "psynergy": [
+      32861,
+      0,
+      32862,
+      0,
+      32961,
+      0,
+      32942,
+      0,
+      32943,
+      0,
+      32867,
+      0,
+      32868,
+      0,
+      32792,
+      0,
+      32793,
+      0,
+      32794,
+      0,
+      32795,
+      0,
+      32796,
+      0,
+      32896,
+      0,
+      32798,
+      0,
+      32805,
+      0,
+      32801,
+      0
+    ]
+  },
+  "returned": {
+    "level": 10,
+    "exp": 4126,
+    "base": [
+      1400,
+      64,
+      850,
+      700,
+      45
+    ],
+    "hp": 1357,
+    "psynergy": [
+      32861,
+      0,
+      32961,
+      0,
+      32942,
+      0,
+      32867,
+      0,
+      32792,
+      0,
+      32793,
+      0,
+      32795,
+      0,
+      32804,
+      0,
+      32896,
+      0,
+      32798,
+      0,
+      32801,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "return_state": {
+    "flags": {},
+    "scene": 2,
+    "entrance": 85,
+    "sequence_result": 1,
+    "frame": 2021,
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "facing": null,
+    "coins": 400,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "reunited": {
+    "level": 10,
+    "exp": 4126,
+    "base": [
+      1400,
+      64,
+      850,
+      700,
+      45
+    ],
+    "hp": 1400,
+    "psynergy": [
+      32861,
+      0,
+      32961,
+      0,
+      32942,
+      0,
+      32867,
+      0,
+      32792,
+      0,
+      32793,
+      0,
+      32795,
+      0,
+      32804,
+      0,
+      32896,
+      0,
+      32798,
+      0,
+      32801,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "continued": {
+    "level": 10,
+    "exp": 4126,
+    "base": [
+      1400,
+      64,
+      850,
+      700,
+      45
+    ],
+    "hp": 1400,
+    "psynergy": [
+      32861,
+      0,
+      32961,
+      0,
+      32942,
+      0,
+      32867,
+      0,
+      32792,
+      0,
+      32793,
+      0,
+      32795,
+      0,
+      32804,
+      0,
+      32896,
+      0,
+      32798,
+      0,
+      32801,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "native_save_steps": [
+    {
+      "i": 100,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0x880",
+            "0x881",
+            "0xa05"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-100.png",
+      "file_saved": "save-done-100.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "e006d1830a044a0e430e3bc6b2ea18a269e60362da51deea36946a7982ed3eda",
+        "after_sha256": "13efb9063f9e636491598625b36b430f312ca06dfca7d2e905bcc6029c5ed30c",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              12,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              2,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "e006d1830a044a0e430e3bc6b2ea18a269e60362da51deea36946a7982ed3eda"
+        },
+        "file": "native-save-100.sav"
+      },
+      "saved_file": {
+        "scene": 2,
+        "flags": {
+          "0x880": 1,
+          "0x881": 1,
+          "0xa05": 1
+        },
+        "coins": 400
+      }
+    },
+    {
+      "i": 101,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "13efb9063f9e636491598625b36b430f312ca06dfca7d2e905bcc6029c5ed30c",
+      "state": {
+        "flags": {},
+        "scene": 2,
+        "entrance": 86,
+        "sequence_result": 1,
+        "frame": 604,
+        "x": 5928.0,
+        "y": 0.0,
+        "z": 296.0,
+        "facing": 49152,
+        "coins": 400,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "ok": true
+}

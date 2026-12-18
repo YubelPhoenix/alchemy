@@ -1,0 +1,57 @@
+{
+  "town": "Caer Vareth",
+  "row": 285,
+  "map": "fab_caer_vareth_in05",
+  "label": "Field_FabCaerVarethIn05",
+  "scenes": [
+    "NorthroadCaerVarethIn05"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    14,
+    13
+  ],
+  "edge_count": 50,
+  "edge_kinds": {
+    "blocked": 50
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 7,
+      "metatile": 75,
+      "why": "metatile 75 is walkable in 4/6 placements but blocked here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 10,
+      "metatile": 162,
+      "similarity": 0.793,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 5,
+      "gz": 7,
+      "metatile": 104,
+      "similarity": 0.406,
+      "why": "blocked cell collinear with flagged cell (4,7); art 41% like an open neighbour"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 1,
+    "heuristic": 2
+  },
+  "status": "static-only"
+}

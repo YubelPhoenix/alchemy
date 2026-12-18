@@ -1,0 +1,26 @@
+{
+  "name": "Kalay_KegareRelayReview",
+  "doc": "Existing relay, Mia-present branch. Eligibility and alternate speaker remain in the real helper.",
+  "scene": "SceneId_Kalay",
+  "map": "Field_Map093",
+  "actors": [
+    "ACTOR_MIA",
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_WOMAN_ON_LAMAKAN_DESERT",
+    "ACTOR_WOMAN_ON_HAMMETS_CARAVANS"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardKegareRouteRelay"
+    },
+    {
+      "say": "ACTOR_WOMAN_ON_HAMMETS_CARAVANS",
+      "msg": "MsgWeyardKegareRouteReply"
+    },
+    {
+      "anim": "ACTOR_WOMAN_ON_HAMMETS_CARAVANS",
+      "name": "NOD"
+    }
+  ]
+}

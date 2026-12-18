@@ -1,0 +1,15 @@
+{
+  "name": "Observatory_RelayReady",
+  "doc": "Existing relay examination: ready branch; original message and progression retained.",
+  "scene": "SceneId_ObservatoryHall",
+  "map": "Field_FabObservatoryDesertHall",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "field_message": "MsgObservatoryRelayReady"
+    }
+  ],
+  "environment_cue": "hall_relay_focus"
+}

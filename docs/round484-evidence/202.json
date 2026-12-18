@@ -1,0 +1,200 @@
+{
+  "town": "Alderwatch",
+  "row": 202,
+  "map": "alderwatch/village_east_home",
+  "label": "Field_Alderwatch_east_home",
+  "scenes": [
+    "AlderwatchEastHome"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    17,
+    16
+  ],
+  "edge_count": 62,
+  "edge_kinds": {
+    "blocked": 60,
+    "event": 2
+  },
+  "edge_nonblocked": [
+    {
+      "cell": [
+        5,
+        15
+      ],
+      "kind": "event",
+      "behavior": 1
+    },
+    {
+      "cell": [
+        6,
+        15
+      ],
+      "kind": "event",
+      "behavior": 1
+    }
+  ],
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 2,
+      "gz": 3,
+      "metatile": 31,
+      "why": "metatile 31 is walkable in 14/18 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 2,
+      "gz": 6,
+      "metatile": 47,
+      "why": "metatile 47 is walkable in 14/27 placements but blocked here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 6,
+      "metatile": 47,
+      "why": "metatile 47 is walkable in 14/27 placements but blocked here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 5,
+      "gz": 6,
+      "metatile": 67,
+      "why": "metatile 67 is walkable in 12/18 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 6,
+      "metatile": 47,
+      "why": "metatile 47 is walkable in 14/27 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 10,
+      "gz": 6,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 2,
+      "gz": 10,
+      "metatile": 47,
+      "why": "metatile 47 is walkable in 14/27 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 10,
+      "metatile": 67,
+      "why": "metatile 67 is walkable in 12/18 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 9,
+      "gz": 10,
+      "metatile": 67,
+      "why": "metatile 67 is walkable in 12/18 placements but blocked here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 14,
+      "gz": 10,
+      "metatile": 47,
+      "why": "metatile 47 is walkable in 14/27 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 11,
+      "metatile": 47,
+      "why": "metatile 47 is walkable in 14/27 placements but blocked here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 2,
+      "gz": 12,
+      "metatile": 31,
+      "why": "metatile 31 is walkable in 14/18 placements but blocked here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 14,
+      "gz": 12,
+      "metatile": 31,
+      "why": "metatile 31 is walkable in 14/18 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 10,
+      "gz": 13,
+      "metatile": 47,
+      "why": "metatile 47 is walkable in 14/27 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 13,
+      "metatile": 47,
+      "why": "metatile 47 is walkable in 14/27 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 13,
+      "metatile": 67,
+      "similarity": 0.617,
+      "why": "blocked cell collinear with flagged cell (10,13); art 62% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 4,
+      "gz": 10,
+      "metatile": 47,
+      "similarity": 0.547,
+      "why": "blocked cell collinear with flagged cell (3,10); art 55% like an open neighbour"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 15,
+    "heuristic": 2
+  },
+  "status": "static-only"
+}

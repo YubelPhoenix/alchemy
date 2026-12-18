@@ -1,0 +1,29 @@
+{
+  "name": "R296 detached landscape clusters",
+  "status": "failed",
+  "base_sha256": "c53d064c379f564368bc3f960dc8d3b07956b9d0634cb1dcfd40ec6e570aabe2",
+  "attempts": [
+    {
+      "seed": 296,
+      "status": "failed",
+      "reason": "south_garden: donor diversity 1/2"
+    },
+    {
+      "seed": 297,
+      "status": "failed",
+      "reason": "west_verge: donor diversity 1/2"
+    },
+    {
+      "seed": 298,
+      "status": "failed",
+      "reason": "west_verge: donor diversity 1/2"
+    },
+    {
+      "seed": 299,
+      "status": "failed",
+      "reason": "west_verge: donor diversity 1/2"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated"
+}

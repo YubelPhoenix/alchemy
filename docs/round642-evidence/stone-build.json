@@ -1,0 +1,98 @@
+{
+  "donor": {
+    "source": "map_003@4",
+    "rect": [
+      12,
+      40,
+      3,
+      6
+    ],
+    "cells": [
+      [
+        12,
+        41
+      ],
+      [
+        12,
+        42
+      ],
+      [
+        12,
+        43
+      ],
+      [
+        12,
+        44
+      ],
+      [
+        13,
+        40
+      ],
+      [
+        13,
+        41
+      ],
+      [
+        13,
+        42
+      ],
+      [
+        13,
+        43
+      ],
+      [
+        13,
+        44
+      ],
+      [
+        13,
+        45
+      ],
+      [
+        14,
+        41
+      ],
+      [
+        14,
+        42
+      ],
+      [
+        14,
+        43
+      ],
+      [
+        14,
+        44
+      ]
+    ],
+    "touches_map_edge": false,
+    "status": "review-required",
+    "note": "Native upper artwork, transparent index zero. Film projection and visual review required.",
+    "rgba_sha256": "c14228f98cd0d0d58b2d0d88b3d8f4332b7f9c24b7068e4f182f8b5497ad9cb8"
+  },
+  "source_base": "71010bcc6377164900a0007ddf2a3a41b09954e7",
+  "ground_changed_pixels": 239,
+  "removed_projection_pixels": 254,
+  "screen_anchor": [
+    96,
+    78
+  ],
+  "object_size": [
+    34,
+    39
+  ],
+  "palette_banks": [
+    2
+  ],
+  "obj_tiles": [
+    64,
+    127
+  ],
+  "palette_policy": "nonemissive warm/cold cinematic grade",
+  "sha256": {
+    "fgB_til": "bbf792171934439c741b5b2fab069c9b790339b0887b51baf1df27392625c8a5",
+    "watch_stone_til": "7713e9c39a609c583e0694cd9cdcf80f0a5ab2f37413a1910729b79897ee5734",
+    "watch_stone_palA": "7445bd0c6af6560e89e4846767a2817c9914868875256b02b0d72cd64de9dbd7",
+    "watch_stone_palB": "690e6ffdeb5e98b5db3a473ab78e4f91430e88dce000911dafa944c8fa59a732"
+  }
+}

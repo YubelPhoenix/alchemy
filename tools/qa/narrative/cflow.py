@@ -18,8 +18,13 @@ TRUE = frozenset([frozenset()])
 FALSE = frozenset()
 
 
+def _term_key(term):
+    # Widening at CAP must choose the same retained terms across hash seeds.
+    return len(term), tuple(sorted(term))
+
+
 def _absorb(terms):
-    terms = sorted(set(terms), key=len)
+    terms = sorted(set(terms), key=_term_key)
     out = []
     for t in terms:
         if not any(o <= t for o in out):
@@ -36,12 +41,45 @@ def _absorb(terms):
 
 
 def AND(a, b):
+    if a == b:
+        return a
+    # Preserve the smaller disjunction when a Cartesian product exceeds the
+    # path budget. Each widened group still contains its common guard term.
+    # Widening unrelated incoming conditions cannot erase that guard.
+    def conjunctions(left, right):
+        for ta in left:
+            for tb in right:
+                t = ta | tb
+                if not any((k, not v) in t for k, v in t):
+                    yield t
+
+    if len(a) * len(b) <= CAP:
+        return _absorb(conjunctions(a, b))
+    if len(a) < len(b) or (len(a) == len(b) and sorted(map(_term_key, a)) < sorted(map(_term_key, b))):
+        a, b = b, a
+    groups = []
+    for tb in sorted(b, key=_term_key):
+        terms = list(conjunctions(a, (tb,)))
+        if terms:
+            groups.append(_absorb(terms))
+    if sum(map(len, groups)) <= CAP:
+        return _absorb(t for group in groups for t in group)
+    # Allocate at least one term per satisfiable guard, with no global
+    # widening after partitioning. Absorption can only remove redundancy.
+    if not groups:
+        return FALSE
+    # Public callers normally supply bounded DNFs. If a caller supplies an
+    # unbounded operand, retain the older conservative overflow behavior.
+    if len(groups) > CAP:
+        return _absorb(t for group in groups for t in group)
+    budget, remainder = divmod(CAP, len(groups))
     out = []
-    for ta in a:
-        for tb in b:
-            t = ta | tb
-            if not any((k, not v) in t for k, v in t):
-                out.append(t)
+    for i, group in enumerate(groups):
+        ordered = sorted(group, key=_term_key)
+        n = budget + (i < remainder)
+        if len(ordered) > n:
+            ordered = ordered[:n - 1] + [frozenset.intersection(*ordered[n - 1:])]
+        out.extend(ordered)
     return _absorb(out)
 
 
@@ -51,7 +89,7 @@ def OR(a, b):
 
 def NOT(a):
     res = TRUE
-    for term in a:
+    for term in sorted(a, key=_term_key):
         clause = frozenset(frozenset([(k, not v)]) for k, v in term)
         if not term:
             return FALSE
@@ -561,13 +599,15 @@ class Unit:
                 continue
             self.cursor_helpers[name] = None if branchy else shows
 
-    def find_predicates(self):
+    def find_predicates(self, mixed=False):
         for _ in range(3):   # predicates may call earlier predicates
             for name, f in self.functions.items():
                 s = [x[0] for x in f.toks]
                 if s[:1] == ['return'] and s[-1:] == [';'] and s.count(';') == 1 and any(x in READ for x in s):
                     d = self.parse_cond(f.toks[1:-1], {})
-                    if not any(k.startswith('?') for t in d for k, _ in t):
+                    if mixed or not any(k.startswith('?') for t in d for k, _ in t):
+                        # Keep opaque conditions in the Boolean expression. Discarding
+                        # them before negation would incorrectly rule out valid paths.
                         self.predicates[name] = d
 
     # -- statements -----------------------------------------------------------------------------------------
@@ -884,7 +924,7 @@ class _State:
 class SceneModel:
     """Every scene unit, with function contexts resolved from triggers and callers."""
 
-    def __init__(self, root, scene_dir=None, flags=None, files=None):
+    def __init__(self, root, scene_dir=None, flags=None, files=None, mixed_predicates=False):
         self.root = Path(root)
         self.flags = flags or Flags(self.root)
         scene_dir = Path(scene_dir or self.root / 'games/tbs/src/scene')
@@ -895,7 +935,7 @@ class SceneModel:
             for n, v in u.local[0].items():
                 self.flags.name_of.setdefault(v, n)
                 self.flags.value.setdefault(n, v)
-            u.find_predicates()
+            u.find_predicates(mixed=mixed_predicates)
             u.find_cursor_helpers()
             for f in u.functions.values():
                 u.analyse(f)
@@ -970,12 +1010,13 @@ class SceneModel:
                 for key, reach, line in f.sets:
                     yield key, reach, u.name, f.name, line
 
-    def implications(self, extra=None):
+    def implications(self, extra=None, external_cleared=None):
         """flag -> flags it implies: B implies A when every place that sets B runs only where A holds."""
         sites = defaultdict(list)
         for key, dnf, *_ in self.set_sites():
             sites[key].append(dnf)
         cleared = {k for u in self.units.values() for f in u.functions.values() for k, *_ in f.clears}
+        cleared.update(external_cleared or ())
         imp = {}
         for b, dnfs in sites.items():
             if b.startswith('?'):

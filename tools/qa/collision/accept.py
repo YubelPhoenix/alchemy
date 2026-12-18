@@ -55,6 +55,8 @@ def gate_traverse(cfg, base, key, natural, expected=None):
             v = r['probes'][name]
             if v.get('cell') != p['from'] or v.get('dir') != p['dir'] or v.get('expect') != p.get('expect','predicted') or not v.get('trace') or not v.get('screenshot') or str(v['screenshot']).startswith('failed:') or not (Path(base,path).parent/v['screenshot']).is_file():
                 return dict(status='unverified', evidence='EMULATOR', note='probe evidence missing or inconsistent')
+            if 'screenshot_sha256' in v and hashlib.sha256((Path(base,path).parent/v['screenshot']).read_bytes()).hexdigest() != v['screenshot_sha256']:
+                return dict(status='unverified', evidence='EMULATOR', note='probe screenshot hash mismatch')
         if not str(r.get('evidence','')).startswith('diagnostic-emulator:') or not r.get('probes'):
             return dict(status='unverified', evidence='EMULATOR', note='empty or non-emulator report')
         cov = r.get('coverage', {})

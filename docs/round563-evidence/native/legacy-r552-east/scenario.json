@@ -1,0 +1,68 @@
+{
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "xz": [
+      392,
+      200
+    ],
+    "clear": [
+      "0xbe9"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "near": [
+          472,
+          280,
+          4
+        ],
+        "height": [
+          32,
+          34
+        ],
+        "flags": {
+          "0xbe9": 1
+        }
+      }
+    },
+    {
+      "shot": "recovered"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbe9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_NorthroadEldermere",
+        "near": [
+          472,
+          280,
+          4
+        ],
+        "height": [
+          32,
+          34
+        ],
+        "flags": {
+          "0xbe9": 1
+        }
+      }
+    },
+    {
+      "shot": "persisted"
+    }
+  ],
+  "name": "R563 legacy-r552-east"
+}

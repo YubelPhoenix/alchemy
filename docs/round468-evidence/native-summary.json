@@ -1,0 +1,62 @@
+{
+  "control": {
+    "status": "passed",
+    "complete_lifetimes": 8,
+    "scale_states": [
+      32768
+    ],
+    "peak_smoke": 1,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "menu_clock_ticks": 0,
+    "rise_span": 10.0,
+    "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+    "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+  },
+  "day": {
+    "status": "passed",
+    "complete_lifetimes": 8,
+    "scale_states": [
+      16384,
+      24576,
+      32768,
+      40960
+    ],
+    "peak_smoke": 1,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "menu_clock_ticks": 0,
+    "rise_span": 10.0,
+    "rom_sha256": "4622353d1a5496574fb3a62d15e209e5933e3ff2dad4f2d0ba6d8f3d86b7f081",
+    "elf_sha256": "bd30b0549d722fb64a4e13d60e8abf7958d7366476b6e410ddba6245f25dd364"
+  },
+  "night": {
+    "status": "passed",
+    "complete_lifetimes": 8,
+    "scale_states": [
+      16384,
+      24576,
+      32768,
+      40960
+    ],
+    "peak_smoke": 1,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "menu_clock_ticks": 0,
+    "rise_span": 10.0,
+    "rom_sha256": "4622353d1a5496574fb3a62d15e209e5933e3ff2dad4f2d0ba6d8f3d86b7f081",
+    "elf_sha256": "bd30b0549d722fb64a4e13d60e8abf7958d7366476b6e410ddba6245f25dd364"
+  },
+  "far": {
+    "status": "passed",
+    "complete_lifetimes": null,
+    "scale_states": null,
+    "peak_smoke": 0,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "menu_clock_ticks": 0,
+    "rise_span": null,
+    "rom_sha256": "4622353d1a5496574fb3a62d15e209e5933e3ff2dad4f2d0ba6d8f3d86b7f081",
+    "elf_sha256": "bd30b0549d722fb64a4e13d60e8abf7958d7366476b6e410ddba6245f25dd364"
+  }
+}

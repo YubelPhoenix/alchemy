@@ -1,0 +1,76 @@
+{
+  "name": "R508 Mind Read witness",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiLighthouseStoneDoor",
+    "entrance": 2,
+    "xz": [
+      328,
+      352
+    ],
+    "flags": [
+      "0x8e2",
+      "0x89f",
+      "0x988"
+    ],
+    "clear": [
+      "0x989",
+      "0xac7",
+      "0x985"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BabiLighthouseStoneDoor",
+        "flags": {
+          "0x989": 0,
+          "0xac7": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.5
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "shot": "witness-clue"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xac7": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 12,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BabiLighthouseStoneDoor",
+        "flags": {
+          "0x989": 0,
+          "0xac7": 1
+        }
+      }
+    },
+    {
+      "shot": "witness-recorded"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 12
+    }
+  ]
+}

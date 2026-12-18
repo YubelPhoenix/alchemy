@@ -1,0 +1,3506 @@
+{
+ "maps": [
+  {
+   "row": 0,
+   "map": "map_001",
+   "scenes": [
+    "Title",
+    "FileScreen",
+    "IncreaseItemAndLevel",
+    "MenuTest"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "08d88569"
+  },
+  {
+   "row": 2,
+   "map": "map_000",
+   "scenes": [
+    "ValeStormyNight"
+   ],
+   "size": [
+    30,
+    94
+   ],
+   "tileset": "9557c5ae"
+  },
+  {
+   "row": 3,
+   "map": "map_002",
+   "scenes": [
+    "Vale"
+   ],
+   "size": [
+    30,
+    94
+   ],
+   "tileset": "13e122c6"
+  },
+  {
+   "row": 4,
+   "map": "map_003",
+   "scenes": [
+    "ValePlaza"
+   ],
+   "size": [
+    30,
+    57
+   ],
+   "tileset": "63403a5c"
+  },
+  {
+   "row": 5,
+   "map": "map_004",
+   "scenes": [
+    "ValeKradensCottage"
+   ],
+   "size": [
+    30,
+    35
+   ],
+   "tileset": "29705e01"
+  },
+  {
+   "row": 6,
+   "map": "map_005",
+   "scenes": [
+    "CottageRoomsA"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "689a8764"
+  },
+  {
+   "row": 7,
+   "map": "map_006",
+   "scenes": [
+    "CottageRoomsB"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "38238e88"
+  },
+  {
+   "row": 8,
+   "map": "map_007",
+   "scenes": [
+    "Sanctum"
+   ],
+   "size": [
+    24,
+    17
+   ],
+   "tileset": "edd0a549"
+  },
+  {
+   "row": 9,
+   "map": "map_002",
+   "scenes": [
+    "ValeEruption"
+   ],
+   "size": [
+    30,
+    94
+   ],
+   "tileset": "13e122c6"
+  },
+  {
+   "row": 10,
+   "map": "map_008",
+   "scenes": [
+    "SolEntrance"
+   ],
+   "size": [
+    15,
+    23
+   ],
+   "tileset": "da3b66ae"
+  },
+  {
+   "row": 11,
+   "map": "map_009",
+   "scenes": [
+    "SolSanctumLunaSolRooms"
+   ],
+   "size": [
+    50,
+    32
+   ],
+   "tileset": "6e48bde1"
+  },
+  {
+   "row": 12,
+   "map": "map_010",
+   "scenes": [
+    "SolSanctumStatue"
+   ],
+   "size": [
+    50,
+    32
+   ],
+   "tileset": "d89c7cd1"
+  },
+  {
+   "row": 13,
+   "map": "map_011",
+   "scenes": [
+    "SolSanctumPsynergyStone"
+   ],
+   "size": [
+    32,
+    16
+   ],
+   "tileset": "476c0f91"
+  },
+  {
+   "row": 14,
+   "map": "map_012",
+   "scenes": [
+    "SolSanctumMaze"
+   ],
+   "size": [
+    52,
+    40
+   ],
+   "tileset": "6e48bde1"
+  },
+  {
+   "row": 15,
+   "map": "map_013",
+   "scenes": [
+    "SolSanctumCorridor"
+   ],
+   "size": [
+    49,
+    44
+   ],
+   "tileset": "62157637"
+  },
+  {
+   "row": 16,
+   "map": "map_014",
+   "scenes": [
+    "SolSanctumElementalStarRoom"
+   ],
+   "size": [
+    56,
+    40
+   ],
+   "tileset": "f66af27f"
+  },
+  {
+   "row": 17,
+   "map": "map_015",
+   "scenes": [
+    "SolSanctumEruption"
+   ],
+   "size": [
+    56,
+    40
+   ],
+   "tileset": "69f9d2bf"
+  },
+  {
+   "row": 18,
+   "map": "map_016",
+   "error": "map_016@18: odd layer offsets unsupported"
+  },
+  {
+   "row": 19,
+   "map": "map_017",
+   "scenes": [
+    "Vault",
+    "VaultRevisit"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "e33f4542"
+  },
+  {
+   "row": 20,
+   "map": "map_018",
+   "scenes": [
+    "LogRoomsA",
+    "LogRoomsB"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "0dffa7f8"
+  },
+  {
+   "row": 21,
+   "map": "map_019",
+   "scenes": [
+    "StoneRooms"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "e067eb4e"
+  },
+  {
+   "row": 22,
+   "map": "map_020",
+   "scenes": [
+    "GomaCaveEntrance"
+   ],
+   "size": [
+    31,
+    29
+   ],
+   "tileset": "f9ff3cb8"
+  },
+  {
+   "row": 23,
+   "map": "map_021",
+   "scenes": [
+    "GomaCavePond"
+   ],
+   "size": [
+    32,
+    29
+   ],
+   "tileset": "9c066367"
+  },
+  {
+   "row": 24,
+   "map": "map_022",
+   "scenes": [
+    "GomaCavePillar"
+   ],
+   "size": [
+    48,
+    32
+   ],
+   "tileset": "af710c4c"
+  },
+  {
+   "row": 25,
+   "map": "map_023",
+   "error": "map_023@25: odd layer offsets unsupported"
+  },
+  {
+   "row": 26,
+   "map": "map_024",
+   "scenes": [
+    "GomaCaveBridge"
+   ],
+   "size": [
+    48,
+    30
+   ],
+   "tileset": "af710c4c"
+  },
+  {
+   "row": 27,
+   "map": "map_025",
+   "scenes": [
+    "VaultCavePassage"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "95a97c1f"
+  },
+  {
+   "row": 28,
+   "map": "map_026",
+   "scenes": [
+    "VaultCaveVambrace"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "95a97c1f"
+  },
+  {
+   "row": 29,
+   "map": "map_027",
+   "scenes": [
+    "VaultCaveMouth"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "95a97c1f"
+  },
+  {
+   "row": 30,
+   "map": "map_028",
+   "scenes": [
+    "ValeCaveMouth"
+   ],
+   "size": [
+    21,
+    27
+   ],
+   "tileset": "f2cfad88"
+  },
+  {
+   "row": 31,
+   "map": "map_029",
+   "scenes": [
+    "ValeCaveKite"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "6a5b9bd6"
+  },
+  {
+   "row": 32,
+   "map": "map_030",
+   "scenes": [
+    "ValeCaveLogs"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "6a5b9bd6"
+  },
+  {
+   "row": 33,
+   "map": "map_031",
+   "scenes": [
+    "Bilibin"
+   ],
+   "size": [
+    28,
+    32
+   ],
+   "tileset": "78e119e2"
+  },
+  {
+   "row": 34,
+   "map": "map_032",
+   "scenes": [
+    "CottageRoomsC"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "117f0de1"
+  },
+  {
+   "row": 35,
+   "map": "map_033",
+   "scenes": [
+    "BilibinTreasury"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "f82995d6"
+  },
+  {
+   "row": 36,
+   "map": "map_034",
+   "scenes": [
+    "BilibinBarricade"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "eb5ee0ce"
+  },
+  {
+   "row": 37,
+   "map": "map_035",
+   "scenes": [
+    "McCoyPalaceGrounds"
+   ],
+   "size": [
+    32,
+    24
+   ],
+   "tileset": "4f86c127"
+  },
+  {
+   "row": 38,
+   "map": "map_036",
+   "scenes": [
+    "McCoyPalace"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "78447f89"
+  },
+  {
+   "row": 39,
+   "map": "map_037",
+   "scenes": [
+    "Kolima"
+   ],
+   "size": [
+    29,
+    30
+   ],
+   "tileset": "91f2128d"
+  },
+  {
+   "row": 40,
+   "map": "map_038",
+   "scenes": [
+    "LogRoomsC"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "9da70b41"
+  },
+  {
+   "row": 41,
+   "map": "map_039",
+   "scenes": [
+    "KolimaBridge"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "213ecc5f"
+  },
+  {
+   "row": 42,
+   "map": "map_040",
+   "scenes": [
+    "KolimaTunnel"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "857e9c4e"
+  },
+  {
+   "row": 43,
+   "map": "map_041",
+   "scenes": [
+    "KolimaForestEntrance"
+   ],
+   "size": [
+    32,
+    42
+   ],
+   "tileset": "ca60889c"
+  },
+  {
+   "row": 44,
+   "map": "map_042",
+   "scenes": [
+    "KolimaForestGlade"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "deb5897a"
+  },
+  {
+   "row": 45,
+   "map": "map_043",
+   "scenes": [
+    "KolimaForestCliff"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "a75988fa"
+  },
+  {
+   "row": 46,
+   "map": "map_044",
+   "scenes": [
+    "KolimaForestFloodgate"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "11cecee1"
+  },
+  {
+   "row": 47,
+   "map": "map_045",
+   "scenes": [
+    "KolimaForestTree"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "80d678a9"
+  },
+  {
+   "row": 48,
+   "map": "map_046",
+   "scenes": [
+    "TreeRooms"
+   ],
+   "size": [
+    64,
+    34
+   ],
+   "tileset": "3874c6df"
+  },
+  {
+   "row": 49,
+   "map": "map_047",
+   "error": "map_047@49: parallax/drifting layers unsupported"
+  },
+  {
+   "row": 50,
+   "map": "map_048",
+   "scenes": [
+    "BilibinCaveEntrance"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "44cf5242"
+  },
+  {
+   "row": 51,
+   "map": "map_049",
+   "scenes": [
+    "BilibinCaveRapier"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "bb015d57"
+  },
+  {
+   "row": 52,
+   "map": "map_050",
+   "scenes": [
+    "BilibinCaveIce"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "552b503e"
+  },
+  {
+   "row": 53,
+   "map": "map_051",
+   "scenes": [
+    "Imil"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "86a237f0"
+  },
+  {
+   "row": 54,
+   "map": "map_052",
+   "scenes": [
+    "IceRooms"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "cd8747a5"
+  },
+  {
+   "row": 55,
+   "map": "map_053",
+   "scenes": [
+    "ImilFallsCave"
+   ],
+   "size": [
+    30,
+    30
+   ],
+   "tileset": "af710c4c"
+  },
+  {
+   "row": 56,
+   "map": "map_054",
+   "scenes": [
+    "MercuryLighthouseEntrance"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "e97a0033"
+  },
+  {
+   "row": 57,
+   "map": "map_055",
+   "scenes": [
+    "MercuryLighthouseLower"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "e97a0033"
+  },
+  {
+   "row": 58,
+   "map": "map_056",
+   "scenes": [
+    "MercuryLighthouseMiddle"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "e97a0033"
+  },
+  {
+   "row": 59,
+   "map": "map_057",
+   "scenes": [
+    "MercuryLighthouseUpper"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "e97a0033"
+  },
+  {
+   "row": 60,
+   "map": "map_058",
+   "scenes": [
+    "MercuryLighthouseExterior"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "e97a0033"
+  },
+  {
+   "row": 61,
+   "map": "map_059",
+   "scenes": [
+    "MercuryLighthouseAerie",
+    "UnusedMercuryLighthouseAerieCopy"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "666b50e3"
+  },
+  {
+   "row": 62,
+   "map": "map_060",
+   "scenes": [
+    "FuchinTempleGrounds"
+   ],
+   "size": [
+    28,
+    34
+   ],
+   "tileset": "b6ceb06b"
+  },
+  {
+   "row": 63,
+   "map": "map_061",
+   "scenes": [
+    "LacquerRoomsA"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "8cb83b01"
+  },
+  {
+   "row": 64,
+   "map": "map_062",
+   "scenes": [
+    "FuchinFallsCaveEntrance"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "751835b8"
+  },
+  {
+   "row": 65,
+   "map": "map_063",
+   "scenes": [
+    "FuchinFallsCaveZephyr"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "751835b8"
+  },
+  {
+   "row": 66,
+   "map": "map_064",
+   "scenes": [
+    "FuchinFallsCaveDragonsEye"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "751835b8"
+  },
+  {
+   "row": 67,
+   "map": "map_065",
+   "scenes": [
+    "FuchinFallsCaveArcticBlade"
+   ],
+   "size": [
+    36,
+    53
+   ],
+   "tileset": "751835b8"
+  },
+  {
+   "row": 68,
+   "map": "map_066",
+   "scenes": [
+    "FuchinFallsCaveOrbOfForce"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "751835b8"
+  },
+  {
+   "row": 69,
+   "map": "map_067",
+   "scenes": [
+    "FuchinFallsCaveDragonStatue"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "751835b8"
+  },
+  {
+   "row": 70,
+   "map": "map_068",
+   "scenes": [
+    "MogallForestSign"
+   ],
+   "size": [
+    53,
+    40
+   ],
+   "tileset": "9bfd5b23"
+  },
+  {
+   "row": 71,
+   "map": "map_069",
+   "scenes": [
+    "MogallForestQuartz"
+   ],
+   "size": [
+    53,
+    40
+   ],
+   "tileset": "9bfd5b23"
+  },
+  {
+   "row": 72,
+   "map": "map_070",
+   "scenes": [
+    "MogallForestKillerApe"
+   ],
+   "size": [
+    53,
+    40
+   ],
+   "tileset": "9bfd5b23"
+  },
+  {
+   "row": 73,
+   "map": "map_071",
+   "scenes": [
+    "MogallForestSidePaths"
+   ],
+   "size": [
+    54,
+    45
+   ],
+   "tileset": "9bfd5b23"
+  },
+  {
+   "row": 74,
+   "map": "map_072",
+   "error": "map_072@74: map bounds must start at 0,0"
+  },
+  {
+   "row": 75,
+   "map": "map_073",
+   "scenes": [
+    "LacquerRoomsB"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "eb7faeaa"
+  },
+  {
+   "row": 76,
+   "map": "map_074",
+   "scenes": [
+    "AlpineCrossing"
+   ],
+   "size": [
+    36,
+    33
+   ],
+   "tileset": "fafdcc35"
+  },
+  {
+   "row": 77,
+   "map": "map_075",
+   "scenes": [
+    "Altin"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "73795d50"
+  },
+  {
+   "row": 78,
+   "map": "map_076",
+   "scenes": [
+    "CottageRoomsD"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "98cf08b8"
+  },
+  {
+   "row": 79,
+   "map": "map_077",
+   "scenes": [
+    "AltinPeakFirstWaterBeast"
+   ],
+   "size": [
+    32,
+    34
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 80,
+   "map": "map_078",
+   "scenes": [
+    "AltinPeakRailTunnel"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 81,
+   "map": "map_079",
+   "scenes": [
+    "AltinPeakSecondWaterBeast"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 82,
+   "map": "map_080",
+   "scenes": [
+    "AltinPeakSouthEntrance"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 83,
+   "map": "map_081",
+   "scenes": [
+    "AltinPeakThirdWaterBeast"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 84,
+   "map": "map_082",
+   "scenes": [
+    "AltinPeakPool"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 85,
+   "map": "map_083",
+   "scenes": [
+    "AltinPeakSpritz"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 86,
+   "map": "map_084",
+   "scenes": [
+    "AltinPeakJunction"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 87,
+   "map": "map_085",
+   "scenes": [
+    "AltinPeakFallingRocks"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 88,
+   "map": "map_086",
+   "scenes": [
+    "AltinPeakHydrosStatue"
+   ],
+   "size": [
+    50,
+    34
+   ],
+   "tileset": "9cb93f33"
+  },
+  {
+   "row": 89,
+   "map": "map_087",
+   "scenes": [
+    "AltinPeakWestExit"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "58bd820f"
+  },
+  {
+   "row": 90,
+   "map": "map_088",
+   "scenes": [
+    "LamakanDesertCave"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "54dbcdc9"
+  },
+  {
+   "row": 91,
+   "map": "map_089",
+   "scenes": [
+    "LamaTemple"
+   ],
+   "size": [
+    28,
+    34
+   ],
+   "tileset": "b6ceb06b"
+  },
+  {
+   "row": 92,
+   "map": "map_090",
+   "scenes": [
+    "LamakanDesertEast"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "3949c8fc"
+  },
+  {
+   "row": 93,
+   "map": "map_091",
+   "scenes": [
+    "LamakanDesertSmog"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "3949c8fc"
+  },
+  {
+   "row": 94,
+   "map": "map_092",
+   "scenes": [
+    "LamakanDesertManticore"
+   ],
+   "size": [
+    96,
+    32
+   ],
+   "tileset": "3949c8fc"
+  },
+  {
+   "row": 95,
+   "map": "map_093",
+   "scenes": [
+    "Kalay"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "01fc1301"
+  },
+  {
+   "row": 96,
+   "map": "map_094",
+   "scenes": [
+    "StuccoRoomsA"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 97,
+   "map": "map_095",
+   "scenes": [
+    "KalaySanctum"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 98,
+   "map": "map_096",
+   "scenes": [
+    "HammetPalaceGrounds"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "01fc1301"
+  },
+  {
+   "row": 99,
+   "map": "map_097",
+   "scenes": [
+    "HammetPalace"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "a6f293ce"
+  },
+  {
+   "row": 100,
+   "map": "map_098",
+   "scenes": [
+    "Lunpa"
+   ],
+   "size": [
+    28,
+    32
+   ],
+   "tileset": "8d4c29c7"
+  },
+  {
+   "row": 101,
+   "map": "map_099",
+   "scenes": [
+    "RockRooms"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "cf5fb8c2"
+  },
+  {
+   "row": 102,
+   "map": "map_100",
+   "scenes": [
+    "WestLunpaCave"
+   ],
+   "size": [
+    47,
+    47
+   ],
+   "tileset": "c71b957d"
+  },
+  {
+   "row": 103,
+   "map": "map_101",
+   "error": "map_101@103: map bounds must start at 0,0"
+  },
+  {
+   "row": 104,
+   "map": "map_102",
+   "scenes": [
+    "CottageRoomsE"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "e17b47c8"
+  },
+  {
+   "row": 105,
+   "map": "map_103",
+   "error": "map_103@105: parallax/drifting layers unsupported"
+  },
+  {
+   "row": 106,
+   "map": "map_104",
+   "error": "map_104@106: parallax/drifting layers unsupported"
+  },
+  {
+   "row": 107,
+   "map": "map_105",
+   "scenes": [
+    "ShipRooms"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "afbc5569"
+  },
+  {
+   "row": 108,
+   "map": "map_106",
+   "scenes": [
+    "TolbiDocks"
+   ],
+   "size": [
+    30,
+    94
+   ],
+   "tileset": "1147a946"
+  },
+  {
+   "row": 109,
+   "map": "map_107",
+   "scenes": [
+    "CrossboneIsle"
+   ],
+   "size": [
+    32,
+    39
+   ],
+   "tileset": "46258b72"
+  },
+  {
+   "row": 110,
+   "map": "map_108",
+   "scenes": [
+    "CrossboneIsleSteppingStones"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "895daae7"
+  },
+  {
+   "row": 111,
+   "map": "map_109",
+   "scenes": [
+    "CrossboneIsleIcePillars"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "d9d45429"
+  },
+  {
+   "row": 112,
+   "map": "map_110",
+   "scenes": [
+    "CrossboneIsleKeys"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "f608a857"
+  },
+  {
+   "row": 113,
+   "map": "map_111",
+   "scenes": [
+    "CrossboneIsleStatues"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "76bcb493"
+  },
+  {
+   "row": 114,
+   "map": "map_112",
+   "scenes": [
+    "CrossboneIsleFloodgate"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "c5f80c8f"
+  },
+  {
+   "row": 115,
+   "map": "map_110",
+   "scenes": [
+    "CrossboneIsleBane"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "2dfed400"
+  },
+  {
+   "row": 116,
+   "map": "map_113",
+   "scenes": [
+    "CrossboneIsleStackedPillars"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "278e4180"
+  },
+  {
+   "row": 117,
+   "map": "map_114",
+   "scenes": [
+    "CrossboneIsleDragonStatue"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "fe129549"
+  },
+  {
+   "row": 118,
+   "map": "map_115",
+   "scenes": [
+    "CrossboneIsleFloatingLogs"
+   ],
+   "size": [
+    40,
+    47
+   ],
+   "tileset": "6a611f30"
+  },
+  {
+   "row": 119,
+   "map": "map_116",
+   "scenes": [
+    "CrossboneIslePier"
+   ],
+   "size": [
+    17,
+    20
+   ],
+   "tileset": "5e35fd24"
+  },
+  {
+   "row": 120,
+   "map": "map_117",
+   "scenes": [
+    "PirateShip"
+   ],
+   "size": [
+    23,
+    60
+   ],
+   "tileset": "427de855"
+  },
+  {
+   "row": 121,
+   "map": "map_118",
+   "scenes": [
+    "CrossboneIsleCaveEntrance",
+    "CrossboneIsleFirstFloor",
+    "CrossboneIsleSecondFloor",
+    "CrossboneIsleThirdFloor",
+    "CrossboneIsleFourthFloor",
+    "CrossboneIsleFifthFloor",
+    "CrossboneIsleSixthFloor",
+    "CrossboneIsleSeventhFloor",
+    "CrossboneIsleEighthFloor",
+    "CrossboneIsleNinthFloor"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "2ae1a986"
+  },
+  {
+   "row": 122,
+   "map": "map_119",
+   "scenes": [
+    "Tolbi"
+   ],
+   "size": [
+    38,
+    32
+   ],
+   "tileset": "a17b6693"
+  },
+  {
+   "row": 123,
+   "map": "map_120",
+   "scenes": [
+    "StuccoRoomsB"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "fc4bec7e"
+  },
+  {
+   "row": 124,
+   "map": "map_121",
+   "scenes": [
+    "StuccoRoomsC"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "fc4bec7e"
+  },
+  {
+   "row": 125,
+   "map": "map_122",
+   "scenes": [
+    "BabiPalaceEntrance"
+   ],
+   "size": [
+    24,
+    28
+   ],
+   "tileset": "21c26fff"
+  },
+  {
+   "row": 126,
+   "map": "map_123",
+   "scenes": [
+    "BabiPalace"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "6b6269f8"
+  },
+  {
+   "row": 127,
+   "map": "map_124",
+   "scenes": [
+    "ColosseumTunnel"
+   ],
+   "size": [
+    35,
+    17
+   ],
+   "tileset": "42a83b26"
+  },
+  {
+   "row": 128,
+   "map": "map_125",
+   "scenes": [
+    "Colosseum"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "c6d0c8f8"
+  },
+  {
+   "row": 129,
+   "map": "map_126",
+   "scenes": [
+    "ColosseumEntrance"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "c026673e"
+  },
+  {
+   "row": 130,
+   "map": "map_127",
+   "error": "map_127@130: map bounds must start at 0,0"
+  },
+  {
+   "row": 131,
+   "map": "map_128",
+   "scenes": [
+    "ColosseumSatrageMatch"
+   ],
+   "size": [
+    83,
+    32
+   ],
+   "tileset": "0abcee0f"
+  },
+  {
+   "row": 132,
+   "map": "map_129",
+   "scenes": [
+    "ColosseumNavampaMatch"
+   ],
+   "size": [
+    103,
+    26
+   ],
+   "tileset": "d1996284"
+  },
+  {
+   "row": 133,
+   "map": "map_130",
+   "scenes": [
+    "AltmillerCaveEntrance"
+   ],
+   "size": [
+    47,
+    47
+   ],
+   "tileset": "43a412e0"
+  },
+  {
+   "row": 134,
+   "map": "map_131",
+   "scenes": [
+    "AltmillerCaveBabi"
+   ],
+   "size": [
+    47,
+    47
+   ],
+   "tileset": "43a412e0"
+  },
+  {
+   "row": 135,
+   "map": "map_132",
+   "scenes": [
+    "AltmillerCaveVialChest"
+   ],
+   "size": [
+    47,
+    47
+   ],
+   "tileset": "43a412e0"
+  },
+  {
+   "row": 136,
+   "map": "map_133",
+   "scenes": [
+    "AltmillerCaveSquall"
+   ],
+   "size": [
+    47,
+    47
+   ],
+   "tileset": "c7280d9e"
+  },
+  {
+   "row": 137,
+   "map": "map_134",
+   "scenes": [
+    "AltmillerCaveCookieChest"
+   ],
+   "size": [
+    48,
+    48
+   ],
+   "tileset": "43a412e0"
+  },
+  {
+   "row": 138,
+   "map": "map_135",
+   "scenes": [
+    "AltmillerCaveDraught"
+   ],
+   "size": [
+    47,
+    47
+   ],
+   "tileset": "c7280d9e"
+  },
+  {
+   "row": 139,
+   "map": "gondowan_passage",
+   "scenes": [
+    "GondowanPassage"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "a246d370"
+  },
+  {
+   "row": 140,
+   "map": "map_136",
+   "scenes": [
+    "GondowanCaveRiver"
+   ],
+   "size": [
+    48,
+    64
+   ],
+   "tileset": "a308df31"
+  },
+  {
+   "row": 141,
+   "map": "map_137",
+   "scenes": [
+    "GondowanCave"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "a308df31"
+  },
+  {
+   "row": 142,
+   "map": "map_138",
+   "scenes": [
+    "LunpaFortressGates"
+   ],
+   "size": [
+    28,
+    32
+   ],
+   "tileset": "ab31daeb"
+  },
+  {
+   "row": 143,
+   "map": "map_139",
+   "scenes": [
+    "LunpaFortressGroundFloor"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "dc30331a"
+  },
+  {
+   "row": 144,
+   "map": "map_140",
+   "scenes": [
+    "LunpaFortressUpperFloor"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "dc30331a"
+  },
+  {
+   "row": 145,
+   "map": "map_141",
+   "scenes": [
+    "LunpaFortressCave"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "dc30331a"
+  },
+  {
+   "row": 146,
+   "map": "map_142",
+   "scenes": [
+    "LunpaFortressToadonpa"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "dc30331a"
+  },
+  {
+   "row": 147,
+   "map": "map_143",
+   "scenes": [
+    "KalayTunnelEntrance"
+   ],
+   "size": [
+    36,
+    36
+   ],
+   "tileset": "2ae26770"
+  },
+  {
+   "row": 148,
+   "map": "map_144",
+   "scenes": [
+    "KalayTunnelCave"
+   ],
+   "size": [
+    36,
+    47
+   ],
+   "tileset": "b0be404a"
+  },
+  {
+   "row": 149,
+   "map": "map_145",
+   "scenes": [
+    "KalayTunnelPassage"
+   ],
+   "size": [
+    50,
+    50
+   ],
+   "tileset": "601e0466"
+  },
+  {
+   "row": 150,
+   "map": "map_146",
+   "scenes": [
+    "KalayTunnelTreasureRoom"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "8eadbc3a"
+  },
+  {
+   "row": 151,
+   "map": "map_147",
+   "error": "map_147@151: parallax/drifting layers unsupported"
+  },
+  {
+   "row": 152,
+   "map": "map_148",
+   "error": "map_148@152: parallax/drifting layers unsupported"
+  },
+  {
+   "row": 153,
+   "map": "map_149",
+   "scenes": [
+    "SuhallaDesertCaves"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "9396cb77"
+  },
+  {
+   "row": 154,
+   "map": "map_150",
+   "scenes": [
+    "Suhalla"
+   ],
+   "size": [
+    24,
+    24
+   ],
+   "tileset": "ec8a8851"
+  },
+  {
+   "row": 155,
+   "map": "map_151",
+   "scenes": [
+    "TimberRoomsA"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "2cec24e6"
+  },
+  {
+   "row": 156,
+   "map": "map_152",
+   "scenes": [
+    "SuhallaGateCheckpoint"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "29c051b5"
+  },
+  {
+   "row": 157,
+   "map": "map_153",
+   "scenes": [
+    "SuhallaGateDew"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "29c051b5"
+  },
+  {
+   "row": 158,
+   "map": "map_154",
+   "scenes": [
+    "GatewayCave"
+   ],
+   "size": [
+    47,
+    47
+   ],
+   "tileset": "71799e3d"
+  },
+  {
+   "row": 159,
+   "map": "map_155",
+   "scenes": [
+    "TunnelRuinsGreatStatue"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "d7c9338f"
+  },
+  {
+   "row": 160,
+   "map": "map_156",
+   "scenes": [
+    "TunnelRuinsLadyStatues"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "d7c9338f"
+  },
+  {
+   "row": 161,
+   "map": "map_157",
+   "scenes": [
+    "BabiLighthouseEntry"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "86888e56"
+  },
+  {
+   "row": 162,
+   "map": "map_108",
+   "scenes": [
+    "BabiLighthouseLuff"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "da5ca5b1"
+  },
+  {
+   "row": 163,
+   "map": "map_158",
+   "scenes": [
+    "BabiLighthouseStoneDoor"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "2fdcc604"
+  },
+  {
+   "row": 164,
+   "map": "map_159",
+   "scenes": [
+    "Lalivero"
+   ],
+   "size": [
+    32,
+    28
+   ],
+   "tileset": "ac69a106"
+  },
+  {
+   "row": 165,
+   "map": "map_160",
+   "scenes": [
+    "TimberRoomsB"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "e769cb2c"
+  },
+  {
+   "row": 166,
+   "map": "map_161",
+   "scenes": [
+    "TimberRoomsC"
+   ],
+   "size": [
+    60,
+    60
+   ],
+   "tileset": "e769cb2c"
+  },
+  {
+   "row": 167,
+   "map": "map_162",
+   "scenes": [
+    "RoadToBabiLighthouse"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "86888e56"
+  },
+  {
+   "row": 168,
+   "map": "venus_entrance",
+   "scenes": [
+    "VenusLighthouseEntry"
+   ],
+   "size": [
+    32,
+    34
+   ],
+   "tileset": "f229142c"
+  },
+  {
+   "row": 169,
+   "map": "map_163",
+   "scenes": [
+    "VenusLighthouseGroundFloor"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "4b089417"
+  },
+  {
+   "row": 170,
+   "map": "map_164",
+   "scenes": [
+    "VenusLighthouseFirstFloor"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "179f5e11"
+  },
+  {
+   "row": 171,
+   "map": "map_165",
+   "scenes": [
+    "VenusLighthouseSecondFloor"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "179f5e11"
+  },
+  {
+   "row": 172,
+   "map": "map_166",
+   "scenes": [
+    "VenusLighthouseThirdFloor"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "179f5e11"
+  },
+  {
+   "row": 173,
+   "map": "map_167",
+   "scenes": [
+    "VenusLighthouseFourthFloor"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "179f5e11"
+  },
+  {
+   "row": 174,
+   "map": "map_168",
+   "scenes": [
+    "VenusLighthouseAerie"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "6386b6a9"
+  },
+  {
+   "row": 175,
+   "map": "map_169",
+   "scenes": [
+    "LemurianShip"
+   ],
+   "size": [
+    64,
+    27
+   ],
+   "tileset": "fcac5e65"
+  },
+  {
+   "row": 176,
+   "map": "map_170",
+   "scenes": [
+    "TolbiSpring"
+   ],
+   "size": [
+    15,
+    11
+   ],
+   "tileset": "27b7ad21"
+  },
+  {
+   "row": 177,
+   "map": "map_171",
+   "scenes": [
+    "BattleArena"
+   ],
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "4856029a"
+  },
+  {
+   "row": 178,
+   "map": "map_172",
+   "scenes": [
+    "TestRoom0"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "c9b5b324"
+  },
+  {
+   "row": 179,
+   "map": "map_173",
+   "scenes": [
+    "TestRoom1"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "5e911e28"
+  },
+  {
+   "row": 180,
+   "map": "map_174",
+   "scenes": [
+    "TestRoom2"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "4592e948"
+  },
+  {
+   "row": 181,
+   "map": "map_175",
+   "scenes": [
+    "TestRoom3"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "7757b9c9"
+  },
+  {
+   "row": 182,
+   "map": "map_176",
+   "scenes": [
+    "TestRoom4"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "1229f01b"
+  },
+  {
+   "row": 183,
+   "map": "map_177",
+   "scenes": [
+    "TestRoom5"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "01f7f13a"
+  },
+  {
+   "row": 184,
+   "map": "map_178",
+   "scenes": [
+    "TestRoom6"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "06f233e7"
+  },
+  {
+   "row": 185,
+   "map": "map_179",
+   "scenes": [
+    "TestRoom7"
+   ],
+   "size": [
+    32,
+    32
+   ],
+   "tileset": "24f757b9"
+  },
+  {
+   "row": 186,
+   "map": "map_180",
+   "scenes": [
+    "UmbralThrone"
+   ],
+   "size": [
+    50,
+    45
+   ],
+   "tileset": "d8ca1e6e"
+  },
+  {
+   "row": 187,
+   "map": "map_181",
+   "scenes": [
+    "UmbralFountain"
+   ],
+   "size": [
+    17,
+    16
+   ],
+   "tileset": "b1e3611a"
+  },
+  {
+   "row": 188,
+   "map": "map_182",
+   "scenes": [
+    "UmbralMaze"
+   ],
+   "size": [
+    40,
+    35
+   ],
+   "tileset": "2426f91d"
+  },
+  {
+   "row": 189,
+   "map": "map_183",
+   "scenes": [
+    "UmbralMemory"
+   ],
+   "size": [
+    20,
+    19
+   ],
+   "tileset": "1685274d"
+  },
+  {
+   "row": 190,
+   "map": "map_184",
+   "scenes": [
+    "UmbralCauseway"
+   ],
+   "size": [
+    16,
+    18
+   ],
+   "tileset": "b1e3611a"
+  },
+  {
+   "row": 191,
+   "map": "map_190",
+   "scenes": [
+    "UmbralBeacon"
+   ],
+   "size": [
+    17,
+    27
+   ],
+   "tileset": "b0a8ea0b"
+  },
+  {
+   "row": 192,
+   "map": "map_191",
+   "scenes": [
+    "UmbralCrossbone"
+   ],
+   "size": [
+    38,
+    34
+   ],
+   "tileset": "4cd56e32"
+  },
+  {
+   "row": 193,
+   "map": "map_192",
+   "scenes": [
+    "UmbralRitual"
+   ],
+   "size": [
+    34,
+    16
+   ],
+   "tileset": "ebd18931"
+  },
+  {
+   "row": 194,
+   "map": "map_editor_exporttrial",
+   "scenes": [
+    "EditorExportTrial"
+   ],
+   "size": [
+    40,
+    21
+   ],
+   "tileset": "97c34f50"
+  },
+  {
+   "row": 195,
+   "map": "map_harmel_chapel",
+   "scenes": [
+    "HarmelChapel"
+   ],
+   "size": [
+    16,
+    26
+   ],
+   "tileset": "d44ee6a0"
+  },
+  {
+   "row": 196,
+   "map": "alderwatch/exterior",
+   "scenes": [
+    "Alderwatch"
+   ],
+   "size": [
+    36,
+    41
+   ],
+   "tileset": "d57d27e3"
+  },
+  {
+   "row": 197,
+   "map": "alderwatch/village_inn",
+   "scenes": [
+    "AlderwatchInn"
+   ],
+   "size": [
+    23,
+    14
+   ],
+   "tileset": "6b78f6cd"
+  },
+  {
+   "row": 198,
+   "map": "alderwatch/village_item_shop",
+   "scenes": [
+    "AlderwatchItemShop"
+   ],
+   "size": [
+    18,
+    14
+   ],
+   "tileset": "69690262"
+  },
+  {
+   "row": 199,
+   "map": "alderwatch/village_hall",
+   "scenes": [
+    "AlderwatchHall"
+   ],
+   "size": [
+    15,
+    15
+   ],
+   "tileset": "7d785427"
+  },
+  {
+   "row": 200,
+   "map": "alderwatch/village_west_home",
+   "scenes": [
+    "AlderwatchWestHome"
+   ],
+   "size": [
+    15,
+    17
+   ],
+   "tileset": "cb8a1eef"
+  },
+  {
+   "row": 201,
+   "map": "alderwatch/village_weapon_shop",
+   "scenes": [
+    "AlderwatchWeaponShop"
+   ],
+   "size": [
+    15,
+    14
+   ],
+   "tileset": "2521086c"
+  },
+  {
+   "row": 202,
+   "map": "alderwatch/village_east_home",
+   "scenes": [
+    "AlderwatchEastHome"
+   ],
+   "size": [
+    17,
+    16
+   ],
+   "tileset": "01787ac7"
+  },
+  {
+   "row": 203,
+   "map": "alderwatch/village_south_home",
+   "scenes": [
+    "AlderwatchSouthHome"
+   ],
+   "size": [
+    16,
+    19
+   ],
+   "tileset": "15fc124e"
+  },
+  {
+   "row": 204,
+   "map": "map_editor_kalaysurveycavern",
+   "scenes": [
+    "KalaySurveyCavern"
+   ],
+   "size": [
+    24,
+    20
+   ],
+   "tileset": "61075e2e"
+  },
+  {
+   "row": 205,
+   "map": "map_editor_kalaysurveyentrancestudy",
+   "scenes": [
+    "SurveyCavernEntrance"
+   ],
+   "size": [
+    24,
+    22
+   ],
+   "tileset": "68ddc825"
+  },
+  {
+   "row": 206,
+   "map": "map_editor_kalaysurveyfloodedoriginal",
+   "scenes": [
+    "SurveyCavernFlooded"
+   ],
+   "size": [
+    34,
+    32
+   ],
+   "tileset": "e9c83bbc"
+  },
+  {
+   "row": 207,
+   "map": "map_editor_kalaysurveyexcavationoriginal",
+   "scenes": [
+    "SurveyCavernExcavation"
+   ],
+   "size": [
+    38,
+    36
+   ],
+   "tileset": "d4adf549"
+  },
+  {
+   "row": 208,
+   "map": "map_editor_kalaysurveyancientchamber",
+   "scenes": [
+    "SurveyCavernAncient"
+   ],
+   "size": [
+    30,
+    29
+   ],
+   "tileset": "659fece8"
+  },
+  {
+   "row": 209,
+   "map": "map_editor_kalaysurveyriftgolemsanctuary",
+   "scenes": [
+    "SurveyCavernSanctuary"
+   ],
+   "size": [
+    30,
+    26
+   ],
+   "tileset": "82568a34"
+  },
+  {
+   "row": 210,
+   "map": "map_editor_northroadwaystation",
+   "scenes": [
+    "NorthroadWaystation"
+   ],
+   "size": [
+    30,
+    26
+   ],
+   "tileset": "ff778af5"
+  },
+  {
+   "row": 211,
+   "map": "map_editor_northroadrefuge",
+   "scenes": [
+    "NorthroadRefuge"
+   ],
+   "size": [
+    20,
+    16
+   ],
+   "tileset": "a006e0f5"
+  },
+  {
+   "row": 212,
+   "map": "map_editor_northroadstorehouse",
+   "scenes": [
+    "NorthroadStorehouse"
+   ],
+   "size": [
+    18,
+    14
+   ],
+   "tileset": "9bebc0ba"
+  },
+  {
+   "row": 213,
+   "map": "map_editor_northroadhome",
+   "scenes": [
+    "NorthroadHome"
+   ],
+   "size": [
+    18,
+    14
+   ],
+   "tileset": "34d70128"
+  },
+  {
+   "row": 214,
+   "map": "map_editor_gaolintake",
+   "scenes": [
+    "GaolIntake"
+   ],
+   "size": [
+    28,
+    23
+   ],
+   "tileset": "db5550e8"
+  },
+  {
+   "row": 215,
+   "map": "map_editor_gaolward",
+   "scenes": [
+    "GaolWard"
+   ],
+   "size": [
+    44,
+    24
+   ],
+   "tileset": "4e007bda"
+  },
+  {
+   "row": 216,
+   "map": "map_editor_blackmere",
+   "scenes": [
+    "Blackmere"
+   ],
+   "size": [
+    30,
+    24
+   ],
+   "tileset": "f3466029"
+  },
+  {
+   "row": 217,
+   "map": "map_editor_blackmeredepot",
+   "scenes": [
+    "BlackmereDepot"
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "tileset": "3b94c29c"
+  },
+  {
+   "row": 218,
+   "map": "map_editor_blackmerehome",
+   "scenes": [
+    "BlackmereHome"
+   ],
+   "size": [
+    20,
+    15
+   ],
+   "tileset": "1434a1f2"
+  },
+  {
+   "row": 219,
+   "map": "map_editor_gaolarchive",
+   "scenes": [
+    "GaolArchive"
+   ],
+   "size": [
+    26,
+    22
+   ],
+   "tileset": "4e007bda"
+  },
+  {
+   "row": 220,
+   "map": "map_editor_ossuarygallery",
+   "scenes": [
+    "OssuaryGallery"
+   ],
+   "size": [
+    30,
+    23
+   ],
+   "tileset": "b37a1ada"
+  },
+  {
+   "row": 221,
+   "map": "map_editor_ossuaryvault",
+   "scenes": [
+    "OssuaryVault"
+   ],
+   "size": [
+    34,
+    20
+   ],
+   "tileset": "b37a1ada"
+  },
+  {
+   "row": 222,
+   "map": "map_editor_blackmere_clerkhome",
+   "scenes": [
+    "BlackmereClerkHome"
+   ],
+   "size": [
+    16,
+    19
+   ],
+   "tileset": "addec3ad"
+  },
+  {
+   "row": 223,
+   "map": "map_editor_blackmere_familyhome",
+   "scenes": [
+    "BlackmereFamilyHome"
+   ],
+   "size": [
+    20,
+    16
+   ],
+   "tileset": "94e12b99"
+  },
+  {
+   "row": 224,
+   "map": "map_editor_blackmere_workshop",
+   "scenes": [
+    "BlackmereWorkshop"
+   ],
+   "size": [
+    20,
+    17
+   ],
+   "tileset": "7371a45f"
+  },
+  {
+   "row": 225,
+   "map": "map_editor_mournhollow",
+   "scenes": [
+    "Mournhollow"
+   ],
+   "size": [
+    38,
+    24
+   ],
+   "tileset": "0b78f8c3"
+  },
+  {
+   "row": 226,
+   "map": "map_editor_mournhollowrecords",
+   "scenes": [
+    "MournhollowRecords"
+   ],
+   "size": [
+    24,
+    14
+   ],
+   "tileset": "a72c33a8"
+  },
+  {
+   "row": 227,
+   "map": "map_editor_mournhollowcottage",
+   "scenes": [
+    "MournhollowCottage"
+   ],
+   "size": [
+    16,
+    19
+   ],
+   "tileset": "19ef876b"
+  },
+  {
+   "row": 228,
+   "map": "map_editor_mournhollowhome",
+   "scenes": [
+    "MournhollowHome"
+   ],
+   "size": [
+    20,
+    16
+   ],
+   "tileset": "b0e28286"
+  },
+  {
+   "row": 229,
+   "map": "map_editor_mournhollowprovisioner",
+   "scenes": [
+    "MournhollowProvisioner"
+   ],
+   "size": [
+    26,
+    17
+   ],
+   "tileset": "4d50254a"
+  },
+  {
+   "row": 230,
+   "map": "map_editor_parishexterior",
+   "scenes": [
+    "ForsakenParish"
+   ],
+   "size": [
+    36,
+    32
+   ],
+   "tileset": "6a9b6a56"
+  },
+  {
+   "row": 231,
+   "map": "map_editor_parishhall",
+   "scenes": [
+    "ForsakenParishHall"
+   ],
+   "size": [
+    22,
+    20
+   ],
+   "tileset": "5531b542"
+  },
+  {
+   "row": 232,
+   "map": "map_editor_veilrestexterior",
+   "scenes": [
+    "Veilrest"
+   ],
+   "size": [
+    34,
+    30
+   ],
+   "tileset": "7f9da260"
+  },
+  {
+   "row": 233,
+   "map": "map_editor_veilrestinfirmary",
+   "scenes": [
+    "VeilrestInfirmary"
+   ],
+   "size": [
+    22,
+    18
+   ],
+   "tileset": "5b5eb3e1"
+  },
+  {
+   "row": 234,
+   "map": "map_editor_parishreaderhome",
+   "scenes": [
+    "ParishReaderHome"
+   ],
+   "size": [
+    16,
+    19
+   ],
+   "tileset": "1d4ee392"
+  },
+  {
+   "row": 235,
+   "map": "map_editor_parishshelter",
+   "scenes": [
+    "ParishShelter"
+   ],
+   "size": [
+    18,
+    14
+   ],
+   "tileset": "abf7a89d"
+  },
+  {
+   "row": 236,
+   "map": "map_editor_aqueductgallery",
+   "scenes": [
+    "AqueductGallery"
+   ],
+   "size": [
+    32,
+    28
+   ],
+   "tileset": "fe3bfb95"
+  },
+  {
+   "row": 237,
+   "map": "map_editor_aqueductregulator",
+   "scenes": [
+    "AqueductRegulator"
+   ],
+   "size": [
+    24,
+    20
+   ],
+   "tileset": "feb3cb45"
+  },
+  {
+   "row": 238,
+   "map": "map_editor_parishmenderhome",
+   "scenes": [
+    "ParishMenderHome"
+   ],
+   "size": [
+    16,
+    16
+   ],
+   "tileset": "e9ca8264"
+  },
+  {
+   "row": 239,
+   "map": "map_editor_parishpantry",
+   "scenes": [
+    "ParishPantry"
+   ],
+   "size": [
+    16,
+    16
+   ],
+   "tileset": "8f939e1e"
+  },
+  {
+   "row": 240,
+   "map": "map_editor_veilrestfamilyhome",
+   "scenes": [
+    "VeilrestFamilyHome"
+   ],
+   "size": [
+    20,
+    17
+   ],
+   "tileset": "e587fab9"
+  },
+  {
+   "row": 241,
+   "map": "map_editor_veilrestprovisioner",
+   "scenes": [
+    "VeilrestProvisioner"
+   ],
+   "size": [
+    20,
+    17
+   ],
+   "tileset": "150dd665"
+  },
+  {
+   "row": 242,
+   "map": "map_editor_veilrestkitchen",
+   "scenes": [
+    "VeilrestKitchen"
+   ],
+   "size": [
+    20,
+    18
+   ],
+   "tileset": "95a692d7"
+  },
+  {
+   "row": 243,
+   "map": "map_editor_veilrestlodging",
+   "scenes": [
+    "VeilrestLodging"
+   ],
+   "size": [
+    15,
+    18
+   ],
+   "tileset": "a0b8a23d"
+  },
+  {
+   "row": 244,
+   "map": "fab_port_veylan",
+   "scenes": [
+    "NorthroadPortVeylan"
+   ],
+   "size": [
+    36,
+    30
+   ],
+   "tileset": "018144b4"
+  },
+  {
+   "row": 245,
+   "map": "fab_veylan_storehouse",
+   "scenes": [
+    "NorthroadVeylanStorehouse"
+   ],
+   "size": [
+    18,
+    16
+   ],
+   "tileset": "689a8764"
+  },
+  {
+   "row": 246,
+   "map": "fab_veylan_lodging",
+   "scenes": [
+    "NorthroadVeylanLodging"
+   ],
+   "size": [
+    18,
+    16
+   ],
+   "tileset": "689a8764"
+  },
+  {
+   "row": 247,
+   "map": "map_editor_mournholloweasthome",
+   "scenes": [
+    "MournhollowEastHome"
+   ],
+   "size": [
+    20,
+    16
+   ],
+   "tileset": "b0e28286"
+  },
+  {
+   "row": 248,
+   "map": "fab_veylan_netmaker",
+   "scenes": [
+    "NorthroadVeylanNetmaker"
+   ],
+   "size": [
+    14,
+    13
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 249,
+   "map": "fab_veylan_quay_home",
+   "scenes": [
+    "NorthroadVeylanQuayHome"
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 250,
+   "map": "fab_veylan_pilot_home",
+   "scenes": [
+    "NorthroadVeylanPilotHome"
+   ],
+   "size": [
+    13,
+    12
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 251,
+   "map": "fab_rift_nexus",
+   "scenes": [
+    "UmbralNexus"
+   ],
+   "size": [
+    40,
+    42
+   ],
+   "tileset": "2fbccab3"
+  },
+  {
+   "row": 252,
+   "map": "fab_rift_fractured",
+   "scenes": [
+    "UmbralFractured"
+   ],
+   "size": [
+    44,
+    42
+   ],
+   "tileset": "b70fd6f7"
+  },
+  {
+   "row": 253,
+   "map": "fab_rift_archive",
+   "scenes": [
+    "UmbralArchive"
+   ],
+   "size": [
+    48,
+    38
+   ],
+   "tileset": "99dd8be1"
+  },
+  {
+   "row": 254,
+   "map": "fab_forbidden_sanctum",
+   "scenes": [
+    "ForbiddenSanctum"
+   ],
+   "size": [
+    48,
+    42
+   ],
+   "tileset": "b04653c1"
+  },
+  {
+   "row": 255,
+   "map": "fab_observatory_desert_hall",
+   "scenes": [
+    "ObservatoryHall"
+   ],
+   "size": [
+    48,
+    32
+   ],
+   "tileset": "442d24c5"
+  },
+  {
+   "row": 256,
+   "map": "fab_observatory_desert_summit",
+   "error": "fab_observatory_desert_summit@256: parallax/drifting layers unsupported"
+  },
+  {
+   "row": 257,
+   "map": "fab_hr_f1",
+   "scenes": [
+    "HollowRootsF1"
+   ],
+   "size": [
+    50,
+    40
+   ],
+   "tileset": "c9121dcf"
+  },
+  {
+   "row": 258,
+   "map": "fab_hr_f2",
+   "scenes": [
+    "HollowRootsF2"
+   ],
+   "size": [
+    52,
+    34
+   ],
+   "tileset": "ea1dba0e"
+  },
+  {
+   "row": 259,
+   "map": "fab_hr_f3",
+   "scenes": [
+    "HollowRootsF3"
+   ],
+   "size": [
+    52,
+    36
+   ],
+   "tileset": "e40b179c"
+  },
+  {
+   "row": 260,
+   "map": "fab_moonlight_keeper_home",
+   "scenes": [
+    "NorthroadMoonlightKeeperHome"
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "tileset": "2440235b"
+  },
+  {
+   "row": 261,
+   "map": "fab_moonlight_inn",
+   "scenes": [
+    "NorthroadMoonlightInn"
+   ],
+   "size": [
+    17,
+    13
+   ],
+   "tileset": "2440235b"
+  },
+  {
+   "row": 262,
+   "map": "fab_moonlight_western_home",
+   "scenes": [
+    "NorthroadMoonlightWesternHome"
+   ],
+   "size": [
+    13,
+    12
+   ],
+   "tileset": "2440235b"
+  },
+  {
+   "row": 263,
+   "map": "fab_moonlight_eastern_home",
+   "scenes": [
+    "NorthroadMoonlightEasternHome"
+   ],
+   "size": [
+    14,
+    13
+   ],
+   "tileset": "2440235b"
+  },
+  {
+   "row": 264,
+   "map": "fab_moonlightmeeting",
+   "scenes": [
+    "NorthroadMoonlightMeetingHouse"
+   ],
+   "size": [
+    20,
+    18
+   ],
+   "tileset": "6629f7ec"
+  },
+  {
+   "row": 265,
+   "map": "fab_moonlightvillage",
+   "scenes": [
+    "NorthroadMoonlightVillage"
+   ],
+   "size": [
+    36,
+    32
+   ],
+   "tileset": "42256fec"
+  },
+  {
+   "row": 266,
+   "map": "fab_nythera_access",
+   "scenes": [
+    "NorthroadNytheraAccess"
+   ],
+   "size": [
+    32,
+    28
+   ],
+   "tileset": "8d72b78e"
+  },
+  {
+   "row": 267,
+   "map": "fab_nythera_reflection",
+   "scenes": [
+    "NorthroadNytheraReflection"
+   ],
+   "size": [
+    36,
+    32
+   ],
+   "tileset": "67ba91c3"
+  },
+  {
+   "row": 268,
+   "map": "fab_nythera_spillway",
+   "scenes": [
+    "NorthroadNytheraSpillway"
+   ],
+   "size": [
+    36,
+    32
+   ],
+   "tileset": "a1673dfb"
+  },
+  {
+   "row": 269,
+   "map": "fab_nythera_receiver",
+   "scenes": [
+    "NorthroadNytheraReceiver"
+   ],
+   "size": [
+    36,
+    30
+   ],
+   "tileset": "6ce05d68"
+  },
+  {
+   "row": 270,
+   "map": "fab_observatory_ascent",
+   "scenes": [
+    "ObservatoryAscent"
+   ],
+   "size": [
+    32,
+    20
+   ],
+   "tileset": "e57b9ebe"
+  },
+  {
+   "row": 271,
+   "map": "fab_observatory_exterior",
+   "scenes": [
+    "ObservatoryExterior"
+   ],
+   "size": [
+    32,
+    36
+   ],
+   "tileset": "5c80886e"
+  },
+  {
+   "row": 272,
+   "map": "fab_gaol_service_lower",
+   "scenes": [
+    "GaolServiceLower"
+   ],
+   "size": [
+    36,
+    32
+   ],
+   "tileset": "48416445"
+  },
+  {
+   "row": 273,
+   "map": "fab_eldermere",
+   "scenes": [
+    "NorthroadEldermere"
+   ],
+   "size": [
+    42,
+    34
+   ],
+   "tileset": "37a0d2a9"
+  },
+  {
+   "row": 274,
+   "map": "fab_eldermere_in01",
+   "scenes": [
+    "NorthroadEldermereIn01"
+   ],
+   "size": [
+    18,
+    16
+   ],
+   "tileset": "689a8764"
+  },
+  {
+   "row": 275,
+   "map": "fab_eldermere_in02",
+   "scenes": [
+    "NorthroadEldermereIn02"
+   ],
+   "size": [
+    20,
+    19
+   ],
+   "tileset": "689a8764"
+  },
+  {
+   "row": 276,
+   "map": "fab_eldermere_in03",
+   "scenes": [
+    "NorthroadEldermereIn03"
+   ],
+   "size": [
+    18,
+    15
+   ],
+   "tileset": "689a8764"
+  },
+  {
+   "row": 277,
+   "map": "fab_eldermere_in04",
+   "scenes": [
+    "NorthroadEldermereIn04"
+   ],
+   "size": [
+    20,
+    16
+   ],
+   "tileset": "0dffa7f8"
+  },
+  {
+   "row": 278,
+   "map": "fab_eldermere_in05",
+   "scenes": [
+    "NorthroadEldermereIn05"
+   ],
+   "size": [
+    18,
+    16
+   ],
+   "tileset": "0dffa7f8"
+  },
+  {
+   "row": 279,
+   "map": "fab_eldermere_in06",
+   "scenes": [
+    "NorthroadEldermereIn06"
+   ],
+   "size": [
+    18,
+    16
+   ],
+   "tileset": "689a8764"
+  },
+  {
+   "row": 280,
+   "map": "fab_caer_vareth",
+   "scenes": [
+    "NorthroadCaerVareth"
+   ],
+   "size": [
+    52,
+    38
+   ],
+   "tileset": "1e17640c"
+  },
+  {
+   "row": 281,
+   "map": "fab_caer_vareth_in01",
+   "scenes": [
+    "NorthroadCaerVarethIn01"
+   ],
+   "size": [
+    14,
+    13
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 282,
+   "map": "fab_caer_vareth_in02",
+   "scenes": [
+    "NorthroadCaerVarethIn02"
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 283,
+   "map": "fab_caer_vareth_in03",
+   "scenes": [
+    "NorthroadCaerVarethIn03"
+   ],
+   "size": [
+    19,
+    16
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 284,
+   "map": "fab_caer_vareth_in04",
+   "scenes": [
+    "NorthroadCaerVarethIn04"
+   ],
+   "size": [
+    13,
+    12
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 285,
+   "map": "fab_caer_vareth_in05",
+   "scenes": [
+    "NorthroadCaerVarethIn05"
+   ],
+   "size": [
+    14,
+    13
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 286,
+   "map": "fab_caer_vareth_in06",
+   "scenes": [
+    "NorthroadCaerVarethIn06"
+   ],
+   "size": [
+    17,
+    13
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 287,
+   "map": "fab_caer_vareth_in07",
+   "scenes": [
+    "NorthroadCaerVarethIn07"
+   ],
+   "size": [
+    17,
+    16
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 288,
+   "map": "fab_caer_vareth_in08",
+   "scenes": [
+    "NorthroadCaerVarethIn08"
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 289,
+   "map": "fab_caer_vareth_in09",
+   "scenes": [
+    "NorthroadCaerVarethIn09"
+   ],
+   "size": [
+    19,
+    16
+   ],
+   "tileset": "1c3e8777"
+  },
+  {
+   "row": 290,
+   "map": "fab_dunrath_citadel_f1",
+   "scenes": [
+    "NorthroadDunrathCitadelF1"
+   ],
+   "size": [
+    52,
+    44
+   ],
+   "tileset": "4e007bda"
+  },
+  {
+   "row": 291,
+   "map": "fab_dunrath_citadel_f2",
+   "scenes": [
+    "NorthroadDunrathCitadelF2"
+   ],
+   "size": [
+    52,
+    44
+   ],
+   "tileset": "4e007bda"
+  },
+  {
+   "row": 292,
+   "map": "fab_dunrath_citadel_f3",
+   "scenes": [
+    "NorthroadDunrathCitadelF3"
+   ],
+   "size": [
+    52,
+    44
+   ],
+   "tileset": "4e007bda"
+  },
+  {
+   "row": 293,
+   "map": "fab_hollow_crown_f1",
+   "scenes": [
+    "NorthroadHollowCrownF1"
+   ],
+   "size": [
+    48,
+    40
+   ],
+   "tileset": "4cd56e32"
+  },
+  {
+   "row": 294,
+   "map": "fab_hollow_crown_f2",
+   "scenes": [
+    "NorthroadHollowCrownF2"
+   ],
+   "size": [
+    48,
+    40
+   ],
+   "tileset": "4cd56e32"
+  },
+  {
+   "row": 295,
+   "map": "fab_sepulcher_f1",
+   "scenes": [
+    "NorthroadSepulcherF1"
+   ],
+   "size": [
+    48,
+    40
+   ],
+   "tileset": "4cd56e32"
+  },
+  {
+   "row": 296,
+   "map": "fab_sepulcher_f2",
+   "scenes": [
+    "NorthroadSepulcherF2"
+   ],
+   "size": [
+    48,
+    40
+   ],
+   "tileset": "4cd56e32"
+  },
+  {
+   "row": 297,
+   "map": "fab_gaol_detention",
+   "scenes": [
+    "GaolDetention"
+   ],
+   "size": [
+    44,
+    40
+   ],
+   "tileset": "4e007bda"
+  }
+ ]
+}

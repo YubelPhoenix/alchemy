@@ -1,0 +1,4 @@
+Field_FabGaolDetention: 3 finding(s) | evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance
+  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(6,28)  blocked cell art matches an adjacent walkable cell (100%); 4 walkable neighbours
+  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(34,28)  blocked cell art matches an adjacent walkable cell (100%); 4 walkable neighbours
+  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(35,6)  blocked cell art matches an adjacent walkable cell (89%); 4 walkable neighbours

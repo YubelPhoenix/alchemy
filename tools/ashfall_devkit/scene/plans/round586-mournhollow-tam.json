@@ -1,0 +1,52 @@
+{
+  "name": "Mournhollow_TamAccount",
+  "doc": "Full-party drawing-present path; integrated guard preserves the released gate, fallback and repeat.",
+  "scene": "SceneId_GaolWard",
+  "map": "Field_EditorGaolWard",
+  "actors": [
+    "ACTOR_FIRST_PLACED",
+    "ACTOR_MIA",
+    "ACTOR_GARET",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgMournhollowTamMorning"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgMournhollowTamMia",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgMournhollowTamFlour"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgMournhollowTamShowDrawing"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgMournhollowTamDrawing"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgMournhollowTamEscape"
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgMournhollowTamGaret",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgMournhollowTamFather"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgMournhollowTamTrail"
+    }
+  ]
+}

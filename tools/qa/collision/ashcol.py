@@ -59,6 +59,52 @@ def audit(m, known=None):
                 if not any((x['gx'], x['gz']) == tuple(c) for x in out) and m.kind(m.cell(*c)) == 'blocked': miss.append(dict(id=kn['id'], cell=c))
     return out, miss
 
+def approach_plan(m, findings, all_approaches=False):
+    """Keep every candidate, even those with no testable neighbouring anchor. No automatic edits."""
+    directions = dict(sim.CARD)
+    if all_approaches:
+        directions.update(SE=(2,1,1), SW=(6,-1,1), NW=(10,-1,-1), NE=(14,1,-1))
+    probes=[]; unplanned=[]
+    for finding in findings:
+        gx,gz=finding['gx'],finding['gz']; count=0
+        for d,(_,dx,dz) in directions.items():
+            fx,fz=gx-dx,gz-dz
+            if not m.in_bounds(fx,fz) or m.kind(m.cell(fx,fz)) not in ('walkable','event','elevation'):
+                continue
+            name=f'observe_{gx}_{gz}' + (f'_{d}' if all_approaches else '')
+            probes.append(dict(name=name, **{'from':[fx,fz]}, dir=d, expect='observe', cls=finding['cls'], kind=finding['kind'], target=[gx,gz]))
+            count+=1
+            if not all_approaches: break
+        if not count: unplanned.append(dict(cell=[gx,gz],kind=finding['kind'],reason='no walkable neighbouring anchor'))
+    return probes,unplanned
+
+
+def reconcile_approaches(plan, report, identity):
+    """Classify exact-build traversal evidence per target. An observation is not art/collision approval."""
+    if report.get('identity') != identity or identity.get('mode') != 'diagnostic':
+        raise ValueError('native report identity differs from exact plan, map, build or save')
+    groups={}; expected={p['name'] for p in plan['probes']}
+    if len(expected)!=len(plan['probes']) or set(report.get('probes',{}))-expected:
+        raise ValueError('unexpected or duplicate probe names')
+    for p in plan['probes']:
+        if 'target' not in p: raise ValueError('use a triage approach plan with target cells')
+        r=report.get('probes',{}).get(p['name'],{})
+        if r and (r.get('cell')!=p['from'] or r.get('dir')!=p['dir'] or r.get('expect')!=p.get('expect','predicted')):
+            raise ValueError('report probe metadata differs from plan: '+p['name'])
+        decisive=r.get('status') in ('observed','passed','failed') and type(r.get('enters')) is bool
+        row=dict(name=p['name'],direction=p['dir'],observation=('entered' if r['enters'] else 'blocked') if decisive else 'unverified',model_agrees=r.get('model_agrees') if decisive else None, note=r.get('note'))
+        groups.setdefault(tuple(p['target']),[]).append(row)
+    results=[]
+    for cell,rows in sorted(groups.items()):
+        observed={r['observation'] for r in rows}-{'unverified'}
+        complete=all(r['observation']!='unverified' for r in rows)
+        status='unverified' if not observed else 'mixed' if len(observed)>1 else next(iter(observed))
+        results.append(dict(cell=list(cell),observation=status,coverage='complete' if complete else 'partial',approaches=rows,model_disagreement=any(r['model_agrees'] is False for r in rows),disposition='review-required'))
+    for u in plan.get('unplanned',[]):
+        results.append(dict(cell=u['cell'],observation='unverified',coverage='none',approaches=[],disposition='review-required',reason=u['reason']))
+    return dict(identity=identity,results=results,evidence='Exact-build diagnostic movement only; artwork intent and actor interference require independent review. No finding automatically cleared.')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == 'textbox':
@@ -73,7 +119,8 @@ def main(argv=None):
     p = add('audit'); p.add_argument('map'); p.add_argument('--json'); p.add_argument('--png'); p.add_argument('--known'); p.add_argument('--min-class', default='heuristic'); p.add_argument('--strict-exit', action='store_true', help='exit 1 if any probable/confirmed finding or missed known defect')
     p = add('inspect'); p.add_argument('map'); p.add_argument('gx', type=int); p.add_argument('gz', type=int)
     p = add('edit'); p.add_argument('map'); p.add_argument('--set', action='append', default=[]); p.add_argument('--spec'); p.add_argument('--apply', action='store_true'); p.add_argument('--before-after')
-    p = add('plan'); p.add_argument('map'); p.add_argument('--out', required=True); p.add_argument('--min-class', default='probable'); p.add_argument('--scene'); p.add_argument('--known'); p.add_argument('--max', type=int, default=40); p.add_argument('--sweep', help='x0,z0,x1,z1 grid rectangle: probe every walkable cell edge E and S (predicted-vs-observed coverage sweep)')
+    p = add('plan'); p.add_argument('map'); p.add_argument('--out', required=True); p.add_argument('--min-class', default='probable'); p.add_argument('--scene'); p.add_argument('--known'); p.add_argument('--max', type=int, default=40); p.add_argument('--all-approaches', action='store_true', help='include every cardinal and diagonal approach, preserve unplanned candidates'); p.add_argument('--sweep', help='x0,z0,x1,z1 grid rectangle: probe every walkable cell edge E and S (predicted-vs-observed coverage sweep)')
+    p = add('reconcile'); p.add_argument('map'); p.add_argument('--plan', required=True); p.add_argument('--report', required=True); p.add_argument('--rom', required=True); p.add_argument('--elf', required=True); p.add_argument('--save', required=True); p.add_argument('--json', required=True)
     p = add('undo'); p.add_argument('map')
     p = add('reach'); p.add_argument('map'); p.add_argument('--config', required=True); p.add_argument('--png'); p.add_argument('--json')
     p = add('serve'); p.add_argument('map', nargs='?'); p.add_argument('--port', type=int, default=8770)
@@ -130,12 +177,17 @@ def main(argv=None):
                             _, dx, dz = sim.CARD[d]
                             if m.in_bounds(x + dx, z + dz): probes.append(dict(name=f'sweep_{x}_{z}_{d}', **{'from': [x, z]}, dir=d, expect='predicted'))
             Path(a.out).write_text(json.dumps(dict(name='sweep_' + m.label, map=a.map, start=dict(scene=a.scene or 'SceneId_FILL_ME_IN', entrance=1, flags=[]), probes=probes, limits=dict(total_s=3600, probe_s=40, presses=8)), indent=1)); print(f'wrote {a.out}: {len(probes)} sweep probes'); return 0
-        for x in f:
-            for d, (_, dx, dz) in sim.CARD.items():
-                fx, fz = x['gx'] - dx, x['gz'] - dz
-                if walk(fx, fz): probes.append(dict(name=f"observe_{x['gx']}_{x['gz']}", **{'from': [fx, fz]}, dir=d, expect='observe', cls=x['cls'], kind=x['kind'])); break
-        Path(a.out).write_text(json.dumps(dict(name='triage_' + m.label, map=a.map, start=dict(scene=a.scene or 'SceneId_FILL_ME_IN', entrance=1, flags=[]), probes=probes, limits=dict(total_s=900, probe_s=40, presses=8)), indent=1))
-        print(f'wrote {a.out}: {len(probes)} observe probes (edit start.scene; run with traverse)')
+        probes,unplanned=approach_plan(m,f,a.all_approaches)
+        Path(a.out).write_text(json.dumps(dict(name='triage_' + m.label, map=a.map, start=dict(scene=a.scene or 'SceneId_FILL_ME_IN', entrance=1, flags=[]), probes=probes, unplanned=unplanned, limits=dict(total_s=900, probe_s=40, presses=8)), indent=1))
+        print(f'wrote {a.out}: {len(probes)} observe probes, {len(unplanned)} unplanned candidates (edit start.scene; run with traverse)')
+    elif a.cmd == 'reconcile':
+        import traverse
+        identity=dict(schema=2,plan_sha256=traverse.digest(a.plan),map_sha256=traverse.digest(m.grid_path),mode='diagnostic',rom_sha256=traverse.digest(a.rom),elf_sha256=traverse.digest(a.elf),base_save_sha256=traverse.digest(a.save))
+        try:
+            r=reconcile_approaches(json.loads(Path(a.plan).read_text()),json.loads(Path(a.report).read_text()),identity)
+        except ValueError as e:
+            print('reconcile refused:', e); return 1
+        Path(a.json).write_text(json.dumps(r,indent=1)); print(f"wrote {a.json}: {len(r['results'])} cells, all retain independent review requirement")
     elif a.cmd == 'undo':
         print(json.dumps(edit.undo(m), indent=1))
     elif a.cmd == 'reach':

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/data/ashfall-recovery/ashfall/tools/ashfall_devkit/runner/endgame_fixture.py", line 185, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/ashfall-recovery/ashfall/tools/ashfall_devkit/runner/endgame_fixture.py", line 181, in main
+    data,report=generate(a.rom.read_bytes(),symbols,a.base.read_bytes(),a.level,a.djinn,a.seed)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/ashfall-recovery/ashfall/tools/ashfall_devkit/runner/endgame_fixture.py", line 85, in generate
+    raise ValueError('require adult Isaac/Garet/Ivan/Mia in native order')
+ValueError: require adult Isaac/Garet/Ivan/Mia in native order

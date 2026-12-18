@@ -1,0 +1,1318 @@
+{
+  "status": "detached_static_pass",
+  "profile": "caer-vareth-regional-preview",
+  "map": "fab_caer_vareth",
+  "map_row": 280,
+  "bounds": [
+    832,
+    608
+  ],
+  "clock_enabled_source": false,
+  "dependencies": {
+    "games/tbs/src/map/fab_caer_vareth/metatiles.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/shapes.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/map.txt": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/tileset_anims.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/blend.tsv": [
+      280
+    ],
+    "games/tbs/src/graphics/tileset/palettes/pal_25.png": [
+      122,
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_a.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_b.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_c.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_d.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ]
+  },
+  "allocations": [
+    {
+      "phase": "dawn",
+      "grade": 128,
+      "owner": "ambient",
+      "load": "normal",
+      "active": [
+        {
+          "id": "window-1",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-2",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-3",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-4",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-5",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-6",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "roof-smoke-preview",
+          "kind": "smoke",
+          "count": 3,
+          "priority": 50
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "kind": "soundscape",
+          "count": 1,
+          "priority": 30
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 16,
+        "tiles": 96,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 80
+      },
+      "used": {
+        "obj": 3,
+        "tiles": 6,
+        "palette": 6,
+        "blend": 0,
+        "audio": 1,
+        "work": 30
+      },
+      "remaining": {
+        "obj": 13,
+        "tiles": 90,
+        "palette": 10,
+        "blend": 1,
+        "audio": 0,
+        "work": 50
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "dawn",
+      "grade": 128,
+      "owner": "ambient",
+      "load": "strained",
+      "active": [
+        {
+          "id": "window-1",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-2",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-3",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-4",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-5",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-6",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "roof-smoke-preview",
+          "kind": "smoke",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 8,
+        "tiles": 48,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 40
+      },
+      "used": {
+        "obj": 3,
+        "tiles": 6,
+        "palette": 6,
+        "blend": 0,
+        "audio": 0,
+        "work": 27
+      },
+      "remaining": {
+        "obj": 5,
+        "tiles": 42,
+        "palette": 2,
+        "blend": 0,
+        "audio": 0,
+        "work": 13
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "dawn",
+      "grade": 128,
+      "owner": "ambient",
+      "load": "critical",
+      "active": [],
+      "dropped": [
+        {
+          "id": "window-1",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-2",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-3",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-4",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-5",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-6",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "day",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "normal",
+      "active": [
+        {
+          "id": "roof-smoke-preview",
+          "kind": "smoke",
+          "count": 3,
+          "priority": 50
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "kind": "soundscape",
+          "count": 1,
+          "priority": 30
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 16,
+        "tiles": 96,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 80
+      },
+      "used": {
+        "obj": 3,
+        "tiles": 6,
+        "palette": 0,
+        "blend": 0,
+        "audio": 1,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 13,
+        "tiles": 90,
+        "palette": 16,
+        "blend": 1,
+        "audio": 0,
+        "work": 68
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "day",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "strained",
+      "active": [
+        {
+          "id": "roof-smoke-preview",
+          "kind": "smoke",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 8,
+        "tiles": 48,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 40
+      },
+      "used": {
+        "obj": 3,
+        "tiles": 6,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 9
+      },
+      "remaining": {
+        "obj": 5,
+        "tiles": 42,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 31
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "day",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "critical",
+      "active": [],
+      "dropped": [
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "dusk",
+      "grade": 128,
+      "owner": "ambient",
+      "load": "normal",
+      "active": [
+        {
+          "id": "window-1",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-2",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-3",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-4",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-5",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-6",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "market-lantern-preview",
+          "kind": "lantern",
+          "count": 1,
+          "priority": 60
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "kind": "firefly",
+          "count": 4,
+          "priority": 50
+        },
+        {
+          "id": "roof-smoke-preview",
+          "kind": "smoke",
+          "count": 3,
+          "priority": 50
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "kind": "soundscape",
+          "count": 1,
+          "priority": 30
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 16,
+        "tiles": 96,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 80
+      },
+      "used": {
+        "obj": 8,
+        "tiles": 16,
+        "palette": 6,
+        "blend": 0,
+        "audio": 1,
+        "work": 45
+      },
+      "remaining": {
+        "obj": 8,
+        "tiles": 80,
+        "palette": 10,
+        "blend": 1,
+        "audio": 0,
+        "work": 35
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "dusk",
+      "grade": 128,
+      "owner": "ambient",
+      "load": "strained",
+      "active": [
+        {
+          "id": "window-1",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-2",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-3",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-4",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-5",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-6",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "market-lantern-preview",
+          "kind": "lantern",
+          "count": 1,
+          "priority": 60
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "kind": "firefly",
+          "count": 4,
+          "priority": 50
+        },
+        {
+          "id": "roof-smoke-preview",
+          "kind": "smoke",
+          "count": 2,
+          "priority": 50
+        }
+      ],
+      "dropped": [
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 2,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 8,
+        "tiles": 48,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 40
+      },
+      "used": {
+        "obj": 7,
+        "tiles": 14,
+        "palette": 6,
+        "blend": 0,
+        "audio": 0,
+        "work": 39
+      },
+      "remaining": {
+        "obj": 1,
+        "tiles": 34,
+        "palette": 2,
+        "blend": 0,
+        "audio": 0,
+        "work": 1
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "dusk",
+      "grade": 128,
+      "owner": "ambient",
+      "load": "critical",
+      "active": [],
+      "dropped": [
+        {
+          "id": "window-1",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-2",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-3",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-4",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-5",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-6",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "market-lantern-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "requested": 4,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "night",
+      "grade": 256,
+      "owner": "ambient",
+      "load": "normal",
+      "active": [
+        {
+          "id": "window-1",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-2",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-3",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-4",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-5",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-6",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "market-lantern-preview",
+          "kind": "lantern",
+          "count": 1,
+          "priority": 60
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "kind": "firefly",
+          "count": 4,
+          "priority": 50
+        },
+        {
+          "id": "roof-smoke-preview",
+          "kind": "smoke",
+          "count": 3,
+          "priority": 50
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "kind": "soundscape",
+          "count": 1,
+          "priority": 30
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 16,
+        "tiles": 96,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 80
+      },
+      "used": {
+        "obj": 8,
+        "tiles": 16,
+        "palette": 6,
+        "blend": 0,
+        "audio": 1,
+        "work": 45
+      },
+      "remaining": {
+        "obj": 8,
+        "tiles": 80,
+        "palette": 10,
+        "blend": 1,
+        "audio": 0,
+        "work": 35
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "night",
+      "grade": 256,
+      "owner": "ambient",
+      "load": "strained",
+      "active": [
+        {
+          "id": "window-1",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-2",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-3",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-4",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-5",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "window-6",
+          "kind": "window",
+          "count": 1,
+          "priority": 90
+        },
+        {
+          "id": "market-lantern-preview",
+          "kind": "lantern",
+          "count": 1,
+          "priority": 60
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "kind": "firefly",
+          "count": 4,
+          "priority": 50
+        },
+        {
+          "id": "roof-smoke-preview",
+          "kind": "smoke",
+          "count": 2,
+          "priority": 50
+        }
+      ],
+      "dropped": [
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 2,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 8,
+        "tiles": 48,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 40
+      },
+      "used": {
+        "obj": 7,
+        "tiles": 14,
+        "palette": 6,
+        "blend": 0,
+        "audio": 0,
+        "work": 39
+      },
+      "remaining": {
+        "obj": 1,
+        "tiles": 34,
+        "palette": 2,
+        "blend": 0,
+        "audio": 0,
+        "work": 1
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "night",
+      "grade": 256,
+      "owner": "ambient",
+      "load": "critical",
+      "active": [],
+      "dropped": [
+        {
+          "id": "window-1",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-2",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-3",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-4",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-5",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-6",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "market-lantern-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "requested": 4,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    }
+  ],
+  "owners": [
+    {
+      "phase": "dusk",
+      "grade": 128,
+      "owner": "script",
+      "load": "normal",
+      "active": [],
+      "dropped": [
+        {
+          "id": "window-1",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-2",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-3",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-4",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-5",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-6",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "market-lantern-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "requested": 4,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "dusk",
+      "grade": 128,
+      "owner": "ui",
+      "load": "normal",
+      "active": [],
+      "dropped": [
+        {
+          "id": "window-1",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-2",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-3",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-4",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-5",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-6",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "market-lantern-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "requested": 4,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "dusk",
+      "grade": 128,
+      "owner": "transition",
+      "load": "normal",
+      "active": [],
+      "dropped": [
+        {
+          "id": "window-1",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-2",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-3",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-4",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-5",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "window-6",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "market-lantern-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "evening-fireflies-preview",
+          "requested": 4,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "roof-smoke-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "fountain-sound-candidate",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    }
+  ],
+  "runtime_status": "not_registered",
+  "native_status": "unverified",
+  "preview_scope": "symbolic placement overlay on real source map; not native rendering",
+  "profile_sha256": "42b8ee81371c8ec2fbedb75595c00e22b92f16f258981fca7b8089af88f0c7c6"
+}

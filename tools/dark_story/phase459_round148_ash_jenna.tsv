@@ -1,0 +1,10 @@
+# Round 148: existing optional Ash Jenna scenes, no new IDs. Rows already registered elsewhere remain in their original TSV.
+11577	MsgWeyardAshLeadMan	She sent me to find you.\nShe said your friend\nhad got away.{end_wait}
+11578	MsgWeyardAshLeadBait	Jenna's just outside\ntown, Isaac. Hurry!\nShe wants you alone.{end_wait}
+11579	MsgWeyardAshLeadGaret	Isaac, wait! Since when\ndo we take her word\nfor anything?{end_wait}
+11580	MsgWeyardAshLeadDoubt	But... You told me\nyou'd seen her!\nWas that a lie?{end_wait}
+11619	MsgWeyardAshLeadConsequenceIsaac	That man in Tolbi...\nHe apologized to us.{page_break}All he wanted to do\nwas help us find Jenna.{end_wait}
+11620	MsgWeyardAshLeadConsequenceJenna	Next time a stranger\ncalls out her name,\nwill you even turn?{end_wait}
+12967	MsgWeyardAshDockIsaac	So it was just a rumor.\nYou wanted him to lie\nabout seeing her.{end_wait}
+12968	MsgWeyardAshDockThreat	Look at your face!\nOne mention of her name.{page_break}I wonder how many times\nyou'll run before you\nstop looking for her.{end_wait}
+12969	MsgWeyardAshDockResolve	Come on. Let's ask the\nsailors where they heard\nthat story.{end_wait}

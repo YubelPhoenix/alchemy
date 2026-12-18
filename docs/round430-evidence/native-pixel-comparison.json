@@ -1,0 +1,17 @@
+{
+  "day": {
+    "changed_pixels": 0,
+    "bounds": null,
+    "original_glowing_pixels_changed": 0
+  },
+  "night": {
+    "changed_pixels": 51,
+    "bounds": [
+      121,
+      48,
+      134,
+      53
+    ],
+    "original_glowing_pixels_changed": 0
+  }
+}

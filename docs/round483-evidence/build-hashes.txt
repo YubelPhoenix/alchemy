@@ -1,0 +1,3 @@
+7e2167bb86655388db08064fa24cfdae8468af5a2bceca67911a1bad237acf9d  out/tbs-en/tbs-en.gba
+ff2d345438a3b6c29fd25193ef13d4fcb64a56414e2cc8129dc1ebc4d5d5b4f8  out/tbs-en/tbs-en.elf
+9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae  ../build-kit/qa/pass247/original.sav

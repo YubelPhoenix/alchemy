@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "mode": "resolved_successful_status",
+  "effect": "VENOM",
+  "state": {
+    "poison": 0,
+    "delusion": 0,
+    "confusion": 0,
+    "charm": 0,
+    "stun": 0,
+    "sleep": 0,
+    "psySeal": 0,
+    "regenerate": 0,
+    "reflect": 0,
+    "haunt": 0,
+    "grimReaper": 0
+  }
+}

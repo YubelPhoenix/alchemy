@@ -1,0 +1,617 @@
+{
+  "scenario": "Suhalla Gate earned testimony and diagnostic victory",
+  "rom_sha256": "637c38273e06fa325beecb8143cd67b863dc665e5689f5d95f27adda2cbc9fd2",
+  "elf_sha256": "e3b6ddc68cd61b3278ba487941e3dc06d9269b1d2283d93a91b4cafb76635ebd",
+  "scenario_sha256": "9a98a0ea51c9828c502c21ea6081f7be5b49e026611ce93f10571fb0c73b8d66",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 0,
+    "xz": [
+      184,
+      414
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0xa56",
+      "0xa46",
+      "0xa57"
+    ],
+    "clear": [
+      "0x8e2",
+      "0x8e4"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_SuhallaGateCheckpoint",
+          "actor_xz": {
+            "12": [
+              184,
+              388
+            ]
+          },
+          "flags": {
+            "0xa57": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa57": 1
+        },
+        "scene": 169,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 184.0,
+        "y": 128.0,
+        "z": 414.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "12": [
+          184.0,
+          388.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.16,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 12
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 169,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 735,
+        "x": 184.0,
+        "y": 128.0,
+        "z": 408.5144348144531,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": 12,
+        "voice_sound": 268,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "greet"
+      },
+      "file": "greet.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.8,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 11
+    },
+    {
+      "i": 6,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "entrance": 387,
+          "flags": {
+            "0x8e4": 1,
+            "0x8e2": 0,
+            "0xa57": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8e2": 0,
+          "0x8e4": 1,
+          "0xa57": 1
+        },
+        "scene": 510,
+        "entrance": 387,
+        "sequence_result": 0,
+        "frame": 1473,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "battle-entry"
+      },
+      "file": "battle-entry.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "battle_checkpoint": "ash-gate-entry"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 387,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "9": 1,
+              "84": 1,
+              "124": 1,
+              "151": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 0,
+            "level": 35,
+            "hp": 580,
+            "hp_max": 580,
+            "pp": 107,
+            "pp_max": 107,
+            "attack": 405,
+            "defense": 234,
+            "agility": 148,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "6": 1,
+              "82": 1,
+              "123": 1,
+              "152": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 1,
+            "level": 35,
+            "hp": 533,
+            "hp_max": 533,
+            "pp": 136,
+            "pp_max": 136,
+            "attack": 409,
+            "defense": 184,
+            "agility": 138,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "63": 1,
+              "112": 1,
+              "142": 1,
+              "170": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 2,
+            "level": 35,
+            "hp": 297,
+            "hp_max": 297,
+            "pp": 278,
+            "pp_max": 278,
+            "attack": 228,
+            "defense": 134,
+            "agility": 370,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "64": 1,
+              "113": 1,
+              "141": 1,
+              "171": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 3,
+            "level": 35,
+            "hp": 410,
+            "hp_max": 410,
+            "pp": 253,
+            "pp_max": 253,
+            "attack": 271,
+            "defense": 188,
+            "agility": 172,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 33,
+            "hp": 2800,
+            "hp_max": 2800,
+            "pp": 300,
+            "pp_max": 300,
+            "attack": 250,
+            "defense": 130,
+            "agility": 140,
+            "enemy_id": 8
+          }
+        ]
+      },
+      "file": "ash-gate-entry.png"
+    },
+    {
+      "i": 10,
+      "step": {
+        "fight": {
+          "max_seconds": 300,
+          "ending": "victory",
+          "settle": 5
+        }
+      },
+      "battle": {
+        "ending": "victory",
+        "sequence_result": 1,
+        "formation": 387,
+        "seconds": 8.772,
+        "game_seconds": 140.35,
+        "result_before": 0,
+        "return_scene": 169
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "field-return"
+      },
+      "file": "field-return.png"
+    },
+    {
+      "i": 12,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 1.1,
+        "reject_menu": true
+      },
+      "presses": 2
+    },
+    {
+      "i": 13,
+      "step": {
+        "wait": 3
+      }
+    },
+    {
+      "i": 14,
+      "step": {
+        "expect": {
+          "scene": "SceneId_SuhallaGateCheckpoint",
+          "flags": {
+            "0x8e2": 1,
+            "0x8e4": 0,
+            "0xa57": 1
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8e2": 1,
+          "0x8e4": 0,
+          "0xa57": 1
+        },
+        "scene": 169,
+        "entrance": 0,
+        "sequence_result": 1,
+        "frame": 9169,
+        "x": 152.0,
+        "y": 128.0,
+        "z": 424.0,
+        "facing": 49152,
+        "coins": 2000,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 312,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "shot": "victory-aftermath"
+      },
+      "file": "victory-aftermath.png"
+    },
+    {
+      "i": 16,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0x8e2",
+            "0x8e4",
+            "0xa57"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-16.png",
+      "file_saved": "save-done-16.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "bb7bedcb3e22514035addd426b2fcc844e4432fb73ff64c4e83aeac410242f30",
+        "after_sha256": "fcb35a3cb2f2897fd3b91c1fb267f73c887d289fc2f1a632ddfb53b0e09b8a91",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              7,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              5,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "bb7bedcb3e22514035addd426b2fcc844e4432fb73ff64c4e83aeac410242f30"
+        },
+        "file": "native-save-16.sav"
+      },
+      "saved_file": {
+        "scene": 169,
+        "flags": {
+          "0x8e2": 1,
+          "0x8e4": 0,
+          "0xa57": 1
+        },
+        "coins": 2000
+      }
+    },
+    {
+      "i": 17,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "fcb35a3cb2f2897fd3b91c1fb267f73c887d289fc2f1a632ddfb53b0e09b8a91",
+      "state": {
+        "flags": {},
+        "scene": 169,
+        "entrance": 0,
+        "sequence_result": 1,
+        "frame": 633,
+        "x": 152.0,
+        "y": 128.0,
+        "z": 424.0,
+        "facing": 49152,
+        "coins": 2000,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 312,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 18,
+      "step": {
+        "expect": {
+          "scene": "SceneId_SuhallaGateCheckpoint",
+          "flags": {
+            "0x8e2": 1,
+            "0x8e4": 0,
+            "0xa57": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8e2": 1,
+          "0x8e4": 0,
+          "0xa57": 1
+        },
+        "scene": 169,
+        "entrance": 0,
+        "sequence_result": 1,
+        "frame": 633,
+        "x": 152.0,
+        "y": 128.0,
+        "z": 424.0,
+        "facing": 49152,
+        "coins": 2000,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 312,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 19,
+      "step": {
+        "shot": "victory-continue"
+      },
+      "file": "victory-continue.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/r519/victory.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 169,
+    "entrance": 0,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 184.0,
+    "y": 128.0,
+    "z": 414.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 580,
+    "ppMax": 107,
+    "hp": 580,
+    "pp": 107,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 19,
+    "state": {
+      "flags": {},
+      "scene": 169,
+      "entrance": 0,
+      "sequence_result": 1,
+      "frame": 633,
+      "x": 152.0,
+      "y": 128.0,
+      "z": 424.0,
+      "facing": 49152,
+      "coins": 2000,
+      "hpMax": 580,
+      "ppMax": 107,
+      "hp": 312,
+      "pp": 107,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "a031cc1bdca21ac4428579931d69ce01d7294b0df91f5ec91d811b366b5f24fc",
+    "inputs": 406
+  }
+}

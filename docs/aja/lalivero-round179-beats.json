@@ -1,0 +1,24 @@
+{
+  "name": "Lalivero_AjaExecutionReaction",
+  "doc": "Isaac turns to Aja as she addresses him; the captain watches. Existing caller owns event and branch logic.",
+  "actors": [
+    "ACTOR_WEYARD_AJA",
+    "ACTOR_WEYARD_CAPTAIN",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 0
+    },
+    {
+      "face": "ACTOR_WEYARD_CAPTAIN",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 0
+    },
+    {
+      "wait": 12
+    }
+  ]
+}

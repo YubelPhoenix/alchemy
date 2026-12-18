@@ -38,12 +38,70 @@ def test_aja_stock_melee_only():
 def test_aja_rushes_skip_only_their_cast_prelude():
     stage = (ROOT / 'battle/battle/staging.c').read_text()
     branch = stage.split('/* Aja\'s three stock rush/burst techniques', 1)[1].split('if (plan->targetIds[0]', 1)[0]
-    assert 'Unit_GetFar(plan->unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA' in branch
+    assert 'IS_AJA_ENEMY(Unit_GetFar(plan->unitId)->id)' in branch
     assert set(re.findall(r'plan->abilityId == (0x[0-9a-f]+)', branch)) == {'0x1c8', '0x1d4', '0x1d7'}
     assert '(mode & CAST_ENEMY)' in branch
     assert 'POSE_STANDING' in branch.split('} else {', 1)[0]
     assert 'POSE_CAST' not in branch.split('} else {', 1)[0]
     assert 'POSE_CAST' in branch.split('} else {', 1)[1]
     approach = (ROOT / 'battle_anim/parts/projectiles.c').read_text().split('void BattleAnim_SetApproachMotion(', 1)[1]
-    assert 'Unit_GetFar(id)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA' in approach
+    assert 'IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(id)->id)' in approach
     assert 'BattleMotion_ApproachTargetFar(id, targetId, frames, 0);' in approach
+
+
+def test_xian_swift_strike_uses_resistance_opening():
+    """Compile the live targeting branch with native-shaped host doubles."""
+    from test_pass295_continuity import run_c
+
+    source = (ROOT / 'battle/battle/boss_ai.c').read_text()
+    branch = source.split('  // Xian Aja tests whether', 1)[1]
+    branch = branch[branch.index('  if ((user->id'):branch.index('  // The chief joins')]
+    run_c('''#include <assert.h>
+typedef int s32;
+enum { ENEMY_ID_FIRST=8, ENEMY_ROW_AJA_XIAN=183, ENEMY_ROW_AJA_KALAY=186, ALLY_MAX=7,
+       ABILITY_TARGET_FOES=1, ELEMENT_JUPITER=3,
+       ABILITY_FORMULA_MASK=15, ABILITY_FORMULA_ATTACK=3,
+       ABILITY_EFFECT_TRIPLE_BLOW_1_IN_4=23, BOSS_AIM_STOCK=-1 };
+struct Unit { int id, hp, resistanceStage, defendLevel; };
+struct AbilityDefinition { int targetMode, range, element, flags, effect; };
+static struct Unit units[129];
+static struct Unit *Unit_GetFar(int i) { return &units[i]; }
+static int choose(int userId, struct AbilityDefinition *action,
+                  const int *unitIds, int count) {
+  struct Unit *user = Unit_GetFar(userId);
+  int i;
+''' + branch + '''  return BOSS_AIM_STOCK;
+}
+int main(void) {
+  struct AbilityDefinition swift = {1, 1, 3, 3, 23};
+  int ids[] = {0, 1, 2, 3};
+  units[128].id = 191;
+  for (int i = 0; i < 4; ++i) units[i].hp = 100;
+  assert(choose(128, &swift, ids, 4) == -1);
+  units[1].resistanceStage = -2;
+  units[2].resistanceStage = -4;
+  assert(choose(128, &swift, ids, 4) == 2);
+  units[2].defendLevel = 1;
+  assert(choose(128, &swift, ids, 4) == 2);
+  units[2].hp = 0;
+  assert(choose(128, &swift, ids, 4) == 1);
+  units[1].resistanceStage = 0;
+  assert(choose(128, &swift, ids, 4) == -1);
+  units[2].hp = 100;
+  assert(choose(128, &swift, ids, 2) == -1);
+  swift.range = 2;
+  assert(choose(128, &swift, ids, 4) == -1);
+  swift.range = 1; swift.element = 0;
+  assert(choose(128, &swift, ids, 4) == -1);
+  swift.element = 3; swift.effect = 0;
+  assert(choose(128, &swift, ids, 4) == -1);
+  swift.effect = 23; units[128].id = 176;
+  assert(choose(128, &swift, ids, 4) == -1);
+  return 0;
+}''')
+    defs = (ROOT / 'game/abilities.c').read_text().split('gAbilityDefinitions[] = {', 1)[1]
+    definitions = re.findall(r'// ([^\n]+)\s*\n\s*\{([^{}]*)\}', defs)
+    assert definitions[0xe8][0] == 'Cyclone Slash'
+    assert 'ABILITY_EFFECT_RESISTANCE_DOWN_2' in definitions[0xe8][1]
+    assert definitions[0x1d7][0] == 'Swift Strike'
+    assert 'ABILITY_EFFECT_TRIPLE_BLOW_1_IN_4' in definitions[0x1d7][1]

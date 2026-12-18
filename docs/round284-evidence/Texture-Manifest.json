@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "R284 archived legacy paving review",
+  "comparisons": [],
+  "texture_reviews": [
+    {
+      "id": "paving-before",
+      "kind": "map_render",
+      "image": {
+        "path": "/mnt/data/round273/Terrain-Repeat-Before.png",
+        "sha256": "d0b0945572eb31eeb4b5d2a7e07587830b8daf30b83da5403439b10ba9cfa5ab"
+      },
+      "rect": [
+        0,
+        0,
+        192,
+        160
+      ],
+      "tile_size": 16,
+      "max_seam_share": 0.05
+    }
+  ]
+}

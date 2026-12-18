@@ -1,0 +1,58 @@
+{
+ "spec": "caer_vareth",
+ "out": "/tmp/r221-capital-build",
+ "evidence": "STATIC",
+ "status": "passed",
+ "structural": [],
+ "prefab_damage": [],
+ "manual_edits": [],
+ "reachability": {
+  "status": "passed",
+  "evidence": "STATIC",
+  "reachable_cells": 1731,
+  "intended_unreachable": [],
+  "unreachable_triggers": [],
+  "unreachable_targets": [],
+  "targets": 24
+ },
+ "composition": {
+  "mirror_symmetry": 0.377,
+  "occupied_share": 0.115,
+  "largest_open_square": 13,
+  "placements": 17,
+  "prefab_use": {
+   "fountain": 1,
+   "palm_grove": 2,
+   "tolbi_dome": 3,
+   "tolbi_house_b": 2,
+   "tolbi_house": 1,
+   "tolbi_cottage": 1,
+   "palm": 5,
+   "tolbi_inn": 1,
+   "tolbi_shop": 1
+  },
+  "mean_nearest_neighbour": 7.89,
+  "same_prefab_touching_across_ops": 0,
+  "notes": [
+   "mirror_symmetry above ~0.6 reads as artificial",
+   "largest_open_square under 3 reads as cluttered",
+   "composition numbers inform review; they do not approve a map"
+  ]
+ },
+ "budget": {
+  "status": "passed",
+  "evidence": "encoded with tools/out/ags-graphics",
+  "bytes": {
+   "map.grid.lz": 2852,
+   "metatiles.delta1.lz": 1445,
+   "shapes.table.lz": 43,
+   "tileset_anims.script.lz": 247,
+   "blend.script.lz": 6
+  },
+  "total": 4593,
+  "new_resources": 1,
+  "note": "borrows the primary palette and tile sheets: no new graphics resources"
+ },
+ "warnings": [],
+ "summary": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed"
+}

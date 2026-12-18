@@ -45,6 +45,7 @@ BLOCK_CAP = 60          # native blocks tried per place in the block pass
 RARITY = 0.04          # cost for a picture the sources use rarely in this layout (set-pieces, one-off details)
 SEAM_NATIVE = 0.0      # cost of a join the game makes itself
 NONNATIVE = 0.08       # extra cost of a join it never makes (on top of the art seam)
+SEAM_CACHE_LIMIT = 65536  # bounded art-edge pairs per learned model; native adjacency is checked separately
 
 
 _VOID = {}
@@ -211,6 +212,10 @@ class Model:
         self.walk_of = {}
         self.edge = {}
         self.render = {}
+        self._edge_ids = {}
+        self._art_edges = []
+        self._seam_costs = {}
+        edge_index = {}
         tileset = {self.src[r].key for r in self.refs}
         mapfab.need(len(tileset) == 1, f'hall brush: {self.refs} use different tilesets; learn one tileset at a time')
         for ref in self.refs:
@@ -225,7 +230,15 @@ class Model:
                 for x in range(src.W):
                     p = (ref, x, y)
                     self.walk_of[p] = w(x, y)
-                    self.edge[p] = self._edges(px, x, y)
+                    edges = self.edge[p] = self._edges(px, x, y)
+                    ids = []
+                    for side in ('l', 'r', 't', 'b'):
+                        sig = tuple(tuple(rgb) for rgb in edges[side])
+                        if sig not in edge_index:
+                            edge_index[sig] = len(self._art_edges)
+                            self._art_edges.append(sig)
+                        ids.append(edge_index[sig])
+                    self._edge_ids[p] = tuple(ids)
                     if (x, y) in skip or looks(src)[x, y] == 'feature':
                         continue      # set-pieces are never brush pictures
                     for i, win in enumerate(WINDOWS):
@@ -249,9 +262,18 @@ class Model:
         if a[0] == b[0] and ((horizontal and b[1] == a[1] + 1 and b[2] == a[2]) or
                              (not horizontal and b[2] == a[2] + 1 and b[1] == a[1])):
             return SEAM_NATIVE
-        ea, eb = (self.edge[a]['r'], self.edge[b]['l']) if horizontal else (self.edge[a]['b'], self.edge[b]['t'])
-        d = sum(abs(u - v) for pa, pb in zip(ea, eb) for u, v in zip(pa, pb)) / 12
-        return d + NONNATIVE
+        # Identical artwork edges have identical nonnative costs even at different source cells.
+        # Do not cache native adjacency by artwork: identical pixels need not be native neighbours.
+        ia = self._edge_ids[a][1 if horizontal else 3]
+        ib = self._edge_ids[b][0 if horizontal else 2]
+        pair = (ia, ib)
+        cost = self._seam_costs.get(pair)
+        if cost is None:
+            ea, eb = self._art_edges[ia], self._art_edges[ib]
+            cost = sum(abs(u - v) for pa, pb in zip(ea, eb) for u, v in zip(pa, pb)) / 12 + NONNATIVE
+            if len(self._seam_costs) < SEAM_CACHE_LIMIT:
+                self._seam_costs[pair] = cost
+        return cost
 
     def band(self):
         """The style's wall thickness round floor (north face height, side width, south width): medians over its
@@ -383,13 +405,16 @@ def draw(model, mask, W, H, seed=0, rounds=12, pool=150, keep=None):
     `keep` {(x, y): picture} fixes cells: pinned native set-pieces, or (for a mechanism state) every cell of the
     previous state whose layout window did not change, so a state differs from the last only where water or
     walls did (what the game's state strips can copy)."""
-    keep = keep or {}
+    keep = dict(keep or {})
     rng = random.Random(seed)
     # A plan is a set of walkable cells (walls and void follow) or a full class map {(x, y): F/W/V/A}.
     classes = mask if isinstance(mask, dict) else plan_classes(mask, W, H, model.band())
     mask = {c for c, k in classes.items() if k == FLOOR}
     walk = lambda x, y: classes.get((x, y), VOID)  # noqa: E731
     cand, level = {}, {}
+    # All narrower windows and the centre class are determined by the widest window.
+    # Cache only within this draw: seed, pool and source model remain unchanged.
+    by_layout = {}
     # Paving in phase suits styles whose open floor is one repeating block; Mercury's is not (its blocks carry
     # inlay corners), so it is off unless the model asks for it.
     pave = model.paving() if getattr(model, 'use_paving', False) else {}
@@ -398,14 +423,17 @@ def draw(model, mask, W, H, seed=0, rounds=12, pool=150, keep=None):
         for x in range(W):
             if (x, y) not in keep and pave and all(classes.get((x + dx, y + dy)) == FLOOR
                                                    for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
-                keep = dict(keep); keep[x, y] = pave[x % px, y % py]   # open floor: the native paving, in phase
+                keep[x, y] = pave[x % px, y % py]   # open floor: the native paving, in phase
             if (x, y) in keep:
                 cand[x, y], level[x, y] = [(keep[x, y], 1)], -1
                 continue
-            lv, c = model.candidates(walk, x, y)
-            # The cell's own class must match: floor where the plan walks, wall in the band, void beyond.
-            ok = [(p, n) for p, n in c.most_common(pool) if model.walk_of[p] == walk(x, y)]
-            cand[x, y], level[x, y] = ok, lv
+            layout = key(walk, x, y, WINDOWS[0])
+            if layout not in by_layout:
+                lv, c = model.candidates(walk, x, y)
+                # Preserve candidate order and filtering: native class must match the plan.
+                ok = [(p, n) for p, n in c.most_common(pool) if model.walk_of[p] == walk(x, y)]
+                by_layout[layout] = ok, lv
+            cand[x, y], level[x, y] = by_layout[layout]
     pics = {}
     for y in range(H):
         for x in range(W):
@@ -506,6 +534,9 @@ def _blocks(model, pics, want, keep, W, H, bw, bh, rounds=4):
                 if not opts:
                     continue
                 best, bc = None, total(cells, lambda a, b: pics.get((a, b)))
+                # Every seam cost is nonnegative, so no block can improve a zero-cost patch.
+                if bc <= 1e-9:
+                    continue
                 for ref, px, py in opts[:BLOCK_CAP]:
                     new = {(x + i, y + j): (ref, px + i, py + j) for j in range(bh) for i in range(bw)}
                     c = total(cells, lambda a, b, n=new: n.get((a, b), pics.get((a, b))))

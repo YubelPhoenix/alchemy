@@ -1,0 +1,1 @@
+{"status": "passed", "error": null, "held_ok": true, "engine_frames": 600, "clock_ticks": 600, "misses": 0, "palette_matches": 601, "grade_matches": 601, "environment_hashes": 16, "other_bg_hashes": 1, "obj_hashes": 1, "active_ok": null, "control_ok": false, "miss_offsets": []}

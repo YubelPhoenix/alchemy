@@ -1,0 +1,1305 @@
+{
+  "scenario": "reverse-rites",
+  "rom_sha256": "69895048508fea28d5cc999c51c592e34540e8807fc3efb03567c339e43d46b4",
+  "elf_sha256": "262859a5489011cc1818dee7bb94d2cb08bcd47815bfbae6a7d56da5ed5a34ab",
+  "scenario_sha256": "0e7c9f3f7897f1c87049996fc2ed5aa4f184727f3254b90a165a64b5108920b2",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF1",
+    "entrance": 1,
+    "xz": [
+      600,
+      600
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xba8",
+      "0xba9",
+      "0xbaa",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF1",
+          "flags": {
+            "0xba8": 0,
+            "0xba9": 0,
+            "0xbaa": 0,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 0,
+          "0xba9": 0,
+          "0xbaa": 0,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 605,
+        "x": 600.0,
+        "y": 0.0,
+        "z": 600.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          200,
+          432
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 54,
+        "waypoints": [
+          [
+            600,
+            504
+          ],
+          [
+            536,
+            504
+          ],
+          [
+            536,
+            472
+          ],
+          [
+            440,
+            472
+          ],
+          [
+            440,
+            312
+          ],
+          [
+            360,
+            312
+          ],
+          [
+            360,
+            296
+          ],
+          [
+            248,
+            296
+          ],
+          [
+            248,
+            440
+          ],
+          [
+            200,
+            432
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1903,
+        "x": 202.4226531982422,
+        "y": 0.0,
+        "z": 435.26145935058594,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          600,
+          600
+        ],
+        [
+          310,
+          600,
+          565
+        ],
+        [
+          310,
+          600,
+          531
+        ],
+        [
+          310,
+          600,
+          512
+        ],
+        [
+          310,
+          600,
+          508
+        ],
+        [
+          310,
+          600,
+          508
+        ],
+        [
+          310,
+          566,
+          506
+        ],
+        [
+          310,
+          545,
+          506
+        ],
+        [
+          310,
+          540,
+          506
+        ],
+        [
+          310,
+          540,
+          506
+        ],
+        [
+          310,
+          540,
+          482
+        ],
+        [
+          310,
+          540,
+          476
+        ],
+        [
+          310,
+          540,
+          476
+        ],
+        [
+          310,
+          506,
+          474
+        ],
+        [
+          310,
+          471,
+          474
+        ],
+        [
+          310,
+          450,
+          474
+        ],
+        [
+          310,
+          444,
+          474
+        ],
+        [
+          310,
+          444,
+          474
+        ],
+        [
+          310,
+          444,
+          439
+        ],
+        [
+          310,
+          444,
+          405
+        ],
+        [
+          310,
+          444,
+          370
+        ],
+        [
+          310,
+          444,
+          336
+        ],
+        [
+          310,
+          444,
+          319
+        ],
+        [
+          310,
+          444,
+          316
+        ],
+        [
+          310,
+          444,
+          316
+        ],
+        [
+          310,
+          410,
+          314
+        ],
+        [
+          310,
+          375,
+          314
+        ],
+        [
+          310,
+          366,
+          314
+        ],
+        [
+          310,
+          366,
+          314
+        ],
+        [
+          310,
+          366,
+          302
+        ],
+        [
+          310,
+          366,
+          302
+        ],
+        [
+          310,
+          332,
+          298
+        ],
+        [
+          310,
+          298,
+          298
+        ],
+        [
+          310,
+          263,
+          298
+        ],
+        [
+          310,
+          253,
+          298
+        ],
+        [
+          310,
+          253,
+          298
+        ],
+        [
+          310,
+          250,
+          332
+        ],
+        [
+          310,
+          250,
+          367
+        ],
+        [
+          310,
+          250,
+          401
+        ],
+        [
+          310,
+          250,
+          429
+        ],
+        [
+          310,
+          250,
+          435
+        ],
+        [
+          310,
+          250,
+          435
+        ],
+        [
+          310,
+          215,
+          435
+        ],
+        [
+          310,
+          205,
+          435
+        ],
+        [
+          310,
+          202,
+          435
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.06,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 9
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1974,
+        "x": 202.4226531982422,
+        "y": 0.0,
+        "z": 432.78514099121094,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 9,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "western-oath"
+      },
+      "file": "western-oath.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true
+      },
+      "presses": 5
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF1",
+          "flags": {
+            "0xba8": 0,
+            "0xba9": 1,
+            "0xbaa": 0,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 0,
+          "0xba9": 1,
+          "0xbaa": 0,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2138,
+        "x": 202.4226531982422,
+        "y": 0.0,
+        "z": 432.78514099121094,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "walk_to": [
+          632,
+          464
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 48,
+        "waypoints": [
+          [
+            248,
+            440
+          ],
+          [
+            248,
+            296
+          ],
+          [
+            456,
+            296
+          ],
+          [
+            456,
+            456
+          ],
+          [
+            632,
+            456
+          ],
+          [
+            632,
+            464
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3241,
+        "x": 629.691162109375,
+        "y": 0.0,
+        "z": 460.2184143066406,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          202,
+          433
+        ],
+        [
+          310,
+          235,
+          433
+        ],
+        [
+          310,
+          243,
+          433
+        ],
+        [
+          310,
+          243,
+          436
+        ],
+        [
+          310,
+          243,
+          436
+        ],
+        [
+          310,
+          243,
+          402
+        ],
+        [
+          310,
+          243,
+          367
+        ],
+        [
+          310,
+          243,
+          333
+        ],
+        [
+          310,
+          243,
+          307
+        ],
+        [
+          310,
+          243,
+          301
+        ],
+        [
+          310,
+          243,
+          301
+        ],
+        [
+          310,
+          278,
+          298
+        ],
+        [
+          310,
+          312,
+          298
+        ],
+        [
+          310,
+          347,
+          298
+        ],
+        [
+          310,
+          381,
+          298
+        ],
+        [
+          310,
+          416,
+          298
+        ],
+        [
+          310,
+          444,
+          298
+        ],
+        [
+          310,
+          452,
+          298
+        ],
+        [
+          310,
+          452,
+          298
+        ],
+        [
+          310,
+          452,
+          333
+        ],
+        [
+          310,
+          452,
+          367
+        ],
+        [
+          310,
+          452,
+          402
+        ],
+        [
+          310,
+          452,
+          437
+        ],
+        [
+          310,
+          452,
+          450
+        ],
+        [
+          310,
+          452,
+          450
+        ],
+        [
+          310,
+          485,
+          454
+        ],
+        [
+          310,
+          520,
+          454
+        ],
+        [
+          310,
+          555,
+          454
+        ],
+        [
+          310,
+          589,
+          454
+        ],
+        [
+          310,
+          620,
+          454
+        ],
+        [
+          310,
+          627,
+          454
+        ],
+        [
+          310,
+          627,
+          454
+        ],
+        [
+          310,
+          627,
+          460
+        ],
+        [
+          310,
+          630,
+          460
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "press": "UP",
+        "hold": 0.06,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3312,
+        "x": 629.691162109375,
+        "y": 0.0,
+        "z": 457.7420959472656,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "eastern-oath"
+      },
+      "file": "eastern-oath.png"
+    },
+    {
+      "i": 13,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true
+      },
+      "presses": 6
+    },
+    {
+      "i": 14,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF1",
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 1,
+            "0xbaa": 1,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3504,
+        "x": 629.691162109375,
+        "y": 0.0,
+        "z": 457.7420959472656,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "walk_to": [
+          184,
+          120
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 60,
+        "waypoints": [
+          [
+            440,
+            456
+          ],
+          [
+            440,
+            312
+          ],
+          [
+            360,
+            312
+          ],
+          [
+            360,
+            296
+          ],
+          [
+            248,
+            296
+          ],
+          [
+            248,
+            376
+          ],
+          [
+            184,
+            376
+          ],
+          [
+            184,
+            120
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4910,
+        "x": 186.5974884033203,
+        "y": 0.0,
+        "z": 122.68511962890625,
+        "facing": 36864,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          630,
+          458
+        ],
+        [
+          310,
+          595,
+          458
+        ],
+        [
+          310,
+          561,
+          458
+        ],
+        [
+          310,
+          526,
+          458
+        ],
+        [
+          310,
+          491,
+          458
+        ],
+        [
+          310,
+          457,
+          458
+        ],
+        [
+          310,
+          445,
+          458
+        ],
+        [
+          310,
+          445,
+          458
+        ],
+        [
+          310,
+          445,
+          423
+        ],
+        [
+          310,
+          445,
+          389
+        ],
+        [
+          310,
+          445,
+          354
+        ],
+        [
+          310,
+          445,
+          323
+        ],
+        [
+          310,
+          445,
+          316
+        ],
+        [
+          310,
+          445,
+          316
+        ],
+        [
+          310,
+          411,
+          314
+        ],
+        [
+          310,
+          377,
+          314
+        ],
+        [
+          310,
+          366,
+          314
+        ],
+        [
+          310,
+          363,
+          314
+        ],
+        [
+          310,
+          363,
+          314
+        ],
+        [
+          310,
+          363,
+          302
+        ],
+        [
+          310,
+          363,
+          302
+        ],
+        [
+          310,
+          329,
+          298
+        ],
+        [
+          310,
+          294,
+          298
+        ],
+        [
+          310,
+          261,
+          298
+        ],
+        [
+          310,
+          252,
+          298
+        ],
+        [
+          310,
+          252,
+          298
+        ],
+        [
+          310,
+          250,
+          332
+        ],
+        [
+          310,
+          250,
+          364
+        ],
+        [
+          310,
+          250,
+          371
+        ],
+        [
+          310,
+          250,
+          371
+        ],
+        [
+          310,
+          216,
+          374
+        ],
+        [
+          310,
+          194,
+          374
+        ],
+        [
+          310,
+          188,
+          374
+        ],
+        [
+          310,
+          188,
+          374
+        ],
+        [
+          310,
+          188,
+          339
+        ],
+        [
+          310,
+          188,
+          305
+        ],
+        [
+          310,
+          188,
+          270
+        ],
+        [
+          310,
+          188,
+          235
+        ],
+        [
+          310,
+          188,
+          201
+        ],
+        [
+          310,
+          188,
+          166
+        ],
+        [
+          310,
+          188,
+          133
+        ],
+        [
+          310,
+          188,
+          124
+        ],
+        [
+          310,
+          188,
+          123
+        ],
+        [
+          310,
+          187,
+          123
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "shot": "descent-open"
+      },
+      "file": "descent-open.png"
+    },
+    {
+      "i": 17,
+      "step": {
+        "until": {
+          "scene": "SceneId_NorthroadSepulcherF2"
+        },
+        "press": "UP",
+        "hold": 0.25,
+        "wait": 0.7,
+        "max": 32
+      },
+      "presses": 8
+    },
+    {
+      "i": 18,
+      "step": {
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 19,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF2",
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 1,
+            "0xbaa": 1,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 311,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 5423,
+        "x": 328.0,
+        "y": 0.0,
+        "z": 600.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round240/reverse-rites.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 310,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 600.0,
+    "y": 0.0,
+    "z": 600.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 19,
+    "state": {
+      "flags": {},
+      "scene": 311,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 5423,
+      "x": 328.0,
+      "y": 0.0,
+      "z": 600.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "d97319744e8dbb585b0f6b1f229554aca47bce484cc937655e4f1bf5699af11e",
+    "inputs": 274
+  }
+}

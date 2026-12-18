@@ -1,5 +1,5 @@
 {
- "name": "Nythera first arrival, mid-screen staging (Isaac walks to 296,408 first): retimed copy of pass459_moonlight_first_arrival",
+ "name": "Nythera first arrival on the cliffside forecourt: staged attack, apology, retreat up the stair (no battle)",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_WorldMap",
@@ -94,7 +94,7 @@
    "shot": "retreat"
   },
   {
-   "wait": 5
+   "wait": 8
   },
   {
    "shot": "aftermath"

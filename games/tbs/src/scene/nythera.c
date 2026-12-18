@@ -1,0 +1,287 @@
+/* Nythera scene overlay: separate resource; existing scene IDs and saved entrances. */
+#include "graphics/palbuf.h"
+#include "event_layer.h"
+#include "actor_script.h"
+#include "actor.h"
+#include "scene_tables.h"
+#include "scene_ids.h"
+#include "scene_exits.h"
+#include "flags.h"
+#include "save_block.h"
+#include "unit/overworld/overworld.h"
+#include "unit/overworld/event_commands.h"
+#include "sprite_ids.h"
+#include "ability_ids.h"
+#include "game.h"
+#include "item_ids.h"
+#include "text/msg_ids.h"
+#include "unit/shop/shop.h"
+#include "songs.h"
+#include "heart_campaign.h"
+#include "frame.h"
+#include "engine_call.h"
+#include "field.h"
+#include "graphics.h"
+#include "script_operands.h"
+
+static s32 Nythera_Ask(s32 actor, s32 message) {
+    Event_SetMessageId(message);
+    Event_OpenMessage(actor, 0);
+    return Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0;
+}
+
+/* Local inn uses the normal rest flow; no change to the permanent night. */
+static void Northroad_TalkMoonlightInn(void) {
+    Event_Start();
+    Event_SetMessageId(MsgMoonlightLocalInside3);
+    Event_ShowMessageAndWait(ACTOR_FIRST_PLACED, 0);
+    Inn_CheckIn(INN_MOONLIGHT_VILLAGE, ACTOR_FIRST_PLACED);
+    Event_End();
+}
+/* The gallery reflector must actually reach the inlaid socket. Move from
+ * the wrong side returns the stone to its cradle; merely casting is not
+ * enough. Opening copies the original floor cells, including collision. */
+static void Northroad_OpenReflectionGate(void) {
+    MapGrid_CopyCells(16, 11, 4, 1, 16, 12);
+}
+static void Northroad_MoveReflectionStone(void) {
+    struct Actor *stone = Actor_Get(ACTOR_FIRST_PLACED);
+    if (!stone || GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) return;
+    if (stone->x.fixed == PIXELS(264) && stone->z.fixed == PIXELS(328)) {
+        GameFlag_Set(FLAG_NYTHERA_REFLECTOR_ALIGNED);
+        Event_PlaySong(SE_STONE_GRIND);
+        Northroad_OpenReflectionGate();
+    } else {
+        Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(248), PIXELS(328));
+    }
+}
+/* Frost the exposed coolant pool to release the receiver passage. The
+ * original dry floor is copied over the six closed cells on each load. */
+static void Northroad_OpenSpillwayGate(void) {
+    MapGrid_CopyCells(15, 4, 6, 1, 15, 5);
+    Import_ActorSetAnimation(ACTOR_FIRST_PLACED, PUDDLE_ANIMATION_PILLAR);
+}
+static void Northroad_FreezeSpillway(void) {
+    if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) return;
+    GameFlag_Set(FLAG_NYTHERA_COOLANT_FROZEN);
+    Event_PlaySong(SE_STONE_GRIND);
+    Northroad_OpenSpillwayGate();
+}
+/* The receiver's defenses react to the party examining the statue. A
+ * distinct return entrance and a pending flag reject stale victory results.
+ * Do not activate the final containment system here: that is a later action. */
+static void Northroad_ChallengeReceiver(void) {
+    s16 oldSpecial, oldMusic;
+    if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        !GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN) ||
+        GameFlag_Get(FLAG_NYTHERA_GUARD_WON) ||
+        GameFlag_Get(FLAG_NYTHERA_GUARD_PENDING) ||
+        gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+        GameFlag_Get(FLAG_LINK_BATTLE)) return;
+    Event_Start();
+    oldSpecial = gSaveBlock.special;
+    oldMusic = gSaveBlock.battleMusic;
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_NYTHERA_RECEIVER, 0);
+    if (gFieldWork->encounter == FORMATION_NYTHERA_RECEIVER_GUARD) {
+        gSaveBlock.sequenceResult = 0;
+        GameFlag_Set(FLAG_NYTHERA_GUARD_PENDING);
+        Battle_SetType(BATTLE_TYPE_SCRIPTED);
+        Event_SetAfterBattleDestination((s32)&SceneId_NorthroadNytheraReceiver, 2);
+        Event_SetDefeatDestination(-1, -1);
+    } else {
+        gFieldWork->encounter = 0;
+        gSaveBlock.special = oldSpecial;
+        gSaveBlock.battleMusic = oldMusic;
+    }
+    Event_End();
+}
+#include "nythera_reveal.inc"
+/* The final receiver is a separate action, never an automatic reward for
+ * victory. Keep containment even if the party cannot carry the crystal. */
+static void Northroad_ContainReceiver(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_NYTHERA_GUARD_WON) ||
+        !GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        !GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) {
+        FieldMessage_Show(MsgNytheraReceiverBlocked, FIELD_MESSAGE_ZOOM);
+    } else {
+        if (!GameFlag_Get(FLAG_NYTHERA_CONTAINED)) {
+            if (!Nythera_Ask(ACTOR_FIRST_PLACED + 1, MsgNytheraReceiverOffer)) {
+                Event_End();
+                return;
+            }
+            /* Below the view, and before the flag: from then on every
+             * template of hers is unveiled. */
+            Event_CallWithLastActiveActorId(sRevealCloaked);
+            GameFlag_Set(FLAG_NYTHERA_CONTAINED);
+            Event_PlaySong(SE_STONE_GRIND);
+            FieldMessage_Show(MsgNytheraReceiverClosed, FIELD_MESSAGE_ZOOM);
+            Nythera_RevealJezera();
+        }
+        if (GameFlag_Get(FLAG_NYTHERA_REWARD)) {
+            FieldMessage_Show(MsgNytheraReceiverDone, FIELD_MESSAGE_ZOOM);
+        } else if (PartyInventory_Add(ITEM_PSY_CRYSTAL) != -1) {
+            GameFlag_Set(FLAG_NYTHERA_REWARD);
+            FieldMessage_Show(MsgNytheraReceiverReward, FIELD_MESSAGE_ZOOM);
+        } else {
+            FieldMessage_Show(MsgNytheraReceiverFull, FIELD_MESSAGE_ZOOM);
+        }
+    }
+    Event_End();
+}
+static void Northroad_InitializeReceiver(void) {
+    if (GameFlag_Get(FLAG_NYTHERA_GUARD_PENDING) &&
+        GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) &&
+        GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN) &&
+        !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+        gSaveBlock.entrance == 2 && gSaveBlock.sequenceResult == 2) {
+        GameFlag_Set(FLAG_NYTHERA_GUARD_WON);
+        Import_ActorSetPosition(ACTOR_FIRST_PLACED, -64, -64);
+    }
+    GameFlag_Clear(FLAG_NYTHERA_GUARD_PENDING);
+}
+
+/* First visit: an unnamed resident attacks, recovers and flees. Her identity,
+ * nature and reason for attacking remain deliberately undisclosed. */
+#include "nythera_exterior_walkable.inc"
+#include "frame.h"
+#include "map_grid_scroll.h"
+#include "menu_list.h"
+#include "engine_call.h"
+#include "graphics/vram_cache.h"
+#include "system/io_reg.h"
+#include "system/mem.h"
+#include "nythera_fog.inc"
+
+/* Nythera's exterior was rebuilt (December 15, 2026). A save made under an earlier layout restores the party where
+ * it stood then, which may now be rock, water or a terrace face. If the leader's kept position is not walkable
+ * ground of this layout, place the party at the world-map arrival instead of stranding it. Positions recorded in this
+ * layout are always walkable, so ordinary returns keep their place. */
+static void Northroad_NytheraSettleKeptPosition(void) {
+    struct Actor *leader;
+    s32 cx, cz;
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+        return;
+    leader = Actor_Get(ACTOR_PARTY_LEADER);
+    if (leader == NULL)
+        return;
+    cx = leader->x.part.pixel >> 4;
+    cz = leader->z.part.pixel >> 4;
+    if (cx >= 0 && cx < NYTHERA_EXTERIOR_W && cz >= 0 && cz < NYTHERA_EXTERIOR_H &&
+        (sNytheraExteriorWalkable[cz][cx >> 3] & (1 << (cx & 7))))
+        return;
+    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(176), PIXELS(840));
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+    MapGrid_CenterOnFollowedPoint();
+}
+
+#define ACTOR_MOONLIGHT_BURGUNDY (ACTOR_FIRST_PLACED + 8)
+/* Her blow, all on one frame: the sound, a red flash (poison's own, in red), a jolt of the screen and real damage, a fifth of
+ * Isaac's full HP, which always leaves him at least 1. He is thrown back a cell, still facing her,
+ * lies where he lands, then pushes himself up. */
+static void Northroad_MoonlightHitIsaac(void) {
+    struct Unit *isaac = Unit_Get(ISAAC);
+    struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+    s32 damage = isaac->hpMax / 5;
+    if (damage > isaac->hp - 1)
+        damage = isaac->hp - 1;
+    Event_PlaySong(SE_IMPACT);
+    PaletteFade_SetSource(RGB(31, 0, 0), PALETTES_ALL);
+    PaletteFade_StartInterpolation(12);                              /* short, so the recoil shows through */
+    MapGrid_SetShake(PIXELS(3), PIXELS(3), 17 * Q16_ONE / 20);      /* dies away in about a third of a second */
+    if (damage > 0)
+        Unit_AddHp(ISAAC, -damage);
+    if (leader != NULL)
+        leader->steeringFlags &= ~ACTOR_FACES_MOTION;
+    Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_LEADER_LEAN_BACK);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(3), PIXELS(3));
+    Actor_Jump(ACTOR_PARTY_LEADER, 4, 0);
+    Actor_MoveToAndWait(ACTOR_PARTY_LEADER, 176, 800);
+    MapGrid_SetShake(0, 0, 0);
+    Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_COLLAPSE);
+    Event_WaitFrames(45);
+    Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_LEADER_CROUCH);
+    Event_WaitFrames(18);
+    if (leader != NULL)
+        leader->steeringFlags |= ACTOR_FACES_MOTION;
+    Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_STAND);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
+}
+
+static void Northroad_MoonlightFirstArrival(void) {
+    if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
+        GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.entrance != 1)
+        return;
+    Event_Start();
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    /* Staged on the forecourt, one clear screen under the only stair into the village (December 15 layout; the plan is
+     * tools/ashfall_devkit/scene/plans/nythera-first-meeting.json). A staged attack: there is no battle. */
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 176, 776);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 176, 744);
+    Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
+    Event_WaitFrames(12);
+    Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 176, 766);
+    Northroad_MoonlightHitIsaac();
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 176, 752);
+    Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
+    Actor_SetAnimationAndWait(ACTOR_MOONLIGHT_BURGUNDY, ANIM_SHAKE_HEAD);
+    /* Both stand in the upper half of the screen, where a window opens above its speaker and, three lines tall, would
+     * be pushed down over her hood. Along the bottom edge it clears them both. */
+    Event_SetMessageId(MsgMoonlightFirstAttackApology);
+    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0, 15);
+    Event_SetMessageId(MsgMoonlightFirstAttackIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+    Event_SetMessageId(MsgMoonlightFirstAttackFascination);
+    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0, 15);
+    Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
+    /* She flees up the stair and across the square, round the well; the camera goes up with her, then comes back. */
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 176, 736);
+    FieldCamera_MoveWithinMapBounds(PIXELS(176), -1, PIXELS(672), 1);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 176, 648);
+    FieldCamera_WaitForArrival();
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 264, 648);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 264, 520);
+    /* Release sprite, shadow and collision together after the visible retreat. */
+    Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY);
+    Event_WaitFrames(24);
+    /* Glide back to Isaac; Event_End makes the camera follow him again. Waiting on a following camera could stall. */
+    FieldCamera_MoveWithinMapBounds(PIXELS(176), -1, PIXELS(800), 1);
+    FieldCamera_WaitForArrival();
+    Event_SetMessageId(MsgMoonlightFirstAttackAftermath);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    /* The completion flag suppresses her template on subsequent visits. */
+    GameFlag_Set(FLAG_MOONLIGHT_ATTACK_SEEN);
+    Event_End();
+}
+
+
+#include "nythera_story.inc"
+#include "nythera_scene_tables.inc"
+#include "nythera_dispatch.inc"
+
+s32 Nythera_Initialize(void) {
+    if (Nythera_FindScene()) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+    if (NYTHERA_SCENE_IS(NorthroadMoonlightVillage)) {
+        Northroad_NytheraSettleKeptPosition();
+        Nythera_StartFog();
+        Northroad_MoonlightFirstArrival();
+    }
+    if (NYTHERA_SCENE_IS(NorthroadNytheraReflection)) {
+        if (GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {
+            Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(264), PIXELS(328));
+            Northroad_OpenReflectionGate();
+        }
+    }
+    if (NYTHERA_SCENE_IS(NorthroadNytheraSpillway)) {
+        if (GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) Northroad_OpenSpillwayGate();
+    }
+    if (NYTHERA_SCENE_IS(NorthroadNytheraReceiver)) {
+        Northroad_InitializeReceiver();
+    }
+    return 0;
+}

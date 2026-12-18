@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "Xian existing Kegare / concealed Empyror exchange: full dialogue order",
+  "scene": "xian.c",
+  "function": "Xian_KegareEmpyrorExchange",
+  "event_plans": [
+    "docs/round426-evidence/east-plan.json",
+    "docs/round426-evidence/west-plan.json"
+  ],
+  "silent_returns": 1,
+  "silent_reason": "The opening availability/actor guard returns before dialogue. East and west use identical dialogue; this contract does not bind approach predicates or certify motion."
+}

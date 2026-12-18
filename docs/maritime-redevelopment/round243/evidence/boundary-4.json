@@ -1,0 +1,97 @@
+{
+ "plan": "boundary-4",
+ "map": "Field_FabCaerVarethIn06",
+ "probes": {
+  "boundary-4": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     216,
+     145
+    ],
+    "results": [
+     "blocked",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "unverified",
+   "cell": [
+    13,
+    8
+   ],
+   "dir": "SE",
+   "start_obs": [
+    216.0,
+    136.0
+   ],
+   "observed_end": [
+    216.956787109375,
+    144.32823181152344
+   ],
+   "observed_cell": [
+    13,
+    9
+   ],
+   "enters": null,
+   "trace": [
+    [
+     216.956787109375,
+     144.32823181152344
+    ],
+    [
+     216.956787109375,
+     144.32823181152344
+    ],
+    [
+     216.956787109375,
+     144.32823181152344
+    ]
+   ],
+   "note": "inconclusive movement or active dialogue; not evidence of collision"
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "84702e923285da66ab9ceabe314528ec37414599367c202f6e052f4b96d21a08",
+  "map_sha256": "2891a657577d8429b35426aee2b933186c4997d37eee30082d55fa50a239c51a",
+  "mode": "diagnostic",
+  "rom_sha256": "a1c524f6b85839bebd2a8f7e8ec1fc64b1e6825d300241b28e9bb67864a9ceb4",
+  "elf_sha256": "25f1a375816af8561534bda2e274d10c8442a20c59d165ee696ca9902e7c1a20",
+  "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+ },
+ "summary": {
+  "passed": 0,
+  "failed": 0,
+  "unverified": 1,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 0,
+  "untested": [
+   "boundary-4"
+  ]
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 301,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 584,
+  "x": 216.0,
+  "y": 0.0,
+  "z": 136.0,
+  "facing": 49152,
+  "coins": 70,
+  "hpMax": 30,
+  "ppMax": 13,
+  "hp": 30,
+  "pp": 13,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

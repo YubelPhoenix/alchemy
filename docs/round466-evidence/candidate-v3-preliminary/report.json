@@ -1,0 +1,213 @@
+{
+  "scenario": "shaft-transition",
+  "rom_sha256": "5ac161d93bb7232b0c498dcffc1f4205d69db797e8286c44ae5b965579746ea2",
+  "elf_sha256": "bcd3233e95ae511d1e086acb49064675aa60955ebeba361263d900f9425dd187",
+  "scenario_sha256": "5aaf0ff03032347b4eece057b525483068526dc09d459f0a4cacb54ee20d3513",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      648,
+      208
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xce8",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0",
+      "0xce7",
+      "0xce9"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.5,
+        "reject_menu": true
+      },
+      "presses": 1
+    },
+    {
+      "i": 100,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xce8"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-100.png",
+      "file_saved": "save-done-100.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "32c5a97ea1f1eb09456b7f514d913e488338fc0ae66349e000cae2f179a0a3b0",
+        "after_sha256": "b87eb3b54eb56e46755d5708302568cf59bb8669b23be9fc15e75b2a138b2869",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              10,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              13,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "32c5a97ea1f1eb09456b7f514d913e488338fc0ae66349e000cae2f179a0a3b0"
+        },
+        "file": "native-save-100.sav"
+      },
+      "saved_file": {
+        "scene": 270,
+        "flags": {
+          "0xce8": 1
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 101,
+      "step": {
+        "reload": {
+          "scene": "SceneId_ObservatoryHall",
+          "flags": {
+            "0xce8": 1
+          }
+        }
+      },
+      "input_save_sha256": "b87eb3b54eb56e46755d5708302568cf59bb8669b23be9fc15e75b2a138b2869",
+      "state": {
+        "flags": {},
+        "scene": 270,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 606,
+        "x": 648.0,
+        "y": 0.0,
+        "z": 195.4929656982422,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 14,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 270,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 648.0,
+    "y": 0.0,
+    "z": 208.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "stages": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "holds": {
+    "earned": [
+      600,
+      600
+    ],
+    "continued": [
+      600,
+      600
+    ]
+  },
+  "status": "passed"
+}

@@ -1,0 +1,23 @@
+   0.0s  camera pans to [400, 336]
+   0.0s  face ACTOR_WEYARD_AJA toward=ACTOR_MAN_ON_KINU frames=8
+   0.0s  face ACTOR_MAN_ON_KINU toward=ACTOR_WEYARD_AJA frames=8
+   0.0s  ACTOR_MAN_ON_KINU says MsgAjaXianMerchantConcern
+   2.5s  wait 10 frames
+   2.7s  ACTOR_WEYARD_AJA says MsgAjaXianOffer
+   5.2s  anim ACTOR_MAN_ON_KINU name=SHAKE_HEAD
+   5.2s  ACTOR_MAN_ON_KINU says MsgAjaXianMerchantRoad
+   7.7s  ACTOR_WEYARD_AJA says MsgAjaXianGuarantee
+  10.2s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_AJA frames=8
+  10.2s  face ACTOR_WEYARD_AJA toward=ACTOR_PARTY_LEADER frames=8
+  10.2s  ACTOR_PARTY_LEADER says MsgAjaXianIsaac
+  12.7s  wait 12 frames
+  12.9s  ACTOR_WEYARD_AJA says MsgAjaXianCalculation
+  15.4s  face ACTOR_MAN_ON_KINU toward=ACTOR_WEYARD_AJA frames=8
+  15.4s  face ACTOR_WEYARD_AJA toward=ACTOR_MAN_ON_KINU frames=8
+  15.4s  ACTOR_MAN_ON_KINU says MsgAjaXianMerchantTerms
+  17.9s  anim ACTOR_WEYARD_AJA name=NOD
+  17.9s  ACTOR_WEYARD_AJA says MsgAjaXianAgreement
+  20.4s  face ACTOR_MAN_ON_KINU toward=ACTOR_PARTY_LEADER frames=8
+  20.4s  face ACTOR_WEYARD_AJA toward=ACTOR_PARTY_LEADER frames=8
+  20.4s  camera back to the leader
+about 20.4 s; ok

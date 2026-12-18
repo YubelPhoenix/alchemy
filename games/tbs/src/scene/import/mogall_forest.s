@@ -54,6 +54,7 @@
 	.set import.Field_RequestBattleFromEncounterTable, 1
 	.set import.Field_RequestDjinnBattle, 1
 	.set import.Event_SetAfterBattleDestination, 1
+	.set import.Event_SetDefeatDestination, 1
 	.set import.Event_StartScreenTransition, 1
 	.set import.Event_WaitTransitionFrames, 1
 	.set import.ItemDisplay_ShowItem, 1

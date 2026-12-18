@@ -1,0 +1,296 @@
+{
+  "name": "R483 Survey Golem full-bag post-victory diagnostic",
+  "note": "Seeded post-victory only; all discard, chest, save and reload operations ordinary controller input.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernSanctuary",
+    "entrance": 3,
+    "xz": [
+      248,
+      105
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f",
+      "0xa50",
+      "0xa52"
+    ],
+    "clear": [
+      "0xa51",
+      "0xa53"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xbd",
+        "0xb4"
+      ]
+    },
+    {
+      "walk_to": [
+        248,
+        105
+      ],
+      "tol": 2,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.07,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 1.2
+    },
+    {
+      "shot": "full-bag-dialogue"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 0
+        },
+        "item_delta": {
+          "0xbd": 0,
+          "0xb4": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "claim-preserved"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.14,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 0
+        },
+        "item_delta": {
+          "0xbd": 0,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "walk_to": [
+        248,
+        105
+      ],
+      "tol": 2,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.07,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 1.2
+    },
+    {
+      "shot": "retry"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 18,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xbd": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "shot": "reward-confirmed"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 18,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xbd": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa51",
+          "0xa52",
+          "0xa53"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xbd": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

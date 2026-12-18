@@ -1,0 +1,133 @@
+{
+ "plan": "R492 Alderwatch upper-east-corner",
+ "map": "Field_Alderwatch_Exterior",
+ "probes": {
+  "upper-east-corner": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     136,
+     552
+    ],
+    "results": [
+     "blocked"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    8,
+    34
+   ],
+   "dir": "SE",
+   "start_obs": [
+    136.0,
+    552.0
+   ],
+   "samples": [
+    {
+     "x": 136.0,
+     "y": 32.0,
+     "z": 552.0,
+     "scene": 211,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 136.0,
+     "y": 32.0,
+     "z": 552.0,
+     "scene": 211,
+     "facing": 8192,
+     "dialogue": false
+    },
+    {
+     "x": 136.0,
+     "y": 32.0,
+     "z": 552.0,
+     "scene": 211,
+     "facing": 8192,
+     "dialogue": false
+    },
+    {
+     "x": 136.0,
+     "y": 32.0,
+     "z": 552.0,
+     "scene": 211,
+     "facing": 8192,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    136.0,
+    552.0
+   ],
+   "observed_cell": [
+    8,
+    34
+   ],
+   "enters": false,
+   "trace": [
+    [
+     136.0,
+     552.0
+    ],
+    [
+     136.0,
+     552.0
+    ],
+    [
+     136.0,
+     552.0
+    ]
+   ],
+   "screenshot": "upper-east-corner.png",
+   "screenshot_sha256": "f140c963e4dfb9cd3ff478428bd2f66a2252842fe7ff3fcbe55fd1a50e864753",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "b516b09061fb4720aeddf3ba72273dd581ca36b8b13b1bdace227078a3bf2f48",
+  "map_sha256": "3b23f44991512106721815bf606e9ecd329cfb2004baf108bb228deb035d09aa",
+  "mode": "diagnostic",
+  "rom_sha256": "51a7db18108e19aef96c833af83271bc4c764ad73022f42ddcc186f6c6d29306",
+  "elf_sha256": "ae090c12760c786225d3b12e10cf34b244dd3deb4ba13833336903f14ad07a68",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "unverified": 0,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 1,
+  "untested": []
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 211,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 585,
+  "x": 136.0,
+  "y": 32.0,
+  "z": 552.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

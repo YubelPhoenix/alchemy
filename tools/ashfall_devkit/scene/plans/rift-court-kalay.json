@@ -1,0 +1,13 @@
+{
+  "name": "UmbralRift_CourtKalay",
+  "map": "Field_FabRiftFractured",
+  "scene": "SceneId_UmbralFractured",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "field_message": "MsgRiftCourtKalay"
+    }
+  ]
+}

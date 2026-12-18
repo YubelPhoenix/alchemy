@@ -298,16 +298,48 @@ gScenes:
 	scene HollowRootsF1, 0x392, 0x0d, 1, 0x101
 	scene HollowRootsF2, 0x392, 0x0d, 1, 0x102
 	scene HollowRootsF3, 0x392, 0x0d, 1, 0x103
-	scene NorthroadMoonlightVillage, 0x44f, 0x11, 2, 0x109
-	scene NorthroadMoonlightKeeperHome, 0x44f, 0x11, 2, 0x104
-	scene NorthroadMoonlightInn, 0x44f, 0x11, 2, 0x105
-	scene NorthroadMoonlightWesternHome, 0x44f, 0x11, 2, 0x106
-	scene NorthroadMoonlightEasternHome, 0x44f, 0x11, 2, 0x107
-	scene NorthroadMoonlightMeetingHouse, 0x44f, 0x11, 2, 0x108
-	scene NorthroadNytheraAccess, 0x44f, 0x11, 2, 0x10a
-	scene NorthroadNytheraReflection, 0x44f, 0x11, 2, 0x10b
-	scene NorthroadNytheraSpillway, 0x44f, 0x11, 2, 0x10c
-	scene NorthroadNytheraReceiver, 0x44f, 0x11, 2, 0x10d
+	scene NorthroadMoonlightVillage, 0x557, 0x11, 2, 0x109
+	scene NorthroadMoonlightKeeperHome, 0x557, 0x11, 2, 0x104
+	scene NorthroadMoonlightInn, 0x557, 0x11, 2, 0x105
+	scene NorthroadMoonlightWesternHome, 0x557, 0x11, 2, 0x106
+	scene NorthroadMoonlightEasternHome, 0x557, 0x11, 2, 0x107
+	scene NorthroadMoonlightMeetingHouse, 0x557, 0x11, 2, 0x108
+	scene NorthroadNytheraAccess, 0x557, 0x11, 2, 0x10a
+	scene NorthroadNytheraReflection, 0x557, 0x11, 2, 0x10b
+	scene NorthroadNytheraSpillway, 0x557, 0x11, 2, 0x10c
+	scene NorthroadNytheraReceiver, 0x557, 0x11, 2, 0x10d
+	scene ObservatoryAscent, 0x3c0, 0x32, 1, 0x10e
+	scene ObservatoryExterior, 0x3c0, 0x32, 1, 0x10f
+	scene GaolServiceLower, 0x468, 0x2e, 1, 0x110
+	scene NorthroadEldermere, 0x44f, 0x11, 2, 0x111
+	scene NorthroadEldermereIn01, 0x44f, 0x11, 2, 0x112
+	scene NorthroadEldermereIn02, 0x44f, 0x11, 2, 0x113
+	scene NorthroadEldermereIn03, 0x44f, 0x11, 2, 0x114
+	scene NorthroadEldermereIn04, 0x44f, 0x11, 2, 0x115
+	scene NorthroadEldermereIn05, 0x44f, 0x11, 2, 0x116
+	scene NorthroadEldermereIn06, 0x44f, 0x11, 2, 0x117
+	scene NorthroadCaerVareth, 0x44f, 0x11, 2, 0x118
+	scene NorthroadCaerVarethIn01, 0x44f, 0x11, 2, 0x119
+	scene NorthroadCaerVarethIn02, 0x44f, 0x11, 2, 0x11a
+	scene NorthroadCaerVarethIn03, 0x44f, 0x11, 2, 0x11b
+	scene NorthroadCaerVarethIn04, 0x44f, 0x11, 2, 0x11c
+	scene NorthroadCaerVarethIn05, 0x44f, 0x11, 2, 0x11d
+	scene NorthroadCaerVarethIn06, 0x44f, 0x11, 2, 0x11e
+	scene NorthroadCaerVarethIn07, 0x44f, 0x11, 2, 0x11f
+	scene NorthroadCaerVarethIn08, 0x44f, 0x11, 2, 0x120
+	scene NorthroadCaerVarethIn09, 0x44f, 0x11, 2, 0x121
+	scene NorthroadDunrathCitadelF1, 0x44f, 0x11, 2, 0x122
+	scene NorthroadDunrathCitadelF2, 0x44f, 0x11, 2, 0x123
+	scene NorthroadDunrathCitadelF3, 0x44f, 0x11, 2, 0x124
+	scene NorthroadHollowCrownF1, 0x44f, 0x11, 2, 0x125
+	scene NorthroadHollowCrownF2, 0x44f, 0x11, 2, 0x126
+	scene NorthroadSepulcherF1, 0x44f, 0x11, 2, 0x127
+	scene NorthroadSepulcherF2, 0x44f, 0x11, 2, 0x128
+	scene GaolDetention, 0x468, 0x2e, 1, 0x129
+@ The playable prologue: the plaza of Vale in another world.
+	scene AnotherVale, 0x55a, 0x03, 2, 0x04
+@ PROTOTYPE: the world beneath Weyard.
+	scene LowerWorld, 0x55c, 0x02, 1, MapIndex_World
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

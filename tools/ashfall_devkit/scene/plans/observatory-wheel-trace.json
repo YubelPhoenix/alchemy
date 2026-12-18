@@ -1,0 +1,34 @@
+{
+  "name": "Observatory_Trace",
+  "scene": "SceneId_ObservatoryAscent",
+  "map": "Field_FabObservatoryAscent",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        392,
+        248
+      ]
+    },
+    {
+      "wait": 8
+    },
+    {
+      "camera": [
+        392,
+        80
+      ]
+    },
+    {
+      "wait": 8
+    },
+    {
+      "camera": "leader"
+    },
+    {
+      "field_message": "MsgObservatoryTrace"
+    }
+  ]
+}

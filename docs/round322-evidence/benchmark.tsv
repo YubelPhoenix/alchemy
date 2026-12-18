@@ -1,0 +1,102 @@
+# Tolbi stucco town library (map_119). Buildings stood on Tolbi's terraces: their base rebases them to flat ground.
+# Rectangles from harvest.py, trimmed by eye against its sheet.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+texture	grass	alderwatch/exterior	33	37	1	1	aligned
+texture	grass	alderwatch/exterior	15	37	1	1	aligned
+texture	grass	alderwatch/exterior	23	37	1	1	aligned
+texture	grass	alderwatch/exterior	16	37	1	1	aligned
+texture	grass	alderwatch/exterior	26	30	1	1	aligned
+texture	grass	alderwatch/exterior	34	37	1	1	aligned
+texture	grass	alderwatch/exterior	13	37	1	1	aligned
+texture	grass	alderwatch/exterior	29	36	1	1	aligned
+texture	grass	alderwatch/exterior	22	31	1	1	aligned
+texture	grass	alderwatch/exterior	17	37	1	1	aligned
+texture	ground	map_119	7	15	4	2				Tolbi grass and sand
+texture	cobble	map_031	13	7	1	1	aligned
+prefab	tolbi_house	map_119	24	2	5	5	building,house,residential	ground	8	Tolbi house, teal roof
+prefab	tolbi_house_b	map_119	9	2	5	7	building,house,residential,exclude=3:5:2:2	ground	8	Tolbi house with an awning
+prefab	tolbi_inn	map_119	32	2	4	9	building,inn,commercial	ground	8	Tolbi inn (two storeys)
+prefab	tolbi_dome	map_119	2	16	6	7	building,house,residential,landmark,exclude=5:6:1:1	ground	4	Tolbi domed house
+prefab	tolbi_cottage	map_119	22	21	4	6	building,house,residential,small	ground	0	Tolbi cottage
+prefab	tolbi_shop	map_119	10	20	6	9	building,shop,commercial,large,exclude=5:8:1:1	ground	0	Tolbi shop (sign over the door)
+prefab	fountain	map_119	17	13	4	6	fountain,civic,landmark		0	Tolbi dragon fountain
+
+# Capital civic ground: native, curated edge and centre cells.
+prefab	civic_grass	map_119	0	0	1	1	ground		0
+prefab	civic_grass2	map_119	24	0	1	1	ground		0
+prefab	civic_p	map_119	22	13	1	1	ground		0
+prefab	civic_p2	map_119	17	18	1	1	ground		0
+prefab	civic_pt	map_119	10	13	1	1	ground		0
+prefab	civic_pb	map_119	18	19	1	1	ground		0
+prefab	civic_pl	map_119	3	0	1	1	ground		0
+prefab	civic_pr	map_119	4	0	1	1	ground		0
+prefab	civic_ptl	map_119	14	13	1	1	ground		0
+prefab	civic_ptr	map_119	13	13	1	1	ground		0
+prefab	civic_pbl	map_119	17	19	1	1	ground		0
+prefab	civic_pbr	map_119	20	19	1	1	ground		0
+prefab	civic_sand	map_119	15	18	1	1	ground		0
+prefab	civic_st	map_119	26	11	1	1	ground		0
+prefab	civic_sb	map_119	11	15	1	1	ground		0
+prefab	civic_sl	map_119	14	18	1	1	ground		0
+prefab	civic_sr	map_119	22	18	1	1	ground		0
+prefab	civic_stl	map_119	7	13	1	1	ground		0
+prefab	civic_str	map_119	21	11	1	1	ground		0
+prefab	civic_sbl	map_119	15	19	1	1	ground		0
+prefab	civic_sbr	map_119	22	19	1	1	ground		0
+
+# Civic market and landscaping, native Tolbi donors.
+prefab	market_produce	map_119	21	9	3	3	market,clutter	ground	4
+prefab	market_crockery	map_119	15	9	2	3	market,clutter	ground	4
+prefab	jar_pair	map_119	34	10	2	1	clutter	ground	0
+prefab	bank_a	map_119	9	1	3	1	boundary		0
+prefab	bank_b	map_119	33	1	3	1	boundary		0
+prefab	bank_turn	map_119	0	4	2	2	boundary		0
+
+prefab	full_palm	map_119	12	7	3	4	overlay-only,vegetation	ground	8
+prefab	gate_arch	map_119	17	27	4	3	boundary,landmark		0
+prefab	bank_face_a	map_119	9	1	1	1	boundary		0
+prefab	bank_face_b	map_119	10	1	1	1	boundary		0
+prefab	bank_face_c	map_119	33	1	1	1	boundary		0
+prefab	bank_face_d	map_119	34	1	1	1	boundary		0
+prefab	bank_west	map_119	1	18	1	1	boundary		0
+prefab	bank_east	map_119	8	18	1	1	boundary		0
+
+prefab	af_clean_fence	alderwatch/exterior	22	27	1	1	prop		0
+
+prefab	af_tolbi_urn	map_119	26	24	1	1	prop		0
+
+prefab	af_tolbi_pot_gold	map_119	34	10	1	1	prop		0
+
+prefab	af_tolbi_pot_tall	map_119	35	10	1	1	prop		0
+
+prefab	af_tolbi_stone	map_119	2	23	1	1	prop		0
+
+prefab	af_tolbi_boulder	map_119	4	23	1	1	prop		0
+
+prefab	af_tolbi_stump	map_119	37	30	1	1	prop		0
+
+prefab	af_kalay_blossom	map_093	21	19	1	1	prop		0
+
+prefab	af_bilibin_shrub	map_031	0	27	1	1	prop		0
+
+prefab	af_kalay_well	map_093	28	16	2	2	prop		0
+
+prefab	af_complete_palm	map_119	12	7	3	4	prop		0
+
+prefab	af_alder_planting_bed	alderwatch/exterior	21	27	7	7	prop		0
+
+prefab	af_alder_blue_tree	alderwatch/exterior	5	28	5	5	prop		0
+
+prefab	af_alder_herbs	alderwatch/exterior	4	7	1	1	prop		0
+
+prefab	af_alder_hedge	alderwatch/exterior	3	7	1	1	prop		0
+
+prefab	cliff	map_093	9	6	2	3	cliff,terrace		0
+prefab	stairs	map_093	12	6	4	3	stairs,terrace		0
+
+terrain	water	map_106	26	4	1	1	wall,water
+
+# Reviewed directional diagnostic (native Tolbi Docks vertical cliff face).
+terrain	shore_w	map_106	23	3	1	1	wall,shore
+
+terrain	shore_n	map_106	16	26	1	1	wall,shore

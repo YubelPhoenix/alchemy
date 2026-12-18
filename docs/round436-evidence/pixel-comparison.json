@@ -1,0 +1,887 @@
+{
+  "samples": 128,
+  "changed_frames": 48,
+  "max_pixels": 8,
+  "frames": [
+    {
+      "frame": "hold-000.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-001.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-002.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-003.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-004.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-005.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-006.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-007.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-008.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-009.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-010.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-011.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-012.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-013.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-014.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-015.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-016.png",
+      "changed": 8,
+      "bbox": [
+        167,
+        133,
+        170,
+        136
+      ]
+    },
+    {
+      "frame": "hold-017.png",
+      "changed": 8,
+      "bbox": [
+        167,
+        133,
+        170,
+        136
+      ]
+    },
+    {
+      "frame": "hold-018.png",
+      "changed": 8,
+      "bbox": [
+        167,
+        133,
+        170,
+        136
+      ]
+    },
+    {
+      "frame": "hold-019.png",
+      "changed": 8,
+      "bbox": [
+        167,
+        133,
+        170,
+        136
+      ]
+    },
+    {
+      "frame": "hold-020.png",
+      "changed": 8,
+      "bbox": [
+        167,
+        132,
+        170,
+        135
+      ]
+    },
+    {
+      "frame": "hold-021.png",
+      "changed": 8,
+      "bbox": [
+        167,
+        132,
+        170,
+        135
+      ]
+    },
+    {
+      "frame": "hold-022.png",
+      "changed": 8,
+      "bbox": [
+        167,
+        132,
+        170,
+        135
+      ]
+    },
+    {
+      "frame": "hold-023.png",
+      "changed": 8,
+      "bbox": [
+        168,
+        132,
+        171,
+        135
+      ]
+    },
+    {
+      "frame": "hold-024.png",
+      "changed": 8,
+      "bbox": [
+        168,
+        131,
+        171,
+        134
+      ]
+    },
+    {
+      "frame": "hold-025.png",
+      "changed": 8,
+      "bbox": [
+        168,
+        131,
+        171,
+        134
+      ]
+    },
+    {
+      "frame": "hold-026.png",
+      "changed": 8,
+      "bbox": [
+        168,
+        131,
+        171,
+        134
+      ]
+    },
+    {
+      "frame": "hold-027.png",
+      "changed": 8,
+      "bbox": [
+        168,
+        131,
+        171,
+        134
+      ]
+    },
+    {
+      "frame": "hold-028.png",
+      "changed": 8,
+      "bbox": [
+        168,
+        130,
+        171,
+        133
+      ]
+    },
+    {
+      "frame": "hold-029.png",
+      "changed": 8,
+      "bbox": [
+        168,
+        130,
+        171,
+        133
+      ]
+    },
+    {
+      "frame": "hold-030.png",
+      "changed": 8,
+      "bbox": [
+        168,
+        130,
+        171,
+        133
+      ]
+    },
+    {
+      "frame": "hold-031.png",
+      "changed": 8,
+      "bbox": [
+        169,
+        130,
+        172,
+        133
+      ]
+    },
+    {
+      "frame": "hold-032.png",
+      "changed": 8,
+      "bbox": [
+        169,
+        129,
+        172,
+        132
+      ]
+    },
+    {
+      "frame": "hold-033.png",
+      "changed": 8,
+      "bbox": [
+        169,
+        129,
+        172,
+        132
+      ]
+    },
+    {
+      "frame": "hold-034.png",
+      "changed": 8,
+      "bbox": [
+        169,
+        129,
+        172,
+        132
+      ]
+    },
+    {
+      "frame": "hold-035.png",
+      "changed": 8,
+      "bbox": [
+        169,
+        129,
+        172,
+        132
+      ]
+    },
+    {
+      "frame": "hold-036.png",
+      "changed": 8,
+      "bbox": [
+        169,
+        128,
+        172,
+        131
+      ]
+    },
+    {
+      "frame": "hold-037.png",
+      "changed": 8,
+      "bbox": [
+        169,
+        128,
+        172,
+        131
+      ]
+    },
+    {
+      "frame": "hold-038.png",
+      "changed": 8,
+      "bbox": [
+        169,
+        128,
+        172,
+        131
+      ]
+    },
+    {
+      "frame": "hold-039.png",
+      "changed": 8,
+      "bbox": [
+        170,
+        128,
+        173,
+        131
+      ]
+    },
+    {
+      "frame": "hold-040.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-041.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-042.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-043.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-044.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-045.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-046.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-047.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-048.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-049.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-050.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-051.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-052.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-053.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-054.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-055.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-056.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-057.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-058.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-059.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-060.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-061.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-062.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-063.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-064.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-065.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-066.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-067.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-068.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-069.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-070.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-071.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-072.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-073.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-074.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-075.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-076.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-077.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-078.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-079.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-080.png",
+      "changed": 8,
+      "bbox": [
+        119,
+        133,
+        122,
+        136
+      ]
+    },
+    {
+      "frame": "hold-081.png",
+      "changed": 8,
+      "bbox": [
+        119,
+        133,
+        122,
+        136
+      ]
+    },
+    {
+      "frame": "hold-082.png",
+      "changed": 8,
+      "bbox": [
+        119,
+        133,
+        122,
+        136
+      ]
+    },
+    {
+      "frame": "hold-083.png",
+      "changed": 8,
+      "bbox": [
+        119,
+        133,
+        122,
+        136
+      ]
+    },
+    {
+      "frame": "hold-084.png",
+      "changed": 8,
+      "bbox": [
+        119,
+        132,
+        122,
+        135
+      ]
+    },
+    {
+      "frame": "hold-085.png",
+      "changed": 8,
+      "bbox": [
+        119,
+        132,
+        122,
+        135
+      ]
+    },
+    {
+      "frame": "hold-086.png",
+      "changed": 8,
+      "bbox": [
+        119,
+        132,
+        122,
+        135
+      ]
+    },
+    {
+      "frame": "hold-087.png",
+      "changed": 8,
+      "bbox": [
+        120,
+        132,
+        123,
+        135
+      ]
+    },
+    {
+      "frame": "hold-088.png",
+      "changed": 8,
+      "bbox": [
+        120,
+        131,
+        123,
+        134
+      ]
+    },
+    {
+      "frame": "hold-089.png",
+      "changed": 8,
+      "bbox": [
+        120,
+        131,
+        123,
+        134
+      ]
+    },
+    {
+      "frame": "hold-090.png",
+      "changed": 8,
+      "bbox": [
+        120,
+        131,
+        123,
+        134
+      ]
+    },
+    {
+      "frame": "hold-091.png",
+      "changed": 8,
+      "bbox": [
+        120,
+        131,
+        123,
+        134
+      ]
+    },
+    {
+      "frame": "hold-092.png",
+      "changed": 8,
+      "bbox": [
+        120,
+        130,
+        123,
+        133
+      ]
+    },
+    {
+      "frame": "hold-093.png",
+      "changed": 8,
+      "bbox": [
+        120,
+        130,
+        123,
+        133
+      ]
+    },
+    {
+      "frame": "hold-094.png",
+      "changed": 8,
+      "bbox": [
+        120,
+        130,
+        123,
+        133
+      ]
+    },
+    {
+      "frame": "hold-095.png",
+      "changed": 8,
+      "bbox": [
+        121,
+        130,
+        124,
+        133
+      ]
+    },
+    {
+      "frame": "hold-096.png",
+      "changed": 8,
+      "bbox": [
+        121,
+        129,
+        124,
+        132
+      ]
+    },
+    {
+      "frame": "hold-097.png",
+      "changed": 8,
+      "bbox": [
+        121,
+        129,
+        124,
+        132
+      ]
+    },
+    {
+      "frame": "hold-098.png",
+      "changed": 8,
+      "bbox": [
+        121,
+        129,
+        124,
+        132
+      ]
+    },
+    {
+      "frame": "hold-099.png",
+      "changed": 8,
+      "bbox": [
+        121,
+        129,
+        124,
+        132
+      ]
+    },
+    {
+      "frame": "hold-100.png",
+      "changed": 8,
+      "bbox": [
+        121,
+        128,
+        124,
+        131
+      ]
+    },
+    {
+      "frame": "hold-101.png",
+      "changed": 8,
+      "bbox": [
+        121,
+        128,
+        124,
+        131
+      ]
+    },
+    {
+      "frame": "hold-102.png",
+      "changed": 8,
+      "bbox": [
+        121,
+        128,
+        124,
+        131
+      ]
+    },
+    {
+      "frame": "hold-103.png",
+      "changed": 8,
+      "bbox": [
+        122,
+        128,
+        125,
+        131
+      ]
+    },
+    {
+      "frame": "hold-104.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-105.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-106.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-107.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-108.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-109.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-110.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-111.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-112.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-113.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-114.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-115.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-116.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-117.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-118.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-119.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-120.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-121.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-122.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-123.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-124.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-125.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-126.png",
+      "changed": 0,
+      "bbox": null
+    },
+    {
+      "frame": "hold-127.png",
+      "changed": 0,
+      "bbox": null
+    }
+  ]
+}

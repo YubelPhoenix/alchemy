@@ -1,0 +1,44 @@
+{
+  "name": "R563 wall visibility dunrath",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF1",
+    "entrance": 1,
+    "xz": [
+      376,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF1",
+        "near": [
+          376,
+          104,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "north-wall"
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.3
+    },
+    {
+      "shot": "against-wall"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF1"
+      }
+    }
+  ]
+}

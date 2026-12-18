@@ -1,0 +1,468 @@
+[
+ {
+  "id": "NCE-cv-empyror-NARRATIVE-empyror-11898",
+  "cls": "review",
+  "rule": "cv-empyror",
+  "title": "11898 MsgMysteryEnragedContinuation: ???'s concealed identity: check this does not reveal it: \"???: of the Empyror's light.\"",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-gap-NARRATIVE-gap-aja-tret-kalay",
+  "cls": "review",
+  "rule": "cv-gap",
+  "title": "aja absent from 5 mandatory segments between tret and kalay",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-gap-NARRATIVE-gap-ash-jenna-bilibin-lamakan",
+  "cls": "review",
+  "rule": "cv-gap",
+  "title": "ash-jenna absent from 5 mandatory segments between bilibin and lamakan",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-gap-NARRATIVE-gap-heart-late-start",
+  "cls": "review",
+  "rule": "cv-gap",
+  "title": "heart first appears in the mandatory campaign at kalay",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-gap-NARRATIVE-gap-kegare-kalay-lalivero",
+  "cls": "review",
+  "rule": "cv-gap",
+  "title": "kegare absent from 4 mandatory segments between kalay and lalivero",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-gap-NARRATIVE-gap-kegare-late-start",
+  "cls": "review",
+  "rule": "cv-gap",
+  "title": "kegare first appears in the mandatory campaign at mogall",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-gap-NARRATIVE-gap-mystery-late-start",
+  "cls": "review",
+  "rule": "cv-gap",
+  "title": "mystery first appears in the mandatory campaign at fuchin",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-gap-NARRATIVE-gap-sarah-mercury-kalay",
+  "cls": "review",
+  "rule": "cv-gap",
+  "title": "sarah absent from 4 mandatory segments between mercury and kalay",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-sarah-kin-NARRATIVE-sarah-kin-11399",
+  "cls": "review",
+  "rule": "cv-sarah-kin",
+  "title": "11399 MsgWeyardSarahLaliveroHome: Sarah's relationship to Sheba must not be asserted: \"The people here miss her. Sheba has a home here. I came to find my family, not to take her\"",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-vanilla-mix-NARRATIVE-vanilla-mix-colosseum_azart_match.c",
+  "cls": "review",
+  "rule": "cv-vanilla-mix",
+  "title": "colosseum_azart_match.c: 10 of 18 vanilla messages untouched beside rewritten ones (e.g. MsgColossoAreaCalledPipeworks, MsgColossoCallRockChallenge, MsgColossoIsaacGotItem)",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-vanilla-mix-NARRATIVE-vanilla-mix-colosseum_navampa_match.c",
+  "cls": "review",
+  "rule": "cv-vanilla-mix",
+  "title": "colosseum_navampa_match.c: 17 of 24 vanilla messages untouched beside rewritten ones (e.g. MsgColossoAnotherLogRollingArea, MsgColossoCalledMovingSidewalkStage, MsgColossoClearStageMustAbleChange)",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-vanilla-mix-NARRATIVE-vanilla-mix-colosseum_satrage_match.c",
+  "cls": "review",
+  "rule": "cv-vanilla-mix",
+  "title": "colosseum_satrage_match.c: 13 of 18 vanilla messages untouched beside rewritten ones (e.g. MsgColossoFansJustCallWall, MsgColossoFocusRollingLogs, MsgColossoHereYourObjectiveRideLogs)",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-vanilla-mix-NARRATIVE-vanilla-mix-mercury_lighthouse.c",
+  "cls": "review",
+  "rule": "cv-vanilla-mix",
+  "title": "mercury_lighthouse.c: 7 of 24 vanilla messages untouched beside rewritten ones (e.g. MsgImilHermesHealingWaterFountain, MsgMercuryDidThat, MsgMercuryHonorsGoddessRainbows)",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-vanilla-mix-NARRATIVE-vanilla-mix-tolbi_games.c",
+  "cls": "review",
+  "rule": "cv-vanilla-mix",
+  "title": "tolbi_games.c: 28 of 44 vanilla messages untouched beside rewritten ones (e.g. MsgTolbiBadComeBack, MsgTolbiBadLikeUse, MsgTolbiBuddyWannaTry)",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-cv-vanilla-mix-NARRATIVE-vanilla-mix-world_map.c",
+  "cls": "review",
+  "rule": "cv-vanilla-mix",
+  "title": "world_map.c: 13 of 18 vanilla messages untouched beside rewritten ones (e.g. MsgWorldMapAbilityVenusDjinni, MsgWorldMapAfterBringingDjinniIntoYour, MsgWorldMapComePromiseWont)",
+  "source": "tools/qa/continuity_validator.py"
+ },
+ {
+  "id": "NCE-orphan-MsgAlderwatchDebugEastHome",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11327 is not named or reached by scene code",
+  "message": "MsgAlderwatchDebugEastHome",
+  "msgid": 11327,
+  "text": "AW East"
+ },
+ {
+  "id": "NCE-orphan-MsgAlderwatchDebugHall",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11324 is not named or reached by scene code",
+  "message": "MsgAlderwatchDebugHall",
+  "msgid": 11324,
+  "text": "AW Hall"
+ },
+ {
+  "id": "NCE-orphan-MsgAlderwatchDebugItemShop",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11323 is not named or reached by scene code",
+  "message": "MsgAlderwatchDebugItemShop",
+  "msgid": 11323,
+  "text": "AW Items"
+ },
+ {
+  "id": "NCE-orphan-MsgAlderwatchDebugSouthHome",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11328 is not named or reached by scene code",
+  "message": "MsgAlderwatchDebugSouthHome",
+  "msgid": 11328,
+  "text": "AW South"
+ },
+ {
+  "id": "NCE-orphan-MsgAlderwatchDebugWeaponShop",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11326 is not named or reached by scene code",
+  "message": "MsgAlderwatchDebugWeaponShop",
+  "msgid": 11326,
+  "text": "AW Arms"
+ },
+ {
+  "id": "NCE-orphan-MsgAlderwatchDebugWestHome",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11325 is not named or reached by scene code",
+  "message": "MsgAlderwatchDebugWestHome",
+  "msgid": 11325,
+  "text": "AW West"
+ },
+ {
+  "id": "NCE-orphan-MsgDarkHeartRiftRecognition",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11215 is not named or reached by scene code",
+  "message": "MsgDarkHeartRiftRecognition",
+  "msgid": 11215,
+  "text": "Heart... We've been through this before. I'm not Matthew."
+ },
+ {
+  "id": "NCE-orphan-MsgEnemyLensSentinel",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 12688 is not named or reached by scene code",
+  "message": "MsgEnemyLensSentinel",
+  "msgid": 12688,
+  "text": "Lens Sentinel"
+ },
+ {
+  "id": "NCE-orphan-MsgEnemyRiteWarden",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 12689 is not named or reached by scene code",
+  "message": "MsgEnemyRiteWarden",
+  "msgid": 12689,
+  "text": "Rite Warden"
+ },
+ {
+  "id": "NCE-orphan-MsgEnemyRootWarden",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 12687 is not named or reached by scene code",
+  "message": "MsgEnemyRootWarden",
+  "msgid": 12687,
+  "text": "Root Warden"
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN116",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10828 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN116",
+  "msgid": 10828,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN117",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10829 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN117",
+  "msgid": 10829,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN118",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10830 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN118",
+  "msgid": 10830,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN141",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10842 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN141",
+  "msgid": 10842,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN142",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10843 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN142",
+  "msgid": 10843,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN143",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10844 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN143",
+  "msgid": 10844,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN144",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10845 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN144",
+  "msgid": 10845,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN145",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10846 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN145",
+  "msgid": 10846,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN146",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10847 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN146",
+  "msgid": 10847,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN147",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10848 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN147",
+  "msgid": 10848,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN148",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10849 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN148",
+  "msgid": 10849,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN149",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10850 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN149",
+  "msgid": 10850,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN150",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10851 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN150",
+  "msgid": 10851,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN151",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10852 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN151",
+  "msgid": 10852,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN152",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10853 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN152",
+  "msgid": 10853,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN153",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10854 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN153",
+  "msgid": 10854,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN159",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10857 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN159",
+  "msgid": 10857,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN169",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10858 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN169",
+  "msgid": 10858,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN170",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10859 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN170",
+  "msgid": 10859,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN171",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10860 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN171",
+  "msgid": 10860,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN172",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10861 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN172",
+  "msgid": 10861,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN173",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10862 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN173",
+  "msgid": 10862,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgReservedAshfallN174",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 10863 is not named or reached by scene code",
+  "message": "MsgReservedAshfallN174",
+  "msgid": 10863,
+  "text": ""
+ },
+ {
+  "id": "NCE-orphan-MsgVeilrestAreaLabel",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 12412 is not named or reached by scene code",
+  "message": "MsgVeilrestAreaLabel",
+  "msgid": 12412,
+  "text": "Veilrest"
+ },
+ {
+  "id": "NCE-orphan-MsgWeyardEarlyHeartRecall",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11475 is not named or reached by scene code",
+  "message": "MsgWeyardEarlyHeartRecall",
+  "msgid": 11475,
+  "text": "Isaac. That's the name you gave me. But you have Matthew's face."
+ },
+ {
+  "id": "NCE-orphan-MsgWeyardEarlyHeartRecallIsaac",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11476 is not named or reached by scene code",
+  "message": "MsgWeyardEarlyHeartRecallIsaac",
+  "msgid": 11476,
+  "text": "I told you before. My name is Isaac. I don't know Matthew."
+ },
+ {
+  "id": "NCE-orphan-MsgWeyardEarlyKegareRecallMia",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11474 is not named or reached by scene code",
+  "message": "MsgWeyardEarlyKegareRecallMia",
+  "msgid": 11474,
+  "text": "You've been following us? What do you want?"
+ },
+ {
+  "id": "NCE-orphan-MsgWeyardEarlyMysteryRecall",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 11477 is not named or reached by scene code",
+  "message": "MsgWeyardEarlyMysteryRecall",
+  "msgid": 11477,
+  "text": "We met before. Why are you here?"
+ },
+ {
+  "id": "NCE-orphan-MsgWeyardSanctumOrder",
+  "cls": "review",
+  "rule": "orphan",
+  "title": "Ashfall line 12989 is not named or reached by scene code",
+  "message": "MsgWeyardSanctumOrder",
+  "msgid": 12989,
+  "text": "The circle responds. The next awaits."
+ },
+ {
+  "id": "NCE-revelation-approved-Empyror-MsgMysteryEnragedContinuation",
+  "cls": "mystery",
+  "rule": "revelation-approved",
+  "title": "approved use of \"Empyror\" kept ambiguous (???'s identity)",
+  "message": "MsgMysteryEnragedContinuation",
+  "msgid": 11898,
+  "text": "???: of the Empyror's light.",
+  "note": "Protected fight-together battle line (boss_ai.c PartyJoin_SayKeyLine): \"You've earned a glimpse / of the Empyror's light.\" Authorized by the author 2026-12-07 as intentional foreshadowing; it is the only player-facing use of \"Empyror\". Keep unchanged; any further hint at ???'s identity needs the same authorization."
+ }
+]

@@ -1,0 +1,175 @@
+{
+ "status": "applied",
+ "journal": "/tmp/ashfall-r218-recovered/out/mapfab_journal/integrate-caer_vareth-1797045945.json",
+ "rows": {
+  "caer_vareth": 280,
+  "caer_vareth_in01": 281,
+  "caer_vareth_in02": 282,
+  "caer_vareth_in03": 283,
+  "caer_vareth_in04": 284,
+  "caer_vareth_in05": 285,
+  "caer_vareth_in06": 286,
+  "caer_vareth_in07": 287,
+  "caer_vareth_in08": 288,
+  "caer_vareth_in09": 289
+ },
+ "files": [
+  "games/tbs/include/flags.h",
+  "games/tbs/include/scene_ids.h",
+  "games/tbs/objects.tsv",
+  "games/tbs/src/field/maps.c",
+  "games/tbs/src/field/scenes.s",
+  "games/tbs/src/map/fab_caer_vareth/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth/map.s",
+  "games/tbs/src/map/fab_caer_vareth/map.txt",
+  "games/tbs/src/map/fab_caer_vareth/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in01/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in01/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in01/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in01/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in01/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in01/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in02/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in02/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in02/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in02/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in02/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in02/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in03/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in03/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in03/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in03/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in03/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in03/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in04/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in04/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in04/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in04/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in04/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in04/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in05/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in05/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in05/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in05/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in05/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in05/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in06/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in06/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in06/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in06/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in06/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in06/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in07/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in07/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in07/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in07/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in07/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in07/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in08/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in08/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in08/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in08/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in08/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in08/tileset_anims.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in09/blend.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in09/map.s",
+  "games/tbs/src/map/fab_caer_vareth_in09/map.txt",
+  "games/tbs/src/map/fab_caer_vareth_in09/metatiles.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in09/shapes.tsv",
+  "games/tbs/src/map/fab_caer_vareth_in09/tileset_anims.tsv",
+  "games/tbs/src/scene/northroad.c",
+  "games/tbs/src/scene/northroad_dispatch.inc",
+  "games/tbs/src/scene/northroad_scene_tables.inc",
+  "games/tbs/src/scene/quest_varethia_hearing.inc",
+  "games/tbs/src/system/resource/directory.s",
+  "games/tbs/text/en.po"
+ ],
+ "maps": {
+  "caer_vareth": {
+   "row": 280,
+   "scenes": [
+    "NorthroadCaerVareth"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 4593
+  },
+  "caer_vareth_in01": {
+   "row": 281,
+   "scenes": [
+    "NorthroadCaerVarethIn01"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 2463
+  },
+  "caer_vareth_in02": {
+   "row": 282,
+   "scenes": [
+    "NorthroadCaerVarethIn02"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 2428
+  },
+  "caer_vareth_in03": {
+   "row": 283,
+   "scenes": [
+    "NorthroadCaerVarethIn03"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 3064
+  },
+  "caer_vareth_in04": {
+   "row": 284,
+   "scenes": [
+    "NorthroadCaerVarethIn04"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 2383
+  },
+  "caer_vareth_in05": {
+   "row": 285,
+   "scenes": [
+    "NorthroadCaerVarethIn05"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 2463
+  },
+  "caer_vareth_in06": {
+   "row": 286,
+   "scenes": [
+    "NorthroadCaerVarethIn06"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 2998
+  },
+  "caer_vareth_in07": {
+   "row": 287,
+   "scenes": [
+    "NorthroadCaerVarethIn07"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 3254
+  },
+  "caer_vareth_in08": {
+   "row": 288,
+   "scenes": [
+    "NorthroadCaerVarethIn08"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 2428
+  },
+  "caer_vareth_in09": {
+   "row": 289,
+   "scenes": [
+    "NorthroadCaerVarethIn09"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 3064
+  }
+ },
+ "next": [
+  "make tbs-en (or push a dev/*-verify branch: CI builds it)",
+  "emulator scenario through the runner"
+ ]
+}

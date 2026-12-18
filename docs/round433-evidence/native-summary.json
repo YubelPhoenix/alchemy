@@ -1,0 +1,35 @@
+{
+  "control": {
+    "ok": true,
+    "error": null,
+    "peak_motes": 0,
+    "positive_samples": 0,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "menu_clock_ticks": 0,
+    "rom_sha256": "1b7cbf471416f0e9d5dd11c09dfbd3fc474dd44e3f46ae9ff2aed2451fc3d4cd",
+    "elf_sha256": "4cadc1cbcc35f0ca17c5965b025c4b456c80b4416c12942eff0bf86c2ae94ca3"
+  },
+  "aligned": {
+    "ok": true,
+    "error": null,
+    "peak_motes": 1,
+    "positive_samples": 77,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "menu_clock_ticks": 0,
+    "rom_sha256": "0b71c1aaf8e6b612ca3a9e5306aae27e0cc592563ed2b8d9714545624d1f26ca",
+    "elf_sha256": "fce265b5aa1226db26b3e06fa89256a3c40ee38566bc349fe81ed4aefc05627d"
+  },
+  "locked": {
+    "ok": true,
+    "error": null,
+    "peak_motes": 0,
+    "positive_samples": 0,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "menu_clock_ticks": 0,
+    "rom_sha256": "0b71c1aaf8e6b612ca3a9e5306aae27e0cc592563ed2b8d9714545624d1f26ca",
+    "elf_sha256": "fce265b5aa1226db26b3e06fa89256a3c40ee38566bc349fe81ed4aefc05627d"
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "scenario": "round257-warden-level35-heal",
+  "rom_sha256": "bc4d6b8e4dc75c84f2700ee969e545b0feae7fcc5c923fdb4a3e1215907506ad",
+  "elf_sha256": "8df7dc78bd94b66cfc0502c226ee00962b3f20fe60e010147350680ae79ac044",
+  "scenario_sha256": "f7da797f57c5a094a854193e275090208ce26e3b54eae6fa3512e2659b413c06",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3",
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3"
+    ],
+    "clear": [
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "shot": "gate-before"
+      },
+      "file": "gate-before.png"
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          376,
+          104
+        ],
+        "tol": 5,
+        "budget": 45,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 765,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 108.79704284667969,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          376,
+          216
+        ],
+        [
+          269,
+          376,
+          181
+        ],
+        [
+          269,
+          376,
+          147
+        ],
+        [
+          269,
+          376,
+          116
+        ],
+        [
+          269,
+          376,
+          109
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "archive-reached"
+      },
+      "file": "archive-reached.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "hold": 0.16,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "flags": {
+            "0xce5": 0,
+            "0xce6": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xce5": 0,
+          "0xce6": 0
+        },
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 877,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 104.31454467773438,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "guardian-offer"
+      },
+      "file": "guardian-offer.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "until": {
+          "scene": 510,
+          "entrance": 410,
+          "flags": {
+            "0xce4": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.05,
+        "wait": 0.12,
+        "max": 160
+      },
+      "presses": 7
+    },
+    {
+      "i": 8,
+      "step": {
+        "fight": {
+          "max_seconds": 720,
+          "settle": 5,
+          "plan": [
+            "attack",
+            "attack",
+            "attack",
+            "psy:4"
+          ]
+        }
+      },
+      "battle": {
+        "ending": "defeat",
+        "sequence_result": -1,
+        "formation": 410,
+        "seconds": 13.793,
+        "game_seconds": 236.533,
+        "result_before": 0,
+        "return_scene": 8
+      },
+      "file": "FAIL-8.png"
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/r257/warden35-heal.json",
+  "status": "failed",
+  "current_step": {
+    "index": 8,
+    "step": {
+      "fight": {
+        "max_seconds": 720,
+        "settle": 5,
+        "plan": [
+          "attack",
+          "attack",
+          "attack",
+          "psy:4"
+        ]
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 410,
+      "sequence_result": 0,
+      "frame": 947,
+      "x": 376.0,
+      "y": 0.0,
+      "z": 104.31454467773438,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 580,
+      "ppMax": 107,
+      "hp": 580,
+      "pp": 107,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 269,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 376.0,
+    "y": 0.0,
+    "z": 216.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 580,
+    "ppMax": 107,
+    "hp": 580,
+    "pp": 107,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 410,
+      "sequence_result": 0,
+      "frame": 947,
+      "x": 376.0,
+      "y": 0.0,
+      "z": 104.31454467773438,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 580,
+      "ppMax": 107,
+      "hp": 580,
+      "pp": 107,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "fight ended defeat, wanted victory"
+}

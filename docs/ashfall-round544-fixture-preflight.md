@@ -1,0 +1,5 @@
+# R544 — Diagnostic preflight and recovery
+- R543 prerequisite `47a33a2f3c`. Added an opt-in, read-only host inventory preflight and wired it into the Tret diagnostic fixture. Native Party_CountMembers/Party_ListMembers and Inventory_Count semantics; rejects missing expected active owners and items, inconsistent order, and inaccessible slots after a gap. Six new tests; 76 focused tests passed.
+- Pinned fixture, English ROM and ELF unchanged byte-for-byte; R543's recorded post-defense route replayed 64/64 steps in two sessions, 18/18 RGB checkpoints identical. Seeded evidence, no natural campaign or combat acceptance. See docs/round544-evidence/summary.json.
+- Existing flag/message/music manifest: zero errors, eight existing warning candidates. No change to shared allocation registry or Claude's content. No remote CI. Full host suite and independent review remain open.
+- Continuation: recover exact checkpoint via compact cumulative R508 delta, use current tracker and forge register. R545 resumes substantive existing content; prioritize playable mechanics and concrete outstanding defects. Preserve all ownership, author approvals and standing rotation.

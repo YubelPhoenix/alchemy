@@ -120,6 +120,11 @@ void Event_SpawnActorTemplates(struct ActorTemplate *entry, s32 slot) {
         !GameFlag_IsConditionActive(condition + ACTOR_DJINNI_FLAG_COUNT))
       continue;
     spriteId = Party_RemapCharacterIdByFlags(entry->sprite);
+    /* Nythera containment is saved; every later Jezera template resolves
+     * to her unveiled form, including revisits and pre-update saves. */
+    if (spriteId == SPRITE_MOONLIGHT_BURGUNDY &&
+        GameFlag_GetFar(FLAG_NYTHERA_CONTAINED))
+      spriteId = SPRITE_JEZERA_UNVEILED;
     object = Actor_Lookup(actorIndex);
     if (object == 0) {
       object = Actor_CreateFar(spriteId, entry->x, entry->y, entry->z);

@@ -1,0 +1,16 @@
+{
+  "name": "Ossuary_After",
+  "doc": "Approved R562 dialogue; enclosing existing event owns event lock. Native staging pending.",
+  "actors": [
+    "ACTOR_MIA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardOssuaryMiaQuiet"
+    },
+    {
+      "field_message": "MsgWeyardOssuaryNumbersFade"
+    }
+  ]
+}

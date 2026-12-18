@@ -1,0 +1,17 @@
+# Round 381 — Spoken dialogue and late-campaign remediation
+
+Base: `d9ac25a285` (Round 380). Development freeze active; no main merge/push.
+
+## Implementation
+72 existing English catalogue entries revised, all explicitly selected in context: Suhalla, Lalivero, Sarah, Kegare, and Varethia. Shortened repetitive emergency dialogue; more natural speech for civilians and the party; preserved formal foreknowledge voice of the High Empyror. No changes to flags, triggers, maps, combat, choreography or character encounters. All page and control-token contracts pass; all 280 protected messages unchanged. Full receipt in dialogue-diff.json and the public CSV. The broader identical heuristic scan now has 1,436 candidates (1,079 modified/new unprotected dialogue-range entries), down from 1,503 and 1,146 respectively. “Cannot” entries: 85, down from 99. Remaining candidates are not all defects; do not indiscriminately replace original or emphatic text.
+
+## Verification
+- Rebuilt English ROM; SHA256 12fae88a87fb3266f0e700a333a2a09090bf77f95a90ecabc2e29d9af8a4bc5c.
+- Narrativeforge full existing C-flow plan: static_pass, 41 indexed encounter groups; native status and author acceptance not evaluated by that tool. Five existing Eventforge plans checked and generated; three full existing east approach contracts, two excerpts; generated C is evidence, not an integrated replacement (existing staging unchanged).
+- Seven seeded mGBA scenarios passed, 86 diagnostic steps: three character interactions (Kegare/Suhalla, Sarah/Kegare, Sarah/Empyror), Tolbi list accept/withdraw/save, two Lalivero Mind Read states and Sarah's late relay. First Tolbi invocation used the wrong directory, corrected and passed. Screenshots reviewed for selected revised character dialogue; not every edited entry visually verified; Lalivero Mind Read scenarios are regressions, not proof of all the revised dialogue.
+- Host: 25 passed, five failures reproduced on detached R380 baseline (three historical append-only tests expecting old text 6045, two C harness failures). Exact-scope test passed. Story contracts 8,526; protected canon 280/0; effective catalogue 6,991 registered rows verified. 41 indexed groups, zero source/structure errors, coverage incomplete. Tracker audit 368 inherited warnings, zero release-blocking errors.
+
+## N1–N9 editorial closure queue
+N1 warmth: review tonal contrasts across complete optional routes; N2 voice: continue contextual scan, especially remaining 1,079 modified/new unprotected entries; N3 repetition: read adjacent exchanges and prune redundant exposition; N4 paperwork: review Varethia and remaining administrative errands against actual visible events; N5 choices: audit both outcomes and durable consequences; Varethia hearing and Heart's confidence already differentiated; N6 character relationships: review existing 21 pairings and callbacks for significance, do not add more by default; N7 payoff: review existing evidence and ending for partial answers, preserve concealed identities and pursuit gap; N8 pacing: late Venus transition and full route review, author's natural mandatory run remains exclusively theirs; N9 vanilla dependence: restore original lines where replacements weaken voice or serve no purpose, without undoing Ashfall's distinct story.
+
+No issue is fully accepted solely from static checks or seeded diagnostics. Continue with contextual dialogue review and Venus ending, then optional regions and issue-specific acceptance checks. Keep freeze active until author authorizes resumption.

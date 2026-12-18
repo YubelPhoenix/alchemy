@@ -1,0 +1,85 @@
+{
+  "town": "Port Veylan",
+  "row": 246,
+  "map": "fab_veylan_lodging",
+  "label": "Field_FabVeylanLodging",
+  "scenes": [
+    "NorthroadVeylanLodging"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    18,
+    16
+  ],
+  "edge_count": 64,
+  "edge_kinds": {
+    "blocked": 64
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 8,
+      "gz": 3,
+      "metatile": 17,
+      "similarity": 0.926,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 5,
+      "gz": 4,
+      "metatile": 34,
+      "similarity": 0.852,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (85%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 7,
+      "gz": 4,
+      "metatile": 37,
+      "similarity": 0.832,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (83%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 16,
+      "gz": 6,
+      "metatile": 29,
+      "similarity": 0.832,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (83%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 16,
+      "gz": 5,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 16,
+      "gz": 7,
+      "cells": 2,
+      "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 3,
+    "heuristic": 3
+  },
+  "status": "static-only"
+}

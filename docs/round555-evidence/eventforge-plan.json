@@ -1,0 +1,50 @@
+{
+  "name": "MogallForest_RescueFraming",
+  "doc": "Existing rescue and escort dialogue framing; preserve conditional treatment, choice, movement and persistence in the existing scene wrapper. Herb choice retains original window because both actors are already visible.",
+  "scene": "SceneId_MogallForestKillerApe",
+  "map": "Field_Map070",
+  "actors": [
+    "ACTOR_THIRD_AREA_STRANDED_TRAVELER",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_THIRD_AREA_STRANDED_TRAVELER",
+      "msg": "MsgWeyardMogallRescueInjury",
+      "window": "above"
+    },
+    {
+      "ask": "ACTOR_THIRD_AREA_STRANDED_TRAVELER",
+      "msg": "MsgWeyardMogallRescueHerbChoice",
+      "yes": [
+        {
+          "say": "ACTOR_THIRD_AREA_STRANDED_TRAVELER",
+          "msg": "MsgWeyardMogallRescueThanks",
+          "window": "above"
+        },
+        {
+          "say": "ACTOR_THIRD_AREA_STRANDED_TRAVELER",
+          "msg": "MsgWeyardMogallEscortWait",
+          "window": "above"
+        }
+      ],
+      "no": [
+        {
+          "say": "ACTOR_THIRD_AREA_STRANDED_TRAVELER",
+          "msg": "MsgWeyardMogallRescueHint",
+          "window": "above"
+        }
+      ]
+    },
+    {
+      "say": "ACTOR_THIRD_AREA_STRANDED_TRAVELER",
+      "msg": "MsgWeyardMogallFreightPriority",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_THIRD_AREA_STRANDED_TRAVELER",
+      "msg": "MsgWeyardMogallEscortDepart",
+      "window": "above"
+    }
+  ]
+}

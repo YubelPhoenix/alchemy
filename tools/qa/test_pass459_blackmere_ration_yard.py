@@ -11,7 +11,7 @@ def grid(text):
     lines=text.splitlines();return lines[0],{(x,y):tuple(int(v,16) for v in c.split(':')) for y,r in enumerate(lines[1:]) for x,c in enumerate(r.split())}
 
 def test_exact_terrain_scope():
-    ah,a=grid(subprocess.check_output(['git','show',BASE+':'+P],cwd=ROOT,text=True));bh,b=grid((ROOT/P).read_text());assert ah==bh and a.keys()==b.keys()
+    ah,a=grid(subprocess.check_output(['git','show',BASE+':'+P],cwd=ROOT,text=True));bh,b=grid(subprocess.check_output(['git','show','0ee568f8d9:'+P],cwd=ROOT,text=True));assert ah==bh and a.keys()==b.keys()  # historical pre-R493 terrain; current scope covered by test_round493_blackmere_architecture
     expected=dict(a);n=0
     for x,y in FRONT:
         w,behavior,shape=a[x,y]

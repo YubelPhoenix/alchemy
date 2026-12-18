@@ -1,0 +1,24 @@
+{
+  "status": "static_pass",
+  "map_row": 280,
+  "period": 1200,
+  "segment": 150,
+  "velocity_knots": [
+    0,
+    16384,
+    40960,
+    24576,
+    0,
+    -24576,
+    -40960,
+    -16384,
+    0
+  ],
+  "consumers": [
+    "chimney-smoke",
+    "garden-fireflies"
+  ],
+  "header_sha256": "32d7bd06541fe8c8c19e614abd058e1625504e0bf389779e4660596798f5d6b4",
+  "profile_sha256": "465f4879b47fbaaae8aedec3c3c181406b076494a901985c922f00963964489a",
+  "runtime_status": "requires scene adapter"
+}

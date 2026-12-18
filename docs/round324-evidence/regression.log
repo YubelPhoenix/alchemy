@@ -1,0 +1,9 @@
+...........................ssss......................................... [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tools/ashfall_devkit/scene/test_scene_gen.py:28: Pass 245 tree absent
+SKIPPED [1] tools/ashfall_devkit/scene/test_scene_gen.py:34: Pass 245 tree absent
+SKIPPED [1] tools/ashfall_devkit/scene/test_scene_gen.py:40: Pass 245 tree absent
+SKIPPED [1] tools/ashfall_devkit/scene/test_scene_gen.py:44: Pass 245 tree absent
+143 passed, 4 skipped in 0.56s

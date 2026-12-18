@@ -67,11 +67,33 @@ SECTIONS
            menu bank padding. Pass 459 R48: four Nythera facility scene
            rows and area names exceed 04 by 0x38; reserve another 0x80
            from measured menu padding. All linked symbols and overlays
-           are regenerated; other editions unchanged. */
+           are regenerated; other editions unchanged. Round 166 native link
+           reached 0x080a1684 after added shop data: reserve 0x40 more
+           for bank 04; validate remaining bank 05 and overlay headroom.
+           Round 239: two Hollow Crown scene rows bring the end to
+           0x080a1744; reserve another 0x40 from menu padding (EN only).
+           R420 default-on lighting candidate: 0x40 overflow, test 0x80
+           additional reservation against menu bank and native controls.
+           R556: new scripted encounter reaches 0x080a1814; reserve
+           0x20 from the measured 0x4ec menu padding (EN only).
+           R558: encounter zone 127 reaches 0x080a1830; reserve
+           another 0x20 from R557 menu padding of 0x4cc.
+           R559: scoped Aja slot guard reaches 0x080a186c; reserve
+           0x40 from measured R558 menu padding of 0x4ac.
+           R562 Cistern Beast: bank 04 reaches 0x080a1888; reserve
+           0x20 more from remaining menu padding (EN only).
+           Another Vale's scene and music rows reach 0x080a18a4:
+           reserve 0x20 more (EN only).
+           R587 Varethia scene name overrides reach 0x080a19a4;
+           reserve 0x100 from menu padding (EN only).
+           R597 Jezera state selection reaches 0x080a19c4; reserve
+           0x20 from measured 0x32c menu padding (EN only).
+           Another Vale START isolation reaches 0x080a19f8. Use
+           0x20 of the remaining 0x374 menu padding (EN only). */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1680 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1a00 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :
@@ -101,9 +123,11 @@ SECTIONS
                      DEFINED(TBS_EDITION_EN)                            ? 0x080c9c00 :
                                                                           0x080c9000);
         INCLUDE "rom_main_08.ld"
+        /* R578 Vengeance: borrow 0x300 from measured 0x590 credits padding. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080e7000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080f1600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080f3000 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080f0300 :
                                                                           0x080f0000);
         INCLUDE "rom_main_09.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080e9000 :

@@ -1,0 +1,74 @@
+{
+  "name": "witness-earned",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      408,
+      380
+    ],
+    "flags": [
+      "0xa6c",
+      "0xa6d",
+      "0xa6e",
+      "0xa27",
+      "0xa2e",
+      "0xb02"
+    ],
+    "clear": [],
+    "coins": 140
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "second"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "third"
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "coins": 140,
+        "flags": {
+          "0xa6e": 1
+        }
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

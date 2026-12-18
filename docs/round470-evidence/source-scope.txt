@@ -1,0 +1,1 @@
+Existing C scenes and palette implementation byte-identical to R469. Eventforge generated callback order matches existing source. Exactly two echo lines witness-gated; merchant appeal and wage response remain unconditional within original event.

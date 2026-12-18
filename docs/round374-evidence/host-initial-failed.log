@@ -1,0 +1,228 @@
+....................F.F                                                  [100%]
+=================================== FAILURES ===================================
+________________________ test_callback_preserves_battle ________________________
+
+    def test_callback_preserves_battle():
+     p='games/tbs/src/scene/suhalla_desert.c';old=at(BASE,p);s=live_function('suhalla_desert.c','SuhallaDesert_TalkToHeart');a=s.index('  if (GameFlag_Get('+F+')) {');b=s.index('  if (GameFlag_Get(FLAG_AJA_HEART_SUHALLA_MET))',a)
+>    assert s[:a]+s[b:]==function(old,'SuhallaDesert_TalkToHeart')
+E    AssertionError: assert 'static void ...t_End();\n}\n' == 'static void ...t_End();\n}\n'
+E
+E      Skipping 3117 identical leading characters in diff, use -v to show
+E        , 2);
+E      +     // A promise yields a private account; a refusal leaves the independent
+E      +     // Survey evidence as Isaac's alternative. Neither bit means a legacy save.
+E      +     if (GameFlag_Get(FLAG_HEART_CONFIDENCE_KEPT) &&
+E      +         !GameFlag_Get(FLAG_HEART_CONFIDENCE_DECLINED)) {
+E      +       Event_SetMessageId(MsgHeartConfidenceKeptRecall);
+E      +     } else if (GameFlag_Get(FLAG_HEART_CONFIDENCE_DECLINED)) {
+E      +       Event_SetMessageId(MsgHeartConfidenceDeclinedRecall);
+E      +     } else {
+E      -     Event_SetMessageId(MsgWeyardHeartReturnAnswer);
+E      +       Event_SetMessageId(MsgWeyardHeartReturnAnswer);
+E      ? ++
+E      +     }
+E            SuhallaDesert_HeartSays();
+E            // Isaac witnessed her choice to investigate without her companion.
+E            Event_SetMessageId(MsgWeyardHeartIndependenceQuestion);
+E            Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E            Event_SetMessageId(MsgWeyardHeartIndependenceAnswer);
+E            SuhallaDesert_HeartSays();
+E          }
+E          // The road duel is optional and can precede Heart's desert encounter.
+E          // Every completed road route tells Isaac what Matthew did to Heart.
+E          if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
+E            Event_SetMessageId(MsgWeyardHeartRoadRecallIsaac);
+E            Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E            Event_SetMessageId(MsgWeyardHeartRoadRecallAnswer);
+E            SuhallaDesert_HeartSays();
+E          }
+E          if (GameFlag_Get(FLAG_WEYARD_PAIR_BREAK)) {
+E            Event_SetMessageId(MsgWeyardPairBreakDesert);
+E            SuhallaDesert_HeartSays();
+E          }
+E          // The earlier mandatory decision to alert Kalay has a later consequence.
+E          // Isaac supplies the information; Heart does not know the private choice.
+E          if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED) &&
+E              GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED)) {
+E            Event_SetMessageId(MsgWeyardHeartPatrolIsaac);
+E            Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E            Event_SetMessageId(MsgWeyardHeartPatrolAnswer);
+E            SuhallaDesert_HeartSays();
+E          }
+E          if (GameFlag_Get(FLAG_AJA_HEART_SUHALLA_MET)) {
+E            Event_SetMessageId(MsgAjaHeartRecallIsaac);
+E            Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E            Event_SetMessageId(MsgAjaHeartRecallReply);
+E            SuhallaDesert_HeartSays();
+E          }
+E          Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionSearch :
+E              MsgWeyardHeartSearch);
+E          SuhallaDesert_HeartSays();
+E          // Isaac recalls her own investigation only if he heard about the map.
+E          // Heart's search serves her survival, not a reconciliation with Isaac.
+E          if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY) ||
+E              GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+E            Event_SetMessageId(MsgWeyardHeartMapLeverageIsaac);
+E            Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E            Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
+E            SuhallaDesert_HeartSays();
+E          }
+E          // Isaac can offer the physical survey findings without betraying Heart's
+E          // private return to Kalay. Neither changes her motive or the duel.
+E          if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+E              GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+E            Event_SetMessageId(MsgWeyardSurveyHeartEvidence);
+E            Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E            Event_SetMessageId(MsgWeyardSurveyHeartReply);
+E            SuhallaDesert_HeartSays();
+E          }
+E          Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionReady :
+E              MsgDarkHeartIsaacReady);
+E          Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E          // Do not replace an unrelated queued battle or commit a rejected request.
+E          if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+E              GameFlag_Get(FLAG_LINK_BATTLE)) {
+E            Event_End();
+E            return;
+E          }
+E          oldSpecial = gSaveBlock.special;
+E          oldMusic = gSaveBlock.battleMusic;
+E          Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 3);
+E          if (gFieldWork->encounter != FORMATION_HEART_CAMPAIGN) {
+E            gFieldWork->encounter = 0;
+E            gSaveBlock.special = oldSpecial;
+E            gSaveBlock.battleMusic = oldMusic;
+E            Event_End();
+E            return;
+E          }
+E          // Only the confirmed encounter may consume a new sequence result.
+E          gSaveBlock.sequenceResult = 0;
+E          GameFlag_Set(FLAG_DARK_HEART_FOUGHT);
+E          gFieldWork->transition =
+E              SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+E          Event_SetAfterBattleDestination((s32)&SceneId_SuhallaDesertSouth,
+E                                          SUHALLA_FROM_HEART_BATTLE);
+E          // A defeat goes to the restart point (the last Sanctum).
+E          Event_SetDefeatDestination(-1, -1);
+E          Battle_SetType(BATTLE_TYPE_SCRIPTED);
+E          gSaveBlock.battleMusic = MUS_ASHFALL_HEART;
+E          Event_End();
+E        }
+
+tools/qa/test_round368_heart_kegare.py:29: AssertionError
+_______________ HeartPatrolCallback.test_no_private_report_leak ________________
+
+self = <test_heart_patrol_callback.HeartPatrolCallback testMethod=test_no_private_report_leak>
+
+    def test_no_private_report_leak(self):
+>    s=(ROOT/'games/tbs/src/scene/suhalla_desert.c').read_text();a=s.index('  // The earlier mandatory decision to alert Kalay');b=s.index('  Event_SetMessageId(MsgWeyardHeartSearch);',a);body=s[a:b]
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    ValueError: substring not found
+
+tools/qa/test_heart_patrol_callback.py:8: ValueError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round368_heart_kegare.py::test_callback_preserves_battle - AssertionError: assert 'static void ...t_End();\n}\n' == 'static void ...t_End();\n}\n'
+
+  Skipping 3117 identical leading characters in diff, use -v to show
+    , 2);
+  +     // A promise yields a private account; a refusal leaves the independent
+  +     // Survey evidence as Isaac's alternative. Neither bit means a legacy save.
+  +     if (GameFlag_Get(FLAG_HEART_CONFIDENCE_KEPT) &&
+  +         !GameFlag_Get(FLAG_HEART_CONFIDENCE_DECLINED)) {
+  +       Event_SetMessageId(MsgHeartConfidenceKeptRecall);
+  +     } else if (GameFlag_Get(FLAG_HEART_CONFIDENCE_DECLINED)) {
+  +       Event_SetMessageId(MsgHeartConfidenceDeclinedRecall);
+  +     } else {
+  -     Event_SetMessageId(MsgWeyardHeartReturnAnswer);
+  +       Event_SetMessageId(MsgWeyardHeartReturnAnswer);
+  ? ++
+  +     }
+        SuhallaDesert_HeartSays();
+        // Isaac witnessed her choice to investigate without her companion.
+        Event_SetMessageId(MsgWeyardHeartIndependenceQuestion);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardHeartIndependenceAnswer);
+        SuhallaDesert_HeartSays();
+      }
+      // The road duel is optional and can precede Heart's desert encounter.
+      // Every completed road route tells Isaac what Matthew did to Heart.
+      if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
+        Event_SetMessageId(MsgWeyardHeartRoadRecallIsaac);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardHeartRoadRecallAnswer);
+        SuhallaDesert_HeartSays();
+      }
+      if (GameFlag_Get(FLAG_WEYARD_PAIR_BREAK)) {
+        Event_SetMessageId(MsgWeyardPairBreakDesert);
+        SuhallaDesert_HeartSays();
+      }
+      // The earlier mandatory decision to alert Kalay has a later consequence.
+      // Isaac supplies the information; Heart does not know the private choice.
+      if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED) &&
+          GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED)) {
+        Event_SetMessageId(MsgWeyardHeartPatrolIsaac);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardHeartPatrolAnswer);
+        SuhallaDesert_HeartSays();
+      }
+      if (GameFlag_Get(FLAG_AJA_HEART_SUHALLA_MET)) {
+        Event_SetMessageId(MsgAjaHeartRecallIsaac);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgAjaHeartRecallReply);
+        SuhallaDesert_HeartSays();
+      }
+      Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionSearch :
+          MsgWeyardHeartSearch);
+      SuhallaDesert_HeartSays();
+      // Isaac recalls her own investigation only if he heard about the map.
+      // Heart's search serves her survival, not a reconciliation with Isaac.
+      if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY) ||
+          GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+        Event_SetMessageId(MsgWeyardHeartMapLeverageIsaac);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
+        SuhallaDesert_HeartSays();
+      }
+      // Isaac can offer the physical survey findings without betraying Heart's
+      // private return to Kalay. Neither changes her motive or the duel.
+      if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+          GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+        Event_SetMessageId(MsgWeyardSurveyHeartEvidence);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardSurveyHeartReply);
+        SuhallaDesert_HeartSays();
+      }
+      Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionReady :
+          MsgDarkHeartIsaacReady);
+      Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+      // Do not replace an unrelated queued battle or commit a rejected request.
+      if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+          GameFlag_Get(FLAG_LINK_BATTLE)) {
+        Event_End();
+        return;
+      }
+      oldSpecial = gSaveBlock.special;
+      oldMusic = gSaveBlock.battleMusic;
+      Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 3);
+      if (gFieldWork->encounter != FORMATION_HEART_CAMPAIGN) {
+        gFieldWork->encounter = 0;
+        gSaveBlock.special = oldSpecial;
+        gSaveBlock.battleMusic = oldMusic;
+        Event_End();
+        return;
+      }
+      // Only the confirmed encounter may consume a new sequence result.
+      gSaveBlock.sequenceResult = 0;
+      GameFlag_Set(FLAG_DARK_HEART_FOUGHT);
+      gFieldWork->transition =
+          SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+      Event_SetAfterBattleDestination((s32)&SceneId_SuhallaDesertSouth,
+                                      SUHALLA_FROM_HEART_BATTLE);
+      // A defeat goes to the restart point (the last Sanctum).
+      Event_SetDefeatDestination(-1, -1);
+      Battle_SetType(BATTLE_TYPE_SCRIPTED);
+      gSaveBlock.battleMusic = MUS_ASHFALL_HEART;
+      Event_End();
+    }
+FAILED tools/qa/test_heart_patrol_callback.py::HeartPatrolCallback::test_no_private_report_leak - ValueError: substring not found
+2 failed, 21 passed in 1.29s

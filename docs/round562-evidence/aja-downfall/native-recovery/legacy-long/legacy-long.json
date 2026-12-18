@@ -1,0 +1,114 @@
+{
+  "name": "R562 Aja downfall legacy control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      136,
+      392
+    ],
+    "flags": [
+      "0x1",
+      "0x2",
+      "0x3",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9b8",
+      "0xa1d",
+      "0xa45"
+    ],
+    "clear": [
+      "0x9ba"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.65,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first-message"
+    },
+    {
+      "until": {
+        "item_count": {
+          "0xf2": 1
+        }
+      },
+      "press": "A",
+      "max": 100,
+      "hold": 0.12,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 100,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0xa45": 1,
+          "0x9ba": 1
+        },
+        "item_count": {
+          "0xf2": 1
+        }
+      }
+    },
+    {
+      "shot": "farewell-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa45",
+          "0x9ba"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa45": 1,
+          "0x9ba": 1
+        },
+        "item_count": {
+          "0xf2": 1
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

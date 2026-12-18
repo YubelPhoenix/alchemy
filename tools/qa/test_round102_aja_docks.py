@@ -28,6 +28,20 @@ def test_original_merchant_and_wage_logic_unchanged():
     path='games/tbs/src/scene/kalay_tolbi_docks.c'
     old=subprocess.check_output(['git','show','cf2e48b9ed:'+path],cwd=ROOT,text=True)
     live=(ROOT/path).read_text()
-    for a,b in [('static void KalayTolbiDocks_OfferWageStatement(s32 merchant) {','// The signed agreement'),('static void KalayTolbiDocks_AjaMerchantAfter(void) {','struct Trigger gKalayTolbiDocks_TolbiTriggersStranded[]')]:
-        def extract(s):return s[s.index(a):s.index(b,s.index(a))]
-        assert extract(old)==extract(live)
+    # Round260 adds an explicitly earned callback to the two merchant
+    # conversations and inserts a separate helper. Preserve exact equality
+    # of the old wage function and the remaining two bodies after only that
+    # exact, reviewed callback has been removed. The new helper has its own tests.
+    import re
+    def fn(text, name):
+        return re.search(r'^static void '+name+r'\([^;\n]*\)\s*\{.*?^}', text, re.M | re.S).group()
+    name='KalayTolbiDocks_OfferWageStatement'
+    assert fn(old,name)==fn(live,name)
+    for name, actor in [('KalayTolbiDocks_TalkToWageMerchant','ACTOR_DOCKS_MERCHANT'),('KalayTolbiDocks_AjaMerchantAfter','ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO')]:
+        added=('  if (GameFlag_Get(FLAG_WEYARD_AJA_ASH_DOCKS_MET)) {\n'
+               '    Event_SetMessageId(MsgAjaAshDockMerchantAfter);\n'
+               f'    Event_ShowMessageAndWait({actor} | SPEAKER_WINDOW_BOTTOM_BAND, 0);\n'
+               '  }\n')
+        body=fn(live,name)
+        assert body.count(added)==1
+        assert fn(old,name)==body.replace(added,'')

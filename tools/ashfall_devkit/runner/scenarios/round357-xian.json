@@ -1,0 +1,137 @@
+{
+  "name": "R357 xian",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      312,
+      432
+    ],
+    "flags": [
+      "0xa21",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0x3"
+    ],
+    "clear": [
+      "0xa3f",
+      "0x909",
+      "0x895",
+      "0xa0f",
+      "0x950",
+      "0x96f",
+      "0xbbf"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "26": [
+            280,
+            392
+          ],
+          "29": [
+            312,
+            408
+          ]
+        },
+        "flags": {
+          "0xbbf": 0,
+          "0xa3f": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "walk_to": [
+        312,
+        424
+      ],
+      "tol": 5,
+      "budget": 22
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 29
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbbf": 1
+        }
+      },
+      "max": 32,
+      "wait": 1.2,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 8,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbbf": 1,
+          "0xa3f": 0
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbbf",
+          "0xa3f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Xian",
+        "flags": {
+          "0xbbf": 1,
+          "0xa3f": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "29": false
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

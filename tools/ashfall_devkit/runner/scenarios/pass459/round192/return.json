@@ -1,0 +1,55 @@
+{
+  "name": "Round192 return",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      296,
+      488
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95"
+    ],
+    "clear": [
+      "0xb8f",
+      "0xb90"
+    ],
+    "shortcut_l": "0x8c",
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.1
+    },
+    {
+      "until": {
+        "scene": "SceneId_GaolWard"
+      },
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 0.6,
+      "max": 16
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xa95": 1
+        }
+      }
+    },
+    {
+      "shot": "ward-return"
+    }
+  ]
+}

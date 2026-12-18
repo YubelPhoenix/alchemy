@@ -21,12 +21,12 @@ def test_map_only_art_changes():
  for suffix in ('map.s','metatiles.tsv','shapes.tsv'):
   path=p.rsplit('/',1)[0]+'/'+suffix;assert (ROOT/path).read_text()==old(path)
 def test_complete_native_tree_stamps():
- d=mapfab.Source.get('map_editor_northroadwaystation'); origins=((13,3),(16,13),(18,0),(23,0),(2,9),(22,18));template=[[d.cell(2,13+x,3+y)[0] for x in range(5)] for y in range(5)]
- for ox,oy in origins:
-  assert [[d.cell(2,ox+x,oy+y)[0] for x in range(5)] for y in range(5)]==template
-  assert d.cell(1,ox+2,oy+4)[0]==0x121
-  assert d.cell(0,ox+2,oy+4)[1]==255
- assert not any(d.cell(2,x,y)[0] in {0x296,0x297,0x2a4,0x2a5,0x2b1,0x2b2,0x2b3,0x2b4,0x2b9,0x2ba,0x2bf,0x2c0} for y in range(d.H) for x in range(d.W))
+ # The December 15 yard has one great pine, kept whole in specs/waystation_pine.json; its groves and ground are checked in
+ # tools/ashfall_devkit/map_factory/test_waystation_shelf.py.
+ d=mapfab.Source.get('map_editor_northroadwaystation');pine=json.loads((ROOT/'tools/ashfall_devkit/map_factory/specs/waystation_pine.json').read_text())
+ for li,x,y,row in pine['cells']:
+  if li:assert [bool(e) for e in row]<=[bool(e) for e in d.d['mt'][d.cell(li,8+x,18+y)[0]&4095]]
+ assert d.cell(0,9,22)[1]==d.cell(0,10,22)[1]==255
  _,missing,_=mapfab.project().render_detailed(d.row);assert not missing
 def test_shadow_cells_not_masked_by_snow_overlay():
  d=mapfab.Source.get('map_editor_northroadwaystation');shadow=set(range(0x105,0x10a))|set(range(0x117,0x11c))|set(range(0x127,0x12c))

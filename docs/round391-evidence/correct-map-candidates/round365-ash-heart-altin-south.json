@@ -1,0 +1,542 @@
+{
+  "name": "Altin_AshHeartSouth",
+  "doc": "R365 optional post-drain direct disagreement, south approach; no cinematic duel.",
+  "actors": [
+    "ACTOR_WEYARD_ASH_ROAD",
+    "ACTOR_WEYARD_HEART_ROAD",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_ASH_HEART_ALTIN_MET",
+  "map": "Field_Map075",
+  "beats": [
+    {
+      "camera": [
+        408,
+        208
+      ]
+    },
+    {
+      "walk": "ACTOR_WEYARD_ASH_ROAD",
+      "to": [
+        368,
+        184
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_WEYARD_HEART_ROAD",
+      "to": [
+        448,
+        184
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART_ROAD",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART_ROAD",
+      "msg": "MsgAshHeartAltinHeart",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_ROAD",
+      "toward": "ACTOR_WEYARD_HEART_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_ROAD",
+      "msg": "MsgAshHeartAltinBait",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_ASH_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAshHeartAltinIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART_ROAD",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART_ROAD",
+      "msg": "MsgAshHeartAltinAnswer",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_ROAD",
+      "toward": "ACTOR_WEYARD_HEART_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_ROAD",
+      "msg": "MsgAshHeartAltinAsh",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART_ROAD",
+      "toward": "ACTOR_WEYARD_ASH_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART_ROAD",
+      "msg": "MsgAshHeartAltinRefuse",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART_ROAD",
+      "dir": "EAST",
+      "frames": 8
+    },
+    {
+      "walk": "ACTOR_WEYARD_HEART_ROAD",
+      "to": [
+        472,
+        184
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_ROAD",
+      "toward": "ACTOR_WEYARD_HEART_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_ROAD",
+      "msg": "MsgAshHeartAltinWait",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_ASH_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAshHeartAltinIsaacEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_ROAD",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_ROAD",
+      "msg": "MsgAshHeartAltinAshEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_WEYARD_ASH_ROAD": [
+        392,
+        184
+      ],
+      "ACTOR_WEYARD_HEART_ROAD": [
+        472,
+        184
+      ],
+      "ACTOR_PARTY_LEADER": [
+        392,
+        208
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "4": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "6": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "8": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "10": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "12": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "14": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "18": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "20": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "22": [
+        280,
+        128,
+        536,
+        240
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_WEYARD_ASH_ROAD": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_WEYARD_HEART_ROAD": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "1": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "2": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART_ROAD"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "4": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_HEART_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "6": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_HEART_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "8": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_HEART_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "10": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_HEART_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "12": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_HEART_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "14": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_HEART_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "16": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART_ROAD"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "18": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_HEART_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "20": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "22": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "scene": "SceneId_Altin"
+}

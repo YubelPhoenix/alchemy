@@ -1,0 +1,1 @@
+{"scenario": "R489 home", "ok": false, "error": "expect: pos (0,0) not within 16 of (408,296)"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

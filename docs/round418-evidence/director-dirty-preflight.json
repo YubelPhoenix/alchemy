@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "name": "R418 connected quest contract and unverified native dependency",
+  "freeze_base": "c22cd4ba3be93346a66936657c9ce1189edefa69",
+  "source_before": {
+    "head": "71807d916f2548b33193d47a1acfeafe5aeac791",
+    "tracked_diff_sha256": "aceacf7cf07252a1cadf3ec1b9e5f4fab9cbab88815b95cafa530f19e5187919",
+    "dirty_paths": [
+      "A  docs/round418-evidence/combined-tests.log",
+      "A  docs/round418-evidence/connected-plan.json",
+      "A  docs/round418-evidence/connected-report.json",
+      "A  docs/round418-evidence/director-plan.json",
+      "A  docs/round418-evidence/rejected-invariant-plan.json",
+      "A  docs/round418-evidence/rejected-invariant-report.json",
+      "M  tools/ashfall_devkit/forge_review.py",
+      "M  tools/ashfall_devkit/quest/README.md",
+      "A  tools/ashfall_devkit/quest/connected_review.py",
+      "M  tools/ashfall_devkit/quest/progression_review.py",
+      "M  tools/ashfall_devkit/quest/quest_factory.py",
+      "A  tools/ashfall_devkit/quest/test_connected_review.py"
+    ],
+    "untracked_hashes": {},
+    "games_tree": "77ac12dc1866d07dd26bbaded49c1836ca6b44e3",
+    "frozen_games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+    "content_policy": {
+      "mode": "remediation_hold",
+      "policy_sha256": "eab544a45e1cf09d9ff02507678dc5aaa041a5f77bda7409cb750f0c0abbd0cf",
+      "approved_games_tree": "77ac12dc1866d07dd26bbaded49c1836ca6b44e3"
+    }
+  },
+  "source_after": {
+    "head": "71807d916f2548b33193d47a1acfeafe5aeac791",
+    "tracked_diff_sha256": "aceacf7cf07252a1cadf3ec1b9e5f4fab9cbab88815b95cafa530f19e5187919",
+    "dirty_paths": [
+      "A  docs/round418-evidence/combined-tests.log",
+      "A  docs/round418-evidence/connected-plan.json",
+      "A  docs/round418-evidence/connected-report.json",
+      "A  docs/round418-evidence/director-plan.json",
+      "A  docs/round418-evidence/rejected-invariant-plan.json",
+      "A  docs/round418-evidence/rejected-invariant-report.json",
+      "M  tools/ashfall_devkit/forge_review.py",
+      "M  tools/ashfall_devkit/quest/README.md",
+      "A  tools/ashfall_devkit/quest/connected_review.py",
+      "M  tools/ashfall_devkit/quest/progression_review.py",
+      "M  tools/ashfall_devkit/quest/quest_factory.py",
+      "A  tools/ashfall_devkit/quest/test_connected_review.py"
+    ],
+    "untracked_hashes": {},
+    "games_tree": "77ac12dc1866d07dd26bbaded49c1836ca6b44e3",
+    "frozen_games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+    "content_policy": {
+      "mode": "remediation_hold",
+      "policy_sha256": "eab544a45e1cf09d9ff02507678dc5aaa041a5f77bda7409cb750f0c0abbd0cf",
+      "approved_games_tree": "77ac12dc1866d07dd26bbaded49c1836ca6b44e3"
+    }
+  },
+  "source_changed": false,
+  "preflight_problems": [
+    "source checkout is dirty; commit the tool changes before running"
+  ],
+  "changed_inputs": [],
+  "profile": "legacy",
+  "required_static_kinds": [
+    "battle",
+    "collision",
+    "event",
+    "map",
+    "quest",
+    "world"
+  ],
+  "missing_static_kinds": [
+    "battle",
+    "collision",
+    "event",
+    "map",
+    "quest",
+    "world"
+  ],
+  "missing_gates": [
+    "author",
+    "editor_registration",
+    "visual"
+  ],
+  "static_status": "unverified",
+  "pipeline_status": "failed",
+  "native_diagnostic_status": "unverified",
+  "native_status": "unverified",
+  "author_acceptance": "not_evaluated",
+  "release_status": "not_evaluated",
+  "stages": [
+    {
+      "id": "connected",
+      "depends_on": [],
+      "kind": "quest_connected",
+      "status": "blocked",
+      "reason": "preflight or evidence identity failed"
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "connected"
+      ],
+      "kind": "native",
+      "status": "blocked",
+      "reason": "preflight or evidence identity failed"
+    }
+  ],
+  "artifact_directory": null,
+  "note": "Typed generation, static review, and optional shared-build native diagnostics; no feature-wide, author, or release acceptance.",
+  "manifest_sha256": "40bb858d5a610b5d071f22007738c65577bba27e396f1b177a009a855f1b857b"
+}

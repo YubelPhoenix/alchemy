@@ -1,0 +1,104 @@
+{
+  "scenario": "r472-earned-sleep-bomb-0",
+  "rom_sha256": "af7715eb3e40e69666d690f9a6e3f7f4f704310d656878db94713fead52bd861",
+  "elf_sha256": "98aaa51d1be920c11a23221e3923c40e62d6f95e797d34adca8f233db939e1a5",
+  "scenario_sha256": "13004f137db4364fc52447581607df03c3162f2cfb83daf7c0024b27b816883c",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 102,
+    "xz": [
+      5530,
+      1902
+    ],
+    "coins": 120,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881",
+      "0x3",
+      "0x873"
+    ],
+    "clear": [
+      "0xb68",
+      "0xb69",
+      "0xb6a",
+      "0xb6b",
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d",
+      "0x160",
+      "0x161",
+      "0x162",
+      "0x163",
+      "0x15f"
+    ]
+  },
+  "steps": [],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 2,
+    "entrance": 102,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 5530.0,
+    "y": 0.0,
+    "z": 1902.0,
+    "facing": 16384,
+    "coins": 120,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "queued": {
+    "unit": 0,
+    "kind": 2,
+    "parameter": 0,
+    "target": 384,
+    "range": 1
+  },
+  "inventory_slot": 0,
+  "error": "AssertionError([{'unit': 0, 'kind': 2, 'parameter': 0, 'target': 384, 'range': 1}])",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/item_native_probe.py\", line 77, in main\n    assert any(x['unit']==actor and x['kind']==3 for x in actions(reader)),actions(reader)\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [{'unit': 0, 'kind': 2, 'parameter': 0, 'target': 384, 'range': 1}]\n",
+  "status": "failed"
+}

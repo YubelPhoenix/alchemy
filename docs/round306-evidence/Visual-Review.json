@@ -1,0 +1,24 @@
+{
+  "full": {
+    "pixels": 294912,
+    "changed_pixels": 5882,
+    "max_channel_delta": 224,
+    "changed_bbox": [
+      16,
+      496,
+      560,
+      508
+    ]
+  },
+  "interior": {
+    "pixels": 261120,
+    "changed_pixels": 0,
+    "max_channel_delta": 0,
+    "changed_bbox": null,
+    "limits": {
+      "max_changed_pixels": 0,
+      "max_channel_delta": 0
+    },
+    "status": "static_pass"
+  }
+}

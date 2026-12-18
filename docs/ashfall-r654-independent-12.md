@@ -1,0 +1,11 @@
+# R654 independent 12 — Hall of Fractured Worlds
+
+Base 0bcccb546fc3f466222405a5b86f04db686fc8d5 plus verified cumulative 11. GPT Rift scope only. No R655 integration.
+
+Each memory extends its original material to the ancient inscription. Vale lays 28 timber cells from the west gallery. Kalay contributes 12 blue stone cells from the east landing. The existing two discovery flags restore the floor silently. Neither clue grants a flag. The neutral and joined descriptions remain in place. One-memory messages 13956 and 13957 hint at the missing room. Check shared text allocation before combining branches.
+
+- Eventforge check --require-scene-binding and c passed on both rift-court plans. The existing examine event owns the wrapper and selects one field message. Text header, ARM Thumb compile and assembly of umbral_rift.c passed. Continuity check against HEAD passed.
+- Map Factory static inspection and Ashcol test_rift_court_floor.py passed. All 40 destinations retain ground behavior and shape, avoid upper artwork and leave examine behavior 41 in place. Three traversal sweeps passed. The map and bridge strip data files are unchanged.
+- The R654 final-diagonal and final-southeast saved samples did not enter the sealed rectangle. Four diagonal headings at three offsets on nearby open cells passed static checks at two-pixel intervals up to 32 pixels. The original native probes remain inconclusive for strict blocking because sliding occurred. No new native wall traversal claimed.
+- test_pass457_fractured.py passed three checks including gate and legacy cases. Updated its outdated discovery harness to execute the actual bridge animations, floor copies and examine branches against engine doubles. Both discovery orders, repeat, four clue states and silent restoration passed in the isolated Thumb probe on mGBA at 120 frames, 0x600dCAFE. The probe links the supplied libgcc indirect-call helper with an interworking warning. No linked game result.
+- Keep rift-r145-01/02/03 open. Check in-game approach angles, floor redraw, bridge sequences, both intermediate saves, joined return and live diagonal containment. Full build still lacks libpng and utf8proc development packages and populated compiler submodule here.

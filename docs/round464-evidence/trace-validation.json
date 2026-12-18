@@ -1,0 +1,13 @@
+{
+  "accept_hidden_samples": 10,
+  "unchanged_artifact_stock_all_samples": true,
+  "cancel_unchanged_all_samples": true,
+  "refusal_unchanged_all_samples": true,
+  "native_refusal_message_visually_reviewed": true,
+  "native_save_continue_passed": [
+    "accept",
+    "cancel",
+    "poor"
+  ],
+  "initial_postprocess_assertion": "failed because frame counter restarts after power cycle; corrected to use ordered sample indices, not cross-session frame numbers"
+}

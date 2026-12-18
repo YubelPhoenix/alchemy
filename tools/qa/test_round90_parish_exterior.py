@@ -9,6 +9,7 @@ REL='games/tbs/src/map/map_editor_parishexterior/map.txt'
 BASE='61afc39455'
 MAN=json.loads((ROOT/'docs/settlement-redevelopment/parish-round90-exterior.json').read_text())
 def baseline():return mapfab.viewer.grid(subprocess.check_output(['git','show',BASE+':'+REL],cwd=ROOT,text=True))[1]
+@anchored('9b9e2702de')
 def test_exact_grid_and_shapes():
  s=mapfab.Source.get('map_editor_parishexterior');old=baseline();expected=list(old)
  for x,y,a,b in MAN['changes']:
@@ -18,6 +19,7 @@ def test_exact_grid_and_shapes():
  assert [(i%128,i//128) for i,(a,b) in enumerate(zip(old,expected)) if a[1]!=b[1]]==[(15,29),(20,29)]
  for y in range(27,31):
   for x in range(16,20):assert s.cell(0,x,y)[1]==(1 if y==30 and x in (17,18) else 0)
+@anchored('9b9e2702de')
 def test_complete_native_objects():
  s=mapfab.Source.get('map_editor_parishexterior')
  for x,y,sx,sy in [(3,28,6,28),(26,28,0,28)]:

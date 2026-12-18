@@ -1,0 +1,20 @@
+    // Row 187 (ENEMY_ROW_MIA DOUBLE): Battleforge proposal, elite at level 16, scaled from row 184 (kegare_mogall). PROVISIONAL: needs the
+    // combat simulator and a native battle before acceptance.
+    {
+        .name = "              ",
+        .level = 16,
+        .hp = 3529,
+        .pp = 62,
+        .atk = 153,
+        .def = 61,
+        .agi = 89,
+        .luck = 10,
+        .turns = 2,
+        .elementPreset = 19,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        .abilities = {30, ABILITY_ATTACK, 121, ABILITY_ATTACK, 27, 2, 30, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN},
+        .coins = 1129,
+        .experience = 968,
+    },

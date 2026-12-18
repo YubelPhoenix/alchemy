@@ -1,0 +1,24 @@
+{
+  "name": "UmbralRift_IvanEcho",
+  "scene": "SceneId_UmbralRitual",
+  "map": "Field_Map192",
+  "actors": [
+    "ACTOR_IVAN",
+    "ACTOR_GARET",
+    "ACTOR_MIA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgDarkRiftKaris017"
+    },
+    {
+      "say": "ACTOR_IVAN",
+      "msg": "MsgRiftWraithIvanAge"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkRiftKaris019"
+    }
+  ]
+}

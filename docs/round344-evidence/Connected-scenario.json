@@ -1,0 +1,265 @@
+{
+  "name": "R344 earned rescue within seeded local route then supply",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF3",
+    "entrance": 1,
+    "xz": [
+      616,
+      488
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0"
+    ],
+    "clear": [
+      "0xbb6",
+      "0xbb7",
+      "0xbb8"
+    ],
+    "shortcut_r": "0x8e",
+    "coins": 200,
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 0,
+          "0xbb7": 0
+        },
+        "actor_xz": {
+          "9": [
+            584,
+            488
+          ],
+          "10": [
+            520,
+            488
+          ],
+          "11": [
+            680,
+            504
+          ]
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbb6",
+          "0xbb7",
+          "0xba0"
+        ]
+      }
+    },
+    {
+      "shot": "locked"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "R",
+      "hold": 0.15,
+      "wait": 3
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 0
+        },
+        "actor_near": {
+          "9": [
+            584,
+            520,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shot": "released"
+    },
+    {
+      "walk_to": [
+        544,
+        488
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1
+        },
+        "actor_near": {
+          "10": [
+            616,
+            520,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "shot": "rescued"
+    },
+    {
+      "walk_to": [
+        648,
+        488
+      ],
+      "tol": 5,
+      "budget": 100
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbb6",
+          "0xbb7",
+          "0xba0"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1
+        },
+        "actor_near": {
+          "9": [
+            584,
+            520,
+            2
+          ],
+          "10": [
+            616,
+            520,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shot": "persisted"
+    },
+    {
+      "walk_to": [
+        680,
+        464
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.35,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 16384,
+        "near": [
+          680,
+          484,
+          9
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 1
+        },
+        "item_count": {
+          "0xe3": 1
+        },
+        "coins": 200
+      }
+    },
+    {
+      "shot": "connected-reward"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbb6",
+          "0xbb7",
+          "0xbb8"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 1
+        },
+        "item_count": {
+          "0xe3": 1
+        },
+        "coins": 200
+      }
+    }
+  ]
+}

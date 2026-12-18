@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "name": "R356 Ash Jenna fear of abandonment through Jezera dispute",
+  "scenes": [
+    "tolbi.c",
+    "lalivero.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "jezera-ash-tolbi",
+      "witness_flag": "FLAG_JEZERA_ASH_TOLBI_MET",
+      "callbacks": [
+        "MsgJezeraAshRecall"
+      ],
+      "speaker_bindings": {
+        "MsgJezeraAshRecall": [
+          "lalivero.c:ACTOR_LALIVERO_ASH_JENNA"
+        ]
+      }
+    }
+  ],
+  "chronology": [
+    {
+      "id": "jezera-ash-witness",
+      "encounter": "jezera-ash-tolbi",
+      "flag": "FLAG_JEZERA_ASH_TOLBI_MET",
+      "anchors": [
+        "tolbi.c:Tolbi_JezeraAshExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_FINALE_DONE",
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_ASH_JENNA_TOLBI"
+      ],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "jezera-ash-tolbi",
+      "scene": "tolbi.c",
+      "function": "Tolbi_JezeraAshExchange",
+      "speakers": {
+        "ACTOR_TOLBI_BURGUNDY": "jezera",
+        "ACTOR_TOLBI_ASH_JENNA": "ash-jenna",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

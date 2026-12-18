@@ -12,6 +12,8 @@ static char SceneId_GomaCaveBridge;
 enum{FLAG_WEYARD_GOMA_BRIDGE_FIGHT,FLAG_WEYARD_GOMA_BRIDGE_PENDING,FLAG_WEYARD_GOMA_BRIDGE_CLEARED,FLAG_KEEP_PARTY_POSITION,FLAG_LINK_BATTLE};
 enum{ACTOR_PARTY_LEADER,ACTOR_SYSTEM_MAP,MsgWeyardGomaBridgeGuard,MsgWeyardGomaBridgeChoice,MsgWeyardGomaBridgeRetreat,ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD=114,FORMATION_GOMA_BRIDGE_GUARD=400,BATTLE_TYPE_SCRIPTED=1};
 static int f[5],request,starts,ends,ok,after,defeat,type,no,retreat,choices;
+enum { SPEAKER_WINDOW_ABOVE=0x4000, SPEAKER_PORTRAIT_LEFT=0x1000 };
+#define GOMA_SPEAKER (ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT)
 #define PIXELS(x) ((x)*65536)
 static struct{int encounter,mode;}field,*gFieldWork=&field;
 static struct{int entrance,sequenceResult,special,battleMusic;}gSaveBlock;
@@ -20,9 +22,11 @@ static void GameFlag_Set(int a){f[a]=1;}
 static void GameFlag_Clear(int a){f[a]=0;}
 static void Event_Start(void){starts++;}
 static void Event_End(void){ends++;}
+static void FieldCamera_MoveWithinMapBounds(int x,int y,int z,int speed){assert(x==PIXELS(480)&&y==-1&&z==PIXELS(320)&&speed==1);}
+static void FieldCamera_WaitForArrival(void){}
 static void Event_SetMessageId(int m){assert(m==MsgWeyardGomaBridgeGuard||m==MsgWeyardGomaBridgeChoice||m==MsgWeyardGomaBridgeRetreat);}
-static void Event_ShowMessageAndWait(int a,int v){assert(!a&&!v);}
-static void Event_OpenMessage(int a,int v){assert(!a&&!v);}
+static void Event_ShowMessageAndWait(int a,int v){assert(a==GOMA_SPEAKER&&!v);}
+static void Event_OpenMessage(int a,int v){assert(a==GOMA_SPEAKER&&!v);}
 static int Event_AskYesNoWithActorAnimation(int a,int v){assert(!a&&!v);choices++;return no;}
 static void Actor_SetSpeed(int a,int x,int y){assert(!a&&x==PIXELS(1)&&y==PIXELS(1)/2);}
 static void Actor_WalkToAndWait(int a,int x,int z){assert(!a&&x==552&&z==312);retreat++;}

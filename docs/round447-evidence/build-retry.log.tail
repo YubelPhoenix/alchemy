@@ -1,0 +1,25 @@
+resource_39d.elf: 12836/32768 bytes, 19932 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3a1.elf out/tbs-en/overlays/resource_3a1.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3a1.bin out/tbs-en/overlays/resource_3a1.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3a8.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_39c.elf out/tbs-en/overlays/resource_39c.bin
+resource_3a4.elf: 23380/32768 bytes, 9388 bytes free
+tools/out/ags-overlays out/tbs-en/overlays/resource_39c.bin out/tbs-en/overlays/resource_39c.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3a9.elf
+resource_3a0.elf: 16560/32768 bytes, 16208 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_39f.elf out/tbs-en/overlays/resource_39f.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_39f.bin out/tbs-en/overlays/resource_39f.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3aa.elf
+resource_3a2.elf: 7648/32768 bytes, 25120 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_39a.elf out/tbs-en/overlays/resource_39a.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_39a.bin out/tbs-en/overlays/resource_39a.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ab.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3a4.elf out/tbs-en/overlays/resource_3a4.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3a4.bin out/tbs-en/overlays/resource_3a4.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ac.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_39d.elf out/tbs-en/overlays/resource_39d.bin
+resource_3a3.elf: 16344/32768 bytes, 16424 bytes free
+tools/out/ags-overlays out/tbs-en/overlays/resource_39d.bin out/tbs-en/overlays/resource_39d.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ad.elf
+make[1]: *** [Makefile:293: out/tbs-en/overlays/resource_3ab.lz] Terminated
+make: *** [Makefile:47: tbs-en] Terminated

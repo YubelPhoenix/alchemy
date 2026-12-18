@@ -1,0 +1,5 @@
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_FIRST_PLACED
+   0.0s  ACTOR_FIRST_PLACED says MsgCaerRefugeNeed
+   2.5s  ACTOR_PARTY_LEADER says MsgCaerRefugeIsaac
+   5.0s  ACTOR_FIRST_PLACED asks MsgCaerRefugeOffer: yes -> 1 beats, no -> 1 beats (longer branch timed)
+about 10.0 s; ok

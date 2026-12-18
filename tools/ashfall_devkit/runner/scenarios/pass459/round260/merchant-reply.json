@@ -1,0 +1,67 @@
+{
+  "name": "Round260 merchant response after re-entry (diagnostic)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 2,
+    "xz": [
+      136,
+      272
+    ],
+    "flags": [
+      "0x93e",
+      "0x8aa",
+      "0xa39",
+      "0xbb0",
+      "0xb87",
+      "0xb86"
+    ],
+    "clear": [
+      "0x950"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 17
+      }
+    },
+    {
+      "shot": "merchant-first"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.7,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb0": 1,
+          "0xa39": 1,
+          "0xb86": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "merchant-done"
+    }
+  ]
+}

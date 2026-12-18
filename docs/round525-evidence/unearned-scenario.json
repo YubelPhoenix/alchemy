@@ -1,0 +1,77 @@
+{
+  "name": "R525 Bilibin no bridge clearance control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Bilibin",
+    "entrance": 1,
+    "xz": [
+      264,
+      352
+    ],
+    "flags": [
+      "0xa20",
+      "0xa46",
+      "0xa56",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x845",
+      "0xaaf",
+      "0xadb",
+      "0xaad",
+      "0xada",
+      "0xa57"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_Bilibin",
+    "MsgWeyardBilibinRoadWarningTalk"
+  ],
+  "steps": [
+    {
+      "remember_items": [
+        "0xb5"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "unearned-welcome"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaad": 0,
+          "0xada": 0,
+          "0xaaf": 0,
+          "0xadb": 0
+        },
+        "item_delta": {
+          "0xb5": 0
+        }
+      }
+    }
+  ]
+}

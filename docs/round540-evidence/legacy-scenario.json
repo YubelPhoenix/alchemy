@@ -1,0 +1,77 @@
+{
+  "name": "R540 legacy dialogue control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KolimaForestTree",
+    "entrance": 1,
+    "xz": [
+      136,
+      298
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x844",
+      "0x84c"
+    ],
+    "clear": [
+      "0x845",
+      "0xabc",
+      "0xabf",
+      "0xabd",
+      "0xabe",
+      "0xb75"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x844": 1,
+          "0x845": 0,
+          "0xabc": 0,
+          "0xb75": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "laurel"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x844": 1,
+          "0x845": 0,
+          "0xabc": 0,
+          "0xb75": 0
+        }
+      }
+    },
+    {
+      "shot": "after"
+    }
+  ]
+}

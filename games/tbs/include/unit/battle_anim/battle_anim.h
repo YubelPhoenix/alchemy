@@ -225,7 +225,8 @@ enum BattleAnimId {
   BATTLE_ANIM_AJA_TORNADO_SLASHER = 421,
   BATTLE_ANIM_AJA_WIND_ARC = 422,
   BATTLE_ANIM_AJA_FLARE_COMBO = 423,
-  BATTLE_ANIM_COUNT = 424 ///< one more than the last kind
+  BATTLE_ANIM_VENGEANCE = 424,
+  BATTLE_ANIM_COUNT = 425 ///< one more than the last kind
 };
 
 /// An animation's variant: the strength of the ability that plays it, from bits
@@ -236,7 +237,8 @@ enum BattleAnimId {
 enum AnimVariant {
   ANIM_VARIANT_BASIC,    ///< Quake, Douse, Ply
   ANIM_VARIANT_STRONGER, ///< Earthquake, Drench, Ply Well
-  ANIM_VARIANT_STRONGEST ///< Quake Sphere, Deluge, Pure Ply
+  ANIM_VARIANT_STRONGEST, ///< Quake Sphere, Deluge, Pure Ply
+  ANIM_VARIANT_HEALING_GUST ///< Ashfall: stationary Gust effect, no attack motion
 };
 
 /// The handlers by kind less one (battle_anim_table.c);
@@ -703,6 +705,7 @@ void BattleAnim_RunAjaTornadoSlasher(struct BattleAnimArgs *args);
 void BattleAnim_RunAjaWindArc(struct BattleAnimArgs *args);
 void BattleAnim_RunAjaScopedSword(struct BattleAnimArgs *args);
 void BattleAnim_RunAjaFlareCombo(struct BattleAnimArgs *args);
+void BattleAnim_RunVengeance(struct BattleAnimArgs *args);
 
 // blitter.c
 s32 BattleAnim_BuildBlitter(s32 slot, s32 widthShift, s32 heightShift,

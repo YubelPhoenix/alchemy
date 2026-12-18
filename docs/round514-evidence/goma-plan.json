@@ -1,0 +1,38 @@
+{
+  "name": "GomaCaveBridge_GuardPresentation",
+  "doc": "Existing guard warning, choice and retreat framing only; battle and persistent state remain in live wrapper.",
+  "scene": "SceneId_GomaCaveBridge",
+  "map": "Field_Map024",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        480,
+        320
+      ]
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardGomaBridgeGuard",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "ask": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardGomaBridgeChoice",
+      "window": "above",
+      "portrait": "left",
+      "yes": [],
+      "no": [
+        {
+          "say": "ACTOR_PARTY_LEADER",
+          "msg": "MsgWeyardGomaBridgeRetreat",
+          "window": "above",
+          "portrait": "left"
+        }
+      ]
+    }
+  ]
+}

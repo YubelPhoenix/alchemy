@@ -1,0 +1,191 @@
+{
+  "name": "Eldermere shop counter",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 6,
+    "xz": [
+      392,
+      472
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "remember_coins": true
+    },
+    {
+      "remember_items": [
+        "0xb4"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermereIn05"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "walk_to": [
+        136,
+        184
+      ],
+      "tol": 3,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermereIn05",
+      "map": "fab_eldermere_in05"
+    },
+    {
+      "walk_to": [
+        72,
+        184
+      ],
+      "tol": 3,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermereIn05",
+      "map": "fab_eldermere_in05"
+    },
+    {
+      "walk_to": [
+        88,
+        152
+      ],
+      "tol": 3,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermereIn05",
+      "map": "fab_eldermere_in05"
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.25
+    },
+    {
+      "shot": "counter"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "service-open"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8,
+        "flags": {
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "next-1"
+    },
+    {
+      "press": "A",
+      "wait": 1.4
+    },
+    {
+      "shot": "next-2"
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "quantity"
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "purchase-response"
+    },
+    {
+      "expect": {
+        "coins": 190,
+        "item_delta": {
+          "0xb4": 1
+        }
+      }
+    },
+    {
+      "press": "B",
+      "wait": 1,
+      "times": 4
+    },
+    {
+      "free": true,
+      "max": 6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "coins": 190,
+        "item_delta": {
+          "0xb4": 1
+        },
+        "dialogue": "closed",
+        "flags": {
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        184
+      ],
+      "tol": 3,
+      "budget": 140,
+      "map": "fab_eldermere_in05"
+    },
+    {
+      "walk_to": [
+        136,
+        184
+      ],
+      "tol": 3,
+      "budget": 140,
+      "map": "fab_eldermere_in05"
+    },
+    {
+      "walk_to": [
+        136,
+        216
+      ],
+      "tol": 3,
+      "budget": 140,
+      "map": "fab_eldermere_in05"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "entrance": 6,
+        "coins": 190
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

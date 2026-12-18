@@ -1,0 +1,2449 @@
+{
+  "base": "2ac0e31be2",
+  "scenarios": [
+    {
+      "scenario": "round244-jezera-decline-retry",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round244/decline-retry.json",
+      "steps": 26,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "667e7c74cbf3673f15bc8cc890c46efeb8ae59284f39a7e3555186ca327c3d5e",
+      "route": {
+        "file": "route.json",
+        "sha256": "7c0675c4594acc1fc6a2b5e91a7269f6670c5fa6885f09381f5830db3853bd02",
+        "inputs": 112
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "R250 freight yard landscaping and cargo approach",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round250/veylan-freight-yard.json",
+      "steps": 31,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "dbb0817a6241aad4c0212836bb770aa4075a46f966486609e0ec536fed3686df",
+      "route": {
+        "file": "route.json",
+        "sha256": "5adf08c0480cbdadd4256e8c5e9960585aac828f669328078388affed2a7b415",
+        "inputs": 140
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "veylan-functional-berth-owned",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass457/veylan-functional-berth-owned.json",
+      "steps": 37,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "02a46b91327939b41251c9df6e32481ee5d0ca856839a1c1d554ac5d3c359b96",
+      "route": {
+        "file": "route.json",
+        "sha256": "611999d74321a3272e7c8770214ff28d60ffae49965f3bb66dd5124a9de276f5",
+        "inputs": 184
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "Round249 Veylan garden corrected level, barriers and save persistence",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round249/veylan-garden-finish.json",
+      "steps": 27,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "eafbe745df7b32cfec7c5e283e33fe9ec1eee7a590701942b0161fbf20809f40",
+      "route": {
+        "file": "route.json",
+        "sha256": "3a3539f16299c87a0276ba8a799583690d05bc7551164d459d24eaff332aefe5",
+        "inputs": 138
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "R253 inland loading approach",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round253/veylan-loading-approach.json",
+      "steps": 24,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "8662836989a8963aabb12c29b24dca9d6f8bc517d1a6e6f0c706929b14ded151",
+      "route": {
+        "file": "route.json",
+        "sha256": "83a6de663191b3043c75c429e5360b2c1e6902e29e32ec95b1efb09a51da498d",
+        "inputs": 68
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      }
+    },
+    {
+      "scenario": "Port Veylan lodging door, paid rest and save diagnostic",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/veylan-lodging-roundtrip.json",
+      "steps": 30,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "14d15e22ccdea9f8ae846dea7f57c1f55cf82fbfa40d5dc6ca4b061570330383",
+      "route": {
+        "file": "route.json",
+        "sha256": "3507d5acffce1e7e70b28aa768fb0260d0296140f92a707d428cc1f0c8292e83",
+        "inputs": 152
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "Port Veylan pier diagnostic walk",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/veylan-pier-boundaries.json",
+      "steps": 11,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "d33446bfa17e8f8141bc78483d13e3c367209edcb2682ee6c436caa02f374e02",
+      "route": {
+        "file": "route.json",
+        "sha256": "b7d17e8450df621651d630d06e90392e53184c4541f4161907da9fac2712431c",
+        "inputs": 86
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      }
+    },
+    {
+      "scenario": "Pass457 Veylan Netmaker native reciprocal door",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass457/veylan-redesign-netmaker.json",
+      "steps": 10,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "7c4acf587352b8fc39e63d897f463d9f940341ba7309fc866df64dc365227dda",
+      "route": {
+        "file": "route.json",
+        "sha256": "b9b4acc59a3560afa09c5607e0095078a5347cb3f00ec8e015d81b56a2eaf1af",
+        "inputs": 36
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      }
+    },
+    {
+      "scenario": "Pass457 Veylan PilotHome native reciprocal door",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass457/veylan-redesign-pilothome.json",
+      "steps": 14,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "6cff5b6728e0a6ed78898dfe8e750647570a4cf7e9d116f585614e7c9f7d8515",
+      "route": {
+        "file": "route.json",
+        "sha256": "e74e7c30c12b3b33d902f1c1a2c4a968446cab1032481b611f8d53fcf1b1e9f9",
+        "inputs": 78
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "Pass457 Veylan QuayHome native reciprocal door",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass457/veylan-redesign-quayhome.json",
+      "steps": 10,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "1c1d4ff24d1e9bd7f07e13aafad86d6fbd3939a4f4b58d3b890efb8e97935bd4",
+      "route": {
+        "file": "route.json",
+        "sha256": "d0a7f0c2ef085bf37ded854b75a0d20f7fc976449ab72e9545c680b9153e3620",
+        "inputs": 36
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      }
+    },
+    {
+      "scenario": "Port Veylan register complete diagnostic loop",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/veylan-register-roundtrip.json",
+      "steps": 84,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "c0a85a17eedd453f64ef3c38cc99f37c8f447d53ec4cb50dcb1c024fc722edb0",
+      "route": {
+        "file": "route.json",
+        "sha256": "211807b7e9de9b58c255d920c19fca3e5c64224eb7f05503bc70975e5189cd27",
+        "inputs": 256
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "R253 contiguous native well court",
+      "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round253/veylan-well-court.json",
+      "steps": 23,
+      "ok": true,
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+      "scenario_sha256": "40e46a736d957e97d188871f1a0202e60ac8a5bc0c1f1c47e36a674ccd3a853c",
+      "route": {
+        "file": "route.json",
+        "sha256": "62bccde2d33f4b91ae37ad3bd840ed829891832fa3077f3cb4f20a5b11062a4b",
+        "inputs": 76
+      },
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      }
+    }
+  ],
+  "total_steps": 327,
+  "probes": [
+    {
+      "plan": "court-2-13-S",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-2-13-S": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              40,
+              232
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            2,
+            13
+          ],
+          "dir": "S",
+          "start_obs": [
+            40.0,
+            216.0
+          ],
+          "observed_end": [
+            40.0,
+            226.5007781982422
+          ],
+          "observed_cell": [
+            2,
+            14
+          ],
+          "enters": true,
+          "trace": [
+            [
+              40.0,
+              226.5007781982422
+            ]
+          ],
+          "screenshot": "court-2-13-S.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "7ac93d57a74fd87de697c43c864cb75bdc7b97bcd9da9c4fe93efb518bf5b874",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 40.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-2-14-S",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-2-14-S": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              40,
+              248
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            2,
+            14
+          ],
+          "dir": "S",
+          "start_obs": [
+            40.0,
+            232.0
+          ],
+          "observed_end": [
+            40.0,
+            242.5007781982422
+          ],
+          "observed_cell": [
+            2,
+            15
+          ],
+          "enters": true,
+          "trace": [
+            [
+              40.0,
+              242.5007781982422
+            ]
+          ],
+          "screenshot": "court-2-14-S.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "e885e1c80ae4ea0c72b7fd23ff5b419400e6b5d1c146cf8b71ea8ceaeb97cf58",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 40.0,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-2-15-S",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-2-15-S": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              40,
+              264
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            2,
+            15
+          ],
+          "dir": "S",
+          "start_obs": [
+            40.0,
+            248.0
+          ],
+          "observed_end": [
+            40.0,
+            258.5007781982422
+          ],
+          "observed_cell": [
+            2,
+            16
+          ],
+          "enters": true,
+          "trace": [
+            [
+              40.0,
+              258.5007781982422
+            ]
+          ],
+          "screenshot": "court-2-15-S.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "d20d0297a77a4d86e7d3af42b9a72eff3cd480c8d90bd723140d4a37ccd4c9b2",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 40.0,
+        "y": 0.0,
+        "z": 248.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-2-16-S",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-2-16-S": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              40,
+              280
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            2,
+            16
+          ],
+          "dir": "S",
+          "start_obs": [
+            40.0,
+            264.0
+          ],
+          "observed_end": [
+            40.0,
+            274.5007781982422
+          ],
+          "observed_cell": [
+            2,
+            17
+          ],
+          "enters": true,
+          "trace": [
+            [
+              40.0,
+              274.5007781982422
+            ]
+          ],
+          "screenshot": "court-2-16-S.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "db553e0fb807649656d95bac3d4810a8c758d9dca06fbedb26142de499f09ca4",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 40.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-2-16-SE",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-2-16-SE": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              56,
+              280
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            2,
+            16
+          ],
+          "dir": "SE",
+          "start_obs": [
+            40.0,
+            264.0
+          ],
+          "observed_end": [
+            54.850128173828125,
+            278.8501281738281
+          ],
+          "observed_cell": [
+            3,
+            17
+          ],
+          "enters": true,
+          "trace": [
+            [
+              47.42506408691406,
+              271.42506408691406
+            ],
+            [
+              54.850128173828125,
+              278.8501281738281
+            ]
+          ],
+          "screenshot": "court-2-16-SE.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "2afb729d5ef9fa48f8d0807465990a7bef3fed0efb490bb1e24b1fd8a2ab9703",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 40.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-6-13-S",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-6-13-S": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              104,
+              232
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            6,
+            13
+          ],
+          "dir": "S",
+          "start_obs": [
+            104.0,
+            216.0
+          ],
+          "observed_end": [
+            104.0,
+            226.5007781982422
+          ],
+          "observed_cell": [
+            6,
+            14
+          ],
+          "enters": true,
+          "trace": [
+            [
+              104.0,
+              226.5007781982422
+            ]
+          ],
+          "screenshot": "court-6-13-S.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "4ebbab65fd7cc7c8852cba476ba64c67608af0a59c0772e5f04ede50195c0e33",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-6-16-S",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-6-16-S": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              104,
+              280
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            6,
+            16
+          ],
+          "dir": "S",
+          "start_obs": [
+            104.0,
+            264.0
+          ],
+          "observed_end": [
+            104.0,
+            274.5007781982422
+          ],
+          "observed_cell": [
+            6,
+            17
+          ],
+          "enters": true,
+          "trace": [
+            [
+              104.0,
+              274.5007781982422
+            ]
+          ],
+          "screenshot": "court-6-16-S.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "ff8ac807c9aa51a335b3f8850bb2434e023f1c2991044a7e3c161ad793f583fa",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-20-21-E",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-20-21-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              344,
+              344
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            20,
+            21
+          ],
+          "dir": "E",
+          "start_obs": [
+            328.0,
+            344.0
+          ],
+          "observed_end": [
+            338.5007781982422,
+            344.0
+          ],
+          "observed_cell": [
+            21,
+            21
+          ],
+          "enters": true,
+          "trace": [
+            [
+              338.5007781982422,
+              344.0
+            ]
+          ],
+          "screenshot": "court-20-21-E.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "6404310a3b234a28a2ea77792d7093bc32b22cb9457c2463d2a834fe0d3fbce8",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 585,
+        "x": 328.0,
+        "y": 0.0,
+        "z": 344.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-21-21-E",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-21-21-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              360,
+              344
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            21,
+            21
+          ],
+          "dir": "E",
+          "start_obs": [
+            344.0,
+            344.0
+          ],
+          "observed_end": [
+            354.5007781982422,
+            344.0
+          ],
+          "observed_cell": [
+            22,
+            21
+          ],
+          "enters": true,
+          "trace": [
+            [
+              354.5007781982422,
+              344.0
+            ]
+          ],
+          "screenshot": "court-21-21-E.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "2674fdb476ebd3099865b0e5c965b9a52c9055613ef2081c8609dfc84c53cb82",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 585,
+        "x": 344.0,
+        "y": 0.0,
+        "z": 344.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-22-21-E",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-22-21-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              376,
+              344
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            22,
+            21
+          ],
+          "dir": "E",
+          "start_obs": [
+            360.0,
+            344.0
+          ],
+          "observed_end": [
+            370.5007781982422,
+            344.0
+          ],
+          "observed_cell": [
+            23,
+            21
+          ],
+          "enters": true,
+          "trace": [
+            [
+              370.5007781982422,
+              344.0
+            ]
+          ],
+          "screenshot": "court-22-21-E.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "6ec23f4b10b962843fb006cd1f3b8a878641028dd7c574b8f988ac7d66cc82ad",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 585,
+        "x": 360.0,
+        "y": 0.0,
+        "z": 344.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-23-21-S",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-23-21-S": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              376,
+              360
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            23,
+            21
+          ],
+          "dir": "S",
+          "start_obs": [
+            376.0,
+            344.0
+          ],
+          "observed_end": [
+            376.0,
+            354.5007781982422
+          ],
+          "observed_cell": [
+            23,
+            22
+          ],
+          "enters": true,
+          "trace": [
+            [
+              376.0,
+              354.5007781982422
+            ]
+          ],
+          "screenshot": "court-23-21-S.png",
+          "model_agrees": true
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "65a489daee9d4f725f885426155707e77f5eab9543097ada760d1f282e9fc717",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 585,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 344.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-21-21-SE",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-21-21-SE": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              360,
+              360
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "failed",
+          "cell": [
+            21,
+            21
+          ],
+          "dir": "SE",
+          "start_obs": [
+            344.0,
+            344.0
+          ],
+          "observed_end": [
+            348.58802795410156,
+            348.58802795410156
+          ],
+          "observed_cell": [
+            21,
+            21
+          ],
+          "enters": false,
+          "trace": [
+            [
+              348.58802795410156,
+              348.58802795410156
+            ],
+            [
+              348.58802795410156,
+              348.58802795410156
+            ],
+            [
+              348.58802795410156,
+              348.58802795410156
+            ]
+          ],
+          "screenshot": "court-21-21-SE.png",
+          "model_agrees": false
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "e9a6e78cefac348d2e5f99fedc469b0112873ce1e219f602c0c5016403053acb",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 1,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [
+        "court-21-21-SE"
+      ],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 585,
+        "x": 344.0,
+        "y": 0.0,
+        "z": 344.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-22-22-NE",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-22-22-NE": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              376,
+              343
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "failed",
+          "cell": [
+            22,
+            22
+          ],
+          "dir": "NE",
+          "start_obs": [
+            360.0,
+            360.0
+          ],
+          "observed_end": [
+            360.0,
+            360.0
+          ],
+          "observed_cell": [
+            22,
+            22
+          ],
+          "enters": false,
+          "trace": [
+            [
+              360.0,
+              360.0
+            ],
+            [
+              360.0,
+              360.0
+            ],
+            [
+              360.0,
+              360.0
+            ]
+          ],
+          "screenshot": "court-22-22-NE.png",
+          "model_agrees": false
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "df50471a6c49b05cbbd9dc66c820aedcf2c2154093551c6c4917d955dcb51d73",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 1,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [
+        "court-22-22-NE"
+      ],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 360.0,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "plan": "court-22-22-S",
+      "map": "Field_FabPortVeylan",
+      "probes": {
+        "court-22-22-S": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              360,
+              376
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "failed",
+          "cell": [
+            22,
+            22
+          ],
+          "dir": "S",
+          "start_obs": [
+            360.0,
+            360.0
+          ],
+          "observed_end": [
+            360.0,
+            360.0
+          ],
+          "observed_cell": [
+            22,
+            22
+          ],
+          "enters": false,
+          "trace": [
+            [
+              360.0,
+              360.0
+            ],
+            [
+              360.0,
+              360.0
+            ],
+            [
+              360.0,
+              360.0
+            ]
+          ],
+          "screenshot": "court-22-22-S.png",
+          "model_agrees": false
+        }
+      },
+      "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "ddb30926fa7c7cb359c637683daa97fbcfd6f07c50b6626fe6659afaf40185a1",
+        "map_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+        "mode": "diagnostic",
+        "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+        "elf_sha256": "19b9da3ea0bd3e8c50dc869f9d77e970d7c6f8a0758e8f5269f3932bfb9c9bd2",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 1,
+        "unverified": 0,
+        "observed": 0
+      },
+      "coverage": {
+        "planned": 1,
+        "tested": 1,
+        "untested": []
+      },
+      "model_disagreements": [
+        "court-22-22-S"
+      ],
+      "boot_state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 586,
+        "x": 360.0,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "initial_route_failure": {
+    "error": "walk_to did not reach (360,360) within 3: (374.7,357.7)",
+    "last_step": {
+      "i": 15,
+      "step": {
+        "walk_to": [
+          360,
+          360
+        ],
+        "tol": 3,
+        "budget": 120,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4251,
+        "x": 374.7105255126953,
+        "y": 0.0,
+        "z": 357.7230682373047,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          374,
+          358
+        ],
+        [
+          259,
+          374,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          388,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          388,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          388,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          388,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          388,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          388,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          388,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ],
+        [
+          259,
+          388,
+          358
+        ],
+        [
+          259,
+          375,
+          358
+        ]
+      ],
+      "file": "FAIL-15.png",
+      "ok": false
+    }
+  },
+  "ashcol": {
+    "map": "Field_FabPortVeylan",
+    "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+    "findings": [
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 12,
+        "gz": 23,
+        "metatile": 410,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 14,
+        "gz": 23,
+        "metatile": 1,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 15,
+        "gz": 23,
+        "metatile": 1,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 16,
+        "gz": 23,
+        "metatile": 3,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 18,
+        "gz": 23,
+        "metatile": 408,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 21,
+        "gz": 5,
+        "metatile": 311,
+        "similarity": 0.945,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (95%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 25,
+        "gz": 5,
+        "metatile": 315,
+        "similarity": 0.945,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (95%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 3,
+        "gz": 25,
+        "metatile": 311,
+        "similarity": 0.934,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 21,
+        "gz": 6,
+        "metatile": 311,
+        "similarity": 0.926,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 15,
+        "gz": 8,
+        "metatile": 216,
+        "similarity": 0.926,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 32,
+        "gz": 19,
+        "metatile": 50,
+        "similarity": 0.922,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (92%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 12,
+        "gz": 26,
+        "metatile": 414,
+        "similarity": 0.902,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (90%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 6,
+        "gz": 23,
+        "metatile": 363,
+        "similarity": 0.895,
+        "walkable_neighbours": 3,
+        "why": "blocked cell art matches an adjacent walkable cell (89%); 3 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 4,
+        "gz": 8,
+        "metatile": 222,
+        "similarity": 0.891,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 23,
+        "gz": 7,
+        "metatile": 311,
+        "similarity": 0.836,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (84%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 17,
+        "gz": 8,
+        "metatile": 217,
+        "similarity": 0.824,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (82%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 25,
+        "gz": 6,
+        "metatile": 320,
+        "similarity": 0.801,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (80%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H4_invisible_straight_barrier",
+        "cls": "probable",
+        "gx": 24,
+        "gz": 0,
+        "run": 3,
+        "axis": "x",
+        "why": "3 collinear blocked cells whose art is walkable elsewhere"
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 12,
+        "gz": 7,
+        "metatile": 1,
+        "why": "metatile 1 is walkable in 9/10 placements but blocked here",
+        "walkable_neighbours": 4,
+        "also": [
+          "H6_blocked_but_art_matches_open_neighbour"
+        ]
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 9,
+        "gz": 10,
+        "metatile": 1,
+        "why": "metatile 1 is walkable in 2/3 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 31,
+        "gz": 10,
+        "metatile": 75,
+        "why": "metatile 75 is walkable in 3/6 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 22,
+        "gz": 18,
+        "metatile": 123,
+        "why": "metatile 123 is walkable in 4/5 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 24,
+        "gz": 18,
+        "metatile": 16,
+        "why": "metatile 16 is walkable in 2/3 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 14,
+        "gz": 20,
+        "metatile": 1,
+        "why": "metatile 1 is walkable in 51/52 placements but blocked here",
+        "walkable_neighbours": 4
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 27,
+        "gz": 24,
+        "metatile": 75,
+        "why": "metatile 75 is walkable in 3/6 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 4,
+        "gz": 7,
+        "metatile": 217,
+        "similarity": 0.945,
+        "why": "blocked cell collinear with flagged cell (4,8); art 95% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 20,
+        "gz": 7,
+        "metatile": 222,
+        "similarity": 0.945,
+        "why": "blocked cell collinear with flagged cell (19,7); art 95% like an open neighbour"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 25,
+        "gz": 23,
+        "metatile": 96,
+        "similarity": 0.793,
+        "walkable_neighbours": 4,
+        "why": "blocked cell art matches an adjacent walkable cell (79%); 4 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 28,
+        "gz": 24,
+        "metatile": 53,
+        "similarity": 0.793,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 17,
+        "gz": 7,
+        "metatile": 217,
+        "similarity": 0.789,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 12,
+        "gz": 25,
+        "metatile": 412,
+        "similarity": 0.785,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 25,
+        "gz": 7,
+        "metatile": 320,
+        "similarity": 0.781,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (78%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 18,
+        "gz": 26,
+        "metatile": 414,
+        "similarity": 0.781,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (78%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 15,
+        "gz": 9,
+        "metatile": 216,
+        "similarity": 0.766,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (77%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 18,
+        "gz": 25,
+        "metatile": 412,
+        "similarity": 0.762,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (76%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 16,
+        "gz": 10,
+        "metatile": 243,
+        "similarity": 0.734,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 19,
+        "gz": 7,
+        "metatile": 217,
+        "similarity": 0.727,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 18,
+        "gz": 7,
+        "metatile": 217,
+        "similarity": 0.699,
+        "why": "blocked cell collinear with flagged cell (17,7); art 70% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 32,
+        "gz": 20,
+        "metatile": 53,
+        "similarity": 0.672,
+        "why": "blocked cell collinear with flagged cell (32,19); art 67% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 22,
+        "gz": 5,
+        "metatile": 311,
+        "similarity": 0.656,
+        "why": "blocked cell collinear with flagged cell (21,5); art 66% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 16,
+        "gz": 8,
+        "metatile": 217,
+        "similarity": 0.648,
+        "why": "blocked cell collinear with flagged cell (15,8); art 65% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 24,
+        "gz": 5,
+        "metatile": 311,
+        "similarity": 0.578,
+        "why": "blocked cell collinear with flagged cell (25,5); art 58% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 26,
+        "gz": 24,
+        "metatile": 53,
+        "similarity": 0.574,
+        "why": "blocked cell collinear with flagged cell (27,24); art 57% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 17,
+        "gz": 23,
+        "metatile": 3,
+        "similarity": 0.512,
+        "why": "blocked cell collinear with flagged cell (16,23); art 51% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 13,
+        "gz": 23,
+        "metatile": 433,
+        "similarity": 0.492,
+        "why": "blocked cell collinear with flagged cell (12,23); art 49% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 17,
+        "gz": 10,
+        "metatile": 217,
+        "similarity": 0.48,
+        "why": "blocked cell collinear with flagged cell (16,10); art 48% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 5,
+        "gz": 23,
+        "metatile": 311,
+        "similarity": 0.469,
+        "why": "blocked cell collinear with flagged cell (6,23); art 47% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 8,
+        "gz": 10,
+        "metatile": 196,
+        "similarity": 0.438,
+        "why": "blocked cell collinear with flagged cell (9,10); art 44% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 24,
+        "gz": 19,
+        "metatile": 78,
+        "similarity": 0.348,
+        "why": "blocked cell collinear with flagged cell (24,18); art 35% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 18,
+        "gz": 24,
+        "metatile": 408,
+        "similarity": 0.344,
+        "why": "blocked cell collinear with flagged cell (18,23); art 34% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 22,
+        "gz": 7,
+        "metatile": 311,
+        "similarity": 0.324,
+        "why": "blocked cell collinear with flagged cell (23,7); art 32% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 4,
+        "gz": 25,
+        "metatile": 311,
+        "similarity": 0.312,
+        "why": "blocked cell collinear with flagged cell (3,25); art 31% like an open neighbour"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 22,
+        "gz": 6,
+        "cells": 4,
+        "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 2,
+        "gz": 8,
+        "cells": 2,
+        "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 16,
+        "gz": 9,
+        "cells": 6,
+        "why": "6-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 28,
+        "gz": 12,
+        "cells": 1,
+        "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 32,
+        "gz": 15,
+        "cells": 1,
+        "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H2_walkable_but_same_art_blocked",
+        "cls": "heuristic",
+        "gx": 17,
+        "gz": 21,
+        "metatile": 387,
+        "why": "metatile 387 is blocked in 4/5 placements but walkable here",
+        "walkable_neighbours": 4
+      },
+      {
+        "kind": "H2_walkable_but_same_art_blocked",
+        "cls": "heuristic",
+        "gx": 30,
+        "gz": 24,
+        "metatile": 53,
+        "why": "metatile 53 is blocked in 7/8 placements but walkable here",
+        "walkable_neighbours": 4
+      }
+    ],
+    "missed_known": []
+  },
+  "map_factory": {
+    "spec": "port_veylan",
+    "out": "games/tbs/src/map/fab_port_veylan",
+    "evidence": "STATIC",
+    "status": "passed",
+    "structural": [],
+    "prefab_damage": [],
+    "manual_edits": [],
+    "reachability": {
+      "status": "passed",
+      "evidence": "STATIC",
+      "reachable_cells": 567,
+      "intended_unreachable": [],
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "targets": 43
+    },
+    "composition": {
+      "mirror_symmetry": 0.061,
+      "occupied_share": 0.47,
+      "largest_open_square": 7,
+      "placements": 68,
+      "prefab_use": {
+        "coast_north": 1,
+        "pier": 1,
+        "warehouse": 1,
+        "inn": 1,
+        "palm": 4,
+        "flower_bank": 5,
+        "shrub": 8,
+        "well": 1,
+        "cargo_pair": 6,
+        "pier_foot": 2,
+        "house_small": 1,
+        "house_east": 1,
+        "house_dome": 1,
+        "jars": 1,
+        "fence_h": 5,
+        "red_tree": 1,
+        "garden_fence_nw": 1,
+        "garden_fence_rail": 1,
+        "garden_fence_right": 4,
+        "garden_fence_left": 3,
+        "ground_kalay_23_23": 1,
+        "ground_kalay_3_13": 1,
+        "ground_kalay_5_27": 1,
+        "ground_kalay_23_12": 1,
+        "ground_kalay_24_18": 1,
+        "ground_kalay_11_18": 2,
+        "ground_kalay_5_31": 1,
+        "ground_kalay_17_27": 1,
+        "ground_kalay_31_31": 1,
+        "ground_kalay_24_25": 1,
+        "ground_kalay_11_20": 1,
+        "ground_kalay_0_28": 1,
+        "well_upper_clear": 1,
+        "finish_kalay_1_5": 1,
+        "finish_kalay_23_12": 2,
+        "finish_kalay_3_13": 1,
+        "yard_pots": 1
+      },
+      "mean_nearest_neighbour": 1.75,
+      "same_prefab_touching_across_ops": 13,
+      "notes": [
+        "mirror_symmetry above ~0.6 reads as artificial",
+        "largest_open_square under 3 reads as cluttered",
+        "composition numbers inform review; they do not approve a map"
+      ]
+    },
+    "budget": {
+      "status": "passed",
+      "evidence": "encoded with tools/out/ags-graphics",
+      "bytes": {
+        "map.grid.lz": 3191,
+        "metatiles.delta1.lz": 2538,
+        "shapes.table.lz": 40,
+        "tileset_anims.script.lz": 435,
+        "palette.gbapal.lz": 443,
+        "tiles_a.4bpp.mtf": 9826,
+        "tiles_b.4bpp.mtf": 5292,
+        "tiles_c.4bpp.mtf": 319,
+        "tiles_d.4bpp.mtf": 1907
+      },
+      "total": 23991,
+      "new_resources": 6,
+      "note": "composite: its own palette and four tile sheets (resources counted in total)"
+    },
+    "warnings": [],
+    "summary": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed"
+  },
+  "replay": {
+    "veylan-well-court": {
+      "frames": 70,
+      "reference_matches": {
+        "west-court-start": true,
+        "north-of-well": true,
+        "west-court-north": true,
+        "west-of-well": true,
+        "west-court-south": true,
+        "south-of-well": true,
+        "main-street": true
+      },
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "source_route_sha256": "62bccde2d33f4b91ae37ad3bd840ed829891832fa3077f3cb4f20a5b11062a4b"
+    },
+    "veylan-loading-approach": {
+      "frames": 52,
+      "reference_matches": {
+        "freight-approach-start": true,
+        "former-timber-north": true,
+        "former-timber-east": true,
+        "reserved-edge": true,
+        "loading-approach": true,
+        "dockhand-east-return": true,
+        "dockhand-north-return": true,
+        "freight-return": true
+      },
+      "rom_sha256": "46a43bddeb97e7fd1beddbbbe7ab8faf4cd6c1581abecf17f12114d2ae8bec4b",
+      "source_route_sha256": "83a6de663191b3043c75c429e5360b2c1e6902e29e32ec95b1efb09a51da498d"
+    }
+  },
+  "scope": {
+    "changed_ground_cells": 29,
+    "physical_records_unchanged": 16384,
+    "assets_exactly_regenerated": 10,
+    "reserved_coast_pixels_equal": true
+  },
+  "host_tests": {
+    "new_scope_tests_passed": 2,
+    "prior_jezera_invariants_passed": 3,
+    "inherited_scope_guard_failed": 1,
+    "inherited_scope_changed_paths": [
+      "games/tbs/src/map/fab_port_veylan/map.txt",
+      "games/tbs/src/map/fab_port_veylan/metatiles.tsv",
+      "games/tbs/src/map/fab_port_veylan/palette.png",
+      "games/tbs/src/map/fab_port_veylan/tiles_a.png",
+      "games/tbs/src/map/fab_port_veylan/tiles_b.png",
+      "games/tbs/src/scene/northroad.c",
+      "games/tbs/text/en.po"
+    ]
+  }
+}

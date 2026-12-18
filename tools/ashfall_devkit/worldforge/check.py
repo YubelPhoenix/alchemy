@@ -9,6 +9,10 @@ K = 8
 
 def geography(cls, c, apojii_east, clearance_px=64):
     """A placement's land and halo must be SEA; its east edge west of Apojii's."""
+    if any(type(c.get(k)) is not int or c[k] % CELL for k in ('x', 'z')):
+        return ['placement origin must be aligned to the native world cell grid']
+    if type(clearance_px) is not int or clearance_px < 0:
+        return ['clearance must be a non-negative integer']
     core = c['landmass'].cells
     z0, x0 = c['z'] // CELL, c['x'] // CELL
     h, w = core.shape

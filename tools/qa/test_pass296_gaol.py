@@ -52,7 +52,7 @@ memset(f,0,sizeof(f));IntakeLedger();IntakeWitness();WardLedger();WardWitness();
 
  def test_story_callbacks(self):
   gate=section('suhalla_gate.c','  if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED)) {','  Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);')
-  kegare=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {','  Event_SetMessageId(MsgDarkKegareMiaRefutes);')
+  kegare=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {','    Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||')
   symbols=sorted(set(re.findall(r'(?:FLAG_\w+|MsgWeyard\w+|ACTOR_\w+)',gate+kegare)))
   run_c('''#include <assert.h>
 #include <string.h>

@@ -1,0 +1,586 @@
+{
+  "schema": 1,
+  "status": "static_pass",
+  "native_status": "unverified",
+  "source_hashes": {
+    "games/tbs/src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+    "games/tbs/include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+    "games/tbs/src/battle/battle_data.s": "eb6ddef4dc6e404c0d3ec864606646ac50967760a5036bde9589572d6ffd6f94",
+    "games/tbs/src/battle/battle/enemy_ai.c": "32ae05201e569468eae7da6bbc09210f9a0c73f38ba1f06d6ee06ffd26c506df",
+    "games/tbs/src/battle/battle/boss_ai.c": "47da919c981232aa705ba7be7973e43f592e4da297db4235152c64166368a088",
+    "games/tbs/src/game/enemies.c": "5432b56d42e0d8edd1f1870f01578dbc7ca41091655fc1e6d24e426f4021dd3d",
+    "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+    "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+    "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+  },
+  "enemy": {
+    "row": 178,
+    "name": "Row 178: Rite Warden, dungeon combat candidate; no equipment drops.",
+    "strategy": "IN_ORDER",
+    "turns": 2,
+    "initial_pp": 210,
+    "pp_regen": 0,
+    "slots": [
+      {
+        "slot": 0,
+        "ability": 127,
+        "name": "Break",
+        "formula": "EFFECT",
+        "target": "ABILITY_TARGET_FOES",
+        "range": "ABILITY_RANGE_ALL",
+        "pp": 5,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_BREAK",
+        "item_slot": false,
+        "damaging_candidate": false
+      },
+      {
+        "slot": 1,
+        "ability": 31,
+        "name": "Hail Prism",
+        "formula": "DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 3,
+        "pp": 16,
+        "power": 90,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 2,
+        "ability": 102,
+        "name": "Impact",
+        "formula": "EFFECT",
+        "target": "ABILITY_TARGET_ALLIES",
+        "range": 1,
+        "pp": 7,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_ATTACK_UP_2",
+        "item_slot": false,
+        "damaging_candidate": false
+      },
+      {
+        "slot": 3,
+        "ability": 176,
+        "name": "Death Plunge",
+        "formula": "ATTACK",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 14,
+        "power": 40,
+        "effect": "ABILITY_EFFECT_STUN",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 4,
+        "ability": 112,
+        "name": "Weaken",
+        "formula": "EFFECT",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 4,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_RESISTANCE_DOWN_2",
+        "item_slot": false,
+        "damaging_candidate": false
+      },
+      {
+        "slot": 5,
+        "ability": 165,
+        "name": "Rockslide",
+        "formula": "DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 3,
+        "pp": 15,
+        "power": 90,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 6,
+        "ability": 1,
+        "name": "Attack",
+        "formula": "ATTACK",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 0,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 7,
+        "ability": 73,
+        "name": "Shine Plasma",
+        "formula": "DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 3,
+        "pp": 18,
+        "power": 100,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      }
+    ],
+    "zero_pp_pressure_slots": [
+      6
+    ],
+    "distinct_abilities": 8,
+    "native_status": "unverified",
+    "nominal_eight_pick_pp": 79,
+    "nominal_cycle": [
+      {
+        "slot": 0,
+        "ability": 127,
+        "name": "Break",
+        "pp": 5
+      },
+      {
+        "slot": 1,
+        "ability": 31,
+        "name": "Hail Prism",
+        "pp": 16
+      },
+      {
+        "slot": 2,
+        "ability": 102,
+        "name": "Impact",
+        "pp": 7
+      },
+      {
+        "slot": 3,
+        "ability": 176,
+        "name": "Death Plunge",
+        "pp": 14
+      },
+      {
+        "slot": 4,
+        "ability": 112,
+        "name": "Weaken",
+        "pp": 4
+      },
+      {
+        "slot": 5,
+        "ability": 165,
+        "name": "Rockslide",
+        "pp": 15
+      },
+      {
+        "slot": 6,
+        "ability": 1,
+        "name": "Attack",
+        "pp": 0
+      },
+      {
+        "slot": 7,
+        "ability": 73,
+        "name": "Shine Plasma",
+        "pp": 18
+      }
+    ],
+    "nominal_first_cycle_budget": [
+      {
+        "slot": 0,
+        "round": 1,
+        "pp_before": 210,
+        "requested": 5,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 1,
+        "round": 1,
+        "pp_before": 205,
+        "requested": 16,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 2,
+        "round": 2,
+        "pp_before": 189,
+        "requested": 7,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 3,
+        "round": 2,
+        "pp_before": 182,
+        "requested": 14,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 4,
+        "round": 3,
+        "pp_before": 168,
+        "requested": 4,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 5,
+        "round": 3,
+        "pp_before": 164,
+        "requested": 15,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 6,
+        "round": 4,
+        "pp_before": 149,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 7,
+        "round": 4,
+        "pp_before": 149,
+        "requested": 18,
+        "affordable_if_picked": true
+      }
+    ],
+    "nominal_first_cycle_unaffordable_slots": []
+  },
+  "phase_proposals": [
+    {
+      "name": "late proposal",
+      "hp_percent": [
+        1,
+        35
+      ],
+      "abilities": [
+        112,
+        165,
+        1,
+        73
+      ],
+      "requested_pp": 37,
+      "exceeds_starting_pp": false,
+      "fallback_ability": 1
+    },
+    {
+      "name": "opening proposal",
+      "hp_percent": [
+        36,
+        100
+      ],
+      "abilities": [
+        127,
+        31,
+        102,
+        176
+      ],
+      "requested_pp": 42,
+      "exceeds_starting_pp": false,
+      "fallback_ability": 1
+    }
+  ],
+  "party_comparisons": [
+    {
+      "label": "R257 synthetic L35",
+      "party_size": 4,
+      "plain_attack_estimate": {
+        "rounds_to_fell": 12.0,
+        "enemy_round_share_of_party_hp": 0.074,
+        "enemy_round_share_of_weakest": 0.455,
+        "focused_burst_share": 0.628,
+        "regeneration_warning": false,
+        "members_faster": 2,
+        "modeled_party_damage_per_round": 433.0,
+        "party_damage_range": [
+          427,
+          439
+        ],
+        "member_outgoing_rolls": [
+          [
+            145,
+            146,
+            147,
+            148
+          ],
+          [
+            148,
+            149,
+            150,
+            151
+          ],
+          [
+            56,
+            57,
+            58,
+            59
+          ],
+          [
+            78,
+            79,
+            80,
+            81
+          ]
+        ],
+        "member_incoming_rolls": [
+          [
+            42,
+            43,
+            44,
+            45
+          ],
+          [
+            67,
+            68,
+            69,
+            70
+          ],
+          [
+            92,
+            93,
+            94,
+            95
+          ],
+          [
+            64,
+            65,
+            66,
+            67
+          ]
+        ],
+        "source_hashes": {
+          "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+          "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+          "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+        },
+        "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+      },
+      "modeled_attack_damage_per_round": 433.0,
+      "hp_regen": 0,
+      "modeled_net_damage_per_round": 433.0,
+      "net_attrition_rounds": 12.01
+    },
+    {
+      "label": "L35 hypothetical three-member party (without Mia)",
+      "party_size": 3,
+      "plain_attack_estimate": {
+        "rounds_to_fell": 14.7,
+        "enemy_round_share_of_party_hp": 0.097,
+        "enemy_round_share_of_weakest": 0.46,
+        "focused_burst_share": 0.628,
+        "regeneration_warning": false,
+        "members_faster": 1,
+        "modeled_party_damage_per_round": 353.5,
+        "party_damage_range": [
+          349,
+          358
+        ],
+        "member_outgoing_rolls": [
+          [
+            145,
+            146,
+            147,
+            148
+          ],
+          [
+            148,
+            149,
+            150,
+            151
+          ],
+          [
+            56,
+            57,
+            58,
+            59
+          ]
+        ],
+        "member_incoming_rolls": [
+          [
+            42,
+            43,
+            44,
+            45
+          ],
+          [
+            67,
+            68,
+            69,
+            70
+          ],
+          [
+            92,
+            93,
+            94,
+            95
+          ]
+        ],
+        "source_hashes": {
+          "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+          "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+          "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+        },
+        "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+      },
+      "modeled_attack_damage_per_round": 353.5,
+      "hp_regen": 0,
+      "modeled_net_damage_per_round": 353.5,
+      "net_attrition_rounds": 14.71
+    },
+    {
+      "label": "L35 hypothetical Ivan +30 defense",
+      "party_size": 4,
+      "plain_attack_estimate": {
+        "rounds_to_fell": 12.0,
+        "enemy_round_share_of_party_hp": 0.07,
+        "enemy_round_share_of_weakest": 0.43,
+        "focused_burst_share": 0.527,
+        "regeneration_warning": false,
+        "members_faster": 2,
+        "modeled_party_damage_per_round": 433.0,
+        "party_damage_range": [
+          427,
+          439
+        ],
+        "member_outgoing_rolls": [
+          [
+            145,
+            146,
+            147,
+            148
+          ],
+          [
+            148,
+            149,
+            150,
+            151
+          ],
+          [
+            56,
+            57,
+            58,
+            59
+          ],
+          [
+            78,
+            79,
+            80,
+            81
+          ]
+        ],
+        "member_incoming_rolls": [
+          [
+            42,
+            43,
+            44,
+            45
+          ],
+          [
+            67,
+            68,
+            69,
+            70
+          ],
+          [
+            77,
+            78,
+            79,
+            80
+          ],
+          [
+            64,
+            65,
+            66,
+            67
+          ]
+        ],
+        "source_hashes": {
+          "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+          "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+          "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+        },
+        "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+      },
+      "modeled_attack_damage_per_round": 433.0,
+      "hp_regen": 0,
+      "modeled_net_damage_per_round": 433.0,
+      "net_attrition_rounds": 12.01
+    },
+    {
+      "label": "R257 synthetic L40",
+      "party_size": 4,
+      "plain_attack_estimate": {
+        "rounds_to_fell": 9.3,
+        "enemy_round_share_of_party_hp": 0.045,
+        "enemy_round_share_of_weakest": 0.284,
+        "focused_burst_share": 0.454,
+        "regeneration_warning": false,
+        "members_faster": 4,
+        "modeled_party_damage_per_round": 557.0,
+        "party_damage_range": [
+          551,
+          563
+        ],
+        "member_outgoing_rolls": [
+          [
+            177,
+            178,
+            179,
+            180
+          ],
+          [
+            193,
+            194,
+            195,
+            196
+          ],
+          [
+            78,
+            79,
+            80,
+            81
+          ],
+          [
+            103,
+            104,
+            105,
+            106
+          ]
+        ],
+        "member_incoming_rolls": [
+          [
+            25,
+            26,
+            27,
+            28
+          ],
+          [
+            51,
+            52,
+            53,
+            54
+          ],
+          [
+            83,
+            84,
+            85,
+            86
+          ],
+          [
+            46,
+            47,
+            48,
+            49
+          ]
+        ],
+        "source_hashes": {
+          "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+          "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+          "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+        },
+        "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+      },
+      "modeled_attack_damage_per_round": 557.0,
+      "hp_regen": 0,
+      "modeled_net_damage_per_round": 557.0,
+      "net_attrition_rounds": 9.34
+    }
+  ],
+  "scope": "Source table and proposed phase contract only. No runtime AI or battle simulation. Initial weights exclude retries, items and boss overrides; requested PP is not spent PP; Neutral noncritical plain-hit estimates use source integer arithmetic and exclude skills, special actor/target hooks, healing, elemental effects and turn sequencing."
+}

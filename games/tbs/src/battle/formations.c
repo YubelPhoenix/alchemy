@@ -1767,6 +1767,64 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
+    // 419: Forgotten Gaol: Fiendish Ghoul and Ghost Mage, central lock defense.
+    {
+        .memberIds = {49, 15},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 1},
+    },
+    // 420: Xian Aja rematch (scripted only).
+    {
+        .memberIds = {ENEMY_ROW_AJA_XIAN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 421 remains empty and reserved for Claude's spectator duel.
+    // 422: mandatory Mogall Kegare (scripted only).
+    [FORMATION_KEGARE_MOGALL] = {
+        .memberIds = {ENEMY_ROW_KEGARE_MOGALL},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    [FORMATION_ASH_JENNA_BILIBIN] = {
+        .memberIds = {ENEMY_ROW_ASH_JENNA_BILIBIN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 424: mandatory pre-Karagol Aja.
+    [FORMATION_AJA_KALAY] = {
+        .memberIds = {ENEMY_ROW_AJA_KALAY},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    [FORMATION_KEGARE_ALTIN] = {
+        .memberIds = {ENEMY_ROW_KEGARE_ALTIN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    [FORMATION_HEART_GONDOWAN] = {
+        .memberIds = {ENEMY_ROW_HEART_GONDOWAN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 427: the Sunken Aqueduct's guardian (scripted only, once).
+    [FORMATION_CISTERN_BEAST] = {
+        .memberIds = {ENEMY_ROW_CISTERN_BEAST},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 428: the playable prologue (scripted only).
+    [FORMATION_ANOTHER_VALE] = {
+        .memberIds = {ENEMY_ROW_WISE_ONE},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 429: Royal Sentinel, scripted Sepulcher trial only.
+    [FORMATION_ROYAL_SENTINEL] = {
+        .memberIds = {ENEMY_ROW_ROYAL_SENTINEL},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

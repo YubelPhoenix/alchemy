@@ -1,0 +1,1 @@
+13 identical disposable emulator ROM copies removed; 163082504 bytes (155.5 MiB). No Library deletions. Original protected TLA archive and fixture retained.

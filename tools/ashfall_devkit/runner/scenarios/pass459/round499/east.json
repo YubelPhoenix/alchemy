@@ -1,0 +1,88 @@
+{
+  "name": "R499 Heart contact from east",
+  "note": "Diagnostic entry: returning/legacy route dialogue and actual duel request; no victory or natural route claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 1,
+    "xz": [
+      456,
+      1176
+    ],
+    "flags": [
+      "0x950"
+    ],
+    "clear": [
+      "0xa00",
+      "0xa01",
+      "0xa0e",
+      "0xa22",
+      "0xa23",
+      "0x8dc",
+      "0xb1a"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x950": 1,
+          "0xa00": 0,
+          "0xa01": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.35,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "near": [
+          442,
+          1176,
+          8
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 0.8
+    },
+    {
+      "shot": "heart-confrontation"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa0e": 1
+        },
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 100,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "battle_checkpoint": "heart-formation"
+    },
+    {
+      "checkpoint": "battle-start",
+      "conditions": {
+        "scene": 510
+      }
+    }
+  ]
+}

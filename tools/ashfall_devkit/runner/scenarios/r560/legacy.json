@@ -1,0 +1,58 @@
+{
+  "name": "R560 Altin legacy control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AltinPeakWestExit",
+    "entrance": 4,
+    "xz": [
+      73,
+      190
+    ],
+    "flags": [
+      "0x909",
+      "0xf08",
+      "0xa21",
+      "0xa05",
+      "0x873",
+      "0xb7e",
+      "0x87a"
+    ],
+    "clear": [
+      "0xb7c",
+      "0xb7d",
+      "0xbde",
+      "0xbdf",
+      "0x90a",
+      "0x950",
+      "0xa0f"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AltinPeakWestExit",
+        "flags": {
+          "0xbdf": 0
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.35,
+      "wait": 1.5
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "DOWN",
+      "max": 8,
+      "hold": 0.7,
+      "wait": 0.6,
+      "shots": true
+    },
+    {
+      "shot": "unblocked-world-exit"
+    }
+  ]
+}

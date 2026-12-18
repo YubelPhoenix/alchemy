@@ -23,11 +23,11 @@ int expected=!(mask&1)?MsgAltinTheWatersAroundHereHaveSubsided:(mask&2)?Altin_Re
 def test_reward_transaction_and_independent_miner_route():
     body=section('altin.c','static void Altin_RemnantsSupplies(void) {','// Optional material restitution.')
     run_c('''#include <assert.h>
-enum{FLAG_WEYARD_ALTIN_REMNANTS_CLEARED,FLAG_WEYARD_ALTIN_ROUTE_SUPPLIES,MsgWeyardAltinRouteSupplies,MsgWeyardAltinRouteFull,MsgWeyardAltinRouteGiven,MsgAltinTheVillageWentRightBackTo,ACTOR_MAN_WATERS_SUBSIDED,ACTOR_WEYARD_KEGARE_ALTIN,ITEM_SMOKE_BOMB};
-static int f[2],full,attempts,granted,depth,meet,incident;
+enum{FLAG_WEYARD_ALTIN_REMNANTS_CLEARED,FLAG_WEYARD_ALTIN_ROUTE_SUPPLIES,FLAG_WEYARD_ALTIN_SUPPLY_CLEARED,MsgWeyardAltinMinerReliefRoute,MsgWeyardAltinRouteSupplies,MsgWeyardAltinRouteFull,MsgWeyardAltinRouteGiven,MsgAltinTheVillageWentRightBackTo,ACTOR_MAN_WATERS_SUBSIDED,ACTOR_WEYARD_KEGARE_ALTIN,ITEM_SMOKE_BOMB};
+static int f[3],full,attempts,granted,depth,meet,incident;
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){assert(x==1);f[x]=1;}
 static void Event_SetMessageId(int m){}static void Event_ShowMessageAndWait(int a,int v){assert(a==ACTOR_MAN_WATERS_SUBSIDED&&depth==1);}
-static int PartyInventory_Add(int i){assert(i==ITEM_SMOKE_BOMB);attempts++;if(full)return -1;granted++;return 0;}
+static int PartyInventory_GiveItem(int i,int unused){assert(i==ITEM_SMOKE_BOMB&&!unused);attempts++;if(full)return -1;granted++;return 0;}
 static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(depth--==1);}
 static int Altin_ShouldMeetKegare(void){return meet;}static int Actor_GetById(int i){return 1;}static void Altin_KegareSupplies(void){incident++;}
 '''+body+'''

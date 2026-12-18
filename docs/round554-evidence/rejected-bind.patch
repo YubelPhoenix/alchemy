@@ -1,0 +1,40 @@
+diff --git a/games/tbs/src/battle/battle/boss_ai.c b/games/tbs/src/battle/battle/boss_ai.c
+index ef7ea6066b..e2a4943085 100644
+--- a/games/tbs/src/battle/battle/boss_ai.c
++++ b/games/tbs/src/battle/battle/boss_ai.c
+@@ -1051,6 +1051,12 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
+     BossAI_AtroposNoteTurn(unit, request);
+ }
+ 
++/// Existing campaign Kegare row 170 slots; not the optional superboss.
++enum KegareCampaignSlot {
++  KEGARE_CAMPAIGN_BIND = 1,
++  KEGARE_CAMPAIGN_LATE_HAIL = 6
++};
++
+ /// A boss's pick of a place in its action list. Returns slot unchanged for
+ /// every other enemy, without drawing a random number. Called by
+ /// BattleAI_ChooseAction at an enemy's turn; firstPick is 0 on a re-pick after
+@@ -1073,6 +1079,22 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
+       }
+     }
+   }
++  // Campaign Kegare denies Mia a recovery window. Only the late
++  // Hail Prism slot may become Bind, and only while Mia can cast again.
++  // Earlier attacks, the optional superboss and native retries are unchanged.
++  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
++      firstPick && slot == KEGARE_CAMPAIGN_LATE_HAIL) {
++    s32 index;
++    for (index = 0; gBattleWork->partyUnits[index] != BATTLE_UNIT_LIST_END;
++         index++) {
++      if (gBattleWork->partyUnits[index] == MIA) {
++        struct Unit *mia = Unit_GetFar(MIA);
++        if (mia->hp > 0 && mia->pp > 0 && !mia->psySeal)
++          return KEGARE_CAMPAIGN_BIND;
++        break;
++      }
++    }
++  }
+   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE)
+     return BossAI_KegareChooseSlot(unit, slot, firstPick);
+   if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)

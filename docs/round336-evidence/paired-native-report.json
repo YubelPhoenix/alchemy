@@ -1,0 +1,1714 @@
+{
+  "scenario": "R336 native pre/post paired bridge persistence",
+  "rom_sha256": "c55bf4caf69629c079883e72a8a8ee39e128d41171f212c32c1f7c1f44a9aaaa",
+  "elf_sha256": "ca1cb4148d30df3a63dec2e2e1fbc79280713326d616202cecbe3ac1f14d9677",
+  "scenario_sha256": "8af7e23a0530e09ffb2c4e80041d4d204e589ff16139b40fe3ef78d22665e6c4",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCrossbone",
+    "entrance": 1,
+    "xz": [
+      456,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71",
+      "0x8ef",
+      "0x8df"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.95,
+        "wait": 2
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "flags": {
+            "0xb70": 0,
+            "0xb71": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 886,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 632.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "south-arrival"
+      },
+      "file": "south-arrival.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb70",
+            "0xb71"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-4.png",
+      "file_saved": "save-done-4.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "eebc5484d0d4edac6319b599ef21cb5ec7ed61ed7b9c32569e9153bbaaee54eb",
+        "after_sha256": "f6aba2ed3815b0facb15442cfe524737cef0a6db6350767dd225d8dfccf19c25",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              6,
+              1
+            ],
+            "after": [
+              3,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              12,
+              1
+            ],
+            "after": [
+              14,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "eebc5484d0d4edac6319b599ef21cb5ec7ed61ed7b9c32569e9153bbaaee54eb"
+        },
+        "file": "native-save-4.sav"
+      },
+      "saved_file": {
+        "scene": 267,
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "walk_to": [
+          344,
+          296
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 4,
+        "budget": 80,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 24,
+        "waypoints": [
+          [
+            344,
+            632
+          ],
+          [
+            344,
+            296
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 2098,
+        "x": 347.9767303466797,
+        "y": 0.0,
+        "z": 299.82762145996094,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          376,
+          632
+        ],
+        [
+          267,
+          353,
+          632
+        ],
+        [
+          267,
+          348,
+          632
+        ],
+        [
+          267,
+          348,
+          632
+        ],
+        [
+          267,
+          348,
+          597
+        ],
+        [
+          267,
+          348,
+          563
+        ],
+        [
+          267,
+          348,
+          528
+        ],
+        [
+          267,
+          348,
+          494
+        ],
+        [
+          267,
+          348,
+          459
+        ],
+        [
+          267,
+          348,
+          425
+        ],
+        [
+          267,
+          348,
+          390
+        ],
+        [
+          267,
+          348,
+          355
+        ],
+        [
+          267,
+          348,
+          321
+        ],
+        [
+          267,
+          348,
+          303
+        ],
+        [
+          267,
+          348,
+          300
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "west-closed"
+      },
+      "file": "west-closed.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.65,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "x": {
+            "min": 335,
+            "max": 348
+          },
+          "flags": {
+            "0xb70": 0,
+            "0xb71": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 2161,
+        "x": 343.11151123046875,
+        "y": 0.0,
+        "z": 298.9036865234375,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          120,
+          248
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 4,
+        "budget": 80,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 28,
+        "waypoints": [
+          [
+            344,
+            376
+          ],
+          [
+            120,
+            376
+          ],
+          [
+            120,
+            248
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 2792,
+        "x": 123.15803527832031,
+        "y": 0.0,
+        "z": 251.10362243652344,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          343,
+          299
+        ],
+        [
+          267,
+          343,
+          333
+        ],
+        [
+          267,
+          343,
+          364
+        ],
+        [
+          267,
+          343,
+          372
+        ],
+        [
+          267,
+          343,
+          372
+        ],
+        [
+          267,
+          309,
+          374
+        ],
+        [
+          267,
+          274,
+          374
+        ],
+        [
+          267,
+          240,
+          374
+        ],
+        [
+          267,
+          205,
+          374
+        ],
+        [
+          267,
+          171,
+          374
+        ],
+        [
+          267,
+          136,
+          374
+        ],
+        [
+          267,
+          126,
+          374
+        ],
+        [
+          267,
+          126,
+          374
+        ],
+        [
+          267,
+          126,
+          339
+        ],
+        [
+          267,
+          126,
+          305
+        ],
+        [
+          267,
+          126,
+          270
+        ],
+        [
+          267,
+          126,
+          255
+        ],
+        [
+          267,
+          126,
+          251
+        ],
+        [
+          267,
+          123,
+          251
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 2907,
+        "x": 123.15803527832031,
+        "y": 0.0,
+        "z": 246.62112426757812,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 0,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 13,
+      "step": {
+        "shot": "vale-memory"
+      },
+      "file": "vale-memory.png"
+    },
+    {
+      "i": 14,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 12,
+        "wait": 0.7
+      },
+      "presses": 4
+    },
+    {
+      "i": 15,
+      "step": {
+        "wait": 1.3
+      }
+    },
+    {
+      "i": 16,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 3205,
+        "x": 123.15803527832031,
+        "y": 0.0,
+        "z": 246.62112426757812,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "walk_to": [
+          200,
+          296
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 4,
+        "budget": 80,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 9,
+        "waypoints": [
+          [
+            136,
+            248
+          ],
+          [
+            136,
+            296
+          ],
+          [
+            200,
+            296
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 3418,
+        "x": 196.9751739501953,
+        "y": 0.0,
+        "z": 293.6982727050781,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          123,
+          247
+        ],
+        [
+          267,
+          132,
+          247
+        ],
+        [
+          267,
+          132,
+          247
+        ],
+        [
+          267,
+          132,
+          281
+        ],
+        [
+          267,
+          132,
+          291
+        ],
+        [
+          267,
+          132,
+          291
+        ],
+        [
+          267,
+          165,
+          294
+        ],
+        [
+          267,
+          190,
+          294
+        ],
+        [
+          267,
+          195,
+          294
+        ],
+        [
+          267,
+          197,
+          294
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "shot": "west-formed"
+      },
+      "file": "west-formed.png"
+    },
+    {
+      "i": 19,
+      "step": {
+        "until": {
+          "scene": "SceneId_UmbralFractured",
+          "x": {
+            "min": 264,
+            "max": 278
+          },
+          "z": {
+            "min": 290,
+            "max": 302
+          }
+        },
+        "press": "RIGHT",
+        "hold": 0.16,
+        "wait": 0.12,
+        "max": 25
+      },
+      "presses": 8
+    },
+    {
+      "i": 20,
+      "step": {
+        "shot": "west-crossing"
+      },
+      "file": "west-crossing.png"
+    },
+    {
+      "i": 21,
+      "step": {
+        "until": {
+          "scene": "SceneId_UmbralFractured",
+          "x": {
+            "min": 335,
+            "max": 350
+          },
+          "z": {
+            "min": 290,
+            "max": 302
+          }
+        },
+        "press": "RIGHT",
+        "hold": 0.16,
+        "wait": 0.12,
+        "max": 25
+      },
+      "presses": 9
+    },
+    {
+      "i": 22,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 3707,
+        "x": 341.3846435546875,
+        "y": 0.0,
+        "z": 293.6982727050781,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 23,
+      "step": {
+        "walk_to": [
+          392,
+          296
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 4,
+        "budget": 80,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            392,
+            296
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 3795,
+        "x": 388.9357604980469,
+        "y": 0.0,
+        "z": 293.6982727050781,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          341,
+          294
+        ],
+        [
+          267,
+          376,
+          294
+        ],
+        [
+          267,
+          386,
+          294
+        ],
+        [
+          267,
+          389,
+          294
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 24,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.65,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 25,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "x": {
+            "min": 388,
+            "max": 400
+          },
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 3858,
+        "x": 392.79786682128906,
+        "y": 0.0,
+        "z": 294.62217712402344,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 26,
+      "step": {
+        "shot": "east-still-closed"
+      },
+      "file": "east-still-closed.png"
+    },
+    {
+      "i": 27,
+      "step": {
+        "walk_to": [
+          520,
+          248
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 4,
+        "budget": 80,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 22,
+        "waypoints": [
+          [
+            392,
+            376
+          ],
+          [
+            520,
+            376
+          ],
+          [
+            520,
+            248
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 4357,
+        "x": 518.0138397216797,
+        "y": 0.0,
+        "z": 251.4285125732422,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          393,
+          295
+        ],
+        [
+          267,
+          393,
+          329
+        ],
+        [
+          267,
+          393,
+          363
+        ],
+        [
+          267,
+          393,
+          371
+        ],
+        [
+          267,
+          393,
+          371
+        ],
+        [
+          267,
+          427,
+          374
+        ],
+        [
+          267,
+          461,
+          374
+        ],
+        [
+          267,
+          496,
+          374
+        ],
+        [
+          267,
+          512,
+          374
+        ],
+        [
+          267,
+          517,
+          374
+        ],
+        [
+          267,
+          517,
+          374
+        ],
+        [
+          267,
+          518,
+          340
+        ],
+        [
+          267,
+          518,
+          305
+        ],
+        [
+          267,
+          518,
+          270
+        ],
+        [
+          267,
+          518,
+          255
+        ],
+        [
+          267,
+          518,
+          251
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 29,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 30,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 4472,
+        "x": 518.0138397216797,
+        "y": 0.0,
+        "z": 246.94601440429688,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 9,
+        "voice_sound": 0,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 31,
+      "step": {
+        "shot": "kalay-memory"
+      },
+      "file": "kalay-memory.png"
+    },
+    {
+      "i": 32,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 12,
+        "wait": 0.7
+      },
+      "presses": 3
+    },
+    {
+      "i": 33,
+      "step": {
+        "wait": 1.3
+      }
+    },
+    {
+      "i": 34,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 4721,
+        "x": 518.0138397216797,
+        "y": 0.0,
+        "z": 246.94601440429688,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 35,
+      "step": {
+        "walk_to": [
+          520,
+          296
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 4,
+        "budget": 80,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            520,
+            296
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 4808,
+        "x": 518.0138397216797,
+        "y": 0.0,
+        "z": 293.49407958984375,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          518,
+          247
+        ],
+        [
+          267,
+          518,
+          282
+        ],
+        [
+          267,
+          518,
+          291
+        ],
+        [
+          267,
+          518,
+          293
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 36,
+      "step": {
+        "shot": "east-formed"
+      },
+      "file": "east-formed.png"
+    },
+    {
+      "i": 37,
+      "step": {
+        "until": {
+          "scene": "SceneId_UmbralFractured",
+          "x": {
+            "min": 445,
+            "max": 459
+          },
+          "z": {
+            "min": 290,
+            "max": 302
+          }
+        },
+        "press": "LEFT",
+        "hold": 0.16,
+        "wait": 0.12,
+        "max": 25
+      },
+      "presses": 7
+    },
+    {
+      "i": 38,
+      "step": {
+        "shot": "east-crossing"
+      },
+      "file": "east-crossing.png"
+    },
+    {
+      "i": 39,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb70",
+            "0xb71"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-39.png",
+      "file_saved": "save-done-39.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "f6aba2ed3815b0facb15442cfe524737cef0a6db6350767dd225d8dfccf19c25",
+        "after_sha256": "85fe3a215246a85be2148d3de9510b92448243326e1099316f40fb927a6c9d1d",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              3,
+              2
+            ],
+            "after": [
+              0,
+              3
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              14,
+              2
+            ],
+            "after": [
+              13,
+              3
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "f6aba2ed3815b0facb15442cfe524737cef0a6db6350767dd225d8dfccf19c25"
+        },
+        "file": "native-save-39.sav"
+      },
+      "saved_file": {
+        "scene": 267,
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 40,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "85fe3a215246a85be2148d3de9510b92448243326e1099316f40fb927a6c9d1d",
+      "state": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 604,
+        "x": 458.60292053222656,
+        "y": 0.0,
+        "z": 293.7781219482422,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 41,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 1
+          },
+          "x": {
+            "min": 440,
+            "max": 462
+          },
+          "z": {
+            "min": 288,
+            "max": 304
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 604,
+        "x": 458.60292053222656,
+        "y": 0.0,
+        "z": 293.7781219482422,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 42,
+      "step": {
+        "shot": "east-bridge-after-continue"
+      },
+      "file": "east-bridge-after-continue.png"
+    },
+    {
+      "i": 43,
+      "step": {
+        "until": {
+          "scene": "SceneId_UmbralFractured",
+          "x": {
+            "min": 383,
+            "max": 399
+          },
+          "z": {
+            "min": 290,
+            "max": 302
+          }
+        },
+        "press": "LEFT",
+        "hold": 0.16,
+        "wait": 0.12,
+        "max": 25
+      },
+      "presses": 8
+    },
+    {
+      "i": 44,
+      "step": {
+        "walk_to": [
+          376,
+          120
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 4,
+        "budget": 80,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 13,
+        "waypoints": [
+          [
+            376,
+            296
+          ],
+          [
+            376,
+            120
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 1044,
+        "x": 378.67063903808594,
+        "y": 0.0,
+        "z": 122.95951843261719,
+        "facing": 45056,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          391,
+          294
+        ],
+        [
+          267,
+          381,
+          294
+        ],
+        [
+          267,
+          381,
+          294
+        ],
+        [
+          267,
+          381,
+          259
+        ],
+        [
+          267,
+          381,
+          225
+        ],
+        [
+          267,
+          381,
+          190
+        ],
+        [
+          267,
+          381,
+          155
+        ],
+        [
+          267,
+          381,
+          130
+        ],
+        [
+          267,
+          381,
+          124
+        ],
+        [
+          267,
+          379,
+          124
+        ],
+        [
+          267,
+          379,
+          123
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 45,
+      "step": {
+        "press": "UP",
+        "hold": 1.15,
+        "wait": 2
+      }
+    },
+    {
+      "i": 46,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralMaze",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "scene": 203,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 1215,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 504.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 47,
+      "step": {
+        "shot": "maze-arrival"
+      },
+      "file": "maze-arrival.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/r336-rift/paired.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 207,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 456.0,
+    "y": 0.0,
+    "z": 504.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 47,
+    "state": {
+      "flags": {},
+      "scene": 203,
+      "entrance": 0,
+      "sequence_result": 0,
+      "frame": 1215,
+      "x": 424.0,
+      "y": 0.0,
+      "z": 504.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "4a730a7043e8eb1c21f16b57290d569fedb5646a39b6c9adc67f60679873a7b9",
+    "inputs": 306
+  }
+}

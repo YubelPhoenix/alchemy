@@ -1,0 +1,54 @@
+{
+  "pack_entries": 52,
+  "recovered_entries": 44,
+  "files": {
+    "tools/ashfall_devkit/battleforge/battleforge.py": {
+      "blob": "59dbd40a4f8de2c514c6b70e5c8024960bc81966",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/battleforge/tactics.py": {
+      "blob": "74abbeabec173a79364d00b3c5c924327c8d6d0a",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/battleforge/test_tactics.py": {
+      "blob": "5be081a8db896623021738cf803bd0df6a9e42d2",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/forge_director.py": {
+      "blob": "acb4d97902208f2e40813df522d1c24b7c5888b4",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/progression_route.py": {
+      "blob": "0d18b72d78c79325872cfbe53bc243ffcac6f3d8",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/progressionforge.py": {
+      "blob": "6c2d19dbab08dbb6d0f05a83c6c16734a94de4df",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/battleforge/combat_math.py": {
+      "blob": "ba66ab97d5bcaa5680cf396632357572d744ff8c",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/battleforge/test_combat_math.py": {
+      "blob": "14ddf6a240ed21f1bb8e23cda9ecfbb3231c46ad",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/director_native.py": {
+      "blob": "21720dd700d93bbc3edcaa0318c8052203302788",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/reward_math.py": {
+      "blob": "0daf902949e3fc4a4fe035f263cb76970b3cf326",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/test_director_native.py": {
+      "blob": "4d6f4f334cb0479bbb16204e2234a0201867cf32",
+      "in_original_R404_bundle": true
+    },
+    "tools/ashfall_devkit/test_reward_math.py": {
+      "blob": "920631609f6b72112297b53a6add365f7e68149c",
+      "in_original_R404_bundle": true
+    }
+  }
+}

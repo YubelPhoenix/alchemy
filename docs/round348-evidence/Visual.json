@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "R348 isolated emissive window daylight protection",
+  "status": "static_pass",
+  "inputs": {
+    "/mnt/data/r348-atmosphere/Candidate/Original.png": "68a849aae7d61db47ce36685e20ec099cfab566f6f848b1306f9c802382013d3",
+    "/mnt/data/r348-atmosphere/Candidate/Day.png": "68a849aae7d61db47ce36685e20ec099cfab566f6f848b1306f9c802382013d3"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "daylight",
+      "kind": "map_render",
+      "context": "All existing static daylight map pixels must match exactly",
+      "size": [
+        832,
+        608
+      ],
+      "baseline_pixels_sha256": "f0cbf7308c4a08bf3602a4821bf61534ba1dffd579604e96e754b606892f8e70",
+      "candidate_pixels_sha256": "f0cbf7308c4a08bf3602a4821bf61534ba1dffd579604e96e754b606892f8e70",
+      "comparison": {
+        "pixels": 505856,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "d307c8d7111721914b571e68c7fd511e2ba46a158fb21c0f9355ca6f3d16f7c3"
+}

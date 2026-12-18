@@ -1,0 +1,451 @@
+{
+  "scenario": "Round256 connected supply negotiation and commander arrival",
+  "rom_sha256": "bbca1b088ccfdad439f65b8bdcef0f3b0d3c94b3b7a945e720111cb00abb55a5",
+  "elf_sha256": "b9d4ed212470ce80dd1df2de6174b56ff4b5d56014691347f23d5fb3bd50dbab",
+  "scenario_sha256": "1070cb81b0cfb38116ba10070496fa81c2909f455427a5e7a7805200972468cb",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      264,
+      408
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xa22"
+    ],
+    "clear": [
+      "0x96f",
+      "0xa1a",
+      "0xbaf",
+      "0x8db",
+      "0x8dc"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "10": [
+              240,
+              408
+            ],
+            "11": [
+              240,
+              384
+            ],
+            "12": [
+              -64,
+              -64
+            ]
+          },
+          "flags": {
+            "0xa1a": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1a": 0
+        },
+        "scene": 139,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 692,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 408.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "10": [
+          240.0,
+          408.0
+        ],
+        "11": [
+          240.0,
+          384.0
+        ],
+        "12": [
+          -64.0,
+          -64.0
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.2,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 10,
+          "flags": {
+            "0xa1a": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1a": 0
+        },
+        "scene": 139,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 827,
+        "x": 271.79925537109375,
+        "y": 0.0,
+        "z": 415.9082489013672,
+        "facing": 4480,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 10,
+        "voice_sound": 284,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "negotiation-first"
+      },
+      "file": "negotiation-first.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "until": {
+          "flags": {
+            "0xa1a": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.9,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 14
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "flags": {
+            "0xa1a": 1,
+            "0xbaf": 0
+          },
+          "actor_xz": {
+            "10": [
+              240,
+              408
+            ],
+            "11": [
+              240,
+              384
+            ],
+            "12": [
+              224,
+              392
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1a": 1,
+          "0xbaf": 0
+        },
+        "scene": 139,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1709,
+        "x": 271.79925537109375,
+        "y": 0.0,
+        "z": 415.9082489013672,
+        "facing": 32832,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "10": [
+          240.0,
+          408.0
+        ],
+        "11": [
+          240.0,
+          384.0
+        ],
+        "12": [
+          224.0,
+          392.0
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "control-returned"
+      },
+      "file": "control-returned.png"
+    },
+    {
+      "i": 10,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xa1a",
+            "0xa22",
+            "0xbaf"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-10.png",
+      "file_saved": "save-done-10.png",
+      "saved_file": {
+        "scene": 139,
+        "flags": {
+          "0xa1a": 1,
+          "0xa22": 1,
+          "0xbaf": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "reload": {
+          "scene": "SceneId_BabiPalaceEntrance",
+          "flags": {
+            "0xa1a": 1,
+            "0xa22": 1,
+            "0xbaf": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 139,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 271.79925537109375,
+        "y": 0.0,
+        "z": 415.9082489013672,
+        "facing": 32832,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "12": [
+              224,
+              392
+            ]
+          },
+          "flags": {
+            "0xbaf": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbaf": 0
+        },
+        "scene": 139,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 271.79925537109375,
+        "y": 0.0,
+        "z": 415.9082489013672,
+        "facing": 32832,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "12": [
+          224.0,
+          392.0
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "shot": "arrival-continued"
+      },
+      "file": "arrival-continued.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/round256-supply-arrival.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 139,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 264.0,
+    "y": 0.0,
+    "z": 408.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 13,
+    "state": {
+      "flags": {},
+      "scene": 139,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 632,
+      "x": 271.79925537109375,
+      "y": 0.0,
+      "z": 415.9082489013672,
+      "facing": 32832,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "0eb94fafaa4c861f9469532fc3a446680e03619a2be96b523fe8d56d286f1e74",
+    "inputs": 108
+  }
+}

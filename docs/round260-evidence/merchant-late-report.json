@@ -1,0 +1,221 @@
+{
+  "scenario": "Round260 after Colosso merchant response",
+  "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+  "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b",
+  "scenario_sha256": "27cf8c7b5bbb64412e752ed094a1104774fc5935cc07e2f3ec5e30008bb9be67",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 2,
+    "xz": [
+      136,
+      272
+    ],
+    "flags": [
+      "0x93e",
+      "0x8aa",
+      "0xa39",
+      "0xbb0",
+      "0xb87",
+      "0xb86",
+      "0x950"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.3
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 18
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 112,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 794,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 267.5175018310547,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 18,
+        "voice_sound": 284,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "merchant-first"
+      },
+      "file": "merchant-first.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "free": true,
+        "max": 20,
+        "wait": 0.7,
+        "shots": true,
+        "reject_menu": true
+      },
+      "presses": 6
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbb0": 1,
+            "0xa39": 1,
+            "0xb86": 1
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa39": 1,
+          "0xb86": 1,
+          "0xbb0": 1
+        },
+        "scene": 112,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 1112,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 267.5175018310547,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "merchant-done"
+      },
+      "file": "merchant-done.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round260/merchant-late.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 112,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 136.0,
+    "y": 0.0,
+    "z": 272.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 112,
+      "entrance": 2,
+      "sequence_result": 0,
+      "frame": 1112,
+      "x": 136.0,
+      "y": 0.0,
+      "z": 267.5175018310547,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "e78eaedd1801a0d94d5c8ffd7266d2b8fba6def17ac793920c6c4cc3a110b073",
+    "inputs": 48
+  }
+}

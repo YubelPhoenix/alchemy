@@ -1,0 +1,81 @@
+{
+  "name": "Round227 Round215 Gaol mind-read",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      88,
+      136
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f"
+    ],
+    "clear": [
+      "0xb90",
+      "0xb92",
+      "0xb93"
+    ],
+    "shortcut_l": "0x8c",
+    "shortcut_r": "0x8d"
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "flags": {
+          "0xb8f": 1,
+          "0xb92": 0,
+          "0xb93": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "R",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "shot": "mind-read"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb92": 0,
+          "0xb93": 0
+        },
+        "actor_xz": {
+          "13": [
+            216,
+            120
+          ],
+          "14": [
+            88,
+            104
+          ]
+        }
+      }
+    }
+  ]
+}

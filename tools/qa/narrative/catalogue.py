@@ -9,9 +9,19 @@ ENTRY = re.compile(r'msgctxt "([^"]+)"\nmsgid "(\d+)"\nmsgstr ((?:"(?:[^"\\]|\\.
 
 
 def parse_po(text):
+    """Keep every numeric ID, including sequential anonymous ``message`` rows."""
     out = {}
+    ids = set()
     for ctx, mid, body in ENTRY.findall(text):
-        out[ctx] = (int(mid), ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', body)).replace('\\n', '\n').replace('\\"', '"'))
+        mid = int(mid)
+        key = f'#{mid}' if ctx == 'message' else ctx
+        if mid in ids or key in out:
+            raise ValueError(f'duplicate message identity: {ctx}/{mid}')
+        ids.add(mid)
+        out[key] = (mid, ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', body)).replace('\\n', '\n').replace('\\"', '"'))
+    expected = len(re.findall(r'^msgid "\d+"$', text, re.M))
+    if len(out) != expected:
+        raise ValueError(f'catalogue parse incomplete: {len(out)}/{expected}')
     return out
 
 
@@ -32,6 +42,42 @@ def plain(s):
 def git(root, *args):
     r = subprocess.run(['git', '-C', str(root), *args], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else ''
+
+
+def decoded_ability_names(root, cat):
+    """Evidence for non-scene, offset-indexed ability-name messages.
+
+    Resolve only explicit bounded decoder expressions and enum constants; do not
+    assume all text near a name anchor is reachable. Unknown forms stay in review.
+    """
+    root = Path(root)
+    source = root / 'games/tbs/src/window/window/decode.c'
+    header = root / 'games/tbs/include/ability_ids.h'
+    if not source.is_file() or not header.is_file():
+        return []
+    def clean(p):
+        return re.sub(r'/\*.*?\*/|//[^\n]*', '', p.read_text(), flags=re.S)
+    enum = {}
+    for key, value in re.findall(r'\b(ABILITY_\w+)\s*=\s*(0x[0-9a-fA-F]+|[0-9]+|ABILITY_\w+)\s*[,}]', clean(header)):
+        if value in enum:
+            enum[key] = enum[value]
+        elif value[0].isdigit():
+            enum[key] = int(value, 0)
+    code = clean(source)
+    pat = r'if\s*\(\s*argument\s*>=\s*(ABILITY_\w+)\s*&&\s*argument\s*<=\s*(ABILITY_\w+)\s*\)\s*Message_DecodeRaw\s*\(\s*(Msg\w+)\s*\+\s*\(\s*argument\s*-\s*\1\s*\)\s*,'
+    result = []
+    for low, high, anchor in sorted(set(re.findall(pat, code))):
+        if low not in enum or high not in enum or anchor not in cat.entries:
+            continue
+        size = enum[high] - enum[low] + 1
+        if not 1 <= size <= 512:
+            continue
+        contexts = [cat.resolve(anchor, i) for i in range(size)]
+        if any(c is None for c in contexts):
+            continue
+        result.append(dict(anchor=anchor, minimum=low, maximum=high, ability_range=[enum[low],enum[high]],
+                           messages=contexts, source=str(source.relative_to(root)), header=str(header.relative_to(root))))
+    return result
 
 
 class Catalogue:

@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "name": "R417 actual source map spatial review",
+  "comparisons": [],
+  "spatial_reviews": [
+    {
+      "id": "alderwatch",
+      "context": "Full source Map Graphics viewer render, equal scale; accepted Alderwatch comparison only; exploratory thresholds",
+      "reference": {
+        "image": {
+          "path": "/mnt/data/r417/map-196.png",
+          "sha256": "e2bcbefe7de2f06eba0594b678d9587e86b748134cabf2be5fcc2f29418a4d86"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "/mnt/data/r417/map-196.png",
+          "sha256": "e2bcbefe7de2f06eba0594b678d9587e86b748134cabf2be5fcc2f29418a4d86"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      }
+    },
+    {
+      "id": "blackmere",
+      "context": "Full source Map Graphics viewer render, equal scale; accepted Alderwatch comparison only; exploratory thresholds",
+      "reference": {
+        "image": {
+          "path": "/mnt/data/r417/map-196.png",
+          "sha256": "e2bcbefe7de2f06eba0594b678d9587e86b748134cabf2be5fcc2f29418a4d86"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "/mnt/data/r417/map-216.png",
+          "sha256": "947e878186e063fa512fcab4f4d8c96f1a6fd73a29bfb81cd360ae184a8ff9c4"
+        },
+        "rect": [
+          0,
+          0,
+          480,
+          384
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      }
+    },
+    {
+      "id": "mournhollow",
+      "context": "Full source Map Graphics viewer render, equal scale; accepted Alderwatch comparison only; exploratory thresholds",
+      "reference": {
+        "image": {
+          "path": "/mnt/data/r417/map-196.png",
+          "sha256": "e2bcbefe7de2f06eba0594b678d9587e86b748134cabf2be5fcc2f29418a4d86"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "/mnt/data/r417/map-225.png",
+          "sha256": "260acc5d555f25f440507423e7a2a9d21f8b69c5d769055641f9129869fbb5bc"
+        },
+        "rect": [
+          0,
+          0,
+          608,
+          384
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      }
+    },
+    {
+      "id": "parish",
+      "context": "Full source Map Graphics viewer render, equal scale; accepted Alderwatch comparison only; exploratory thresholds",
+      "reference": {
+        "image": {
+          "path": "/mnt/data/r417/map-196.png",
+          "sha256": "e2bcbefe7de2f06eba0594b678d9587e86b748134cabf2be5fcc2f29418a4d86"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "/mnt/data/r417/map-230.png",
+          "sha256": "0d0a7dff65ea6d7cca899961eee4e531612a575a8a7bf2a0125afac75fbbc9dc"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          512
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      }
+    }
+  ]
+}

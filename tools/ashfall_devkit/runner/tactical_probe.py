@@ -3,7 +3,7 @@
 
 Reads the native BattleMenuWork and action array, never writes game memory.
 Plans are indexed by actual unit ID (Isaac/Garet/Ivan/Mia), not by remaining
-living members. Supports Attack, Defend and Psynergy list rows. Stops on a
+living members. Supports Attack, Defend, Psynergy list rows and checked Cure targets. Stops on a
 selection mismatch rather than silently reverting to Attack. A queued command
 is not proof that its effect executed (e.g. actor killed before acting).
 """
@@ -13,7 +13,24 @@ from collections import Counter
 from unittest.mock import patch
 from battle_controller import game_clock, game_wait
 
-KINDS = {'attack': 0, 'psy': 1, 'defend': 3}
+KINDS = {'attack': 0, 'psy': 1, 'defend': 3, 'cure': 1}
+CURE = 0x5a  # MsgAbilityName + 90; Cure
+CURE_PP_COST = 3
+# Explicit diagnostic policy for a small early-game party, not an optimal AI.
+CURE_HP_THRESHOLD = 55
+CURE_MIN_MISSING_HP = 35
+SARAH_SWEEP_PERIOD = 4
+BATTLE_LIST_ROWS = 5
+
+
+def cure_or_attack(snapshot, actor):
+    living = [p for p in snapshot['party'] if p['hp'] > 0]
+    member = next(p for p in living if p['unit'] == actor)
+    wounded = min(living, key=lambda p: p['hp'] / p['hp_max'])
+    if (member['pp'] >= CURE_PP_COST and wounded['hp'] <= CURE_HP_THRESHOLD and
+            wounded['hp_max'] - wounded['hp'] >= CURE_MIN_MISSING_HP):
+        return f"cure:{wounded['unit']}"
+    return 'attack'
 
 
 def decode_menu(raw):
@@ -26,7 +43,8 @@ def decode_menu(raw):
     phase = ('party' if actor == -1 and not icons[2] else
              'member' if actor >= 0 and icons == (0, 0, 1) else
              'submenu' if actor >= 0 and icons[0] and icons[2] else 'initializing')
-    return dict(phase=phase, actor=actor, icons=icons,
+    row, page = struct.unpack_from('<ii', raw, 0x30)
+    return dict(phase=phase, actor=actor, icons=icons, row=row, page=page,
                 abilities=list(struct.unpack_from('<33H', raw, 0x96)))
 
 
@@ -79,23 +97,48 @@ def select(s, reader, request, out, index):
         raise RuntimeError(f'not a member row: {m}')
     actor = m['actor']
     name, _, row = request.partition(':')
-    if name not in KINDS or (name == 'psy' and not row.isdecimal()) or (name != 'psy' and row):
+    if name not in KINDS or (name in ('psy', 'cure') and not row.isdecimal()) or (name not in ('psy', 'cure') and row):
         raise ValueError(f'unsupported request: {request}')
     before = actions(reader)
     ability = None
-    if name == 'psy':
+    target = None
+    if name in ('psy', 'cure'):
         tap(s, 'RIGHT'); tap(s, 'A', .65)
         m = menu(reader)
         if m['phase'] != 'submenu' or m['actor'] != actor:
             raise RuntimeError(f'Psynergy list not reached for unit {actor}')
         available = m['abilities']; count = available.index(0) if 0 in available else len(available)
-        n = int(row)
+        if name == 'cure':
+            if CURE not in available[:count]:
+                raise RuntimeError('Cure is not in the native ability list')
+            n = available.index(CURE)
+            party = [p['unit'] for p in reader.snapshot()['party']]
+            target_unit = int(row)
+            if target_unit not in party or actor not in party:
+                raise RuntimeError('Cure target is not in the live party')
+            target = 0x100 | party.index(target_unit)
+        else:
+            n = int(row)
         if n >= count:
             raise RuntimeError(f'unit {actor} has only {count} battle Psynergy rows')
         ability = available[n]
-        for _ in range(n): tap(s, 'DOWN', .15)
+        page, row = divmod(n, BATTLE_LIST_ROWS)
+        for _ in range(page):
+            tap(s, 'RIGHT', .25)
+        for _ in range(row):
+            tap(s, 'DOWN', .15)
+        cursor = menu(reader)
+        if (cursor['phase'] != 'submenu' or cursor['actor'] != actor or
+                cursor['page'] + cursor['row'] != n or
+                cursor['abilities'][n] != ability):
+            raise RuntimeError(f'Psynergy cursor mismatch: expected index {n}, got {cursor}')
         s.frame(out / f'tactical-{index:03}-list.png')
         tap(s, 'A', .5)
+        if name == 'cure':
+            # Native ally target starts on the caster; one right step per
+            # occupied party position. Confirm the committed target below.
+            for _ in range((party.index(target_unit) - party.index(actor)) % len(party)):
+                tap(s, 'RIGHT', .2)
     elif name == 'defend':
         tap(s, 'LEFT'); tap(s, 'A', .5)
     else:
@@ -105,8 +148,12 @@ def select(s, reader, request, out, index):
     for _ in range(5):
         m = menu(reader)
         if committed(before, actions(reader), actor, KINDS[name], ability):
+            queued = actions(reader)
+            if target is not None and not any(a['unit'] == actor and a['kind'] == 1 and
+                                               a['parameter'] == ability and a['target'] == target for a in queued):
+                raise RuntimeError(f'Cure target mismatch: expected {target}, got {queued}')
             return dict(unit=actor, requested=request, kind=KINDS[name], ability=ability,
-                        queued=True, actions=actions(reader))
+                        queued=True, actions=queued)
         if m['phase'] == 'submenu' and m['actor'] == actor:
             s.frame(out / f'tactical-{index:03}-target.png')
             tap(s, 'A', .5)
@@ -151,7 +198,17 @@ def fight(s, reader, out, strategy='attack', max_seconds=300, log=print, plan=No
                 actor = m['actor']; idx = len(rep['commands'])
                 if actor >= len(plan): raise RuntimeError(f'no plan for unit {actor}')
                 s.frame(out / f'tactical-{idx:03}-before.png')
-                record = select(s, reader, plan[actor], out, idx)
+                policy = plan[actor]
+                if policy in ('guard-fourth', 'cure-or-guard-fourth'):
+                    if round_no % SARAH_SWEEP_PERIOD == 0:
+                        request = 'defend'
+                    elif policy == 'cure-or-guard-fourth':
+                        request = cure_or_attack(snap, actor)
+                    else:
+                        request = 'attack'
+                else:
+                    request = cure_or_attack(snap, actor) if policy == 'cure-or-attack' else policy
+                record = select(s, reader, request, out, idx)
                 record.update(round=round_no, before=snap, after=reader.snapshot())
                 rep['commands'].append(record)
                 s.frame(out / f'tactical-{idx:03}-after.png')

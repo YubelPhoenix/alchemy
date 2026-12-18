@@ -1,0 +1,8 @@
+   0.0s  face ACTOR_TUNNEL_HEART dir=WEST frames=8
+   0.0s  emote ACTOR_TUNNEL_HEART kind=WINCE
+   0.0s  wait 18 frames
+   0.3s  face ACTOR_TUNNEL_HEART toward=ACTOR_PARTY_LEADER frames=8
+   0.3s  ACTOR_TUNNEL_HEART says MsgHeartReturnFear
+   2.8s  ACTOR_TUNNEL_HEART asks MsgHeartReturnPlea: yes -> 2 beats, no -> 4 beats (longer branch timed)
+   8.1s  ACTOR_TUNNEL_GUARD says MsgHeartReturnGuardLimit
+about 10.6 s; ok

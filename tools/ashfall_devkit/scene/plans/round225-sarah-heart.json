@@ -1,0 +1,149 @@
+{
+  "name": "SurveyExcavation_SarahHeartExchange",
+  "doc": "Optional pre-Colosso reunion: Heart recognizes Isaac and restrains her hostility for her present objective. Isaac challenges her grievance; Sarah addresses Isaac and pursues her own investigation. No concealed identity or fragment origin revealed.",
+  "actors": [
+    "SURVEY_ACTOR_SARAH",
+    "SURVEY_ACTOR_HEART",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_SURVEY_SARAH_HEART_MET",
+  "beats": [
+    {
+      "camera": [
+        360,
+        368
+      ]
+    },
+    {
+      "face": "SURVEY_ACTOR_HEART",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "SURVEY_ACTOR_HEART",
+      "frames": 8
+    },
+    {
+      "face": "SURVEY_ACTOR_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "SURVEY_ACTOR_HEART",
+      "msg": "MsgSurveyHeartRecognizesIsaac"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSurveyIsaacChallengesHeart"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_HEART",
+      "msg": "MsgSurveyHeartDismissesIsaac"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "SURVEY_ACTOR_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "SURVEY_ACTOR_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "SURVEY_ACTOR_SARAH",
+      "msg": "MsgSurveySarahAddressesIsaac"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSurveyIsaacWarnsSarah"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "SURVEY_ACTOR_SARAH",
+      "toward": "SURVEY_ACTOR_HEART",
+      "frames": 8
+    },
+    {
+      "face": "SURVEY_ACTOR_HEART",
+      "toward": "SURVEY_ACTOR_SARAH",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "SURVEY_ACTOR_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "SURVEY_ACTOR_SARAH",
+      "msg": "MsgSurveySarahHeartAsk"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_HEART",
+      "msg": "MsgSurveyHeartSarahAnswer"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_SARAH",
+      "msg": "MsgSurveySarahHeartOffer"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_HEART",
+      "msg": "MsgSurveyHeartSarahRefuse"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_SARAH",
+      "msg": "MsgSurveySarahHeartResolve"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "walk": "SURVEY_ACTOR_SARAH",
+      "to": [
+        280,
+        328
+      ]
+    },
+    {
+      "walk": "SURVEY_ACTOR_SARAH",
+      "to": [
+        280,
+        360
+      ]
+    },
+    {
+      "walk": "SURVEY_ACTOR_SARAH",
+      "to": [
+        232,
+        360
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "diagnostic_only": true,
+  "same_seed": true,
+  "baseline": {
+    "rom_sha256": "69bc0b4f6bd048150ba7fdd0bf4559823dc295c86589358eb23a1db3de6c766a",
+    "elf_sha256": "a30ab820db097238e2e93440524f3fc3aa662c908dbe48834dfe2ba9b7577a3d",
+    "engine_frames": 599,
+    "clock_ticks": 0,
+    "miss_offsets": [
+      3
+    ],
+    "palette_matches": 601,
+    "grade_matches": 0,
+    "environment_hashes": 1,
+    "other_bg_hashes": 1,
+    "obj_hashes": 1,
+    "control_ok": true,
+    "held_ok": false,
+    "status": "passed"
+  },
+  "candidate": {
+    "rom_sha256": "5417e1a4c28bafa00d935ae6760225c06102b7acc96df615a745926d8d0040ad",
+    "elf_sha256": "a85c40ad39c6e42d4bb9cfa8734430fcd05904c70d5c7f01329086c9bcb03629",
+    "engine_frames": 598,
+    "clock_ticks": 600,
+    "miss_offsets": [
+      3,
+      4
+    ],
+    "palette_matches": 601,
+    "grade_matches": 601,
+    "environment_hashes": 15,
+    "other_bg_hashes": 1,
+    "obj_hashes": 1,
+    "control_ok": false,
+    "held_ok": false,
+    "status": "failed"
+  },
+  "inherited_offset": [
+    3
+  ],
+  "additional_candidate_offsets": [
+    4
+  ],
+  "note": "Historical disabled build used only as comparative control; not a proposed fix. No causal isolation of single additional stall. Strict active and protected native battle gates remain open."
+}

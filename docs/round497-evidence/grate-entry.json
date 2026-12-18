@@ -1,0 +1,54 @@
+{
+  "name": "R497 grate-entry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      264,
+      568
+    ],
+    "flags": [
+      "0xbb9",
+      "0xbd0",
+      "0xbd1",
+      "0xbd2",
+      "0xbd3"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention"
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "walk_to": [
+        280,
+        568
+      ],
+      "tol": 3,
+      "budget": 35,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "shot": "center"
+    },
+    {
+      "walk_to": [
+        296,
+        568
+      ],
+      "tol": 3,
+      "budget": 35,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "shot": "beyond"
+    }
+  ]
+}

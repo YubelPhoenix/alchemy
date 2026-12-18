@@ -1,0 +1,25 @@
+{
+  "town": "Forsaken Parish",
+  "row": 231,
+  "map": "map_editor_parishhall",
+  "label": "Field_EditorParishHall",
+  "scenes": [
+    "ForsakenParishHall"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    22,
+    20
+  ],
+  "edge_count": 80,
+  "edge_kinds": {
+    "blocked": 80
+  },
+  "edge_nonblocked": [],
+  "findings": [],
+  "missed_known": [],
+  "classes": {},
+  "status": "static-only"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 2,
+  "id": "caer-vareth-garden-cat",
+  "map": "fab_caer_vareth",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "garden-cat",
+      "kind": "animal",
+      "at": [
+        488,
+        392
+      ],
+      "radius": 64,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        208,
+        176,
+        112
+      ],
+      "transition_frames": 96,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 48,
+        "palette": 16,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Native domestic cat on reviewed garden grass, bounded east/west patrol, native local collision, turns away when blocked; no quest or passage obstruction permitted."
+}

@@ -1,0 +1,17 @@
+{
+  "base": "47a33a2f3c937a3727cc0b92035f8c5b173a6e05",
+  "scope": "host-only opt-in diagnostic inventory preflight and byte-identical R543 seeded native route replay; no game code change or new natural gameplay acceptance",
+  "host_tests_passed": 76,
+  "new_tests": 6,
+  "native_steps": 64,
+  "pixel_identical_checkpoints": 18,
+  "fixture_sha256": "be8360b8338ada52e144e9a1c360f8c8e6b5a2d642500e417ed71d5a6942d29e",
+  "rom_sha256": "edc79d5955f46b0fd7cbaf6273045f5cc30bc9eeb112cfcaa81c456fb55294ae",
+  "elf_sha256": "0a163a2365fd2cccdfd5527ed0a8a1a2f486129a174efea23dea37c341cb2762",
+  "allocation_errors": 0,
+  "allocation_warnings": 8,
+  "artifact": {
+    "name": "Ashfall-R544-native-regression.png",
+    "sha256": "0bb1d72e962c5c3279fd91c1e54667834d4f8af8516a565d7902de5c9181d625"
+  }
+}

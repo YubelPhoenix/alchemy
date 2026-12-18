@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "status": "static_pass",
+  "name": "R340 earned witness to followup persistence",
+  "inputs": {
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save.h": "29ae0b637b7635f7949734f6aa05740405518cc11883896ae083e52764882bc2",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save_block.h": "b239aced1ddd20d5a405d26bcd5d694b3dbb7f49da7225988ceff72fa444d4c1",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/flags.h": "8f89d90a0d1e8fece95762668443002430cfafb471beeedd68445384947d354c",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/runtime/runtime/save.c": "1f179c931fbafea80a77f483b8ad64c07ec1c9ced57925747e95a7c8af360cf8",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/window/screens/save.c": "254cb01cd9f461a92f913f38759ac51a16dd20b6f0c0e79c3d8ae7ce5a7eee8c",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/ewram.s": "39bb18a6553c28980c19f23c6f6baee6a611f337dd6b5449a42dfd97295f7487",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/game/item.h": "00d79b04987e6b5b16e183c85efe68be335b6f43887cc9d5eb7d91bd2819e66b",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/item_ids.h": "8f793c8ee58924b1760a7658d335f34a5455d2477ecce81581332ed1b99339e8",
+    "/mnt/data/r340-sarah/Witness-final/native-save-17.sav": "c5b22982e4e1cc6f794fea383640eae713cc3861a9d7ee191c5e01a71dd9dadc",
+    "/mnt/data/r340-sarah/Connected-final/native-save-9.sav": "14606fd47a7597b24557fa54b76a5986cea8703aabccf623e9d4aaa57bb0a461"
+  },
+  "checks": {
+    "before": {
+      "sectors": [
+        {
+          "sector": 2,
+          "record": 3,
+          "counter": 2,
+          "checksum_valid": true
+        },
+        {
+          "sector": 11,
+          "record": 0,
+          "counter": 2,
+          "checksum_valid": true
+        }
+      ],
+      "files": {
+        "0": {
+          "sectors": [
+            11,
+            2
+          ],
+          "counters": [
+            2,
+            2
+          ],
+          "play_time": 7674,
+          "coins": 0,
+          "build_stamp": 31454,
+          "scene": 178,
+          "entrance": 1,
+          "restart_scene": 8
+        }
+      },
+      "warnings": [],
+      "errors": []
+    },
+    "after": {
+      "sectors": [
+        {
+          "sector": 10,
+          "record": 0,
+          "counter": 3,
+          "checksum_valid": true
+        },
+        {
+          "sector": 13,
+          "record": 3,
+          "counter": 3,
+          "checksum_valid": true
+        }
+      ],
+      "files": {
+        "0": {
+          "sectors": [
+            10,
+            13
+          ],
+          "counters": [
+            3,
+            3
+          ],
+          "play_time": 10033,
+          "coins": 0,
+          "build_stamp": 31454,
+          "scene": 178,
+          "entrance": 1,
+          "restart_scene": 8
+        }
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  "errors": [],
+  "contract": {
+    "before_flags": {
+      "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": true,
+      "FLAG_SARAH_ASH_FOLLOWUP_DONE": false
+    },
+    "require_flags": {
+      "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": true,
+      "FLAG_SARAH_ASH_FOLLOWUP_DONE": true
+    },
+    "preserve_coins": true,
+    "preserve_inventory": true
+  },
+  "native_status": "unverified",
+  "migration_acceptance": "not_evaluated",
+  "reward_observations": {
+    "scope": "all eight serialized inventories; packed counts, not active party",
+    "coins": [
+      0,
+      0
+    ],
+    "items": {},
+    "flags": {
+      "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": [
+        1,
+        1
+      ],
+      "FLAG_SARAH_ASH_FOLLOWUP_DONE": [
+        0,
+        1
+      ]
+    }
+  }
+}

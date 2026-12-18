@@ -1,0 +1,10 @@
+# Hollow Crown local native Crossbone donors. No shared library modifications.
+terrain	void	map_191	0	0	1	1	wall		0	outside
+prefab	plain	map_191	6	5	1	1	floor		0	clean flat stone
+prefab	plain2	map_191	6	5	2	2	floor		0	clean flat stone
+prefab	gate	map_191	4	2	2	2	wall		0	sealed north wall
+prefab	walltop	map_191	4	2	1	1	wall		0	wall top
+prefab	wallface	map_191	4	3	1	1	wall		0	wall face
+prefab	statue	map_191	25	5	1	2	prop		0	Assetforge harvested memorial
+prefab	moss	map_191	7	8	1	1	floor		0	weathered floor accent
+prefab	rubble_trio	map_191	6	10	3	1	prop		0	Native collapsed stones, kept as one grouping

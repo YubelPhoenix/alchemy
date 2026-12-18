@@ -1,0 +1,71 @@
+{
+  "id": "caer_vareth",
+  "label": "CaerVareth",
+  "owner": "gpt",
+  "note": "Round220 denser civic/refuge quarter candidate; no geography or runtime IDs allocated. Native art donor mix not final.",
+  "seed": 220,
+  "size": [
+    52,
+    38
+  ],
+  "library": "stucco",
+  "interior_library": "harbor_interior",
+  "family": {
+    "prefix": "Northroad",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+  },
+  "districts": [
+    {
+      "name": "upper_civic_quarter",
+      "kind": "residential",
+      "buildings": [
+        "tolbi_house",
+        "tolbi_house_b",
+        "tolbi_dome",
+        "tolbi_cottage"
+      ],
+      "count": 6
+    },
+    {
+      "name": "market_and_refuge",
+      "kind": "commercial",
+      "buildings": [
+        "tolbi_inn",
+        "tolbi_shop",
+        "tolbi_house_b",
+        "tolbi_dome"
+      ],
+      "count": 6
+    }
+  ],
+  "plaza": {
+    "feature": "fountain"
+  },
+  "vegetation": 0.1,
+  "gardens": 0,
+  "clutter": 0.12,
+  "npcs": 4,
+  "messages": {
+    "residential": [
+      "We used to sing to the river on coronation day. No one agrees whose name to sing now.",
+      "The captain took my son to Dunrath. He was only carrying bread.",
+      "The old palace gate is sealed. My mother still leaves flowers there."
+    ],
+    "commercial": [
+      "My neighbor came from Eldermere. She sleeps beside my stove.",
+      "A soldier paid for his supper with a broken crown coin.",
+      "The north gate closes at dusk. They call it protection."
+    ],
+    "interior_house": [
+      "We keep a place at supper for those who have not returned."
+    ],
+    "interior_shop": [
+      "I sell needles and thread, not allegiance."
+    ],
+    "interior_inn": [
+      "Sit down. There is stew enough for one more."
+    ]
+  }
+}

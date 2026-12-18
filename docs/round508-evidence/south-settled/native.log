@@ -1,0 +1,1 @@
+{"scenario": "R508 witness south detour with settled input before Reveal", "ok": false, "error": "until {'flags': {'0x989': 1}} not reached in 30 presses: ['flag 0x989 != 1']"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

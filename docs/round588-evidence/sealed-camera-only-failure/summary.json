@@ -1,0 +1,9 @@
+{
+  "build": "candidate",
+  "branch": "Sealed",
+  "ok": true,
+  "error": null,
+  "frames": 933,
+  "max_actor_step": 204.01000730729197,
+  "distinct_actor_positions": 11
+}

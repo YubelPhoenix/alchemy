@@ -1,0 +1,19 @@
+{
+  "status": "static_pass",
+  "map_row": 271,
+  "constants": {
+    "OBS_BIRD_X": 72,
+    "OBS_BIRD_Z": 504,
+    "OBS_BIRD_Y": 40,
+    "OBS_BIRD_VX": 131072,
+    "OBS_BIRD_LIFE": 192,
+    "OBS_BIRD_CADENCE": 512,
+    "OBS_BIRD_MIN_FREE": 10,
+    "OBS_BIRD_SPRITE": 155,
+    "OBS_BIRD_ANIMATION": 1
+  },
+  "asset_sha256": "26c5ddd179f4fbf4614eaaee5febbdd33353e0bfdea2eb5e47f67c9cf21eeea2",
+  "animation_sha256": "1b871cb1531b541e36c3c200fd5b00a8ecf0fee875752b79130a33ffa967bed1",
+  "header_sha256": "899d4a439dd729b5f8b54217aca96bb841a4df620a2411cb014fd7723dd8343c",
+  "runtime_status": "requires scene adapter"
+}

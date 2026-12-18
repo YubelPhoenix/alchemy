@@ -1,0 +1,1728 @@
+{
+  "schema": 2,
+  "name": "R354 Jezera/Kegare direct exchange and callback",
+  "status": "static_pass",
+  "inputs": {
+    "/tmp/ashfall-r349/docs/narrative/beats.json": "32f71582cff1e462813a08f14d583a74f778539c9b2cbb1a71ab5b63acb879d2",
+    "/tmp/ashfall-r349/docs/narrative/encounters.json": "2c720b4a8081bef05d68561390820f9da0a98a591a668655420ef74480c05044",
+    "/tmp/ashfall-r349/games/tbs/include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+    "/tmp/ashfall-r349/games/tbs/include/actor.h": "aac4fba7503a7273000c687ea8b0775d7a70bc6216b80dcc0253e569c93ef4e1",
+    "/tmp/ashfall-r349/games/tbs/include/actor_arm_view.h": "eb53b6a6c75b7d2255106fc5181a7acdacfe6052e27d7374e8572efe9ac41d34",
+    "/tmp/ashfall-r349/games/tbs/include/actor_controllers.h": "7e995764679abcb00fb88a6ab3d77e5d1cbf90eb6c347ada571c63dc4e363faf",
+    "/tmp/ashfall-r349/games/tbs/include/actor_create.h": "63fac11a2fda4ed9322c03b08da2b03789f4425e8da02d6a59794b7a9bac4974",
+    "/tmp/ashfall-r349/games/tbs/include/actor_script.h": "e6d428b5b4ce57081645d6fe2a70b757c800e8c51da577b59f8b2989aca61c27",
+    "/tmp/ashfall-r349/games/tbs/include/affine.h": "898fb2ac9bb5f7aa5fa5b08c9b949b8bc9ee6225b83e190e77259f8884a9360f",
+    "/tmp/ashfall-r349/games/tbs/include/ash_warp.h": "ac223619eab27896a4aef2e26672343fa20220686f0159a14033950dc7abd07f",
+    "/tmp/ashfall-r349/games/tbs/include/ashfall_aja_hd.h": "eee9fea8bf14424a4f185cf0f6c0ac977d8cd65d27129d68f4ddc5098680184e",
+    "/tmp/ashfall-r349/games/tbs/include/ashfall_day_night.h": "b9a57edfe40a61d234de860cab458d0fbd4c631060d3a2fb919adb7fd0200298",
+    "/tmp/ashfall-r349/games/tbs/include/ashfall_extended_world.h": "95e67691c8428800cb0691917803a75a0da151dbc095977dde4ec1e0b7487393",
+    "/tmp/ashfall-r349/games/tbs/include/ashfall_naval_pilot.h": "71d6ff82203f4ff4ffc984d205b2939883441389d263d93d39c76a372aa79d8c",
+    "/tmp/ashfall-r349/games/tbs/include/audio_engine.h": "948c1135fc743af993a5dcda4d9a563c938f1358d4b7fd2a7ee6c14fc1a5912e",
+    "/tmp/ashfall-r349/games/tbs/include/audio_engine_symbols.h": "59e6225701813860dca30e1e114eff8603eb7b6bf323200a13719203916b3bf5",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle.h": "aba20209ac0196e96af6843f84e6c317bb9ab1293f8329bf7fa062aa175a6af1",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_actor.h": "6d5af7cf0989363f219a4752f8cdc4c58ab219d11e27be1b71fc1f81990c8e01",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_anim_args.h": "f686068358690a845925bda77f7e4ab95d661f30c70749500aabbecc1f8ee95b",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_anim_work.h": "86509357608902d5a562f6b9177d97ebdb7d8c7fef844230d48169518daa5dd1",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_calc.h": "e3c5b1604f8ff0f84552504fd8ef23bdd20ce5707d44c729c84bc5c56daa755c",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_display.h": "011a055191b168952ff2489f761acb541f5295911e40fd5dcf2e375646891bf7",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_effect_chance.h": "03e85f0fbba86ee7afcb365e324f631b9845861677e2b1e3753d41eb41b93dfb",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_flee.h": "8953a0060a19baa5e59556e3ed2c6b4e6370a0e6fbb076da98e12d0b8a1c2194",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_motion.h": "4fb6c31aaf6cd3f46bcc8f435a25512e7aade0a5205471721aedd87889d8ef34",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_obj.h": "747602cebdd7a7ddc5fb0c4d83768a2fb6031d3f27efee1e51cdc9386adca69e",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_party.h": "650979fa6528dcfade67892926441957542657c2ce9997129dcedb44af519d11",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_random.h": "002e3c9ee81a53791bd32476f737c68ca27b51321356fbbb5140d4b832e7688a",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_session.h": "38e4d5f8e2a57ad41825730cb911b48c62adb4bbc3031dbd6f81a633a29f3312",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_status_icon.h": "e3485f479034e9c1ef04a5d220ca3fc4b63c461d8de64fab20e416fb38e1eb46",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_summon.h": "847456e5c3992a42c5a0d816326e5d932f3a433befb9f84f80ee82d80db33997",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_system.h": "ec8c98ced63af1d738c1ed2b233e3d9497fe591f4ffd9e01498e4fe1a761e1fa",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_target.h": "ffd7d9df04792133fa4835aae39219df884e6aecb17ceee322d4e657dabf9177",
+    "/tmp/ashfall-r349/games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+    "/tmp/ashfall-r349/games/tbs/include/battle/blitter.h": "840c73dc3b17599805a1be0ad103014e56630b1cffc17458aa402a619ee00e66",
+    "/tmp/ashfall-r349/games/tbs/include/battle/debug_party.h": "048a1e1c319405cb0bd8d07837516a736622710c01783aa9aa91b8cdbdc29043",
+    "/tmp/ashfall-r349/games/tbs/include/battle/playback_queue.h": "0900f072960f194bf027cc163517419106a6c0cb98cf59cfff864486f342d1d7",
+    "/tmp/ashfall-r349/games/tbs/include/battle_command.h": "9fc5434c932b834cc35dac0363c61eb0eba908e2a431f3a4b3085c3446b667f6",
+    "/tmp/ashfall-r349/games/tbs/include/battle_formation.h": "c7081615944cfc11a1a47181135801fe8057bf2dbd39bb474f9e4b207438103e",
+    "/tmp/ashfall-r349/games/tbs/include/battle_intro.h": "7b3ee78c9743a03d3ce25fafe2c300112f5c234dbac35a26be02cf7ad21eb8ea",
+    "/tmp/ashfall-r349/games/tbs/include/battle_type.h": "a6626293e42a9f76519144f51b352239a17e10bf3b272e7032644d30ec958987",
+    "/tmp/ashfall-r349/games/tbs/include/battle_work.h": "08b38dc830fc2b1485c74d596cadedce5f2f6f1fc5e500504bdc5ce994400a03",
+    "/tmp/ashfall-r349/games/tbs/include/blackmere_theft.h": "7d57f4824a2f085a926ce00a1af7db03372ec2e5912f9fb5e64efec4a9a6466c",
+    "/tmp/ashfall-r349/games/tbs/include/canvas.h": "ee351035e38f0fb381a98761bf4114b3395f62477fda24f09c10cabc4e16a698",
+    "/tmp/ashfall-r349/games/tbs/include/cartboot.h": "ae3559c7c22fa04d4482c55282d64984f3bfd2da621288d14ab1442f7ff7dcee",
+    "/tmp/ashfall-r349/games/tbs/include/character.h": "d9b3539e8b77dfb65fe342bd4438ca9a219551ab943f86ff664492dd63b6181b",
+    "/tmp/ashfall-r349/games/tbs/include/colosso_log_rolling_stage.h": "52d5f9478ed67e47f9ca134fc116462b5db7fb5196f37c0064f485d462d1b451",
+    "/tmp/ashfall-r349/games/tbs/include/config.h": "8e4221b9b208f7fcaa0d112c4b1405757f40054617f11a7d3402cdf1c815effa",
+    "/tmp/ashfall-r349/games/tbs/include/create_configured_actor.h": "ead42e1364ca684d57061b616774f66b9bc465d1388d0dffa6ecd7f68e23b7a7",
+    "/tmp/ashfall-r349/games/tbs/include/cursor.h": "fe04e6bc6f54cac10cc7ab4650a52f35bbbcdb1660b8866af57477dd8d22aa31",
+    "/tmp/ashfall-r349/games/tbs/include/curve.h": "81d76fa5836f8ee6176b169afe4f4aee358be9c44402ccca2e1e79fb4fe758a8",
+    "/tmp/ashfall-r349/games/tbs/include/debug.h": "81ed359451cbd2e1ef6d78932987167df9c25d84a43db573efb1792ddb713de5",
+    "/tmp/ashfall-r349/games/tbs/include/djinn_figures.h": "9dece4e567f3740b0deec88333745fd28b1fa7c7c3ad2df5e87d9a4bbf95590e",
+    "/tmp/ashfall-r349/games/tbs/include/djinn_ids.h": "6f70f13b13868864c53ec86207caf8c70f643130be171d8fd84f4dd07a57b3b8",
+    "/tmp/ashfall-r349/games/tbs/include/djinn_menu.h": "76b48b82bec1e3e21bc4d0d9def8936c34bc371fc5c8e3a8291c3e32b0e8f474",
+    "/tmp/ashfall-r349/games/tbs/include/djinn_preview.h": "6da9a1a2c797f9211b50bd7d3495399e00bf342bdafc4b5ea02dc7ba8d074f6b",
+    "/tmp/ashfall-r349/games/tbs/include/enemy_ids.h": "c0e88f0c9d2e1c53d0643c74404ada9c7af8a8393edc58987973f76f49006081",
+    "/tmp/ashfall-r349/games/tbs/include/engine_call.h": "752ee21ac1a57565155c9d16d01a75b8579722adabc300390e9ea3057cf31e4e",
+    "/tmp/ashfall-r349/games/tbs/include/equipment_menu.h": "a8612c58ec4b6d856d2f75865c5b556f59d302615f1db8d8870e00d85dbc7e7e",
+    "/tmp/ashfall-r349/games/tbs/include/event_inline.h": "9d3f442e6520b076d5397297d08e2bb4af501b66cfcc07f7ee9163110dbf3c9a",
+    "/tmp/ashfall-r349/games/tbs/include/event_layer.h": "be0ad521c40b61259e0e036d1c5c8437184cab156cab33f59639d44c702f7129",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/battle.h": "227bc6a0c7d5f0307485321158a5cc5835246747b5b8d8e9fdc0dff06461e6ab",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/battle_anim.h": "4a0d4186664168069f0d96e2e8d21a8b5da876359105c4397d4508fd34aeea73",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/credits.h": "4e05a12d8df81958094e2146da132ab6a795da7f636dc249846722d7e55f4995",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/field.h": "01df3c2a82f9a60bf65df68689e3b1d737500d078ba522e4e84e7380aea41c33",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/game.h": "abbb8407ffe741680b4dca4ad1d4250a7efde39cd440fad4b045940d74618c2d",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/lucky_dice.h": "dcc0a7ee705367b96fedd5b0161713f7f10c2a7285a2e0cd748b4ce1a718424f",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/lucky_wheels.h": "b0ba8db856f526bd7d2958740234c1406f9ab1adfcbd879a1b6d7b606978b5ea",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/menu.h": "bef2444996cc2e29e4bc10007bc007e81743fde580d687a00a747877309106b9",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/overworld.h": "3a0a7f0db6ca1ecf209ebcf371617a0a750be0501d65ed72427730de6724a78c",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/resource.h": "ec32399cf3059580958ab04fa52817cfb16b49a02c918a148df818d202afce2d",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/runtime.h": "7002ba4567c3611fc9fcda2766f9035946032620f9139e2348fc921a59b6bcbe",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/shop.h": "ee0635333617520202aefc1261e2da87f58b4c4692e1b353e16bd8caa3b04b5a",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/sound.h": "e5933daf9e6f01add17dac4f07ad08a3fdb5f0c6844bd64468a7257dee85f600",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/title.h": "ef77c5357fb5827f8bca588378b266af5da589efa3e42b961ab3cd4df40b5833",
+    "/tmp/ashfall-r349/games/tbs/include/farcall/window.h": "19a45576159cdc435718ae1c9a74d34b10ed18da8db955ba50a6845a73cb1bd3",
+    "/tmp/ashfall-r349/games/tbs/include/farcall.h": "6c8831d3a968e6f3bb8c8301b1fda0a3b1dc6aacb41ce21accc5389ce78c33de",
+    "/tmp/ashfall-r349/games/tbs/include/field/a9_motion.h": "6f05f710642fed67668175911051be05f99a127522ad548d5024e32cdd1b873d",
+    "/tmp/ashfall-r349/games/tbs/include/field/animspr.h": "dba3aad3d9a317a4e403fe8a0c7fdec6fda6b58c2b52e1e40ff6d39b57f91ab4",
+    "/tmp/ashfall-r349/games/tbs/include/field/colosso_gauge.h": "0275ac8215d4f4b7bdef8df4a4c31a0c38050575c68af28acce34f4980aedbd9",
+    "/tmp/ashfall-r349/games/tbs/include/field/encounter_zone.h": "49a3a980718ee491c8a48f59d2f3d36dac603fd4766b842ecda61c45121d1de5",
+    "/tmp/ashfall-r349/games/tbs/include/field/field.h": "78452957cb884d4766dd86c3a374261d7b59b835cce3bf91e8588e3e4a47255f",
+    "/tmp/ashfall-r349/games/tbs/include/field/field_coordinate.h": "dd2d0c2023da253b2c51a2153e446d759034ccd9e9013204129aac3d2db84ffe",
+    "/tmp/ashfall-r349/games/tbs/include/field/field_effect_scripts.h": "e583a2f76806cb40364276e99483f4a0e4a6233742563cf34f23ffd61d35346a",
+    "/tmp/ashfall-r349/games/tbs/include/field/field_particle.h": "744ebd4dd197396fbf1937a940c69a6ae95a73da88010766b50140383ea17d24",
+    "/tmp/ashfall-r349/games/tbs/include/field/field_work.h": "0a942f41a068343f40e7db60750d2edf5886641b1139008cf87e7920059ebfd0",
+    "/tmp/ashfall-r349/games/tbs/include/field/fx_work.h": "19c92dbe461a23aefaedce8cbec6e896a025a4e0cdb0f32592343435f3c8f09b",
+    "/tmp/ashfall-r349/games/tbs/include/field/map_grid_copy.h": "37a6dad2ed8dc0d5ab1f10a292e31ef247af86d9bad7e05e38217d214b8b4c73",
+    "/tmp/ashfall-r349/games/tbs/include/field/objdisp.h": "6d49b6dcbac3066eb03191a0e275531f112f443847d2d96d041c04e9b958941a",
+    "/tmp/ashfall-r349/games/tbs/include/field/particle.h": "b48033bbf10ad768abb36e0d9a917475c68edcfbd9781e685e2deb8824c2d78b",
+    "/tmp/ashfall-r349/games/tbs/include/field/perspective.h": "5ed1e5f2dae03a8b94d776cb7e39ef015b17095ca124ac022934ccf24057f812",
+    "/tmp/ashfall-r349/games/tbs/include/field/script_operands.h": "34a9fede02530b5ba00903eb955ae8fca8bb85bf023f827c393b37547f00a9a9",
+    "/tmp/ashfall-r349/games/tbs/include/flags.h": "3268740b7617ad943956a8518cefccf1111a71bf163e36916a75db60bbb1bd47",
+    "/tmp/ashfall-r349/games/tbs/include/frame.h": "c34a440836d8b8965b369554b4ea7930455de15d86bdec8c14d96395e71f7e9a",
+    "/tmp/ashfall-r349/games/tbs/include/fxblend.h": "0b7b39ba5e4aedc657a0c36433093b05112fe783eada7b0940888163342acfe8",
+    "/tmp/ashfall-r349/games/tbs/include/game/character_ids.h": "f6bfdfeda96da4ec69effd6326cf1e245a84c59dabce562326eba30b6c87131e",
+    "/tmp/ashfall-r349/games/tbs/include/game/ed_asm.h": "dabd49451016715d9cd64d11b5e63175df07b064ba19309a62e396d54e1c963d",
+    "/tmp/ashfall-r349/games/tbs/include/game/edition.h": "16b6624969c3b71809a16d7e2c7bf3db779473a1fb25dc2e65dd2fe04ce436b9",
+    "/tmp/ashfall-r349/games/tbs/include/game/game.h": "4f53a239180e74b8dc58b2de7c54fb35df46614d9318f373f86873bffedd1422",
+    "/tmp/ashfall-r349/games/tbs/include/game/game_flags.h": "acf8238e5e7738b39c275062b4176b696c768a3ea9619f01d4d76035e1bf2f8c",
+    "/tmp/ashfall-r349/games/tbs/include/game/item.h": "00d79b04987e6b5b16e183c85efe68be335b6f43887cc9d5eb7d91bd2819e66b",
+    "/tmp/ashfall-r349/games/tbs/include/game/item_gift.h": "9f7ef80e53529a729f46e99be4e6fda9586345ed9825c3169e4c5046b41357a8",
+    "/tmp/ashfall-r349/games/tbs/include/game/unit.h": "84af94d600dfa7ec7e816a3b9e7549f89413fb00f2863ea334f05e5542d22415",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/display_transition.h": "c8ea7d19b58c6795171571b586dfcb5d10b614590f8e8a9403d310cf03cdfebe",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/glyph.h": "64ed2a619278df04116a705d4338405575ed57d1c0cd75625556a7097472dac6",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/graphics.h": "225c9f26c6d7281e361f940947e1f3a698bd971cc1876c89ece801c630fbf4d1",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/message_reader.h": "aa2335d926aeda185a5efdb2d115501f51d76658d720bda2ccaa2f7de44db768",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/oam.h": "b2b34439f523b3804d4819dff0fed2f490b1f14a48285fafc2f021c722e20417",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/output.h": "56e377a225fd0248b1cd6c2470cd319f08fc15227ebd9fcc7c417ee5ec30e19b",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/palbuf.h": "377537ec0c35d74b7f4639479001ba9a9f6c0ae391704b1868e89560d69a9644",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/palqueue.h": "07ccad48e4822697877987e2572f33d914aa620cbf8070d5fcda27368995dab2",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/render_input.h": "b555965f22dfcbb625e3ea29e2b82e800727428de1f5ccd1f7591781b30618bf",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/render_placement.h": "e843c97e17a8e47363dcd6903dfdf28e08519016fa1502a9335fe533806590ba",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/resource.h": "77ddd09f8739fbeda412d03c943b1b61dd3382e10d57602fe0540bfe2ba27cd8",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/text_font.h": "d954915a96a0338909262079d1eb43a767a4eed3b541876cc37ad56d3ef09b93",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/text_render_runtime.h": "9a6a434d401b7eb7f1310cb6d88c7dddfe28928be441b939581273cdf329dc25",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/transform.h": "efeae6c052bddbbf5eaa2d86b2e22d9c907a12b9e84ec11546cb5e0c6dc5cf41",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/uiflow.h": "1fe186a057a3d34061937a3c59e6561386cb7a7fdfb248deef9385a410915f48",
+    "/tmp/ashfall-r349/games/tbs/include/graphics/vram_cache.h": "b5ac9d288f86d1c7943e11b4279cd1097f7d273fd3c12ad38eb260806ff3737a",
+    "/tmp/ashfall-r349/games/tbs/include/heap.h": "35bad749396d6995948d0367fcbdc761e057afb8e0d5bc7b9e4d287e5821905e",
+    "/tmp/ashfall-r349/games/tbs/include/heap_slots.h": "4faec0665f98c0bdc72d923f6e9c05be8a6c99989bc59eedb6551ebfd8428074",
+    "/tmp/ashfall-r349/games/tbs/include/heart_campaign.h": "03310a8c902088d07612d83866f4a2c788a6006101d4ea9ea1afe56149a0a6f5",
+    "/tmp/ashfall-r349/games/tbs/include/inn.h": "76f080d62bec1bd8e0b953c8b6861d45473005fad12cfee60bded8a60b857e8f",
+    "/tmp/ashfall-r349/games/tbs/include/inventory.h": "69f98e365a953d2d16f5ca4cb50492ee757b1cc4789040a3e54936e24d287519",
+    "/tmp/ashfall-r349/games/tbs/include/item_ids.h": "8f793c8ee58924b1760a7658d335f34a5455d2477ecce81581332ed1b99339e8",
+    "/tmp/ashfall-r349/games/tbs/include/item_menu.h": "b39934537cbacb64af60f669c058dae4bbc7b68dd443ea82ce027f255bc4cf30",
+    "/tmp/ashfall-r349/games/tbs/include/iwram_call.h": "b93bb51831587b7af31d6b143d19fe2d31d6eb68c2fb6d0e0604b234f503cb32",
+    "/tmp/ashfall-r349/games/tbs/include/keystate.h": "cd31ac23e88ec76b2a38c258ad8529fbbe670218bc3534c839aa8f094d12550f",
+    "/tmp/ashfall-r349/games/tbs/include/kolima.h": "4100dcd80bf074ceb0dbddc2b7cf01515af5e772498d942644eab8f358ef6c68",
+    "/tmp/ashfall-r349/games/tbs/include/lib/call.h": "74c547fb6e2eb9011b7192d0a7275b17692012aa6e799a5206aef3c17dbac78a",
+    "/tmp/ashfall-r349/games/tbs/include/lib/fixed_math.h": "d02d692fd8128c49012dbe56499a96e55e4173bb0fdc6ecda1f611d59459a739",
+    "/tmp/ashfall-r349/games/tbs/include/lib/lib.h": "675091f15fd3c82a80320df16a5107f96003a8bf702349647d2276b2b1e5b40f",
+    "/tmp/ashfall-r349/games/tbs/include/lib/lzpack.h": "3c6bf712b880dc22989af1ed6205a1c69beda2eb2c6f480e6770e8a18f5eae69",
+    "/tmp/ashfall-r349/games/tbs/include/lib/macros.h": "6a69e72c47b14fd6fc6a8564fbe9bd11dc61cb2a0943d9d4edb50aa3d13c8bad",
+    "/tmp/ashfall-r349/games/tbs/include/lib/static_assert.h": "7caffa41256b20ca027c743f47220a77b1c74696510f2953962c48da6a3dbc0a",
+    "/tmp/ashfall-r349/games/tbs/include/lib/stddef.h": "9bfc1f95b3e8cdfd901023d33c91a627f0242ba8b994a82aaa6d72164a4900fb",
+    "/tmp/ashfall-r349/games/tbs/include/lib/string.h": "798d0f6eaee0187eaa3bfc05319ffcf6bc591447f42391c35ee67be176e7d112",
+    "/tmp/ashfall-r349/games/tbs/include/map_effect_sequence.h": "76e54f414e42f26a3fef7e60ca4f18fc8a43c6f06648b0584f3fccfed4721167",
+    "/tmp/ashfall-r349/games/tbs/include/map_grid.h": "d1df4ecb91c372f74f3944a005f74b7b08fe32dac188a7b88c251351370d0de1",
+    "/tmp/ashfall-r349/games/tbs/include/map_grid_scroll.h": "c1cbe4e5db5b8a78a055982920e0f4e771709d2ad4cefb1be423a3eb55f25fa7",
+    "/tmp/ashfall-r349/games/tbs/include/menu/icon_menu.h": "37b6e9fef824c383323a43af9c3150cf2ac61235e083684ba8af2480239af141",
+    "/tmp/ashfall-r349/games/tbs/include/menu/m7_interfaces.h": "502ce10d3a4c8e78ac1b4990e967041ba51f2972f355402358288e3e0871a6bc",
+    "/tmp/ashfall-r349/games/tbs/include/menu/menu.h": "af1e59a99061af15fc520a30824fa50e055375ebc8e5615ec81f1e96f975d032",
+    "/tmp/ashfall-r349/games/tbs/include/menu/node_chain.h": "61cda627aefaae7cf58b0c59058875182bd2d48c65f0524086c11195b0f546dd",
+    "/tmp/ashfall-r349/games/tbs/include/menu/select.h": "e37a89e231fedd6211a7fae729dc3bb3006fb343078143e10de6ddb4303fbb1e",
+    "/tmp/ashfall-r349/games/tbs/include/menu_list.h": "2af408738414690295074f9c1a2e8d933123950e850369533844cbb0309069ed",
+    "/tmp/ashfall-r349/games/tbs/include/mercury.h": "abf28592bca9d50f8b61fe088352170b19511e705844813972dc455857e043c4",
+    "/tmp/ashfall-r349/games/tbs/include/minigame.h": "cee7824219efc112be12b3cfdcff0f820cc864bf84242a1da0318f011c20cc71",
+    "/tmp/ashfall-r349/games/tbs/include/oambuf.h": "527d7137b29a6c4953e3e07ab53714dfb10460ca744f4d42db2d596a639f7035",
+    "/tmp/ashfall-r349/games/tbs/include/orbit.h": "519b27547d247f47858efbe2c006a24aeb7d9a5f2f5d9602713f5f8e24b04035",
+    "/tmp/ashfall-r349/games/tbs/include/paged_list.h": "fd7d6553615f9ba7d4ce566c47abc4c8acb78113f27f85e81757ea0d6a8fd61e",
+    "/tmp/ashfall-r349/games/tbs/include/palette_map.h": "8e73aa4a0f78cc1b578ba428484769d2a4e21569b86d07b39e1db1c738ff00bf",
+    "/tmp/ashfall-r349/games/tbs/include/party_state.h": "66b164d5613712e70904e1fb89d0e6f0fba19b838089c20713929d52a8dc64ff",
+    "/tmp/ashfall-r349/games/tbs/include/preset_table.h": "4ae6205adecfc4bb85e32e6e7a85aa519396723efffff62c11ca0c13e4be96ba",
+    "/tmp/ashfall-r349/games/tbs/include/project.h": "7f30b3cdd88e088a66a558d0f38e629e54d8fa5d4b8645e5a4f322e20ce69fc0",
+    "/tmp/ashfall-r349/games/tbs/include/psynergy_menu.h": "ec60c41883fc13888d71c5e1d3f368b1a495906a5ea6945d4cea1bb45697554f",
+    "/tmp/ashfall-r349/games/tbs/include/pushed_actor.h": "1467a0a85d4277aaa10ae49ae13ccde8f9b3959cfe4b8e21b4e5c7cf10231a5f",
+    "/tmp/ashfall-r349/games/tbs/include/ram_buffer.h": "01563d8c82875517e757c134745721cce9a4c5e532abe106c32030993bc4a97d",
+    "/tmp/ashfall-r349/games/tbs/include/resource_37c_runtime.h": "6c6fda84fa4e0e774289721f592690e9961938a943b5316ff942b49ec8156884",
+    "/tmp/ashfall-r349/games/tbs/include/resource_37de_map.h": "881e3943e5abfa78fa00a7d704635c57e2d31b8e0aa3f77c0f76998013fb7bf5",
+    "/tmp/ashfall-r349/games/tbs/include/resource_ids.h": "5eb8720731c340b85529af8f90eefeb95678d0547136471620f8ecb90dd1ecd8",
+    "/tmp/ashfall-r349/games/tbs/include/sarah_fight.h": "057418df4cec722e05c1fbd9abcdf28ea1b0db86969a37df7ca077d1461222b8",
+    "/tmp/ashfall-r349/games/tbs/include/sarah_stage.h": "da1064b5d468f9b2657f00fb6a24e8b2d854d1b4ae03ee971a54786855254a82",
+    "/tmp/ashfall-r349/games/tbs/include/save.h": "29ae0b637b7635f7949734f6aa05740405518cc11883896ae083e52764882bc2",
+    "/tmp/ashfall-r349/games/tbs/include/save_block.h": "b239aced1ddd20d5a405d26bcd5d694b3dbb7f49da7225988ceff72fa444d4c1",
+    "/tmp/ashfall-r349/games/tbs/include/scene.h": "8450f8844f70f8887f7dddf3f5a07bae3a340f3dcb5546a101981efe20020b10",
+    "/tmp/ashfall-r349/games/tbs/include/scene_exits.h": "9a9af05d1c20a31adf9b90b39fbe69ebcc0f7ccef08f999feead8f3192712066",
+    "/tmp/ashfall-r349/games/tbs/include/scene_ids.h": "2dc1bf2410b9746a9bab13ab1e88f58795cbf92d5b5da4e7eca9a08c978ff493",
+    "/tmp/ashfall-r349/games/tbs/include/scene_tables.h": "df8d47cb6cf910323980e0252ad49f29c3350d88e9bf605a7b879cdddf910907",
+    "/tmp/ashfall-r349/games/tbs/include/scroll.h": "e37b4bd0279c34af722a0779bc646b4bf33a9e17625d330c344d8b3d6ac047f0",
+    "/tmp/ashfall-r349/games/tbs/include/settings_menu.h": "01ab23ba2b715853e778bb129f8d13b1c144e1070781ff3af4f5dd952f9215ee",
+    "/tmp/ashfall-r349/games/tbs/include/shop.h": "deda96cb5089ecdf6051793e86f56a250682d5e712946116c64e37c621172e3c",
+    "/tmp/ashfall-r349/games/tbs/include/songs.h": "a2a6a4e0fd757ba9ccf3e4f6dd2c3bd2b0fd11da616d350d7661170f3202f0c4",
+    "/tmp/ashfall-r349/games/tbs/include/sound/audio_engine_types.h": "202712e52134edc4681f9f7eaa3d85e160d21f05a487f712aba34410d8b79743",
+    "/tmp/ashfall-r349/games/tbs/include/sound/sound.h": "6a91b04ba71d75ae04641145b6000e385f62b0016885f2a7372056746b651b69",
+    "/tmp/ashfall-r349/games/tbs/include/speaker.h": "e84515fbc90e5c152cde520789da6049a6f2372254422ac7fb151e644bf4f978",
+    "/tmp/ashfall-r349/games/tbs/include/sprite_ids.h": "549a5dee464eabbc6b9f15b034bf82a96eabb12bdcb71259bbb0088b783728ed",
+    "/tmp/ashfall-r349/games/tbs/include/status_screen.h": "2385967919098f3c73f2f158d33a8a7dc81f4881e7cab18234a6c63a468eca57",
+    "/tmp/ashfall-r349/games/tbs/include/system/actor_effect.h": "1a11019de9b5395c78ecf9b974e582c5b570368e2f361c6fd916ced1fd4bd09d",
+    "/tmp/ashfall-r349/games/tbs/include/system/dma.h": "409f644a3b178932dba2702167fd34ceaae4cac05ff179b90695c95db08363bb",
+    "/tmp/ashfall-r349/games/tbs/include/system/field_effect.h": "b2541620229232df02ea6206bc986b716a7fd75c384b499af8c55bf7c40ed22a",
+    "/tmp/ashfall-r349/games/tbs/include/system/fixed_point_position.h": "e84cedd3c2e556ae7a4f28b9e92eeb0bcac9d5474f47528e3490d2f3e5a7af32",
+    "/tmp/ashfall-r349/games/tbs/include/system/flash.h": "c76cb2e4b8d8484c0dcb6981c73ea7c7e53ffddeef83a4585998e770a51ebe86",
+    "/tmp/ashfall-r349/games/tbs/include/system/flash_data.h": "837a33550371fff3082f338e63886ecbd1101d448fbd534a67acb2d0823f85fa",
+    "/tmp/ashfall-r349/games/tbs/include/system/io_reg.h": "45745673c5b7944cff2b40aacb8481ea353c89612eeec9360dbc58c8539d3719",
+    "/tmp/ashfall-r349/games/tbs/include/system/io_write_queue.h": "1dc6ba20fc0769b7ce1a69cc59b34b18b412313ecdebeeece9100358bc58e4ed",
+    "/tmp/ashfall-r349/games/tbs/include/system/iowrite.h": "5c7d1315066427d295eb63eda8a137ab4be07e367b1237a6eb294f3f1b7e297a",
+    "/tmp/ashfall-r349/games/tbs/include/system/irq.h": "82b13899d81a6ff3749d59d8ed29a271d9fbf5f8f58321052ab08a19d7db51cf",
+    "/tmp/ashfall-r349/games/tbs/include/system/irqlock.h": "0b498c6439e7bec6f5826434366ac676b96c3d351580cac0b6c9de9364c846c2",
+    "/tmp/ashfall-r349/games/tbs/include/system/mem.h": "700aa1d2604ca5ed32e62cf8c33409c78609c5bc9f5d0aa260761823e6e78929",
+    "/tmp/ashfall-r349/games/tbs/include/system/metadata_lookup.h": "6728b1d107ed3f765d9fa3a99fa70cf22c3c1372914f2f98459ccdb69834f07b",
+    "/tmp/ashfall-r349/games/tbs/include/system/mulq16.h": "2cd383071e74bf37bb4a7742d61943b15f8626e312ca7630d510d2a6466bebd5",
+    "/tmp/ashfall-r349/games/tbs/include/system/ramcode.h": "b28a8b2b94a87418d77c2920d537b95abe16ef7e44c2b157d4b2910825cdc491",
+    "/tmp/ashfall-r349/games/tbs/include/system/runtime_interfaces.h": "135af2b0b8653a7aee8be15ca24a65ebf40cddb553c9f4324588d2c6efb37c34",
+    "/tmp/ashfall-r349/games/tbs/include/system/savedata.h": "92a1fd87430c0b141a2e8a97e3b911a967197ae3915965c2f7894c17cbeef0c0",
+    "/tmp/ashfall-r349/games/tbs/include/system/serial_runtime.h": "e55ffc425e03578364efb5fcdea3edf63ad6ad2d10b60cfbe045898469892f25",
+    "/tmp/ashfall-r349/games/tbs/include/system/system.h": "66df6e0bffc3b58d4d4e2dcd773f7c34043360e4892beebf60a9d6836a753eca",
+    "/tmp/ashfall-r349/games/tbs/include/system/task.h": "76e524b3b52e7299dbc2bcd2f2c419e7053f91006b7cb23710db00722c6c6712",
+    "/tmp/ashfall-r349/games/tbs/include/system/vector3.h": "f08817fa628bc802d3ab0b31a7263b38689aa26d272f2a36c913763c80bdcd52",
+    "/tmp/ashfall-r349/games/tbs/include/tbs_edition.h": "dd98d8327f1cc426632bae9da898b3991f335e50b158735459c5b7a1cf961b16",
+    "/tmp/ashfall-r349/games/tbs/include/types.h": "e0a041b1fc31a9821ce8f1f855421bcd0a1b9735c46441b1953a10f5601a0cb5",
+    "/tmp/ashfall-r349/games/tbs/include/ui.h": "36d4842050cf1f83e34165d4f9fd8484386480384832276a5248218ccc284d7f",
+    "/tmp/ashfall-r349/games/tbs/include/unit/battle/battle.h": "52b30f66cc4cd80a65e5607092ab4f96a5e5a7f40f13532da6623226ad818c35",
+    "/tmp/ashfall-r349/games/tbs/include/unit/battle_anim/battle_anim.h": "7e72706af1667cfefa8d43cfe39bebda2d455c3497136434439c3875300c5571",
+    "/tmp/ashfall-r349/games/tbs/include/unit/battle_anim/battle_anim_bits.h": "3a883907002b829758e538b8044df0775ec02e4f771a886fd0e843df5908e520",
+    "/tmp/ashfall-r349/games/tbs/include/unit/battle_anim/battle_anim_table.h": "bb5093342669635ed5c712b40b604b11d89bd831d074d2011ce9ab65f0e9d08c",
+    "/tmp/ashfall-r349/games/tbs/include/unit/debug/level.h": "a74122f362524db5cce865efbf00db0c699f85e289ad635b5dfc4b7262b44ba9",
+    "/tmp/ashfall-r349/games/tbs/include/unit/debug/rooms.h": "8b8a07351e55f56eba91b85c41c2ca2c31e2a0d848771deb685db89b38c56ccc",
+    "/tmp/ashfall-r349/games/tbs/include/unit/debug/test.h": "646da777193b9de728034092c73e5700b447701a788a28b366f2288d0c36cb09",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/actor_script.h": "131f35c6e663b54b2a56fe1e9523621ea63a1b9a2a9146f2b209b31f6b247527",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/curve_data.h": "5f5f0c735f5e3eb257a0ca9b32493d9886b983d53c34558a79482d47d026c507",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/facing.h": "fe202f3539862cc1ff4067fbf733daa96af025cb5d87667e08433535ce0aabfb",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/field.h": "12bfabcdfb91e153cab430946ab37276e5c4220725c4a13d846b879b5d802953",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/griddata.h": "7f344127efed5240296870d1f6f81904c0a265cc6838dd4e6152659fb0d254ad",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/lucky_dice.h": "5002170273eac518acd5b60d091c46119d2683f98f4fa1adc4e0b27267330dc0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/map_grid_data.h": "0fff88325bd1a3813b8e0706544ff2d8741fda2a53cd2ea33676484194c53b95",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/operand.h": "8079c2c4dc6f0b159c30dc3fa8a29ba3f30f707f8b11b1e19f6bc1d8158311e6",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/update.h": "74068c9a0f3a2508f30993068d9724d5ead162881f7446197c03e1c119fd4c7b",
+    "/tmp/ashfall-r349/games/tbs/include/unit/field/vertices.h": "a95d164f1a632eec4e14b05b7279f50a3f29d02dc8a6811a58d07304ed65dd30",
+    "/tmp/ashfall-r349/games/tbs/include/unit/game/game.h": "896008c382d879b4961851c2b0e924b598b3aa32df2ae3e5ace80f2466a6706a",
+    "/tmp/ashfall-r349/games/tbs/include/unit/game/starting_equipment.h": "87976d692d2e2809de7b5fbd0f24a6acf27e23a165e7697a6a693f356b572768",
+    "/tmp/ashfall-r349/games/tbs/include/unit/graphics/credits/credits.h": "2cd20264e412186f81d431bcb8c48b81cde733c10777f42723d87b991aa8bcbe",
+    "/tmp/ashfall-r349/games/tbs/include/unit/graphics/title/intro.h": "8c2889c0d83d2f8d2c434a41ea75d60736f3fb985b843d4458a3fdfdd127db59",
+    "/tmp/ashfall-r349/games/tbs/include/unit/import.h": "40ee6da319e86745bbb87b037a0463eba6717a506d11a378b2fae2337c07801d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/menu/battle_arena.h": "c13729a4803f544a2fa7b99a6d114a8027dbe60f091e53d969830570420049e0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/menu/file_screen.h": "1b79ebeea025e2947de9a50d007fc7a471454f2f367106e8bbe6848ce94b72a2",
+    "/tmp/ashfall-r349/games/tbs/include/unit/menu/menu.h": "ba1650f7750e158a1f60fb9dd113eaca47973ebe17feb71c625f4b07b6aa597b",
+    "/tmp/ashfall-r349/games/tbs/include/unit/menu/title.h": "3343831056a3d30542a5ba129fad979826882756e319ba7cd3ba51d79fe80528",
+    "/tmp/ashfall-r349/games/tbs/include/unit/overworld/battle_cue.h": "f915dc648c9139c6e6012bbeedab4beae7916935b34c4f8d45795793a57da9d6",
+    "/tmp/ashfall-r349/games/tbs/include/unit/overworld/event_commands.h": "1362b3e9d4233fde61e4dca06404392200cf01fa82d435fbf2e344a27aa0eb5c",
+    "/tmp/ashfall-r349/games/tbs/include/unit/overworld/lucky_wheels.h": "77e4af826d3647db414661ac3bc266a3e9fa4c424626f5e44c7ad7d624753dba",
+    "/tmp/ashfall-r349/games/tbs/include/unit/overworld/overworld.h": "1570a599db64fbbf7e0f9e1b9d3f4683b991836737b329b3cd229e2668e4e38b",
+    "/tmp/ashfall-r349/games/tbs/include/unit/overworld/zonedata.h": "1ee885a3f86f9f46901011472a21edd4c0e864ec0391e7a7b0b5be5862c0051a",
+    "/tmp/ashfall-r349/games/tbs/include/unit/runtime/math_table.h": "45c7ac1a97b03bf3c4690ec8cbe4e7b7871e7ddad90d13a5761a71384df65d4d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/runtime/numtext.h": "815f13bf7a7754a1b601cb14c30faa97b3248419400403a47162c08a02747c9a",
+    "/tmp/ashfall-r349/games/tbs/include/unit/runtime/runtime.h": "0da1e502969a78cb65db6505a6b5f2249a3118966f5ac300c931c63979d8d1b7",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/alpine_crossing_lama_temple.h": "8f7034fbead756a079d2d41adf21b2bfa54883cc6efe40ccb9800b7c7dd274a3",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/altin.h": "385179a713526f42e4a16772b0200cf1d0b4e800ceefd56d56d6acdad09a4290",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/altin_peak.h": "9ca4f344da6c95bd1078bf8b3feb7c4f428a1e3d7b077aa58988441d99457522",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/altmiller_cave.h": "d5be7c96552f758b0207262fdb668583fb18aff3c3e3d1d021c363abaa501e94",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/babi_lighthouse.h": "22cfd78b63e0305bd0d1f567e070e3c930fef05b2542a1c3520b53e42233fed0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/babi_palace.h": "b7608609757c81b1bea284641e3a8e459cb241549818b5fb3c99935c6f0a0236",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/bilibin.h": "33816719f2652e5de6563b2ba96a61ea0317b9c056fada88b334c50e42b0f31d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/bilibin_cave.h": "69b816fabdeec9be0ba5e3e03b91888b3b907b08913681df92774e8c8382688d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/colosseum_azart_match.h": "593fa7e523debdc60b5306ced9da065cbd9cac91d231284b0581cff401ee0225",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/colosseum_entrance.h": "1895486fff52cb173715ba1ff9301f7b4faa56f9283df23608f1f5ce3629e0d5",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/colosseum_navampa_match.h": "1493c9d9be6d8566655df7ae8c7e8fcc9e57302ae55fe93630f6e377d3fd7ce0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/colosseum_satrage_match.h": "9a7e519a1571f91a9f701df5668f286f254bd3d86b7e5129da8aeaebb9651031",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/actor_nearest.h": "a00d8b429d580a0168dbdde823d63347489f595d84c14e774cd4fe15fc35c098",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/actor_orbit.h": "1a471b35d7b96d720f9769056146eed0e53a3451de2f4e8ac6a6902ac254703e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/colosso_item_icon.h": "9a8f792176ad96649908d91f9ab9e7a02c42cb7223ce60cb73b855b985d6efc7",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/colosso_marker.h": "af3614e8de31f5b64b51b0ace7b593a7ae9d75dba94a93a11c0ea71c840868a4",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/colosso_occupant.h": "33e6683b1e372d120a4fe030b98f5936a574722e750708171d1313bfddd7e5a2",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/colosso_setup.h": "6f4d2cdae2ccec887453a7da69d80ffafaf2ba6dc3b8155fb69176295ed7b252",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/colosso_solo.h": "a78501f915091ecae0cd69bda62c6900fa2fc8563493957ab39f5d594a6a2afb",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/effect_psynergy.h": "d86f432e9aa98cd86b0caf55bd6537294eff5caa4a10eb47de23220201f3431e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/effect_spawn.h": "4fc6218f9367555097b99f5353e649cb45a22ff0f30f4874e20ebc25b991fc96",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/kolima_forest_bridge_falling_effect.h": "02fa4837fb35cb320f074ba8db65f189f385b2092ff983e364fcb359263b32bf",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/kolima_palette.h": "cc9a62ed0169ce8c715aec9d44b5b906ad62f5dfbab08c3d411845ee0719b81a",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/mercury_lighthouse_lights.h": "29129384fb2bd9672ffbec14b2ebad01ac9ade809e72dee16e88875f28549767",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/mercury_lighthouse_pillar.h": "024310de24e0bcf1ae3a7de85094a0d0ca7eae044fc37464be092ffa91aa74fa",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/scroll_initialize_hblank_dma.h": "77649f1a48679425d1738214316ef93b278e8bf007a1681007323493f7e03f8c",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/sol_sanctum_elemental_star_ring_setup.h": "40f72ac56f8945d7b13ef18bc7415a267ec0911784d0e05d430efeef6df7c81e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/sol_sanctum_init_zoom.h": "fdd575eefeecb0c1697e0e8b9c6354d2f772c88e1242a70802e62d37ce745bf9",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/vault_itemobj.h": "17455a77fdad467de9e84a7b09a4f61ff36e9a28606e6c82a9ac6381dd09120d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/vault_range.h": "b30e2823f7b9aac107c89e5888d9a1e2911e1eb7a7c42f09165f36ac5efe5634",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/common/world_map_linked_effects.h": "818023bdf21fdb3cffda025f31d3d3ba59744baa6ca7b88488f7750b684a5090",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/cottage_rooms_a.h": "2fad92b2bd9ee9e34203ad1f74f164d8178b9b6a2e5e15179b6a5968849c418d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/cottage_rooms_b.h": "d37f34ee79ed243be9699e987d2d723b5e7e505fa5b892d05e7f0bd236373f4d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/cottage_rooms_c.h": "35adcbbdf109df540997716877f50fd562f740c9905d714c59ebdee69a2ea4f1",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/crossbone_isle.h": "15c7ffde9089dd913f503096307782f304cbf4722964df4063c20fac55c33f56",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/crossbone_isle_keys.h": "75cbdebfaa13aec6eecd83f1178401521dc2cd59d66b4664bad306462d327249",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/crossbone_isle_stepping_stones.h": "86d44cac3112885a164d9dbb945c7feb4790736c7d4a5dffb16b2bcbd979c147",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/fuchin_temple.h": "466de4234d28eea1a8044f848f6a09db0a1549c875738edb863cd1140726d461",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/goma_cave_entrance.h": "8c7ef8a055348942db45a36641cf34b88466db2eb63764c48060bc70e7cb212c",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/goma_cave_pillar.h": "e14382ab641f863238c7fba9e253245e5e3f474e0f43dad349302faf041877db",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/goma_cave_pond.h": "08ef9951b65a04c51f7f9405e15ea6930ff90970c40c9c3c8047233168e51587",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/goma_cave_stream.h": "7f3ef86d4f58a3a223e550e20dcb02ac485c02675a73e09f769bbf433762cc56",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/gondowan_cave.h": "accf8e8cbe9a363a27bffeacc576621c332adedfc6eeafdf37712eebb70a9063",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/hammet_palace.h": "a05519b59cb653a687ac6e517c9a50a91e360b37738a3143ff2e281c29a7355b",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/imil.h": "43071fdae61ea7c169a5336f5c5b70651d1fb4ae19e41fc93c810112f413ceb4",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/imil_fuchin_falls.h": "c342397daadabf8850a6019dd96a1a56355117fec888959ac694c76ea57fdc43",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kalay.h": "4669bffe216ce8e59ed5b2889e4a6f1a63a3cd1c9b3eae06a9e2d5bcf3b2f41e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kalay_interiors.h": "35ec181bcecaa11bc4bb8a7be96e8d1fa1b1c923154a16499e9888202a6a347d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kalay_tolbi_docks.h": "823bbaf8e76dff0b4997fd05e53d48e2f6a94ada0eccdf0bba7c5a71ef85a213",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kolima.h": "d313608ac810a13d1f5389d3f9372a4951afe6a588157ac5acc1f68fe886d142",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kolima_forest_cliff.h": "54539b3f1b8bfb6fbaf6b7ad5610101f3fe5c5524cbf10580453c9616627c2c0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kolima_forest_entrance.h": "49d810c9f8c4cf648a1b378250a5ceac1600f52e6e2295a86752c3c9a974d606",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kolima_forest_floodgate.h": "7e3aa0b535434b5c69069b16e217f22c860cd84eac39c73568bdc47b637ee3f9",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kolima_forest_glade.h": "f60ff3b9e1ce59aafd88833c7e794573d486ba37e2bb18971e759889ed28e2f3",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/kolima_forest_tree.h": "24097c787cc7c20ce890e68b1af649aba5b6c029fc3e401dd4820f760b3cf8ee",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/lacquer_rooms_b.h": "8ddf1d44e57ac5292a613cae9d730387fda5129525736fe2048b9d3246adea4f",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/lalivero.h": "b69f2607451bb881a92fd73f1442cf7db4ffd6212cd8fb7f5e6772b9c89ba871",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/lalivero_interiors.h": "982f8876caa9fbf07feb6d512aa6b2c3274f9f09c3a3ad40a000810dec1f1a57",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/lamakan_desert.h": "122ee448223a820e46ee3549ca7fc8afbaa8346787065ecf8101df6a2ae3ae8c",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/lemurian_ship.h": "4a7b69e66d8431d76ed6d37882c8ca680629e92d20e74ffc898c88592bf2b893",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/log_rooms_a.h": "e22c770b58523ce63a2c292b88aa02a31c3226254f1be8f5309b361c458ba6db",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/log_rooms_b.h": "1997fbf654b159704ab8da803a13992c7eeea254bcade0738c5362f55b3611b9",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/log_rooms_c.h": "3edfe806fe256cd92c434348d54e4cdec3d1f63a568f86b66de4bd09d47ae9c1",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/lunpa.h": "21bf13fd4e906d688695ac61559d4f3bb08f9123c38015325181c8cc2263ec2b",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/lunpa_fortress.h": "1b120cdcd449fda5a6be75a070f28c951c47242ceb93e4633ceb36425675ea6e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/mccoy_palace.h": "ca056bd6d8cd1037cdc55bf4aaffd888f191e6dbe65f1392cc3dfe10e0b9e480",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/mccoy_palace_grounds.h": "6db9dee7a62a41a9d3dc574d02cc43d5c125ca10027f2f06198dbcd1db3e3923",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/mercury_lighthouse.h": "274f122826ae194e77caecfb53bed449273047691bba804a48cc3085c17bc99d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/mercury_lighthouse_aerie.h": "38f19fc54f5f824781a9968bcbc1d16ba6327f0b65bf4fa8db520f29fafb29f0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/mercury_lighthouse_entrance.h": "482c225a1acba0bfbd3804fb14e62e4b1d62430b7ca6333a224b8f521f3a21dd",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/mogall_forest.h": "8d4d1360d617aebd9734e3dd9da6d0ef0a32e2cd8e32c2c24c0c1821707fbb8d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/rock_rooms.h": "4c33968087d8422c65d513bb2b0118f8b08a38676a87ef51f331f1ba27b68b7c",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sanctum.h": "1bca4e3d6be56803e595865b746eeee17b2a3b6b4b4d2e62a624ce92f373010e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/ship_rooms.h": "f886ea0ae3aad477e838b8828b4601a5af69f833e58e57fdb4baa9bcdb98a0c0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sol_sanctum_corridor.h": "aa0a7723881337df6c30ea372aa88be68052ae15c7f116d29269fa8ea7c220b9",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sol_sanctum_elemental_star_room.h": "65b360b731a736629b15f060d382aca3d010195947befcb06011e6a7ca50f653",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sol_sanctum_entrance.h": "5b0dd1a745442f692c4f05506a584361163fc30fe48e5bfd92c3b659448b2eed",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sol_sanctum_eruption.h": "b4242ed086ab2cfe064b3ae77baf3729a4710b2b6c58c450cb22973a120add20",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sol_sanctum_luna_sol_rooms.h": "38d5943c1dd94f994fde5ee4623b48d7707f405ff49127a716051ae15bd4340c",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sol_sanctum_maze.h": "16d2823b6a5daa461e83a173523d4bd9d16868b4f878dcd56e90c76db8f82b22",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sol_sanctum_psynergy_stone.h": "49b89802879c8f4f6a5e56d434086548c166e13db1e2b9b0ea333eeccae552f0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/sol_sanctum_statue.h": "73fe4a079a113463b39d96526008c4d30d5f25e11cb0e79a504bd053bacd19c9",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/stone_rooms.h": "20c1954f2e2aabc01efba83534b1502ff48a92002112194530bd0bfc49ee1b8e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/stucco_rooms_b.h": "9d2f0dc7f15c54beb10837b610d54a524636d0fb2e6932b8a60873b83bf03bc5",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/suhalla.h": "3f7b99890789752273d433cb34d94c87853bd576c2958ee34b69045003a9378a",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/suhalla_desert.h": "753e48de4991d2cedf9e7697282a76db77f514c67635453a5848dc659a434c13",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/suhalla_gate.h": "e913f807a219b3ea412e2290a5a4d2da36760fd49ddb765cd3ac39d21261a720",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/timber_rooms_a.h": "1be56e9336a57de2138aa45848e299cc2388e411fde6489645d51d77deca70c9",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/tolbi.h": "21fab8d254acf018d2bd784b156a4225928ab11ddae5594ac1d5123d2fda5b17",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/tolbi_games.h": "86aedc671d2a498267d97bc59687c9ba07037b5e3b5b44c2520ed1fe3e29d2ce",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/tolbi_ship_deck.h": "1345fbf024a4337f5bea2547fa07c2c888a4566bcfc55a51a38d594c3add2cbd",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/tolbi_ship_mast.h": "bfc4646aeaf1d0f6ac87a309ff454fc56dadd65de713b40b5be8c2f4937e15ec",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/tree_rooms.h": "8d28d1ab92fa6f6f0fd610c2d531c70401d2a8e394d3d4c5647ee87ea63bca9a",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/tret_tree_branch.h": "a9e3857f40a5866b124dcbb53d00e51d36e994aaf37713a0c20f0d9ec14fcfba",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/tunnel_ruins.h": "82222ae85a67cb1c968d1891be0db5883cb094fe8ff9ac758dd025539362254f",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/umbral_rift.h": "4a41218bacf38b210eb74cf6dac315279eccbaf26110b06edf07acc4c57aaa0a",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vale.h": "f945c35bc3c8a1a14d65621cbda708012ce78ffd313f739931779a6267032992",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vale_cave.h": "4f48d35a594794c9ffa405160424c176ee17e416937154b69c0afc64a365ab77",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vale_eruption.h": "2feb312fa0f4bd68ef3166f0a0f0a92413b20c7a9e72ae31091a5892496e6de7",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vale_kradens_cottage.h": "b0d62e3f85c32507d55db90a4a727ee79c7a954b13fdd0e60e145a609e71f89d",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vale_plaza.h": "8e8aef8fc73ee32d1fb36520ccafc5423cf3d7db0e7abeb31f96392737742dc2",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vale_stormy_night.h": "4bc57585109221c46991cf3e90032e0a09dac80af81a36aa6ffc6f05bedd881e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vault.h": "6f08aba84b7d62c023636f290a1ee0541c6fb28f1d1a4e5d79acec09a3b17151",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vault_cave.h": "f965c3d4dd3fcec5221bb1615e1b12bd8d46b2c56b25b3887aa38eb883eb26d6",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/vault_revisit.h": "5f35fb4f4f98a87d5c46b960d042ad60fe46e0cfc09591f47de0ed9e48bbee8b",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/venus_lighthouse.h": "094c46032a70a22cd6e49087d7a7712d6f0da5e1e932035267c2d6e19bc0ec41",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/venus_lighthouse_aerie.h": "a7564e4e47cf7a35977409fbfcaa0022dd75d483df9561047a86f12c7b752cab",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/west_lunpa_cave.h": "3c4d9e2155ea89123c428c1b5bd3bfebf8898479c433b146a9ee9e5de4253b0b",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/world_map.h": "f97845479ed13f7e34947a5c64168ea84dda99ca43887302d721bb279d2a979f",
+    "/tmp/ashfall-r349/games/tbs/include/unit/scene/xian.h": "5a9858dcf9e844d04761e8820aaa46a1f35da77c0702fad9609d3e4588874ed0",
+    "/tmp/ashfall-r349/games/tbs/include/unit/shop/shop.h": "4e430125d2749530194d4a9852aeba686062180b44cfc5ee05d15314cbc09389",
+    "/tmp/ashfall-r349/games/tbs/include/unit/sound/empty_callback.h": "3ee45c635cd76a76b60ae296779380d213e5d74b32bffed090f46368b63f319e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/sound/sound.h": "c31e96a699d57db5b44a45032dc7d206b04582058c5b4aa782aef38835699194",
+    "/tmp/ashfall-r349/games/tbs/include/unit/system/resource/metadata_get_record.h": "0855836dd1f898c00cd5f9bd389496206fff58e18f4664fe4bf4984c91287b23",
+    "/tmp/ashfall-r349/games/tbs/include/unit/window/articles.h": "2188bd378947691b6b44a985755e94df1662d4a900a759705f8f6c28a1e3b18e",
+    "/tmp/ashfall-r349/games/tbs/include/unit/window/glyph_arm.h": "f42b0f7c975b4e774c48d5bb499959f57aca484542cbb4b2e784237bc486edb3",
+    "/tmp/ashfall-r349/games/tbs/include/unit/window/message_speed.h": "0c1ab979741d5c2c89a62c14d14e9d191da042dc53cab919c53fb0b103c9f4bc",
+    "/tmp/ashfall-r349/games/tbs/include/unit/window/scales.h": "a4468f257a5fdb1d315c5efd0f3d951de965da1fa96f63618cfb4b4ad3bdc8e7",
+    "/tmp/ashfall-r349/games/tbs/include/unit/window/screens.h": "4686844ca656ee9e008d05e8e54b002ee8790a147013fbd6cc99f19757b1dc99",
+    "/tmp/ashfall-r349/games/tbs/include/unit/window/window.h": "fa8313b7b5eebb3f6ffa5fd79dc2cd22d4b17827d7a5949069085feefa6eb398",
+    "/tmp/ashfall-r349/games/tbs/include/venus_lighthouse_aerie.h": "ee7181a47dce7dec478c459cac4ab78ef2e6d14a4004a9125d40f9a6087cd50a",
+    "/tmp/ashfall-r349/games/tbs/include/version.h": "b069e34fb74c5af942e12823bc0e349de8e9a5239b527fb93b80ab73c5cdbfa3",
+    "/tmp/ashfall-r349/games/tbs/include/window.h": "bbfa39100880c65b8f2f95428cd9e19b69f0c93735d87e2ebf41231cac6987de",
+    "/tmp/ashfall-r349/games/tbs/include/world_map_frame.h": "620f217b1b374b70bd0961b5c38c4d020971845999ffa9e8b6dcd35c350fe01d",
+    "/tmp/ashfall-r349/games/tbs/include/world_map_render_work.h": "ec94cfeb6201f0eb4f75debd7a1499b5ba4b9dd62273cc9f7160ca4307fe5e15",
+    "/tmp/ashfall-r349/games/tbs/include/world_state.h": "d4e1ce4241e800e80108213262686acbadd3c1928de0dee93ab8d46c54fe34e2",
+    "/tmp/ashfall-r349/games/tbs/src/scene/altin.c": "bc06eff8793dd3baacbd5e58b75711c69933f5f83ee97d045a45c7c2a4ac8ec2",
+    "/tmp/ashfall-r349/games/tbs/src/scene/babi_palace.c": "eb4733c5ab3738f01ae428041b4b90a5795747f235ca920ac3cfa02b26458462",
+    "/tmp/ashfall-r349/games/tbs/src/scene/caer_vareth_square_event.inc": "d7f89c0526de392134416607ddbe21dd90f55ce2f60d930f4960139aa633b10b",
+    "/tmp/ashfall-r349/games/tbs/src/scene/eldermere_levy_event.inc": "82562a17cfd81dbe66efa2ed20f2b016fe602f120562a3801a8dc97b290548cd",
+    "/tmp/ashfall-r349/games/tbs/src/scene/forbidden_sanctum.inc": "659d7af4fac97fc327382922cec90c633ab2e9e9f69b8fd7d3cbc297c90f455e",
+    "/tmp/ashfall-r349/games/tbs/src/scene/fuchin_temple.c": "911cfd1fa12dee6484ae53951f4c3527067564f211e25f40884d5a0a5350bf34",
+    "/tmp/ashfall-r349/games/tbs/src/scene/kalay.c": "c9de5dc6867b05df9dbcc3d4f6bb3e7619dc8eb4cd53b7f09c01734e5fb1dfb3",
+    "/tmp/ashfall-r349/games/tbs/src/scene/kalay_tolbi_docks.c": "1c1e99cdf4e9854f3ab560a836347febbad9d9aabe3497d7e6484ac0573bc638",
+    "/tmp/ashfall-r349/games/tbs/src/scene/lalivero.c": "91ba3b0c655e2e6bdcb109fef52c02d269b0763e97dc9cc6e2bb0a12e2bf4048",
+    "/tmp/ashfall-r349/games/tbs/src/scene/northroad.c": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+    "/tmp/ashfall-r349/games/tbs/src/scene/northroad_dispatch.inc": "76a8078a700d89b044140c17f18a89de30fd11a26b228100e22fea1937e0cd80",
+    "/tmp/ashfall-r349/games/tbs/src/scene/northroad_scene_tables.inc": "23cc2df1956bbe2029bcbd261246b5bdf005849e38641277db2a15ea150598cb",
+    "/tmp/ashfall-r349/games/tbs/src/scene/northroad_services.inc": "3a31687e1429b037a58479c7e1a6971a097b50a022d47612b6816ab86595a7a8",
+    "/tmp/ashfall-r349/games/tbs/src/scene/northroad_winter.inc": "3faa7b77d0263abd925d435129623ebf5694c30b40df304592aded893bb90e0b",
+    "/tmp/ashfall-r349/games/tbs/src/scene/nythera_exterior_walkable.inc": "7dd6dc75c14972f51a53e575a1d00b9e0db76f503ceecae61192b402aade7c52",
+    "/tmp/ashfall-r349/games/tbs/src/scene/observatory_desert.inc": "3772ea14d52acdff63e44df1e8181f0e485a60e41868409207f888c0903dd4e7",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_caer_refuge.inc": "5d05b5edf8375ceb12c7f7947a511b908944f6ddf588d50ce2901372dd784856",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_dunrath_records.inc": "efc2c7289593f5fd2528dd95401af71733affc80d9f37657378791161d6a3801",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_eldermere_levy.inc": "8cd2d144502e384da136a6baf4ee53eb329ddb03e5a7c734bef78dd5f05b1476",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_hollow_crown.inc": "1815215a64e477c23df6f296100ea1236973d9a3d88b54a223b10efa4cea51da",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_sepulcher.inc": "ee93a2d9d91fb75902ac63c2348bee4a820947c379184872a9b9b7a8e74f651c",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_varethia_hearing.inc": "f10321e1daefe06900b007c28fccdf89062f1685d406cf669314e66f9bc40297",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_varethia_return.inc": "889a554ad05a988eadc5a7b27488ff873e82e66fe0fd310697df1a38f5e0ee71",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_veylan_dispatch.inc": "188cc5dc8e4d2b57fe8bfbf50282c494f1d7ee3ed5996b9f25d0155c837c5ae3",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_veylan_medical.inc": "c6ba89229f5d9f13359a0c20240750bc72a41c00a1c00746b73d688cc9d3b027",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_veylan_register.inc": "5a33000e0679b82d0455c2a073839e3987e4d1702d00379f4fee2a89732d8c6c",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_veylan_rescue_rigging.inc": "8493eb52d81bef02d0bb16afe5b59ffb7ab4a35a6596f68d4818a1ef075ff9cf",
+    "/tmp/ashfall-r349/games/tbs/src/scene/quest_veylan_signal.inc": "a64dd4dc92003f6e8ec194b61c952769c8110289f8fe9a98b56fb9d73e98c732",
+    "/tmp/ashfall-r349/games/tbs/src/scene/rift_fractured_strips.inc": "39bde10eeb19cc0f9b0c7848a8d9d9ed25900c695d4d7665fcab398affb451c3",
+    "/tmp/ashfall-r349/games/tbs/src/scene/rift_nexus_strips.inc": "eb8bd101fbe624f65f1c6579a59792653119ae617b859d130f3778fb097b0d6a",
+    "/tmp/ashfall-r349/games/tbs/src/scene/suhalla.c": "64bc38e9d4cb1f3c087e289bf4c52495bcce755b5b7a692f09bbb62b8e7a8077",
+    "/tmp/ashfall-r349/games/tbs/src/scene/suhalla_desert.c": "479a44e4309686a2b486278e1d10229a2c9b785626af4d3b0314c8f23348ffff",
+    "/tmp/ashfall-r349/games/tbs/src/scene/suhalla_gate.c": "86a23d721b9443c34961f95c7f79119d16d3ccab6bd8bad0bd9cf4c8a0e6a819",
+    "/tmp/ashfall-r349/games/tbs/src/scene/survey_excavation_scene.inc": "c37ef2c9446c78d76d553b0e50ddf0c1641db9e996749a915fcd7e13e107bce4",
+    "/tmp/ashfall-r349/games/tbs/src/scene/tolbi.c": "6155a1d00799c1d98c359ab16854de88ef75c5e13611eff40f9789ef903839eb",
+    "/tmp/ashfall-r349/games/tbs/src/scene/umbral_rift.c": "977c7d76863bb57708244c8ee6dc8328a20ea690848249e1beae0511c3bfb2b7",
+    "/tmp/ashfall-r349/games/tbs/src/scene/venus_lighthouse.c": "ad8bf8c1ea5312cc598b83ceca040e069dc9bf73024b28145f946331b4be4804",
+    "/tmp/ashfall-r349/games/tbs/src/scene/xian.c": "2f35c2c1cc74305bea88df1cafb4930a4804cbc33d356332fbc5b5b3ea61994e",
+    "/tmp/ashfall-r349/games/tbs/text/en.po": "26f549e4c44d0f56b56706570388cced29bcedde6d34b58dce710773bdbe3fb7",
+    "/tmp/ashfall-r349/tools/dark_story/approved_mystery_prebattle.txt": "38b8164176c55090cf1729e6a126202fbc00eb649c25b96ede2c0f6bc5785ef2",
+    "/tmp/ashfall-r349/tools/dark_story/heart_canon_pass14.json": "a37f2e4d200ca2461ecce890221867aded967d1909f5c87cfc64dc31074a7fbd",
+    "/tmp/ashfall-r349/tools/dark_story/phase118_mystery_leader.tsv": "4370e85c284608203c72e1df8453632bc6632bafd00a36f17c9dd55de2deb5c7"
+  },
+  "changed_inputs": [],
+  "errors": [],
+  "contracts": [
+    {
+      "encounter": "jezera-kegare-lalivero",
+      "witness_flag": "FLAG_JEZERA_KEGARE_LALIVERO_MET",
+      "modeled_set_sites": [
+        [
+          "lalivero.c",
+          "Lalivero_JezeraKegareExchange",
+          2104
+        ]
+      ],
+      "displays": [
+        {
+          "message": "MsgJezeraKegareChallengeMia",
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToKegare",
+          "line": 1937,
+          "flag_required_on_all_modeled_paths": true,
+          "speaker": null,
+          "speaker_binding_matches": null
+        },
+        {
+          "message": "MsgJezeraKegareChallengeKegare",
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToKegare",
+          "line": 1939,
+          "flag_required_on_all_modeled_paths": true,
+          "speaker": null,
+          "speaker_binding_matches": null
+        }
+      ],
+      "problems": [],
+      "unresolved": [],
+      "status": "static_pass"
+    }
+  ],
+  "chronology": [
+    {
+      "id": "jezera-kegare-witness",
+      "encounter": "jezera-kegare-lalivero",
+      "flag": "FLAG_JEZERA_KEGARE_LALIVERO_MET",
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_MOONLIGHT_ATTACK_SEEN",
+        "FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED",
+        "FLAG_WEYARD_KEGARE_LALIVERO_TRUST"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_KEGARE_BEATEN",
+        "FLAG_DARK_KEGARE_MET",
+        "FLAG_DARK_KEGARE_PENDING",
+        "FLAG_DARK_KEGARE_WON",
+        "FLAG_JEZERA_KEGARE_LALIVERO_MET"
+      ],
+      "one_shot": true,
+      "setters": [
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_JezeraKegareExchange",
+          "line": 2104,
+          "modeled_paths": 1,
+          "required_true_unproven": [],
+          "required_false_unproven": []
+        }
+      ],
+      "clear_sites": [],
+      "problems": [],
+      "unresolved": [],
+      "status": "static_pass"
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "jezera-kegare-lalivero",
+      "scene": "lalivero.c",
+      "function": "Lalivero_JezeraKegareExchange",
+      "profiles": [
+        {
+          "character": "isaac",
+          "messages": [
+            "MsgJezeraKegareIsaac",
+            "MsgJezeraKegareIsaacReply"
+          ],
+          "line_count": 2,
+          "words": 26,
+          "mean_words": 13.0,
+          "short_lines": 0,
+          "repeated_lines": [],
+          "trigrams": [
+            "claim mia's name",
+            "for help why",
+            "frightened she stayed",
+            "he thanked you",
+            "he was frightened",
+            "help why claim",
+            "it or not",
+            "like it or",
+            "matters whether you",
+            "mia's name when",
+            "name when you",
+            "she stayed that",
+            "stayed that matters",
+            "thanked you for",
+            "that matters whether",
+            "was frightened she",
+            "when you earned",
+            "whether you like",
+            "why claim mia's",
+            "you earned that",
+            "you for help",
+            "you like it"
+          ]
+        },
+        {
+          "character": "jezera",
+          "messages": [
+            "MsgJezeraKegareJezera",
+            "MsgJezeraKegareScorn",
+            "MsgMoonlightLaliveroAfterVisitor"
+          ],
+          "line_count": 3,
+          "words": 30,
+          "mean_words": 10.0,
+          "short_lines": 0,
+          "repeated_lines": [],
+          "trigrams": [
+            "a familiar face",
+            "approval how utterly",
+            "at last something",
+            "at least try",
+            "could at least",
+            "face you could",
+            "familiar face you",
+            "his approval how",
+            "how utterly beneath",
+            "justify my interest",
+            "last something to",
+            "least try to",
+            "need his approval",
+            "so you survived",
+            "something to justify",
+            "such a familiar",
+            "survived at last",
+            "to be original",
+            "to justify my",
+            "try to be",
+            "utterly beneath you",
+            "you could at",
+            "you need his",
+            "you survived at"
+          ]
+        },
+        {
+          "character": "kegare",
+          "messages": [
+            "MsgJezeraKegareKegare",
+            "MsgJezeraKegareKegareReply",
+            "MsgJezeraKegareRetort"
+          ],
+          "line_count": 3,
+          "words": 40,
+          "mean_words": 13.33,
+          "short_lines": 0,
+          "repeated_lines": [],
+          "trigrams": [
+            "at me isaac",
+            "been glad to",
+            "ever been glad",
+            "glad to see",
+            "has ever been",
+            "he thank me",
+            "her when you",
+            "here has ever",
+            "i am doing",
+            "i know what",
+            "i wore my",
+            "if i wore",
+            "isaac i know",
+            "know what i",
+            "look at me",
+            "man thanked me",
+            "me if i",
+            "me isaac i",
+            "me who here",
+            "my own face",
+            "old man thanked",
+            "see her when",
+            "still see her",
+            "thank me if",
+            "thanked me who",
+            "the old man",
+            "to see you",
+            "what i am",
+            "when you look",
+            "who here has",
+            "wore my own",
+            "would he thank",
+            "you look at",
+            "you still see"
+          ]
+        }
+      ],
+      "overlaps": [
+        {
+          "characters": [
+            "isaac",
+            "jezera"
+          ],
+          "shared_trigrams": []
+        },
+        {
+          "characters": [
+            "isaac",
+            "kegare"
+          ],
+          "shared_trigrams": []
+        },
+        {
+          "characters": [
+            "jezera",
+            "kegare"
+          ],
+          "shared_trigrams": []
+        }
+      ],
+      "unresolved": [],
+      "status": "static_pass",
+      "artistic_status": "not_evaluated"
+    }
+  ],
+  "pairs": [
+    {
+      "characters": [
+        "aja",
+        "ash-jenna"
+      ],
+      "indexed_groups": [
+        {
+          "id": "aja-ash-docks",
+          "kind": "conditional direct conflict",
+          "review": "Ten exact-build diagnostics, one continuous landfall-to-Aja walk; author and natural route acceptance open.",
+          "issue": "Alternate approach, actor footprint and safe-anchor skip coverage remain open; no additional cinematic duel.",
+          "flags": {
+            "FLAG_WEYARD_ASH_DOCKS_DECOY": "0xb87",
+            "FLAG_WEYARD_AJA_ASH_DOCKS_MET": "0xbb0"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "aja",
+        "atropos"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "aja",
+        "heart"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "aja",
+        "isaac"
+      ],
+      "indexed_groups": [
+        {
+          "id": "aja-kegare-xian",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "No dedicated witness flag; relief alone does not establish exchange. Connected southern diagnostic verified, northern navigation and author staging/character review open.",
+          "flags": {
+            "FLAG_WEYARD_AJA_XIAN_BARGAIN": "0xb91"
+          }
+        },
+        {
+          "id": "sarah-aja-tolbi",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "No dedicated exchange flag; future callback needs evidence.",
+          "flags": {
+            "FLAG_WEYARD_SARAH_LIST_REQUEST": "0xa5b",
+            "FLAG_WEYARD_SARAH_LIST_VERIFIED": "0xa5c",
+            "FLAG_WEYARD_SARAH_LIST_CLOSED": "0xa5d"
+          }
+        },
+        {
+          "id": "aja-commander-courtyard",
+          "kind": "conditional character-to-character confrontation",
+          "review": "open",
+          "issue": "R351 final diagnostic close north approach, same-visit appearance and witness-gated Suhalla callback passed; alternate approaches failed intermediate tests and some portrait boxes obscure Aja/captain. Natural route and author visual approval remain open.",
+          "flags": {
+            "FLAG_WEYARD_AJA_COMMANDER_MET": "0xbaf",
+            "FLAG_WEYARD_AJA_SUPPLY_WITNESSED": "0xa1a"
+          }
+        },
+        {
+          "id": "aja-ash-docks",
+          "kind": "conditional direct conflict",
+          "review": "Ten exact-build diagnostics, one continuous landfall-to-Aja walk; author and natural route acceptance open.",
+          "issue": "Alternate approach, actor footprint and safe-anchor skip coverage remain open; no additional cinematic duel.",
+          "flags": {
+            "FLAG_WEYARD_ASH_DOCKS_DECOY": "0xb87",
+            "FLAG_WEYARD_AJA_ASH_DOCKS_MET": "0xbb0"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "aja",
+        "ivan"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "aja",
+        "jezera"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "aja",
+        "kegare"
+      ],
+      "indexed_groups": [
+        {
+          "id": "aja-kegare-xian",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "No dedicated witness flag; relief alone does not establish exchange. Connected southern diagnostic verified, northern navigation and author staging/character review open.",
+          "flags": {
+            "FLAG_WEYARD_AJA_XIAN_BARGAIN": "0xb91"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "aja",
+        "mystery"
+      ],
+      "indexed_groups": [
+        {
+          "id": "aja-commander-courtyard",
+          "kind": "conditional character-to-character confrontation",
+          "review": "open",
+          "issue": "R351 final diagnostic close north approach, same-visit appearance and witness-gated Suhalla callback passed; alternate approaches failed intermediate tests and some portrait boxes obscure Aja/captain. Natural route and author visual approval remain open.",
+          "flags": {
+            "FLAG_WEYARD_AJA_COMMANDER_MET": "0xbaf",
+            "FLAG_WEYARD_AJA_SUPPLY_WITNESSED": "0xa1a"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "aja",
+        "sarah"
+      ],
+      "indexed_groups": [
+        {
+          "id": "sarah-aja-tolbi",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "No dedicated exchange flag; future callback needs evidence.",
+          "flags": {
+            "FLAG_WEYARD_SARAH_LIST_REQUEST": "0xa5b",
+            "FLAG_WEYARD_SARAH_LIST_VERIFIED": "0xa5c",
+            "FLAG_WEYARD_SARAH_LIST_CLOSED": "0xa5d"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "aja",
+        "wraith"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "atropos"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "heart"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "isaac"
+      ],
+      "indexed_groups": [
+        {
+          "id": "sarah-ash-lalivero",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "R340 relocated Ash to open lane; connected diagnostic witness, follow-up, no-witness and departed controls pass. Alternate approach, full visual/author review and natural arrival remain open.",
+          "flags": {
+            "FLAG_DARK_SARAH_LALIVERO_FOUGHT": "0x8ee",
+            "FLAG_DARK_ASH_JENNA_TOLBI": "0x88d",
+            "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": "0xbb4",
+            "FLAG_SARAH_ASH_FOLLOWUP_DONE": "0xbb5"
+          }
+        },
+        {
+          "id": "aja-ash-docks",
+          "kind": "conditional direct conflict",
+          "review": "Ten exact-build diagnostics, one continuous landfall-to-Aja walk; author and natural route acceptance open.",
+          "issue": "Alternate approach, actor footprint and safe-anchor skip coverage remain open; no additional cinematic duel.",
+          "flags": {
+            "FLAG_WEYARD_ASH_DOCKS_DECOY": "0xb87",
+            "FLAG_WEYARD_AJA_ASH_DOCKS_MET": "0xbb0"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "ivan"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "jezera"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "kegare"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "mystery"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "sarah"
+      ],
+      "indexed_groups": [
+        {
+          "id": "sarah-ash-lalivero",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "R340 relocated Ash to open lane; connected diagnostic witness, follow-up, no-witness and departed controls pass. Alternate approach, full visual/author review and natural arrival remain open.",
+          "flags": {
+            "FLAG_DARK_SARAH_LALIVERO_FOUGHT": "0x8ee",
+            "FLAG_DARK_ASH_JENNA_TOLBI": "0x88d",
+            "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": "0xbb4",
+            "FLAG_SARAH_ASH_FOLLOWUP_DONE": "0xbb5"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "ash-jenna",
+        "wraith"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "atropos",
+        "heart"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "atropos",
+        "isaac"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "atropos",
+        "ivan"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "atropos",
+        "jezera"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "atropos",
+        "kegare"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "atropos",
+        "mystery"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "atropos",
+        "sarah"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "atropos",
+        "wraith"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "heart",
+        "isaac"
+      ],
+      "indexed_groups": [
+        {
+          "id": "heart-pair-first",
+          "kind": "alternate first contact",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+          }
+        },
+        {
+          "id": "heart-pair-kalay",
+          "kind": "conditional reunion",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+            "FLAG_WEYARD_PAIR_KALAY": "0xa23",
+            "FLAG_WEYARD_PAIR_SURVEY": "0xa26"
+          }
+        },
+        {
+          "id": "heart-pair-tunnel",
+          "kind": "optional investigation",
+          "review": "open",
+          "issue": "Review Isaac\u2019s agency in this existing scene; do not silently rewrite.",
+          "flags": {
+            "FLAG_WEYARD_PAIR_SURVEY": "0xa26",
+            "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+            "FLAG_WEYARD_FRAGMENT_WITNESSED": "0xa2d",
+            "FLAG_WEYARD_TUNNEL_DISTURBANCE": "0xa29"
+          }
+        },
+        {
+          "id": "heart-private-return",
+          "kind": "optional return",
+          "review": "open",
+          "issue": "Review existing confidence dialogue for Chalis voice; no protected edits without review.",
+          "flags": {
+            "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+            "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+            "FLAG_WEYARD_HEART_MAP_WITNESSED": "0xa1f"
+          }
+        },
+        {
+          "id": "heart-pair-break",
+          "kind": "conditional confrontation",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_KALAY": "0xa23",
+            "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+            "FLAG_WEYARD_PAIR_BREAK": "0xa35"
+          }
+        },
+        {
+          "id": "sarah-heart-survey",
+          "kind": "optional meeting",
+          "review": "open",
+          "issue": "Round225 implemented hostile recognition, Isaac response and reciprocal Sarah/Isaac dialogue; author characterization, visual review and natural progression remain open.",
+          "flags": {
+            "FLAG_SURVEY_CREW_TOOLS_RETURNED": "0xa6e",
+            "FLAG_WEYARD_SURVEY_CHANNEL_COMPARED": "0xb02",
+            "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+            "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+            "FLAG_DARK_SARAH_FOUGHT": "0x8e5",
+            "FLAG_COLOSSO_OVER": "0x950",
+            "FLAG_DARK_HEART_MET": "0xa0e",
+            "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+            "FLAG_SURVEY_SARAH_HEART_MET": "0xb9e"
+          }
+        },
+        {
+          "id": "heart-desert-contact",
+          "kind": "conditional road contact",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_COLOSSO_OVER": "0x950",
+            "FLAG_WEYARD_HEART_DESERT_CONTACT": "0xb1a",
+            "FLAG_WEYARD_HEART_DESERT_WARN": "0xb1b"
+          }
+        },
+        {
+          "id": "heart-desert-duel",
+          "kind": "optional confrontation and battle",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_DARK_HEART_MET": "0xa0e",
+            "FLAG_DARK_HEART_FOUGHT": "0xa00",
+            "FLAG_DARK_HEART_BEATEN": "0xa01",
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+            "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+            "FLAG_DARK_MYSTERY_DONE": "0x8db"
+          }
+        },
+        {
+          "id": "rift-pair-echoes",
+          "kind": "echoes, not physical meetings",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_DARK_RIFT_PAIR_FOUNTAIN": "0x8de",
+            "FLAG_DARK_RIFT_PAIR_MAZE": "0x8df",
+            "FLAG_DARK_RIFT_PAIR_MEMORY": "0x8f1"
+          }
+        },
+        {
+          "id": "rift-throne",
+          "kind": "optional live confrontation and aftermath",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+            "FLAG_DARK_HEART_MET": "0xa0e",
+            "FLAG_DARK_HEART_BEATEN": "0xa01",
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "heart",
+        "ivan"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "heart",
+        "jezera"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "heart",
+        "kegare"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "heart",
+        "mystery"
+      ],
+      "indexed_groups": [
+        {
+          "id": "heart-pair-first",
+          "kind": "alternate first contact",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+          }
+        },
+        {
+          "id": "heart-pair-kalay",
+          "kind": "conditional reunion",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+            "FLAG_WEYARD_PAIR_KALAY": "0xa23",
+            "FLAG_WEYARD_PAIR_SURVEY": "0xa26"
+          }
+        },
+        {
+          "id": "heart-pair-tunnel",
+          "kind": "optional investigation",
+          "review": "open",
+          "issue": "Review Isaac\u2019s agency in this existing scene; do not silently rewrite.",
+          "flags": {
+            "FLAG_WEYARD_PAIR_SURVEY": "0xa26",
+            "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+            "FLAG_WEYARD_FRAGMENT_WITNESSED": "0xa2d",
+            "FLAG_WEYARD_TUNNEL_DISTURBANCE": "0xa29"
+          }
+        },
+        {
+          "id": "heart-pair-break",
+          "kind": "conditional confrontation",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_KALAY": "0xa23",
+            "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+            "FLAG_WEYARD_PAIR_BREAK": "0xa35"
+          }
+        },
+        {
+          "id": "rift-pair-echoes",
+          "kind": "echoes, not physical meetings",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_DARK_RIFT_PAIR_FOUNTAIN": "0x8de",
+            "FLAG_DARK_RIFT_PAIR_MAZE": "0x8df",
+            "FLAG_DARK_RIFT_PAIR_MEMORY": "0x8f1"
+          }
+        },
+        {
+          "id": "rift-throne",
+          "kind": "optional live confrontation and aftermath",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+            "FLAG_DARK_HEART_MET": "0xa0e",
+            "FLAG_DARK_HEART_BEATEN": "0xa01",
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "heart",
+        "sarah"
+      ],
+      "indexed_groups": [
+        {
+          "id": "sarah-heart-survey",
+          "kind": "optional meeting",
+          "review": "open",
+          "issue": "Round225 implemented hostile recognition, Isaac response and reciprocal Sarah/Isaac dialogue; author characterization, visual review and natural progression remain open.",
+          "flags": {
+            "FLAG_SURVEY_CREW_TOOLS_RETURNED": "0xa6e",
+            "FLAG_WEYARD_SURVEY_CHANNEL_COMPARED": "0xb02",
+            "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+            "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+            "FLAG_DARK_SARAH_FOUGHT": "0x8e5",
+            "FLAG_COLOSSO_OVER": "0x950",
+            "FLAG_DARK_HEART_MET": "0xa0e",
+            "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+            "FLAG_SURVEY_SARAH_HEART_MET": "0xb9e"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "heart",
+        "wraith"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "isaac",
+        "ivan"
+      ],
+      "indexed_groups": [
+        {
+          "id": "wraith-maze-spoken",
+          "kind": "optional spoken encounter",
+          "review": "R346 exact source indexed; optional diagnostic coverage, not natural acceptance",
+          "issue": null,
+          "flags": {
+            "FLAG_RIFT_WRAITH_APPROACHED": "0xb44",
+            "FLAG_DARK_RIFT_KARIS_BEATEN": "0x919"
+          }
+        },
+        {
+          "id": "wraith-ritual-greeting",
+          "kind": "conditional reunion or first spoken contact",
+          "review": "R346 revised callback, three seeded native greeting variants reach battle; natural connected route and author review open",
+          "issue": null,
+          "flags": {
+            "FLAG_RIFT_WRAITH_APPROACHED": "0xb44",
+            "FLAG_RIFT_WRAITH_GLIMPSED": "0xb43",
+            "FLAG_DARK_RIFT_KARIS_FOUGHT": "0x918",
+            "FLAG_DARK_RIFT_KARIS_BEATEN": "0x919"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "isaac",
+        "jezera"
+      ],
+      "indexed_groups": [
+        {
+          "id": "jezera-nythera-first",
+          "kind": "conditional first physical encounter",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+          }
+        },
+        {
+          "id": "jezera-veylan-aid",
+          "kind": "conditional aid with choice",
+          "review": "open",
+          "issue": "Natural traversal, independent recurring actions/relationships, alternate approach staging and visual acceptance remain open.",
+          "flags": {
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa",
+            "FLAG_MOONLIGHT_VISITOR_AID": "0xcfb"
+          }
+        },
+        {
+          "id": "jezera-suhalla-healing",
+          "kind": "conditional optional observation of wounded guard",
+          "review": "open",
+          "issue": "Native seeded branch controls passed; full connected earned treatment route, alternate approach, moving shot and author approval remain open. Lower textbox partially obscures east guard.",
+          "flags": {
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa",
+            "FLAG_SUHALLA_GATE_ATTACK_SEEN": "0x89f",
+            "FLAG_WEYARD_GATE_PLY_AID": "0xa7c"
+          }
+        },
+        {
+          "id": "jezera-sarah-tolbi",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "R352 both approach directions, same-scene repeat and native Save/Continue passed; independent fresh-entry controls restore original position. Full natural campaign access, later consequence, boundary review and author visual approval remain open. No relation to Aja or Kegare beyond actual witness.",
+          "flags": {
+            "FLAG_JEZERA_SARAH_TOLBI_MET": "0xbba",
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+          }
+        },
+        {
+          "id": "jezera-kegare-lalivero",
+          "kind": "conditional direct exchange and later Mia callback",
+          "review": "open",
+          "issue": "R354 six final native diagnostics/66 steps: witnessed exchange, same-map native Continue and repeat, never-met and unearned trust controls, witnessed first challenge with and without Mogall, unwitnessed challenge to battle entry. Callback samples read back; battle unit validation, victory, connected earned prior trust and subsequent challenge route, alternate talk approaches and full visual review remain open.",
+          "flags": {
+            "FLAG_JEZERA_KEGARE_LALIVERO_MET": "0xbbb",
+            "FLAG_WEYARD_KEGARE_LALIVERO_TRUST": "0xa2b",
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "isaac",
+        "kegare"
+      ],
+      "indexed_groups": [
+        {
+          "id": "aja-kegare-xian",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "No dedicated witness flag; relief alone does not establish exchange. Connected southern diagnostic verified, northern navigation and author staging/character review open.",
+          "flags": {
+            "FLAG_WEYARD_AJA_XIAN_BARGAIN": "0xb91"
+          }
+        },
+        {
+          "id": "jezera-kegare-lalivero",
+          "kind": "conditional direct exchange and later Mia callback",
+          "review": "open",
+          "issue": "R354 six final native diagnostics/66 steps: witnessed exchange, same-map native Continue and repeat, never-met and unearned trust controls, witnessed first challenge with and without Mogall, unwitnessed challenge to battle entry. Callback samples read back; battle unit validation, victory, connected earned prior trust and subsequent challenge route, alternate talk approaches and full visual review remain open.",
+          "flags": {
+            "FLAG_JEZERA_KEGARE_LALIVERO_MET": "0xbbb",
+            "FLAG_WEYARD_KEGARE_LALIVERO_TRUST": "0xa2b",
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "isaac",
+        "mystery"
+      ],
+      "indexed_groups": [
+        {
+          "id": "heart-pair-first",
+          "kind": "alternate first contact",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+          }
+        },
+        {
+          "id": "heart-pair-kalay",
+          "kind": "conditional reunion",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+            "FLAG_WEYARD_PAIR_KALAY": "0xa23",
+            "FLAG_WEYARD_PAIR_SURVEY": "0xa26"
+          }
+        },
+        {
+          "id": "heart-pair-tunnel",
+          "kind": "optional investigation",
+          "review": "open",
+          "issue": "Review Isaac\u2019s agency in this existing scene; do not silently rewrite.",
+          "flags": {
+            "FLAG_WEYARD_PAIR_SURVEY": "0xa26",
+            "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+            "FLAG_WEYARD_FRAGMENT_WITNESSED": "0xa2d",
+            "FLAG_WEYARD_TUNNEL_DISTURBANCE": "0xa29"
+          }
+        },
+        {
+          "id": "heart-pair-break",
+          "kind": "conditional confrontation",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_WEYARD_PAIR_KALAY": "0xa23",
+            "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+            "FLAG_WEYARD_PAIR_BREAK": "0xa35"
+          }
+        },
+        {
+          "id": "rift-pair-echoes",
+          "kind": "echoes, not physical meetings",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_DARK_RIFT_PAIR_FOUNTAIN": "0x8de",
+            "FLAG_DARK_RIFT_PAIR_MAZE": "0x8df",
+            "FLAG_DARK_RIFT_PAIR_MEMORY": "0x8f1"
+          }
+        },
+        {
+          "id": "rift-throne",
+          "kind": "optional live confrontation and aftermath",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+            "FLAG_DARK_HEART_MET": "0xa0e",
+            "FLAG_DARK_HEART_BEATEN": "0xa01",
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+          }
+        },
+        {
+          "id": "mystery-venus",
+          "kind": "optional solo confrontation; Heart discussed, not present",
+          "review": "source-indexed; visual/natural acceptance not inferred",
+          "issue": null,
+          "flags": {
+            "FLAG_DARK_MYSTERY_DONE": "0x8db",
+            "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+            "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+            "FLAG_WEYARD_MYSTERY_ROAD_MET": "0xb1c",
+            "FLAG_DARK_HEART_MET": "0xa0e",
+            "FLAG_DARK_HEART_BEATEN": "0xa01"
+          }
+        },
+        {
+          "id": "aja-commander-courtyard",
+          "kind": "conditional character-to-character confrontation",
+          "review": "open",
+          "issue": "R351 final diagnostic close north approach, same-visit appearance and witness-gated Suhalla callback passed; alternate approaches failed intermediate tests and some portrait boxes obscure Aja/captain. Natural route and author visual approval remain open.",
+          "flags": {
+            "FLAG_WEYARD_AJA_COMMANDER_MET": "0xbaf",
+            "FLAG_WEYARD_AJA_SUPPLY_WITNESSED": "0xa1a"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "isaac",
+        "sarah"
+      ],
+      "indexed_groups": [
+        {
+          "id": "sarah-heart-survey",
+          "kind": "optional meeting",
+          "review": "open",
+          "issue": "Round225 implemented hostile recognition, Isaac response and reciprocal Sarah/Isaac dialogue; author characterization, visual review and natural progression remain open.",
+          "flags": {
+            "FLAG_SURVEY_CREW_TOOLS_RETURNED": "0xa6e",
+            "FLAG_WEYARD_SURVEY_CHANNEL_COMPARED": "0xb02",
+            "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+            "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+            "FLAG_DARK_SARAH_FOUGHT": "0x8e5",
+            "FLAG_COLOSSO_OVER": "0x950",
+            "FLAG_DARK_HEART_MET": "0xa0e",
+            "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+            "FLAG_SURVEY_SARAH_HEART_MET": "0xb9e"
+          }
+        },
+        {
+          "id": "sarah-aja-tolbi",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "No dedicated exchange flag; future callback needs evidence.",
+          "flags": {
+            "FLAG_WEYARD_SARAH_LIST_REQUEST": "0xa5b",
+            "FLAG_WEYARD_SARAH_LIST_VERIFIED": "0xa5c",
+            "FLAG_WEYARD_SARAH_LIST_CLOSED": "0xa5d"
+          }
+        },
+        {
+          "id": "sarah-ash-lalivero",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "R340 relocated Ash to open lane; connected diagnostic witness, follow-up, no-witness and departed controls pass. Alternate approach, full visual/author review and natural arrival remain open.",
+          "flags": {
+            "FLAG_DARK_SARAH_LALIVERO_FOUGHT": "0x8ee",
+            "FLAG_DARK_ASH_JENNA_TOLBI": "0x88d",
+            "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": "0xbb4",
+            "FLAG_SARAH_ASH_FOLLOWUP_DONE": "0xbb5"
+          }
+        },
+        {
+          "id": "jezera-sarah-tolbi",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "R352 both approach directions, same-scene repeat and native Save/Continue passed; independent fresh-entry controls restore original position. Full natural campaign access, later consequence, boundary review and author visual approval remain open. No relation to Aja or Kegare beyond actual witness.",
+          "flags": {
+            "FLAG_JEZERA_SARAH_TOLBI_MET": "0xbba",
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "isaac",
+        "wraith"
+      ],
+      "indexed_groups": [
+        {
+          "id": "wraith-maze-spoken",
+          "kind": "optional spoken encounter",
+          "review": "R346 exact source indexed; optional diagnostic coverage, not natural acceptance",
+          "issue": null,
+          "flags": {
+            "FLAG_RIFT_WRAITH_APPROACHED": "0xb44",
+            "FLAG_DARK_RIFT_KARIS_BEATEN": "0x919"
+          }
+        },
+        {
+          "id": "wraith-ritual-greeting",
+          "kind": "conditional reunion or first spoken contact",
+          "review": "R346 revised callback, three seeded native greeting variants reach battle; natural connected route and author review open",
+          "issue": null,
+          "flags": {
+            "FLAG_RIFT_WRAITH_APPROACHED": "0xb44",
+            "FLAG_RIFT_WRAITH_GLIMPSED": "0xb43",
+            "FLAG_DARK_RIFT_KARIS_FOUGHT": "0x918",
+            "FLAG_DARK_RIFT_KARIS_BEATEN": "0x919"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "ivan",
+        "jezera"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ivan",
+        "kegare"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ivan",
+        "mystery"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ivan",
+        "sarah"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "ivan",
+        "wraith"
+      ],
+      "indexed_groups": [
+        {
+          "id": "wraith-maze-spoken",
+          "kind": "optional spoken encounter",
+          "review": "R346 exact source indexed; optional diagnostic coverage, not natural acceptance",
+          "issue": null,
+          "flags": {
+            "FLAG_RIFT_WRAITH_APPROACHED": "0xb44",
+            "FLAG_DARK_RIFT_KARIS_BEATEN": "0x919"
+          }
+        },
+        {
+          "id": "wraith-ritual-greeting",
+          "kind": "conditional reunion or first spoken contact",
+          "review": "R346 revised callback, three seeded native greeting variants reach battle; natural connected route and author review open",
+          "issue": null,
+          "flags": {
+            "FLAG_RIFT_WRAITH_APPROACHED": "0xb44",
+            "FLAG_RIFT_WRAITH_GLIMPSED": "0xb43",
+            "FLAG_DARK_RIFT_KARIS_FOUGHT": "0x918",
+            "FLAG_DARK_RIFT_KARIS_BEATEN": "0x919"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "jezera",
+        "kegare"
+      ],
+      "indexed_groups": [
+        {
+          "id": "jezera-kegare-lalivero",
+          "kind": "conditional direct exchange and later Mia callback",
+          "review": "open",
+          "issue": "R354 six final native diagnostics/66 steps: witnessed exchange, same-map native Continue and repeat, never-met and unearned trust controls, witnessed first challenge with and without Mogall, unwitnessed challenge to battle entry. Callback samples read back; battle unit validation, victory, connected earned prior trust and subsequent challenge route, alternate talk approaches and full visual review remain open.",
+          "flags": {
+            "FLAG_JEZERA_KEGARE_LALIVERO_MET": "0xbbb",
+            "FLAG_WEYARD_KEGARE_LALIVERO_TRUST": "0xa2b",
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "jezera",
+        "mystery"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "jezera",
+        "sarah"
+      ],
+      "indexed_groups": [
+        {
+          "id": "jezera-sarah-tolbi",
+          "kind": "conditional direct exchange",
+          "review": "open",
+          "issue": "R352 both approach directions, same-scene repeat and native Save/Continue passed; independent fresh-entry controls restore original position. Full natural campaign access, later consequence, boundary review and author visual approval remain open. No relation to Aja or Kegare beyond actual witness.",
+          "flags": {
+            "FLAG_JEZERA_SARAH_TOLBI_MET": "0xbba",
+            "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+          }
+        }
+      ],
+      "status": "indexed_not_proven"
+    },
+    {
+      "characters": [
+        "jezera",
+        "wraith"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "kegare",
+        "mystery"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "kegare",
+        "sarah"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "kegare",
+        "wraith"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "mystery",
+        "sarah"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "mystery",
+        "wraith"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    },
+    {
+      "characters": [
+        "sarah",
+        "wraith"
+      ],
+      "indexed_groups": [],
+      "status": "unaudited"
+    }
+  ],
+  "indexed_encounters": 23,
+  "coverage_remaining": [
+    "Audit every Aja, Ash Jenna, Kegare, Sarah, Jezera and other original-character scene and all pairwise relationships beyond indexed meetings.",
+    "Audit Heart\u2019s earlier confidence and optional return variants for current characterization; verify exact player knowledge of Matthew before writing callbacks.",
+    "Fix Sarah\u2013Heart Survey encounter: acknowledge established prior meetings, preserve Sarah relationship and all gating; native and visual retest required."
+  ],
+  "native_status": "unverified",
+  "author_acceptance": "not_evaluated",
+  "note": "Selected scene C-flow only; no global setter exclusivity, inferred chronology beyond explicit modeled markers, semantic dialogue or complete encounter coverage claim."
+}

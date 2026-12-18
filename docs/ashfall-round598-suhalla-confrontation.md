@@ -1,0 +1,3 @@
+# R598 — mandatory Suhalla Ash Jenna confrontation
+
+Preserve Claude's approved narrative cut/merge list: the existing Suhalla confrontation becomes mandatory, not a gratuitous extra encounter. Medicine destruction, Isaac's recall and Mia's prioritization of the wounded soldier precede the battle. Separate fresh, legacy, defeat and retry seeded native reports passed on the R598 build. See `round598-evidence/final-*.json` for exact build identities. Eventforge plan checked. Nine host tests passed; two historical comparison tests could not run because their pinned revisions (53187e34eb and 09c1b067e4) are absent from recovered ancestry. Natural progression and author review remain open; preserve Vale superboss and other encounters.

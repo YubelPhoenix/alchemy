@@ -1,0 +1,80 @@
+{
+  "name": "R358 Lamakan witnessed",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertManticore",
+    "entrance": 3,
+    "xz": [
+      168,
+      248
+    ],
+    "flags": [
+      "0x881",
+      "0xa20",
+      "0x3",
+      "0x89f",
+      "0x8e2",
+      "0xbc0"
+    ],
+    "clear": [
+      "0x8b9",
+      "0x90a",
+      "0xa07"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x8b9": 0,
+          "0xbc0": 1
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x8b9": 1
+        }
+      },
+      "max": 30,
+      "wait": 1.0,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x8b9": 1,
+          "0xbc0": 1,
+          "0x90a": 0
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    }
+  ]
+}

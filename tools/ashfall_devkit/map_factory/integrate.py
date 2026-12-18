@@ -64,18 +64,23 @@ def numeric_rows(text):
     return [[int(v) for v in r.split(',')] for r in re.findall(r'\{\{([^{}]+)\}\}', m[1])]
 
 
-def stage_maps(stage, plan, base):
+def stage_maps(stage, plan, base, *, prov_root=None, detached_map_review=False):
     """Build and register each map spec; returns {spec id: gMaps row index}."""
+    if detached_map_review:
+        mapfab.need(set(plan) == {'maps'}, 'detached registration is map-only')
     rows = {}
     entries = mapfab.viewer.directory(stage.read(DIRECTORY)); first = entries.index('Field_Map001')
     nmaps = len(numeric_rows(stage.read(MAPS_C)))
     for i, rel in enumerate(plan.get('maps', [])):
-        spec = json.loads((base / rel).read_text()); b = mapfab.Builder(spec); b.build()
+        spec = json.loads((base / rel).read_text())
+        mapfab.need(detached_map_review or not spec.get('generator', {}).get('architecture'), 'detached architectural spec requires runtime integration review')
+        mapfab.need(spec['id'] not in rows, 'duplicate map id in registration batch')
+        b = mapfab.Builder(spec); b.build()
         label = 'Field_Fab' + spec['label']; d = f'{mapfab.MAPDIR}/{mapfab.dirname(spec)}'
         mapfab.need(not (ROOT / d).exists(), f'{d} already exists (integrated before? roll back or rename the spec)')
         mapfab.need(label not in entries, f'{label} already in the resource directory')
         with tempfile.TemporaryDirectory() as t:
-            mapfab.write_output(spec, b, Path(t))
+            mapfab.write_output(spec, b, Path(t), prov_root=prov_root)
             for f in sorted(os.listdir(t)):
                 if f.endswith('.png'):                     # a composite's palette and sheets (binary)
                     stage.binary = getattr(stage, 'binary', {}); stage.binary[f'{d}/{f}'] = Path(t, f).read_bytes()
@@ -150,6 +155,7 @@ def stage_quest(stage, plan):
 
 def build_stage(plan_path):
     plan = json.loads(Path(plan_path).read_text()); base = Path(plan_path).resolve().parent
+    mapfab.need(not plan.get('architecture_review_only'), 'detached architectural review cannot be integrated; author runtime gates and interactions first')
     stage = Stage(); rows = stage_maps(stage, plan, base); stage_scenes(stage, plan, rows); stage_quest(stage, plan)
     return plan, stage, rows
 
@@ -173,29 +179,35 @@ def validate_tree(plan, rows):
 
 
 def apply(plan_path):
+    """Write everything or nothing. The journal, with every original saved, is on disk before the first file changes, so even
+    a killed process can be undone with `rollback JOURNAL.json`; any failure or interrupt here undoes itself."""
     plan, stage, rows = build_stage(plan_path); plan['_base'] = str(Path(plan_path).resolve().parent)
-    changed = stage.changed()
+    changed = stage.changed(); binary = getattr(stage, 'binary', {})
+    content = {rel: new.encode('utf-8') for rel, new in changed.items()} | dict(binary)
     jdir = ROOT / 'out/mapfab_journal'; jdir.mkdir(parents=True, exist_ok=True)
-    journal = dict(plan=str(plan_path), time=time.strftime('%Y-%m-%dT%H:%M:%S'), created=[], modified={}, after={})
-    backup = jdir / f'integrate-{plan["id"]}-{int(time.time())}'; backup.mkdir()
-    for rel, new in changed.items():
+    backup = Path(tempfile.mkdtemp(prefix=f'integrate-{plan["id"]}-{int(time.time())}-', dir=jdir))
+    journal = dict(plan=str(plan_path), time=time.strftime('%Y-%m-%dT%H:%M:%S'), created=[], modified={},
+                   after={rel: hashlib.sha256(data).hexdigest() for rel, data in content.items()})
+    for rel in content:
         p = ROOT / rel
         if not p.exists():
             journal['created'].append(rel)
         else:
             (backup / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, backup / rel); journal['modified'][rel] = str(backup / rel)
-    for rel, new in changed.items():
-        p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_name(p.name + '.mapfab-tmp'); tmp.write_text(new, encoding='utf-8'); os.replace(tmp, p)
-        journal['after'][rel] = sha(p)
-    for rel, data in getattr(stage, 'binary', {}).items():            # new files only (a new map folder)
-        p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data)
-        journal['created'].append(rel); journal['after'][rel] = sha(p)
-    jpath = backup.with_suffix('.json'); jpath.write_text(json.dumps(journal, indent=1))
+    jpath = backup.with_name(backup.name + '.json'); jpath.write_text(json.dumps(journal, indent=1))
     try:
+        for rel, data in content.items():
+            p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True)
+            tmp = p.with_name(p.name + '.mapfab-tmp')
+            try:
+                tmp.write_bytes(data); os.replace(tmp, p)
+            finally:
+                tmp.unlink(missing_ok=True)
         report = validate_tree(plan, rows)
-    except Exception as e:                                             # any failure: undo everything
+    except BaseException as e:                                         # SystemExit and Ctrl-C included: undo everything
         rollback(jpath, force=True)
+        if isinstance(e, KeyboardInterrupt):
+            raise
         return dict(status='failed', error=f'{type(e).__name__}: {e}', rolled_back=True)
     return dict(status='applied', journal=str(jpath), rows=rows, files=sorted(changed), maps=report,
                 next=['make tbs-en (or push a dev/*-verify branch: CI builds it)', 'emulator scenario through the runner'])
@@ -205,8 +217,8 @@ def rollback(jpath, force=False):
     j = json.loads(Path(jpath).read_text()); edited = []
     for rel, h in j['after'].items():
         p = ROOT / rel
-        if p.exists() and sha(p) != h:
-            edited.append(rel)
+        if p.exists() and sha(p) != h and not (rel in j['modified'] and sha(p) == sha(j['modified'][rel])):
+            edited.append(rel)                                         # neither what apply wrote nor the original
     if edited and not force:
         return dict(status='refused', reason='files changed since apply; restore by hand or pass --force', edited=edited)
     for rel, bak in j['modified'].items():

@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "name": "R484 original town source composition survey",
+  "comparisons": [],
+  "spatial_reviews": [
+    {
+      "id": "196-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "210-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "210-source.png",
+          "sha256": "8c6bdcd0513b0e8810a8fe0ccec7c858300df8f18ed53d0385b1357b97b05ba5"
+        },
+        "rect": [
+          0,
+          0,
+          480,
+          416
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "216-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "216-source.png",
+          "sha256": "ee03e0f0958a4ac2e26b39883ecf47496ab209c9c888597a237b0baa8bedfc13"
+        },
+        "rect": [
+          0,
+          0,
+          480,
+          384
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "225-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "225-source.png",
+          "sha256": "7c1de2fd1c6baac26bfc78a4b467551857f2a91efa5df9c9626eb1b35e937d53"
+        },
+        "rect": [
+          0,
+          0,
+          608,
+          384
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "230-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "230-source.png",
+          "sha256": "3d5a346092a727711c279ce8ad52c20c70644ac9c07c39c813b1b3dc364c9a70"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          512
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "232-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "232-source.png",
+          "sha256": "fc9c47cb2087d81209196e35dbed467f5ee861d5931e41feba3848dda32dc508"
+        },
+        "rect": [
+          0,
+          0,
+          544,
+          480
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "244-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "244-source.png",
+          "sha256": "4f3079a4b975272a05c4344898860db15066000b24cf20b51c5e93f352a756a6"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          480
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "265-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "265-source.png",
+          "sha256": "349a7e71dbc216a0841c7b39db005cb0f013dd2dce359093d2634a2369ac3a15"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          512
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "273-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "273-source.png",
+          "sha256": "c8ea5859a5cd00acb72fc89a50423a10435cfb914ce133b7c20a8fa5e7efc2e3"
+        },
+        "rect": [
+          0,
+          0,
+          672,
+          544
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    },
+    {
+      "id": "280-town",
+      "reference": {
+        "image": {
+          "path": "196-source.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          0,
+          0,
+          576,
+          656
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "280-source.png",
+          "sha256": "f4442ade7c3f24feca51f340d21625670c71fdcac086ecf60688fd21692f37d5"
+        },
+        "rect": [
+          0,
+          0,
+          832,
+          608
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 3,
+      "max_window_unique": 2,
+      "limits": {
+        "largest_low_variety_patch_share": 0.1,
+        "repeated_motif_share": 0.1,
+        "reflected_pair_share": 0.1
+      },
+      "context": "Full source map, compared to Alderwatch for triage only; R405 exploratory relative thresholds; no artistic or native acceptance."
+    }
+  ]
+}

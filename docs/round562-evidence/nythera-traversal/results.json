@@ -1,0 +1,2107 @@
+{
+  "round": 562,
+  "scope": "Claude Nythera step-fix on combined R562 candidate; seeded diagnostics, no author acceptance",
+  "tests": [
+    {
+      "id": "bridge-lower",
+      "scenario": "R562 Nythera bridge-lower both directions",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "e1cba6df97de5e3ba862ab99da594eaf65e591caa13e8c2fea86f9f77e2e56a0",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                296,
+                552,
+                5
+              ],
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 296.0,
+            "y": 32.0,
+            "z": 552.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "near": [
+                296,
+                552,
+                6
+              ],
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1039,
+            "x": 300.01060485839844,
+            "y": 32.0,
+            "z": 552.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge-upper",
+      "scenario": "R562 Nythera bridge-upper both directions",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "b2472d75ef845f03fd34a1905827935fe42ce77e079b6008c64e6a0a12a69151",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                296,
+                216,
+                5
+              ],
+              "height": [
+                95,
+                99
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 296.0,
+            "y": 96.0,
+            "z": 216.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "near": [
+                296,
+                216,
+                6
+              ],
+              "height": [
+                95,
+                99
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1039,
+            "x": 300.01060485839844,
+            "y": 96.0,
+            "z": 216.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-eastern-home",
+      "scenario": "Nythera cliffside exterior: eastern-home door, in and back (reciprocal entrance 5)",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "ab78bfc2df6e0cdc82e3854d791584ccb3739784f27c1e0e89772207609f8df0",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                488,
+                568,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 5,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 488.0,
+            "y": 32.0,
+            "z": 568.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightEasternHome"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 279,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 730,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                488,
+                568,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 5,
+            "sequence_result": 0,
+            "frame": 827,
+            "x": 488.0,
+            "y": 32.0,
+            "z": 568.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-facility",
+      "scenario": "Nythera cliffside exterior: facility door, in and back (reciprocal entrance 7)",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "d6bd65c38c1c26584b7fa075bd4e618d7f72f921713b953fbd90aaea6663b0dd",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                424,
+                280,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 280.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraAccess"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 734,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                424,
+                280,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 831,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 280.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-inn",
+      "scenario": "Nythera cliffside exterior: inn door, in and back (reciprocal entrance 3)",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "41916dd7eff57d22d8c2729b16cd527d5afc958ce2f18f344eba25f188848f3d",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                504,
+                424,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 3,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 504.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightInn"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 277,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 730,
+            "x": 120.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                504,
+                424,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 3,
+            "sequence_result": 0,
+            "frame": 827,
+            "x": 504.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-keeper",
+      "scenario": "Nythera cliffside exterior: keeper door, in and back (reciprocal entrance 2)",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "609b225fa0a19ceec4c15d457c8044acb5d45a6941d317dcaa1edb4ce6961927",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                520,
+                280,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 520.0,
+            "y": 96.0,
+            "z": 280.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightKeeperHome"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 276,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 730,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                520,
+                280,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 827,
+            "x": 520.0,
+            "y": 96.0,
+            "z": 280.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-meeting",
+      "scenario": "Nythera cliffside exterior: meeting door, in and back (reciprocal entrance 6)",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "76899431df53326afef492beaa33f4e53c52c07e9b4c904846b5e2021d406f67",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                104,
+                264,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 6,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 104.0,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightMeetingHouse"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 280,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 734,
+            "x": 168.0,
+            "y": 0.0,
+            "z": 248.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                104,
+                264,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 6,
+            "sequence_result": 0,
+            "frame": 831,
+            "x": 104.0,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "door-western-home",
+      "scenario": "Nythera cliffside exterior: western-home door, in and back (reciprocal entrance 4)",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "001bd37768e9ac5ee8edfef8074caa35c58fd26284783ec80b972f8d5e107912",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                104,
+                440,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 4,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 104.0,
+            "y": 64.0,
+            "z": 440.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightWesternHome"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 278,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 730,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 152.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                104,
+                440,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 4,
+            "sequence_result": 0,
+            "frame": 827,
+            "x": 104.0,
+            "y": 64.0,
+            "z": 440.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "scenario": "Nythera cliffside exterior: eastern stair, square level to terrace, 32 to 64 px and back",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "5f9bfc9ffd5fa5133a9b3ec389a868bcc0819b6a2feb2c4b08be28850e7ef819",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 552.0,
+            "y": 32.0,
+            "z": 472.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 768,
+            "x": 552.0,
+            "y": 64.0,
+            "z": 407.16741943359375,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 903,
+            "x": 552.0,
+            "y": 32.0,
+            "z": 489.1565246582031,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "east-mid",
+      "scenario": "Nythera cliffside exterior: eastern stair, square level to terrace, 32 to 64 px and back mid-stair layer inspection",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "85303c782bc46a035be2b81176e9c423a1dc7adb01b1fbf3e168abd152c62a4f",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 552.0,
+            "y": 32.0,
+            "z": 472.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 690,
+            "x": 552.0,
+            "y": 53.0,
+            "z": 435.893798828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 771,
+            "x": 552.0,
+            "y": 64.0,
+            "z": 407.125244140625,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 828,
+            "x": 552.0,
+            "y": 45.0,
+            "z": 443.7700958251953,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 909,
+            "x": 552.0,
+            "y": 32.0,
+            "z": 486.37001037597656,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "east-upper",
+      "scenario": "R562 Nythera east-upper stair up/down",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "1f25211ddc2e4b18105dd3f212adef1d40cdb9ec76d6015d5eaf1da142b3e670",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 456.0,
+            "y": 64.0,
+            "z": 296.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                95,
+                99
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 768,
+            "x": 456.0,
+            "y": 96.0,
+            "z": 214.1152801513672,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 903,
+            "x": 456.0,
+            "y": 64.0,
+            "z": 296.10438537597656,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "east-upper-mid",
+      "scenario": "R562 Nythera east-upper stair up/down mid-stair layer inspection",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "f788bfaf8ba5671614172cc349168fceff142a231f0cf03f3e667abfd5e2d67e",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 456.0,
+            "y": 64.0,
+            "z": 296.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 690,
+            "x": 456.0,
+            "y": 85.0,
+            "z": 259.893798828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                95,
+                99
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 771,
+            "x": 456.0,
+            "y": 96.0,
+            "z": 216.07923889160156,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 828,
+            "x": 456.0,
+            "y": 86.0,
+            "z": 258.4822540283203,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 909,
+            "x": 456.0,
+            "y": 64.0,
+            "z": 295.42384338378906,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "entrance",
+      "scenario": "Nythera cliffside exterior: the wide entrance stair, 0 to 32 px and back",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "7603f3e2f780c2b0ecf3dd3f807bc0304f7b1c45bff4d3271e09d6dd645eb6ac",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                0,
+                3
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 728.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 768,
+            "x": 152.0,
+            "y": 32.0,
+            "z": 646.1152801513672,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                0,
+                3
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 903,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 728.1043853759766,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "entrance-mid",
+      "scenario": "Nythera cliffside exterior: the wide entrance stair, 0 to 32 px and back mid-stair layer inspection",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "1cff8231f09773f4c53faba5dad70851c2e08ba258ec77eaf0f415023eb8a5e2",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                0,
+                3
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 728.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 690,
+            "x": 152.0,
+            "y": 21.0,
+            "z": 691.893798828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 771,
+            "x": 152.0,
+            "y": 32.0,
+            "z": 648.0792388916016,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 828,
+            "x": 152.0,
+            "y": 22.0,
+            "z": 690.4822540283203,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                0,
+                3
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 909,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 727.4238433837891,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "west",
+      "scenario": "Nythera cliffside exterior: western stair, terrace to high shelf, 64 to 96 px and back",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "f311746c6e1b7bdff8db938ccf41c88dfd5bc08415dfe8b14bc48b44c65d085d",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 168.0,
+            "y": 64.0,
+            "z": 328.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                95,
+                99
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 768,
+            "x": 168.0,
+            "y": 96.0,
+            "z": 263.16741943359375,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 903,
+            "x": 168.0,
+            "y": 64.0,
+            "z": 345.1565246582031,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "west-mid",
+      "scenario": "Nythera cliffside exterior: western stair, terrace to high shelf, 64 to 96 px and back mid-stair layer inspection",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "3fcd52ff2af6060c9a9446969b1a1d4adca211da601980a3dc37f063ef84bae0",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 168.0,
+            "y": 64.0,
+            "z": 328.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 690,
+            "x": 168.0,
+            "y": 85.0,
+            "z": 291.893798828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                95,
+                99
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 771,
+            "x": 168.0,
+            "y": 96.0,
+            "z": 263.125244140625,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 828,
+            "x": 168.0,
+            "y": 77.0,
+            "z": 299.7700958251953,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 909,
+            "x": 168.0,
+            "y": 64.0,
+            "z": 342.37001037597656,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "west-middle",
+      "scenario": "R562 Nythera west-middle stair up/down",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "e11d28113888f1480af762672c12d2154fed7005af05db0c60c9d0419991d0ae",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 168.0,
+            "y": 32.0,
+            "z": 472.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 768,
+            "x": 168.0,
+            "y": 64.0,
+            "z": 390.1152801513672,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 903,
+            "x": 168.0,
+            "y": 32.0,
+            "z": 472.10438537597656,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "west-middle-mid",
+      "scenario": "R562 Nythera west-middle stair up/down mid-stair layer inspection",
+      "status": "passed",
+      "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+      "elf_sha256": "cbd1259b486b6afd166a81937b4ad1074e0e5cc28243c160ca210d6bbc78a231",
+      "scenario_sha256": "68d10feff03d71a43d61af7f73b63d751042eec4fc60db8fb9bd03153107a51a",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "steps": [
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 633,
+            "x": 168.0,
+            "y": 32.0,
+            "z": 472.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 690,
+            "x": 168.0,
+            "y": 53.0,
+            "z": 435.893798828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 771,
+            "x": 168.0,
+            "y": 64.0,
+            "z": 392.07923889160156,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 828,
+            "x": 168.0,
+            "y": 54.0,
+            "z": 434.4822540283203,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        },
+        {
+          "step": {
+            "expect": {
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 909,
+            "x": 168.0,
+            "y": 32.0,
+            "z": 471.42384338378906,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          }
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "bottom-step pixel-by-pixel comparison",
+    "tree and roof foreground occlusion",
+    "Moon Pool comparison",
+    "matched arrival flash/audio",
+    "connected puzzle/guardian and remaining narrative"
+  ]
+}

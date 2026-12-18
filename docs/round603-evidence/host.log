@@ -1,0 +1,55 @@
+..........................................F.F                            [100%]
+=================================== FAILURES ===================================
+____________________ test_real_eventforge_and_source_scope _____________________
+
+    def test_real_eventforge_and_source_scope():
+        p=ROOT/'tools/ashfall_devkit/scene/plans/round371-sarah-empyror-east.json'
+>       report=r.audit(ROOT,['tolbi.c'],[p])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/test_literary_v2.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/mnt/data/ashfall-r563'), scenes = ['tolbi.c']
+event_plans = [PosixPath('/mnt/data/ashfall-r563/tools/ashfall_devkit/scene/plans/round371-sarah-empyror-east.json')]
+
+    def audit(root=ROOT, scenes=None, event_plans=()):
+        root=Path(root).resolve()
+        event_plans=[p.resolve() for p in event_plans]
+        plan=json.loads((root/PLAN).read_text()); profiles=json.loads((root/PROFILE).read_text())
+        if profiles['schema']!=1: raise ValueError('unsupported profile schema')
+        profiles=profiles['characters']; bindings=profile_bindings(plan)
+        cat=LiteraryCatalogue(root,VANILLA)
+>       if not cat.vanilla_available: raise ValueError('vanilla baseline not available')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: vanilla baseline not available
+
+tools/ashfall_devkit/literary/review.py:143: ValueError
+_______________ test_real_scoped_speech_counts_are_source_bound ________________
+
+    def test_real_scoped_speech_counts_are_source_bound():
+>       report=r.audit(ROOT,['kalay.c'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/test_literary_v2.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/mnt/data/ashfall-r563'), scenes = ['kalay.c']
+event_plans = []
+
+    def audit(root=ROOT, scenes=None, event_plans=()):
+        root=Path(root).resolve()
+        event_plans=[p.resolve() for p in event_plans]
+        plan=json.loads((root/PLAN).read_text()); profiles=json.loads((root/PROFILE).read_text())
+        if profiles['schema']!=1: raise ValueError('unsupported profile schema')
+        profiles=profiles['characters']; bindings=profile_bindings(plan)
+        cat=LiteraryCatalogue(root,VANILLA)
+>       if not cat.vanilla_available: raise ValueError('vanilla baseline not available')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: vanilla baseline not available
+
+tools/ashfall_devkit/literary/review.py:143: ValueError
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/test_literary_v2.py::test_real_eventforge_and_source_scope - ValueError: vanilla baseline not available
+FAILED tools/ashfall_devkit/test_literary_v2.py::test_real_scoped_speech_counts_are_source_bound - ValueError: vanilla baseline not available
+2 failed, 43 passed in 1.09s

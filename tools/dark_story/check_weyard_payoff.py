@@ -35,7 +35,7 @@ void BabiLighthouse_IsaacAnswers(void){}
 def verify():
     lal=scene('lalivero.c');ash=function(lal,'Lalivero_TalkToAshJenna');keg=function(lal,'Lalivero_TalkToKegare');m=function(scene('babi_lighthouse.c'),'BabiLighthouse_TalkToMysteryLeader')
     ac=block(ash,'  if (GameFlag_Get(FLAG_DARK_ASH_GATE_FOUGHT))','  Event_SetMessageId(MsgDarkLaliveroAshJenna);')
-    kc=block(keg,'  if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED))','  Event_SetMessageId(MsgDarkKegareMiaRefutes);')
+    kc=block(keg,'  if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED))','    Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||')
     mc=block(m,'  if (GameFlag_Get(FLAG_DARK_HEART_MET)','  Event_SetMessageId(MsgDarkMystery07);')
     sc=block(m,'  if (GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY))','  othersKnown =')
     cases=run(ac,['FLAG_DARK_ASH_GATE_FOUGHT','FLAG_WEYARD_GATE_HERB_GIVEN'],lambda fought,given:(['MsgWeyardAshIsaacMedicine','MsgWeyardAshMedicineAnswer'] if fought else [])+(['MsgWeyardAshReliefIsaac','MsgWeyardAshReliefJenna','MsgWeyardAshReliefAnswer'] if given else []))

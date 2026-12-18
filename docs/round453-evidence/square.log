@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "error": "AssertionError({'label': 'first', 'clock': 30252, 'scene': 295, 'talk': None, 'x': 136.0, 'z': 104.52056884765625})",
+  "speakers": null,
+  "clock_paused": null,
+  "control_returned": null
+}

@@ -1,0 +1,287 @@
+{
+  "scenario": "R351 Suhalla callback witness 0",
+  "rom_sha256": "e46021cfa55f530ab4edf99f191dea5a1a8667453e511ef6cc77a3d5657b829b",
+  "elf_sha256": "f4ec7701efa8575f0327c8323d125b20ed36e8c284196ea62051f23bc1254103",
+  "scenario_sha256": "878a74fb9ae6ee824f9527622497e24ab399b60a73e4423bc0b32a01ef24a5ad",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      136,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0x962",
+      "0xa1a"
+    ],
+    "clear": [
+      "0xa1b",
+      "0x89f",
+      "0x9b8",
+      "0xa38",
+      "0xbaf"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "17": [
+              152,
+              248
+            ],
+            "18": [
+              168,
+              248
+            ]
+          },
+          "flags": {
+            "0xbaf": 0,
+            "0xa1b": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1b": 0,
+          "0xbaf": 0
+        },
+        "scene": 167,
+        "entrance": 1,
+        "sequence_result": 1,
+        "frame": 663,
+        "x": 136.0,
+        "y": 16.0,
+        "z": 248.0,
+        "facing": 16384,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "17": [
+          152.0,
+          248.0
+        ],
+        "18": [
+          168.0,
+          248.0
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.08,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 17
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 167,
+        "entrance": 1,
+        "sequence_result": 1,
+        "frame": 779,
+        "x": 136.0,
+        "y": 16.0,
+        "z": 248.0,
+        "facing": 0,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": 17,
+        "voice_sound": 284,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "first"
+      },
+      "file": "first.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "until": {
+          "flags": {
+            "0xa1b": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.9,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 11
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "flags": {
+            "0xbaf": 0,
+            "0xa1b": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1b": 1,
+          "0xbaf": 0
+        },
+        "scene": 167,
+        "entrance": 1,
+        "sequence_result": 1,
+        "frame": 1470,
+        "x": 136.0,
+        "y": 16.0,
+        "z": 248.0,
+        "facing": 0,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "after"
+      },
+      "file": "after.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/r351/suhalla-0.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 167,
+    "entrance": 1,
+    "sequence_result": 1,
+    "frame": 557,
+    "x": 136.0,
+    "y": 16.0,
+    "z": 248.0,
+    "facing": 16384,
+    "coins": 1033,
+    "hpMax": 120,
+    "ppMax": 29,
+    "hp": 74,
+    "pp": 5,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {},
+      "scene": 167,
+      "entrance": 1,
+      "sequence_result": 1,
+      "frame": 1470,
+      "x": 136.0,
+      "y": 16.0,
+      "z": 248.0,
+      "facing": 0,
+      "coins": 1033,
+      "hpMax": 120,
+      "ppMax": 29,
+      "hp": 74,
+      "pp": 5,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "fb9d7a3add3bac48d5a0cd2c51d5a28fd072fefb285fa585a8d467bc77a8ffd6",
+    "inputs": 56
+  }
+}

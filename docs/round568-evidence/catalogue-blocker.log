@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/data/ashfall-r563/tools/dark_story/verify_effective_catalogue.py", line 81, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/ashfall-r563/tools/dark_story/verify_effective_catalogue.py", line 77, in main
+    report=verify(text,load_replacements(),overrides)
+  File "/mnt/data/ashfall-r563/tools/dark_story/verify_effective_catalogue.py", line 53, in verify
+    raise ValueError(f'{key} {context}: unapproved effective text drift')
+ValueError: N46 MsgDarkAerieMiaJenna: unapproved effective text drift

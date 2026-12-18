@@ -1,0 +1,189 @@
+{
+  "name": "exterior-connected",
+  "start": {
+    "mode": "diagnostic",
+    "flags": [
+      "0x111",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa01"
+    ],
+    "clear": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ],
+    "scene": "SceneId_ObservatoryExterior",
+    "entrance": 1,
+    "xz": [
+      328,
+      552
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryExterior",
+        "x": {
+          "min": 322,
+          "max": 334
+        },
+        "z": {
+          "min": 546,
+          "max": 558
+        }
+      }
+    },
+    {
+      "shot": "southern-arrival"
+    },
+    {
+      "walk_to": [
+        296,
+        264
+      ],
+      "tol": 5,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryExterior",
+      "map": "fab_observatory_exterior",
+      "avoid_behaviors": [
+        1,
+        2
+      ]
+    },
+    {
+      "shot": "portal"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa01",
+          "0xce7",
+          "0xce8",
+          "0xce9",
+          "0xcea",
+          "0xceb",
+          "0xcef",
+          "0xcf0"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryExterior",
+        "x": {
+          "min": 289,
+          "max": 303
+        },
+        "z": {
+          "min": 257,
+          "max": 271
+        }
+      }
+    },
+    {
+      "shot": "portal-after-continue"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryHall"
+      },
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.55,
+      "max": 8
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall"
+      }
+    },
+    {
+      "shot": "hall-arrival"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryExterior"
+      },
+      "press": "DOWN",
+      "hold": 0.18,
+      "wait": 0.55,
+      "max": 8
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryExterior",
+        "x": {
+          "min": 290,
+          "max": 302
+        },
+        "z": {
+          "min": 258,
+          "max": 270
+        }
+      }
+    },
+    {
+      "shot": "reciprocal-hall-return"
+    },
+    {
+      "walk_to": [
+        328,
+        552
+      ],
+      "tol": 5,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryExterior",
+      "map": "fab_observatory_exterior",
+      "avoid_behaviors": [
+        1,
+        2
+      ]
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "DOWN",
+      "hold": 0.18,
+      "wait": 0.55,
+      "max": 8
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "x": {
+          "min": 5472,
+          "max": 5488
+        },
+        "z": {
+          "min": 3280,
+          "max": 3296
+        }
+      }
+    },
+    {
+      "shot": "world-return"
+    }
+  ]
+}

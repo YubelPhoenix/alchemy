@@ -1,0 +1,96 @@
+{
+  "new_floor": 78,
+  "wall_cells": 26,
+  "inlays": [
+    [
+      11,
+      37
+    ],
+    [
+      12,
+      37
+    ],
+    [
+      13,
+      37
+    ],
+    [
+      34,
+      37
+    ],
+    [
+      35,
+      37
+    ],
+    [
+      36,
+      37
+    ]
+  ],
+  "new_tiles": 22,
+  "metatiles": 192,
+  "donor_reviews": [
+    {
+      "source": "fab_forbidden_sanctum",
+      "rect": [
+        5,
+        25,
+        4,
+        4
+      ],
+      "sha256": "4ce9ccf0efb213b482222b0dc830802be928ed404cdbbdbe423b761d0aef2573",
+      "rgb_sha256": "2acef48eb9ab2b5d5bb55f1f438335b50138756b1fd5beacbc4b1432f8bbc9ce",
+      "status": "review-required",
+      "note": "Native ground-only artwork; inspect recipient joins separately."
+    },
+    {
+      "source": "fab_forbidden_sanctum",
+      "rect": [
+        5,
+        29,
+        4,
+        4
+      ],
+      "sha256": "9e8fcab6cc61aa18efa4ee84aff3fb6f3bdf65c9d5e9778fe6b415727583dd58",
+      "rgb_sha256": "8fd3c5a4f9bce2df34e25f58864bedb332eec52abebf9daef62f5120e984e9d1",
+      "status": "review-required",
+      "note": "Native ground-only artwork; inspect recipient joins separately."
+    }
+  ],
+  "closed_reach": 835,
+  "prior_closed_reach": 757,
+  "rite_solver": {
+    "solvable": true,
+    "order": [
+      "frost",
+      "growth",
+      "move",
+      "reveal"
+    ],
+    "unreachable": [],
+    "cast_positions": [
+      [
+        "sanctum",
+        9,
+        28
+      ],
+      [
+        "sanctum",
+        37,
+        28
+      ],
+      [
+        "sanctum",
+        9,
+        17
+      ],
+      [
+        "sanctum",
+        38,
+        18
+      ]
+    ],
+    "states": 5
+  },
+  "old_cells_preserved": true
+}

@@ -30,6 +30,7 @@ def test_duel_gates_and_rewards_are_unchanged():
     assert live.replace('  UmbralRift_RitualGreeting();','  UmbralRift_KarisSay(MsgDarkRiftKaris001, ACTOR_RITUAL_KARIS);\n  UmbralRift_KarisSay(MsgDarkRiftKaris002, ACTOR_IVAN);\n  UmbralRift_KarisSay(MsgDarkRiftKaris003, ACTOR_RITUAL_KARIS);')==old
 
 
+@anchored('59b336fa39')  # historical dialogue snapshot; R346 adds a new live guard
 def test_karis_and_young_ivan_have_asymmetric_knowledge():
     text = (ROOT / 'games/tbs/text/en.po').read_text()
     expected = {

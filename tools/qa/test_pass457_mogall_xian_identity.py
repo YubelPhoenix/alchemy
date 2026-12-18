@@ -13,18 +13,31 @@ typedef int s32;
 #define FLAG_IN_PARTY(x) (30+(x))
 enum{ACTOR_WEYARD_KEGARE,ACTOR_WEYARD_RELIEF_CRATES,ACTOR_MIA,ACTOR_PARTY_LEADER};
 '''+ 'enum{'+','.join(ids)+'};\n'+'''
-static int f[40],shown[40],ready,available,mia,depth,msg;
+#define PIXELS(v) (v)
+#define SPEAKER_WINDOW_BOTTOM_BAND 0xc000
+#define SPEAKER_PORTRAIT_RIGHT 0x2000
+#define SPEAKER_PORTRAIT_LEFT 0x1000
+#define ANIM_SHAKE_HEAD 5
+static int f[40],shown[40],ready,available,mia,depth,msg,cam,follow,turn,shake,waits,arrive;
+static void FieldCamera_MoveWithinMapBounds(int x,int y,int z,int speed){assert(depth==1&&!mia&&x==288&&y==-1&&z==448&&speed==1);cam++;}
+static void FieldCamera_WaitForArrival(void){assert(cam==1&&!follow);arrive++;}
+static void FieldCamera_FollowActor(int a,int speed){assert(a==ACTOR_PARTY_LEADER&&speed==1&&depth==1&&cam==1);follow++;}
+static void Actor_FaceActor(int a,int b,int frames){assert(depth==1&&!mia&&cam==1&&arrive==1&&!follow&&a!=b&&(frames==8||frames==12));turn++;}
+static void Actor_SetAnimationAndWait(int a,int anim){assert(depth==1&&!mia&&a==ACTOR_MIA&&anim==ANIM_SHAKE_HEAD&&turn==2);shake++;}
+static void Event_WaitFrames(int frames){assert(depth==1&&!mia&&cam==1&&(frames==16||frames==20));waits++;}
 static void *Actor_GetById(int a){return (a!=ACTOR_MIA||mia)?&ready:0;}
 static int Xian_StageReliefMia(void){return !mia;}
-static void Xian_UnstageReliefMia(int staged){assert(staged==!mia);}
+static void Xian_UnstageReliefMia(int staged){assert(staged==!mia);assert(follow==staged);}
 static int Xian_ReliefAvailable(void){return available;}
 static int Xian_ReliefCrateReady(void){return ready;}
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(depth--==1);}
 static void Event_SetMessageId(int m){msg=m;}
-static void Event_ShowMessageAndWait(int a,int v){assert(!v&&depth==1);if(a==ACTOR_MIA)assert(f[FLAG_IN_PARTY(MIA)]&&msg==MsgWeyardXianMiaNameClaim);shown[msg]++;}
+static void Event_ShowMessageAndWait(int a,int v){assert(!v&&depth==1);if(msg==MsgWeyardXianMiaNameClaim){assert(f[FLAG_IN_PARTY(MIA)]&&(a&0xfff)==ACTOR_MIA);assert((a&0xf000)==(mia?0:0xe000));assert(shake==!mia);}
+if(msg==MsgWeyardXianKegareNameClaim){assert((a&0xfff)==ACTOR_WEYARD_KEGARE);assert((a&0xf000)==(mia?0:0xd000));assert(waits==!mia);}
+shown[msg]++;}
 '''+body+'''
-int main(void){for(int mask=0;mask<16;mask++){memset(f,0,sizeof f);memset(shown,0,sizeof shown);depth=0;ready=!!(mask&1);available=!!(mask&2);mia=!!(mask&4);f[FLAG_IN_PARTY(MIA)]=!!(mask&8);Xian_TalkToReliefKegare();int done=ready&&available;int claim=done&&(mask&8);assert(f[FLAG_WEYARD_KEGARE_XIAN_RELIEF]==done);assert(shown[MsgWeyardXianMiaNameClaim]==!!claim&&shown[MsgWeyardXianKegareNameClaim]==!!claim);assert(!depth);if(done){Xian_TalkToReliefKegare();assert(shown[MsgWeyardKegareXianRepeat]==1&&shown[MsgWeyardXianMiaNameClaim]==!!claim&&!depth);}}return 0;}
+int main(void){for(int mask=0;mask<16;mask++){memset(f,0,sizeof f);memset(shown,0,sizeof shown);depth=cam=follow=turn=shake=waits=arrive=0;ready=!!(mask&1);available=!!(mask&2);mia=!!(mask&4);f[FLAG_IN_PARTY(MIA)]=!!(mask&8);Xian_TalkToReliefKegare();int done=ready&&available;int claim=done&&(mask&8);assert(f[FLAG_WEYARD_KEGARE_XIAN_RELIEF]==done);assert(shown[MsgWeyardXianMiaNameClaim]==!!claim&&shown[MsgWeyardXianKegareNameClaim]==!!claim);int directed=!!claim&&!mia;assert(cam==directed&&arrive==directed&&follow==directed&&shake==directed&&turn==4*directed&&waits==2*directed);assert(!depth);if(done){Xian_TalkToReliefKegare();assert(shown[MsgWeyardKegareXianRepeat]==1&&shown[MsgWeyardXianMiaNameClaim]==!!claim&&!depth&&cam==directed&&follow==directed);}}return 0;}
 ''')
 
 def test_freight_testimony_only_on_completed_escort():

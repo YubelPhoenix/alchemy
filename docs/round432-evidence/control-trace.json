@@ -1,0 +1,2068 @@
+[
+  {
+    "label": "before",
+    "frame": 664,
+    "lag": 1,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 62,
+    "x": 296.0,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [],
+    "engine": 408303,
+    "phase": 10899
+  },
+  {
+    "label": "walk-00",
+    "frame": 665,
+    "lag": 1,
+    "velocity": [
+      -16380,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 295.75006103515625,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408304,
+    "phase": 10900
+  },
+  {
+    "label": "walk-01",
+    "frame": 666,
+    "lag": 1,
+    "velocity": [
+      -32508,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 295.2540283203125,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408305,
+    "phase": 10901
+  },
+  {
+    "label": "walk-02",
+    "frame": 667,
+    "lag": 1,
+    "velocity": [
+      -48636,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 294.51190185546875,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408306,
+    "phase": 10902
+  },
+  {
+    "label": "walk-03",
+    "frame": 668,
+    "lag": 1,
+    "velocity": [
+      -64764,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 293.523681640625,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408307,
+    "phase": 10903
+  },
+  {
+    "label": "walk-04",
+    "frame": 669,
+    "lag": 1,
+    "velocity": [
+      -65740,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 292.52056884765625,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408308,
+    "phase": 10904
+  },
+  {
+    "label": "walk-05",
+    "frame": 670,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 291.5175018310547,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408309,
+    "phase": 10905
+  },
+  {
+    "label": "walk-06",
+    "frame": 671,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 290.5144348144531,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408310,
+    "phase": 10906
+  },
+  {
+    "label": "walk-07",
+    "frame": 672,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 289.51136779785156,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408311,
+    "phase": 10907
+  },
+  {
+    "label": "walk-08",
+    "frame": 673,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 288.50830078125,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408312,
+    "phase": 10908
+  },
+  {
+    "label": "walk-09",
+    "frame": 674,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 287.50523376464844,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408313,
+    "phase": 10909
+  },
+  {
+    "label": "walk-10",
+    "frame": 675,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 286.5021667480469,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408314,
+    "phase": 10910
+  },
+  {
+    "label": "walk-11",
+    "frame": 676,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 285.4990997314453,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408315,
+    "phase": 10911
+  },
+  {
+    "label": "walk-12",
+    "frame": 677,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 284.49603271484375,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408316,
+    "phase": 10912
+  },
+  {
+    "label": "walk-13",
+    "frame": 678,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 283.4929656982422,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408317,
+    "phase": 10913
+  },
+  {
+    "label": "walk-14",
+    "frame": 679,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 282.4898986816406,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408318,
+    "phase": 10914
+  },
+  {
+    "label": "walk-15",
+    "frame": 680,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 281.48683166503906,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408319,
+    "phase": 10915
+  },
+  {
+    "label": "walk-16",
+    "frame": 681,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 280.4837646484375,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408320,
+    "phase": 10916
+  },
+  {
+    "label": "walk-17",
+    "frame": 682,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 61,
+    "x": 279.48069763183594,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408321,
+    "phase": 10917
+  },
+  {
+    "label": "walk-18",
+    "frame": 683,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 278.4776306152344,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408322,
+    "phase": 10918
+  },
+  {
+    "label": "walk-19",
+    "frame": 684,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 277.4745635986328,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408323,
+    "phase": 10919
+  },
+  {
+    "label": "walk-20",
+    "frame": 685,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 276.47149658203125,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408324,
+    "phase": 10920
+  },
+  {
+    "label": "walk-21",
+    "frame": 686,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 275.4684295654297,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408325,
+    "phase": 10921
+  },
+  {
+    "label": "walk-22",
+    "frame": 687,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 274.4653625488281,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408326,
+    "phase": 10922
+  },
+  {
+    "label": "walk-23",
+    "frame": 688,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 273.46229553222656,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408327,
+    "phase": 10923
+  },
+  {
+    "label": "walk-24",
+    "frame": 689,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 272.459228515625,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408328,
+    "phase": 10924
+  },
+  {
+    "label": "walk-25",
+    "frame": 690,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 271.45616149902344,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408329,
+    "phase": 10925
+  },
+  {
+    "label": "walk-26",
+    "frame": 691,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 270.4530944824219,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408330,
+    "phase": 10926
+  },
+  {
+    "label": "walk-27",
+    "frame": 692,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 269.4500274658203,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408331,
+    "phase": 10927
+  },
+  {
+    "label": "walk-28",
+    "frame": 693,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 268.44696044921875,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408332,
+    "phase": 10928
+  },
+  {
+    "label": "walk-29",
+    "frame": 694,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 267.4438934326172,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408333,
+    "phase": 10929
+  },
+  {
+    "label": "walk-30",
+    "frame": 695,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 266.4408264160156,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408334,
+    "phase": 10930
+  },
+  {
+    "label": "walk-31",
+    "frame": 696,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 265.43775939941406,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408335,
+    "phase": 10931
+  },
+  {
+    "label": "walk-32",
+    "frame": 697,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 264.4346923828125,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408336,
+    "phase": 10932
+  },
+  {
+    "label": "walk-33",
+    "frame": 698,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 263.43162536621094,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408337,
+    "phase": 10933
+  },
+  {
+    "label": "walk-34",
+    "frame": 699,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 262.4285583496094,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408338,
+    "phase": 10934
+  },
+  {
+    "label": "walk-35",
+    "frame": 700,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 60,
+    "x": 261.4254913330078,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408339,
+    "phase": 10935
+  },
+  {
+    "label": "walk-36",
+    "frame": 701,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 260.42242431640625,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408340,
+    "phase": 10936
+  },
+  {
+    "label": "walk-37",
+    "frame": 702,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 259.4193572998047,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408341,
+    "phase": 10937
+  },
+  {
+    "label": "walk-38",
+    "frame": 703,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 258.4162902832031,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408342,
+    "phase": 10938
+  },
+  {
+    "label": "walk-39",
+    "frame": 704,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 257.41322326660156,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408343,
+    "phase": 10939
+  },
+  {
+    "label": "walk-40",
+    "frame": 705,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 256.41015625,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408344,
+    "phase": 10940
+  },
+  {
+    "label": "walk-41",
+    "frame": 706,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 255.40708923339844,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408345,
+    "phase": 10941
+  },
+  {
+    "label": "walk-42",
+    "frame": 707,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 254.40402221679688,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408346,
+    "phase": 10942
+  },
+  {
+    "label": "walk-43",
+    "frame": 708,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 253.4009552001953,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408347,
+    "phase": 10943
+  },
+  {
+    "label": "walk-44",
+    "frame": 709,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 252.39788818359375,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 0,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408348,
+    "phase": 10944
+  },
+  {
+    "label": "walk-45",
+    "frame": 710,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 251.3948211669922,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408349,
+    "phase": 10945
+  },
+  {
+    "label": "walk-46",
+    "frame": 711,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 250.39175415039062,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408350,
+    "phase": 10946
+  },
+  {
+    "label": "walk-47",
+    "frame": 712,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408351,
+    "phase": 10947
+  },
+  {
+    "label": "walk-end",
+    "frame": 712,
+    "lag": 1,
+    "velocity": [
+      -65737,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408351,
+    "phase": 10947
+  },
+  {
+    "label": "expired",
+    "frame": 752,
+    "lag": 1,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 59,
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 3,
+        "x": 279.48069763183594,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      },
+      {
+        "slot": 4,
+        "x": 261.4254913330078,
+        "y": 0.0,
+        "z": 520.0,
+        "collision": 0,
+        "animation": 25
+      }
+    ],
+    "engine": 408391,
+    "phase": 10987
+  },
+  {
+    "label": "held",
+    "frame": 1352,
+    "lag": 1,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "paused": 0,
+    "busy": 0,
+    "transition": 1,
+    "message": 0,
+    "mode": 2,
+    "free": 62,
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "sand": 1,
+    "dust": [],
+    "footprints": [],
+    "engine": 408991,
+    "phase": 11587
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "name": "R469 locked-stair",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      488,
+      456
+    ],
+    "flags": [],
+    "clear": [
+      "0xbb9"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower"
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "z": {
+          "max": 465,
+          "min": 0
+        }
+      }
+    },
+    {
+      "shot": "blocked"
+    }
+  ]
+}

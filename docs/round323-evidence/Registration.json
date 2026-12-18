@@ -1,0 +1,56 @@
+{
+  "status": "detached-map-registration-pass",
+  "maps": [
+    {
+      "id": "df_furnished_review_f1",
+      "row": 297,
+      "art": "borrowed-unchanged",
+      "resources": [
+        "games/tbs/src/map/map_editor_gaolward/palette.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_a.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_b.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_c.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_d.png"
+      ],
+      "grid_records": 16384,
+      "grid_sha256": "265bbf7f2a79c590d4b79bdb70369064555f0b313bfa52f9a399435a8d8ab425",
+      "render_sha256": "31287c1c9ec2daf60a3a545d9758e55fb0b646684362ea4aa22cfe91ae63ed25",
+      "native_verified": false
+    },
+    {
+      "id": "df_furnished_review_f2",
+      "row": 298,
+      "art": "borrowed-unchanged",
+      "resources": [
+        "games/tbs/src/map/map_editor_gaolward/palette.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_a.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_b.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_c.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_d.png"
+      ],
+      "grid_records": 16384,
+      "grid_sha256": "d043599823e67e11f159c92064935842ed7edfe938b1e6c660fb34479932515a",
+      "render_sha256": "265aa5dbef59e6105198726f7566a0cc2916f3107ed12d6f8eae236d1738be96",
+      "native_verified": false
+    }
+  ],
+  "changed_files": [
+    "games/tbs/objects.tsv",
+    "games/tbs/src/field/maps.c",
+    "games/tbs/src/map/fab_df_furnished_review_f1/blend.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f1/map.s",
+    "games/tbs/src/map/fab_df_furnished_review_f1/map.txt",
+    "games/tbs/src/map/fab_df_furnished_review_f1/metatiles.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f1/shapes.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f1/tileset_anims.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f2/blend.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f2/map.s",
+    "games/tbs/src/map/fab_df_furnished_review_f2/map.txt",
+    "games/tbs/src/map/fab_df_furnished_review_f2/metatiles.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f2/shapes.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f2/tileset_anims.tsv",
+    "games/tbs/src/system/resource/directory.s"
+  ],
+  "scene_registration": false,
+  "gameplay_installed": false
+}

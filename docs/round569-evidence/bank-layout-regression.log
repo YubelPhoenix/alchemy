@@ -1,0 +1,31 @@
+........F                                                                [100%]
+=================================== FAILURES ===================================
+_____ BattleBankLayout.test_they_come_after_everything_else_in_rom_tail_02 _____
+
+self = <test_battle_bank_layout.BattleBankLayout testMethod=test_they_come_after_everything_else_in_rom_tail_02>
+
+    def test_they_come_after_everything_else_in_rom_tail_02(self):
+        tail = [r[2] for r in self.rows() if r[1] == 'rom_tail_02']
+>       self.assertEqual(tail[-2:], ['games/tbs/src/battle/formations', 'games/tbs/src/battle/debug_presets'])
+E       AssertionError: Lists differ: ['games/tbs/src/graphics/battle_bg/another_vale', 'games/[31 chars]tle'] != ['games/tbs/src/battle/formations', 'games/tbs/src/battle/debug_presets']
+E       
+E       First differing element 0:
+E       'games/tbs/src/graphics/battle_bg/another_vale'
+E       'games/tbs/src/battle/formations'
+E       
+E       + ['games/tbs/src/battle/formations', 'games/tbs/src/battle/debug_presets']
+E       - ['games/tbs/src/graphics/battle_bg/another_vale',
+E       -  'games/tbs/src/battle/another_vale_battle']
+
+tools/qa/test_battle_bank_layout.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_battle_bank_layout.py::BattleBankLayout::test_they_come_after_everything_else_in_rom_tail_02 - AssertionError: Lists differ: ['games/tbs/src/graphics/battle_bg/another_vale', 'games/[31 chars]tle'] != ['games/tbs/src/battle/formations', 'games/tbs/src/battle/debug_presets']
+
+First differing element 0:
+'games/tbs/src/graphics/battle_bg/another_vale'
+'games/tbs/src/battle/formations'
+
++ ['games/tbs/src/battle/formations', 'games/tbs/src/battle/debug_presets']
+- ['games/tbs/src/graphics/battle_bg/another_vale',
+-  'games/tbs/src/battle/another_vale_battle']
+1 failed, 8 passed in 1.66s

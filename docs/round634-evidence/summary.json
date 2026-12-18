@@ -1,0 +1,239 @@
+{
+  "base": "f6e7d7d4a3011a2a7432c465b97658cbac078489",
+  "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb",
+  "capture": "R634-Another-Vale-Full-Opening.mp4",
+  "capture_sha256": "442846e3eb6b0f71baa6a6a36576f721c3ef4d6ffe583be74d2b056b8f2af62b",
+  "capture_probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 480,
+        "height": 320,
+        "avg_frame_rate": "4608500/76833",
+        "start_time": "0.000000",
+        "duration": "153.666000",
+        "nb_frames": "9217"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "44100",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "153.646009",
+        "nb_frames": "6618"
+      }
+    ],
+    "format": {
+      "duration": "153.666000",
+      "size": "31038090"
+    }
+  },
+  "wall_seconds": 153.780859546,
+  "audio_offset_seconds": 0.7312035040000637,
+  "pcm_peak": 32768,
+  "pcm_full_scale_samples": 6,
+  "pcm_sample_count": 13553342,
+  "rms_by_five_seconds": [
+    [
+      0.0,
+      1098.4,
+      17133
+    ],
+    [
+      5.0,
+      2227.3,
+      14815
+    ],
+    [
+      10.0,
+      342.3,
+      501
+    ],
+    [
+      15.0,
+      2099.2,
+      20207
+    ],
+    [
+      20.0,
+      551.9,
+      4114
+    ],
+    [
+      25.0,
+      320.6,
+      770
+    ],
+    [
+      30.0,
+      1178.3,
+      10754
+    ],
+    [
+      35.0,
+      1770.0,
+      10233
+    ],
+    [
+      40.0,
+      1506.7,
+      10644
+    ],
+    [
+      45.0,
+      274.5,
+      11466
+    ],
+    [
+      50.0,
+      0.0,
+      0
+    ],
+    [
+      55.0,
+      3914.5,
+      15441
+    ],
+    [
+      60.0,
+      7.1,
+      219
+    ],
+    [
+      65.0,
+      4819.1,
+      27131
+    ],
+    [
+      70.0,
+      6829.9,
+      27266
+    ],
+    [
+      75.0,
+      6774.3,
+      28988
+    ],
+    [
+      80.0,
+      7451.4,
+      32768
+    ],
+    [
+      85.0,
+      7261.8,
+      27969
+    ],
+    [
+      90.0,
+      0.0,
+      1
+    ],
+    [
+      95.0,
+      0.0,
+      0
+    ],
+    [
+      100.0,
+      0.0,
+      0
+    ],
+    [
+      105.0,
+      0.0,
+      0
+    ],
+    [
+      110.0,
+      0.0,
+      0
+    ],
+    [
+      115.0,
+      356.8,
+      1193
+    ],
+    [
+      120.0,
+      568.6,
+      1012
+    ],
+    [
+      125.0,
+      568.8,
+      986
+    ],
+    [
+      130.0,
+      570.8,
+      2071
+    ],
+    [
+      135.0,
+      3510.9,
+      16220
+    ],
+    [
+      140.0,
+      4397.5,
+      22741
+    ],
+    [
+      145.0,
+      2614.5,
+      18229
+    ],
+    [
+      150.0,
+      944.1,
+      7726
+    ]
+  ],
+  "rms_columns": [
+    "start_seconds",
+    "rms",
+    "peak"
+  ],
+  "route": "Fresh Qt mGBA 0.10.5 cartridge, default file/name, opening south gate movement, native Attack selections and Vengeance, actual bedroom reached. X11 60 fps nearest-neighbor 480x320, paced ALSA FIFO stereo 44100 Hz from same run. No speed changes or cuts. A inputs repeated at 0.37-second interval in dialogue/battle; no A during free exploration. Capture starts at cartridge boot. Rejected incomplete/skip takes not retained.",
+  "sampled_visual_review": "3-second full-film contact sheet, additional 10 Hz battle sample 73.5\u201376.5 seconds, verified final bedroom frame at 152 seconds. Native target highlight flashes body and shadow white before attack; not an observed body damage animation.",
+  "audio_limitations": "PCM levels and timing measured; no subjective listening available. Initial alignment monotonic, not sample-accurate or independently measured cue sync. Six raw full-scale samples; no clipping-free claim.",
+  "reference_headless_control": {
+    "final_scene": [
+      8,
+      20
+    ],
+    "bedroom_init_frame": 8755,
+    "sampled_frame": 8785,
+    "scenes": [
+      [
+        8700,
+        313,
+        7
+      ],
+      [
+        8715,
+        0,
+        0
+      ],
+      [
+        8720,
+        8,
+        20
+      ]
+    ],
+    "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+    "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+    "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+    "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+    "rng": 2620154524
+  },
+  "control_note": "Separate deterministic native headless rerun, not the Qt video route; matched R633 bedroom-init frame 8755 and four persistent checksums.",
+  "focused_tests": 90,
+  "production_changes": false,
+  "author_approval": false,
+  "varethia_suspended": true
+}

@@ -1,0 +1,38 @@
+{
+  "name": "cobble",
+  "status": "no-threshold-flags",
+  "sha256": "b6f2b7151d0cce27469bc8a742a35067aa95f39d9728ddfdb0ae344543efcdca",
+  "blocks": [
+    {
+      "source": "map_031",
+      "rect": [
+        13,
+        7,
+        1,
+        1
+      ],
+      "nonflat_or_special_cells": [],
+      "overhead_cells": [],
+      "unresolved_tiles": [],
+      "transparent_pixels": 0
+    }
+  ],
+  "seams": [
+    {
+      "a": 0,
+      "b": 0,
+      "axis": "horizontal",
+      "edge_jump": 1.25,
+      "interior_jump": 2.9
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "axis": "vertical",
+      "edge_jump": 2.75,
+      "interior_jump": 4.75
+    }
+  ],
+  "flags": [],
+  "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+}

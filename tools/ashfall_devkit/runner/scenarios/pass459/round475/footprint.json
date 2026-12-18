@@ -1,0 +1,92 @@
+{
+  "name": "R475 Eldermere ground adjacency",
+  "map": "Field_FabEldermere",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      568,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "probes": [
+    {
+      "name": "35-10-W",
+      "from": [
+        35,
+        10
+      ],
+      "dir": "W",
+      "expect": "pass"
+    },
+    {
+      "name": "35-10-E",
+      "from": [
+        35,
+        10
+      ],
+      "dir": "E",
+      "expect": "pass"
+    },
+    {
+      "name": "35-10-NW",
+      "from": [
+        35,
+        10
+      ],
+      "dir": "NW",
+      "expect": "pass"
+    },
+    {
+      "name": "35-10-NE",
+      "from": [
+        35,
+        10
+      ],
+      "dir": "NE",
+      "expect": "pass"
+    },
+    {
+      "name": "32-14-N",
+      "from": [
+        32,
+        14
+      ],
+      "dir": "N",
+      "expect": "pass"
+    },
+    {
+      "name": "37-14-N",
+      "from": [
+        37,
+        14
+      ],
+      "dir": "N",
+      "expect": "pass"
+    },
+    {
+      "name": "32-6-S",
+      "from": [
+        32,
+        6
+      ],
+      "dir": "S",
+      "expect": "pass"
+    },
+    {
+      "name": "37-7-S",
+      "from": [
+        37,
+        7
+      ],
+      "dir": "S",
+      "expect": "pass"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "name": "R552 connected west farm",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "xz": [
+      24,
+      488
+    ]
+  },
+  "steps": [
+    {
+      "shot": "arrival"
+    },
+    {
+      "walk_to": [
+        136,
+        488
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "walk_to": [
+        136,
+        328
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "walk_to": [
+        136,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "upper-stair"
+    },
+    {
+      "walk_to": [
+        104,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "walk_to": [
+        56,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "walk_to": [
+        56,
+        200
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "shot": "west-field"
+    },
+    {
+      "walk_to": [
+        56,
+        168
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "shot": "field-north"
+    },
+    {
+      "walk_to": [
+        56,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "walk_to": [
+        136,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "walk_to": [
+        136,
+        328
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

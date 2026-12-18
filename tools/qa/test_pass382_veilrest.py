@@ -8,7 +8,7 @@ class Pass382Veilrest(unittest.TestCase):
  def test_eastern_routes(self):
   p=viewer.Project(ROOT); ext=p.load(232); outside=reachable(ext,(16,28)); code=(SC/'gaol.c').read_text()
   self.assertEqual(ext['cells'][20*128+17][1],50);self.assertTrue(adjacent((17,20),outside))
-  for i,name,door,(x,y),spawn,npc in [(242,'VeilrestKitchen',5,(24,10),(4,14),(4,10)),(243,'VeilrestLodging',6,(25,21),(8,15),(9,12))]:
+  for i,name,door,(x,y),spawn,npc in [(242,'VeilrestKitchen',5,(24,11),(4,14),(4,10)),(243,'VeilrestLodging',6,(25,21),(8,15),(9,12))]:
    self.assertEqual(ext['cells'][y*128+x][1],door);self.assertIn((x,y+1),outside)
    d=p.load(i); inside=reachable(d,spawn);self.assertIn(npc,inside);self.assertTrue(adjacent(npc,inside))
    exits=[(j%128,j//128) for j,c in enumerate(d['cells']) if c[1]==1];self.assertEqual(len(exits),2);self.assertTrue(all(adjacent(e,inside) for e in exits))

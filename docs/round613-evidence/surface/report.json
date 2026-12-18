@@ -1,0 +1,91 @@
+{
+  "scenario": "R613 ordinary defeat and recovery: surface",
+  "rom_sha256": "7edb62a291e331c8fc9d0cab44fa500dc6fe06ff69f9dac9b3d231a0c8568623",
+  "elf_sha256": "ca39756ee8920a86795df73a5eedb2ce3e6b2d459b880638fddd03d374db4ab4",
+  "scenario_sha256": "e44de43f4486599bc3431ed4fbbe1c06313cd7b7d0a265e46f34f7930ef10932",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 201,
+    "xz": [
+      4708,
+      2596
+    ],
+    "flags": [],
+    "clear": [
+      "0xb13",
+      "0xb14",
+      "0xb15",
+      "0x160",
+      "0x161",
+      "0xea2",
+      "0xea3",
+      "0xe99",
+      "0xea0",
+      "0xea1",
+      "0xea4"
+    ],
+    "injure": {
+      "hp": 1,
+      "pp": 0,
+      "gauge_hp": 1,
+      "gauge_pp": 0
+    }
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "fight": {
+          "ending": "defeat",
+          "max_seconds": 90,
+          "settle": 5,
+          "plan": [
+            "defend"
+          ]
+        }
+      },
+      "battle": {
+        "ending": "defeat",
+        "sequence_result": -1,
+        "formation": 274,
+        "seconds": 3.064,
+        "game_seconds": 59.15,
+        "result_before": 0,
+        "return_scene": 179
+      }
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "status": "passed"
+}

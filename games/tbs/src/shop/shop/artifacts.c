@@ -122,7 +122,7 @@ enum {
   SHOP_STOCK_COLUMNS = 33,
   /// Rows, by the stock row an event passes to Shop_Run; SHOP_STOCK_ROW_EMPTY
   /// stands in for a row out of range.
-  SHOP_STOCK_ROWS = 38
+  SHOP_STOCK_ROWS = 40
 };
 
 // clang-format off
@@ -306,6 +306,8 @@ static const s16 sStockTable[SHOP_STOCK_ROWS][SHOP_STOCK_COLUMNS] = {
     { 180, 187, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* items */
     { 16, 1, 31, 43, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 }, /* weapons */
     { 89, 90, 75, 104, 118, 127, 136, 145, 156, 166, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 }, /* armor */
+    { 180, 181, 187, 188, 226, 227, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* Port Veylan voyage supplies: ordinary stock only */
+    { 180, 181, 187, 188, 226, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* Eldermere road and harvest supplies; ordinary items only */
 };
 // clang-format on
 
@@ -324,8 +326,8 @@ void ShopStock_AddArtifacts(s32 stockRow) {
   s32 artifactIndex;
   s32 initializedFlag;
 
-  /* Alderwatch rows have no local artifacts; do not allocate or write implicit flags. */
-  if (stockRow >= 35 && stockRow < 38)
+  /* Appended Ashfall rows have no local artifacts; do not allocate implicit flags. */
+  if (stockRow >= 35 && stockRow < SHOP_STOCK_ROWS)
     return;
   initializedFlag = stockRow + FLAG_SHOP_ARTIFACTS_STOCKED;
   if (GameFlag_GetFar(initializedFlag) == 0) {

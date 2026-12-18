@@ -1,0 +1,43 @@
+{
+  "status": "rejected",
+  "frames": 473,
+  "pairs": 472,
+  "unresolved": [],
+  "actors": {
+    "ACTOR_DUNRATH_PRISONER": {
+      "problems": [
+        {
+          "frame": 1209,
+          "kind": "disappears",
+          "detail": "in view, between two frames"
+        }
+      ],
+      "notes": [],
+      "largest_step": 2.003,
+      "largest_step_frame": 1146,
+      "status": "rejected"
+    },
+    "ACTOR_DUNRATH_WARDER": {
+      "problems": [],
+      "notes": [],
+      "largest_step": 0.0,
+      "largest_step_frame": null,
+      "status": "continuous"
+    },
+    "ACTOR_PARTY_LEADER": {
+      "problems": [],
+      "notes": [],
+      "largest_step": 0.0,
+      "largest_step_frame": null,
+      "status": "continuous"
+    },
+    "camera": {
+      "problems": [],
+      "notes": [],
+      "largest_step": 4.066,
+      "largest_step_frame": 1255,
+      "status": "continuous"
+    }
+  },
+  "scope": "the sampled route of one native run; art, timing and other branches need their own review"
+}

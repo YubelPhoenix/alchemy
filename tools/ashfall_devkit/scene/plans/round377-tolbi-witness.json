@@ -1,0 +1,48 @@
+{
+  "name": "R377_tolbi_witness",
+  "doc": "Existing scene branch excerpt; parent choreography, flag gates and battle code unchanged. Not an integrated replacement.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_TOLBI_ASH_JENNA",
+    "ACTOR_TOLBI_EXCITED_YOUNG_MAN",
+    "ACTOR_GARET"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_TOLBI_ASH_JENNA",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_TOLBI_ASH_JENNA",
+      "msg": "MsgWeyardAshLeadBait"
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgWeyardAshLeadGaret"
+    },
+    {
+      "face": "ACTOR_TOLBI_EXCITED_YOUNG_MAN",
+      "toward": "ACTOR_TOLBI_ASH_JENNA"
+    },
+    {
+      "say": "ACTOR_TOLBI_EXCITED_YOUNG_MAN",
+      "msg": "MsgWeyardAshLeadDoubt"
+    },
+    {
+      "say": "ACTOR_TOLBI_ASH_JENNA",
+      "msg": "MsgWeyardAshLeadReveal"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAshLeadIsaac"
+    },
+    {
+      "face": "ACTOR_TOLBI_EXCITED_YOUNG_MAN",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_TOLBI_EXCITED_YOUNG_MAN",
+      "msg": "MsgWeyardAshLeadRegret"
+    }
+  ]
+}

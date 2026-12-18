@@ -52,5 +52,5 @@ static void SurveyAncient_Alcove(void){assert(flags[0]);alcove++;}
         s=section('suhalla_desert.c','static void SuhallaDesert_TalkToHeart(void) {','  if (GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY))')
         branch=s.split('if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {')[1].split('} else if')[0]
         self.assertIn('if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {',branch)
-        self.assertIn('Event_SetMessageId(MsgWeyardHeartSurveyPressure);\n      SuhallaDesert_HeartSays();',branch)
+        self.assertIn('Event_SetMessageId(MsgWeyardHeartSurveyPressure);\n      SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);',branch)
 if __name__=='__main__':unittest.main()

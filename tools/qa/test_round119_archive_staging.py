@@ -5,13 +5,18 @@ from test_pass295_continuity import run_c
 ROOT=Path(__file__).resolve().parents[2]
 P='games/tbs/src/scene/umbral_rift.c'
 BASE='93a611c2ce'
+ROUND119='1aa99ae44c6264c97a742534c760df8cde3a5b8d'
 S=(ROOT/P).read_text()
 OLD=subprocess.check_output(['git','show',BASE+':'+P],cwd=ROOT,text=True)
 START='// Optional archive: two records can be read in either order. The return is never gated.\n'
 END='static struct SceneEntrance sUmbralArchiveEntrances[]'
 def chunk(s,a,b):return s[s.index(a):s.index(b,s.index(a))]
 def test_scope():
-    s=S.replace(chunk(S,START,END),chunk(OLD,START,END),1)
+    # Audit the original scope claim on the actual historical change. Later
+    # Rift development must not be required to match the Round118 whole file.
+    # The live archive behavior below still compiles the current scene source.
+    historical=subprocess.check_output(['git','show',ROUND119+':'+P],cwd=ROOT,text=True)
+    s=historical.replace(chunk(historical,START,END),chunk(OLD,START,END),1)
     s=s.replace('    struct Actor *west = Actor_Get(ACTOR_ARCHIVE_WEST);\n','',1)
     s=s.replace('    // The west record needs a clear reading space away from the shelf.\n    if (west && west->x.fixed == PIXELS(136) && west->z.fixed == PIXELS(280))\n      Actor_SetPosition(ACTOR_ARCHIVE_WEST, PIXELS(152), PIXELS(280));\n','',1)
     a=chunk(s,'static struct ActorTemplate sUmbralArchiveActors[]','static struct Trigger sUmbralArchiveTriggers[]')

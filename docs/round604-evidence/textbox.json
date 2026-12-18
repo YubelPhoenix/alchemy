@@ -1,0 +1,546 @@
+[
+ {
+  "ctx": "MsgNytheraStoryListener",
+  "id": 13733,
+  "pages": [
+   [
+    "Long ago, one woman tended",
+    "the light beneath the",
+    "falls."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     176,
+     130,
+     31
+    ],
+    "window_tiles": 24,
+    "extra_gap_256": [
+     0,
+     512,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryListener2",
+  "id": 13734,
+  "pages": [
+   [
+    "We call her the Listener."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     156
+    ],
+    "window_tiles": 21,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryLast",
+  "id": 13741,
+  "pages": [
+   [
+    "Ah. Our last."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     79
+    ],
+    "window_tiles": 12,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryLast2",
+  "id": 13742,
+  "pages": [
+   [
+    "She will be among the",
+    "flowers, pretending not to",
+    "wait for us."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     133,
+     167,
+     74
+    ],
+    "window_tiles": 23,
+    "extra_gap_256": [
+     512,
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryAge",
+  "id": 13749,
+  "pages": [
+   [
+    "Our last woke the night",
+    "your mountain burned."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     149,
+     139
+    ],
+    "window_tiles": 21,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryAge2",
+  "id": 13750,
+  "pages": [
+   [
+    "She has been alive for",
+    "one season."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     140,
+     71
+    ],
+    "window_tiles": 19,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryLegacyAnswer",
+  "id": 13752,
+  "pages": [
+   [
+    "You smelled of the",
+    "mountain."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     115,
+     56
+    ],
+    "window_tiles": 16,
+    "extra_gap_256": [
+     0,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryLegacyAnswer2",
+  "id": 13753,
+  "pages": [
+   [
+    "I thought you had come",
+    "to finish what it started."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     144,
+     157
+    ],
+    "window_tiles": 22,
+    "extra_gap_256": [
+     512,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryTrue",
+  "id": 13773,
+  "pages": [
+   [
+    "The Lampkeeper will tell",
+    "you something sentimental",
+    "about a song."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     151,
+     161,
+     82
+    ],
+    "window_tiles": 22,
+    "extra_gap_256": [
+     426,
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraStoryTrue2",
+  "id": 13774,
+  "pages": [
+   [
+    "It is also true."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     91
+    ],
+    "window_tiles": 13,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealEnjoying",
+  "id": 13879,
+  "pages": [
+   [
+    "Do not turn around. I am",
+    "enjoying this."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     155,
+     84
+    ],
+    "window_tiles": 21,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealFollowed",
+  "id": 13880,
+  "pages": [
+   [
+    "It's you. You followed us."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     155
+    ],
+    "window_tiles": 21,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealFail",
+  "id": 13881,
+  "pages": [
+   [
+    "I came to watch you fail.",
+    "You have been very",
+    "inconsiderate."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     153,
+     123,
+     87
+    ],
+    "window_tiles": 21,
+    "extra_gap_256": [
+     0,
+     512,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealPatience",
+  "id": 13882,
+  "pages": [
+   [
+    "This cloak was for the",
+    "comfort of others. I have",
+    "run out of patience."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     141,
+     161,
+     124
+    ],
+    "window_tiles": 22,
+    "extra_gap_256": [
+     512,
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealWings",
+  "id": 13883,
+  "pages": [
+   [
+    "You have wings."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     97
+    ],
+    "window_tiles": 14,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealHorns",
+  "id": 13884,
+  "pages": [
+   [
+    "And horns. And a tail.",
+    "Close your mouth, human."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     137,
+     155
+    ],
+    "window_tiles": 21,
+    "extra_gap_256": [
+     512,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealWho",
+  "id": 13885,
+  "pages": [
+   [
+    "Who are you?"
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     84
+    ],
+    "window_tiles": 12,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealName",
+  "id": 13886,
+  "pages": [
+   [
+    "Jezera. I will not say it",
+    "twice."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     148,
+     36
+    ],
+    "window_tiles": 20,
+    "extra_gap_256": [
+     0,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealWhy",
+  "id": 13887,
+  "pages": [
+   [
+    "Why tell us now?"
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     105
+    ],
+    "window_tiles": 15,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealDoors",
+  "id": 13888,
+  "pages": [
+   [
+    "Doors open for you. Locks",
+    "break. Monsters die first.",
+    "I intend to walk behind."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     166,
+     165,
+     146
+    ],
+    "window_tiles": 23,
+    "extra_gap_256": [
+     0,
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealHelp",
+  "id": 13889,
+  "pages": [
+   [
+    "So you'll help us?"
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     107
+    ],
+    "window_tiles": 15,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgNytheraRevealNearby",
+  "id": 13890,
+  "pages": [
+   [
+    "I will help myself. You may",
+    "stand nearby."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     162,
+     86
+    ],
+    "window_tiles": 22,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ }
+]

@@ -1,0 +1,237 @@
+{
+  "scenario": "R487 door-9",
+  "rom_sha256": "9a38b3b00782a82b775933f3ea5f7757796900f8b1718cca1aa3b95da101f3f8",
+  "elf_sha256": "fdd952c531bbfa1858bbbe7790c4a00ce4c13143bc5fc02a855324a561afd37f",
+  "scenario_sha256": "fac43da7d872fae70afc16887afe8d7a0a797525b4364420dd8861ca2fd2fde2",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn09",
+    "entrance": 1,
+    "xz": [
+      136,
+      216
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.55,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVareth",
+          "entrance": 10,
+          "height": [
+            -2,
+            2
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 295,
+        "entrance": 10,
+        "sequence_result": 0,
+        "frame": 732,
+        "x": 744.0,
+        "y": 0.0,
+        "z": 520.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "outside"
+      },
+      "file": "outside.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.45,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVarethIn09"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 304,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 829,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "interior"
+      },
+      "file": "interior.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.55,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVareth",
+          "entrance": 10,
+          "height": [
+            -2,
+            2
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 295,
+        "entrance": 10,
+        "sequence_result": 0,
+        "frame": 931,
+        "x": 744.0,
+        "y": 0.0,
+        "z": 520.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "returned"
+      },
+      "file": "returned.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/round487/native-final/door-9/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 304,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 136.0,
+    "y": 0.0,
+    "z": 216.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 8,
+    "state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 10,
+      "sequence_result": 0,
+      "frame": 931,
+      "x": 744.0,
+      "y": 0.0,
+      "z": 520.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "1cad300af46f6dca0c24f3c3aa5fa21a9b521228a6e48950f95c911470cd98ee",
+    "inputs": 38
+  }
+}

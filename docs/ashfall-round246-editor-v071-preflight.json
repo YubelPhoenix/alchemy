@@ -1,0 +1,161 @@
+{
+  "editor_pin": "3ef8a306a3a7c938c01a589176ce0d526a2b6cb2",
+  "scope": "read-only lexical format preflight and isolated alpha algorithm, not full editor tests",
+  "map_source_folders": 285,
+  "layouts": {
+    "assembly": 285
+  },
+  "animation_file_headers": {
+    "other_header": 157
+  },
+  "veylan": {
+    "recognized_sources": {
+      "SHAPES": {
+        "path": "games/tbs/src/map/fab_port_veylan/shapes.tsv",
+        "exists": true
+      },
+      "GRID": {
+        "path": "games/tbs/src/map/fab_port_veylan/map.txt",
+        "exists": true
+      },
+      "ANIMATION": {
+        "path": "games/tbs/src/map/fab_port_veylan/tileset_anims.tsv",
+        "exists": true
+      }
+    },
+    "editor_legacy_cells_path": "games/tbs/src/map/fab_port_veylan/cell_pictures.tsv",
+    "editor_legacy_cells_exists": false,
+    "actual_metatiles_exists": true,
+    "contents_tsv_exists": false,
+    "animation_header": "channel\t0x0",
+    "required_animation_header": [
+      "animation",
+      "command",
+      "value",
+      "count",
+      "destination",
+      "ticks"
+    ],
+    "animation_header_matches": false,
+    "palette": {
+      "mode": "P",
+      "size": [
+        16,
+        14
+      ],
+      "palette_entries": 256
+    },
+    "sha256": {
+      "map.s": "24696823f8af14c12302ab4cd478300f1778db85c1b63c66fefd2dd79fad35cd",
+      "map.txt": "b9996564fe7d0cbbbf5980b63008ba4304bcb83de76d8e748de752957fdbf7ea",
+      "metatiles.tsv": "32e6e4fa8972baaa729cae612f18c04624aa4f84dc5e80d3f02ffea16889b8e8",
+      "tileset_anims.tsv": "edc5032dec8414262ddb6ecbf6b421d508bd71599b56cc06b79f8633222669ec",
+      "palette.png": "29c1d956dff52eaa871b9cf814d468c78cf502935b8c8806186d7bf5be0e4ec0"
+    }
+  },
+  "sprite_alpha": {
+    "pillow": "12.3.0",
+    "tests": [
+      {
+        "file": "spr_000.png",
+        "size": [
+          32,
+          6720
+        ],
+        "nonzero_pixels": 60101,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_001.png",
+        "size": [
+          32,
+          2976
+        ],
+        "nonzero_pixels": 27444,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_002.png",
+        "size": [
+          32,
+          2432
+        ],
+        "nonzero_pixels": 20654,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_003.png",
+        "size": [
+          32,
+          2464
+        ],
+        "nonzero_pixels": 25071,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_005.png",
+        "size": [
+          32,
+          1920
+        ],
+        "nonzero_pixels": 18090,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_006.png",
+        "size": [
+          32,
+          1184
+        ],
+        "nonzero_pixels": 10748,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_016.png",
+        "size": [
+          32,
+          960
+        ],
+        "nonzero_pixels": 5375,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_018.png",
+        "size": [
+          32,
+          3200
+        ],
+        "nonzero_pixels": 21750,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_019.png",
+        "size": [
+          32,
+          1920
+        ],
+        "nonzero_pixels": 13374,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      },
+      {
+        "file": "spr_020.png",
+        "size": [
+          32,
+          256
+        ],
+        "nonzero_pixels": 3118,
+        "new_matches_expected": true,
+        "old_matches_expected": false
+      }
+    ]
+  }
+}

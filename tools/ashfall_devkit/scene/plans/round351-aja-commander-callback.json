@@ -1,0 +1,18 @@
+{
+  "name": "Suhalla_CommanderCallback",
+  "doc": "Existing optional scene only; called inside witness flag conditional, event owner is existing Suhalla_WitnessAjaCommand.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_WEYARD_AJA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAjaCommanderSuhallaAsk"
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaCommanderSuhallaReply"
+    }
+  ]
+}

@@ -1,0 +1,1321 @@
+{
+ "maps": 69,
+ "errors": 0,
+ "note": "Candidates are ranked heuristics for review; only errors are definite. Visual, architectural, environmental and objective quality need a person (manual_review).",
+ "report": [
+  {
+   "map": "exterior",
+   "label": "Field_Alderwatch_Exterior",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "village_inn",
+   "label": "Field_Alderwatch_inn",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "village_item_shop",
+   "label": "Field_Alderwatch_item_shop",
+   "errors": [],
+   "candidates": 2,
+   "by_kind": {
+    "broken-object": 2
+   },
+   "first_candidates": [
+    {
+     "code": "broken-object",
+     "layer": 0,
+     "cell": [
+      15,
+      2
+     ],
+     "message": "expected its usual below neighbour (27 occurrences elsewhere)"
+    },
+    {
+     "code": "broken-object",
+     "layer": 0,
+     "cell": [
+      15,
+      2
+     ],
+     "message": "expected its usual right neighbour (27 occurrences elsewhere)"
+    }
+   ],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "village_hall",
+   "label": "Field_Alderwatch_hall",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "village_west_home",
+   "label": "Field_Alderwatch_west_home",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "village_weapon_shop",
+   "label": "Field_Alderwatch_weapon_shop",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "village_east_home",
+   "label": "Field_Alderwatch_east_home",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "village_south_home",
+   "label": "Field_Alderwatch_south_home",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_northroadwaystation",
+   "label": "Field_EditorNorthroadWaystation",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_northroadrefuge",
+   "label": "Field_EditorNorthroadRefuge",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_northroadstorehouse",
+   "label": "Field_EditorNorthroadStorehouse",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_northroadhome",
+   "label": "Field_EditorNorthroadHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_blackmere",
+   "label": "Field_EditorBlackmere",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_blackmeredepot",
+   "label": "Field_EditorBlackmereDepot",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_blackmerehome",
+   "label": "Field_EditorBlackmereHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_blackmere_clerkhome",
+   "label": "Field_EditorBlackmereClerkHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_blackmere_familyhome",
+   "label": "Field_EditorBlackmereFamilyHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_blackmere_workshop",
+   "label": "Field_EditorBlackmereWorkshop",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_mournhollow",
+   "label": "Field_EditorMournhollow",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_mournhollowrecords",
+   "label": "Field_EditorMournhollowRecords",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_mournhollowcottage",
+   "label": "Field_EditorMournhollowCottage",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_mournhollowhome",
+   "label": "Field_EditorMournhollowHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_mournhollowprovisioner",
+   "label": "Field_EditorMournhollowProvisioner",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_parishexterior",
+   "label": "Field_EditorParishExterior",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_parishhall",
+   "label": "Field_EditorParishHall",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_veilrestexterior",
+   "label": "Field_EditorVeilrestExterior",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_veilrestinfirmary",
+   "label": "Field_EditorVeilrestInfirmary",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_parishreaderhome",
+   "label": "Field_ParishReaderHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_parishshelter",
+   "label": "Field_ParishShelter",
+   "errors": [],
+   "candidates": 2,
+   "by_kind": {
+    "broken-object": 2
+   },
+   "first_candidates": [
+    {
+     "code": "broken-object",
+     "layer": 0,
+     "cell": [
+      9,
+      4
+     ],
+     "message": "expected its usual right neighbour (24 occurrences elsewhere)"
+    },
+    {
+     "code": "broken-object",
+     "layer": 0,
+     "cell": [
+      3,
+      10
+     ],
+     "message": "expected its usual below neighbour (24 occurrences elsewhere)"
+    }
+   ],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_parishmenderhome",
+   "label": "Field_ParishMenderHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_parishpantry",
+   "label": "Field_ParishPantry",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_veilrestfamilyhome",
+   "label": "Field_VeilrestFamilyHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_veilrestprovisioner",
+   "label": "Field_VeilrestProvisioner",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_veilrestkitchen",
+   "label": "Field_VeilrestKitchen",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_veilrestlodging",
+   "label": "Field_VeilrestLodging",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_port_veylan",
+   "label": "Field_FabPortVeylan",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_veylan_storehouse",
+   "label": "Field_FabVeylanStorehouse",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_veylan_lodging",
+   "label": "Field_FabVeylanLodging",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "map_editor_mournholloweasthome",
+   "label": "Field_EditorMournhollowEastHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_veylan_netmaker",
+   "label": "Field_FabVeylanNetmaker",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_veylan_quay_home",
+   "label": "Field_FabVeylanQuayHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_veylan_pilot_home",
+   "label": "Field_FabVeylanPilotHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_moonlight_keeper_home",
+   "label": "Field_FabMoonlightKeeperHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_moonlight_inn",
+   "label": "Field_FabMoonlightInn",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_moonlight_western_home",
+   "label": "Field_FabMoonlightWestHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_moonlight_eastern_home",
+   "label": "Field_FabMoonlightEastHome",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_moonlightmeeting",
+   "label": "Field_FabMoonlightMeeting",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_moonlightvillage",
+   "label": "Field_FabMoonlightVillage",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_nythera_access",
+   "label": "Field_FabNytheraAccess",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_nythera_reflection",
+   "label": "Field_FabNytheraReflection",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_nythera_spillway",
+   "label": "Field_FabNytheraSpillway",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_nythera_receiver",
+   "label": "Field_FabNytheraReceiver",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_eldermere",
+   "label": "Field_FabEldermere",
+   "errors": [],
+   "candidates": 3,
+   "by_kind": {
+    "broken-object": 3
+   },
+   "first_candidates": [
+    {
+     "code": "broken-object",
+     "layer": 0,
+     "cell": [
+      41,
+      33
+     ],
+     "message": "expected its usual right neighbour (21 occurrences elsewhere)"
+    },
+    {
+     "code": "broken-object",
+     "layer": 1,
+     "cell": [
+      41,
+      32
+     ],
+     "message": "expected its usual right neighbour (21 occurrences elsewhere)"
+    },
+    {
+     "code": "broken-object",
+     "layer": 1,
+     "cell": [
+      41,
+      33
+     ],
+     "message": "expected its usual right neighbour (21 occurrences elsewhere)"
+    }
+   ],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_eldermere_in01",
+   "label": "Field_FabEldermereIn01",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_eldermere_in02",
+   "label": "Field_FabEldermereIn02",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_eldermere_in03",
+   "label": "Field_FabEldermereIn03",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_eldermere_in04",
+   "label": "Field_FabEldermereIn04",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_eldermere_in05",
+   "label": "Field_FabEldermereIn05",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_eldermere_in06",
+   "label": "Field_FabEldermereIn06",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth",
+   "label": "Field_FabCaerVareth",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in01",
+   "label": "Field_FabCaerVarethIn01",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in02",
+   "label": "Field_FabCaerVarethIn02",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in03",
+   "label": "Field_FabCaerVarethIn03",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in04",
+   "label": "Field_FabCaerVarethIn04",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in05",
+   "label": "Field_FabCaerVarethIn05",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in06",
+   "label": "Field_FabCaerVarethIn06",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in07",
+   "label": "Field_FabCaerVarethIn07",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in08",
+   "label": "Field_FabCaerVarethIn08",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  },
+  {
+   "map": "fab_caer_vareth_in09",
+   "label": "Field_FabCaerVarethIn09",
+   "errors": [],
+   "candidates": 0,
+   "by_kind": {},
+   "first_candidates": [],
+   "manual_review": [
+    "Architecture: buildings complete (roof, walls, base, door frame), walls closed, believable layout and scale",
+    "Vegetation: every tree has canopy and trunk; edges and borders finish cleanly",
+    "Water: every water surface, fall and outlet animates and has a source and a receiving basin that make physical sense",
+    "Settlement life: spaces have purpose (homes, work, gathering); no barren filler",
+    "Doors: residential doors either lead somewhere or are visibly and intentionally sealed",
+    "Collision: barriers follow visible obstacles; no arbitrary invisible walls",
+    "Objective: on arrival the player can tell why they are here and where to go next",
+    "Mechanisms: every state (see mechanism_states.py) looks finished, not only the default"
+   ]
+  }
+ ]
+}

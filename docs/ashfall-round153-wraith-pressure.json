@@ -1,0 +1,255 @@
+{
+  "round": 153,
+  "base": "36b5f2b5d4423eb88a21749e30e56024b83159de",
+  "classification": "source-level analysis, no new native run",
+  "battleforge": {
+    "allocation_problems": [],
+    "formation": 390,
+    "enemy_row": 166,
+    "enemy": {
+      "name": "              ",
+      "level": 46,
+      "hp": 9000,
+      "pp": 999,
+      "atk": 580,
+      "def": 150,
+      "agi": 260,
+      "luck": 45,
+      "turns": 3,
+      "elementPreset": 44,
+      "targetStrategy": "TARGET_STRATEGY_RANDOM",
+      "actionStrategy": "ACTION_STRATEGY_FALLING",
+      "abilities": [
+        190,
+        "ABILITY_ASURA",
+        232,
+        434,
+        178,
+        513,
+        102,
+        127
+      ],
+      "weakEffects": [
+        "ABILITY_EFFECT_RESISTANCE_DOWN",
+        "ABILITY_EFFECT_DRAIN_PP"
+      ],
+      "coins": 5000,
+      "item": "ITEM_ELIXIR",
+      "itemChance": 1,
+      "experience": 8000
+    },
+    "ability_slots": [
+      {
+        "id": 190,
+        "comment": "Thunderstorm",
+        "fields": {
+          "targetMode": "ABILITY_TARGET_FOES",
+          "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE",
+          "element": "ELEMENT_JUPITER",
+          "icon": 131,
+          "range": 4,
+          "ppCost": 39,
+          "power": 190
+        }
+      },
+      {
+        "id": 236,
+        "comment": "Asura",
+        "fields": {
+          "targetMode": "ABILITY_TARGET_FOES",
+          "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK",
+          "element": "ELEMENT_JUPITER",
+          "effect": "ABILITY_EFFECT_HALVE_DEFENSE",
+          "range": 1,
+          "power": 64
+        }
+      },
+      {
+        "id": 232,
+        "comment": "Cyclone Slash",
+        "fields": {
+          "targetMode": "ABILITY_TARGET_FOES",
+          "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK",
+          "element": "ELEMENT_JUPITER",
+          "effect": "ABILITY_EFFECT_RESISTANCE_DOWN_2",
+          "range": 1,
+          "power": 38
+        }
+      },
+      {
+        "id": 434,
+        "comment": "Storm Blessing",
+        "fields": {
+          "targetMode": "ABILITY_TARGET_FOES",
+          "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE",
+          "element": "ELEMENT_JUPITER",
+          "effect": "ABILITY_EFFECT_STUN",
+          "range": 2,
+          "power": 220
+        }
+      },
+      {
+        "id": 178,
+        "comment": "Annihilation",
+        "fields": {
+          "targetMode": "ABILITY_TARGET_FOES",
+          "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED",
+          "element": "ELEMENT_VENUS",
+          "effect": "ABILITY_EFFECT_INSTANT_DEATH",
+          "icon": 133,
+          "range": 1,
+          "ppCost": 18,
+          "power": 15
+        }
+      },
+      {
+        "id": 513,
+        "comment": "Death Size",
+        "fields": {
+          "targetMode": "ABILITY_TARGET_FOES",
+          "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK",
+          "element": "ELEMENT_VENUS",
+          "effect": "ABILITY_EFFECT_INSTANT_DEATH",
+          "range": 1,
+          "power": 35
+        }
+      },
+      {
+        "id": 102,
+        "comment": "Impact",
+        "fields": {
+          "targetMode": "ABILITY_TARGET_ALLIES",
+          "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT",
+          "element": "ELEMENT_JUPITER",
+          "effect": "ABILITY_EFFECT_ATTACK_UP_2",
+          "icon": 73,
+          "range": 1,
+          "ppCost": 7
+        }
+      },
+      {
+        "id": 127,
+        "comment": "Break",
+        "fields": {
+          "targetMode": "ABILITY_TARGET_FOES",
+          "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT",
+          "element": "ELEMENT_MERCURY",
+          "effect": "ABILITY_EFFECT_BREAK",
+          "icon": 93,
+          "range": "ABILITY_RANGE_ALL",
+          "ppCost": 5
+        }
+      }
+    ],
+    "historical_fixture_estimates": {
+      "party35": {
+        "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+        "report_sha256": "6b66ebeb5e0790904f5d3cdd21319cd70fbaa06e67a0e33072b06da1818f858d",
+        "historical_native_ok": false,
+        "fixture": {
+          "members": [
+            {
+              "name": "Isaac",
+              "level": 35,
+              "hp": 580,
+              "atk": 401,
+              "agi": 150,
+              "def": 239
+            },
+            {
+              "name": "Garet",
+              "level": 35,
+              "hp": 531,
+              "atk": 414,
+              "agi": 140,
+              "def": 185
+            },
+            {
+              "name": "Ivan",
+              "level": 35,
+              "hp": 301,
+              "atk": 231,
+              "agi": 360,
+              "def": 131
+            },
+            {
+              "name": "Mia",
+              "level": 35,
+              "hp": 415,
+              "atk": 276,
+              "agi": 159,
+              "def": 192
+            }
+          ]
+        },
+        "estimate": {
+          "rounds_to_fell": 22.7,
+          "enemy_round_share_of_party_hp": 0.342,
+          "enemy_round_share_of_weakest": 2.074,
+          "members_faster": 1,
+          "note": "plain attacks only; confirm with the combat simulator and a native battle"
+        },
+        "limitation": "Historical diagnostic only; not a current tactical or naturally earned party acceptance. Strong fixture artificially increased HP/attack/defense."
+      },
+      "strong": {
+        "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+        "report_sha256": "b5748779a3088e20d115f35bbc504c13dad8bd526a422f5b9f3990800f9a281e",
+        "historical_native_ok": true,
+        "fixture": {
+          "members": [
+            {
+              "name": "Isaac",
+              "level": 35,
+              "hp": 1500,
+              "atk": 700,
+              "agi": 150,
+              "def": 700
+            },
+            {
+              "name": "Garet",
+              "level": 35,
+              "hp": 1500,
+              "atk": 700,
+              "agi": 140,
+              "def": 700
+            },
+            {
+              "name": "Ivan",
+              "level": 35,
+              "hp": 1500,
+              "atk": 700,
+              "agi": 360,
+              "def": 700
+            },
+            {
+              "name": "Mia",
+              "level": 35,
+              "hp": 1500,
+              "atk": 700,
+              "agi": 159,
+              "def": 700
+            }
+          ]
+        },
+        "estimate": {
+          "rounds_to_fell": 7.9,
+          "enemy_round_share_of_party_hp": 0.001,
+          "enemy_round_share_of_weakest": 0.002,
+          "members_faster": 1,
+          "note": "plain attacks only; confirm with the combat simulator and a native battle"
+        },
+        "limitation": "Historical diagnostic only; not a current tactical or naturally earned party acceptance. Strong fixture artificially increased HP/attack/defense."
+      }
+    }
+  },
+  "host_test_combinations": 5373952,
+  "source_tests": {
+    "focused_tests_passed": 21,
+    "native_runs": 0,
+    "combined_tests_passed": 61,
+    "combined_expected_failures": 1,
+    "strict_tracker_errors": 0,
+    "strict_tracker_warnings": 359,
+    "beat_validator_errors": 0
+  }
+}

@@ -1,0 +1,39 @@
+build seconds 14.634404940001332
+         31693674 function calls (30865465 primitive calls) in 14.633 seconds
+
+   Ordered by: cumulative time
+   List reduced from 828 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   13.152   13.152 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py:535(build)
+       18    0.003    0.000   11.830    0.657 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/assetforge.py:169(donor_review)
+       73    0.002    0.000   11.813    0.162 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/hallbrush.py:152(walkable)
+       73    0.078    0.001   11.811    0.162 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/hallbrush.py:110(inside)
+    20440    0.081    0.000    9.441    0.000 /tmp/ashfall-r266-recovered/tools/qa/collision/sim.py:32(edge)
+    20440    0.234    0.000    9.274    0.000 /tmp/ashfall-r266-recovered/tools/qa/collision/sim.py:17(walk)
+       11    0.001    0.000    8.638    0.785 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py:1164(op_furnish_outdoor)
+       11    0.006    0.001    8.637    0.785 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/assetforge.py:475(furnish_outdoor)
+   116614    0.110    0.000    8.170    0.000 /tmp/ashfall-r266-recovered/tools/qa/collision/sim.py:14(probe)
+   116614    0.791    0.000    8.060    0.000 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/terrain.py:115(movement_probe)
+       17    0.000    0.000    7.820    0.460 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/assetforge.py:440(verify_outdoor)
+       17    0.001    0.000    7.820    0.460 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/assetforge.py:399(outdoor_review)
+  1022580    1.732    0.000    6.581    0.000 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/terrain.py:123(probe)
+  1151459    1.879    0.000    4.299    0.000 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/terrain.py:26(height)
+        2    0.001    0.000    4.021    2.011 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py:763(op_shoreline)
+        1    0.000    0.000    4.017    4.017 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py:315(shoreline_art_review)
+1304099/1303919    1.055    0.000    2.173    0.000 {built-in method builtins.all}
+        1    0.000    0.000    1.483    1.483 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py:506(__init__)
+        1    0.002    0.002    1.477    1.477 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py:172(__init__)
+     2285    0.001    0.000    1.475    0.001 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py:73(get)
+        5    0.002    0.000    1.474    0.295 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py:79(__init__)
+       11    0.049    0.004    1.422    0.129 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/viewer.py:405(load)
+        4    0.052    0.013    1.272    0.318 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/viewer.py:353(__init__)
+      247    0.065    0.000    1.155    0.005 /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/hallbrush.py:67(looks)
+        3    0.002    0.001    1.104    0.368 /tmp/ashfall-r266-recovered/tools/qa/collision/core.py:16(__init__)
+  1167788    0.883    0.000    1.027    0.000 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/terrain.py:59(cell_index)
+       11    0.133    0.012    0.962    0.087 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/viewer.py:134(grid)
+        3    0.003    0.001    0.894    0.298 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/viewer.py:468(render)
+        3    0.088    0.029    0.891    0.297 /tmp/ashfall-r266-recovered/tools/qa/map_graphics/viewer.py:489(render_detailed)
+   129195    0.063    0.000    0.848    0.000 /tmp/ashfall-r266-recovered/tools/qa/collision/sim.py:11(ground_at)
+
+

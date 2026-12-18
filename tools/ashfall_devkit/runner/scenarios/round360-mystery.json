@@ -1,0 +1,141 @@
+{
+  "name": "R360 mystery",
+  "note": "Private seeded diagnostic; not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Imil",
+    "entrance": 0,
+    "xz": [
+      424,
+      448
+    ],
+    "flags": [
+      "0x881",
+      "0x873",
+      "0x88a",
+      "0x837",
+      "0x865",
+      "0x3",
+      "0x2",
+      "0x1"
+    ],
+    "clear": [
+      "0xa22",
+      "0x88f",
+      "0x89c",
+      "0x8fd",
+      "0x87a",
+      "0x950",
+      "0x889",
+      "0x88b",
+      "0xbc2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "12": [
+            392,
+            424
+          ],
+          "13": [
+            424,
+            424
+          ]
+        },
+        "flags": {
+          "0xbc2": 0,
+          "0xa22": 0,
+          "0x881": 1
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 13
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbc2": 1
+        }
+      },
+      "max": 20,
+      "wait": 1.0,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbc2": 1,
+          "0xa22": 0,
+          "0x881": 1
+        },
+        "dialogue": "closed",
+        "actor_present": {
+          "12": false,
+          "13": false
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbc2",
+          "0xa22",
+          "0x881"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Imil",
+        "flags": {
+          "0xbc2": 1,
+          "0xa22": 0,
+          "0x881": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "12": false,
+          "13": false
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

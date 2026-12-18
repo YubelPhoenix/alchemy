@@ -1,0 +1,119 @@
+{
+  "name": "R491 west-terrace",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "xz": [
+      152,
+      264
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "lower-memorial"
+    },
+    {
+      "walk_to": [
+        152,
+        184
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "walk_to": [
+        104,
+        184
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "walk_to": [
+        104,
+        232
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "new-west-overlook"
+    },
+    {
+      "walk_to": [
+        104,
+        184
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "walk_to": [
+        152,
+        184
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "walk_to": [
+        152,
+        264
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "west-return"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "R493 door-familyhome",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "xz": [
+      88,
+      344
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.48,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereFamilyHome",
+        "near": [
+          152,
+          216,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.9,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          88,
+          344,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "back"
+    }
+  ]
+}

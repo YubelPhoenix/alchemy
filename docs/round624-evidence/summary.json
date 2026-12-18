@@ -1,0 +1,63 @@
+{
+  "base": "957cc60200cea2f57d0a5b82dd84b6c67cb24be5",
+  "rom_sha256": "5b07c6f306e21526d5db7309ea2cdb31aa2b7640fc12b3d0a16c5979aaa4dee1",
+  "elf_sha256": "839e4db194d6444eaa7d19033132519a5d0017b33362381675a711f137f76aa8",
+  "native_scenarios": 6,
+  "native_steps": 90,
+  "native_save_reloads": 1,
+  "cases": {
+    "locked": {
+      "steps": 12,
+      "rom_sha256": "5b07c6f306e21526d5db7309ea2cdb31aa2b7640fc12b3d0a16c5979aaa4dee1",
+      "elf_sha256": "839e4db194d6444eaa7d19033132519a5d0017b33362381675a711f137f76aa8"
+    },
+    "decline": {
+      "steps": 15,
+      "rom_sha256": "5b07c6f306e21526d5db7309ea2cdb31aa2b7640fc12b3d0a16c5979aaa4dee1",
+      "elf_sha256": "839e4db194d6444eaa7d19033132519a5d0017b33362381675a711f137f76aa8"
+    },
+    "victory": {
+      "steps": 20,
+      "rom_sha256": "5b07c6f306e21526d5db7309ea2cdb31aa2b7640fc12b3d0a16c5979aaa4dee1",
+      "elf_sha256": "839e4db194d6444eaa7d19033132519a5d0017b33362381675a711f137f76aa8"
+    },
+    "legacy": {
+      "steps": 7,
+      "rom_sha256": "5b07c6f306e21526d5db7309ea2cdb31aa2b7640fc12b3d0a16c5979aaa4dee1",
+      "elf_sha256": "839e4db194d6444eaa7d19033132519a5d0017b33362381675a711f137f76aa8"
+    },
+    "escape": {
+      "steps": 20,
+      "rom_sha256": "5b07c6f306e21526d5db7309ea2cdb31aa2b7640fc12b3d0a16c5979aaa4dee1",
+      "elf_sha256": "839e4db194d6444eaa7d19033132519a5d0017b33362381675a711f137f76aa8"
+    },
+    "defeat": {
+      "steps": 16,
+      "rom_sha256": "5b07c6f306e21526d5db7309ea2cdb31aa2b7640fc12b3d0a16c5979aaa4dee1",
+      "elf_sha256": "839e4db194d6444eaa7d19033132519a5d0017b33362381675a711f137f76aa8"
+    }
+  },
+  "focused_tests": 25,
+  "host_victory_latch_combinations": 256,
+  "allocations": {
+    "enemy_row": 191,
+    "formation": 429,
+    "zone": 129,
+    "flags": [
+      "0xbf0",
+      "0xbf1"
+    ],
+    "messages": [
+      13916,
+      13917,
+      13918
+    ],
+    "conflicts": 0
+  },
+  "limits": [
+    "Victory uses level-45 synthetic party; defeat uses deliberately injured diagnostic party. No representative natural level balance or complete eight-action trace.",
+    "Native donor art and stock Sol Sanctum backdrop provisional; no custom battle art or continuous animation acceptance.",
+    "Initial interaction failures used out-of-range approach; corrected native approach. First build missing resource header and subsequent interrupted build were resolved.",
+    "No connected rematch after escape/defeat, no complete original rites rerun on R624; original handlers unchanged and scoped host regression passed."
+  ]
+}

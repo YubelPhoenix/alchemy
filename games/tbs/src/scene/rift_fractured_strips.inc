@@ -24,3 +24,25 @@ static const struct RiftStrip sFracturedEastBridge[] = {
   {107, 1, 1, 31, 61},
   {-1, 0, 0, 0, 0}
 };
+
+/* R349 ancient court convergence. */
+static const struct RiftStrip sFracturedAncientJoin[] = {
+  {88, 8, 2, 35, 27},
+  {90, 8, 2, 35, 28},
+  {92, 8, 2, 79, 28},
+  {94, 8, 2, 35, 29},
+  {96, 8, 2, 35, 30},
+  {98, 8, 2, 35, 31},
+  {-1, 0, 0, 0, 0}
+};
+
+/* R471 Vale gallery return bridge. */
+static const struct RiftStrip sFracturedWestReturn[] = {
+  {88, 12, 2, 10, 27},
+  {90, 12, 2, 10, 28},
+  {92, 12, 2, 54, 28},
+  {94, 12, 2, 10, 29},
+  {96, 12, 2, 10, 30},
+  {98, 12, 2, 10, 31},
+  {-1, 0, 0, 0, 0}
+};

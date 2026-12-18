@@ -1,0 +1,43 @@
+{
+  "name": "Northroad_EldermereNamedConsequence",
+  "doc": "Visible local petition consequence, after the generated choice event returns.",
+  "map": "Field_FabEldermere",
+  "actors": [
+    "ACTOR_ELDERMERE_MILLER",
+    "ACTOR_ELDERMERE_PETITIONER",
+    "ACTOR_ELDERMERE_APPRENTICE"
+  ],
+  "beats": [
+    {
+      "camera": {
+        "follow": "ACTOR_ELDERMERE_MILLER"
+      }
+    },
+    {
+      "walk": "ACTOR_ELDERMERE_MILLER",
+      "to": [
+        104,
+        504
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_ELDERMERE_MILLER",
+      "toward": "ACTOR_ELDERMERE_PETITIONER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_ELDERMERE_PETITIONER",
+      "toward": "ACTOR_ELDERMERE_MILLER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_ELDERMERE_MILLER",
+      "msg": "MsgEldermerePublicStand",
+      "window": "above"
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

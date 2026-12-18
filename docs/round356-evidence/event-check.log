@@ -1,0 +1,13 @@
+   0.0s  camera pans to [248, 300]
+   0.0s  face ACTOR_TOLBI_BURGUNDY toward=ACTOR_TOLBI_ASH_JENNA frames=8
+   0.0s  ACTOR_TOLBI_BURGUNDY says MsgJezeraAshScorn
+   2.5s  face ACTOR_TOLBI_ASH_JENNA toward=ACTOR_TOLBI_BURGUNDY frames=8
+   2.5s  ACTOR_TOLBI_ASH_JENNA says MsgJezeraAshAsh
+   5.0s  ACTOR_TOLBI_BURGUNDY says MsgJezeraAshDismiss
+   7.5s  face ACTOR_TOLBI_BURGUNDY dir=EAST frames=12
+   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_TOLBI_ASH_JENNA frames=8
+   7.5s  ACTOR_PARTY_LEADER says MsgJezeraAshIsaac
+  10.0s  face ACTOR_PARTY_LEADER dir=SOUTH frames=12
+  10.0s  face ACTOR_TOLBI_ASH_JENNA toward=ACTOR_PARTY_LEADER frames=8
+  10.0s  camera back to the leader
+about 10.0 s; ok

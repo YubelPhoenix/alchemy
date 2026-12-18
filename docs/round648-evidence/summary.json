@@ -1,0 +1,1244 @@
+{
+  "round": 648,
+  "base": "45ab01129802fd52cd4ed82307fb1c5ef3000b45",
+  "classification": "campaign continuity repair, no new battle or area, seeded diagnostic evidence",
+  "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+  "runs": {
+    "mogall-win": {
+      "ok": true,
+      "steps": 18,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_MogallForestSign",
+        "entrance": 0,
+        "xz": [
+          136,
+          24
+        ],
+        "flags": [
+          "0xa05",
+          "0x3",
+          "0x89c"
+        ],
+        "clear": [
+          "0xa21",
+          "0x109",
+          "0xbf2",
+          "0x96f",
+          "0x9a7"
+        ]
+      },
+      "last_completed": {
+        "index": 17,
+        "state": {
+          "flags": {},
+          "scene": 68,
+          "entrance": 10,
+          "sequence_result": 1,
+          "frame": 634,
+          "x": 136.0,
+          "y": 0.0,
+          "z": 64.0,
+          "facing": 3392,
+          "coins": 280,
+          "hpMax": 231,
+          "ppMax": 50,
+          "hp": 167,
+          "pp": 50,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [
+        {
+          "scene": 68,
+          "flags": {
+            "0xa21": 1,
+            "0xbf2": 1
+          },
+          "coins": 280
+        }
+      ],
+      "battles": [
+        {
+          "ending": "victory",
+          "sequence_result": 1,
+          "formation": 422,
+          "seconds": 8.841,
+          "game_seconds": 177.333,
+          "result_before": 0,
+          "return_scene": 68
+        }
+      ]
+    },
+    "mogall-defeat": {
+      "ok": true,
+      "steps": 14,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_MogallForestSign",
+        "entrance": 0,
+        "xz": [
+          136,
+          24
+        ],
+        "flags": [
+          "0xa05",
+          "0x3",
+          "0x89c"
+        ],
+        "clear": [
+          "0xa21",
+          "0x109",
+          "0xbf2",
+          "0x96f",
+          "0x9a7"
+        ]
+      },
+      "last_completed": {
+        "index": 13,
+        "state": {
+          "flags": {},
+          "scene": 0,
+          "entrance": 0,
+          "sequence_result": -1,
+          "frame": 3393,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 231,
+          "ppMax": 50,
+          "hp": 1,
+          "pp": 50,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [],
+      "battles": [
+        {
+          "ending": "defeat",
+          "sequence_result": -1,
+          "formation": 422,
+          "seconds": 0.992,
+          "game_seconds": 22.15,
+          "result_before": 0,
+          "return_scene": 0
+        }
+      ]
+    },
+    "mogall-legacy": {
+      "ok": true,
+      "steps": 9,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_MogallForestSign",
+        "entrance": 0,
+        "xz": [
+          136,
+          24
+        ],
+        "flags": [
+          "0xa05",
+          "0x3",
+          "0x89c",
+          "0xa21"
+        ],
+        "clear": [
+          "0x109",
+          "0xbf2",
+          "0x96f",
+          "0x9a7"
+        ]
+      },
+      "last_completed": {
+        "index": 8,
+        "state": {
+          "flags": {},
+          "scene": 68,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 998,
+          "x": 136.0,
+          "y": 0.0,
+          "z": 24.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 231,
+          "ppMax": 50,
+          "hp": 231,
+          "pp": 50,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [],
+      "battles": []
+    },
+    "two-wins": {
+      "ok": true,
+      "steps": 12,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_Lalivero",
+        "entrance": 1,
+        "xz": [
+          392,
+          336
+        ],
+        "flags": [
+          "0x950",
+          "0x873",
+          "0x9a7",
+          "0x9b8",
+          "0x8ee",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xa21",
+          "0xbde",
+          "0xbf2"
+        ],
+        "clear": [
+          "0xa0f",
+          "0x8b6",
+          "0x8b7",
+          "0x8ea",
+          "0x8e9",
+          "0xa2b",
+          "0xa1c"
+        ]
+      },
+      "last_completed": {
+        "index": 11,
+        "state": {
+          "flags": {},
+          "scene": 510,
+          "entrance": 394,
+          "sequence_result": 0,
+          "frame": 2022,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": null,
+          "coins": 0,
+          "hpMax": 497,
+          "ppMax": 98,
+          "hp": 497,
+          "pp": 98,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [],
+      "battles": [
+        {
+          "active": true,
+          "scene": 510,
+          "formation": 394,
+          "playback_phase": 0,
+          "party": [
+            {
+              "inventory": {
+                "9": 1,
+                "84": 1,
+                "124": 1,
+                "151": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 0,
+              "level": 30,
+              "hp": 497,
+              "hp_max": 497,
+              "pp": 98,
+              "pp_max": 98,
+              "attack": 369,
+              "defense": 228,
+              "agility": 132,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "6": 1,
+                "82": 1,
+                "123": 1,
+                "152": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 1,
+              "level": 30,
+              "hp": 453,
+              "hp_max": 453,
+              "pp": 123,
+              "pp_max": 123,
+              "attack": 377,
+              "defense": 177,
+              "agility": 117,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "63": 1,
+                "112": 1,
+                "142": 1,
+                "170": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 2,
+              "level": 30,
+              "hp": 259,
+              "hp_max": 259,
+              "pp": 246,
+              "pp_max": 246,
+              "attack": 210,
+              "defense": 124,
+              "agility": 316,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "64": 1,
+                "113": 1,
+                "141": 1,
+                "171": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 3,
+              "level": 30,
+              "hp": 358,
+              "hp_max": 358,
+              "pp": 226,
+              "pp_max": 226,
+              "attack": 250,
+              "defense": 183,
+              "agility": 142,
+              "enemy_id": null
+            }
+          ],
+          "enemies": [
+            {
+              "inventory": {},
+              "unit": 128,
+              "level": 34,
+              "hp": 5600,
+              "hp_max": 5600,
+              "pp": 180,
+              "pp_max": 180,
+              "attack": 350,
+              "defense": 100,
+              "agility": 160,
+              "enemy_id": 178
+            }
+          ]
+        }
+      ]
+    },
+    "legacy-contact": {
+      "ok": true,
+      "steps": 12,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_Lalivero",
+        "entrance": 1,
+        "xz": [
+          392,
+          336
+        ],
+        "flags": [
+          "0x950",
+          "0x873",
+          "0x9a7",
+          "0x9b8",
+          "0x8ee",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xa21",
+          "0xbde"
+        ],
+        "clear": [
+          "0xa0f",
+          "0x8b6",
+          "0x8b7",
+          "0x8ea",
+          "0x8e9",
+          "0xa2b",
+          "0xa1c",
+          "0xbf2"
+        ]
+      },
+      "last_completed": {
+        "index": 11,
+        "state": {
+          "flags": {},
+          "scene": 510,
+          "entrance": 394,
+          "sequence_result": 0,
+          "frame": 2022,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": null,
+          "coins": 0,
+          "hpMax": 497,
+          "ppMax": 98,
+          "hp": 497,
+          "pp": 98,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [],
+      "battles": [
+        {
+          "active": true,
+          "scene": 510,
+          "formation": 394,
+          "playback_phase": 0,
+          "party": [
+            {
+              "inventory": {
+                "9": 1,
+                "84": 1,
+                "124": 1,
+                "151": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 0,
+              "level": 30,
+              "hp": 497,
+              "hp_max": 497,
+              "pp": 98,
+              "pp_max": 98,
+              "attack": 369,
+              "defense": 228,
+              "agility": 132,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "6": 1,
+                "82": 1,
+                "123": 1,
+                "152": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 1,
+              "level": 30,
+              "hp": 453,
+              "hp_max": 453,
+              "pp": 123,
+              "pp_max": 123,
+              "attack": 377,
+              "defense": 177,
+              "agility": 117,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "63": 1,
+                "112": 1,
+                "142": 1,
+                "170": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 2,
+              "level": 30,
+              "hp": 259,
+              "hp_max": 259,
+              "pp": 246,
+              "pp_max": 246,
+              "attack": 210,
+              "defense": 124,
+              "agility": 316,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "64": 1,
+                "113": 1,
+                "141": 1,
+                "171": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 3,
+              "level": 30,
+              "hp": 358,
+              "hp_max": 358,
+              "pp": 226,
+              "pp_max": 226,
+              "attack": 250,
+              "defense": 183,
+              "agility": 142,
+              "enemy_id": null
+            }
+          ],
+          "enemies": [
+            {
+              "inventory": {},
+              "unit": 128,
+              "level": 34,
+              "hp": 5600,
+              "hp_max": 5600,
+              "pp": 180,
+              "pp_max": 180,
+              "attack": 350,
+              "defense": 100,
+              "agility": 160,
+              "enemy_id": 178
+            }
+          ]
+        }
+      ]
+    },
+    "altin-only": {
+      "ok": true,
+      "steps": 12,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_Lalivero",
+        "entrance": 1,
+        "xz": [
+          392,
+          336
+        ],
+        "flags": [
+          "0x950",
+          "0x873",
+          "0x9a7",
+          "0x9b8",
+          "0x8ee",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xbde"
+        ],
+        "clear": [
+          "0xa0f",
+          "0x8b6",
+          "0x8b7",
+          "0x8ea",
+          "0x8e9",
+          "0xa2b",
+          "0xa1c",
+          "0xbf2",
+          "0xa21"
+        ]
+      },
+      "last_completed": {
+        "index": 11,
+        "state": {
+          "flags": {},
+          "scene": 510,
+          "entrance": 394,
+          "sequence_result": 0,
+          "frame": 2022,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": null,
+          "coins": 0,
+          "hpMax": 497,
+          "ppMax": 98,
+          "hp": 497,
+          "pp": 98,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [],
+      "battles": [
+        {
+          "active": true,
+          "scene": 510,
+          "formation": 394,
+          "playback_phase": 0,
+          "party": [
+            {
+              "inventory": {
+                "9": 1,
+                "84": 1,
+                "124": 1,
+                "151": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 0,
+              "level": 30,
+              "hp": 497,
+              "hp_max": 497,
+              "pp": 98,
+              "pp_max": 98,
+              "attack": 369,
+              "defense": 228,
+              "agility": 132,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "6": 1,
+                "82": 1,
+                "123": 1,
+                "152": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 1,
+              "level": 30,
+              "hp": 453,
+              "hp_max": 453,
+              "pp": 123,
+              "pp_max": 123,
+              "attack": 377,
+              "defense": 177,
+              "agility": 117,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "63": 1,
+                "112": 1,
+                "142": 1,
+                "170": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 2,
+              "level": 30,
+              "hp": 259,
+              "hp_max": 259,
+              "pp": 246,
+              "pp_max": 246,
+              "attack": 210,
+              "defense": 124,
+              "agility": 316,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "64": 1,
+                "113": 1,
+                "141": 1,
+                "171": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 3,
+              "level": 30,
+              "hp": 358,
+              "hp_max": 358,
+              "pp": 226,
+              "pp_max": 226,
+              "attack": 250,
+              "defense": 183,
+              "agility": 142,
+              "enemy_id": null
+            }
+          ],
+          "enemies": [
+            {
+              "inventory": {},
+              "unit": 128,
+              "level": 34,
+              "hp": 5600,
+              "hp_max": 5600,
+              "pp": 180,
+              "pp_max": 180,
+              "attack": 350,
+              "defense": 100,
+              "agility": 160,
+              "enemy_id": 178
+            }
+          ]
+        }
+      ]
+    },
+    "unseen": {
+      "ok": true,
+      "steps": 12,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_Lalivero",
+        "entrance": 1,
+        "xz": [
+          392,
+          336
+        ],
+        "flags": [
+          "0x950",
+          "0x873",
+          "0x9a7",
+          "0x9b8",
+          "0x8ee",
+          "0x96f",
+          "0x89f",
+          "0x8e2"
+        ],
+        "clear": [
+          "0xa0f",
+          "0x8b6",
+          "0x8b7",
+          "0x8ea",
+          "0x8e9",
+          "0xa2b",
+          "0xa1c",
+          "0xbf2",
+          "0xa21",
+          "0xbde"
+        ]
+      },
+      "last_completed": {
+        "index": 11,
+        "state": {
+          "flags": {},
+          "scene": 510,
+          "entrance": 394,
+          "sequence_result": 0,
+          "frame": 2166,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": null,
+          "coins": 0,
+          "hpMax": 497,
+          "ppMax": 98,
+          "hp": 497,
+          "pp": 98,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [],
+      "battles": [
+        {
+          "active": true,
+          "scene": 510,
+          "formation": 394,
+          "playback_phase": 0,
+          "party": [
+            {
+              "inventory": {
+                "9": 1,
+                "84": 1,
+                "124": 1,
+                "151": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 0,
+              "level": 30,
+              "hp": 497,
+              "hp_max": 497,
+              "pp": 98,
+              "pp_max": 98,
+              "attack": 369,
+              "defense": 228,
+              "agility": 132,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "6": 1,
+                "82": 1,
+                "123": 1,
+                "152": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 1,
+              "level": 30,
+              "hp": 453,
+              "hp_max": 453,
+              "pp": 123,
+              "pp_max": 123,
+              "attack": 377,
+              "defense": 177,
+              "agility": 117,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "63": 1,
+                "112": 1,
+                "142": 1,
+                "170": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 2,
+              "level": 30,
+              "hp": 259,
+              "hp_max": 259,
+              "pp": 246,
+              "pp_max": 246,
+              "attack": 210,
+              "defense": 124,
+              "agility": 316,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "64": 1,
+                "113": 1,
+                "141": 1,
+                "171": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 3,
+              "level": 30,
+              "hp": 358,
+              "hp_max": 358,
+              "pp": 226,
+              "pp_max": 226,
+              "attack": 250,
+              "defense": 183,
+              "agility": 142,
+              "enemy_id": null
+            }
+          ],
+          "enemies": [
+            {
+              "inventory": {},
+              "unit": 128,
+              "level": 34,
+              "hp": 5600,
+              "hp_max": 5600,
+              "pp": 180,
+              "pp_max": 180,
+              "attack": 350,
+              "defense": 100,
+              "agility": 160,
+              "enemy_id": 178
+            }
+          ]
+        }
+      ]
+    },
+    "forest-only": {
+      "ok": true,
+      "steps": 12,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_Lalivero",
+        "entrance": 1,
+        "xz": [
+          392,
+          336
+        ],
+        "flags": [
+          "0x950",
+          "0x873",
+          "0x9a7",
+          "0x9b8",
+          "0x8ee",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xa21"
+        ],
+        "clear": [
+          "0xa0f",
+          "0x8b6",
+          "0x8b7",
+          "0x8ea",
+          "0x8e9",
+          "0xa2b",
+          "0xa1c",
+          "0xbf2",
+          "0xbde"
+        ]
+      },
+      "last_completed": {
+        "index": 11,
+        "state": {
+          "flags": {},
+          "scene": 510,
+          "entrance": 394,
+          "sequence_result": 0,
+          "frame": 2022,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": null,
+          "coins": 0,
+          "hpMax": 497,
+          "ppMax": 98,
+          "hp": 497,
+          "pp": 98,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [],
+      "battles": [
+        {
+          "active": true,
+          "scene": 510,
+          "formation": 394,
+          "playback_phase": 0,
+          "party": [
+            {
+              "inventory": {
+                "9": 1,
+                "84": 1,
+                "124": 1,
+                "151": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 0,
+              "level": 30,
+              "hp": 497,
+              "hp_max": 497,
+              "pp": 98,
+              "pp_max": 98,
+              "attack": 369,
+              "defense": 228,
+              "agility": 132,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "6": 1,
+                "82": 1,
+                "123": 1,
+                "152": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 1,
+              "level": 30,
+              "hp": 453,
+              "hp_max": 453,
+              "pp": 123,
+              "pp_max": 123,
+              "attack": 377,
+              "defense": 177,
+              "agility": 117,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "63": 1,
+                "112": 1,
+                "142": 1,
+                "170": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 2,
+              "level": 30,
+              "hp": 259,
+              "hp_max": 259,
+              "pp": 246,
+              "pp_max": 246,
+              "attack": 210,
+              "defense": 124,
+              "agility": 316,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "64": 1,
+                "113": 1,
+                "141": 1,
+                "171": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 3,
+              "level": 30,
+              "hp": 358,
+              "hp_max": 358,
+              "pp": 226,
+              "pp_max": 226,
+              "attack": 250,
+              "defense": 183,
+              "agility": 142,
+              "enemy_id": null
+            }
+          ],
+          "enemies": [
+            {
+              "inventory": {},
+              "unit": 128,
+              "level": 34,
+              "hp": 5600,
+              "hp_max": 5600,
+              "pp": 180,
+              "pp_max": 180,
+              "attack": 350,
+              "defense": 100,
+              "agility": 160,
+              "enemy_id": 178
+            }
+          ]
+        }
+      ]
+    },
+    "retry": {
+      "ok": true,
+      "steps": 12,
+      "rom_sha256": "4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5",
+      "elf_sha256": "fbaa7673b18f99c34ec4613b6d4dce47f1bf4451c4d4f41e4cbee41798bf4be5",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_Lalivero",
+        "entrance": 1,
+        "xz": [
+          392,
+          336
+        ],
+        "flags": [
+          "0x950",
+          "0x873",
+          "0x9a7",
+          "0x9b8",
+          "0x8ee",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xa21",
+          "0xbde",
+          "0xa0f"
+        ],
+        "clear": [
+          "0x8b6",
+          "0x8b7",
+          "0x8ea",
+          "0x8e9",
+          "0xa2b",
+          "0xa1c",
+          "0xbf2"
+        ]
+      },
+      "last_completed": {
+        "index": 11,
+        "state": {
+          "flags": {},
+          "scene": 510,
+          "entrance": 394,
+          "sequence_result": 0,
+          "frame": 1605,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": null,
+          "coins": 0,
+          "hpMax": 497,
+          "ppMax": 98,
+          "hp": 497,
+          "pp": 98,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "save_receipts": [],
+      "battles": [
+        {
+          "active": true,
+          "scene": 510,
+          "formation": 394,
+          "playback_phase": 0,
+          "party": [
+            {
+              "inventory": {
+                "9": 1,
+                "84": 1,
+                "124": 1,
+                "151": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 0,
+              "level": 30,
+              "hp": 497,
+              "hp_max": 497,
+              "pp": 98,
+              "pp_max": 98,
+              "attack": 369,
+              "defense": 228,
+              "agility": 132,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "6": 1,
+                "82": 1,
+                "123": 1,
+                "152": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 1,
+              "level": 30,
+              "hp": 453,
+              "hp_max": 453,
+              "pp": 123,
+              "pp_max": 123,
+              "attack": 377,
+              "defense": 177,
+              "agility": 117,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "63": 1,
+                "112": 1,
+                "142": 1,
+                "170": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 2,
+              "level": 30,
+              "hp": 259,
+              "hp_max": 259,
+              "pp": 246,
+              "pp_max": 246,
+              "attack": 210,
+              "defense": 124,
+              "agility": 316,
+              "enemy_id": null
+            },
+            {
+              "inventory": {
+                "64": 1,
+                "113": 1,
+                "141": 1,
+                "171": 1,
+                "182": 4,
+                "186": 2,
+                "189": 2
+              },
+              "unit": 3,
+              "level": 30,
+              "hp": 358,
+              "hp_max": 358,
+              "pp": 226,
+              "pp_max": 226,
+              "attack": 250,
+              "defense": 183,
+              "agility": 142,
+              "enemy_id": null
+            }
+          ],
+          "enemies": [
+            {
+              "inventory": {},
+              "unit": 128,
+              "level": 34,
+              "hp": 5600,
+              "hp_max": 5600,
+              "pp": 180,
+              "pp_max": 180,
+              "attack": 350,
+              "defense": 100,
+              "agility": 160,
+              "enemy_id": 178
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "steps": 113,
+  "native_selected": [
+    [
+      "Mogall | actual battle",
+      "mogall-win",
+      "battle.png"
+    ],
+    [
+      "Mogall | victory and continued save",
+      "mogall-win",
+      "continued.png"
+    ],
+    [
+      "Lalivero | two confirmed fights",
+      "two-wins",
+      "until-7-5.png"
+    ],
+    [
+      "Lalivero | legacy contact + Altin win",
+      "legacy-contact",
+      "until-7-5.png"
+    ],
+    [
+      "Lalivero | Altin-only recognition",
+      "altin-only",
+      "until-7-3.png"
+    ],
+    [
+      "Lalivero | name still revealed here",
+      "altin-only",
+      "until-7-7.png"
+    ]
+  ],
+  "host_passed": 7,
+  "host_failed_missing_baseline": 1,
+  "eventforge_checks": 3,
+  "narrative_callback": "static_pass; broader existing protected Heart hash error unchanged",
+  "pagination": "static_pass",
+  "flag_registry": "0 errors; existing bare flag warnings",
+  "tla_sha256": "e7f7fcfc44225d6b0586c6f77f206aa40b44cf346e2a6450d11de1e8e1d92371"
+}

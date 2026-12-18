@@ -1,0 +1,166 @@
+{
+  "records": [
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        31,
+        17
+      ],
+      "at": [
+        41,
+        33
+      ],
+      "screen_at": [
+        41,
+        33
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "review_sha256": "04acf56619088e0651f664a00a3a6df43496cdc9cff8ef52a1b3fb7c7145ec50"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        4,
+        8
+      ],
+      "at": [
+        5,
+        34
+      ],
+      "screen_at": [
+        5,
+        34
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "review_sha256": "1beb56bff9d28da9823d81698afa1da2792777a736ae86bfe4ff60fa07397098"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        26,
+        23
+      ],
+      "screen_at": [
+        26,
+        23
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        4,
+        8
+      ],
+      "at": [
+        37,
+        11
+      ],
+      "screen_at": [
+        37,
+        11
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "review_sha256": "1beb56bff9d28da9823d81698afa1da2792777a736ae86bfe4ff60fa07397098"
+    }
+  ],
+  "refused": [],
+  "before": 425,
+  "after": 418,
+  "visual": {
+    "pixels": 585728,
+    "changed_pixels": 1470,
+    "max_channel_delta": 77,
+    "changed_bbox": [
+      80,
+      178,
+      687,
+      560
+    ]
+  },
+  "outside": 0
+}

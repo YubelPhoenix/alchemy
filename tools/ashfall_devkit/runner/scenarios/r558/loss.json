@@ -1,0 +1,98 @@
+{
+  "name": "R558 loss",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BilibinCaveEntrance",
+    "entrance": 1,
+    "xz": [
+      99,
+      447
+    ],
+    "clear": [
+      "0xa20",
+      "0x881",
+      "0x109",
+      "0xbdc",
+      "0x8e0",
+      "0xa05",
+      "0x3"
+    ]
+  },
+  "steps": [
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.4
+    },
+    {
+      "shot": "world-exit"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.0
+    },
+    {
+      "shot": "reentry"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BilibinCaveEntrance"
+      }
+    },
+    {
+      "wait": 2.8
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "flags": {
+          "0xbdc": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "ash-jenna-entry"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbdc": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat"
+    }
+  ],
+  "requires_symbols": [
+    "MsgAshBilibinThreat",
+    "MsgAshBilibinAfter",
+    "SceneId_BilibinCaveEntrance"
+  ]
+}

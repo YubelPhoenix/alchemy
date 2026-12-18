@@ -1,0 +1,23 @@
+   0.0s  face DETENTION_PRISONER toward=ACTOR_PARTY_LEADER
+   0.0s  DETENTION_PRISONER says MsgGaolDetentionPrisoner
+   2.5s  wait 8 frames
+   2.6s  DETENTION_PRISONER says MsgGaolDetentionPrisonerRoute
+   5.1s  DETENTION_PRISONER walks to [152, 104] (start unknown: not timed)
+   5.1s  DETENTION_PRISONER walks to [152, 56]
+   5.9s  DETENTION_PRISONER walks to [184, 56]
+   6.2s  DETENTION_PRISONER walks to [216, 56]
+   6.5s  DETENTION_PRISONER walks to [248, 56]
+   6.7s  DETENTION_PRISONER walks to [280, 56]
+   7.0s  DETENTION_PRISONER walks to [312, 56]
+   7.3s  DETENTION_PRISONER walks to [344, 56]
+   7.5s  DETENTION_PRISONER walks to [376, 56]
+   7.8s  DETENTION_PRISONER walks to [408, 56]
+   8.1s  DETENTION_PRISONER walks to [440, 56]
+   8.3s  DETENTION_PRISONER walks to [472, 56]
+   8.6s  DETENTION_PRISONER walks to [504, 56]
+   8.9s  DETENTION_PRISONER walks to [536, 56]
+   9.1s  DETENTION_PRISONER walks to [552, 56]
+   9.3s  DETENTION_PRISONER walks to [552, 120]
+  10.3s  DETENTION_PRISONER walks to [584, 152]
+  11.1s  face DETENTION_PRISONER dir=SOUTH
+about 11.1 s; ok

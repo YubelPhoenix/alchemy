@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "name": "R641 sky candidate review",
+  "status": "static_pass",
+  "inputs": {
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/vengeance-baseline.png": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/vengeance-candidate.png": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/alone-dialogue-baseline.png": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/alone-dialogue-candidate.png": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/title-baseline.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/title-candidate.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/burning-flight-baseline.png": "c8bff74addaac6fabc78184ef5c4bc1cf90faae28a6d2c2e874eaebdb59daf4a",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/burning-flight-candidate.png": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/ascent-baseline.png": "74b8181af462ab31687db1c0034b651fc3195cf6d3b14932eee9f782c556eddf",
+    "/mnt/data/r639-work/source/docs/round641-evidence/frames/ascent-candidate.png": "4a70b60db2756429d3a8357e80bfda6f107f88005fdc42aa80ee65808ca21a70"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "vengeance",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 5400; protected, must be identical",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "218a8fab99db5736e974f0cbfa136001c374a0a08afc75740ba9bbe1b699fe4f",
+      "candidate_pixels_sha256": "218a8fab99db5736e974f0cbfa136001c374a0a08afc75740ba9bbe1b699fe4f",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "alone-dialogue",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 9495; protected, must be identical",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "5b6021a31970a48f471c830136eef96e356bdf968af7eeaeaeb2112479d3063a",
+      "candidate_pixels_sha256": "5b6021a31970a48f471c830136eef96e356bdf968af7eeaeaeb2112479d3063a",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "title",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 11400; protected, must be identical",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "d8b518df8d5c2c7781aa084134e3a2a14430091c8e2f8fd7d48eb41fd527e5c9",
+      "candidate_pixels_sha256": "d8b518df8d5c2c7781aa084134e3a2a14430091c8e2f8fd7d48eb41fd527e5c9",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "burning-flight",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 1500; intentional sky change, delta recorded for visual review",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "88fe1d160ebef6d9931d32d58078a499c1f75295870884fa4ecc06923df5c719",
+      "candidate_pixels_sha256": "c8d677276061ecad833cfadc3e7c11fe3df6889241c5d60ef09cffd0720a474e",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 34639,
+        "max_channel_delta": 83,
+        "changed_bbox": [
+          0,
+          0,
+          240,
+          160
+        ],
+        "limits": {
+          "max_changed_pixels": 38400,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "ascent",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 10800; intentional sky change, delta recorded for visual review",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "1f86c5677247f05742c84330e7db32337cdc3cb80462208c826a0f7e4e503b31",
+      "candidate_pixels_sha256": "f3bf363945afe3fbd96c6d5bf9d59647c948e3eb06ca9df05159dc9a87030068",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 34394,
+        "max_channel_delta": 42,
+        "changed_bbox": [
+          0,
+          0,
+          240,
+          160
+        ],
+        "limits": {
+          "max_changed_pixels": 38400,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "5d1337c7c7b1758e128078b49b219f20c0dbc4eb511b2409fa5e744e413d12f9"
+}

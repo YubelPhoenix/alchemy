@@ -705,3 +705,8 @@ gGotterkanoneCompressedFrames:
 gPerfectiCompressedFrames:
 	.incbin "games/tbs/src/battle_anim/parts/perfecti_frames.rle"
 	.balign 4, 0xff
+
+	.balign 4
+	.global gVengeanceArt
+gVengeanceArt:
+	.incbin "games/tbs/src/graphics/battle_anims/vengeance.bin"

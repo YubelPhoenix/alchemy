@@ -194,11 +194,15 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
           facing = 0x80;
         if (i == 0) {
           u32 nativeFacing = gAnimationFacing_FrontBack[dir >> 13];
-          if (AshfallAjaUseRear(layer->animationId, frame, nativeFacing,
+          // The imported TLA Jenna leap uses kind 22, not the legacy
+          // enemy camera flip. Select its original front/back pair.
+          if (AshfallJennaUsesNativeLeap(layer->animationId, frame)) {
+            facing = gAnimationFacing_FrontBackSwapped[dir >> 13];
+          } else if (AshfallAjaUseRear(layer->animationId, frame, nativeFacing,
                                  animation->lastNo)) {
             frame = AshfallAjaRearFrame(layer->animationId, frame, nativeFacing,
                                         animation->lastNo);
-            facing = (nativeFacing ^ 0x80) & 0x80;
+            facing = AshfallAjaRearMirror(frame, nativeFacing);
           } else {
             facing = AshfallRearFacing(layer->animationId, frame, nativeFacing,
                                        facing);
@@ -566,9 +570,12 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
         scaleY = 0x1f800;
       offsetX = sprite->offsetX;
       if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
-          sprite->entries[0]->kind == 44)
+          sprite->entries[0]->kind == 44) {
         offsetX += AshfallRearOffsetX(sprite->entries[0]->animationId,
                                     sprite->entries[0]->frame);
+        offsetX += AshfallSwordPoseOffsetX(sprite->entries[0]->animationId,
+                                          sprite->entries[0]->frame);
+      }
       offsetX = Iwram_MulQ16(offsetX, scaleX);
       offsetY = (sprite->height >> 1) - sprite->offsetY;
       if (gBattleCamera != 0 && sprite->entries[0] != 0 &&

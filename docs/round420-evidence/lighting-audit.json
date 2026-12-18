@@ -1,0 +1,19 @@
+{
+  "status": "static_pass",
+  "checks": {
+    "clock": 108000,
+    "palette_endpoints": 393216,
+    "palette_intermediate": 16384
+  },
+  "mismatch_count": 0,
+  "mismatch_examples": [],
+  "legacy_dawn_mismatches": 10784,
+  "clock_enabled_source": false,
+  "inputs": {
+    "games/tbs/include/ashfall_day_night.h": "b9a57edfe40a61d234de860cab458d0fbd4c631060d3a2fb919adb7fd0200298",
+    "games/tbs/src/game/ashfall_lighting.c": "9a27123738ef90bbb1a701cb5d2101fae2513f3fa2f29d4233010a87c2ef5988"
+  },
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "scope": "Host arithmetic parity only: does not enable clock or register effects; no timing, renderer ownership or visual acceptance."
+}

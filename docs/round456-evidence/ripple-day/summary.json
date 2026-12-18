@@ -1,0 +1,14 @@
+{
+  "day": {
+    "ok": true,
+    "error": null,
+    "peak_ripple": 1,
+    "anchor_span": null,
+    "positive_samples": 291,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "menu_clock_ticks": 0,
+    "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+    "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7"
+  }
+}

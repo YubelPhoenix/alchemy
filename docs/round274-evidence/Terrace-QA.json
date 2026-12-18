@@ -1,0 +1,915 @@
+{
+  "spec": "terrace_fixture",
+  "status": "failed",
+  "checks": {
+    "incomplete_buildings": {
+      "status": "passed",
+      "found": []
+    },
+    "water_edges": {
+      "status": "passed",
+      "cells": [],
+      "count": 0
+    },
+    "entrances": {
+      "status": "passed",
+      "unreachable_or_blocked": [],
+      "entrances": 7
+    },
+    "reachability": {
+      "status": "failed",
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "intended_unreachable": [],
+      "reachable_cells": 1638,
+      "settlement": {
+        "entry_id": 1,
+        "unreachable_entrances": [],
+        "invalid_actor_anchors": [],
+        "undeclared_open_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            25
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            29
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            31
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            0,
+            33
+          ],
+          [
+            0,
+            34
+          ],
+          [
+            0,
+            35
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            37
+          ],
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            41
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            43
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            43
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            43
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            43
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            43
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            43
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            43
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            43
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            43
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            11,
+            43
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            43
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            43
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            14,
+            43
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            43
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            16,
+            43
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            43
+          ],
+          [
+            18,
+            0
+          ],
+          [
+            18,
+            43
+          ],
+          [
+            19,
+            0
+          ],
+          [
+            19,
+            43
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            43
+          ],
+          [
+            21,
+            0
+          ],
+          [
+            21,
+            43
+          ],
+          [
+            22,
+            0
+          ],
+          [
+            22,
+            43
+          ],
+          [
+            23,
+            0
+          ],
+          [
+            23,
+            43
+          ],
+          [
+            24,
+            0
+          ],
+          [
+            24,
+            43
+          ],
+          [
+            25,
+            0
+          ],
+          [
+            25,
+            43
+          ],
+          [
+            26,
+            0
+          ],
+          [
+            26,
+            43
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            27,
+            43
+          ],
+          [
+            28,
+            0
+          ],
+          [
+            28,
+            43
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            29,
+            43
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            30,
+            43
+          ],
+          [
+            31,
+            0
+          ],
+          [
+            31,
+            43
+          ],
+          [
+            32,
+            0
+          ],
+          [
+            32,
+            43
+          ],
+          [
+            33,
+            0
+          ],
+          [
+            33,
+            43
+          ],
+          [
+            34,
+            0
+          ],
+          [
+            34,
+            43
+          ],
+          [
+            35,
+            0
+          ],
+          [
+            35,
+            43
+          ],
+          [
+            36,
+            0
+          ],
+          [
+            36,
+            43
+          ],
+          [
+            37,
+            0
+          ],
+          [
+            37,
+            43
+          ],
+          [
+            38,
+            0
+          ],
+          [
+            38,
+            43
+          ],
+          [
+            39,
+            0
+          ],
+          [
+            39,
+            43
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            40,
+            43
+          ],
+          [
+            41,
+            0
+          ],
+          [
+            41,
+            43
+          ],
+          [
+            42,
+            0
+          ],
+          [
+            42,
+            43
+          ],
+          [
+            43,
+            0
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            43,
+            3
+          ],
+          [
+            43,
+            4
+          ],
+          [
+            43,
+            5
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            43,
+            7
+          ],
+          [
+            43,
+            8
+          ],
+          [
+            43,
+            9
+          ],
+          [
+            43,
+            10
+          ],
+          [
+            43,
+            11
+          ],
+          [
+            43,
+            12
+          ],
+          [
+            43,
+            13
+          ],
+          [
+            43,
+            14
+          ],
+          [
+            43,
+            15
+          ],
+          [
+            43,
+            16
+          ],
+          [
+            43,
+            17
+          ],
+          [
+            43,
+            18
+          ],
+          [
+            43,
+            19
+          ],
+          [
+            43,
+            20
+          ],
+          [
+            43,
+            21
+          ],
+          [
+            43,
+            22
+          ],
+          [
+            43,
+            24
+          ],
+          [
+            43,
+            25
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            27
+          ],
+          [
+            43,
+            28
+          ],
+          [
+            43,
+            29
+          ],
+          [
+            43,
+            30
+          ],
+          [
+            43,
+            31
+          ],
+          [
+            43,
+            32
+          ],
+          [
+            43,
+            33
+          ],
+          [
+            43,
+            34
+          ],
+          [
+            43,
+            35
+          ],
+          [
+            43,
+            36
+          ],
+          [
+            43,
+            37
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            39
+          ],
+          [
+            43,
+            40
+          ],
+          [
+            43,
+            41
+          ],
+          [
+            43,
+            42
+          ],
+          [
+            43,
+            43
+          ]
+        ],
+        "invalid_declared_exits": [],
+        "note": "Static terrain only; scene and reciprocal world routing still require native verification.",
+        "unreachable_required_walk_cells": []
+      }
+    },
+    "settlement_composition": {
+      "status": "review-required",
+      "flags": [
+        {
+          "metric": "max_open_square",
+          "observed": 16,
+          "threshold": 12
+        },
+        {
+          "metric": "min_occupied_share",
+          "observed": 0.086,
+          "threshold": 0.2
+        }
+      ],
+      "occupied_share": 0.086,
+      "largest_open_square": 16,
+      "aligned_fronts": 1,
+      "front_rows": {
+        "11": 1,
+        "14": 1,
+        "15": 1,
+        "37": 1,
+        "39": 1,
+        "40": 1
+      },
+      "note": "Thresholds are review aids; visual approval and native movement remain independent."
+    },
+    "islands": {
+      "status": "warning",
+      "found": [
+        {
+          "cells": 88,
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "cells": 9,
+          "at": [
+            23,
+            33
+          ]
+        },
+        {
+          "cells": 6,
+          "at": [
+            35,
+            11
+          ]
+        }
+      ]
+    },
+    "repetition": {
+      "status": "passed",
+      "building_use": {
+        "tolbi_cottage": 2,
+        "tolbi_house": 1,
+        "tolbi_dome": 1,
+        "tolbi_inn": 1,
+        "tolbi_shop": 1
+      },
+      "dominant": [],
+      "side_by_side": [],
+      "composition": {
+        "mirror_symmetry": 0.687,
+        "occupied_share": 0.104,
+        "largest_open_square": 16,
+        "placements": 8,
+        "prefab_use": {
+          "af_alder_planting_bed": 1,
+          "tolbi_cottage": 2,
+          "tolbi_house": 1,
+          "tolbi_dome": 1,
+          "af_kalay_well": 1,
+          "tolbi_inn": 1,
+          "tolbi_shop": 1
+        },
+        "mean_nearest_neighbour": 7.33,
+        "same_prefab_touching_across_ops": 0,
+        "notes": [
+          "mirror_symmetry above ~0.6 reads as artificial",
+          "largest_open_square under 3 reads as cluttered",
+          "composition numbers inform review; they do not approve a map"
+        ]
+      }
+    },
+    "terrain_review": {
+      "status": "review-required",
+      "pending": [
+        "cobble"
+      ],
+      "donors": {
+        "grass": {
+          "name": "grass",
+          "status": "no-threshold-flags",
+          "sha256": "eee64e55f20937cd98f7768343d03eeb1fd3a04e9a3575f5eac2758747b872e1",
+          "blocks": [
+            {
+              "source": "map_119",
+              "rect": [
+                24,
+                0,
+                1,
+                1
+              ],
+              "nonflat_or_special_cells": [],
+              "overhead_cells": [],
+              "unresolved_tiles": [],
+              "transparent_pixels": 0
+            }
+          ],
+          "seams": [],
+          "flags": [],
+          "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+        },
+        "cobble": {
+          "name": "cobble",
+          "status": "review-required",
+          "sha256": "0742aa906ea11b4039cb317380a365fdb853a59b6dbfdada1ef7efcba40f8f88",
+          "blocks": [
+            {
+              "source": "map_119",
+              "rect": [
+                22,
+                13,
+                1,
+                1
+              ],
+              "nonflat_or_special_cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead_cells": [],
+              "unresolved_tiles": [],
+              "transparent_pixels": 0
+            }
+          ],
+          "seams": [
+            {
+              "a": 0,
+              "b": 0,
+              "axis": "horizontal",
+              "edge_jump": 7.625,
+              "interior_jump": 7.925
+            },
+            {
+              "a": 0,
+              "b": 0,
+              "axis": "vertical",
+              "edge_jump": 6.125,
+              "interior_jump": 9.542
+            }
+          ],
+          "flags": [
+            {
+              "kind": "nonflat-or-special-source",
+              "block": 0
+            }
+          ],
+          "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+        }
+      },
+      "note": "Reviewed fingerprints acknowledge static findings only; native visual review remains required."
+    },
+    "assets": {
+      "status": "passed",
+      "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+      "status": "passed",
+      "over": [],
+      "size": [
+        44,
+        44
+      ],
+      "metatiles": 237,
+      "metatile_limit": 4095,
+      "shapes": 21,
+      "shape_limit": 256,
+      "actors": 4,
+      "actor_limit": 24,
+      "composite": {
+        "tiles": 391,
+        "tile_limit": 1024,
+        "palette_rows": 12,
+        "palette_limit": 14,
+        "source_rows": 18,
+        "colour_merge_steps": 0,
+        "sources": [
+          "alderwatch/exterior",
+          "map_093",
+          "map_119"
+        ],
+        "animated_tiles": 0,
+        "animation_frames_in_sheet_d": 0,
+        "unresolved_tile_words": 0,
+        "rows_beyond_map_palette": 0
+      }
+    }
+  }
+}

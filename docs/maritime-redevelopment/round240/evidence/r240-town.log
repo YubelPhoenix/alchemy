@@ -1,0 +1,9 @@
+{
+ "town": "caer_vareth",
+ "png": "/tmp/r240-capital.png",
+ "doors": 9,
+ "warnings": [
+  "harbor op 4: placed 0 of 1 (no room)"
+ ],
+ "composite": null
+}

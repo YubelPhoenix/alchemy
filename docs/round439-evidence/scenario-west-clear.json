@@ -1,0 +1,140 @@
+{
+  "name": "R426 wider orchard west",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      272,
+      392
+    ],
+    "flags": [
+      "0xa22",
+      "0xcfa",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0x3",
+      "0x881",
+      "0xa20",
+      "0xa21",
+      "0xa3f",
+      "0xbc5",
+      "0xbc8"
+    ],
+    "clear": [
+      "0x909",
+      "0x895",
+      "0x87a",
+      "0x950",
+      "0xa0f",
+      "0xbcb",
+      "0xbbf",
+      "0x8fd",
+      "0x8b9",
+      "0xa24"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "34": [
+            304,
+            392
+          ],
+          "35": [
+            248,
+            392
+          ]
+        },
+        "actor_present": {
+          "26": false,
+          "27": false,
+          "29": false,
+          "30": false,
+          "31": false,
+          "32": false,
+          "33": false
+        },
+        "flags": {
+          "0xbcb": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "walk_to": [
+        280,
+        392
+      ],
+      "tol": 5,
+      "budget": 8
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "shot": "before-talk"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 34
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbcb": 1
+        }
+      },
+      "max": 30,
+      "hold": 0.15,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbcb": 1,
+          "0xa3f": 1,
+          "0xa22": 1
+        },
+        "actor_present": {
+          "34": false,
+          "35": false
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "34": false,
+          "35": false
+        }
+      }
+    }
+  ]
+}

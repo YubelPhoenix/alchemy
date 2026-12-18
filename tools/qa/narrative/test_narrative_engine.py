@@ -109,3 +109,26 @@ if __name__ == '__main__':
         if name.startswith('test_'):
             fn()
             print(name, 'ok')
+
+
+def test_external_clear_does_not_make_mutable_state_permanent():
+    m = _model()
+    assert '0x101' in m.implications()['0x100']
+    assert '0x101' not in m.implications(external_cleared={'0x101'})['0x100']
+    # The explicit current flag test must remain effective at its actual site.
+    assert implies(m.units['demo.c'].functions['Demo_Talk'].displays[0].dnf, '0x101')
+
+
+def test_heart_kalay_name_and_external_dock_source():
+    import json, re
+    canon = json.loads((ROOT / 'docs/ashfall-narrative-canon.json').read_text())
+    assert {'FLAG_WEYARD_PAIR_KALAY','FLAG_WEYARD_PAIR_SURVEY','FLAG_WEYARD_TUNNEL_SURVEY'} <= set(canon['names']['Heart']['learned'])
+    source = (ROOT / 'games/tbs/src/scene/kalay.c').read_text()
+    assert source.index('Kalay_PairSay(MsgWeyardPairKalayMystery, ACTOR_PALACE_MYSTERY)') < source.index('GameFlag_Set(FLAG_WEYARD_PAIR_SURVEY)') < source.index('GameFlag_Set(FLAG_WEYARD_PAIR_KALAY)')
+    gate = re.search(r'static s32 Kalay_TunnelSurveyAvailable\(void\) \{.*?^}', source, re.M | re.S)[0]
+    assert 'GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)' in gate
+    assert source.index('!Kalay_TunnelSurveyAvailable()) return;') < source.index('GameFlag_Set(FLAG_WEYARD_TUNNEL_SURVEY)')
+    text = (ROOT / 'games/tbs/text/en.po').read_text()
+    assert 'Heart.' in re.search(r'msgctxt "MsgWeyardPairKalayMystery"\nmsgid "11487"\nmsgstr "[^\n]*"', text)[0]
+    path = canon['external_flag_clears']['FLAG_ASHFALL_NAVAL_EAST_DOCK']
+    assert 'else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);' in (ROOT/path).read_text()

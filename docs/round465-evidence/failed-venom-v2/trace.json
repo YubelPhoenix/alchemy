@@ -1,0 +1,127 @@
+[
+  {
+    "label": "party",
+    "frame": 1752,
+    "engine": 1676,
+    "phase": 72234,
+    "menu": "party",
+    "actor": -1,
+    "poison": 2,
+    "hp": 35,
+    "mia_pp": 83,
+    "seed": 12345,
+    "actions": []
+  },
+  {
+    "label": "target",
+    "frame": 2103,
+    "engine": 2021,
+    "phase": 72585,
+    "menu": "submenu",
+    "actor": 3,
+    "poison": 2,
+    "hp": 35,
+    "mia_pp": 83,
+    "seed": 12345,
+    "actions": [
+      {
+        "unit": 0,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      },
+      {
+        "unit": 1,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      },
+      {
+        "unit": 2,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      }
+    ]
+  },
+  {
+    "label": "confirm",
+    "frame": 2103,
+    "engine": 2021,
+    "phase": 72585,
+    "menu": "submenu",
+    "actor": 3,
+    "poison": 2,
+    "hp": 35,
+    "mia_pp": 83,
+    "seed": 12345,
+    "actions": [
+      {
+        "unit": 0,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      },
+      {
+        "unit": 1,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      },
+      {
+        "unit": 2,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      }
+    ]
+  },
+  {
+    "label": "confirm",
+    "frame": 2127,
+    "engine": 2044,
+    "phase": 72609,
+    "menu": "none",
+    "actor": -1,
+    "poison": 2,
+    "hp": 35,
+    "mia_pp": 83,
+    "seed": 12345,
+    "actions": [
+      {
+        "unit": 2,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      },
+      {
+        "unit": 3,
+        "kind": 1,
+        "parameter": 99,
+        "target": 256,
+        "range": 1
+      },
+      {
+        "unit": 0,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      },
+      {
+        "unit": 1,
+        "kind": 3,
+        "parameter": 0,
+        "target": 256,
+        "range": 0
+      }
+    ]
+  }
+]

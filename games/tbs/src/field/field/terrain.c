@@ -4,6 +4,7 @@
 
 #include "../field_internal.h"
 #include "ashfall_extended_world.h"
+#include "ashfall_lower_world.h"
 
 // A sample is in eight-pixel units. UB: signed samples may be negative, so
 // their left shift is undefined. Multiplication fits s32 for both s8 and u8.
@@ -538,7 +539,7 @@ s32 WorldMap_GetCollision(struct WorldPosition *position) {
 #if ASHFALL_EXTENDED_WORLD
   /* Never expose a wrapped collision cell as valid land or navigable sea.
    * 15 is outside both native walking and diagnostic sailing ranges. */
-  if (!Ashfall_ExtendedPositionInBounds(position->x, position->y))
+  if (!AshfallWorlds_InBounds(position->x, position->y))
     return 15;
 #endif
 
@@ -586,7 +587,7 @@ s32 WorldMap_GetCollision(struct WorldPosition *position) {
 /// moves.
 s32 WorldMap_IsWalkable(s32 unused, struct WorldPosition *position) {
 #if ASHFALL_EXTENDED_WORLD
-  if (!Ashfall_ExtendedPositionInBounds(position->x, position->y))
+  if (!AshfallWorlds_InBounds(position->x, position->y))
     return -1;
 #endif
   // One unsigned compare tests the walkable range.
@@ -615,7 +616,7 @@ s32 WorldMap_GetBattleEnvironment(struct WorldPosition *position,
 
 #if ASHFALL_EXTENDED_WORLD
   /* Region -1 cannot match an encounter rule; no wrapped region or backdrop. */
-  if (!Ashfall_ExtendedPositionInBounds(position->x, position->y)) {
+  if (!AshfallWorlds_InBounds(position->x, position->y)) {
     *terrainKind = -1;
     return BATTLE_ENVIRONMENT_NONE;
   }

@@ -1,0 +1,155 @@
+{
+  "name": "BabiPalace_WitnessAjaSupplyStaging",
+  "doc": "Round 168: three-person courtyard stage; restore NPC anchors after negotiation.",
+  "map": "Field_Map122",
+  "actors": [
+    "ACTOR_COURTYARD_AJA",
+    "ACTOR_COURTYARD_QUARTERMASTER",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        240,
+        396
+      ]
+    },
+    {
+      "walk": "ACTOR_COURTYARD_AJA",
+      "to": [
+        224,
+        416
+      ]
+    },
+    {
+      "walk": "ACTOR_COURTYARD_QUARTERMASTER",
+      "to": [
+        248,
+        416
+      ]
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        272,
+        416
+      ]
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_COURTYARD_QUARTERMASTER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_QUARTERMASTER",
+      "msg": "MsgWeyardAjaPalaceQuartermaster01"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgWeyardAjaPalaceAja01"
+    },
+    {
+      "emote": "ACTOR_COURTYARD_QUARTERMASTER",
+      "kind": "QUESTION"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_COURTYARD_QUARTERMASTER",
+      "msg": "MsgWeyardAjaPalaceQuartermaster02"
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAjaPalaceIsaac01"
+    },
+    {
+      "wait": 15
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgWeyardAjaPalaceAja02"
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_COURTYARD_QUARTERMASTER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "emote": "ACTOR_COURTYARD_QUARTERMASTER",
+      "kind": "ELLIPSIS"
+    },
+    {
+      "wait": 24
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "dir": "EAST",
+      "frames": 8
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_QUARTERMASTER",
+      "msg": "MsgWeyardAjaPalaceQuartermaster03"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgWeyardAjaPalaceAja03"
+    },
+    {
+      "walk": "ACTOR_COURTYARD_QUARTERMASTER",
+      "to": [
+        240,
+        384
+      ]
+    },
+    {
+      "walk": "ACTOR_COURTYARD_AJA",
+      "to": [
+        240,
+        408
+      ]
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

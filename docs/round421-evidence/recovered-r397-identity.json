@@ -1,0 +1,10 @@
+{
+  "historical_bundle": "Ashfall-Round397-Recovery.bundle",
+  "surviving_evidence_tree": "6bd1bd5cb04a5d751d644d9e686a1d36bdddeb02",
+  "patch_blob": "a2db7870b3508543e000f73d801b8eda57eddff7",
+  "patch_sha256": "bcc49f5a10b47139421b2f894680e3b116b3c208307a18072fc0d69e84732b3b",
+  "report_blob": "4c808cf929370a2a911b5da2f9b9ed7a6349cd1c",
+  "exact_fast_header_blob": "85351ec0c2866508fb30f63d53f959c0421faf96",
+  "profiler_original_blob": "71f49e01987def19f1a1e01d318a6f22fa42308c",
+  "scope": "Original patch recovered as an exact blob from salvaged pack, confirmed by named surviving evidence tree. Full historical commit root missing. Selective port excludes old capital art/resources and emissive policy, retains R420 linker and always-on switch."
+}

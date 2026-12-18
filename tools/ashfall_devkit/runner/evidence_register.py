@@ -45,18 +45,66 @@ def run_record(path, root):
                steps=len(rep.get('steps') or []), error=rep.get('error'), failure_kind=rep.get('failure_kind'),
                screenshots=sorted(str(p.relative_to(root)) for p in folder.glob('*.png'))[:40],
                native_saves=sorted(str(p.relative_to(root)) for p in folder.glob('native-save-*.sav')))
-    rec['natural_evidence'] = rec['status'] == 'passed' and rec['start'] in ('natural', 'existing-save') and 'DIAGNOSTIC' not in str(
-        (rep.get('evidence') or {}).get('start', ''))
+    rec['natural_evidence'] = (rec['status'] == 'passed' and rec['start'] == 'natural'
+                               and 'diagnostic' not in str((rep.get('evidence') or {}).get('start', '')).lower()
+                               and not any(k in rep for k in ('diagnostic_build_stamp', 'checkpoint_parent'))
+                               and rep.get('source_save_sha256') is None)
+    if replay:
+        coverage = (rep.get('replay') or {}).get('coverage') or {}
+        rec['replay_coverage'] = coverage
+        rec['visual_status'] = rep.get('visual_status', 'unverified')
+        if (type(coverage.get('required')) is not int or coverage['required'] <= 0 or
+                coverage.get('verified') != coverage['required'] or len(rep.get('steps') or []) != coverage['required']):
+            rec['natural_evidence'] = False
+    rec['provenance_note'] = ('standalone Continue cannot prove the origin of its input save'
+                              if rec['start'] == 'existing-save' else 'reported start; not author acceptance')
     return rec
 
 
 def chain_record(path, root):
     rep = json.loads(path.read_text())
+    segments = rep.get('segments') or []
+    # A pass string alone cannot establish unpatched lineage. Recheck archived
+    # segment identity and save handoffs; checkpoint resumes are separate evidence.
+    issues = []
+    if rep.get('resumed_from'):
+        issues.append('resumed prefix requires checkpoint lineage review')
+    if not segments or not rep.get('rom_sha256') or not rep.get('elf_sha256'):
+        issues.append('missing segments or build identity')
+    prior = None
+    for i, seg in enumerate(segments):
+        if seg.get('status') != 'passed':
+            issues.append(f'segment {i}: not a live passed segment'); continue
+        try:
+            raw = (path.parent / seg['report']).resolve()
+            if not raw.is_relative_to(path.parent.resolve()):
+                raise ValueError('segment report outside chain folder')
+            if hashlib.sha256(raw.read_bytes()).hexdigest() != seg.get('report_sha256'):
+                raise ValueError('segment report hash mismatch')
+            r = json.loads(raw.read_text())
+            if r.get('status') != 'passed' or r.get('ok') is not True:
+                raise ValueError('segment did not pass')
+            if (r.get('rom_sha256'), r.get('elf_sha256')) != (rep.get('rom_sha256'), rep.get('elf_sha256')):
+                raise ValueError('segment build mismatch')
+            if not seg.get('scenario_sha256') or r.get('scenario_sha256') != seg['scenario_sha256']:
+                raise ValueError('segment scenario mismatch')
+            if start_kind(r) != ('natural' if i == 0 else 'existing-save') or any(k in r for k in ('diagnostic_build_stamp', 'checkpoint_parent')):
+                raise ValueError('segment start provenance mismatch')
+            if 'diagnostic' in str((r.get('evidence') or {}).get('start', '')).lower():
+                raise ValueError('diagnostic start')
+            if r.get('source_save_sha256') != prior or seg.get('input_save_sha256') != prior or (i and not prior):
+                raise ValueError('save handoff mismatch')
+            prior = seg.get('output_save_sha256')
+            if i < len(segments)-1 and not prior:
+                raise ValueError('missing native save output hash')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            issues.append(f'segment {i}: {exc}')
     return dict(kind='chain', report=str(path.relative_to(root)), scenario=rep.get('name'), status=rep.get('status'),
-                start='natural', inputs='live', rom_sha256=rep.get('rom_sha256'), elf_sha256=rep.get('elf_sha256'),
-                segments=[dict(scenario=s.get('scenario'), status=s.get('status'), checkpoint=s.get('checkpoint')) for s in rep.get('segments', [])],
-                resumed_from=rep.get('resumed_from'), error=rep.get('error'),
-                natural_evidence=rep.get('status') == 'passed')
+                start='checkpoint-resume' if rep.get('resumed_from') else 'natural' if not issues else 'unverified-chain',
+                inputs='live', rom_sha256=rep.get('rom_sha256'), elf_sha256=rep.get('elf_sha256'),
+                segments=[dict(scenario=s.get('scenario'), status=s.get('status'), checkpoint=s.get('checkpoint')) for s in segments],
+                resumed_from=rep.get('resumed_from'), error=rep.get('error'), provenance_issues=issues,
+                natural_evidence=rep.get('status') == 'passed' and not issues)
 
 
 def tracker_ids(tracker):
@@ -82,7 +130,10 @@ def build(runs, tracker, links=()):
     records = []
     chain_dirs = {p.parent for p in runs.rglob('chain-report.json')}
     for p in sorted(runs.rglob('chain-report.json')):
-        records.append(chain_record(p, runs))
+        try:
+            records.append(chain_record(p, runs))
+        except (ValueError, OSError, TypeError) as e:
+            records.append(dict(kind='chain', report=str(p.relative_to(runs)), status='unreadable', error=str(e), natural_evidence=False))
     for p in sorted(runs.rglob('report.json')):
         if p.parent.parent in chain_dirs:
             continue                                     # a chain segment: its chain record holds it

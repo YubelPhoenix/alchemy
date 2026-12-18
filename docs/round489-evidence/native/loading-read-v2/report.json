@@ -1,0 +1,219 @@
+{
+  "scenario": "R489 loading-read retry",
+  "rom_sha256": "acc50059c98ae33d9bb641ef0e1e0cfac271782f115f49d4f2862849f14671a1",
+  "elf_sha256": "c818318c18469fa62504b35cef2d413f6a607e11e1b3c100428c963e95fa058a",
+  "scenario_sha256": "64072bee5392e2ff803c83d19be57aa3f6ad05e87aadb8b93b63a63cfbcc1238",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "xz": [
+      328,
+      312
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xae0"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Mournhollow",
+          "flags": {
+            "0xae0": 1,
+            "0xae1": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xae0": 1,
+          "0xae1": 0
+        },
+        "scene": 240,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 328.0,
+        "y": 0.0,
+        "z": 312.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.05,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "facing": 16384,
+          "near": [
+            328,
+            312,
+            6
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 240,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 648,
+        "x": 326.6139373779297,
+        "y": 0.0,
+        "z": 312.57408142089844,
+        "facing": 36864,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": false,
+      "file": "FAIL-2.png",
+      "bad": [
+        "leader facing 36864 != 16384"
+      ]
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/round489/native/loading-read-v2/scenario.json",
+  "status": "failed",
+  "current_step": {
+    "index": 2,
+    "step": {
+      "expect": {
+        "facing": 16384,
+        "near": [
+          328,
+          312,
+          6
+        ]
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 240,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 648,
+      "x": 326.6139373779297,
+      "y": 0.0,
+      "z": 312.57408142089844,
+      "facing": 36864,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 240,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 328.0,
+    "y": 0.0,
+    "z": 312.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 1,
+    "state": {
+      "flags": {},
+      "scene": 240,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 648,
+      "x": 326.6139373779297,
+      "y": 0.0,
+      "z": 312.57408142089844,
+      "facing": 36864,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "expect: leader facing 36864 != 16384"
+}

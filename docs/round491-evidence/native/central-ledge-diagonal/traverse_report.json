@@ -1,0 +1,193 @@
+{
+ "plan": "R491 Parish central-ledge-diagonal",
+ "map": "Field_EditorParishExterior",
+ "probes": {
+  "central-ledge-diagonal": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     192,
+     216
+    ],
+    "results": [
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "unverified",
+   "cell": [
+    13,
+    13
+   ],
+   "dir": "SW",
+   "start_obs": [
+    216.0,
+    216.0
+   ],
+   "samples": [
+    {
+     "x": 216.0,
+     "y": 32.0,
+     "z": 216.0,
+     "scene": 245,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 205.66543579101562,
+     "y": 32.0,
+     "z": 216.956787109375,
+     "scene": 245,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 195.16453552246094,
+     "y": 32.0,
+     "z": 216.956787109375,
+     "scene": 245,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 184.66363525390625,
+     "y": 32.0,
+     "z": 216.956787109375,
+     "scene": 245,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 174.16273498535156,
+     "y": 32.0,
+     "z": 216.956787109375,
+     "scene": 245,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 163.740966796875,
+     "y": 32.0,
+     "z": 216.57406616210938,
+     "scene": 245,
+     "facing": 36864,
+     "dialogue": false
+    },
+    {
+     "x": 156.28341674804688,
+     "y": 22.0,
+     "z": 218.83091735839844,
+     "scene": 245,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 151.36996459960938,
+     "y": 17.0,
+     "z": 223.74398803710938,
+     "scene": 245,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 146.41067504882812,
+     "y": 12.0,
+     "z": 228.70289611816406,
+     "scene": 245,
+     "facing": 24576,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    146.41067504882812,
+    228.70289611816406
+   ],
+   "observed_cell": [
+    9,
+    14
+   ],
+   "enters": null,
+   "trace": [
+    [
+     205.66543579101562,
+     216.956787109375
+    ],
+    [
+     195.16453552246094,
+     216.956787109375
+    ],
+    [
+     184.66363525390625,
+     216.956787109375
+    ],
+    [
+     174.16273498535156,
+     216.956787109375
+    ],
+    [
+     163.740966796875,
+     216.57406616210938
+    ],
+    [
+     156.28341674804688,
+     218.83091735839844
+    ],
+    [
+     151.36996459960938,
+     223.74398803710938
+    ],
+    [
+     146.41067504882812,
+     228.70289611816406
+    ]
+   ],
+   "note": "inconclusive movement; not evidence of terrain collision"
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "c216d90965490f5380be83e19b010b71925b4bb302db14a4ece7bd6bac37a9f1",
+  "map_sha256": "d66a6a5720a74390e4e9ddfaa172a12b0da3200d314d22753b846cf2d8f8a53b",
+  "mode": "diagnostic",
+  "rom_sha256": "d459c4ecdb0a05c6629b370a750dff5d76f58fdf83c58b1b12c096ff6bfa525d",
+  "elf_sha256": "01cb4b80b74f22703141d13154a5458b4ba5c5c9aae270965bc480310c965818",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 0,
+  "failed": 0,
+  "unverified": 1,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 0,
+  "untested": [
+   "central-ledge-diagonal"
+  ]
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 245,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 578,
+  "x": 216.0,
+  "y": 32.0,
+  "z": 216.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

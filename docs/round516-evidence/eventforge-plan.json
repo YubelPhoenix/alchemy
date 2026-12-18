@@ -1,0 +1,75 @@
+{
+  "name": "Vault_SarahInquiryFraming",
+  "doc": "Existing witness and spar scene; wrapper owns flags and battle request. Preserve both branches.",
+  "scene": "SceneId_Vault",
+  "map": "Field_Map017",
+  "actors": [
+    "ACTOR_VAULT_SARAH",
+    "ACTOR_WELCOMING_YOUNG_MAN",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        376,
+        408
+      ]
+    },
+    {
+      "say": "ACTOR_VAULT_SARAH",
+      "msg": "MsgSarahVaultInquiry",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_WELCOMING_YOUNG_MAN",
+      "msg": "MsgSarahVaultWitnessReply",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_VAULT_SARAH",
+      "msg": "MsgSarahVaultWitnessThanks",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_VAULT_SARAH",
+      "msg": "MsgDarkSarahVaultGreet",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahVaultIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_VAULT_SARAH",
+      "msg": "MsgSarahVaultParting",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_VAULT_SARAH",
+      "msg": "MsgSarahVaultSparOffer",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "ask": "ACTOR_VAULT_SARAH",
+      "msg": "MsgWeyardSarahSparChoice",
+      "window": "above",
+      "yes": [],
+      "no": [
+        {
+          "say": "ACTOR_VAULT_SARAH",
+          "msg": "MsgWeyardSarahListSparDefer",
+          "window": "bottom",
+          "portrait": "right"
+        }
+      ]
+    }
+  ]
+}

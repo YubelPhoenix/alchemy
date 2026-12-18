@@ -1721,3 +1721,18 @@ Resource_Overlay44F:
 Resource_Overlay468:
 	.incbin "overlays/resource_468.lz"
 	.balign 4, 0
+
+	.global Resource_Overlay557
+Resource_Overlay557:
+	.incbin "overlays/resource_557.lz"
+	.balign 4, 0
+
+	.global Resource_Overlay55A
+Resource_Overlay55A:
+	.incbin "overlays/resource_55a.lz"
+	.balign 4, 0
+
+	.global Resource_Overlay55C
+Resource_Overlay55C:
+	.incbin "overlays/resource_55c.lz"
+	.balign 4, 0

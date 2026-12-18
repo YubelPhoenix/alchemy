@@ -1,0 +1,628 @@
+{
+  "name": "Framed settlement landscaping",
+  "status": "static_pass",
+  "base_sha256": "bb35f20bb0bf35fddcb4fb7ddc3aceec8d3c3d421d02ee0c72e9bcb2d023ecae",
+  "library_sha256": "20b8e0df7d79b2df33e1440e2faa9c3551031901738bd01721c9ec9b4ecef164",
+  "plan_sha256": "9963128a399718011da07fcd321c4483dda61af0af3baa8ddc3e51a651c9a8ad",
+  "attempts": [
+    {
+      "seed": 305,
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "seed": 305,
+  "recipe_sha256": "5754cfc9222aba4cf4c2a6e2c8cfe816c891ca4a763d09e7f4a8911d279c8c7f",
+  "clusters": [
+    {
+      "id": "northwest_grove",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            12,
+            7
+          ],
+          "at": [
+            4,
+            4
+          ],
+          "screen_at": [
+            4,
+            4
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              1,
+              3
+            ]
+          ],
+          "art": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "review_sha256": "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+        }
+      ],
+      "distinct_donors": 1
+    },
+    {
+      "id": "northwest_understory",
+      "placements": [
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            7,
+            6
+          ],
+          "screen_at": [
+            7,
+            6
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        },
+        {
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "at": [
+            3,
+            6
+          ],
+          "screen_at": [
+            3,
+            6
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984"
+        }
+      ],
+      "distinct_donors": 2
+    },
+    {
+      "id": "north_centre",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            12,
+            7
+          ],
+          "at": [
+            17,
+            6
+          ],
+          "screen_at": [
+            17,
+            6
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              1,
+              3
+            ]
+          ],
+          "art": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "review_sha256": "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+        }
+      ],
+      "distinct_donors": 1
+    },
+    {
+      "id": "south_garden",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            12,
+            7
+          ],
+          "at": [
+            23,
+            28
+          ],
+          "screen_at": [
+            23,
+            28
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              1,
+              3
+            ]
+          ],
+          "art": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "review_sha256": "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+        }
+      ],
+      "distinct_donors": 1
+    },
+    {
+      "id": "south_detail",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "at": [
+            26,
+            30
+          ],
+          "screen_at": [
+            26,
+            30
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315"
+        },
+        {
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "at": [
+            22,
+            30
+          ],
+          "screen_at": [
+            22,
+            30
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984"
+        },
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            29,
+            30
+          ],
+          "screen_at": [
+            29,
+            30
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        }
+      ],
+      "distinct_donors": 3
+    }
+  ],
+  "placements": 8,
+  "new_solid_cells": 8,
+  "reachable_before": 828,
+  "reachable_after": 820,
+  "ground_pixels_identical": true,
+  "ground_shapes_preserved": 1296,
+  "unplanned_upper_pixel_changes": 0,
+  "upper_pixel_changes": {
+    "1": 802,
+    "2": 2406
+  },
+  "reachability": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 820,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 19,
+    "settlement": {
+      "entry_id": 1,
+      "unreachable_entrances": [],
+      "invalid_actor_anchors": [],
+      "undeclared_open_edges": [],
+      "invalid_declared_exits": [],
+      "note": "Static terrain only; scene and reciprocal world routing still require native verification.",
+      "unreachable_required_walk_cells": []
+    }
+  },
+  "composite_budget": {
+    "tiles": 362,
+    "tile_limit": 1024,
+    "palette_rows": 13,
+    "palette_limit": 14,
+    "source_rows": 19,
+    "colour_merge_steps": 0,
+    "sources": [
+      "alderwatch/exterior",
+      "map_031",
+      "map_093",
+      "map_106",
+      "map_119"
+    ],
+    "animated_tiles": 0,
+    "animation_frames_in_sheet_d": 0,
+    "unresolved_tile_words": 0,
+    "rows_beyond_map_palette": 0,
+    "palette_capacity": {
+      "free_rows": 1,
+      "writable_slots_in_allocated_rows": 11,
+      "source_color_references": 188,
+      "changed_color_references": 0,
+      "max_channel_error": 0,
+      "rows": [
+        {
+          "row": 0,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 1,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 2,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 3,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 4,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 5,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 6,
+          "allocated_slots": 12,
+          "writable_slots": 3,
+          "source_referenced_slots": 12,
+          "fixed": false
+        },
+        {
+          "row": 7,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 8,
+          "allocated_slots": 11,
+          "writable_slots": 4,
+          "source_referenced_slots": 11,
+          "fixed": false
+        },
+        {
+          "row": 9,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 10,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 11,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 12,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        }
+      ],
+      "note": "Color references counted per source palette row; writable slots do not guarantee donor fit. Explicit authored palette scaling precedes this comparison."
+    }
+  },
+  "resource_budget": {
+    "status": "passed",
+    "limits": {
+      "max_palette_rows": 14,
+      "max_tiles": 1024,
+      "max_channel_error": 0
+    },
+    "actual": {
+      "max_palette_rows": 13,
+      "max_tiles": 362,
+      "max_channel_error": 0,
+      "max_animation_frames": 0
+    },
+    "violations": []
+  },
+  "palette_reviews": [
+    {
+      "owner": [
+        "environment_landscape",
+        0,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+      ],
+      "requested": 1,
+      "placed": 1
+    },
+    {
+      "owner": [
+        "environment_landscape",
+        1,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+        "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+      ],
+      "requested": 2,
+      "placed": 2
+    },
+    {
+      "owner": [
+        "environment_landscape",
+        2,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+      ],
+      "requested": 1,
+      "placed": 1
+    },
+    {
+      "owner": [
+        "environment_landscape",
+        3,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+      ],
+      "requested": 1,
+      "placed": 1
+    },
+    {
+      "owner": [
+        "environment_landscape",
+        4,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+        "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315",
+        "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+      ],
+      "requested": 3,
+      "placed": 3
+    }
+  ]
+}

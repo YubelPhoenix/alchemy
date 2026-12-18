@@ -1,0 +1,376 @@
+{
+  "scenario": "R495 early solo defeat does not earn latch",
+  "rom_sha256": "683d6a08156572188b1bd884794eb9fdb222de8a20c3ca4e1102741a6061beed",
+  "elf_sha256": "59f1f9e6f1d32cf55a182d390ee0f77041cc1063ee8ed0ca3fea8b8d4b47ff3b",
+  "scenario_sha256": "b44995ccdce9a474b223be5c80506419887c9ba981b4a8241a648e7cd7812e31",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      328,
+      600
+    ],
+    "flags": [
+      "0xbb9",
+      "0xb93",
+      "0xbd0",
+      "0xbd1"
+    ],
+    "clear": [
+      "0xbd2",
+      "0xbd3",
+      "0xbd4",
+      "0xbd6"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "walk_to": [
+          312,
+          504
+        ],
+        "tol": 5,
+        "budget": 80,
+        "map": "Field_FabGaolDetention"
+      },
+      "route": {
+        "cells": 8,
+        "waypoints": [
+          [
+            328,
+            584
+          ],
+          [
+            312,
+            584
+          ],
+          [
+            312,
+            504
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 312,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 812,
+        "x": 315.00123596191406,
+        "y": 0.0,
+        "z": 508.3354187011719,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          312,
+          328,
+          600
+        ],
+        [
+          312,
+          328,
+          589
+        ],
+        [
+          312,
+          328,
+          589
+        ],
+        [
+          312,
+          318,
+          586
+        ],
+        [
+          312,
+          315,
+          586
+        ],
+        [
+          312,
+          315,
+          586
+        ],
+        [
+          312,
+          315,
+          551
+        ],
+        [
+          312,
+          315,
+          517
+        ],
+        [
+          312,
+          315,
+          508
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.045,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "challenge"
+      },
+      "file": "challenge.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "until": {
+          "scene": 510,
+          "entrance": 419,
+          "flags": {
+            "0xbd2": 0,
+            "0xbd6": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.6,
+        "max": 30
+      },
+      "presses": 1
+    },
+    {
+      "i": 5,
+      "step": {
+        "wait": 3
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "battle_checkpoint": "detention-defeat-entry"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 419,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "15": 1,
+              "89": 1,
+              "127": 1,
+              "180": 3
+            },
+            "unit": 0,
+            "level": 1,
+            "hp": 45,
+            "hp_max": 45,
+            "pp": 16,
+            "pp_max": 16,
+            "attack": 25,
+            "defense": 14,
+            "agility": 10,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 17,
+            "hp": 609,
+            "hp_max": 609,
+            "pp": 0,
+            "pp_max": 0,
+            "attack": 199,
+            "defense": 45,
+            "agility": 69,
+            "enemy_id": 57
+          },
+          {
+            "inventory": {},
+            "unit": 129,
+            "level": 15,
+            "hp": 161,
+            "hp_max": 161,
+            "pp": 19,
+            "pp_max": 19,
+            "attack": 168,
+            "defense": 43,
+            "agility": 86,
+            "enemy_id": 23
+          }
+        ]
+      },
+      "file": "detention-defeat-entry.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "fight": {
+          "ending": "defeat",
+          "max_seconds": 120,
+          "settle": 5
+        }
+      },
+      "battle": {
+        "ending": "defeat",
+        "sequence_result": -1,
+        "formation": 419,
+        "seconds": 0.829,
+        "game_seconds": 13.333,
+        "result_before": 0,
+        "return_scene": 0
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbd2": 0,
+            "0xbd3": 0,
+            "0xbd4": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbd2": 0,
+          "0xbd3": 0,
+          "0xbd4": 0
+        },
+        "scene": 0,
+        "entrance": 0,
+        "sequence_result": -1,
+        "frame": 2181,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 1,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "defeat-return"
+      },
+      "file": "defeat-return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round495/defeat-v2.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 312,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 328.0,
+    "y": 0.0,
+    "z": 600.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {},
+      "scene": 0,
+      "entrance": 0,
+      "sequence_result": -1,
+      "frame": 2181,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 1,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "719ff1e71fc1e45770cd3647f693948d7d986b0f00496198920c0ed628125767",
+    "inputs": 78
+  }
+}

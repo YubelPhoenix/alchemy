@@ -16,6 +16,7 @@ class Pass451(unittest.TestCase):
  def test_all_harmel_exit_and_scene_resources_unchanged(self):
   for p in ['games/tbs/src/scene/editor_exporttrial_tables.h','games/tbs/src/scene/umbral_rift.c','games/tbs/src/map/map_harmel_chapel/map.txt','games/tbs/src/map/map_editor_exporttrial/map.s','games/tbs/src/map/map_editor_exporttrial/metatiles.tsv']:
    self.assertEqual((ROOT/p).read_text(),before(p))
+ @anchored('9a6b39b293')  # historical text before Round170 editorial revision
  def test_vanilla_ledger(self):
   p='games/tbs/text/en.po';old=subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True);base=before(p);now=(ROOT/p).read_text();ledger=json.loads((ROOT/'docs/ashfall-pass451-vanilla-revisions.json').read_text());self.assertEqual(len(ledger['replacements']),5);self.assertEqual(len(ledger['additions']),6)
   def get(text,id):return decode_msgstr(next(b for b in re.split(r'\n\s*\n',text) if re.search(r'^msgid "'+id+r'"$',b,re.M)))

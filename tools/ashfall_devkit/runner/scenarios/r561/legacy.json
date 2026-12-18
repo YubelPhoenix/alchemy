@@ -1,0 +1,55 @@
+{
+  "name": "R561 legacy downstream state",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GondowanPassage",
+    "entrance": 2,
+    "xz": [
+      152,
+      440
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0x98a",
+      "0xac3",
+      "0xac4",
+      "0xac8"
+    ],
+    "clear": [
+      "0xbe0",
+      "0xbe1",
+      "0xac0"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GondowanPassage",
+        "flags": {
+          "0xbe0": 0,
+          "0xbe1": 0,
+          "0xac3": 1
+        }
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbe0": 0,
+          "0xbe1": 0,
+          "0xac3": 1
+        }
+      }
+    }
+  ]
+}

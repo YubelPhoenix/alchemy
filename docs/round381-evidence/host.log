@@ -1,0 +1,458 @@
+....F....F...FF.F.............                                           [100%]
+=================================== FAILURES ===================================
+______________ test_append_only_dialogue_and_pre_audience_roster _______________
+
+    def test_append_only_dialogue_and_pre_audience_roster():
+        src=(SC/'suhalla.c').read_text();old=prior('games/tbs/src/scene/suhalla.c')
+        for a,b in [('struct ActorTemplate gSuhallaActorTemplates[] = {','struct ActorTemplate gSuhallaActorTemplatesLater[] = {'),('struct Trigger gSuhallaTriggers[] = {','struct Trigger gSuhallaTriggersLater[] = {')]:
+            part=lambda t:t[t.index(a):t.index(b)]
+            assert part(src)==part(old)
+>       catalogue_delta(BASE,TIP,7)
+
+tools/qa/test_round362_kegare_suhalla.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:44: in catalogue_delta
+    old, original, current = at(base, path), at(tip, path), before_round372((ROOT / path).read_text())
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/qa/round_source_scope.py:32: in before_round372
+    current = before_round373(current)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n'
+
+    def before_round373(current):
+        """Reverse only exact receipt blocks; never discard unreviewed drift."""
+        receipt = ROOT / 'docs/round373-evidence/dialogue-diff.json'
+        for row in json.loads(receipt.read_text()):
+>           assert current.count(row['after_block']) == 1, row['id']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 6045
+
+tools/qa/round_source_scope.py:26: AssertionError
+_______________________________ test_append_only _______________________________
+
+    def test_append_only():
+>    p='games/tbs/text/en.po';old=at(BASE,p);new=at(TIP,p);assert new.startswith(old) and before_round372((ROOT/p).read_text()).startswith(new)
+                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_round370_sarah_kegare.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:32: in before_round372
+    current = before_round373(current)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n'
+
+    def before_round373(current):
+        """Reverse only exact receipt blocks; never discard unreviewed drift."""
+        receipt = ROOT / 'docs/round373-evidence/dialogue-diff.json'
+        for row in json.loads(receipt.read_text()):
+>           assert current.count(row['after_block']) == 1, row['id']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 6045
+
+tools/qa/round_source_scope.py:26: AssertionError
+_______________________________ test_append_only _______________________________
+
+    def test_append_only():
+>    p='games/tbs/text/en.po';old=at(BASE,p);new=before_round372((ROOT/p).read_text());assert new.startswith(old)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_round371_sarah_empyror.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:32: in before_round372
+    current = before_round373(current)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n'
+
+    def before_round373(current):
+        """Reverse only exact receipt blocks; never discard unreviewed drift."""
+        receipt = ROOT / 'docs/round373-evidence/dialogue-diff.json'
+        for row in json.loads(receipt.read_text()):
+>           assert current.count(row['after_block']) == 1, row['id']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 6045
+
+tools/qa/round_source_scope.py:26: AssertionError
+__________________ test_first_visit_return_and_late_evidence ___________________
+
+    def test_first_visit_return_and_late_evidence():
+        body=section('lalivero.c','static void Lalivero_SarahReunionReport(void)', 'static s32 Lalivero_KegareActor(void)')
+        flags=sorted(set(re.findall(r'FLAG_\w+',body)))
+        msgs=sorted(set(re.findall(r'Msg\w+',body)))
+>       run_c('''#include <assert.h>
+    #include <string.h>
+    typedef int s32;
+    enum{'''+','.join(flags)+''',FLAG_COUNT};
+    enum{'''+','.join(msgs)+''',MSG_COUNT};
+    enum{ACTOR_PARTY_LEADER,ACTOR_LALIVERO_SARAH,SceneId_Lalivero};
+    static int f[FLAG_COUNT],seen[MSG_COUNT],answer,battles,depth,offers,current;
+    static int GameFlag_Get(int flag){return f[flag];}
+    static void GameFlag_Set(int flag){f[flag]=1;}
+    static void Event_Start(void){depth++;}
+    static void Event_End(void){depth--;}
+    static void Actor_FaceActor(int a,int b,int frames){assert(a==ACTOR_LALIVERO_SARAH&&b==ACTOR_PARTY_LEADER&&frames==0);}
+    static void Event_WaitFrames(int frames){assert(frames==8);}
+    #define SARAH_SCENE_FRAME() ((void)0)
+    #define SPEAKER_WINDOW_BOTTOM_BAND 0x300
+    #define SARAH_SAYS(a,m) (assert((a)==ACTOR_LALIVERO_SARAH),seen[m]++)
+    #define SARAH_ISAAC_SAYS(m) (seen[m]++)
+    #define SARAH_START_BATTLE(stage,scene) (assert((stage)==3&&(scene)==SceneId_Lalivero),battles++)
+    static void Event_SetMessageId(int m){current=m;}
+    static void FieldMessage_ShowAtActor(int a,int x){assert(a==(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND)&&current==MsgWeyardSarahSparChoice);}
+    static int Event_AskYesNoWithActorAnimation(int a,int x){assert(a==ACTOR_PARTY_LEADER);offers++;return answer;}
+    '''+body+'''
+    static void clear(void){memset(seen,0,sizeof(seen));}
+    int main(void){
+    for(int initial=0;initial<2;initial++)for(int late=0;late<8;late++){
+     memset(f,0,sizeof(f));clear();offers=battles=0;answer=1;
+     f[FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED]=1;
+     f[FLAG_WEYARD_SARAH_VENUS_FALL_SHARED]=initial;
+     Lalivero_TalkToSarah();assert(!depth&&offers==1&&!battles);
+     assert(f[FLAG_WEYARD_SARAH_VENUS_FALL_SHARED]);
+     assert(seen[MsgWeyardSarahFelixWitness]==!initial&&seen[MsgWeyardSarahFelixReply]==!initial);
+     assert(seen[MsgDarkSarahLaliveroGreet]==!initial&&seen[MsgWeyardSarahLaliveroHome]==!initial);
+     assert(seen[MsgWeyardSarahSearchBoats]==!initial&&seen[MsgDarkSarahLaliveroChallenge]==!initial);
+     assert(seen[MsgWeyardSarahLaliveroReturn]==initial&&seen[MsgWeyardSarahLaliveroRetrySpar]==initial);
+     assert(seen[MsgWeyardSarahLaliveroDefer]==1);
+     f[FLAG_GAOL_REPORT_SHARED]=late&1;f[FLAG_WEYARD_MOGALL_RECORD_READ]=(late>>1)&1;f[FLAG_WEYARD_MOGALL_RESCUE_DONE]=(late>>1)&1;
+     f[FLAG_WEYARD_SARAH_TRAVELER_REUNITED]=(late>>2)&1;
+     clear();Lalivero_TalkToSarah();assert(!depth&&offers==2&&!battles);
+     assert(!seen[MsgDarkSarahLaliveroGreet]&&!seen[MsgWeyardSarahFelixWitness]&&!seen[MsgWeyardSarahSearchBoats]);
+     assert(seen[MsgWeyardSarahLaliveroRetrySpar]&&seen[MsgWeyardSarahLaliveroReturn]);
+     assert(seen[MsgWeyardSarahGaolReportIsaac]==!!(late&1));
+     assert(seen[MsgWeyardMogallRescueSarahIsaac]==!!(late&2));
+     assert(seen[MsgWeyardSarahReunionReportIsaac]==!!(late&4));
+     assert(f[FLAG_WEYARD_SARAH_GAOL_SHARED]==!!(late&1)&&f[FLAG_WEYARD_SARAH_RESCUE_SHARED]==!!(late&2)&&f[FLAG_WEYARD_SARAH_REUNION_REPORTED]==!!(late&4));
+     clear();answer=0;Lalivero_TalkToSarah();assert(!depth&&offers==3&&battles==1);
+     assert(!seen[MsgWeyardSarahGaolReportIsaac]&&!seen[MsgWeyardMogallRescueSarahIsaac]&&!seen[MsgWeyardSarahReunionReportIsaac]);
+    }
+    memset(f,0,sizeof(f));clear();answer=1;Lalivero_TalkToSarah();assert(!f[FLAG_WEYARD_SARAH_VENUS_FALL_SHARED]&&!seen[MsgWeyardSarahFelixWitness]&&!seen[MsgWeyardSarahVenusFallReport]);
+    for(int earned=0;earned<2;earned++)for(int relayed=0;relayed<2;relayed++)for(int returning=0;returning<2;returning++){
+     memset(f,0,sizeof(f));clear();answer=1;
+     f[FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED]=1;
+     f[FLAG_WEYARD_SARAH_VENUS_FALL_SHARED]=returning;
+     f[FLAG_WEYARD_SARAH_XIAN_WATCH]=earned;
+     f[FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED]=relayed;
+     Lalivero_TalkToSarah();
+     assert(seen[MsgSarahXianWatchPayoff]==(earned&&relayed&&!returning));
+     assert(seen[MsgSarahXianWatchPayoffIsaac]==seen[MsgSarahXianWatchPayoff]);
+     assert(seen[MsgSarahXianWatchPayoffReply]==seen[MsgSarahXianWatchPayoff]);
+     assert(seen[MsgSarahXianRelayIsaac]==(earned&&!relayed));
+     clear();Lalivero_TalkToSarah();assert(!seen[MsgSarahXianWatchPayoff]&&!seen[MsgSarahXianRelayIsaac]);
+    }
+    return 0;}
+    ''')
+
+tools/qa/test_pass457_sarah_lalivero_return.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/t...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', '/tmp/tmpyvzxfuzq/test.c', '-o', '/tmp/tmpyvzxfuzq/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmpyvzxfuzq/test.c: In function ‘Lalivero_SarahAshFollowup’:
+/tmp/tmpyvzxfuzq/test.c:87:3: error: implicit declaration of function ‘Event_ShowMessageAndWait’ [-Wimplicit-function-declaration]
+   87 |   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpyvzxfuzq/test.c:91:80: error: ‘SPEAKER_PORTRAIT_RIGHT’ undeclared (first use in this function)
+   91 |   Event_ShowMessageAndWait(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+      |                                                                                ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpyvzxfuzq/test.c:91:80: note: each undeclared identifier is reported only once for each function it appears in
+/tmp/tmpyvzxfuzq/test.c:92:3: error: implicit declaration of function ‘GameFlag_Clear’; did you mean ‘GameFlag_Set’? [-Wimplicit-function-declaration]
+   92 |   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+      |   ^~~~~~~~~~~~~~
+      |   GameFlag_Set
+____________ test_independent_evidence_and_no_premature_revocation _____________
+
+    def test_independent_evidence_and_no_premature_revocation():
+        s=(ROOT/'games/tbs/src/scene/lalivero.c').read_text()
+        body=s[s.index('static void Lalivero_OrderSay('):s.index('static void Lalivero_TalkToAshJenna(')]
+        flags=sorted(set(re.findall(r'FLAG_\w+',body)))
+        msgs=sorted(set(re.findall(r'Msg\w+',body)))
+        actors=sorted(set(re.findall(r'ACTOR_\w+',body)))
+>       run_c('''#include <assert.h>
+    typedef int s32;
+    enum {'''+','.join(flags)+''', FLAG_COUNT};
+    enum {'''+','.join(msgs)+'''};
+    enum {'''+','.join(actors)+''',FACING_NORTH};
+    static int bits[FLAG_COUNT],moves,message,choice;
+    static int GameFlag_Get(int f){return bits[f];}
+    static void GameFlag_Set(int f){bits[f]=1;}
+    static void Event_Start(void){}
+    static void Event_End(void){}
+    static void Event_SetMessageId(int id){message=id;}
+    static void Event_ShowMessageAndWait(int a,int f){}
+    static void FieldMessage_ShowAtActor(int a,int f){}
+    static int Event_AskYesNoWithActorAnimation(int a,int f){return choice;}
+    static void Actor_WalkToAndWait(int a,int x,int z){moves++;}
+    static void Actor_FaceDirection(int a,int b,int c){}
+    '''+body+'''
+    static void reset(void){for(int i=0;i<FLAG_COUNT;i++)bits[i]=0; moves=0;bits[FLAG_SUHALLA_GATE_ATTACK_SEEN]=1;}
+    int main(void){
+    for(int order=0;order<2;order++){
+     reset();
+     Lalivero_ResidentAfterVenus();Lalivero_EastSoldierAfterVenus();
+     assert(!bits[FLAG_WEYARD_LALIVERO_ORDER_WITNESS]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]);
+     Lalivero_WestSoldierAfterVenus();assert(bits[FLAG_WEYARD_LALIVERO_ORDER_REQUEST]);
+     if(order){Lalivero_ResidentAfterVenus();assert(bits[FLAG_WEYARD_LALIVERO_ORDER_WITNESS]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]);}
+     else {Lalivero_EastSoldierAfterVenus();assert(bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_WITNESS]);}
+     Lalivero_WestSoldierAfterVenus();assert(!bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&!moves);
+     if(order)Lalivero_EastSoldierAfterVenus();else Lalivero_ResidentAfterVenus();
+     Lalivero_WestSoldierAfterVenus();assert(bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&moves==3);
+     Lalivero_WestSoldierAfterVenus();Lalivero_ResidentAfterVenus();Lalivero_EastSoldierAfterVenus();assert(moves==3);
+    }
+    reset();bits[FLAG_SUHALLA_GATE_ATTACK_SEEN]=0;Lalivero_WestSoldierAfterVenus();assert(!bits[FLAG_WEYARD_LALIVERO_ORDER_REQUEST]);
+    // Exact-source early evidence qualification and both choices; no pre-Venus revocation.
+    for(int mask=0;mask<8;mask++)for(choice=0;choice<2;choice++){
+     reset();bits[FLAG_SUHALLA_GATE_ATTACK_SEEN]=!!(mask&1);
+     bits[FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN]=!!(mask&2);
+     bits[FLAG_WEYARD_AJA_EXECUTION_WITNESSED]=!!(mask&4);
+     Lalivero_ResidentBeforeVenus();
+     int earned=(mask==7&&choice==0);
+     assert(bits[FLAG_WEYARD_LALIVERO_ORDER_WITNESS]==earned);
+     assert(!bits[FLAG_WEYARD_LALIVERO_ORDER_REQUEST]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&!moves);
+     if(earned){
+      Lalivero_ResidentBeforeVenus();
+      Lalivero_WestSoldierAfterVenus();
+      assert(bits[FLAG_WEYARD_LALIVERO_ORDER_REQUEST]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&!moves);
+      Lalivero_EastSoldierAfterVenus();assert(bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]);
+      Lalivero_WestSoldierAfterVenus();assert(bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&moves==3);
+      Lalivero_WestSoldierAfterVenus();assert(moves==3);
+     }
+    }
+    return 0;}
+    ''')
+
+tools/qa/test_pass457_lalivero_independent_order.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/t...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', '/tmp/tmpju9wyy7g/test.c', '-o', '/tmp/tmpju9wyy7g/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmpju9wyy7g/test.c: In function ‘Lalivero_SarahAshExchange’:
+/tmp/tmpju9wyy7g/test.c:195:29: error: implicit declaration of function ‘Actor_GetById’ [-Wimplicit-function-declaration]
+  195 |   const struct Actor *ash = Actor_GetById(ACTOR_LALIVERO_ASH_JENNA);
+      |                             ^~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c:195:29: error: initialization of ‘const struct Actor *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+/tmp/tmpju9wyy7g/test.c:196:31: error: initialization of ‘const struct Actor *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  196 |   const struct Actor *sarah = Actor_GetById(ACTOR_LALIVERO_SARAH);
+      |                               ^~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c:200:28: error: invalid use of undefined type ‘const struct Actor’
+  200 |       !ash || !sarah || ash->x.part.pixel != 160 || ash->z.part.pixel != 240 ||
+      |                            ^~
+/tmp/tmpju9wyy7g/test.c:200:56: error: invalid use of undefined type ‘const struct Actor’
+  200 |       !ash || !sarah || ash->x.part.pixel != 160 || ash->z.part.pixel != 240 ||
+      |                                                        ^~
+/tmp/tmpju9wyy7g/test.c:201:12: error: invalid use of undefined type ‘const struct Actor’
+  201 |       sarah->x.part.pixel != 176 || sarah->z.part.pixel != 216) return;
+      |            ^~
+/tmp/tmpju9wyy7g/test.c:201:42: error: invalid use of undefined type ‘const struct Actor’
+  201 |       sarah->x.part.pixel != 176 || sarah->z.part.pixel != 216) return;
+      |                                          ^~
+/tmp/tmpju9wyy7g/test.c:202:3: error: implicit declaration of function ‘FieldCamera_MoveWithinMapBounds’ [-Wimplicit-function-declaration]
+  202 |   FieldCamera_MoveWithinMapBounds(PIXELS(152), -1, PIXELS(264), 1);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c:202:35: error: implicit declaration of function ‘PIXELS’ [-Wimplicit-function-declaration]
+  202 |   FieldCamera_MoveWithinMapBounds(PIXELS(152), -1, PIXELS(264), 1);
+      |                                   ^~~~~~
+/tmp/tmpju9wyy7g/test.c:203:3: error: implicit declaration of function ‘FieldCamera_WaitForArrival’ [-Wimplicit-function-declaration]
+  203 |   FieldCamera_WaitForArrival();
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c:204:3: error: implicit declaration of function ‘Actor_FaceActor’; did you mean ‘Actor_FaceDirection’? [-Wimplicit-function-declaration]
+  204 |   Actor_FaceActor(ACTOR_LALIVERO_SARAH, ACTOR_LALIVERO_ASH_JENNA, 8);
+      |   ^~~~~~~~~~~~~~~
+      |   Actor_FaceDirection
+/tmp/tmpju9wyy7g/test.c:208:51: error: ‘SPEAKER_WINDOW_BOTTOM_BAND’ undeclared (first use in this function)
+  208 |   Event_ShowMessageAndWait(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c:208:51: note: each undeclared identifier is reported only once for each function it appears in
+/tmp/tmpju9wyy7g/test.c:208:80: error: ‘SPEAKER_PORTRAIT_RIGHT’ undeclared (first use in this function)
+  208 |   Event_ShowMessageAndWait(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+      |                                                                                ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c:209:3: error: implicit declaration of function ‘GameFlag_Clear’; did you mean ‘GameFlag_Set’? [-Wimplicit-function-declaration]
+  209 |   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+      |   ^~~~~~~~~~~~~~
+      |   GameFlag_Set
+/tmp/tmpju9wyy7g/test.c:210:3: error: implicit declaration of function ‘Event_WaitFrames’ [-Wimplicit-function-declaration]
+  210 |   Event_WaitFrames(12);
+      |   ^~~~~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c:212:84: error: ‘SPEAKER_PORTRAIT_LEFT’ undeclared (first use in this function)
+  212 |   Event_ShowMessageAndWait(ACTOR_LALIVERO_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+      |                                                                                    ^~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c:227:45: error: ‘FACING_SOUTH’ undeclared (first use in this function); did you mean ‘FACING_NORTH’?
+  227 |   Actor_FaceDirection(ACTOR_LALIVERO_SARAH, FACING_SOUTH, 0);
+      |                                             ^~~~~~~~~~~~
+      |                                             FACING_NORTH
+/tmp/tmpju9wyy7g/test.c:229:3: error: implicit declaration of function ‘FieldCamera_FollowActor’ [-Wimplicit-function-declaration]
+  229 |   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpju9wyy7g/test.c: At top level:
+/tmp/tmpju9wyy7g/test.c:194:13: error: ‘Lalivero_SarahAshExchange’ defined but not used [-Werror=unused-function]
+  194 | static void Lalivero_SarahAshExchange(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+=========================== short test summary info ============================
+FAILED tools/qa/test_round362_kegare_suhalla.py::test_append_only_dialogue_and_pre_audience_roster - AssertionError: 6045
+FAILED tools/qa/test_round370_sarah_kegare.py::test_append_only - AssertionError: 6045
+FAILED tools/qa/test_round371_sarah_empyror.py::test_append_only - AssertionError: 6045
+FAILED tools/qa/test_pass457_sarah_lalivero_return.py::test_first_visit_return_and_late_evidence - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', '/tmp/tmpyvzxfuzq/test.c', '-o', '/tmp/tmpyvzxfuzq/test']' returned non-zero exit status 1.
+FAILED tools/qa/test_pass457_lalivero_independent_order.py::test_independent_evidence_and_no_premature_revocation - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', '/tmp/tmpju9wyy7g/test.c', '-o', '/tmp/tmpju9wyy7g/test']' returned non-zero exit status 1.
+5 failed, 25 passed in 1.86s

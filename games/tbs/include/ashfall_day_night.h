@@ -1,9 +1,10 @@
 #ifndef ASHFALL_DAY_NIGHT_H
 #define ASHFALL_DAY_NIGHT_H
 
-/* Experimental opt-in until native transitions, save/load and battles pass. */
+/* Ashfall standard runtime: always on in ordinary builds. The explicit
+ * compile-time override is retained for isolated diagnostic controls only. */
 #ifndef ASHFALL_DAY_NIGHT
-#define ASHFALL_DAY_NIGHT 0
+#define ASHFALL_DAY_NIGHT 1
 #endif
 
 /* Exposed dungeon pilot, shared by field and normal battle lighting.
@@ -29,6 +30,7 @@
     (scene) == (s16)(s32)&SceneId_SuhallaGateDew || \
     (scene) == (s16)(s32)&SceneId_AlpineCrossing || \
     (scene) == (s16)(s32)&SceneId_ObservatorySummit || \
+    (scene) == (s16)(s32)&SceneId_ObservatoryExterior || \
     (scene) == (s16)(s32)&SceneId_GomaCaveBridge || \
     (scene) == (s16)(s32)&SceneId_BilibinBarricade || \
     (scene) == (s16)(s32)&SceneId_KolimaBridge || \
@@ -74,6 +76,8 @@
     (scene) == (s16)(s32)&SceneId_Alderwatch || \
     (scene) == (s16)(s32)&SceneId_NorthroadWaystation || \
     (scene) == (s16)(s32)&SceneId_NorthroadPortVeylan || \
+    (scene) == (s16)(s32)&SceneId_NorthroadEldermere || \
+    (scene) == (s16)(s32)&SceneId_NorthroadCaerVareth || \
     (scene) == (s16)(s32)&SceneId_Mournhollow || \
     (scene) == (s16)(s32)&SceneId_Veilrest || \
     (scene) == (s16)(s32)&SceneId_ForsakenParish || \
@@ -240,6 +244,7 @@ static __inline__ unsigned AshfallBattle_SkyMix(unsigned a, unsigned b,
 #if ASHFALL_DAY_NIGHT
 struct PaletteFade;
 unsigned AshfallLighting_Level(void);
+unsigned AshfallTown_PrepBytes(void);
 void AshfallLighting_Tick(int world, unsigned *lastLevel);
 void AshfallTown_ApplyAmbient(struct PaletteFade *work, unsigned short *dst);
 void AshfallBattle_ApplyNightPalette(int resourceId, unsigned short *palette);
@@ -251,8 +256,8 @@ void AshfallBattle_StepAmbient(struct BattleWork *battle, struct BattleBackgroun
                                volatile unsigned short *hardware);
 int AshfallBattle_GrasslandEligible(int resourceId);
 void AshfallBattle_GrasslandPalette(const unsigned short *day, unsigned short *dest, unsigned grade);
-int AshfallBattle_GrasslandRefresh(const unsigned short *day, unsigned short *palette,
-                                 volatile unsigned short *hardware, unsigned before, unsigned after);
+unsigned AshfallBattle_AmbientBytes(void);
+void AshfallBattle_PrepareAmbient(struct BattleWork *battle, struct BattleBackgroundWork *view);
 #endif
 
 #endif

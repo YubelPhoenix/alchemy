@@ -1,0 +1,304 @@
+{
+  "strips": [
+    [
+      [
+        80,
+        4,
+        2,
+        16,
+        20
+      ],
+      [
+        82,
+        4,
+        2,
+        16,
+        21
+      ],
+      [
+        84,
+        4,
+        1,
+        15,
+        22
+      ]
+    ],
+    [
+      [
+        85,
+        4,
+        2,
+        22,
+        20
+      ],
+      [
+        87,
+        4,
+        2,
+        22,
+        21
+      ],
+      [
+        89,
+        4,
+        1,
+        24,
+        22
+      ],
+      [
+        90,
+        4,
+        1,
+        23,
+        62
+      ],
+      [
+        91,
+        4,
+        1,
+        23,
+        63
+      ]
+    ]
+  ],
+  "spare_cells": 12,
+  "plan": {
+    "start": [
+      "nexus",
+      20,
+      39
+    ],
+    "goal": [
+      "nexus",
+      20,
+      7
+    ],
+    "goal_requires": [
+      "west",
+      "east",
+      "move",
+      "force"
+    ],
+    "links": [],
+    "blocked": {
+      "nexus": [
+        [
+          14,
+          22,
+          1,
+          1
+        ],
+        [
+          25,
+          22,
+          1,
+          1
+        ]
+      ]
+    },
+    "puzzles": [
+      {
+        "key": "west",
+        "floor": "nexus",
+        "cast_from": [
+          [
+            9,
+            24
+          ]
+        ],
+        "opens": {}
+      },
+      {
+        "key": "east",
+        "floor": "nexus",
+        "cast_from": [
+          [
+            30,
+            24
+          ]
+        ],
+        "opens": {}
+      },
+      {
+        "key": "join",
+        "floor": "nexus",
+        "at": null,
+        "requires": [
+          "west",
+          "east"
+        ],
+        "opens": {
+          "nexus": [
+            [
+              18,
+              11,
+              4,
+              13
+            ]
+          ]
+        }
+      },
+      {
+        "key": "move",
+        "floor": "nexus",
+        "cast_from": [
+          [
+            13,
+            22
+          ]
+        ],
+        "requires": [
+          "join"
+        ],
+        "opens": {
+          "nexus": [
+            [
+              14,
+              22,
+              1,
+              1
+            ],
+            [
+              16,
+              20,
+              2,
+              2
+            ]
+          ]
+        },
+        "closes": {
+          "nexus": [
+            [
+              15,
+              22,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "key": "force",
+        "floor": "nexus",
+        "cast_from": [
+          [
+            26,
+            22
+          ]
+        ],
+        "requires": [
+          "join"
+        ],
+        "opens": {
+          "nexus": [
+            [
+              25,
+              22,
+              1,
+              1
+            ],
+            [
+              22,
+              20,
+              2,
+              2
+            ]
+          ]
+        },
+        "closes": {
+          "nexus": [
+            [
+              24,
+              22,
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "solver": {
+    "solvable": true,
+    "order": [
+      "west",
+      "east",
+      "join",
+      "move",
+      "force"
+    ],
+    "unreachable": [],
+    "cast_positions": [
+      [
+        "nexus",
+        9,
+        24
+      ],
+      [
+        "nexus",
+        30,
+        24
+      ],
+      [
+        "nexus",
+        4,
+        18
+      ],
+      [
+        "nexus",
+        13,
+        22
+      ],
+      [
+        "nexus",
+        26,
+        22
+      ]
+    ],
+    "states": 8
+  },
+  "negative_controls": {
+    "west": {
+      "solvable": false,
+      "order": null,
+      "unreachable": [
+        "west",
+        "join",
+        "move",
+        "force"
+      ],
+      "states": 2,
+      "closed_cast_positions": 0
+    },
+    "east": {
+      "solvable": false,
+      "order": null,
+      "unreachable": [
+        "east",
+        "join",
+        "move",
+        "force"
+      ],
+      "states": 2,
+      "closed_cast_positions": 0
+    },
+    "move": {
+      "solvable": false,
+      "order": null,
+      "unreachable": [
+        "move"
+      ],
+      "states": 6,
+      "closed_cast_positions": 0
+    },
+    "force": {
+      "solvable": false,
+      "order": null,
+      "unreachable": [
+        "force"
+      ],
+      "states": 6,
+      "closed_cast_positions": 0
+    }
+  }
+}

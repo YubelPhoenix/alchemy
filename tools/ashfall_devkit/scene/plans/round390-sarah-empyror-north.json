@@ -1,0 +1,307 @@
+{
+  "name": "Tolbi_SarahEmpyrorNorthR390",
+  "doc": "R390 plaza grouping and pauses; actual Tolbi map; candidate native verification required",
+  "actors": [
+    "ACTOR_TOLBI_SARAH",
+    "ACTOR_TOLBI_EMPYROR",
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_TOLBI_HURRYING_WOMAN"
+  ],
+  "map": "Field_Map119",
+  "beats": [
+    {
+      "camera": [
+        256,
+        348
+      ]
+    },
+    {
+      "walk": "ACTOR_TOLBI_HURRYING_WOMAN",
+      "to": [
+        192,
+        312
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_SARAH",
+      "to": [
+        232,
+        312
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        280,
+        296
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        272,
+        312
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        248,
+        288
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_TOLBI_EMPYROR",
+      "frames": 0
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_EMPYROR",
+      "frames": 0
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorName",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_TOLBI_EMPYROR",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorQuestion",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorLimit",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_EMPYROR",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahEmpyrorIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorPurpose",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorSarah",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahEmpyrorIsaacEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorSarahEnd",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        248,
+        328
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        296,
+        328
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        296,
+        432
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_SARAH",
+      "to": [
+        232,
+        296
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "dir": "SOUTH",
+      "frames": 0
+    },
+    {
+      "walk": "ACTOR_TOLBI_HURRYING_WOMAN",
+      "to": [
+        208,
+        312
+      ],
+      "speed": 1
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_TOLBI_SARAH": [
+        232,
+        296
+      ],
+      "ACTOR_TOLBI_EMPYROR": [
+        264,
+        296
+      ],
+      "ACTOR_PARTY_LEADER": [
+        264,
+        280
+      ],
+      "ACTOR_TOLBI_HURRYING_WOMAN": [
+        208,
+        312
+      ]
+    },
+    "clearance_px": 10,
+    "speaker_safe_rects": {
+      "9": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "11": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "13": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "16": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "18": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "20": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "22": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "24": [
+        144,
+        240,
+        368,
+        384
+      ]
+    }
+  },
+  "scene": "SceneId_Tolbi",
+  "native_motion": {
+    "ACTOR_TOLBI_EMPYROR": {
+      "resource": 490,
+      "walk_animations": [
+        2
+      ],
+      "min_distinct_poses": 4,
+      "min_cycle_frames": 60
+    }
+  },
+  "native_visible": [
+    "ACTOR_TOLBI_SARAH",
+    "ACTOR_TOLBI_EMPYROR",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "native_background": {
+    "ACTOR_TOLBI_EXCITED_YOUNG_MAN": 10,
+    "ACTOR_TOLBI_HURRYING_WOMAN": 11,
+    "ACTOR_TOLBI_OLD_MAN": 14,
+    "ACTOR_TOLBI_OLDER_BROTHER": 16,
+    "ACTOR_TOLBI_YOUNGER_SISTER": 17,
+    "ACTOR_TOLBI_SPRING_VISITOR": 28
+  },
+  "native_clearance_px": 18
+}

@@ -1,0 +1,97 @@
+{
+  "name": "R492 woodland-stairs",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11"
+    ],
+    "xz": [
+      88,
+      600
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lower-landing"
+    },
+    {
+      "walk_to": [
+        88,
+        520
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "upper-grove"
+    },
+    {
+      "walk_to": [
+        104,
+        520
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        88,
+        520
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "walk_to": [
+        88,
+        600
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

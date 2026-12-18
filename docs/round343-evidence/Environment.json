@@ -1,0 +1,1169 @@
+{
+  "name": "R343 Dunrath F3 interior",
+  "status": "unverified",
+  "default_global_clock_enabled": false,
+  "policy_counts": {
+    "town": 31,
+    "dungeon": 37
+  },
+  "scene_policies": [
+    {
+      "scene": "NorthroadDunrathCitadelF3",
+      "expected": "excluded",
+      "actual": "excluded",
+      "status": "static_pass"
+    }
+  ],
+  "maps": [
+    {
+      "row": 292,
+      "label": "Field_FabDunrathCitadelF3",
+      "issues": [],
+      "unresolved": [
+        "no visible raw animation in requested sample window"
+      ],
+      "samples": [
+        {
+          "tick": 0,
+          "pixel_sha256": "2677f0ca7622b7d1cb304e12f42728384560a94151f3b80bdca80e54ccb89ee4",
+          "size": [
+            832,
+            704
+          ],
+          "animation": {
+            "ticks": 0,
+            "channelScanEnd": 658,
+            "earlyScanEnd": false,
+            "channels": 9,
+            "pausedChannels": [],
+            "frameCopies": 0,
+            "writtenTiles": 0,
+            "changedTiles": 0,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 1,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 67,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 229,
+                "cursor": 229,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 247,
+                "cursor": 247,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 297,
+                "cursor": 297,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 363,
+                "cursor": 363,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 6,
+                "start": 397,
+                "cursor": 397,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 7,
+                "start": 447,
+                "cursor": 447,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 8,
+                "start": 529,
+                "cursor": 529,
+                "timer": 0,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 0,
+            "control": "0x0000",
+            "effect": "none",
+            "firstTargets": [],
+            "secondTargets": [],
+            "alpha": null,
+            "brightness": null,
+            "delayRemaining": 0,
+            "cursor": 0,
+            "active": true,
+            "stopped": false,
+            "registerWrites": 0
+          }
+        },
+        {
+          "tick": 1,
+          "pixel_sha256": "2677f0ca7622b7d1cb304e12f42728384560a94151f3b80bdca80e54ccb89ee4",
+          "size": [
+            832,
+            704
+          ],
+          "animation": {
+            "ticks": 1,
+            "channelScanEnd": 658,
+            "earlyScanEnd": false,
+            "channels": 9,
+            "pausedChannels": [],
+            "frameCopies": 40,
+            "writtenTiles": 72,
+            "changedTiles": 4,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 17,
+                "timer": 14,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 107,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 229,
+                "cursor": 233,
+                "timer": 15,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 247,
+                "cursor": 259,
+                "timer": 15,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 297,
+                "cursor": 313,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 363,
+                "cursor": 371,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 6,
+                "start": 397,
+                "cursor": 409,
+                "timer": 8,
+                "paused": false
+              },
+              {
+                "channel": 7,
+                "start": 447,
+                "cursor": 467,
+                "timer": 3,
+                "paused": false
+              },
+              {
+                "channel": 8,
+                "start": 529,
+                "cursor": 561,
+                "timer": 1,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 1,
+            "control": "0x3f42",
+            "effect": "alpha",
+            "firstTargets": [
+              "BG1"
+            ],
+            "secondTargets": [
+              "BG0",
+              "BG1",
+              "BG2",
+              "BG3",
+              "OBJ",
+              "backdrop"
+            ],
+            "alpha": 4101,
+            "brightness": null,
+            "delayRemaining": 3,
+            "cursor": 3,
+            "active": true,
+            "stopped": false,
+            "registerWrites": 2
+          }
+        },
+        {
+          "tick": 6,
+          "pixel_sha256": "2677f0ca7622b7d1cb304e12f42728384560a94151f3b80bdca80e54ccb89ee4",
+          "size": [
+            832,
+            704
+          ],
+          "animation": {
+            "ticks": 6,
+            "channelScanEnd": 658,
+            "earlyScanEnd": false,
+            "channels": 9,
+            "pausedChannels": [],
+            "frameCopies": 75,
+            "writtenTiles": 72,
+            "changedTiles": 41,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 17,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 147,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 229,
+                "cursor": 233,
+                "timer": 10,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 247,
+                "cursor": 259,
+                "timer": 10,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 297,
+                "cursor": 329,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 363,
+                "cursor": 371,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 6,
+                "start": 397,
+                "cursor": 409,
+                "timer": 3,
+                "paused": false
+              },
+              {
+                "channel": 7,
+                "start": 447,
+                "cursor": 487,
+                "timer": 2,
+                "paused": false
+              },
+              {
+                "channel": 8,
+                "start": 529,
+                "cursor": 625,
+                "timer": 0,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 6,
+            "control": "0x3f42",
+            "effect": "alpha",
+            "firstTargets": [
+              "BG1"
+            ],
+            "secondTargets": [
+              "BG0",
+              "BG1",
+              "BG2",
+              "BG3",
+              "OBJ",
+              "backdrop"
+            ],
+            "alpha": 4102,
+            "brightness": null,
+            "delayRemaining": 2,
+            "cursor": 5,
+            "active": true,
+            "stopped": false,
+            "registerWrites": 3
+          }
+        },
+        {
+          "tick": 16,
+          "pixel_sha256": "2677f0ca7622b7d1cb304e12f42728384560a94151f3b80bdca80e54ccb89ee4",
+          "size": [
+            832,
+            704
+          ],
+          "animation": {
+            "ticks": 16,
+            "channelScanEnd": 658,
+            "earlyScanEnd": false,
+            "channels": 9,
+            "pausedChannels": [],
+            "frameCopies": 162,
+            "writtenTiles": 72,
+            "changedTiles": 67,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 33,
+                "timer": 14,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 227,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 229,
+                "cursor": 233,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 247,
+                "cursor": 259,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 297,
+                "cursor": 361,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 363,
+                "cursor": 379,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 6,
+                "start": 397,
+                "cursor": 421,
+                "timer": 2,
+                "paused": false
+              },
+              {
+                "channel": 7,
+                "start": 447,
+                "cursor": 527,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 8,
+                "start": 529,
+                "cursor": 657,
+                "timer": 0,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 16,
+            "control": "0x3f42",
+            "effect": "alpha",
+            "firstTargets": [
+              "BG1"
+            ],
+            "secondTargets": [
+              "BG0",
+              "BG1",
+              "BG2",
+              "BG3",
+              "OBJ",
+              "backdrop"
+            ],
+            "alpha": 4104,
+            "brightness": null,
+            "delayRemaining": 0,
+            "cursor": 9,
+            "active": true,
+            "stopped": false,
+            "registerWrites": 5
+          }
+        },
+        {
+          "tick": 31,
+          "pixel_sha256": "2677f0ca7622b7d1cb304e12f42728384560a94151f3b80bdca80e54ccb89ee4",
+          "size": [
+            832,
+            704
+          ],
+          "animation": {
+            "ticks": 31,
+            "channelScanEnd": 658,
+            "earlyScanEnd": false,
+            "channels": 9,
+            "pausedChannels": [],
+            "frameCopies": 306,
+            "writtenTiles": 72,
+            "changedTiles": 72,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 49,
+                "timer": 14,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 187,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 229,
+                "cursor": 237,
+                "timer": 1,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 247,
+                "cursor": 271,
+                "timer": 1,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 297,
+                "cursor": 345,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 363,
+                "cursor": 395,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 6,
+                "start": 397,
+                "cursor": 445,
+                "timer": 5,
+                "paused": false
+              },
+              {
+                "channel": 7,
+                "start": 447,
+                "cursor": 527,
+                "timer": 1,
+                "paused": false
+              },
+              {
+                "channel": 8,
+                "start": 529,
+                "cursor": 657,
+                "timer": 1,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 31,
+            "control": "0x3f42",
+            "effect": "alpha",
+            "firstTargets": [
+              "BG1"
+            ],
+            "secondTargets": [
+              "BG0",
+              "BG1",
+              "BG2",
+              "BG3",
+              "OBJ",
+              "backdrop"
+            ],
+            "alpha": 4108,
+            "brightness": null,
+            "delayRemaining": 1,
+            "cursor": 17,
+            "active": true,
+            "stopped": false,
+            "registerWrites": 9
+          }
+        },
+        {
+          "tick": 61,
+          "pixel_sha256": "2677f0ca7622b7d1cb304e12f42728384560a94151f3b80bdca80e54ccb89ee4",
+          "size": [
+            832,
+            704
+          ],
+          "animation": {
+            "ticks": 61,
+            "channelScanEnd": 658,
+            "earlyScanEnd": false,
+            "channels": 9,
+            "pausedChannels": [],
+            "frameCopies": 581,
+            "writtenTiles": 72,
+            "changedTiles": 32,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 17,
+                "timer": 14,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 107,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 229,
+                "cursor": 245,
+                "timer": 3,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 247,
+                "cursor": 295,
+                "timer": 3,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 297,
+                "cursor": 313,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 363,
+                "cursor": 387,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 6,
+                "start": 397,
+                "cursor": 433,
+                "timer": 2,
+                "paused": false
+              },
+              {
+                "channel": 7,
+                "start": 447,
+                "cursor": 527,
+                "timer": 3,
+                "paused": false
+              },
+              {
+                "channel": 8,
+                "start": 529,
+                "cursor": 625,
+                "timer": 1,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 61,
+            "control": "0x3f42",
+            "effect": "alpha",
+            "firstTargets": [
+              "BG1"
+            ],
+            "secondTargets": [
+              "BG0",
+              "BG1",
+              "BG2",
+              "BG3",
+              "OBJ",
+              "backdrop"
+            ],
+            "alpha": 4102,
+            "brightness": null,
+            "delayRemaining": 3,
+            "cursor": 5,
+            "active": true,
+            "stopped": false,
+            "registerWrites": 18
+          }
+        }
+      ],
+      "channels": [
+        {
+          "channel": 0,
+          "initially_paused": false,
+          "sources": [
+            1536,
+            1537,
+            1538,
+            1539,
+            1568,
+            1569,
+            1570,
+            1571,
+            1600,
+            1601,
+            1602,
+            1603,
+            1632,
+            1633,
+            1634,
+            1635,
+            1664,
+            1665,
+            1666,
+            1667,
+            1696,
+            1697,
+            1698,
+            1699,
+            1728,
+            1729,
+            1730,
+            1731,
+            1760,
+            1761,
+            1762,
+            1763,
+            1792,
+            1793,
+            1794,
+            1795,
+            1824,
+            1825,
+            1826,
+            1827,
+            1856,
+            1857,
+            1858,
+            1859,
+            1888,
+            1889,
+            1890,
+            1891,
+            1920,
+            1921,
+            1922,
+            1923,
+            1952,
+            1953,
+            1954,
+            1955,
+            1984,
+            1985,
+            1986,
+            1987,
+            2016,
+            2017,
+            2018,
+            2019
+          ],
+          "destinations": [
+            28,
+            29,
+            30,
+            31,
+            60,
+            61,
+            62,
+            63,
+            92,
+            93,
+            94,
+            95,
+            124,
+            125,
+            126,
+            127
+          ],
+          "termination": "loop",
+          "commands": 17,
+          "wait_frames": 60,
+          "cycle_commands": 17,
+          "cycle_wait_frames": 60
+        },
+        {
+          "channel": 1,
+          "initially_paused": false,
+          "sources": [
+            1540,
+            1541,
+            1542,
+            1543,
+            1544,
+            1545,
+            1546,
+            1547,
+            1572,
+            1573,
+            1574,
+            1575,
+            1576,
+            1577,
+            1578,
+            1579,
+            1604,
+            1605,
+            1606,
+            1607,
+            1608,
+            1609,
+            1610,
+            1611,
+            1636,
+            1637,
+            1638,
+            1639,
+            1640,
+            1641,
+            1642,
+            1643,
+            1668,
+            1669,
+            1670,
+            1671,
+            1672,
+            1673,
+            1674,
+            1675,
+            1700,
+            1701,
+            1702,
+            1703,
+            1704,
+            1705,
+            1706,
+            1707,
+            1732,
+            1733,
+            1734,
+            1735,
+            1736,
+            1737,
+            1738,
+            1739,
+            1764,
+            1765,
+            1766,
+            1767,
+            1768,
+            1769,
+            1770,
+            1771,
+            1796,
+            1797,
+            1798,
+            1799,
+            1800,
+            1801,
+            1802,
+            1803,
+            1828,
+            1829,
+            1830,
+            1831,
+            1832,
+            1833,
+            1834,
+            1835
+          ],
+          "destinations": [
+            158,
+            159,
+            190,
+            191,
+            222,
+            223,
+            254,
+            255,
+            286,
+            287,
+            318,
+            319,
+            350,
+            351,
+            382,
+            383,
+            414,
+            415,
+            446,
+            447
+          ],
+          "termination": "loop",
+          "commands": 41,
+          "wait_frames": 20,
+          "cycle_commands": 41,
+          "cycle_wait_frames": 20
+        },
+        {
+          "channel": 2,
+          "initially_paused": false,
+          "sources": [
+            1716,
+            1717,
+            1718,
+            1719,
+            1720,
+            1721,
+            1722,
+            1723
+          ],
+          "destinations": [
+            542,
+            543
+          ],
+          "termination": "loop",
+          "commands": 5,
+          "wait_frames": 64,
+          "cycle_commands": 5,
+          "cycle_wait_frames": 64
+        },
+        {
+          "channel": 3,
+          "initially_paused": false,
+          "sources": [
+            1860,
+            1861,
+            1862,
+            1863,
+            1892,
+            1893,
+            1894,
+            1895,
+            1924,
+            1925,
+            1926,
+            1927
+          ],
+          "destinations": [
+            575,
+            607,
+            639
+          ],
+          "termination": "loop",
+          "commands": 13,
+          "wait_frames": 64,
+          "cycle_commands": 13,
+          "cycle_wait_frames": 64
+        },
+        {
+          "channel": 4,
+          "initially_paused": false,
+          "sources": [
+            1548,
+            1549,
+            1550,
+            1551,
+            1552,
+            1553,
+            1554,
+            1555,
+            1580,
+            1581,
+            1582,
+            1583,
+            1584,
+            1585,
+            1586,
+            1587,
+            1612,
+            1613,
+            1614,
+            1615,
+            1616,
+            1617,
+            1618,
+            1619,
+            1644,
+            1645,
+            1646,
+            1647,
+            1648,
+            1649,
+            1650,
+            1651
+          ],
+          "destinations": [
+            670,
+            671,
+            702,
+            703,
+            734,
+            735,
+            766,
+            767
+          ],
+          "termination": "loop",
+          "commands": 17,
+          "wait_frames": 20,
+          "cycle_commands": 17,
+          "cycle_wait_frames": 20
+        },
+        {
+          "channel": 5,
+          "initially_paused": false,
+          "sources": [
+            1556,
+            1557,
+            1558,
+            1559,
+            1560,
+            1561,
+            1562,
+            1563,
+            1588,
+            1589,
+            1590,
+            1591,
+            1592,
+            1593,
+            1594,
+            1595
+          ],
+          "destinations": [
+            478,
+            479,
+            510,
+            511
+          ],
+          "termination": "loop",
+          "commands": 9,
+          "wait_frames": 40,
+          "cycle_commands": 9,
+          "cycle_wait_frames": 40
+        },
+        {
+          "channel": 6,
+          "initially_paused": false,
+          "sources": [
+            1620,
+            1621,
+            1622,
+            1623,
+            1624,
+            1625,
+            1626,
+            1627,
+            1652,
+            1653,
+            1654,
+            1655,
+            1656,
+            1657,
+            1658,
+            1659,
+            1684,
+            1685,
+            1686,
+            1687,
+            1688,
+            1689,
+            1690,
+            1691
+          ],
+          "destinations": [
+            798,
+            799,
+            830,
+            831,
+            862,
+            863
+          ],
+          "termination": "loop",
+          "commands": 13,
+          "wait_frames": 36,
+          "cycle_commands": 13,
+          "cycle_wait_frames": 36
+        },
+        {
+          "channel": 7,
+          "initially_paused": false,
+          "sources": [
+            1676,
+            1677,
+            1678,
+            1679,
+            1708,
+            1709,
+            1710,
+            1711,
+            1740,
+            1741,
+            1742,
+            1743,
+            1772,
+            1773,
+            1774,
+            1775,
+            1804,
+            1805,
+            1806,
+            1807
+          ],
+          "destinations": [
+            540,
+            572,
+            604,
+            636,
+            668
+          ],
+          "termination": "loop",
+          "commands": 21,
+          "wait_frames": 16,
+          "cycle_commands": 21,
+          "cycle_wait_frames": 16
+        },
+        {
+          "channel": 8,
+          "initially_paused": false,
+          "sources": [
+            1564,
+            1565,
+            1566,
+            1567,
+            1596,
+            1597,
+            1598,
+            1599,
+            1628,
+            1629,
+            1630,
+            1631,
+            1660,
+            1661,
+            1662,
+            1663,
+            1692,
+            1693,
+            1694,
+            1695,
+            1724,
+            1725,
+            1726,
+            1727,
+            1756,
+            1757,
+            1758,
+            1759,
+            1788,
+            1789,
+            1790,
+            1791
+          ],
+          "destinations": [
+            541,
+            573,
+            605,
+            637,
+            669,
+            701,
+            733,
+            765
+          ],
+          "termination": "loop",
+          "commands": 33,
+          "wait_frames": 8,
+          "cycle_commands": 33,
+          "cycle_wait_frames": 8
+        }
+      ],
+      "blend": {
+        "termination": "loop",
+        "commands": 16,
+        "wait_frames": 56,
+        "cycle_commands": 16,
+        "cycle_wait_frames": 56
+      },
+      "shared_destinations": {},
+      "distinct_raw_frames": 1,
+      "status": "unverified"
+    }
+  ],
+  "inputs": {
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/ashfall_day_night.h": "b9a57edfe40a61d234de860cab458d0fbd4c631060d3a2fb919adb7fd0200298",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/scene_ids.h": "2dc1bf2410b9746a9bab13ab1e88f58795cbf92d5b5da4e7eca9a08c978ff493",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/field/tile_animation.c": "f1bb597485783f0def0c6cdb48242ebdb9e87554fb5bad3981813f32ed093478",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/maps.c": "0037dfbd168143d1d6b1ec49b4029fe16bd2516957ecc74c88056700763a5c23",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/scenes.s": "9f680a95d5e4877844a87c1d880afec48d37efc42730f6b6165a0a8212b2b30f",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/game/ashfall_lighting.c": "9a27123738ef90bbb1a701cb5d2101fae2513f3fa2f29d4233010a87c2ef5988",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_dunrath_citadel_f3/blend.tsv": "5f9888e01cc69cec412bd60618247322b6a08586c54230c6049eafbdf0a0e957",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_dunrath_citadel_f3/map.s": "1d7b97ad94d597a9f31b64c7e4d4210a07b1d0a6fed0ec6b69a8a4f03fd7d849",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_dunrath_citadel_f3/map.txt": "b4343de028a703466c75bf37bc8773d242660ab1884ccbf3820a570883ce04f5",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_dunrath_citadel_f3/metatiles.tsv": "64bdff49c55c80cd3f4dbc68f78a2ae184365b842d9d46f3d58c2d040cc8fc00",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_dunrath_citadel_f3/shapes.tsv": "342e5ae7b77dd159496926d0179a260e94298813c98ee12386ec58df27be931f",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_dunrath_citadel_f3/tileset_anims.tsv": "2e31cd124ae8b1eb5267b2197d7f8bc3f029eb440502ea39cde8d3f64156e53e",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_editor_gaolward/palette.png": "3555803c734b664a579b646fddd9c8dbd5ed23d9e458b10fa566a991f21704fc",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_editor_gaolward/tiles_a.png": "ef24353518a8a40c91ea81e8f4941431c71b757e194b5d69a51042425a650d03",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_editor_gaolward/tiles_b.png": "dcbfbddbaee0c1c05d55dd8120c6574bc24c7ffb181b892f811874d56bb9ef9a",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_editor_gaolward/tiles_c.png": "ad7abeff09eff3bfd11e66c128f8e5007c56ca2bf2dda5d00e98158421b225fa",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_editor_gaolward/tiles_d.png": "2c94b48f41f9a41d40ee3046bb9480ae4b275498d7015cf503c702b6a3496d13",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/resource/directory.s": "e6ee8d30bdf915397c4cbffc614631579aea286e7be9b1d76e39da9429492043"
+  },
+  "missing_inputs": [],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Source membership and deterministic 4bpp script flows; raw sample pixels exclude scene effects, actors, weather and actual palette ownership. Default macro is not a built ROM configuration."
+}

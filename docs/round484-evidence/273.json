@@ -1,0 +1,290 @@
+{
+  "town": "Eldermere",
+  "row": 273,
+  "map": "fab_eldermere",
+  "label": "Field_FabEldermere",
+  "scenes": [
+    "NorthroadEldermere"
+  ],
+  "exterior": true,
+  "bounds": [
+    0,
+    0,
+    42,
+    34
+  ],
+  "edge_count": 148,
+  "edge_kinds": {
+    "blocked": 148
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 0,
+      "gz": 0,
+      "run": 18,
+      "axis": "x",
+      "why": "18 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 19,
+      "gz": 0,
+      "run": 14,
+      "axis": "x",
+      "why": "14 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 34,
+      "gz": 0,
+      "run": 8,
+      "axis": "x",
+      "why": "8 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 41,
+      "gz": 0,
+      "run": 32,
+      "axis": "z",
+      "why": "32 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 10,
+      "run": 5,
+      "axis": "z",
+      "why": "5 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 5,
+      "gz": 10,
+      "run": 5,
+      "axis": "z",
+      "why": "5 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 11,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 11,
+      "metatile": 13,
+      "why": "metatile 13 is walkable in 53/80 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 11,
+      "run": 5,
+      "axis": "z",
+      "why": "5 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 14,
+      "gz": 11,
+      "run": 5,
+      "axis": "z",
+      "why": "5 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 11,
+      "metatile": 3,
+      "why": "metatile 3 is walkable in 161/204 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 25,
+      "gz": 11,
+      "run": 4,
+      "axis": "z",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 26,
+      "gz": 11,
+      "run": 4,
+      "axis": "z",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 12,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 12,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 13,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 13,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 14,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 14,
+      "metatile": 3,
+      "why": "metatile 3 is walkable in 161/204 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 15,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 24,
+      "run": 4,
+      "axis": "z",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 25,
+      "gz": 24,
+      "run": 4,
+      "axis": "z",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 23,
+      "gz": 25,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 23,
+      "gz": 26,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 23,
+      "gz": 27,
+      "metatile": 13,
+      "why": "metatile 13 is walkable in 53/80 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 27,
+      "gz": 28,
+      "metatile": 3,
+      "why": "metatile 3 is walkable in 161/204 placements but blocked here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 35,
+      "gz": 23,
+      "metatile": 151,
+      "similarity": 0.781,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (78%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 36,
+      "gz": 23,
+      "metatile": 151,
+      "similarity": 0.578,
+      "why": "blocked cell collinear with flagged cell (35,23); art 58% like an open neighbour"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 12,
+      "gz": 24,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 26,
+    "heuristic": 3
+  },
+  "status": "static-only"
+}

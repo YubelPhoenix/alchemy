@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/ashfall-r266-recovered/docs/round293-evidence/benchmark.py", line 20, in <module>
+    b=m.Builder(e);b.build();m.render(b,path=D/'Benchmark.png');write('Placements',b.outdoor_furnishing)
+                   ~~~~~~~^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 518, in build
+    getattr(self, 'op_' + op['op'])(sec, rect, i, op, self.rng(sec, i))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 1082, in op_furnish_outdoor
+    placed=assetforge.furnish_outdoor(self,op['props'],zone,op.get('elevation',self.elev),op['count'],
+                                      rng.randrange(2**32), (sec['name'],i,'assetforge_outdoor'),op.get('reserved',[]))
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/assetforge.py", line 462, in furnish_outdoor
+    mapfab.need(len(out)==count, f'assetforge: outdoor zone fits {len(out)}/{count}; reduce count or redesign zone')
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 49, in need
+    raise FabError(msg)
+mapfab.FabError: assetforge: outdoor zone fits 0/1; reduce count or redesign zone

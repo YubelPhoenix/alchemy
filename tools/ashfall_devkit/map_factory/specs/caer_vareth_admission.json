@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "scene": "NorthroadCaerVareth",
+  "actor_reserve": 10,
+  "sprite_reserve": 10,
+  "animation_reserve": 10,
+  "cache_reserve": 8,
+  "vram_reserve": 136,
+  "cosmetic_extra_blocks": 16,
+  "contiguous_extra_blocks": 8,
+  "effects": [
+    {
+      "name": "FIRE_FLY",
+      "sprite": 285,
+      "tier": "cosmetic"
+    },
+    {
+      "name": "SMOKE",
+      "sprite": 222,
+      "tier": "cosmetic"
+    },
+    {
+      "name": "RIPPLE",
+      "sprite": 24,
+      "tier": "cosmetic"
+    },
+    {
+      "name": "CAT",
+      "sprite": 136,
+      "tier": "resident"
+    }
+  ]
+}

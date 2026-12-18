@@ -49,6 +49,23 @@ class Expand(unittest.TestCase):
         self.assertEqual(expand.undo(r['journal'])['status'], 'undone')
         self.assertEqual({f: (self.dir / f).read_text() for f in before}, before)
 
+    def test_guarded_actor_table_protects_target(self):
+        f = self.t / 'games/tbs/src/scene/survey_excavation_scene.inc'
+        text = f.read_text()
+        self.assertIn('sSurveyExcavationActors', expand.guarded_table_names(text, 'SurveyCavernExcavation', 'ActorTemplate'))
+        self.assertEqual(expand.guarded_table_names(text, 'UnrelatedScene', 'ActorTemplate'), set())
+        f.write_text(text.replace('PIXELS(200),0,PIXELS(392)', 'PIXELS(40),0,PIXELS(40)', 1))
+        try:
+            r = self.plan(SAFE)
+            self.assertEqual(r['status'], 'blocked')
+            self.assertTrue(any('actor SPRITE_MINE_CART' in b and 'inside the target' in b for b in r['blocks']), r['blocks'])
+        finally:
+            f.write_text(text)
+
+    def test_guarded_helper_does_not_accept_ambiguous_dispatch(self):
+        text = 'const struct ActorTemplate *Get(s32 scene){ if(scene!=(s32)&SceneId_Test) return NULL; if(x) return sOther; return sActors; }'
+        self.assertEqual(expand.guarded_table_names(text, 'Test', 'ActorTemplate'), set())
+
     def test_target_not_void_is_blocked(self):
         r = self.plan(dict(map=MAP, place=[dict(copy=[3, 18, 9, 10], at=[14, 10])]))
         self.assertEqual(r['status'], 'blocked'); self.assertTrue(any('not void' in b for b in r['blocks']))

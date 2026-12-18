@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "working_proposal_not_approved_for_implementation",
+  "base_round": 611,
+  "scope_approved": "Isaac's untold post-Venus adventure during The Lost Age, independent lower-world campaign, six landmasses, no lighthouses",
+  "story_review": "docs/ashfall-round612-lower-weyard-campaign.md",
+  "original_assignments_preserved": 72,
+  "inventory": "docs/round612-evidence/geography-inventory.json",
+  "gates": [
+    {
+      "id": "LW-01",
+      "state": "open",
+      "scope": "Defeat recovery, exit/return and ship-state isolation",
+      "next": "R613 seeded shore/Port Veylan/surface defeat and lower normal/stale-stamp Continue pass. Remaining hazard, beach, actual old-save, reboarding, victory/flee, scripted defeat, exit/return and natural verification open. R617 discovered Varethia-only beach serialization window; coordinate lower-only versioned berth/landing extension and legacy migration before other regional landings. No change yet.",
+      "evidence": "docs/ashfall-round613-lower-world-recovery.md"
+    },
+    {
+      "id": "LW-02",
+      "state": "open",
+      "scope": "Post-Venus descent and eventual pre-Jupiter return chronology",
+      "next": "R614 durable post-aerie gate and legacy stair recovery pass seven native seeded cases. Author/Claude review the continuous post-farewell/ship departure bridge, earned route, actual historical saves and eventual pre-Jupiter return; original finale unchanged.",
+      "evidence": "docs/ashfall-round614-lower-world-chronology.md"
+    },
+    {
+      "id": "LW-03",
+      "state": "open",
+      "scope": "Protected narrative and encounter-source audit",
+      "next": "R615 reconciled 15 bindings, 41 active encounters and zero binding errors; 280 protected messages pass. Protected R568 token baseline still requires author approval; semantic review and native Rift pending. R616 timeline rerun retains this single error.",
+      "review_draft": "docs/ashfall-round616-lower-weyard-mythology.md",
+      "evidence": "docs/ashfall-round615-narrative-reconciliation.md"
+    },
+    {
+      "id": "LW-04",
+      "state": "open",
+      "scope": "Varethia six existing places and complete regional campaign",
+      "next": "Complete quests, two kings payoff, no-sun dialogue, icons, native encounters/recovery and natural review. R617 all six return pads statically clear and connected; native reciprocal tests still required. Coordinate northern offshore/coast work with Claude. R618 lower grassland celestial palette correction and Veylan fixed-light Continue verified; dedicated roof art and remaining native regional/interior lighting open."
+    },
+    {
+      "id": "LW-05",
+      "state": "blocked_on_LW-04",
+      "scope": "Namaris playable vertical slice",
+      "next": "Approve local story, port, town, dungeon and consequence before terrain or scene allocation. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
+    },
+    {
+      "id": "LW-06",
+      "state": "proposal_only",
+      "scope": "Zealandia regional story and locations",
+      "next": "Resolve Alderwatch reference, review two-island maritime setting. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
+    },
+    {
+      "id": "LW-07",
+      "state": "proposal_only",
+      "scope": "Drowned Reach regional story and locations",
+      "next": "Identify safe island hubs and environmental gameplay. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
+    },
+    {
+      "id": "LW-08",
+      "state": "proposal_only",
+      "scope": "Hollow Lands regional story and locations",
+      "next": "Distinguish stair access and emergency recovery from later regional unlock. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
+    },
+    {
+      "id": "LW-09",
+      "state": "proposal_only",
+      "scope": "Obsidian Expanse regional story and locations",
+      "next": "Define frontier, abyss safety and late-game route. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
+    },
+    {
+      "id": "LW-10",
+      "state": "proposal_only",
+      "scope": "Sunless Sea and isolated landmarks",
+      "next": "Select named sites after geography/ownership review; no forced content on every island R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
+    },
+    {
+      "id": "LW-11",
+      "state": "open",
+      "scope": "Character chronology and new encounters",
+      "next": "R619 source-indexed 16 additional Part I milestones (57 total), distinguishes earned names, encounters, victories and legacy ambiguity, proposes seven distinct Part II character arcs. Author/Claude review travel, physical returns and outcomes; no new events or battle allocation. No Jezera combat until art approval.",
+      "review_draft": "docs/ashfall-round619-character-chronology.md"
+    },
+    {
+      "id": "LW-12",
+      "state": "proposal_only",
+      "scope": "Final regional convergence conflict and surface return",
+      "next": "R616 provisional convergence climax and safe surface return; no new canonical villain, assigned final dungeon, or resolution. R614 post-farewell bridge and pre-Jupiter chronology remain open.",
+      "review_draft": "docs/ashfall-round616-lower-weyard-mythology.md"
+    },
+    {
+      "id": "LW-13",
+      "state": "proposal_only",
+      "scope": "World Anchors and Unmooring: distinct monumental landmarks, mythology and consequences without a repeated activation quest",
+      "next": "R616 review draft defines relative history, physical descent vs exceptional crossings, six different monument roles, independent regional histories, local consequences and proposed institutional conflict. Author/Claude review before implementation; names, mechanics and outcomes not locked.",
+      "proposal": "docs/ashfall-round613-world-anchors-proposal.md",
+      "review_draft": "docs/ashfall-round616-lower-weyard-mythology.md"
+    }
+  ],
+  "mythology_review": "docs/ashfall-round616-lower-weyard-mythology.md",
+  "community_feedback": {
+    "source": "https://www.reddit.com/r/GoldenSun/comments/1ymqiz9/golden_sun_rom_hack_the_world_at_the_bottom_of/",
+    "status": "design_input_not_approval",
+    "reviewed_round": 616
+  },
+  "geography_audit": {
+    "round": 617,
+    "report": "docs/ashfall-round617-lower-weyard-geography.md",
+    "inventory": "docs/round617-evidence/geography-audit.json.gz",
+    "map": "docs/round617-evidence/navigation-audit.png",
+    "status": "static_only_no_allocation"
+  }
+}

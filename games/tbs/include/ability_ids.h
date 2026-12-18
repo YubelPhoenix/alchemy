@@ -8,10 +8,17 @@
 /// number, as abilities.c's last column gives it.
 enum AbilityId {
   ABILITY_ATTACK = 0x01,
+  ABILITY_QUAKE = 0x03,
+  ABILITY_EARTHQUAKE = 0x04,
+  ABILITY_GAIA = 0x09,
   ABILITY_GROWTH = 0x0c,
   ABILITY_FROST = 0x18,
   ABILITY_DOUSE = 0x21,
+  ABILITY_SPASM = 0x1ea, ///< Cistern Beast warning; native self-heal animation.
   ABILITY_WHIRLWIND = 0x4e,
+  ABILITY_AURA = 0x57, ///< Another Vale: native TLA healing series
+  ABILITY_HEALING_AURA = 0x58,
+  ABILITY_COOL_AURA = 0x59,
   ABILITY_PLY = 0x5d,
   ABILITY_PSY_DRAIN = 0x7e, ///< Psynergy that costs no PP
   ABILITY_MOVE = 0x8c,
@@ -27,6 +34,7 @@ enum AbilityId {
   ABILITY_AVOID = 0x96,
   /// Rolls its hit as it is planned.
   ABILITY_ANNIHILATION = 0xb2,
+  ABILITY_VENGEANCE = 0xd1,
   ABILITY_DROWN = 0xdb,
   /// The first of the enemy abilities BattleTurn_Build announces in
   /// their own words; the others run from ABILITY_SONIC_WAVE to
@@ -117,6 +125,7 @@ enum AbilityId {
   /// (an empty Psynergy slot). It hits harder than Outer Space and hardest on
   /// Isaac, who has Matthew's face (target_exec.c).
   ABILITY_HEART_OUTER_SPACE = 0x97,
+  ABILITY_HEALING_GUST = 0x98, ///< Karis's battle-only Jupiter heal
   ABILITY_ASURA = 0xec, ///< the Kikuichimonji's unleash
   /// The last of the Mystery Leader's attacks.
   ABILITY_MYSTERY_LAST = ABILITY_P_STORM,

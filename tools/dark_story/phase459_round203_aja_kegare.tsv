@@ -1,0 +1,6 @@
+# Round203: earned optional Aja/Kegare relief encounter.
+13260	MsgAjaKegareApproach	Those carts are bound\nfor Altin?{end_wait}
+13261	MsgAjaKegareRequest	Yes. Can you spare\none of your guards?{end_wait}
+13262	MsgAjaKegareTerms	A hungry Altin buys\nno silk. I can spare\none man for a day.{end_wait}
+13263	MsgAjaKegareCredit	I want them to see\nwho brought the food.{end_wait}
+13264	MsgAjaKegareReply	Then go with the carts.\nA name alone feeds\nno one.{end_wait}

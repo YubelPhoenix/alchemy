@@ -1,0 +1,107 @@
+{
+  "town": "Forsaken Parish",
+  "row": 234,
+  "map": "map_editor_parishreaderhome",
+  "label": "Field_ParishReaderHome",
+  "scenes": [
+    "ParishReaderHome"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    16,
+    19
+  ],
+  "edge_count": 66,
+  "edge_kinds": {
+    "blocked": 66
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 11,
+      "gz": 5,
+      "metatile": 265,
+      "why": "metatile 265 is walkable in 8/11 placements but blocked here",
+      "walkable_neighbours": 2,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 8,
+      "run": 4,
+      "axis": "x",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 7,
+      "gz": 8,
+      "metatile": 260,
+      "why": "metatile 260 is walkable in 9/14 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 11,
+      "gz": 9,
+      "metatile": 265,
+      "why": "metatile 265 is walkable in 8/11 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 11,
+      "gz": 10,
+      "metatile": 260,
+      "why": "metatile 260 is walkable in 9/14 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 12,
+      "metatile": 259,
+      "why": "metatile 259 is walkable in 9/13 placements but blocked here",
+      "walkable_neighbours": 2,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 5,
+      "gz": 12,
+      "metatile": 260,
+      "similarity": 0.703,
+      "why": "blocked cell collinear with flagged cell (6,12); art 70% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 7,
+      "gz": 7,
+      "metatile": 281,
+      "similarity": 0.305,
+      "why": "blocked cell collinear with flagged cell (7,8); art 30% like an open neighbour"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 6,
+    "heuristic": 2
+  },
+  "status": "static-only"
+}

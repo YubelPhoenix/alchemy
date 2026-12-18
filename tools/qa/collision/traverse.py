@@ -109,6 +109,60 @@ def observed_outcome(m, source, target, trace, stationary):
     if stationary and end == source: return False
     return None
 
+def movement_sample(run):
+    """Live leader height and event state; not a claim that a stationary actor hit terrain."""
+    st = run.snap()
+    return dict(x=st['x'], y=st['y'], z=st['z'], scene=st['scene'], facing=st['facing'],
+                dialogue=run.dialogue_open())
+
+
+def guarded_outcome(m, source, target, samples, stationary, actors=(), radius=16):
+    """Classify sampled motion, preserving actor proximity and interruptions as unknown.
+
+    Actor proximity is deliberately conservative, not a reconstruction of native hitboxes.
+    Only actors explicitly monitored in the probe contract are covered.
+    """
+    if not samples or any(s['facing'] is None or s['dialogue'] for s in samples):
+        return None, 'invalid live actor or active event/dialogue'
+    if len({s['scene'] for s in samples}) != 1:
+        return None, 'scene changed'
+    trace = [(s['x'], s['z']) for s in samples[1:]]
+    # Same X/Z while rising or falling is not evidence of a stable obstruction.
+    stable_height = len(samples)>=3 and len({s['y'] for s in samples[-3:]}) == 1
+    result = observed_outcome(m, source, target, trace, stationary and stable_height)
+    if result is False:
+        # A nearby monitored actor is a competing explanation, even if motion stopped.
+        for a in actors:
+            if a['position'] is not None and any(max(abs(a['position'][0]-s['x']), abs(a['position'][1]-s['z'])) <= radius for s in samples):
+                return None, f"possible actor {a['actor']} interference"
+    return result, 'sampled movement' if result is not None else 'inconclusive movement'
+
+
+def probe_actors(run, ids):
+    return [dict(actor=i, position=run.actor_position(i)) for i in ids]
+
+
+def validate_plan(plan):
+    probes = plan['probes']
+    if not probes or len({p['name'] for p in probes}) != len(probes):
+        raise ValueError('empty or duplicate probe inventory')
+    if plan['start'].get('layer', 0) != 0:
+        raise ValueError('only layer 0 traversal is currently modeled')
+    if plan['start'].get('mode', 'diagnostic') != 'diagnostic':
+        raise ValueError('traversal requires a diagnostic fixture')
+    for p in probes:
+        if p['dir'] not in DIRECTIONS or p.get('expect','predicted') not in ('observe','pass','blocked','predicted'):
+            raise ValueError('invalid probe direction or expectation')
+        ids = p.get('monitor_actors', [])
+        if not isinstance(ids,list) or any(type(i) is not int or not 8 <= i < 66 for i in ids) or len(set(ids)) != len(ids):
+            raise ValueError('invalid monitored actor IDs')
+        radius = p.get('actor_clearance_px', 16)
+        if type(radius) is not int or not 1 <= radius <= 64: raise ValueError('invalid actor clearance radius')
+        y = p.get('target_y_range')
+        if y is not None and (not isinstance(y,list) or len(y)!=2 or any(type(n) not in (int,float) or not math.isfinite(n) for n in y) or y[0]>y[1]):
+            raise ValueError('invalid target height range')
+
+
 def checkpoint(rep, rf):
     """Atomic report snapshot, including explicit incomplete coverage."""
     probes=rep['probes']
@@ -118,20 +172,25 @@ def checkpoint(rep, rf):
     tmp=rf.with_suffix('.tmp'); tmp.write_text(json.dumps(rep,indent=1,default=str)); os.replace(tmp,rf)
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='traverse'); ap.add_argument('--plan', required=True); ap.add_argument('--rom'); ap.add_argument('--elf'); ap.add_argument('--appimage')
+    ap = argparse.ArgumentParser(prog='traverse'); ap.add_argument('--plan', required=True); ap.add_argument('--rom'); ap.add_argument('--elf'); ap.add_argument('--appimage'); ap.add_argument('--backend', choices=('qt','headless'), default='qt')
     ap.add_argument('--out'); ap.add_argument('--root'); ap.add_argument('--resume', action='store_true'); ap.add_argument('--dry-run', action='store_true', help='host prediction only (no emulator)')
     a = ap.parse_args(argv); plan = json.loads(Path(a.plan).read_text()); m = core.Map(a.root, plan['map'])
     out = Path(a.out or HERE / 'runs' / plan['name']); out.mkdir(parents=True, exist_ok=True); rf = out / 'traverse_report.json'
     R = None; env = os.environ.get
     rom = a.rom or env('ASHFALL_ROM'); elf = a.elf or (next((str(c) for c in (Path(rom).with_suffix('.elf'), Path(rom).with_name('tbs-en.elf')) if c.is_file()), None) if rom else None); app = a.appimage or env('ASHFALL_MGBA')
-    if len({p['name'] for p in plan['probes']}) != len(plan['probes']): raise SystemExit('duplicate probe names')
+    try: validate_plan(plan)
+    except ValueError as e: raise SystemExit(str(e))
     identity = dict(schema=2, plan_sha256=digest(a.plan), map_sha256=digest(m.grid_path), mode='static' if a.dry_run else 'diagnostic')
     if not a.dry_run:
         R = _runner(); base = plan.get('base_save') or env('ASHFALL_BASE_SAVE') or str(Path(R.__file__).with_name('original.sav'))
-        if not (rom and elf and app): raise SystemExit('need matched ROM, ELF and mGBA')
+        if not (rom and elf and (app or a.backend=='headless')): raise SystemExit('need matched ROM, ELF and mGBA')
         identity.update(rom_sha256=digest(rom), elf_sha256=digest(elf), base_save_sha256=digest(base))
     rep = json.loads(rf.read_text()) if a.resume and rf.is_file() else dict(plan=plan['name'], map=m.label, probes={}, evidence='diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware', identity=identity)
     if rep.get('identity') != identity: raise SystemExit('resume refused: plan/map/build/fixture or mode changed; use a new output directory')
+    # Preserve old errors in history, but a successful resume must not inherit a stale terminal error.
+    if rep.get('error'): rep.setdefault('prior_errors', []).append(rep.pop('error'))
+    if a.resume and rep.get('backend', a.backend) != a.backend: raise SystemExit('resume refused: emulator backend changed')
+    rep['backend'] = a.backend
     lim = plan.get('limits', {}); t0 = time.monotonic()
     todo = [p for p in plan['probes'] if rep['probes'].get(p['name'], {}).get('status') not in ('passed', 'failed', 'observed')]
     for p in todo: rep['probes'][p['name']] = dict(predicted=predict(m, p), expect=p.get('expect', 'predicted'), status='unverified', cell=p['from'], dir=p['dir'])
@@ -140,7 +199,7 @@ def main(argv=None):
         for p in todo: rep['probes'][p['name']]['status'] = 'unverified'; rep['probes'][p['name']]['note'] = 'dry-run: host prediction only'
     else:
         first = todo[0]; start = dict(plan['start']); start.setdefault('mode', 'diagnostic'); start['xz'] = start.get('xz') or [first['from'][0] * 16 + 8, first['from'][1] * 16 + 8]
-        run = R.Run(dict(name=plan['name'], start=start, steps=[]), rom, elf, app, out, base)
+        run = R.Run(dict(name=plan['name'], start=start, steps=[]), rom, elf, app or '.', out, base, backend=a.backend)
         try:
             run.make_save(); run.s = None; run.start_session(run.save); run.boot(); rep['boot_state'] = run.rep.get('boot_state'); run.shot('start')
             for p in todo:
@@ -157,26 +216,41 @@ def main(argv=None):
                     r['note'] = 'positioning deadline or route not reached; not tested'; checkpoint(rep,rf); continue
                 if st['scene'] != run.scene_id(start['scene']) or sample_cell(m, r['start_obs']) != (gx, gz) or abs(st['x'] - (gx * 16 + 8)) > (9 if p['dir'] in ('E','W') else 5 if len(keys) == 2 else 7) or abs(st['z'] - (gz * 16 + 8)) > (7 if p['dir'] in ('E','W') else 5 if len(keys) == 2 else 9):
                     r['note'] = f'could not position at cell centre (at {r["start_obs"]}); not tested'; checkpoint(rep,rf); continue
+                first_sample = movement_sample(run); samples = [first_sample]
+                if first_sample['scene'] != st['scene'] or sample_cell(m,(first_sample['x'],first_sample['z'])) != (gx,gz):
+                    r['note'] = 'actor moved before probe'; checkpoint(rep,rf); continue
+                if first_sample['dialogue'] or first_sample['facing'] is None:
+                    r['note'] = 'invalid live actor or active event/dialogue before probe'; checkpoint(rep,rf); continue
+                ids = p.get('monitor_actors', []); actors = probe_actors(run, ids)
                 trace = []; same = 0; prev = None
                 for i in range(lim.get('presses', 8)):
                     if time.monotonic() >= deadline: r['note'] = 'probe timeout'; break
                     if len(keys) == 2: run.s.press_combo(keys, 0.15, hold=0.2)
                     else: run.s.press(keys[0], 0.15, hold=0.2)
-                    s2 = run.snap(); trace.append((s2['x'], s2['z']))
+                    s2 = movement_sample(run); samples.append(s2); trace.append((s2['x'], s2['z']))
+                    actors.extend(probe_actors(run, ids))
+                    if s2['dialogue'] or s2['facing'] is None: r['note'] = 'active event/dialogue or invalid actor during probe'; break
                     if time.monotonic() >= deadline: r['note'] = 'probe timeout'; break
                     if s2['scene'] != st['scene']: r['note'] = 'scene changed'; break
                     same = same + 1 if prev == trace[-1] else 0; prev = trace[-1]
                     if sample_cell(m, trace[-1]) == (gx + dx, gz + dz) or same >= 2: break
+                r.update(samples=samples, monitored_actors=actors, actor_clearance_px=p.get('actor_clearance_px',16))
                 if not trace or 'timeout' in r.get('note', '') or r.get('note') == 'scene changed':
                     r['trace']=trace[:30]; checkpoint(rep,rf); continue
-                end = sample_cell(m, trace[-1]); enters = observed_outcome(m, (gx, gz), (gx + dx, gz + dz), trace, same >= 2)
+                end = sample_cell(m, trace[-1]); enters, reason = guarded_outcome(m, (gx, gz), (gx + dx, gz + dz), samples, same >= 2, actors, p.get('actor_clearance_px',16))
                 r.update(observed_end=trace[-1], observed_cell=end, enters=enters, trace=trace[:30])
                 if enters is None or (enters is False and run.dialogue_open()):
-                    r['note'] = 'inconclusive movement or active dialogue; not evidence of collision'
+                    r['note'] = reason + '; not evidence of terrain collision'
                     checkpoint(rep,rf); continue
-                try: r['screenshot'] = run.shot(p['name'])
-                except Exception as e: r['screenshot'] = f'failed: {e}'
-                r['status'] = verdict(r['expect'], r['predicted'], r['enters']); r['model_agrees'] = r['predicted']['enters'] == r['enters']
+                try:
+                    r['screenshot'] = run.shot(p['name']); r['screenshot_sha256'] = digest(out / r['screenshot'])
+                except Exception as e:
+                    r['screenshot'] = f'failed: {e}'; r['note'] = 'screenshot missing'; checkpoint(rep,rf); continue
+                r['status'] = verdict(r['expect'], r['predicted'], r['enters'])
+                if enters and 'target_y_range' in p:
+                    lo,hi=p['target_y_range']; r['height_agrees']=lo<=samples[-1]['y']<=hi
+                    if not r['height_agrees']: r['status']='failed'; r['note']='entered target at unexpected height'
+                r['model_agrees'] = r['predicted']['enters'] == r['enters']
                 checkpoint(rep,rf)   # checkpoint after every probe
         except Exception as e:
             rep['error'] = f'{type(e).__name__}: {e}'
@@ -187,5 +261,5 @@ def main(argv=None):
     if plan.get('coverage_png') or True:
         fl = {tuple(v['cell']): ((0, 220, 0) if v['status'] == 'passed' else (0, 160, 255) if v['status'] == 'observed' else (255, 0, 255) if v.get('model_agrees') is False else (255, 0, 0) if v['status'] == 'failed' else (150, 150, 150)) for v in rep['probes'].values()}
         core.overlay(m, .35, 3, True, None, fl).save(out / 'coverage.png')
-    return 1 if rep['summary']['failed'] else (2 if rep['summary']['unverified'] else 0)
+    return 1 if rep['summary']['failed'] else (2 if rep['summary']['unverified'] or rep.get('error') else 0)
 if __name__ == '__main__': sys.exit(main())

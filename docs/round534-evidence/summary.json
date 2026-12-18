@@ -1,0 +1,51 @@
+{
+  "base_commit": "3b1d2c0d009115e3f2dd2404dcf4f945ca1b5d50",
+  "baseline_rom_sha256": "a198087a48c9366be65e5fa3e7b86231cfb33dea37ea1081090cc7200ef6e41b",
+  "rom_sha256": "2488916b3b1689ca1cef8116dbf0900f04d4933f070209b08aa5e64f12d96d2e",
+  "elf_sha256": "a2db6ce2cf5771b16a4f40098519f30c2e349c47f9dcccc2dd17fa53b3b43f8e",
+  "cases": [
+    {
+      "case": "key-connected",
+      "ok": true,
+      "steps": 48,
+      "visual_scope": "native checkpoints replayed"
+    },
+    {
+      "case": "clean-door",
+      "ok": true,
+      "steps": 6,
+      "visual_scope": "native checkpoints replayed"
+    },
+    {
+      "case": "stale-door",
+      "ok": true,
+      "steps": 6,
+      "visual_scope": "native checkpoints replayed"
+    },
+    {
+      "case": "north-keyed",
+      "ok": true,
+      "steps": 6,
+      "visual_scope": "native checkpoints replayed"
+    },
+    {
+      "case": "east-keyed",
+      "ok": true,
+      "steps": 6,
+      "visual_scope": "black frame; unlock flag only"
+    }
+  ],
+  "total_steps": 72,
+  "rgb_replay_checkpoints": 29,
+  "gif_samples": 153,
+  "host_tests": 4,
+  "story_contracts": 8531,
+  "map_factory_source": "map_139@143, 128x128; behavior 40 twice, 42 absent; second door runtime approach callback",
+  "limitations": [
+    "All starts diagnostic; no natural rescue or Catch branch verified.",
+    "East door flag and player-coordinate checks pass, but captured frames black at seeded entrances 18 and 16; do not claim visual traversal or natural reachability.",
+    "North door unlock verified; persistence of door flags across natural exits remains open.",
+    "No remote CI or Claude reciprocal acceptance.",
+    "No new allocations; no main merge."
+  ]
+}

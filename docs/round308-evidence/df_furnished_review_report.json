@@ -1,0 +1,328 @@
+{
+ "floors": [
+  {
+   "floor": 1,
+   "rooms": 4,
+   "reachable_rooms": 4,
+   "roles": [
+    "entry",
+    "key",
+    "storage",
+    "treasure"
+   ],
+   "requested_rooms": 4,
+   "room_shortfall": 0,
+   "links": 4,
+   "loops": 1,
+   "reachable_cells": 458,
+   "warnings": []
+  },
+  {
+   "floor": 2,
+   "rooms": 4,
+   "reachable_rooms": 4,
+   "roles": [
+    "entry",
+    "cells",
+    "boss",
+    "treasure"
+   ],
+   "requested_rooms": 4,
+   "room_shortfall": 0,
+   "links": 4,
+   "loops": 1,
+   "reachable_cells": 463,
+   "warnings": []
+  }
+ ],
+ "problems": [],
+ "architecture": [
+  {
+   "chambers": [
+    {
+     "id": "intake",
+     "role": "entry",
+     "area": 85,
+     "bounding_area": 100
+    },
+    {
+     "id": "archive",
+     "role": "key",
+     "area": 92,
+     "bounding_area": 108
+    },
+    {
+     "id": "upper",
+     "role": "storage",
+     "area": 100,
+     "bounding_area": 120
+    },
+    {
+     "id": "cache",
+     "role": "treasure",
+     "area": 87,
+     "bounding_area": 99
+    }
+   ],
+   "planned_cells": 462,
+   "reachable_cells": 458,
+   "furnished_cells": [
+    [
+     6,
+     9
+    ],
+    [
+     6,
+     30
+    ],
+    [
+     29,
+     8
+    ],
+    [
+     34,
+     28
+    ]
+   ],
+   "furnished_objects": 4,
+   "missing_cells": [],
+   "unexpected_cells": [],
+   "isolated_unplanned_cells": [],
+   "links": [
+    {
+     "between": [
+      "intake",
+      "archive"
+     ],
+     "forward_cells": 20,
+     "reverse_cells": 20
+    },
+    {
+     "between": [
+      "archive",
+      "upper"
+     ],
+     "forward_cells": 23,
+     "reverse_cells": 23
+    },
+    {
+     "between": [
+      "upper",
+      "cache"
+     ],
+     "forward_cells": 21,
+     "reverse_cells": 21
+    },
+    {
+     "between": [
+      "intake",
+      "cache"
+     ],
+     "forward_cells": 22,
+     "reverse_cells": 22
+    }
+   ],
+   "interest_points": [
+    {
+     "kind": "clue",
+     "cell": [
+      7,
+      25
+     ],
+     "label": "Intake records",
+     "chamber": "intake"
+    },
+    {
+     "kind": "clue",
+     "cell": [
+      11,
+      16
+     ],
+     "label": "Archive records",
+     "chamber": "archive"
+    },
+    {
+     "kind": "reward",
+     "cell": [
+      33,
+      24
+     ],
+     "label": "Supply cache",
+     "chamber": "cache"
+    }
+   ],
+   "shortcuts": [
+    {
+     "between": [
+      "intake",
+      "cache"
+     ],
+     "open_cells": 22,
+     "closed_cells": 64,
+     "cells_saved": 42,
+     "cut_cells": [
+      [
+       20,
+       29
+      ],
+      [
+       20,
+       30
+      ]
+     ]
+    }
+   ],
+   "problems": [],
+   "evidence": "static terrain; shortcut blocked cells and interest points are diagnostic only"
+  },
+  {
+   "chambers": [
+    {
+     "id": "intake",
+     "role": "entry",
+     "area": 85,
+     "bounding_area": 100
+    },
+    {
+     "id": "archive",
+     "role": "cells",
+     "area": 92,
+     "bounding_area": 108
+    },
+    {
+     "id": "upper",
+     "role": "boss",
+     "area": 109,
+     "bounding_area": 120
+    },
+    {
+     "id": "cache",
+     "role": "treasure",
+     "area": 93,
+     "bounding_area": 132
+    }
+   ],
+   "planned_cells": 467,
+   "reachable_cells": 463,
+   "furnished_cells": [
+    [
+     11,
+     7
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     34,
+     14
+    ],
+    [
+     34,
+     27
+    ]
+   ],
+   "furnished_objects": 4,
+   "missing_cells": [],
+   "unexpected_cells": [],
+   "isolated_unplanned_cells": [],
+   "links": [
+    {
+     "between": [
+      "intake",
+      "archive"
+     ],
+     "forward_cells": 20,
+     "reverse_cells": 20
+    },
+    {
+     "between": [
+      "archive",
+      "upper"
+     ],
+     "forward_cells": 23,
+     "reverse_cells": 23
+    },
+    {
+     "between": [
+      "upper",
+      "cache"
+     ],
+     "forward_cells": 21,
+     "reverse_cells": 21
+    },
+    {
+     "between": [
+      "intake",
+      "cache"
+     ],
+     "forward_cells": 22,
+     "reverse_cells": 22
+    }
+   ],
+   "interest_points": [
+    {
+     "kind": "clue",
+     "cell": [
+      7,
+      25
+     ],
+     "label": "Intake records",
+     "chamber": "intake"
+    },
+    {
+     "kind": "clue",
+     "cell": [
+      11,
+      16
+     ],
+     "label": "Archive records",
+     "chamber": "archive"
+    },
+    {
+     "kind": "encounter",
+     "cell": [
+      30,
+      9
+     ],
+     "label": "Guard approach",
+     "chamber": "upper"
+    },
+    {
+     "kind": "reward",
+     "cell": [
+      33,
+      24
+     ],
+     "label": "Supply cache",
+     "chamber": "cache"
+    }
+   ],
+   "shortcuts": [
+    {
+     "between": [
+      "intake",
+      "cache"
+     ],
+     "open_cells": 22,
+     "closed_cells": 64,
+     "cells_saved": 42,
+     "cut_cells": [
+      [
+       20,
+       29
+      ],
+      [
+       20,
+       30
+      ]
+     ]
+    }
+   ],
+   "problems": [],
+   "evidence": "static terrain; shortcut blocked cells and interest points are diagnostic only"
+  }
+ ],
+ "status": "passed",
+ "evidence": "STATIC (collision model and room graph); native play is the runner scenario"
+}

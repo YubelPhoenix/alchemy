@@ -1,0 +1,16 @@
+[
+  {
+    "case": "heal-attack",
+    "ok": false,
+    "error": "RuntimeError(\"command not confirmed: unit 0, cure:2, ability 90, menu {'phase': 'member', 'actor': 1, 'icons': (0, 0, 1), 'abilities': [192, 162, 3, 4, 5, 6, 172, 90, 91, 179, 164, 133, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, actions [{'unit': 0, 'kind': 1, 'parameter': 3, 'target': 384, 'range': 2}]\")",
+    "rom_sha256": "b447b70c87a933406fdaef4de3bc30293b1b8842ef43af4b004a91571fa338f9",
+    "frames": 2795
+  },
+  {
+    "case": "heal-guard",
+    "ok": false,
+    "error": "RuntimeError(\"command not confirmed: unit 0, cure:2, ability 90, menu {'phase': 'member', 'actor': 1, 'icons': (0, 0, 1), 'abilities': [192, 162, 3, 4, 5, 6, 172, 90, 91, 179, 164, 133, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, actions [{'unit': 0, 'kind': 1, 'parameter': 3, 'target': 384, 'range': 2}]\")",
+    "rom_sha256": "b447b70c87a933406fdaef4de3bc30293b1b8842ef43af4b004a91571fa338f9",
+    "frames": 2795
+  }
+]

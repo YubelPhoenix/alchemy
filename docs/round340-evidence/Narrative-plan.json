@@ -1,0 +1,11 @@
+{
+  "schema": 2,
+  "name": "R339 Sarah Ash witnessed encounter and follow-up",
+  "scenes": ["lalivero.c"],
+  "contracts": [{"encounter":"sarah-ash-lalivero","witness_flag":"FLAG_SARAH_ASH_EXCHANGE_WITNESSED","callbacks":["MsgSarahAshFollowupIsaac","MsgSarahAshFollowupSarah"],"speaker_bindings":{"MsgSarahAshFollowupIsaac":["lalivero.c:ACTOR_PARTY_LEADER"],"MsgSarahAshFollowupSarah":["lalivero.c:ACTOR_LALIVERO_SARAH"]}}],
+  "chronology": [
+    {"id":"exchange","encounter":"sarah-ash-lalivero","flag":"FLAG_SARAH_ASH_EXCHANGE_WITNESSED","anchors":["lalivero.c:Lalivero_SarahAshExchange"],"requires":[],"required_flags":["FLAG_DARK_ASH_JENNA_TOLBI"],"forbidden_flags":["FLAG_DARK_SARAH_LALIVERO_FOUGHT"],"one_shot":true},
+    {"id":"response","encounter":"sarah-ash-lalivero","flag":"FLAG_SARAH_ASH_FOLLOWUP_DONE","anchors":["lalivero.c:Lalivero_SarahAshFollowup"],"requires":["exchange"],"required_flags":[],"forbidden_flags":[],"one_shot":true}
+  ],
+  "voice_samples":[{"encounter":"sarah-ash-lalivero","scene":"lalivero.c","function":"Lalivero_SarahAshFollowup","speakers":{"ACTOR_PARTY_LEADER":"isaac","ACTOR_LALIVERO_SARAH":"sarah"}}]
+}

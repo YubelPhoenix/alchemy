@@ -1534,7 +1534,7 @@ static void Bilibin_GomaBridgeThanks(void) {
   }
   Event_SetMessageId(MsgWeyardGomaBilibinThanks);
   Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOME,0);
-  if (PartyInventory_Add(ITEM_NUT)==-1) {
+  if (PartyInventory_GiveItem(ITEM_NUT, 0) == -1) {
     Event_SetMessageId(MsgWeyardGomaBilibinFull);
   } else {
     GameFlag_Set(FLAG_WEYARD_GOMA_BRIDGE_REWARDED);

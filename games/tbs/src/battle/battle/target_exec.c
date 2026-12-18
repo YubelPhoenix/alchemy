@@ -5,6 +5,7 @@
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
+#include "another_vale.h"
 
 /// Returns 1 for an effect that still applies when the ability's damage has
 /// just knocked its target out: the drains, which give the damage they dealt
@@ -163,6 +164,13 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
   //------------------------------------------------------------------
   // 1. Setup
   //------------------------------------------------------------------
+  if (AnotherVale_AbsorbTarget(plan, plan->targetIds[slot])) {
+#ifdef UBFIX
+    return;
+#else
+    return 0;
+#endif
+  }
   elementBonus = 0;
   battle = gBattleWork;
   halveDefense = 0;
@@ -461,6 +469,14 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         amount -= amount / 10;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
+      if (AnotherVale_AbsorbDamage(plan, targetId, multiplier > 0 ? amount : 0)) {
+        Free(savedTarget);
+#ifdef UBFIX
+        return;
+#else
+        return 0;
+#endif
+      }
       // The flinch, then "<target> takes <amount> damage"; a fall queues the
       // defeat before its message, and a target still standing is redrawn.
       hp -= amount;
@@ -704,6 +720,14 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         amount -= amount / 10;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, newHp, amount);
+      if (AnotherVale_AbsorbDamage(plan, targetId, multiplier > 0 ? amount : 0)) {
+        Free(savedTarget);
+#ifdef UBFIX
+        return;
+#else
+        return 0;
+#endif
+      }
       BattlePlayback_Push(PLAYBACK_HIT, targetId);
       BattlePlayback_Push(PLAYBACK_NUMBER, amount);
       BattlePlayback_Push(PLAYBACK_UNIT_NAME, targetId);

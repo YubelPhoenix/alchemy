@@ -1,0 +1,194 @@
+........F.F................                                              [100%]
+=================================== FAILURES ===================================
+______________ TolbiCost.test_baseline_and_materialized_dialogue _______________
+
+self = <test_pass457_tolbi_cost.TolbiCost testMethod=test_baseline_and_materialized_dialogue>
+
+    def test_baseline_and_materialized_dialogue(self):
+        baseline = entries(subprocess.check_output(['git', 'show', '09c1b067e4:games/tbs/text/en.po'], cwd=ROOT, text=True))
+        current = entries((ROOT / 'games/tbs/text/en.po').read_text())
+        manifest = json.loads((ROOT / 'docs/ashfall-pass457-vanilla-revisions.json').read_text())
+        rows = {r['id']: r for r in manifest['replacements']}
+        tsv = (ROOT / 'tools/dark_story/phase457_tolbi_cost_of_leisure.tsv').read_text()
+        for line in tsv.splitlines():
+            if not line or line.startswith('#'):
+                continue
+            key, ctx, new = line.split('\t')
+            self.assertIn(key, ('03613', '08113', '08700'))
+            self.assertEqual((ctx, new), current[key])
+            self.assertEqual(baseline[key][0], ctx)
+            self.assertEqual(baseline[key][1], rows[key]['original'])
+>           self.assertEqual(new, rows[key]['revised'].replace('\n', r'\n'))
+E           AssertionError: "I don't want to stop\\nplaying Lucky Dice, [34 chars]ait}" != "I keep thinking the next\\nthrow will make [40 chars]ait}"
+E           - I don't want to stop\nplaying Lucky Dice, but\nI can't spend anymore!{end_wait}
+E           + I keep thinking the next\nthrow will make up for it.\nBut I'm out of money.{end_wait}
+
+tools/qa/test_pass457_tolbi_cost.py:38: AssertionError
+_____________ test_cross_town_evidence_and_no_invented_interviews ______________
+
+    def test_cross_town_evidence_and_no_invented_interviews():
+        tolbi = section('tolbi.c', 'static void Tolbi_SarahTracks(void)', '/// Sarah in Tolbi, her third fight')
+        lal = section('lalivero.c', 'static void Lalivero_SarahLamakanReports(void)', 'static void Lalivero_TalkToSarah(void)')
+        follow = section('lalivero.c', '  if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&', '  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&')
+        code=tolbi+lal+follow
+        flags=sorted(set(re.findall(r'FLAG_\w+',code))); msgs=sorted(set(re.findall(r'Msg\w+',code)))
+>       run_c('''#include <assert.h>
+    #include <string.h>
+    enum{'''+','.join(flags)+''',FLAG_COUNT};
+    enum{'''+','.join(msgs)+''',MSG_COUNT};
+    enum{ACTOR_TOLBI_SARAH,ACTOR_LALIVERO_SARAH};
+    static int f[FLAG_COUNT],seen[MSG_COUNT];
+    static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
+    #define SARAH_ISAAC_SAYS(m) (seen[m]++)
+    #define SARAH_SAYS(a,m) (assert((a)==ACTOR_TOLBI_SARAH||(a)==ACTOR_LALIVERO_SARAH),seen[m]++)
+    '''+tolbi+lal+'''static void tolbi(void){Tolbi_SarahTracks();Tolbi_SarahUpperTrace();}
+    static void lalivero(void){Lalivero_SarahLamakanReports();'''+follow+'''}
+    int main(void){
+    for(int order=0;order<2;order++)for(int s=0;s<2;s++)for(int u=0;u<2;u++)for(int t=0;t<2;t++)for(int h=0;h<2;h++)for(int p=0;p<2;p++){
+     memset(f,0,sizeof(f));memset(seen,0,sizeof(seen));
+     f[FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED]=s; f[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]=u;
+     f[FLAG_WEYARD_SARAH_TRACKS_SHARED]=t;f[FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED]=h;f[FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP]=p;
+     if(order){lalivero();tolbi();}else{tolbi();lalivero();}tolbi();lalivero();
+     int tracks=s&&!t,upper=s&&u&&!h,followup=!p&&(h||(!order&&upper));
+     assert(seen[MsgWeyardSarahTracksIsaac]==tracks&&seen[MsgWeyardSarahTracksLateReply]==tracks);
+     assert(seen[MsgWeyardSarahUpperTrace]==upper);
+     assert(seen[MsgWeyardSarahUpperTraceReply]==(upper&&!order));
+     assert(seen[MsgWeyardSarahStrapLateReply]==(upper&&order));
+     assert(seen[MsgWeyardSarahStrapFollowup]==followup);
+     assert(f[FLAG_WEYARD_SARAH_TRACKS_SHARED]==(t||s));
+     assert(f[FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED]==(h||(s&&u)));
+     assert(f[FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP]==(p||h||(s&&u)));
+    }
+    memset(f,0,sizeof(f));memset(seen,0,sizeof(seen));f[FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED]=1;
+    tolbi();assert(!f[FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED]);f[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]=1;lalivero();lalivero();
+    assert(seen[MsgWeyardSarahTracksIsaac]==1&&seen[MsgWeyardSarahStrapLateReply]==1&&!seen[MsgWeyardSarahStrapFollowup]);return 0;}
+    ''')
+
+tools/qa/test_pass457_sarah_late_tracks.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/t...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', '/tmp/tmp43i51hn5/test.c', '-o', '/tmp/tmp43i51hn5/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmp43i51hn5/test.c: In function ‘Lalivero_SarahWatchPayoff’:
+/tmp/tmp43i51hn5/test.c:54:5: error: implicit declaration of function ‘Actor_FaceActor’ [-Wimplicit-function-declaration]
+   54 |     Actor_FaceActor(ACTOR_LALIVERO_SARAH, ACTOR_PARTY_LEADER, 0);
+      |     ^~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c:54:43: error: ‘ACTOR_PARTY_LEADER’ undeclared (first use in this function)
+   54 |     Actor_FaceActor(ACTOR_LALIVERO_SARAH, ACTOR_PARTY_LEADER, 0);
+      |                                           ^~~~~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c:54:43: note: each undeclared identifier is reported only once for each function it appears in
+/tmp/tmp43i51hn5/test.c:55:5: error: implicit declaration of function ‘Event_WaitFrames’ [-Wimplicit-function-declaration]
+   55 |     Event_WaitFrames(8);
+      |     ^~~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c: In function ‘Lalivero_SarahAshFollowup’:
+/tmp/tmp43i51hn5/test.c:69:19: error: ‘ACTOR_PARTY_LEADER’ undeclared (first use in this function)
+   69 |   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_LALIVERO_SARAH, 8);
+      |                   ^~~~~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c:71:3: error: implicit declaration of function ‘Event_SetMessageId’ [-Wimplicit-function-declaration]
+   71 |   Event_SetMessageId(MsgSarahAshFollowupIsaac);
+      |   ^~~~~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c:72:3: error: implicit declaration of function ‘Event_ShowMessageAndWait’ [-Wimplicit-function-declaration]
+   72 |   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c:72:49: error: ‘SPEAKER_WINDOW_BOTTOM_BAND’ undeclared (first use in this function)
+   72 |   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c:76:80: error: ‘SPEAKER_PORTRAIT_RIGHT’ undeclared (first use in this function)
+   76 |   Event_ShowMessageAndWait(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+      |                                                                                ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c:77:3: error: implicit declaration of function ‘GameFlag_Clear’; did you mean ‘GameFlag_Set’? [-Wimplicit-function-declaration]
+   77 |   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+      |   ^~~~~~~~~~~~~~
+      |   GameFlag_Set
+/tmp/tmp43i51hn5/test.c: At top level:
+/tmp/tmp43i51hn5/test.c:66:13: error: ‘Lalivero_SarahAshFollowup’ defined but not used [-Werror=unused-function]
+   66 | static void Lalivero_SarahAshFollowup(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp43i51hn5/test.c:49:13: error: ‘Lalivero_SarahWatchPayoff’ defined but not used [-Werror=unused-function]
+   49 | static void Lalivero_SarahWatchPayoff(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass457_tolbi_cost.py::TolbiCost::test_baseline_and_materialized_dialogue - AssertionError: "I don't want to stop\\nplaying Lucky Dice, [34 chars]ait}" != "I keep thinking the next\\nthrow will make [40 chars]ait}"
+- I don't want to stop\nplaying Lucky Dice, but\nI can't spend anymore!{end_wait}
++ I keep thinking the next\nthrow will make up for it.\nBut I'm out of money.{end_wait}
+FAILED tools/qa/test_pass457_sarah_late_tracks.py::test_cross_town_evidence_and_no_invented_interviews - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ashfall/games/tbs/src/scene', '/tmp/tmp43i51hn5/test.c', '-o', '/tmp/tmp43i51hn5/test']' returned non-zero exit status 1.
+2 failed, 25 passed in 1.04s

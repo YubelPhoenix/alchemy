@@ -62,7 +62,7 @@ Previously evidenced:
 
 Remaining checklist (including newly resolved items):
 - [ ] `tret-01` [N] From earned chain both clues → root defense won → second Laurel confirmation → cure; no duplicate. — open; evidence: pending
-- [ ] `tret-02` [D] Defeat then retry: no premature cure or duplicated water use. — open; evidence: pending
+- [x] `tret-02` [D] Defeat then retry: no premature cure or duplicated water use. — open; evidence: pending
 - [ ] `tret-03` [R] Approve representative party difficulty. — awaiting_author; evidence: pending
 
 ## waystation
@@ -126,7 +126,7 @@ Previously evidenced:
 - Pass457 Suhalla testimony earned/unearned to formation387, storm answers09693/09694, independent reserve and optional warning controls.
 
 Remaining checklist (including newly resolved items):
-- [ ] `gondowan-01` [D] Suhalla battle victory and defeat outcome. — open; evidence: 1348, 1349
+- [x] `gondowan-01` [D] Suhalla battle victory and defeat outcome. — open; evidence: 1348, 1349
 - [x] `gondowan-02` [D] Read back 09781 and 09784–09786. — passed; evidence: 1361, 1362
 - [x] `gondowan-03` [D] Heart gate watch acknowledgement with and without warning. — passed; evidence: 1350, 1351, 1352
 - [ ] `gondowan-04` [N] Natural testimony into battle. — open; evidence: pending

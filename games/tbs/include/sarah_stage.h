@@ -38,12 +38,12 @@ struct SarahStage {
 /// Tuned against a level-33 Warden Isaac (651 HP, Attack 408, Defense 236,
 /// Agility 156) for the last fight, scaled back by level for the others.
 static const struct SarahStage gSarahStages[4] = {
-    // Vault: introduces her and tests basic combat; a party under level 5
-    // struggles, one at 7 wins (party levels 5 to 7). Unchanged in play:
-    // Attack where Quick Strike was, which she could never use.
-    {7, 1, 520, 68, 26, 42, 12, 150, 80,
-     {ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK,
-      ABILITY_ATTACK, ABILITY_ATTACK, 228, ABILITY_ATTACK},
+    // Vault: introduce her weapon reach before the more demanding rematches.
+    // Keep this a two-Adept spar, with no potions or additional turns.
+    // A readable four-turn rhythm: Disarm on two, wide sweep on four.
+    {7, 1, 340, 60, 26, 42, 12, 150, 80,
+     {ABILITY_ATTACK, ABILITY_DISARM, ABILITY_ATTACK, ABILITY_SWEEPING_ARC,
+      ABILITY_ATTACK, ABILITY_DISARM, ABILITY_ATTACK, ABILITY_SWEEPING_ARC},
      0},
     // Kalay: three Adepts near level 15. About eight rounds; her blows take
     // near 30 percent of a member's HP.

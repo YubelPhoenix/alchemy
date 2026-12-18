@@ -1,0 +1,65 @@
+{
+  "id": "hollow-crown",
+  "name": "Hollow Crown — Varethia",
+  "group": "Dungeons",
+  "tracker_known": "Proposed fallen-monarchy ruin and succession aftermath; no installed runtime source identified. Preserve provisional plot details; not approved canon.; R239 installs two 48×40 native Crossbone-derived floors (293–294), five rooms and one loop each; Dunrath record prerequisite, caretaker and stonecarver testimony, physical 2×2 Reveal seal and lower memorial proof. Four exact-build local diagnostic scenarios, 60 steps, both transitions and Save/Continue; zero static Ashcol findings. Public access, combat, distinctive architecture, Sepulcher and court return not installed. No author acceptance.; R240 local Sepulcher continuation consumes proof flag; public linkage not installed.",
+  "tracker_next": "Preserve both installed floors and earned seal/proof; deepen differentiated architecture, additional meaningful puzzles, combat, regional court return and Sepulcher connection. Coordinate public world placement/icon with Claude; validate natural arrival, Ivan Reveal, comprehensive movement and visual acceptance.",
+  "purpose": "Fallen-monarchy ruin: investigate conflicting royal burials and the man who returned.",
+  "player_objective": "Bring the Dunrath record, hear both witnesses, Reveal the sealed arch, examine lower memorial.",
+  "why_the_party_visits": "Dunrath captain directs Isaac toward the old crown and burial mystery.",
+  "entrances": "Two local registered floors; reciprocal F1 north/F2 south. External approach capped pending geographic coordination.",
+  "exits": "Local reciprocal transition works after seal opens. No public overworld exit.",
+  "required_progression": "Dunrath 0xba2 -> caretaker 0xba4 -> stonecarver 0xba5 -> near-arch Reveal 0xba6 -> memorial 0xba7.",
+  "quest_and_puzzle_dependencies": "Physical 2x2 blocked strip restored from existing passable donor cells only after testimony and nearby Reveal; repeated entry restores open state. R553: optional native Move actor 9 at (328,200), parked north at (328,184), resets on reload/entry; old route remains open.",
+  "npc_interactions": "Caretaker, stonecarver and memorial; Isaac speaks in each exchange. More environmental storytelling open.",
+  "encounters": "No combat encounters installed; Battleforge read-only allocation audit.",
+  "rewards": "Persistent memorial proof flag; no item or currency reward.",
+  "environmental_animations": "Native Reveal cast and physical state change; dedicated ruin environmental animation not yet installed.",
+  "narrative_connections": "Consumes Dunrath record, points to Sepulcher which now consumes memorial proof locally. No public geographic link or court return.",
+  "persistence": "Exact-build diagnostic save/Continue and return through opened arch passed.",
+  "architecture_review": "Two five-room looped 48×40 floors; sparse Crossbone-derived corridors and repetitive statues, require differentiated room art and royal crest. No visual acceptance. R520: stonecarver chamber stepped annex, 23 additional reachable cells, native grouped rubble; author review pending. R542: lower burial gallery and rubble alcove add 81 walkable tiles and shorten west/east route (54 to 32). F1 approved blockout untouched; F2 candidate awaits review. R553: northern procession passage adds 16 floor cells, native Move statue alcove, optional 8-tile shortcut; original route preserved. Remains flat; art acceptance pending.",
+  "native_tests": [
+    {
+      "test": "Earned regional arrival-to-completion and Save/Continue",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "R239 connected 46-step local seal/return/save route plus three controls (60 total steps)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-round239-hollow-crown.md"
+    },
+    {
+      "test": "R520 connected annex/witness/Reveal/memorial/Save/Continue/return, 65 steps",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/round520-evidence/native-report.json"
+    },
+    {
+      "test": "R542 connected witnesses/Reveal/lower gallery/memorial/Save/Continue/reciprocal return, 89 steps and 30 identical replay screenshots",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/round542-evidence/native-report.json"
+    },
+    {
+      "test": "R553 connected 90-step witness/Reveal/Move shortcut/memorial/Save/Continue/return and original 89-step route; both-direction and statue-origin Continue controls",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/round553-evidence/connected-shortcut-report.json"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "Full author visual approval pending; installed/candidate status as recorded above.",
+      "status": "open",
+      "evidence": "docs/ashfall-round219-varethia.md"
+    },
+    {
+      "finding": "Sparse interiors, repetitive hall geometry and tall memorial sprite, no author acceptance; improve the distinctive royal imagery and inspect alternate speaker approaches.",
+      "status": "open",
+      "evidence": "docs/ashfall-round239-hollow-crown.md"
+    }
+  ]
+}

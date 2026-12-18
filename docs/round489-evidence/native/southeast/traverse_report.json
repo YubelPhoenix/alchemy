@@ -1,0 +1,133 @@
+{
+ "plan": "R489 Mournhollow southeast",
+ "map": "Field_EditorMournhollow",
+ "probes": {
+  "southeast": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     456,
+     360
+    ],
+    "results": [
+     "blocked"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    28,
+    22
+   ],
+   "dir": "SE",
+   "start_obs": [
+    456.0,
+    360.0
+   ],
+   "samples": [
+    {
+     "x": 456.0,
+     "y": 0.0,
+     "z": 360.0,
+     "scene": 240,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 456.0,
+     "y": 0.0,
+     "z": 360.0,
+     "scene": 240,
+     "facing": 8192,
+     "dialogue": false
+    },
+    {
+     "x": 456.0,
+     "y": 0.0,
+     "z": 360.0,
+     "scene": 240,
+     "facing": 8192,
+     "dialogue": false
+    },
+    {
+     "x": 456.0,
+     "y": 0.0,
+     "z": 360.0,
+     "scene": 240,
+     "facing": 8192,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    456.0,
+    360.0
+   ],
+   "observed_cell": [
+    28,
+    22
+   ],
+   "enters": false,
+   "trace": [
+    [
+     456.0,
+     360.0
+    ],
+    [
+     456.0,
+     360.0
+    ],
+    [
+     456.0,
+     360.0
+    ]
+   ],
+   "screenshot": "southeast.png",
+   "screenshot_sha256": "6a050982d4b504c698a78c2885760af642a60f0e25b83b4670c8776232a0bfdf",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "e3cb2bd9819c59030d21d72cd7eb5025e65ffd71a333fce6d5c803167328666e",
+  "map_sha256": "e9944651e2e4adc9e26158fced9148b388a588ef34473fc2016b16566d9972cb",
+  "mode": "diagnostic",
+  "rom_sha256": "acc50059c98ae33d9bb641ef0e1e0cfac271782f115f49d4f2862849f14671a1",
+  "elf_sha256": "c818318c18469fa62504b35cef2d413f6a607e11e1b3c100428c963e95fa058a",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "unverified": 0,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 1,
+  "untested": []
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 240,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 579,
+  "x": 456.0,
+  "y": 0.0,
+  "z": 360.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

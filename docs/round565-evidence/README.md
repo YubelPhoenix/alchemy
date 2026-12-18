@@ -1,0 +1,5 @@
+# R565 Aja battle motion candidate
+
+Claude patches applied in order: Wise-One-battle-on-R563, Aja-battle-look, Aja-clean-leap (draft refined). Native projected shadow replaces draft raw canvas pointer arithmetic. Aja alone enters the party depth band during leap/retreat; no all-enemy priority override. Native English ROM SHA256 cc5ac3b9151b5552a288e2af2f9e88957f60d3372104a3bc8306f92a5e1330c9.
+
+37 focused tests passed. Linked ARM English ROM. `motion.json.gz` is the complete 12-round native mGBA diagnostic trace, with artificially defensive party fixture and ordinary button inputs. 11 completed strike spans: landing before strike, 26.25px apex, return to (-80,0), all four targets, six of eight target/camera-side combinations. Three special moves observed. The longer run timed out; not counted as complete. Some angled sprite overlap remains; exact blade contact and remaining two camera/target combinations require review. No natural playthrough, battle balance approval, or author visual acceptance. Wise One prototype linked but not native-tested here. Existing campaign evidence retained.

@@ -1,0 +1,7 @@
+# R534 — Existing-content: Lunpa Cell Key and two-door safety
+- Recovered R533 exactly; baseline English ROM SHA-256 verified. Map Factory inspected the original ground-floor cells and actual two-door table; Campaignforge headless native routes exercised the retained mechanics. No new allocations or shared tables.
+- R533 refusal left Isaac at z≈792, facing south, away from the key; immediate A opened the field menu. Return to pre-pickup approach and face the available key only on refusal; successful pickup and rescue scripts unchanged.
+- Validate both real ground-floor indexes and remove the nonexistent third restore/step paths; retain legacy third flag untouched. Exact-source host checks cover all eight saved flag combinations and valid/invalid unlocks with/without key.
+- Four focused host tests and 8,531 static story contracts pass; rebuilt English ROM. Five seeded native routes and 29 RGB replay checkpoints; full-bag refusal → immediate A → accepted exchange → Save/Continue passes. Native north door opens; east flag passes but seeded camera is black (18 and 16), so no visual east traversal acceptance.
+- [Native overview](round534-evidence/native-overview.png) · [Receipts and limits](round534-evidence/summary.json). Full native contact sheet and frame-numbered retry GIF accompany the delta; no artificial imagery or ROM distribution.
+- Natural rescue, Catch pickup retry, connected door/guard traversal and east camera remain open. No forge status promoted, no reserved ownership touched, no remote CI/Claude acceptance and no main merge.

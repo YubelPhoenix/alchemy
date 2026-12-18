@@ -1,0 +1,7 @@
+OK       resource_37d.elf     used=  376 free=32392 growth=+0 B
+OK       resource_37c.elf     used=  344 free=32424 growth=+0 B
+arm-none-eabi-objcopy -O binary --pad-to 0x08800000 out/tbs-en/tbs-en.elf out/tbs-en/tbs-en.gba
+tools/out/ags-header out/tbs-en/tbs-en.gba --silent
+155afab1db2d3f87f6a9ccdc99f8620ea6f0b6ebac6461ef1c4f0008149947f6  out/tbs-en/tbs-en.gba
+
+Build exit: 0

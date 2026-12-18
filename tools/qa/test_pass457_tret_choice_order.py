@@ -51,3 +51,33 @@ KolimaForestTree_ReadLaurelThoughts();assert(!f[FLAG_WEYARD_TRET_ROOTS_CONFIRM]&
 KolimaForestTree_UseHermesWater();assert(restores==1&&!battles);
 assert(starts==ends);return 0;}
 ''')
+
+
+def test_laurel_spoken_guidance_preserves_mind_read_gate():
+    pending = section('kolima_forest_tree.c', 'static s32 KolimaForestTree_RootsPending(void) {', 'static s32 KolimaForestTree_RootHint')
+    talk = section('kolima_forest_tree.c', '  if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0) {', '  } else if (Event_GetFlag(FLAG_MET_LAUREL) != 0) {')
+    ids = sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+|ACTOR_\w+)', pending + talk)))
+    run_c('''#include <assert.h>
+typedef int s32;
+enum{'''+','.join(ids)+'''};
+static int flags[32],msg,speaker;
+static int GameFlag_Get(int x){return flags[x];}
+static void Event_SetMessageId(int m){msg=m;}
+static void Event_ShowMessageAndWait(int a,int v){(void)v;speaker=a;}
+'''+pending+'''static void cue(void){
+'''+talk+'''  } else {msg=-1;}
+}
+int main(void){
+for(int mask=0;mask<64;mask++){
+ int f[]={FLAG_KOLIMA_CURSE_LIFTED,FLAG_TRET_DEFEATED,FLAG_WEYARD_TRET_ROOTS_PENDING,FLAG_WEYARD_TRET_ROOTS_CONFIRM,FLAG_WEYARD_TRET_LAUREL_HEARD,FLAG_WEYARD_TRET_ROOTS_HEARD};
+ for(int i=0;i<6;i++)flags[f[i]]=(mask>>i)&1;
+ int cured=mask&1,defeated=mask&2,pending=mask&4,confirm=mask&8,laurel=mask&16,roots=mask&32;
+ msg=-1;speaker=-1;cue();
+ if(cured){assert(msg==MsgKolimaForestKolimaAlive&&speaker==ACTOR_LAUREL);}
+ else if(defeated&&pending){assert(msg==(laurel?MsgWeyardTretLaurelReminder:MsgWeyardTretLaurelCannotSpeak)&&speaker==ACTOR_LAUREL);}
+ else if(defeated&&confirm){assert(msg==MsgWeyardTretConfirmHint&&speaker==ACTOR_PARTY_LEADER);}
+ else if(defeated&&laurel&&roots){assert(msg==MsgWeyardTretConfirmLaurel&&speaker==ACTOR_LAUREL);}
+ else {assert(msg==-1);}
+ for(int i=0;i<6;i++)assert(flags[f[i]]==((mask>>i)&1));
+}return 0;}
+''')

@@ -29,6 +29,7 @@ def main():
     ap = argparse.ArgumentParser()
     for arg in ('rom', 'elf', 'base', 'out'):
         ap.add_argument('--'+arg, required=True)
+    ap.add_argument('--plateau', action='store_true', help='Original R420 easing-plateau control; test timing without requiring a quantized color change')
     args = ap.parse_args()
     root = Path(__file__).resolve().parent
     dest = Path(args.out).resolve()
@@ -37,6 +38,11 @@ def main():
     cases = [('alderwatch', 'alderwatch-doors-roundtrip', 69800),
              ('bilibin', 'bilibin-testimony-after', 75200),
              ('veylan', 'veylan-lodging-roundtrip', 10400)]
+    if not args.plateau:
+        # Mid-ease grades, where the 5-bit palette must actually change.
+        cases = [('alderwatch', 'alderwatch-doors-roundtrip', 67000),
+                 ('bilibin', 'bilibin-testimony-after', 72700),
+                 ('veylan', 'veylan-lodging-roundtrip', 2700)]
     reports = []
     for name, scenario, initial in cases:
         sc = json.loads((root/'scenarios'/f'{scenario}.json').read_text())
@@ -70,7 +76,8 @@ def main():
             b, pb = observe('after-600-frames')
             native_frames = rep["observations"][-1]["frame"] - rep["observations"][-2]["frame"]
             assert 590 <= native_frames <= 600 and elapsed(a,b)==native_frames, (a,b,native_frames)
-            assert pa != pb, 'native BG palette did not change across threshold'
+            if not args.plateau:
+                assert pa != pb, 'native BG palette did not change across mid-transition threshold'
             run.s.press('START',wait=1.5)
             c,_=observe('pause-start')
             assert run.flag(0x106), 'pause menu did not open'

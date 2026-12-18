@@ -1,0 +1,229 @@
+{
+  "base": "8f95ce6ea9f8a70f32ef64975c83d09b3bbe2bf4",
+  "guard_tests": {
+    "passed": 19,
+    "total": 19,
+    "results": [
+      {
+        "case": "edit",
+        "passed": true,
+        "manifest": {
+          "base_commit": "8f95ce6ea9f8a70f32ef64975c83d09b3bbe2bf4",
+          "editor_pin": "3ef8a306a3a7c938c01a589176ce0d526a2b6cb2",
+          "compiler_source_sha256": "1407a0cf042de585c5907b3a1d33459916b533cc0eb77e71bdf28e31e4170e6a",
+          "compiler_executable_sha256": "189c965ea6fb8948aec87bdd0a7bcb430db1c430987c0911faacf4852a23e6b4",
+          "map": "FabPortVeylan",
+          "source": "games/tbs/src/map/fab_port_veylan/map.txt",
+          "source_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+          "spec_sha256": "c11f058d1d1cc7c9ed78951d1c21a17769416307bbfec960297287da409b08f6",
+          "changed": true,
+          "editor_would_reformat": true,
+          "staged_sha256": "bb14f611161cefbe755ccc33321a3f296c0f9f57dbaa50f8e3a1af04b671591f",
+          "compiled_before_sha256": "fbb1c43b7b85f1a7cf4cf190cdb68a3bf5a99141b52a989ab9d7c7d2a83ee69b",
+          "compiled_after_sha256": "cb2e53fd8f524ed1aa5c0aea31645119a5c7332060399b0d92710546c6667a88",
+          "behavior_records_preserved": 16384,
+          "shape_records_preserved": 16384,
+          "resolved_edits": [
+            {
+              "x": 12,
+              "y": 19,
+              "old": 478,
+              "new": 2
+            }
+          ],
+          "palette_read_only": {
+            "path": "games/tbs/src/map/fab_port_veylan/palette.png",
+            "colors": 224,
+            "map_users": [
+              "FabPortVeylan"
+            ]
+          },
+          "approval": "diagnostic staging only; reconcile with Map Factory spec, audit artwork/priority/collision and run native tests before installation"
+        }
+      },
+      {
+        "case": "noop",
+        "passed": true,
+        "manifest": {
+          "base_commit": "8f95ce6ea9f8a70f32ef64975c83d09b3bbe2bf4",
+          "editor_pin": "3ef8a306a3a7c938c01a589176ce0d526a2b6cb2",
+          "compiler_source_sha256": "1407a0cf042de585c5907b3a1d33459916b533cc0eb77e71bdf28e31e4170e6a",
+          "compiler_executable_sha256": "189c965ea6fb8948aec87bdd0a7bcb430db1c430987c0911faacf4852a23e6b4",
+          "map": "FabPortVeylan",
+          "source": "games/tbs/src/map/fab_port_veylan/map.txt",
+          "source_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+          "spec_sha256": "c11f058d1d1cc7c9ed78951d1c21a17769416307bbfec960297287da409b08f6",
+          "changed": false,
+          "editor_would_reformat": true,
+          "staged_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+          "compiled_before_sha256": "fbb1c43b7b85f1a7cf4cf190cdb68a3bf5a99141b52a989ab9d7c7d2a83ee69b",
+          "compiled_after_sha256": "fbb1c43b7b85f1a7cf4cf190cdb68a3bf5a99141b52a989ab9d7c7d2a83ee69b",
+          "behavior_records_preserved": 16384,
+          "shape_records_preserved": 16384,
+          "resolved_edits": [],
+          "palette_read_only": {
+            "path": "games/tbs/src/map/fab_port_veylan/palette.png",
+            "colors": 224,
+            "map_users": [
+              "FabPortVeylan"
+            ]
+          },
+          "approval": "diagnostic staging only; reconcile with Map Factory spec, audit artwork/priority/collision and run native tests before installation"
+        }
+      },
+      {
+        "case": "wrong_editor",
+        "passed": true,
+        "rejection": "unreviewed editor module"
+      },
+      {
+        "case": "unknown_compiler",
+        "passed": true,
+        "rejection": "unknown compiler source"
+      },
+      {
+        "case": "output_inside_source",
+        "passed": true,
+        "rejection": "output overlaps game checkout"
+      },
+      {
+        "case": "existing_output",
+        "passed": true,
+        "rejection": "output must be a new directory"
+      },
+      {
+        "case": "unsupported_map",
+        "passed": true,
+        "rejection": "map not in pilot allowlist"
+      },
+      {
+        "case": "collision",
+        "passed": true,
+        "rejection": "art-only"
+      },
+      {
+        "case": "height",
+        "passed": true,
+        "rejection": "art-only"
+      },
+      {
+        "case": "reserved_coast",
+        "passed": true,
+        "rejection": "reserved waterfront"
+      },
+      {
+        "case": "upper_plane",
+        "passed": true,
+        "rejection": "outside ground plane"
+      },
+      {
+        "case": "protected_entrance",
+        "passed": true,
+        "rejection": "protected entrance"
+      },
+      {
+        "case": "trigger",
+        "passed": true,
+        "rejection": "not ordinary flat ground"
+      },
+      {
+        "case": "elevation",
+        "passed": true,
+        "rejection": "not ordinary flat ground"
+      },
+      {
+        "case": "stale_block",
+        "passed": true,
+        "rejection": "stale expected block"
+      },
+      {
+        "case": "priority",
+        "passed": true,
+        "rejection": "layer/priority flags"
+      },
+      {
+        "case": "unknown_metatile",
+        "passed": true,
+        "rejection": "unknown metatile"
+      },
+      {
+        "case": "duplicate",
+        "passed": true,
+        "rejection": "duplicate edit"
+      },
+      {
+        "case": "boolean",
+        "passed": true,
+        "rejection": "edit values must be integers"
+      }
+    ]
+  },
+  "map_factory": {
+    "status": "passed",
+    "reachable_cells": 567,
+    "targets": 43,
+    "structural": 0,
+    "prefab_damage": 0,
+    "manual_edits": 0
+  },
+  "ashcol": {
+    "map": "Field_FabPortVeylan",
+    "static_findings": 59,
+    "native_probes_this_round": 0
+  },
+  "editor_checker": {
+    "maps_loaded": 285,
+    "scenes_loaded": 312,
+    "total": 244,
+    "editor_marked_original": 243,
+    "nonoriginal": 1,
+    "counts": [
+      {
+        "severity": "error",
+        "kind": "world-unreadable",
+        "count": 1
+      },
+      {
+        "severity": "info",
+        "kind": "door-fallback",
+        "count": 5
+      },
+      {
+        "severity": "warning",
+        "kind": "chest-empty",
+        "count": 21
+      },
+      {
+        "severity": "warning",
+        "kind": "chest-refills",
+        "count": 9
+      },
+      {
+        "severity": "warning",
+        "kind": "chest-shared-flag",
+        "count": 1
+      },
+      {
+        "severity": "warning",
+        "kind": "door-no-arrival",
+        "count": 1
+      },
+      {
+        "severity": "warning",
+        "kind": "door-nowhere",
+        "count": 206
+      }
+    ],
+    "blocking_compatibility_error": "world.py parse_blocks: ValueError invalid literal for int() with base 16: '-'",
+    "no_veylan_issues": true,
+    "caution": "Original classification is relative to editor baseline, not evidence that warnings are safe or false positives."
+  },
+  "production_build": {
+    "new_build": false,
+    "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+    "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+    "matches_round250": true
+  },
+  "fresh_archive_repatch_and_retest": true,
+  "production_source_changes": false
+}

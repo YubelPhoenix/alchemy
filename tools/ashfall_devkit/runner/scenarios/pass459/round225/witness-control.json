@@ -1,0 +1,57 @@
+{
+  "name": "witness-control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      408,
+      380
+    ],
+    "flags": [
+      "0xa6c",
+      "0xa6d",
+      "0xa6e",
+      "0xa27",
+      "0xb02"
+    ],
+    "clear": [
+      "0xa2e"
+    ],
+    "coins": 140
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "coins": 140,
+        "flags": {
+          "0xa6e": 1,
+          "0xa2e": 0
+        }
+      }
+    }
+  ]
+}

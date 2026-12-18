@@ -1,0 +1,176 @@
+{
+  "scenario": "archive",
+  "rom_sha256": "5df3f456c4bea41ed690fda37c6a4af618e73ad834b905e94f0acd83bbe8b525",
+  "elf_sha256": "9b66d3d85691ad3b1e17f23759d9915a14d5583376d6a53c5a9d3733cc27bbac",
+  "scenario_sha256": "841b93e929f8fa8f2dc283f2a6d2fff33ebb030cdf2e0d85143cd6f268a24cee",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn09",
+    "entrance": 1,
+    "xz": [
+      104,
+      124
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9b"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.25
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "A",
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "dialogue"
+      },
+      "file": "dialogue.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "free": true,
+        "reject_menu": true
+      },
+      "presses": 2
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVarethIn09",
+          "flags": {
+            "0xb9b": 1,
+            "0xb9c": 1,
+            "0xb9d": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb9b": 1,
+          "0xb9c": 1,
+          "0xb9d": 0
+        },
+        "scene": 304,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 872,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 119.51750183105469,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "resolved"
+      },
+      "file": "resolved.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/docs/maritime-redevelopment/round221/native-tests/archive.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 304,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 104.0,
+    "y": 0.0,
+    "z": 124.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 5,
+    "state": {
+      "flags": {},
+      "scene": 304,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 872,
+      "x": 104.0,
+      "y": 0.0,
+      "z": 119.51750183105469,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "d88293567cec1eeba20c59efca34275d29dbeec82fa793d4768c51bb3eb3573c",
+    "inputs": 40
+  }
+}

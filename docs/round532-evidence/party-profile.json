@@ -1,0 +1,205 @@
+{
+  "classification": "synthetic diagnostic inputs; NOT natural acquisition or balance approval",
+  "level": 30,
+  "djinn_per_hero": 3,
+  "djinn_by_member": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "seed": 457,
+  "rom_sha256": "2d12404260a1a7955a7045734a20508bd170bc69766fc5623cf423fadf14c0b2",
+  "source_sha256": "c7bdb817159da358f092a826ea3424b726c468196c4dbe657661316432f2dc64",
+  "output_sha256": "aa0c99ad76b2f88738a865269338e633e14a9f1e8d7b54517d4a9ac2e5472d95",
+  "party": [
+    {
+      "unit": 0,
+      "name": "Isaac",
+      "inherited_level": 1,
+      "level": 30,
+      "base_stats": [
+        273,
+        98,
+        141,
+        59,
+        127,
+        3
+      ],
+      "derived_stats": {
+        "hp": 422,
+        "pp": 87,
+        "attack": 340,
+        "defense": 207,
+        "agility": 130,
+        "luck": 4,
+        "hp_regen": 8,
+        "pp_regen": 0,
+        "turns": 1
+      },
+      "class_id": 2,
+      "element_levels": [
+        84,
+        3,
+        1,
+        2
+      ],
+      "djinn_masks": [
+        7,
+        0,
+        0,
+        0
+      ],
+      "inventory": [
+        521,
+        596,
+        636,
+        663,
+        6326,
+        2234,
+        2237
+      ]
+    },
+    {
+      "unit": 1,
+      "name": "Garet",
+      "inherited_level": 1,
+      "level": 30,
+      "base_stats": [
+        311,
+        96,
+        118,
+        73,
+        96,
+        2
+      ],
+      "derived_stats": {
+        "hp": 370,
+        "pp": 108,
+        "attack": 329,
+        "defense": 156,
+        "agility": 117,
+        "luck": 3,
+        "hp_regen": 0,
+        "pp_regen": 0,
+        "turns": 1
+      },
+      "class_id": 11,
+      "element_levels": [
+        1,
+        2,
+        84,
+        3
+      ],
+      "djinn_masks": [
+        0,
+        0,
+        7,
+        0
+      ],
+      "inventory": [
+        518,
+        594,
+        635,
+        664,
+        6326,
+        2234,
+        2237
+      ]
+    },
+    {
+      "unit": 2,
+      "name": "Ivan",
+      "inherited_level": 4,
+      "level": 30,
+      "base_stats": [
+        215,
+        141,
+        99,
+        46,
+        150,
+        4
+      ],
+      "derived_stats": {
+        "hp": 222,
+        "pp": 223,
+        "attack": 189,
+        "defense": 123,
+        "agility": 296,
+        "luck": 7,
+        "hp_regen": 0,
+        "pp_regen": 3,
+        "turns": 1
+      },
+      "class_id": 21,
+      "element_levels": [
+        2,
+        1,
+        3,
+        84
+      ],
+      "djinn_masks": [
+        0,
+        0,
+        0,
+        7
+      ],
+      "inventory": [
+        575,
+        624,
+        654,
+        682,
+        6326,
+        2234,
+        2237
+      ]
+    },
+    {
+      "unit": 3,
+      "name": "Mia",
+      "inherited_level": 10,
+      "level": 30,
+      "base_stats": [
+        257,
+        136,
+        104,
+        57,
+        115,
+        5
+      ],
+      "derived_stats": {
+        "hp": 314,
+        "pp": 204,
+        "attack": 229,
+        "defense": 183,
+        "agility": 126,
+        "luck": 9,
+        "hp_regen": 10,
+        "pp_regen": 0,
+        "turns": 1
+      },
+      "class_id": 31,
+      "element_levels": [
+        3,
+        84,
+        2,
+        1
+      ],
+      "djinn_masks": [
+        0,
+        7,
+        0,
+        0
+      ],
+      "inventory": [
+        576,
+        625,
+        653,
+        683,
+        6326,
+        2234,
+        2237
+      ]
+    }
+  ]
+}

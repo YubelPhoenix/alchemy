@@ -1,0 +1,43 @@
+{
+ "library": "docs/maritime-redevelopment/round240/sepulcher/sepulcher.tsv",
+ "terrains": {
+  "void": {
+   "source": "map_191",
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ]
+  }
+ },
+ "prefabs": {
+  "pair": {
+   "source": "map_191",
+   "rect": [
+    12,
+    12,
+    2,
+    1
+   ],
+   "tags": [
+    "prop"
+   ],
+   "mask": null
+  },
+  "statue": {
+   "source": "map_191",
+   "rect": [
+    25,
+    5,
+    1,
+    2
+   ],
+   "tags": [
+    "prop"
+   ],
+   "mask": null
+  }
+ },
+ "sheet": "docs/round503-evidence/curated-props.png"
+}

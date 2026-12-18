@@ -1,0 +1,16 @@
+anim	frame 16 12, frame 17 12, frame 18 12, loop
+anim	frame 0 12, frame 1 12, frame 2 12, loop
+anim	frame 0 12, frame 1 12, frame 2 12, loop
+anim	frame 13 12, frame 14 12, frame 15 12, loop
+anim	frame 0 12, frame 1 12, frame 2 12, loop
+anim	frame 0 12, frame 1 12, frame 2 12, loop
+anim	frame 0 12, frame 1 12, frame 2 12, loop
+anim	frame 12 31, hold
+anim	frame 0 12, frame 1 12, frame 2 12, loop
+anim	frame 3 3, frame 4 4, frame 5 5, play 1
+anim	frame 6 3, frame 7 4, frame 8 5, play 1
+anim	frame 9 8, frame 10 8, frame 11 10, frame 12 31, hold
+anim	frame 3 3, frame 4 4, frame 5 5, play 3
+anim	frame 6 3, frame 7 4, frame 8 5, play 3
+anim	frame 3 3, frame 4 4, frame 5 5, play 0
+anim	frame 6 3, frame 7 4, frame 8 5, play 0

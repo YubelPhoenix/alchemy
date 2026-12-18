@@ -1,0 +1,1 @@
+{"scenario": "R370 contact-south", "ok": false, "error": "until {'flags': {'0xa24': 1}} not reached in 50 presses: ['flag 0xa24 != 1']"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

@@ -1,0 +1,142 @@
+{
+  "name": "round166-veylan-supplies-purchase",
+  "requires_symbols": [
+    "SceneId_NorthroadPortVeylan",
+    "SceneId_NorthroadVeylanNetmaker"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 4,
+    "xz": [
+      56,
+      200
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xb4"
+      ]
+    },
+    {
+      "remember_coins": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "walk_to": [
+        56,
+        180
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadVeylanNetmaker"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "walk_to": [
+        136,
+        88
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadVeylanNetmaker"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "resident-dialogue"
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "offer"
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "shop-welcome"
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "shop-command"
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "buy-list"
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "quantity"
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "purchase-response"
+    },
+    {
+      "expect": {
+        "coins": 90,
+        "item_delta": {
+          "0xb4": 1
+        }
+      }
+    },
+    {
+      "press": "B",
+      "wait": 1,
+      "times": 4
+    },
+    {
+      "free": true,
+      "max": 6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanNetmaker",
+        "dialogue": "closed",
+        "coins": 90,
+        "item_delta": {
+          "0xb4": 1
+        },
+        "flags": {
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "shot": "control-returned"
+    }
+  ]
+}

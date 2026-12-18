@@ -1,0 +1,171 @@
+{
+  "name": "GaolDetention_RescueScene",
+  "doc": "The isolated prisoner leaves through the opened north passage for the treatment room. After arriving, the prisoner opens the east return passage; existing source handles packed gate state.",
+  "map": "Field_FabGaolDetention",
+  "actors": [
+    "DETENTION_PRISONER"
+  ],
+  "beats": [
+    {
+      "face": "DETENTION_PRISONER",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "DETENTION_PRISONER",
+      "msg": "MsgGaolDetentionPrisoner"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "DETENTION_PRISONER",
+      "msg": "MsgGaolDetentionPrisonerRoute"
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        152,
+        104
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        152,
+        56
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        184,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        216,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        248,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        280,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        312,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        344,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        376,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        408,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        440,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        472,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        504,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        536,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        552,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        552,
+        120
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        584,
+        152
+      ],
+      "speed": 1
+    },
+    {
+      "face": "DETENTION_PRISONER",
+      "dir": "SOUTH"
+    }
+  ],
+  "positions": {
+    "DETENTION_PRISONER": [
+      152,
+      168
+    ]
+  }
+}

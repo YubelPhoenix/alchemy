@@ -1,0 +1,859 @@
+{
+  "town": "Alderwatch",
+  "row": 196,
+  "map": "alderwatch/exterior",
+  "label": "Field_Alderwatch_Exterior",
+  "scenes": [
+    "Alderwatch"
+  ],
+  "exterior": true,
+  "bounds": [
+    0,
+    0,
+    36,
+    41
+  ],
+  "edge_count": 150,
+  "edge_kinds": {
+    "blocked": 148,
+    "event": 2
+  },
+  "edge_nonblocked": [
+    {
+      "cell": [
+        19,
+        40
+      ],
+      "kind": "event",
+      "behavior": 1
+    },
+    {
+      "cell": [
+        20,
+        40
+      ],
+      "kind": "event",
+      "behavior": 1
+    }
+  ],
+  "findings": [
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 7,
+      "gz": 34,
+      "metatile": 195,
+      "similarity": 0.914,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 30,
+      "gz": 7,
+      "metatile": 116,
+      "similarity": 0.91,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 32,
+      "gz": 14,
+      "metatile": 116,
+      "similarity": 0.887,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 30,
+      "gz": 35,
+      "metatile": 618,
+      "similarity": 0.836,
+      "walkable_neighbours": 3,
+      "why": "blocked cell art matches an adjacent walkable cell (84%); 3 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 32,
+      "gz": 16,
+      "metatile": 128,
+      "similarity": 0.824,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (82%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 33,
+      "gz": 36,
+      "metatile": 532,
+      "similarity": 0.801,
+      "walkable_neighbours": 3,
+      "why": "blocked cell art matches an adjacent walkable cell (80%); 3 walkable neighbours"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 28,
+      "gz": 3,
+      "run": 4,
+      "axis": "z",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 29,
+      "gz": 3,
+      "run": 5,
+      "axis": "z",
+      "why": "5 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 1,
+      "gz": 7,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 7,
+      "run": 4,
+      "axis": "x",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 32,
+      "gz": 7,
+      "metatile": 23,
+      "why": "metatile 23 is walkable in 77/115 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 8,
+      "run": 6,
+      "axis": "x",
+      "why": "6 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 33,
+      "gz": 8,
+      "metatile": 115,
+      "why": "metatile 115 is walkable in 18/24 placements but blocked here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 9,
+      "run": 3,
+      "axis": "z",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 1,
+      "gz": 10,
+      "run": 3,
+      "axis": "z",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 23,
+      "gz": 10,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 32,
+      "gz": 11,
+      "metatile": 113,
+      "why": "metatile 113 is walkable in 14/23 placements but blocked here",
+      "walkable_neighbours": 2,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 14,
+      "metatile": 35,
+      "why": "metatile 35 is walkable in 15/29 placements but blocked here",
+      "walkable_neighbours": 2,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 14,
+      "metatile": 23,
+      "why": "metatile 23 is walkable in 77/115 placements but blocked here",
+      "walkable_neighbours": 2,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 5,
+      "gz": 15,
+      "metatile": 99,
+      "why": "metatile 99 is walkable in 11/21 placements but blocked here",
+      "walkable_neighbours": 3,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 8,
+      "gz": 17,
+      "metatile": 113,
+      "why": "metatile 113 is walkable in 14/23 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 14,
+      "gz": 17,
+      "metatile": 35,
+      "why": "metatile 35 is walkable in 15/29 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 7,
+      "gz": 18,
+      "metatile": 99,
+      "why": "metatile 99 is walkable in 11/21 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 9,
+      "gz": 19,
+      "metatile": 66,
+      "why": "metatile 66 is walkable in 11/17 placements but blocked here",
+      "walkable_neighbours": 2,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 11,
+      "gz": 19,
+      "run": 3,
+      "axis": "z",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 8,
+      "gz": 28,
+      "metatile": 35,
+      "why": "metatile 35 is walkable in 15/29 placements but blocked here",
+      "walkable_neighbours": 2,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 33,
+      "gz": 28,
+      "metatile": 99,
+      "why": "metatile 99 is walkable in 11/21 placements but blocked here",
+      "walkable_neighbours": 3,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 16,
+      "gz": 29,
+      "metatile": 104,
+      "why": "metatile 104 is walkable in 16/26 placements but blocked here",
+      "walkable_neighbours": 4,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 10,
+      "gz": 35,
+      "metatile": 113,
+      "why": "metatile 113 is walkable in 14/23 placements but blocked here",
+      "walkable_neighbours": 2,
+      "also": [
+        "H6_blocked_but_art_matches_open_neighbour"
+      ]
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 10,
+      "gz": 36,
+      "metatile": 66,
+      "similarity": 0.926,
+      "why": "blocked cell collinear with flagged cell (10,35); art 93% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 3,
+      "gz": 13,
+      "metatile": 106,
+      "similarity": 0.836,
+      "why": "blocked cell collinear with flagged cell (3,14); art 84% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 32,
+      "gz": 12,
+      "metatile": 116,
+      "similarity": 0.809,
+      "why": "blocked cell collinear with flagged cell (32,11); art 81% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 9,
+      "gz": 20,
+      "metatile": 195,
+      "similarity": 0.801,
+      "why": "blocked cell collinear with flagged cell (9,19); art 80% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 8,
+      "gz": 33,
+      "metatile": 378,
+      "similarity": 0.785,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 10,
+      "gz": 19,
+      "metatile": 316,
+      "similarity": 0.781,
+      "why": "blocked cell collinear with flagged cell (9,19); art 78% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 31,
+      "gz": 36,
+      "metatile": 548,
+      "similarity": 0.777,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (78%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 27,
+      "metatile": 128,
+      "similarity": 0.766,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (77%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 25,
+      "gz": 24,
+      "metatile": 415,
+      "similarity": 0.734,
+      "walkable_neighbours": 4,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 4 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 3,
+      "gz": 16,
+      "metatile": 263,
+      "similarity": 0.73,
+      "why": "blocked cell collinear with flagged cell (4,16); art 73% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 4,
+      "gz": 16,
+      "metatile": 263,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 5,
+      "gz": 16,
+      "metatile": 263,
+      "similarity": 0.73,
+      "why": "blocked cell collinear with flagged cell (5,15); art 73% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 10,
+      "gz": 17,
+      "metatile": 263,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 17,
+      "gz": 25,
+      "metatile": 434,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 5,
+      "gz": 27,
+      "metatile": 263,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 9,
+      "gz": 33,
+      "metatile": 263,
+      "similarity": 0.73,
+      "why": "blocked cell collinear with flagged cell (8,33); art 73% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 36,
+      "metatile": 532,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 12,
+      "gz": 36,
+      "metatile": 263,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 13,
+      "gz": 36,
+      "metatile": 263,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 14,
+      "gz": 36,
+      "metatile": 434,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 15,
+      "gz": 36,
+      "metatile": 263,
+      "similarity": 0.73,
+      "walkable_neighbours": 3,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 3 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 23,
+      "gz": 36,
+      "metatile": 263,
+      "similarity": 0.73,
+      "walkable_neighbours": 3,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 3 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 25,
+      "gz": 36,
+      "metatile": 206,
+      "similarity": 0.73,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 23,
+      "gz": 31,
+      "metatile": 532,
+      "similarity": 0.727,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 24,
+      "gz": 36,
+      "metatile": 492,
+      "similarity": 0.723,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (72%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 32,
+      "gz": 34,
+      "metatile": 309,
+      "similarity": 0.719,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (72%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 13,
+      "gz": 17,
+      "metatile": 263,
+      "similarity": 0.672,
+      "why": "blocked cell collinear with flagged cell (14,17); art 67% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 26,
+      "gz": 36,
+      "metatile": 100,
+      "similarity": 0.652,
+      "why": "blocked cell collinear with flagged cell (25,36); art 65% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 31,
+      "gz": 16,
+      "metatile": 100,
+      "similarity": 0.648,
+      "why": "blocked cell collinear with flagged cell (32,16); art 65% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 4,
+      "gz": 27,
+      "metatile": 206,
+      "similarity": 0.645,
+      "why": "blocked cell collinear with flagged cell (5,27); art 64% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 24,
+      "gz": 31,
+      "metatile": 532,
+      "similarity": 0.605,
+      "why": "blocked cell collinear with flagged cell (23,31); art 61% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 29,
+      "gz": 7,
+      "metatile": 115,
+      "similarity": 0.559,
+      "why": "blocked cell collinear with flagged cell (30,7); art 56% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 33,
+      "gz": 7,
+      "metatile": 117,
+      "similarity": 0.559,
+      "why": "blocked cell collinear with flagged cell (32,7); art 56% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 9,
+      "gz": 17,
+      "metatile": 117,
+      "similarity": 0.559,
+      "why": "blocked cell collinear with flagged cell (8,17); art 56% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 8,
+      "gz": 18,
+      "metatile": 117,
+      "similarity": 0.559,
+      "why": "blocked cell collinear with flagged cell (8,17); art 56% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 30,
+      "gz": 36,
+      "metatile": 622,
+      "similarity": 0.551,
+      "why": "blocked cell collinear with flagged cell (30,35); art 55% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 31,
+      "gz": 37,
+      "metatile": 623,
+      "similarity": 0.551,
+      "why": "blocked cell collinear with flagged cell (31,36); art 55% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 33,
+      "gz": 35,
+      "metatile": 138,
+      "similarity": 0.539,
+      "why": "blocked cell collinear with flagged cell (33,36); art 54% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 16,
+      "gz": 25,
+      "metatile": 433,
+      "similarity": 0.387,
+      "why": "blocked cell collinear with flagged cell (17,25); art 39% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 6,
+      "gz": 27,
+      "metatile": 466,
+      "similarity": 0.359,
+      "why": "blocked cell collinear with flagged cell (5,27); art 36% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 17,
+      "metatile": 101,
+      "similarity": 0.324,
+      "why": "blocked cell collinear with flagged cell (10,17); art 32% like an open neighbour"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 3,
+      "gz": 15,
+      "cells": 5,
+      "why": "5-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 9,
+      "gz": 18,
+      "cells": 2,
+      "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 8,
+      "gz": 19,
+      "cells": 2,
+      "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 12,
+      "gz": 19,
+      "cells": 2,
+      "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 31,
+      "gz": 19,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 2,
+      "gz": 22,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 22,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 1,
+      "gz": 26,
+      "cells": 4,
+      "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 5,
+      "gz": 28,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 34,
+      "gz": 28,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H2_walkable_but_same_art_blocked",
+      "cls": "heuristic",
+      "gx": 15,
+      "gz": 31,
+      "metatile": 309,
+      "why": "metatile 309 is blocked in 4/5 placements but walkable here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 6,
+      "gz": 32,
+      "cells": 4,
+      "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 8,
+      "gz": 32,
+      "cells": 2,
+      "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 34,
+      "gz": 32,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H2_walkable_but_same_art_blocked",
+      "cls": "heuristic",
+      "gx": 19,
+      "gz": 38,
+      "metatile": 0,
+      "why": "metatile 0 is blocked in 214/216 placements but walkable here",
+      "walkable_neighbours": 3
+    },
+    {
+      "kind": "H2_walkable_but_same_art_blocked",
+      "cls": "heuristic",
+      "gx": 20,
+      "gz": 38,
+      "metatile": 0,
+      "why": "metatile 0 is blocked in 214/216 placements but walkable here",
+      "walkable_neighbours": 3
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 29,
+    "heuristic": 57
+  },
+  "status": "static-only"
+}

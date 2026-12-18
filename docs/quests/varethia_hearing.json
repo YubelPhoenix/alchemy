@@ -1,0 +1,243 @@
+{
+  "id": "varethia_hearing",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_eldermere_levy.inc",
+  "flags": [
+    "filed",
+    "archive",
+    "admitted"
+  ],
+  "messages": {
+    "no_petition": "The hearing is for those who have lost grain to both seals. Bring word from Eldermere.",
+    "named": "Two names, freely given. The miller and his neighbor may testify. I will not send their names to the garrison.",
+    "sealed": "An unsigned petition? The court will want proof beyond the copy. Ask the keeper of the royal tomb rolls.",
+    "filed": "The hearing is still open. The old tomb rolls may prove which seal came first.",
+    "archive_locked": "The old rolls are not for idle eyes. Speak to the registrar first.",
+    "archive": "Here is the coronation roll. The king named no successor. This seal was made after his burial.",
+    "archive_again": "The wax bears the wrong year. Keep that in mind when you reach Dunrath.",
+    "admit_named": "Their testimony suffices. Take a writ for Dunrath. The king named no heir. The second seal was made after his burial.",
+    "admit_sealed": "The dates prove enough. We can challenge the levy without exposing the miller. Take a writ for Dunrath.",
+    "after": "The writ stands. Find the royal records at Dunrath. Be careful what you tell the captain."
+  },
+  "npcs": [
+    {
+      "name": "registrar",
+      "table": "sNorthroadCaerVarethIn08Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "admitted"
+          },
+          "script": [
+            {
+              "say": "after"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "filed"
+              },
+              {
+                "any": [
+                  {
+                    "flag": "archive"
+                  },
+                  {
+                    "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+                  }
+                ]
+              }
+            ]
+          },
+          "script": [
+            {
+              "if": {
+                "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+              },
+              "then": [
+                {
+                  "say": "admit_named"
+                }
+              ],
+              "else": [
+                {
+                  "say": "admit_sealed"
+                }
+              ]
+            },
+            {
+              "set": "admitted"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "filed"
+          },
+          "script": [
+            {
+              "say": "filed"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "FLAG_ELDERMERE_LEVY_RESOLVED"
+          },
+          "script": [
+            {
+              "set": "filed"
+            },
+            {
+              "if": {
+                "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+              },
+              "then": [
+                {
+                  "say": "named"
+                },
+                {
+                  "say": "admit_named"
+                },
+                {
+                  "set": "admitted"
+                }
+              ],
+              "else": [
+                {
+                  "say": "sealed"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "say": "no_petition"
+        }
+      ]
+    },
+    {
+      "name": "rollkeeper",
+      "table": "sNorthroadCaerVarethIn09Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "archive"
+          },
+          "script": [
+            {
+              "say": "archive_again"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "filed"
+          },
+          "script": [
+            {
+              "say": "archive"
+            },
+            {
+              "set": "archive"
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "say": "archive_locked"
+        }
+      ]
+    }
+  ],
+  "progression_review": {
+    "cases": [
+      {
+        "name": "named",
+        "flags": [],
+        "external_flags": [
+          "FLAG_ELDERMERE_LEVY_RESOLVED",
+          "FLAG_ELDERMERE_LEVY_NAMED"
+        ]
+      },
+      {
+        "name": "sealed",
+        "flags": [],
+        "external_flags": [
+          "FLAG_ELDERMERE_LEVY_RESOLVED"
+        ]
+      },
+      {
+        "name": "legacy_named",
+        "flags": [
+          "filed"
+        ],
+        "external_flags": [
+          "FLAG_ELDERMERE_LEVY_RESOLVED",
+          "FLAG_ELDERMERE_LEVY_NAMED"
+        ]
+      },
+      {
+        "name": "legacy_sealed",
+        "flags": [
+          "filed",
+          "archive"
+        ],
+        "external_flags": [
+          "FLAG_ELDERMERE_LEVY_RESOLVED"
+        ]
+      },
+      {
+        "name": "unearned",
+        "flags": [],
+        "external_flags": []
+      }
+    ],
+    "goals": {
+      "admitted": {
+        "flag": "admitted"
+      },
+      "no_petition": {
+        "not_flag": "FLAG_ELDERMERE_LEVY_RESOLVED"
+      }
+    },
+    "invariants": [
+      {
+        "if": {
+          "flag": "admitted"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "filed"
+            },
+            {
+              "flag": "FLAG_ELDERMERE_LEVY_RESOLVED"
+            },
+            {
+              "any": [
+                {
+                  "flag": "archive"
+                },
+                {
+                  "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "award_limits": {
+      "coins": 0
+    }
+  }
+}

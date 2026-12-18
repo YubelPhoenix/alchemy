@@ -1,0 +1,14 @@
+{
+  "name": "R375_imil_justin_trust",
+  "doc": "Existing scene branch only; parent owns actual flag/trigger selection and Mind Read presentation. Exact dialogue/actor review; no new scene.",
+  "actors": [
+    "ACTOR_JUSTIN",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_JUSTIN",
+      "msg": "MsgImilTheseFolkOkayTheyDont"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "rom_sha256": "54f0886001264d7f64b816bdd22ee7115facdc047dd88ff28607616b21beaa21",
+  "elf_sha256": "3d1a8a533bfe58fb42dd5f94ad094eb54f84c19f1a326384e4cc655103dc69b8",
+  "sampled_frames": 223,
+  "capture": "actual headless libmGBA 0.10.5 framebuffer; sampled accelerated playback with native frame numbers",
+  "checks": [
+    {
+      "session": 0,
+      "frame": 863,
+      "step": 4,
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1326,
+      "step": 12,
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1440,
+      "step": 15,
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1835,
+      "step": 24,
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 2223,
+      "step": 32,
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 7538,
+      "step": 38,
+      "rgb_match": true
+    }
+  ]
+}

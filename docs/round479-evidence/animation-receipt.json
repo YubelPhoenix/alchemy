@@ -1,0 +1,10 @@
+{
+  "samples": 127,
+  "rgb_exact": 8,
+  "stride": 6,
+  "rom_sha256": "6c3e50c6178245e0ffad5714d835414c9a39057062f7177a8f3422750db20728",
+  "clip_frames": [
+    790,
+    1546
+  ]
+}

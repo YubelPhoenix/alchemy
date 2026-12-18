@@ -1,0 +1,200 @@
+{
+  "name": "R549 elevated gallery retaining wall controls",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF2",
+    "entrance": 1,
+    "xz": [
+      88,
+      472
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8",
+      "0xba9",
+      "0xbaa"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "walk_to": [
+        88,
+        376
+      ],
+      "map": "fab_sepulcher_f2",
+      "tol": 3,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        88,
+        312
+      ],
+      "map": "fab_sepulcher_f2",
+      "tol": 3,
+      "budget": 180
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "z": {
+          "min": 304,
+          "max": 316
+        }
+      }
+    },
+    {
+      "shot": "north-retaining"
+    },
+    {
+      "walk_to": [
+        72,
+        344
+      ],
+      "map": "fab_sepulcher_f2",
+      "tol": 3,
+      "budget": 180
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.7,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "x": {
+          "min": 64,
+          "max": 76
+        }
+      }
+    },
+    {
+      "shot": "west-retaining"
+    },
+    {
+      "walk_to": [
+        104,
+        376
+      ],
+      "map": "fab_sepulcher_f2",
+      "tol": 3,
+      "budget": 180
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "x": {
+          "min": 100,
+          "max": 112
+        }
+      }
+    },
+    {
+      "shot": "east-retaining"
+    },
+    {
+      "walk_to": [
+        72,
+        392
+      ],
+      "map": "fab_sepulcher_f2",
+      "tol": 3,
+      "budget": 180
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.7,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "z": {
+          "min": 388,
+          "max": 400
+        }
+      }
+    },
+    {
+      "shot": "south-retaining"
+    },
+    {
+      "walk_to": [
+        88,
+        472
+      ],
+      "map": "fab_sepulcher_f2",
+      "tol": 3,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "flags": {
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        }
+      }
+    },
+    {
+      "shot": "safe-return"
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "scenario": "R493 court-from-street",
+  "rom_sha256": "5c3e28743964f37d1ddfae7a5b63a6ff01211363156a9ce8c1b34ed9a74eabe3",
+  "elf_sha256": "79f87a558f498119f3d6b6615e9467a4dd2bea4d51674689564c41068e487457",
+  "scenario_sha256": "208198bb5b8d046e50bc6bcb3fdb070607f407e01a3af5ce482d8c8ac7d80407",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "xz": [
+      232,
+      232
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "walk_to": [
+          184,
+          232
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 713,
+        "x": 186.45440673828125,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          232,
+          232
+        ],
+        [
+          231,
+          197,
+          232
+        ],
+        [
+          231,
+          189,
+          232
+        ],
+        [
+          231,
+          186,
+          232
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          120,
+          232
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 831,
+        "x": 122.3685302734375,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          186,
+          232
+        ],
+        [
+          231,
+          152,
+          232
+        ],
+        [
+          231,
+          129,
+          232
+        ],
+        [
+          231,
+          124,
+          232
+        ],
+        [
+          231,
+          122,
+          232
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          120,
+          184
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 940,
+        "x": 122.3685302734375,
+        "y": 16.0,
+        "z": 186.1346435546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          122,
+          232
+        ],
+        [
+          231,
+          122,
+          207
+        ],
+        [
+          231,
+          122,
+          191
+        ],
+        [
+          231,
+          122,
+          188
+        ],
+        [
+          231,
+          122,
+          186
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "height": [
+            14,
+            18
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 940,
+        "x": 122.3685302734375,
+        "y": 16.0,
+        "z": 186.1346435546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "court-arrival"
+      },
+      "file": "court-arrival.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "walk_to": [
+          120,
+          232
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1063,
+        "x": 122.3685302734375,
+        "y": 0.0,
+        "z": 230.04278564453125,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          122,
+          186
+        ],
+        [
+          231,
+          122,
+          215
+        ],
+        [
+          231,
+          122,
+          221
+        ],
+        [
+          231,
+          122,
+          225
+        ],
+        [
+          231,
+          122,
+          229
+        ],
+        [
+          231,
+          122,
+          230
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "walk_to": [
+          184,
+          232
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1176,
+        "x": 181.4383087158203,
+        "y": 0.0,
+        "z": 230.04278564453125,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          122,
+          230
+        ],
+        [
+          231,
+          157,
+          230
+        ],
+        [
+          231,
+          175,
+          230
+        ],
+        [
+          231,
+          180,
+          230
+        ],
+        [
+          231,
+          181,
+          230
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "walk_to": [
+          232,
+          232
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1278,
+        "x": 229.7353973388672,
+        "y": 0.0,
+        "z": 230.04278564453125,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          181,
+          230
+        ],
+        [
+          231,
+          216,
+          230
+        ],
+        [
+          231,
+          227,
+          230
+        ],
+        [
+          231,
+          229,
+          230
+        ],
+        [
+          231,
+          230,
+          230
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "street-return"
+      },
+      "file": "street-return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round493/native/court-from-street/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 231,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 232.0,
+    "y": 0.0,
+    "z": 232.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 8,
+    "state": {
+      "flags": {},
+      "scene": 231,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1278,
+      "x": 229.7353973388672,
+      "y": 0.0,
+      "z": 230.04278564453125,
+      "facing": 0,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "36c588651b14db79b6d126c89cc4c8af848f506e67453c916850a7dbb8844a38",
+    "inputs": 80
+  }
+}

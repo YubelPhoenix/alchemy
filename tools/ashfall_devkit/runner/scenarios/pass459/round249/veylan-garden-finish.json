@@ -1,0 +1,210 @@
+{
+  "name": "Round249 Veylan garden corrected level, barriers and save persistence",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      248,
+      456
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "near": [
+          248,
+          456,
+          3
+        ],
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "foot-of-stairs"
+    },
+    {
+      "walk_to": [
+        248,
+        400
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "near": [
+          248,
+          400,
+          3
+        ]
+      }
+    },
+    {
+      "shot": "raised-garden"
+    },
+    {
+      "walk_to": [
+        216,
+        392
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "near": [
+          216,
+          392,
+          3
+        ]
+      }
+    },
+    {
+      "shot": "left-flower"
+    },
+    {
+      "walk_to": [
+        232,
+        392
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "near": [
+          232,
+          392,
+          3
+        ]
+      }
+    },
+    {
+      "shot": "left-grass"
+    },
+    {
+      "walk_to": [
+        280,
+        392
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "near": [
+          280,
+          392,
+          3
+        ]
+      }
+    },
+    {
+      "shot": "right-shrub"
+    },
+    {
+      "walk_to": [
+        248,
+        400
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.2,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ],
+        "outside": [
+          0,
+          0,
+          208,
+          480
+        ]
+      }
+    },
+    {
+      "shot": "west-barrier"
+    },
+    {
+      "walk_to": [
+        248,
+        400
+      ],
+      "tol": 3,
+      "budget": 40
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "height": [
+          31,
+          33
+        ],
+        "near": [
+          248,
+          400,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "garden-after-continue"
+    },
+    {
+      "walk_to": [
+        248,
+        456
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "returned-to-lower-road"
+    }
+  ]
+}

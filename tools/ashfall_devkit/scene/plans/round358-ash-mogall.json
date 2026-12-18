@@ -1,0 +1,79 @@
+{
+  "name": "MogallForest_AshEscortExchange",
+  "doc": "Optional post-escort contact; no rescue or escort mutation.",
+  "actors": [
+    "ACTOR_THIRD_AREA_ASH_JENNA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_ASH_JENNA_MOGALL_MET",
+  "beats": [
+    {
+      "face": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "msg": "MsgAshMogallOpening",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAshMogallIsaac",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "msg": "MsgAshMogallQuestion",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAshMogallAnswer",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "msg": "MsgAshMogallThreat",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAshMogallRefusal",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_THIRD_AREA_ASH_JENNA",
+      "dir": "EAST",
+      "frames": 12
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

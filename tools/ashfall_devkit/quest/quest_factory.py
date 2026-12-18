@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Ashfall Quest Factory: one quest config -> source, static checks and headless playthrough scenarios.
 
+  quest_factory.py connected PLAN.json REPO --json OUT   shared source-bound NPC model; no native completion
   quest_factory.py check CONFIG.json REPO --owner claude|gpt [--json OUT]   validate, generate in memory, lint; touches nothing
   quest_factory.py plan  CONFIG.json REPO --owner claude|gpt                the reviewable diff (quest_gen plan)
   quest_factory.py apply CONFIG.json REPO --owner claude|gpt                write it (an isolated worktree), all-or-nothing
@@ -73,13 +74,81 @@ def lint(cfg, g):
         if 'stage_' + st not in read_flags: warn.append(f'stage "{st}" is set but nothing tests it')
     for key, b in cfg.get('battles', {}).items():
         if key + '_won' not in read_flags: err.append(f'battle "{key}": nothing reacts to winning it')
+    err += unpaid_costs(cfg) + farmable(cfg)
     return err, warn
+
+def blocks_of(cfg):
+    for n in cfg['npcs']:
+        yield n['name'], n
+        if n.get('mind_read'): yield n['name'] + ' (Mind Read)', n['mind_read']
+
+def unpaid_costs(cfg):
+    """Coins or items taken where nothing on the way there made sure the party has them."""
+    out = []
+    def sure(c, have):
+        """What a true condition guarantees; `any` guarantees nothing."""
+        have = dict(have)
+        if 'coins_at_least' in c: have['coins'] = max(have.get('coins', 0), c['coins_at_least'])
+        if 'has_item' in c: have[c['has_item']] = max(have.get(c['has_item'], 0), c.get('count', 1))
+        for x in c.get('all', []): have = sure(x, have)
+        return have
+    def ops(steps, have, where):
+        have = dict(have)
+        for op in steps:
+            if 'if' in op: ops(op.get('then', []), sure(op['if'], have), where); ops(op.get('else', []), have, where)
+            elif 'ask' in op: ops(op.get('yes', []), have, where); ops(op.get('no', []), have, where)
+            key, n = ('coins', op['take_coins']) if 'take_coins' in op else (op.get('take_item'), op.get('count', 1))
+            if key:
+                if have.get(key, 0) < n:
+                    out.append(f'{where}: takes {n} {key} without checking the party has them (put it under {"coins_at_least" if key == "coins" else "has_item"})')
+                have[key] = max(0, have.get(key, 0) - n)
+    for where, b in blocks_of(cfg):
+        for g in b.get('when', []): ops(g['script'], sure(g['if'], {}), where)
+        ops(b.get('script', []), {}, where)
+    return out
+
+def farmable(cfg):
+    """Rewards an NPC hands out again and again for nothing. Every NPC is asked in turn, both answers tried, until the
+    quest's flags settle; a reward that costs nothing and still comes after that is a fault unless marked "repeatable"."""
+    marked = set()
+    def mark(steps):
+        for op in steps:
+            if op.get('repeatable'): marked.add((('coins', op['give_coins']) if 'give_coins' in op else (op['give_item'], op.get('count', 1))))
+            for k in ('yes', 'no', 'then', 'else'): mark(op.get(k, []))
+    for _, b in blocks_of(cfg):
+        for g in b.get('when', []): mark(g['script'])
+        mark(b.get('script', []))
+    out = []
+    for answer in (True, False):
+        st = State(coins=10 ** 6)
+        for _ in range(40):
+            before = frozenset(st.flags)
+            for _, b in blocks_of(cfg):
+                st, info = visit(b, st, lambda k: answer)
+                if info['battle']: st = finish_battle(st, info['battle'])
+            if frozenset(st.flags) == before: break
+        for where, b in blocks_of(cfg):
+            after, info = visit(b, st, lambda k: answer)
+            paid = after.coins - st.coins < sum(n for k, n in info['awards'] if k == 'coins') or any(after.items.get(k, 0) < v for k, v in st.items.items())
+            free = [a for a in info['awards'] if a not in marked]
+            if free and not paid and after.flags == st.flags:
+                msg = f'{where}: gives {free} again on every talk (add a once_flag, or "repeatable": true if that is meant)'
+                if msg not in out: out.append(msg)
+    return out
 
 def check(cfg, repo, owner):
     g = qg.build(cfg, repo, owner); e, w = lint(cfg, g)
     files = sorted(r for r, n in g.files.items() if n != g.orig.get(r, ''))
     rep = dict(quest=cfg['id'], files=files, flags={k: hex(v) for k, (n, v) in g.flags.items()}, messages=g.msgs,
                errors=e, warnings=w, ok=not e)
+    if cfg.get('battles'):
+        rep['battle_bindings'] = g.battle_bindings
+    if 'progression_review' in cfg:
+        from progression_review import review
+        rep['progression_review'] = review(cfg)
+        if rep['progression_review']['status'] != 'static_pass':
+            rep['errors'].append('progression review: ' + rep['progression_review']['status'])
+            rep['ok'] = False
     if 'test' in cfg:
         try: rep['paths'] = {k: len(v['visits']) for k, v in simulate_paths(cfg).items()}
         except SystemExit as x: rep['errors'].append(str(x)); rep['ok'] = False
@@ -105,6 +174,7 @@ def holds(c, st):
 def run_ops(ops, st, answer, out):
     for op in ops:
         if 'ask' in op:
+            out['messages'].append(op['ask'])
             out['asks'] += 1; yes = answer(out['asks'])
             out['answers'].append('yes' if yes else 'no'); run_ops(op.get('yes' if yes else 'no', []), st, answer, out)
         elif 'if' in op: run_ops(op.get('then' if holds(op['if'], st) else 'else', []), st, answer, out)
@@ -114,20 +184,29 @@ def run_ops(ops, st, answer, out):
         elif 'give_coins' in op:
             if not op.get('once_flag') or op['once_flag'] not in st.flags:
                 if op.get('once_flag'): st.flags.add(op['once_flag'])
-                st.coins += op['give_coins']
-        elif 'take_coins' in op: st.coins -= op['take_coins']
+                st.coins += op['give_coins']; out['awards'].append(('coins', op['give_coins']))
+        elif 'take_coins' in op:
+            if st.coins < op['take_coins']: out['unsafe_costs'].append('coins')
+            st.coins -= op['take_coins']
         elif 'give_item' in op:
             if op.get('once_flag') and op['once_flag'] in st.flags: continue
-            if st.bag_full: out['bag_full_hit'] = True; continue
+            if st.bag_full:
+                out['bag_full_hit'] = True
+                out.setdefault('blocked_awards', []).append((op['give_item'], op.get('count', 1)))
+                if 'full_say' in op: out['messages'].append(op['full_say'])
+                continue
             st.items[op['give_item']] = st.items.get(op['give_item'], 0) + op.get('count', 1)
             if op.get('once_flag'): st.flags.add(op['once_flag'])
-        elif 'take_item' in op: st.items[op['take_item']] = max(0, st.items.get(op['take_item'], 0) - op.get('count', 1))
+            out['awards'].append((op['give_item'], op.get('count', 1)))
+        elif 'take_item' in op:
+            if st.items.get(op['take_item'], 0) < op.get('count', 1): out['unsafe_costs'].append(op['take_item'])
+            st.items[op['take_item']] = max(0, st.items.get(op['take_item'], 0) - op.get('count', 1))
         elif 'battle' in op: out['battle'] = op['battle']
-        elif any(k in op for k in ('say', 'say_leader')): pass
+        elif any(k in op for k in ('say', 'say_leader')): out['messages'].append(op.get('say', op.get('say_leader')))
         else: die(f'cannot simulate {op}')
 def visit(block, st, answer):
     """One talk (or Mind Read): which part runs and what it changes. Returns (new state, info)."""
-    st = st.copy(); out = dict(asks=0, answers=[], battle=None, part=None, quest=True)
+    st = st.copy(); out = dict(asks=0, answers=[], battle=None, part=None, quest=True, messages=[], awards=[], unsafe_costs=[])
     for i, gd in enumerate(block.get('when', [])):
         if holds(gd['if'], st): out['part'] = f'when#{i + 1}'; run_ops(gd['script'], st, answer, out); return st, out
     if 'script' in block: out['part'] = 'script'; run_ops(block['script'], st, answer, out); return st, out
@@ -268,13 +347,19 @@ def scenarios(cfg, repo):
     return out
 
 def main(argv):
+    if len(argv) > 1 and argv[1] == 'connected':
+        from connected_review import main as connected_main
+        return connected_main(argv[2:])
     if len(argv) < 4 or argv[1] not in ('check', 'plan', 'apply', 'test'): print(__doc__); return 2
     mode, cfgp, repo = argv[1], Path(argv[2]), Path(argv[3]).resolve(); cfg = json.loads(cfgp.read_text())
     if mode in ('plan', 'apply'): return qg.run([argv[0], mode, str(cfgp), str(repo)] + argv[4:])
     if mode == 'check':
         owner = argv[argv.index('--owner') + 1] if '--owner' in argv else __import__('os').environ.get('ASHFALL_OWNER')
         if not owner: die('--owner claude|gpt is required (or ASHFALL_OWNER)')
-        rep = check(cfg, repo, owner)
+        try:
+            rep = check(cfg, repo, owner)
+        except qg.Err as exc:
+            rep = dict(quest=cfg.get('id'), ok=False, errors=[str(exc)], warnings=[], files=[], flags={}, messages={})
         if '--json' in argv: Path(argv[argv.index('--json') + 1]).write_text(json.dumps(rep, indent=1))
         print(f'quest {rep["quest"]}: {"OK" if rep["ok"] else "FAIL"}; {len(rep["files"])} files, {len(rep["flags"])} flags, {len(rep["messages"])} messages; paths {rep.get("paths")}')
         for e in rep['errors']: print('  error:', e)

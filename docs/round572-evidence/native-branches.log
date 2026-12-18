@@ -1,0 +1,10 @@
+complete 10264 10446 {'save': '35571fe3cc7de7b4331ebe953e6cb47a522f704c6127ca81adee7396eb0360a2', 'flags': 'ade35ad1d9237dbce44b3f02869ce6cdf6153baa15eb56cd1c446b8a8bfd9e76', 'snapshots': '0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d', 'rng': '1377b06237cc1a552852c886050067eece7af0aabc45b8abf948ff392f8b5a16'}
+field 1522 1704 {'save': '35571fe3cc7de7b4331ebe953e6cb47a522f704c6127ca81adee7396eb0360a2', 'flags': 'ade35ad1d9237dbce44b3f02869ce6cdf6153baa15eb56cd1c446b8a8bfd9e76', 'snapshots': '0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d', 'rng': '1377b06237cc1a552852c886050067eece7af0aabc45b8abf948ff392f8b5a16'}
+party 7030 7167 {'save': 'c2362cb56d0c2ab58b566a02df82c5d1f42f551eed630fb219d9aaaba6a941c3', 'flags': 'c3ec56bae00ee448829f0c9de81b3e65ef22bc815543d20a481e06e9789fc236', 'snapshots': '0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d', 'rng': '1377b06237cc1a552852c886050067eece7af0aabc45b8abf948ff392f8b5a16'}
+member_cancel 7131 7268 {'save': 'c2362cb56d0c2ab58b566a02df82c5d1f42f551eed630fb219d9aaaba6a941c3', 'flags': 'c3ec56bae00ee448829f0c9de81b3e65ef22bc815543d20a481e06e9789fc236', 'snapshots': '0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d', 'rng': '1377b06237cc1a552852c886050067eece7af0aabc45b8abf948ff392f8b5a16'}
+title field {'save': 0, 'flags': 0, 'snapshots': 0, 'rng': 0} save offsets []
+title party {'save': 13, 'flags': 1, 'snapshots': 0, 'rng': 0} save offsets [458, 462, 463, 464, 465, 466, 467, 468, 469, 496, 542, 543, 574]
+title member_cancel {'save': 13, 'flags': 1, 'snapshots': 0, 'rng': 0} save offsets [458, 462, 463, 464, 465, 466, 467, 468, 469, 496, 542, 543, 574]
+bedroom field {'save': 0, 'flags': 0, 'snapshots': 0, 'rng': 4} save offsets []
+bedroom party {'save': 0, 'flags': 0, 'snapshots': 0, 'rng': 4} save offsets []
+bedroom member_cancel {'save': 0, 'flags': 0, 'snapshots': 0, 'rng': 4} save offsets []

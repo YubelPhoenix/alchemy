@@ -1,0 +1,51 @@
+{
+  "name": "R360 kalay",
+  "note": "Private seeded diagnostic; not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Imil",
+    "entrance": 0,
+    "xz": [
+      392,
+      448
+    ],
+    "flags": [
+      "0x881",
+      "0x873",
+      "0x88a",
+      "0x837",
+      "0x865",
+      "0x3",
+      "0x2",
+      "0x1",
+      "0x87a"
+    ],
+    "clear": [
+      "0xa22",
+      "0x88f",
+      "0x89c",
+      "0x8fd",
+      "0x950",
+      "0x889",
+      "0x88b",
+      "0xbc2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_present": {
+          "12": false,
+          "13": false
+        },
+        "flags": {
+          "0xbc2": 0,
+          "0x87a": 1
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

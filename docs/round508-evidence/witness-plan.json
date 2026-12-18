@@ -1,0 +1,15 @@
+{
+  "name": "BabiLighthouse_Review_witness",
+  "doc": "Existing witness dialogue excerpt only; live flag-setting wrapper preserved.",
+  "scene": "SceneId_BabiLighthouseStoneDoor",
+  "map": "Field_Map158",
+  "actors": [
+    "ACTOR_WITNESS"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_WITNESS",
+      "msg": "MsgWeyardTruthDoorWitness"
+    }
+  ]
+}

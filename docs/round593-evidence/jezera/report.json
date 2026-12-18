@@ -1,0 +1,20 @@
+{
+  "source_files": {
+    "games/tbs/src/graphics/sprite/spr_129.png": "86541217ceeab62149bc3830480d14590ae61d5fd57875610f49006049bf9e85",
+    "games/tbs/src/graphics/sprite/spr_033.png": "ac083406a5b35d3f06956f48913f8b9be8b5d54b4b718c51c8597bd7741efba2",
+    "games/tla/src/graphics/ui/icons/icon_90.png": "eae97844948bdd44c88f7a7bde96089cf32566da87d355fd07515bb8ec6054ed",
+    "games/tla/src/graphics/monster/siren.png": "2f5fee92c2b83ad17868afb9c0890d83481e95458b2fd0ae75dcbd0ef2f693e0"
+  },
+  "battle_frames": 18,
+  "frames": 33,
+  "native_palette": true,
+  "portraits": {
+    "composed": 15,
+    "amused": 15,
+    "contempt": 15,
+    "anger": 15,
+    "surprise": 15
+  },
+  "production_integrated": false,
+  "native_replay": false
+}

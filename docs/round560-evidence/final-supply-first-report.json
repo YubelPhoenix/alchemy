@@ -1,0 +1,200 @@
+{
+  "scenario": "R560 Altin supply-first control",
+  "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b",
+  "elf_sha256": "6bbd3bf50b16ad43affe027318a8185f9b5818a0985e721165d233ad969c17bb",
+  "scenario_sha256": "3eb6160b980e709c8d610c20cdcd4d1244ad2c1adbf1a7a31b904525479567ab",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AltinPeakWestExit",
+    "entrance": 4,
+    "xz": [
+      73,
+      190
+    ],
+    "flags": [
+      "0x909",
+      "0xf08",
+      "0xa21",
+      "0xa05",
+      "0x873",
+      "0xb7c"
+    ],
+    "clear": [
+      "0xb7d",
+      "0xbde",
+      "0xbdf",
+      "0x90a",
+      "0x87a",
+      "0x950",
+      "0xa0f",
+      "0xb7e"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AltinPeakWestExit",
+          "flags": {
+            "0xbdf": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbdf": 0
+        },
+        "scene": 87,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 73.0,
+        "y": 0.0,
+        "z": 190.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 231,
+        "ppMax": 50,
+        "hp": 231,
+        "pp": 50,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 1.35,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AltinPeakWestExit",
+          "dialogue": "open",
+          "flags": {
+            "0xb7c": 1,
+            "0xbdf": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb7c": 1,
+          "0xbdf": 0
+        },
+        "scene": 87,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 800,
+        "x": 120.11152648925781,
+        "y": 0.0,
+        "z": 119.85702514648438,
+        "facing": 61376,
+        "coins": 0,
+        "hpMax": 231,
+        "ppMax": 50,
+        "hp": 231,
+        "pp": 50,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "existing-supply-gate"
+      },
+      "file": "existing-supply-gate.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r560/supply-first.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 87,
+    "entrance": 4,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 73.0,
+    "y": 0.0,
+    "z": 190.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 231,
+    "ppMax": 50,
+    "hp": 231,
+    "pp": 50,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 3,
+    "state": {
+      "flags": {},
+      "scene": 87,
+      "entrance": 4,
+      "sequence_result": 0,
+      "frame": 800,
+      "x": 120.11152648925781,
+      "y": 0.0,
+      "z": 119.85702514648438,
+      "facing": 61376,
+      "coins": 0,
+      "hpMax": 231,
+      "ppMax": 50,
+      "hp": 231,
+      "pp": 50,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "c89a4a79f9f372f105160a8ceebce04b51b96dc9c6df6b125fdd5bfa5ded86b2",
+    "inputs": 34
+  }
+}

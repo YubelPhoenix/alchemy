@@ -1,0 +1,494 @@
+F....F..F.F.F...                                                         [100%]
+=================================== FAILURES ===================================
+___________________ test_physical_gates_and_immutable_donors ___________________
+
+    def test_physical_gates_and_immutable_donors():
+        for n,gx,gy,ox,oy in ((1,11,4,11,2),(2,13,15,13,12)):
+            src=m.Source.get(f'fab_sepulcher_f{n}')
+            for dx in range(2):
+                for dy in range(2):
+                    assert src.cell(0,gx+dx,gy+dy)[1:]==(255,0)
+                    assert src.cell(0,ox+dx,oy+dy)[1:]==(0,0)
+            spec_path = ROOT / ('docs/maritime-redevelopment/round240/sepulcher/sepulcher_f1_current.json' if n == 1 else 'docs/round503-evidence/sepulcher_f2.json')
+            spec = json.loads(spec_path.read_text())
+            current = m.Builder(spec)
+            current.build()
+            original = m.Builder(json.loads((D/f'sepulcher_f{n}.json').read_text()))
+            original.build()
+            old_spec = json.loads((ROOT / 'docs/round513-evidence/sepulcher_f1.json').read_text()) if n == 1 else None
+            historical = m.Builder(old_spec) if old_spec is not None else None
+            if historical is not None:
+                historical.build()
+            elevation_spec = json.loads((ROOT / 'docs/round549-evidence/sepulcher-f2.json').read_text()) if n == 2 else None
+            elevation = m.Builder(elevation_spec) if elevation_spec is not None else None
+            if elevation is not None:
+                elevation.build()
+            historical_grid = m.parse_grid(subprocess.check_output(['git','show','49b4ae91ef:games/tbs/src/map/fab_sepulcher_f2/map.txt'],cwd=ROOT,text=True),48,40) if n==2 else None
+            for y in range(current.m.H):
+                for x in range(current.m.W):
+                    locked = any(a<=x<a+w and b<=y<b+h for a,b,w,h in spec['locked'])
+                    if locked and historical is not None:
+                        old_locked = any(a<=x<a+w and b<=y<b+h for a,b,w,h in old_spec['locked'])
+                        builder = original if old_locked else historical
+                    else:
+                        builder = original if locked else current
+                    if elevation is not None and not any(a<=x<a+w and b<=y<b+h for a,b,w,h in elevation_spec['locked']):
+                        builder = elevation
+                    for li in range(3):
+                        # R622 explicitly opens the old east wall. Verify that seam's
+                        # historical artwork here; the live seam is guarded in R622.
+                        if n == 2 and 44<=x<48 and 6<=y<=13:
+                            actual = historical_grid[li][y*48+x]
+                        else:
+                            actual = src.cell(li,x,y)
+                        expected = builder.m.layers[li][y*builder.m.W+x]
+>                       assert (tuple(src.d['mt'][actual[0]&4095]), actual[0]&0xf000, actual[1], tuple(src.d['shapes'][actual[2]])) == (
+                            tuple(builder.tables.mt[expected[0]&4095]), expected[0]&0xf000, expected[1], tuple(builder.tables.shapes[expected[2]]))
+E                       assert ((32835, 3283... (0, 0, 0, 0)) == ((12338, 1233... (0, 0, 0, 0))
+E                         
+E                         At index 0 diff: (32835, 32835, 32836, 32837) != (12338, 12338, 12338, 12338)
+E                         
+E                         Full diff:
+E                           (
+E                               (
+E                         -         12338,
+E                         ?         ^  ^^
+E                         +         32835,
+E                         ?         ^ + ^
+E                         -         12338,
+E                         ?         ^  ^^
+E                         +         32835,
+E                         ?         ^ + ^
+E                         -         12338,
+E                         ?         ^  ^^
+E                         +         32836,
+E                         ?         ^ + ^
+E                         -         12338,
+E                         ?         ^  ^^
+E                         +         32837,
+E                         ?         ^ + ^
+E                               ),
+E                               0,
+E                               255,
+E                               (
+E                                   0,
+E                                   0,
+E                                   0,
+E                                   0,
+E                               ),
+E                           )
+
+tools/qa/test_round240_sepulcher.py:51: AssertionError
+________________________ test_other_handlers_unchanged _________________________
+
+    def test_other_handlers_unchanged():
+>       old=at(BASE,P); new=(ROOT/P).read_text()
+            ^^^^^^^^^^
+
+tools/qa/test_round500_sepulcher_retry.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:12: in at
+    return subprocess.check_output(['git', 'show', f'{rev}:{path}'], cwd=ROOT, text=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:472: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'show', '654314fc6cd36db45bab7f2389b582ee228cb2a1:games/tbs/src/scene/quest_sepulcher.inc'],)
+kwargs = {'cwd': PosixPath('/mnt/data/ashfall-r612'), 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', 'show', '654314fc6cd36db45bab7f2389b58...>
+stdout = '', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'show', '654314fc6cd36db45bab7f2389b582ee228cb2a1:games/tbs/src/scene/quest_sepulcher.inc']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: path 'games/tbs/src/scene/quest_sepulcher.inc' exists on disk, but not in '654314fc6cd36db45bab7f2389b582ee228cb2a1'
+_____________________________ test_scope_and_loop ______________________________
+
+    def test_scope_and_loop():
+        b=geometry();W,H=b.m.W,b.m.H
+        path="games/tbs/src/map/fab_sepulcher_f2/"
+>       historical=m.parse_grid(at("f1700732ba",path+"map.txt"),W,H)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_round503_sepulcher_crypt.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:12: in at
+    return subprocess.check_output(['git', 'show', f'{rev}:{path}'], cwd=ROOT, text=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:472: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'show', 'f1700732ba:games/tbs/src/map/fab_sepulcher_f2/map.txt'],)
+kwargs = {'cwd': PosixPath('/mnt/data/ashfall-r612'), 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', 'show', 'f1700732ba:games/tbs/src/map/...>
+stdout = '', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'show', 'f1700732ba:games/tbs/src/map/fab_sepulcher_f2/map.txt']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: invalid object name 'f1700732ba'.
+_____________________ test_runtime_and_dialogue_unchanged ______________________
+
+    def test_runtime_and_dialogue_unchanged():
+        import subprocess
+        base='0dd14a3e0c3f32e68874eb3bc481eeb0522f3c5d'
+>       changed=set(subprocess.check_output(['git','diff','--name-only',base,'f1700732ba','--','games/tbs'],cwd=ROOT,text=True).splitlines())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_round503_sepulcher_crypt.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/subprocess.py:472: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'diff', '--name-only', '0dd14a3e0c3f32e68874eb3bc481eeb0522f3c5d', 'f1700732ba', '--', ...],)
+kwargs = {'cwd': PosixPath('/mnt/data/ashfall-r612'), 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', 'diff', '--name-only', '0dd14a3e0c3f32...>
+stdout = '', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'diff', '--name-only', '0dd14a3e0c3f32e68874eb3bc481eeb0522f3c5d', 'f1700732ba', '--', 'games/tbs']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: bad object 0dd14a3e0c3f32e68874eb3bc481eeb0522f3c5d
+_________________ test_exact_locked_geometry_and_height_shapes _________________
+
+    def test_exact_locked_geometry_and_height_shapes():
+        s=m.Source.get('fab_sepulcher_f2'); W,H=48,40
+>       prior=m.parse_grid(at(BASE, MAP+'map.txt'), W,H)
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_round549_sepulcher_elevation.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:12: in at
+    return subprocess.check_output(['git', 'show', f'{rev}:{path}'], cwd=ROOT, text=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:472: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'show', '1b4addc3cc74bb432ffd126a8b5c7bb28548a45b:games/tbs/src/map/fab_sepulcher_f2/map.txt'],)
+kwargs = {'cwd': PosixPath('/mnt/data/ashfall-r612'), 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', 'show', '1b4addc3cc74bb432ffd126a8b5c7...>
+stdout = '', stderr = None, retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'show', '1b4addc3cc74bb432ffd126a8b5c7bb28548a45b:games/tbs/src/map/fab_sepulcher_f2/map.txt']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+fatal: path 'games/tbs/src/map/fab_sepulcher_f2/map.txt' exists on disk, but not in '1b4addc3cc74bb432ffd126a8b5c7bb28548a45b'
+=========================== short test summary info ============================
+FAILED tools/qa/test_round240_sepulcher.py::test_physical_gates_and_immutable_donors - assert ((32835, 3283... (0, 0, 0, 0)) == ((12338, 1233... (0, 0, 0, 0))
+  
+  At index 0 diff: (32835, 32835, 32836, 32837) != (12338, 12338, 12338, 12338)
+  
+  Full diff:
+    (
+        (
+  -         12338,
+  ?         ^  ^^
+  +         32835,
+  ?         ^ + ^
+  -         12338,
+  ?         ^  ^^
+  +         32835,
+  ?         ^ + ^
+  -         12338,
+  ?         ^  ^^
+  +         32836,
+  ?         ^ + ^
+  -         12338,
+  ?         ^  ^^
+  +         32837,
+  ?         ^ + ^
+        ),
+        0,
+        255,
+        (
+            0,
+            0,
+            0,
+            0,
+        ),
+    )
+FAILED tools/qa/test_round500_sepulcher_retry.py::test_other_handlers_unchanged - subprocess.CalledProcessError: Command '['git', 'show', '654314fc6cd36db45bab7f2389b582ee228cb2a1:games/tbs/src/scene/quest_sepulcher.inc']' returned non-zero exit status 128.
+FAILED tools/qa/test_round503_sepulcher_crypt.py::test_scope_and_loop - subprocess.CalledProcessError: Command '['git', 'show', 'f1700732ba:games/tbs/src/map/fab_sepulcher_f2/map.txt']' returned non-zero exit status 128.
+FAILED tools/qa/test_round503_sepulcher_crypt.py::test_runtime_and_dialogue_unchanged - subprocess.CalledProcessError: Command '['git', 'diff', '--name-only', '0dd14a3e0c3f32e68874eb3bc481eeb0522f3c5d', 'f1700732ba', '--', 'games/tbs']' returned non-zero exit status 128.
+FAILED tools/qa/test_round549_sepulcher_elevation.py::test_exact_locked_geometry_and_height_shapes - subprocess.CalledProcessError: Command '['git', 'show', '1b4addc3cc74bb432ffd126a8b5c7bb28548a45b:games/tbs/src/map/fab_sepulcher_f2/map.txt']' returned non-zero exit status 128.
+5 failed, 11 passed in 14.69s

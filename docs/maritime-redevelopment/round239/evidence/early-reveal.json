@@ -1,0 +1,182 @@
+{
+  "scenario": "early-reveal",
+  "rom_sha256": "01a8e743749d5a9a76d6804eff0bd216f679a43034184761e337b63de3a25c0f",
+  "elf_sha256": "f201a67f42ce7443df3b8bb57ab4b9401d67e507899f0fa73de17fdc429648f1",
+  "scenario_sha256": "63826c35a7b06828fa081973c1488f118ff4ba399fa9f9f7c5260490c5490043",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadHollowCrownF1",
+    "entrance": 1,
+    "xz": [
+      120,
+      136
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7"
+    ],
+    "shortcut_l": "0x90"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "press": "L",
+        "hold": 0.35,
+        "wait": 4
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.5,
+        "reject_menu": true
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF1",
+          "flags": {
+            "0xba4": 0,
+            "0xba5": 0,
+            "0xba6": 0,
+            "0xba7": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 0,
+          "0xba5": 0,
+          "0xba6": 0,
+          "0xba7": 0
+        },
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 889,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 136.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 12,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "still-sealed"
+      },
+      "file": "still-sealed.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round239/early-reveal.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 308,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 120.0,
+    "y": 0.0,
+    "z": 136.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 3,
+    "state": {
+      "flags": {},
+      "scene": 308,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 889,
+      "x": 120.0,
+      "y": 0.0,
+      "z": 136.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 12,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "c6fb18c33fa9d5ae9041530d30bd937e3e276929e6ccd665f1a66952cbc565d2",
+    "inputs": 32
+  }
+}

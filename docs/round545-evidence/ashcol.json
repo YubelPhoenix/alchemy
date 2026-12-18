@@ -1,0 +1,70 @@
+{
+ "map": "Field_FabDunrathCitadelF2",
+ "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+ "findings": [
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 37,
+   "gz": 11,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 484/495 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 38,
+   "gz": 11,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 484/495 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 26,
+   "gz": 23,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 484/495 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 41,
+   "gz": 33,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 484/495 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 42,
+   "gz": 33,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 484/495 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 5,
+   "gz": 34,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 484/495 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 6,
+   "gz": 34,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 484/495 placements but blocked here",
+   "walkable_neighbours": 3
+  }
+ ],
+ "missed_known": []
+}

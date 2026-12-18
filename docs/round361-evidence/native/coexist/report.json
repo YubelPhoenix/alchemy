@@ -1,0 +1,183 @@
+{
+  "scenario": "R361 coexist",
+  "rom_sha256": "ef8b4bebc434a0cb20492033c1eb3b289117f010eb84df56684a992477158f27",
+  "elf_sha256": "5cffe9181098827894ef6dd808db844d4df280fcb72180ee42cbe41b675d7557",
+  "scenario_sha256": "a6cb269f1501757f01906e9909e05b5bd4eab2c21cd91f79d8b1d5075d415719",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Imil",
+    "entrance": 0,
+    "xz": [
+      408,
+      480
+    ],
+    "flags": [
+      "0x881",
+      "0x873",
+      "0x88a",
+      "0x837",
+      "0x865",
+      "0x3",
+      "0x2",
+      "0x1",
+      "0xa05"
+    ],
+    "clear": [
+      "0xa22",
+      "0x88f",
+      "0x89c",
+      "0x8fd",
+      "0x87a",
+      "0x950",
+      "0x889",
+      "0x88b",
+      "0xbc3",
+      "0xa21",
+      "0xbc2"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "12": [
+              392,
+              424
+            ],
+            "13": [
+              424,
+              424
+            ],
+            "14": [
+              352,
+              440
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 50,
+        "entrance": 0,
+        "sequence_result": 1,
+        "frame": 603,
+        "x": 408.0,
+        "y": 0.0,
+        "z": 480.0,
+        "facing": 16384,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "12": [
+          392.0,
+          424.0
+        ],
+        "13": [
+          424.0,
+          424.0
+        ],
+        "14": [
+          352.0,
+          440.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "coexist"
+      },
+      "file": "coexist.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall-r349/tools/ashfall_devkit/runner/scenarios/round361-coexist.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 50,
+    "entrance": 0,
+    "sequence_result": 1,
+    "frame": 557,
+    "x": 408.0,
+    "y": 0.0,
+    "z": 480.0,
+    "facing": 16384,
+    "coins": 1033,
+    "hpMax": 120,
+    "ppMax": 29,
+    "hp": 74,
+    "pp": 5,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 1,
+    "state": {
+      "flags": {},
+      "scene": 50,
+      "entrance": 0,
+      "sequence_result": 1,
+      "frame": 603,
+      "x": 408.0,
+      "y": 0.0,
+      "z": 480.0,
+      "facing": 16384,
+      "coins": 1033,
+      "hpMax": 120,
+      "ppMax": 29,
+      "hp": 74,
+      "pp": 5,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "019c5225e423b240596b25be129d0ae7e69c030a52e01784d813005b8b4da339",
+    "inputs": 30
+  }
+}

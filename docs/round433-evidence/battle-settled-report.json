@@ -1,0 +1,182 @@
+{
+  "scenario": "r422-battle-dusk",
+  "rom_sha256": "0b71c1aaf8e6b612ca3a9e5306aae27e0cc592563ed2b8d9714545624d1f26ca",
+  "elf_sha256": "fce265b5aa1226db26b3e06fa89256a3c40ee38566bc349fe81ed4aefc05627d",
+  "scenario_sha256": "6a5f675871480a5b23d416d82d95d5c1e7170fc90990ee33f48294bcddd3f5d9",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 102,
+    "xz": [
+      5530,
+      1902
+    ],
+    "coins": 120,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881",
+      "0x3",
+      "0x873"
+    ],
+    "clear": [
+      "0xb68",
+      "0xb69",
+      "0xb6a",
+      "0xb6b",
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d",
+      "0x160",
+      "0x161",
+      "0x162",
+      "0x163",
+      "0x15f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "seed_phase": 71200,
+  "base_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+  "probe_sha256": "b29e8f15ed46f95daba87f27e482e460c8483897ad40791535d14ff65cc1180c",
+  "phase_offset": 0,
+  "disabled_control": false,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 2,
+    "entrance": 102,
+    "sequence_result": 2,
+    "frame": 556,
+    "x": 5530.0,
+    "y": 0.0,
+    "z": 1902.0,
+    "facing": 16384,
+    "coins": 120,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "settle_frames": 120,
+  "pre_settle": {
+    "phase": 72188,
+    "engine": 409226,
+    "vblank": 1699,
+    "lag": 0,
+    "lag_shown": 4,
+    "render_pending": 1,
+    "tasks_running": 0,
+    "target_yaw": 8192,
+    "camera_frames": 0,
+    "mode": 2,
+    "frame": 1700,
+    "formation": 195,
+    "backdrop": 56,
+    "brightness": 65536,
+    "busy": 0,
+    "resource": 56,
+    "grade": 175,
+    "clock_grade": 175,
+    "type": 0,
+    "return_scene": 2,
+    "source_matches_hardware": true,
+    "bg": "e9c4886a59d742f6b738e93e7dd464b0728c63da3ad131a06977369e27ad70a7",
+    "other_bg": "e4e0ba6e76114234087a2d9204bde8d88860268b9b1a47a7c27448bce04ee9e9",
+    "obj": "d7d7b2d2c938a253a59bb7cad46ac60bd2a9c11ed726b58de1f28700b077973a"
+  },
+  "party": {
+    "active": true,
+    "formation": 195,
+    "party": [
+      {
+        "hp_max": 110,
+        "pp_max": 27,
+        "hp": 84,
+        "pp": 9,
+        "unit": 0
+      },
+      {
+        "hp_max": 78,
+        "pp_max": 25,
+        "hp": 56,
+        "pp": 20,
+        "unit": 1
+      },
+      {
+        "hp_max": 48,
+        "pp_max": 65,
+        "hp": 48,
+        "pp": 65,
+        "unit": 2
+      },
+      {
+        "hp_max": 105,
+        "pp_max": 83,
+        "hp": 91,
+        "pp": 50,
+        "unit": 3
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 161,
+        "pp_max": 19,
+        "hp": 161,
+        "pp": 19,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 2
+  },
+  "engine_frames": 600,
+  "clock_ticks": 600,
+  "misses": 0,
+  "palette_matches": 601,
+  "grade_matches": 601,
+  "environment_hashes": 16,
+  "other_bg_hashes": 1,
+  "obj_hashes": 1,
+  "miss_diagnostics": [],
+  "miss_offsets": [],
+  "control_ok": false,
+  "held_ok": true,
+  "status": "passed"
+}

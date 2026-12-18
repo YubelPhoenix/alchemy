@@ -1,0 +1,162 @@
+diff --git a/docs/narrative/beats.json b/docs/narrative/beats.json
+index 46304cf4c2..25f41f916f 100644
+--- a/docs/narrative/beats.json
++++ b/docs/narrative/beats.json
+@@ -602,6 +602,30 @@
+             "tools/ashfall_devkit/runner/scenarios/pass459/round212/sarah-departed.json"
+           ],
+           "regressions": []
++        },
++        {
++          "id": "sarah-ash-lalivero-followup",
++          "status": "implemented",
++          "route": "conditional",
++          "condition": "Player witnessed optional Sarah/Ash exchange, then speaks to Sarah before her departure; old coda completion does not prove witness.",
++          "summary": "Isaac names the attempt to discourage Sarah. She commits to meeting the next boat herself; no claim about survivors or identities.",
++          "reveals": [],
++          "fires_on": {
++            "scene": "lalivero.c",
++            "flag": "0xbb5"
++          },
++          "messages": [
++            13485,
++            13486
++          ],
++          "requires": [
++            "sarah-ash-lalivero-exchange"
++          ],
++          "must_precede": [],
++          "evidence": [
++            "docs/ashfall-round339-sarah-ash-followup.md"
++          ],
++          "regressions": []
+         }
+       ]
+     },
+diff --git a/docs/narrative/encounters.json b/docs/narrative/encounters.json
+index c388c9df27..8b612d806c 100644
+--- a/docs/narrative/encounters.json
++++ b/docs/narrative/encounters.json
+@@ -453,23 +453,35 @@
+         {
+           "scene": "lalivero.c",
+           "function": "Lalivero_SarahAshExchange",
+-          "sha256": "f9c674274ee6958022eef67e1d23907958b871ece93155ffcd41f519bfeb01e0"
++          "sha256": "bc7633e90a219eae910520ac512d457d7462b8523af65edcdcbb8f140b74d91d"
+         },
+         {
+           "scene": "lalivero.c",
+           "function": "Lalivero_TalkToAshJenna",
+           "sha256": "3e9bbb434ec5a717b5cd3b0cdddce35435c1cf04c8a53218aa8e8abb0a762098"
++        },
++        {
++          "scene": "lalivero.c",
++          "function": "Lalivero_SarahAshFollowup",
++          "sha256": "231ec5596e601b744bd8c9d8b3120b8c3350e05f6404188e775bcdc820361f0f"
++        },
++        {
++          "scene": "lalivero.c",
++          "function": "Lalivero_TalkToSarah",
++          "sha256": "ed18531a427ec685ca10b291d618709556ad5afe015ff9e8e388f39b8e120912"
+         }
+       ],
+       "state_flags": {
+         "FLAG_DARK_SARAH_LALIVERO_FOUGHT": "0x8ee",
+-        "FLAG_DARK_ASH_JENNA_TOLBI": "0x88d"
++        "FLAG_DARK_ASH_JENNA_TOLBI": "0x88d",
++        "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": "0xbb4",
++        "FLAG_SARAH_ASH_FOLLOWUP_DONE": "0xbb5"
+       },
+-      "knowledge_and_branch_limits": "After Venus on existing farewell path, if both actors at anchors and Sarah remains; completion of farewell does not prove optional exchange.",
+-      "relationship_after": "Ash Jenna taunts Sarah; Sarah rejects pressure and continues investigation.",
++      "knowledge_and_branch_limits": "After Venus on existing farewell path, if both actors at anchors and Sarah remains; completion of farewell does not prove optional exchange. New marker set only after the actual optional exchange; old farewell completion alone never grants witness knowledge.",
++      "relationship_after": "Ash Jenna taunts Sarah; Sarah rejects pressure and continues investigation. Sarah later tells Isaac she will meet the next boat herself, only after witnessed exchange.",
+       "isaac_participation": "Present; surrounding farewell addresses Isaac.",
+       "review": "open",
+-      "issue": "No dedicated exchange flag; future callback needs evidence.",
++      "issue": "R339 dedicated witness and once-only follow-up installed; native and author review pending. Earlier R212 native evidence retained.",
+       "beat_id": "sarah-ash-lalivero-exchange"
+     },
+     {
+diff --git a/games/tbs/include/flags.h b/games/tbs/include/flags.h
+index 4340f63081..cd29fc13f4 100644
+--- a/games/tbs/include/flags.h
++++ b/games/tbs/include/flags.h
+@@ -3566,3 +3566,7 @@
+ /* GPT: independent optional Nexus lateral support alignment. */
+ #define FLAG_RIFT_NEXUS_SUPPORT_WEST 0xbb2
+ #define FLAG_RIFT_NEXUS_SUPPORT_EAST 0xbb3
++
++/* GPT: optional Lalivero witnessed Sarah/Ash exchange and follow-up. */
++#define FLAG_SARAH_ASH_EXCHANGE_WITNESSED 0xbb4
++#define FLAG_SARAH_ASH_FOLLOWUP_DONE 0xbb5
+diff --git a/games/tbs/src/scene/lalivero.c b/games/tbs/src/scene/lalivero.c
+index 829eddff58..059965dbe2 100644
+--- a/games/tbs/src/scene/lalivero.c
++++ b/games/tbs/src/scene/lalivero.c
+@@ -440,7 +440,8 @@ static void Lalivero_ResidentAfterVenus(void) {
+ static void Lalivero_SarahAshExchange(void) {
+   const struct Actor *ash = Actor_GetById(ACTOR_LALIVERO_ASH_JENNA);
+   const struct Actor *sarah = Actor_GetById(ACTOR_LALIVERO_SARAH);
+-  if (GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT) ||
++  if (GameFlag_Get(FLAG_SARAH_ASH_EXCHANGE_WITNESSED) ||
++      GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT) ||
+       !GameFlag_Get(FLAG_DARK_ASH_JENNA_TOLBI) ||
+       !ash || !sarah || ash->x.part.pixel != 128 || ash->z.part.pixel != 240 ||
+       sarah->x.part.pixel != 176 || sarah->z.part.pixel != 216) return;
+@@ -472,6 +473,7 @@ static void Lalivero_SarahAshExchange(void) {
+   Actor_FaceDirection(ACTOR_LALIVERO_SARAH, FACING_SOUTH, 0);
+   Actor_FaceActor(ACTOR_LALIVERO_ASH_JENNA, ACTOR_PARTY_LEADER, 8);
+   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
++  GameFlag_Set(FLAG_SARAH_ASH_EXCHANGE_WITNESSED);
+ }
+ 
+ static void Lalivero_TalkToAshJenna(void) {
+@@ -1471,6 +1473,23 @@ static void Lalivero_SarahWatchPayoff(void) {
+   }
+ }
+ 
++/// Optional witnessed exchange follow-up, after Sarah's greeting; caller owns event wrapper.
++/// Generated by Eventforge (tools/ashfall_devkit/scene/eventforge.py); provisional until a native run.
++static void Lalivero_SarahAshFollowup(void) {
++  if (!GameFlag_Get(FLAG_SARAH_ASH_EXCHANGE_WITNESSED) ||
++      GameFlag_Get(FLAG_SARAH_ASH_FOLLOWUP_DONE)) return;
++  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_LALIVERO_SARAH, 8);
++  Actor_FaceActor(ACTOR_LALIVERO_SARAH, ACTOR_PARTY_LEADER, 8);
++  Event_SetMessageId(MsgSarahAshFollowupIsaac);
++  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
++  Event_WaitFrames(8);
++  Event_SetMessageId(MsgSarahAshFollowupSarah);
++  GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
++  Event_ShowMessageAndWait(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
++  GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
++  GameFlag_Set(FLAG_SARAH_ASH_FOLLOWUP_DONE);
++}
++
+ static void Lalivero_TalkToSarah(void) {
+   s32 returning = GameFlag_Get(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
+   Event_Start();
+@@ -1491,6 +1510,7 @@ static void Lalivero_TalkToSarah(void) {
+   } else {
+     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroReturn);
+   }
++  Lalivero_SarahAshFollowup();
+   /* The party only knows what it witnessed at Venus, not either fate.
+    * Share the account once; older saves can still tell Sarah on return. */
+   if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
+diff --git a/games/tbs/text/en.po b/games/tbs/text/en.po
+index d26bedbe5d..a4f01a4dc0 100644
+--- a/games/tbs/text/en.po
++++ b/games/tbs/text/en.po
+@@ -72301,3 +72301,11 @@ msgstr "The stone has caught.\nThe broken path joins\nthe central crossing.{end_
+ msgctxt "MsgRiftSupportRepeat"
+ msgid "13484"
+ msgstr "The support holds.\nThe path is stable.{end_wait}"
++
++msgctxt "MsgSarahAshFollowupIsaac"
++msgid "13485"
++msgstr "She was trying to stop\nyou looking.{end_wait}"
++
++msgctxt "MsgSarahAshFollowupSarah"
++msgid "13486"
++msgstr "I will meet the next boat\nmyself. She won't decide\nwhen I stop.{end_wait}"

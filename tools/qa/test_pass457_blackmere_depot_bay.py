@@ -28,4 +28,8 @@ def test_connected_stock_bay():
 def test_karagol_original_dialogue():
  p='games/tbs/text/en.po';old=entries(subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True));new=entries((ROOT/p).read_text());m=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text());rows={r['id']:r for r in m['replacements']}
  for i in ('07590','07603'):
-  row=rows[i];assert old[i]==(row['context'],row['original']);assert new[i]==(row['context'],row['revised'].replace('\n',r'\n'));validate(i,old[i][1],new[i][1]);assert old[i]!=new[i]
+  row=rows[i];assert old[i]==(row['context'],row['original'])
+  expected=row['revised'].replace('\n',r'\n')
+  # R380 intentionally changed spoken contractions; preserve the historical manifest.
+  if i=='07603': expected=expected.replace('they cannot row',"they can't row").replace('we cannot sail',"we can't sail")
+  assert new[i]==(row['context'],expected);validate(i,old[i][1],new[i][1]);assert old[i]!=new[i]

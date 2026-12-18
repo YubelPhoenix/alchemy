@@ -1,0 +1,112 @@
+{
+  "name": "R559 Aja defeat and no ticket consumption",
+  "note": "Diagnostic fixture: preloaded ticket and earlier campaign flags; not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KalayDocks",
+    "entrance": 1,
+    "flags": [
+      "0x911",
+      "0x89f",
+      "0x8e2",
+      "0x96f",
+      "0x8ac",
+      "0xa8d",
+      "0xa8e",
+      "0x8a5",
+      "0xb38",
+      "0x90a"
+    ],
+    "clear": [
+      "0x8a7",
+      "0x8a9",
+      "0x93e",
+      "0x950",
+      "0xbdd",
+      "0x8e5",
+      "0x90b"
+    ],
+    "coins": 150,
+    "xz": [
+      104,
+      1304
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x8a5": 1,
+          "0x8a7": 0,
+          "0xb38": 1
+        },
+        "coins": 150,
+        "item_count": {
+          "0xeb": 1
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.06,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "shot": "aja-opening"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "flags": {
+          "0xbdd": 0,
+          "0x8a7": 0
+        },
+        "item_count": {
+          "0xeb": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "aja-kalay-entry"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 300,
+        "settle": 5,
+        "plan": [
+          "defend"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbdd": 0,
+          "0x8a7": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat"
+    }
+  ]
+}

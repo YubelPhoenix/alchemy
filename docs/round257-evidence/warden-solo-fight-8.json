@@ -1,0 +1,104 @@
+{
+  "evidence": "diagnostic native gameplay",
+  "strategy": "attack",
+  "rounds": [],
+  "snapshots": [
+    {
+      "t": 2.0,
+      "party": [
+        {
+          "hp_max": 30,
+          "pp_max": 13,
+          "hp": 30,
+          "pp": 13,
+          "unit": 0
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 5200,
+          "pp": 210,
+          "unit": 0
+        }
+      ]
+    }
+  ],
+  "last": {
+    "active": true,
+    "formation": 410,
+    "party": [
+      {
+        "hp_max": 30,
+        "pp_max": 13,
+        "hp": 0,
+        "pp": 13,
+        "unit": 0
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 5200,
+        "pp_max": 210,
+        "hp": 5200,
+        "pp": 210,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "formation": 410,
+  "initial": {
+    "active": true,
+    "formation": 410,
+    "party": [
+      {
+        "hp_max": 30,
+        "pp_max": 13,
+        "hp": 30,
+        "pp": 13,
+        "unit": 0
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 5200,
+        "pp_max": 210,
+        "hp": 5200,
+        "pp": 210,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "result_before": 0,
+  "final": {
+    "active": true,
+    "formation": 410,
+    "party": [
+      {
+        "hp_max": 30,
+        "pp_max": 13,
+        "hp": 0,
+        "pp": 13,
+        "unit": 0
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 5200,
+        "pp_max": 210,
+        "hp": 5200,
+        "pp": 210,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "return_scene": 8,
+  "sequence_result": -1,
+  "ending": "defeat",
+  "seconds": 0.366,
+  "game_seconds": 7.233
+}

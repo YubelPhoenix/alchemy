@@ -1,0 +1,110 @@
+{
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      200,
+      284
+    ],
+    "flags": [
+      "0xb18",
+      "0xb13",
+      "0xb14",
+      "0xb15",
+      "0xb46",
+      "0xb8b",
+      "0xb47"
+    ],
+    "clear": [
+      "0xb8c"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb47": 1,
+          "0xb8b": 1,
+          "0xb8c": 1
+        },
+        "coins": 160
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb47",
+          "0xb8b",
+          "0xb8c"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "flags": {
+          "0xb47": 1,
+          "0xb8b": 1,
+          "0xb8c": 1
+        },
+        "coins": 160
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb47": 1,
+          "0xb8b": 1,
+          "0xb8c": 1
+        },
+        "coins": 160
+      }
+    }
+  ],
+  "name": "round181-veylan-dispatch-reward"
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "group": "inspection counter",
+    "prefab": "shelves",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      3,
+      5,
+      2,
+      1
+    ],
+    "at": [
+      32,
+      27
+    ]
+  },
+  {
+    "group": "inspection counter",
+    "prefab": "desk",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      4,
+      8,
+      2,
+      1
+    ],
+    "at": [
+      32,
+      29
+    ]
+  },
+  {
+    "group": "inspection counter",
+    "prefab": "grate",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      5,
+      11,
+      1,
+      1
+    ],
+    "at": [
+      35,
+      30
+    ]
+  },
+  {
+    "group": "admission supplies",
+    "prefab": "crate_pair",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      2,
+      15,
+      2,
+      1
+    ],
+    "at": [
+      19,
+      32
+    ]
+  },
+  {
+    "group": "admission supplies",
+    "prefab": "shelves_b",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      6,
+      5,
+      2,
+      1
+    ],
+    "at": [
+      28,
+      31
+    ]
+  },
+  {
+    "group": "admission supplies",
+    "prefab": "grate",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      5,
+      11,
+      1,
+      1
+    ],
+    "at": [
+      24,
+      35
+    ]
+  },
+  {
+    "group": "eastern detention partition",
+    "prefab": "bars2",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      19,
+      7,
+      2,
+      1
+    ],
+    "at": [
+      43,
+      28
+    ]
+  },
+  {
+    "group": "eastern detention partition",
+    "prefab": "grate",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      5,
+      11,
+      1,
+      1
+    ],
+    "at": [
+      44,
+      27
+    ]
+  },
+  {
+    "group": "northern detention partition",
+    "prefab": "bars2",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      19,
+      7,
+      2,
+      1
+    ],
+    "at": [
+      40,
+      16
+    ]
+  },
+  {
+    "group": "northern detention partition",
+    "prefab": "bars2",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      19,
+      7,
+      2,
+      1
+    ],
+    "at": [
+      42,
+      16
+    ]
+  },
+  {
+    "group": "northern detention partition",
+    "prefab": "grate",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      5,
+      11,
+      1,
+      1
+    ],
+    "at": [
+      44,
+      18
+    ]
+  },
+  {
+    "group": "west store",
+    "prefab": "crate_pair",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      2,
+      15,
+      2,
+      1
+    ],
+    "at": [
+      8,
+      24
+    ]
+  },
+  {
+    "group": "west store",
+    "prefab": "grate",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      5,
+      11,
+      1,
+      1
+    ],
+    "at": [
+      6,
+      26
+    ]
+  },
+  {
+    "group": "north store",
+    "prefab": "crate_pair",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      2,
+      15,
+      2,
+      1
+    ],
+    "at": [
+      28,
+      6
+    ]
+  },
+  {
+    "group": "north store",
+    "prefab": "crack",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      5,
+      10,
+      1,
+      1
+    ],
+    "at": [
+      25,
+      8
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "crack_b",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      7,
+      13,
+      1,
+      1
+    ],
+    "at": [
+      18,
+      22
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "crack",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      5,
+      10,
+      1,
+      1
+    ],
+    "at": [
+      13,
+      35
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "crack_b",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      7,
+      13,
+      1,
+      1
+    ],
+    "at": [
+      38,
+      35
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "crack",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      5,
+      10,
+      1,
+      1
+    ],
+    "at": [
+      43,
+      12
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "torch",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      7,
+      4,
+      1,
+      1
+    ],
+    "at": [
+      12,
+      34
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "torch",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      7,
+      4,
+      1,
+      1
+    ],
+    "at": [
+      30,
+      34
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "torch",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      7,
+      4,
+      1,
+      1
+    ],
+    "at": [
+      40,
+      34
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "torch",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      7,
+      4,
+      1,
+      1
+    ],
+    "at": [
+      33,
+      7
+    ]
+  },
+  {
+    "group": "corridor landmarks",
+    "prefab": "torch",
+    "donor": "map_editor_gaolward",
+    "rect": [
+      7,
+      4,
+      1,
+      1
+    ],
+    "at": [
+      39,
+      7
+    ]
+  }
+]

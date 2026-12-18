@@ -3,6 +3,7 @@
 
 #include "battle_summon.h"
 #include "ashfall_aja_hd.h"
+#include "heart_campaign.h"
 
 // clang-format off
 const struct BattleSpriteDefinition gBattleSprites[] = {
@@ -1104,6 +1105,67 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
     {
         .animation = 508,
         .attackAnim = 2,
+    },
+    // Enemy id 191: Xian Aja, same approved character sprite.
+    {
+        .animation = AJA_BATTLE_SPRITE,
+        .attackAnim = 1,
+        .defeatSound = 0,
+        .effectHeight = 42,
+    },
+    // Enemy id 192: Mogall Kegare, existing independent battle sprite.
+    {
+        .animation = 487,
+        .attackAnim = 1,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 193: early Ash Jenna, unchanged approved sword art.
+    {
+        .animation = 477,
+        .attackAnim = 1,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 194: Kalay Aja, the approved existing sword art.
+    {
+        .animation = AJA_BATTLE_SPRITE,
+        .attackAnim = 1,
+        .defeatSound = 0,
+        .effectHeight = 42,
+    },
+    // Enemy id 195: Altin Kegare, same approved battle artwork.
+    {
+        .animation = 487,
+        .attackAnim = 1,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 196: Gondowan Heart, existing approved artwork.
+    {
+        .animation = 484,
+        .attackAnim = 1,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 197: the Cistern Beast, Toadonpa's artwork with its broken chains.
+    {
+        .animation = 474,
+        .attackHop = 5,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 198: the prologue's Wise One, his own field sprite enlarged.
+    {
+        .animation = SPRITE_WISE_ONE_BATTLE,
+        .attackAnim = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 199: Royal Sentinel; existing native stone golem artwork.
+    {
+        .animation = 403,
+        .palette = 0,
+        .defeatSound = 1,
     },
 };
 // clang-format on

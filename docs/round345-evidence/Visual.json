@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "name": "R345 Gaol eastern annex",
+  "status": "static_pass",
+  "inputs": {
+    "/mnt/data/r345-gaol/Before.png": "e3880b245dacb909c022d27c51b415592dc22339a06cf9d834f496306c056ec2",
+    "/mnt/data/r345-gaol/After.png": "cf0543ad4c296d835b51be7e73788e7e58129f3855ec4ffa9132a4861da8a4c7"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "east-annex",
+      "kind": "map_render",
+      "context": "Equal scale actual source renders, local annex only",
+      "size": [
+        576,
+        512
+      ],
+      "baseline_pixels_sha256": "19eac04c6966d38f1040b842c9e6a85887a4edc5bbad9955aaacaf905c1626b6",
+      "candidate_pixels_sha256": "a9147c4877fd93ef6addcf82e74b4b45ec85b4deb51fc7f8e26d23153e029596",
+      "comparison": {
+        "pixels": 294912,
+        "changed_pixels": 30825,
+        "max_channel_delta": 160,
+        "changed_bbox": [
+          385,
+          193,
+          544,
+          480
+        ],
+        "limits": {
+          "max_changed_pixels": 60000,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [
+        {
+          "id": "protected-west",
+          "rect": [
+            0,
+            0,
+            384,
+            512
+          ],
+          "pixels": 196608,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "protected-north",
+          "rect": [
+            0,
+            0,
+            576,
+            192
+          ],
+          "pixels": 110592,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        }
+      ],
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "4e3d4ff3f46642eddef47455cdfac451a750ff04905466d5e11039af9354d5a6"
+}

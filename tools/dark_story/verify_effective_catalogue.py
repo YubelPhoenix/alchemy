@@ -5,9 +5,11 @@ Every TSV row must match by ID (numeric rows) or unique context (N rows).
 Any documented private override must be exact, not a wildcard exemption.
 A reviewed revision that rewords a line so it no longer needs a run-time
 token lists exactly the tokens it removes ("removed_runtime_tokens"); every
-other token change is still refused.
+other token change is still refused, except exact author-approved additions
+of the two player-selected name tokens.
 """
 import argparse, json, re, sys
+from collections import Counter
 from collections import defaultdict
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,6 +48,7 @@ def verify(text, replacements, override):
         if actual != desired:
             row = dict(override.get(key) or {})
             removed = row.pop('removed_runtime_tokens', [])
+            added = row.pop('added_runtime_tokens', [])
             if row != {'context': context, 'tsv': desired, 'effective': actual}:
                 raise ValueError(f'{key} {context}: unapproved effective text drift')
             gone = sorted(RUNTIME_RE.findall(desired))
@@ -53,8 +56,13 @@ def verify(text, replacements, override):
                 gone.remove(token) if token in gone else None
             if sorted(removed) != gone:
                 raise ValueError(f'{key} {context}: run-time tokens removed {gone}, reviewed {sorted(removed)}')
+            actual_additions = sorted((Counter(RUNTIME_RE.findall(actual)) -
+                                       Counter(RUNTIME_RE.findall(desired))).elements())
+            if sorted(added) != actual_additions or any(t not in ('{actor_name:1}', '{actor_name:2}') for t in added):
+                raise ValueError(f'{key} {context}: run-time tokens added {actual_additions}, reviewed {sorted(added)}')
             for token in removed:
                 compare = compare.replace(token, '', 1)
+            compare = ''.join(added) + compare
             used.add(key)
         validate(key, compare, actual); checked += 1
     if used != set(override): raise ValueError('unused or stale effective override')

@@ -1,0 +1,35 @@
+{
+  "control": {
+    "ok": true,
+    "error": null,
+    "peak_footprints": 0,
+    "engine_idle_frames": 150,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "walk_distance": 46.61131286621094,
+    "rom_sha256": "0b8aa9b80993fcf410e5b2bdf5bca568eaf6019da448688de5a3a0f31fa5d795",
+    "elf_sha256": "bc8dfd73c6b52fc9a2aafff81018fcf141906dcc8afe2d848880b5c1d1ea1b7a"
+  },
+  "candidate": {
+    "ok": true,
+    "error": null,
+    "peak_footprints": 3,
+    "engine_idle_frames": 150,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "walk_distance": 46.61131286621094,
+    "rom_sha256": "1c6fce8f0edbf314d975009faaf1e0a08a082f1939e92b133f59229a6f0c38d7",
+    "elf_sha256": "6e715f479b5d8b21add44089de130cfd41c75038574e88235551d1cea961317d"
+  },
+  "stone-control": {
+    "ok": true,
+    "error": null,
+    "peak_footprints": 0,
+    "engine_idle_frames": 150,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "walk_distance": 46.61131286621094,
+    "rom_sha256": "1c6fce8f0edbf314d975009faaf1e0a08a082f1939e92b133f59229a6f0c38d7",
+    "elf_sha256": "6e715f479b5d8b21add44089de130cfd41c75038574e88235551d1cea961317d"
+  }
+}

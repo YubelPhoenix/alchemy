@@ -1,0 +1,17 @@
+{
+  "status": "rejected",
+  "failures": [
+    "appearance: Empyror appears pale instead of author-required solid black silhouette",
+    "composition: Sarah is crowded by nearby civilian; principal actors do not read as a coherent group",
+    "background_activity: Civilian activity distracts from the exchange",
+    "entrance_departure: Departure toward fountain ends in abrupt disappearance",
+    "shadow_integrity: Rejected footage shows detached shadow during departure",
+    "dialogue_delivery: Minimal expressive reaction; stiff phrasing remains"
+  ],
+  "unresolved": [
+    "environment_occlusion: Roof and depth alignment require actual pixel/terrain review",
+    "camera_return: Last sample not settled at leader",
+    "native dialogue geometry or identity unresolved"
+  ],
+  "scope": "exact sampled route only; author acceptance and other routes separate"
+}

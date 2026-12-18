@@ -1,0 +1,211 @@
+diff --git a/games/tbs/include/flags.h b/games/tbs/include/flags.h
+index f5fc8c964b..9e99e7eb9b 100644
+--- a/games/tbs/include/flags.h
++++ b/games/tbs/include/flags.h
+@@ -3598,3 +3598,6 @@
+ 
+ /* R357: optional Xian relief dispute, before Altin. */
+ #define FLAG_JEZERA_KEGARE_XIAN_MET 0xbbf
++
++/* R358: optional post-escort Mogall encounter. */
++#define FLAG_ASH_JENNA_MOGALL_MET 0xbc0
+diff --git a/games/tbs/src/scene/lamakan_desert.c b/games/tbs/src/scene/lamakan_desert.c
+index 9ec6098790..087950f41b 100644
+--- a/games/tbs/src/scene/lamakan_desert.c
++++ b/games/tbs/src/scene/lamakan_desert.c
+@@ -655,6 +655,12 @@ static void LamakanDesert_AshJennaWatches(void) {
+     LamakanDesert_AshJennaSays();
+     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+   }
++  if (GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET)) {
++    Event_SetMessageId(MsgAshMogallRecall);
++    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
++    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
++    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
++  }
+   Event_SetMessageId(MsgDarkLamakanJennaUndo);
+   LamakanDesert_AshJennaSays();
+   LamakanDesert_AshJennaSays();
+diff --git a/games/tbs/src/scene/mogall_forest.c b/games/tbs/src/scene/mogall_forest.c
+index 5c7a9ba854..7860966d9c 100644
+--- a/games/tbs/src/scene/mogall_forest.c
++++ b/games/tbs/src/scene/mogall_forest.c
+@@ -98,6 +98,9 @@
+ #include "item_ids.h"
+ #include "songs.h"
+ #include "heap.h"
++#define Event_PlaySong Sound_PlaySong
++#include "ash_warp.h"
++#undef Event_PlaySong
+ 
+ /// Actors of the first area (SceneId_MogallForestSign), numbered in the
+ /// order of gMogallForestSign_ActorTemplates.
+@@ -223,7 +226,8 @@ enum MogallForestKillerApeActorId {
+   /// (its render)
+   ACTOR_THIRD_AREA_EAST_APE_STUMP,
+   ACTOR_THIRD_AREA_TRAIL_GLINT,
+-  ACTOR_THIRD_AREA_STRANDED_TRAVELER
++  ACTOR_THIRD_AREA_STRANDED_TRAVELER,
++  ACTOR_THIRD_AREA_ASH_JENNA
+ };
+ 
+ /// The animations of a river log's sprite (SPRITE_LOG_NORTH_SOUTH and
+@@ -516,6 +520,15 @@ static void MogallForest_MeetKegare(void) {
+   Event_End();
+ }
+ 
++// Optional witness, never a gate on the traveler or the forest exit.
++static s32 MogallForest_AshEscortAvailable(void) {
++  return GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
++      GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
++      !GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
++      !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) &&
++      !GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET);
++}
++
+ const struct ActorTemplate *MogallForest_GetActorTemplates(void) {
+   s16 selector = gSaveBlock.sceneId;
+ 
+@@ -531,6 +544,12 @@ const struct ActorTemplate *MogallForest_GetActorTemplates(void) {
+     return gMogallForestQuartz_ActorTemplates;
+   }
+   if (selector == (s32)&SceneId_MogallForestKillerApe) {
++    gMogallForestKillerApe_ActorTemplates[ACTOR_THIRD_AREA_ASH_JENNA - ACTOR_FIRST_PLACED].condition =
++        GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
++        !GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET) &&
++        !GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
++        !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) ? CONDITION_ALWAYS :
++        (GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET) ? FLAG_ASH_JENNA_MOGALL_MET : IF_FLAG_SET(FLAG_ASH_JENNA_MOGALL_MET));
+     return gMogallForestKillerApe_ActorTemplates;
+   }
+   return gMogallForestSidePaths_ActorTemplates;
+@@ -1461,6 +1480,60 @@ static void MogallForest_UpdateRescue(void) {
+   }
+ }
+ 
++static void MogallForest_UpdateAshEscort(void) {
++  struct Actor *ash = Actor_GetById(ACTOR_THIRD_AREA_ASH_JENNA);
++  if (!ash) return;
++  if (MogallForest_AshEscortAvailable()) {
++    Actor_SetPosition(ACTOR_THIRD_AREA_ASH_JENNA, PIXELS(168), PIXELS(456));
++    ash->collisionFlags = ACTOR_NEAR_TALK;
++    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_ASH_JENNA, SPRITE_COLOR_NORMAL);
++  } else {
++    ash->collisionFlags = ACTOR_NOT_TARGETED;
++    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_ASH_JENNA, SPRITE_COLOR_HIDDEN);
++    Actor_SetPosition(ACTOR_THIRD_AREA_ASH_JENNA, PIXELS(-64), PIXELS(-64));
++  }
++}
++
++static void MogallForest_AshEscortExchange(void) {
++  if (!GameFlag_Get(FLAG_WEYARD_ASH_EARLY) ||
++      !GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) ||
++      GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) ||
++      GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) ||
++      GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET) ||
++      !Actor_GetById(ACTOR_THIRD_AREA_ASH_JENNA)) return;
++  Event_Start();
++  Actor_FaceActor(ACTOR_THIRD_AREA_ASH_JENNA, ACTOR_PARTY_LEADER, 8);
++  Event_SetMessageId(MsgAshMogallOpening);
++  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
++  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0);
++  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
++  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_THIRD_AREA_ASH_JENNA, 8);
++  Event_SetMessageId(MsgAshMogallIsaac);
++  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
++  Actor_FaceActor(ACTOR_THIRD_AREA_ASH_JENNA, ACTOR_PARTY_LEADER, 8);
++  Event_SetMessageId(MsgAshMogallQuestion);
++  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
++  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0);
++  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
++  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_THIRD_AREA_ASH_JENNA, 8);
++  Event_SetMessageId(MsgAshMogallAnswer);
++  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
++  Actor_FaceActor(ACTOR_THIRD_AREA_ASH_JENNA, ACTOR_PARTY_LEADER, 8);
++  Event_SetMessageId(MsgAshMogallThreat);
++  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
++  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0);
++  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
++  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_THIRD_AREA_ASH_JENNA, 8);
++  Event_SetMessageId(MsgAshMogallRefusal);
++  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
++  Actor_FaceDirection(ACTOR_THIRD_AREA_ASH_JENNA, FACING_EAST, 12);
++  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
++  GameFlag_Set(FLAG_ASH_JENNA_MOGALL_MET);
++  AshWarp_Out(ACTOR_THIRD_AREA_ASH_JENNA);
++  MogallForest_UpdateAshEscort();
++  Event_End();
++}
++
+ static void MogallForest_RescueSay(s32 message) {
+   Event_SetMessageId(message);
+   Event_ShowMessageAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 0);
+@@ -1495,6 +1568,7 @@ static void MogallForest_EscortTraveler(void) {
+     GameFlag_Clear(FLAG_WEYARD_MOGALL_ESCORT_PENDING);
+     GameFlag_Set(FLAG_WEYARD_MOGALL_ESCORT_DONE);
+     MogallForest_UpdateRescue();
++    MogallForest_UpdateAshEscort();
+   }
+   Event_End();
+ }
+@@ -1909,6 +1983,7 @@ s32 MogallForest_Initialize(void) {
+     }
+     MogallForest_UpdateTrailMarker();
+     MogallForest_UpdateRescue();
++    MogallForest_UpdateAshEscort();
+   }
+   return 0;
+ }
+@@ -2213,6 +2288,8 @@ struct ActorTemplate gMogallForestKillerApe_ActorTemplates[] = {
+         PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH + FACING_STEP, TALK_FACING_KEEP, 0 },
+     { SPRITE_MAN_IN_GREEN_SHIRT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+         PIXELS(-64), 0, PIXELS(-64), FACING_EAST, TALK_FACING_PARTY, 0 },
++    { SPRITE_ASH_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
++        PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_KEEP, 0 },
+     { SCENE_TABLE_END },
+ };
+ 
+@@ -2299,6 +2376,7 @@ struct Trigger gMogallForestKillerApe_Triggers[] = {
+      EVENT(MogallForest_CheckRescue)},
+     {EXAMINE_TRIGGER(EXAMINE_SILENT), 56, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING),
+      EVENT(MogallForest_FindSplint)},
++    {TRIGGER_TALK, ACTOR_THIRD_AREA_ASH_JENNA, FLAG_ASH_JENNA_MOGALL_MET, EVENT(MogallForest_AshEscortExchange)},
+     {TRIGGER_TALK, ACTOR_THIRD_AREA_STRANDED_TRAVELER,
+      IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING), EVENT(MogallForest_TalkRescue)},
+     {PSYNERGY_ON_ACTOR(ABILITY_PLY), ACTOR_THIRD_AREA_STRANDED_TRAVELER,
+diff --git a/games/tbs/text/en.po b/games/tbs/text/en.po
+index 39423db89c..4154eb918d 100644
+--- a/games/tbs/text/en.po
++++ b/games/tbs/text/en.po
+@@ -72578,3 +72578,31 @@ msgstr "Little to you.\nNot to the people\nwaiting for food.{end_wait}"
+ msgctxt "MsgJezeraXianRecall"
+ msgid "13553"
+ msgstr "Still playing the healer?\nI recall those boxes\nin Xian.{end_wait}"
++
++msgctxt "MsgAshMogallOpening"
++msgid "13554"
++msgstr "He didn't even look back.{end_wait}"
++
++msgctxt "MsgAshMogallIsaac"
++msgid "13555"
++msgstr "He made it out.\nThat's what matters.{end_wait}"
++
++msgctxt "MsgAshMogallQuestion"
++msgid "13556"
++msgstr "If he cried out again,\nyou'd go back for him?{end_wait}"
++
++msgctxt "MsgAshMogallAnswer"
++msgid "13557"
++msgstr "Of course. Wouldn't you?{end_wait}"
++
++msgctxt "MsgAshMogallThreat"
++msgid "13558"
++msgstr "How sweet. Which of your\nfriends will you leave\nwhen you can't save all?{end_wait}"
++
++msgctxt "MsgAshMogallRefusal"
++msgid "13559"
++msgstr "I'm not playing that game.{end_wait}"
++
++msgctxt "MsgAshMogallRecall"
++msgid "13560"
++msgstr "That man in the forest\ncould still walk.\nLet's see you carry them.{end_wait}"

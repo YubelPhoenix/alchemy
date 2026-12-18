@@ -1,0 +1,216 @@
+commit 74d0c26aafc0e32adb44889f5078be06e0c0c8ce
+Author: Ashfall Development <ashfall-development@users.noreply.github.com>
+Date:   Fri Dec 11 15:59:24 2026 +0000
+
+    Round 172: make Heart and Venus commander duels recognize prior encounters
+
+diff --git a/games/tbs/src/scene/suhalla_desert.c b/games/tbs/src/scene/suhalla_desert.c
+index ce1ca5ab5e..0293b7ad63 100644
+--- a/games/tbs/src/scene/suhalla_desert.c
++++ b/games/tbs/src/scene/suhalla_desert.c
+@@ -899,6 +899,7 @@ static void SuhallaDesert_HeartSays(void) {
+ /// not to hold back her Dark Adept abilities; this encounter tests that resolve.
+ static void SuhallaDesert_TalkToHeart(void) {
+   s16 oldSpecial, oldMusic;
++  s32 recognized;
+   if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+       !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+       !Actor_GetById(ACTOR_DESERT_HEART) || gFieldWork->encounter != 0 ||
+@@ -907,20 +908,30 @@ static void SuhallaDesert_TalkToHeart(void) {
+   Event_Start();
+   GameFlag_Set(FLAG_DARK_HEART_MET);
+   Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);
+-  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ?
+-      MsgWeyardEarlyHeartRecall : MsgDarkHeartShock);
+-  SuhallaDesert_HeartSays();
+-  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) != 0)
+-    Event_SetMessageId(MsgDarkHeartRiftRecognition);
+-  else
+-    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ?
+-        MsgWeyardEarlyHeartRecallIsaac : MsgDarkHeartIsaacName);
+-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+-  Event_SetMessageId(MsgDarkHeartSameFace);
+-  SuhallaDesert_HeartSays();
+-  // Heart continues her accusation; only Isaac responds.
+-  SuhallaDesert_HeartSays();
+-  SuhallaDesert_HeartSays();
++  // Earlier introductions and the Rift establish a personal history.
++  recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
++      GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
++  if (recognized) {
++    Event_SetMessageId(MsgWeyardHeartDesertReunion);
++    SuhallaDesert_HeartSays();
++    Event_SetMessageId(MsgWeyardHeartDesertReunionIsaac);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_SetMessageId(MsgWeyardHeartDesertReunionFear);
++    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays();
++  } else {
++    // The brief road contact need not have included a personal introduction.
++    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ?
++        MsgWeyardHeartDesertRoadAgain : MsgDarkHeartShock);
++    SuhallaDesert_HeartSays();
++    Event_SetMessageId(MsgDarkHeartIsaacName);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_SetMessageId(MsgDarkHeartSameFace);
++    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays();
++  }
+   if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
+     Event_SetMessageId(MsgWeyardPairKalayDesertRecall);
+     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+@@ -977,7 +988,8 @@ static void SuhallaDesert_TalkToHeart(void) {
+     Event_SetMessageId(MsgWeyardHeartPatrolAnswer);
+     SuhallaDesert_HeartSays();
+   }
+-  Event_SetMessageId(MsgWeyardHeartSearch);
++  Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionSearch :
++      MsgWeyardHeartSearch);
+   SuhallaDesert_HeartSays();
+   // Isaac recalls her own investigation only if he heard about the map.
+   // Heart's search serves her survival, not a reconciliation with Isaac.
+@@ -997,7 +1009,8 @@ static void SuhallaDesert_TalkToHeart(void) {
+     Event_SetMessageId(MsgWeyardSurveyHeartReply);
+     SuhallaDesert_HeartSays();
+   }
+-  Event_SetMessageId(MsgDarkHeartIsaacReady);
++  Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionReady :
++      MsgDarkHeartIsaacReady);
+   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+   // Do not replace an unrelated queued battle or commit a rejected request.
+   if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+@@ -1038,7 +1051,9 @@ static void SuhallaDesert_HeartAftermath(void) {
+   WaitFrames(1);
+   Event_StartScreenTransition();
+   Event_WaitTransitionFrames();
+-  Event_SetMessageId(MsgDarkHeartBeaten);
++  Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
++      GameFlag_Get(FLAG_DARK_RIFT_BEATEN)) ?
++      MsgWeyardHeartDesertReunionLost : MsgDarkHeartBeaten);
+   SuhallaDesert_HeartSays();
+   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+   SuhallaDesert_HeartSays();
+diff --git a/games/tbs/src/scene/venus_lighthouse.c b/games/tbs/src/scene/venus_lighthouse.c
+index 0b1c3f0c84..af445eabae 100644
+--- a/games/tbs/src/scene/venus_lighthouse.c
++++ b/games/tbs/src/scene/venus_lighthouse.c
+@@ -2785,7 +2785,7 @@ static void VenusLighthouse_IsaacAnswers(void) {
+ /// "???" outside Venus Lighthouse after Colosso.
+ /// Talking starts her optional duel; defeat returns to the last Sanctum.
+ static void VenusLighthouse_TalkToMysteryLeader(void) {
+-  s32 othersKnown;
++  s32 othersKnown, recognized;
+   s16 oldSpecial, oldMusic;
+   if (gSaveBlock.sceneId != (s32)&SceneId_VenusLighthouseEntry ||
+       GameFlag_Get(FLAG_COLOSSO_OVER) == 0 ||
+@@ -2795,19 +2795,27 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
+       GameFlag_Get(FLAG_LINK_BATTLE))
+     return;
+   Event_Start();
+-  // The Rift and the solo duel are independently optional.
+-  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) != 0)
+-    Event_SetMessageId(MsgDarkMysteryRiftRecognition);
+-  else
+-    Event_SetMessageId(MsgDarkMystery01);
++  // The pair's earlier meeting and the road contact do not require a Rift win.
++  recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
++      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
++      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET);
++  Event_SetMessageId(recognized ? MsgWeyardMysteryVenusReunion :
++      MsgDarkMystery01);
+   VenusLighthouse_IsaacAnswers();
+-  // The approved exchange is untouched; only unseen encounters branch.
+-  Event_SetMessageId(MsgDarkMystery02);
++  Event_SetMessageId(recognized ? MsgWeyardMysteryVenusReunionReply :
++      MsgDarkMystery02);
+   VenusLighthouse_MysterySays();
+   VenusLighthouse_IsaacAnswers();
+   if (GameFlag_Get(FLAG_DARK_HEART_MET) ||
+       GameFlag_Get(FLAG_DARK_HEART_BEATEN)) {
+-    Event_SetMessageId(MsgDarkMystery04);
++    Event_SetMessageId(recognized ? MsgWeyardMysteryVenusHeartKnown :
++        MsgDarkMystery04);
++    VenusLighthouse_MysterySays();
++    VenusLighthouse_IsaacAnswers();
++    VenusLighthouse_MysterySays();
++  } else if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
++      GameFlag_Get(FLAG_DARK_RIFT_BEATEN)) {
++    Event_SetMessageId(MsgWeyardMysteryVenusHeartSeen);
+     VenusLighthouse_MysterySays();
+     VenusLighthouse_IsaacAnswers();
+     VenusLighthouse_MysterySays();
+@@ -2819,7 +2827,8 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
+     Event_SetMessageId(MsgDarkMysteryHeartExplains);
+     VenusLighthouse_MysterySays();
+   }
+-  Event_SetMessageId(MsgDarkMystery07);
++  Event_SetMessageId(recognized ? MsgWeyardMysteryVenusObjection :
++      MsgDarkMystery07);
+   VenusLighthouse_IsaacAnswers();
+   VenusLighthouse_MysterySays();
+   VenusLighthouse_IsaacAnswers();
+@@ -2831,16 +2840,20 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
+        GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) ||
+        GameFlag_Get(FLAG_DARK_SARAH_TOLBI_FOUGHT) ||
+        GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT));
+-  if (othersKnown)
+-    Event_SetMessageId(MsgDarkMystery11);
++  if (recognized)
++    Event_SetMessageId(othersKnown ? MsgWeyardMysteryVenusOthersSeen :
++        MsgWeyardMysteryVenusOthersUnseen);
+   else
+-    Event_SetMessageId(MsgDarkMysteryOthersUnknown);
++    Event_SetMessageId(othersKnown ? MsgDarkMystery11 :
++        MsgDarkMysteryOthersUnknown);
+   VenusLighthouse_MysterySays();
+   // Isaac asks about possible future encounters, not battles already won.
+-  if (othersKnown)
+-    Event_SetMessageId(MsgDarkMysteryIsaacSuspects);
++  if (recognized)
++    Event_SetMessageId(othersKnown ? MsgWeyardMysteryVenusOthersSeenIsaac :
++        MsgWeyardMysteryVenusOthersUnseenIsaac);
+   else
+-    Event_SetMessageId(MsgDarkMysteryIsaacUnknown);
++    Event_SetMessageId(othersKnown ? MsgDarkMysteryIsaacSuspects :
++        MsgDarkMysteryIsaacUnknown);
+   VenusLighthouse_IsaacAnswers();
+   // Only a public warning can be raised here; she cannot know a private choice.
+   if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED) &&
+@@ -2973,14 +2986,31 @@ static void VenusLighthouse_MysteryLeaderAftermath(void) {
+     Event_End();
+     return;
+   }
+-  Event_SetMessageId(MsgDarkMystery15);
+-  VenusLighthouse_IsaacAnswers();
+-  VenusLighthouse_MysterySays();
++  if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
++      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
++      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET)) {
++    Event_SetMessageId(MsgWeyardMysteryVenusAfterQuestion);
++    VenusLighthouse_IsaacAnswers();
++    VenusLighthouse_MysterySays();
++    Event_SetMessageId(MsgDarkMystery17);
++  } else {
++    Event_SetMessageId(MsgDarkMystery15);
++    VenusLighthouse_IsaacAnswers();
++    VenusLighthouse_MysterySays();
++  }
+   VenusLighthouse_MysterySays();
+   VenusLighthouse_IsaacAnswers();
+   VenusLighthouse_MysterySays();
+   VenusLighthouse_MysterySays();
+-  VenusLighthouse_IsaacAnswers();
++  if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
++      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
++      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET)) {
++    Event_SetMessageId(MsgWeyardMysteryVenusAfterOrders);
++    VenusLighthouse_IsaacAnswers();
++    Event_SetMessageId(MsgDarkMystery22);
++  } else {
++    VenusLighthouse_IsaacAnswers();
++  }
+   VenusLighthouse_MysterySays();
+   VenusLighthouse_MysterySays();
+   VenusLighthouse_MysterySays();

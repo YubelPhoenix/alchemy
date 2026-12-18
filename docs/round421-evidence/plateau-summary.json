@@ -1,0 +1,220 @@
+[
+  {
+    "case": "alderwatch",
+    "ok": true,
+    "error": null,
+    "observations": [
+      {
+        "label": "before",
+        "phase": 69836,
+        "frame": 601,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      },
+      {
+        "label": "after-600-frames",
+        "phase": 70427,
+        "frame": 1192,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      },
+      {
+        "label": "pause-start",
+        "phase": 70428,
+        "frame": 1288,
+        "menu": {
+          "0x106": 1
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      },
+      {
+        "label": "pause-after-600-frames",
+        "phase": 70428,
+        "frame": 1888,
+        "menu": {
+          "0x106": 1
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      },
+      {
+        "label": "resumed",
+        "phase": 70521,
+        "frame": 1983,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      },
+      {
+        "label": "resumed-after-120",
+        "phase": 70638,
+        "frame": 2100,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      },
+      {
+        "label": "native-continue",
+        "phase": 70674,
+        "frame": 601,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      }
+    ],
+    "save_phase": 70639,
+    "continue_phase": 70674
+  },
+  {
+    "case": "bilibin",
+    "ok": true,
+    "error": null,
+    "observations": [
+      {
+        "label": "before",
+        "phase": 75263,
+        "frame": 628,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "bd3b146eba45aad9ab6694ede439b27ca0d789616aa4e871f8bd7c6752895e14"
+      },
+      {
+        "label": "after-600-frames",
+        "phase": 75855,
+        "frame": 1220,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "bd3b146eba45aad9ab6694ede439b27ca0d789616aa4e871f8bd7c6752895e14"
+      },
+      {
+        "label": "pause-start",
+        "phase": 75856,
+        "frame": 1316,
+        "menu": {
+          "0x106": 1
+        },
+        "palette_sha256": "bd3b146eba45aad9ab6694ede439b27ca0d789616aa4e871f8bd7c6752895e14"
+      },
+      {
+        "label": "pause-after-600-frames",
+        "phase": 75856,
+        "frame": 1916,
+        "menu": {
+          "0x106": 1
+        },
+        "palette_sha256": "bd3b146eba45aad9ab6694ede439b27ca0d789616aa4e871f8bd7c6752895e14"
+      },
+      {
+        "label": "resumed",
+        "phase": 75951,
+        "frame": 2013,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "bd3b146eba45aad9ab6694ede439b27ca0d789616aa4e871f8bd7c6752895e14"
+      },
+      {
+        "label": "resumed-after-120",
+        "phase": 76071,
+        "frame": 2133,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "bd3b146eba45aad9ab6694ede439b27ca0d789616aa4e871f8bd7c6752895e14"
+      }
+    ],
+    "save_phase": null,
+    "continue_phase": null
+  },
+  {
+    "case": "veylan",
+    "ok": true,
+    "error": null,
+    "observations": [
+      {
+        "label": "before",
+        "phase": 10437,
+        "frame": 602,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "baefafe9696851243e2b0f089dc3aaaebc346c1f74bfdedce4f8ff770efb5d24"
+      },
+      {
+        "label": "after-600-frames",
+        "phase": 11037,
+        "frame": 1202,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "baefafe9696851243e2b0f089dc3aaaebc346c1f74bfdedce4f8ff770efb5d24"
+      },
+      {
+        "label": "pause-start",
+        "phase": 11038,
+        "frame": 1298,
+        "menu": {
+          "0x106": 1
+        },
+        "palette_sha256": "baefafe9696851243e2b0f089dc3aaaebc346c1f74bfdedce4f8ff770efb5d24"
+      },
+      {
+        "label": "pause-after-600-frames",
+        "phase": 11038,
+        "frame": 1898,
+        "menu": {
+          "0x106": 1
+        },
+        "palette_sha256": "baefafe9696851243e2b0f089dc3aaaebc346c1f74bfdedce4f8ff770efb5d24"
+      },
+      {
+        "label": "resumed",
+        "phase": 11133,
+        "frame": 1995,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "baefafe9696851243e2b0f089dc3aaaebc346c1f74bfdedce4f8ff770efb5d24"
+      },
+      {
+        "label": "resumed-after-120",
+        "phase": 11253,
+        "frame": 2115,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "baefafe9696851243e2b0f089dc3aaaebc346c1f74bfdedce4f8ff770efb5d24"
+      }
+    ],
+    "save_phase": null,
+    "continue_phase": null
+  },
+  {
+    "case": "veylan-lodging-day",
+    "ok": true,
+    "error": null,
+    "entry_phase": 30037,
+    "interior_phase": 30827,
+    "palette_sha256": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773"
+  },
+  {
+    "case": "veylan-lodging-night",
+    "ok": true,
+    "error": null,
+    "entry_phase": 90037,
+    "interior_phase": 90827,
+    "palette_sha256": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773"
+  },
+  {
+    "case": "lodging-palette-day-night-control",
+    "ok": true
+  }
+]

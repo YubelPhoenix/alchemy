@@ -74,4 +74,5 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_TlaManEaterSprites, 506
 	.2byte ResourceId_TlaMummySprites, 507
 	.2byte ResourceId_TlaSkullMageSprites, 508
+	.2byte ResourceId_WiseOneSprites, 512
 	.2byte 0, 0

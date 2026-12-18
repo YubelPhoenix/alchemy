@@ -1,0 +1,5071 @@
+{
+  "base": "dae82b43d86b6755e7709285c8551eb8767bcc97",
+  "editor": {
+    "upstream_tag": "v0.7.1",
+    "upstream_commit": "3ef8a306a3a7c938c01a589176ce0d526a2b6cb2",
+    "patched_module_sha256": {
+      "layout.py": "7d01c04776ca3e7238d6025222e6656dabe67520d2f344e9ac23d30c2d1f8e96",
+      "project.py": "31461bdfd83d75094b72e248c93af06e894652edaa4b7acae3dcac3badb65e8b",
+      "grid.py": "19c0590595a32cb71fb201f57c8aeb2613ce0154c2b26f41501d44c4cdb80684"
+    },
+    "full_integration": "pending; R252 guarded prototype Veylan only; no generalized production writer"
+  },
+  "tool_fingerprints": {
+    "Map Factory": {
+      "path": "tools/ashfall_devkit/map_factory/mapfab.py",
+      "sha256": "e7e2fdb4e4a051f18e6ec4d66c70d36b999d522425549c028cf620319a4d32b8",
+      "git_last_change": "58daf708299316dc74ae1c70cea392de3dcbef48",
+      "executed_this_round": true
+    },
+    "Townforge": {
+      "path": "tools/ashfall_devkit/map_factory/townforge.py",
+      "sha256": "dbfecf2ea18fbea3df5d960bb2bc6ab53fd940940315a5d2f8fd750b8853fd9d",
+      "git_last_change": "33d4173b43858dafb4ab618c612966606f673ed8",
+      "executed_this_round": false
+    },
+    "Dunforge": {
+      "path": "tools/ashfall_devkit/map_factory/dunforge.py",
+      "sha256": "05e74537ce2547750cc9c1cd72286a6d79c19097808d8f03a0fd4128f0850c24",
+      "git_last_change": "007bfc5260e6f227e2124891dc2844b9f5b9e92a",
+      "executed_this_round": false
+    },
+    "Assetforge": {
+      "path": "tools/ashfall_devkit/map_factory/assetforge.py",
+      "sha256": "2fbef4a3d02ac71e4fec1465b30d512dace1158469c6943695eb06955b2cf146",
+      "git_last_change": "33d4173b43858dafb4ab618c612966606f673ed8",
+      "executed_this_round": false
+    },
+    "Quest Factory": {
+      "path": "tools/ashfall_devkit/quest/quest_factory.py",
+      "sha256": "8c03138fdff8fb178835cc5129ed4eb8c44c85e184bca66ab88b19b0bba97d30",
+      "git_last_change": "e1d6de4da818b9011289f4f93fe8e82421734b31",
+      "executed_this_round": false
+    },
+    "Eventforge": {
+      "path": "tools/ashfall_devkit/scene/eventforge.py",
+      "sha256": "68c06b03c949ca09534dd909d4d3804b9bf5b65cb5481849934d50f1f2ba7797",
+      "git_last_change": "a9667c6a2f63d842a1ec407100cff87e697d601a",
+      "executed_this_round": false
+    },
+    "Battleforge": {
+      "path": "tools/ashfall_devkit/battleforge/battleforge.py",
+      "sha256": "9aba5a613bd3010e891a6c1f4bb66663346fbc3b42aa94db6bd39ad29c9ac375",
+      "git_last_change": "2dcaff59b00d6e387b83651c71387154c1135c30",
+      "executed_this_round": false
+    },
+    "Worldforge": {
+      "path": "tools/ashfall_devkit/worldforge/worldforge.py",
+      "sha256": "7c467041193656c93dca8eef918bc327228dc2eb985670a5a1299f576cd8fd15",
+      "git_last_change": "7c72208582662eef937ea90480e12c7fd504b614",
+      "executed_this_round": false
+    },
+    "Campaignforge": {
+      "path": "tools/ashfall_devkit/runner/ashfall_runner.py",
+      "sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+      "git_last_change": "f44a50b251b2767330398b706c4a1ae2228c98c9",
+      "executed_this_round": false
+    },
+    "Ashcol": {
+      "path": "tools/qa/collision/ashcol.py",
+      "sha256": "a4fc16cb3bb2e5dc839213437d9be265336d2438359fa9424d49c118e5e68a61",
+      "git_last_change": "a98484f61b0f2584158fdba421f63a14c66583f3",
+      "executed_this_round": true
+    }
+  },
+  "summary": {
+    "registered_rows": 111,
+    "editor_render_pass": 103,
+    "editor_render_blocked": 8,
+    "fallback_forge_render_pass": 8,
+    "editor_shared_palette_rows": 45,
+    "ashcol_completed": 111,
+    "ashcol_zero_candidates": 23,
+    "ashcol_nonzero_candidates": 88,
+    "ashcol_candidate_count": 1997,
+    "ashcol_by_class": {
+      "probable": 1061,
+      "heuristic": 936
+    },
+    "modernization_completion_claimed": 0
+  },
+  "maps": [
+    {
+      "row": 186,
+      "scenes": [
+        "UmbralThrone"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "180",
+      "folder": "games/tbs/src/map/map_180",
+      "size": [
+        800,
+        720
+      ],
+      "grid_sha256": "a0f488c9747aa9cb4bd5c6f7c63b02ceba9dad9af9cd0df79ffe225bdca43f8d",
+      "metatile_sha256": "ec32d1ebf0bf33be302aab28e339a3b3a0a60e4d8c78949f71a4cd8ce3d03e64",
+      "palette_sha256": "4efb0ae353b5dc6346b2c70700e7c7214dd62efd2238b841e810d191a87e0eb5",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_umbral.png",
+      "palette_users": [
+        "180",
+        "182"
+      ],
+      "metatile_count": 270,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "d23ca052838383eb30cdfda4587e73c9b089d407af01072416f6b1c87f4821bb",
+      "editor_read": "pass",
+      "field_label": "Field_Map180",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 83,
+        "classes": {
+          "probable": 67,
+          "heuristic": 16
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 187,
+      "scenes": [
+        "UmbralFountain"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "181",
+      "folder": "games/tbs/src/map/map_181",
+      "size": [
+        272,
+        256
+      ],
+      "grid_sha256": "3a4332f032ad7a80ccb74a3aa47a36066ddc894d781c7745ddfdce87dc59ec8b",
+      "metatile_sha256": "21370e721bc6f0abbe0e491711c7c9ac163e297e0d7f90be5c206f397a043213",
+      "palette_sha256": "4111b4481c0d56518c494d3d3b5be95adaccb3ddae02681efc1656601e957dce",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_umbral_merc.png",
+      "palette_users": [
+        "181",
+        "184",
+        "192"
+      ],
+      "metatile_count": 195,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "bc73cb5f4b4edc1f5ce702c225d7a052a12c49322b3b643ec76ee50ab656b2d1",
+      "editor_read": "pass",
+      "field_label": "Field_Map181",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 48,
+        "classes": {
+          "probable": 21,
+          "heuristic": 27
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 188,
+      "scenes": [
+        "UmbralMaze"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "182",
+      "folder": "games/tbs/src/map/map_182",
+      "size": [
+        640,
+        560
+      ],
+      "grid_sha256": "88bd9bb6952482e0259ea4485ff0c70bfa71a76b6dc35ecb5ef87a72941f3cf7",
+      "metatile_sha256": "4839b7707caac1e1a56fab5eaba999bf0289f10f92a80e195d5b635860c8888d",
+      "palette_sha256": "4efb0ae353b5dc6346b2c70700e7c7214dd62efd2238b841e810d191a87e0eb5",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_umbral.png",
+      "palette_users": [
+        "180",
+        "182"
+      ],
+      "metatile_count": 150,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "8e365e9286bb15d03086fbaf656f8e269b318cf70c756cc43cdb1f6e757c102c",
+      "editor_read": "pass",
+      "field_label": "Field_Map182",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 42,
+        "classes": {
+          "probable": 5,
+          "heuristic": 37
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 189,
+      "scenes": [
+        "UmbralMemory"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "183",
+      "folder": "games/tbs/src/map/map_183",
+      "size": [
+        320,
+        304
+      ],
+      "grid_sha256": "ce53b1057d6d624fbf79a86f4864b35993f598abf798caac3c173b732a417936",
+      "metatile_sha256": "4c1b6cf7dd085f9eefd76054cc1e81177801edaa2b6c0fa21c01b1886c96532d",
+      "palette_sha256": "08b1af61f0e4a1e92f98badc13dc94eca17fa16c1eada784f26becfbb3c7eb19",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_umbral_home.png",
+      "palette_users": [
+        "183"
+      ],
+      "metatile_count": 350,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "c4187602d471d1afcd1f3c23c844e42b90ee13e47e45cd85572a162cdde70453",
+      "editor_read": "pass",
+      "field_label": "Field_Map183",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 31,
+        "classes": {
+          "probable": 18,
+          "heuristic": 13
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 190,
+      "scenes": [
+        "UmbralCauseway"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "184",
+      "folder": "games/tbs/src/map/map_184",
+      "size": [
+        256,
+        288
+      ],
+      "grid_sha256": "5975a018439815a0c3059aa5a2f16663544ffbadfa1e7086ab9bf22fdf94e57b",
+      "metatile_sha256": "4378a051a75fe49045e41264bf3fe2371d3f072b5eb54dc07e1cac4ab3406a71",
+      "palette_sha256": "4111b4481c0d56518c494d3d3b5be95adaccb3ddae02681efc1656601e957dce",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_umbral_merc.png",
+      "palette_users": [
+        "181",
+        "184",
+        "192"
+      ],
+      "metatile_count": 125,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "dfbb82036ed928f33a26f48e8cf9f425b82f5ce3839fdf8f876cabfa7ff11572",
+      "editor_read": "pass",
+      "field_label": "Field_Map184",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 10,
+        "classes": {
+          "probable": 5,
+          "heuristic": 5
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 191,
+      "scenes": [
+        "UmbralBeacon"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "190",
+      "folder": "games/tbs/src/map/map_190",
+      "size": [
+        272,
+        432
+      ],
+      "grid_sha256": "823f8bedd5cfc37e8fbe2de2194dafcef56e0d7a73cee8b94c08ec0272631253",
+      "metatile_sha256": "abbeebe4221660486e7b88c63496b1da484358013aaa75341325afa19906f9ea",
+      "palette_sha256": "060ca6d1e3f790ec8d1f90a4d1cb5853bfb491761431e5a839253ec6114122b8",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_umbral_venus.png",
+      "palette_users": [
+        "190"
+      ],
+      "metatile_count": 192,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "05497ef0c92e9c15f274eaf63df1c2b1739aadd7ace92e22baa2e94dee7c177f",
+      "editor_read": "pass",
+      "field_label": "Field_Map190",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 46,
+        "classes": {
+          "probable": 27,
+          "heuristic": 19
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 192,
+      "scenes": [
+        "UmbralCrossbone"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "191",
+      "folder": "games/tbs/src/map/map_191",
+      "size": [
+        608,
+        544
+      ],
+      "grid_sha256": "3e5a556bcad6f5616662a922ebf8a2af26e7c2a8872158f8e3a11a78addc1a99",
+      "metatile_sha256": "f4e319df454f73d7c3bfdd9ea4cbae27e7af35ac734637ac04872a6db8461261",
+      "palette_sha256": "210bdfcfe35e161ed8b7fc96107282cf1083e0b78608401168ba9f205c7f821f",
+      "palette_file": "games/tbs/src/map/map_191/palette.png",
+      "palette_users": [
+        "FabHollowCrownF1",
+        "FabHollowCrownF2",
+        "FabRiftNexus",
+        "FabSepulcherF1",
+        "FabSepulcherF2",
+        "191"
+      ],
+      "metatile_count": 127,
+      "animation_header": null,
+      "render_sha256": "7157ceae6b9b5b4975b186ff1af275fc032b299d0e1c0a322176902a7b4caf76",
+      "editor_read": "pass",
+      "field_label": "Field_Map191",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 193,
+      "scenes": [
+        "UmbralRitual"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "192",
+      "folder": "games/tbs/src/map/map_192",
+      "size": [
+        544,
+        256
+      ],
+      "grid_sha256": "257a03d361db1802e1e576df8d247e9b14907b5d9463778a143cd8868a03dcdd",
+      "metatile_sha256": "d365cef51dbf4e2153696848a7da53ce5a4fb47182340c59054732c8d45fb58f",
+      "palette_sha256": "4111b4481c0d56518c494d3d3b5be95adaccb3ddae02681efc1656601e957dce",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_umbral_merc.png",
+      "palette_users": [
+        "181",
+        "184",
+        "192"
+      ],
+      "metatile_count": 233,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "8b8c8d9f948cccc48d03792687a308c6ff06332ec0a7a28846374e8b0c35e0d7",
+      "editor_read": "pass",
+      "field_label": "Field_Map192",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 32,
+        "classes": {
+          "probable": 21,
+          "heuristic": 11
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 194,
+      "scenes": [
+        "EditorExportTrial"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorExportTrial",
+      "folder": "games/tbs/src/map/map_editor_exporttrial",
+      "size": [
+        640,
+        336
+      ],
+      "grid_sha256": "2ad3dbe3b68d3bb6030649d86dd5efe6659ecc56b6723aee6f39c36e2d985c6d",
+      "metatile_sha256": "b7f987ff7ebf78583918fa2f345f871a9b01140db6772dcc2abd281b5a9aa32c",
+      "palette_sha256": "aa647d9ba30572b3a266414facf3efb2aa169b7957455c668185a2f96478961f",
+      "palette_file": "games/tbs/src/map/map_editor_exporttrial/palette.png",
+      "palette_users": [
+        "EditorExportTrial"
+      ],
+      "metatile_count": 1052,
+      "animation_header": null,
+      "render_sha256": "61079d57580929d54a6e9bb9993897a4af47453cd86e510ec44118c53662589b",
+      "editor_read": "pass",
+      "field_label": "Field_EditorExportTrial",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 195,
+      "scenes": [
+        "HarmelChapel"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "HarmelChapel",
+      "folder": "games/tbs/src/map/map_harmel_chapel",
+      "size": [
+        256,
+        416
+      ],
+      "grid_sha256": "3d9fd409a8290f5711853e63bcd8a585ec10adc10ad51d6ee94d1c7a4414b032",
+      "metatile_sha256": "447f999fc5947f0e209512b7e6883cbf59d9156376a1da2776abac31d5423882",
+      "palette_sha256": "568174e3a69ba200f94cfae239f336f430f6637a8069e187724d6a5122932be5",
+      "palette_file": "games/tbs/src/map/map_harmel_chapel/palette.png",
+      "palette_users": [
+        "HarmelChapel"
+      ],
+      "metatile_count": 184,
+      "animation_header": null,
+      "render_sha256": "7bae80b9af848317d18d3e8341fa83e385c3d5ce49c7f172bdd17f82862a856b",
+      "editor_read": "pass",
+      "field_label": "Field_HarmelChapel",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 196,
+      "scenes": [
+        "Alderwatch"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "editor_read": "fail",
+      "error": "KeyError: 196",
+      "field_label": "Field_Alderwatch_Exterior",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 86,
+        "classes": {
+          "probable": 29,
+          "heuristic": 57
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "folder": "games/tbs/src/map/alderwatch/exterior",
+      "forge_render_sha256": "0ad03449147726c21370a0ff822248fb6f67faaf8be83d43904f5e52698e10fe",
+      "editor_blocker": "Nested map folder and custom local Field_* resource labels are not discovered by patched v0.7.1 Project; no production edit allowed.",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 197,
+      "scenes": [
+        "AlderwatchInn"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "editor_read": "fail",
+      "error": "KeyError: 197",
+      "field_label": "Field_Alderwatch_inn",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 15,
+        "classes": {
+          "probable": 12,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "folder": "games/tbs/src/map/alderwatch/village_inn",
+      "forge_render_sha256": "ec92bc45394d3cb1a6680551cd9bdf80dda8f3e8f7a707c0cdfb8b7fec973151",
+      "editor_blocker": "Nested map folder and custom local Field_* resource labels are not discovered by patched v0.7.1 Project; no production edit allowed.",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 198,
+      "scenes": [
+        "AlderwatchItemShop"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "editor_read": "fail",
+      "error": "KeyError: 198",
+      "field_label": "Field_Alderwatch_item_shop",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 10,
+        "classes": {
+          "probable": 8,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "folder": "games/tbs/src/map/alderwatch/village_item_shop",
+      "forge_render_sha256": "4c127785e7c00aba02ee5af046f585489f7545ec6a3185797468a2d66fad9ae7",
+      "editor_blocker": "Nested map folder and custom local Field_* resource labels are not discovered by patched v0.7.1 Project; no production edit allowed.",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 199,
+      "scenes": [
+        "AlderwatchHall"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "editor_read": "fail",
+      "error": "KeyError: 199",
+      "field_label": "Field_Alderwatch_hall",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 1,
+        "classes": {
+          "probable": 1
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "folder": "games/tbs/src/map/alderwatch/village_hall",
+      "forge_render_sha256": "72c83126e5cd33fefe59f57d3aa1f32ef0cdaad566567f24733b2e4431a757dc",
+      "editor_blocker": "Nested map folder and custom local Field_* resource labels are not discovered by patched v0.7.1 Project; no production edit allowed.",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 200,
+      "scenes": [
+        "AlderwatchWestHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "editor_read": "fail",
+      "error": "KeyError: 200",
+      "field_label": "Field_Alderwatch_west_home",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 7,
+        "classes": {
+          "probable": 7
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "folder": "games/tbs/src/map/alderwatch/village_west_home",
+      "forge_render_sha256": "78a4c82c9dddb0b917e89ff1ba552e36b20711289e659a2126f681d881bc3d6f",
+      "editor_blocker": "Nested map folder and custom local Field_* resource labels are not discovered by patched v0.7.1 Project; no production edit allowed.",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 201,
+      "scenes": [
+        "AlderwatchWeaponShop"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "editor_read": "fail",
+      "error": "KeyError: 201",
+      "field_label": "Field_Alderwatch_weapon_shop",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 2,
+        "classes": {
+          "probable": 1,
+          "heuristic": 1
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "folder": "games/tbs/src/map/alderwatch/village_weapon_shop",
+      "forge_render_sha256": "d8ff8cf3ec16e4306d68b48ad8d3918551a9cb93311c2416a1ca81dc4b33b112",
+      "editor_blocker": "Nested map folder and custom local Field_* resource labels are not discovered by patched v0.7.1 Project; no production edit allowed.",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 202,
+      "scenes": [
+        "AlderwatchEastHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "editor_read": "fail",
+      "error": "KeyError: 202",
+      "field_label": "Field_Alderwatch_east_home",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 17,
+        "classes": {
+          "probable": 15,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "folder": "games/tbs/src/map/alderwatch/village_east_home",
+      "forge_render_sha256": "2373e53268bc60d81eda0e02c2aeb1bd0ddffad2c582d039010b9eaf404e4d15",
+      "editor_blocker": "Nested map folder and custom local Field_* resource labels are not discovered by patched v0.7.1 Project; no production edit allowed.",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 203,
+      "scenes": [
+        "AlderwatchSouthHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "editor_read": "fail",
+      "error": "KeyError: 203",
+      "field_label": "Field_Alderwatch_south_home",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 7,
+        "classes": {
+          "probable": 5,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "folder": "games/tbs/src/map/alderwatch/village_south_home",
+      "forge_render_sha256": "4afa995c800fdee93a879dd9e76c816c362952f3f79964b59c6406d6c0012359",
+      "editor_blocker": "Nested map folder and custom local Field_* resource labels are not discovered by patched v0.7.1 Project; no production edit allowed.",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 204,
+      "scenes": [
+        "KalaySurveyCavern"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorKalaySurveyCavern",
+      "folder": "games/tbs/src/map/map_editor_kalaysurveycavern",
+      "size": [
+        384,
+        320
+      ],
+      "grid_sha256": "96279ede4c6a07879bd7ea9ea4ae4c3546cc39c7be2f6298921e691c69b2f980",
+      "metatile_sha256": "e533c342b435eb6aa62dbea71304194a8aab4372b988b0aa7830ad7c15eb307f",
+      "palette_sha256": "b1a72d9058b059819005bb1cf246b081529ff8a08df3c106fceb1e8c6c056bfa",
+      "palette_file": "games/tbs/src/map/map_editor_kalaysurveycavern/palette.png",
+      "palette_users": [
+        "EditorKalaySurveyCavern"
+      ],
+      "metatile_count": 289,
+      "animation_header": null,
+      "render_sha256": "e0b0cb0a8123496bca25e3faa85621605635d7a8c2725973add8f31fd2a8fe7b",
+      "editor_read": "pass",
+      "field_label": "Field_EditorKalaySurveyCavern",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 205,
+      "scenes": [
+        "SurveyCavernEntrance"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorKalaySurveyEntranceStudy",
+      "folder": "games/tbs/src/map/map_editor_kalaysurveyentrancestudy",
+      "size": [
+        384,
+        352
+      ],
+      "grid_sha256": "0fed2d258fc00ed2596c9476d6e17b4c50eee1e7accf12f0a83978823c8dcbe7",
+      "metatile_sha256": "6640e8e55708c6de7bb9106070a52e7c59dc5da3fae30105fb0c7b4600855690",
+      "palette_sha256": "7e7f07c8bc48ab3233b26657623593980e3f9970619e6d9000184c3719f5127a",
+      "palette_file": "games/tbs/src/map/map_editor_kalaysurveyentrancestudy/palette.png",
+      "palette_users": [
+        "EditorKalaySurveyEntranceStudy"
+      ],
+      "metatile_count": 385,
+      "animation_header": "channel\t0x1",
+      "render_sha256": "87c23169f78e80ad20167c05714b5fa8a0a0ff0f484b6b0d6d4d30cb512e48d7",
+      "editor_read": "pass",
+      "field_label": "Field_EditorKalaySurveyEntranceStudy",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 16,
+        "classes": {
+          "probable": 16
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 206,
+      "scenes": [
+        "SurveyCavernFlooded"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorKalaySurveyFloodedOriginal",
+      "folder": "games/tbs/src/map/map_editor_kalaysurveyfloodedoriginal",
+      "size": [
+        544,
+        512
+      ],
+      "grid_sha256": "a2bb505dcb24fdc9c60e2558b813a9ed8a51c5e9183b2f31ea8146486e7550bd",
+      "metatile_sha256": "21f0dab5317bfe0b7b8754bd0e327e1a4d339515c9b1c537e444714d06db404f",
+      "palette_sha256": "f281632012548791d2e1b4f0892b6716405e0ded55f6f0b10d76e104e6612fc2",
+      "palette_file": "games/tbs/src/map/map_editor_kalaysurveyfloodedoriginal/palette.png",
+      "palette_users": [
+        "EditorKalaySurveyFloodedOriginal"
+      ],
+      "metatile_count": 437,
+      "animation_header": "channel\t0x1",
+      "render_sha256": "540fa2a902da08dba65c6f784a28c14f73f60b9a97b2deb65467e214ccd69a08",
+      "editor_read": "pass",
+      "field_label": "Field_EditorKalaySurveyFloodedOriginal",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 19,
+        "classes": {
+          "probable": 11,
+          "heuristic": 8
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 207,
+      "scenes": [
+        "SurveyCavernExcavation"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorKalaySurveyExcavationOriginal",
+      "folder": "games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal",
+      "size": [
+        608,
+        576
+      ],
+      "grid_sha256": "bf1cd0cd83ae8d8d91a64dbfb782c5e4f2e76c4901b7f4b7525e0703b3b97689",
+      "metatile_sha256": "d08a8bc97e096107b8de8a85801d91c08b85f1b67c24cbeb517dbc528baf106c",
+      "palette_sha256": "4463bb85c8f7ef233d89155b10cf0df17f532df19fc2abf9f4eb319f6b878947",
+      "palette_file": "games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal/palette.png",
+      "palette_users": [
+        "EditorKalaySurveyExcavationOriginal"
+      ],
+      "metatile_count": 2363,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "dba813629aa4b1283266fad1a0cc7298ceb9d5a696347276d4bd24e6c8d5860e",
+      "editor_read": "pass",
+      "field_label": "Field_EditorKalaySurveyExcavationOriginal",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 208,
+      "scenes": [
+        "SurveyCavernAncient"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorKalaySurveyAncientChamber",
+      "folder": "games/tbs/src/map/map_editor_kalaysurveyancientchamber",
+      "size": [
+        480,
+        464
+      ],
+      "grid_sha256": "8a33cbca4ec559e3a7882675357a267fb4a1fda28ffc540acc314fcbc161c7a0",
+      "metatile_sha256": "6c3a988202d7543af6775fb38ec897322dead6b79a9818acb3c59e6fd780ff34",
+      "palette_sha256": "c6df7bfb761229ad3612db824939b8b86a43e0d606d0a11edaaeb07eeb09951f",
+      "palette_file": "games/tbs/src/map/map_editor_kalaysurveyancientchamber/palette.png",
+      "palette_users": [
+        "EditorKalaySurveyAncientChamber"
+      ],
+      "metatile_count": 434,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "0115912129b3a697d6caeafe259fee0c605dd4334c3204eeae37b051f7ff820a",
+      "editor_read": "pass",
+      "field_label": "Field_EditorKalaySurveyAncientChamber",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 7,
+        "classes": {
+          "probable": 2,
+          "heuristic": 5
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 209,
+      "scenes": [
+        "SurveyCavernSanctuary"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorKalaySurveyRiftGolemSanctuary",
+      "folder": "games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary",
+      "size": [
+        480,
+        416
+      ],
+      "grid_sha256": "ad65f5a4862a0decc481cc5ecb69d5ccb422c723c527c7e18c4878a97f2ebb6b",
+      "metatile_sha256": "6c3a988202d7543af6775fb38ec897322dead6b79a9818acb3c59e6fd780ff34",
+      "palette_sha256": "c6df7bfb761229ad3612db824939b8b86a43e0d606d0a11edaaeb07eeb09951f",
+      "palette_file": "games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary/palette.png",
+      "palette_users": [
+        "EditorKalaySurveyRiftGolemSanctuary"
+      ],
+      "metatile_count": 434,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "bbbf92db2545814b0883557be0c25876e5eff5ff7ad4953e348691ed6a09bad0",
+      "editor_read": "pass",
+      "field_label": "Field_EditorKalaySurveyRiftGolemSanctuary",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 10,
+        "classes": {
+          "heuristic": 10
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 210,
+      "scenes": [
+        "NorthroadWaystation"
+      ],
+      "owner": "waystation",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorNorthroadWaystation",
+      "folder": "games/tbs/src/map/map_editor_northroadwaystation",
+      "size": [
+        480,
+        416
+      ],
+      "grid_sha256": "65a40150ad85e2963bfa65edb31ebe89a886f64fa7c64d78f3938dd783659731",
+      "metatile_sha256": "10e4b687b0e22f6a1d7f43137392365df886466dd207da42bca593fc603be1d3",
+      "palette_sha256": "fa715e52bfb7a9c1b4b4086f71e38ce00ceaf0f765c9511841ef925bd0a090d2",
+      "palette_file": "games/tbs/src/map/map_editor_northroadwaystation/palette.png",
+      "palette_users": [
+        "EditorNorthroadWaystation"
+      ],
+      "metatile_count": 757,
+      "animation_header": null,
+      "render_sha256": "fea9c002e1178d766fe898e25b913bb4f6f14ba60af4c89127834de0e4238d0b",
+      "editor_read": "pass",
+      "field_label": "Field_EditorNorthroadWaystation",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 46,
+        "classes": {
+          "probable": 17,
+          "heuristic": 29
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 211,
+      "scenes": [
+        "NorthroadRefuge"
+      ],
+      "owner": "waystation",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorNorthroadRefuge",
+      "folder": "games/tbs/src/map/map_editor_northroadrefuge",
+      "size": [
+        320,
+        256
+      ],
+      "grid_sha256": "9a738c14706b9bc5859ead85d58209dc24e99efcc3edb763deedda4c108fa36b",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "2bf550ebac4d5eaebfd1975d89813edddefb79fb0ac61469d2101b0c948f2f2f",
+      "palette_file": "games/tbs/src/map/map_editor_northroadrefuge/palette.png",
+      "palette_users": [
+        "EditorNorthroadRefuge"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "c215bee56a696693f0787245c1b21ec6482eb1936f355c849a747f75bca82e0b",
+      "editor_read": "pass",
+      "field_label": "Field_EditorNorthroadRefuge",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 27,
+        "classes": {
+          "probable": 21,
+          "heuristic": 6
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 212,
+      "scenes": [
+        "NorthroadStorehouse"
+      ],
+      "owner": "waystation",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorNorthroadStorehouse",
+      "folder": "games/tbs/src/map/map_editor_northroadstorehouse",
+      "size": [
+        288,
+        224
+      ],
+      "grid_sha256": "21ed2503297075924480782fbea9d6d9ebb5f47dc25f16b297fa6b0d9bae0d35",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "2bf550ebac4d5eaebfd1975d89813edddefb79fb0ac61469d2101b0c948f2f2f",
+      "palette_file": "games/tbs/src/map/map_editor_northroadstorehouse/palette.png",
+      "palette_users": [
+        "EditorNorthroadStorehouse"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "4fcb6a1c2c54e48dc4499531d1e344be4121732c958d77db4b691d3a44148e97",
+      "editor_read": "pass",
+      "field_label": "Field_EditorNorthroadStorehouse",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 21,
+        "classes": {
+          "probable": 16,
+          "heuristic": 5
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 213,
+      "scenes": [
+        "NorthroadHome"
+      ],
+      "owner": "waystation",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorNorthroadHome",
+      "folder": "games/tbs/src/map/map_editor_northroadhome",
+      "size": [
+        288,
+        224
+      ],
+      "grid_sha256": "41aa97058ad045ba9332c7f12b974df8ab7890d3903199e85377fed434923e1d",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "2bf550ebac4d5eaebfd1975d89813edddefb79fb0ac61469d2101b0c948f2f2f",
+      "palette_file": "games/tbs/src/map/map_editor_northroadhome/palette.png",
+      "palette_users": [
+        "EditorNorthroadHome"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "23f0499a5df4c478506d630df77268aac48188779c5a2fe697ece885b90c1dde",
+      "editor_read": "pass",
+      "field_label": "Field_EditorNorthroadHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 19,
+        "classes": {
+          "probable": 14,
+          "heuristic": 5
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 214,
+      "scenes": [
+        "GaolIntake"
+      ],
+      "owner": "gaol",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorGaolIntake",
+      "folder": "games/tbs/src/map/map_editor_gaolintake",
+      "size": [
+        448,
+        368
+      ],
+      "grid_sha256": "98168b9b35add79c2e60c24ecb75134f4d4f98606ba4c5e65edcb925e79d9669",
+      "metatile_sha256": "ee566ce5e58326298afc3ecb6e1852d5f95d4ea5977d2b6f83f263421755cb0e",
+      "palette_sha256": "3555803c734b664a579b646fddd9c8dbd5ed23d9e458b10fa566a991f21704fc",
+      "palette_file": "games/tbs/src/map/map_editor_gaolintake/palette.png",
+      "palette_users": [
+        "EditorGaolIntake"
+      ],
+      "metatile_count": 445,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "3b918edeb72008c68f78e0e75b5fc2804af88960668b2e41f076a3d0d8cd097a",
+      "editor_read": "pass",
+      "field_label": "Field_EditorGaolIntake",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 5,
+        "classes": {
+          "probable": 3,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 215,
+      "scenes": [
+        "GaolWard"
+      ],
+      "owner": "gaol",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorGaolWard",
+      "folder": "games/tbs/src/map/map_editor_gaolward",
+      "size": [
+        704,
+        384
+      ],
+      "grid_sha256": "a9e12f8ff9160dd85648264db5652448116cf4a1d6d0235982c711e927058a51",
+      "metatile_sha256": "21a4b3bfbc816eb86985b238c70cc3eac4eeb51fcb6a4632612be6b0a5f162d4",
+      "palette_sha256": "3555803c734b664a579b646fddd9c8dbd5ed23d9e458b10fa566a991f21704fc",
+      "palette_file": "games/tbs/src/map/map_editor_gaolward/palette.png",
+      "palette_users": [
+        "FabDunrathCitadelF1",
+        "FabDunrathCitadelF2",
+        "FabDunrathCitadelF3",
+        "EditorGaolArchive",
+        "EditorGaolWard"
+      ],
+      "metatile_count": 445,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "e3786f6a7b578afad4c8430784d56f618fd903b0057d7c78763c51063201b42d",
+      "editor_read": "pass",
+      "field_label": "Field_EditorGaolWard",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 6,
+        "classes": {
+          "probable": 3,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 216,
+      "scenes": [
+        "Blackmere"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorBlackmere",
+      "folder": "games/tbs/src/map/map_editor_blackmere",
+      "size": [
+        480,
+        384
+      ],
+      "grid_sha256": "63685dde13c7e272981a0cd503dbe791d41ed21a89a694a78b6a0ec9937361d3",
+      "metatile_sha256": "cfdc1784ca9054e32c2b1960564008d6a60364861c5b2468ddbe9c8612b69e8c",
+      "palette_sha256": "1719b77bd9c1dc99ce55528bcea49868285c67cc9c767b7afad1d6b2841d2584",
+      "palette_file": "games/tbs/src/map/map_editor_blackmere/palette.png",
+      "palette_users": [
+        "EditorBlackmere"
+      ],
+      "metatile_count": 912,
+      "animation_header": "end",
+      "render_sha256": "947e878186e063fa512fcab4f4d8c96f1a6fd73a29bfb81cd360ae184a8ff9c4",
+      "editor_read": "pass",
+      "field_label": "Field_EditorBlackmere",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 42,
+        "classes": {
+          "probable": 14,
+          "heuristic": 28
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 217,
+      "scenes": [
+        "BlackmereDepot"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorBlackmereDepot",
+      "folder": "games/tbs/src/map/map_editor_blackmeredepot",
+      "size": [
+        416,
+        272
+      ],
+      "grid_sha256": "db8bfff9c92b5960bc7975afc33df6f91fab6ab28200d3cedb130f0afb50b212",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "7b6be514bbe64c9c1f69218daeca1aecda7530d4314f1176033de22ab2b8b278",
+      "palette_file": "games/tbs/src/map/map_editor_blackmeredepot/palette.png",
+      "palette_users": [
+        "EditorBlackmereDepot"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "end",
+      "render_sha256": "1a411cfefc1436fb39e6537b91cf888cc6aca139700c5f1db7fad914e278ca5e",
+      "editor_read": "pass",
+      "field_label": "Field_EditorBlackmereDepot",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 50,
+        "classes": {
+          "probable": 42,
+          "heuristic": 8
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 218,
+      "scenes": [
+        "BlackmereHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorBlackmereHome",
+      "folder": "games/tbs/src/map/map_editor_blackmerehome",
+      "size": [
+        320,
+        240
+      ],
+      "grid_sha256": "a893fc51376b49b6a9f9840c08ebf982ab29694ea32162d4facb79eee895baf1",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "4e8da77d9554d8b5b63b9e13ecf6407039b28254dfc16c108bc514e7b7061dec",
+      "palette_file": "games/tbs/src/map/map_editor_blackmerehome/palette.png",
+      "palette_users": [
+        "EditorBlackmereHome"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "end",
+      "render_sha256": "65b26572afd6fad5413d85d2054d1fe0aae9d5a567d58917558ae32cf3a7e72f",
+      "editor_read": "pass",
+      "field_label": "Field_EditorBlackmereHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 20,
+        "classes": {
+          "probable": 12,
+          "heuristic": 8
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 219,
+      "scenes": [
+        "GaolArchive"
+      ],
+      "owner": "gaol",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorGaolArchive",
+      "folder": "games/tbs/src/map/map_editor_gaolarchive",
+      "size": [
+        416,
+        352
+      ],
+      "grid_sha256": "5f4a35421a84dff763f35be834946f3dd9d88ddae0e106e681fdc29a44316fc6",
+      "metatile_sha256": "21a4b3bfbc816eb86985b238c70cc3eac4eeb51fcb6a4632612be6b0a5f162d4",
+      "palette_sha256": "3555803c734b664a579b646fddd9c8dbd5ed23d9e458b10fa566a991f21704fc",
+      "palette_file": "games/tbs/src/map/map_editor_gaolward/palette.png",
+      "palette_users": [
+        "FabDunrathCitadelF1",
+        "FabDunrathCitadelF2",
+        "FabDunrathCitadelF3",
+        "EditorGaolArchive",
+        "EditorGaolWard"
+      ],
+      "metatile_count": 445,
+      "animation_header": "end",
+      "render_sha256": "245c6639d71abd84888643b33e088c8f6848093aa64c657b0f61303519ccc325",
+      "editor_read": "pass",
+      "field_label": "Field_EditorGaolArchive",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 220,
+      "scenes": [
+        "OssuaryGallery"
+      ],
+      "owner": "ossuary",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorOssuaryGallery",
+      "folder": "games/tbs/src/map/map_editor_ossuarygallery",
+      "size": [
+        480,
+        368
+      ],
+      "grid_sha256": "47ae026ca8253e74170fe2281f4c02dd11d8373c6f88540c9a780dc8e18a857a",
+      "metatile_sha256": "9b1a031cbb206e3520e4e6b9c5603604b1f37ae35d826e18424d9b96532bbdeb",
+      "palette_sha256": "b213a11fa1462c25fd5acd81dda2cde50b8187977eb086c9ae64f5608aad8742",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_45.png",
+      "palette_users": [
+        "108",
+        "EditorOssuaryGallery",
+        "EditorOssuaryVault"
+      ],
+      "metatile_count": 295,
+      "animation_header": "end",
+      "render_sha256": "78c60a4b841a606a55a559fcaa82ac5e2e950569d089a88ca4bef2d9864d912d",
+      "editor_read": "pass",
+      "field_label": "Field_EditorOssuaryGallery",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 24,
+        "classes": {
+          "probable": 22,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 221,
+      "scenes": [
+        "OssuaryVault"
+      ],
+      "owner": "ossuary",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorOssuaryVault",
+      "folder": "games/tbs/src/map/map_editor_ossuaryvault",
+      "size": [
+        544,
+        320
+      ],
+      "grid_sha256": "b27a6ea4b12e69b924976f835fba2ea27edc153146e902723ed879eacf5ca6c5",
+      "metatile_sha256": "9b1a031cbb206e3520e4e6b9c5603604b1f37ae35d826e18424d9b96532bbdeb",
+      "palette_sha256": "b213a11fa1462c25fd5acd81dda2cde50b8187977eb086c9ae64f5608aad8742",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_45.png",
+      "palette_users": [
+        "108",
+        "EditorOssuaryGallery",
+        "EditorOssuaryVault"
+      ],
+      "metatile_count": 295,
+      "animation_header": "end",
+      "render_sha256": "1121a5258b37f311820b13b9b44bd630d0de96e10fef6bc79300c9e73b6c7778",
+      "editor_read": "pass",
+      "field_label": "Field_EditorOssuaryVault",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 7,
+        "classes": {
+          "probable": 4,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 222,
+      "scenes": [
+        "BlackmereClerkHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorBlackmereClerkHome",
+      "folder": "games/tbs/src/map/map_editor_blackmere_clerkhome",
+      "size": [
+        256,
+        304
+      ],
+      "grid_sha256": "822f02fc14b1276a1e1e63114815d94bfb27cabca06d4afc363276cf701739a0",
+      "metatile_sha256": "09a91057d5fb6a9b0c5d813081a34287e54d1e0128e624218bc94245d5aab9c3",
+      "palette_sha256": "a1e8ee94e571ba44f505aab27ccefd60784f6a76c8fa308fbf61afd2580e0859",
+      "palette_file": "games/tbs/src/map/map_editor_blackmere_clerkhome/palette.png",
+      "palette_users": [
+        "EditorBlackmereClerkHome"
+      ],
+      "metatile_count": 230,
+      "animation_header": null,
+      "render_sha256": "2a5f496cb74ccff6948cc2c4ff99a854e6d7bd73bcebf1f8b4e646fdbfc9e12f",
+      "editor_read": "pass",
+      "field_label": "Field_EditorBlackmereClerkHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 7,
+        "classes": {
+          "probable": 5,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 223,
+      "scenes": [
+        "BlackmereFamilyHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorBlackmereFamilyHome",
+      "folder": "games/tbs/src/map/map_editor_blackmere_familyhome",
+      "size": [
+        320,
+        256
+      ],
+      "grid_sha256": "7cdbba6b074750648c63e74611224f8a9f6497481d508121b7c58846919aabf6",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "7b6be514bbe64c9c1f69218daeca1aecda7530d4314f1176033de22ab2b8b278",
+      "palette_file": "games/tbs/src/map/map_editor_blackmere_familyhome/palette.png",
+      "palette_users": [
+        "EditorBlackmereFamilyHome"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "c9286f4b6f67ab52a0d3ce9bffa96781f31d5a785cfa08e41c7a220148daa488",
+      "editor_read": "pass",
+      "field_label": "Field_EditorBlackmereFamilyHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 28,
+        "classes": {
+          "probable": 21,
+          "heuristic": 7
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 224,
+      "scenes": [
+        "BlackmereWorkshop"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "complete",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorBlackmereWorkshop",
+      "folder": "games/tbs/src/map/map_editor_blackmere_workshop",
+      "size": [
+        320,
+        272
+      ],
+      "grid_sha256": "cdd159ec6e5a55ad1598e24eb0cb0de29cea971d37d5c81f7b5b8811aca84af8",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "7b6be514bbe64c9c1f69218daeca1aecda7530d4314f1176033de22ab2b8b278",
+      "palette_file": "games/tbs/src/map/map_editor_blackmere_workshop/palette.png",
+      "palette_users": [
+        "EditorBlackmereWorkshop"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "end",
+      "render_sha256": "89402ed1fb7cb43bfeef19b2a1bb5e5d41e3ed513bfbcaddda7812d6643d0416",
+      "editor_read": "pass",
+      "field_label": "Field_EditorBlackmereWorkshop",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 30,
+        "classes": {
+          "probable": 25,
+          "heuristic": 5
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "prior_approval": "retain author approval; technical verification does not withdraw it or authorize redesign"
+    },
+    {
+      "row": 225,
+      "scenes": [
+        "Mournhollow"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorMournhollow",
+      "folder": "games/tbs/src/map/map_editor_mournhollow",
+      "size": [
+        608,
+        384
+      ],
+      "grid_sha256": "6ad104a67f1fc78c18c6d546a1e3ee29389cc420f87a4abd56c7cfd8b6875655",
+      "metatile_sha256": "3f4edffbf3edb4ba989488cb44d0af2a188d3c853266c99b4a5b0e2042f612a3",
+      "palette_sha256": "d4e6f522b434ebff0126db411629d81e09a6e5c382f032577c2f9bdc958bb772",
+      "palette_file": "games/tbs/src/map/map_editor_mournhollow/palette.png",
+      "palette_users": [
+        "EditorMournhollow"
+      ],
+      "metatile_count": 944,
+      "animation_header": "end",
+      "render_sha256": "260acc5d555f25f440507423e7a2a9d21f8b69c5d769055641f9129869fbb5bc",
+      "editor_read": "pass",
+      "field_label": "Field_EditorMournhollow",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 52,
+        "classes": {
+          "probable": 24,
+          "heuristic": 28
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 226,
+      "scenes": [
+        "MournhollowRecords"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorMournhollowRecords",
+      "folder": "games/tbs/src/map/map_editor_mournhollowrecords",
+      "size": [
+        384,
+        224
+      ],
+      "grid_sha256": "c653c12133b9b96bbb0d1054a5b5c228382cbc6d13f04ea035b4122ed266a1d0",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "aa8fc8d81fb6660fbefbb39aa7320e7e3df5870a4a431f7b4ad0071bcb0c8606",
+      "palette_file": "games/tbs/src/map/map_editor_mournhollowrecords/palette.png",
+      "palette_users": [
+        "EditorMournhollowRecords"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "bff85a1bfaf5160490a297802e0381fb76bf2cc1663d5e82da8fca730bfe4cfa",
+      "editor_read": "pass",
+      "field_label": "Field_EditorMournhollowRecords",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 21,
+        "classes": {
+          "probable": 16,
+          "heuristic": 5
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 227,
+      "scenes": [
+        "MournhollowCottage"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorMournhollowCottage",
+      "folder": "games/tbs/src/map/map_editor_mournhollowcottage",
+      "size": [
+        256,
+        304
+      ],
+      "grid_sha256": "6aa949241134ae168a3e9939347aac976b533f8238c868514bd976c731f3d5aa",
+      "metatile_sha256": "09a91057d5fb6a9b0c5d813081a34287e54d1e0128e624218bc94245d5aab9c3",
+      "palette_sha256": "fe04ff7ece5003eac5f9645e0cc88ee4b574c28996688b1e7ea4b5e06d323c6f",
+      "palette_file": "games/tbs/src/map/map_editor_mournhollowcottage/palette.png",
+      "palette_users": [
+        "EditorMournhollowCottage"
+      ],
+      "metatile_count": 230,
+      "animation_header": null,
+      "render_sha256": "61c3b9b8798e23532368ba384df47101bf43d14201295bb619cb419dc3734e5a",
+      "editor_read": "pass",
+      "field_label": "Field_EditorMournhollowCottage",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 7,
+        "classes": {
+          "probable": 5,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 228,
+      "scenes": [
+        "MournhollowHome"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorMournhollowHome",
+      "folder": "games/tbs/src/map/map_editor_mournhollowhome",
+      "size": [
+        320,
+        256
+      ],
+      "grid_sha256": "f254842ea863e415d69d3fe894cf261223626862f56e950806f024268466d951",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "793603e73a2451849940821bcf6ab2f19c89ef224cdfadc8054e56b7024fd3fc",
+      "palette_file": "games/tbs/src/map/map_editor_mournhollowhome/palette.png",
+      "palette_users": [
+        "EditorMournhollowEastHome",
+        "EditorMournhollowHome"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "497d0fc3790000f4afa40275c078ea46f69226085e5c61d349bd417a92dfec05",
+      "editor_read": "pass",
+      "field_label": "Field_EditorMournhollowHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 23,
+        "classes": {
+          "probable": 17,
+          "heuristic": 6
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 229,
+      "scenes": [
+        "MournhollowProvisioner"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorMournhollowProvisioner",
+      "folder": "games/tbs/src/map/map_editor_mournhollowprovisioner",
+      "size": [
+        416,
+        272
+      ],
+      "grid_sha256": "9aebc82b25154f23de920b43ab08cf3ac7988f072c7ad791c2381e93c1b01a3a",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "793603e73a2451849940821bcf6ab2f19c89ef224cdfadc8054e56b7024fd3fc",
+      "palette_file": "games/tbs/src/map/map_editor_mournhollowprovisioner/palette.png",
+      "palette_users": [
+        "EditorMournhollowProvisioner"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "end",
+      "render_sha256": "2b81ae97fb8934cc43c633263ab20fa10f46fade7807b0dc61c93ded7003bd5d",
+      "editor_read": "pass",
+      "field_label": "Field_EditorMournhollowProvisioner",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 31,
+        "classes": {
+          "probable": 24,
+          "heuristic": 7
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 230,
+      "scenes": [
+        "ForsakenParish"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorParishExterior",
+      "folder": "games/tbs/src/map/map_editor_parishexterior",
+      "size": [
+        576,
+        512
+      ],
+      "grid_sha256": "a70475bc20a84ae2055d3d125cc9cad7182c9d9abda9d72a42c4a780a48e9a92",
+      "metatile_sha256": "4b0764296d7991af388b1a75bd4f19cb3b7da6274f6de79c5b9e582c8ccc5d6d",
+      "palette_sha256": "d4b6aa707869043fc0aea4f0af20b4bacc4574e9430c8414229b507dd37227b4",
+      "palette_file": "games/tbs/src/map/map_editor_parishexterior/palette.png",
+      "palette_users": [
+        "EditorParishExterior"
+      ],
+      "metatile_count": 1852,
+      "animation_header": "end",
+      "render_sha256": "0d0a7dff65ea6d7cca899961eee4e531612a575a8a7bf2a0125afac75fbbc9dc",
+      "editor_read": "pass",
+      "field_label": "Field_EditorParishExterior",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 115,
+        "classes": {
+          "probable": 37,
+          "heuristic": 78
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 231,
+      "scenes": [
+        "ForsakenParishHall"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorParishHall",
+      "folder": "games/tbs/src/map/map_editor_parishhall",
+      "size": [
+        352,
+        320
+      ],
+      "grid_sha256": "fe965ec6d2b2d86d7d7647e667ab201fb62731a35f35b737a244e29fb7ba99a0",
+      "metatile_sha256": "5aca58bb06c5098545c7533ed61318b3f4cae01e3e40d264ccfe78b419cbaf60",
+      "palette_sha256": "4de1e2cf39bd710fec4d4c48111cb1f85b3df6c020c4d0ff5a275945d503ba84",
+      "palette_file": "games/tbs/src/map/map_editor_parishhall/palette.png",
+      "palette_users": [
+        "EditorParishHall"
+      ],
+      "metatile_count": 184,
+      "animation_header": "end",
+      "render_sha256": "8c1dd6fe920602061c46977f66981c3ce4931ca1fbac0b0a25fbbb6243ed18cf",
+      "editor_read": "pass",
+      "field_label": "Field_EditorParishHall",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 232,
+      "scenes": [
+        "Veilrest"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorVeilrestExterior",
+      "folder": "games/tbs/src/map/map_editor_veilrestexterior",
+      "size": [
+        544,
+        480
+      ],
+      "grid_sha256": "b099a9d6615e2c90625d8aa95c39a1f866642c2f35fe0343d701d6804c4e0f0b",
+      "metatile_sha256": "e03ca510ba00834e53913bf135ecf0004930f11aebcd452888d9669125c3caf8",
+      "palette_sha256": "e1a30c847ce313ea3e28c6f87cb3fc0b9d39ab637b6edd4b4aa5b6bc89f96f16",
+      "palette_file": "games/tbs/src/map/map_editor_veilrestexterior/palette.png",
+      "palette_users": [
+        "EditorVeilrestExterior"
+      ],
+      "metatile_count": 838,
+      "animation_header": "end",
+      "render_sha256": "224338302482bfa03041fe13145138150f32f5a3ebe872f096d6c484956bd080",
+      "editor_read": "pass",
+      "field_label": "Field_EditorVeilrestExterior",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 98,
+        "classes": {
+          "probable": 39,
+          "heuristic": 59
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 233,
+      "scenes": [
+        "VeilrestInfirmary"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorVeilrestInfirmary",
+      "folder": "games/tbs/src/map/map_editor_veilrestinfirmary",
+      "size": [
+        352,
+        288
+      ],
+      "grid_sha256": "f5880be1edd1c8faf993d2908351087fb73c2724d43990669883047f5cc520d6",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "0144682d4a36098333b3948d25463e8622bdfb94164645391d9934fd9cc0e8fa",
+      "palette_file": "games/tbs/src/map/map_editor_veilrestinfirmary/palette.png",
+      "palette_users": [
+        "EditorVeilrestInfirmary"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "end",
+      "render_sha256": "4e3bfc28c02d0cc6022413419fecd527c4255d0ede44262dbd07bf56116f6f46",
+      "editor_read": "pass",
+      "field_label": "Field_EditorVeilrestInfirmary",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 17,
+        "classes": {
+          "probable": 6,
+          "heuristic": 11
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 234,
+      "scenes": [
+        "ParishReaderHome"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "ParishReaderHome",
+      "folder": "games/tbs/src/map/map_editor_parishreaderhome",
+      "size": [
+        256,
+        304
+      ],
+      "grid_sha256": "83d784784c842b5409a994d5c25aa020cf63caa050fba9c4eeaa91cc5ae7e4d4",
+      "metatile_sha256": "8fe9ebf38ebc3ac1e110ba586c19776c2d5eedbb5d8f55e5054b89dfe501595a",
+      "palette_sha256": "a1e8ee94e571ba44f505aab27ccefd60784f6a76c8fa308fbf61afd2580e0859",
+      "palette_file": "games/tbs/src/map/map_editor_parishreaderhome/palette.png",
+      "palette_users": [
+        "ParishReaderHome"
+      ],
+      "metatile_count": 413,
+      "animation_header": "end",
+      "render_sha256": "8f6d4575b96a0ab3c87b67b2f0fd4bbd706dcf549151443952230c7fc4401acb",
+      "editor_read": "pass",
+      "field_label": "Field_ParishReaderHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 8,
+        "classes": {
+          "probable": 6,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 235,
+      "scenes": [
+        "ParishShelter"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "ParishShelter",
+      "folder": "games/tbs/src/map/map_editor_parishshelter",
+      "size": [
+        288,
+        224
+      ],
+      "grid_sha256": "1af0ec670040bf45e432508df9cd5540240f11433fe9ebc06d0b8268999d4048",
+      "metatile_sha256": "b0adf5b6f6c3bbb0f1cd5e45ae247f559e83f0eb64087b2b0b0bd4fe83565a4a",
+      "palette_sha256": "2bf550ebac4d5eaebfd1975d89813edddefb79fb0ac61469d2101b0c948f2f2f",
+      "palette_file": "games/tbs/src/map/map_editor_parishshelter/palette.png",
+      "palette_users": [
+        "ParishShelter"
+      ],
+      "metatile_count": 1241,
+      "animation_header": "end",
+      "render_sha256": "860c12f5f0c51a67676d10d21fae195ef0c614c179db1e128133d555730c98ad",
+      "editor_read": "pass",
+      "field_label": "Field_ParishShelter",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 26,
+        "classes": {
+          "probable": 20,
+          "heuristic": 6
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 236,
+      "scenes": [
+        "AqueductGallery"
+      ],
+      "owner": "aqueduct",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "AqueductGallery",
+      "folder": "games/tbs/src/map/map_editor_aqueductgallery",
+      "size": [
+        512,
+        448
+      ],
+      "grid_sha256": "4bb54d337830df7ff5d01821e8819348a169f94e85a51c3525291899f5456c8a",
+      "metatile_sha256": "95f841222822ee37f68cec8e3a48bac84c89567b94b724d569a3c4aac8a73447",
+      "palette_sha256": "8e83152d3302f7cc9a897d8a488220ea14bb3dcfcbf515fcebcd3b6d869477e6",
+      "palette_file": "games/tbs/src/map/map_editor_aqueductgallery/palette.png",
+      "palette_users": [
+        "AqueductGallery"
+      ],
+      "metatile_count": 313,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "97f44209828559174e527eaefdd2cd1f09659890c539783e6236a7f6d3d3448c",
+      "editor_read": "pass",
+      "field_label": "Field_AqueductGallery",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 13,
+        "classes": {
+          "probable": 1,
+          "heuristic": 12
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 237,
+      "scenes": [
+        "AqueductRegulator"
+      ],
+      "owner": "aqueduct",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "AqueductRegulator",
+      "folder": "games/tbs/src/map/map_editor_aqueductregulator",
+      "size": [
+        384,
+        320
+      ],
+      "grid_sha256": "42556bb8f30bc8f9d54c767bbd646308621c15b82532bde6ac9431e892029a98",
+      "metatile_sha256": "f9fbab5d55938b89fca88df562cdbf159d75a6077cd67411e891e675279e0eeb",
+      "palette_sha256": "5053a544c15f99de28e1ff438eb26d85ee1bdba4d250e32c89dc07a2d95f0088",
+      "palette_file": "games/tbs/src/map/map_editor_aqueductregulator/palette.png",
+      "palette_users": [
+        "AqueductRegulator"
+      ],
+      "metatile_count": 482,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "5f8a3da5a758ed585ed3d8442367973913da57ec9b4cd7dcb8455f5f58f2ca73",
+      "editor_read": "pass",
+      "field_label": "Field_AqueductRegulator",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 3,
+        "classes": {
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 238,
+      "scenes": [
+        "ParishMenderHome"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "ParishMenderHome",
+      "folder": "games/tbs/src/map/map_editor_parishmenderhome",
+      "size": [
+        256,
+        256
+      ],
+      "grid_sha256": "24fb0f3cde50f8b7592ebace9b5fb907c0c06278d7c139ad26dccb4616b7a4b5",
+      "metatile_sha256": "74e96c85efd0b4d9351dc751fe028276d40bd78fb2b08aa7a9ccec86db6b8fb3",
+      "palette_sha256": "41e9aedb76bb6a8c02bf96426faef8757a14aadaf55209dfc9c7725791fc0627",
+      "palette_file": "games/tbs/src/map/map_editor_parishmenderhome/palette.png",
+      "palette_users": [
+        "ParishMenderHome"
+      ],
+      "metatile_count": 1234,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "54d97db61bf11eef73e548c779503208732890da8d60492b299e9fc519450f59",
+      "editor_read": "pass",
+      "field_label": "Field_ParishMenderHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 12,
+        "classes": {
+          "probable": 8,
+          "heuristic": 4
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 239,
+      "scenes": [
+        "ParishPantry"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "ParishPantry",
+      "folder": "games/tbs/src/map/map_editor_parishpantry",
+      "size": [
+        256,
+        256
+      ],
+      "grid_sha256": "fe98172070a7a0a5b2a64f7276c1c3e0d0fb7d40eb6dda634181bda45f44d15a",
+      "metatile_sha256": "74e96c85efd0b4d9351dc751fe028276d40bd78fb2b08aa7a9ccec86db6b8fb3",
+      "palette_sha256": "41e9aedb76bb6a8c02bf96426faef8757a14aadaf55209dfc9c7725791fc0627",
+      "palette_file": "games/tbs/src/map/map_editor_parishpantry/palette.png",
+      "palette_users": [
+        "ParishPantry"
+      ],
+      "metatile_count": 1234,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "73d428ba4dc213aae87ce15fb68ca912188f723a88eb5f7c4661c0b9f5b15cb4",
+      "editor_read": "pass",
+      "field_label": "Field_ParishPantry",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 11,
+        "classes": {
+          "probable": 4,
+          "heuristic": 7
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 240,
+      "scenes": [
+        "VeilrestFamilyHome"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "VeilrestFamilyHome",
+      "folder": "games/tbs/src/map/map_editor_veilrestfamilyhome",
+      "size": [
+        320,
+        272
+      ],
+      "grid_sha256": "3921c825e65e68cb516be6e1798fd2c57d11af62aa88f3f07295b16836af027a",
+      "metatile_sha256": "21b8ddf97493f3dfe65abdbe102b48ac4de0833bc26e6776e57a9e1ece7b18e0",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/map/map_editor_veilrestfamilyhome/palette.png",
+      "palette_users": [
+        "VeilrestFamilyHome"
+      ],
+      "metatile_count": 1386,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "4eaf335fc6e5b0a08937eb1de4e9bd5b6f8a422f820f0b6d922ed1292d4716bc",
+      "editor_read": "pass",
+      "field_label": "Field_VeilrestFamilyHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 40,
+        "classes": {
+          "probable": 21,
+          "heuristic": 19
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 241,
+      "scenes": [
+        "VeilrestProvisioner"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "VeilrestProvisioner",
+      "folder": "games/tbs/src/map/map_editor_veilrestprovisioner",
+      "size": [
+        320,
+        272
+      ],
+      "grid_sha256": "1c262dd104987448fb8a90816a66ef7b7959f6794881266f093e88b0b5dda7d9",
+      "metatile_sha256": "21b8ddf97493f3dfe65abdbe102b48ac4de0833bc26e6776e57a9e1ece7b18e0",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/map/map_editor_veilrestprovisioner/palette.png",
+      "palette_users": [
+        "VeilrestProvisioner"
+      ],
+      "metatile_count": 1386,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "9dadad3e2bbfab7ffa9d2eff8abe782231bd10bbd6905b017ba2b9415ac6e53c",
+      "editor_read": "pass",
+      "field_label": "Field_VeilrestProvisioner",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 14,
+        "classes": {
+          "probable": 8,
+          "heuristic": 6
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 242,
+      "scenes": [
+        "VeilrestKitchen"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "VeilrestKitchen",
+      "folder": "games/tbs/src/map/map_editor_veilrestkitchen",
+      "size": [
+        320,
+        288
+      ],
+      "grid_sha256": "4516f98dd9086f57ecbc640f1dd3bbcbda612ee6ab81407edb2f2fa54850b266",
+      "metatile_sha256": "21b8ddf97493f3dfe65abdbe102b48ac4de0833bc26e6776e57a9e1ece7b18e0",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/map/map_editor_veilrestkitchen/palette.png",
+      "palette_users": [
+        "VeilrestKitchen"
+      ],
+      "metatile_count": 1386,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "3e8f4e8c0e58b20b7a779784d8257b58d8c553cdcdffe36ffb0fe7995dbd0bb6",
+      "editor_read": "pass",
+      "field_label": "Field_VeilrestKitchen",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 11,
+        "classes": {
+          "probable": 2,
+          "heuristic": 9
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 243,
+      "scenes": [
+        "VeilrestLodging"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "VeilrestLodging",
+      "folder": "games/tbs/src/map/map_editor_veilrestlodging",
+      "size": [
+        240,
+        288
+      ],
+      "grid_sha256": "505131536c5f9578b9655add9ebf0a1298e8419622f152e69e79c7cc8335a20b",
+      "metatile_sha256": "21b8ddf97493f3dfe65abdbe102b48ac4de0833bc26e6776e57a9e1ece7b18e0",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/map/map_editor_veilrestlodging/palette.png",
+      "palette_users": [
+        "VeilrestLodging"
+      ],
+      "metatile_count": 1386,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "103a104c7897bb7566dc1a821e1cbf118039294424b51a9c8431eb7dc1c28b1d",
+      "editor_read": "pass",
+      "field_label": "Field_VeilrestLodging",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 6,
+        "classes": {
+          "probable": 3,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 244,
+      "scenes": [
+        "NorthroadPortVeylan"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabPortVeylan",
+      "folder": "games/tbs/src/map/fab_port_veylan",
+      "size": [
+        576,
+        480
+      ],
+      "grid_sha256": "24738ddb44501b1989affc9c2427137ca2963fd2d5f9ebab95904b2fb2db8e9f",
+      "metatile_sha256": "30cbe9ba537167b7b69365e4d7b7133df95c1a4764f8dec95f997a63040cc450",
+      "palette_sha256": "6d705419c35b5ce5dccd5bd37702effdceafabb311e55fb16975ce8670972912",
+      "palette_file": "games/tbs/src/map/fab_port_veylan/palette.png",
+      "palette_users": [
+        "FabPortVeylan"
+      ],
+      "metatile_count": 493,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "b97b04082fcdd38f3e7f1eb55cae92ecfec2eaa76e378e53f0311bf32c7c9679",
+      "editor_read": "pass",
+      "field_label": "Field_FabPortVeylan",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 59,
+        "classes": {
+          "probable": 25,
+          "heuristic": 34
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "prior_author_rejection_pending_final_approval",
+      "repair_priority": "finish previously identified harbor surface and architecture defects"
+    },
+    {
+      "row": 245,
+      "scenes": [
+        "NorthroadVeylanStorehouse"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabVeylanStorehouse",
+      "folder": "games/tbs/src/map/fab_veylan_storehouse",
+      "size": [
+        288,
+        256
+      ],
+      "grid_sha256": "29e8ed68faa6198c78c09cb7f34e4d7bd3fdd7aabaa0132556c292f2c84ffbec",
+      "metatile_sha256": "f5aee8d65af640a0d35f41149ff1c7a0bfad8a89b222fb2d13e430f627f20d4f",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/graphics/tileset/set_04/palette.png",
+      "palette_users": [
+        "FabEldermereIn01",
+        "FabEldermereIn02",
+        "FabEldermereIn03",
+        "FabEldermereIn06",
+        "FabVeylanLodging",
+        "FabVeylanStorehouse",
+        "005"
+      ],
+      "metatile_count": 266,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "310d6880026478018a2e296865b7c7553b06f5939c4e080a45b126f8192a4a2e",
+      "editor_read": "pass",
+      "field_label": "Field_FabVeylanStorehouse",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 6,
+        "classes": {
+          "probable": 3,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 246,
+      "scenes": [
+        "NorthroadVeylanLodging"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabVeylanLodging",
+      "folder": "games/tbs/src/map/fab_veylan_lodging",
+      "size": [
+        288,
+        256
+      ],
+      "grid_sha256": "29e8ed68faa6198c78c09cb7f34e4d7bd3fdd7aabaa0132556c292f2c84ffbec",
+      "metatile_sha256": "f5aee8d65af640a0d35f41149ff1c7a0bfad8a89b222fb2d13e430f627f20d4f",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/graphics/tileset/set_04/palette.png",
+      "palette_users": [
+        "FabEldermereIn01",
+        "FabEldermereIn02",
+        "FabEldermereIn03",
+        "FabEldermereIn06",
+        "FabVeylanLodging",
+        "FabVeylanStorehouse",
+        "005"
+      ],
+      "metatile_count": 266,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "310d6880026478018a2e296865b7c7553b06f5939c4e080a45b126f8192a4a2e",
+      "editor_read": "pass",
+      "field_label": "Field_FabVeylanLodging",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 6,
+        "classes": {
+          "probable": 3,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 247,
+      "scenes": [
+        "MournhollowEastHome"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "deferred",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "EditorMournhollowEastHome",
+      "folder": "games/tbs/src/map/map_editor_mournholloweasthome",
+      "size": [
+        320,
+        256
+      ],
+      "grid_sha256": "99b57dd629fe46ec0647235e1a09e7fe4c5fd6eab9cda8e5482687e86c6991ad",
+      "metatile_sha256": "e626cbd8d4a0db3d14aa3134442e5048b968a02dd4edde737fe19f68de958d51",
+      "palette_sha256": "793603e73a2451849940821bcf6ab2f19c89ef224cdfadc8054e56b7024fd3fc",
+      "palette_file": "games/tbs/src/map/map_editor_mournhollowhome/palette.png",
+      "palette_users": [
+        "EditorMournhollowEastHome",
+        "EditorMournhollowHome"
+      ],
+      "metatile_count": 1191,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "5e9230969e98ff8918e6754a294271ad6787457bf2034b3ea5b1056245cc6158",
+      "editor_read": "pass",
+      "field_label": "Field_EditorMournhollowEastHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 20,
+        "classes": {
+          "probable": 14,
+          "heuristic": 6
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 248,
+      "scenes": [
+        "NorthroadVeylanNetmaker"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabVeylanNetmaker",
+      "folder": "games/tbs/src/map/fab_veylan_netmaker",
+      "size": [
+        224,
+        208
+      ],
+      "grid_sha256": "dc0f04b376bf8dc5bd9be5fc851a66229e7d8caa78d6dbfd62ebb654ba584de4",
+      "metatile_sha256": "5b97b56ce7009f094c0b0e52b9d25e5f694fe6ad9ee348e6c0311aa1f6df17a3",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 166,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "791096af6508d2e9a9cf937f650c1d6f264ec91a06ae97866dfb644b042356b4",
+      "editor_read": "pass",
+      "field_label": "Field_FabVeylanNetmaker",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 3,
+        "classes": {
+          "probable": 1,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 249,
+      "scenes": [
+        "NorthroadVeylanQuayHome"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabVeylanQuayHome",
+      "folder": "games/tbs/src/map/fab_veylan_quay_home",
+      "size": [
+        240,
+        208
+      ],
+      "grid_sha256": "08634fc79e6e36ff35462aca0809dd02db1a79fb8b6f30c305b8a936d6e4e333",
+      "metatile_sha256": "08a8af53e4e5614fcd60847fd33edaf3f6b62de4af0d3558225716ab86e047e3",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 158,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "8b92da09d5f626b3c549c1c2cb51bb9c09ae5b1095b9d6878776a4d72654435e",
+      "editor_read": "pass",
+      "field_label": "Field_FabVeylanQuayHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 11,
+        "classes": {
+          "probable": 1,
+          "heuristic": 10
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 250,
+      "scenes": [
+        "NorthroadVeylanPilotHome"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabVeylanPilotHome",
+      "folder": "games/tbs/src/map/fab_veylan_pilot_home",
+      "size": [
+        208,
+        192
+      ],
+      "grid_sha256": "30cf274e2ac933f2551ff3c98569dd3372bb6ad3ee57aea1dc9f93642887b374",
+      "metatile_sha256": "feca1f3625cf3569e5411b234cd556e1fc1f5dce67ccac075acc9826676834c8",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 152,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "fa6c98a714b409be71f6775731011899fdce9a21bbc509980b31c4366f381c0b",
+      "editor_read": "pass",
+      "field_label": "Field_FabVeylanPilotHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 5,
+        "classes": {
+          "probable": 1,
+          "heuristic": 4
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 251,
+      "scenes": [
+        "UmbralNexus"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabRiftNexus",
+      "folder": "games/tbs/src/map/fab_rift_nexus",
+      "size": [
+        640,
+        672
+      ],
+      "grid_sha256": "8b9bbf81b9b7f5aa057f9c89ce0922dcdbab542b7a259cf3e00d316f66be379f",
+      "metatile_sha256": "65bcae478730980a6d3c34a44e4416ec6c2016e37718d8021828b0c68ff140c2",
+      "palette_sha256": "210bdfcfe35e161ed8b7fc96107282cf1083e0b78608401168ba9f205c7f821f",
+      "palette_file": "games/tbs/src/map/map_191/palette.png",
+      "palette_users": [
+        "FabHollowCrownF1",
+        "FabHollowCrownF2",
+        "FabRiftNexus",
+        "FabSepulcherF1",
+        "FabSepulcherF2",
+        "191"
+      ],
+      "metatile_count": 138,
+      "animation_header": null,
+      "render_sha256": "ad9fe1d25b486c54873feaed731a3c0f7a656ec73ab14ff9bcf2c9218e0534ff",
+      "editor_read": "pass",
+      "field_label": "Field_FabRiftNexus",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 2,
+        "classes": {
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 252,
+      "scenes": [
+        "UmbralFractured"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabRiftFractured",
+      "folder": "games/tbs/src/map/fab_rift_fractured",
+      "size": [
+        704,
+        672
+      ],
+      "grid_sha256": "872c89f4eb834d9f9a1b736f74c341445488fa02f06ab56d7b6d861f94447056",
+      "metatile_sha256": "8085d27aa932c33ab09c30a1d7a60f0bcd7faf3a225c4aefa7ee7525298a00ee",
+      "palette_sha256": "dde4d42038002104f3ae9a0341e5562dac62a17f57b0a2d2dc147fa96723ae06",
+      "palette_file": "games/tbs/src/map/fab_rift_fractured/palette.png",
+      "palette_users": [
+        "FabRiftFractured"
+      ],
+      "metatile_count": 297,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "7a44e9bb65d46d63f26b276a13967dc29ada1c4167d3de1338e893c5b0b1cdd5",
+      "editor_read": "pass",
+      "field_label": "Field_FabRiftFractured",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 30,
+        "classes": {
+          "probable": 5,
+          "heuristic": 25
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 253,
+      "scenes": [
+        "UmbralArchive"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabRiftArchive",
+      "folder": "games/tbs/src/map/fab_rift_archive",
+      "size": [
+        768,
+        608
+      ],
+      "grid_sha256": "f35cfc4d4fe2458245c388fcb97867a155503ee905ccb1a4f9fe16e9b169a286",
+      "metatile_sha256": "05d380eadd7b732f0b06a6568ac8d1f2a64aae2d88ace22a83d5418574866caa",
+      "palette_sha256": "2dcd1d01d7592c79c7174ac7cf6163ae2cadd6f0a0e4eeced9f895f35c611d7b",
+      "palette_file": "games/tbs/src/map/fab_rift_archive/palette.png",
+      "palette_users": [
+        "FabRiftArchive"
+      ],
+      "metatile_count": 72,
+      "animation_header": null,
+      "render_sha256": "c0bab8613ea4d24d1dba92f573785c94558ebb96d455a284b289c28b0ef40cbe",
+      "editor_read": "pass",
+      "field_label": "Field_FabRiftArchive",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 50,
+        "classes": {
+          "probable": 46,
+          "heuristic": 4
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 254,
+      "scenes": [
+        "ForbiddenSanctum"
+      ],
+      "owner": "forbidden-sanctum",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabForbiddenSanctum",
+      "folder": "games/tbs/src/map/fab_forbidden_sanctum",
+      "size": [
+        768,
+        672
+      ],
+      "grid_sha256": "e5cb7e24890e9e97aa4724d99436284055218bfcc8be4344c2cf290655c9d982",
+      "metatile_sha256": "b534df3d7f8b86f89b0d45a1580f4b33a0b1fd28c95306b3233a8798fec8f99f",
+      "palette_sha256": "5339d21239c42ed7c669da37912ab79aa4e25059b308616b9e0485566207bdf6",
+      "palette_file": "games/tbs/src/map/fab_forbidden_sanctum/palette.png",
+      "palette_users": [
+        "FabForbiddenSanctum"
+      ],
+      "metatile_count": 186,
+      "animation_header": null,
+      "render_sha256": "68c2b841a9aa618d0f57d5cc8724c9cc874cb0919061b5750c66bc8df90e062d",
+      "editor_read": "pass",
+      "field_label": "Field_FabForbiddenSanctum",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 255,
+      "scenes": [
+        "ObservatoryHall"
+      ],
+      "owner": "observatory",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabObservatoryDesertHall",
+      "folder": "games/tbs/src/map/fab_observatory_desert_hall",
+      "size": [
+        768,
+        512
+      ],
+      "grid_sha256": "44c83f32bd16b5dfc486e6dafdbbbabe4e894fffae5d2cc95a5453dd152810cb",
+      "metatile_sha256": "a08ef8b336714af72bf03672410aa26cd060d310926f030163433ce68cf584a4",
+      "palette_sha256": "f507640c054951d53c1d3714ca5c0c24c2e2233b690c8b6bb95504e136b4b510",
+      "palette_file": "games/tbs/src/map/fab_observatory_desert_hall/palette.png",
+      "palette_users": [
+        "FabObservatoryDesertHall"
+      ],
+      "metatile_count": 147,
+      "animation_header": null,
+      "render_sha256": "d61dfe4fc97e8be7d904631f6ff09fefe6800946b57be57c8ff1a3787d8def58",
+      "editor_read": "pass",
+      "field_label": "Field_FabObservatoryDesertHall",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 256,
+      "scenes": [
+        "ObservatorySummit"
+      ],
+      "owner": "observatory",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabObservatoryDesertSummit",
+      "folder": "games/tbs/src/map/fab_observatory_desert_summit",
+      "size": [
+        512,
+        384
+      ],
+      "grid_sha256": "1fab93d2f89675444a511b2edd842c27e27923cbfb523b62b53baa958b59b18c",
+      "metatile_sha256": "735064d85fe87af7c5e75333af6fdd0ca8eca687ca54ecc9c98ccbf53751bec4",
+      "palette_sha256": "d1b0c2b65eaa88bcc8a385444db53ba91ebb9e50451f1c4ce8d3b774d0143386",
+      "palette_file": "games/tbs/src/map/fab_observatory_desert_summit/palette.png",
+      "palette_users": [
+        "FabObservatoryDesertSummit"
+      ],
+      "metatile_count": 487,
+      "animation_header": null,
+      "render_sha256": "82a59e98c1ec6f49796caf5dc05ea411286b99e6e2728da0d2d9af5e10a3a0ca",
+      "editor_read": "pass",
+      "field_label": "Field_FabObservatoryDesertSummit",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 7,
+        "classes": {
+          "probable": 1,
+          "heuristic": 6
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 257,
+      "scenes": [
+        "HollowRootsF1"
+      ],
+      "owner": "hollow-roots",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabHollowRootsF1",
+      "folder": "games/tbs/src/map/fab_hr_f1",
+      "size": [
+        800,
+        640
+      ],
+      "grid_sha256": "a843a8f1fefccd412368e2dbfe533267e4530f4c9667158f4c2d3735363341cf",
+      "metatile_sha256": "7816cedb5d44671a8f1836992ff668e081d97ecd6db99a782345bad1e5666381",
+      "palette_sha256": "74f0353393375cc76767028783bebb681cc483292a9d25daf19811735e79a0d1",
+      "palette_file": "games/tbs/src/map/fab_hr_f1/palette.png",
+      "palette_users": [
+        "FabHollowRootsF1"
+      ],
+      "metatile_count": 253,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "16da1315924918b32490712d0eeb648dceae2356aa6012aae4cef5938412e5c4",
+      "editor_read": "pass",
+      "field_label": "Field_FabHollowRootsF1",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 4,
+        "classes": {
+          "probable": 3,
+          "heuristic": 1
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 258,
+      "scenes": [
+        "HollowRootsF2"
+      ],
+      "owner": "hollow-roots",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabHollowRootsF2",
+      "folder": "games/tbs/src/map/fab_hr_f2",
+      "size": [
+        832,
+        544
+      ],
+      "grid_sha256": "71ce27c246a52238dc0c43380746bd9da9a744ddae744267893691567ce7ae52",
+      "metatile_sha256": "caf749fad8a90b29a3b7eb14ff3841c67ba272ed72d1f7fd6ec31bacfd458990",
+      "palette_sha256": "ba239d42eba0c99e4a1e64faecd6ba50e215901e23c79e11181c38f871d733c0",
+      "palette_file": "games/tbs/src/map/fab_hr_f2/palette.png",
+      "palette_users": [
+        "FabHollowRootsF2"
+      ],
+      "metatile_count": 128,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "30ef7ac81e164353d1b444dbb2ae36673dfd7d18b4e4977c8b2ea73bd963c818",
+      "editor_read": "pass",
+      "field_label": "Field_FabHollowRootsF2",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 4,
+        "classes": {
+          "probable": 3,
+          "heuristic": 1
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 259,
+      "scenes": [
+        "HollowRootsF3"
+      ],
+      "owner": "hollow-roots",
+      "status": "review_required",
+      "assignment_owner": "Claude",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabHollowRootsF3",
+      "folder": "games/tbs/src/map/fab_hr_f3",
+      "size": [
+        832,
+        576
+      ],
+      "grid_sha256": "41109c6eb564dac39fc2cf73da8b7f40865613cec593b957b27f1052bf392a80",
+      "metatile_sha256": "bae55e4bc1cb432c2f16fdb50b3615650005ccf74d09000d96bc5720d3b9d548",
+      "palette_sha256": "bda5a1b24522f65690ce3be124a5f9e49c7111dd5047d09865868e4783c3525e",
+      "palette_file": "games/tbs/src/map/fab_hr_f3/palette.png",
+      "palette_users": [
+        "FabHollowRootsF3"
+      ],
+      "metatile_count": 65,
+      "animation_header": null,
+      "render_sha256": "53fd7794848c43d87e430d9c877fcd25de3a39e838ac4d8c0168c7aba5df478a",
+      "editor_read": "pass",
+      "field_label": "Field_FabHollowRootsF3",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 260,
+      "scenes": [
+        "NorthroadMoonlightKeeperHome"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabMoonlightKeeperHome",
+      "folder": "games/tbs/src/map/fab_moonlight_keeper_home",
+      "size": [
+        240,
+        208
+      ],
+      "grid_sha256": "08634fc79e6e36ff35462aca0809dd02db1a79fb8b6f30c305b8a936d6e4e333",
+      "metatile_sha256": "08a8af53e4e5614fcd60847fd33edaf3f6b62de4af0d3558225716ab86e047e3",
+      "palette_sha256": "593d65061d72a0db82371a2040652b534035d45ece001e93435140ee8ac9eb5b",
+      "palette_file": "games/tbs/src/map/fab_moonlight_inn/palette.png",
+      "palette_users": [
+        "FabMoonlightEastHome",
+        "FabMoonlightInn",
+        "FabMoonlightKeeperHome",
+        "FabMoonlightWestHome"
+      ],
+      "metatile_count": 158,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "16f7dcf7ec2a26efa6d7c9c9446571aa43565ddb4d169160958e97363accfad3",
+      "editor_read": "pass",
+      "field_label": "Field_FabMoonlightKeeperHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 11,
+        "classes": {
+          "probable": 1,
+          "heuristic": 10
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 261,
+      "scenes": [
+        "NorthroadMoonlightInn"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabMoonlightInn",
+      "folder": "games/tbs/src/map/fab_moonlight_inn",
+      "size": [
+        272,
+        208
+      ],
+      "grid_sha256": "2891a657577d8429b35426aee2b933186c4997d37eee30082d55fa50a239c51a",
+      "metatile_sha256": "ab6612d3287c37704423210d60f1d16ec73259b21f5108ee453f0ca127507f91",
+      "palette_sha256": "593d65061d72a0db82371a2040652b534035d45ece001e93435140ee8ac9eb5b",
+      "palette_file": "games/tbs/src/map/fab_moonlight_inn/palette.png",
+      "palette_users": [
+        "FabMoonlightEastHome",
+        "FabMoonlightInn",
+        "FabMoonlightKeeperHome",
+        "FabMoonlightWestHome"
+      ],
+      "metatile_count": 227,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "3a825992b3b34a802feeb202173fd479596159ce93b27b954dfd847b334d1582",
+      "editor_read": "pass",
+      "field_label": "Field_FabMoonlightInn",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 2,
+        "classes": {
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 262,
+      "scenes": [
+        "NorthroadMoonlightWesternHome"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabMoonlightWestHome",
+      "folder": "games/tbs/src/map/fab_moonlight_western_home",
+      "size": [
+        208,
+        192
+      ],
+      "grid_sha256": "30cf274e2ac933f2551ff3c98569dd3372bb6ad3ee57aea1dc9f93642887b374",
+      "metatile_sha256": "feca1f3625cf3569e5411b234cd556e1fc1f5dce67ccac075acc9826676834c8",
+      "palette_sha256": "593d65061d72a0db82371a2040652b534035d45ece001e93435140ee8ac9eb5b",
+      "palette_file": "games/tbs/src/map/fab_moonlight_inn/palette.png",
+      "palette_users": [
+        "FabMoonlightEastHome",
+        "FabMoonlightInn",
+        "FabMoonlightKeeperHome",
+        "FabMoonlightWestHome"
+      ],
+      "metatile_count": 152,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "e07d6072baf16f6d227cc3141a58dd97d48a42970ca8e1ef6d055098ca30f8e6",
+      "editor_read": "pass",
+      "field_label": "Field_FabMoonlightWestHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 5,
+        "classes": {
+          "probable": 1,
+          "heuristic": 4
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 263,
+      "scenes": [
+        "NorthroadMoonlightEasternHome"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabMoonlightEastHome",
+      "folder": "games/tbs/src/map/fab_moonlight_eastern_home",
+      "size": [
+        224,
+        208
+      ],
+      "grid_sha256": "dc0f04b376bf8dc5bd9be5fc851a66229e7d8caa78d6dbfd62ebb654ba584de4",
+      "metatile_sha256": "5b97b56ce7009f094c0b0e52b9d25e5f694fe6ad9ee348e6c0311aa1f6df17a3",
+      "palette_sha256": "593d65061d72a0db82371a2040652b534035d45ece001e93435140ee8ac9eb5b",
+      "palette_file": "games/tbs/src/map/fab_moonlight_inn/palette.png",
+      "palette_users": [
+        "FabMoonlightEastHome",
+        "FabMoonlightInn",
+        "FabMoonlightKeeperHome",
+        "FabMoonlightWestHome"
+      ],
+      "metatile_count": 166,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "af5e6542f2b06fd975336bf1a562d089c0c190014df55fff774880406e768528",
+      "editor_read": "pass",
+      "field_label": "Field_FabMoonlightEastHome",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 3,
+        "classes": {
+          "probable": 1,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 264,
+      "scenes": [
+        "NorthroadMoonlightMeetingHouse"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabMoonlightMeeting",
+      "folder": "games/tbs/src/map/fab_moonlightmeeting",
+      "size": [
+        320,
+        288
+      ],
+      "grid_sha256": "ad843293b259bd11b2f17241c148d4234cf6aec00fa5060b5e82ccb8d3cd112d",
+      "metatile_sha256": "56e38c8e6c9faadc0b446e025e76a1e28c30ffa45b97d83ba492d7de469fae3f",
+      "palette_sha256": "7f556e0952a341a204ecbe683696ae94a7b2ac6e2af2faf664530ccef0ad144a",
+      "palette_file": "games/tbs/src/map/fab_moonlightmeeting/palette.png",
+      "palette_users": [
+        "FabMoonlightMeeting"
+      ],
+      "metatile_count": 26,
+      "animation_header": null,
+      "render_sha256": "8af30bf1871486bcf62855174e838ca6966bfad51bbcc450dea0789c189f0aaf",
+      "editor_read": "pass",
+      "field_label": "Field_FabMoonlightMeeting",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 16,
+        "classes": {
+          "probable": 16
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 265,
+      "scenes": [
+        "NorthroadMoonlightVillage"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabMoonlightVillage",
+      "folder": "games/tbs/src/map/fab_moonlightvillage",
+      "size": [
+        576,
+        512
+      ],
+      "grid_sha256": "6958893863cdf8a1867052eb31096b4555aacd413b0ec5afc1644539b8965933",
+      "metatile_sha256": "505966b4aa00cb4e646d9b6905819c00bf52408d92140194110bb062ada587f6",
+      "palette_sha256": "ea48841adf63546f4a7877f81c94b9effddac4a81b1cc35f15a80060012fb9cc",
+      "palette_file": "games/tbs/src/map/fab_moonlightvillage/palette.png",
+      "palette_users": [
+        "FabMoonlightVillage"
+      ],
+      "metatile_count": 311,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "8bd30f148170abee28281eeaed78f8885b8b7e83bb4f6f15b2389c66316dd6cb",
+      "editor_read": "pass",
+      "field_label": "Field_FabMoonlightVillage",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 143,
+        "classes": {
+          "probable": 72,
+          "heuristic": 71
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 266,
+      "scenes": [
+        "NorthroadNytheraAccess"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabNytheraAccess",
+      "folder": "games/tbs/src/map/fab_nythera_access",
+      "size": [
+        512,
+        448
+      ],
+      "grid_sha256": "e7965c3bac8e764e67acd338b9989f610f3194750bb3c8f72f3c79bed177f87b",
+      "metatile_sha256": "834ea2965c730ba9efb025333562a1e7a1f2b52ccdadb408a7a9879491a144f2",
+      "palette_sha256": "add42137d7cf71e9148dcd2f55be415f0f4e4a76ac1bac1702f5c29182682947",
+      "palette_file": "games/tbs/src/map/fab_nythera_access/palette.png",
+      "palette_users": [
+        "FabNytheraAccess"
+      ],
+      "metatile_count": 14,
+      "animation_header": null,
+      "render_sha256": "1adee5acefad1d0e1ee0c1aa930437ca0c30b7ebdba3222215af10fb98d2db2e",
+      "editor_read": "pass",
+      "field_label": "Field_FabNytheraAccess",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 267,
+      "scenes": [
+        "NorthroadNytheraReflection"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabNytheraReflection",
+      "folder": "games/tbs/src/map/fab_nythera_reflection",
+      "size": [
+        576,
+        512
+      ],
+      "grid_sha256": "ec1ad1d5d0db46d381f5f6d7c994ed64defec4638c87d7161727cd8d49de6c92",
+      "metatile_sha256": "893cb36edcd1bada5ed6adc09770c8cb50e04f10cbba917e80c0028163c156da",
+      "palette_sha256": "add42137d7cf71e9148dcd2f55be415f0f4e4a76ac1bac1702f5c29182682947",
+      "palette_file": "games/tbs/src/map/fab_nythera_reflection/palette.png",
+      "palette_users": [
+        "FabNytheraReflection"
+      ],
+      "metatile_count": 15,
+      "animation_header": null,
+      "render_sha256": "35e06f5c0cb1e80bb17ac3165a50c51c2a33c5bc750f3de94263b648c6d45ab6",
+      "editor_read": "pass",
+      "field_label": "Field_FabNytheraReflection",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 268,
+      "scenes": [
+        "NorthroadNytheraSpillway"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabNytheraSpillway",
+      "folder": "games/tbs/src/map/fab_nythera_spillway",
+      "size": [
+        576,
+        512
+      ],
+      "grid_sha256": "0a35f69ac5559694ae8fe55faff3241cb7583d9c64c4edc6fbdd1e995a536e27",
+      "metatile_sha256": "c930f6f46a29b2cd374b8b904b1e89d522f4e17dc2014f848292819efd1c415f",
+      "palette_sha256": "4bbf478d0349f212d53d58b175137f213c89e6b70a3cda361794574858f6c4e3",
+      "palette_file": "games/tbs/src/map/fab_nythera_spillway/palette.png",
+      "palette_users": [
+        "FabNytheraSpillway"
+      ],
+      "metatile_count": 18,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "a811b74c5547e031adb8546bc423ef93d0cbca42d0437015058bb9bcba7d3079",
+      "editor_read": "pass",
+      "field_label": "Field_FabNytheraSpillway",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 269,
+      "scenes": [
+        "NorthroadNytheraReceiver"
+      ],
+      "owner": "architecture",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabNytheraReceiver",
+      "folder": "games/tbs/src/map/fab_nythera_receiver",
+      "size": [
+        576,
+        480
+      ],
+      "grid_sha256": "e87fdc1c6f24d335fcf433dde0c5d2c6ac2941456bd95db7ba7a9c960b823f5d",
+      "metatile_sha256": "834ea2965c730ba9efb025333562a1e7a1f2b52ccdadb408a7a9879491a144f2",
+      "palette_sha256": "add42137d7cf71e9148dcd2f55be415f0f4e4a76ac1bac1702f5c29182682947",
+      "palette_file": "games/tbs/src/map/fab_nythera_receiver/palette.png",
+      "palette_users": [
+        "FabNytheraReceiver"
+      ],
+      "metatile_count": 14,
+      "animation_header": null,
+      "render_sha256": "7954ecfba0f18ac7c835c42834263d37d582a48a61d991aade53441848c37ff0",
+      "editor_read": "pass",
+      "field_label": "Field_FabNytheraReceiver",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending",
+      "ownership_guard": "read-only here; coordinate Claude-owned areas, specifically Nythera exterior/fog, Aqueduct, Waystation collision, Ossuary, Hollow Roots and shared geography"
+    },
+    {
+      "row": 270,
+      "scenes": [
+        "ObservatoryAscent"
+      ],
+      "owner": "observatory",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabObservatoryAscent",
+      "folder": "games/tbs/src/map/fab_observatory_ascent",
+      "size": [
+        320,
+        320
+      ],
+      "grid_sha256": "861ede35ca5552e80b558a41276ce1ca55aafeca06a27bb61d8b2e89f3723bcb",
+      "metatile_sha256": "3ee3358a2e0995874343428773ab1ba243a9365facb79a03a1ba4c167da6b7ef",
+      "palette_sha256": "5f1a9f7ec8674fb7922ecc3c005f27bbbe1f0fe0493c4f0b9dae257c88972b04",
+      "palette_file": "games/tbs/src/map/fab_observatory_ascent/palette.png",
+      "palette_users": [
+        "FabObservatoryAscent"
+      ],
+      "metatile_count": 58,
+      "animation_header": null,
+      "render_sha256": "1d8fe4988dc1a0c98a983418bddb9b7facbaea1b7b6d66e409b6af90fa8f3068",
+      "editor_read": "pass",
+      "field_label": "Field_FabObservatoryAscent",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 14,
+        "classes": {
+          "probable": 13,
+          "heuristic": 1
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 271,
+      "scenes": [
+        "ObservatoryExterior"
+      ],
+      "owner": "observatory",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabObservatoryExterior",
+      "folder": "games/tbs/src/map/fab_observatory_exterior",
+      "size": [
+        512,
+        576
+      ],
+      "grid_sha256": "ccb488c5d306fe24dcdf2376969a42a2fa01855e25c5f5762cd61249ca52950d",
+      "metatile_sha256": "a0cdd4794a7fc64424a64328b0952723cde16c44c719b27b26480c8e0304a118",
+      "palette_sha256": "8d3680578c50e2ad26be72524f80c034b72cf3aa01d3c8ebb9878c6a4788cbea",
+      "palette_file": "games/tbs/src/map/fab_observatory_exterior/palette.png",
+      "palette_users": [
+        "FabObservatoryExterior"
+      ],
+      "metatile_count": 511,
+      "animation_header": null,
+      "render_sha256": "095f78d3d0e5caf10e2b46ebe963516b71d1004a474f5477b0ea9e778d2e62dd",
+      "editor_read": "pass",
+      "field_label": "Field_FabObservatoryExterior",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 55,
+        "classes": {
+          "probable": 28,
+          "heuristic": 27
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 272,
+      "scenes": [
+        "GaolServiceLower"
+      ],
+      "owner": "gaol",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabGaolServiceLower",
+      "folder": "games/tbs/src/map/fab_gaol_service_lower",
+      "size": [
+        576,
+        512
+      ],
+      "grid_sha256": "190b21a008ce2165eef7f19c168dced16f7a273d3616866ba9cce266df2b9429",
+      "metatile_sha256": "1fd333e9b54d74b0ab2ed85ecdef2c334b10fe0c53f3b02af5c8013827c5737a",
+      "palette_sha256": "8e58ae73aa192e16d396c54ef6cd2a084862c4bcc1d87dd809a01091c81df325",
+      "palette_file": "games/tbs/src/map/fab_gaol_service_lower/palette.png",
+      "palette_users": [
+        "FabGaolServiceLower"
+      ],
+      "metatile_count": 23,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "43a8f875ea4bfcb112e9a7811b66c82f05a2b13b540607f055b8288d089feecc",
+      "editor_read": "pass",
+      "field_label": "Field_FabGaolServiceLower",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 273,
+      "scenes": [
+        "NorthroadEldermere"
+      ],
+      "owner": "eldermere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabEldermere",
+      "folder": "games/tbs/src/map/fab_eldermere",
+      "size": [
+        672,
+        544
+      ],
+      "grid_sha256": "158d8b047c1b666739bc0d39e49d21cc414870245b95a939c9d826a7127669d6",
+      "metatile_sha256": "2f9bf5f7b764e48ab4797fcb7e81e259f3a4812a8940c9cf4ee0856d12478654",
+      "palette_sha256": "7e5dab21b70d07ae969d07853aa3257f2a9854619c171c2593183d62f1264b2b",
+      "palette_file": "games/tbs/src/map/fab_eldermere/palette.png",
+      "palette_users": [
+        "FabEldermere"
+      ],
+      "metatile_count": 261,
+      "animation_header": null,
+      "render_sha256": "36afe084fd794e940761ec270bf0fb10bd86aa894d31a4f2d267a133f6d81ab5",
+      "editor_read": "pass",
+      "field_label": "Field_FabEldermere",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 27,
+        "classes": {
+          "probable": 24,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 274,
+      "scenes": [
+        "NorthroadEldermereIn01"
+      ],
+      "owner": "eldermere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabEldermereIn01",
+      "folder": "games/tbs/src/map/fab_eldermere_in01",
+      "size": [
+        288,
+        256
+      ],
+      "grid_sha256": "29e8ed68faa6198c78c09cb7f34e4d7bd3fdd7aabaa0132556c292f2c84ffbec",
+      "metatile_sha256": "f5aee8d65af640a0d35f41149ff1c7a0bfad8a89b222fb2d13e430f627f20d4f",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/graphics/tileset/set_04/palette.png",
+      "palette_users": [
+        "FabEldermereIn01",
+        "FabEldermereIn02",
+        "FabEldermereIn03",
+        "FabEldermereIn06",
+        "FabVeylanLodging",
+        "FabVeylanStorehouse",
+        "005"
+      ],
+      "metatile_count": 266,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "310d6880026478018a2e296865b7c7553b06f5939c4e080a45b126f8192a4a2e",
+      "editor_read": "pass",
+      "field_label": "Field_FabEldermereIn01",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 6,
+        "classes": {
+          "probable": 3,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 275,
+      "scenes": [
+        "NorthroadEldermereIn02"
+      ],
+      "owner": "eldermere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabEldermereIn02",
+      "folder": "games/tbs/src/map/fab_eldermere_in02",
+      "size": [
+        320,
+        304
+      ],
+      "grid_sha256": "c972a8f93c9d718d1d6691028e71dd0cee857c091ca8c5688ebdd13e4ae13670",
+      "metatile_sha256": "2a6ff6b6a4aa17763503dd7fc3679752f2da14c86e7d7ee4966a952de6dda29c",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/graphics/tileset/set_04/palette.png",
+      "palette_users": [
+        "FabEldermereIn01",
+        "FabEldermereIn02",
+        "FabEldermereIn03",
+        "FabEldermereIn06",
+        "FabVeylanLodging",
+        "FabVeylanStorehouse",
+        "005"
+      ],
+      "metatile_count": 281,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "b07627bb592852575083df1936c49c6c532b7169d8d325b0aca3d3750e174bd0",
+      "editor_read": "pass",
+      "field_label": "Field_FabEldermereIn02",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 11,
+        "classes": {
+          "probable": 3,
+          "heuristic": 8
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 276,
+      "scenes": [
+        "NorthroadEldermereIn03"
+      ],
+      "owner": "eldermere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabEldermereIn03",
+      "folder": "games/tbs/src/map/fab_eldermere_in03",
+      "size": [
+        288,
+        240
+      ],
+      "grid_sha256": "0cbcce176e2007f6543b94f22a75ff11a5cdd5bb69b3733aefac48c8111b0402",
+      "metatile_sha256": "bf7b383cc19d09219b799e0c18bbb697b2d9bae9db5efc179465dcf360e7e1a5",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/graphics/tileset/set_04/palette.png",
+      "palette_users": [
+        "FabEldermereIn01",
+        "FabEldermereIn02",
+        "FabEldermereIn03",
+        "FabEldermereIn06",
+        "FabVeylanLodging",
+        "FabVeylanStorehouse",
+        "005"
+      ],
+      "metatile_count": 279,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "f2bf5277f1a98913f91c31e829a1faed630c0e210fe094cb2c8dc4895c05b609",
+      "editor_read": "pass",
+      "field_label": "Field_FabEldermereIn03",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 3,
+        "classes": {
+          "probable": 1,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 277,
+      "scenes": [
+        "NorthroadEldermereIn04"
+      ],
+      "owner": "eldermere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabEldermereIn04",
+      "folder": "games/tbs/src/map/fab_eldermere_in04",
+      "size": [
+        320,
+        256
+      ],
+      "grid_sha256": "0a50569105d7f89c696fda90a270ae64d63afd285be3b9384ad0b0f2766e7c54",
+      "metatile_sha256": "68e154a290dd29cefb71f0ef43a44480048a4b08265255739d90f53d3f2f5862",
+      "palette_sha256": "123eb48a4b4a65e4cc128ce6ad5a1013d6da9e0d3226a3b9ad0cb2258cc42a81",
+      "palette_file": "games/tbs/src/graphics/tileset/set_15/palette.png",
+      "palette_users": [
+        "FabEldermereIn04",
+        "FabEldermereIn05",
+        "018"
+      ],
+      "metatile_count": 258,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "0948cd60de8db821fd042f5892cb2687dd75118ffc3cc4d78ab97126553ee45f",
+      "editor_read": "pass",
+      "field_label": "Field_FabEldermereIn04",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 9,
+        "classes": {
+          "probable": 6,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 278,
+      "scenes": [
+        "NorthroadEldermereIn05"
+      ],
+      "owner": "eldermere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabEldermereIn05",
+      "folder": "games/tbs/src/map/fab_eldermere_in05",
+      "size": [
+        288,
+        256
+      ],
+      "grid_sha256": "eee652c578b3a9cba72e1ec6308814cf3463d18785f0778e64603791cc15028d",
+      "metatile_sha256": "d49aca000a1bc7b19313218f3fbe806076ad71a87331e5fcf221030a4321f3df",
+      "palette_sha256": "123eb48a4b4a65e4cc128ce6ad5a1013d6da9e0d3226a3b9ad0cb2258cc42a81",
+      "palette_file": "games/tbs/src/graphics/tileset/set_15/palette.png",
+      "palette_users": [
+        "FabEldermereIn04",
+        "FabEldermereIn05",
+        "018"
+      ],
+      "metatile_count": 196,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "16fcb8b5c620cfba802d01561e7e60f4ec8fd676f5700e95b41f8a7fa57ab121",
+      "editor_read": "pass",
+      "field_label": "Field_FabEldermereIn05",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 279,
+      "scenes": [
+        "NorthroadEldermereIn06"
+      ],
+      "owner": "eldermere",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabEldermereIn06",
+      "folder": "games/tbs/src/map/fab_eldermere_in06",
+      "size": [
+        288,
+        256
+      ],
+      "grid_sha256": "29e8ed68faa6198c78c09cb7f34e4d7bd3fdd7aabaa0132556c292f2c84ffbec",
+      "metatile_sha256": "f5aee8d65af640a0d35f41149ff1c7a0bfad8a89b222fb2d13e430f627f20d4f",
+      "palette_sha256": "c381cd61bce96ef91a719157ef92772753ff5bb115c464a0cad7a977455725f8",
+      "palette_file": "games/tbs/src/graphics/tileset/set_04/palette.png",
+      "palette_users": [
+        "FabEldermereIn01",
+        "FabEldermereIn02",
+        "FabEldermereIn03",
+        "FabEldermereIn06",
+        "FabVeylanLodging",
+        "FabVeylanStorehouse",
+        "005"
+      ],
+      "metatile_count": 266,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "310d6880026478018a2e296865b7c7553b06f5939c4e080a45b126f8192a4a2e",
+      "editor_read": "pass",
+      "field_label": "Field_FabEldermereIn06",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 6,
+        "classes": {
+          "probable": 3,
+          "heuristic": 3
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 280,
+      "scenes": [
+        "NorthroadCaerVareth"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVareth",
+      "folder": "games/tbs/src/map/fab_caer_vareth",
+      "size": [
+        832,
+        608
+      ],
+      "grid_sha256": "805ae45061fd6139667502a9741811c7abcd3ec28c6b9012120c6e528e76763d",
+      "metatile_sha256": "2d78cfef0cc559431b46fff73e7be88cad6f542acaeb24bd38006137fdb578d9",
+      "palette_sha256": "53b0aaf5e230ebb7ede1c9678180e890e9c01f834ff9cd6710df8163e5dead54",
+      "palette_file": "games/tbs/src/graphics/tileset/palettes/pal_25.png",
+      "palette_users": [
+        "FabCaerVareth",
+        "119"
+      ],
+      "metatile_count": 257,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "dd950aa4d11cc72e25dfb964ae944164d0685f3ad52bc3d9c947ae2522287482",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVareth",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 73,
+        "classes": {
+          "probable": 33,
+          "heuristic": 40
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "pass",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "author_rejected_visible_ground_tile_seams",
+      "forge_render_sha256": "4c24bf579cdc09eec49973e910ca056f02526f492131fc63acba2fc6e81466a0",
+      "repair_priority": "first capital terrain reconstruction, preserve doors, court/family chain and palette ownership"
+    },
+    {
+      "row": 281,
+      "scenes": [
+        "NorthroadCaerVarethIn01"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn01",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in01",
+      "size": [
+        224,
+        208
+      ],
+      "grid_sha256": "dc0f04b376bf8dc5bd9be5fc851a66229e7d8caa78d6dbfd62ebb654ba584de4",
+      "metatile_sha256": "5b97b56ce7009f094c0b0e52b9d25e5f694fe6ad9ee348e6c0311aa1f6df17a3",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 166,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "791096af6508d2e9a9cf937f650c1d6f264ec91a06ae97866dfb644b042356b4",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn01",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 3,
+        "classes": {
+          "probable": 1,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 282,
+      "scenes": [
+        "NorthroadCaerVarethIn02"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn02",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in02",
+      "size": [
+        240,
+        208
+      ],
+      "grid_sha256": "08634fc79e6e36ff35462aca0809dd02db1a79fb8b6f30c305b8a936d6e4e333",
+      "metatile_sha256": "08a8af53e4e5614fcd60847fd33edaf3f6b62de4af0d3558225716ab86e047e3",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 158,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "8b92da09d5f626b3c549c1c2cb51bb9c09ae5b1095b9d6878776a4d72654435e",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn02",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 11,
+        "classes": {
+          "probable": 1,
+          "heuristic": 10
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 283,
+      "scenes": [
+        "NorthroadCaerVarethIn03"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn03",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in03",
+      "size": [
+        304,
+        256
+      ],
+      "grid_sha256": "00754ca091e798f20c616777fdf0005f16cc06d647fcd3419578839310c898dc",
+      "metatile_sha256": "cd2afb5fb9cba9062a05e8c8d8328647921308cf7dcb3835c9e8175fe5deb298",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 223,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "5d0e2d0976253e7e56496fa5fff055f37e18ab5e0d889a2f3855ac533f823800",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn03",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 18,
+        "classes": {
+          "probable": 7,
+          "heuristic": 11
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 284,
+      "scenes": [
+        "NorthroadCaerVarethIn04"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn04",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in04",
+      "size": [
+        208,
+        192
+      ],
+      "grid_sha256": "30cf274e2ac933f2551ff3c98569dd3372bb6ad3ee57aea1dc9f93642887b374",
+      "metatile_sha256": "feca1f3625cf3569e5411b234cd556e1fc1f5dce67ccac075acc9826676834c8",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 152,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "fa6c98a714b409be71f6775731011899fdce9a21bbc509980b31c4366f381c0b",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn04",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 5,
+        "classes": {
+          "probable": 1,
+          "heuristic": 4
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 285,
+      "scenes": [
+        "NorthroadCaerVarethIn05"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn05",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in05",
+      "size": [
+        224,
+        208
+      ],
+      "grid_sha256": "dc0f04b376bf8dc5bd9be5fc851a66229e7d8caa78d6dbfd62ebb654ba584de4",
+      "metatile_sha256": "5b97b56ce7009f094c0b0e52b9d25e5f694fe6ad9ee348e6c0311aa1f6df17a3",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 166,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "791096af6508d2e9a9cf937f650c1d6f264ec91a06ae97866dfb644b042356b4",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn05",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 3,
+        "classes": {
+          "probable": 1,
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 286,
+      "scenes": [
+        "NorthroadCaerVarethIn06"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn06",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in06",
+      "size": [
+        272,
+        208
+      ],
+      "grid_sha256": "2891a657577d8429b35426aee2b933186c4997d37eee30082d55fa50a239c51a",
+      "metatile_sha256": "ab6612d3287c37704423210d60f1d16ec73259b21f5108ee453f0ca127507f91",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 227,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "4023fab2952ff74d5930164693eea6443beca72d0418ca4eec65359ca526d97c",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn06",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 2,
+        "classes": {
+          "heuristic": 2
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 287,
+      "scenes": [
+        "NorthroadCaerVarethIn07"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn07",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in07",
+      "size": [
+        272,
+        256
+      ],
+      "grid_sha256": "3201fc966031de48ffa761a8d6a1596367c112e13bc4b39170949b72c2d1712d",
+      "metatile_sha256": "d78d955b96e8a0989f30c98e200868588294b9f252fba67b54e9d7b2cc987e53",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 254,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "aa0d73f69de31eae4d07403d470bfc1873d817f10c1996d29e7eadec79b28781",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn07",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 6,
+        "classes": {
+          "heuristic": 6
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 288,
+      "scenes": [
+        "NorthroadCaerVarethIn08"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn08",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in08",
+      "size": [
+        240,
+        208
+      ],
+      "grid_sha256": "08634fc79e6e36ff35462aca0809dd02db1a79fb8b6f30c305b8a936d6e4e333",
+      "metatile_sha256": "08a8af53e4e5614fcd60847fd33edaf3f6b62de4af0d3558225716ab86e047e3",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 158,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "8b92da09d5f626b3c549c1c2cb51bb9c09ae5b1095b9d6878776a4d72654435e",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn08",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 11,
+        "classes": {
+          "probable": 1,
+          "heuristic": 10
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 289,
+      "scenes": [
+        "NorthroadCaerVarethIn09"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabCaerVarethIn09",
+      "folder": "games/tbs/src/map/fab_caer_vareth_in09",
+      "size": [
+        304,
+        256
+      ],
+      "grid_sha256": "00754ca091e798f20c616777fdf0005f16cc06d647fcd3419578839310c898dc",
+      "metatile_sha256": "cd2afb5fb9cba9062a05e8c8d8328647921308cf7dcb3835c9e8175fe5deb298",
+      "palette_sha256": "31f914a0fd9bc8f9585b264e4d8b6dc1f06cdbc9e570e2f81200ffb10e063aac",
+      "palette_file": "games/tbs/src/graphics/tileset/set_52/palette.png",
+      "palette_users": [
+        "FabCaerVarethIn01",
+        "FabCaerVarethIn02",
+        "FabCaerVarethIn03",
+        "FabCaerVarethIn04",
+        "FabCaerVarethIn05",
+        "FabCaerVarethIn06",
+        "FabCaerVarethIn07",
+        "FabCaerVarethIn08",
+        "FabCaerVarethIn09",
+        "FabVeylanNetmaker",
+        "FabVeylanPilotHome",
+        "FabVeylanQuayHome",
+        "094",
+        "095"
+      ],
+      "metatile_count": 223,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "5d0e2d0976253e7e56496fa5fff055f37e18ab5e0d889a2f3855ac533f823800",
+      "editor_read": "pass",
+      "field_label": "Field_FabCaerVarethIn09",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 18,
+        "classes": {
+          "probable": 7,
+          "heuristic": 11
+        },
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 290,
+      "scenes": [
+        "NorthroadDunrathCitadelF1"
+      ],
+      "owner": "dunrath-citadel",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabDunrathCitadelF1",
+      "folder": "games/tbs/src/map/fab_dunrath_citadel_f1",
+      "size": [
+        832,
+        704
+      ],
+      "grid_sha256": "5a292371e7c784fa84e2809dab9b3370f351f241b7fded9c7ed65cd482aeecdd",
+      "metatile_sha256": "e2ea33e654ea7c7a566f3a0d433fa735e93f4d90c2c9679fdd91fefd5cd5f448",
+      "palette_sha256": "3555803c734b664a579b646fddd9c8dbd5ed23d9e458b10fa566a991f21704fc",
+      "palette_file": "games/tbs/src/map/map_editor_gaolward/palette.png",
+      "palette_users": [
+        "FabDunrathCitadelF1",
+        "FabDunrathCitadelF2",
+        "FabDunrathCitadelF3",
+        "EditorGaolArchive",
+        "EditorGaolWard"
+      ],
+      "metatile_count": 12,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "ac6c7c7085260e21c5aac603c2178e777b4285ca2fb3d0b9713ea1255f6f7d0f",
+      "editor_read": "pass",
+      "field_label": "Field_FabDunrathCitadelF1",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 291,
+      "scenes": [
+        "NorthroadDunrathCitadelF2"
+      ],
+      "owner": "dunrath-citadel",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabDunrathCitadelF2",
+      "folder": "games/tbs/src/map/fab_dunrath_citadel_f2",
+      "size": [
+        832,
+        704
+      ],
+      "grid_sha256": "87532e421393833e16dccd04d5ee68f140dfefe7169ade42709523c61464a114",
+      "metatile_sha256": "b30eb56f09763df4bf31aa56264c5c1892fd29980269ea400879dde5a7756499",
+      "palette_sha256": "3555803c734b664a579b646fddd9c8dbd5ed23d9e458b10fa566a991f21704fc",
+      "palette_file": "games/tbs/src/map/map_editor_gaolward/palette.png",
+      "palette_users": [
+        "FabDunrathCitadelF1",
+        "FabDunrathCitadelF2",
+        "FabDunrathCitadelF3",
+        "EditorGaolArchive",
+        "EditorGaolWard"
+      ],
+      "metatile_count": 12,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "cc5ae14306fa49d1fb35daf64a2472cfd014df69568679d0fccbb3fa0cdd04cb",
+      "editor_read": "pass",
+      "field_label": "Field_FabDunrathCitadelF2",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 292,
+      "scenes": [
+        "NorthroadDunrathCitadelF3"
+      ],
+      "owner": "dunrath-citadel",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabDunrathCitadelF3",
+      "folder": "games/tbs/src/map/fab_dunrath_citadel_f3",
+      "size": [
+        832,
+        704
+      ],
+      "grid_sha256": "35605f8885be11a2422d59c1b6a04802e4cb0d2a865222b2535671c65d036ef1",
+      "metatile_sha256": "64bdff49c55c80cd3f4dbc68f78a2ae184365b842d9d46f3d58c2d040cc8fc00",
+      "palette_sha256": "3555803c734b664a579b646fddd9c8dbd5ed23d9e458b10fa566a991f21704fc",
+      "palette_file": "games/tbs/src/map/map_editor_gaolward/palette.png",
+      "palette_users": [
+        "FabDunrathCitadelF1",
+        "FabDunrathCitadelF2",
+        "FabDunrathCitadelF3",
+        "EditorGaolArchive",
+        "EditorGaolWard"
+      ],
+      "metatile_count": 11,
+      "animation_header": "channel\t0x0",
+      "render_sha256": "333da15b235558d554d2be3e4c7a0bf48c1b88e734d94093d007fe0cd98e6d32",
+      "editor_read": "pass",
+      "field_label": "Field_FabDunrathCitadelF3",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 293,
+      "scenes": [
+        "NorthroadHollowCrownF1"
+      ],
+      "owner": "hollow-crown",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabHollowCrownF1",
+      "folder": "games/tbs/src/map/fab_hollow_crown_f1",
+      "size": [
+        768,
+        640
+      ],
+      "grid_sha256": "87edf3e4b0eff464ef62fec4de338130191374eb645f800ce6cb00c50ff00a6f",
+      "metatile_sha256": "38535791f42fbde821616c77c2d86f8e804a94193824a911c017c30be97ccda8",
+      "palette_sha256": "210bdfcfe35e161ed8b7fc96107282cf1083e0b78608401168ba9f205c7f821f",
+      "palette_file": "games/tbs/src/map/map_191/palette.png",
+      "palette_users": [
+        "FabHollowCrownF1",
+        "FabHollowCrownF2",
+        "FabRiftNexus",
+        "FabSepulcherF1",
+        "FabSepulcherF2",
+        "191"
+      ],
+      "metatile_count": 42,
+      "animation_header": null,
+      "render_sha256": "7c4dc0080c11425a0e644a7d6a023f4b83d97dce2674dddef4982cd19147c97e",
+      "editor_read": "pass",
+      "field_label": "Field_FabHollowCrownF1",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 294,
+      "scenes": [
+        "NorthroadHollowCrownF2"
+      ],
+      "owner": "hollow-crown",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabHollowCrownF2",
+      "folder": "games/tbs/src/map/fab_hollow_crown_f2",
+      "size": [
+        768,
+        640
+      ],
+      "grid_sha256": "6cbd9f6521bdf0e5ed15348f6cb841e2c5e2c0d0c4b1cf971f3babcdb4c970c4",
+      "metatile_sha256": "6cb9574280d8214eb61f78ed91159da92ef1ff3e3dfaee607aaf33a67f15b112",
+      "palette_sha256": "210bdfcfe35e161ed8b7fc96107282cf1083e0b78608401168ba9f205c7f821f",
+      "palette_file": "games/tbs/src/map/map_191/palette.png",
+      "palette_users": [
+        "FabHollowCrownF1",
+        "FabHollowCrownF2",
+        "FabRiftNexus",
+        "FabSepulcherF1",
+        "FabSepulcherF2",
+        "191"
+      ],
+      "metatile_count": 39,
+      "animation_header": null,
+      "render_sha256": "aed9f054cf06ef507dd046ac21e5d34a0ee821dd122892509a0bdbac121c43d9",
+      "editor_read": "pass",
+      "field_label": "Field_FabHollowCrownF2",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 295,
+      "scenes": [
+        "NorthroadSepulcherF1"
+      ],
+      "owner": "sepulcher-of-kings",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabSepulcherF1",
+      "folder": "games/tbs/src/map/fab_sepulcher_f1",
+      "size": [
+        768,
+        640
+      ],
+      "grid_sha256": "08a84e3caf2ae4befe80e9764f0366b09f7c1263341f06b38acbfc1a547d7cbe",
+      "metatile_sha256": "4ccea29c0b7b0744164f34d556ac4cbbd420551b4cd4fe23f348ccaa13ef2239",
+      "palette_sha256": "210bdfcfe35e161ed8b7fc96107282cf1083e0b78608401168ba9f205c7f821f",
+      "palette_file": "games/tbs/src/map/map_191/palette.png",
+      "palette_users": [
+        "FabHollowCrownF1",
+        "FabHollowCrownF2",
+        "FabRiftNexus",
+        "FabSepulcherF1",
+        "FabSepulcherF2",
+        "191"
+      ],
+      "metatile_count": 47,
+      "animation_header": null,
+      "render_sha256": "b5573a3ad159687e6eb2405619211b0194832312073e5a57a8fe4f37eeb46e1d",
+      "editor_read": "pass",
+      "field_label": "Field_FabSepulcherF1",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    },
+    {
+      "row": 296,
+      "scenes": [
+        "NorthroadSepulcherF2"
+      ],
+      "owner": "sepulcher-of-kings",
+      "status": "review_required",
+      "assignment_owner": "GPT",
+      "assignment_development": "active",
+      "latest_workflow_status": "review_required",
+      "native_visual_approval": "not_established_by_this_audit",
+      "map": "FabSepulcherF2",
+      "folder": "games/tbs/src/map/fab_sepulcher_f2",
+      "size": [
+        768,
+        640
+      ],
+      "grid_sha256": "66da926cd8dbee505a2f79a1a73b6698e10327bb91e424150e63cca97ee16704",
+      "metatile_sha256": "5bd88cc43a39169424fafc11ad69256198e4e03bcf141ac3677a01118d9dcff8",
+      "palette_sha256": "210bdfcfe35e161ed8b7fc96107282cf1083e0b78608401168ba9f205c7f821f",
+      "palette_file": "games/tbs/src/map/map_191/palette.png",
+      "palette_users": [
+        "FabHollowCrownF1",
+        "FabHollowCrownF2",
+        "FabRiftNexus",
+        "FabSepulcherF1",
+        "FabSepulcherF2",
+        "191"
+      ],
+      "metatile_count": 60,
+      "animation_header": null,
+      "render_sha256": "f730ca2f0f346463a665aa9ba66084af9411882d1897aee471306751d94612f3",
+      "editor_read": "pass",
+      "field_label": "Field_FabSepulcherF2",
+      "ashcol": {
+        "status": "static_audit_completed",
+        "findings": 0,
+        "classes": {},
+        "missed_known": 0
+      },
+      "forge_render_status": "not_run_independently_this_round",
+      "writeback": "not_attempted",
+      "native_current_workflow": "not_tested",
+      "visual_disposition": "review_pending"
+    }
+  ],
+  "additional_scope": [
+    {
+      "id": "maritime-e3",
+      "scope": "Port Veylan exterior, interiors, dock, berth, coastline and world link"
+    },
+    {
+      "id": "maritime-e4",
+      "scope": "Varethia and every registered or proposed settlement, route, beach, interior, encounter and region; distinguish installed content and candidates"
+    },
+    {
+      "id": "maritime-e5",
+      "scope": "Namaris and all candidate land and settlements; placement rejected; keep uninstalled pending Gaia Falls and access approval"
+    },
+    {
+      "id": "maritime-e6",
+      "scope": "extended overworld geography, connected ocean, Gaia Falls, Apojii, chart and collision"
+    },
+    {
+      "id": "maritime-e7",
+      "scope": "all maritime side quests and rewards"
+    },
+    {
+      "id": "maritime-e1",
+      "scope": "existing wharves and acquisition route, boarding/disembarkation"
+    },
+    {
+      "id": "maritime-e2",
+      "scope": "ownership, last dock, mooring marker and save transitions"
+    },
+    {
+      "id": "side-areas",
+      "scope": "modified vanilla optional maps, entrances and puzzles; do not treat as new original rooms"
+    },
+    {
+      "id": "architecture",
+      "scope": "enumerate modified vanilla campaign maps, original location extensions, and reused art/scene changes via diff and manifests"
+    },
+    {
+      "id": "observatory",
+      "scope": "historical reconciliation; do not invent or build pending design"
+    },
+    {
+      "id": "hollow-roots",
+      "scope": "historical reconciliation; do not invent or build pending design"
+    },
+    {
+      "id": "forbidden-sanctum",
+      "scope": "historical reconciliation; do not invent or build pending design"
+    }
+  ],
+  "reused_scene_scope": "43 R255 reused-scene candidates still need historical classification; see docs/ashfall-round255-puzzle-audit.json. Do not equate 111 rows with all modified vanilla maps, world features, events, equipment, battles or sprites.",
+  "review_gate": [
+    "read current pinned tool version and map/asset source fingerprint",
+    "use actual relevant latest forge to inspect and repair documented deficiencies; do not credit detached unrelated previews",
+    "review terrain, seams, transitions, building composition, palette ownership, animation, sprite and layer priorities",
+    "preserve existing event/quest, collision/elevation, overworld, old save and trigger behavior unless intentional verified changes",
+    "run Ashcol artwork vs collision, inspect overlay, native cardinal/diagonal/furniture/actor probes",
+    "run exact-build Campaignforge native scenario(s) and review moving footage, preserve failed evidence",
+    "for each puzzle prove discoverable clues, legitimate Psynergy and recovery; retain natural approval separately",
+    "record source, relevant tool versions, actual commands, changes and tests; no approval without author review"
+  ],
+  "shared_tool_blockers": [
+    "R252 staging prototype only supports Veylan art-only edits and remains review-only",
+    "Alderwatch nested local resource labels not resolved by editor",
+    "157 legacy animation files from earlier audit; 154 converted, 3 held",
+    "legacy world dash tokens break editor world reader",
+    "Claude cinematic 7 imported in separate review branch; guard/parry needs artist and formation 419 isolated",
+    "No unreviewed shared forge merge; obtain Claude coordination"
+  ]
+}

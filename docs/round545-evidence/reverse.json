@@ -1,0 +1,199 @@
+{
+  "name": "R545 reset statue reverse escape control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF2",
+    "entrance": 1,
+    "xz": [
+      296,
+      296
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1"
+    ],
+    "clear": [
+      "0xba2",
+      "0xba3"
+    ],
+    "shortcut_l": "0x8c",
+    "coins": 200
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF2",
+        "actor_xz": {
+          "9": [
+            296,
+            328
+          ]
+        }
+      }
+    },
+    {
+      "shot": "reset-inside"
+    },
+    {
+      "walk_to": [
+        296,
+        312
+      ],
+      "map": "fab_dunrath_citadel_f2",
+      "avoid": [
+        [
+          18,
+          20
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          21,
+          16
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "shot": "south1-cast"
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            296,
+            344
+          ]
+        }
+      }
+    },
+    {
+      "shot": "south1-moved"
+    },
+    {
+      "walk_to": [
+        296,
+        328
+      ],
+      "map": "fab_dunrath_citadel_f2",
+      "avoid": [
+        [
+          18,
+          21
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "shot": "south2-cast"
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            296,
+            360
+          ]
+        }
+      }
+    },
+    {
+      "shot": "south2-moved"
+    },
+    {
+      "walk_to": [
+        312,
+        344
+      ],
+      "map": "fab_dunrath_citadel_f2",
+      "avoid": [
+        [
+          18,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "shot": "escaped"
+    },
+    {
+      "walk_to": [
+        360,
+        408
+      ],
+      "map": "fab_dunrath_citadel_f2",
+      "avoid": [
+        [
+          18,
+          22
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF2",
+        "coins": 200,
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 0,
+          "0xba3": 0
+        }
+      }
+    },
+    {
+      "shot": "gallery-return"
+    }
+  ]
+}

@@ -149,7 +149,8 @@ def test_promotion_needs_natural_pass():
 # Defect 5: maritime E1-E7 lived only in handoff prose; passes 406-424 and 428 were missing from the log.
 def test_maritime_rows_and_pass_log_complete():
     ids = {r['id'] for r in DATA['entries']}
-    assert pg.MARITIME <= ids and mt.REQUIRED <= ids and len(ids) == 62
+    assert pg.MARITIME <= ids and mt.REQUIRED <= ids and {"nythera", "imported-enemies"} <= ids
+    assert len(ids) >= 64  # append-only tracker: preserve historical 62 plus both new Claude assignments
     e, w = mt.neglect_audit(DATA)
     assert not e and not any('pass log has no record' in x for x in w)
     gapped = copy.deepcopy(DATA)

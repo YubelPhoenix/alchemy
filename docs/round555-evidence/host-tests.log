@@ -1,0 +1,517 @@
+..F...F                                                                  [100%]
+=================================== FAILURES ===================================
+__________________ test_xian_identity_claim_and_no_duplicate ___________________
+
+    def test_xian_identity_claim_and_no_duplicate():
+        body=section('xian.c','static void Xian_TalkToReliefKegare(void) {','// The witness chooses how the aid is recorded')
+        ids=sorted(set(re.findall(r'(?:FLAG_WEYARD_\w+|Msg\w+)',body)))
+>       run_c('''#include <assert.h>
+    #include <string.h>
+    #define MIA 3
+    typedef int s32;
+    #define FLAG_IN_PARTY(x) (30+(x))
+    enum{ACTOR_WEYARD_KEGARE,ACTOR_WEYARD_RELIEF_CRATES,ACTOR_MIA,ACTOR_PARTY_LEADER};
+    '''+ 'enum{'+','.join(ids)+'};\n'+'''
+    #define PIXELS(v) (v)
+    #define SPEAKER_WINDOW_BOTTOM_BAND 0xc000
+    #define SPEAKER_PORTRAIT_RIGHT 0x2000
+    #define SPEAKER_PORTRAIT_LEFT 0x1000
+    #define ANIM_SHAKE_HEAD 5
+    static int f[40],shown[40],ready,available,mia,depth,msg,cam,follow,turn,shake,waits,arrive;
+    static void FieldCamera_MoveWithinMapBounds(int x,int y,int z,int speed){assert(depth==1&&!mia&&x==288&&y==-1&&z==448&&speed==1);cam++;}
+    static void FieldCamera_WaitForArrival(void){assert(cam==1&&!follow);arrive++;}
+    static void FieldCamera_FollowActor(int a,int speed){assert(a==ACTOR_PARTY_LEADER&&speed==1&&depth==1&&cam==1);follow++;}
+    static void Actor_FaceActor(int a,int b,int frames){assert(depth==1&&!mia&&cam==1&&arrive==1&&!follow&&a!=b&&(frames==8||frames==12));turn++;}
+    static void Actor_SetAnimationAndWait(int a,int anim){assert(depth==1&&!mia&&a==ACTOR_MIA&&anim==ANIM_SHAKE_HEAD&&turn==2);shake++;}
+    static void Event_WaitFrames(int frames){assert(depth==1&&!mia&&cam==1&&(frames==16||frames==20));waits++;}
+    static void *Actor_GetById(int a){return (a!=ACTOR_MIA||mia)?&ready:0;}
+    static int Xian_StageReliefMia(void){return !mia;}
+    static void Xian_UnstageReliefMia(int staged){assert(staged==!mia);assert(follow==staged);}
+    static int Xian_ReliefAvailable(void){return available;}
+    static int Xian_ReliefCrateReady(void){return ready;}
+    static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
+    static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(depth--==1);}
+    static void Event_SetMessageId(int m){msg=m;}
+    static void Event_ShowMessageAndWait(int a,int v){assert(!v&&depth==1);if(msg==MsgWeyardXianMiaNameClaim){assert(f[FLAG_IN_PARTY(MIA)]&&(a&0xfff)==ACTOR_MIA);assert((a&0xf000)==(mia?0:0xe000));assert(shake==!mia);}
+    if(msg==MsgWeyardXianKegareNameClaim){assert((a&0xfff)==ACTOR_WEYARD_KEGARE);assert((a&0xf000)==(mia?0:0xd000));assert(waits==!mia);}
+    shown[msg]++;}
+    '''+body+'''
+    int main(void){for(int mask=0;mask<16;mask++){memset(f,0,sizeof f);memset(shown,0,sizeof shown);depth=cam=follow=turn=shake=waits=arrive=0;ready=!!(mask&1);available=!!(mask&2);mia=!!(mask&4);f[FLAG_IN_PARTY(MIA)]=!!(mask&8);Xian_TalkToReliefKegare();int done=ready&&available;int claim=done&&(mask&8);assert(f[FLAG_WEYARD_KEGARE_XIAN_RELIEF]==done);assert(shown[MsgWeyardXianMiaNameClaim]==!!claim&&shown[MsgWeyardXianKegareNameClaim]==!!claim);int directed=!!claim&&!mia;assert(cam==directed&&arrive==directed&&follow==directed&&shake==directed&&turn==4*directed&&waits==2*directed);assert(!depth);if(done){Xian_TalkToReliefKegare();assert(shown[MsgWeyardKegareXianRepeat]==1&&shown[MsgWeyardXianMiaNameClaim]==!!claim&&!depth&&cam==directed&&follow==directed);}}return 0;}
+    ''')
+
+tools/qa/test_pass457_mogall_xian_identity.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/work555/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/m...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/work555/games/tbs/src/scene', '/tmp/tmpuyuqu2o4/test.c', '-o', '/tmp/tmpuyuqu2o4/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmpuyuqu2o4/test.c: In function ‘Xian_TalkToReliefKegare’:
+/tmp/tmpuyuqu2o4/test.c:83:5: error: implicit declaration of function ‘Xian_AjaReliefExchange’ [-Wimplicit-function-declaration]
+   83 |     Xian_AjaReliefExchange();
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpuyuqu2o4/test.c:86:23: error: ‘ACTOR_WEYARD_BURGUNDY’ undeclared (first use in this function); did you mean ‘ACTOR_WEYARD_KEGARE’?
+   86 |     if (Actor_GetById(ACTOR_WEYARD_BURGUNDY)) {
+      |                       ^~~~~~~~~~~~~~~~~~~~~
+      |                       ACTOR_WEYARD_KEGARE
+/tmp/tmpuyuqu2o4/test.c:86:23: note: each undeclared identifier is reported only once for each function it appears in
+/tmp/tmpuyuqu2o4/test.c:87:7: error: implicit declaration of function ‘Actor_ConfigureSpriteColor’ [-Wimplicit-function-declaration]
+   87 |       Actor_ConfigureSpriteColor(ACTOR_WEYARD_BURGUNDY, SPRITE_COLOR_HIDDEN);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpuyuqu2o4/test.c:87:57: error: ‘SPRITE_COLOR_HIDDEN’ undeclared (first use in this function)
+   87 |       Actor_ConfigureSpriteColor(ACTOR_WEYARD_BURGUNDY, SPRITE_COLOR_HIDDEN);
+      |                                                         ^~~~~~~~~~~~~~~~~~~
+/tmp/tmpuyuqu2o4/test.c:88:7: error: implicit declaration of function ‘Actor_SetPosition’ [-Wimplicit-function-declaration]
+   88 |       Actor_SetPosition(ACTOR_WEYARD_BURGUNDY, PIXELS(-64), PIXELS(-64));
+      |       ^~~~~~~~~~~~~~~~~
+_______________________ Mogall.test_trigger_and_callback _______________________
+
+self = <test_pass299_mogall.Mogall testMethod=test_trigger_and_callback>
+
+     def test_trigger_and_callback(self):
+      t=(SC/'mogall_forest.c').read_text().split('struct Trigger gMogallForestKillerApe_Triggers[] = {')[1]
+      self.assertLess(t.index('TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING)'),t.index('TRIGGER_EXIT, 13, CONDITION_ALWAYS'))
+      self.assertIn('EXAMINE_TRIGGER(EXAMINE_SILENT), 55, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING)',t)
+      follow=section('tolbi.c','static void Tolbi_SarahMogallReports(void) {','static void Tolbi_TalkToSarah(void) {')
+      talk=section('tolbi.c','static void Tolbi_TalkToSarah(void) {','// Optional direct manipulation of a civilian;')
+      self.assertIn('Tolbi_SarahMogallReports();',talk)
+>     run_c('''#include <assert.h>
+    enum {FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_SARAH_MOGALL_SHARED,FLAG_WEYARD_MOGALL_RESCUE_DONE,FLAG_WEYARD_SARAH_RESCUE_SHARED};
+    enum {MsgWeyardMogallRecordSarahIsaac,MsgWeyardMogallRecordSarahReply,MsgWeyardMogallRescueSarahIsaac,MsgWeyardMogallRescueSarahReply,ACTOR_TOLBI_SARAH};
+    static int f[4],count,logbuf[4];
+    static int GameFlag_Get(int x){return f[x];}
+    static void GameFlag_Set(int x){f[x]=1;}
+    #define SARAH_ISAAC_SAYS(m) (logbuf[count++]=(m))
+    #define SARAH_SAYS(a,m) (logbuf[count++]=(m))
+    '''+follow+'''
+    int main(void){
+    for(int bits=0;bits<16;bits++){
+     for(int i=0;i<4;i++)f[i]=!!(bits&(1<<i));
+     int record=f[0]&&!f[1],rescue=f[0]&&f[2]&&!f[3],old1=f[1],old3=f[3];count=0;
+     Tolbi_SarahMogallReports();assert(count==2*(record+rescue));
+     assert(f[1]==(old1||record)&&f[3]==(old3||rescue));
+     if(record){assert(logbuf[0]==MsgWeyardMogallRecordSarahIsaac&&logbuf[1]==MsgWeyardMogallRecordSarahReply);}
+     if(rescue){assert(logbuf[2*record]==MsgWeyardMogallRescueSarahIsaac&&logbuf[2*record+1]==MsgWeyardMogallRescueSarahReply);}
+     Tolbi_SarahMogallReports();assert(count==2*(record+rescue));
+    }return 0;}
+    ''')
+
+tools/qa/test_pass299_mogall.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/work555/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/m...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/work555/games/tbs/src/scene', '/tmp/tmp4hvp0t10/test.c', '-o', '/tmp/tmp4hvp0t10/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmp4hvp0t10/test.c: In function ‘Tolbi_SarahAjaExchange’:
+/tmp/tmp4hvp0t10/test.c:28:29: error: implicit declaration of function ‘Actor_GetById’ [-Wimplicit-function-declaration]
+   28 |   const struct Actor *aja = Actor_GetById(ACTOR_TOLBI_AJA);
+      |                             ^~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:28:43: error: ‘ACTOR_TOLBI_AJA’ undeclared (first use in this function); did you mean ‘ACTOR_TOLBI_SARAH’?
+   28 |   const struct Actor *aja = Actor_GetById(ACTOR_TOLBI_AJA);
+      |                                           ^~~~~~~~~~~~~~~
+      |                                           ACTOR_TOLBI_SARAH
+/tmp/tmp4hvp0t10/test.c:28:43: note: each undeclared identifier is reported only once for each function it appears in
+/tmp/tmp4hvp0t10/test.c:29:31: error: initialization of ‘const struct Actor *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+   29 |   const struct Actor *sarah = Actor_GetById(ACTOR_TOLBI_SARAH);
+      |                               ^~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:30:8: error: implicit declaration of function ‘Tolbi_SarahAjaAvailable’; did you mean ‘Tolbi_SarahAjaExchange’? [-Wimplicit-function-declaration]
+   30 |   if (!Tolbi_SarahAjaAvailable() || !aja || !sarah ||
+      |        ^~~~~~~~~~~~~~~~~~~~~~~
+      |        Tolbi_SarahAjaExchange
+/tmp/tmp4hvp0t10/test.c:31:10: error: invalid use of undefined type ‘const struct Actor’
+   31 |       aja->x.part.pixel != 264 || aja->z.part.pixel != 296 ||
+      |          ^~
+/tmp/tmp4hvp0t10/test.c:31:38: error: invalid use of undefined type ‘const struct Actor’
+   31 |       aja->x.part.pixel != 264 || aja->z.part.pixel != 296 ||
+      |                                      ^~
+/tmp/tmp4hvp0t10/test.c:32:12: error: invalid use of undefined type ‘const struct Actor’
+   32 |       sarah->x.part.pixel != 232 || sarah->z.part.pixel != 296) return;
+      |            ^~
+/tmp/tmp4hvp0t10/test.c:32:42: error: invalid use of undefined type ‘const struct Actor’
+   32 |       sarah->x.part.pixel != 232 || sarah->z.part.pixel != 296) return;
+      |                                          ^~
+/tmp/tmp4hvp0t10/test.c:33:3: error: implicit declaration of function ‘FieldCamera_MoveWithinMapBounds’ [-Wimplicit-function-declaration]
+   33 |   FieldCamera_MoveWithinMapBounds(PIXELS(248), -1, PIXELS(336), 1);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:33:35: error: implicit declaration of function ‘PIXELS’ [-Wimplicit-function-declaration]
+   33 |   FieldCamera_MoveWithinMapBounds(PIXELS(248), -1, PIXELS(336), 1);
+      |                                   ^~~~~~
+/tmp/tmp4hvp0t10/test.c:34:3: error: implicit declaration of function ‘FieldCamera_WaitForArrival’ [-Wimplicit-function-declaration]
+   34 |   FieldCamera_WaitForArrival();
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:35:3: error: implicit declaration of function ‘Actor_FaceActor’ [-Wimplicit-function-declaration]
+   35 |   Actor_FaceActor(ACTOR_TOLBI_SARAH, ACTOR_TOLBI_AJA, 8);
+      |   ^~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:37:3: error: implicit declaration of function ‘Event_SetMessageId’ [-Wimplicit-function-declaration]
+   37 |   Event_SetMessageId(MsgSarahAjaQuestion);
+      |   ^~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:37:22: error: ‘MsgSarahAjaQuestion’ undeclared (first use in this function)
+   37 |   Event_SetMessageId(MsgSarahAjaQuestion);
+      |                      ^~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:38:16: error: ‘FLAG_DARK_SARAH_SPEAKING’ undeclared (first use in this function)
+   38 |   GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:39:3: error: implicit declaration of function ‘Event_ShowMessageAndWait’ [-Wimplicit-function-declaration]
+   39 |   Event_ShowMessageAndWait(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:39:48: error: ‘SPEAKER_WINDOW_BOTTOM_BAND’ undeclared (first use in this function)
+   39 |   Event_ShowMessageAndWait(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:39:77: error: ‘SPEAKER_PORTRAIT_LEFT’ undeclared (first use in this function)
+   39 |   Event_ShowMessageAndWait(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+      |                                                                             ^~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:40:3: error: implicit declaration of function ‘GameFlag_Clear’; did you mean ‘GameFlag_Set’? [-Wimplicit-function-declaration]
+   40 |   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+      |   ^~~~~~~~~~~~~~
+      |   GameFlag_Set
+/tmp/tmp4hvp0t10/test.c:41:3: error: implicit declaration of function ‘Event_WaitFrames’ [-Wimplicit-function-declaration]
+   41 |   Event_WaitFrames(8);
+      |   ^~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:42:22: error: ‘MsgAjaSarahAnswer’ undeclared (first use in this function)
+   42 |   Event_SetMessageId(MsgAjaSarahAnswer);
+      |                      ^~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:43:75: error: ‘SPEAKER_PORTRAIT_RIGHT’ undeclared (first use in this function)
+   43 |   Event_ShowMessageAndWait(ACTOR_TOLBI_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+      |                                                                           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:45:22: error: ‘MsgSarahAjaDemand’ undeclared (first use in this function)
+   45 |   Event_SetMessageId(MsgSarahAjaDemand);
+      |                      ^~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:50:22: error: ‘MsgAjaSarahWarning’ undeclared (first use in this function)
+   50 |   Event_SetMessageId(MsgAjaSarahWarning);
+      |                      ^~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:53:22: error: ‘MsgSarahAjaResolve’ undeclared (first use in this function)
+   53 |   Event_SetMessageId(MsgSarahAjaResolve);
+      |                      ^~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:58:3: error: implicit declaration of function ‘Actor_WalkToAndWait’ [-Wimplicit-function-declaration]
+   58 |   Actor_WalkToAndWait(ACTOR_TOLBI_AJA, 264, 440);
+      |   ^~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:59:3: error: implicit declaration of function ‘Actor_SetPosition’ [-Wimplicit-function-declaration]
+   59 |   Actor_SetPosition(ACTOR_TOLBI_AJA, PIXELS(-64), PIXELS(-64));
+      |   ^~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:60:38: error: ‘ACTOR_PARTY_LEADER’ undeclared (first use in this function)
+   60 |   Actor_FaceActor(ACTOR_TOLBI_SARAH, ACTOR_PARTY_LEADER, 8);
+      |                                      ^~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c: In function ‘Tolbi_JezeraSarahExchange’:
+/tmp/tmp4hvp0t10/test.c:68:31: error: initialization of ‘const struct Actor *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+   68 |   const struct Actor *sarah = Actor_GetById(ACTOR_TOLBI_SARAH);
+      |                               ^~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:69:46: error: ‘ACTOR_TOLBI_BURGUNDY’ undeclared (first use in this function); did you mean ‘ACTOR_TOLBI_SARAH’?
+   69 |   const struct Actor *jezera = Actor_GetById(ACTOR_TOLBI_BURGUNDY);
+      |                                              ^~~~~~~~~~~~~~~~~~~~
+      |                                              ACTOR_TOLBI_SARAH
+/tmp/tmp4hvp0t10/test.c:70:8: error: implicit declaration of function ‘Tolbi_JezeraSarahAvailable’; did you mean ‘Tolbi_JezeraSarahExchange’? [-Wimplicit-function-declaration]
+   70 |   if (!Tolbi_JezeraSarahAvailable() || !sarah || !jezera ||
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |        Tolbi_JezeraSarahExchange
+/tmp/tmp4hvp0t10/test.c:71:12: error: invalid use of undefined type ‘const struct Actor’
+   71 |       sarah->x.part.pixel != 232 || sarah->z.part.pixel != 296 ||
+      |            ^~
+/tmp/tmp4hvp0t10/test.c:71:42: error: invalid use of undefined type ‘const struct Actor’
+   71 |       sarah->x.part.pixel != 232 || sarah->z.part.pixel != 296 ||
+      |                                          ^~
+/tmp/tmp4hvp0t10/test.c:72:13: error: invalid use of undefined type ‘const struct Actor’
+   72 |       jezera->x.part.pixel != 264 || jezera->z.part.pixel != 296) {
+      |             ^~
+/tmp/tmp4hvp0t10/test.c:72:44: error: invalid use of undefined type ‘const struct Actor’
+   72 |       jezera->x.part.pixel != 264 || jezera->z.part.pixel != 296) {
+      |                                            ^~
+/tmp/tmp4hvp0t10/test.c:73:5: error: implicit declaration of function ‘Event_Start’ [-Wimplicit-function-declaration]
+   73 |     Event_Start();
+      |     ^~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:74:24: error: ‘MsgMoonlightTolbiAfterVisitor’ undeclared (first use in this function)
+   74 |     Event_SetMessageId(MsgMoonlightTolbiAfterVisitor);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:75:53: error: ‘SPEAKER_WINDOW_BOTTOM_BAND’ undeclared (first use in this function)
+   75 |     Event_ShowMessageAndWait(ACTOR_TOLBI_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:76:5: error: implicit declaration of function ‘Event_End’ [-Wimplicit-function-declaration]
+   76 |     Event_End();
+      |     ^~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:84:22: error: ‘MsgJezeraSarahAsk’ undeclared (first use in this function)
+   84 |   Event_SetMessageId(MsgJezeraSarahAsk);
+      |                      ^~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:85:16: error: ‘FLAG_DARK_SARAH_SPEAKING’ undeclared (first use in this function)
+   85 |   GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:86:77: error: ‘SPEAKER_PORTRAIT_LEFT’ undeclared (first use in this function)
+   86 |   Event_ShowMessageAndWait(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+      |                                                                             ^~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:88:22: error: ‘MsgJezeraSarahScorn’ undeclared (first use in this function)
+   88 |   Event_SetMessageId(MsgJezeraSarahScorn);
+      |                      ^~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:90:19: error: ‘ACTOR_PARTY_LEADER’ undeclared (first use in this function)
+   90 |   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_TOLBI_BURGUNDY, 8);
+      |                   ^~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:91:22: error: ‘MsgJezeraSarahIsaac’ undeclared (first use in this function)
+   91 |   Event_SetMessageId(MsgJezeraSarahIsaac);
+      |                      ^~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:94:22: error: ‘MsgJezeraSarahReply’ undeclared (first use in this function)
+   94 |   Event_SetMessageId(MsgJezeraSarahReply);
+      |                      ^~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:96:22: error: ‘MsgJezeraSarahDismiss’ undeclared (first use in this function)
+   96 |   Event_SetMessageId(MsgJezeraSarahDismiss);
+      |                      ^~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:101:22: error: ‘MsgJezeraSarahIsaacChoice’ undeclared (first use in this function)
+  101 |   Event_SetMessageId(MsgJezeraSarahIsaacChoice);
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:103:22: error: ‘MsgJezeraSarahLast’ undeclared (first use in this function)
+  103 |   Event_SetMessageId(MsgJezeraSarahLast);
+      |                      ^~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:105:3: error: implicit declaration of function ‘Actor_FaceDirection’ [-Wimplicit-function-declaration]
+  105 |   Actor_FaceDirection(ACTOR_TOLBI_SARAH, FACING_SOUTH, 0);
+      |   ^~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:105:42: error: ‘FACING_SOUTH’ undeclared (first use in this function)
+  105 |   Actor_FaceDirection(ACTOR_TOLBI_SARAH, FACING_SOUTH, 0);
+      |                                          ^~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:106:3: error: implicit declaration of function ‘FieldCamera_FollowActor’ [-Wimplicit-function-declaration]
+  106 |   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:107:16: error: ‘FLAG_JEZERA_SARAH_TOLBI_MET’ undeclared (first use in this function)
+  107 |   GameFlag_Set(FLAG_JEZERA_SARAH_TOLBI_MET);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c: In function ‘Tolbi_SarahEmpyrorExchange’:
+/tmp/tmp4hvp0t10/test.c:113:8: error: implicit declaration of function ‘Tolbi_SarahEmpyrorAvailable’; did you mean ‘Tolbi_SarahEmpyrorExchange’? [-Wimplicit-function-declaration]
+  113 |   if (!Tolbi_SarahEmpyrorAvailable() || !Actor_GetById(ACTOR_TOLBI_EMPYROR) ||
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |        Tolbi_SarahEmpyrorExchange
+/tmp/tmp4hvp0t10/test.c:113:56: error: ‘ACTOR_TOLBI_EMPYROR’ undeclared (first use in this function); did you mean ‘ACTOR_TOLBI_SARAH’?
+  113 |   if (!Tolbi_SarahEmpyrorAvailable() || !Actor_GetById(ACTOR_TOLBI_EMPYROR) ||
+      |                                                        ^~~~~~~~~~~~~~~~~~~
+      |                                                        ACTOR_TOLBI_SARAH
+/tmp/tmp4hvp0t10/test.c:116:21: error: ‘ACTOR_PARTY_LEADER’ undeclared (first use in this function)
+  116 |   if (Actor_GetById(ACTOR_PARTY_LEADER)->z.fixed < PIXELS(288)) {
+      |                     ^~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:119:5: error: implicit declaration of function ‘Actor_SetSpeed’ [-Wimplicit-function-declaration]
+  119 |     Actor_SetSpeed(ACTOR_TOLBI_HURRYING_WOMAN, PIXELS(1), PIXELS(1) / 2);
+      |     ^~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:119:20: error: ‘ACTOR_TOLBI_HURRYING_WOMAN’ undeclared (first use in this function)
+  119 |     Actor_SetSpeed(ACTOR_TOLBI_HURRYING_WOMAN, PIXELS(1), PIXELS(1) / 2);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:132:24: error: ‘MsgSarahEmpyrorName’ undeclared (first use in this function)
+  132 |     Event_SetMessageId(MsgSarahEmpyrorName);
+      |                        ^~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:133:52: error: ‘SPEAKER_WINDOW_BOTTOM_BAND’ undeclared (first use in this function)
+  133 |     Event_ShowMessageAndWait(ACTOR_TOLBI_EMPYROR | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:133:81: error: ‘SPEAKER_PORTRAIT_LEFT’ undeclared (first use in this function)
+  133 |     Event_ShowMessageAndWait(ACTOR_TOLBI_EMPYROR | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+      |                                                                                 ^~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:134:5: error: implicit declaration of function ‘Portrait_CloseWindow’ [-Wimplicit-function-declaration]
+  134 |     Portrait_CloseWindow(0);
+      |     ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:137:24: error: ‘MsgSarahEmpyrorQuestion’ undeclared (first use in this function)
+  137 |     Event_SetMessageId(MsgSarahEmpyrorQuestion);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:138:18: error: ‘FLAG_DARK_SARAH_SPEAKING’ undeclared (first use in this function)
+  138 |     GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:139:79: error: ‘SPEAKER_PORTRAIT_RIGHT’ undeclared (first use in this function)
+  139 |     Event_ShowMessageAndWait(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+      |                                                                               ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:144:24: error: ‘MsgSarahEmpyrorLimit’ undeclared (first use in this function)
+  144 |     Event_SetMessageId(MsgSarahEmpyrorLimit);
+      |                        ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:150:24: error: ‘MsgSarahEmpyrorIsaac’ undeclared (first use in this function)
+  150 |     Event_SetMessageId(MsgSarahEmpyrorIsaac);
+      |                        ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:155:24: error: ‘MsgSarahEmpyrorPurpose’ undeclared (first use in this function)
+  155 |     Event_SetMessageId(MsgSarahEmpyrorPurpose);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:160:24: error: ‘MsgSarahEmpyrorSarah’ undeclared (first use in this function)
+  160 |     Event_SetMessageId(MsgSarahEmpyrorSarah);
+      |                        ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:167:24: error: ‘MsgSarahEmpyrorIsaacEnd’ undeclared (first use in this function)
+  167 |     Event_SetMessageId(MsgSarahEmpyrorIsaacEnd);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:172:24: error: ‘MsgSarahEmpyrorSarahEnd’ undeclared (first use in this function)
+  172 |     Event_SetMessageId(MsgSarahEmpyrorSarahEnd);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:187:44: error: ‘FACING_SOUTH’ undeclared (first use in this function)
+  187 |     Actor_FaceDirection(ACTOR_TOLBI_SARAH, FACING_SOUTH, 0);
+      |                                            ^~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:414:3: error: implicit declaration of function ‘Actor_SetMovementTypeById’ [-Wimplicit-function-declaration]
+  414 |   Actor_SetMovementTypeById(ACTOR_TOLBI_HURRYING_WOMAN, MOVEMENT_TYPE_WANDER);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:414:57: error: ‘MOVEMENT_TYPE_WANDER’ undeclared (first use in this function)
+  414 |   Actor_SetMovementTypeById(ACTOR_TOLBI_HURRYING_WOMAN, MOVEMENT_TYPE_WANDER);
+      |                                                         ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:415:3: error: implicit declaration of function ‘Actor_ReleaseById’ [-Wimplicit-function-declaration]
+  415 |   Actor_ReleaseById(ACTOR_TOLBI_EMPYROR);
+      |   ^~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:416:16: error: ‘FLAG_SARAH_EMPYROR_TOLBI_MET’ undeclared (first use in this function)
+  416 |   GameFlag_Set(FLAG_SARAH_EMPYROR_TOLBI_MET);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:417:3: error: ‘gTolbiActorTemplates’ undeclared (first use in this function)
+  417 |   gTolbiActorTemplates[ACTOR_TOLBI_EMPYROR - ACTOR_FIRST_PLACED].condition = FLAG_SARAH_EMPYROR_TOLBI_MET;
+      |   ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:417:46: error: ‘ACTOR_FIRST_PLACED’ undeclared (first use in this function)
+  417 |   gTolbiActorTemplates[ACTOR_TOLBI_EMPYROR - ACTOR_FIRST_PLACED].condition = FLAG_SARAH_EMPYROR_TOLBI_MET;
+      |                                              ^~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c: At top level:
+/tmp/tmp4hvp0t10/test.c:112:13: error: ‘Tolbi_SarahEmpyrorExchange’ defined but not used [-Werror=unused-function]
+  112 | static void Tolbi_SarahEmpyrorExchange(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:67:13: error: ‘Tolbi_JezeraSarahExchange’ defined but not used [-Werror=unused-function]
+   67 | static void Tolbi_JezeraSarahExchange(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmp4hvp0t10/test.c:27:13: error: ‘Tolbi_SarahAjaExchange’ defined but not used [-Werror=unused-function]
+   27 | static void Tolbi_SarahAjaExchange(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass457_mogall_xian_identity.py::test_xian_identity_claim_and_no_duplicate - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/work555/games/tbs/src/scene', '/tmp/tmpuyuqu2o4/test.c', '-o', '/tmp/tmpuyuqu2o4/test']' returned non-zero exit status 1.
+FAILED tools/qa/test_pass299_mogall.py::Mogall::test_trigger_and_callback - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/work555/games/tbs/src/scene', '/tmp/tmp4hvp0t10/test.c', '-o', '/tmp/tmp4hvp0t10/test']' returned non-zero exit status 1.
+2 failed, 5 passed in 1.02s

@@ -1,0 +1,142 @@
+{
+  "name": "R560 Altin Kegare tactical",
+  "note": "Synthetic level-appropriate party, seeded Hydros and relief completion; not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AltinPeakWestExit",
+    "entrance": 4,
+    "xz": [
+      73,
+      190
+    ],
+    "flags": [
+      "0x909",
+      "0xf08",
+      "0xa21",
+      "0xa05",
+      "0x873",
+      "0xb7e"
+    ],
+    "clear": [
+      "0xb7c",
+      "0xb7d",
+      "0xbde",
+      "0xbdf",
+      "0x90a",
+      "0x87a",
+      "0x950",
+      "0xa0f"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AltinPeakWestExit",
+        "flags": {
+          "0xbde": 0,
+          "0xbdf": 1,
+          "0xb7e": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.35,
+      "wait": 1.5
+    },
+    {
+      "shot": "opening"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 425,
+        "flags": {
+          "0xbde": 0,
+          "0xbdf": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "altin-kegare-entry"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5,
+        "plan": [
+          "cure-or-attack",
+          "attack",
+          "psy:0",
+          "attack"
+        ]
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_AltinPeakWestExit",
+        "flags": {
+          "0xbde": 1,
+          "0xbdf": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "shot": "victory"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbde",
+          "0xbdf",
+          "0xb7e"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_AltinPeakWestExit",
+        "flags": {
+          "0xbde": 1,
+          "0xbdf": 0,
+          "0xb7e": 1
+        }
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "DOWN",
+      "max": 12,
+      "hold": 0.8,
+      "wait": 0.6,
+      "shots": true
+    },
+    {
+      "shot": "world-exit"
+    }
+  ]
+}

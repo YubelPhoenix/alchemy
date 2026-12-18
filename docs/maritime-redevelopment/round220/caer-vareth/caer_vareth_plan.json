@@ -1,0 +1,480 @@
+{
+ "id": "caer_vareth",
+ "note": "Round220 denser civic/refuge quarter candidate; no geography or runtime IDs allocated. Native art donor mix not final.",
+ "maps": [
+  "caer_vareth.json",
+  "caer_vareth_in01.json",
+  "caer_vareth_in02.json",
+  "caer_vareth_in03.json",
+  "caer_vareth_in04.json",
+  "caer_vareth_in05.json",
+  "caer_vareth_in06.json",
+  "caer_vareth_in07.json",
+  "caer_vareth_in08.json",
+  "caer_vareth_in09.json"
+ ],
+ "scenes": {
+  "id": "caer_vareth",
+  "family": {
+   "prefix": "Northroad",
+   "scene_file": "games/tbs/src/scene/northroad.c",
+   "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+   "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+  },
+  "messages": {
+   "caer_vareth_residential_0": "The old palace gate is sealed. My mother still leaves flowers there.",
+   "caer_vareth_residential_1": "The old palace gate is sealed. My mother still leaves flowers there.",
+   "caer_vareth_residential_2": "The old palace gate is sealed. My mother still leaves flowers there.",
+   "caer_vareth_residential_3": "We used to sing to the river on coronation day. No one agrees whose name to sing now.",
+   "caer_vareth_commercial_4": "My neighbor came from Eldermere. She sleeps beside my stove.",
+   "caer_vareth_commercial_5": "The north gate closes at dusk. They call it protection.",
+   "caer_vareth_commercial_6": "The north gate closes at dusk. They call it protection.",
+   "caer_vareth_commercial_7": "My neighbor came from Eldermere. She sleeps beside my stove.",
+   "caer_vareth_maritime_8": "The crates on the pier are waiting for a ship.",
+   "caer_vareth_maritime_9": "No boat has left this harbor in days.",
+   "caer_vareth_maritime_10": "Mind the planks. The salt eats them.",
+   "caer_vareth_maritime_11": "No boat has left this harbor in days.",
+   "caer_vareth_in01": "We keep a place at supper for those who have not returned.",
+   "caer_vareth_in02": "We keep a place at supper for those who have not returned.",
+   "caer_vareth_in03": "We keep a place at supper for those who have not returned.",
+   "caer_vareth_in04": "We keep a place at supper for those who have not returned.",
+   "caer_vareth_in05": "We keep a place at supper for those who have not returned.",
+   "caer_vareth_in06": "Sit down. There is stew enough for one more.",
+   "caer_vareth_in07": "I sell needles and thread, not allegiance.",
+   "caer_vareth_in08": "We keep a place at supper for those who have not returned.",
+   "caer_vareth_in09": "We keep a place at supper for those who have not returned."
+  },
+  "scenes": [
+   {
+    "name": "NorthroadCaerVareth",
+    "map": "caer_vareth",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 24,
+      "z": 552,
+      "facing": "EAST"
+     },
+     {
+      "id": 2,
+      "x": 104,
+      "z": 328,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 3,
+      "x": 248,
+      "z": 328,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 4,
+      "x": 472,
+      "z": 328,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 5,
+      "x": 584,
+      "z": 328,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 6,
+      "x": 744,
+      "z": 296,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 7,
+      "x": 40,
+      "z": 552,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 8,
+      "x": 248,
+      "z": 536,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 9,
+      "x": 472,
+      "z": 552,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 10,
+      "x": 744,
+      "z": 520,
+      "facing": "SOUTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 2,
+      "to": "NorthroadCaerVarethIn01",
+      "entrance": 1
+     },
+     {
+      "id": 3,
+      "to": "NorthroadCaerVarethIn02",
+      "entrance": 1
+     },
+     {
+      "id": 4,
+      "to": "NorthroadCaerVarethIn03",
+      "entrance": 1
+     },
+     {
+      "id": 5,
+      "to": "NorthroadCaerVarethIn04",
+      "entrance": 1
+     },
+     {
+      "id": 6,
+      "to": "NorthroadCaerVarethIn05",
+      "entrance": 1
+     },
+     {
+      "id": 7,
+      "to": "NorthroadCaerVarethIn06",
+      "entrance": 1
+     },
+     {
+      "id": 8,
+      "to": "NorthroadCaerVarethIn07",
+      "entrance": 1
+     },
+     {
+      "id": 9,
+      "to": "NorthroadCaerVarethIn08",
+      "entrance": 1
+     },
+     {
+      "id": 10,
+      "to": "NorthroadCaerVarethIn09",
+      "entrance": 1
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 200,
+      "z": 344,
+      "say": "caer_vareth_residential_0"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 728,
+      "z": 344,
+      "say": "caer_vareth_residential_1"
+     },
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 408,
+      "z": 344,
+      "say": "caer_vareth_residential_2"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 296,
+      "z": 344,
+      "say": "caer_vareth_residential_3"
+     },
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 568,
+      "z": 568,
+      "say": "caer_vareth_commercial_4"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 424,
+      "z": 568,
+      "say": "caer_vareth_commercial_5"
+     },
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 216,
+      "z": 568,
+      "say": "caer_vareth_commercial_6"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 360,
+      "z": 568,
+      "say": "caer_vareth_commercial_7"
+     },
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 296,
+      "z": 616,
+      "say": "caer_vareth_maritime_8"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 264,
+      "z": 616,
+      "say": "caer_vareth_maritime_9"
+     },
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 168,
+      "z": 616,
+      "say": "caer_vareth_maritime_10"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 648,
+      "z": 616,
+      "say": "caer_vareth_maritime_11"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn01",
+    "map": "caer_vareth_in01",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 168,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 2
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 120,
+      "z": 88,
+      "say": "caer_vareth_in01"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn02",
+    "map": "caer_vareth_in02",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 152,
+      "z": 168,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 3
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 120,
+      "z": 88,
+      "say": "caer_vareth_in02"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn03",
+    "map": "caer_vareth_in03",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 216,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 4
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 104,
+      "z": 104,
+      "say": "caer_vareth_in03"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn04",
+    "map": "caer_vareth_in04",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 152,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 5
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 88,
+      "z": 88,
+      "say": "caer_vareth_in04"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn05",
+    "map": "caer_vareth_in05",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 168,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 6
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 120,
+      "z": 88,
+      "say": "caer_vareth_in05"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn06",
+    "map": "caer_vareth_in06",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 120,
+      "z": 168,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 7
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 72,
+      "z": 88,
+      "say": "caer_vareth_in06"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn07",
+    "map": "caer_vareth_in07",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 152,
+      "z": 216,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 8
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 136,
+      "z": 88,
+      "say": "caer_vareth_in07"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn08",
+    "map": "caer_vareth_in08",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 152,
+      "z": 168,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 9
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 120,
+      "z": 88,
+      "say": "caer_vareth_in08"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadCaerVarethIn09",
+    "map": "caer_vareth_in09",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 216,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadCaerVareth",
+      "entrance": 10
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 104,
+      "z": 104,
+      "say": "caer_vareth_in09"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,216 @@
+{
+  "samples": 201,
+  "rgb_exact": 6,
+  "stride": 6,
+  "rom_sha256": "f3c444cce2541bf13597fe9efcccb0421266f277480bc68657b1e1e357d26425",
+  "clip_frames": [
+    1325,
+    2525
+  ],
+  "selection_samples": [
+    {
+      "frame": 1325,
+      "slot": 0,
+      "memory": 0,
+      "hp": 1500,
+      "pp": 100
+    },
+    {
+      "frame": 1799,
+      "slot": 0,
+      "memory": 0,
+      "hp": 1397,
+      "pp": 100
+    },
+    {
+      "frame": 1877,
+      "slot": 0,
+      "memory": 0,
+      "hp": 1317,
+      "pp": 100
+    },
+    {
+      "frame": 1949,
+      "slot": 0,
+      "memory": 0,
+      "hp": 1195,
+      "pp": 100
+    },
+    {
+      "frame": 2069,
+      "slot": 0,
+      "memory": 0,
+      "hp": 1031,
+      "pp": 100
+    },
+    {
+      "frame": 2147,
+      "slot": 1,
+      "memory": 2,
+      "hp": 1031,
+      "pp": 100
+    },
+    {
+      "frame": 2153,
+      "slot": 1,
+      "memory": 2,
+      "hp": 1031,
+      "pp": 97
+    },
+    {
+      "frame": 2339,
+      "slot": 2,
+      "memory": 4,
+      "hp": 1031,
+      "pp": 97
+    },
+    {
+      "frame": 2345,
+      "slot": 2,
+      "memory": 4,
+      "hp": 1031,
+      "pp": 90
+    },
+    {
+      "frame": 3065,
+      "slot": 2,
+      "memory": 4,
+      "hp": 937,
+      "pp": 90
+    },
+    {
+      "frame": 3149,
+      "slot": 2,
+      "memory": 4,
+      "hp": 822,
+      "pp": 90
+    },
+    {
+      "frame": 3293,
+      "slot": 2,
+      "memory": 4,
+      "hp": 700,
+      "pp": 90
+    },
+    {
+      "frame": 3329,
+      "slot": 3,
+      "memory": 6,
+      "hp": 700,
+      "pp": 90
+    },
+    {
+      "frame": 3335,
+      "slot": 3,
+      "memory": 6,
+      "hp": 700,
+      "pp": 86
+    },
+    {
+      "frame": 3485,
+      "slot": 4,
+      "memory": 8,
+      "hp": 700,
+      "pp": 86
+    },
+    {
+      "frame": 3965,
+      "slot": 4,
+      "memory": 8,
+      "hp": 675,
+      "pp": 86
+    },
+    {
+      "frame": 4187,
+      "slot": 4,
+      "memory": 8,
+      "hp": 587,
+      "pp": 86
+    },
+    {
+      "frame": 4517,
+      "slot": 4,
+      "memory": 8,
+      "hp": 512,
+      "pp": 86
+    },
+    {
+      "frame": 4601,
+      "slot": 4,
+      "memory": 8,
+      "hp": 452,
+      "pp": 86
+    },
+    {
+      "frame": 5105,
+      "slot": 4,
+      "memory": 8,
+      "hp": 426,
+      "pp": 86
+    },
+    {
+      "frame": 5327,
+      "slot": 4,
+      "memory": 8,
+      "hp": 338,
+      "pp": 86
+    },
+    {
+      "frame": 5489,
+      "slot": 4,
+      "memory": 8,
+      "hp": 302,
+      "pp": 86
+    },
+    {
+      "frame": 5561,
+      "slot": 4,
+      "memory": 8,
+      "hp": 241,
+      "pp": 86
+    },
+    {
+      "frame": 6059,
+      "slot": 4,
+      "memory": 8,
+      "hp": 215,
+      "pp": 86
+    },
+    {
+      "frame": 6281,
+      "slot": 4,
+      "memory": 8,
+      "hp": 127,
+      "pp": 86
+    },
+    {
+      "frame": 6443,
+      "slot": 4,
+      "memory": 8,
+      "hp": 91,
+      "pp": 86
+    },
+    {
+      "frame": 6515,
+      "slot": 4,
+      "memory": 8,
+      "hp": 30,
+      "pp": 86
+    },
+    {
+      "frame": 6989,
+      "slot": 4,
+      "memory": 8,
+      "hp": 4,
+      "pp": 86
+    },
+    {
+      "frame": 7103,
+      "slot": 4,
+      "memory": 8,
+      "hp": 0,
+      "pp": 86
+    }
+  ],
+  "scope": "sampled live memory, not proof of each rejected technique or exact action dispatch"
+}

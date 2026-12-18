@@ -1,0 +1,37 @@
+{
+  "name": "R480 exact perimeter build prop-31-14-W",
+  "map": "Field_FabEldermere",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      520,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "probes": [
+    {
+      "name": "prop-31-14-W",
+      "from": [
+        32,
+        14
+      ],
+      "dir": "W",
+      "expect": "blocked",
+      "monitor_actors": [
+        8
+      ]
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

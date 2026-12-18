@@ -1,0 +1,54 @@
+{
+ "status": "applied",
+ "journal": "/tmp/ashfall/out/mapfab_journal/integrate-hollow_crown-1797084274.json",
+ "rows": {
+  "hollow_crown_f1": 293,
+  "hollow_crown_f2": 294
+ },
+ "files": [
+  "games/tbs/include/flags.h",
+  "games/tbs/include/scene_ids.h",
+  "games/tbs/objects.tsv",
+  "games/tbs/src/field/maps.c",
+  "games/tbs/src/field/scenes.s",
+  "games/tbs/src/map/fab_hollow_crown_f1/blend.tsv",
+  "games/tbs/src/map/fab_hollow_crown_f1/map.s",
+  "games/tbs/src/map/fab_hollow_crown_f1/map.txt",
+  "games/tbs/src/map/fab_hollow_crown_f1/metatiles.tsv",
+  "games/tbs/src/map/fab_hollow_crown_f1/shapes.tsv",
+  "games/tbs/src/map/fab_hollow_crown_f2/blend.tsv",
+  "games/tbs/src/map/fab_hollow_crown_f2/map.s",
+  "games/tbs/src/map/fab_hollow_crown_f2/map.txt",
+  "games/tbs/src/map/fab_hollow_crown_f2/metatiles.tsv",
+  "games/tbs/src/map/fab_hollow_crown_f2/shapes.tsv",
+  "games/tbs/src/scene/import/northroad.s",
+  "games/tbs/src/scene/northroad.c",
+  "games/tbs/src/scene/northroad_dispatch.inc",
+  "games/tbs/src/scene/northroad_scene_tables.inc",
+  "games/tbs/src/scene/quest_hollow_crown.inc",
+  "games/tbs/src/system/resource/directory.s",
+  "games/tbs/text/en.po"
+ ],
+ "maps": {
+  "hollow_crown_f1": {
+   "row": 293,
+   "scenes": [
+    "NorthroadHollowCrownF1"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 1860
+  },
+  "hollow_crown_f2": {
+   "row": 294,
+   "scenes": [
+    "NorthroadHollowCrownF2"
+   ],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed",
+   "budget": 1706
+  }
+ },
+ "next": [
+  "make tbs-en (or push a dev/*-verify branch: CI builds it)",
+  "emulator scenario through the runner"
+ ]
+}

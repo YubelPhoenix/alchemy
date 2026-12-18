@@ -1,0 +1,40 @@
+{
+  "members": [
+    {
+      "name": "Isaac",
+      "level": 17,
+      "hp": 266,
+      "atk": 146,
+      "defense": 92,
+      "agi": 78,
+      "def": 92
+    },
+    {
+      "name": "Garet",
+      "level": 17,
+      "hp": 233,
+      "atk": 161,
+      "defense": 72,
+      "agi": 70,
+      "def": 72
+    },
+    {
+      "name": "Ivan",
+      "level": 17,
+      "hp": 139,
+      "atk": 56,
+      "defense": 50,
+      "agi": 155,
+      "def": 50
+    },
+    {
+      "name": "Mia",
+      "level": 17,
+      "hp": 198,
+      "atk": 106,
+      "defense": 75,
+      "agi": 78,
+      "def": 75
+    }
+  ]
+}

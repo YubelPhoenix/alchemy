@@ -1,0 +1,90 @@
+{
+  "name": "Nythera cliffside exterior: the wide entrance stair, 0 to 32 px and back mid-stair layer inspection",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 1,
+    "xz": [
+      152,
+      728
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "height": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.9,
+      "wait": 0.05
+    },
+    {
+      "shot": "mid-ascent"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.95,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          35
+        ]
+      }
+    },
+    {
+      "shot": "terrace"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.9,
+      "wait": 0.05
+    },
+    {
+      "shot": "mid-descent"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.95,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "shot": "below"
+    }
+  ]
+}

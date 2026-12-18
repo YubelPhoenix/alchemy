@@ -1,0 +1,92 @@
+{
+  "scenario": "shaft-transition",
+  "rom_sha256": "1557d6a4f0fb05de2caacd54667e1781f53ad06e4e8731c21ce70a17a008cc63",
+  "elf_sha256": "593676985fd4947b0de5d42b04b83b268c2c0e5f36b00b1b124d9617b59d26c5",
+  "scenario_sha256": "5aaf0ff03032347b4eece057b525483068526dc09d459f0a4cacb54ee20d3513",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      648,
+      208
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xce8",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0",
+      "0xce7",
+      "0xce9"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 270,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 648.0,
+    "y": 0.0,
+    "z": 208.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "stages": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "error": "AssertionError({'label': 'cast-899', 'frame': 1721, 'engine': 1657, 'clock': 10948, 'scene': 270, 'x': 648.0, 'z': 195.4929656982422, 'flags': {'0xce7': 0, '0xce8': 1, '0xce9': 0, '0xcea': 0}, 'open': True, 'window': False, 'current': [32933, 32934, 32935, 32936, 32937, 32938, 32939, 32940, 32941], 'stage': 3})",
+  "status": "failed"
+}

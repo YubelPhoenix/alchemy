@@ -1,0 +1,113 @@
+{
+  "name": "round174-observatory-summit-record",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatorySummit",
+    "entrance": 2,
+    "xz": [
+      216,
+      232
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "flags": {
+          "0xce7": 1,
+          "0xce8": 1,
+          "0xce9": 1,
+          "0xcea": 1,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xac",
+        "0x15f"
+      ]
+    },
+    {
+      "remember_coins": true
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.07,
+      "wait": 0.1
+    },
+    {
+      "shot": "approach-record"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xce7": 1,
+          "0xce8": 1,
+          "0xce9": 1,
+          "0xcea": 1,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        }
+      }
+    },
+    {
+      "wait": 1.4
+    },
+    {
+      "shot": "summit-record"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "dialogue": "closed",
+        "flags": {
+          "0xce7": 1,
+          "0xce8": 1,
+          "0xce9": 1,
+          "0xcea": 1,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        },
+        "item_delta": {
+          "0xac": 0,
+          "0x15f": 0
+        },
+        "coins_delta": 0
+      }
+    }
+  ]
+}

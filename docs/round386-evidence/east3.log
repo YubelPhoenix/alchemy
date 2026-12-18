@@ -1,0 +1,415 @@
+{
+  "samples": 208,
+  "checkpoints": [
+    802,
+    921,
+    1662
+  ],
+  "beats": [
+    {
+      "beat": 4,
+      "message": 13662,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "frame": 975,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "first_sample": 919,
+      "last_sample": 975,
+      "sample_count": 16,
+      "actor_rectangle_overlap_frames": [
+        919,
+        921,
+        923,
+        927,
+        931,
+        935,
+        939,
+        943,
+        947,
+        951,
+        955,
+        959,
+        967,
+        971,
+        975
+      ],
+      "problems": [],
+      "unknown": [
+        "ACTOR_TOLBI_EMPYROR: missing or ambiguous OAM match",
+        "ACTOR_TOLBI_SARAH: missing or ambiguous OAM match"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 6,
+      "message": 13663,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "frame": 1035,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "first_sample": 1003,
+      "last_sample": 1035,
+      "sample_count": 9,
+      "actor_rectangle_overlap_frames": [
+        1003,
+        1007,
+        1011,
+        1015,
+        1019,
+        1023,
+        1027,
+        1031,
+        1035
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 8,
+      "message": 13664,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "frame": 1147,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "first_sample": 1063,
+      "last_sample": 1147,
+      "sample_count": 22,
+      "actor_rectangle_overlap_frames": [
+        1063,
+        1067,
+        1071,
+        1075,
+        1079,
+        1083,
+        1087,
+        1091,
+        1095,
+        1099,
+        1103,
+        1107,
+        1111,
+        1115,
+        1119,
+        1123,
+        1127,
+        1131,
+        1135,
+        1139,
+        1143,
+        1147
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 10,
+      "message": 13665,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1263,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "first_sample": 1175,
+      "last_sample": 1263,
+      "sample_count": 23,
+      "actor_rectangle_overlap_frames": [
+        1175,
+        1179,
+        1183,
+        1187,
+        1191,
+        1195,
+        1199,
+        1203,
+        1207,
+        1211,
+        1215,
+        1219,
+        1223,
+        1227,
+        1231,
+        1235,
+        1239,
+        1243,
+        1247,
+        1251,
+        1255,
+        1259,
+        1263
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 12,
+      "message": 13666,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "frame": 1375,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "first_sample": 1291,
+      "last_sample": 1375,
+      "sample_count": 22,
+      "actor_rectangle_overlap_frames": [
+        1291,
+        1295,
+        1299,
+        1303,
+        1307,
+        1311,
+        1315,
+        1319,
+        1323,
+        1327,
+        1331,
+        1335,
+        1339,
+        1343,
+        1347,
+        1351,
+        1355,
+        1359,
+        1363,
+        1367,
+        1371,
+        1375
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 14,
+      "message": 13667,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "frame": 1491,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "first_sample": 1403,
+      "last_sample": 1491,
+      "sample_count": 23,
+      "actor_rectangle_overlap_frames": [
+        1403,
+        1407,
+        1411,
+        1415,
+        1419,
+        1423,
+        1427,
+        1431,
+        1435,
+        1439,
+        1443,
+        1447,
+        1451,
+        1455,
+        1459,
+        1463,
+        1467,
+        1471,
+        1475,
+        1479,
+        1483,
+        1487,
+        1491
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 16,
+      "message": 13668,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1547,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "first_sample": 1519,
+      "last_sample": 1547,
+      "sample_count": 8,
+      "actor_rectangle_overlap_frames": [
+        1519,
+        1523,
+        1527,
+        1531,
+        1535,
+        1539,
+        1543,
+        1547
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 18,
+      "message": 13669,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "frame": 1603,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          125,
+          32,
+          157,
+          64
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          94,
+          7,
+          126,
+          39
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          62,
+          23,
+          94,
+          55
+        ]
+      },
+      "first_sample": 1575,
+      "last_sample": 1603,
+      "sample_count": 8,
+      "actor_rectangle_overlap_frames": [
+        1575,
+        1579,
+        1583,
+        1587,
+        1591,
+        1595,
+        1599,
+        1603
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    }
+  ]
+}

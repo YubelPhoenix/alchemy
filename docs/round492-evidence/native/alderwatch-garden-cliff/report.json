@@ -1,0 +1,179 @@
+{
+  "scenario": "R492 alderwatch-garden-cliff",
+  "rom_sha256": "ac8a8d12300b604d25f52da5442c876624c301113c61fdd3266faa62253c493f",
+  "elf_sha256": "cec0ad1ae36e352430f0514b141da61f7dc86e9e57083f4511d71352549e020d",
+  "scenario_sha256": "06d4b77caa5b3734f3ef13d6904b061acde549486dcc7df77196debd1b0af55c",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      552,
+      600
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 552.0,
+        "y": 0.0,
+        "z": 600.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.6,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "outside": [
+            544,
+            608,
+            560,
+            640
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 693,
+        "x": 549.6899719238281,
+        "y": 0.0,
+        "z": 600.956787109375,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "cliff-blocked"
+      },
+      "file": "cliff-blocked.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round492/native/alderwatch-garden-cliff/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 211,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 552.0,
+    "y": 0.0,
+    "z": 600.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 3,
+    "state": {
+      "flags": {},
+      "scene": 211,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 693,
+      "x": 549.6899719238281,
+      "y": 0.0,
+      "z": 600.956787109375,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "cd0ee2fa1fd8e6eeec9339b90bac4d93dc6e316d84cdebd6046d9066d4205195",
+    "inputs": 34
+  }
+}

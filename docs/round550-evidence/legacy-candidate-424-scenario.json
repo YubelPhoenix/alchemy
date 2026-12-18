@@ -1,0 +1,115 @@
+{
+  "name": "R550 continue unchanged R549 save on new column 424",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "height": [
+          0,
+          2
+        ],
+        "x": {
+          "min": 404,
+          "max": 412
+        },
+        "z": {
+          "min": 468,
+          "max": 476
+        }
+      }
+    },
+    {
+      "shot": "recovered-in-passage"
+    },
+    {
+      "walk_to": [
+        408,
+        472
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "shot": "escaped-column"
+    },
+    {
+      "walk_to": [
+        408,
+        520
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "shot": "safe-street"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x96f",
+          "0x89f"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "height": [
+          0,
+          2
+        ],
+        "x": {
+          "min": 404,
+          "max": 412
+        },
+        "z": {
+          "min": 516,
+          "max": 524
+        }
+      }
+    }
+  ]
+}

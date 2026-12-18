@@ -1,0 +1,48 @@
+...........F......................                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_real_eventforge_and_source_scope _____________________
+
+    def test_real_eventforge_and_source_scope():
+        p=ROOT/'tools/ashfall_devkit/scene/plans/round371-sarah-empyror-east.json'
+        report=r.audit(ROOT,['tolbi.c'],[p])
+>       assert report['errors']==[] and report['scope']['catalogue']==13674
+E       AssertionError: assert (['kegare-suha...yrorExchange'] == []
+E         
+E         Left contains 5 more items, first extra item: 'kegare-suhalla-road: review changed source suhalla.c:Suhalla_KegareRoadExchange'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     'kegare-suhalla-road: review changed source '
+E         +     'suhalla.c:Suhalla_KegareRoadExchange',
+E         +     'jezera-mystery-xian: review changed source '
+E         +     'xian.c:Xian_JezeraEmpyrorExchange',
+E         +     'ash-jenna-kegare-xian: review changed source '
+E         +     'xian.c:Xian_AshKegareExchange',
+E         +     'kegare-empyror-xian: review changed source '
+E         +     'xian.c:Xian_KegareEmpyrorExchange',
+E         +     'sarah-empyror-tolbi: review changed source '
+E         +     'tolbi.c:Tolbi_SarahEmpyrorExchange',
+E         + ])
+
+tools/ashfall_devkit/test_literary_v2.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/test_literary_v2.py::test_real_eventforge_and_source_scope - AssertionError: assert (['kegare-suha...yrorExchange'] == []
+  
+  Left contains 5 more items, first extra item: 'kegare-suhalla-road: review changed source suhalla.c:Suhalla_KegareRoadExchange'
+  
+  Full diff:
+  - []
+  + [
+  +     'kegare-suhalla-road: review changed source '
+  +     'suhalla.c:Suhalla_KegareRoadExchange',
+  +     'jezera-mystery-xian: review changed source '
+  +     'xian.c:Xian_JezeraEmpyrorExchange',
+  +     'ash-jenna-kegare-xian: review changed source '
+  +     'xian.c:Xian_AshKegareExchange',
+  +     'kegare-empyror-xian: review changed source '
+  +     'xian.c:Xian_KegareEmpyrorExchange',
+  +     'sarah-empyror-tolbi: review changed source '
+  +     'tolbi.c:Tolbi_SarahEmpyrorExchange',
+  + ])
+1 failed, 33 passed in 21.08s

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "scope": "SDK and collision host tests; not full CI or native gameplay",
+  "status": "unverified",
+  "complete_scope": false,
+  "source_before": {
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "baseline": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "frozen_games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "dirty": ""
+  },
+  "source_after": {
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "baseline": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "frozen_games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "dirty": ""
+  },
+  "rows": [
+    {
+      "name": "battleforge",
+      "paths": [
+        "tools/ashfall_devkit/battleforge"
+      ],
+      "collection": {
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--collect-only",
+          "tools/ashfall_devkit/battleforge"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "seconds": 2.173,
+        "log": "battleforge-collect.log",
+        "sha256": "ed464adc1d06d9f6a0a9f18b73caf639c065575e5d4c2d8ce1cfb02b62327f0f"
+      },
+      "execution": {
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=/mnt/data/r651-sdk-battle/battleforge.xml",
+          "tools/ashfall_devkit/battleforge"
+        ],
+        "exit": -15,
+        "timeout": true,
+        "seconds": 18.034,
+        "log": "battleforge.log",
+        "sha256": "db0cd2893c4038f7b1f670bbd84f3b6583f66ff11abf7f9d9c458a766e36f7e1"
+      },
+      "collected": 148,
+      "passed": 0,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "recorded": 0,
+      "status": "unverified",
+      "reason": "missing or invalid JUnit receipt"
+    }
+  ],
+  "fixture_before": {
+    "path": "/mnt/data/ashfall",
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "tree": "5b5fd7fd79918cbb9f3874bfec2188844eb239d3"
+  },
+  "fixture_after": {
+    "path": "/mnt/data/ashfall",
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "tree": "5b5fd7fd79918cbb9f3874bfec2188844eb239d3"
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "worldforge_reference": null
+}

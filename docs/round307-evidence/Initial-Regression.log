@@ -1,0 +1,25 @@
+...F...........................................................          [100%]
+=================================== FAILURES ===================================
+_________________ test_invalid_donor_and_missing_gate_rejected _________________
+
+    def test_invalid_donor_and_missing_gate_rejected():
+        p=copy.deepcopy(PROFILE); p['repeat']=[10,12];p['rect']=[1,0,35,41]
+>       with pytest.raises(mf.FabError,match='not a flat solid wall'): bp.review(p)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'mapfab.FabError'>
+
+tools/ashfall_devkit/map_factory/test_layered_boundary.py:40: Failed
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_shoreline_clusters.py: 17 warnings
+tools/ashfall_devkit/map_factory/test_terrain_contract.py: 2 warnings
+  /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/composite.py:179: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+tools/qa/collision/tests/test_collision.py: 3090 warnings
+  /tmp/ashfall-r266-recovered/tools/qa/collision/core.py:157: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    return Counter(tile.getdata())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/map_factory/test_layered_boundary.py::test_invalid_donor_and_missing_gate_rejected - Failed: DID NOT RAISE <class 'mapfab.FabError'>
+1 failed, 62 passed, 3109 warnings in 17.33s

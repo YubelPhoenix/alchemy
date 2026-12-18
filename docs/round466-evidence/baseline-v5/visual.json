@@ -1,0 +1,70 @@
+[
+  {
+    "label": "reading",
+    "stage": 3,
+    "camera": [
+      648.0,
+      0.0,
+      195.4929656982422
+    ],
+    "masks": {
+      "actors": {
+        "leader": {
+          "opaque": 321,
+          "onscreen": 321
+        },
+        "lens": {
+          "opaque": 576,
+          "onscreen": 576
+        }
+      },
+      "pairs": [
+        {
+          "actors": [
+            "leader",
+            "lens"
+          ],
+          "overlap": 0
+        }
+      ]
+    },
+    "window_overlap": {
+      "leader": 0,
+      "lens": 0
+    }
+  },
+  {
+    "label": "reading-held",
+    "stage": 3,
+    "camera": [
+      648.0,
+      0.0,
+      195.4929656982422
+    ],
+    "masks": {
+      "actors": {
+        "leader": {
+          "opaque": 319,
+          "onscreen": 319
+        },
+        "lens": {
+          "opaque": 576,
+          "onscreen": 576
+        }
+      },
+      "pairs": [
+        {
+          "actors": [
+            "leader",
+            "lens"
+          ],
+          "overlap": 0
+        }
+      ]
+    },
+    "window_overlap": {
+      "leader": 0,
+      "lens": 0
+    }
+  }
+]

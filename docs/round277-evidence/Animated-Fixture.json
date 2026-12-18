@@ -1,0 +1,4743 @@
+{
+  "id": "editor_capital_review",
+  "label": "EditorCapitalReview",
+  "size": [
+    40,
+    34
+  ],
+  "seed": 267,
+  "library": "docs/round267-evidence/capital.tsv",
+  "tileset": "map_119",
+  "composite": true,
+  "note": "Detached compact terraced candidate; preserve IDs, no world routing or source installation.",
+  "entrances": [
+    {
+      "id": 1,
+      "x": 5,
+      "y": 32
+    },
+    {
+      "id": 2,
+      "x": 16,
+      "y": 11
+    },
+    {
+      "id": 3,
+      "x": 3,
+      "y": 10
+    },
+    {
+      "id": 4,
+      "x": 24,
+      "y": 10
+    },
+    {
+      "id": 5,
+      "x": 25,
+      "y": 21
+    },
+    {
+      "id": 6,
+      "x": 35,
+      "y": 10
+    },
+    {
+      "id": 7,
+      "x": 3,
+      "y": 26
+    },
+    {
+      "id": 8,
+      "x": 12,
+      "y": 30
+    },
+    {
+      "id": 9,
+      "x": 33,
+      "y": 29
+    },
+    {
+      "id": 10,
+      "x": 23,
+      "y": 31
+    }
+  ],
+  "npcs": [
+    {
+      "x": 10,
+      "y": 11
+    },
+    {
+      "x": 18,
+      "y": 11
+    },
+    {
+      "x": 29,
+      "y": 10
+    },
+    {
+      "x": 7,
+      "y": 20
+    },
+    {
+      "x": 13,
+      "y": 19
+    },
+    {
+      "x": 24,
+      "y": 22
+    },
+    {
+      "x": 30,
+      "y": 24
+    },
+    {
+      "x": 35,
+      "y": 30
+    },
+    {
+      "x": 19,
+      "y": 31
+    },
+    {
+      "x": 6,
+      "y": 30
+    },
+    {
+      "x": 25,
+      "y": 14
+    },
+    {
+      "x": 15,
+      "y": 26
+    }
+  ],
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "grass"
+        }
+      ]
+    },
+    {
+      "name": "royal_terrace",
+      "rect": [
+        0,
+        0,
+        40,
+        13
+      ],
+      "elevation": 4,
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "grass"
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              3,
+              11
+            ],
+            [
+              37,
+              11
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              12
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              22,
+              11
+            ],
+            [
+              22,
+              12
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              35,
+              11
+            ],
+            [
+              35,
+              12
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              16,
+              11
+            ],
+            [
+              16,
+              11
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              24,
+              10
+            ],
+            [
+              24,
+              11
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              35,
+              10
+            ],
+            [
+              35,
+              11
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_dome",
+          "at": [
+            13,
+            4
+          ],
+          "door": 2
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_house_b",
+          "at": [
+            2,
+            3
+          ],
+          "door": 3
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_house",
+          "at": [
+            23,
+            5
+          ],
+          "door": 4
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_dome",
+          "at": [
+            32,
+            3
+          ],
+          "door": 6
+        },
+        {
+          "op": "terrace",
+          "height": 4,
+          "base": 0,
+          "edge_y": 12,
+          "cliff": "cliff",
+          "stairs_prefab": "stairs",
+          "treads": [
+            1,
+            2
+          ],
+          "stairs": [
+            7,
+            21,
+            34
+          ],
+          "x0": 1,
+          "x1": 39
+        }
+      ]
+    },
+    {
+      "name": "market_and_residences",
+      "rect": [
+        0,
+        13,
+        40,
+        21
+      ],
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "grass",
+          "rect": [
+            0,
+            13,
+            40,
+            21
+          ]
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              5,
+              32
+            ],
+            [
+              5,
+              29
+            ],
+            [
+              8,
+              29
+            ],
+            [
+              8,
+              16
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              8,
+              16
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              22,
+              13
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              22,
+              18
+            ],
+            [
+              28,
+              18
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              35,
+              13
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              37,
+              13
+            ],
+            [
+              37,
+              29
+            ],
+            [
+              29,
+              29
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              16,
+              18
+            ],
+            [
+              16,
+              30
+            ],
+            [
+              29,
+              30
+            ],
+            [
+              29,
+              28
+            ],
+            [
+              35,
+              28
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              29,
+              30
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              5,
+              32
+            ]
+          ],
+          "width": 2,
+          "wobble": 0
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            10,
+            14,
+            9,
+            5
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            18,
+            19,
+            5,
+            4
+          ]
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              25,
+              21
+            ],
+            [
+              29,
+              23
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              3,
+              26
+            ],
+            [
+              8,
+              27
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              12,
+              30
+            ],
+            [
+              16,
+              30
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              33,
+              29
+            ],
+            [
+              29,
+              30
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "path",
+          "terrain": "cobble",
+          "points": [
+            [
+              23,
+              31
+            ],
+            [
+              29,
+              31
+            ]
+          ],
+          "width": 1,
+          "wobble": 0
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_cottage",
+          "at": [
+            24,
+            15
+          ],
+          "door": 5
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_inn",
+          "at": [
+            2,
+            17
+          ],
+          "door": 7
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_shop",
+          "at": [
+            10,
+            21
+          ],
+          "door": 8
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_house_b",
+          "at": [
+            32,
+            22
+          ],
+          "door": 9
+        },
+        {
+          "op": "place",
+          "prefab": "tolbi_dome",
+          "at": [
+            20,
+            24
+          ],
+          "door": 10
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_alder_planting_bed",
+          "at": [
+            29,
+            14
+          ],
+          "layers": [
+            1
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_clean_fence",
+          "at": [
+            33,
+            14
+          ],
+          "layers": [
+            1
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "fountain",
+          "at": [
+            18,
+            18
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "market_produce",
+          "at": [
+            10,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "market_crockery",
+          "at": [
+            14,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "jar_pair",
+          "at": [
+            16,
+            24
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            31,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            34,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            15
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            15
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            31,
+            15
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            15
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            15
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            34,
+            15
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            15
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            16
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            16
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            31,
+            16
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            16
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            16
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            34,
+            16
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            16
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            17
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            17
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            31,
+            18
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            18
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            18
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            34,
+            18
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            18
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            19
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            19
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            31,
+            19
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            19
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            19
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            34,
+            19
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            19
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            20
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            20
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            31,
+            20
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            20
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            20
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            34,
+            20
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            20
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "perimeter",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            1,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            2,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            3,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            4,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            4,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            5,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            5,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            6,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            6,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            7,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            7,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            8,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            8,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            9,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            9,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            10,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            10,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            11,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            11,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            12,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            12,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            13,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            13,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            14,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            14,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            15,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            15,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            16,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            16,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            17,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            17,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            18,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            18,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            19,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            19,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            20,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            20,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            21,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            21,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            22,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            22,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            23,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            23,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            24,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            24,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            25,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            25,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            26,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            26,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            27,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            27,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            28,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            28,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            29,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            30,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            31,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            31,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            32,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            33,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            34,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            34,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            35,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            36,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            36,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            37,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            37,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            38,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            38,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            0
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            0
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            1
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            1
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            1
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            0,
+            2
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            2
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            39,
+            2
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            2
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            3
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            39,
+            3
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            3
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            4
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            4
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            4
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            4
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            5
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            5
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            5
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            5
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            0,
+            6
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            6
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            39,
+            6
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            6
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            0,
+            7
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            7
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            39,
+            7
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            7
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            8
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            8
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            8
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            8
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            9
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            9
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            9
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            9
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            0,
+            10
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            10
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            39,
+            10
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            10
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            0,
+            11
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            11
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            39,
+            11
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            11
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            12
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            12
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            12
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            12
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            13
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            13
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            13
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            13
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            0,
+            14
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            14
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            39,
+            14
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            14
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            0,
+            15
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            15
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            39,
+            15
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            15
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            16
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            16
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            16
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            16
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            17
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            17
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            17
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            17
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            0,
+            18
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            18
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            39,
+            18
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            18
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            0,
+            19
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            19
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            39,
+            19
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            19
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            20
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            20
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            20
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            20
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            21
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            21
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            21
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            21
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            0,
+            22
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            22
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            39,
+            22
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            22
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            0,
+            23
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            23
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            39,
+            23
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            23
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            24
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            24
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            24
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            24
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            25
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            25
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            25
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            25
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            0,
+            26
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            26
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            39,
+            26
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            26
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            0,
+            27
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            27
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            39,
+            27
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            27
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            28
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            28
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            28
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            28
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            29
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            29
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            29
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            29
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            0,
+            30
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            30
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            39,
+            30
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            30
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            0,
+            31
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            31
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            39,
+            31
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            31
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            0,
+            32
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            32
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            39,
+            32
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            32
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            0,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            0,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            1,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            1,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            2,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            2,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            3,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            3,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            4,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            4,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            7,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            7,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            8,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            8,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            9,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            9,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            10,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            10,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            11,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            11,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            12,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            12,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            13,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            13,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            14,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            14,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            15,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            15,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            16,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            16,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            17,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            17,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            18,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            18,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            19,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            19,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            20,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            20,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            21,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            21,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            22,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            22,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            23,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            23,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            24,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            24,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            25,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            25,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            26,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            26,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            27,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            27,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            28,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            28,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            29,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            30,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            31,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            31,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            32,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            33,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            34,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            34,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            35,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            35,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_b",
+          "at": [
+            36,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            36,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_c",
+          "at": [
+            37,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            37,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_d",
+          "at": [
+            38,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            38,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bank_face_a",
+          "at": [
+            39,
+            33
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            39,
+            33
+          ],
+          "cells": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "gate_arch",
+          "at": [
+            4,
+            30
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            4,
+            30
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                255,
+                0
+              ]
+            ],
+            [
+              [
+                255,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                255,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            5,
+            33,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_complete_palm",
+          "at": [
+            8,
+            2
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            9,
+            7
+          ],
+          "cells": [
+            [
+              [
+                255,
+                4
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_complete_palm",
+          "at": [
+            19,
+            2
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            20,
+            7
+          ],
+          "cells": [
+            [
+              [
+                255,
+                4
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_complete_palm",
+          "at": [
+            28,
+            2
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            29,
+            7
+          ],
+          "cells": [
+            [
+              [
+                255,
+                4
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_bilibin_shrub",
+          "at": [
+            4,
+            14
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            4,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_bilibin_shrub",
+          "at": [
+            11,
+            19
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            11,
+            19
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_kalay_well",
+          "at": [
+            27,
+            26
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            27,
+            26
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            28,
+            26
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            27,
+            27
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            28,
+            27
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_kalay_blossom",
+          "at": [
+            30,
+            30
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            30
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_bilibin_shrub",
+          "at": [
+            2,
+            31
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            2,
+            31
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_bilibin_shrub",
+          "at": [
+            6,
+            27
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            6,
+            27
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_bilibin_shrub",
+          "at": [
+            3,
+            28
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            3,
+            28
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_bilibin_shrub",
+          "at": [
+            9,
+            30
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            9,
+            30
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_kalay_blossom",
+          "at": [
+            18,
+            28
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            18,
+            28
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_alder_herbs",
+          "at": [
+            33,
+            31
+          ],
+          "layers": [
+            1
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            33,
+            31
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_tolbi_urn",
+          "at": [
+            37,
+            31
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            37,
+            31
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_bilibin_shrub",
+          "at": [
+            19,
+            14
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            19,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "af_bilibin_shrub",
+          "at": [
+            23,
+            14
+          ],
+          "layers": [
+            1,
+            2
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            23,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

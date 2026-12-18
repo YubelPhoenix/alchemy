@@ -1,0 +1,245 @@
+{
+  "name": "Xian_AjaReliefExchange",
+  "doc": "Optional, after the silk bargain and completed crate work. Aja and Kegare negotiate an escort directly; Isaac questions the escort terms without speaking for Kegare. Static representative return (280,408); runtime restores original integer coordinates.",
+  "map": "Field_Map072",
+  "actors": [
+    "ACTOR_WEYARD_AJA",
+    "ACTOR_WEYARD_KEGARE",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        296,
+        432
+      ]
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        296,
+        408
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        296,
+        416
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        392,
+        344
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        360,
+        344
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        360,
+        360
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        344,
+        360
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        344,
+        392
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        312,
+        392
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 8
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaKegareApproach"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE",
+      "msg": "MsgAjaKegareRequest"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaKegareTerms"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAjaKegareIsaacRoad"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaKegareRoadTerms"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE",
+      "msg": "MsgAjaKegareCredit"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaKegareReply"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "dir": "EAST",
+      "frames": 6
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        344,
+        392
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        344,
+        360
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        360,
+        360
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        360,
+        344
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        392,
+        344
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        392,
+        304
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "dir": "EAST"
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        296,
+        408
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        280,
+        408
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 0
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

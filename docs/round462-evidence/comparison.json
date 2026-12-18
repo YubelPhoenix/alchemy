@@ -1,0 +1,1298 @@
+[
+  {
+    "candidate": "shrub0-final",
+    "control": "control0",
+    "matched_route_samples": 135,
+    "screens": 67,
+    "neutral_exact": 21,
+    "neutral_total": 21,
+    "max_changed_pixels": 131,
+    "delta": [
+      {
+        "label": "before",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-01",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-03",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-05",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-07",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-09",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-11",
+        "phase": 3,
+        "bbox": [
+          142,
+          79,
+          155,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-13",
+        "phase": 3,
+        "bbox": [
+          140,
+          79,
+          153,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-15",
+        "phase": 3,
+        "bbox": [
+          139,
+          79,
+          152,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-17",
+        "phase": 3,
+        "bbox": [
+          137,
+          79,
+          150,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-19",
+        "phase": 3,
+        "bbox": [
+          135,
+          79,
+          148,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-21",
+        "phase": 3,
+        "bbox": [
+          133,
+          79,
+          146,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-23",
+        "phase": 3,
+        "bbox": [
+          132,
+          79,
+          145,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-25",
+        "phase": 3,
+        "bbox": [
+          130,
+          79,
+          143,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-27",
+        "phase": 3,
+        "bbox": [
+          128,
+          79,
+          141,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-29",
+        "phase": 3,
+        "bbox": [
+          126,
+          79,
+          139,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-31",
+        "phase": 3,
+        "bbox": [
+          124,
+          79,
+          137,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-33",
+        "phase": 3,
+        "bbox": [
+          122,
+          79,
+          135,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-35",
+        "phase": 3,
+        "bbox": [
+          120,
+          79,
+          133,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-37",
+        "phase": 3,
+        "bbox": [
+          118,
+          79,
+          131,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-39",
+        "phase": 3,
+        "bbox": [
+          116,
+          79,
+          129,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-41",
+        "phase": 3,
+        "bbox": [
+          114,
+          79,
+          127,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-43",
+        "phase": 3,
+        "bbox": [
+          112,
+          79,
+          125,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-45",
+        "phase": 3,
+        "bbox": [
+          110,
+          79,
+          123,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-47",
+        "phase": 3,
+        "bbox": [
+          108,
+          79,
+          121,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-49",
+        "phase": 3,
+        "bbox": [
+          106,
+          79,
+          119,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-51",
+        "phase": 3,
+        "bbox": [
+          104,
+          79,
+          117,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-53",
+        "phase": 3,
+        "bbox": [
+          102,
+          79,
+          115,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-55",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-57",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-59",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-61",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-63",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-rest",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-01",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-03",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-05",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-07",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-09",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-11",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-13",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-15",
+        "phase": 1,
+        "bbox": [
+          89,
+          79,
+          103,
+          84
+        ],
+        "pixels": 33
+      },
+      {
+        "label": "west-17",
+        "phase": 1,
+        "bbox": [
+          90,
+          79,
+          104,
+          84
+        ],
+        "pixels": 33
+      },
+      {
+        "label": "west-19",
+        "phase": 0,
+        "bbox": [
+          87,
+          79,
+          106,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-21",
+        "phase": 0,
+        "bbox": [
+          89,
+          79,
+          108,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-23",
+        "phase": 0,
+        "bbox": [
+          91,
+          79,
+          110,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-25",
+        "phase": 0,
+        "bbox": [
+          93,
+          79,
+          112,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-27",
+        "phase": 0,
+        "bbox": [
+          95,
+          79,
+          114,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-29",
+        "phase": 0,
+        "bbox": [
+          97,
+          79,
+          116,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-31",
+        "phase": 0,
+        "bbox": [
+          99,
+          79,
+          118,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-33",
+        "phase": 0,
+        "bbox": [
+          101,
+          79,
+          120,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-35",
+        "phase": 0,
+        "bbox": [
+          102,
+          79,
+          121,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-37",
+        "phase": 0,
+        "bbox": [
+          104,
+          79,
+          123,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-39",
+        "phase": 0,
+        "bbox": [
+          106,
+          79,
+          125,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-41",
+        "phase": 0,
+        "bbox": [
+          108,
+          79,
+          127,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-43",
+        "phase": 0,
+        "bbox": [
+          110,
+          79,
+          129,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-45",
+        "phase": 0,
+        "bbox": [
+          112,
+          79,
+          131,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-47",
+        "phase": 0,
+        "bbox": [
+          114,
+          79,
+          133,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-49",
+        "phase": 0,
+        "bbox": [
+          116,
+          79,
+          135,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-51",
+        "phase": 0,
+        "bbox": [
+          118,
+          79,
+          137,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-53",
+        "phase": 0,
+        "bbox": [
+          120,
+          79,
+          139,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-55",
+        "phase": 0,
+        "bbox": [
+          122,
+          79,
+          141,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-57",
+        "phase": 0,
+        "bbox": [
+          124,
+          79,
+          143,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-59",
+        "phase": 1,
+        "bbox": [
+          131,
+          79,
+          145,
+          84
+        ],
+        "pixels": 33
+      },
+      {
+        "label": "west-61",
+        "phase": 1,
+        "bbox": [
+          133,
+          79,
+          147,
+          84
+        ],
+        "pixels": 33
+      },
+      {
+        "label": "west-63",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-rest",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      }
+    ]
+  },
+  {
+    "candidate": "shrub1-final",
+    "control": "control1-night",
+    "matched_route_samples": 135,
+    "screens": 67,
+    "neutral_exact": 19,
+    "neutral_total": 19,
+    "max_changed_pixels": 131,
+    "delta": [
+      {
+        "label": "before",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-01",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-03",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-05",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-07",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-09",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-11",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-13",
+        "phase": 3,
+        "bbox": [
+          140,
+          79,
+          153,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-15",
+        "phase": 3,
+        "bbox": [
+          139,
+          79,
+          152,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-17",
+        "phase": 3,
+        "bbox": [
+          137,
+          79,
+          150,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-19",
+        "phase": 3,
+        "bbox": [
+          135,
+          79,
+          148,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-21",
+        "phase": 3,
+        "bbox": [
+          133,
+          79,
+          146,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-23",
+        "phase": 3,
+        "bbox": [
+          132,
+          79,
+          145,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-25",
+        "phase": 3,
+        "bbox": [
+          130,
+          79,
+          143,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-27",
+        "phase": 3,
+        "bbox": [
+          128,
+          79,
+          141,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-29",
+        "phase": 3,
+        "bbox": [
+          126,
+          79,
+          139,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-31",
+        "phase": 3,
+        "bbox": [
+          124,
+          79,
+          137,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-33",
+        "phase": 3,
+        "bbox": [
+          122,
+          79,
+          135,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-35",
+        "phase": 3,
+        "bbox": [
+          120,
+          79,
+          133,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-37",
+        "phase": 3,
+        "bbox": [
+          118,
+          79,
+          131,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-39",
+        "phase": 3,
+        "bbox": [
+          116,
+          79,
+          129,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-41",
+        "phase": 3,
+        "bbox": [
+          114,
+          79,
+          127,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-43",
+        "phase": 3,
+        "bbox": [
+          112,
+          79,
+          125,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-45",
+        "phase": 3,
+        "bbox": [
+          110,
+          79,
+          123,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-47",
+        "phase": 3,
+        "bbox": [
+          108,
+          79,
+          121,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-49",
+        "phase": 3,
+        "bbox": [
+          106,
+          79,
+          119,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-51",
+        "phase": 3,
+        "bbox": [
+          104,
+          79,
+          117,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-53",
+        "phase": 3,
+        "bbox": [
+          102,
+          79,
+          115,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-55",
+        "phase": 3,
+        "bbox": [
+          100,
+          79,
+          113,
+          83
+        ],
+        "pixels": 17
+      },
+      {
+        "label": "east-57",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-59",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-61",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-63",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "east-rest",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-01",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-03",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-05",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-07",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-09",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-11",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      },
+      {
+        "label": "west-13",
+        "phase": 1,
+        "bbox": [
+          87,
+          79,
+          101,
+          84
+        ],
+        "pixels": 33
+      },
+      {
+        "label": "west-15",
+        "phase": 1,
+        "bbox": [
+          89,
+          79,
+          103,
+          84
+        ],
+        "pixels": 33
+      },
+      {
+        "label": "west-17",
+        "phase": 0,
+        "bbox": [
+          85,
+          79,
+          104,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-19",
+        "phase": 0,
+        "bbox": [
+          87,
+          79,
+          106,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-21",
+        "phase": 0,
+        "bbox": [
+          89,
+          79,
+          108,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-23",
+        "phase": 0,
+        "bbox": [
+          91,
+          79,
+          110,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-25",
+        "phase": 0,
+        "bbox": [
+          93,
+          79,
+          112,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-27",
+        "phase": 0,
+        "bbox": [
+          95,
+          79,
+          114,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-29",
+        "phase": 0,
+        "bbox": [
+          97,
+          79,
+          116,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-31",
+        "phase": 0,
+        "bbox": [
+          99,
+          79,
+          118,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-33",
+        "phase": 0,
+        "bbox": [
+          101,
+          79,
+          120,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-35",
+        "phase": 0,
+        "bbox": [
+          102,
+          79,
+          121,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-37",
+        "phase": 0,
+        "bbox": [
+          104,
+          79,
+          123,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-39",
+        "phase": 0,
+        "bbox": [
+          106,
+          79,
+          125,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-41",
+        "phase": 0,
+        "bbox": [
+          108,
+          79,
+          127,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-43",
+        "phase": 0,
+        "bbox": [
+          110,
+          79,
+          129,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-45",
+        "phase": 0,
+        "bbox": [
+          112,
+          79,
+          131,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-47",
+        "phase": 0,
+        "bbox": [
+          114,
+          79,
+          133,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-49",
+        "phase": 0,
+        "bbox": [
+          116,
+          79,
+          135,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-51",
+        "phase": 0,
+        "bbox": [
+          118,
+          79,
+          137,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-53",
+        "phase": 0,
+        "bbox": [
+          120,
+          79,
+          139,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-55",
+        "phase": 0,
+        "bbox": [
+          122,
+          79,
+          141,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-57",
+        "phase": 0,
+        "bbox": [
+          124,
+          79,
+          143,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-59",
+        "phase": 0,
+        "bbox": [
+          126,
+          79,
+          145,
+          92
+        ],
+        "pixels": 131
+      },
+      {
+        "label": "west-61",
+        "phase": 1,
+        "bbox": [
+          133,
+          79,
+          147,
+          84
+        ],
+        "pixels": 33
+      },
+      {
+        "label": "west-63",
+        "phase": 1,
+        "bbox": [
+          135,
+          79,
+          149,
+          84
+        ],
+        "pixels": 33
+      },
+      {
+        "label": "west-rest",
+        "phase": 2,
+        "bbox": null,
+        "pixels": 0
+      }
+    ]
+  }
+]

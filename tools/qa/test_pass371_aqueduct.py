@@ -5,6 +5,8 @@ from test_pass295_continuity import SC,section,run_c
 class Pass371(unittest.TestCase):
  def test_drain_order_and_reward(self):
   code=section('gaol.c','static void AqueductWest(void) {','static const struct SceneEntrance aqueductGalleryEntrances')
+  # The guardian's own scene is run in test_aqueduct_guardian.py; here it only has to come before the first reward.
+  a=code.index('/* The Cistern Beast');code=code[:a]+'static int met;static void AqueductGuardian(void){met++;}\n'+code[code.index('static void AqueductReward(void)'):]
   ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+|ITEM_\w+|SE_\w+)',code)))
   run_c('''#include <assert.h>\n#include <string.h>\nenum{'''+','.join(ids)+'''};
 static int f[64],started,ended,patches[4],full,items,ring,attempts,msg;
@@ -21,6 +23,7 @@ int main(void){
  AqueductWest();AqueductWest();assert(f[FLAG_AQUEDUCT_WEST]&&patches[0]==1);AqueductEast();assert(!f[FLAG_AQUEDUCT_EAST]);
  AqueductOutlet();AqueductOutlet();assert(f[FLAG_AQUEDUCT_OUTLET]&&patches[3]==1);AqueductEast();AqueductEast();assert(f[FLAG_AQUEDUCT_EAST]&&patches[1]==1);AqueductInspect();assert(f[FLAG_AQUEDUCT_INSPECTED]);
  AqueductReward();assert(!attempts);AqueductDrain();assert(!f[FLAG_AQUEDUCT_DRAINED]&&!patches[2]);AqueductGauge();assert(f[FLAG_AQUEDUCT_GAUGE]);AqueductDrain();AqueductDrain();assert(f[FLAG_AQUEDUCT_DRAINED]&&patches[2]==1);
+ AqueductReward();assert(met==1&&!attempts);f[FLAG_AQUEDUCT_GUARDIAN_CLEARED]=1;
  full=1;AqueductReward();assert(attempts==1&&!items&&!ring&&!f[FLAG_AQUEDUCT_REWARD]&&!f[FLAG_AQUEDUCT_RING_CLAIMED]);full=0;AqueductReward();assert(attempts==2&&ring==1&&!items&&f[FLAG_AQUEDUCT_RING_CLAIMED]&&!f[FLAG_AQUEDUCT_REWARD]);
  full=1;AqueductReward();assert(!items&&ring==1&&!f[FLAG_AQUEDUCT_REWARD]);full=0;AqueductReward();AqueductReward();assert(attempts==4&&items==1&&ring==1&&f[FLAG_AQUEDUCT_REWARD]);
  /* Legacy save already claimed Vial, but not the new item. */

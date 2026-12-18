@@ -1,0 +1,13 @@
+{
+  "rom_sha256": "b0364170b20a2796a267d67a3298f3b2629a7ac16dfcd5d88afd370e4870e400",
+  "elf_sha256": "dda45b4d82b9c03b98b056d748395b55b19fecfae84f9131005f77dd4086087f",
+  "verified_frames": [
+    742,
+    1293,
+    1569,
+    1627,
+    2064
+  ],
+  "total_frames": 225,
+  "source": "frame-exact mGBA controller timeline, no memory writes"
+}

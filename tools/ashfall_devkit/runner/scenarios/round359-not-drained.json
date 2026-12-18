@@ -1,0 +1,50 @@
+{
+  "name": "R359 not-drained",
+  "note": "Diagnostic fixture; ordinary native controller input, not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Altin",
+    "entrance": 5,
+    "xz": [
+      200,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8fd",
+      "0x8fe",
+      "0x909",
+      "0xcf9",
+      "0xa21",
+      "0x881"
+    ],
+    "clear": [
+      "0xb37",
+      "0x950",
+      "0x8e5",
+      "0xa24",
+      "0xbc1",
+      "0x87a",
+      "0x90a",
+      "0xa25",
+      "0x907"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_present": {
+          "28": false
+        },
+        "flags": {
+          "0xbc1": 0
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

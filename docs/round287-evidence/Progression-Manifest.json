@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "name": "R287 explicit diagnostic budgets and equipment (not an earned route)",
+  "budgets": [
+    {
+      "name": "Rite Warden nominal reward, two survivors, supplies budget",
+      "party": {
+        "Isaac": 232463,
+        "Mia": 253391
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 178,
+          "count": 1
+        },
+        {
+          "shop": 38,
+          "item": 181,
+          "quantity": 2
+        },
+        {
+          "shop": 38,
+          "item": 227,
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "name": "Wraith nominal reward from declared level-46 thresholds",
+      "party": {
+        "Isaac": 797080,
+        "Mia": 839475
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 166,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "character": "Isaac",
+      "old": 260,
+      "new": 261
+    },
+    {
+      "character": "Isaac",
+      "old": 2,
+      "new": 25
+    }
+  ]
+}

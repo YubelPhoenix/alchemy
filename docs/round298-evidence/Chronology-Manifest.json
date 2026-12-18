@@ -1,0 +1,192 @@
+{
+  "schema": 2,
+  "name": "R298 scoped Heart and Aja chronological markers",
+  "scenes": [
+    "fuchin_temple.c",
+    "altin.c",
+    "kalay.c",
+    "kalay_tolbi_docks.c",
+    "babi_palace.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "aja-ash-docks",
+      "witness_flag": "FLAG_WEYARD_AJA_ASH_DOCKS_MET",
+      "callbacks": [
+        "MsgAjaAshDockMerchantAfter"
+      ],
+      "speaker_bindings": {
+        "MsgAjaAshDockMerchantAfter": [
+          "kalay_tolbi_docks.c:ACTOR_DOCKS_MERCHANT",
+          "kalay_tolbi_docks.c:ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO"
+        ]
+      }
+    },
+    {
+      "encounter": "aja-commander-courtyard",
+      "witness_flag": "FLAG_WEYARD_AJA_COMMANDER_MET",
+      "callbacks": [
+        "MsgAjaCommanderAjaAfter",
+        "MsgAjaCommanderQuartermasterAfter"
+      ],
+      "speaker_bindings": {
+        "MsgAjaCommanderAjaAfter": [
+          "babi_palace.c:ACTOR_COURTYARD_AJA"
+        ],
+        "MsgAjaCommanderQuartermasterAfter": [
+          "babi_palace.c:ACTOR_COURTYARD_QUARTERMASTER"
+        ]
+      }
+    }
+  ],
+  "chronology": [
+    {
+      "id": "first",
+      "encounter": "heart-pair-first",
+      "flag": "FLAG_WEYARD_PAIR_EARLY",
+      "anchors": [
+        "fuchin_temple.c:FuchinTemple_EarlyPairScene",
+        "altin.c:Altin_MeetEarlyPair"
+      ],
+      "requires": [],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "palace",
+      "encounter": "heart-pair-kalay",
+      "flag": "FLAG_WEYARD_PAIR_KALAY",
+      "anchors": [
+        "kalay.c:Kalay_TalkToPair"
+      ],
+      "requires": [
+        "first"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "survey",
+      "encounter": "heart-pair-kalay",
+      "flag": "FLAG_WEYARD_PAIR_SURVEY",
+      "anchors": [
+        "kalay.c:Kalay_TalkToPair"
+      ],
+      "requires": [
+        "first"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": false
+    },
+    {
+      "id": "tunnel",
+      "encounter": "heart-pair-tunnel",
+      "flag": "FLAG_WEYARD_TUNNEL_SURVEY",
+      "anchors": [
+        "kalay.c:Kalay_TalkToTunnelPair"
+      ],
+      "requires": [
+        "survey"
+      ],
+      "required_flags": [
+        "FLAG_WEYARD_FRAGMENT_WITNESSED"
+      ],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "private-return",
+      "encounter": "heart-private-return",
+      "flag": "FLAG_WEYARD_HEART_RETURN",
+      "anchors": [
+        "kalay.c:Kalay_TalkToTunnelHeart"
+      ],
+      "requires": [
+        "tunnel"
+      ],
+      "required_flags": [
+        "FLAG_WEYARD_FRAGMENT_WITNESSED"
+      ],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_HEART_MET",
+        "FLAG_DARK_RIFT_BEATEN"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "break",
+      "encounter": "heart-pair-break",
+      "flag": "FLAG_WEYARD_PAIR_BREAK",
+      "anchors": [
+        "kalay.c:Kalay_PairBreak"
+      ],
+      "requires": [
+        "palace",
+        "private-return"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_RIFT_BEATEN"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "docks",
+      "encounter": "aja-ash-docks",
+      "flag": "FLAG_WEYARD_AJA_ASH_DOCKS_MET",
+      "anchors": [
+        "kalay_tolbi_docks.c:KalayTolbiDocks_AjaAshExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_WEYARD_ASH_DOCKS_DECOY"
+      ],
+      "forbidden_flags": [],
+      "one_shot": true
+    },
+    {
+      "id": "courtyard",
+      "encounter": "aja-commander-courtyard",
+      "flag": "FLAG_WEYARD_AJA_COMMANDER_MET",
+      "anchors": [
+        "babi_palace.c:BabiPalace_AjaCommanderExchange"
+      ],
+      "requires": [
+        "first"
+      ],
+      "required_flags": [
+        "FLAG_WEYARD_AJA_SUPPLY_WITNESSED",
+        "FLAG_COLOSSO_OVER"
+      ],
+      "forbidden_flags": [
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO"
+      ],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "aja-ash-docks",
+      "scene": "kalay_tolbi_docks.c",
+      "function": "KalayTolbiDocks_AjaAshExchange",
+      "speakers": {
+        "ACTOR_DOCKS_AJA": "aja",
+        "ACTOR_DOCKS_ASH_DECOY": "ash-jenna",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

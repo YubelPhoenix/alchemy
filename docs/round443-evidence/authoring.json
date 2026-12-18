@@ -1,0 +1,31 @@
+{
+  "status": "static_pass",
+  "map_row": 255,
+  "new_tiles": 25,
+  "new_metatiles": 9,
+  "states": 18,
+  "changed_pixels_per_highlight": [
+    20,
+    18,
+    20,
+    20,
+    20,
+    18,
+    20,
+    20,
+    20,
+    18,
+    20,
+    20,
+    20,
+    18,
+    20,
+    20
+  ],
+  "behavior_invariant": true,
+  "source_hashes": {
+    "map.txt": "61bf56096048479731648607cc43735400e7e71a395dd3a6b5b641d718a0d583",
+    "metatiles.tsv": "0e41d677e9c785f5b72f1c90327911d304001dd1e208e7604469da0d8ae19b38",
+    "tiles_a.png": "3aa0ee2a0c78a151ad3c4eaa93d584ac539690755c4efdb74606ae8b7f3557b4"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "name": "CaerVarethIn01",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      88,
+      584
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xb13"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "near": [
+          88,
+          584,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        176,
+        584
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        176,
+        344
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        136,
+        344
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        136,
+        360
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        104,
+        360
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn01",
+        "near": [
+          136,
+          168,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "near": [
+          104,
+          360,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

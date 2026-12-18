@@ -1,0 +1,107 @@
+{
+  "name": "Xian_AjaSilkBargain",
+  "doc": "Optional pre-Altin bargain: the village negotiates its own terms; Aja invests in the route rather than commandeering its entire output.",
+  "map": "Field_Map072",
+  "actors": [
+    "ACTOR_WEYARD_AJA",
+    "ACTOR_MAN_ON_KINU",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        400,
+        336
+      ]
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_MAN_ON_KINU",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_MAN_ON_KINU",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_MAN_ON_KINU",
+      "msg": "MsgAjaXianMerchantConcern"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaXianOffer"
+    },
+    {
+      "anim": "ACTOR_MAN_ON_KINU",
+      "name": "SHAKE_HEAD"
+    },
+    {
+      "say": "ACTOR_MAN_ON_KINU",
+      "msg": "MsgAjaXianMerchantRoad"
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaXianGuarantee"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAjaXianIsaac"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaXianCalculation"
+    },
+    {
+      "face": "ACTOR_MAN_ON_KINU",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_MAN_ON_KINU",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_MAN_ON_KINU",
+      "msg": "MsgAjaXianMerchantTerms"
+    },
+    {
+      "anim": "ACTOR_WEYARD_AJA",
+      "name": "NOD"
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaXianAgreement"
+    },
+    {
+      "face": "ACTOR_MAN_ON_KINU",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

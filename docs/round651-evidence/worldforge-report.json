@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "scope": "SDK and collision host tests; not full CI or native gameplay",
+  "status": "unverified",
+  "complete_scope": false,
+  "source_before": {
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "baseline": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "frozen_games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "dirty": ""
+  },
+  "source_after": {
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "baseline": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "frozen_games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "dirty": ""
+  },
+  "rows": [
+    {
+      "name": "worldforge",
+      "paths": [
+        "tools/ashfall_devkit/worldforge"
+      ],
+      "collection": {
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--collect-only",
+          "tools/ashfall_devkit/worldforge"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "seconds": 6.88,
+        "log": "worldforge-collect.log",
+        "sha256": "d879a4325472cbbb5ca087a1050cdc7f1a8bf5bd2011d98f311bcda006258708"
+      },
+      "execution": {
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=/mnt/data/r651-final-worldforge/worldforge.xml",
+          "tools/ashfall_devkit/worldforge"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "seconds": 24.889,
+        "log": "worldforge.log",
+        "sha256": "f1f9cce1371456b03b912d4cac75cf5540755151c66df83a306f9689f6378586"
+      },
+      "collected": 35,
+      "passed": 35,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "recorded": 35,
+      "status": "pass",
+      "receipt_sha256": "f0127bf172083f7c64c2ef82a481461bc42c66867d527df222193fd1ce4552c0"
+    }
+  ],
+  "fixture_before": {
+    "path": "/mnt/data/ashfall",
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "tree": "5b5fd7fd79918cbb9f3874bfec2188844eb239d3"
+  },
+  "fixture_after": {
+    "path": "/mnt/data/ashfall",
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "tree": "5b5fd7fd79918cbb9f3874bfec2188844eb239d3"
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "worldforge_reference": null
+}

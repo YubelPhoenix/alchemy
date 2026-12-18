@@ -1,0 +1,8 @@
+{
+  "scope": "local Sepulcher installation, no shared forge source changes",
+  "changes": [
+    "Local generated quest include sets bottom dialogue band and Isaac portrait. Both inscription handlers call a common descent state check; gates restore on entry/Continue. Force trigger rejects wrong-direction casts and restores the counterweight, successful cast opens the inner gate and parks the weight in a side cell.",
+    "Map Factory regenerated the two specs after correcting ten stray blocked masonry cells. Original local map dimensions, entrance/exit IDs, and intended walkable masks retained. No English bank boundary change necessary.",
+    "Memorial interaction route corrected from 184 to 176 pixels after failed first-build talk-range assertion. Original failure retained."
+  ]
+}

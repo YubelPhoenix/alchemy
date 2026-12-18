@@ -1,0 +1,547 @@
+{
+ "id": "df_arch_review_f1",
+ "label": "DfArchReviewF1",
+ "library": "gaol",
+ "size": [
+  42,
+  40
+ ],
+ "seed": 4,
+ "note": "Detached architectural diagnostic fixture; no runtime installation.",
+ "sections": [
+  {
+   "name": "floor",
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "void"
+    },
+    {
+     "op": "slice",
+     "autotile": "hall",
+     "rects": [
+      [
+       5,
+       26,
+       10,
+       7
+      ],
+      [
+       5,
+       23,
+       5,
+       3
+      ],
+      [
+       5,
+       6,
+       9,
+       8
+      ],
+      [
+       9,
+       14,
+       5,
+       4
+      ],
+      [
+       26,
+       5,
+       10,
+       7
+      ],
+      [
+       30,
+       12,
+       6,
+       5
+      ],
+      [
+       27,
+       26,
+       9,
+       7
+      ],
+      [
+       30,
+       22,
+       6,
+       4
+      ],
+      [
+       10,
+       18,
+       2,
+       8
+      ],
+      [
+       14,
+       8,
+       12,
+       2
+      ],
+      [
+       32,
+       17,
+       2,
+       5
+      ],
+      [
+       15,
+       29,
+       12,
+       2
+      ],
+      [
+       9,
+       33,
+       2,
+       7
+      ],
+      [
+       32,
+       0,
+       2,
+       5
+      ]
+     ]
+    },
+    {
+     "op": "exit",
+     "id": 1,
+     "rect": [
+      9,
+      39,
+      2,
+      1
+     ]
+    },
+    {
+     "op": "exit",
+     "id": 2,
+     "rect": [
+      32,
+      0,
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "entrances": [
+  {
+   "id": 1,
+   "x": 9,
+   "y": 37
+  },
+  {
+   "id": 2,
+   "x": 32,
+   "y": 2
+  }
+ ],
+ "npcs": [
+  {
+   "x": 9,
+   "y": 29
+  },
+  {
+   "x": 10,
+   "y": 10
+  }
+ ],
+ "generator": {
+  "tool": "dunforge",
+  "dungeon": "df_arch_review",
+  "floor": 1,
+  "seed": 4,
+  "puzzle": null,
+  "rooms": [
+   {
+    "rect": [
+     5,
+     23,
+     10,
+     10
+    ],
+    "role": "entry"
+   },
+   {
+    "rect": [
+     5,
+     6,
+     9,
+     12
+    ],
+    "role": "key"
+   },
+   {
+    "rect": [
+     26,
+     5,
+     10,
+     12
+    ],
+    "role": "storage"
+   },
+   {
+    "rect": [
+     27,
+     22,
+     9,
+     11
+    ],
+    "role": "treasure"
+   }
+  ],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "architecture": {
+   "chambers": [
+    {
+     "id": "intake",
+     "rects": [
+      [
+       5,
+       26,
+       10,
+       7
+      ],
+      [
+       5,
+       23,
+       5,
+       3
+      ]
+     ],
+     "anchor": [
+      9,
+      29
+     ],
+     "role": "entry"
+    },
+    {
+     "id": "archive",
+     "rects": [
+      [
+       5,
+       6,
+       9,
+       8
+      ],
+      [
+       9,
+       14,
+       5,
+       4
+      ]
+     ],
+     "anchor": [
+      10,
+      10
+     ],
+     "role": "key"
+    },
+    {
+     "id": "upper",
+     "rects": [
+      [
+       26,
+       5,
+       10,
+       7
+      ],
+      [
+       30,
+       12,
+       6,
+       5
+      ]
+     ],
+     "anchor": [
+      32,
+      9
+     ],
+     "role": "storage"
+    },
+    {
+     "id": "cache",
+     "rects": [
+      [
+       27,
+       26,
+       9,
+       7
+      ],
+      [
+       30,
+       22,
+       6,
+       4
+      ]
+     ],
+     "anchor": [
+      31,
+      29
+     ],
+     "role": "treasure"
+    }
+   ],
+   "points": [
+    {
+     "kind": "clue",
+     "cell": [
+      7,
+      25
+     ],
+     "label": "Intake records",
+     "chamber": "intake"
+    },
+    {
+     "kind": "clue",
+     "cell": [
+      11,
+      16
+     ],
+     "label": "Archive records",
+     "chamber": "archive"
+    },
+    {
+     "kind": "reward",
+     "cell": [
+      33,
+      24
+     ],
+     "label": "Supply cache",
+     "chamber": "cache"
+    }
+   ],
+   "shortcuts": [
+    {
+     "between": [
+      "intake",
+      "cache"
+     ],
+     "cut": [
+      [
+       20,
+       29
+      ],
+      [
+       20,
+       30
+      ]
+     ]
+    }
+   ],
+   "plan": {
+    "chambers": [
+     {
+      "id": "intake",
+      "role": "entry",
+      "rects": [
+       [
+        5,
+        26,
+        10,
+        7
+       ],
+       [
+        5,
+        23,
+        5,
+        3
+       ]
+      ],
+      "anchor": [
+       9,
+       29
+      ],
+      "points": [
+       {
+        "kind": "clue",
+        "cell": [
+         7,
+         25
+        ],
+        "label": "Intake records"
+       }
+      ]
+     },
+     {
+      "id": "archive",
+      "role": "key",
+      "rects": [
+       [
+        5,
+        6,
+        9,
+        8
+       ],
+       [
+        9,
+        14,
+        5,
+        4
+       ]
+      ],
+      "anchor": [
+       10,
+       10
+      ],
+      "points": [
+       {
+        "kind": "clue",
+        "cell": [
+         11,
+         16
+        ],
+        "label": "Archive records"
+       }
+      ]
+     },
+     {
+      "id": "upper",
+      "role": "storage",
+      "rects": [
+       [
+        26,
+        5,
+        10,
+        7
+       ],
+       [
+        30,
+        12,
+        6,
+        5
+       ]
+      ],
+      "anchor": [
+       32,
+       9
+      ]
+     },
+     {
+      "id": "cache",
+      "role": "treasure",
+      "rects": [
+       [
+        27,
+        26,
+        9,
+        7
+       ],
+       [
+        30,
+        22,
+        6,
+        4
+       ]
+      ],
+      "anchor": [
+       31,
+       29
+      ],
+      "points": [
+       {
+        "kind": "reward",
+        "cell": [
+         33,
+         24
+        ],
+        "label": "Supply cache"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "between": [
+       "intake",
+       "archive"
+      ],
+      "rects": [
+       [
+        10,
+        18,
+        2,
+        8
+       ]
+      ]
+     },
+     {
+      "between": [
+       "archive",
+       "upper"
+      ],
+      "rects": [
+       [
+        14,
+        8,
+        12,
+        2
+       ]
+      ]
+     },
+     {
+      "between": [
+       "upper",
+       "cache"
+      ],
+      "rects": [
+       [
+        32,
+        17,
+        2,
+        5
+       ]
+      ]
+     },
+     {
+      "between": [
+       "intake",
+       "cache"
+      ],
+      "rects": [
+       [
+        15,
+        29,
+        12,
+        2
+       ]
+      ],
+      "closed": [
+       [
+        20,
+        29,
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    "down": "upper"
+   },
+   "floor_count": 2,
+   "runtime": "diagnostic only; no shortcut gates or point interactions installed"
+  }
+ }
+}

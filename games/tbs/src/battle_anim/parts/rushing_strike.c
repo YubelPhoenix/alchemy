@@ -157,11 +157,12 @@ void BattleAnim_RunRushingStrike(struct BattleAnimArgs *args, s32 mode) {
   // at the target (they fly towards the middle of the field). Spark i lives
   // 16 + i / 2 frames. In 16.16 pixels a frame: 0 to 16 across, -2 to 6 up
   // and up to 4 either way in depth.
-  if (Unit_GetFar(work->args->user)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
+  if (IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(work->args->user)->id)) {
     // Her native sword pose reaches its finishing frame after 15 frames.
     // Allow five approach frames before the stock ten-frame impact sequence.
-    BattleAnim_SetApproachMotion(work->args->user, work->args->targets[0], 15);
-    WaitFrames(5);
+    BattleAnim_SetApproachMotion(work->args->user, work->args->targets[0],
+                                 ASHFALL_SWORD_LEAP_FRAMES);
+    WaitFrames(ASHFALL_SWORD_LEAP_FRAMES - RUSHING_STRIKE_FRAME);
   } else {
     BattleAnim_SetApproachMotion(work->args->user, work->args->targets[0], 10);
   }

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 12307,
+    "context": "MsgWeyardTruthDoorWitness",
+    "before": "I saw them on the far\\nside. One had touched\\nthe wall beside the door.{page_break}There was a little flash,\\nthen the stone moved.\\nThat is all I saw.{end_wait}",
+    "after": "They crossed to the\\nother side. One touched\\nthe wall by the door.{page_break}A light flashed, then\\nthe stone slid aside.\\nI never saw a latch.{end_wait}"
+  },
+  {
+    "id": 12308,
+    "context": "MsgWeyardTruthDoorWitnessMind",
+    "before": "That flash by the wall...\\nI know I saw it. There\\nwas no handle there.{end_wait}",
+    "after": "That flash by the wall...\\nI know what I saw.\\nThere was no handle.{end_wait}"
+  },
+  {
+    "id": 12309,
+    "context": "MsgWeyardTruthDoorNeedWitness",
+    "before": "The hidden latch is here.\\nSomeone saw it used.\\nWe should ask him first.{end_wait}",
+    "after": "A switch... Could be a\\ntrap. Let's ask the man\\nwho saw them use it.{end_wait}"
+  }
+]

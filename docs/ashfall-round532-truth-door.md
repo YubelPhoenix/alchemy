@@ -1,0 +1,9 @@
+# R532 — Truth Door guidance and scoped author approval
+- Recovered exact R531 `de43365788fdc26ec37eafedca0ceb7c9fb15175`; rebuilt baseline ROM SHA-256 `2d12404260a1a7955a7045734a20508bd170bc69766fc5623cf423fadf14c0b2`.
+- Author: “I’m approving everything”; current R531 Aja/Ash Jenna sword art and R513 Sepulcher, R520 Hollow Crown, R526 Dunrath blockouts approved. Not release, future art, or technical-defect acceptance.
+- Eventforge checked/generated two existing Faran hint scenes; existing message IDs 12682/12683 now identify the witness and earned Reveal clue; no puzzle logic, allocations or protected dialogue changes.
+- R508 connected diagnostic failure reproduced with solo fixture. Read-only native trace shows invalid Ivan shortcut clears on walking; valid four-Adept seeded diagnostic retains shortcut and activates Reveal. No production engine fix needed; level 30, three Set Djinn per hero, seed 457, not natural acquisition.
+- Final ROM SHA-256 `54f0886001264d7f64b816bdd22ee7115facdc047dd88ff28607616b21beaa21`; initial build timeout resumed successfully. Catalogue/canon 8531 contracts and 280 protected messages checked; 81 focused host tests passed, one historical expected failure passed unexpectedly.
+- Three final native scenarios 80/80 steps; connected Faran/witness/Reveal/opening/Save-Continue, direct witness route, missing-witness refusal. Replay 43 steps, six exact screenshots; 223 sampled frame-numbered native frames. See `docs/round532-evidence/` and external GIF/contact sheet.
+- Natural mandatory route remains author-owned; Aja technical artifact, broader attack coverage, remote CI, battle timing and heap unresolved. No shared allocations, reserved scope changes or main merge.
+- Next: R533 Dunrath fortress dressing/interaction, preserving approved blockout and connected quest.

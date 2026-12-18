@@ -1,0 +1,18 @@
+{
+  "name": "CaerTestimony_Hearing",
+  "doc": "The mother speaks in the registrar's presence; flags and eligibility are owned by Quest Factory wrapper.",
+  "scene": "SceneId_NorthroadCaerVarethIn08",
+  "map": "Field_FabCaerVarethIn08",
+  "actors": ["ACTOR_CAER_REGISTRAR", "ACTOR_CAER_WITNESS", "ACTOR_PARTY_LEADER"],
+  "beats": [
+    {"face":"ACTOR_CAER_WITNESS", "toward":"ACTOR_CAER_REGISTRAR"},
+    {"face":"ACTOR_CAER_REGISTRAR", "toward":"ACTOR_CAER_WITNESS"},
+    {"face":"ACTOR_PARTY_LEADER", "toward":"ACTOR_CAER_WITNESS"},
+    {"say":"ACTOR_CAER_WITNESS", "msg":"MsgCaerTestimonyTestimony", "window":"bottom"},
+    {"face":"ACTOR_PARTY_LEADER", "toward":"ACTOR_CAER_REGISTRAR"},
+    {"say":"ACTOR_PARTY_LEADER", "msg":"MsgCaerTestimonyReply", "window":"bottom"},
+    {"say":"ACTOR_CAER_REGISTRAR", "msg":"MsgCaerTestimonyRegistrar", "window":"bottom"},
+    {"face":"ACTOR_CAER_REGISTRAR", "dir":"SOUTH"},
+    {"face":"ACTOR_CAER_WITNESS", "toward":"ACTOR_PARTY_LEADER"}
+  ]
+}

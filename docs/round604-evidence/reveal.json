@@ -1,0 +1,131 @@
+{
+  "name": "R604 receiver reveal seeded diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraReceiver",
+    "entrance": 2,
+    "xz": [
+      264,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc",
+      "0xcfd",
+      "0xcff"
+    ],
+    "clear": [
+      "0xb41",
+      "0xb42",
+      "0xcfe"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "flags": {
+          "0xb41": 0,
+          "0xb42": 0
+        },
+        "actor_present": {
+          "9": true,
+          "10": false,
+          "11": false,
+          "12": false
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "receiver-offer"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb42": 1
+        },
+        "actor_present": {
+          "10": false,
+          "11": false,
+          "12": false
+        }
+      },
+      "press": "A",
+      "max": 60,
+      "wait": 0.9,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb41": 1,
+          "0xb42": 1
+        },
+        "actor_present": {
+          "9": true,
+          "10": false,
+          "11": false,
+          "12": false
+        }
+      }
+    },
+    {
+      "shot": "reward-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb41",
+          "0xb42"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "flags": {
+          "0xb41": 1,
+          "0xb42": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "9": true,
+          "10": false,
+          "11": false,
+          "12": false
+        }
+      }
+    },
+    {
+      "shot": "after-continue"
+    }
+  ]
+}

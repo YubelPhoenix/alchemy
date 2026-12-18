@@ -1,0 +1,67 @@
+{
+  "map": 280,
+  "source": "northwest tree crown",
+  "phases": [
+    {
+      "phase": 0,
+      "amount": -2,
+      "pixels": 301,
+      "bbox": [
+        58,
+        59,
+        87,
+        84
+      ]
+    },
+    {
+      "phase": 1,
+      "amount": -1,
+      "pixels": 135,
+      "bbox": [
+        61,
+        59,
+        84,
+        72
+      ]
+    },
+    {
+      "phase": 2,
+      "amount": 0,
+      "pixels": 0,
+      "bbox": null
+    },
+    {
+      "phase": 3,
+      "amount": 1,
+      "pixels": 135,
+      "bbox": [
+        62,
+        59,
+        85,
+        72
+      ]
+    },
+    {
+      "phase": 4,
+      "amount": 2,
+      "pixels": 301,
+      "bbox": [
+        59,
+        59,
+        88,
+        84
+      ]
+    }
+  ],
+  "new_tiles": 32,
+  "new_metatiles": 23,
+  "metadata_invariant": true,
+  "base_exact": true,
+  "all_phase_pairs_verified": true,
+  "palette_unchanged": true,
+  "source_hashes": {
+    "map.txt": "fba2bec781d200a484e404c7e6bce6f9f6ece4ce5fca1e6afd8989ee2b0246da",
+    "metatiles.tsv": "a1a154b89f5de29595836ccb32b81560b7170b1b43cf85187977d28bb9d657b0",
+    "tiles_b.png": "648bfb6ed90f0b1c5a875319252957278aca45fccac3f24525ec82dc779c9ba6"
+  }
+}

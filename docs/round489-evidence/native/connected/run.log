@@ -1,0 +1,1 @@
+{"scenario": "R489 connected four clue investigation", "ok": false, "error": "walk_to did not reach (88,184) within 3: (116.8,186.9)"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

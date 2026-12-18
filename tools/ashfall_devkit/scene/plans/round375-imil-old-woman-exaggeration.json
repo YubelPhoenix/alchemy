@@ -1,0 +1,14 @@
+{
+  "name": "R375_imil_old_woman_exaggeration",
+  "doc": "Existing scene branch only; parent owns actual flag/trigger selection and Mind Read presentation. Exact dialogue/actor review; no new scene.",
+  "actors": [
+    "ACTOR_OLD_WOMAN",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_OLD_WOMAN",
+      "msg": "MsgImilHesAlwaysExaggeratingThingsBut"
+    }
+  ]
+}

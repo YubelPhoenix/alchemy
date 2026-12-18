@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /tmp/ashfall; mkdir -p /tmp/r375/native; export ASHFALL_MGBA_HOST=/tmp/buildkit/mgba-headless/mgba_host
+for f in tools/ashfall_devkit/runner/scenarios/pass457/imil-recovery-{boy-before,boy-after,inn-retry,old-man-retry}.json tools/ashfall_devkit/runner/scenarios/pass459/round17-vault-revisit-cat-wife.json; do (n=$(basename "$f" .json); python tools/ashfall_devkit/runner/ashfall_runner.py "$f" --rom out/tbs-en/tbs-en.gba --elf out/tbs-en/tbs-en.elf --backend headless --base-save /tmp/r372-base-boot/native-save-13.sav --out "/tmp/r375/native/$n" > "/tmp/r375/native/$n.log" 2>&1; echo $? > "/tmp/r375/native/$n.exit") & done; wait

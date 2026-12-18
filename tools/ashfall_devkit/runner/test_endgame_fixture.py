@@ -42,3 +42,11 @@ def test_bad_fixture_inputs_fail_closed():
         generate(b'', {}, b'', level=99)
     with pytest.raises(ValueError, match='64 KiB'):
         generate(b'', {}, b'')
+
+
+def test_vault_profile_requires_early_level_and_one_venus_djinni():
+    for level, djinn in ((4, 1), (8, 1), (7, 2)):
+        with pytest.raises(ValueError, match='diagnostic range'):
+            generate(b'', {}, b'', level=level, djinn=djinn, vault=True)
+    with pytest.raises(ValueError, match='64 KiB'):
+        generate(b'', {}, b'', level=7, djinn=1, vault=True)

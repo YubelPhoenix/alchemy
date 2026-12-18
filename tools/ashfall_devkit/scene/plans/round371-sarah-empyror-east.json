@@ -1,0 +1,519 @@
+{
+  "name": "Tolbi_SarahEmpyrorEast",
+  "doc": "R371 post-Colosso Sarah contact; vacant Aja anchor; prediction pays off at Lalivero; east",
+  "actors": [
+    "ACTOR_TOLBI_SARAH",
+    "ACTOR_TOLBI_EMPYROR",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "map": "Field_Map122",
+  "beats": [
+    {
+      "camera": [
+        256,
+        332
+      ]
+    },
+    {
+      "walk": "ACTOR_TOLBI_SARAH",
+      "to": [
+        216,
+        288
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        248,
+        272
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorName",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_TOLBI_EMPYROR",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorQuestion",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorLimit",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_EMPYROR",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahEmpyrorIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorPurpose",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorSarah",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahEmpyrorIsaacEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorSarahEnd",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        248,
+        256
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_SARAH",
+      "to": [
+        232,
+        296
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "dir": "SOUTH",
+      "frames": 0
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_TOLBI_SARAH": [
+        232,
+        296
+      ],
+      "ACTOR_TOLBI_EMPYROR": [
+        264,
+        296
+      ],
+      "ACTOR_PARTY_LEADER": [
+        280,
+        296
+      ]
+    },
+    "clearance_px": 10,
+    "speaker_safe_rects": {
+      "4": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "6": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "8": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "10": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "12": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "14": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "16": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "18": [
+        144,
+        240,
+        368,
+        384
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_TOLBI_SARAH": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_TOLBI_EMPYROR": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "1": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -104,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "2": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -104,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_TOLBI_EMPYROR"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "4": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH",
+          "ACTOR_TOLBI_EMPYROR",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            -8,
+            -25,
+            40
+          ]
+        ]
+      },
+      "6": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH",
+          "ACTOR_TOLBI_EMPYROR",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            -8,
+            65,
+            40
+          ]
+        ]
+      },
+      "8": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH",
+          "ACTOR_TOLBI_EMPYROR",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            -8,
+            -25,
+            40
+          ]
+        ]
+      },
+      "10": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH",
+          "ACTOR_TOLBI_EMPYROR",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            -8,
+            -25,
+            40
+          ]
+        ]
+      },
+      "12": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH",
+          "ACTOR_TOLBI_EMPYROR",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            -8,
+            -25,
+            40
+          ]
+        ]
+      },
+      "14": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH",
+          "ACTOR_TOLBI_EMPYROR",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            -8,
+            65,
+            40
+          ]
+        ]
+      },
+      "16": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH",
+          "ACTOR_TOLBI_EMPYROR",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            -8,
+            -25,
+            40
+          ]
+        ]
+      },
+      "18": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH",
+          "ACTOR_TOLBI_EMPYROR",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            -8,
+            65,
+            40
+          ]
+        ]
+      },
+      "19": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -104,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_TOLBI_EMPYROR"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "20": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -104,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_TOLBI_SARAH"
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  }
+}

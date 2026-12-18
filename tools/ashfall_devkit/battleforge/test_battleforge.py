@@ -116,3 +116,44 @@ def test_align_catches_the_round86_native_defect(monkeypatch, data):
 def test_align_skull_mage_anchor_is_its_measured_feet():
     r = alignment.measure(508, alignment.metadata(), alignment.frame_sources()[508])
     assert r['rest_foot_margin'] == 0 and r['adjust_y'] == 2
+
+@pytest.mark.parametrize('row', [-1, 256, '256', 'arbitrary_symbol'])
+def test_formation_rejects_bad_native_member(row):
+    with pytest.raises(ValueError):
+        bf.formation_c(420, [(row, 1, 1)], 'invalid')
+
+
+def test_proposal_refuses_overflow_and_negative_row(data):
+    for row, level in [(-1, 20), (37, 100), (37, 0)]:
+        with pytest.raises(ValueError):
+            bf.propose(row, level, data=data)
+    with pytest.raises(ValueError):
+        bf.propose(37, 25, row=256, data=data)
+
+
+def test_estimate_rejects_dead_party_and_flags_focused_risk(data):
+    party={'members':[dict(name='A', level=20,hp=100,atk=100,agi=100,**{'def':30}),
+                      dict(name='B', level=20,hp=400,atk=100,agi=100,**{'def':100})]}
+    enemy=dict(hp=1000,level=25,atk=200,agi=50,turns=2,hpRegen=500,**{'def':30})
+    r=bf.estimate(None,party,data,enemy)
+    assert r['focused_burst_share']>r['enemy_round_share_of_weakest']
+    assert r['regeneration_warning']
+    party['members'][0]['hp']=0
+    with pytest.raises(ValueError):
+        bf.estimate(None,party,data,enemy)
+
+
+def test_recorded_parties_by_level(data):
+    assert [p['level'] for p in bf.parties()] == sorted(p['level'] for p in bf.parties())
+    assert bf.party_for('9')['level'] == 8 and bf.party_for(99)['level'] == 35
+    for p in bf.parties():
+        assert (Path(bf.__file__).resolve().parents[3] / p['source']).is_file()
+    one, two = bf.levels([(188, 1)], data), bf.levels([(188, 2)], data)
+    assert all(b['rounds_to_fell'] == round(2 * a['rounds_to_fell'], 1) for a, b in zip(one, two))
+    assert [r['rounds_to_fell'] for r in one] == sorted((r['rounds_to_fell'] for r in one), reverse=True)
+
+
+def test_a_whole_formation_is_weighed(data):
+    group = next(i for i, f in enumerate(data['formations']) if sum(f['fields'].get('maximumCounts') or [0]) > 2)
+    foes = bf.formation_foes(group, data)
+    assert sum(n for _, n in foes) > 2 and bf.levels(foes, data)[0]['rounds_to_fell'] >= bf.levels(foes[:1], data)[0]['rounds_to_fell']

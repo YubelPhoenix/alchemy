@@ -1,0 +1,45 @@
+# Round 382 — Narrative tracker reconciliation
+
+Game-source baseline: `327d707c40dae1486df89530c61ee4d0c4302cd5` (R381). R382 is documentation/tracking only; no new game implementation, new acceptance, ROM build or native test claimed. Author requested tracker update and then to await next direction. Development freeze remains active. Existing ownership, protected canon, author natural mandatory runs, and no-main-merge rule remain unchanged. Official historical pass counters are intentionally unchanged.
+
+## Reconciled source history and evidence
+
+| Round | Source | Work and evidence |
+|---|---|---|
+| 375 | `0faeddf4ff` | 29 existing revisions (23 exact vanilla restorations); Vale/Goma/Vault/Imil and Mia reasoning. Narrativeforge static pass; 5 Eventforge excerpts. 48 host passes, 1 xfail; 4/5 seeded native scenarios. Old-man Mind Read target failure, post-fountain silhouettes and unexpected bottom UI remain open. Early campaign emotional contrast and Mercury payoff improved; no full route or acceptance. [Evidence](ashfall-round375-early-editorial.md) |
+| 376 | `ced1c4ee01` | 17 existing revisions (2 vanilla restorations); Xian/Altin/Kalay relief and cadence. Narrativeforge static pass, 5 Eventforge excerpts; 59 host passes, 2 xfails; 5 native scenarios pass after correcting missing-ticket fixture. Dark crew sprites and earlier Imil defects remain open. Existing orchard choice and relief gates retained; no new flags or encounters. [Evidence](ashfall-round376-xian-altin-kalay-editorial.md) |
+| 377 | `954129b602` | 20 existing revisions (10 vanilla restorations); Lama, Lamakan, Tolbi and Gondowan. Dialogue pages 34 to 23. Narrativeforge static pass, 4 Eventforge excerpts; 25 host passes, 2 failures in unchanged material; 6 native passes, 1 obsolete detour attempt failed. Ash Jenna and Sarah exchanges tightened; choice mechanics retained, full cinematic review open. [Evidence](ashfall-round377-lama-tolbi-editorial.md) |
+| 378 | `3faee59056` | 23 existing revisions (16 vanilla restorations); Colosso, Babi and Sheba. Narrativeforge static pass, 3 Eventforge excerpts; 21 host passes, 5 seeded native passes. Individual Colosso/Babi line readback and guard framing remain open. Altmiller core puzzle unchanged; Sheba consent and Sarah response retained. [Evidence](ashfall-round378-babi-colosso-editorial.md) |
+| 379 | `3faee59056` (audit only) | Audit only at R378 source; 13,674 entries scanned, 1,594 heuristic candidates, 177 containing cannot, 31 recently changed entries flagged. Narrativeforge static pass; 7 existing Eventforge excerpts checked/generated. No game source change or native acceptance. Contextual spoken-dialogue review mandated; candidates include technical/vanilla/emphatic language. [Evidence](round379-evidence/summary.json) |
+| 380 | `d9ac25a285` | 94 existing revisions; 78 unnecessary cannot instances corrected. 19 of 31 recent candidates changed, 12 retained deliberately. 1,503 remaining broad candidates, 99 cannot. Narrativeforge static pass, 8 Eventforge plans (one existing shot contract, seven excerpts), 23 host passes/1 xfail, 6 seeded native passes/73 steps. Prior character and progression gates unchanged; only selected revised lines visually verified. [Evidence](ashfall-round380-spoken-dialogue.md) |
+| 381 | `327d707c40` | 72 existing revisions; 1,436 broad candidates, 1,079 modified/new unprotected dialogue-range candidates, 85 cannot. Narrativeforge static pass, 5 Eventforge plans (3 existing full plans, 2 excerpts); 25 host passes, 5 failures reproduced on R380; 7 seeded native passes/86 steps. Suhalla, Lalivero, Sarah, Kegare, Varethia and High Empyror voice work; preserve 21/21 pairs, 41 indexed encounter groups, 75 beats. Venus and optional-region review outstanding. [Evidence](ashfall-round381-narrative-remediation.md) |
+
+## Current N1–N9 editorial closure board
+
+These are the nine concerns in the current freeze, not a renumbering or retirement of older historical findings. Every issue remains open; targeted repairs are retained but no whole-story literary or natural acceptance inferred.
+
+| Concern | State and evidence | Remaining work |
+|---|---|---|
+| N1 — Relentless bleakness | Open. R373, R375–378 localized tonal restoration; whole-region literary review remains. | Restore contextual warmth, humor, ordinary life, relief and contrast across complete existing routes; review optional regions and transitions. |
+| N2 — Indistinct character voices / natural speech | Open. R372 Heart and R375–381 editorial work; 166 dedicated R380–381 revisions; candidates are not all defects. | Review complete spoken exchanges and individual character voices; triage 1,079 remaining modified/new unprotected dialogue-range candidates; preserve intentional formality and protected canon. |
+| N3 — Repetition | Open. R346 Wraith fix and R373, R376–381 targeted edits retained; complete exchange review remains. | Audit adjacent exchanges and cross-region repeated arguments, stock phrases, revelations and exposition; remove genuine redundancy without losing needed information. |
+| N4 — Paperwork-driven storytelling | Open. R373 hearing split and R376 cargo wording; prior Eldermere/Dunrath material consequences retained. | Review existing Varethia and administrative quests against visible actions, environmental evidence and human consequences; preserve earned gates. |
+| N5 — Superficial choices | Open. R373 named/sealed hearing and R374 Heart confidentiality materially differentiated; wider choice audit and earned routes open. | Inventory existing choices; verify distinct meaningful persistent consequences, both branches, independent paths and save/reload; do not add mandatory gates. |
+| N6 — Isolated antagonists | Open. All 21 principal pairs indexed; R374 consequence and R377–381 localized dialogue work; full arc and broader coverage review remain. | Review significance, emotional progression and earned callbacks in existing 21/21 principal relationships; do not add pairings by quota. |
+| N7 — Mystery without payoff | Open. R373 convergence/evidence and R374 Heart clue; Imil recovery/Babi setup and existing late-campaign work; full payoff review open. | Review late Venus ending and existing optional discoveries for meaningful partial answers and consequences; preserve concealed identity, foreknowledge and pursuit gap. |
+| N8 — Pacing | Open. R375–381 selected dialogue compression; generated excerpts and seeded diagnostics not full cinematic/natural review. | Review complete exchanges, scene density, event delivery and connected chronological pacing, including Venus and optional routes. Author exclusively owns natural mandatory playthrough. |
+| N9 — Vanilla dependence | Open. R373 and R375–378 exact restorations; whole-campaign seam review remains. | Compare existing rewritten dialogue with original Golden Sun; restore weaker paraphrases while retaining distinct Ashfall identity and purposeful deviations. |
+
+## Dialogue scan evidence
+
+R379 scanned 13,674 catalogue entries, finding 1,594 heuristic candidates (177 containing cannot); R380 1,503 (99 cannot), R381 1,436 (85 cannot). At R381, 1,079 are modified/new unprotected dialogue-range candidates. Counts are candidates, not confirmed defects; avoid blanket replacement. R380–381 contain 166 implemented dialogue revisions, not 166 uniquely closed literary findings. R379 source was unchanged. Its actual scan, summary, seven generated/check excerpts and Narrativeforge result are preserved in `round379-evidence/`.
+
+## Narrativeforge 2.0 proposal — NOT STARTED; awaiting author direction
+
+Proposed upgrade of existing Narrativeforge, not a replacement or a new standalone forge. Proposed capabilities: speech, character voice, complete conversation reconstruction, repetition, emotional range, exposition, continuity and knowledge boundaries, pacing, setup/payoff, choice/consequence, vanilla comparison, and dramatic integration with Eventforge. Proposed workflow: source-backed triage -> contextual human/editorial decisions -> protected exact-delta checks -> real Eventforge staging/branch verification -> native mGBA evidence -> tracker. No automatic rewriting, literary acceptance score, protected-canon change or tooling implementation in this round. The proposal is recorded only; author will provide next instructions.
+
+## Outstanding verification and safeguards
+
+Retain R375 Mind Read target failure and seeded silhouette/bottom-UI anomalies, R376 dark crew sprite review and fixture retry, R377 obsolete detour attempt and two older host failures, R378 unverified individual Colosso/Babi pages and partial guard occlusion, R380 expected failure and limited visual coverage, R381 five inherited host failures and seeded-only scope. Existing Eventforge generated excerpts are not integrated replacements or full motion proof. All earlier raw reports remain intact. No claim that all narrative dialogue or cinematics are verified. No closure until evidence and author acceptance.
+
+Next action: await author instruction; no unrelated development or proposed tooling implementation.

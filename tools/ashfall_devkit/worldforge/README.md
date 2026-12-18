@@ -167,3 +167,32 @@ region (the berth stays water), the Gaia Falls interior-basin gate. Seed 0: 0 cu
 1,850 landings before and after, interior upper layer 0.0 -> 0.54, encounter region 0. Output: before/after
 pictures, report.json, edits.json, blocks.original/blocks.candidate. Applying it is GPT's and Raven's call.
 Open: rivers end at the protected coast (a river mouth would change the registered coastline).
+
+## Regional site contracts (R281, read-only)
+
+The legacy `sites PLAN` review is unchanged for existing proposal files. Opt in
+with `"regional_contract": {"schema": 1, "modeled_contact_radius_px": 24}`.
+The radius is a user-authored planning assumption, **not** a measured native
+sprite/leader reach. All coordinates must be four-pixel aligned. The four-way
+walking model measures from each return position to the first safe contact
+cell at every proposed site (including the existing port); it excludes other
+modeled contact zones, overlap and immediate return retriggers. Unknown terrain
+and non-conservative collision classes remain blocked. No diagonal/native
+travel is claimed.
+
+The review fingerprints rendered RGBA icon pixels independently of PNG file
+metadata, checks binary transparency and warns on canvas-edge contact. The
+source audit compares proposed map rows and local entrance IDs against authored
+Northroad tables, reports literal inbound/outbound/return records, and counts
+ordinary world actor templates under the source-default naval switches against
+the fixed contact actor range. This is not a general C parser, compiler, actor
+allocator, trigger proof or permission to reclaim slots. Conditional exit
+records, actual trigger conditions, sprite registration, pause markers, visited
+flags and native Save/Continue require separate review. Unsupported table
+syntax is not approved by the audit. Missing/invalid proposals are rejected;
+regional review always remains review-required (exit 2) unless rejected (exit
+1). Legacy static passes retain exit 0. Forge Review binds the source resource
+hashes and does not promote regional review to a static pass.
+
+Reproduce: `python tools/ashfall_devkit/worldforge/worldforge.py sites docs/round281-evidence/Varethia-Regional-Contract.json`.
+No terrain, coast, actors, scene tables, or compiled icons are edited.

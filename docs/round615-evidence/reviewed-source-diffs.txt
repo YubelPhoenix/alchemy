@@ -1,0 +1,476 @@
+
+### SuhallaDesert_HeartRoadContact ['heart-desert-contact'] old 7bd88e5c68
+--- 
+
++++ 
+
+@@ -9,9 +9,9 @@
+
+   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 0);
+   Event_SetMessageId(MsgWeyardHeartRoadContact);
+-  SuhallaDesert_HeartSays();
++  SuhallaDesert_HeartSays(0);
+   Event_SetMessageId(MsgWeyardHeartRoadIodem);
+   Event_ShowMessageThenWait(ACTOR_IODEM, 0, 20);
+   Event_SetMessageId(MsgWeyardHeartRoadThreat);
+-  SuhallaDesert_HeartSays();
++  SuhallaDesert_HeartSays(0);
+   Actor_FaceActor(ACTOR_IODEM, ACTOR_PARTY_LEADER, 0);
+   Event_SetMessageId(MsgWeyardHeartRoadWarnChoice);
+
+### SuhallaDesert_TalkToHeart ['heart-desert-duel', 'jezera-heart-desert', 'aja-heart-suhalla', 'heart-kegare-suhalla'] old 7bd88e5c68
+--- 
+
++++ 
+
+@@ -9,35 +9,36 @@
+
+   Event_Start();
+   GameFlag_Set(FLAG_DARK_HEART_MET);
+-  Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);
++  SuhallaDesert_FrameHeartDuel();
+   // Earlier introductions and the Rift establish a personal history.
+   recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
++      GameFlag_Get(FLAG_HEART_GONDOWAN_WON) ||
+       GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
+   if (recognized) {
+     Event_SetMessageId(MsgWeyardHeartDesertReunion);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+     Event_SetMessageId(MsgWeyardHeartDesertReunionIsaac);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgWeyardHeartDesertReunionFear);
+-    SuhallaDesert_HeartSays();
+-    SuhallaDesert_HeartSays();
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   } else {
+     // The brief road contact need not have included a personal introduction.
+     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ?
+         MsgWeyardHeartDesertRoadAgain : MsgDarkHeartShock);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+     Event_SetMessageId(MsgDarkHeartIsaacName);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgDarkHeartSameFace);
+-    SuhallaDesert_HeartSays();
+-    SuhallaDesert_HeartSays();
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   if (GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET)) {
+     Event_SetMessageId(MsgJezeraHeartRecall);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgJezeraHeartAnswer);
+     GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+-    Event_ShowMessageThenWait(ACTOR_DESERT_HEART, 0, 20);
++    Event_ShowMessageThenWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
+     Portrait_CloseWindow(0);
+     Portrait_CloseWindow(1);
+@@ -46,29 +47,29 @@
+
+   if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
+     Event_SetMessageId(MsgWeyardPairKalayDesertRecall);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+       Event_SetMessageId(MsgWeyardHeartSurveyPressure);
+-      SuhallaDesert_HeartSays();
++      SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+     }
+   } else if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+     Event_SetMessageId(MsgWeyardHeartIsaacMap);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+   }
+   if (GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY)) {
+     Event_SetMessageId(MsgWeyardTunnelDesertHeart);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   } else if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+     Event_SetMessageId(MsgWeyardSurveyDesertHeart);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   if (GameFlag_Get(FLAG_WEYARD_TUNNEL_DISTURBANCE)) {
+     Event_SetMessageId(MsgWeyardDisturbanceIsaac);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgWeyardDisturbanceHeartAnswer);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
+     Event_SetMessageId(MsgWeyardHeartReturnRecall);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     // A promise yields a private account; a refusal leaves the independent
+     // Survey evidence as Isaac's alternative. Neither bit means a legacy save.
+@@ -81,10 +82,10 @@
+
+       Event_SetMessageId(MsgWeyardHeartReturnAnswer);
+     }
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+     // Isaac witnessed her choice to investigate without her companion.
+     Event_SetMessageId(MsgWeyardHeartIndependenceQuestion);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgWeyardHeartIndependenceAnswer);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   // The road duel is optional and can precede Heart's desert encounter.
+@@ -92,11 +93,11 @@
+
+   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
+     Event_SetMessageId(MsgWeyardHeartRoadRecallIsaac);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgWeyardHeartRoadRecallAnswer);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   if (GameFlag_Get(FLAG_WEYARD_PAIR_BREAK)) {
+     Event_SetMessageId(MsgWeyardPairBreakDesert);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   // The earlier mandatory decision to alert Kalay has a later consequence.
+@@ -105,23 +106,23 @@
+
+       GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED)) {
+     Event_SetMessageId(MsgWeyardHeartPatrolIsaac);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgWeyardHeartPatrolAnswer);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   if (GameFlag_Get(FLAG_HEART_KEGARE_SUHALLA_MET)) {
+     Event_SetMessageId(MsgHeartKegareDesertRecall);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgHeartKegareDesertReply);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   if (GameFlag_Get(FLAG_AJA_HEART_SUHALLA_MET)) {
+     Event_SetMessageId(MsgAjaHeartRecallIsaac);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgAjaHeartRecallReply);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionSearch :
+       MsgWeyardHeartSearch);
+-  SuhallaDesert_HeartSays();
++  SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   // Isaac recalls her own investigation only if he heard about the map.
+   // Heart's search serves her survival, not a reconciliation with Isaac.
+@@ -129,7 +130,7 @@
+
+       GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+     Event_SetMessageId(MsgWeyardHeartMapLeverageIsaac);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   // Isaac can offer the physical survey findings without betraying Heart's
+@@ -138,14 +139,15 @@
+
+       GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+     Event_SetMessageId(MsgWeyardSurveyHeartEvidence);
+-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+     Event_SetMessageId(MsgWeyardSurveyHeartReply);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionReady :
+       MsgDarkHeartIsaacReady);
+-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
++  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+   // Do not replace an unrelated queued battle or commit a rejected request.
+   if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+       GameFlag_Get(FLAG_LINK_BATTLE)) {
++    Actor_WalkToAndWait(ACTOR_DESERT_HEART, HEART_X, HEART_Z);
+     Event_End();
+     return;
+@@ -158,4 +160,5 @@
+
+     gSaveBlock.special = oldSpecial;
+     gSaveBlock.battleMusic = oldMusic;
++    Actor_WalkToAndWait(ACTOR_DESERT_HEART, HEART_X, HEART_Z);
+     Event_End();
+     return;
+
+### SuhallaDesert_HeartAftermath ['heart-desert-duel'] old 7bd88e5c68
+--- 
+
++++ 
+
+@@ -6,14 +6,15 @@
+
+   Event_StartScreenTransition();
+   Event_WaitTransitionFrames();
++  SuhallaDesert_FrameHeartDuel();
+   Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+       GameFlag_Get(FLAG_DARK_RIFT_BEATEN)) ?
+       MsgWeyardHeartDesertReunionLost : MsgDarkHeartBeaten);
+-  SuhallaDesert_HeartSays();
+-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+-  SuhallaDesert_HeartSays();
+-  SuhallaDesert_HeartSays();
++  SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
++  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
++  SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
++  SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
+     Event_SetMessageId(MsgWeyardHeartAfterDefeatChoice);
+-    SuhallaDesert_HeartSays();
++    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+   }
+   Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+
+### UmbralRift_TalkToMystery ['rift-throne'] old f62800dfb5
+--- 
+
++++ 
+
+@@ -138,5 +138,10 @@
+
+   UmbralRift_Say(MsgDarkRiftPre042, ACTOR_RIFT_MYSTERY);
+   Event_WaitFrames(30);
+-  UmbralRift_Say(MsgDarkRiftPre047, ACTOR_MIA);
++  // Only the revised Mercury reunion establishes this fact on-screen.
++  // Legacy saves retain the original question rather than assume knowledge.
++  if (GameFlag_Get(FLAG_WEYARD_ALEX_DISCLOSED))
++    UmbralRift_Say(MsgWeyardRiftAlexFriend, ACTOR_MIA);
++  else
++    UmbralRift_Say(MsgDarkRiftPre047, ACTOR_MIA);
+   UmbralRift_Say(MsgDarkRiftPre048, ACTOR_RIFT_MYSTERY);
+   UmbralRift_Say(MsgDarkRiftPre049, ACTOR_RIFT_MYSTERY);
+
+### Suhalla_WitnessAjaCommand ['aja-commander-courtyard'] old f62800dfb5
+--- 
+
++++ 
+
+@@ -20,4 +20,10 @@
+
+     Event_ShowMessageAndWait(ACTOR_WEYARD_AJA,0);
+   }
++  if (GameFlag_Get(FLAG_AJA_KALAY_DUEL_WON)) {
++    Event_SetMessageId(MsgAjaKalayRoadRecall);
++    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
++    Event_SetMessageId(MsgAjaKalayRoadIsaac);
++    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
++  }
+   Event_SetMessageId(MsgWeyardSuhallaAja03);
+   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+
+### Lalivero_TalkToKegare ['jezera-kegare-lalivero', 'kegare-suhalla-road'] old 348ccb5515
+--- 
+
++++ 
+
+@@ -48,5 +48,11 @@
+
+     GameFlag_Set(FLAG_DARK_KEGARE_MET);
+     if (!staged) Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
+-    if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
++    if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
++        GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON)) {
++      Event_SetMessageId(MsgKegareRoadOpening);
++      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
++      Event_SetMessageId(MsgKegareRoadMia);
++      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
++    } else if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
+       Event_SetMessageId(MsgWeyardKegareReunionOpening);
+       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+
+### Lalivero_WitnessAjaExecution ['jezera-aja-lalivero'] old f62800dfb5
+--- 
+
++++ 
+
+@@ -1,6 +1,21 @@
+
+ static void Lalivero_WitnessAjaExecution(void) {
+   struct Actor *captain;
+-  if (GameFlag_Get(FLAG_WEYARD_AJA_EXECUTION_WITNESSED)) return;
++  s32 i;
++  if (GameFlag_Get(FLAG_WEYARD_AJA_EXECUTION_WITNESSED) ||
++      GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) ||
++      !Actor_GetById(ACTOR_WEYARD_AJA) || !Actor_GetById(ACTOR_WEYARD_CAPTAIN)) return;
+   Event_Start();
++  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(248), PIXELS(424));
++  Event_SpawnActorTemplates(sLaliveroCaptainActors, ACTOR_AJA_GUARD_WEST);
++  for (i = 1; i < 4; ++i) {
++    if (gFieldWork->tables[i] == sLaliveroCaptainActors) {
++      gFieldWork->tables[i] = 0;
++      break;
++    }
++  }
++  Event_StartScreenTransition();
++  Event_WaitTransitionFrames();
++  FieldCamera_MoveWithinMapBounds(PIXELS(232), -1, PIXELS(424), 1);
++  FieldCamera_WaitForArrival();
+   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
+   Actor_FaceActor(ACTOR_WEYARD_CAPTAIN, ACTOR_WEYARD_AJA, 0);
+@@ -11,9 +26,4 @@
+
+   Event_SetMessageId(MsgWeyardExecutionCaptain02);
+   Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN | SPEAKER_WINDOW_ABOVE, 0);
+-  if (GameFlag_Get(FLAG_JEZERA_AJA_LALIVERO_MET)) {
+-    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_CAPTAIN, 0);
+-    Event_SetMessageId(MsgJezeraAjaExecution);
+-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_RIGHT, 0);
+-  }
+   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 0);
+   // Eventforge: docs/aja/lalivero-round179-beats.json.
+@@ -46,6 +56,14 @@
+
+   Event_SetMessageId(MsgWeyardExecutionAja03);
+   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
+-  // Use the original wounded-soldier presentation. Soldier sheets do not
+-  // necessarily implement the party-only ANIM_COLLAPSE animation.
++  // Eventforge approved new exchange; existing argument is retained above.
++  Event_SetMessageId(MsgWeyardCaptainSeal);
++  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
++  Event_SetMessageId(MsgWeyardCaptainVoice);
++  Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN | SPEAKER_WINDOW_ABOVE, 0);
++  Event_SetMessageId(MsgWeyardCaptainDifficulty);
++  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
++  // Short forward strike and the existing wounded-soldier presentation.
++  Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(2), PIXELS(1));
++  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 208, 416);
+   Event_PlaySong(SE_HEAVY_IMPACT);
+   captain = Actor_GetById(ACTOR_WEYARD_CAPTAIN);
+@@ -54,14 +72,40 @@
+
+   captain->sprite->flags = 0;
+   captain->sprite->rotation = FACING_NORTH;
+-  Event_WaitFrames(30);
+-  Event_SetMessageId(MsgWeyardExecutionIsaacAfter);
+-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_RIGHT, 0);
++  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 216, 416);
++  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_AJA, 0);
++  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_LEADER_STRIDE);
++  Event_WaitFrames(12);
++  Actor_WalkToAndWait(ACTOR_AJA_GUARD_WEST, 232, 408);
++  Actor_WalkToAndWait(ACTOR_AJA_GUARD_EAST, 232, 432);
++  Actor_FaceActor(ACTOR_AJA_GUARD_WEST, ACTOR_PARTY_LEADER, 0);
++  Actor_FaceActor(ACTOR_AJA_GUARD_EAST, ACTOR_PARTY_LEADER, 0);
++  Event_SetMessageId(MsgWeyardCaptainGaret);
++  Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
++  Event_SetMessageId(MsgWeyardCaptainSoldier);
++  Event_ShowMessageAndWait(ACTOR_AJA_GUARD_WEST | SPEAKER_WINDOW_ABOVE, 0);
++  Actor_WalkToAndWait(ACTOR_MIA, 208, 432);
++  Actor_FaceActor(ACTOR_MIA, ACTOR_WEYARD_CAPTAIN, 0);
++  Event_SetMessageId(MsgWeyardCaptainMia);
++  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
++  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
++  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 248, 440);
++  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 192, 440);
++  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 192, 432);
++  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_CAPTAIN, 0);
++  Event_SetMessageId(MsgWeyardCaptainLast);
++  Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN | SPEAKER_WINDOW_ABOVE, 0);
+   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 0);
+-  Event_SetMessageId(MsgWeyardExecutionAjaAfter);
++  Event_SetMessageId(MsgWeyardCaptainChoice);
+   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
+-  if (GameFlag_Get(FLAG_WEYARD_AJA_SUPPLY_WITNESSED)) {
+-    Event_SetMessageId(MsgWeyardExecutionPalaceAfter);
+-    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
+-  }
++  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 216, 424);
++  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 104, 424);
++  Actor_SetPosition(ACTOR_WEYARD_AJA, PIXELS(-64), PIXELS(-64));
++  Actor_SetPosition(ACTOR_WEYARD_CAPTAIN, PIXELS(-64), PIXELS(-64));
++  Actor_ReleaseById(ACTOR_GARET);
++  Actor_ReleaseById(ACTOR_MIA);
++  Actor_ReleaseById(ACTOR_AJA_GUARD_WEST);
++  Actor_ReleaseById(ACTOR_AJA_GUARD_EAST);
++  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(248), PIXELS(424));
++  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+   GameFlag_Set(FLAG_WEYARD_AJA_EXECUTION_WITNESSED);
+   Event_End();
+
+### MogallForest_MeetKegare ['kegare-imil-glimpse'] old 759241aa97
+--- 
+
++++ 
+
+@@ -2,4 +2,29 @@
+
+   if (!MogallForest_ShouldMeetKegare()) return;
+   Event_Start();
++  if (gSaveBlock.entrance == MOGALL_FOREST_SIGN_AFTER_KEGARE &&
++      gSaveBlock.sequenceResult == 1) {
++    Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(160), PIXELS(72));
++    Actor_SetPosition(ACTOR_MIA, PIXELS(136), PIXELS(80));
++    Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_NORMAL);
++    Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_NORMAL);
++    Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_MIA, 0);
++    Actor_FaceActor(ACTOR_MIA, ACTOR_WEYARD_KEGARE_FOREST, 0);
++    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE_FOREST, 0);
++    Event_StartScreenTransition();
++    Event_WaitTransitionFrames();
++    Event_SetMessageId(MsgKegareMogallWon);
++    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_FOREST | SPEAKER_WINDOW_ABOVE, 0);
++    Event_SetMessageId(MsgKegareMogallMiaAfter);
++    Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
++    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_FOREST, 216, 72);
++    Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
++    Event_WaitFrames(12);
++    Event_SetMessageId(MsgKegareMogallIsaacAfter);
++    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
++    GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY);
++    MogallForest_FinishKegare();
++    Event_End();
++    return;
++  }
+   Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(216), PIXELS(72));
+   Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
+@@ -42,13 +67,18 @@
+
+   Event_SetMessageId(MsgWeyardEarlyKegare3);
+   Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
+-  /* Retreat into the eastern tree line and shed the visible likeness. */
+-  Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_FOREST, 216, 72);
+-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
+-  Event_WaitFrames(12);
+-  GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY);
+-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_HIDDEN);
+-  Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(-64), PIXELS(-64));
+-  Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_HIDDEN);
+-  Actor_SetPosition(ACTOR_MIA, PIXELS(-64), PIXELS(-64));
++  Event_SetMessageId(MsgKegareMogallThreat);
++  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_FOREST | SPEAKER_WINDOW_ABOVE, 0);
++  Event_SetMessageId(MsgKegareMogallMiaBefore);
++  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
++  // Only the victory arrival completes this encounter. Native defeat sends
++  // the player to the title screen; Continue permits a fresh attempt.
++  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_KEGARE_MOGALL, 0);
++  gSaveBlock.sequenceResult = 0;
++  gSaveBlock.battleMusic = MUS_BOSS_BATTLE;
++  gSaveBlock.special = (u16)(s32)&ResourceId_MogallForestBackdrop;
++  Event_SetAfterBattleDestination((s32)&SceneId_MogallForestSign,
++                                  MOGALL_FOREST_SIGN_AFTER_KEGARE);
++  Event_SetDefeatDestination(-1, -1);
++  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+   Event_End();
+ }

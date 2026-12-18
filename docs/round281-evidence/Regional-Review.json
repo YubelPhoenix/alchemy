@@ -1,0 +1,402 @@
+{
+  "status": "review_required",
+  "problems": [],
+  "sites": [
+    {
+      "slug": "eldermere",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    },
+    {
+      "slug": "caer-vareth",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    },
+    {
+      "slug": "dunrath-citadel",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    },
+    {
+      "slug": "hollow-crown",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    },
+    {
+      "slug": "sepulcher-of-kings",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    }
+  ],
+  "source_table_sha256": "9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f",
+  "clearance_px": 8,
+  "omitted_samples": 0,
+  "resource_hashes": {
+    "games/tbs/src/map/world/blocks.tsv": "9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f",
+    "games/tbs/src/map/default/metatiles.tsv": "3c3715686650e67f78c9a48231e705c06bdd93a39ae8d1abe66ae3c1ab28a262",
+    "games/tbs/src/map/default/collision.txt": "f2c7656a6349395c7a5ffdc1d81aed1c96736fdb5d3ab747e25071132b85bd5c",
+    "games/tbs/src/scene/world_map.c": "e9a0389e5f120868ffb27a3d52f6f6ac0c40991640a5b26c96469f69a26c9521",
+    "games/tbs/src/scene/northroad_scene_tables.inc": "7ffae513edf5b452fa182fe3be010c46f0aae3c01a71c549e200ed964c6ae4ea",
+    "games/tbs/src/field/scenes.s": "9f680a95d5e4877844a87c1d880afec48d37efc42730f6b6165a0a8212b2b30f",
+    "games/tbs/include/scene_tables.h": "df8d47cb6cf910323980e0252ad49f29c3350d88e9bf605a7b879cdddf910907",
+    "games/tbs/include/ashfall_naval_pilot.h": "71d6ff82203f4ff4ffc984d205b2939883441389d263d93d39c76a372aa79d8c",
+    "docs/maritime-redevelopment/round221/icons/eldermere.png": "002ef7a635e42b60eea83cbd03c3ecdc3c160098b1df90cbfb87819942eac3fd",
+    "docs/maritime-redevelopment/round221/icons/caer-vareth.png": "04084ac3f16e5f72e3f594f35bf2680903d544f4e42ddea2e3ffcfe1878a74b1",
+    "docs/maritime-redevelopment/round221/icons/dunrath-citadel.png": "73077a5dcc90f3fd7f496c263584c8ad52d2ca671c1130e9d2ad1f5423d524aa",
+    "docs/maritime-redevelopment/round221/icons/hollow-crown.png": "96bff85e2748acc736c4284b8833991ca275ea50b7f1920f7312251b9d4334a4",
+    "docs/maritime-redevelopment/round221/icons/sepulcher-of-kings.png": "b1d12dbb211057d940cb91df6a9ff391a04236ff8bf4cc5ad84683883d89ba83"
+  },
+  "port_component": 1,
+  "native_verified": false,
+  "pending": [
+    "Claude geography approval",
+    "actor/sprite allocation",
+    "trigger extents and safe return",
+    "reciprocal scene exit",
+    "pause marker and visited flags",
+    "native traversal and save/continue"
+  ],
+  "regional_review": {
+    "status": "review_required",
+    "problems": [],
+    "blockers": [
+      "insufficient append-only world contact actor slots; coordinate allocation",
+      "reciprocal source table records missing or mismatched"
+    ],
+    "warnings": [
+      "eldermere: icon touches canvas edge; artist review required",
+      "caer-vareth: icon touches canvas edge; artist review required",
+      "dunrath-citadel: icon touches canvas edge; artist review required",
+      "hollow-crown: icon touches canvas edge; artist review required",
+      "sepulcher-of-kings: icon touches canvas edge; artist review required"
+    ],
+    "route_review": {
+      "radius_px": 24,
+      "radius_basis": "authored hypothetical Manhattan contact radius; not native",
+      "routes": [
+        {
+          "origin": "port",
+          "destination": "port",
+          "distance_px": 16
+        },
+        {
+          "origin": "port",
+          "destination": "eldermere",
+          "distance_px": 284
+        },
+        {
+          "origin": "port",
+          "destination": "caer-vareth",
+          "distance_px": 1280
+        },
+        {
+          "origin": "port",
+          "destination": "dunrath-citadel",
+          "distance_px": 940
+        },
+        {
+          "origin": "port",
+          "destination": "hollow-crown",
+          "distance_px": 2324
+        },
+        {
+          "origin": "port",
+          "destination": "sepulcher-of-kings",
+          "distance_px": 1812
+        },
+        {
+          "origin": "eldermere",
+          "destination": "port",
+          "distance_px": 320
+        },
+        {
+          "origin": "eldermere",
+          "destination": "eldermere",
+          "distance_px": 20
+        },
+        {
+          "origin": "eldermere",
+          "destination": "caer-vareth",
+          "distance_px": 1504
+        },
+        {
+          "origin": "eldermere",
+          "destination": "dunrath-citadel",
+          "distance_px": 1164
+        },
+        {
+          "origin": "eldermere",
+          "destination": "hollow-crown",
+          "distance_px": 2548
+        },
+        {
+          "origin": "eldermere",
+          "destination": "sepulcher-of-kings",
+          "distance_px": 1676
+        },
+        {
+          "origin": "caer-vareth",
+          "destination": "port",
+          "distance_px": 1276
+        },
+        {
+          "origin": "caer-vareth",
+          "destination": "eldermere",
+          "distance_px": 1424
+        },
+        {
+          "origin": "caer-vareth",
+          "destination": "caer-vareth",
+          "distance_px": 20
+        },
+        {
+          "origin": "caer-vareth",
+          "destination": "dunrath-citadel",
+          "distance_px": 280
+        },
+        {
+          "origin": "caer-vareth",
+          "destination": "hollow-crown",
+          "distance_px": 1064
+        },
+        {
+          "origin": "caer-vareth",
+          "destination": "sepulcher-of-kings",
+          "distance_px": 2264
+        },
+        {
+          "origin": "dunrath-citadel",
+          "destination": "port",
+          "distance_px": 936
+        },
+        {
+          "origin": "dunrath-citadel",
+          "destination": "eldermere",
+          "distance_px": 1084
+        },
+        {
+          "origin": "dunrath-citadel",
+          "destination": "caer-vareth",
+          "distance_px": 360
+        },
+        {
+          "origin": "dunrath-citadel",
+          "destination": "dunrath-citadel",
+          "distance_px": 20
+        },
+        {
+          "origin": "dunrath-citadel",
+          "destination": "hollow-crown",
+          "distance_px": 1404
+        },
+        {
+          "origin": "dunrath-citadel",
+          "destination": "sepulcher-of-kings",
+          "distance_px": 2604
+        },
+        {
+          "origin": "hollow-crown",
+          "destination": "port",
+          "distance_px": 2320
+        },
+        {
+          "origin": "hollow-crown",
+          "destination": "eldermere",
+          "distance_px": 2468
+        },
+        {
+          "origin": "hollow-crown",
+          "destination": "caer-vareth",
+          "distance_px": 984
+        },
+        {
+          "origin": "hollow-crown",
+          "destination": "dunrath-citadel",
+          "distance_px": 1324
+        },
+        {
+          "origin": "hollow-crown",
+          "destination": "hollow-crown",
+          "distance_px": 20
+        },
+        {
+          "origin": "hollow-crown",
+          "destination": "sepulcher-of-kings",
+          "distance_px": 1252
+        },
+        {
+          "origin": "sepulcher-of-kings",
+          "destination": "port",
+          "distance_px": 1832
+        },
+        {
+          "origin": "sepulcher-of-kings",
+          "destination": "eldermere",
+          "distance_px": 1660
+        },
+        {
+          "origin": "sepulcher-of-kings",
+          "destination": "caer-vareth",
+          "distance_px": 2264
+        },
+        {
+          "origin": "sepulcher-of-kings",
+          "destination": "dunrath-citadel",
+          "distance_px": 2604
+        },
+        {
+          "origin": "sepulcher-of-kings",
+          "destination": "hollow-crown",
+          "distance_px": 1332
+        },
+        {
+          "origin": "sepulcher-of-kings",
+          "destination": "sepulcher-of-kings",
+          "distance_px": 20
+        }
+      ],
+      "problems": [],
+      "walkable_safe_samples": 69893
+    },
+    "source_review": {
+      "default_switches": {
+        "ASHFALL_NAVAL_EASTERN": true,
+        "ASHFALL_NAVAL_CAMPAIGN_DRAFT": true
+      },
+      "actor_budget": {
+        "first": 8,
+        "last": 65,
+        "capacity": 58,
+        "ordinary_templates": 58,
+        "unused_append_slots": 0,
+        "requested_additional": 5,
+        "append_only_shortfall": 5
+      },
+      "sites": [
+        {
+          "slug": "eldermere",
+          "local_map_matches": true,
+          "local_entrance_exists": true,
+          "inbound_exit_tokens": [],
+          "outbound_exit_tokens": [],
+          "matching_return_records": [],
+          "reciprocal_table_records": false,
+          "trigger_registration": "unverified",
+          "native_verified": false
+        },
+        {
+          "slug": "caer-vareth",
+          "local_map_matches": true,
+          "local_entrance_exists": true,
+          "inbound_exit_tokens": [],
+          "outbound_exit_tokens": [],
+          "matching_return_records": [],
+          "reciprocal_table_records": false,
+          "trigger_registration": "unverified",
+          "native_verified": false
+        },
+        {
+          "slug": "dunrath-citadel",
+          "local_map_matches": true,
+          "local_entrance_exists": true,
+          "inbound_exit_tokens": [],
+          "outbound_exit_tokens": [],
+          "matching_return_records": [],
+          "reciprocal_table_records": false,
+          "trigger_registration": "unverified",
+          "native_verified": false
+        },
+        {
+          "slug": "hollow-crown",
+          "local_map_matches": true,
+          "local_entrance_exists": true,
+          "inbound_exit_tokens": [],
+          "outbound_exit_tokens": [],
+          "matching_return_records": [],
+          "reciprocal_table_records": false,
+          "trigger_registration": "unverified",
+          "native_verified": false
+        },
+        {
+          "slug": "sepulcher-of-kings",
+          "local_map_matches": true,
+          "local_entrance_exists": true,
+          "inbound_exit_tokens": [],
+          "outbound_exit_tokens": [],
+          "matching_return_records": [],
+          "reciprocal_table_records": false,
+          "trigger_registration": "unverified",
+          "native_verified": false
+        }
+      ],
+      "missing_reciprocal_records": 5,
+      "problems": [],
+      "source_hashes": {
+        "games/tbs/src/scene/world_map.c": "e9a0389e5f120868ffb27a3d52f6f6ac0c40991640a5b26c96469f69a26c9521",
+        "games/tbs/src/scene/northroad_scene_tables.inc": "7ffae513edf5b452fa182fe3be010c46f0aae3c01a71c549e200ed964c6ae4ea",
+        "games/tbs/src/field/scenes.s": "9f680a95d5e4877844a87c1d880afec48d37efc42730f6b6165a0a8212b2b30f",
+        "games/tbs/include/scene_tables.h": "df8d47cb6cf910323980e0252ad49f29c3350d88e9bf605a7b879cdddf910907",
+        "games/tbs/include/ashfall_naval_pilot.h": "71d6ff82203f4ff4ffc984d205b2939883441389d263d93d39c76a372aa79d8c"
+      },
+      "note": "Source-default ordinary table only; no slot reclamation, conditional trigger or compiled actor proof."
+    },
+    "icons": [
+      {
+        "slug": "eldermere",
+        "visible_pixels": 593,
+        "transparent_pixels": 431,
+        "partial_alpha_pixels": 0,
+        "visual_sha256": "f449fe44c5cfe3c5c37af5b26382f3f22f292a5cbd4651a93a2ce9efcc2443f3",
+        "touches_canvas_edge": true
+      },
+      {
+        "slug": "caer-vareth",
+        "visible_pixels": 657,
+        "transparent_pixels": 367,
+        "partial_alpha_pixels": 0,
+        "visual_sha256": "6b927a60f1aca199ce4f4b6d54049fa896d332f5dc1847328441d627de0436af",
+        "touches_canvas_edge": true
+      },
+      {
+        "slug": "dunrath-citadel",
+        "visible_pixels": 601,
+        "transparent_pixels": 423,
+        "partial_alpha_pixels": 0,
+        "visual_sha256": "d3df3b75b67727cd28f5881ddb8a810b8771a59b2f1011cb0c6fa3b6ffb7bc3f",
+        "touches_canvas_edge": true
+      },
+      {
+        "slug": "hollow-crown",
+        "visible_pixels": 500,
+        "transparent_pixels": 524,
+        "partial_alpha_pixels": 0,
+        "visual_sha256": "6f471cb810a9e3f2f240711a713ea6cbdd1041ee4c9f0f5fbba7fa07f6d18f5c",
+        "touches_canvas_edge": true
+      },
+      {
+        "slug": "sepulcher-of-kings",
+        "visible_pixels": 462,
+        "transparent_pixels": 562,
+        "partial_alpha_pixels": 0,
+        "visual_sha256": "6db50ba228b3b2885d5e5486734377e4a63934aaf35b3eb5f52bdd8254388cb5",
+        "touches_canvas_edge": true
+      }
+    ],
+    "native_verified": false
+  }
+}

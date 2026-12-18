@@ -1,0 +1,52 @@
+{
+  "status": "source_bound",
+  "policy": {
+    "schema": 1,
+    "scene": "ObservatoryExteriorHall",
+    "actor_reserve": 10,
+    "sprite_reserve": 10,
+    "animation_reserve": 10,
+    "cache_reserve": 8,
+    "vram_reserve": 136,
+    "cosmetic_extra_blocks": 16,
+    "contiguous_extra_blocks": 8,
+    "effects": [
+      {
+        "name": "DUST",
+        "sprite": 222,
+        "tier": "cosmetic"
+      },
+      {
+        "name": "MOTE",
+        "sprite": 285,
+        "tier": "cosmetic"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "DUST",
+      "sprite": 222,
+      "tier": "cosmetic",
+      "width": 16,
+      "height": 16,
+      "blocks": 4,
+      "art_sha256": "31d220be2fe4bd39b9eb79b1369fef149a2c6d658477bf27ace50d05d6d874da",
+      "animation_sha256": "d9f72438aa774218ff90703fa72a33539a08e69da5d917af3e7b05444aad9155",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    },
+    {
+      "name": "MOTE",
+      "sprite": 285,
+      "tier": "cosmetic",
+      "width": 8,
+      "height": 8,
+      "blocks": 1,
+      "art_sha256": "fc61384c6983eb741e68d6949adc200252d660d68f145afa8d3b269ecb20f800",
+      "animation_sha256": "5e238979a8ec2627eee313c41b6aa3e9995d73b28447805b05aadfc5cb84d2d5",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    }
+  ],
+  "header_sha256": "54dae00a42cd8a7e21cd02c5e4af37e33b147d097cbf957339859555c74d804c",
+  "runtime_status": "requires exact native integration and tests"
+}

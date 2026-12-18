@@ -1,0 +1,29 @@
+{
+ "gx": 15,
+ "gz": 24,
+ "metatile": 15,
+ "flags": 4,
+ "behavior": 0,
+ "shape": 0,
+ "shape_def": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "kind": "walkable",
+ "neighbours": {
+  "E": "walkable",
+  "S": "walkable",
+  "W": "walkable",
+  "N": "elevation"
+ },
+ "edges": {
+  "E": true,
+  "S": true,
+  "W": true,
+  "N": false
+ },
+ "behaviorName": "MB_NORMAL",
+ "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance"
+}

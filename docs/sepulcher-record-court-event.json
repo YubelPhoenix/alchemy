@@ -1,0 +1,23 @@
+{
+  "name": "SepulcherRecord_Registrar",
+  "doc": "Quest Factory owns eligibility, one-time flags and original trigger fallback; preserve existing actor positions and bottom-band framing.",
+  "scene": "SceneId_NorthroadCaerVarethIn08",
+  "map": "Field_FabCaerVarethIn08",
+  "actors": [
+    "ACTOR_CAER_REGISTRAR",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSepulcherRecordCourtIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_CAER_REGISTRAR",
+      "msg": "MsgSepulcherRecordCourtFindings",
+      "window": "bottom"
+    }
+  ]
+}

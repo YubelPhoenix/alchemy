@@ -12,9 +12,10 @@
     "id": "nythera_facility",
     "family": {
       "prefix": "Northroad",
-      "scene_file": "games/tbs/src/scene/northroad.c",
-      "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
-      "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+      "is_macro": "NYTHERA_SCENE_IS",
+      "scene_file": "games/tbs/src/scene/nythera.c",
+      "tables": "games/tbs/src/scene/nythera_scene_tables.inc",
+      "dispatch": "games/tbs/src/scene/nythera_dispatch.inc"
     },
     "messages": {},
     "scenes": [

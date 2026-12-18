@@ -1,0 +1,38 @@
+{
+  "status": "static_pass",
+  "scope": "ordinary command state at turn end; explicit target result; no damage or class prediction",
+  "djinn": {
+    "element": 0,
+    "index": 0,
+    "name": "Mire",
+    "ability": 300,
+    "ability_fields": {
+      "targetMode": "ABILITY_TARGET_FOES",
+      "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT",
+      "element": "ELEMENT_VENUS",
+      "effect": "ABILITY_EFFECT_GROUND",
+      "range": "1"
+    },
+    "bonuses": {
+      "hp": 12,
+      "pp": 4,
+      "atk": 0,
+      "def": 4,
+      "agi": 0,
+      "luck": 1
+    }
+  },
+  "result": "set",
+  "set_after": 1,
+  "count_after": 1,
+  "recovery_after": [],
+  "sources": {
+    "src/game/djinn_table.c": "ed622a20ce3175e386fe167b4c0e756cbdea9df05eb5866db3abd7e375e9bb2d",
+    "src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+    "src/game/game/djinn.c": "95cd54d5a17f04b4333d4dce115686d49bbb4aae13218270d88d2f577d4d3a0e",
+    "src/battle/battle/turn.c": "5edc39b758807a6e8a15c91ed8ab9729948669af0ff7c9c47b2052be039c4cb7",
+    "src/battle/battle/turn_end.c": "f2e47de5b6f5a331f9f590ee7a9d2f2d068aeb44c1449e1412b63617f47de370",
+    "include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+    "text/en.po": "b6514d7bec6b0adf31c909ef74f84a27a6ef3f640934d12d10ad54fb69e6a71b"
+  }
+}

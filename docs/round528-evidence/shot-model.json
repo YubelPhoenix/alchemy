@@ -1,0 +1,52 @@
+{
+  "problems": [],
+  "unknown": [],
+  "reviewed": [
+    {
+      "beat": "3",
+      "branch": [],
+      "camera": [
+        392,
+        388
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -8,
+          -52,
+          8,
+          -26
+        ],
+        "ACTOR_VAULT_SARAH": [
+          24,
+          -52,
+          40,
+          -26
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "branch": [],
+      "modeled_frames": 0,
+      "unmodeled": [
+        "3: player dialogue time",
+        "4: unknown movement start/speed for ACTOR_VAULT_SARAH",
+        "5: unknown movement start/speed for ACTOR_VAULT_SARAH",
+        "camera settling"
+      ],
+      "final_camera": "ACTOR_PARTY_LEADER",
+      "final_positions": {
+        "ACTOR_PARTY_LEADER": [
+          392,
+          360
+        ],
+        "ACTOR_VAULT_SARAH": [
+          440,
+          280
+        ]
+      }
+    }
+  ],
+  "evidence": "STATIC authored settled and opt-in swept camera-relative geometry; native footage required"
+}

@@ -1,0 +1,30 @@
+{
+  "status": "static_pass",
+  "map_row": 280,
+  "constants": {
+    "CV_FLY_X": 568,
+    "CV_FLY_Z": 424,
+    "CV_FLY_MIN_FREE": 10,
+    "CV_FLY_SPRITE": 285,
+    "CV_FLY_ANIMATION": 1,
+    "CV_FLY_LIFETIME": 24,
+    "CV_FLY_SCALE": 16384,
+    "CV_FLY_PEAK_SCALE": 32768,
+    "CV_FLY_DIM_SCALE": 24576,
+    "CV_FLY_END_SCALE": 8192,
+    "CV_FLY_STEP": 6,
+    "CV_FLY_MIN_DARKNESS": 4,
+    "CV_FLY_CADENCE_DIM": 128,
+    "CV_FLY_CADENCE_DARK": 64
+  },
+  "anchors": [
+    552,
+    568,
+    600
+  ],
+  "asset_sha256": "fc61384c6983eb741e68d6949adc200252d660d68f145afa8d3b269ecb20f800",
+  "animation_sha256": "5e238979a8ec2627eee313c41b6aa3e9995d73b28447805b05aadfc5cb84d2d5",
+  "header_sha256": "5a4a424d888dcd12abd27be9ad33c16e8383ebbf89024106309683c4c861e09d",
+  "profile_sha256": "5437fca157586331a227c7ccacaf501feae140331f528a24bb0c298b27f72ca9",
+  "runtime_status": "requires scene adapter"
+}

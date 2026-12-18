@@ -1,0 +1,1952 @@
+[
+  {
+    "label": "before",
+    "frame": 771,
+    "engine": 408303,
+    "phase": 30099,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-000",
+    "frame": 775,
+    "engine": 408307,
+    "phase": 30103,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-001",
+    "frame": 779,
+    "engine": 408311,
+    "phase": 30107,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-002",
+    "frame": 783,
+    "engine": 408315,
+    "phase": 30111,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-003",
+    "frame": 787,
+    "engine": 408319,
+    "phase": 30115,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-004",
+    "frame": 791,
+    "engine": 408323,
+    "phase": 30119,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-005",
+    "frame": 795,
+    "engine": 408327,
+    "phase": 30123,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-006",
+    "frame": 799,
+    "engine": 408331,
+    "phase": 30127,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-007",
+    "frame": 803,
+    "engine": 408335,
+    "phase": 30131,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-008",
+    "frame": 807,
+    "engine": 408339,
+    "phase": 30135,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-009",
+    "frame": 811,
+    "engine": 408343,
+    "phase": 30139,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-010",
+    "frame": 815,
+    "engine": 408347,
+    "phase": 30143,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-011",
+    "frame": 819,
+    "engine": 408351,
+    "phase": 30147,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-012",
+    "frame": 823,
+    "engine": 408355,
+    "phase": 30151,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-013",
+    "frame": 827,
+    "engine": 408359,
+    "phase": 30155,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-014",
+    "frame": 831,
+    "engine": 408363,
+    "phase": 30159,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-015",
+    "frame": 835,
+    "engine": 408367,
+    "phase": 30163,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-016",
+    "frame": 839,
+    "engine": 408371,
+    "phase": 30167,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-017",
+    "frame": 843,
+    "engine": 408375,
+    "phase": 30171,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-018",
+    "frame": 847,
+    "engine": 408379,
+    "phase": 30175,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-019",
+    "frame": 851,
+    "engine": 408383,
+    "phase": 30179,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-020",
+    "frame": 855,
+    "engine": 408387,
+    "phase": 30183,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-021",
+    "frame": 859,
+    "engine": 408391,
+    "phase": 30187,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-022",
+    "frame": 863,
+    "engine": 408395,
+    "phase": 30191,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-023",
+    "frame": 867,
+    "engine": 408399,
+    "phase": 30195,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-024",
+    "frame": 871,
+    "engine": 408403,
+    "phase": 30199,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-025",
+    "frame": 875,
+    "engine": 408407,
+    "phase": 30203,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-026",
+    "frame": 879,
+    "engine": 408411,
+    "phase": 30207,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-027",
+    "frame": 883,
+    "engine": 408415,
+    "phase": 30211,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-028",
+    "frame": 887,
+    "engine": 408419,
+    "phase": 30215,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-029",
+    "frame": 891,
+    "engine": 408423,
+    "phase": 30219,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-030",
+    "frame": 895,
+    "engine": 408427,
+    "phase": 30223,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-031",
+    "frame": 899,
+    "engine": 408431,
+    "phase": 30227,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-032",
+    "frame": 903,
+    "engine": 408435,
+    "phase": 30231,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-033",
+    "frame": 907,
+    "engine": 408439,
+    "phase": 30235,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-034",
+    "frame": 911,
+    "engine": 408443,
+    "phase": 30239,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-035",
+    "frame": 915,
+    "engine": 408447,
+    "phase": 30243,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-036",
+    "frame": 919,
+    "engine": 408451,
+    "phase": 30247,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-037",
+    "frame": 923,
+    "engine": 408455,
+    "phase": 30251,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-038",
+    "frame": 927,
+    "engine": 408459,
+    "phase": 30255,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-039",
+    "frame": 931,
+    "engine": 408463,
+    "phase": 30259,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-040",
+    "frame": 935,
+    "engine": 408467,
+    "phase": 30263,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-041",
+    "frame": 939,
+    "engine": 408471,
+    "phase": 30267,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-042",
+    "frame": 943,
+    "engine": 408475,
+    "phase": 30271,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-043",
+    "frame": 947,
+    "engine": 408479,
+    "phase": 30275,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-044",
+    "frame": 951,
+    "engine": 408483,
+    "phase": 30279,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-045",
+    "frame": 955,
+    "engine": 408487,
+    "phase": 30283,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-046",
+    "frame": 959,
+    "engine": 408491,
+    "phase": 30287,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-047",
+    "frame": 963,
+    "engine": 408495,
+    "phase": 30291,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-048",
+    "frame": 967,
+    "engine": 408499,
+    "phase": 30295,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-049",
+    "frame": 971,
+    "engine": 408503,
+    "phase": 30299,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-050",
+    "frame": 975,
+    "engine": 408507,
+    "phase": 30303,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-051",
+    "frame": 979,
+    "engine": 408511,
+    "phase": 30307,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-052",
+    "frame": 983,
+    "engine": 408515,
+    "phase": 30311,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-053",
+    "frame": 987,
+    "engine": 408519,
+    "phase": 30315,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-054",
+    "frame": 991,
+    "engine": 408523,
+    "phase": 30319,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-055",
+    "frame": 995,
+    "engine": 408527,
+    "phase": 30323,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-056",
+    "frame": 999,
+    "engine": 408531,
+    "phase": 30327,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-057",
+    "frame": 1003,
+    "engine": 408535,
+    "phase": 30331,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-058",
+    "frame": 1007,
+    "engine": 408539,
+    "phase": 30335,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-059",
+    "frame": 1011,
+    "engine": 408543,
+    "phase": 30339,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-060",
+    "frame": 1015,
+    "engine": 408547,
+    "phase": 30343,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-061",
+    "frame": 1019,
+    "engine": 408551,
+    "phase": 30347,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-062",
+    "frame": 1023,
+    "engine": 408555,
+    "phase": 30351,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-063",
+    "frame": 1027,
+    "engine": 408559,
+    "phase": 30355,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-064",
+    "frame": 1031,
+    "engine": 408563,
+    "phase": 30359,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-065",
+    "frame": 1035,
+    "engine": 408567,
+    "phase": 30363,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-066",
+    "frame": 1039,
+    "engine": 408571,
+    "phase": 30367,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-067",
+    "frame": 1043,
+    "engine": 408575,
+    "phase": 30371,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-068",
+    "frame": 1047,
+    "engine": 408579,
+    "phase": 30375,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-069",
+    "frame": 1051,
+    "engine": 408583,
+    "phase": 30379,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-070",
+    "frame": 1055,
+    "engine": 408587,
+    "phase": 30383,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-071",
+    "frame": 1059,
+    "engine": 408591,
+    "phase": 30387,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-072",
+    "frame": 1063,
+    "engine": 408595,
+    "phase": 30391,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-073",
+    "frame": 1067,
+    "engine": 408599,
+    "phase": 30395,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-074",
+    "frame": 1071,
+    "engine": 408603,
+    "phase": 30399,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-075",
+    "frame": 1075,
+    "engine": 408607,
+    "phase": 30403,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-076",
+    "frame": 1079,
+    "engine": 408611,
+    "phase": 30407,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-077",
+    "frame": 1083,
+    "engine": 408615,
+    "phase": 30411,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-078",
+    "frame": 1087,
+    "engine": 408619,
+    "phase": 30415,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-079",
+    "frame": 1091,
+    "engine": 408623,
+    "phase": 30419,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-080",
+    "frame": 1095,
+    "engine": 408627,
+    "phase": 30423,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-081",
+    "frame": 1099,
+    "engine": 408631,
+    "phase": 30427,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-082",
+    "frame": 1103,
+    "engine": 408635,
+    "phase": 30431,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-083",
+    "frame": 1107,
+    "engine": 408639,
+    "phase": 30435,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-084",
+    "frame": 1111,
+    "engine": 408643,
+    "phase": 30439,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-085",
+    "frame": 1115,
+    "engine": 408647,
+    "phase": 30443,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-086",
+    "frame": 1119,
+    "engine": 408651,
+    "phase": 30447,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-087",
+    "frame": 1123,
+    "engine": 408655,
+    "phase": 30451,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-088",
+    "frame": 1127,
+    "engine": 408659,
+    "phase": 30455,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-089",
+    "frame": 1131,
+    "engine": 408663,
+    "phase": 30459,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 72.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-090",
+    "frame": 1135,
+    "engine": 408667,
+    "phase": 30463,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 80.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-091",
+    "frame": 1139,
+    "engine": 408671,
+    "phase": 30467,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 88.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-092",
+    "frame": 1143,
+    "engine": 408675,
+    "phase": 30471,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 96.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-093",
+    "frame": 1147,
+    "engine": 408679,
+    "phase": 30475,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 104.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-094",
+    "frame": 1151,
+    "engine": 408683,
+    "phase": 30479,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 112.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-095",
+    "frame": 1155,
+    "engine": 408687,
+    "phase": 30483,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 120.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-096",
+    "frame": 1159,
+    "engine": 408691,
+    "phase": 30487,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 128.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-097",
+    "frame": 1163,
+    "engine": 408695,
+    "phase": 30491,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 136.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-098",
+    "frame": 1167,
+    "engine": 408699,
+    "phase": 30495,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 144.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-099",
+    "frame": 1171,
+    "engine": 408703,
+    "phase": 30499,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 152.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-100",
+    "frame": 1175,
+    "engine": 408707,
+    "phase": 30503,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 160.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-101",
+    "frame": 1179,
+    "engine": 408711,
+    "phase": 30507,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 168.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-102",
+    "frame": 1183,
+    "engine": 408715,
+    "phase": 30511,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 176.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-103",
+    "frame": 1187,
+    "engine": 408719,
+    "phase": 30515,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 184.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-104",
+    "frame": 1191,
+    "engine": 408723,
+    "phase": 30519,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 192.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-105",
+    "frame": 1195,
+    "engine": 408727,
+    "phase": 30523,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 200.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-106",
+    "frame": 1199,
+    "engine": 408731,
+    "phase": 30527,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 208.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-107",
+    "frame": 1203,
+    "engine": 408735,
+    "phase": 30531,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 216.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-108",
+    "frame": 1207,
+    "engine": 408739,
+    "phase": 30535,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 224.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-109",
+    "frame": 1211,
+    "engine": 408743,
+    "phase": 30539,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 232.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-110",
+    "frame": 1215,
+    "engine": 408747,
+    "phase": 30543,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 240.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-111",
+    "frame": 1219,
+    "engine": 408751,
+    "phase": 30547,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 248.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-112",
+    "frame": 1223,
+    "engine": 408755,
+    "phase": 30551,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 256.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-113",
+    "frame": 1227,
+    "engine": 408759,
+    "phase": 30555,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 264.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-114",
+    "frame": 1231,
+    "engine": 408763,
+    "phase": 30559,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 272.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-115",
+    "frame": 1235,
+    "engine": 408767,
+    "phase": 30563,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 280.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-116",
+    "frame": 1239,
+    "engine": 408771,
+    "phase": 30567,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 288.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-117",
+    "frame": 1243,
+    "engine": 408775,
+    "phase": 30571,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 296.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-118",
+    "frame": 1247,
+    "engine": 408779,
+    "phase": 30575,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 304.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-119",
+    "frame": 1251,
+    "engine": 408783,
+    "phase": 30579,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 312.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-120",
+    "frame": 1255,
+    "engine": 408787,
+    "phase": 30583,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 320.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-121",
+    "frame": 1259,
+    "engine": 408791,
+    "phase": 30587,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 328.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-122",
+    "frame": 1263,
+    "engine": 408795,
+    "phase": 30591,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 336.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-123",
+    "frame": 1267,
+    "engine": 408799,
+    "phase": 30595,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 344.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-124",
+    "frame": 1271,
+    "engine": 408803,
+    "phase": 30599,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 352.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-125",
+    "frame": 1275,
+    "engine": 408807,
+    "phase": 30603,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 360.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-126",
+    "frame": 1279,
+    "engine": 408811,
+    "phase": 30607,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 368.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-127",
+    "frame": 1283,
+    "engine": 408815,
+    "phase": 30611,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 376.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-128",
+    "frame": 1287,
+    "engine": 408819,
+    "phase": 30615,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 384.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-129",
+    "frame": 1291,
+    "engine": 408823,
+    "phase": 30619,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 392.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-130",
+    "frame": 1295,
+    "engine": 408827,
+    "phase": 30623,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 400.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-131",
+    "frame": 1299,
+    "engine": 408831,
+    "phase": 30627,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 408.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-132",
+    "frame": 1303,
+    "engine": 408835,
+    "phase": 30631,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 416.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-133",
+    "frame": 1307,
+    "engine": 408839,
+    "phase": 30635,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 424.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-134",
+    "frame": 1311,
+    "engine": 408843,
+    "phase": 30639,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 432.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-135",
+    "frame": 1315,
+    "engine": 408847,
+    "phase": 30643,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 440.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-136",
+    "frame": 1319,
+    "engine": 408851,
+    "phase": 30647,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 448.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-137",
+    "frame": 1323,
+    "engine": 408855,
+    "phase": 30651,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 456.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  },
+  {
+    "label": "hold-138",
+    "frame": 1327,
+    "engine": 408859,
+    "phase": 30655,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-139",
+    "frame": 1331,
+    "engine": 408863,
+    "phase": 30659,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-140",
+    "frame": 1335,
+    "engine": 408867,
+    "phase": 30663,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-141",
+    "frame": 1339,
+    "engine": 408871,
+    "phase": 30667,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-142",
+    "frame": 1343,
+    "engine": 408875,
+    "phase": 30671,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-143",
+    "frame": 1347,
+    "engine": 408879,
+    "phase": 30675,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-144",
+    "frame": 1351,
+    "engine": 408883,
+    "phase": 30679,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-145",
+    "frame": 1355,
+    "engine": 408887,
+    "phase": 30683,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-146",
+    "frame": 1359,
+    "engine": 408891,
+    "phase": 30687,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-147",
+    "frame": 1363,
+    "engine": 408895,
+    "phase": 30691,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-148",
+    "frame": 1367,
+    "engine": 408899,
+    "phase": 30695,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "hold-149",
+    "frame": 1371,
+    "engine": 408903,
+    "phase": 30699,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "perf-after",
+    "frame": 1371,
+    "engine": 408903,
+    "phase": 30699,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "menu",
+    "frame": 1468,
+    "engine": 408999,
+    "phase": 30700,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "menu-held",
+    "frame": 1588,
+    "engine": 409119,
+    "phase": 30700,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": []
+  },
+  {
+    "label": "resumed",
+    "frame": 1685,
+    "engine": 409216,
+    "phase": 30795,
+    "scene": 286,
+    "x": 296.0,
+    "z": 520.0,
+    "birds": [
+      {
+        "slot": 2,
+        "x": 154.0,
+        "y": 40.0,
+        "z": 504.0,
+        "collision": 0
+      }
+    ]
+  }
+]

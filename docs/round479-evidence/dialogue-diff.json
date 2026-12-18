@@ -1,0 +1,65 @@
+[
+  {
+    "id": 12224,
+    "context": "MsgWeyardGomaBridgeGuard",
+    "before": "Three men are blocking\\nthe bridge. We can't\\nreach Bilibin this way.{end_wait}",
+    "after": "Three men on the bridge.\\nThey won't let us pass.\\nWe'd better be ready.{end_wait}",
+    "tsv_key": null
+  },
+  {
+    "id": 12495,
+    "context": "MsgWeyardGomaBridgeRetreat",
+    "before": "We should prepare first.\\nThe path behind us is open.{end_wait}",
+    "after": "Let's get ready first.\\nWe can still turn back.{end_wait}",
+    "tsv_key": null
+  },
+  {
+    "id": 12234,
+    "context": "MsgWeyardGomaBilibinThanks",
+    "before": "You cleared the bridge?\\nThat is one road we can\\nuse again.{end_wait}",
+    "after": "You cleared the bridge?\\nGood! We can send carts\\nout that way again.{end_wait}",
+    "tsv_key": null
+  },
+  {
+    "id": 12236,
+    "context": "MsgWeyardGomaBilibinReward",
+    "before": "Take this Nut.\\nThere are worse roads\\nahead of you.{end_wait}",
+    "after": "Here, take this Nut.\\nYou've done us a favor.{end_wait}",
+    "tsv_key": null
+  },
+  {
+    "id": 12237,
+    "context": "MsgWeyardGomaBilibinRepeat",
+    "before": "I hope the bridge stays\\nclear for the traders.{end_wait}",
+    "after": "I hope the traders\\ncan come through safely.{end_wait}",
+    "tsv_key": null
+  },
+  {
+    "id": 12357,
+    "context": "MsgWeyardGomaCargoIsaac",
+    "before": "We found a broken crate\\non the bridge. It bore\\nyour town's mark.{end_wait}",
+    "after": "We found a broken crate\\nby the bridge. It had\\nBilibin's mark on it.{end_wait}",
+    "tsv_key": null
+  },
+  {
+    "id": 12358,
+    "context": "MsgWeyardGomaCargoWitness",
+    "before": "Then it was one of ours.\\nWe sent for provisions\\nbefore the roads closed.{page_break}I don't know if the driver\\nmade it home. Thank you\\nfor telling me.{end_wait}",
+    "after": "Our supplies... We sent\\nfor them before the\\nroads closed.{page_break}I hope the driver got\\nhome. I'll ask around.\\nThank you for telling me.{end_wait}",
+    "tsv_key": null
+  },
+  {
+    "id": 11921,
+    "context": "MsgWeyardBilibinRoadWarningTalk",
+    "before": "The palace guards have\\nwarned us about the hired\\nmen on the Kolima road.{page_break}If you see anything odd,\\ntell a guard. We need to\\nkeep the roads safe.{end_wait}",
+    "after": "The guards warned us\\nabout hired men along\\nthe Kolima road.{page_break}If you see them, tell a\\nguard. I don't want more\\nfamilies waiting in vain.{end_wait}",
+    "tsv_key": null
+  },
+  {
+    "id": 11922,
+    "context": "MsgWeyardBilibinRoadWarningMind",
+    "before": "The curse was enough.\\nNow we have to wonder\\nwho to trust on the road.{end_wait}",
+    "after": "First the curse, now this.\\nWho can we trust on\\nthe road?{end_wait}",
+    "tsv_key": null
+  }
+]

@@ -1,0 +1,750 @@
+{
+  "spec": "tf_village",
+  "status": "failed",
+  "checks": {
+    "incomplete_buildings": {
+      "status": "passed",
+      "found": []
+    },
+    "water_edges": {
+      "status": "passed",
+      "cells": [],
+      "count": 0
+    },
+    "entrances": {
+      "status": "passed",
+      "unreachable_or_blocked": [],
+      "entrances": 9
+    },
+    "reachability": {
+      "status": "failed",
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "intended_unreachable": [],
+      "reachable_cells": 1145,
+      "settlement": {
+        "entry_id": 1,
+        "unreachable_entrances": [],
+        "invalid_actor_anchors": [],
+        "undeclared_open_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            23
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            25
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            27
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            29
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            31
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            0,
+            33
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            33
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            33
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            33
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            33
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            33
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            33
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            33
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            33
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            33
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            11,
+            33
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            33
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            33
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            14,
+            33
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            33
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            16,
+            33
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            33
+          ],
+          [
+            18,
+            0
+          ],
+          [
+            18,
+            33
+          ],
+          [
+            19,
+            0
+          ],
+          [
+            19,
+            33
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            21,
+            0
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            22,
+            0
+          ],
+          [
+            22,
+            33
+          ],
+          [
+            23,
+            0
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            24,
+            0
+          ],
+          [
+            24,
+            33
+          ],
+          [
+            25,
+            0
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            26,
+            0
+          ],
+          [
+            26,
+            33
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            28,
+            0
+          ],
+          [
+            28,
+            33
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            29,
+            33
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            30,
+            33
+          ],
+          [
+            31,
+            0
+          ],
+          [
+            31,
+            33
+          ],
+          [
+            32,
+            0
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            33,
+            0
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            34,
+            0
+          ],
+          [
+            34,
+            33
+          ],
+          [
+            35,
+            0
+          ],
+          [
+            35,
+            33
+          ],
+          [
+            36,
+            0
+          ],
+          [
+            36,
+            33
+          ],
+          [
+            37,
+            0
+          ],
+          [
+            37,
+            33
+          ],
+          [
+            38,
+            0
+          ],
+          [
+            38,
+            33
+          ],
+          [
+            39,
+            0
+          ],
+          [
+            39,
+            33
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            40,
+            33
+          ],
+          [
+            41,
+            0
+          ],
+          [
+            41,
+            33
+          ],
+          [
+            42,
+            0
+          ],
+          [
+            42,
+            33
+          ],
+          [
+            43,
+            0
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            43,
+            3
+          ],
+          [
+            43,
+            4
+          ],
+          [
+            43,
+            5
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            43,
+            7
+          ],
+          [
+            43,
+            8
+          ],
+          [
+            43,
+            9
+          ],
+          [
+            43,
+            10
+          ],
+          [
+            43,
+            11
+          ],
+          [
+            43,
+            12
+          ],
+          [
+            43,
+            13
+          ],
+          [
+            43,
+            14
+          ],
+          [
+            43,
+            15
+          ],
+          [
+            43,
+            16
+          ],
+          [
+            43,
+            17
+          ],
+          [
+            43,
+            18
+          ],
+          [
+            43,
+            19
+          ],
+          [
+            43,
+            20
+          ],
+          [
+            43,
+            21
+          ],
+          [
+            43,
+            22
+          ],
+          [
+            43,
+            23
+          ],
+          [
+            43,
+            24
+          ],
+          [
+            43,
+            25
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            27
+          ],
+          [
+            43,
+            28
+          ],
+          [
+            43,
+            29
+          ],
+          [
+            43,
+            30
+          ],
+          [
+            43,
+            31
+          ],
+          [
+            43,
+            32
+          ],
+          [
+            43,
+            33
+          ]
+        ],
+        "invalid_declared_exits": [],
+        "note": "Static terrain only; scene and reciprocal world routing still require native verification."
+      }
+    },
+    "settlement_composition": {
+      "status": "review-required",
+      "flags": [
+        {
+          "metric": "max_open_square",
+          "observed": 18,
+          "threshold": 12
+        },
+        {
+          "metric": "min_occupied_share",
+          "observed": 0.11,
+          "threshold": 0.2
+        }
+      ],
+      "occupied_share": 0.11,
+      "largest_open_square": 18,
+      "aligned_fronts": 1,
+      "front_rows": {
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "23": 1,
+        "25": 1,
+        "28": 1
+      },
+      "note": "Thresholds are review aids; visual approval and native movement remain independent."
+    },
+    "islands": {
+      "status": "passed",
+      "found": []
+    },
+    "repetition": {
+      "status": "passed",
+      "building_use": {
+        "bilibin_narrow": 1,
+        "bilibin_cottage": 1,
+        "vault_house": 2,
+        "vault_cottage": 1,
+        "bilibin_shop": 1,
+        "bilibin_inn": 1,
+        "vault_inn": 1
+      },
+      "dominant": [],
+      "side_by_side": [],
+      "composition": {
+        "mirror_symmetry": 0.063,
+        "occupied_share": 0.244,
+        "largest_open_square": 8,
+        "placements": 68,
+        "prefab_use": {
+          "bilibin_narrow": 1,
+          "bilibin_cottage": 1,
+          "vault_house": 2,
+          "vault_cottage": 1,
+          "bilibin_shop": 1,
+          "bilibin_inn": 1,
+          "vault_inn": 1,
+          "rock_b": 16,
+          "tree_pair": 4,
+          "rock": 25,
+          "tree_red": 5,
+          "tree": 4,
+          "tree_teal": 6
+        },
+        "mean_nearest_neighbour": 2.2,
+        "same_prefab_touching_across_ops": 0,
+        "notes": [
+          "mirror_symmetry above ~0.6 reads as artificial",
+          "largest_open_square under 3 reads as cluttered",
+          "composition numbers inform review; they do not approve a map"
+        ]
+      }
+    },
+    "assets": {
+      "status": "passed",
+      "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+      "status": "passed",
+      "over": [],
+      "size": [
+        44,
+        34
+      ],
+      "metatiles": 333,
+      "metatile_limit": 4095,
+      "shapes": 8,
+      "shape_limit": 256,
+      "actors": 4,
+      "actor_limit": 24,
+      "composite": {
+        "tiles": 704,
+        "tile_limit": 1024,
+        "palette_rows": 12,
+        "palette_limit": 14,
+        "source_rows": 20,
+        "colour_merge_steps": 2,
+        "sources": [
+          "map_017",
+          "map_031"
+        ],
+        "animated_tiles": 0,
+        "animation_frames_in_sheet_d": 0,
+        "unresolved_tile_words": 0,
+        "rows_beyond_map_palette": 1
+      },
+      "note": "composite merged colours up to 2 GBA step(s) apart to fit 14 palette rows"
+    }
+  }
+}

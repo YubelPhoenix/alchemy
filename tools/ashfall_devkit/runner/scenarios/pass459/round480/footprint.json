@@ -1,0 +1,151 @@
+{
+  "name": "R480 grain-yard prop contact",
+  "map": "Field_FabEldermere",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      536,
+      280
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "probes": [
+    {
+      "name": "30-14-N",
+      "from": [
+        30,
+        15
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    },
+    {
+      "name": "30-14-S",
+      "from": [
+        30,
+        13
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    },
+    {
+      "name": "30-14-E",
+      "from": [
+        29,
+        14
+      ],
+      "dir": "E",
+      "expect": "blocked"
+    },
+    {
+      "name": "30-14-NE",
+      "from": [
+        29,
+        15
+      ],
+      "dir": "NE",
+      "expect": "blocked"
+    },
+    {
+      "name": "30-14-NW",
+      "from": [
+        31,
+        15
+      ],
+      "dir": "NW",
+      "expect": "blocked"
+    },
+    {
+      "name": "30-14-SE",
+      "from": [
+        29,
+        13
+      ],
+      "dir": "SE",
+      "expect": "blocked"
+    },
+    {
+      "name": "30-14-SW",
+      "from": [
+        31,
+        13
+      ],
+      "dir": "SW",
+      "expect": "blocked"
+    },
+    {
+      "name": "31-14-N",
+      "from": [
+        31,
+        15
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    },
+    {
+      "name": "31-14-S",
+      "from": [
+        31,
+        13
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    },
+    {
+      "name": "31-14-W",
+      "from": [
+        32,
+        14
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    },
+    {
+      "name": "31-14-NE",
+      "from": [
+        30,
+        15
+      ],
+      "dir": "NE",
+      "expect": "blocked"
+    },
+    {
+      "name": "31-14-NW",
+      "from": [
+        32,
+        15
+      ],
+      "dir": "NW",
+      "expect": "blocked"
+    },
+    {
+      "name": "31-14-SE",
+      "from": [
+        30,
+        13
+      ],
+      "dir": "SE",
+      "expect": "blocked"
+    },
+    {
+      "name": "31-14-SW",
+      "from": [
+        32,
+        13
+      ],
+      "dir": "SW",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 90,
+    "probe_s": 12
+  }
+}

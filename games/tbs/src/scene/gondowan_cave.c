@@ -76,6 +76,8 @@
 #include "fixed_math.h"
 #include "flags.h"
 #include "songs.h"
+#include "heart_campaign.h"
+#include "resource_ids.h"
 
 /// Gondowan Passage's placed actors, numbered in the order of
 /// gGondowanPassageActorTemplates and
@@ -96,8 +98,11 @@ enum GondowanPassageActorId {
   /// Waits for the party once Babi has spoken after Colosso.
   /// ★ Named from the game: "Why would Iodem choose to wait for us"
   /// (MsgGondowanCaveWhyWouldIodemChooseToWait)
-  ACTOR_IODEM
+  ACTOR_IODEM,
+  ACTOR_GONDOWAN_HEART
 };
+
+enum { GONDOWAN_FROM_HEART_BATTLE = 95 };
 
 /// GondowanCaveRiver's placed actor, the one row of
 /// gGondowanCaveRiverActorTemplates that a trigger names.
@@ -398,6 +403,21 @@ static void GondowanCave_DispatchReward(void) {
     GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardCourierBootsGiven);
   }
 }
+static void GondowanCave_DispatchChoose(void) {
+  GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanRoute);
+  Event_SetMessageId(MsgWeyardGondowanRouteChoice);
+  FieldMessage_ShowAtActor(ACTOR_FIRST_SOLDIER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    GameFlag_Set(FLAG_WEYARD_GONDOWAN_WARN_NORTH);
+    GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanNorth);
+  } else {
+    GameFlag_Clear(FLAG_WEYARD_GONDOWAN_WARN_NORTH);
+    GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanSouth);
+  }
+  GameFlag_Set(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT);
+  GameFlag_Clear(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING);
+  GondowanCave_DispatchReward();
+}
 static void GondowanCave_DispatchCaptain(void) {
   Event_Start();
   if (GondowanCave_DispatchPending()) {
@@ -405,19 +425,7 @@ static void GondowanCave_DispatchCaptain(void) {
         !GameFlag_Get(FLAG_WEYARD_GONDOWAN_SEAL)) {
       GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanInquiry);
     } else {
-      GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanRoute);
-      Event_SetMessageId(MsgWeyardGondowanRouteChoice);
-      FieldMessage_ShowAtActor(ACTOR_FIRST_SOLDIER, 0);
-      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
-        GameFlag_Set(FLAG_WEYARD_GONDOWAN_WARN_NORTH);
-        GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanNorth);
-      } else {
-        GameFlag_Clear(FLAG_WEYARD_GONDOWAN_WARN_NORTH);
-        GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanSouth);
-      }
-      GameFlag_Set(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT);
-      GameFlag_Clear(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING);
-      GondowanCave_DispatchReward();
+      GondowanCave_DispatchChoose();
     }
   } else if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
     GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER,
@@ -441,6 +449,110 @@ static void GondowanCave_DispatchGate(void) {
     Event_FinishScreenTransition();
     Event_WaitTransitionFrames();
   }
+  Event_End();
+}
+
+// This encounter precedes Suhalla. Do not earn the desert victory flag.
+static s32 GondowanCave_HeartEligible(void) {
+  return GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) &&
+      !GameFlag_Get(FLAG_BABI_LIGHTHOUSE_IODEM_ARRIVED) &&
+      !GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_LIT) &&
+      !GameFlag_Get(FLAG_DARK_HEART_BEATEN) &&
+      !GameFlag_Get(FLAG_HEART_GONDOWAN_WON) &&
+      (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING) ||
+       GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT));
+}
+
+static void GondowanCave_StageHeart(s32 visible) {
+  if (!Actor_GetById(ACTOR_GONDOWAN_HEART)) return;
+  Actor_SetPosition(ACTOR_GONDOWAN_HEART, PIXELS(visible ? 152 : -64),
+                    PIXELS(visible ? 408 : -64));
+  Actor_ConfigureSpriteColor(ACTOR_GONDOWAN_HEART,
+      visible ? SPRITE_COLOR_BLACK : SPRITE_COLOR_HIDDEN);
+}
+
+// Guards give their two reports in the same encounter rather than making
+// the party walk back and forth. The old conversations and flags survive.
+static void GondowanCave_StageDispatch(void) {
+  Actor_SetPosition(ACTOR_FIRST_SOLDIER, PIXELS(144), PIXELS(396));
+  Actor_SetPosition(ACTOR_SECOND_SOLDIER, PIXELS(136), PIXELS(424));
+  Actor_SetPosition(ACTOR_THIRD_SOLDIER, PIXELS(168), PIXELS(424));
+}
+static void GondowanCave_RestoreDispatch(void) {
+  Actor_SetPosition(ACTOR_FIRST_SOLDIER, PIXELS(104), PIXELS(136));
+  Actor_SetPosition(ACTOR_SECOND_SOLDIER, PIXELS(120), PIXELS(120));
+  Actor_SetPosition(ACTOR_THIRD_SOLDIER, PIXELS(184), PIXELS(120));
+}
+static void GondowanCave_ChallengeHeart(void) {
+  s16 oldSpecial, oldMusic;
+  if (!GondowanCave_HeartEligible() || gFieldWork->encounter ||
+      gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE) ||
+      !Actor_GetById(ACTOR_GONDOWAN_HEART)) return;
+  Event_Start();
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 152, 440);
+  GondowanCave_StageHeart(1);
+  Actor_FaceActor(ACTOR_GONDOWAN_HEART, ACTOR_PARTY_LEADER, 8);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_GONDOWAN_HEART, 8);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) || GameFlag_Get(FLAG_DARK_HEART_MET) ?
+      MsgHeartGondowanRecall : MsgHeartGondowanIntro);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_GONDOWAN_HEART | SPEAKER_WINDOW_ABOVE, 0);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Event_SetMessageId(MsgHeartGondowanIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+  Event_SetMessageId(MsgHeartGondowanChallenge);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_GONDOWAN_HEART | SPEAKER_WINDOW_ABOVE, 0);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ASH_JENNA_BILIBIN, 1);
+  if (gFieldWork->encounter == FORMATION_HEART_GONDOWAN) {
+    gSaveBlock.sequenceResult = 0;
+    gSaveBlock.battleMusic = MUS_ASHFALL_HEART;
+    gSaveBlock.special = (u16)(s32)&ResourceId_GrasslandBackdrop;
+    Event_SetAfterBattleDestination((s32)&SceneId_GondowanPassage, GONDOWAN_FROM_HEART_BATTLE);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    GondowanCave_StageHeart(0);
+  }
+  Event_End();
+}
+
+static void GondowanCave_HeartAftermath(void) {
+  Event_Start();
+  GondowanCave_StageHeart(1);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Actor_FaceActor(ACTOR_GONDOWAN_HEART, ACTOR_PARTY_LEADER, 8);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_GONDOWAN_HEART, 8);
+  Event_SetMessageId(MsgHeartGondowanAfter);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_GONDOWAN_HEART | SPEAKER_WINDOW_ABOVE, 0);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Event_SetMessageId(MsgHeartGondowanIsaacAfter);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+  GondowanCave_StageHeart(0);
+  GameFlag_Set(FLAG_HEART_GONDOWAN_WON);
+  if (GondowanCave_DispatchPending()) {
+    GondowanCave_StageDispatch();
+    if (!GameFlag_Get(FLAG_WEYARD_GONDOWAN_TRACKS)) {
+      GondowanCave_DispatchSay(ACTOR_SECOND_SOLDIER, MsgWeyardGondowanTracks);
+      GameFlag_Set(FLAG_WEYARD_GONDOWAN_TRACKS);
+    }
+    if (!GameFlag_Get(FLAG_WEYARD_GONDOWAN_SEAL)) {
+      GondowanCave_DispatchSay(ACTOR_THIRD_SOLDIER, MsgWeyardGondowanSeal);
+      GameFlag_Set(FLAG_WEYARD_GONDOWAN_SEAL);
+    }
+    GondowanCave_DispatchChoose();
+    GondowanCave_RestoreDispatch();
+  }
+  GameFlag_Clear(FLAG_HEART_GONDOWAN_PENDING);
   Event_End();
 }
 
@@ -618,6 +730,19 @@ s32 Scene_Initialize(void) {
     if (GameFlag_Get(FLAG_IODEM_FOLLOWING_PARTY) != 0) {
       Actor_SetPosition(ACTOR_IODEM, PIXELS(0), PIXELS(0));
     }
+    if (GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO)) {
+      GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+      GondowanCave_StageHeart(0);
+      if (GondowanCave_HeartEligible() &&
+          gSaveBlock.entrance == GONDOWAN_FROM_HEART_BATTLE &&
+          gSaveBlock.sequenceResult == 1 &&
+          !GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+        GondowanCave_HeartAftermath();
+      if (GondowanCave_HeartEligible())
+        GameFlag_Set(FLAG_HEART_GONDOWAN_PENDING);
+      else
+        GameFlag_Clear(FLAG_HEART_GONDOWAN_PENDING);
+    }
   }
   if (gSaveBlock.sceneId == (s32)&SceneId_GondowanCave) {
     // XXX (no evidence): why this arrival changes the drop's cell; the
@@ -695,6 +820,7 @@ struct SceneEntrance gGondowanCaveEntrancesOther[] = {
 struct SceneEntrance gGondowanPassageEntrances[] = {
     { GONDOWAN_PASSAGE_FROM_WORLD_MAP_NORTH, CONDITION_ALWAYS, 152, 0, 120, FACING_SOUTH, 0, 32, 32, 272, 480, 0 },
     { GONDOWAN_PASSAGE_FROM_WORLD_MAP_SOUTH, CONDITION_ALWAYS, 152, 0, 440, FACING_NORTH, 0, 32, 32, 272, 480, 0 },
+    { GONDOWAN_FROM_HEART_BATTLE, CONDITION_ALWAYS, 152, 0, 440, FACING_NORTH, 0, 32, 32, 272, 480, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -759,6 +885,8 @@ struct ActorTemplate gGondowanPassageActorTemplatesWithIodem[] = {
     // Iodem
     { SPRITE_IODEM, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(152), 0, PIXELS(232), FACING_SOUTH + FACING_STEP, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_WOMAN_WITH_PURPLE_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -806,6 +934,7 @@ struct Trigger gGondowanPassageTriggers[] = {
 
 struct Trigger gGondowanPassageTriggersWithIodem[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, GONDOWAN_PASSAGE_TO_WORLD_MAP_NORTH },
+    { TRIGGER_STEP, 2, IF_FLAG_SET(FLAG_HEART_GONDOWAN_PENDING), EVENT(GondowanCave_ChallengeHeart) },
     { TRIGGER_STEP, 2, IF_FLAG_SET(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING), EVENT(GondowanCave_DispatchGate) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, GONDOWAN_PASSAGE_TO_WORLD_MAP_SOUTH },
     { TRIGGER_STEP, 10, CONDITION_ALWAYS, EVENT(GondowanCave_IodemAsksWhyTurningBack) },

@@ -1,0 +1,8 @@
+   0.0s  camera pans to [152, 112]
+   0.0s  face ACTOR_CAER_CANDLEKEEPER toward=ACTOR_CAER_BELLWITNESS
+   0.0s  ACTOR_CAER_CANDLEKEEPER says MsgCaerVarethCaerVarethMaritime8
+   2.5s  face ACTOR_CAER_BELLWITNESS toward=ACTOR_CAER_CANDLEKEEPER
+   2.5s  ACTOR_CAER_BELLWITNESS says MsgCaerVarethCaerVarethMaritime9
+   5.0s  face ACTOR_CAER_CANDLEKEEPER toward=ACTOR_PARTY_LEADER
+   5.0s  camera back to the leader
+about 5.0 s; ok

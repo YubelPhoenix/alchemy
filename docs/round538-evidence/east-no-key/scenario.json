@@ -1,0 +1,54 @@
+{
+  "name": "R538 east no key",
+  "note": "Key earned by connected native exchange; diagnostic ground-floor entry, not natural rescue.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LunpaFortressGroundFloor",
+    "entrance": 18,
+    "xz": [
+      696,
+      504
+    ],
+    "flags": [],
+    "clear": [
+      "0x35a",
+      "0x35b",
+      "0x35c"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LunpaFortressGroundFloor",
+        "item_count": {
+          "0xea": 0
+        },
+        "flags": {
+          "0x35c": 0
+        }
+      }
+    },
+    {
+      "shot": "entry"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x35b": 0,
+          "0x35c": 0
+        }
+      }
+    },
+    {
+      "shot": "door-open"
+    }
+  ]
+}

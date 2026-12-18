@@ -97,6 +97,8 @@
 #include "songs.h"
 #include "item_ids.h"
 #include "ash_warp.h"
+#include "heart_campaign.h"
+#include "resource_ids.h"
 
 /// Kalay Docks' people, numbering the rows of
 /// gKalayTolbiDocks_KalayActorTemplates from ACTOR_FIRST_PLACED;
@@ -134,7 +136,8 @@ enum KalayDocksActorId {
   ACTOR_DOCK_WORKER,
   /// A Venus Djinni, placed until it joins.
   /// ★ Named from the game: "Ground" (MsgDjinnName)
-  ACTOR_GROUND
+  ACTOR_GROUND,
+  ACTOR_KALAY_AJA
 };
 
 /// Tolbi Docks' people after the crossing, numbering the rows of
@@ -316,6 +319,8 @@ const struct ActorTemplate *KalayTolbiDocks_GetActorTemplates(void) {
     if (GameFlag_Get(FLAG_TOLBI_SHIP_REACHED_TOLBI) != 0) {
       return gKalayTolbiDocks_KalayActorTemplatesShipGone;
     }
+    gKalayTolbiDocks_KalayActorTemplates[ACTOR_KALAY_AJA - ACTOR_FIRST_PLACED + 1].condition =
+        GameFlag_Get(FLAG_AJA_KALAY_DUEL_WON) ? FLAG_AJA_KALAY_DUEL_WON : CONDITION_ALWAYS;
     return gKalayTolbiDocks_KalayActorTemplates;
   }
 
@@ -327,6 +332,11 @@ const struct ActorTemplate *KalayTolbiDocks_GetActorTemplates(void) {
         GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED)
             ? FLAG_WEYARD_AJA_DOCKS_WITNESSED
             : IF_FLAG_SET(FLAG_TOLBI_SHIP_REACHED_TOLBI);
+    gKalayTolbiDocks_TolbiActorTemplates[ACTOR_DOCKS_ASH_DECOY - ACTOR_FIRST_PLACED].condition =
+        (!GameFlag_Get(FLAG_WEYARD_ASH_DOCKS_DECOY) ||
+         (!GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) &&
+          !GameFlag_Get(FLAG_WEYARD_AJA_ASH_DOCKS_MET))) ? CONDITION_ALWAYS :
+          FLAG_WEYARD_ASH_DOCKS_DECOY;
     return gKalayTolbiDocks_TolbiActorTemplates;
   }
 
@@ -357,35 +367,45 @@ static void KalayTolbiDocks_AshLandfallDecoy(void) {
       GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_SOURCE) ||
       GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_WITNESS) ||
       !Actor_GetById(ACTOR_DOCKS_ASH_DECOY)) return;
-  // Keep the encounter on the open dock, away from the northern barrel.
-  FieldCamera_MoveWithinMapBounds(PIXELS(384), -1, PIXELS(276), 0);
+  // Eventforge Round160: frame the fixed dock anchors above the bottom dialogue band.
+  FieldCamera_MoveWithinMapBounds(PIXELS(360), -1, PIXELS(344), 1);
+  FieldCamera_WaitForArrival();
   Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(360), PIXELS(296));
   Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DOCKS_ASH_DECOY, 0);
   AshWarp_In(ACTOR_DOCKS_ASH_DECOY);
   Actor_ConfigureSpriteColor(ACTOR_DOCKS_ASH_DECOY, SPRITE_COLOR_NORMAL);
   GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
-  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
-  Actor_FaceActor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, ACTOR_DOCKS_ASH_DECOY, 0);
+  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 8);
+  Actor_FaceActor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, ACTOR_DOCKS_ASH_DECOY, 8);
   Event_SetMessageId(MsgWeyardAshDockBait);
-  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT |
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT |
                            ACTOR_DOCKS_ASH_DECOY, 0);
   GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
   // The civilian refuses to turn a rumor into an eyewitness account.
   // This is not a completed source interview: the player still investigates.
-  Actor_ShowEmote(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP,
-                  EMOTE_IN_FRONT | EMOTE_QUESTION, 30);
+  Event_WaitFrames(12);
+  Actor_ShowEmote(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
+  Event_WaitFrames(24);
+  Actor_SetAnimationAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, ANIM_SHAKE_HEAD);
   Event_SetMessageId(MsgWeyardAshDockWitnessResists);
-  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_RIGHT |
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT |
                            ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
-  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 8);
+  Event_WaitFrames(16);
+  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_PARTY_LEADER, 8);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DOCKS_ASH_DECOY, 8);
   Event_SetMessageId(MsgWeyardAshDockIsaac);
-  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | ACTOR_PARTY_LEADER, 0);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_BOTTOM_BAND | ACTOR_PARTY_LEADER, 0);
+  Event_WaitFrames(20);
   GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
   Event_SetMessageId(MsgWeyardAshDockThreat);
-  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT |
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT |
                            ACTOR_DOCKS_ASH_DECOY, 0);
   GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_WaitFrames(18);
+  Actor_FaceDirection(ACTOR_DOCKS_ASH_DECOY, FACING_NORTH, 8);
+  Event_WaitFrames(12);
   AshWarp_Out(ACTOR_DOCKS_ASH_DECOY);
   Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(-64), PIXELS(-64));
   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
@@ -697,6 +717,48 @@ static void KalayTolbiDocks_ManifestWitness(void) {
 /// (sets FLAG_KALAY_DOCKS_TICKET_HANDED_OVER) and lets the party aboard.
 /// Once aboard, he offers to let the party go ashore again
 /// (FLAG_KALAY_DOCKS_WENT_ASHORE).
+static s32 KalayTolbiDocks_AjaGatePending(void) {
+  return !GameFlag_Get(FLAG_AJA_KALAY_DUEL_WON) &&
+      !GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_HANDED_OVER) &&
+      !GameFlag_Get(FLAG_TOLBI_SHIP_REACHED_TOLBI) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER);
+}
+
+/* Caller owns the event. The ticket stays in inventory until after victory. */
+static void KalayTolbiDocks_AjaGate(void) {
+  s16 oldSpecial = gSaveBlock.special;
+  s16 oldMusic = gSaveBlock.battleMusic;
+  Actor_SetPosition(ACTOR_KALAY_AJA, PIXELS(152), PIXELS(1304));
+  Actor_WalkToAndWait(ACTOR_KALAY_AJA, 136, 1304);
+  Actor_FaceActor(ACTOR_KALAY_AJA, ACTOR_PARTY_LEADER, 8);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_KALAY_AJA, 8);
+  Event_SetMessageId(GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE) ?
+      MsgAjaKalayGateRecall : MsgAjaKalayGateIntro);
+  Event_ShowMessageAndWait(ACTOR_KALAY_AJA | SPEAKER_WINDOW_ABOVE, 0);
+  /* Eventforge validated dialogue sequence. */
+  Event_SetMessageId(MsgAjaKalayGateDemand);
+  Event_ShowMessageAndWait(ACTOR_KALAY_AJA | SPEAKER_WINDOW_ABOVE, 0);
+  Event_SetMessageId(MsgAjaKalayGateIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+  Event_SetMessageId(MsgAjaKalayGateThreat);
+  Event_ShowMessageAndWait(ACTOR_KALAY_AJA | SPEAKER_WINDOW_ABOVE, 0);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ALDERWATCH_AJA, 2);
+  if (gFieldWork->encounter != FORMATION_AJA_KALAY) {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    Actor_SetPosition(ACTOR_KALAY_AJA, PIXELS(-64), PIXELS(-64));
+    return;
+  }
+  gSaveBlock.sequenceResult = 0;
+  gSaveBlock.battleMusic = MUS_AJA_BATTLE;
+  gSaveBlock.special = (u16)(s32)&ResourceId_BeachBackdrop;
+  Event_SetAfterBattleDestination((s32)&SceneId_KalayDocks,
+                                  KALAY_DOCKS_AFTER_AJA_DUEL);
+  Event_SetDefeatDestination(-1, -1);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+}
+
 static void KalayTolbiDocks_TalkToTicketTaker(void) {
   s32 ticketHolder;
   s32 ticketSlot;
@@ -742,6 +804,11 @@ static void KalayTolbiDocks_TalkToTicketTaker(void) {
       if (ticketSlot == -1) {
         Event_SetMessageId(MsgWeyardDockTicketMissing);
         Event_ShowMessageAndWait(ACTOR_CHECKING_TICKETS, 0);
+        Event_End();
+        return;
+      }
+      if (KalayTolbiDocks_AjaGatePending()) {
+        KalayTolbiDocks_AjaGate();
         Event_End();
         return;
       }
@@ -1060,6 +1127,24 @@ s32 KalayTolbiDocks_Initialize(void) {
 /// tour's group has left Kalay the ticket taker stands at the ship's plank
 /// until the party goes ashore.
 static void KalayTolbiDocks_PrepareKalayDocks(void) {
+  if (gSaveBlock.entrance == KALAY_DOCKS_AFTER_AJA_DUEL &&
+      gSaveBlock.sequenceResult == 1 && KalayTolbiDocks_AjaGatePending()) {
+    Event_Start();
+    Actor_SetPosition(ACTOR_KALAY_AJA, PIXELS(136), PIXELS(1304));
+    Actor_FaceActor(ACTOR_KALAY_AJA, ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_KALAY_AJA, 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Event_SetMessageId(MsgAjaKalayGateAfter);
+    Event_ShowMessageAndWait(ACTOR_KALAY_AJA | SPEAKER_WINDOW_ABOVE, 0);
+    Event_SetMessageId(MsgAjaKalayGateIsaacAfter);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+    Actor_WalkToAndWait(ACTOR_KALAY_AJA, 152, 1304);
+    Actor_SetPosition(ACTOR_KALAY_AJA, PIXELS(-64), PIXELS(-64));
+    GameFlag_Set(FLAG_AJA_KALAY_DUEL_WON);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
+    Event_End();
+  }
   if (gSaveBlock.entrance == KALAY_DOCKS_FROM_WORLD_MAP_SOUTH) {
     if (Event_GetFlag(FLAG_KALAY_DOCKS_GARET_SAW_KARAGOL) == 0) {
       GameFlag_Set(FLAG_KALAY_DOCKS_GARET_SAW_KARAGOL);
@@ -1171,8 +1256,78 @@ static void KalayTolbiDocks_TalkToWageMerchant(void) {
   Event_Start();
   Event_SetMessageId(MsgWeyardAjaDockMerchantAfter);
   Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_ASH_DOCKS_MET)) {
+    Event_SetMessageId(MsgAjaAshDockMerchantAfter);
+    Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  }
   KalayTolbiDocks_OfferWageStatement(ACTOR_DOCKS_MERCHANT);
   Event_End();
+}
+
+/// Optional extension of the existing Aja docks negotiation, only after the actual Ash decoy. Aja rejects a false testimony; merchant warns crew. Caller owns event and existing wage/rumor branches.
+/// Generated by Eventforge (tools/ashfall_devkit/scene/eventforge.py); provisional until a native run.
+static void KalayTolbiDocks_AjaAshExchange(void) {
+  const struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  const struct Actor *ash = Actor_GetById(ACTOR_DOCKS_ASH_DECOY);
+  const struct Actor *visitor = Actor_GetById(ACTOR_YOUNG_MAN_ASKING_IF_SEASICK);
+  s32 lx, lz, spawnZ, stepAside;
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_DOCKS_DECOY) ||
+      GameFlag_Get(FLAG_WEYARD_AJA_ASH_DOCKS_MET) || !ash || !leader) return;
+  lx = leader->x.part.pixel;
+  lz = leader->z.part.pixel;
+  // Avoid the player's approach and the wandering visitor; both anchors are
+  // on the zero-height road, not the terrace behind it.
+  spawnZ = 280;
+  if ((lx >= 168 && lx <= 200 && lz >= 264 && lz <= 296) ||
+      (visitor && visitor->x.part.pixel >= 168 && visitor->x.part.pixel <= 200 &&
+       visitor->z.part.pixel >= 264 && visitor->z.part.pixel <= 296)) spawnZ = 296;
+  if ((lx >= 168 && lx <= 200 && lz >= spawnZ - 12 && lz <= spawnZ + 12) ||
+      (visitor && visitor->x.part.pixel >= 172 && visitor->x.part.pixel <= 196 &&
+       visitor->z.part.pixel >= spawnZ - 12 && visitor->z.part.pixel <= spawnZ + 12)) return;
+  stepAside = !(lx >= 144 && lx <= 176 && lz >= 248 && lz <= 280);
+
+  FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(296), 1);
+  FieldCamera_WaitForArrival();
+  Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(184), PIXELS(spawnZ));
+  AshWarp_In(ACTOR_DOCKS_ASH_DECOY);
+  Actor_ConfigureSpriteColor(ACTOR_DOCKS_ASH_DECOY, SPRITE_COLOR_NORMAL);
+  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_DOCKS_MERCHANT, 8);
+  Actor_FaceActor(ACTOR_DOCKS_MERCHANT, ACTOR_DOCKS_ASH_DECOY, 8);
+  Event_SetMessageId(MsgAjaAshDockBait);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_ASH_DECOY | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_WaitFrames(8);
+  if (stepAside) Actor_WalkToAndWait(ACTOR_DOCKS_AJA, 160, 264);
+  Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_ASH_DECOY, 8);
+  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_DOCKS_AJA, 8);
+  Event_SetMessageId(MsgAjaAshDockAjaRefusal);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  Event_WaitFrames(8);
+  Event_SetMessageId(MsgAjaAshDockAshThreat);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_ASH_DECOY | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_SetMessageId(MsgAjaAshDockAjaAnswer);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DOCKS_ASH_DECOY, 8);
+  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgAjaAshDockIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Event_SetMessageId(MsgAjaAshDockAshExit);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_ASH_DECOY | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_WaitFrames(12);
+  AshWarp_Out(ACTOR_DOCKS_ASH_DECOY);
+  Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(-64), PIXELS(-64));
+  Actor_FaceActor(ACTOR_DOCKS_MERCHANT, ACTOR_DOCKS_AJA, 8);
+  Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_MERCHANT, 8);
+  Event_SetMessageId(MsgAjaAshDockMerchant);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_SetAnimationAndWait(ACTOR_DOCKS_MERCHANT, ANIM_NOD);
+  if (stepAside) Actor_WalkToAndWait(ACTOR_DOCKS_AJA, 160, 248);
+  GameFlag_Set(FLAG_WEYARD_AJA_ASH_DOCKS_MET);
 }
 
 // The signed agreement already exists when the party reaches Tolbi.
@@ -1205,12 +1360,22 @@ static void KalayTolbiDocks_TalkToAja(void) {
   Event_SetMessageId(MsgWeyardAjaTolbiAja02);
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND |
                            SPEAKER_PORTRAIT_RIGHT, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_XIAN_BARGAIN)) {
+    Event_SetMessageId(MsgAjaTolbiXianEchoIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND |
+                             SPEAKER_PORTRAIT_LEFT, 0);
+    Event_SetMessageId(MsgAjaTolbiXianEchoAja);
+    Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND |
+                             SPEAKER_PORTRAIT_RIGHT, 0);
+  }
   Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_MERCHANT, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiMerchant02);
   Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiAja03);
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND |
                            SPEAKER_PORTRAIT_RIGHT, 0);
+  KalayTolbiDocks_AjaAshExchange();
+  Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_MERCHANT, 0);
   Event_SetMessageId(MsgWeyardAjaDockFinalOrder);
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND |
                            SPEAKER_PORTRAIT_RIGHT, 0);
@@ -1606,6 +1771,8 @@ struct SceneEntrance gKalayTolbiDocks_KalayEntrances[] = {
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {KALAY_DOCKS_FROM_WORLD_MAP_NORTH, CONDITION_ALWAYS, 296, 0, 1048,
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {KALAY_DOCKS_AFTER_AJA_DUEL, CONDITION_ALWAYS, 104, 0, 1304,
+     FACING_WEST, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1731,6 +1898,8 @@ struct ActorTemplate gKalayTolbiDocks_KalayActorTemplates[] = {
         PIXELS(120), 0, PIXELS(1368), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { VENUS_DJINNI, 0x35, MOVEMENT_TYPE_STAND,
         PIXELS(272), 0, PIXELS(1144), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_ALDERWATCH_AJA, FLAG_AJA_KALAY_DUEL_WON, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1906,6 +2075,23 @@ static void KalayTolbiDocks_TalkToStrandedWomanAfterList(void) {
   Event_End();
 }
 
+// Preserve the ordinary directions. Only the earned caravan warning may
+// add this optional consequence; no flags, rewards or route changes.
+static void KalayTolbiDocks_KegareWarningWitness(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalayTolbiDocksIfYoureGoingToTolbiKeep);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_POINTING_WEST, 0);
+  if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED) &&
+      GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_DELIVERED) &&
+      GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_WON) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER)) {
+    Event_SetMessageId(MsgWeyardKegareTolbiWarning);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_POINTING_WEST, 0);
+  }
+  Event_End();
+}
+
 struct Trigger gKalayTolbiDocks_TolbiTriggers[] = {
     { TRIGGER_TALK, ACTOR_DOCKS_AJA, FLAG_WEYARD_AJA_DOCKS_WITNESSED, EVENT(KalayTolbiDocks_TalkToAja) },
     { TRIGGER_TALK, ACTOR_DOCKS_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaDockRepeat) },
@@ -1924,7 +2110,7 @@ struct Trigger gKalayTolbiDocks_TolbiTriggers[] = {
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksSighIThinkWereDoneSailing) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_ASKING_IF_SEASICK, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_AskAboutSeasickTourists) },
     { TRIGGER_TALK, ACTOR_WAITING_DAUGHTER, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_TalkToWaitingDaughter) },
-    { TRIGGER_TALK, ACTOR_WOMAN_POINTING_WEST, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksIfYoureGoingToTolbiKeep) },
+    { TRIGGER_TALK, ACTOR_WOMAN_POINTING_WEST, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_KegareWarningWitness) },
     { TRIGGER_TALK, ACTOR_MAN_ON_THE_TOUR_LONG_GONE, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_VERIFIED), EVENT(KalayTolbiDocks_TalkToTourWatcherAfterList) },
     { TRIGGER_TALK, ACTOR_MAN_ON_THE_TOUR_LONG_GONE, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksItsBeenQuiteSomeTimeSince) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WAITING_DAUGHTER, IF_FLAG_SET(FLAG_TOLBI_DOCKS_MESSAGE_DELIVERED), MSGNO(MsgKalayTolbiDocksItWasAHardCrossingVery) },
@@ -1988,6 +2174,10 @@ static void KalayTolbiDocks_AjaMerchantAfter(void) {
   Event_Start();
   Event_SetMessageId(MsgWeyardAjaTolbiMerchantAfter);
   Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_ASH_DOCKS_MET)) {
+    Event_SetMessageId(MsgAjaAshDockMerchantAfter);
+    Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  }
   if (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED)) {
     Event_SetMessageId(MsgAjaDockMerchantWitnessRecall);
     Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, 0);

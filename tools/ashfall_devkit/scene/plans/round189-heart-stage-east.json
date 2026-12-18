@@ -1,0 +1,36 @@
+{
+  "name": "Kalay_HeartReturnStageEast",
+  "doc": "Separate Heart from Isaac at the start of the optional conversation; no shared map edits.",
+  "map": "Field_Map045",
+  "actors": [
+    "ACTOR_TUNNEL_HEART",
+    "ACTOR_TUNNEL_GUARD",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "walk": "ACTOR_TUNNEL_HEART",
+      "to": [
+        240,
+        232
+      ],
+      "speed": 1
+    },
+    {
+      "camera": [
+        224,
+        248
+      ]
+    },
+    {
+      "face": "ACTOR_TUNNEL_HEART",
+      "toward": "ACTOR_TUNNEL_GUARD",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_TUNNEL_GUARD",
+      "toward": "ACTOR_TUNNEL_HEART",
+      "frames": 8
+    }
+  ]
+}

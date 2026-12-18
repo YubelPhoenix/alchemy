@@ -1,0 +1,46 @@
+{
+  "name": "R358 never-met",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MogallForestKillerApe",
+    "entrance": 13,
+    "xz": [
+      148,
+      456
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x89e",
+      "0xa97",
+      "0xb00",
+      "0xb23",
+      "0x3"
+    ],
+    "clear": [
+      "0xa96",
+      "0xafe",
+      "0xb22",
+      "0x8b9",
+      "0x90a",
+      "0xbc0",
+      "0xa20"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_present": {
+          "25": false
+        },
+        "flags": {
+          "0xbc0": 0
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

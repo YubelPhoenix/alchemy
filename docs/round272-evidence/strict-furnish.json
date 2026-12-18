@@ -1,0 +1,95 @@
+{
+  "donor": {
+    "name": "tolbi_stump",
+    "source": "map_119",
+    "origin": [
+      37,
+      30
+    ],
+    "w": 1,
+    "h": 1,
+    "cells": [
+      [
+        0,
+        0
+      ]
+    ],
+    "overhead": [],
+    "reviewed_donor": {
+      "sha256": "6b3c3c85b7e727e27498afeab4e692f788188d654400cb562593875421706233",
+      "edge_contacts": []
+    }
+  },
+  "review": {
+    "source": "map_119",
+    "rect": [
+      37,
+      30,
+      1,
+      1
+    ],
+    "sha256": "6b3c3c85b7e727e27498afeab4e692f788188d654400cb562593875421706233",
+    "art": [
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "blocked": [
+      [
+        0,
+        0
+      ]
+    ],
+    "overhead": [],
+    "edge_contacts": [],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "placements": [
+    {
+      "source": "map_119",
+      "origin": [
+        37,
+        30
+      ],
+      "at": [
+        6,
+        2
+      ],
+      "w": 1,
+      "h": 1
+    },
+    {
+      "source": "map_119",
+      "origin": [
+        37,
+        30
+      ],
+      "at": [
+        10,
+        5
+      ],
+      "w": 1,
+      "h": 1
+    },
+    {
+      "source": "map_119",
+      "origin": [
+        37,
+        30
+      ],
+      "at": [
+        2,
+        2
+      ],
+      "w": 1,
+      "h": 1
+    }
+  ],
+  "connected": true,
+  "sim_reachable": 141
+}

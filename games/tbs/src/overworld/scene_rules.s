@@ -40,6 +40,10 @@
 	.balign 4
 	.global gScene_MusicRules
 gScene_MusicRules:
+	@ Another Vale only: quiet aerial approach; Walk starts Prox, Watch retains it.
+	scene_music AnotherVale, 5, -1, 72
+	scene_music AnotherVale, 9, -1, 72
+	scene_music AnotherVale, -1, -1, 19
 	scene_music Mournhollow, -1, -1, 22
 	scene_music MournhollowRecords, -1, -1, 22
 	scene_music MournhollowCottage, -1, -1, 22
@@ -222,6 +226,8 @@ gArea_NameRules:
 	scene_name GaolIntake, -1, 9876
 	scene_name GaolWard, -1, 9876
 	scene_name GaolArchive, -1, 9876
+	scene_name GaolServiceLower, -1, 9876
+	scene_name GaolDetention, -1, 9876
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877
 	scene_name OssuaryVault, -1, 9877
@@ -246,6 +252,44 @@ gArea_NameRules:
 	scene_name NorthroadNytheraReflection, -1, 10632
 	scene_name NorthroadNytheraSpillway, -1, 10632
 	scene_name NorthroadNytheraReceiver, -1, 10632
+	@ Varethia shares Imil's legacy area 0x11; use explicit scene titles.
+	@ Reuse the Lower World navigation messages (offset from 2459).
+	@ Port Veylan
+	scene_name NorthroadPortVeylan, -1, 11387
+	scene_name NorthroadVeylanStorehouse, -1, 11387
+	scene_name NorthroadVeylanLodging, -1, 11387
+	scene_name NorthroadVeylanNetmaker, -1, 11387
+	scene_name NorthroadVeylanQuayHome, -1, 11387
+	scene_name NorthroadVeylanPilotHome, -1, 11387
+	@ Eldermere
+	scene_name NorthroadEldermere, -1, 11388
+	scene_name NorthroadEldermereIn01, -1, 11388
+	scene_name NorthroadEldermereIn02, -1, 11388
+	scene_name NorthroadEldermereIn03, -1, 11388
+	scene_name NorthroadEldermereIn04, -1, 11388
+	scene_name NorthroadEldermereIn05, -1, 11388
+	scene_name NorthroadEldermereIn06, -1, 11388
+	@ Caer Vareth
+	scene_name NorthroadCaerVareth, -1, 11389
+	scene_name NorthroadCaerVarethIn01, -1, 11389
+	scene_name NorthroadCaerVarethIn02, -1, 11389
+	scene_name NorthroadCaerVarethIn03, -1, 11389
+	scene_name NorthroadCaerVarethIn04, -1, 11389
+	scene_name NorthroadCaerVarethIn05, -1, 11389
+	scene_name NorthroadCaerVarethIn06, -1, 11389
+	scene_name NorthroadCaerVarethIn07, -1, 11389
+	scene_name NorthroadCaerVarethIn08, -1, 11389
+	scene_name NorthroadCaerVarethIn09, -1, 11389
+	@ Dunrath Citadel
+	scene_name NorthroadDunrathCitadelF1, -1, 11390
+	scene_name NorthroadDunrathCitadelF2, -1, 11390
+	scene_name NorthroadDunrathCitadelF3, -1, 11390
+	@ Hollow Crown
+	scene_name NorthroadHollowCrownF1, -1, 11391
+	scene_name NorthroadHollowCrownF2, -1, 11391
+	@ Sepulcher of Kings
+	scene_name NorthroadSepulcherF1, -1, 11392
+	scene_name NorthroadSepulcherF2, -1, 11392
 	.endif
 	area_name 0, -1, 0
 	area_name 1, -1, 1

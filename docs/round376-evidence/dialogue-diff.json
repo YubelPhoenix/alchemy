@@ -1,0 +1,172 @@
+[
+  {
+    "id": 6336,
+    "context": "message",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "We never had enough\\nwater in the old days.{page_break}Now the beasts have\\nflooded our homes.\\nNothing seems fair.{end_wait}",
+    "after": "Nothing gets by you...\\nAltin never even had a\\nwell in the old days.{page_break}Water-spewing\\nmonsters are what\\nwaterlogged the village.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"06336\"\nmsgstr \"\"\n\"We never had enough\\n\"\n\"water in the old days.{page_break}Now the beasts have\\n\"\n\"flooded our homes.\\n\"\n\"Nothing seems fair.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"06336\"\nmsgstr \"Nothing gets by you...\\nAltin never even had a\\nwell in the old days.{page_break}Water-spewing\\nmonsters are what\\nwaterlogged the village.{end_wait}\""
+  },
+  {
+    "id": 6342,
+    "context": "MsgAltinAltinAlwaysUsedToRunShort",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "We used to pray for\\nwater. Now we pray\\nfor it to stop.{end_wait}",
+    "after": "Altin always used to run\\nshort on water. Now\\nwe're all flooded in.{page_break}Either way, we just\\nhave bad luck when\\nit comes to water.{end_wait}",
+    "before_block": "msgctxt \"MsgAltinAltinAlwaysUsedToRunShort\"\nmsgid \"06342\"\nmsgstr \"\"\n\"We used to pray for\\n\"\n\"water. Now we pray\\n\"\n\"for it to stop.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAltinAltinAlwaysUsedToRunShort\"\nmsgid \"06342\"\nmsgstr \"Altin always used to run\\nshort on water. Now\\nwe're all flooded in.{page_break}Either way, we just\\nhave bad luck when\\nit comes to water.{end_wait}\""
+  },
+  {
+    "id": 6359,
+    "context": "MsgAltinItsGoingToTakeALot",
+    "issues": "N1,N2",
+    "kind": "editorial revision",
+    "before": "The water is gone,\\nbut the repairs\\nhave barely begun.{end_wait}",
+    "after": "First the mud, then the\\nfloorboards. I have\\nwork for a week!{end_wait}",
+    "before_block": "msgctxt \"MsgAltinItsGoingToTakeALot\"\nmsgid \"06359\"\nmsgstr \"\"\n\"The water is gone,\\n\"\n\"but the repairs\\n\"\n\"have barely begun.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAltinItsGoingToTakeALot\"\nmsgid \"06359\"\nmsgstr \"First the mud, then the\\nfloorboards. I have\\nwork for a week!{end_wait}\""
+  },
+  {
+    "id": 6365,
+    "context": "MsgAltinIThoughtTheVillageWasDone",
+    "issues": "N1,N2",
+    "kind": "editorial revision",
+    "before": "I thought we'd have\\nto leave for good.{page_break}Now I can see\\nthe steps to my home.{end_wait}",
+    "after": "I can see my doorstep!\\nNow if only I could find\\nmy house key...{end_wait}",
+    "before_block": "msgctxt \"MsgAltinIThoughtTheVillageWasDone\"\nmsgid \"06365\"\nmsgstr \"\"\n\"I thought we'd have\\n\"\n\"to leave for good.{page_break}Now I can see\\n\"\n\"the steps to my home.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAltinIThoughtTheVillageWasDone\"\nmsgid \"06365\"\nmsgstr \"I can see my doorstep!\\nNow if only I could find\\nmy house key...{end_wait}\""
+  },
+  {
+    "id": 6779,
+    "context": "MsgKalayHammetBusinessSkill",
+    "issues": "N2,N4",
+    "kind": "editorial revision",
+    "before": "Hammet built this town\\non trade, not fear.{page_break}Now a name on a ledger\\ncan decide who eats.{end_wait}",
+    "after": "Hammet built this town\\non trade, not fear.{page_break}What good is a full cart\\nif hungry people cannot\\nafford what is in it?{end_wait}",
+    "before_block": "msgctxt \"MsgKalayHammetBusinessSkill\"\nmsgid \"06779\"\nmsgstr \"Hammet built this town\\non trade, not fear.{page_break}Now a name on a ledger\\ncan decide who eats.{end_wait}\"",
+    "after_block": "msgctxt \"MsgKalayHammetBusinessSkill\"\nmsgid \"06779\"\nmsgstr \"Hammet built this town\\non trade, not fear.{page_break}What good is a full cart\\nif hungry people cannot\\nafford what is in it?{end_wait}\""
+  },
+  {
+    "id": 11862,
+    "context": "MsgWeyardAltinHoldRepeat",
+    "issues": "N2,N4",
+    "kind": "editorial revision",
+    "before": "Speak to the miner outside.\\nI need to hear his account.{end_wait}",
+    "after": "Ask the miner outside.\\nHe saw what happened.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinHoldRepeat\"\nmsgid \"11862\"\nmsgstr \"Speak to the miner outside.\\nI need to hear his account.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinHoldRepeat\"\nmsgid \"11862\"\nmsgstr \"Ask the miner outside.\\nHe saw what happened.{end_wait}\""
+  },
+  {
+    "id": 11865,
+    "context": "MsgWeyardAltinHoldMiaAnswer",
+    "issues": "N2,N3",
+    "kind": "editorial revision",
+    "before": "I understand why you doubt\\nme. But I cannot answer\\nfor what she has done.{end_wait}",
+    "after": "I want to help you.\\nPlease let me show you\\nthat I mean it.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinHoldMiaAnswer\"\nmsgid \"11865\"\nmsgstr \"I understand why you doubt\\nme. But I cannot answer\\nfor what she has done.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinHoldMiaAnswer\"\nmsgid \"11865\"\nmsgstr \"I want to help you.\\nPlease let me show you\\nthat I mean it.{end_wait}\""
+  },
+  {
+    "id": 12065,
+    "context": "MsgWeyardXianManifestQuestion",
+    "issues": "N3,N4,N8",
+    "kind": "editorial revision",
+    "before": "She gave me the name Mia.\\nBut you looked troubled\\nwhen she said it.{page_break}I have to write a receipt\\nfor the families in Altin.\\nI can leave her name off.{end_wait}",
+    "after": "She called herself Mia.\\nYou seemed troubled.{page_break}I can leave her name\\noff the food receipt.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardXianManifestQuestion\"\nmsgid \"12065\"\nmsgstr \"She gave me the name Mia.\\nBut you looked troubled\\nwhen she said it.{page_break}I have to write a receipt\\nfor the families in Altin.\\nI can leave her name off.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardXianManifestQuestion\"\nmsgid \"12065\"\nmsgstr \"She called herself Mia.\\nYou seemed troubled.{page_break}I can leave her name\\noff the food receipt.{end_wait}\""
+  },
+  {
+    "id": 12066,
+    "context": "MsgWeyardXianManifestChoice",
+    "issues": "N4",
+    "kind": "editorial revision",
+    "before": "Shall I record the food\\nwithout her name?{end_now}",
+    "after": "Leave her name off?{end_now}",
+    "before_block": "msgctxt \"MsgWeyardXianManifestChoice\"\nmsgid \"12066\"\nmsgstr \"Shall I record the food\\nwithout her name?{end_now}\"",
+    "after_block": "msgctxt \"MsgWeyardXianManifestChoice\"\nmsgid \"12066\"\nmsgstr \"Leave her name off?{end_now}\""
+  },
+  {
+    "id": 12071,
+    "context": "MsgWeyardAltinManifestAnonymous",
+    "issues": "N1,N4",
+    "kind": "editorial revision",
+    "before": "The food from Xian helped\\nus get by. The receipt\\nnamed only the village.{end_wait}",
+    "after": "Xian sent us food!\\nTell them we are grateful.\\nNo giver was named.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinManifestAnonymous\"\nmsgid \"12071\"\nmsgstr \"The food from Xian helped\\nus get by. The receipt\\nnamed only the village.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinManifestAnonymous\"\nmsgid \"12071\"\nmsgstr \"Xian sent us food!\\nTell them we are grateful.\\nNo giver was named.{end_wait}\""
+  },
+  {
+    "id": 12895,
+    "context": "MsgWeyardAltinSupplyDocket",
+    "issues": "N3,N4,N8",
+    "kind": "editorial revision",
+    "before": "This crate has a docket.\\nMain wagons were given\\npriority on the road.{page_break}Altin relief was sent\\nthrough the old tunnel.{page_break}They have listed food\\nand medicine by weight.\\nNot a single name.{end_wait}",
+    "after": "Food and medicine.\\nLook at the route marked\\non this crate.{page_break}The main wagons got\\nthe road. Altin got\\nthis old tunnel.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinSupplyDocket\"\nmsgid \"12895\"\nmsgstr \"This crate has a docket.\\nMain wagons were given\\npriority on the road.{page_break}Altin relief was sent\\nthrough the old tunnel.{page_break}They have listed food\\nand medicine by weight.\\nNot a single name.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinSupplyDocket\"\nmsgid \"12895\"\nmsgstr \"Food and medicine.\\nLook at the route marked\\non this crate.{page_break}The main wagons got\\nthe road. Altin got\\nthis old tunnel.{end_wait}\""
+  },
+  {
+    "id": 12896,
+    "context": "MsgWeyardAltinSupplyThreat",
+    "issues": "N3,N4,N8",
+    "kind": "editorial revision",
+    "before": "Thieves are blocking\\nthe way out. They\\nwant the relief cargo.{page_break}They knew which tunnel\\nthe supplies would take.\\nThis was no accident.{page_break}We cannot let them take\\nwhat little Altin has.{page_break}Stay close. Guard if\\nyou are wounded.\\nBreak their formation.{end_wait}",
+    "after": "Thieves! They were\\nwaiting for this cargo.{page_break}Stay close. Guard if\\nyou are wounded.\\nBreak their formation.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinSupplyThreat\"\nmsgid \"12896\"\nmsgstr \"Thieves are blocking\\nthe way out. They\\nwant the relief cargo.{page_break}They knew which tunnel\\nthe supplies would take.\\nThis was no accident.{page_break}We cannot let them take\\nwhat little Altin has.{page_break}Stay close. Guard if\\nyou are wounded.\\nBreak their formation.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinSupplyThreat\"\nmsgid \"12896\"\nmsgstr \"Thieves! They were\\nwaiting for this cargo.{page_break}Stay close. Guard if\\nyou are wounded.\\nBreak their formation.{end_wait}\""
+  },
+  {
+    "id": 12897,
+    "context": "MsgWeyardAltinSupplyClear",
+    "issues": "N4,N8",
+    "kind": "editorial revision",
+    "before": "The route is clear.\\nLeave the supplies for\\nthe miners.{page_break}Take a copy of the\\ndocket to Kalay.{page_break}Someone there must answer\\nfor sending relief down\\nan unguarded road.{end_wait}",
+    "after": "Leave the food here\\nfor the miners.{page_break}Bring the route docket\\nto Kalay. We need to\\nknow who sent it here.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinSupplyClear\"\nmsgid \"12897\"\nmsgstr \"The route is clear.\\nLeave the supplies for\\nthe miners.{page_break}Take a copy of the\\ndocket to Kalay.{page_break}Someone there must answer\\nfor sending relief down\\nan unguarded road.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinSupplyClear\"\nmsgid \"12897\"\nmsgstr \"Leave the food here\\nfor the miners.{page_break}Bring the route docket\\nto Kalay. We need to\\nknow who sent it here.{end_wait}\""
+  },
+  {
+    "id": 12898,
+    "context": "MsgWeyardAltinSupplyKalay",
+    "issues": "N3,N4",
+    "kind": "editorial revision",
+    "before": "We found this docket\\nwith relief cargo in\\nthe old Altin tunnel.{page_break}Thieves were waiting.\\nWhy was the cargo sent\\nalong that route?{end_wait}",
+    "after": "We fought off thieves\\nin the old Altin tunnel.{page_break}Why were the supplies\\nsent that way?{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinSupplyKalay\"\nmsgid \"12898\"\nmsgstr \"We found this docket\\nwith relief cargo in\\nthe old Altin tunnel.{page_break}Thieves were waiting.\\nWhy was the cargo sent\\nalong that route?{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinSupplyKalay\"\nmsgid \"12898\"\nmsgstr \"We fought off thieves\\nin the old Altin tunnel.{page_break}Why were the supplies\\nsent that way?{end_wait}\""
+  },
+  {
+    "id": 12899,
+    "context": "MsgWeyardAltinSupplyKalayReply",
+    "issues": "N2,N4,N8",
+    "kind": "editorial revision",
+    "before": "A list does not feed\\na hungry family. I will\\nfile a copy here.{page_break}I cannot tell you who\\nchanged the route from\\nthis docket alone.{page_break}Keep yours for the docks.\\nThey need to see what\\nwas held back from Altin.{end_wait}",
+    "after": "I am glad you saved them.\\nI will file a copy.{page_break}I cannot say who changed\\nthe route. Take yours to\\nthe docks, too.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinSupplyKalayReply\"\nmsgid \"12899\"\nmsgstr \"A list does not feed\\na hungry family. I will\\nfile a copy here.{page_break}I cannot tell you who\\nchanged the route from\\nthis docket alone.{page_break}Keep yours for the docks.\\nThey need to see what\\nwas held back from Altin.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinSupplyKalayReply\"\nmsgid \"12899\"\nmsgstr \"I am glad you saved them.\\nI will file a copy.{page_break}I cannot say who changed\\nthe route. Take yours to\\nthe docks, too.{end_wait}\""
+  },
+  {
+    "id": 12904,
+    "context": "MsgWeyardDockAltinDocketReport",
+    "issues": "N3,N4",
+    "kind": "editorial revision",
+    "before": "Here is the filed copy.\\nAltin lost supplies\\nwhen its route changed.{end_wait}",
+    "after": "Here is the filed copy.\\nAltin nearly lost its\\nfood and medicine.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardDockAltinDocketReport\"\nmsgid \"12904\"\nmsgstr \"Here is the filed copy.\\nAltin lost supplies\\nwhen its route changed.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardDockAltinDocketReport\"\nmsgid \"12904\"\nmsgstr \"Here is the filed copy.\\nAltin nearly lost its\\nfood and medicine.{end_wait}\""
+  },
+  {
+    "id": 12905,
+    "context": "MsgWeyardDockAltinDocketAccepted",
+    "issues": "N2,N4",
+    "kind": "editorial revision",
+    "before": "We will count every crate.\\nThe route list cannot\\nreplace the cargo tally.{end_wait}",
+    "after": "Understood. We will\\ncheck what is actually\\nin each crate.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardDockAltinDocketAccepted\"\nmsgid \"12905\"\nmsgstr \"We will count every crate.\\nThe route list cannot\\nreplace the cargo tally.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardDockAltinDocketAccepted\"\nmsgid \"12905\"\nmsgstr \"Understood. We will\\ncheck what is actually\\nin each crate.{end_wait}\""
+  }
+]

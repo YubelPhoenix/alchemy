@@ -1,0 +1,46 @@
+{
+  "name": "R475 Eldermere east fields local walking diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      568,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "shot": "south"
+    },
+    {
+      "press": "UP",
+      "hold": 1.0,
+      "wait": 0.1
+    },
+    {
+      "shot": "mid"
+    },
+    {
+      "press": "UP",
+      "hold": 1.0,
+      "wait": 0.1
+    },
+    {
+      "shot": "north"
+    },
+    {
+      "press": "DOWN",
+      "hold": 2.0,
+      "wait": 0.1
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

@@ -184,6 +184,48 @@ enum { KALAY_INN = 7 };
 
 static void KalayInteriors_ApplyRoomState(void);
 
+/* Private guest room: the optional reflection is independent of payment,
+ * healing, tourist departure and the Sarah reunion. */
+static struct ActorTemplate sKalayAlexReflectionActors[] = {
+    {ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(572), 0, PIXELS(844), FACING_EAST, TALK_FACING_KEEP, 0},
+    {ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(596), 0, PIXELS(844), FACING_WEST, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+
+static void KalayInteriors_AlexReflection(void) {
+  if (gSaveBlock.entrance != STUCCO_ROOMS_A_GUEST_ROOM_NORTHEAST_FROM_INN_PASSAGE ||
+      gSaveBlock.leaderActorId != ACTOR_PARTY_LEADER ||
+      GameFlag_Get(FLAG_KEEP_PARTY_POSITION) ||
+      !GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ||
+      !GameFlag_Get(FLAG_IN_PARTY(IVAN)) || !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_WEYARD_KALAY_ALEX_REFLECTION)) return;
+
+  Event_Start();
+  Event_SpawnActorTemplates(sKalayAlexReflectionActors, ACTOR_FIRST_PLACED);
+  if (!Actor_GetById(ACTOR_IVAN) || !Actor_GetById(ACTOR_MIA)) {
+    Actor_ReleaseById(ACTOR_IVAN);
+    Actor_ReleaseById(ACTOR_MIA);
+    Event_End();
+    return;
+  }
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_WaitFrames(20);
+  Event_SetMessageId(MsgWeyardKalayAlexIvan);
+  FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
+  Event_SetMessageId(MsgWeyardKalayAlexMia);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Actor_WalkToAndWait(ACTOR_IVAN, 584, 872);
+  Actor_ReleaseById(ACTOR_IVAN);
+  Actor_WalkToAndWait(ACTOR_MIA, 584, 872);
+  Actor_ReleaseById(ACTOR_MIA);
+  GameFlag_Set(FLAG_WEYARD_KALAY_ALEX_REFLECTION);
+  Event_End();
+}
+
+
 /// Selects the entrance table of Kalay's houses and inn, or of the
 /// Kalay Sanctum.
 const struct SceneEntrance *KalayInteriors_GetEntrances(void) {
@@ -422,6 +464,7 @@ s32 KalayInteriors_Initialize(void) {
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_LEADER);
   if (gSaveBlock.sceneId == (s32)&SceneId_StuccoRoomsA) {
     KalayInteriors_ApplyRoomState();
+    KalayInteriors_AlexReflection();
   }
   return 0;
 }

@@ -1,0 +1,54 @@
+{
+  "name": "Round226 pre-escort supply gate",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      104,
+      312
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f",
+      "0xb92"
+    ],
+    "clear": [
+      "0xb93",
+      "0xb9f"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "wait": 1.4
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "flags": {
+          "0xb93": 0,
+          "0xb9f": 0
+        },
+        "z": {
+          "max": 336,
+          "min": 312
+        }
+      }
+    },
+    {
+      "shot": "closed-gate"
+    }
+  ]
+}

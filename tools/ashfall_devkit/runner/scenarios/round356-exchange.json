@@ -1,0 +1,127 @@
+{
+  "name": "R356 exchange",
+  "note": "Private seeded diagnostic; actual controller input, not natural arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      232,
+      276
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0x950",
+      "0xcfa",
+      "0xa07"
+    ],
+    "clear": [
+      "0x8ed",
+      "0xbba",
+      "0x8db",
+      "0x8dc",
+      "0xbbd",
+      "0x88d"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "33": [
+            232,
+            256
+          ],
+          "35": [
+            264,
+            296
+          ]
+        },
+        "flags": {
+          "0xbbd": 0,
+          "0x88d": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 33
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x88d": 1
+        }
+      },
+      "max": 65,
+      "wait": 1.2,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 8,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0x88d": 1,
+          "0xbbd": 1,
+          "0xbba": 0
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x88d",
+          "0xbbd",
+          "0xbba"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0x88d": 1,
+          "0xbbd": 1,
+          "0xbba": 0
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

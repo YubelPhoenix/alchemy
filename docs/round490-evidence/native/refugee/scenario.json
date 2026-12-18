@@ -1,0 +1,60 @@
+{
+  "name": "R490 refugee",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 3,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "xz": [
+      168,
+      216
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ],
+        "actor_xz": {
+          "8": [
+            200,
+            216
+          ]
+        },
+        "actor_y": {
+          "8": 32
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.28,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "refugee-dialogue"
+    },
+    {
+      "free": true,
+      "max": 8,
+      "wait": 0.5
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Round216: optional Sarah and Aja exchange.
+13289	MsgSarahAjaQuestion	You spoke to the men\nat the harbor. Did you\nsee a missing traveler?{end_wait}
+13290	MsgAjaSarahAnswer	I hired their hands,\nnot their memories.\nAsk the sailors.{end_wait}
+13291	MsgSarahAjaDemand	I did. They are afraid\nto speak. Will you let\nthem answer me?{end_wait}
+13292	MsgAjaSarahWarning	I need them alive and\nworking. Do not mistake\nthat for a favor.{end_wait}
+13293	MsgSarahAjaResolve	Then I will hear them\nwithout your permission.{end_wait}

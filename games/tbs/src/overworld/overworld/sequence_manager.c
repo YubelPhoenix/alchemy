@@ -3,6 +3,7 @@
 // Part of overworld.c.
 
 #include "../overworld_internal.h"
+#include "ashfall_lower_world.h"
 
 // The scene overlay's exit table: a header word holding a scene id, then that
 // scene's exits, one packed word each (and a flag word after it when
@@ -175,6 +176,8 @@ void Scene_ReturnFromSequence(s32 result) {
     // Failed Ossuary/Altin battles must not consume a later battle result.
     // Retain Altin's supply obligation and all earned clear/reward flags.
     GameFlag_ClearFar(FLAG_OSSUARY_GUARDIAN_PENDING);
+    GameFlag_ClearFar(FLAG_AQUEDUCT_GUARDIAN_PENDING);
+    GameFlag_ClearFar(FLAG_SEPULCHER_GUARD_PENDING);
     GameFlag_ClearFar(FLAG_OBSERVATORY_GUARD_PENDING);
     GameFlag_ClearFar(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
     // ... and Karis in her pentagram.
@@ -187,8 +190,7 @@ void Scene_ReturnFromSequence(s32 result) {
     sceneId = gSaveBlock.defeatScene;
     entrance = gSaveBlock.defeatEntrance;
     if (sceneId == -1 && entrance == -1) {
-      gSaveBlock.sceneId = gSaveBlock.restartScene;
-      gSaveBlock.entrance = gSaveBlock.restartEntrance;
+      AshfallWorlds_Recover(gSaveBlock.returnScene);
     } else {
       if (sceneId != -1)
         gSaveBlock.sceneId = sceneId;

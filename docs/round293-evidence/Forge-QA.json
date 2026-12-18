@@ -1,0 +1,1379 @@
+{
+  "spec": "sdk_settlement_benchmark",
+  "status": "failed",
+  "checks": {
+    "outdoor_furnishing": {
+      "status": "review-required",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            12,
+            7
+          ],
+          "at": [
+            2,
+            7
+          ],
+          "screen_at": [
+            2,
+            7
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              1,
+              3
+            ]
+          ],
+          "art": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "review_sha256": "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+        },
+        {
+          "source": "map_119",
+          "origin": [
+            12,
+            7
+          ],
+          "at": [
+            30,
+            4
+          ],
+          "screen_at": [
+            30,
+            4
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              1,
+              3
+            ]
+          ],
+          "art": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "review_sha256": "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+        },
+        {
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "at": [
+            32,
+            17
+          ],
+          "screen_at": [
+            32,
+            17
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984"
+        }
+      ],
+      "note": "Reviewed static donor and projected footprint only; native rendering, actor priority and movement still required"
+    },
+    "incomplete_buildings": {
+      "status": "passed",
+      "found": []
+    },
+    "water_edges": {
+      "status": "failed",
+      "cells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          20,
+          0
+        ]
+      ],
+      "count": 97,
+      "directions": [
+        {
+          "cell": [
+            1,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            2,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            3,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            4,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            5,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            6,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            7,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            8,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            9,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            10,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            11,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            12,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            13,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            14,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            15,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            16,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            17,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            18,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            19,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            20,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            21,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            22,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            23,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            24,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            25,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            26,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            27,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            28,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            29,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            30,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            31,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            32,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            33,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            34,
+            0
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            0,
+            1
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            2
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            3
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            4
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            5
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            6
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            7
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            8
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            9
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            10
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            11
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            12
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            13
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            14
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            15
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            15
+          ],
+          "direction": "S"
+        },
+        {
+          "cell": [
+            0,
+            17
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            17
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            0,
+            18
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            19
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            20
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            21
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            22
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            23
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            24
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            25
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            26
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            27
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            28
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            29
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            0,
+            30
+          ],
+          "direction": "E"
+        },
+        {
+          "cell": [
+            1,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            2,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            3,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            4,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            5,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            6,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            7,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            8,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            9,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            10,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            11,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            12,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            13,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            14,
+            31
+          ],
+          "direction": "N"
+        },
+        {
+          "cell": [
+            15,
+            31
+          ],
+          "direction": "N"
+        }
+      ]
+    },
+    "shoreline": {
+      "status": "review-required",
+      "cells": 30,
+      "overwritten": [],
+      "note": "Directional native-art contracts only; visual and native review required."
+    },
+    "entrances": {
+      "status": "passed",
+      "unreachable_or_blocked": [],
+      "entrances": 8
+    },
+    "reachability": {
+      "status": "passed",
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "intended_unreachable": [],
+      "reachable_cells": 837,
+      "settlement": {
+        "entry_id": 1,
+        "unreachable_entrances": [],
+        "invalid_actor_anchors": [],
+        "undeclared_open_edges": [],
+        "invalid_declared_exits": [],
+        "note": "Static terrain only; scene and reciprocal world routing still require native verification.",
+        "unreachable_required_walk_cells": []
+      }
+    },
+    "settlement_composition": {
+      "status": "review-required",
+      "flags": [
+        {
+          "metric": "min_interior_occupied_share",
+          "observed": 0.125,
+          "threshold": 0.2
+        }
+      ],
+      "occupied_share": 0.224,
+      "interior_occupied_share": 0.125,
+      "largest_open_square": 11,
+      "aligned_fronts": 1,
+      "front_rows": {
+        "14": 1,
+        "15": 1,
+        "22": 1,
+        "23": 1,
+        "28": 1,
+        "29": 1,
+        "30": 1
+      },
+      "note": "Thresholds are review aids; visual approval and native movement remain independent."
+    },
+    "islands": {
+      "status": "review-required",
+      "found": [
+        {
+          "cells": 8,
+          "at": [
+            2,
+            24
+          ],
+          "positions": [
+            [
+              2,
+              24
+            ],
+            [
+              2,
+              25
+            ],
+            [
+              3,
+              24
+            ],
+            [
+              3,
+              25
+            ],
+            [
+              4,
+              24
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              5,
+              24
+            ],
+            [
+              5,
+              25
+            ]
+          ]
+        },
+        {
+          "cells": 2,
+          "at": [
+            3,
+            26
+          ],
+          "positions": [
+            [
+              3,
+              26
+            ],
+            [
+              4,
+              26
+            ]
+          ]
+        },
+        {
+          "cells": 4,
+          "at": [
+            4,
+            19
+          ],
+          "positions": [
+            [
+              4,
+              19
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              5,
+              19
+            ],
+            [
+              5,
+              20
+            ]
+          ]
+        },
+        {
+          "cells": 8,
+          "at": [
+            8,
+            17
+          ],
+          "positions": [
+            [
+              8,
+              17
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              9,
+              17
+            ],
+            [
+              9,
+              18
+            ],
+            [
+              10,
+              17
+            ],
+            [
+              10,
+              18
+            ],
+            [
+              11,
+              17
+            ],
+            [
+              11,
+              18
+            ]
+          ]
+        },
+        {
+          "cells": 5,
+          "at": [
+            8,
+            23
+          ],
+          "positions": [
+            [
+              8,
+              23
+            ],
+            [
+              9,
+              23
+            ],
+            [
+              10,
+              23
+            ],
+            [
+              11,
+              23
+            ],
+            [
+              12,
+              23
+            ]
+          ]
+        },
+        {
+          "cells": 2,
+          "at": [
+            9,
+            19
+          ],
+          "positions": [
+            [
+              9,
+              19
+            ],
+            [
+              10,
+              19
+            ]
+          ]
+        },
+        {
+          "cells": 1,
+          "at": [
+            11,
+            6
+          ],
+          "positions": [
+            [
+              11,
+              6
+            ]
+          ]
+        },
+        {
+          "cells": 3,
+          "at": [
+            19,
+            5
+          ],
+          "positions": [
+            [
+              19,
+              5
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              21,
+              5
+            ]
+          ]
+        },
+        {
+          "cells": 3,
+          "at": [
+            19,
+            11
+          ],
+          "positions": [
+            [
+              19,
+              11
+            ],
+            [
+              20,
+              11
+            ],
+            [
+              21,
+              11
+            ]
+          ]
+        },
+        {
+          "cells": 3,
+          "at": [
+            24,
+            6
+          ],
+          "positions": [
+            [
+              24,
+              6
+            ],
+            [
+              25,
+              6
+            ],
+            [
+              26,
+              6
+            ]
+          ]
+        },
+        {
+          "cells": 3,
+          "at": [
+            24,
+            12
+          ],
+          "positions": [
+            [
+              24,
+              12
+            ],
+            [
+              25,
+              12
+            ],
+            [
+              26,
+              12
+            ]
+          ]
+        },
+        {
+          "cells": 9,
+          "at": [
+            24,
+            22
+          ],
+          "positions": [
+            [
+              24,
+              22
+            ],
+            [
+              24,
+              23
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              25,
+              23
+            ],
+            [
+              26,
+              22
+            ],
+            [
+              26,
+              23
+            ],
+            [
+              26,
+              24
+            ],
+            [
+              27,
+              22
+            ],
+            [
+              27,
+              23
+            ]
+          ]
+        }
+      ],
+      "count": 12,
+      "isolated_cells": 51
+    },
+    "repetition": {
+      "status": "passed",
+      "building_use": {
+        "tolbi_house": 2,
+        "tolbi_cottage": 1,
+        "tolbi_house_b": 1,
+        "tolbi_inn": 2,
+        "tolbi_shop": 1
+      },
+      "dominant": [],
+      "side_by_side": [],
+      "composition": {
+        "mirror_symmetry": 0.535,
+        "occupied_share": 0.275,
+        "largest_open_square": 10,
+        "placements": 9,
+        "prefab_use": {
+          "af_alder_planting_bed": 1,
+          "af_kalay_well": 1,
+          "tolbi_house": 2,
+          "tolbi_cottage": 1,
+          "tolbi_house_b": 1,
+          "tolbi_inn": 2,
+          "tolbi_shop": 1
+        },
+        "mean_nearest_neighbour": 6.93,
+        "same_prefab_touching_across_ops": 0,
+        "notes": [
+          "mirror_symmetry above ~0.6 reads as artificial",
+          "largest_open_square under 3 reads as cluttered",
+          "composition numbers inform review; they do not approve a map"
+        ]
+      }
+    },
+    "terrain_review": {
+      "status": "no-threshold-flags",
+      "pending": [],
+      "donors": {
+        "grass": {
+          "name": "grass",
+          "status": "no-threshold-flags",
+          "sha256": "eee64e55f20937cd98f7768343d03eeb1fd3a04e9a3575f5eac2758747b872e1",
+          "blocks": [
+            {
+              "source": "map_119",
+              "rect": [
+                24,
+                0,
+                1,
+                1
+              ],
+              "nonflat_or_special_cells": [],
+              "overhead_cells": [],
+              "unresolved_tiles": [],
+              "transparent_pixels": 0
+            }
+          ],
+          "seams": [],
+          "flags": [],
+          "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+        },
+        "cobble": {
+          "name": "cobble",
+          "status": "no-threshold-flags",
+          "sha256": "849ebb8334cd8ad0c8e7cb0e78b993f5075483b6ee866c27ad8200798c12b4d7",
+          "blocks": [
+            {
+              "source": "map_031",
+              "rect": [
+                13,
+                7,
+                1,
+                1
+              ],
+              "nonflat_or_special_cells": [],
+              "overhead_cells": [],
+              "unresolved_tiles": [],
+              "transparent_pixels": 0
+            }
+          ],
+          "seams": [
+            {
+              "a": 0,
+              "b": 0,
+              "axis": "horizontal",
+              "edge_jump": 1.25,
+              "interior_jump": 2.9
+            },
+            {
+              "a": 0,
+              "b": 0,
+              "axis": "vertical",
+              "edge_jump": 2.75,
+              "interior_jump": 4.75
+            }
+          ],
+          "flags": [],
+          "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+        },
+        "water": {
+          "name": "water",
+          "status": "no-threshold-flags",
+          "sha256": "95e4c4a06a2813058fadd8755a483f949353592c408101340c09d3537a2c8f48",
+          "blocks": [
+            {
+              "source": "map_106",
+              "rect": [
+                26,
+                4,
+                1,
+                1
+              ],
+              "nonflat_or_special_cells": [],
+              "overhead_cells": [],
+              "unresolved_tiles": [],
+              "transparent_pixels": 0
+            }
+          ],
+          "seams": [],
+          "flags": [],
+          "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+        },
+        "shore_w": {
+          "name": "shore_w",
+          "status": "no-threshold-flags",
+          "sha256": "62981e613595c699e5eb3c64b0daaabeccdbaf9afd133bea43a56a0d8a16346d",
+          "blocks": [
+            {
+              "source": "map_106",
+              "rect": [
+                23,
+                3,
+                1,
+                1
+              ],
+              "nonflat_or_special_cells": [],
+              "overhead_cells": [],
+              "unresolved_tiles": [],
+              "transparent_pixels": 0
+            }
+          ],
+          "seams": [],
+          "flags": [],
+          "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+        }
+      },
+      "note": "Reviewed fingerprints acknowledge static findings only; native visual review remains required."
+    },
+    "assets": {
+      "status": "passed",
+      "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+      "status": "passed",
+      "over": [],
+      "size": [
+        36,
+        32
+      ],
+      "metatiles": 216,
+      "metatile_limit": 4095,
+      "shapes": 11,
+      "shape_limit": 256,
+      "actors": 4,
+      "actor_limit": 24,
+      "composite": {
+        "tiles": 308,
+        "tile_limit": 1024,
+        "palette_rows": 13,
+        "palette_limit": 14,
+        "source_rows": 18,
+        "colour_merge_steps": 0,
+        "sources": [
+          "alderwatch/exterior",
+          "map_031",
+          "map_093",
+          "map_106",
+          "map_119"
+        ],
+        "animated_tiles": 4,
+        "animation_frames_in_sheet_d": 0,
+        "unresolved_tile_words": 0,
+        "rows_beyond_map_palette": 0
+      }
+    }
+  }
+}

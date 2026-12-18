@@ -1,12 +1,12 @@
 {
- "name": "Nythera rebuilt exterior: native save by the pool reloads in place (not moved to the arrival)",
+ "name": "Nythera cliffside exterior: native save in the square reloads in place",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_NorthroadMoonlightVillage",
   "entrance": 1,
   "xz": [
-   280,
-   296
+   200,
+   632
   ],
   "flags": [
    "0x855",
@@ -38,8 +38,8 @@
    "expect": {
     "scene": "SceneId_NorthroadMoonlightVillage",
     "near": [
-     280,
-     296,
+     200,
+     632,
      6
     ]
    }

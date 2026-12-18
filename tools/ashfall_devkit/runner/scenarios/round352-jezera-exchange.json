@@ -1,0 +1,174 @@
+{
+  "name": "R352 Jezera/Sarah exchange",
+  "note": "Private diagnostic seeded prerequisite flags, not natural campaign; controller input only.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      264,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0x950",
+      "0xcfa"
+    ],
+    "clear": [
+      "0x8ed",
+      "0xbba",
+      "0x8db",
+      "0x8dc"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0xbba": 0
+        },
+        "actor_present": {
+          "35": true,
+          "34": true
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "34": [
+            232,
+            296
+          ],
+          "35": [
+            264,
+            296
+          ]
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 35
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbba": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbba": 1,
+          "0x8ed": 0
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbba",
+          "0xcfa",
+          "0x950"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0xbba": 1,
+          "0xcfa": 1,
+          "0x8ed": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "34": [
+            232,
+            296
+          ],
+          "35": [
+            264,
+            296
+          ]
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 35
+      }
+    },
+    {
+      "shot": "repeat-dialogue"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbba": 1,
+          "0x8ed": 0
+        }
+      }
+    }
+  ]
+}

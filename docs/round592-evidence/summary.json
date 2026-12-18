@@ -1,0 +1,102 @@
+{
+  "base": "24ae1459",
+  "patch_sha256": {
+    "Eventforge-safe-movement.patch": "b31aea4ed5b310b29c92dee5bbebc38ca6c20d818d8caba0decac8b65643dc66",
+    "Engine-long-walk-proposal.patch": "91b4042f8e73a4b9e9b0f661dd351e3a840a659f23913524717e4f57704bb8ab"
+  },
+  "engine_patch_applied": false,
+  "baseline": {
+    "status": "rejected",
+    "frames": 473,
+    "pairs": 472,
+    "unresolved": [],
+    "actors": {
+      "ACTOR_DUNRATH_PRISONER": {
+        "problems": [
+          {
+            "frame": 1209,
+            "kind": "disappears",
+            "detail": "in view, between two frames"
+          }
+        ],
+        "notes": [],
+        "largest_step": 2.003,
+        "largest_step_frame": 1146,
+        "status": "rejected"
+      },
+      "ACTOR_DUNRATH_WARDER": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 0.0,
+        "largest_step_frame": null,
+        "status": "continuous"
+      },
+      "ACTOR_PARTY_LEADER": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 0.0,
+        "largest_step_frame": null,
+        "status": "continuous"
+      },
+      "camera": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 4.066,
+        "largest_step_frame": 1255,
+        "status": "continuous"
+      }
+    },
+    "scope": "the sampled route of one native run; art, timing and other branches need their own review"
+  },
+  "candidate": {
+    "status": "continuous",
+    "frames": 473,
+    "pairs": 472,
+    "unresolved": [],
+    "actors": {
+      "ACTOR_DUNRATH_PRISONER": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 2.002,
+        "largest_step_frame": 1201,
+        "status": "continuous"
+      },
+      "ACTOR_DUNRATH_WARDER": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 0.0,
+        "largest_step_frame": null,
+        "status": "continuous"
+      },
+      "ACTOR_PARTY_LEADER": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 0.0,
+        "largest_step_frame": null,
+        "status": "continuous"
+      },
+      "camera": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 4.082,
+        "largest_step_frame": 1253,
+        "status": "continuous"
+      }
+    },
+    "scope": "the sampled route of one native run; art, timing and other branches need their own review"
+  },
+  "full_quest": {
+    "ok": true,
+    "steps": 27,
+    "rom_sha256": "ed2dd3b70085e84fa28337bbc1a3c9ab4fffc21d794465352f0f270335ec6910"
+  },
+  "eventforge_host": {
+    "passed": 114,
+    "skipped": 4
+  },
+  "additional_host": {
+    "passed": 7,
+    "failed_missing_historical_git_revisions": 6
+  },
+  "limitations": "Seeded diagnostic, one complete event route; no natural or author acceptance, no full suite, no other approach angles or Eldermere routed migration; no global engine patch. Older continuity receipts require reassessment."
+}

@@ -1,0 +1,315 @@
+{
+  "name": "Eldermere levy sealed",
+  "note": "Diagnostic local scene entry; no public world route",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "clear": [
+      "0xb96",
+      "0xb97",
+      "0xb98",
+      "0xb99",
+      "0xb9a"
+    ],
+    "xz": [
+      24,
+      488
+    ]
+  },
+  "steps": [
+    {
+      "shot": "arrival"
+    },
+    {
+      "walk_to": [
+        56,
+        488
+      ],
+      "tol": 3,
+      "budget": 180,
+      "map": "fab_eldermere",
+      "avoid": [
+        [
+          504,
+          296
+        ],
+        [
+          152,
+          296
+        ],
+        [
+          296,
+          504
+        ],
+        [
+          56,
+          504
+        ],
+        [
+          472,
+          488
+        ],
+        [
+          536,
+          488
+        ]
+      ]
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.06,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "petition-offer"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 40,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 0,
+          "0xb98": 0,
+          "0xb99": 0,
+          "0xb9a": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        296,
+        488
+      ],
+      "tol": 3,
+      "budget": 180,
+      "map": "fab_eldermere",
+      "avoid": [
+        [
+          504,
+          296
+        ],
+        [
+          152,
+          296
+        ],
+        [
+          296,
+          504
+        ],
+        [
+          56,
+          504
+        ],
+        [
+          472,
+          488
+        ],
+        [
+          536,
+          488
+        ]
+      ]
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.06,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "miller-account"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 40,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 1,
+          "0xb98": 0,
+          "0xb99": 0,
+          "0xb9a": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        472,
+        472
+      ],
+      "tol": 3,
+      "budget": 180,
+      "map": "fab_eldermere",
+      "avoid": [
+        [
+          504,
+          296
+        ],
+        [
+          152,
+          296
+        ],
+        [
+          296,
+          504
+        ],
+        [
+          56,
+          504
+        ],
+        [
+          472,
+          488
+        ],
+        [
+          536,
+          488
+        ]
+      ]
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.06,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "ledger-exchange"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 40,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 1,
+          "0xb98": 1,
+          "0xb99": 0,
+          "0xb9a": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        440,
+        472
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        440,
+        488
+      ],
+      "tol": 4,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        56,
+        488
+      ],
+      "tol": 4,
+      "budget": 180
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.06,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "choice"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 40,
+      "wait": 1.2,
+      "shots": true,
+      "pre": "RIGHT"
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 1,
+          "0xb98": 1,
+          "0xb99": 1,
+          "0xb9a": 0
+        }
+      }
+    },
+    {
+      "shot": "resolved"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb96",
+          "0xb97",
+          "0xb98",
+          "0xb99",
+          "0xb9a"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 1,
+          "0xb98": 1,
+          "0xb99": 1,
+          "0xb9a": 0
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

@@ -134,13 +134,18 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   // her own row 101's name.
   Message_DecodeRawFar(index == ENEMY_ROW_MYSTERY_LEADER || index == ENEMY_ROW_MYSTERY_CAMPAIGN || index == 152
                            ? MsgDarkMystery25
-                           : (index == 165 || index == ENEMY_ROW_HEART_CAMPAIGN) ? 101 + MsgEnemyName
+                           : (index == 165 || index == ENEMY_ROW_HEART_CAMPAIGN || index == ENEMY_ROW_HEART_GONDOWAN) ? 101 + MsgEnemyName
+                           : index == ENEMY_ROW_ASH_JENNA_BILIBIN ? MsgEnemyName
+                           : (index == ENEMY_ROW_KEGARE_MOGALL || index == ENEMY_ROW_KEGARE_ALTIN) ? MsgEnemyMiaDouble
                            : index == ENEMY_ROW_KEGARE_CAMPAIGN ? 104 + MsgEnemyName
                            : index == 166 ? MsgEnemyVengefulWraith
                            : index == ENEMY_ROW_MENARDI_ATROPOS ? MsgEnemyMenardiAtropos
-                           : index == ENEMY_ROW_AJA ? MsgEnemyAja
+                           : (index == ENEMY_ROW_AJA || index == ENEMY_ROW_AJA_XIAN || index == ENEMY_ROW_AJA_KALAY) ? MsgEnemyAja
                            : index == ENEMY_ROW_SURVEY_GOLEM ? MsgSurveyRiftGolem
                            : index == ENEMY_ROW_DUNE_SENTINEL ? MsgEnemyDuneSentinel
+                           : index == ENEMY_ROW_CISTERN_BEAST ? MsgEnemyCisternBeast
+                           : index == ENEMY_ROW_ROYAL_SENTINEL ? MsgEnemyRoyalSentinel
+                           : index == ENEMY_ROW_WISE_ONE ? MsgEnemyWiseOnePrologue
                            : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName
                            : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName
                            : index == ENEMY_ROW_OSSUARY_GHOST_GUARD ? MsgEnemyGraveKeeper
@@ -173,6 +178,10 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
       }
     }
   }
+  // Same alternate Jenna as Another Vale. Enemy stats remain authored;
+  // the equipped weapon is not a drop or a usable consumable.
+  if (IS_ASH_JENNA_ENEMY(enemyId) && count < INVENTORY_SLOTS)
+    unit->inventory[count++] = ITEM_TISIPHONE_EDGE | INVENTORY_EQUIPPED;
   if (index == ENEMY_ROW_SARAH) {
     // Sarah carries as many Potions as her fight allows; her row holds the
     // most.

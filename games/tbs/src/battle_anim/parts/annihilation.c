@@ -5,6 +5,7 @@
 #include "../battle_anim_internal.h"
 
 #define ANNIHILATION_FRAMES 64
+#define ANNIHILATION_IMPACT_FRAME 8
 
 /// The user closes on the first target and fire bursts from it in a shower of
 /// shards.
@@ -57,9 +58,16 @@ void BattleAnim_RunAnnihilation(struct BattleAnimArgs *args) {
                              1);
   Resource_LoadAndDecompress((s32)&ResourceId_ParticleSpritesA, particleSheet,
                              0, 0);
-  BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0], 4,
-                                 0);
-  WaitFrames(1);
+  if (IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(work->args->user)->id)) {
+    // The stock effect hits eight frames after its one-frame prelude.
+    // Delay it until the sword user reaches the landing/strike pose.
+    BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0],
+                                   ASHFALL_SWORD_LEAP_FRAMES, 0);
+    WaitFrames(ASHFALL_SWORD_LEAP_FRAMES - ANNIHILATION_IMPACT_FRAME);
+  } else {
+    BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0], 4, 0);
+    WaitFrames(1);
+  }
   targetActor = GetBattleObjectSlotFar(work->args->targets[0])->actor;
 
   i = 0;
@@ -84,9 +92,9 @@ void BattleAnim_RunAnnihilation(struct BattleAnimArgs *args) {
   ANIM_SET_TRANSFER(work, CANVAS_COPY_AND_FADE, CANVAS_FADE_THREE_QUARTERS);
 
   for (frame = 0; frame != ANNIHILATION_FRAMES; frame++) {
-    if (frame == 8)
+    if (frame == ANNIHILATION_IMPACT_FRAME)
       ANIM_SHOW_DAMAGE(SE_HEAVY_IMPACT);
-    if (work->args->variant != ANIM_VARIANT_BASIC && frame == 8)
+    if (work->args->variant != ANIM_VARIANT_BASIC && frame == ANNIHILATION_IMPACT_FRAME)
       Sound_PlaySongFar(SE_POWER_UP);
     Projection_ScaledUnit(work->args->user, &position);
     // The fire streak, one picture a frame in front of the user, drawn
@@ -137,7 +145,7 @@ void BattleAnim_RunAnnihilation(struct BattleAnimArgs *args) {
     }
     // The strike fills the canvas with level 63, a flash that the transfer
     // then fades.
-    if (frame == 8) {
+    if (frame == ANNIHILATION_IMPACT_FRAME) {
       Dma_Fill32(CANVAS_FILL_WORD(63), canvas, CANVAS_BYTES);
     }
     ANIM_VIEW_FROM_CAMERA(camera);
@@ -167,7 +175,7 @@ void BattleAnim_RunAnnihilation(struct BattleAnimArgs *args) {
     }
     // The strike throws the target back with KNOCKBACK_HURL and shakes the
     // screen 4 frames.
-    if (frame == 8) {
+    if (frame == ANNIHILATION_IMPACT_FRAME) {
       BattleMotion_ApplyKnockbackFar(work->args->targets[0], KNOCKBACK_HURL);
       work->shakeFrames = 4;
     }

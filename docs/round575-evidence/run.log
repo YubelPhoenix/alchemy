@@ -1,0 +1,34 @@
+opening-3 716 (313, 1)
+opening-7 984 (313, 1)
+opening-11 1252 (313, 1)
+burning-vale 1702 (313, 1)
+wise-one-arrival 6002 (313, 1)
+approach-2 6203 (510, 428)
+approach-5 6404 (510, 428)
+approach-9 6672 (510, 428)
+{'frame': 6715, 'round_flags': 2, 'spoils': (0, 0, 0)}
+phase-1 6715 (510, 428)
+fight-0 6715 (510, 428)
+{'frame': 6887, 'round_flags': 3, 'spoils': (0, 0, 0)}
+phase-2 6887 (510, 428)
+{'frame': 7145, 'round_flags': 4, 'spoils': (0, 0, 0)}
+phase-3 7145 (510, 428)
+fight-10 7145 (510, 428)
+{'frame': 7403, 'round_flags': 5, 'spoils': (0, 0, 0)}
+phase-4 7403 (510, 428)
+fight-20 7575 (510, 428)
+{'frame': 7661, 'round_flags': 6, 'spoils': (0, 0, 0)}
+phase-5 7661 (510, 428)
+{'frame': 7919, 'round_flags': 7, 'spoils': (0, 0, 0)}
+phase-6 7919 (510, 428)
+fight-30 8005 (510, 428)
+{'frame': 8220, 'round_flags': 8, 'spoils': (0, 0, 0)}
+phase-7 8220 (510, 428)
+fight-40 8435 (510, 428)
+{'frame': 8607, 'round_flags': 136, 'spoils': (0, 0, 0)}
+phase-8 8607 (510, 428)
+fight-50 8865 (510, 428)
+fight-60 9295 (313, 2)
+fight-70 9725 (313, 2)
+fight-80 10155 (313, 2)
+finish 10679 (8, 20)

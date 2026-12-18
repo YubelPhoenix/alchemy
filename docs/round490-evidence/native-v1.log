@@ -1,0 +1,16 @@
+skip unreachable probe east 32 9
+skip unreachable probe southeast 18 26
+kitchen 0
+stair-2 0
+family 0
+stair-1 0
+lodging 0
+provision 0
+infirmary 0
+water-decline 1
+water-accept 1
+refugee 1
+west 0
+southwest 2
+ledge 0
+garden 1

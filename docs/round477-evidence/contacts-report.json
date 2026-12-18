@@ -1,0 +1,622 @@
+{
+ "plan": "R477 Sanctum new approach contacts",
+ "map": "Field_FabForbiddenSanctum",
+ "probes": {
+  "west opening": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     200,
+     552
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    12,
+    35
+   ],
+   "dir": "N",
+   "start_obs": [
+    203.1900634765625,
+    571.4083557128906
+   ],
+   "samples": [
+    {
+     "x": 203.1900634765625,
+     "y": 0.0,
+     "z": 571.4083557128906,
+     "scene": 269,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 203.1900634765625,
+     "y": 0.0,
+     "z": 560.9074554443359,
+     "scene": 269,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 203.1900634765625,
+     "y": 0.0,
+     "z": 550.4065551757812,
+     "scene": 269,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    203.1900634765625,
+    550.4065551757812
+   ],
+   "observed_cell": [
+    12,
+    34
+   ],
+   "enters": true,
+   "trace": [
+    [
+     203.1900634765625,
+     560.9074554443359
+    ],
+    [
+     203.1900634765625,
+     550.4065551757812
+    ]
+   ],
+   "screenshot": "west opening.png",
+   "screenshot_sha256": "6fa3596e5bfee05be70611697e64260443ef3c6c0e8cd9a842fa709559b492dd",
+   "model_agrees": true
+  },
+  "west return": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     200,
+     568
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    12,
+    34
+   ],
+   "dir": "S",
+   "start_obs": [
+    203.1900634765625,
+    550.4065551757812
+   ],
+   "samples": [
+    {
+     "x": 203.1900634765625,
+     "y": 0.0,
+     "z": 550.4065551757812,
+     "scene": 269,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 203.1900634765625,
+     "y": 0.0,
+     "z": 560.9073333740234,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    203.1900634765625,
+    560.9073333740234
+   ],
+   "observed_cell": [
+    12,
+    35
+   ],
+   "enters": true,
+   "trace": [
+    [
+     203.1900634765625,
+     560.9073333740234
+    ]
+   ],
+   "screenshot": "west return.png",
+   "screenshot_sha256": "0eb48a92c641fd8cc62d3179ec08326e92bf3de859f39a05c74994f68e2fd6a0",
+   "model_agrees": true
+  },
+  "east opening": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     568,
+     552
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    35,
+    35
+   ],
+   "dir": "N",
+   "start_obs": [
+    565.3517608642578,
+    565.6578216552734
+   ],
+   "samples": [
+    {
+     "x": 565.3517608642578,
+     "y": 0.0,
+     "z": 565.6578216552734,
+     "scene": 269,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 565.3517608642578,
+     "y": 0.0,
+     "z": 555.1569213867188,
+     "scene": 269,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    565.3517608642578,
+    555.1569213867188
+   ],
+   "observed_cell": [
+    35,
+    34
+   ],
+   "enters": true,
+   "trace": [
+    [
+     565.3517608642578,
+     555.1569213867188
+    ]
+   ],
+   "screenshot": "east opening.png",
+   "screenshot_sha256": "dafee679e139b05f1699cb477e780c93fe735ca83212877b292dd3cbebc2a9e5",
+   "model_agrees": true
+  },
+  "east return": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     568,
+     568
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    35,
+    34
+   ],
+   "dir": "S",
+   "start_obs": [
+    565.3517608642578,
+    555.1569213867188
+   ],
+   "samples": [
+    {
+     "x": 565.3517608642578,
+     "y": 0.0,
+     "z": 555.1569213867188,
+     "scene": 269,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 565.3517608642578,
+     "y": 0.0,
+     "z": 565.6576995849609,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    565.3517608642578,
+    565.6576995849609
+   ],
+   "observed_cell": [
+    35,
+    35
+   ],
+   "enters": true,
+   "trace": [
+    [
+     565.3517608642578,
+     565.6576995849609
+    ]
+   ],
+   "screenshot": "east return.png",
+   "screenshot_sha256": "591e2af23e6b78b113f5314c142255a07d291348862360d17e70cdedf6aba8ae",
+   "model_agrees": true
+  },
+  "west south wall": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     198,
+     616
+    ],
+    "results": [
+     "blocked",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    12,
+    38
+   ],
+   "dir": "S",
+   "start_obs": [
+    206.09657287597656,
+    610.7324981689453
+   ],
+   "samples": [
+    {
+     "x": 206.09657287597656,
+     "y": 0.0,
+     "z": 610.7324981689453,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 204.2487030029297,
+     "y": 0.0,
+     "z": 616.9833984375,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 204.2487030029297,
+     "y": 0.0,
+     "z": 616.9833984375,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 204.2487030029297,
+     "y": 0.0,
+     "z": 616.9833984375,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    204.2487030029297,
+    616.9833984375
+   ],
+   "observed_cell": [
+    12,
+    38
+   ],
+   "enters": false,
+   "trace": [
+    [
+     204.2487030029297,
+     616.9833984375
+    ],
+    [
+     204.2487030029297,
+     616.9833984375
+    ],
+    [
+     204.2487030029297,
+     616.9833984375
+    ]
+   ],
+   "screenshot": "west south wall.png",
+   "screenshot_sha256": "38af2b289bba22accc5d7097b3a8b7858982e1d2c8e02077bc4276910fa63466",
+   "model_agrees": true
+  },
+  "east south wall": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     566,
+     616
+    ],
+    "results": [
+     "blocked",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    35,
+    38
+   ],
+   "dir": "S",
+   "start_obs": [
+    562.4957885742188,
+    616.9833984375
+   ],
+   "samples": [
+    {
+     "x": 562.4957885742188,
+     "y": 0.0,
+     "z": 616.9833984375,
+     "scene": 269,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 562.4957885742188,
+     "y": 0.0,
+     "z": 616.9833984375,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 562.4957885742188,
+     "y": 0.0,
+     "z": 616.9833984375,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 562.4957885742188,
+     "y": 0.0,
+     "z": 616.9833984375,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    562.4957885742188,
+    616.9833984375
+   ],
+   "observed_cell": [
+    35,
+    38
+   ],
+   "enters": false,
+   "trace": [
+    [
+     562.4957885742188,
+     616.9833984375
+    ],
+    [
+     562.4957885742188,
+     616.9833984375
+    ],
+    [
+     562.4957885742188,
+     616.9833984375
+    ]
+   ],
+   "screenshot": "east south wall.png",
+   "screenshot_sha256": "39c9c51a1cce8e702affbba4a2f3393f32d8478f14b2b1fe4db29ab982d48bb4",
+   "model_agrees": true
+  },
+  "west diagonal floor": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     183,
+     583
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    12,
+    37
+   ],
+   "dir": "NW",
+   "start_obs": [
+    200.7642364501953,
+    600.9969329833984
+   ],
+   "samples": [
+    {
+     "x": 200.7642364501953,
+     "y": 0.0,
+     "z": 600.9969329833984,
+     "scene": 269,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 193.33880615234375,
+     "y": 0.0,
+     "z": 593.5715026855469,
+     "scene": 269,
+     "facing": 40960,
+     "dialogue": false
+    },
+    {
+     "x": 185.9133758544922,
+     "y": 0.0,
+     "z": 586.1460723876953,
+     "scene": 269,
+     "facing": 40960,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    185.9133758544922,
+    586.1460723876953
+   ],
+   "observed_cell": [
+    11,
+    36
+   ],
+   "enters": true,
+   "trace": [
+    [
+     193.33880615234375,
+     593.5715026855469
+    ],
+    [
+     185.9133758544922,
+     586.1460723876953
+    ]
+   ],
+   "screenshot": "west diagonal floor.png",
+   "screenshot_sha256": "29ce36e5c19f4cf16c673fed3f7b2ee125e5048e9c0ff20547f8db826a117dcb",
+   "model_agrees": true
+  },
+  "east diagonal floor": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     584,
+     583
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    35,
+    37
+   ],
+   "dir": "NE",
+   "start_obs": [
+    563.6887054443359,
+    599.1232147216797
+   ],
+   "samples": [
+    {
+     "x": 563.6887054443359,
+     "y": 0.0,
+     "z": 599.1232147216797,
+     "scene": 269,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 571.11376953125,
+     "y": 0.0,
+     "z": 591.6977844238281,
+     "scene": 269,
+     "facing": 57344,
+     "dialogue": false
+    },
+    {
+     "x": 578.5388336181641,
+     "y": 0.0,
+     "z": 584.2723541259766,
+     "scene": 269,
+     "facing": 57344,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    578.5388336181641,
+    584.2723541259766
+   ],
+   "observed_cell": [
+    36,
+    36
+   ],
+   "enters": true,
+   "trace": [
+    [
+     571.11376953125,
+     591.6977844238281
+    ],
+    [
+     578.5388336181641,
+     584.2723541259766
+    ]
+   ],
+   "screenshot": "east diagonal floor.png",
+   "screenshot_sha256": "2001791182c4968298bc2ebec2f8ba326a19cd34aa1308d8d74d6149a39a019e",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "2661719e1b99a51fa43781028946ce7dcc997bf4c92a63271a21ac2cb16cd412",
+  "map_sha256": "396edd5df327bb7eb689e9c5a872e9e763b57189a9cedc660cf65f64b2564aa9",
+  "mode": "diagnostic",
+  "rom_sha256": "5b17bf2cabea6a885295338bc2117b1b564668542677270ac18aec806d92935e",
+  "elf_sha256": "01f2aab5c706cb5b2ef00dd1bf61a81328a640e970db609912d34c1bc9766e38",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 8,
+  "failed": 0,
+  "unverified": 0,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 8,
+  "tested": 8,
+  "untested": []
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 269,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 557,
+  "x": 376.0,
+  "y": 0.0,
+  "z": 632.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

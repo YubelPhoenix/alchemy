@@ -18,7 +18,7 @@ int main(void){for(int mask=0;mask<8;mask++){for(int i=0;i<3;i++)flags[i]=(mask>
 
 def test_heart_does_not_open_dialogue_with_invalid_battle_state():
     guard=section('suhalla_desert.c','static void SuhallaDesert_TalkToHeart(void) {','  Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);')
-    guard=guard.replace('  s16 oldSpecial, oldMusic;\n','')
+    guard=guard.replace('  s16 oldSpecial, oldMusic;\n','').replace('  s32 recognized;\n','')
     run_c('''#include <assert.h>
 #include <stdint.h>
 typedef intptr_t s32;

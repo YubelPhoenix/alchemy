@@ -1,0 +1,71 @@
+{
+  "name": "Kalay_HeartConfidenceR537",
+  "doc": "Existing choreography retained; revised spoken motive and distinct yes/no responses; existing scene owns flags, portraits and departure.",
+  "map": "Field_Map143",
+  "actors": [
+    "ACTOR_TUNNEL_HEART",
+    "ACTOR_TUNNEL_GUARD",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_TUNNEL_HEART",
+      "dir": "WEST",
+      "frames": 8
+    },
+    {
+      "emote": "ACTOR_TUNNEL_HEART",
+      "kind": "WINCE"
+    },
+    {
+      "wait": 18
+    },
+    {
+      "face": "ACTOR_TUNNEL_HEART",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TUNNEL_HEART",
+      "msg": "MsgHeartReturnFear"
+    },
+    {
+      "ask": "ACTOR_TUNNEL_HEART",
+      "msg": "MsgHeartReturnPlea",
+      "yes": [
+        {
+          "anim": "ACTOR_TUNNEL_HEART",
+          "name": "NOD"
+        },
+        {
+          "say": "ACTOR_TUNNEL_HEART",
+          "msg": "MsgHeartReturnTrust"
+        }
+      ],
+      "no": [
+        {
+          "face": "ACTOR_TUNNEL_HEART",
+          "dir": "WEST",
+          "frames": 8
+        },
+        {
+          "wait": 18
+        },
+        {
+          "face": "ACTOR_TUNNEL_HEART",
+          "toward": "ACTOR_PARTY_LEADER",
+          "frames": 8
+        },
+        {
+          "say": "ACTOR_TUNNEL_HEART",
+          "msg": "MsgHeartReturnRefuse"
+        }
+      ]
+    },
+    {
+      "say": "ACTOR_TUNNEL_GUARD",
+      "msg": "MsgHeartReturnGuardLimit"
+    }
+  ],
+  "scene": "SceneId_KalayTunnelEntrance"
+}

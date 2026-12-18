@@ -1,0 +1,34 @@
+{
+  "name": "R480 exact perimeter build north",
+  "map": "Field_FabEldermere",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      168,
+      24
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "probes": [
+    {
+      "name": "north",
+      "from": [
+        10,
+        1
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

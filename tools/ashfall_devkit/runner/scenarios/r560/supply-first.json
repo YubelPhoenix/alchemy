@@ -1,0 +1,58 @@
+{
+  "name": "R560 Altin supply-first control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AltinPeakWestExit",
+    "entrance": 4,
+    "xz": [
+      73,
+      190
+    ],
+    "flags": [
+      "0x909",
+      "0xf08",
+      "0xa21",
+      "0xa05",
+      "0x873",
+      "0xb7c"
+    ],
+    "clear": [
+      "0xb7d",
+      "0xbde",
+      "0xbdf",
+      "0x90a",
+      "0x87a",
+      "0x950",
+      "0xa0f",
+      "0xb7e"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AltinPeakWestExit",
+        "flags": {
+          "0xbdf": 0
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.35,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AltinPeakWestExit",
+        "dialogue": "open",
+        "flags": {
+          "0xb7c": 1,
+          "0xbdf": 0
+        }
+      }
+    },
+    {
+      "shot": "existing-supply-gate"
+    }
+  ]
+}

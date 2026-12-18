@@ -1,0 +1,351 @@
+{
+  "ok": true,
+  "actions": [
+    {
+      "frame": 219,
+      "ability": 31,
+      "phase": 0
+    },
+    {
+      "frame": 345,
+      "ability": 31,
+      "phase": 10
+    },
+    {
+      "frame": 357,
+      "ability": 31,
+      "phase": 3
+    },
+    {
+      "frame": 363,
+      "ability": 31,
+      "phase": 5
+    },
+    {
+      "frame": 375,
+      "ability": 31,
+      "phase": 10
+    },
+    {
+      "frame": 381,
+      "ability": 31,
+      "phase": 3
+    },
+    {
+      "frame": 387,
+      "ability": 31,
+      "phase": 5
+    },
+    {
+      "frame": 399,
+      "ability": 31,
+      "phase": 10
+    },
+    {
+      "frame": 405,
+      "ability": 31,
+      "phase": 3
+    },
+    {
+      "frame": 411,
+      "ability": 31,
+      "phase": 5
+    },
+    {
+      "frame": 423,
+      "ability": 31,
+      "phase": 10
+    },
+    {
+      "frame": 429,
+      "ability": 31,
+      "phase": 3
+    },
+    {
+      "frame": 435,
+      "ability": 31,
+      "phase": 5
+    },
+    {
+      "frame": 525,
+      "ability": 31,
+      "phase": 0
+    },
+    {
+      "frame": 531,
+      "ability": 121,
+      "phase": 0
+    },
+    {
+      "frame": 657,
+      "ability": 121,
+      "phase": 1
+    },
+    {
+      "frame": 663,
+      "ability": 121,
+      "phase": 3
+    },
+    {
+      "frame": 669,
+      "ability": 121,
+      "phase": 5
+    },
+    {
+      "frame": 687,
+      "ability": 121,
+      "phase": 4
+    },
+    {
+      "frame": 699,
+      "ability": 121,
+      "phase": 0
+    },
+    {
+      "frame": 918,
+      "ability": 121,
+      "phase": 0
+    },
+    {
+      "frame": 924,
+      "ability": 32,
+      "phase": 0
+    }
+  ],
+  "samples": [
+    {
+      "frame": 243,
+      "ability": 31,
+      "shot": "kegare-motion-010.png"
+    },
+    {
+      "frame": 273,
+      "ability": 31,
+      "shot": "kegare-motion-015.png"
+    },
+    {
+      "frame": 303,
+      "ability": 31,
+      "shot": "kegare-motion-020.png"
+    },
+    {
+      "frame": 333,
+      "ability": 31,
+      "shot": "kegare-motion-025.png"
+    },
+    {
+      "frame": 363,
+      "ability": 31,
+      "shot": "kegare-motion-030.png"
+    },
+    {
+      "frame": 393,
+      "ability": 31,
+      "shot": "kegare-motion-035.png"
+    },
+    {
+      "frame": 423,
+      "ability": 31,
+      "shot": "kegare-motion-040.png"
+    },
+    {
+      "frame": 543,
+      "ability": 121,
+      "shot": "kegare-motion-060.png"
+    },
+    {
+      "frame": 573,
+      "ability": 121,
+      "shot": "kegare-motion-065.png"
+    },
+    {
+      "frame": 603,
+      "ability": 121,
+      "shot": "kegare-motion-070.png"
+    },
+    {
+      "frame": 633,
+      "ability": 121,
+      "shot": "kegare-motion-075.png"
+    },
+    {
+      "frame": 663,
+      "ability": 121,
+      "shot": "kegare-motion-080.png"
+    },
+    {
+      "frame": 693,
+      "ability": 121,
+      "shot": "kegare-motion-085.png"
+    },
+    {
+      "frame": 723,
+      "ability": 121,
+      "shot": "kegare-motion-090.png"
+    },
+    {
+      "frame": 930,
+      "ability": 32,
+      "shot": "kegare-motion-095.png"
+    }
+  ],
+  "guard_rounds": [
+    {
+      "commands": [
+        {
+          "member": 0,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 1,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 2,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 3,
+          "command": "defend",
+          "confirmed": true
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "commands": [
+        {
+          "member": 0,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 1,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 2,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 3,
+          "command": "defend",
+          "confirmed": true
+        }
+      ],
+      "skipped": []
+    }
+  ],
+  "final_battle": {
+    "active": true,
+    "scene": 510,
+    "formation": 394,
+    "playback_phase": 0,
+    "party": [
+      {
+        "inventory": {
+          "3": 1,
+          "77": 1,
+          "120": 1,
+          "151": 1,
+          "182": 4,
+          "186": 2,
+          "189": 2
+        },
+        "unit": 0,
+        "level": 19,
+        "hp": 258,
+        "hp_max": 299,
+        "pp": 66,
+        "pp_max": 66,
+        "attack": 198,
+        "defense": 150,
+        "agility": 87,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "3": 1,
+          "77": 1,
+          "120": 1,
+          "151": 1,
+          "182": 4,
+          "186": 2,
+          "189": 2
+        },
+        "unit": 1,
+        "level": 19,
+        "hp": 213,
+        "hp_max": 264,
+        "pp": 64,
+        "pp_max": 64,
+        "attack": 224,
+        "defense": 117,
+        "agility": 79,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "61": 1,
+          "93": 1,
+          "128": 1,
+          "161": 1,
+          "182": 4,
+          "186": 2,
+          "189": 2
+        },
+        "unit": 2,
+        "level": 19,
+        "hp": 119,
+        "hp_max": 160,
+        "pp": 169,
+        "pp_max": 169,
+        "attack": 137,
+        "defense": 80,
+        "agility": 252,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "61": 1,
+          "93": 1,
+          "128": 1,
+          "161": 1,
+          "182": 4,
+          "186": 2,
+          "189": 2
+        },
+        "unit": 3,
+        "level": 19,
+        "hp": 196,
+        "hp_max": 222,
+        "pp": 154,
+        "pp_max": 154,
+        "attack": 170,
+        "defense": 118,
+        "agility": 127,
+        "enemy_id": null
+      }
+    ],
+    "enemies": [
+      {
+        "inventory": {},
+        "unit": 128,
+        "level": 34,
+        "hp": 5600,
+        "hp_max": 5600,
+        "pp": 129,
+        "pp_max": 180,
+        "attack": 350,
+        "defense": 100,
+        "agility": 160,
+        "enemy_id": 178
+      }
+    ]
+  }
+}

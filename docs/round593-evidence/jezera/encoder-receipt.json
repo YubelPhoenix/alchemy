@@ -1,0 +1,43 @@
+{
+  "kind": "isolated_native_asset_encoding_not_runtime",
+  "encoder": "tools/out/ags-graphics",
+  "source_checkpoint": "c71c6eaabe7dff246b4d11b93451dcd6500ce527",
+  "outputs": {
+    "portrait-amused.icon4": {
+      "bytes": 425,
+      "sha256": "cbffa282b8219ed212bcac6d81893561caf5270d24d41396d390f3445dcd01a2"
+    },
+    "battle.frames.lz": {
+      "bytes": 11878,
+      "sha256": "ac6887e1b238ebe9f414071a8e1cb69aebf8714ac89207d5ac7baa1b96175ffe"
+    },
+    "candidate.sprites": {
+      "bytes": 55254,
+      "sha256": "b8a1f87a8cf0a39cc9e10c477aa5d07d95aac0bc0d9d2cceea95c39fbeabc1fa"
+    },
+    "portrait-anger.icon4": {
+      "bytes": 425,
+      "sha256": "fc92dcef56b655e7e3d097108feba37d261e348fa92a205b5bf93e9a645dffa3"
+    },
+    "portrait-composed.icon4": {
+      "bytes": 425,
+      "sha256": "24be29411b0e121e63cdc186197205977c08d83b0179622d0727f1d2c46c3206"
+    },
+    "portrait-contempt.icon4": {
+      "bytes": 425,
+      "sha256": "b0f4eefb038d78d7974a1f9ce6907477f732c7b0cf817227995f725041eeb3d5"
+    },
+    "portrait-surprise.icon4": {
+      "bytes": 431,
+      "sha256": "2f9f597d2c526fb8db2cb4b60851caf5ee75ea164422e954d669743c648f14c4"
+    }
+  },
+  "field_frames": 33,
+  "battle_frames": 18,
+  "portrait_count": 5,
+  "production_intro_unchanged": true,
+  "visualforge_existing_host_tests": {
+    "passed": 41
+  },
+  "runtime_verification": false
+}

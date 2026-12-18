@@ -1,0 +1,34 @@
+[
+  {
+    "id": 13599,
+    "context": "MsgAjaHeartOffer",
+    "before": "Escort my next wagons.\\nI will send a guide\\nthrough the desert.{end_wait}",
+    "after": "Escort my next wagons.\\nI'll send a guide\\nthrough the desert.{end_wait}",
+    "scope": "N2,N3,N8",
+    "tsv_key": null
+  },
+  {
+    "id": 13601,
+    "context": "MsgAjaHeartIsaac",
+    "before": "She traded food for\\nthe captain's seal.\\nDo not owe her a favor.{end_wait}",
+    "after": "She traded food for\\nthe captain's seal.\\nDon't owe her a favor.{end_wait}",
+    "scope": "N2,N3,N8",
+    "tsv_key": null
+  },
+  {
+    "id": 13602,
+    "context": "MsgAjaHeartReply",
+    "before": "I offered her passage,\\nIsaac. She may walk alone.{end_wait}",
+    "after": "I offered her a guide,\\nIsaac. She's free to go\\nwithout one.{end_wait}",
+    "scope": "N2,N3,N8",
+    "tsv_key": null
+  },
+  {
+    "id": 13603,
+    "context": "MsgAjaHeartResolve",
+    "before": "Then stop wasting my time.\\nI will find my own way.{end_wait}",
+    "after": "Then stop wasting my time.\\nI'll find my own way.{end_wait}",
+    "scope": "N2,N3,N8",
+    "tsv_key": null
+  }
+]

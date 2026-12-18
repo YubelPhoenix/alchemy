@@ -1,0 +1,581 @@
+{
+ "id": "df_arch_review_f2",
+ "label": "DfArchReviewF2",
+ "library": "gaol",
+ "size": [
+  42,
+  40
+ ],
+ "seed": 4,
+ "note": "Detached architectural diagnostic fixture; no runtime installation.",
+ "sections": [
+  {
+   "name": "floor",
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "void"
+    },
+    {
+     "op": "slice",
+     "autotile": "hall",
+     "rects": [
+      [
+       5,
+       26,
+       10,
+       7
+      ],
+      [
+       5,
+       23,
+       5,
+       3
+      ],
+      [
+       5,
+       6,
+       9,
+       8
+      ],
+      [
+       9,
+       14,
+       5,
+       4
+      ],
+      [
+       26,
+       5,
+       10,
+       7
+      ],
+      [
+       30,
+       12,
+       6,
+       5
+      ],
+      [
+       26,
+       12,
+       3,
+       3
+      ],
+      [
+       27,
+       26,
+       9,
+       7
+      ],
+      [
+       30,
+       22,
+       6,
+       4
+      ],
+      [
+       24,
+       26,
+       3,
+       2
+      ],
+      [
+       10,
+       18,
+       2,
+       8
+      ],
+      [
+       14,
+       8,
+       12,
+       2
+      ],
+      [
+       32,
+       17,
+       2,
+       5
+      ],
+      [
+       15,
+       29,
+       12,
+       2
+      ],
+      [
+       9,
+       33,
+       2,
+       7
+      ]
+     ]
+    },
+    {
+     "op": "exit",
+     "id": 1,
+     "rect": [
+      9,
+      39,
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "entrances": [
+  {
+   "id": 1,
+   "x": 9,
+   "y": 37
+  },
+  {
+   "id": 2,
+   "x": 32,
+   "y": 11
+  }
+ ],
+ "npcs": [
+  {
+   "x": 32,
+   "y": 9
+  }
+ ],
+ "generator": {
+  "tool": "dunforge",
+  "dungeon": "df_arch_review",
+  "floor": 2,
+  "seed": 4,
+  "puzzle": null,
+  "rooms": [
+   {
+    "rect": [
+     5,
+     23,
+     10,
+     10
+    ],
+    "role": "entry"
+   },
+   {
+    "rect": [
+     5,
+     6,
+     9,
+     12
+    ],
+    "role": "cells"
+   },
+   {
+    "rect": [
+     26,
+     5,
+     10,
+     12
+    ],
+    "role": "boss"
+   },
+   {
+    "rect": [
+     24,
+     22,
+     12,
+     11
+    ],
+    "role": "treasure"
+   }
+  ],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "architecture": {
+   "chambers": [
+    {
+     "id": "intake",
+     "rects": [
+      [
+       5,
+       26,
+       10,
+       7
+      ],
+      [
+       5,
+       23,
+       5,
+       3
+      ]
+     ],
+     "anchor": [
+      9,
+      29
+     ],
+     "role": "entry"
+    },
+    {
+     "id": "archive",
+     "rects": [
+      [
+       5,
+       6,
+       9,
+       8
+      ],
+      [
+       9,
+       14,
+       5,
+       4
+      ]
+     ],
+     "anchor": [
+      10,
+      10
+     ],
+     "role": "cells"
+    },
+    {
+     "id": "upper",
+     "rects": [
+      [
+       26,
+       5,
+       10,
+       7
+      ],
+      [
+       30,
+       12,
+       6,
+       5
+      ],
+      [
+       26,
+       12,
+       3,
+       3
+      ]
+     ],
+     "anchor": [
+      32,
+      9
+     ],
+     "role": "boss"
+    },
+    {
+     "id": "cache",
+     "rects": [
+      [
+       27,
+       26,
+       9,
+       7
+      ],
+      [
+       30,
+       22,
+       6,
+       4
+      ],
+      [
+       24,
+       26,
+       3,
+       2
+      ]
+     ],
+     "anchor": [
+      31,
+      29
+     ],
+     "role": "treasure"
+    }
+   ],
+   "points": [
+    {
+     "kind": "clue",
+     "cell": [
+      7,
+      25
+     ],
+     "label": "Intake records",
+     "chamber": "intake"
+    },
+    {
+     "kind": "clue",
+     "cell": [
+      11,
+      16
+     ],
+     "label": "Archive records",
+     "chamber": "archive"
+    },
+    {
+     "kind": "encounter",
+     "cell": [
+      30,
+      9
+     ],
+     "label": "Guard approach",
+     "chamber": "upper"
+    },
+    {
+     "kind": "reward",
+     "cell": [
+      33,
+      24
+     ],
+     "label": "Supply cache",
+     "chamber": "cache"
+    }
+   ],
+   "shortcuts": [
+    {
+     "between": [
+      "intake",
+      "cache"
+     ],
+     "cut": [
+      [
+       20,
+       29
+      ],
+      [
+       20,
+       30
+      ]
+     ]
+    }
+   ],
+   "plan": {
+    "chambers": [
+     {
+      "id": "intake",
+      "role": "entry",
+      "rects": [
+       [
+        5,
+        26,
+        10,
+        7
+       ],
+       [
+        5,
+        23,
+        5,
+        3
+       ]
+      ],
+      "anchor": [
+       9,
+       29
+      ],
+      "points": [
+       {
+        "kind": "clue",
+        "cell": [
+         7,
+         25
+        ],
+        "label": "Intake records"
+       }
+      ]
+     },
+     {
+      "id": "archive",
+      "role": "cells",
+      "rects": [
+       [
+        5,
+        6,
+        9,
+        8
+       ],
+       [
+        9,
+        14,
+        5,
+        4
+       ]
+      ],
+      "anchor": [
+       10,
+       10
+      ],
+      "points": [
+       {
+        "kind": "clue",
+        "cell": [
+         11,
+         16
+        ],
+        "label": "Archive records"
+       }
+      ]
+     },
+     {
+      "id": "upper",
+      "role": "boss",
+      "rects": [
+       [
+        26,
+        5,
+        10,
+        7
+       ],
+       [
+        30,
+        12,
+        6,
+        5
+       ],
+       [
+        26,
+        12,
+        3,
+        3
+       ]
+      ],
+      "anchor": [
+       32,
+       9
+      ],
+      "points": [
+       {
+        "kind": "encounter",
+        "cell": [
+         30,
+         9
+        ],
+        "label": "Guard approach"
+       }
+      ]
+     },
+     {
+      "id": "cache",
+      "role": "treasure",
+      "rects": [
+       [
+        27,
+        26,
+        9,
+        7
+       ],
+       [
+        30,
+        22,
+        6,
+        4
+       ],
+       [
+        24,
+        26,
+        3,
+        2
+       ]
+      ],
+      "anchor": [
+       31,
+       29
+      ],
+      "points": [
+       {
+        "kind": "reward",
+        "cell": [
+         33,
+         24
+        ],
+        "label": "Supply cache"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "between": [
+       "intake",
+       "archive"
+      ],
+      "rects": [
+       [
+        10,
+        18,
+        2,
+        8
+       ]
+      ]
+     },
+     {
+      "between": [
+       "archive",
+       "upper"
+      ],
+      "rects": [
+       [
+        14,
+        8,
+        12,
+        2
+       ]
+      ]
+     },
+     {
+      "between": [
+       "upper",
+       "cache"
+      ],
+      "rects": [
+       [
+        32,
+        17,
+        2,
+        5
+       ]
+      ]
+     },
+     {
+      "between": [
+       "intake",
+       "cache"
+      ],
+      "rects": [
+       [
+        15,
+        29,
+        12,
+        2
+       ]
+      ],
+      "closed": [
+       [
+        20,
+        29,
+        1,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   "floor_count": 2,
+   "runtime": "diagnostic only; no shortcut gates or point interactions installed"
+  }
+ }
+}

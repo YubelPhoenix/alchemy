@@ -1,0 +1,493 @@
+{
+  "scenario": "r472-earned-sleep-bomb-warmup-1-delay-0",
+  "rom_sha256": "af7715eb3e40e69666d690f9a6e3f7f4f704310d656878db94713fead52bd861",
+  "elf_sha256": "98aaa51d1be920c11a23221e3923c40e62d6f95e797d34adca8f233db939e1a5",
+  "scenario_sha256": "04ac1e7ec36c676b86e791fa1007557f2cb74e3bc1a3f45c2c51004f8b282af0",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 102,
+    "xz": [
+      5530,
+      1902
+    ],
+    "coins": 120,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881",
+      "0x3",
+      "0x873"
+    ],
+    "clear": [
+      "0xb68",
+      "0xb69",
+      "0xb6a",
+      "0xb6b",
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d",
+      "0x160",
+      "0x161",
+      "0x162",
+      "0x163",
+      "0x15f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "warmup": 1,
+  "claimed_cartridge_sha256": "eaceb7b0801941c88c87290df7a7c06197a1b257c629f4abc4d1e2ef739c6cc8",
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 2,
+    "entrance": 102,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 5530.0,
+    "y": 0.0,
+    "z": 1902.0,
+    "facing": 16384,
+    "coins": 120,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "queued": {
+    "unit": 0,
+    "kind": 2,
+    "parameter": 0,
+    "target": 384,
+    "range": 1
+  },
+  "inventory_slot": 0,
+  "before": {
+    "slots": [
+      227,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "label": "party",
+    "frame": 2165,
+    "menu": "party",
+    "actor": -1,
+    "sleep": {
+      "128": 0
+    },
+    "bomb": 1,
+    "battle": {
+      "active": true,
+      "scene": 510,
+      "formation": 195,
+      "playback_phase": 0,
+      "party": [
+        {
+          "inventory": {
+            "227": 1
+          },
+          "unit": 0,
+          "level": 1,
+          "hp": 45,
+          "hp_max": 45,
+          "pp": 16,
+          "pp_max": 16,
+          "attack": 18,
+          "defense": 8,
+          "agility": 10,
+          "enemy_id": null
+        },
+        {
+          "inventory": {},
+          "unit": 1,
+          "level": 1,
+          "hp": 43,
+          "hp_max": 43,
+          "pp": 16,
+          "pp_max": 16,
+          "attack": 16,
+          "defense": 8,
+          "agility": 9,
+          "enemy_id": null
+        },
+        {
+          "inventory": {},
+          "unit": 2,
+          "level": 4,
+          "hp": 41,
+          "hp_max": 41,
+          "pp": 57,
+          "pp_max": 57,
+          "attack": 16,
+          "defense": 7,
+          "agility": 45,
+          "enemy_id": null
+        },
+        {
+          "inventory": {},
+          "unit": 3,
+          "level": 10,
+          "hp": 105,
+          "hp_max": 105,
+          "pp": 83,
+          "pp_max": 83,
+          "attack": 41,
+          "defense": 22,
+          "agility": 45,
+          "enemy_id": null
+        }
+      ],
+      "enemies": [
+        {
+          "inventory": {},
+          "unit": 128,
+          "level": 15,
+          "hp": 160,
+          "hp_max": 161,
+          "pp": 19,
+          "pp_max": 19,
+          "attack": 168,
+          "defense": 43,
+          "agility": 86,
+          "enemy_id": 23
+        }
+      ]
+    },
+    "actions": [],
+    "seed": 3256818826,
+    "phase": 72649
+  },
+  "after": {
+    "slots": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "label": "playback",
+    "frame": 2795,
+    "menu": "party",
+    "actor": -1,
+    "sleep": {
+      "128": 6
+    },
+    "bomb": 0,
+    "battle": {
+      "active": true,
+      "scene": 510,
+      "formation": 195,
+      "playback_phase": 0,
+      "party": [
+        {
+          "inventory": {},
+          "unit": 0,
+          "level": 1,
+          "hp": 45,
+          "hp_max": 45,
+          "pp": 16,
+          "pp_max": 16,
+          "attack": 18,
+          "defense": 8,
+          "agility": 10,
+          "enemy_id": null
+        },
+        {
+          "inventory": {},
+          "unit": 1,
+          "level": 1,
+          "hp": 43,
+          "hp_max": 43,
+          "pp": 16,
+          "pp_max": 16,
+          "attack": 16,
+          "defense": 8,
+          "agility": 9,
+          "enemy_id": null
+        },
+        {
+          "inventory": {},
+          "unit": 2,
+          "level": 4,
+          "hp": 0,
+          "hp_max": 41,
+          "pp": 57,
+          "pp_max": 57,
+          "attack": 16,
+          "defense": 7,
+          "agility": 45,
+          "enemy_id": null
+        },
+        {
+          "inventory": {},
+          "unit": 3,
+          "level": 10,
+          "hp": 105,
+          "hp_max": 105,
+          "pp": 83,
+          "pp_max": 83,
+          "attack": 41,
+          "defense": 22,
+          "agility": 45,
+          "enemy_id": null
+        }
+      ],
+      "enemies": [
+        {
+          "inventory": {},
+          "unit": 128,
+          "level": 15,
+          "hp": 160,
+          "hp_max": 161,
+          "pp": 19,
+          "pp_max": 19,
+          "attack": 168,
+          "defense": 43,
+          "agility": 86,
+          "enemy_id": 23
+        }
+      ]
+    },
+    "actions": [],
+    "seed": 639546082,
+    "phase": 73279
+  },
+  "sleep_changes": [
+    {
+      "frame": 2695,
+      "before": {
+        "128": 0
+      },
+      "after": {
+        "128": 7
+      },
+      "bomb": 1
+    },
+    {
+      "frame": 2772,
+      "before": {
+        "128": 7
+      },
+      "after": {
+        "128": 6
+      },
+      "bomb": 0
+    }
+  ],
+  "clock_ticks": 630,
+  "frames": 630,
+  "successful_mutation_model": {
+    "status": "static_pass",
+    "scope": "conditional successful effect mutation only; not hit chance, damage, RNG or native execution",
+    "effect": "SLEEP",
+    "before": {
+      "poison": 0,
+      "delusion": 0,
+      "confusion": 0,
+      "charm": 0,
+      "stun": 0,
+      "sleep": 0,
+      "psySeal": 0,
+      "regenerate": 0,
+      "reflect": 0,
+      "haunt": 0,
+      "grimReaper": 0
+    },
+    "after": {
+      "poison": 0,
+      "delusion": 0,
+      "confusion": 0,
+      "charm": 0,
+      "stun": 0,
+      "sleep": 7,
+      "psySeal": 0,
+      "regenerate": 0,
+      "reflect": 0,
+      "haunt": 0,
+      "grimReaper": 0
+    },
+    "sources": {
+      "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49",
+      "games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9"
+    }
+  },
+  "consumption_model": {
+    "status": "static_pass",
+    "scope": "executed ordinary consumed item; not eligibility, hit, other use types or target selection",
+    "item": 227,
+    "ability": 268,
+    "result": "last_removed",
+    "inventory_after": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actions_after": [
+      {
+        "unit": 2,
+        "kind": 3,
+        "parameter": 0,
+        "target": 384,
+        "range": 0
+      },
+      {
+        "unit": 0,
+        "kind": 2,
+        "parameter": -1,
+        "target": 384,
+        "range": 1
+      },
+      {
+        "unit": 1,
+        "kind": 3,
+        "parameter": 0,
+        "target": 384,
+        "range": 0
+      }
+    ],
+    "sources": {
+      "src/game/game/inventory.c": "dbe0ff9cb95da229bb9cd04ca7ed41b64378d8b0166e1092cccaaacdb30c2b29",
+      "src/game/game_internal.h": "1a87ca9c4a62ab873251a28f6842603f8947185388676b053a8b2743686dbffc",
+      "src/battle/battle/staging.c": "172dcac2a271c3ca2d560856d03a1d03a9e28abdfbafa836bbcc1b8b91b0cb0e",
+      "src/game/item_table.c": "d7cdcedc2b423e5dadedbfb5e402d17a484c022e2cded42f46e345b271ce201e",
+      "src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+      "include/game/item.h": "00d79b04987e6b5b16e183c85efe68be335b6f43887cc9d5eb7d91bd2819e66b"
+    }
+  },
+  "spend_boundary": {
+    "before_frame": 2755,
+    "after_frame": 2756,
+    "before_slots": [
+      227,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "after_slots": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "after_actions": [
+      {
+        "unit": 2,
+        "kind": 3,
+        "parameter": 0,
+        "target": 384,
+        "range": 0
+      },
+      {
+        "unit": 0,
+        "kind": 2,
+        "parameter": -1,
+        "target": 384,
+        "range": 1
+      },
+      {
+        "unit": 1,
+        "kind": 3,
+        "parameter": 0,
+        "target": 384,
+        "range": 0
+      }
+    ]
+  },
+  "landed": true,
+  "claim_flag": 1,
+  "status": "passed"
+}

@@ -1,0 +1,165 @@
+{
+  "scenario": "round211-nexus-seal-legacy",
+  "rom_sha256": "4b47e42d89abbf15fc78df4f779ae784524699ed3c1bff1fca22a67edd2ba833",
+  "elf_sha256": "d103b117de3846e9f9c4458b3310301a0cdb6ec239a27b2c7e874d073bbde397",
+  "scenario_sha256": "b63ffa7e37d23029386952e8b0d0e942b46827c86f250388a27ea3b0d196385b",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralNexus",
+    "entrance": 1,
+    "xz": [
+      328,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8f6"
+    ],
+    "clear": [
+      "0xb6e",
+      "0xb6f"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralBeacon",
+          "flags": {
+            "0x8f6": 1,
+            "0xb6e": 0,
+            "0xb6f": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8f6": 1,
+          "0xb6e": 0,
+          "0xb6f": 0
+        },
+        "scene": 206,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 766,
+        "x": 200.0,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "legacy-arrival"
+      },
+      "file": "legacy-arrival.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall-r325-recovered.F3RRC3/tools/ashfall_devkit/runner/scenarios/pass459/round211-nexus-seal-legacy.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 266,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 328.0,
+    "y": 0.0,
+    "z": 104.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 3,
+    "state": {
+      "flags": {},
+      "scene": 206,
+      "entrance": 0,
+      "sequence_result": 0,
+      "frame": 766,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 360.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "ce8c93c6735e7055b26d012dfcfef6b61bca0234276647f63b6e43b7da87ef7e",
+    "inputs": 32
+  }
+}

@@ -1,0 +1,54 @@
+...F..                                                                   [100%]
+=================================== FAILURES ===================================
+___________________ test_colosso_mind_read_vanilla_revisions ___________________
+
+    def test_colosso_mind_read_vanilla_revisions():
+        import json, subprocess, sys
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[2]
+        sys.path.insert(0,str(root/'tools/dark_story'))
+        from verify_effective_catalogue import parse_catalogue
+        from dark_story_rewrite import validate, decode_msgstr
+        path='games/tbs/text/en.po'
+        base=subprocess.check_output(['git','show','09c1b067e4:'+path],cwd=root,text=True)
+        old={int(m[2]):(m[1],decode_msgstr(b)) for b in re.split(r'\n\s*\n',base)
+             if (m:=re.search(r'^msgctxt "([^"\n]+)"\nmsgid "([0-9]{5})"$',b,re.M))}
+        now=parse_catalogue((root/path).read_text())[0]
+        rows=json.loads((root/'docs/ashfall-pass457-vanilla-revisions.json').read_text())['replacements']
+        rows={int(r['id']):r for r in rows}
+        for i in (8508,8509,8510,8511,8512,8513,8519,8521,8522):
+            ctx, original=old[i]
+            assert (rows[i]['context'],rows[i]['original'])==(ctx,original)
+>           assert now[i]==(ctx,rows[i]['revised']) and now[i]!=old[i]
+E           assert (('MsgColossoR...t!{end_wait}") == ('MsgColossoR...t.{end_wait}')
+E             
+E             At index 1 diff: "This year's finals are\\nincredible. This atmosphere\\ncan't be beat!{end_wait}" != 'The crowd is louder\\nthan ever this year.\\nI hope no one gets hurt.{end_wait}'
+E             
+E             Full diff:
+E               (
+E                   'MsgColossoRiverThisYearsFinalsAreIncredibleThis',
+E             -     'The crowd is louder\\nthan ever this year.\\nI hope no one gets '
+E             +     "This year's finals are\\nincredible. This atmosphere\\ncan't be "
+E             -     'hurt.{end_wait}',
+E             ?      ^^^ ^
+E             +     'beat!{end_wait}',
+E             ?      ^^^ ^
+E               ))
+
+tools/qa/test_pass457_aja_caravan_relay.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass457_aja_caravan_relay.py::test_colosso_mind_read_vanilla_revisions - assert (('MsgColossoR...t!{end_wait}") == ('MsgColossoR...t.{end_wait}')
+  
+  At index 1 diff: "This year's finals are\\nincredible. This atmosphere\\ncan't be beat!{end_wait}" != 'The crowd is louder\\nthan ever this year.\\nI hope no one gets hurt.{end_wait}'
+  
+  Full diff:
+    (
+        'MsgColossoRiverThisYearsFinalsAreIncredibleThis',
+  -     'The crowd is louder\\nthan ever this year.\\nI hope no one gets '
+  +     "This year's finals are\\nincredible. This atmosphere\\ncan't be "
+  -     'hurt.{end_wait}',
+  ?      ^^^ ^
+  +     'beat!{end_wait}',
+  ?      ^^^ ^
+    ))
+1 failed, 5 passed in 0.66s

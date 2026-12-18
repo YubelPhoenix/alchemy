@@ -3,6 +3,7 @@
 
     python3 townforge.py town TOWN.json [--out DIR] [--seed N]       exterior + interior specs, integration plan
     python3 townforge.py preview TOWN.json --png P [--seed N]        render the exterior (no files written)
+    python3 townforge.py settlement SPEC.json --out DIR --best N    detached land-first settlement candidate
     python3 townforge.py combine TOWN.json DUNGEON.json --out DIR    both, linked, in one integration plan
     python3 townforge.py tour GEN --town ID --dungeon ID --out S.json the runner scenario that plays it (after integrate)
 
@@ -16,6 +17,18 @@ TOWN.json (see specs/town_harbor_demo.json):
   interior_library, family (scene_gen family block), entry {"from": "<scene or WorldMap>", "entrance": n},
   waterfront {"width": rows of water, "docks": n}     water along the south edge, boardwalk and piers
   districts [{"name", "kind": residential|commercial|maritime, "buildings": [prefab, ...]?, "count": n?}]
+  layout "organic" or "organic_terrace"? (inland neighborhoods; legacy bands remain default),
+  spaces [{"district", "kind": garden|courtyard, "size": [w,h], "feature": prefab, "terrain": name, "solid_cells": [[dx,dy],...]?}]?,
+  organic_terrace: terrace {height, edge_y?, cliff, stairs, treads, columns?}; district tier upper|lower,
+  landscaping [{district, size:[w,h], props:[reviewed outdoor donors], count?}]? (organic modes),
+  connected_blocks: true (flat organic only; conservative public-ground connectivity),
+  districts[].min_distinct_buildings (opt-in minimum number of different prefab donors),
+  districts[].region [x,y,w,h] (all districts must declare nonoverlapping regions, organic modes),
+  street_network: {entry_y, paths: [[[x,y],...],...]} (flat organic; connected interior branches),
+  quality_limits: stricter settlement composition thresholds (organic modes),
+  resource_budget: explicit Map Factory composite resource budget,
+  palette_strategy: tile_exact (opt-in unlocked zero-error composite packing),
+  avoid_adjacent_repeats: true (organic modes; prevent identical adjacent fronts),
   plaza {"feature": prefab}?, vegetation 0..1, clutter 0..1, locked [[x, y, w, h]], npcs (per district),
   messages {role: text} (optional overrides of the role lines below; every line goes through scene_gen's
   27x3 wrapping and quest_gen's message checks).
@@ -49,6 +62,23 @@ ROLE_LINES = {
 }
 SPRITES = ['SPRITE_OLD_MAN_IN_BLUE', 'SPRITE_WOMAN_IN_GREEN_DRESS']
 BUILDING_POOLS = {'residential': ['house'], 'commercial': ['inn', 'shop'], 'maritime': ['house']}
+
+
+def connected_public_ground(allowed, reserved, network):
+    """Conservative cardinal planning graph. Whole lots are unavailable, not
+    collision-edited; the emitted native-art map still needs a separate audit."""
+    free = allowed - reserved
+    starts = free & network
+    if not starts:
+        return False
+    todo = [min(starts)]; seen = set(todo)
+    while todo:
+        x,y = todo.pop()
+        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+            c=(x+dx,y+dy)
+            if c in free and c not in seen:
+                seen.add(c); todo.append(c)
+    return seen == free
 
 
 class Plan:
@@ -196,7 +226,393 @@ class Plan:
             ops.append(dict(op='fill', terrain='grass', rect=[px, py, pw, ph]))
         return ops
 
+    def organic(self, terraced=False):
+        """Plan compact inland neighborhoods around connected lanes, not building rows.
+
+        Opt-in: legacy bands and harbor plans retain their old layout. The
+        planner reserves whole lots and explicit paths, and fails if a requested
+        building cannot fit. Physical perimeter and visual review are still required.
+        """
+        from collections import deque, Counter
+        t = self.t; W, H = self.W, self.H
+        need(not t.get('waterfront', {}).get('width') and not self.locked and (terraced or not t.get('terrace')),
+             'organic layout currently supports flat inland unlocked sites only unless organic_terrace is selected')
+        need(not t.get('plaza'), 'organic layout: use explicit spaces for garden/courtyard lots')
+        clustered=t.get('clustered',False)
+        need(type(clustered) is bool, 'organic layout: clustered must be boolean')
+        connected=t.get('connected_blocks',False)
+        need(type(connected) is bool and not (connected and terraced),
+             'connected_blocks requires flat organic layout')
+        avoid_repeats=t.get('avoid_adjacent_repeats',False)
+        need(type(avoid_repeats) is bool, 'avoid_adjacent_repeats must be boolean')
+        placed_buildings=[]
+        self.block_rejections=Counter()
+        def block_ok(stage,allowed,blocked,network):
+            if connected and not connected_public_ground(allowed,blocked,network):
+                self.block_rejections[stage]+=1
+                return False
+            return True
+        districts = t['districts']
+        need(1 <= len(districts) <= 3 and all(d['kind'] in ('residential', 'commercial') for d in districts),
+             'organic layout: one to three inland districts required')
+        need(len({d['name'] for d in districts}) == len(districts), 'organic layout: duplicate district names')
+        self.elev = 0; self.edge_y = None; self.cross = []
+        rng = self.rng('organic-spine'); mid = H // 2
+        ground = t.get('ground','ground'); paving = t.get('paving','cobble')
+        self.arrival = (1, mid)
+        def line(points):
+            route = [points[0]]
+            for bx, by in points[1:]:
+                ax, ay = route[-1]
+                while ax != bx:
+                    ax += 1 if bx > ax else -1; route.append((ax, ay))
+                while ay != by:
+                    ay += 1 if by > ay else -1; route.append((ax, ay))
+            return route
+        def cells(rect):
+            x,y,w,h=rect
+            return {(a,b) for a in range(x,x+w) for b in range(y,y+h)}
+        def route_to(start, network, allowed, blocked):
+            q=deque([start]); prev={start:None}; goal=None
+            while q:
+                c=q.popleft()
+                if c in network: goal=c; break
+                for ox,oy in ((1,0),(0,1),(-1,0),(0,-1)):
+                    n=(c[0]+ox,c[1]+oy)
+                    if n in allowed and n not in blocked and n not in prev:
+                        prev[n]=c; q.append(n)
+            if goal is None: return None
+            route=[]
+            while goal is not None: route.append(goal); goal=prev[goal]
+            return route
+        zones={}; networks={}; paths_by={}; ops_by={}; walk_by={}; heights={}
+        need(not terraced or not t.get('layered_boundary'), 'organic layout: layered boundary currently flat only')
+        if terraced:
+            need('street_network' not in t, 'street_network requires flat organic layout')
+            tr=t.get('terrace') or {}; h=tr.get('height'); ey=tr.get('edge_y',H//2)
+            need(type(h) is int and h in (2,4,6,8), 'organic_terrace: height must be 2, 4, 6 or 8')
+            need(type(ey) is int and h//2+10 <= ey <= H-11, 'organic_terrace: insufficient depth on either tier')
+            cliff=tr.get('cliff','cliff'); stair=tr.get('stairs','stairs')
+            need(cliff in self.lib.prefabs and stair in self.lib.prefabs, 'organic_terrace: cliff and stair prefabs required')
+            sw,sh=self.lib.prefabs[stair]['rect'][2:]; ch=self.lib.prefabs[cliff]['rect'][3]
+            treads=tr.get('treads',[1,2]); cols=tr.get('columns',[W//4,3*W//4-sw])
+            need(isinstance(treads,list) and treads and all(type(c) is int and 0<=c<sw for c in treads)
+                 and sorted(set(treads))==treads and treads==list(range(treads[0],treads[-1]+1)), 'organic_terrace: contiguous valid stair treads required')
+            need(isinstance(cols,list) and cols and all(type(c) is int and 2<=c and c+sw<=W-2 for c in cols)
+                 and all(b-a>=sw+2 for a,b in zip(sorted(cols),sorted(cols)[1:])), 'organic_terrace: overlapping or out-of-bounds stairs')
+            # Keep lots off the entire cliff picture band, including elevated screen shift.
+            up_end=ey-max(sh,ch)-1; upper_y=up_end-1; lower_y=ey+4
+            need(upper_y>h//2+3 and lower_y<H-4, 'organic_terrace: cliff art leaves no district depth')
+            self.elev=h; self.edge_y=ey; self.cross=[c+treads[0] for c in cols]
+            self.arrival=(1,lower_y); mid=lower_y
+            self.terrace_op=dict(op='terrace',height=h,edge_y=ey,cliff=cliff,stairs_prefab=stair,stairs=cols,treads=treads)
+            zones={'upper':(0,h//2,W,ey-h//2+1),'lower':(0,ey+1,W,H-ey-1)}
+            heights={'upper':h,'lower':0}
+            walk_by={'upper':cells((1,h//2+1,W-2,up_end-h//2)), 'lower':cells((1,ey+1,W-2,H-ey-2))}
+            paths_by={'upper':[line([(2,upper_y),(W-3,upper_y)])],
+                      'lower':[line([(0,lower_y),(W//3,lower_y),(W//3,lower_y+2),(W-3,lower_y+2)])]}
+            for c in cols:
+                for tread in treads:
+                    x=c+tread
+                    paths_by['upper'].append(line([(x,upper_y),(x,ey)]))
+                    # Route to existing lower spine, not across the stair side walls.
+                    y=lower_y if x<=W//3 else lower_y+2
+                    paths_by['lower'].append(line([(x,ey+1),(x,y)]))
+            need(all(d.get('tier') in zones for d in districts) and {d['tier'] for d in districts}==set(zones),
+                 'organic_terrace: districts on both upper and lower tiers required')
+        else:
+            points=[(0,mid),(W//4,mid),(W//4,mid+rng.choice((-2,2))),
+                    (W//2,mid+rng.choice((-2,2))),(3*W//4,mid-1),(W-3,mid-1)]
+            zones={'flat':(0,0,W,H)}; heights={'flat':0}
+            frame=t.get('layered_boundary'); north=south=1
+            if frame is not None:
+                import boundary_profile
+                review=boundary_profile.review(frame['profile'])
+                need(review['sha256']==frame.get('reviewed_sha256'), 'organic layout: stale layered boundary review')
+                north,south=review['north'],review['south']
+                need(north<=mid-2 and mid+2<H-south,'organic layout: boundary leaves no street depth')
+            paths_by={'flat':[line(points)]}; walk_by={'flat':cells((1,north,W-2,H-north-south))}
+            if 'street_network' in t:
+                streets=t['street_network']
+                need(isinstance(streets,dict) and set(streets)=={'entry_y','paths'}, 'organic street network: invalid fields')
+                mid=streets['entry_y']; routes=streets['paths']
+                need(type(mid) is int and (1,mid) in walk_by['flat'] and isinstance(routes,list) and
+                     1<=len(routes)<=16, 'organic street network: invalid entry or path count')
+                self.arrival=(1,mid); entry=(0,mid); graph=set(); compiled=[]
+                for i,route in enumerate(routes):
+                    need(isinstance(route,list) and 2<=len(route)<=64 and all(isinstance(p,list) and
+                         len(p)==2 and all(type(v) is int for v in p) for p in route),
+                         'organic street network: invalid waypoints')
+                    pts=list(map(tuple,route))
+                    need(all(a!=b and (a[0]==b[0] or a[1]==b[1]) for a,b in zip(pts,pts[1:])),
+                         'organic street network: waypoints require nonzero cardinal segments')
+                    need((pts[0]==entry and pts[1][1]==mid and pts[1][0]>0) if i==0 else pts[0] in graph,
+                         'organic street network: paths must begin at entry or an existing street')
+                    need(all(c in walk_by['flat'] for c in pts[1:] if c!=entry) and
+                         all(c!=entry for c in pts[1:]), 'organic street network: waypoint outside usable interior')
+                    walk=line(pts)
+                    need(set(walk)<=walk_by['flat']|{entry}, 'organic street network: crosses boundary')
+                    need(i==0 or set(walk)-graph, 'organic street network: redundant branch')
+                    graph.update(walk); compiled.append(walk)
+                paths_by={'flat':compiled}
+        for tier in zones:
+            networks[tier]=set().union(*map(set,paths_by[tier])); ops_by[tier]=[]
+        def district_zone(d):
+            tier=d.get('tier','flat') if terraced else 'flat'
+            peers=[a for a in districts if (a.get('tier','flat') if terraced else 'flat')==tier]
+            j=peers.index(d)
+            return tier,1+(W-2)*j//len(peers),1+(W-2)*(j+1)//len(peers)
+        # Authored districts constrain whole lots and residents, not public paths.
+        # Preserve legacy seed behavior when no region is specified.
+        self.district_regions = {}
+        if any('region' in d for d in districts):
+            claimed=set()
+            for d in districts:
+                region=d.get('region'); tier,_,_=district_zone(d)
+                need(isinstance(region,list) and len(region)==4 and
+                     all(type(v) is int for v in region) and
+                     1<=region[2]<=W and 1<=region[3]<=H and
+                     0<=region[0]<=W-region[2] and 0<=region[1]<=H-region[3],
+                     'organic district region: all districts require valid rectangles')
+                area=cells(region)
+                need(area<=walk_by[tier], 'organic district region: outside usable tier or boundary')
+                need(not area&claimed, 'organic district region: overlapping regions')
+                claimed.update(area); self.district_regions[d['name']]=list(region)
+        def district_bounds(d):
+            tier,lo,hi=district_zone(d)
+            if self.district_regions:
+                x,y,w,h=self.district_regions[d['name']]
+                return tier,x,x+w,y,y+h
+            return tier,lo,hi,0,H
+        # Reserve functional lots before houses. Their accessible ring is part of
+        # the same route graph, and their feature is never painted over by a lane.
+        occupied=set(); lots_by={k:[] for k in zones}; usage=Counter(); fronts=Counter()
+        self.public_spaces=[]
+        spaces=t.get('spaces',[])
+        need(isinstance(spaces,list) and all(isinstance(s,dict) for s in spaces), 'organic spaces: expected a list of lot descriptions')
+        for j,space in enumerate(spaces):
+            d=next((d for d in districts if d['name']==space.get('district')),None)
+            need(d is not None and space.get('kind') in ('garden','courtyard'), 'organic spaces: known district and garden/courtyard kind required')
+            tier,lo,hi,top,bottom=district_bounds(d); network=networks[tier]; allowed=walk_by[tier]
+            size=space.get('size'); name=space.get('feature')
+            need(isinstance(size,list) and len(size)==2 and all(type(a) is int and a>=3 for a in size), 'organic spaces: size must be at least 3x3')
+            w,h=size
+            need(isinstance(name,str) and name in self.lib.prefabs and 'building' not in self.lib.prefabs[name]['tags'], 'organic spaces: non-building feature prefab required')
+            fw,fh=self.lib.prefabs[name]['rect'][2:]
+            need(fw<=w-2 and fh<=h-2, 'organic spaces: feature needs a full walking ring')
+            solid=space.get('solid_cells',[])
+            need(isinstance(solid,list) and all(isinstance(c,list) and len(c)==2 and all(type(a) is int for a in c)
+                 and 0<=c[0]<fw and 0<=c[1]<fh for c in solid), 'organic spaces: invalid authored solid footprint')
+            footprint={tuple(c) for c in solid}
+            # Foreign scene triggers are not portable. A reviewed explicit solid
+            # footprint may replace them; never let a trigger become walkable by accident.
+            triggers={(dx,dy) for dx,dy,li,c in self.lib.prefab_cells(name)[1] if li==0 and 1<=c[1]<=239}
+            need(triggers<=footprint, 'organic spaces: feature has a scene exit without an authored solid replacement')
+            terrain=space.get('terrain',ground if space['kind']=='garden' else paving)
+            need(terrain in self.lib.terrains or terrain in self.lib.textures, 'organic spaces: unknown terrain')
+            r=self.rng('organic-space:'+str(j)); candidates=[]
+            for y in range(max(1,top),min(H-h,bottom-h+1)):
+                for x in range(lo,hi-w+1):
+                    lot=cells((x,y,w,h)); ring={c for c in lot if c[0] in (x,x+w-1) or c[1] in (y,y+h-1)}
+                    if not lot<=allowed or lot&(occupied|network): continue
+                    access=min(ring,key=lambda c:(min(abs(c[0]-a)+abs(c[1]-b) for a,b in network),c))
+                    distance=min(abs(access[0]-a)+abs(access[1]-b) for a,b in network)
+                    candidates.append((distance+r.random()*3,x,y,lot,ring,access))
+            chosen=None
+            for _,x,y,lot,ring,access in sorted(candidates,key=lambda c:c[0]):
+                route=route_to(access,network,allowed,occupied|(lot-ring))
+                if route and block_ok("public_space",allowed,occupied|(lot-ring),network):
+                    chosen=(x,y,lot,ring,access,route);break
+            need(chosen is not None, f'organic spaces: cannot fit {space["kind"]} in {d["name"]}')
+            x,y,lot,ring,access,route=chosen
+            fx,fy=x+(w-fw)//2,y+(h-fh)//2
+            occupied.update(lot-ring); network.update(ring|set(route)); paths_by[tier].append(route)
+            # Fill the lot before routes. Clear reserves the ring for later furnishing/scatter.
+            ops_by[tier].append(dict(op='fill',terrain=terrain,rect=[x,y,w,h]))
+            lots_by[tier].append(dict(op='place',prefab=name,at=[fx,fy],whole_prefab=True))
+            for dx,dy in sorted(footprint):
+                lots_by[tier].append(dict(op='stash',at=[fx+dx,fy+dy],cells=[['wall']]))
+            # Preserve the full lot from scatter after the feature placement.
+            lots_by[tier].append(dict(op='clear',rect=[x,y,w,h]))
+            self.public_spaces.append(dict(kind=space['kind'],district=d['name'],tier=tier,rect=[x,y,w,h],feature=name,feature_at=[fx,fy],access=list(access),walking_ring=[list(c) for c in sorted(ring)],solid_cells=solid))
+        # Reserve complete furnishing lots before architecture and actors consume
+        # the remaining open cells. The actual Assetforge operation still checks
+        # native artwork, projected layers, elevation, and the walking ring.
+        self.landscape_lots=[]
+        landscaping=t.get('landscaping',[])
+        need(isinstance(landscaping,list) and all(isinstance(s,dict) for s in landscaping),
+             'organic landscaping: expected lot descriptions')
+        import assetforge
+        anchor_halo=assetforge.anchor_halo([self.arrival]+[tuple(p['access']) for p in self.public_spaces])
+        for j,space in enumerate(landscaping):
+            d=next((d for d in districts if d['name']==space.get('district')),None)
+            need(d is not None, 'organic landscaping: unknown district')
+            tier,lo,hi,top,bottom=district_bounds(d); allowed=walk_by[tier]; network=networks[tier]
+            size=space.get('size'); props=space.get('props'); count=space.get('count',1)
+            need(isinstance(size,list) and len(size)==2 and all(type(a) is int and a>=3 for a in size),
+                 'organic landscaping: invalid lot size')
+            need(isinstance(props,list) and props and all(isinstance(p,dict) for p in props)
+                 and type(count) is int and 1<=count<=64, 'organic landscaping: invalid donor pool/count')
+            w,h=size
+            for prop in props:
+                assetforge.verify_outdoor(prop)
+                need(prop['w']+2<=w and prop['h']+2<=h, 'organic landscaping: donor needs complete approach ring')
+            r=self.rng('organic-landscaping:'+str(j)); candidates=[]
+            for y in range(max(1,top),min(H-h,bottom-h+1)):
+                for x in range(lo,hi-w+1):
+                    lot=cells((x,y,w,h))
+                    if not lot<=allowed or lot&(occupied|network) or lot&anchor_halo: continue
+                    # The lot stays clear of door/actor anchor protection. Keep
+                    # its planning footprint out of subsequent lanes/buildings.
+                    distance=min(abs(x+w//2-a)+abs(y+h//2-b) for a,b in network)
+                    if clustered:
+                        # Group landscaping near a district's functional space,
+                        # rather than exiling every lot to the map margin.
+                        centres=[(p['rect'][0]+p['rect'][2]//2,p['rect'][1]+p['rect'][3]//2)
+                                 for p in self.public_spaces if p['district']==d['name']]
+                        centres.extend((p['rect'][0]+p['rect'][2]//2,p['rect'][1]+p['rect'][3]//2)
+                                       for p in self.landscape_lots if p['district']==d['name'])
+                        proximity=min((abs(x+w//2-a)+abs(y+h//2-b) for a,b in centres),default=distance)
+                        score=proximity+abs(distance-3)*0.5+r.random()*2
+                    else: score=-distance+r.random()*4
+                    candidates.append((score,x,y,lot))
+            choice=next((c for c in sorted(candidates,key=lambda c:c[0])
+                         if block_ok('landscape',allowed,occupied|c[3],network)),None)
+            need(choice is not None, f'organic landscaping: cannot fit lot in {d["name"]}')
+            _,x,y,lot=choice; occupied.update(lot)
+            self.landscape_lots.append(dict(district=d['name'],tier=tier,rect=[x,y,w,h],
+                                            elevation=heights[tier],props=copy.deepcopy(props),count=count))
+        landscape_cells=set().union(*(cells(p['rect']) for p in self.landscape_lots))
+        def landscape_clearance(c):
+            return not landscape_cells or not (assetforge.anchor_halo([c]) & landscape_cells)
+        for j, d in enumerate(districts):
+            r = self.rng('organic:' + d['name']); pool = self.pool(d)
+            count = d.get('count', 3)
+            need(type(count) is int and 1 <= count <= 12, 'organic layout: building count must be 1..12')
+            need(pool and all(n in self.lib.prefabs and 'building' in self.lib.prefabs[n]['tags'] and self.prefab_door(n)
+                              for n in pool), 'organic layout: district requires valid doorway prefabs')
+            distinct=d.get('min_distinct_buildings',0)
+            need(type(distinct) is int and 0<=distinct<=min(count,len(set(pool))),
+                 'organic layout: impossible min_distinct_buildings')
+            district_used=set()
+            tier,lo,hi,top,bottom=district_bounds(d); network=networks[tier]; walk_area=walk_by[tier]; paths=paths_by[tier]
+            for k in range(count):
+                candidates = []
+                for name in pool:
+                    if name in district_used and distinct-len(district_used)>=count-k:
+                        continue
+                    w, h = self.lib.prefabs[name]['rect'][2:]; dx, dy = self.prefab_door(name)
+                    for y in range(max(2,top), min(H-h-1,bottom-h+1)):
+                        for x in range(max(2,lo), min(hi-w+1,W-w-1)):
+                            rect = {(xx, yy) for xx in range(x, x+w) for yy in range(y, y+h)}
+                            if avoid_repeats and any(n==name and ty==y and abs(tx-x)<=w+2
+                                                     for n,tx,ty in placed_buildings): continue
+                            # Keep a buffer between buildings, but let a lane run right to a door.
+                            if not rect <= walk_area or rect & (occupied | network): continue
+                            if any((xx+ox, yy+oy) in occupied for xx, yy in rect for ox, oy in ((1,0),(-1,0),(0,1),(0,-1))): continue
+                            door = (x+dx,y+dy); arrival = (door[0],door[1]+1)
+                            if arrival in rect or arrival not in walk_area or arrival in occupied or not landscape_clearance(arrival): continue
+                            if self.district_regions and not (lo<=arrival[0]<hi and top<=arrival[1]<bottom): continue
+                            # Different facade depths, avoid repeated donors, stay within easy walking distance.
+                            distance = min(abs(arrival[0]-a)+abs(arrival[1]-b) for a,b in network)
+                            if clustered:
+                                anchors=[(a['x'],a['y']) for a in self.doors if a['district']==d['name']]
+                                anchors.extend(tuple(p['access']) for p in self.public_spaces if p['district']==d['name'])
+                                proximity=min((abs(arrival[0]-a)+abs(arrival[1]-b) for a,b in anchors),default=distance)
+                                score=7*usage[name]+9*fronts[door[1]]+abs(distance-2)+0.75*proximity+r.random()*2
+                            else:
+                                score = 7*usage[name]+9*fronts[door[1]]+abs(distance-4)+r.random()*4
+                            candidates.append((score,name,x,y,rect,door,arrival))
+                chosen = None
+                for _,name,x,y,rect,door,arrival in sorted(candidates,key=lambda c:c[0]):
+                    # Route from this actual doorway to the existing connected network.
+                    route=route_to(arrival,network,walk_area,occupied|rect)
+                    if route is None or not block_ok("building",walk_area,occupied|rect,network): continue
+                    chosen=(name,x,y,rect,door,route); break
+                need(chosen is not None, f'organic layout: district {d["name"]} cannot fit building {k+1}/{count}; enlarge or reduce count')
+                name,x,y,rect,door,route=chosen
+                occupied |= rect; network.update(route); paths.append(route)
+                placed_buildings.append((name,x,y))
+                usage[name]+=1; fronts[door[1]]+=1; district_used.add(name)
+                self.doors.append(dict(district=d['name'],prefab=name,x=door[0],y=door[1],kind=self.kind_of(name)))
+                lots_by[tier].append(dict(op='place',prefab=name,at=[x,y],door=len(self.doors)+1,whole_prefab=True))
+        # Protect path cells and place residents beside lanes, on their own tier.
+        r=self.rng('organic-npcs'); taken=set(); arrivals={(d['x'],d['y']+1) for d in self.doors}|{self.arrival}
+        npc_ops={k:[] for k in zones}
+        for j,d in enumerate(districts):
+            tier,lo,hi,top,bottom=district_bounds(d); network=networks[tier]; walk_area=walk_by[tier]
+            fringe={c for c in walk_area-network-occupied if any((c[0]+dx,c[1]+dy) in network for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)))
+                    and all(abs(c[0]-a)+abs(c[1]-b)>2 for a,b in arrivals)}
+            for k in range(t.get('npcs',2)):
+                options=sorted(c for c in fringe if lo<=c[0]<hi and top<=c[1]<bottom and landscape_clearance(c) and all(abs(c[0]-a)+abs(c[1]-b)>2 for a,b in taken))
+                if not options: self.notes.append(f'{d["name"]}: insufficient safe NPC anchors'); break
+                x,y=r.choice(options); taken.add((x,y)); self.npcs.append(dict(band=d['name'],role=d['kind'],x=x,y=y))
+                npc_ops[tier].append(dict(op='clear',rect=[x,y,1,1]))
+        self.sections=[]
+        if terraced:
+            self.sections.append(dict(name='base',ops=[dict(op='fill',terrain=ground)]))
+        for tier,rect in zones.items():
+            ops=[dict(op='fill',terrain=ground)]+ops_by[tier]
+            for path in paths_by[tier]:
+                if len(path)>1: ops.append(dict(op='path',terrain=paving,points=[list(c) for c in path],width=1))
+            # Reserve the complete public walking rings before any future scatter.
+            for space in self.public_spaces:
+                if space['tier']==tier:
+                    x,y,w,h=space['rect']
+                    for rx,ry,rw,rh in [(x,y,w,1),(x,y+h-1,w,1),(x,y+1,1,h-2),(x+w-1,y+1,1,h-2)]:
+                        ops.append(dict(op='clear',rect=[rx,ry,rw,rh]))
+            ops+=lots_by[tier]+npc_ops[tier]
+            if not terraced and not landscaping and t.get('vegetation',0.5)>0:
+                ops+=self.scatter_ops((1,1,W-2,H-2),self.rng('organic-vegetation'),t.get('vegetation',0.5),['tree','bush'],5)
+            if tier in ('flat','lower'):
+                ops.append(dict(op='exit',id=1,rect=[0,mid,1,1]))
+            sec=dict(name='neighborhoods' if tier=='flat' else tier,rect=list(rect),ops=ops)
+            if heights[tier]: sec['elevation']=heights[tier]; ops.append(self.terrace_op)
+            self.sections.append(sec)
+        if t.get('layered_boundary'):
+            self.sections.append(dict(name='perimeter',ops=[dict(op='layered_boundary',**copy.deepcopy(t['layered_boundary']))]))
+        if self.landscape_lots:
+            self.sections.append(dict(name='landscaping',ops=[dict(op='furnish_outdoor',rect=p['rect'],
+                elevation=p['elevation'],props=p['props'],count=p['count']) for p in self.landscape_lots]))
+        if terraced and t.get('vegetation',0.5)>0:
+            self.notes.append('Terraced vegetation deferred: use reviewed elevation-aware donors, not legacy scatter.')
+        self.organic_review=dict(entry_id=1,edge_exits=[dict(cell=[0,mid],id=1)],
+                                 max_aligned_fronts=2,max_open_square=12,min_occupied_share=0.20)
+        if 'quality_limits' in t:
+            limits=t['quality_limits']
+            need(isinstance(limits,dict) and bool(limits) and set(limits)<=
+                 {'max_aligned_fronts','max_open_square','min_occupied_share','min_interior_occupied_share'},
+                 'quality_limits: invalid settlement thresholds')
+            for k,v in limits.items():
+                if k.startswith('max_'):
+                    need(type(v) is int and 1<=v<=self.organic_review[k], 'quality_limits: '+k+' cannot relax default')
+                else:
+                    need(type(v) in (int,float) and self.organic_review.get(k,0)<=v<=1,
+                         'quality_limits: '+k+' invalid or relaxes default')
+                self.organic_review[k]=v
+        if connected:
+            self.organic_review['connected_blocks']=True
+        required_walk={tuple(c) for p in self.public_spaces for c in p['walking_ring']}
+        if 'street_network' in t:
+            required_walk.update(graph)
+        if required_walk:
+            self.organic_review['required_walk_cells']=[list(c) for c in sorted(required_walk)]
+        return self
+
     def build(self):
+        mode = self.t.get('layout', 'bands')
+        need(mode in ('bands', 'organic','organic_terrace'), 'town layout must be bands, organic or organic_terrace')
+        if mode in ('organic','organic_terrace'):
+            return self.organic(terraced=mode=='organic_terrace')
+        need('quality_limits' not in self.t, 'quality_limits require organic layout')
+        need('avoid_adjacent_repeats' not in self.t, 'avoid_adjacent_repeats requires organic layout')
+        need(not any('region' in d for d in self.t['districts']), 'district regions require organic layout')
+        need('street_network' not in self.t, 'street_network requires flat organic layout')
+        need(not self.t.get('layered_boundary'), 'layered_boundary requires flat organic layout')
+        need(not self.t.get('landscaping'), 'landscaping lots require organic layout')
+        need(not self.t.get('clustered'), 'clustered layout requires organic layout')
+        need(not self.t.get('connected_blocks'), 'connected_blocks requires flat organic layout')
+        need(not any(d.get('min_distinct_buildings') for d in self.t['districts']), 'min_distinct_buildings requires organic layout')
         self.layout(); t = self.t; veg = t.get('vegetation', 0.5); clutter = t.get('clutter', 0.5)
         dmap = {d['kind']: d for d in t['districts']}
         ground = t.get('ground', 'ground')
@@ -266,6 +682,8 @@ class Plan:
         rng = self.rng('npcs'); taken = {(d['x'] + ox, d['y'] + oy) for d in self.doors for ox in (-1, 0, 1) for oy in (1, 2)}
         for band, y, role in (('north', self.upper_y + 1, 'residential'), ('middle', self.main_y + 1, 'commercial'),
                               ('harbor', self.board_y, 'maritime')):
+            if not 0 <= y < self.H:  # no harbor boardwalk in an inland town
+                continue
             for k in range(t.get('npcs', 2)):
                 for _ in range(40):
                     x = rng.randrange(3, self.W - 3)
@@ -284,10 +702,46 @@ class Plan:
                     generator=dict(tool='townforge', town=t['id'], seed=self.seed,
                                    terrace=dict(height=self.elev, edge_y=self.edge_y,
                                                 stairs=list(self.cross)) if self.elev else None))
+        if hasattr(self, 'organic_review'):
+            spec['settlement_review'] = self.organic_review
+            spec['generator']['layout'] = t.get('layout','organic')
+            if t.get('clustered'): spec['generator']['clustered']=True
+            if t.get('avoid_adjacent_repeats'): spec['generator']['avoid_adjacent_repeats']=True
+            if 'street_network' in t: spec['generator']['street_network']=copy.deepcopy(t['street_network'])
+            if self.district_regions:
+                spec['generator']['district_regions']=copy.deepcopy(self.district_regions)
+                spec['generator']['district_assignments']={d['name']:dict(
+                    doors=[i+2 for i,a in enumerate(self.doors) if a['district']==d['name']],
+                    actors=[i for i,a in enumerate(self.npcs) if a['band']==d['name']]) for d in t['districts']}
+            if t.get('connected_blocks'):
+                spec['generator']['block_rejections']=dict(self.block_rejections)
+            if any('min_distinct_buildings' in d for d in t['districts']):
+                spec['generator']['district_building_diversity']={d['name']: {
+                    'minimum':d['min_distinct_buildings'],
+                    'door_ids':[k+2 for k,a in enumerate(self.doors) if a['district']==d['name']],
+                    'donors':sorted({a['prefab'] for a in self.doors if a['district']==d['name']})}
+                    for d in t['districts'] if 'min_distinct_buildings' in d}
+            if self.landscape_lots:
+                spec['generator']['landscape_lots'] = self.landscape_lots
+            if self.public_spaces:
+                spec['generator']['public_spaces'] = self.public_spaces
+                spec['targets'] = [dict(kind='public_space', x=p['access'][0], y=p['access'][1]) for p in self.public_spaces]
+            if 'terrain_review' in t:
+                spec['terrain_review'] = copy.deepcopy(t['terrain_review'])
+            spec['generator']['notes'] = self.notes
         if self.lib.tilesets > 1:
             spec['composite'] = True
+        if 'resource_budget' in t:
+            need(spec.get('composite') is True, 'resource_budget requires composite map')
+            mapfab.validate_resource_budget(t['resource_budget'])
+            spec['resource_budget']=copy.deepcopy(t['resource_budget'])
         if self.locked:
             spec['locked'] = [list(r) for r in self.locked]
+        if 'palette_strategy' in t:
+            need(t['palette_strategy']=='tile_exact' and spec.get('composite') is True and not self.locked
+                 and spec.get('resource_budget',{}).get('max_channel_error')==0,
+                 'palette_strategy requires unlocked zero-error composite tile_exact')
+            spec['palette_strategy']=t['palette_strategy']
         return spec
 
     def interior_specs(self):
@@ -375,6 +829,30 @@ class Plan:
                     scenes=dict(id=t['id'], family=t['family'], messages=msgs, scenes=scenes))
 
 
+def plan_candidates(town, seeds):
+    """Try an explicit, bounded ordered seed list without weakening constraints.
+
+    This is planning only: a successful plan must still be built and reviewed.
+    Input/asset/contract errors are not recoverable seed-fit failures.
+    """
+    need(town.get('layout') in ('organic','organic_terrace'), 'seed candidates require organic layout')
+    need(isinstance(seeds,(list,tuple)) and 1<=len(seeds)<=16 and
+         all(type(s) is int for s in seeds) and len(set(seeds))==len(seeds),
+         'seed candidates require 1..16 distinct integers')
+    attempts=[]
+    for seed in seeds:
+        try:
+            p=Plan(town,seed).build()
+        except mapfab.FabError as e:
+            if 'cannot fit' not in str(e) or not str(e).startswith('organic '):
+                raise
+            attempts.append(dict(seed=seed,status='rejected',reason=str(e)))
+        else:
+            attempts.append(dict(seed=seed,status='planned'))
+            return p,attempts
+    raise mapfab.FabError('no seed fits: '+json.dumps(attempts))
+
+
 def generate(town, out, seed=None):
     p = Plan(town, seed).build(); ext = p.exterior_spec(); ints = p.interior_specs()
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
@@ -391,6 +869,7 @@ def combine(town_path, dungeon_path, out, plan_id='forge_demo'):
     directions, so linked scenes must arrive in one transaction)."""
     import dunforge
     town = json.loads(Path(town_path).read_text()); dun = json.loads(Path(dungeon_path).read_text())
+    need('architecture' not in dun, 'detached Dunforge architecture cannot be combined into an installable plan')
     _, ext, ints, tplan = generate(town, out); g, specs, dplan, rep = dunforge.generate(dun, out)
     need(town['family'] == dun['family'], 'town and dungeon must share one scene family')
     msgs = dict(tplan['scenes']['messages']); msgs.update(dplan['scenes']['messages'])
@@ -540,11 +1019,26 @@ def main(argv=None):
     g = sub.add_parser('town'); g.add_argument('town'); g.add_argument('--out'); g.add_argument('--seed', type=int)
     v = sub.add_parser('preview'); v.add_argument('town'); v.add_argument('--png', required=True); v.add_argument('--seed', type=int)
     v.add_argument('--scale', type=int, default=1)
+    v.add_argument('--try-seeds', nargs='+', type=int, help='ordered diagnostic seed candidates (max 16; first feasible plan)')
     tr = sub.add_parser('tour'); tr.add_argument('gen'); tr.add_argument('--town', required=True); tr.add_argument('--dungeon', required=True)
     tr.add_argument('--prefix', default='Northroad'); tr.add_argument('--out', required=True)
+    organic = sub.add_parser('settlement', help='land-first detached candidate; never modifies game files')
+    organic.add_argument('spec', type=Path)
+    organic.add_argument('--out', type=Path, required=True)
+    organic.add_argument('--seed', type=int)
+    organic.add_argument('--best', type=int, default=0)
+    organic.add_argument('--map', action='store_true')
     c = sub.add_parser('combine'); c.add_argument('town'); c.add_argument('dungeon'); c.add_argument('--out', required=True)
     c.add_argument('--id', default='forge_demo')
     a = ap.parse_args(argv)
+    if a.cmd == 'settlement':
+        import settlement
+        args = [str(a.spec), '--out', str(a.out), '--best', str(a.best)]
+        if a.seed is not None:
+            args.extend(['--seed', str(a.seed)])
+        if a.map:
+            args.append('--map')
+        return settlement.main(args)
     if a.cmd == 'tour':
         sc = tour(a.gen, a.town, a.dungeon, a.prefix, a.out)
         print(json.dumps(dict(scenario=a.out, steps=len(sc['steps'])), indent=1)); return 0
@@ -561,10 +1055,13 @@ def main(argv=None):
             r = dict(town=town['id'], seed=p.seed, out=str(out), exterior=ext['id'], interiors=[s['id'] for s in ints],
                      doors=len(p.doors), npcs=len(p.npcs), sections=[s['name'] for s in ext['sections']])
         else:
-            p = Plan(town, a.seed).build(); ext = p.exterior_spec()
+            need(a.try_seeds is None or a.seed is None, '--seed and --try-seeds are mutually exclusive')
+            p, attempts = plan_candidates(town,a.try_seeds) if a.try_seeds is not None else (Plan(town,a.seed).build(),None)
+            ext = p.exterior_spec()
             b = mapfab.Builder(ext); b.build(); mapfab.render(b, path=a.png, sections=True, scale=a.scale)
             r = dict(town=town['id'], png=a.png, doors=len(p.doors), warnings=b.warnings,
                      composite=mapfab.composite_budget(b))
+            if attempts is not None: r.update(seed=p.seed,attempts=attempts,note='Planning only; independent QA/native review required')
     except mapfab.FabError as e:
         print(json.dumps(dict(error=str(e)))); return 2
     print(json.dumps(r, indent=1))

@@ -1,0 +1,26 @@
+{
+  "name": "SurveyExcavation_WitnessExchange",
+  "doc": "Optional testimony after the crew reward, both records compared, and Heart actually encountered in the tunnel. No new flags; no certainty about the fragment. Existing worker position remains unchanged.",
+  "actors": [
+    "SURVEY_ACTOR_RETURNED_WORKER",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "SURVEY_ACTOR_RETURNED_WORKER",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "SURVEY_ACTOR_RETURNED_WORKER",
+      "msg": "MsgSurveyCrewFloodWitness"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "SURVEY_ACTOR_RETURNED_WORKER"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSurveyCrewHeartQuestion"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "base": "cf886c6855bc64ce6256980a3f12356f1771de25",
+  "tla_rom_sha256": "a083ec9c74389e71f071e23264e011326c9e9a704784d4671c7ddade65172510",
+  "tla_rom_sha1": "6db07a853743dad969e2424347ccd12db45c7496",
+  "reference_state_sha256": "12d8583f5f00b46cb61cc7f19e84e37f1b40c79ba9f36382d9ae185ac6328c09",
+  "reference_setup": "Original ROM, ordinary-input prologue to Ruffian; diagnostic equipped items 293,339,365,393,407, no ROM edits.",
+  "native_reference_frames": 300,
+  "comparison_frames": 161,
+  "reference_alignment_offset_frames": 64,
+  "fps": 60,
+  "bright_mask_iou": 0.866,
+  "comparison_sha256": "eddc5ebaee5d3fc070b731aa7732008368ebe087a221ef9c65b721c466d76166",
+  "fixture_sha256": "634137d345e58bebee73fc28ebd4c440a2e5796d4744df0b10a842d92f3ff204",
+  "tests_passed": 43,
+  "production_changes": false,
+  "audio": "silent",
+  "limitations": [
+    "R638 previously captured native excerpt, not rerun this round",
+    "different target and battlefield; seeded reference, not natural equipment progression",
+    "visual alignment, not pixel-exact parity",
+    "later mirrored Ash Jenna and full opening A/V remain open"
+  ],
+  "tracker_tests": {
+    "passed": 43,
+    "failed": 1,
+    "xpassed": 1,
+    "failure": "Protected tools/dark_story/heart_canon_pass14.json hash mismatch, file unchanged from R638 (SHA256 15365518ca74eb3fd77737a24648cc842dafb7c16d70ee03897513ad1717543e)."
+  }
+}

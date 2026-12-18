@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "diff": {
+    "pixels": 430080,
+    "changed_pixels": 776,
+    "max_channel_delta": 52,
+    "changed_bbox": [
+      177,
+      114,
+      559,
+      496
+    ]
+  },
+  "unplanned_changed_pixels": 0,
+  "ground_pixels_preserved": true,
+  "placements": [
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        12,
+        30
+      ],
+      "screen_at": [
+        12,
+        30
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        11,
+        7
+      ],
+      "screen_at": [
+        11,
+        7
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        34,
+        14
+      ],
+      "screen_at": [
+        34,
+        14
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        34,
+        27
+      ],
+      "screen_at": [
+        34,
+        27
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    }
+  ]
+}

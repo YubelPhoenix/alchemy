@@ -1,0 +1,153 @@
+{
+  "name": "R363 Xian south",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      312,
+      432
+    ],
+    "flags": [
+      "0xa22",
+      "0xcfa",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0x3",
+      "0x881"
+    ],
+    "clear": [
+      "0xa21",
+      "0xa3f",
+      "0x909",
+      "0x895",
+      "0x87a",
+      "0x950",
+      "0xa0f",
+      "0xbc5",
+      "0xbbf",
+      "0x8fd"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "30": [
+            312,
+            408
+          ],
+          "31": [
+            280,
+            392
+          ]
+        },
+        "actor_present": {
+          "26": false,
+          "27": false,
+          "29": false
+        },
+        "flags": {
+          "0xbc5": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "walk_to": [
+        312,
+        424
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 30
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbc5": 1
+        }
+      },
+      "max": 30,
+      "hold": 0.15,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbc5": 1,
+          "0xa3f": 0,
+          "0xa22": 1
+        },
+        "actor_present": {
+          "30": false,
+          "31": false
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbc5",
+          "0xa22",
+          "0xa3f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Xian",
+        "flags": {
+          "0xbc5": 1,
+          "0xa22": 1,
+          "0xa3f": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "30": false,
+          "31": false
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

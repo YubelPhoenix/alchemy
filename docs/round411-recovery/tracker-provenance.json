@@ -1,0 +1,16 @@
+{
+  "source": "Ashfall-Master-Tracker-R405.json",
+  "sha256": "6bb8cbc327caaeda4953cce9f1c6aa62c676530cde49512a3116b1b93672c5cc",
+  "only_semantic_changes": [
+    "scheduling_policy.as_of",
+    "scheduling_policy.next_priority"
+  ],
+  "previous_tracker_schedule": {
+    "as_of": "2026-12-13 / Round 405 (existing narrative and tool remediation only)",
+    "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",
+    "rule": "Select only active rows with confirmed GPT scope. Cross-cutting duties accompany actual work; deferred, author-owned, Claude-owned, regression-only, implementation-complete, and hold rows are excluded from GPT scheduling. Formal status and release evidence are independent. Shared scope requires explicit coordination. Historical audit and IDs retained. R372 author-directed development freeze: existing narrative remediation only. 21/21 principal pair index complete; no new pair quota or mandatory encounters. Resume balanced rotation only with author authorization. Preserve natural mandatory playthrough and Claude reservations. R383 author exception: Narrativeforge 2.0 and Atmosphereforge tool upgrades only; shared renderer coordination still required. R384 author approved targeted tool upgrades after weakness audit; existing content freeze and Claude reservations unchanged.",
+    "next_priority": "R405 coordinated Quest Factory/Visualforge first upgrades; continue remaining approved tool gaps with bounded coordinated passes (Campaignforge, Saveforge, Map Factory/Ashcol and asset/settlement/dungeon checks), preserve Claude reservations. Complete N1\u2013N9 editorial remediation using the upgraded Narrativeforge and Eventforge; no acceptance from static or seeded tests, general development freeze active. docs/ashfall-round405-connected-spatial.md",
+    "uncertainty": "Exact individual closure evidence for other previously approved settlements not recovered; hold rather than reopen."
+  },
+  "assignments": 71
+}

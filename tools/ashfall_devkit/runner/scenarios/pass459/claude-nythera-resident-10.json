@@ -1,12 +1,12 @@
 {
- "name": "Nythera rebuilt exterior: resident actor 10 at her new stand, Talk",
+ "name": "Nythera cliffside exterior: resident actor 10 at her new stand, Talk",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_NorthroadMoonlightVillage",
   "entrance": 1,
   "xz": [
-   232,
-   168
+   88,
+   424
   ],
   "flags": [
    "0x855",

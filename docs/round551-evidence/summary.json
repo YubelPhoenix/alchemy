@@ -1,0 +1,96 @@
+{
+  "round": 551,
+  "base": "9392438e7f74f104aca990d1650e8708579947cc",
+  "category": "principal character combat",
+  "scope": "Existing Sarah row 135 rematches, stages 1\u20133. Single-target physical techniques prefer strongest intact unguarded attack (Disarm), strongest intact unguarded defense (Piercing Thrust), or most negative unguarded defense stage (Vaulting Strike). Stock fallback if none. Vault stage 0 unaffected by exact-source gate tests. No new allocations or stats, equipment, abilities, dialogue, art, reward or scene changes.",
+  "rom_sha256": "ab45bd803551cfe4ea01ad3b43b53acd3049624909172802ffbb3cd1fa3160c7",
+  "elf_sha256": "564e947019dba87b0bdd130e666f2582cceb0d5ee3cb21ea2c8be03dfe4b5e5a",
+  "baseline_rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+  "fixture_sha256": "db2e376d4a4a89cc92d3f8d78d5d5e8b19db7bc1ecbc5842289394f8b857623e",
+  "native_cases": {
+    "baseline": {
+      "rounds": 6,
+      "sampled_actions": 12,
+      "attackers": [
+        0
+      ],
+      "ability_ids": [
+        1,
+        527,
+        528,
+        530
+      ]
+    },
+    "candidate": {
+      "rounds": 6,
+      "sampled_actions": 12,
+      "attackers": [
+        0
+      ],
+      "ability_ids": [
+        1,
+        527,
+        528,
+        530
+      ]
+    },
+    "baseline-mia-final": {
+      "rounds": 6,
+      "sampled_actions": 11,
+      "attackers": [
+        3
+      ],
+      "ability_ids": [
+        1,
+        527,
+        528,
+        530,
+        531
+      ]
+    },
+    "candidate-mia-final": {
+      "rounds": 6,
+      "sampled_actions": 12,
+      "attackers": [
+        3
+      ],
+      "ability_ids": [
+        1,
+        527,
+        528,
+        530,
+        531
+      ]
+    }
+  },
+  "native_demonstrated": {
+    "case": "Mia attacks, others guard; matched round 3 Piercing Thrust",
+    "baseline": "Garet guarding, DEF 177 to 154",
+    "candidate": "Mia exposed, DEF 183 to 160",
+    "baseline_frame": 3342,
+    "candidate_frame": 3342
+  },
+  "host_tests": {
+    "initial": "23 passed",
+    "broader": "23 passed, one historical Kalay scene regex failure; scene and test unchanged from R550, assertion also false on git-show R550 source"
+  },
+  "allocation_errors": 0,
+  "build": "linked, capacity and growth checks passed",
+  "artifacts": {
+    "Ashfall-R551-native-comparison.png": {
+      "sha256": "d782d67e205e0d8da7a5fa5d59befbeed6512ae607a0a27b3819ef5f7c3c6515",
+      "bytes": 104692
+    },
+    "Ashfall-R551-native-battle.gif": {
+      "sha256": "34d4786871069702fb872b011fb1c7ba62ba65d13350e712ee97b47fe374b6de",
+      "bytes": 7261366
+    }
+  },
+  "limitations": [
+    "Diagnostic level-30 four-Djinn party, actual controller attack/guard commands; not intended-level Kalay balance or natural progression. The game dynamically scales Sarah for this party (4600 HP, 412 attack observed).",
+    "Four bounded six-round traces, not full victory/defeat or retry. Direct native evidence for changed Piercing Thrust preference only. Disarm was not sampled; Vaulting Strike sampled against Ivan before KO, not demonstrably exploiting broken armor. Other rematches and stage-zero native regression pending.",
+    "Readback phase 10 is after action effects; report does not establish exact pre-action state for every cast. Trace diagnostic budgeted_actions field counts sampled pike ability categories, not a budget assertion.",
+    "Two interrupted comparative runs retained separately, not counted as passes. GIF is 141 sampled native frames, accelerated playback, not continuous full-frame capture.",
+    "No remote CI, main merge, new allocation, forge acceptance change, or edit to Claude reserved content."
+  ]
+}

@@ -26,11 +26,17 @@ static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
   }
 }
 
-/* Aja's single rear-facing image, frame 5, is drawn as the back of frame 4,
- * the start of her turning slash in POSE_LEAP (2). Show it only there. Her
- * idle has no rear art: seen from behind she keeps her front idle with the
- * normal camera mirroring, as enemies without rear frames do, so she never
- * stands in an attack pose. Blank and unknown frames stay untouched. */
+/* Imported Jenna cells 14/15 have the native TLA kind-22 convention.
+ * Do not change the existing grounded slash or other characters. */
+static s32 AshfallJennaUsesNativeLeap(u32 id, s32 frame) {
+  return (id & 0xfff) == 477 && frame == 14;
+}
+
+/* Aja's rear images (tools/dark_story/refine_aja_battle.py): frame 5 is the
+ * back of frame 4, the start of her turning slash, in POSE_LEAP (2) only. Her
+ * standing frames 0 and 10 to 26, her cast (6) and her damage pose (8) each
+ * have their back in the next frame. The run and the spinning follow-through
+ * turn by themselves and have none. */
 static s32 AshfallIsAjaSprite(u32 id) {
   id &= 0xfff;
   return id >= 493 && id <= 497;
@@ -38,15 +44,25 @@ static s32 AshfallIsAjaSprite(u32 id) {
 static s32 AshfallAjaFrameValid(u32 id, s32 frame) {
   u32 number = id & 0xfff;
   return AshfallIsAjaSprite(id) && frame >= 0 &&
-         frame < (number == 493 ? 34 : 14);
+         frame < (number == 493 ? 36 : 14);
 }
 static s32 AshfallAjaUseRear(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
-  return pose == 2 && frame == 4 && (nativeFacing & 1) &&
-         AshfallAjaFrameValid(id, frame);
+  if (!(nativeFacing & 1) || !AshfallAjaFrameValid(id, frame))
+    return 0;
+  if (frame == 4)
+    return pose == 2;
+  return (id & 0xfff) == 493 && !(frame & 1) &&
+         (frame == 0 || frame == 6 || frame == 8 ||
+          (frame >= 10 && frame <= 26));
+}
+/* Her standing backs are drawn the native way round, like Saturos's; the
+ * older slash back is drawn the other way. */
+static u32 AshfallAjaRearMirror(s32 rearFrame, u32 nativeFacing) {
+  return (rearFrame == 5 ? nativeFacing ^ 0x80 : nativeFacing) & 0x80;
 }
 static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
   if (AshfallAjaUseRear(id, frame, nativeFacing, pose))
-    return 5;
+    return frame + 1;
   return frame;
 }
 
@@ -61,18 +77,18 @@ static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {
   }
   return 0;
 }
-/* Aja's run-up (frame 2) and strike (frame 4) are drawn facing left, the
+/* Aja's run-up (frame 2), strike (frame 4) and spin (28 to 32) are drawn facing left, the
  * opposite of Heart's dash and strike, which share this unmirrored battle
  * path; mirror them so she faces the way she runs. Her rear frame 5 stands
  * for frame 4 and is mirrored with it. Idle, cast and damage stay as drawn. */
 static s32 AshfallAjaMirrorsLeap(u32 animationId, s32 frameBase) {
-  return (animationId & 0xfff) == 493 && (frameBase == 2 || frameBase == 4);
+  return (animationId & 0xfff) == 493 &&
+         (frameBase == 2 || frameBase == 4 || frameBase == 28 ||
+          frameBase == 30 || frameBase == 32 || frameBase == 34);
 }
 
-/* Aja's run-up and slash frames are drawn high in their 64x64 cells (lowest
- * row 41, 53 and 55 against 62 for her idle), so a grounded actor looked
- * airborne. Draw them lower, in sprite pixels, so the feet meet the floor as
- * Heart's do in every frame. The artwork itself is unchanged. */
+/* Legacy unused preparation/spin cells retain their old offsets. The active
+ * leap and strike pixels share a ground pivot baked by refine_aja_battle.py. */
 static s32 AshfallAjaGroundOffsetY(u32 animationId, s32 frame) {
   if ((animationId & 0xfff) != 493)
     return 0;
@@ -80,14 +96,43 @@ static s32 AshfallAjaGroundOffsetY(u32 animationId, s32 frame) {
   case 2:
   case 3:
     return 62 - 41;
+  // R576: active strike and airborne frames have baked ground pivots.
   case 4:
-    return 62 - 53;
+  case 5:
+  case 34:
+  case 35:
+    return 0;
   case 28:
   case 29:
     return 62 - 55;
   default:
     return 0;
   }
+}
+/* Project the body, not the weapon tip, over the actor's ground pivot.
+ * These are the hand-measured pelvis centres of the original/local attack
+ * cells. Keep all other sprites and every shadow at their original positions. */
+static s32 AshfallSwordPoseOffsetX(u32 animationId, s32 frame) {
+  switch (animationId & 0xfff) {
+  case 493:
+    // Active leap/strike cells use the same baked pivot.
+    if (frame == 2 || frame == 3)
+      return 14;
+    if (frame == 28)
+      return -15;
+    if (frame == 30 || frame == 32)
+      return -10;
+    break;
+  case 477:
+    if (frame == 2 || frame == 3)
+      return 8;
+    if (frame == 14 || frame == 15)
+      return 4;
+    if (frame == 4)
+      return 2;
+    break;
+  }
+  return 0;
 }
 /* T-007: the upright rear slash is 48 pixels high versus 60 for idle.
  * Use one uniform 5/4 multiplier, only on that pose and within the native

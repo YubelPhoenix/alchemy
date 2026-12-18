@@ -1,0 +1,243 @@
+{
+  "scenario": "R360 fuchin witness=1",
+  "rom_sha256": "596e3e95ac785cb48d776444738306743ce14ec7064086cb94e57a768c47167d",
+  "elf_sha256": "3d637604c2e386926541f23da9efcf9761d5b24bc6e131fdc85f9d3eb1e83d3a",
+  "scenario_sha256": "4b82b8f948e8e7a2db376186372a91aedf162953b9641f0fe0e9eefe2c250def",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_FuchinTempleGrounds",
+    "entrance": 0,
+    "xz": [
+      312,
+      464
+    ],
+    "clear": [
+      "0xa22",
+      "0x950",
+      "0xa02"
+    ],
+    "flags": [
+      "0x881",
+      "0x873",
+      "0x88a",
+      "0x837",
+      "0x865",
+      "0x3",
+      "0x2",
+      "0x1",
+      "0xbc2"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "scene": "SceneId_FuchinTempleGrounds",
+          "flags": {
+            "0xa02": 1
+          },
+          "dialogue": "open",
+          "voice_sound": 268
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa02": 1
+        },
+        "scene": 60,
+        "entrance": 0,
+        "sequence_result": 1,
+        "frame": 790,
+        "x": 312.0,
+        "y": 0.0,
+        "z": 459.5175018310547,
+        "facing": 49152,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": 14,
+        "voice_sound": 268,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "heart-speaking"
+      },
+      "file": "heart-speaking.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "until": {
+          "flags": {
+            "0xa22": 1
+          }
+        },
+        "press": "A",
+        "wait": 1.0,
+        "hold": 0.12,
+        "max": 50,
+        "shots": true
+      },
+      "presses": 20
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "scene": "SceneId_FuchinTempleGrounds",
+          "flags": {
+            "0xa22": 1,
+            "0xa02": 0,
+            "0xa65": 1,
+            "0xbc2": 1,
+            "0x881": 1
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0x881": 1,
+          "0xa02": 0,
+          "0xa22": 1,
+          "0xa65": 1,
+          "0xbc2": 1
+        },
+        "scene": 60,
+        "entrance": 0,
+        "sequence_result": 1,
+        "frame": 2129,
+        "x": 312.0,
+        "y": 0.0,
+        "z": 459.5175018310547,
+        "facing": 49152,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "pair-departed"
+      },
+      "file": "pair-departed.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall-r349/tools/ashfall_devkit/runner/scenarios/round360-fuchin-1.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 60,
+    "entrance": 0,
+    "sequence_result": 1,
+    "frame": 583,
+    "x": 312.0,
+    "y": 0.0,
+    "z": 464.0,
+    "facing": 16384,
+    "coins": 1033,
+    "hpMax": 120,
+    "ppMax": 29,
+    "hp": 74,
+    "pp": 5,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 60,
+      "entrance": 0,
+      "sequence_result": 1,
+      "frame": 2129,
+      "x": 312.0,
+      "y": 0.0,
+      "z": 459.5175018310547,
+      "facing": 49152,
+      "coins": 1033,
+      "hpMax": 120,
+      "ppMax": 29,
+      "hp": 74,
+      "pp": 5,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "4c3c9cb4f6dff92a1ac97366a865ef955a81620b74eb35ecafad32d683437325",
+    "inputs": 76
+  }
+}

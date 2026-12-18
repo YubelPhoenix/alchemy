@@ -43,9 +43,15 @@ CHAR = {
     'ash-jenna': dict(ctx=r'AshJenna', text=r'\bAsh Jenna\b', sprite=r'SPRITE_ASH_JENNA'),
     'kegare': dict(ctx=r'Kegare', text=r'\bKegare\b', sprite=r'SPRITE_KEGARE'),
     'sarah': dict(ctx=r'Sarah', text=r'\bSarah\b', sprite=r'SPRITE_SARAH'),
-    'heart': dict(ctx=r'(?<![a-z])Heart(?![a-z])', text=r'^Heart:|\bHeart\b(?! of)', sprite=r'SPRITE_\w*HEART\w*'),
+    'heart': dict(ctx=r'(?:^MsgHeart|DarkHeart|Weyard\w*Heart|Survey\w*Heart|JezeraHeart)',
+                  text=r'^(?:\?\?\? )?Heart:|\bHeart\b(?! of)', sprite=r'\bSPRITE_\w*HEART\w*\b',
+                  actor=r'\b(?:[A-Z0-9]+_)*ACTOR_(?:[A-Z0-9]+_)*HEART(?:_[A-Z0-9]+)*\b'),
     'mystery': dict(ctx=r'(Dark|Weyard\w*|PartyJoin|Rift\w*)Mystery|Mystery(Leader|Enraged|Survey)', text=r'(?!x)x',
-                    sprite=r'SPRITE_MYSTERY\w*'),
+                    sprite=r'\bSPRITE_MYSTERY_LEADER\b',
+                    actor=r'\b(?:[A-Z0-9]+_)*ACTOR_(?:[A-Z0-9]+_)*MYSTERY(?:_[A-Z0-9]+)*\b'),
+    'jezera': dict(ctx=r'^MsgJezera|^MsgMoonlight(?:FirstAttack|(?:Bilibin|Veylan|Tolbi|Gate|Lalivero)\w*Visitor|VisitorReturn|Veylan(?:Isaac|Reply|Choice|Decline)|GateHeal)',
+                   text=r'(?!x)x', sprite=r'\bSPRITE_MOONLIGHT_BURGUNDY\b',
+                   actor=r'\b(?:[A-Z0-9]+_)*ACTOR_(?:[A-Z0-9]+_)*BURGUNDY(?:_[A-Z0-9]+)*\b'),
     'wraith': dict(ctx=r'Wraith|Karis', text=r'\bWraith\b', sprite=r'SPRITE_\w*(WRAITH|KARIS)\w*'),
 }
 # dark_story TSVs that hold a character's dialogue, by file name.
@@ -134,13 +140,17 @@ def scene_index():
     for row, prefixes in cv.SEGMENTS + OPTIONAL:
         for p in cv.segment_files(prefixes):
             owner.setdefault(p, row)
+    # Xian is on the Mogall-to-Altin leg; use this regional bucket without
+    # changing the mandatory campaign validator or implying every visit is earned.
+    owner.setdefault(cv.SCENES / 'xian.c', 'mogall')
     out = {}
     for p in sorted(cv.SCENES.iterdir()):
         if p.suffix not in ('.c', '.inc'):
             continue
         text = cv.strip_comments(p.read_text(errors='replace'))
         out[p.name] = dict(segment=owner.get(p), order=order.get(owner.get(p)), messages=set(cv.MSG.findall(text)),
-                           sprites={c for c, d in CHAR.items() if re.search(d['sprite'], text)}, text=text)
+                           sprites={c for c, d in CHAR.items() if re.search(d['sprite'], text)},
+                           actors={c for c, d in CHAR.items() if d.get('actor') and re.search(d['actor'], text)}, text=text)
     return out
 
 
@@ -183,28 +193,30 @@ def analyse():
             for seg, scene in places:
                 by_place[c][(seg, scene)].append(ctx)
     for name, sc in scenes.items():
-        for c in sc['sprites']:
+        for c in sc['sprites'] | sc['actors']:
             by_place[c].setdefault((sc['segment'], name), [])
     timeline = defaultdict(list)
     for c, places in by_place.items():
         for (seg, scene), ctxs in places.items():
             sprite = bool(scene) and c in scenes[scene]['sprites']
             timeline[c].append(dict(scene=scene, segment=seg, order=order.get(seg), sprite=sprite,
+                                    actor_reference=bool(scene) and c in scenes[scene]['actors'],
                                     messages=sorted(po[m][0] for m in ctxs)[:40], contexts=sorted(ctxs)[:8], count=len(ctxs)))
         timeline[c].sort(key=lambda e: (e['order'] is None, e['order'] if e['order'] is not None else 99,
                                         e['segment'] or '', e['scene'] or ''))
-    # Gaps across the mandatory campaign.
+    # Gaps across mandatory-region source associations, not guaranteed witnessed appearances.
+    # Text-only associations remain useful context, but do not fill a source coverage gap.
     n = len(cv.SEGMENTS)
     for c, entries in timeline.items():
-        seen = sorted({e['order'] for e in entries if e['order'] is not None})
+        seen = sorted({e['order'] for e in entries if e['order'] is not None and e['scene']})
         if c == 'wraith' or not seen:
             continue
         for a, b in zip(seen, seen[1:]):
             if b - a > 4:
                 find('gap', f'{c}-{cv.SEGMENTS[a][0]}-{cv.SEGMENTS[b][0]}', c,
-                     f'{c} absent from {b - a - 1} mandatory segments between {cv.SEGMENTS[a][0]} and {cv.SEGMENTS[b][0]}')
+                     f'{c} has no recognized scene-source association in {b - a - 1} mandatory-region segments between {cv.SEGMENTS[a][0]} and {cv.SEGMENTS[b][0]}')
         if seen[0] > 6:
-            find('gap', f'{c}-late-start', c, f'{c} first appears in the mandatory campaign at {cv.SEGMENTS[seen[0]][0]}')
+            find('gap', f'{c}-late-start', c, f'{c} first recognized mandatory-region scene source at {cv.SEGMENTS[seen[0]][0]}')
     # Rules over every player-facing message.
     for ctx, (mid, text) in po.items():
         for rule, why in rule_hits(ctx, text, retired):
@@ -241,16 +253,17 @@ def analyse():
 def report_md(res):
     md = ['# Narrative continuity record (generated from source)', '',
           'Generated by tools/qa/continuity_validator.py from en.po and the scene code. Every finding is for human '
-          'review; nothing here is a creative decision.', '']
+          'review; nothing here is a creative decision. Heart (heart) and the High Empyror (mystery/???) are distinct. '
+          'Jezera is developer-only. Source references, optional visits and mentions are not guaranteed encounters.', '']
     for c in res['characters']:
         entries = res['timeline'].get(c, [])
-        md += [f'## {c}', '']
+        md += [f'## {dict(mystery="??? (High Empyror)", heart="Heart", jezera="Jezera").get(c, c)}', '']
         if not entries:
             md += ['- no appearance found in scene code', '']
             continue
         for e in entries:
             where = e['segment'] or 'unplaced'
-            md.append(f'- {where} / {e["scene"] or "text only"}: {"sprite, " if e["sprite"] else ""}{e["count"]} messages '
+            md.append(f'- {where} / {e["scene"] or "text only"}: {"sprite, " if e["sprite"] else ""}{"actor reference, " if e["actor_reference"] else ""}{e["count"]} messages '
                       f'({", ".join(e["contexts"][:4])}{"..." if e["count"] > 4 else ""})')
         md.append('')
     by_rule = defaultdict(list)
@@ -298,7 +311,7 @@ def main(argv=None):
         counts = defaultdict(int)
         for f in res['findings']:
             counts[f['rule']] += 1
-        print(f'review items by rule: {dict(counts)}; {(args.out / "continuity.md").relative_to(ROOT)}')
+        print(f'review items by rule: {dict(counts)}; {args.out / "continuity.md"}')
         return 0
     items, removed = check(args.base)
     for i in items:

@@ -1,0 +1,94 @@
+{
+  "scenario": "summit-depth",
+  "rom_sha256": "8d0dc8f4b4c655e2757c4f8ddcc3c199c59a2815c789ebbe21da2a6da4798e66",
+  "elf_sha256": "06a2e6f22d8824c23e3e8e79171854194c2453526367d73604bd272346b5b826",
+  "scenario_sha256": "493660c7d3b7630d4a94f570983de2dad5676416ff04b6a575e3e2d668151ea3",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatorySummit",
+    "entrance": 1,
+    "xz": [
+      248,
+      200
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 271,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 248.0,
+    "y": 64.0,
+    "z": 200.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "phases": [
+    0
+  ],
+  "menu_clock_ticks": 0,
+  "camera_span": [
+    1301074,
+    2020775
+  ],
+  "status": "passed"
+}

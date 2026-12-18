@@ -1,0 +1,153 @@
+{
+  "status": "static_pass",
+  "scope": "single unit round-end counter decrement/early-end only; explicit ordered rolls; no regeneration healing, status application, unit selection, or special hooks",
+  "after": {
+    "agility": {
+      "turns": 0,
+      "stage": 0
+    },
+    "attack": {
+      "turns": 6,
+      "stage": -4
+    },
+    "defense": {
+      "turns": 1,
+      "stage": 3
+    },
+    "resistance": {
+      "turns": 0,
+      "stage": 0
+    },
+    "delusion": 0,
+    "confusion": 0,
+    "charm": 0,
+    "stun": 0,
+    "sleep": 0,
+    "psySeal": 8,
+    "regenerate": 0,
+    "reflect": 1
+  },
+  "ended": [
+    "agility",
+    "sleep",
+    "regenerate"
+  ],
+  "rng_calls": 1,
+  "events": [
+    {
+      "counter": "agility",
+      "before": {
+        "turns": 1,
+        "stage": 8
+      },
+      "after": {
+        "turns": 0,
+        "stage": 0
+      },
+      "ended": true,
+      "random": null
+    },
+    {
+      "counter": "attack",
+      "before": {
+        "turns": 7,
+        "stage": -4
+      },
+      "after": {
+        "turns": 6,
+        "stage": -4
+      },
+      "ended": false,
+      "random": null
+    },
+    {
+      "counter": "defense",
+      "before": {
+        "turns": 2,
+        "stage": 3
+      },
+      "after": {
+        "turns": 1,
+        "stage": 3
+      },
+      "ended": false,
+      "random": null
+    },
+    {
+      "counter": "resistance",
+      "before": {
+        "turns": 0,
+        "stage": 0
+      },
+      "after": {
+        "turns": 0,
+        "stage": 0
+      },
+      "ended": false,
+      "random": null
+    },
+    {
+      "counter": "delusion",
+      "before": 0,
+      "after": 0,
+      "ended": false,
+      "random": null
+    },
+    {
+      "counter": "confusion",
+      "before": 0,
+      "after": 0,
+      "ended": false,
+      "random": null
+    },
+    {
+      "counter": "charm",
+      "before": 0,
+      "after": 0,
+      "ended": false,
+      "random": null
+    },
+    {
+      "counter": "stun",
+      "before": 0,
+      "after": 0,
+      "ended": false,
+      "random": null
+    },
+    {
+      "counter": "sleep",
+      "before": 2,
+      "after": 0,
+      "ended": true,
+      "random": {
+        "roll": 0,
+        "threshold": 29475
+      }
+    },
+    {
+      "counter": "psySeal",
+      "before": 17,
+      "after": 8,
+      "ended": false,
+      "random": null
+    },
+    {
+      "counter": "regenerate",
+      "before": 1,
+      "after": 0,
+      "ended": true,
+      "random": null
+    },
+    {
+      "counter": "reflect",
+      "before": 2,
+      "after": 1,
+      "ended": false,
+      "random": null
+    }
+  ],
+  "sources": {
+    "games/tbs/src/battle/battle/turn_end.c": "f2e47de5b6f5a331f9f590ee7a9d2f2d068aeb44c1449e1412b63617f47de370",
+    "games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9"
+  }
+}

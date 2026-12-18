@@ -1,0 +1,229 @@
+{
+  "counts": {
+    "all prose entries": 10417,
+    "early/system-range": 1701,
+    "early/system-range vanilla-identical": 575,
+    "early/system-range matched": 169,
+    "early/system-range matched vanilla-identical": 93,
+    "early/system-range cannot": 25,
+    "early/system-range cannot vanilla-identical": 17,
+    "early/system-range modified-or-new": 1126,
+    "early/system-range matched modified-or-new": 76,
+    "early/system-range cannot modified-or-new": 8,
+    "dialogue-range": 8716,
+    "dialogue-range modified-or-new": 7457,
+    "dialogue-range vanilla-identical": 1259,
+    "dialogue-range matched": 1267,
+    "dialogue-range matched modified-or-new": 1098,
+    "dialogue-range matched vanilla-identical": 169,
+    "dialogue-range cannot": 60,
+    "dialogue-range cannot modified-or-new": 54,
+    "dialogue-range cannot vanilla-identical": 6,
+    "protected matched": 19
+  },
+  "catalogue": 13674,
+  "changed_prose": 272,
+  "changed_matched": 20,
+  "recent": [
+    {
+      "id": "03639",
+      "context": "MsgTolbiTossLuckyMedal",
+      "scope": "early/system-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "you would",
+      "dialogue": "If you toss a Lucky\\nMedal and you get\\nreally lucky,{page_break}you'll get a better\\nprize than you\\nwould with a coin.{end_wait}"
+    },
+    {
+      "id": "05491",
+      "context": "MsgImilFeelLikeGrownUpWhen",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I am",
+      "dialogue": "I feel like a grown-up\\nwhen I am serving as\\na healer. It feels great.{end_wait}"
+    },
+    {
+      "id": "05680",
+      "context": "MsgMercuryLighthouseIKnewItWouldWorkBut",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "it would; it would",
+      "dialogue": "I knew it would work, but\\nI never knew it would\\nwork this well!{page_break}I feel ten years younger!{end_wait}"
+    },
+    {
+      "id": "05707",
+      "context": "MsgMercuryCatchUpLostOpportunity",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I have",
+      "dialogue": "I have to catch up\\non lost opportunity!\\nIt's time for business!{end_wait}"
+    },
+    {
+      "id": "05746",
+      "context": "MsgImilIWillBeAKindGirl",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will",
+      "dialogue": "I will be a kind girl,\\nlike {actor_name:4}.{page_break}Come back sometime\\nand see me all grown up.\\nI want you to.{end_wait}"
+    },
+    {
+      "id": "06669",
+      "context": "MsgAlpineCrossingLamaTempleHowNiceItWouldBeIf",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "it would",
+      "dialogue": "How nice it would be\\nif I could see the\\nfuture.{end_wait}"
+    },
+    {
+      "id": "06671",
+      "context": "MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "you will",
+      "dialogue": "With Reveal, you will find\\noases with your mind,\\nnot with your eyes.{end_wait}"
+    },
+    {
+      "id": "09041",
+      "context": "MsgBabiPalaceIfSomethingHappensToBabiWhat",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "what will",
+      "dialogue": "If something happens to\\nBabi, what will become of\\nTolbi?{page_break}Just thinking about\\nit frightens me.{end_wait}"
+    },
+    {
+      "id": "09918",
+      "context": "MsgLaliveroWhatDoTheyPlanToDo",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "What will",
+      "dialogue": "What will they do with\\n{actor_name:7} in the ruins?{page_break}No, I don't even want\\nto think about it.{end_wait}"
+    },
+    {
+      "id": "10051",
+      "context": "message",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "it is",
+      "dialogue": "But we can't leave\\n{actor_name:7} with them, no\\nmatter how dangerous it is.{end_wait}"
+    },
+    {
+      "id": "10452",
+      "context": "MsgLaliveroInteriorsIShudderToThinkWhatWould",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "what would",
+      "dialogue": "I can't bear to think\\nwhat would happen if\\nLalivero were swept away.{end_wait}"
+    },
+    {
+      "id": "10675",
+      "context": "MsgBabiPalaceTheresABookEntitledTheHeart",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "Do not",
+      "dialogue": "There's a book entitled\\n\\\"The Heart of the\\nColosso Warrior.\\\"{page_break}\\\"Do your best! Do not\\nbet on Lucky Guess!\\\"\\n...So the book says.{end_wait}"
+    },
+    {
+      "id": "11600",
+      "context": "MsgWeyardHeartReturnAnswer",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "you have",
+      "dialogue": "Nothing worth keeping.\\nI trust you have not\\nspoken to her about it?{end_wait}"
+    },
+    {
+      "id": "12061",
+      "context": "MsgWeyardNorthroadReserveRepeat",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "We have",
+      "dialogue": "The wool stays at the\\nhearth. We have room for\\nthose who can't walk.{end_wait}"
+    },
+    {
+      "id": "12183",
+      "context": "MsgWeyardHeartMapLeverageReply",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will; I am",
+      "dialogue": "You think I enjoy this?\\nI will not let her\\ndecide I am useless.{end_wait}"
+    },
+    {
+      "id": "12504",
+      "context": "MsgWeyardVeilrestLodgingNeed",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "we have",
+      "dialogue": "I can't open the beds\\nuntil we have water.\\nAsk the cook next door.{end_wait}"
+    },
+    {
+      "id": "13221",
+      "context": "MsgHeartReturnFear",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "does not; I will; I will",
+      "dialogue": "You saw her with the\\nguard. She does not\\nask twice.{page_break}I will not crawl back\\nempty-handed. I will\\nfind where it leads.{end_wait}"
+    },
+    {
+      "id": "13435",
+      "context": "MsgCaerRefugeIsaac",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "What would",
+      "dialogue": "A writ can't feed anyone.\\nWhat would it take?{end_wait}"
+    },
+    {
+      "id": "13437",
+      "context": "MsgCaerRefugeShort",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "you have",
+      "dialogue": "Keep what little you have.\\nI'll find another way.{end_wait}"
+    },
+    {
+      "id": "13665",
+      "context": "MsgSarahEmpyrorIsaac",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "she is",
+      "dialogue": "If you know where she is,\\nwhy won't you help us?{end_wait}"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Nythera drifting fog: proposed native implementation (Claude, December 9, 2026)
 
+> **Implemented December 15 (candidate, not yet run natively)** in `games/tbs/src/scene/nythera_fog.inc`. It keeps this design's
+> sprite approach, palette 13, priority 3, depth slot 0, 2 KB and stand-down rules. It replaces the 5 x 4 grid of 64 x 64
+> tiles below, whose repetition showed, with twelve independent 128 x 32 banks (at most 24 entries).
+
 This is a design for Ayre to review before any shared rendering code changes. Nothing below is implemented yet.
 
 ## Why not a background layer

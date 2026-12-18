@@ -1,0 +1,39 @@
+{
+  "name": "R654 final-gallery",
+  "map": "Field_FabRiftFractured",
+  "start": {
+    "scene": "SceneId_UmbralFractured",
+    "entrance": 0,
+    "xz": [
+      232,
+      568
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71"
+    ]
+  },
+  "base_save": "/mnt/data/recovery/r463/build-kit/qa/pass247/original.sav",
+  "probes": [
+    {
+      "name": "plant-base",
+      "from": [
+        14,
+        35
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    }
+  ],
+  "limits": {
+    "total_s": 25,
+    "probe_s": 15,
+    "presses": 8
+  }
+}

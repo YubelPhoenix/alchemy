@@ -1,0 +1,127 @@
+{
+  "name": "Round192 workshop",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      296,
+      488
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95"
+    ],
+    "clear": [
+      "0xb8f",
+      "0xb90"
+    ],
+    "shortcut_l": "0x8c",
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.1
+    },
+    {
+      "walk_to": [
+        296,
+        424
+      ],
+      "tol": 5,
+      "budget": 100,
+      "map": "fab_gaol_service_lower",
+      "avoid": [
+        [
+          16,
+          25
+        ],
+        [
+          19,
+          24
+        ]
+      ]
+    },
+    {
+      "walk_to": [
+        280,
+        344
+      ],
+      "tol": 5,
+      "budget": 100,
+      "map": "fab_gaol_service_lower",
+      "avoid": [
+        [
+          16,
+          25
+        ],
+        [
+          19,
+          24
+        ]
+      ]
+    },
+    {
+      "walk_to": [
+        296,
+        312
+      ],
+      "tol": 5,
+      "budget": 100,
+      "map": "fab_gaol_service_lower",
+      "avoid": []
+    },
+    {
+      "walk_to": [
+        136,
+        312
+      ],
+      "tol": 5,
+      "budget": 100,
+      "map": "fab_gaol_service_lower",
+      "avoid": []
+    },
+    {
+      "walk_to": [
+        136,
+        264
+      ],
+      "tol": 8,
+      "budget": 100,
+      "map": "fab_gaol_service_lower",
+      "avoid": []
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8
+    },
+    {
+      "shot": "workshop-dialogue"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "workshop-return"
+    }
+  ]
+}

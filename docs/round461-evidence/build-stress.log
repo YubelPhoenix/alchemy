@@ -1,0 +1,4 @@
+ADVISORY resource_44f.elf     used=29928 free= 2840 growth=new
+OK       resource_3c0.elf     used=16224 free=16544 growth=+8434 B
+arm-none-eabi-objcopy -O binary --pad-to 0x08800000 out/tbs-en/tbs-en.elf out/tbs-en/tbs-en.gba
+3f727988c581a06f829c6e4bc5d3559fd982f4f7d4397678bbd190f411eb97cb  out/tbs-en/tbs-en.gba

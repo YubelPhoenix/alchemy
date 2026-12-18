@@ -1,0 +1,84 @@
+{
+  "name": "R332 Gaol counterweight wrong-direction and reset",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      344,
+      392
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95"
+    ],
+    "clear": [
+      "0xb8f",
+      "0xb90",
+      "0xb92",
+      "0xb93"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "flags": {
+          "0xb8f": 0
+        },
+        "actor_xz": {
+          "8": [
+            312,
+            392
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.3,
+      "wait": 3
+    },
+    {
+      "shot": "wrong-cast"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "shot": "after-wrong-cast"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb8f": 0
+        },
+        "actor_xz": {
+          "8": [
+            312,
+            392
+          ]
+        }
+      }
+    }
+  ]
+}

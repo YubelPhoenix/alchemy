@@ -4,8 +4,10 @@
 
 #include "../overworld_internal.h"
 #include "world_state.h"
+#include "another_vale.h"
 #include "ashfall_naval_pilot.h"
 #include "ashfall_extended_world.h"
+#include "ashfall_lower_world.h"
 #include "ashfall_day_night.h"
 #if ASHFALL_NAVAL_PILOT || ASHFALL_EXTENDED_WORLD
 #include "scene_exits.h"
@@ -91,8 +93,8 @@ s32 SceneManager_Run(s32 entrance) {
         NAVAL_PILOT_OWNED_ENTRANCE(gSaveBlock.entrance) &&
         gSaveBlock.leaderActorId == 0
 #if ASHFALL_NAVAL_EASTERN
-        && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL)
-        && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED)
+        && GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_TRIAL))
+        && GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_OWNED))
 #endif
         ) {
       if (gSaveBlock.movementMode == NAVAL_PILOT_MODE &&
@@ -130,7 +132,7 @@ s32 SceneManager_Run(s32 entrance) {
         gSaveBlock.entrance != WORLD_MAP_FROM_WEST_LUNPA_CAVE) ||
        (gSaveBlock.entrance >= WORLD_MAP_FROM_ALDERWATCH &&
         gSaveBlock.entrance <= WORLD_MAP_FROM_PORT_VEYLAN))) {
-    if (!Ashfall_ExtendedPositionInBounds(gSaveBlock.x, gSaveBlock.z)) {
+    if (!AshfallWorlds_InBounds(gSaveBlock.x, gSaveBlock.z)) {
       GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
       skipWorldSnapshot = 1;
     } else {
@@ -138,7 +140,7 @@ s32 SceneManager_Run(s32 entrance) {
         if (gActorSnapshot.slots[i] == ACTOR_SNAPSHOT_EMPTY)
           break;
         if (gActorSnapshot.slots[i] < 8 &&
-            !Ashfall_ExtendedPositionInBounds(gActorSnapshot.actors[i].x.fixed,
+            !AshfallWorlds_InBounds(gActorSnapshot.actors[i].x.fixed,
                                              gActorSnapshot.actors[i].z.fixed)) {
           skipWorldSnapshot = 1;
           break;
@@ -300,8 +302,7 @@ s32 SceneManager_Run(s32 entrance) {
               vitals = Unit_GetFar(gSaveBlock.leaderActorId);
               vitals->hp = 1;
               Unit_UpdateGauges(vitals);
-              gSaveBlock.sceneId = gSaveBlock.restartScene;
-              gSaveBlock.entrance = gSaveBlock.restartEntrance;
+              AshfallWorlds_Recover(gSaveBlock.sceneId);
               WorldMap_Unfreeze();
               result = EXIT_KEEP_DESTINATION;
               goto done;
@@ -342,10 +343,12 @@ s32 SceneManager_Run(s32 entrance) {
           Leader_StopMoving();
           Actor_Snapshot();
           gSaveBlock.returnMusic = -1;
+          work->exit = EXIT_KEEP_DESTINATION;
+          // Keep the live map's identity during the fade. Lower Weyard uses
+          // sceneId to select its own terrain bank while the renderer runs.
+          Field_StartEncounterTransition(work->encounter);
           gSaveBlock.sceneId = SEQUENCE_BATTLE;
           gSaveBlock.entrance = work->encounter;
-          work->exit = EXIT_KEEP_DESTINATION;
-          Field_StartEncounterTransition(work->encounter);
           work->encounterBias = 0;
           work->encounter = 0;
           gSaveBlock.encounterSteps = 0;
@@ -376,6 +379,11 @@ s32 SceneManager_Run(s32 entrance) {
           }
           work->aButton = 0;
         } else if (work->fieldMenu != 0) {
+          // SELECT and an empty A press have no menu in the prologue.
+          if ((s16)gSaveBlock.sceneId == (s32)&SceneId_AnotherVale) {
+            work->fieldMenu = 0;
+            continue;
+          }
           // The File Screen (B + Select in debug mode opens the debug menu).
           AreaNameWindow_HideFar();
           Leader_StopMoving();
@@ -435,7 +443,9 @@ s32 SceneManager_Run(s32 entrance) {
             PaletteEditor_Run();
           } else if (GameFlag_GetFar(FLAG_MENUS_RAISE_TRIGGER) != 0) {
             // As for the File Screen above.
-            work->raisedTrigger = FIELD_RAISED_TRIGGER_MENUS;
+            work->raisedTrigger = (s16)gSaveBlock.sceneId == (s32)&SceneId_AnotherVale
+                                      ? ANOTHER_VALE_SKIP_REQUEST
+                                      : FIELD_RAISED_TRIGGER_MENUS;
           } else {
             Field_EndBusyAndReveal();
             AreaNameWindow_HideFar();
@@ -610,6 +620,7 @@ void Scene_ApplyEntrance(void) {
     gSaveBlock.z = REGION_FIXED(entranceEntry->z);
     gSaveBlock.heading = entranceEntry->facing;
     gSaveBlock.layer = 0;
+    AshfallWorlds_ApplyRecoveryEntrance();
   }
 
   if (entranceEntry->cameraLeft != -1)

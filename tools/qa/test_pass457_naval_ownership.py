@@ -16,8 +16,9 @@ int main(void){
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
     owned=owned||e==1||(e>=3&&e<=32)||(e>=34&&e<=35)||
        (e>=38&&e<=44)||(e>=46&&e<=48)||(e>=50&&e<=61)||
-       e==98||(e>=100&&e<=108);
+       e==98||(e>=100&&e<=108)||e==109||e==110;
 #endif
+    /* New optional locations allow already-owned boats, not acquisition. */
     assert((!!NAVAL_PILOT_VALID_ENTRANCE(e))==acquisition);
     assert((!!NAVAL_PILOT_OWNED_ENTRANCE(e))==owned);
   }
@@ -29,6 +30,16 @@ int main(void){
         for profile in (0,1):
             subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(ROOT/'games/tbs/include'),f'-DASHFALL_NAVAL_CAMPAIGN_DRAFT={profile}',str(src),'-o',str(exe)],check=True)
             subprocess.run([str(exe)],check=True)
+
+
+def test_new_optional_location_returns_are_ordinary():
+    world=(ROOT/'games/tbs/src/scene/world_map.c').read_text()
+    templates=world.split('const struct ActorTemplate *WorldMap_GetActorTemplates(void) {',1)[1].split('\n}',1)[0]
+    for entrance in ('WORLD_MAP_FROM_MOONLIGHT_VILLAGE','WORLD_MAP_FROM_OBSERVATORY'):
+        assert '{'+entrance+', CONDITION_ALWAYS,' in world
+        assert 'case '+entrance+':' not in templates
+    assert 'GameFlag_Set(FLAG_WORLD_MAP_ORDINARY_ACTORS);' in templates
+    assert 'return gWorldMapActorTemplates;' in templates
 
 
 def test_ownership_precedes_expansion_and_preserves_acquisition():

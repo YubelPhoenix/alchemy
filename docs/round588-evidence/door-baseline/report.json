@@ -1,0 +1,186 @@
+{
+  "scenario": "Actual shop door art centered approach",
+  "rom_sha256": "548e434891e20927879ae4cd0cf8dd1789ab8299f9e22aadd2bf8f4626612ad8",
+  "elf_sha256": "e17287ab030fa0afe06b55e35b86036fac9356b819f473fc285443f5e21c7873",
+  "scenario_sha256": "8139539fea9daf4684411c263bd963f3233bbcff31f6220b8675af98f137c113",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      408,
+      472
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xbe9"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadEldermere",
+          "near": [
+            408,
+            472,
+            4
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 408.0,
+        "y": 0.0,
+        "z": 472.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "visible-door"
+      },
+      "file": "visible-door.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "after-up"
+      },
+      "file": "after-up.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadEldermere"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 746,
+        "x": 409.1477355957031,
+        "y": 0.0,
+        "z": 471.27459716796875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 288,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 408.0,
+    "y": 0.0,
+    "z": 472.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 1999,
+    "ppMax": 108,
+    "hp": 1999,
+    "pp": 108,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 4,
+    "state": {
+      "flags": {},
+      "scene": 288,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 746,
+      "x": 409.1477355957031,
+      "y": 0.0,
+      "z": 471.27459716796875,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 1999,
+      "ppMax": 108,
+      "hp": 1999,
+      "pp": 108,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "5e0cadecd3fb80c7dab66f0c2b9d3a76d6f95b68c2f1c37b1c4eda619e240a20",
+    "inputs": 34
+  }
+}

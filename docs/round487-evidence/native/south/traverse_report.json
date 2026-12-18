@@ -1,0 +1,134 @@
+{
+ "plan": "R487 Caer Vareth south",
+ "map": "Field_FabCaerVareth",
+ "probes": {
+  "south": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     406,
+     584
+    ],
+    "results": [
+     "blocked",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    25,
+    36
+   ],
+   "dir": "S",
+   "start_obs": [
+    408.0,
+    584.0
+   ],
+   "samples": [
+    {
+     "x": 408.0,
+     "y": 0.0,
+     "z": 584.0,
+     "scene": 295,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 405.6899719238281,
+     "y": 0.0,
+     "z": 584.956787109375,
+     "scene": 295,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 405.6899719238281,
+     "y": 0.0,
+     "z": 584.956787109375,
+     "scene": 295,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 405.6899719238281,
+     "y": 0.0,
+     "z": 584.956787109375,
+     "scene": 295,
+     "facing": 16384,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    405.6899719238281,
+    584.956787109375
+   ],
+   "observed_cell": [
+    25,
+    36
+   ],
+   "enters": false,
+   "trace": [
+    [
+     405.6899719238281,
+     584.956787109375
+    ],
+    [
+     405.6899719238281,
+     584.956787109375
+    ],
+    [
+     405.6899719238281,
+     584.956787109375
+    ]
+   ],
+   "screenshot": "south.png",
+   "screenshot_sha256": "18908179f0c59a45373de2e4ef72fc29da530a831668f9d316ba2e93b1acbe11",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "ba94c0a581a14ec12afe1387ab8c9ac653015a971091102227e4ab1b44c87557",
+  "map_sha256": "5bddcee816d8f7207182891fb81ebcf700781a8e6c663a26c43322de5a3c40f7",
+  "mode": "diagnostic",
+  "rom_sha256": "9a38b3b00782a82b775933f3ea5f7757796900f8b1718cca1aa3b95da101f3f8",
+  "elf_sha256": "fdd952c531bbfa1858bbbe7790c4a00ce4c13143bc5fc02a855324a561afd37f",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "unverified": 0,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 1,
+  "untested": []
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 295,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 581,
+  "x": 408.0,
+  "y": 0.0,
+  "z": 584.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

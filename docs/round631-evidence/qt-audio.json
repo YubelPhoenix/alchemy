@@ -1,0 +1,18 @@
+{
+  "emulator": "mGBA 0.10.5 Qt AppImage",
+  "capture": "earned replay savestate at frame 7910; ALSA file sink paced over FIFO; actual X11 viewport and stereo PCM from same run; no overdub",
+  "state_frame": 7910,
+  "sample_rate": 44100,
+  "channels": 2,
+  "raw_sample_peak": 22063,
+  "raw_clipped_samples": 0,
+  "raw_rms": 3587.535318216099,
+  "video_duration_seconds": 12,
+  "audio_alignment": "trimmed audio by 84 ms from monotonic capture-launch difference; exact frame-sync not measured",
+  "video_sha256": "d477b8228f4df058f8ed856b8c862186600fae8cdab8f0196ca795d289c7b14b",
+  "limitations": [
+    "Excerpt from earned savestate, not a continuous full opening recording",
+    "Signal-level checks only; subjective listening and whole-opening capture remain open",
+    "No physical console verification"
+  ]
+}

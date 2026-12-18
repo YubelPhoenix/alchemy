@@ -1,0 +1,1352 @@
+{
+  "scenario": "R477 Sanctum new lower approaches",
+  "rom_sha256": "5b17bf2cabea6a885295338bc2117b1b564668542677270ac18aec806d92935e",
+  "elf_sha256": "01f2aab5c706cb5b2ef00dd1bf61a81328a640e970db609912d34c1bc9766e38",
+  "scenario_sha256": "335a4944cddc4618bc01c7aa227b7ba7c6d30ea8ebe37e0b2b37a77b753c7253",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      632
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3"
+    ],
+    "clear": [
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3",
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_ForbiddenSanctum",
+          "flags": {
+            "0xce0": 0,
+            "0xce1": 0,
+            "0xce2": 0,
+            "0xce3": 0,
+            "0xce4": 0,
+            "0xce5": 0,
+            "0xce6": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        },
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 603,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 632.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          376,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 673,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 602.4886322021484,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          376,
+          632
+        ],
+        [
+          269,
+          376,
+          609
+        ],
+        [
+          269,
+          376,
+          604
+        ],
+        [
+          269,
+          376,
+          602
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "entrance"
+      },
+      "file": "entrance.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "walk_to": [
+          280,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 834,
+        "x": 282.3549499511719,
+        "y": 0.0,
+        "z": 602.4886322021484,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          376,
+          602
+        ],
+        [
+          269,
+          341,
+          602
+        ],
+        [
+          269,
+          307,
+          602
+        ],
+        [
+          269,
+          288,
+          602
+        ],
+        [
+          269,
+          284,
+          602
+        ],
+        [
+          269,
+          282,
+          602
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "west-mouth"
+      },
+      "file": "west-mouth.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "walk_to": [
+          200,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 968,
+        "x": 202.23484802246094,
+        "y": 0.0,
+        "z": 602.4886322021484,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          282,
+          602
+        ],
+        [
+          269,
+          248,
+          602
+        ],
+        [
+          269,
+          213,
+          602
+        ],
+        [
+          269,
+          205,
+          602
+        ],
+        [
+          269,
+          202,
+          602
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "west-inlay"
+      },
+      "file": "west-inlay.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "walk_to": [
+          200,
+          568
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1040,
+        "x": 202.23484802246094,
+        "y": 0.0,
+        "z": 570.9711303710938,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          202,
+          602
+        ],
+        [
+          269,
+          202,
+          578
+        ],
+        [
+          269,
+          202,
+          572
+        ],
+        [
+          269,
+          202,
+          571
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "west-gallery"
+      },
+      "file": "west-gallery.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          200,
+          552
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1083,
+        "x": 202.23484802246094,
+        "y": 0.0,
+        "z": 554.9846649169922,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          202,
+          571
+        ],
+        [
+          269,
+          202,
+          558
+        ],
+        [
+          269,
+          202,
+          555
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "west-threshold"
+      },
+      "file": "west-threshold.png"
+    },
+    {
+      "i": 11,
+      "step": {
+        "walk_to": [
+          200,
+          520
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1156,
+        "x": 202.23484802246094,
+        "y": 0.0,
+        "z": 522.4640960693359,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          202,
+          555
+        ],
+        [
+          269,
+          202,
+          530
+        ],
+        [
+          269,
+          202,
+          524
+        ],
+        [
+          269,
+          202,
+          522
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "west-rite"
+      },
+      "file": "west-rite.png"
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          200,
+          552
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1224,
+        "x": 202.23484802246094,
+        "y": 0.0,
+        "z": 549.9690093994141,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          202,
+          522
+        ],
+        [
+          269,
+          202,
+          543
+        ],
+        [
+          269,
+          202,
+          548
+        ],
+        [
+          269,
+          202,
+          550
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "walk_to": [
+          200,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1312,
+        "x": 202.23484802246094,
+        "y": 0.0,
+        "z": 597.5201263427734,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          202,
+          550
+        ],
+        [
+          269,
+          202,
+          585
+        ],
+        [
+          269,
+          202,
+          595
+        ],
+        [
+          269,
+          202,
+          598
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "walk_to": [
+          376,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1577,
+        "x": 373.0511016845703,
+        "y": 0.0,
+        "z": 597.5201263427734,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          202,
+          598
+        ],
+        [
+          269,
+          237,
+          598
+        ],
+        [
+          269,
+          271,
+          598
+        ],
+        [
+          269,
+          306,
+          598
+        ],
+        [
+          269,
+          341,
+          598
+        ],
+        [
+          269,
+          366,
+          598
+        ],
+        [
+          269,
+          372,
+          598
+        ],
+        [
+          269,
+          373,
+          598
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "shot": "return-spine"
+      },
+      "file": "return-spine.png"
+    },
+    {
+      "i": 17,
+      "step": {
+        "walk_to": [
+          488,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1757,
+        "x": 485.73805236816406,
+        "y": 0.0,
+        "z": 597.5201263427734,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          373,
+          598
+        ],
+        [
+          269,
+          408,
+          598
+        ],
+        [
+          269,
+          442,
+          598
+        ],
+        [
+          269,
+          475,
+          598
+        ],
+        [
+          269,
+          483,
+          598
+        ],
+        [
+          269,
+          486,
+          598
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "shot": "east-mouth"
+      },
+      "file": "east-mouth.png"
+    },
+    {
+      "i": 19,
+      "step": {
+        "walk_to": [
+          568,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1904,
+        "x": 565.6148376464844,
+        "y": 0.0,
+        "z": 597.5201263427734,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          486,
+          598
+        ],
+        [
+          269,
+          520,
+          598
+        ],
+        [
+          269,
+          555,
+          598
+        ],
+        [
+          269,
+          563,
+          598
+        ],
+        [
+          269,
+          565,
+          598
+        ],
+        [
+          269,
+          566,
+          598
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 20,
+      "step": {
+        "shot": "east-inlay"
+      },
+      "file": "east-inlay.png"
+    },
+    {
+      "i": 21,
+      "step": {
+        "walk_to": [
+          568,
+          568
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1972,
+        "x": 565.6148376464844,
+        "y": 0.0,
+        "z": 570.014892578125,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          566,
+          598
+        ],
+        [
+          269,
+          566,
+          577
+        ],
+        [
+          269,
+          566,
+          572
+        ],
+        [
+          269,
+          566,
+          570
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 22,
+      "step": {
+        "shot": "east-gallery"
+      },
+      "file": "east-gallery.png"
+    },
+    {
+      "i": 23,
+      "step": {
+        "walk_to": [
+          568,
+          552
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2028,
+        "x": 565.6148376464844,
+        "y": 0.0,
+        "z": 554.2855682373047,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          566,
+          570
+        ],
+        [
+          269,
+          566,
+          558
+        ],
+        [
+          269,
+          566,
+          555
+        ],
+        [
+          269,
+          566,
+          554
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 24,
+      "step": {
+        "shot": "east-threshold"
+      },
+      "file": "east-threshold.png"
+    },
+    {
+      "i": 25,
+      "step": {
+        "walk_to": [
+          568,
+          520
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2100,
+        "x": 565.6148376464844,
+        "y": 0.0,
+        "z": 522.76806640625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          566,
+          554
+        ],
+        [
+          269,
+          566,
+          530
+        ],
+        [
+          269,
+          566,
+          524
+        ],
+        [
+          269,
+          566,
+          523
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 26,
+      "step": {
+        "shot": "east-rite"
+      },
+      "file": "east-rite.png"
+    },
+    {
+      "i": 27,
+      "step": {
+        "walk_to": [
+          568,
+          552
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2167,
+        "x": 565.6148376464844,
+        "y": 0.0,
+        "z": 549.5308532714844,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          566,
+          523
+        ],
+        [
+          269,
+          566,
+          543
+        ],
+        [
+          269,
+          566,
+          549
+        ],
+        [
+          269,
+          566,
+          550
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "walk_to": [
+          568,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2255,
+        "x": 565.6148376464844,
+        "y": 0.0,
+        "z": 597.0819702148438,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          566,
+          550
+        ],
+        [
+          269,
+          566,
+          584
+        ],
+        [
+          269,
+          566,
+          595
+        ],
+        [
+          269,
+          566,
+          597
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 29,
+      "step": {
+        "walk_to": [
+          376,
+          600
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2536,
+        "x": 378.7620086669922,
+        "y": 0.0,
+        "z": 597.0819702148438,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          566,
+          597
+        ],
+        [
+          269,
+          531,
+          597
+        ],
+        [
+          269,
+          496,
+          597
+        ],
+        [
+          269,
+          462,
+          597
+        ],
+        [
+          269,
+          427,
+          597
+        ],
+        [
+          269,
+          393,
+          597
+        ],
+        [
+          269,
+          381,
+          597
+        ],
+        [
+          269,
+          379,
+          597
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 30,
+      "step": {
+        "shot": "return"
+      },
+      "file": "return.png"
+    },
+    {
+      "i": 31,
+      "step": {
+        "walk_to": [
+          376,
+          632
+        ],
+        "tol": 3,
+        "budget": 100,
+        "expect_scene": "SceneId_ForbiddenSanctum"
+      },
+      "end": {
+        "flags": {},
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2609,
+        "x": 378.7620086669922,
+        "y": 0.0,
+        "z": 629.6021423339844,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          269,
+          379,
+          597
+        ],
+        [
+          269,
+          379,
+          622
+        ],
+        [
+          269,
+          379,
+          628
+        ],
+        [
+          269,
+          379,
+          630
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 32,
+      "step": {
+        "shot": "exit-approach"
+      },
+      "file": "exit-approach.png"
+    },
+    {
+      "i": 33,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xce0": 0,
+            "0xce1": 0,
+            "0xce2": 0,
+            "0xce3": 0,
+            "0xce4": 0,
+            "0xce5": 0,
+            "0xce6": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        },
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2609,
+        "x": 378.7620086669922,
+        "y": 0.0,
+        "z": 629.6021423339844,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/work/tools/ashfall_devkit/runner/scenarios/pass459/round477/sanctum-lower-approaches.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 269,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 376.0,
+    "y": 0.0,
+    "z": 632.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 33,
+    "state": {
+      "flags": {
+        "0xce0": 0,
+        "0xce1": 0,
+        "0xce2": 0,
+        "0xce3": 0,
+        "0xce4": 0,
+        "0xce5": 0,
+        "0xce6": 0
+      },
+      "scene": 269,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 2609,
+      "x": 378.7620086669922,
+      "y": 0.0,
+      "z": 629.6021423339844,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "731a6354a14fff126b305ba37e8dd5c7fb472287077768d4aaebdd71c988d819",
+    "inputs": 166
+  }
+}

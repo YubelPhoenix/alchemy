@@ -1,0 +1,34 @@
+{
+  "name": "R377_tolbi_list",
+  "doc": "Existing scene branch excerpt; parent choreography, flag gates and battle code unchanged. Not an integrated replacement.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_TOLBI_SARAH"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgWeyardSarahListOffer"
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgWeyardSarahListAsk"
+    },
+    {
+      "ask": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgWeyardSarahListChoice",
+      "yes": [
+        {
+          "say": "ACTOR_TOLBI_SARAH",
+          "msg": "MsgWeyardSarahListAccepted"
+        }
+      ],
+      "no": [
+        {
+          "say": "ACTOR_TOLBI_SARAH",
+          "msg": "MsgWeyardSarahListDeclined"
+        }
+      ]
+    }
+  ]
+}

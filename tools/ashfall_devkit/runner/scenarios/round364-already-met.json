@@ -1,0 +1,48 @@
+{
+  "name": "R364 already-met",
+  "note": "Private seeded diagnostic; not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      168,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0xa1b",
+      "0xa22",
+      "0xa1a",
+      "0xbc6"
+    ],
+    "clear": [
+      "0x89f",
+      "0x9b8",
+      "0xa0e",
+      "0xa00",
+      "0xa01",
+      "0x8dc",
+      "0x87a"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbc6": 1
+        },
+        "actor_present": {
+          "20": false
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "id": "dunrath_citadel_f1",
+  "label": "DunrathCitadelF1",
+  "library": "gaol",
+  "size": [
+    52,
+    44
+  ],
+  "seed": 220,
+  "note": "Local Dunrath floor; no external route. Foreground floor details withheld pending native rendering; overlapping furnishings culled. R526: inspection annex blockout; new loop from entry via east annex to south passage. Preserve all cells outside local patch, including R234 desk collision correction. R533: author-approved F1 layout retained. Function-specific furniture, open-sided detention partitions, drains and corridor wall torches; protected complement locked; no imported source-local event.",
+  "sections": [
+    {
+      "name": "floor",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              19,
+              31,
+              11,
+              8
+            ],
+            [
+              42,
+              26,
+              6,
+              5
+            ],
+            [
+              3,
+              23,
+              7,
+              5
+            ],
+            [
+              15,
+              18,
+              7,
+              7
+            ],
+            [
+              38,
+              15,
+              10,
+              5
+            ],
+            [
+              23,
+              6,
+              7,
+              5
+            ],
+            [
+              18,
+              35,
+              8,
+              2
+            ],
+            [
+              18,
+              21,
+              2,
+              16
+            ],
+            [
+              6,
+              21,
+              14,
+              2
+            ],
+            [
+              6,
+              21,
+              2,
+              6
+            ],
+            [
+              18,
+              21,
+              10,
+              2
+            ],
+            [
+              26,
+              8,
+              2,
+              15
+            ],
+            [
+              26,
+              8,
+              19,
+              2
+            ],
+            [
+              43,
+              8,
+              2,
+              11
+            ],
+            [
+              43,
+              17,
+              4,
+              2
+            ],
+            [
+              45,
+              17,
+              2,
+              13
+            ],
+            [
+              24,
+              35,
+              23,
+              2
+            ],
+            [
+              45,
+              28,
+              2,
+              9
+            ],
+            [
+              6,
+              35,
+              20,
+              2
+            ],
+            [
+              6,
+              25,
+              2,
+              12
+            ],
+            [
+              24,
+              39,
+              2,
+              3
+            ],
+            [
+              26,
+              0,
+              2,
+              6
+            ],
+            [
+              32,
+              27,
+              7,
+              6
+            ],
+            [
+              28,
+              32,
+              5,
+              2
+            ],
+            [
+              35,
+              32,
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 2,
+          "rect": [
+            26,
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            20,
+            30
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            25,
+            30
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            43,
+            25
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            42,
+            26
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            4,
+            22
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            3,
+            27
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crate",
+          "at": [
+            3,
+            24
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            16,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            20,
+            18
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            17,
+            20
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            39,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            46,
+            15
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            24,
+            5
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crate",
+          "at": [
+            23,
+            7
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crate",
+          "at": [
+            23,
+            8
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            33,
+            26
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            36,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inspection counter",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            32,
+            27
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            32,
+            29
+          ],
+          "triggers": {
+            "50": 255
+          }
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            35,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "name": "admission supplies",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            19,
+            32
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves_b",
+          "at": [
+            28,
+            31
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            24,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "name": "eastern detention partition",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "bars2",
+          "at": [
+            43,
+            28
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            44,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "name": "northern detention partition",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "bars2",
+          "at": [
+            40,
+            16
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bars2",
+          "at": [
+            42,
+            16
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            44,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "name": "west store",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            8,
+            24
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            6,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "north store",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            28,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crack",
+          "at": [
+            25,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "corridor landmarks",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "crack_b",
+          "at": [
+            18,
+            22
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crack",
+          "at": [
+            13,
+            35
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crack_b",
+          "at": [
+            38,
+            35
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crack",
+          "at": [
+            43,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            12,
+            34
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            30,
+            34
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            40,
+            34
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            33,
+            7
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            39,
+            7
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 24,
+      "y": 41
+    },
+    {
+      "id": 2,
+      "x": 26,
+      "y": 2
+    }
+  ],
+  "npcs": [
+    {
+      "x": 26,
+      "y": 33
+    }
+  ],
+  "generator": {
+    "tool": "dunforge",
+    "dungeon": "dunrath_citadel",
+    "floor": 1,
+    "seed": 220,
+    "puzzle": null,
+    "rooms": [
+      {
+        "rect": [
+          19,
+          31,
+          11,
+          8
+        ],
+        "role": "entry"
+      },
+      {
+        "rect": [
+          42,
+          26,
+          6,
+          5
+        ],
+        "role": "cells"
+      },
+      {
+        "rect": [
+          3,
+          23,
+          7,
+          5
+        ],
+        "role": "storage"
+      },
+      {
+        "rect": [
+          15,
+          18,
+          7,
+          7
+        ],
+        "role": "archive"
+      },
+      {
+        "rect": [
+          38,
+          15,
+          10,
+          5
+        ],
+        "role": "cells"
+      },
+      {
+        "rect": [
+          23,
+          6,
+          7,
+          5
+        ],
+        "role": "storage"
+      }
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "local_revision": {
+      "round": 526,
+      "role": "inspection annex",
+      "rect": [
+        32,
+        27,
+        7,
+        6
+      ],
+      "connects": [
+        "entry",
+        "southern east corridor"
+      ],
+      "approval": "author approved blockout R532",
+      "furnishing_round": 533
+    }
+  },
+  "locked": [
+    [
+      0,
+      0,
+      52,
+      6
+    ],
+    [
+      0,
+      6,
+      28,
+      1
+    ],
+    [
+      30,
+      6,
+      22,
+      1
+    ],
+    [
+      0,
+      7,
+      33,
+      1
+    ],
+    [
+      34,
+      7,
+      5,
+      1
+    ],
+    [
+      40,
+      7,
+      12,
+      1
+    ],
+    [
+      0,
+      8,
+      25,
+      1
+    ],
+    [
+      26,
+      8,
+      26,
+      1
+    ],
+    [
+      0,
+      9,
+      52,
+      3
+    ],
+    [
+      0,
+      12,
+      43,
+      1
+    ],
+    [
+      44,
+      12,
+      8,
+      1
+    ],
+    [
+      0,
+      13,
+      52,
+      3
+    ],
+    [
+      0,
+      16,
+      40,
+      1
+    ],
+    [
+      44,
+      16,
+      8,
+      1
+    ],
+    [
+      0,
+      17,
+      52,
+      1
+    ],
+    [
+      0,
+      18,
+      44,
+      1
+    ],
+    [
+      45,
+      18,
+      7,
+      1
+    ],
+    [
+      0,
+      19,
+      52,
+      3
+    ],
+    [
+      0,
+      22,
+      18,
+      1
+    ],
+    [
+      19,
+      22,
+      33,
+      1
+    ],
+    [
+      0,
+      23,
+      52,
+      1
+    ],
+    [
+      0,
+      24,
+      8,
+      1
+    ],
+    [
+      10,
+      24,
+      42,
+      1
+    ],
+    [
+      0,
+      25,
+      52,
+      1
+    ],
+    [
+      0,
+      26,
+      6,
+      1
+    ],
+    [
+      7,
+      26,
+      45,
+      1
+    ],
+    [
+      0,
+      27,
+      32,
+      1
+    ],
+    [
+      34,
+      27,
+      10,
+      1
+    ],
+    [
+      45,
+      27,
+      7,
+      2
+    ],
+    [
+      0,
+      28,
+      43,
+      1
+    ],
+    [
+      0,
+      29,
+      32,
+      1
+    ],
+    [
+      34,
+      29,
+      18,
+      1
+    ],
+    [
+      0,
+      30,
+      35,
+      1
+    ],
+    [
+      36,
+      30,
+      16,
+      1
+    ],
+    [
+      0,
+      31,
+      28,
+      1
+    ],
+    [
+      30,
+      31,
+      22,
+      1
+    ],
+    [
+      0,
+      32,
+      19,
+      1
+    ],
+    [
+      21,
+      32,
+      31,
+      1
+    ],
+    [
+      0,
+      33,
+      52,
+      1
+    ],
+    [
+      0,
+      34,
+      12,
+      1
+    ],
+    [
+      13,
+      34,
+      17,
+      1
+    ],
+    [
+      31,
+      34,
+      9,
+      1
+    ],
+    [
+      41,
+      34,
+      11,
+      1
+    ],
+    [
+      0,
+      35,
+      13,
+      1
+    ],
+    [
+      14,
+      35,
+      10,
+      1
+    ],
+    [
+      25,
+      35,
+      13,
+      1
+    ],
+    [
+      39,
+      35,
+      13,
+      1
+    ],
+    [
+      0,
+      36,
+      52,
+      8
+    ]
+  ]
+}

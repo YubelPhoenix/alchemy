@@ -1,0 +1,385 @@
+{
+  "rom_sha256": "49aab6cc9b5b436414a72cfdbf660fb3b58fb2fd72638c445ae279ffd6cf0f90",
+  "evidence": "seeded native diagnostic, not natural campaign",
+  "cases": [
+    {
+      "case": "first-meeting",
+      "ok": true,
+      "steps": 8,
+      "error": null
+    },
+    {
+      "case": "final-recall",
+      "ok": true,
+      "steps": 8,
+      "error": null
+    },
+    {
+      "case": "final-boarding19",
+      "ok": true,
+      "steps": 24,
+      "error": null,
+      "fight": {
+        "ending": "victory",
+        "party": [
+          {
+            "unit": 0,
+            "hp": 46,
+            "hp_max": 299
+          },
+          {
+            "unit": 1,
+            "hp": 208,
+            "hp_max": 260
+          },
+          {
+            "unit": 2,
+            "hp": 0,
+            "hp_max": 158
+          },
+          {
+            "unit": 3,
+            "hp": 0,
+            "hp_max": 224
+          }
+        ],
+        "formation": 424,
+        "return_scene": 107,
+        "sequence_result": 1
+      }
+    },
+    {
+      "case": "final-tactical17b",
+      "ok": true,
+      "steps": 24,
+      "error": null,
+      "fight": {
+        "ending": "victory",
+        "party": [
+          {
+            "unit": 0,
+            "hp": 109,
+            "hp_max": 266
+          },
+          {
+            "unit": 1,
+            "hp": 52,
+            "hp_max": 233
+          },
+          {
+            "unit": 2,
+            "hp": 121,
+            "hp_max": 139
+          },
+          {
+            "unit": 3,
+            "hp": 85,
+            "hp_max": 198
+          }
+        ],
+        "formation": 424,
+        "return_scene": 107,
+        "sequence_result": 1
+      },
+      "queued_actions": [
+        {
+          "unit": 0,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 0,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 0,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 0,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 0,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 0,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 0,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 0,
+          "requested": "cure:2",
+          "queued": true,
+          "ability": 90
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 0,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 1,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        },
+        {
+          "unit": 2,
+          "requested": "psy:0",
+          "queued": true,
+          "ability": 69
+        },
+        {
+          "unit": 3,
+          "requested": "attack",
+          "queued": true,
+          "ability": null
+        }
+      ]
+    },
+    {
+      "case": "loss17",
+      "ok": true,
+      "steps": 11,
+      "error": null,
+      "fight": {
+        "ending": "defeat",
+        "party": [
+          {
+            "unit": 0,
+            "hp": 0,
+            "hp_max": 266
+          },
+          {
+            "unit": 1,
+            "hp": 0,
+            "hp_max": 233
+          },
+          {
+            "unit": 2,
+            "hp": 0,
+            "hp_max": 139
+          },
+          {
+            "unit": 3,
+            "hp": 0,
+            "hp_max": 198
+          }
+        ],
+        "formation": 424,
+        "return_scene": 0,
+        "sequence_result": -1
+      }
+    },
+    {
+      "case": "final-attack21",
+      "ok": false,
+      "steps": 15,
+      "error": "until {'flags': {'0x8a7': 1}} not reached in 25 presses: ['flag 0x8a7 != 1']",
+      "fight": {
+        "ending": "victory",
+        "party": [
+          {
+            "unit": 0,
+            "hp": 125,
+            "hp_max": 322
+          },
+          {
+            "unit": 1,
+            "hp": 80,
+            "hp_max": 282
+          },
+          {
+            "unit": 2,
+            "hp": 0,
+            "hp_max": 173
+          },
+          {
+            "unit": 3,
+            "hp": 0,
+            "hp_max": 239
+          }
+        ],
+        "formation": 424,
+        "return_scene": 107,
+        "sequence_result": 1
+      }
+    },
+    {
+      "case": "probe-left",
+      "ok": true,
+      "steps": 6,
+      "error": null
+    }
+  ],
+  "preliminary_failures": [
+    "initial dispatcher rejected slot 2; fixed",
+    "old tactical controller lacked cure-or-attack support; existing tactical probe used",
+    "postvictory 0.06s LEFT hit jar; corrected to 0.2s, verified talk actor 12"
+  ],
+  "tactical_driver": "Use battle_controller.fight=tactical_probe.fight in wrapper for final-tactical17b; all commands queued.",
+  "remaining": "Natural progression, broader menu and battle regression, first arrival routes, portrait overlap/staging, legacy old-ticket native test, full retry from defeat."
+}

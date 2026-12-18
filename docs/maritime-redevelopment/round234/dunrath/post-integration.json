@@ -1,0 +1,17 @@
+{
+  "scope": "Local Dunrath only. Apply after Map Factory integration. Do not regenerate shared quest or map source without reapplying these repairs.",
+  "collision": {
+    "Field_FabDunrathCitadelF1": [
+      "18,20=block"
+    ],
+    "Field_FabDunrathCitadelF2": [
+      "39,9=block",
+      "8,32=block"
+    ],
+    "Field_FabDunrathCitadelF3": [
+      "20,19=block",
+      "10,34=block"
+    ]
+  },
+  "presentation": "quest_dunrath_records.inc: QuestDunrathRecords_Say uses SPEAKER_WINDOW_BOTTOM_BAND and SPEAKER_PORTRAIT_LEFT only for ACTOR_PARTY_LEADER. Preserve all generated state/reward code."
+}

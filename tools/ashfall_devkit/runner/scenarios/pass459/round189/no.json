@@ -1,0 +1,197 @@
+{
+  "name": "round189-heart-confidence-no",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KalayTunnelEntrance",
+    "entrance": 3,
+    "xz": [
+      216,
+      252
+    ],
+    "flags": [
+      "0xa26",
+      "0xa27",
+      "0xa2d",
+      "0x912"
+    ],
+    "clear": [
+      "0xa2e",
+      "0x915",
+      "0x941",
+      "0x950",
+      "0xa0e",
+      "0xa01",
+      "0x8dc",
+      "0xa1f",
+      "0xa02",
+      "0xa52",
+      "0xa53",
+      "0xa59",
+      "0xa5a"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_KalayTunnelEntrance",
+        "actor_near": {
+          "13": [
+            216,
+            232,
+            1
+          ]
+        },
+        "flags": {
+          "0xa2e": 0,
+          "0x915": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "opening"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.2
+    },
+    {
+      "shot": "advance-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.2
+    },
+    {
+      "shot": "advance-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.2
+    },
+    {
+      "shot": "advance-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.2
+    },
+    {
+      "shot": "advance-4"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.2
+    },
+    {
+      "shot": "advance-5"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.2
+    },
+    {
+      "shot": "advance-6"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "shot": "no-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5
+    },
+    {
+      "shot": "answer-no"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_KalayTunnelEntrance",
+        "dialogue": "closed",
+        "flags": {
+          "0xa2e": 1,
+          "0xa02": 0,
+          "0x915": 0,
+          "0xa01": 0
+        },
+        "actor_near": {
+          "13": [
+            -64,
+            -64,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shot": "departure"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa2e",
+          "0xa02",
+          "0x915",
+          "0xa01"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_KalayTunnelEntrance",
+        "flags": {
+          "0xa2e": 1,
+          "0xa02": 0,
+          "0x915": 0,
+          "0xa01": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "actor_present": {
+          "13": false
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ],
+  "note": "Diagnostic private-return eligibility; choice has immediate dialogue effect, existing return flag is set once regardless of answer. Ordinary inputs thereafter."
+}

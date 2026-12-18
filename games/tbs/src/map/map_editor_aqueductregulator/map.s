@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_AqueductRegulator
 Field_AqueductRegulator:
-	map_header 0, 0, 48, 40, 3, 1, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 44, 48, 3, 1, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 48, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 40, 16, 16, 0, 0, 255, 255
+	map_layer 44, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 48, 16, 16, 0, 0, 255, 255
 	map_offset Field_AqueductRegulator, .LField_AqueductRegulator_METATILES
 	map_offset Field_AqueductRegulator, .LField_AqueductRegulator_SHAPES
 	map_offset Field_AqueductRegulator, .LField_AqueductRegulator_GRID

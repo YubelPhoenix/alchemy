@@ -34,6 +34,31 @@ static s32 NavalPilot_Near(struct Actor *actor, s32 x, s32 z, s32 tolerance) {
          dz >= -tolerance * Q16_ONE && dz <= tolerance * Q16_ONE;
 }
 
+#if ASHFALL_NAVAL_EASTERN && ASHFALL_NAVAL_CAMPAIGN_DRAFT
+/* A walking player can reboard from a small clear area instead of having
+ * to hit the exact two-pixel land anchor. Check the entire approach,
+ * including diagonal corners, before snapping to the existing jump lane.
+ * Acquisition and old diagnostic fixtures retain their original policy. */
+#define NAVAL_PILOT_BOARD_RADIUS 8
+static s32 NavalPilot_CanBoardFromLand(struct Actor *actor, s32 x, s32 z) {
+  s32 ax, az, bx, bz, col, row;
+  if (!NavalPilot_Near(actor, x, z, NAVAL_PILOT_BOARD_RADIUS)) return 0;
+  if (!NavalPilot_Clear(actor->x.fixed, actor->z.fixed, 0, 4) ||
+      !NavalPilot_Clear(x * Q16_ONE, z * Q16_ONE, 0, 4)) return 0;
+  ax = actor->x.fixed >> 18;
+  az = actor->z.fixed >> 18;
+  bx = x >> 2;
+  bz = z >> 2;
+  for (row = az < bz ? az : bz; row <= (az > bz ? az : bz); row++) {
+    for (col = ax < bx ? ax : bx; col <= (ax > bx ? ax : bx); col++) {
+      if (!NavalPilot_Clear(col * 4 * Q16_ONE, row * 4 * Q16_ONE, 0, 4))
+        return 0;
+    }
+  }
+  return 1;
+}
+#endif
+
 #if ASHFALL_NAVAL_EASTERN
 /* A registered berth may capture a hull within twelve pixels, but never
  * across an obstruction or the canonical ocean boundary. The movement
@@ -228,13 +253,13 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   s32 priorDock, landingDock, priorBeach, beachData, priorBeachData;
   /* A separate test authorization bit prevents implicit acquisition in the
    * real campaign, even on an enabled diagnostic ROM. */
-  if (!GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL) ||
+  if (!GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_TRIAL)) ||
       gSaveBlock.leaderActorId != 0)
     return 0;
-  if (!GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED)) {
+  if (!GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_OWNED))) {
     if (!NAVAL_PILOT_VALID_ENTRANCE(gSaveBlock.entrance)) return 0;
-    GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
-    GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
+    GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
+    GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
     /* The authorized relief boat is visibly moored before acquisition.
      * Release it when the player leaves the local dock, as with an owned hull. */
@@ -252,7 +277,7 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
         NavalPilot_Clear(NAVAL_MAIN_WATER_X * Q16_ONE, NAVAL_MAIN_WATER_Z * Q16_ONE, 1, 8) &&
         NavalPilot_Clear(NAVAL_MAIN_LAND_X * Q16_ONE, NAVAL_MAIN_LAND_Z * Q16_ONE, 0, 4) &&
         NavalPilot_EnsureHull() != NULL) {
-      GameFlag_SetFar(FLAG_ASHFALL_NAVAL_OWNED);
+      GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_OWNED));
       return 1;
     }
     return 0;
@@ -276,9 +301,14 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
       Actor_Release(NavalPilot_ParkedHull());
       return 0;
     }
-    if (hull == NULL || !(gKeysPressed & KEY_A) ||
-        !NavalPilot_Near(actor, NAVAL_PILOT_LAND_X, NAVAL_PILOT_LAND_Z, 2))
+    if (hull == NULL || !(gKeysPressed & KEY_A)) return 0;
+#if ASHFALL_NAVAL_EASTERN && ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    if (!NavalPilot_CanBoardFromLand(actor, NAVAL_PILOT_LAND_X, NAVAL_PILOT_LAND_Z))
       return 0;
+#else
+    if (!NavalPilot_Near(actor, NAVAL_PILOT_LAND_X, NAVAL_PILOT_LAND_Z, 2))
+      return 0;
+#endif
     if (NavalPilot_Clear(NAVAL_PILOT_WATER_X * Q16_ONE,
                          NAVAL_PILOT_WATER_Z * Q16_ONE, 1, 8) &&
         NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
@@ -328,14 +358,14 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     else if ((beachData = NavalPilot_FindBeach(actor)) >= 0) landingDock = 2;
   }
   if (landingDock >= 0) {
-    GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
-    if (landingDock == 1) GameFlag_SetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
-    else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+    GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
+    if (landingDock == 1) GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
+    else GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
     if (landingDock == 2) {
-      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA0, beachData & 255);
-      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA1, (beachData >> 8) & 255);
-      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA2, (beachData >> 16) & 255);
-      GameFlag_SetFar(FLAG_ASHFALL_NAVAL_BEACH);
+      GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA0), beachData & 255);
+      GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA1), (beachData >> 8) & 255);
+      GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA2), (beachData >> 16) & 255);
+      GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
     }
   }
 #endif
@@ -351,14 +381,14 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     if (!NavalPilot_ReplaceSprite(actor, 0)) {
       Actor_Release(hull);
 #if ASHFALL_NAVAL_EASTERN
-      if (priorDock) GameFlag_SetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
-      else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+      if (priorDock) GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
+      else GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
       if (priorBeach) {
-        GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA0, priorBeachData & 255);
-        GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA1, (priorBeachData >> 8) & 255);
-        GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA2, (priorBeachData >> 16) & 255);
-        GameFlag_SetFar(FLAG_ASHFALL_NAVAL_BEACH);
-      } else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
+        GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA0), priorBeachData & 255);
+        GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA1), (priorBeachData >> 8) & 255);
+        GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA2), (priorBeachData >> 16) & 255);
+        GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
+      } else GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
 #endif
       return 1;
     }
@@ -369,14 +399,14 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   }
 #if ASHFALL_NAVAL_EASTERN
   if (landingDock >= 0) {
-    if (priorDock) GameFlag_SetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
-    else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+    if (priorDock) GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
+    else GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
     if (priorBeach) {
-      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA0, priorBeachData & 255);
-      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA1, (priorBeachData >> 8) & 255);
-      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA2, (priorBeachData >> 16) & 255);
-      GameFlag_SetFar(FLAG_ASHFALL_NAVAL_BEACH);
-    } else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
+      GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA0), priorBeachData & 255);
+      GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA1), (priorBeachData >> 8) & 255);
+      GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA2), (priorBeachData >> 16) & 255);
+      GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
+    } else GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
   }
 #endif
   heading = gWorldMap_KeyHeadings[(gKeysHeld >> 4) & 15];

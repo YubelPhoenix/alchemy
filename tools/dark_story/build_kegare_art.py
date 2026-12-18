@@ -100,7 +100,7 @@ for n in range(FRAMES):
 from rear_battle_frames import apply_rear_frames
 indexed = apply_rear_frames(indexed, "kegare_slash", (5,))
 
-# Kegare uses a cool blue palette. Do not paint red irises back onto the
+# Kegare source uses a cool blue palette; the approved black/violet conversion follows. Do not paint red irises back onto the
 # native indexed output. Remove the source art's magenta fabric accents
 # and overly pink highlights locally; keep warm skin shadows and gold trim.
 # Never modify basic.png, the source Mia frame, or the approved rear asset.
@@ -118,6 +118,8 @@ assert np.array_equal(result[5 * FRAME:6 * FRAME], before[5 * FRAME:6 * FRAME]),
 assert not set(result.ravel()).intersection(set(ACCENT_REMAP) | {46, 47}), "Kegare red/magenta accent returned"
 indexed = Image.fromarray(result, "P")
 indexed.putpalette(palette)
+from kegare_palette import battle
+indexed = battle(indexed)
 # Compare every indexed pixel against the checked-in corrected sheet before
 # writing: this catches source or generator drift (including red restoration).
 # Intentional future artwork revisions must update the reviewed sheet too.

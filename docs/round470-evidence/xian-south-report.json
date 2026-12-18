@@ -1,0 +1,607 @@
+{
+  "scenario": "Round195 Aja Xian xian-south",
+  "rom_sha256": "a9e9a7d7469f91a52a5586560bb43e491ec6db9b125727678155230cab7bdaef",
+  "elf_sha256": "9f4a6f65f7470ca655a4b73bbbefcf035dbdc6293de482f6046332098d457ffb",
+  "scenario_sha256": "faf31e3faa3f8abf477c5dce179d7bcc9fbd0cea46ca75b7b2fd36f6bef42a7b",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      392,
+      328
+    ],
+    "flags": [
+      "0xa11",
+      "0x845",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0xa21",
+      "0x3"
+    ],
+    "clear": [
+      "0xb91",
+      "0x909",
+      "0x895",
+      "0x950",
+      "0xa3f",
+      "0xa0f"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Xian",
+          "actor_xz": {
+            "28": [
+              392,
+              304
+            ],
+            "10": [
+              420,
+              304
+            ],
+            "26": [
+              280,
+              392
+            ]
+          },
+          "flags": {
+            "0xb91": 0,
+            "0xa3f": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa3f": 0,
+          "0xb91": 0
+        },
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 686,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 328.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "28": [
+          392.0,
+          304.0
+        ],
+        "10": [
+          420.0,
+          304.0
+        ],
+        "26": [
+          280.0,
+          392.0
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.14,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 4.5
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "flags": {
+            "0xb91": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb91": 0
+        },
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 997,
+        "x": 375.7434844970703,
+        "y": 0.0,
+        "z": 335.5451202392578,
+        "facing": 36160,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 28,
+        "voice_sound": 284,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "merchant-first"
+      },
+      "file": "merchant-first.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "until": {
+          "flags": {
+            "0xb91": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 10
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "flags": {
+            "0xb91": 1,
+            "0xa3f": 0
+          },
+          "actor_xz": {
+            "28": [
+              392,
+              304
+            ],
+            "10": [
+              420,
+              304
+            ],
+            "26": [
+              280,
+              392
+            ]
+          },
+          "near": [
+            376,
+            336,
+            2
+          ]
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa3f": 0,
+          "0xb91": 1
+        },
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1806,
+        "x": 375.7434844970703,
+        "y": 0.0,
+        "z": 335.5451202392578,
+        "facing": 54080,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "28": [
+          392.0,
+          304.0
+        ],
+        "10": [
+          420.0,
+          304.0
+        ],
+        "26": [
+          280.0,
+          392.0
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "bargain-complete"
+      },
+      "file": "bargain-complete.png"
+    },
+    {
+      "i": 10,
+      "step": {
+        "walk_to": [
+          392,
+          336
+        ],
+        "tol": 4,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1846,
+        "x": 388.7205810546875,
+        "y": 0.0,
+        "z": 335.5451202392578,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          72,
+          376,
+          336
+        ],
+        [
+          72,
+          386,
+          336
+        ],
+        [
+          72,
+          389,
+          336
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "walk_to": [
+          392,
+          328
+        ],
+        "tol": 4,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1864,
+        "x": 388.7205810546875,
+        "y": 0.0,
+        "z": 331.0626220703125,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          72,
+          389,
+          336
+        ],
+        [
+          72,
+          389,
+          331
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 14,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 28,
+          "flags": {
+            "0xb91": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb91": 1
+        },
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2005,
+        "x": 388.7205810546875,
+        "y": 0.0,
+        "z": 326.5801239013672,
+        "facing": 50624,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 28,
+        "voice_sound": 276,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "shot": "repeat"
+      },
+      "file": "repeat.png"
+    },
+    {
+      "i": 16,
+      "step": {
+        "free": true,
+        "max": 12,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 17,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb91",
+            "0xa3f"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-17.png",
+      "file_saved": "save-done-17.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "b5b610b0f6ba564e91ea89f414841e6817697709236215d6362e4260e8dedef9",
+        "after_sha256": "aaecaa33fc82d820d7bd78c24af77c17177dd645a8ad72152c2051ac208a762c",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              2,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              3,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "b5b610b0f6ba564e91ea89f414841e6817697709236215d6362e4260e8dedef9"
+        },
+        "file": "native-save-17.sav"
+      },
+      "saved_file": {
+        "scene": 72,
+        "flags": {
+          "0xb91": 1,
+          "0xa3f": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 18,
+      "step": {
+        "reload": {
+          "scene": "SceneId_Xian",
+          "flags": {
+            "0xb91": 1,
+            "0xa3f": 0
+          }
+        }
+      },
+      "input_save_sha256": "aaecaa33fc82d820d7bd78c24af77c17177dd645a8ad72152c2051ac208a762c",
+      "state": {
+        "flags": {},
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 625,
+        "x": 388.7205810546875,
+        "y": 0.0,
+        "z": 326.5801239013672,
+        "facing": 50624,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 19,
+      "step": {
+        "shot": "reloaded"
+      },
+      "file": "reloaded.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/scenarios/pass459/round195/xian-south.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 72,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 578,
+    "x": 392.0,
+    "y": 0.0,
+    "z": 328.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 19,
+    "state": {
+      "flags": {},
+      "scene": 72,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 625,
+      "x": 388.7205810546875,
+      "y": 0.0,
+      "z": 326.5801239013672,
+      "facing": 50624,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "e35c61246a5bb0fe2a7f47b5def71a740e36a02128df03d672c8896a563d7a8d",
+    "inputs": 112
+  }
+}

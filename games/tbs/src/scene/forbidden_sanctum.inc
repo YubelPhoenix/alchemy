@@ -3,9 +3,9 @@
  * The guardian uses the reserved formation and a distinct victory entrance. */
 static void ForbiddenSanctum_ApplySeal(void) {
   if (GameFlag_Get(FLAG_FORBIDDEN_OPEN))
-    MapGrid_CopyMetatileCellsRect(23, 19, 2, 1, 23, 12);
+    MapGrid_CopyMetatileCellsRect(122, 100, 2, 1, 23, 12);
   else
-    MapGrid_CopyMetatileCellsRect(20, 12, 2, 1, 23, 12);
+    MapGrid_CopyMetatileCellsRect(120, 100, 2, 1, 23, 12);
 }
 /* Restore all four visual states from the same saved bits as the seal.
  * State strips are outside the three visible layer windows. */
@@ -14,10 +14,13 @@ static void ForbiddenSanctum_ApplyCircles(void) {
     {9, 27, FLAG_FORBIDDEN_FROST}, {37, 27, FLAG_FORBIDDEN_GROWTH},
     {9, 16, FLAG_FORBIDDEN_MOVE}, {37, 16, FLAG_FORBIDDEN_OPEN}
   };
+  /* Dunforge statepack: x=96..99 lit, x=100..103 dark, row 0. */
+  static const s16 lamps[4] = {20, 21, 26, 27};
   s32 i;
   for (i = 0; i < 4; i++) {
     s32 lit = GameFlag_Get(FLAG_FORBIDDEN_OPEN) || GameFlag_Get(cells[i][2]);
     MapGrid_CopyMetatileCellsRect(96 + i * 6 + lit * 3, 100, 3, 3, cells[i][0], cells[i][1]);
+    MapGrid_CopyMetatileCellsRect((lit ? 96 : 100) + i, 0, 1, 1, lamps[i], 11);
   }
 }
 static s32 ForbiddenSanctum_Cast(s32 circle) {
@@ -47,8 +50,16 @@ static void ForbiddenSanctum_Respond(s32 circle) {
   s32 result = ForbiddenSanctum_Cast(circle);
   if (result > 0) Sound_PlaySong(SE_WARP);
   Event_Start();
-  FieldMessage_Show(result < 0 ? MsgWeyardSanctumReset :
-      GameFlag_Get(FLAG_FORBIDDEN_OPEN) ? MsgWeyardSanctumOpen : MsgWeyardSanctumOrder, 1);
+  if (result < 0)
+    FieldMessage_Show(MsgWeyardSanctumRetryWater, 1);
+  else if (GameFlag_Get(FLAG_FORBIDDEN_OPEN))
+    FieldMessage_Show(result == 0 ? MsgWeyardSanctumAlreadyOpen : MsgWeyardSanctumOpen, 1);
+  else if (circle == 0)
+    FieldMessage_Show(MsgWeyardSanctumWaterAnswer, 1);
+  else if (circle == 1)
+    FieldMessage_Show(MsgWeyardSanctumSeedAnswer, 1);
+  else
+    FieldMessage_Show(MsgWeyardSanctumStoneAnswer, 1);
   Event_End();
 }
 static void ForbiddenSanctum_Frost(void) { ForbiddenSanctum_Respond(0); }
@@ -92,6 +103,7 @@ static void ForbiddenSanctum_Archive(void) {
       FieldMessage_Show(MsgWeyardSanctumReward,1);
     }
   } else if (!gFieldWork->encounter && gFieldWork->mode==ACTOR_SYSTEM_MAP && !GameFlag_Get(FLAG_LINK_BATTLE)) {
+    FieldMessage_Show(MsgWeyardSanctumWardenWarning,1);
     Event_SetMessageId(MsgWeyardSanctumGuardianChoice);
     Event_OpenMessage(ACTOR_PARTY_LEADER,0);
     if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
@@ -134,11 +146,23 @@ static void ForbiddenSanctum_ReadRevealHint(void) {
   FieldMessage_Show(MsgWeyardSanctumRevealHint, 1);
   Event_End();
 }
+static void ForbiddenSanctum_ReadConvergence(void) {
+  Event_Start();
+  FieldMessage_Show(MsgWeyardSanctumConvergence, 1);
+  Event_End();
+}
+static void ForbiddenSanctum_ReadSeparation(void) {
+  Event_Start();
+  FieldMessage_Show(MsgWeyardSanctumSeparation, 1);
+  Event_End();
+}
 static const struct Trigger sForbiddenSanctumTriggers[] = {
   {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_ReadInscription)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_Archive)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_ReadRevealHint)},
+  {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_ReadConvergence)},
+  {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_ReadSeparation)},
   {PSYNERGY_ON_ACTOR(ABILITY_FROST),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_Frost)},
   {PSYNERGY_ON_ACTOR(ABILITY_GROWTH),ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_Growth)},
   {PSYNERGY_ON_ACTOR(ABILITY_MOVE),ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_Move)},

@@ -1,0 +1,487 @@
+{
+  "schema": 1,
+  "name": "independent composition review",
+  "status": "unverified",
+  "inputs": {
+    "/mnt/data/round318/Alderwatch.png": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29",
+    "/mnt/data/round318/selection/After.png": "e11e48b27a9720a0d2688626f76b099f731cb18ec9dfca9f21d48a2cdb92b1f7"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "incremental",
+      "kind": "composition",
+      "context": "same full-border-excluded 16px interior scale; diagnostic limits, not author acceptance",
+      "tile_size": 16,
+      "window_size": 5,
+      "max_window_unique": 4,
+      "reference_rect": [
+        16,
+        48,
+        544,
+        560
+      ],
+      "candidate_rect": [
+        16,
+        48,
+        544,
+        480
+      ],
+      "reference": {
+        "grid": [
+          34,
+          35
+        ],
+        "tiles": 1190,
+        "unique_tiles": 722,
+        "dominant_share": 0.08571428571428572,
+        "low_variety_window_share": 0.0,
+        "windows": 930,
+        "low_variety_windows": 0,
+        "low_variety_window_origins": []
+      },
+      "candidate": {
+        "grid": [
+          34,
+          30
+        ],
+        "tiles": 1020,
+        "unique_tiles": 195,
+        "dominant_share": 0.2068627450980392,
+        "low_variety_window_share": 0.05641025641025641,
+        "windows": 780,
+        "low_variety_windows": 44,
+        "low_variety_window_origins": [
+          [
+            15,
+            6
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            14,
+            7
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            14,
+            9
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            16,
+            10
+          ],
+          [
+            29,
+            10
+          ],
+          [
+            21,
+            11
+          ],
+          [
+            22,
+            11
+          ],
+          [
+            28,
+            11
+          ],
+          [
+            29,
+            11
+          ],
+          [
+            22,
+            12
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            24,
+            12
+          ],
+          [
+            25,
+            12
+          ],
+          [
+            26,
+            12
+          ],
+          [
+            27,
+            12
+          ],
+          [
+            28,
+            12
+          ],
+          [
+            29,
+            12
+          ],
+          [
+            28,
+            21
+          ],
+          [
+            29,
+            21
+          ],
+          [
+            28,
+            22
+          ],
+          [
+            29,
+            22
+          ],
+          [
+            26,
+            23
+          ],
+          [
+            27,
+            23
+          ],
+          [
+            28,
+            23
+          ],
+          [
+            29,
+            23
+          ],
+          [
+            26,
+            24
+          ],
+          [
+            27,
+            24
+          ],
+          [
+            28,
+            24
+          ],
+          [
+            29,
+            24
+          ],
+          [
+            16,
+            25
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            27,
+            25
+          ],
+          [
+            28,
+            25
+          ],
+          [
+            29,
+            25
+          ]
+        ]
+      },
+      "excess": {
+        "dominant_share": 0.12114845938375349,
+        "low_variety_window_share": 0.05641025641025641
+      },
+      "limits": {
+        "low_variety_window_share": 0.065,
+        "dominant_share": 0.13
+      },
+      "review_reasons": [],
+      "status": "static_pass",
+      "note": "Exact tile repetition heuristic; crops are authored, not semantic building, vegetation or aesthetic recognition."
+    },
+    {
+      "id": "alderwatch_target",
+      "kind": "composition",
+      "context": "same full-border-excluded 16px interior scale; diagnostic limits, not author acceptance",
+      "tile_size": 16,
+      "window_size": 5,
+      "max_window_unique": 4,
+      "reference_rect": [
+        16,
+        48,
+        544,
+        560
+      ],
+      "candidate_rect": [
+        16,
+        48,
+        544,
+        480
+      ],
+      "reference": {
+        "grid": [
+          34,
+          35
+        ],
+        "tiles": 1190,
+        "unique_tiles": 722,
+        "dominant_share": 0.08571428571428572,
+        "low_variety_window_share": 0.0,
+        "windows": 930,
+        "low_variety_windows": 0,
+        "low_variety_window_origins": []
+      },
+      "candidate": {
+        "grid": [
+          34,
+          30
+        ],
+        "tiles": 1020,
+        "unique_tiles": 195,
+        "dominant_share": 0.2068627450980392,
+        "low_variety_window_share": 0.05641025641025641,
+        "windows": 780,
+        "low_variety_windows": 44,
+        "low_variety_window_origins": [
+          [
+            15,
+            6
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            14,
+            7
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            14,
+            9
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            16,
+            10
+          ],
+          [
+            29,
+            10
+          ],
+          [
+            21,
+            11
+          ],
+          [
+            22,
+            11
+          ],
+          [
+            28,
+            11
+          ],
+          [
+            29,
+            11
+          ],
+          [
+            22,
+            12
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            24,
+            12
+          ],
+          [
+            25,
+            12
+          ],
+          [
+            26,
+            12
+          ],
+          [
+            27,
+            12
+          ],
+          [
+            28,
+            12
+          ],
+          [
+            29,
+            12
+          ],
+          [
+            28,
+            21
+          ],
+          [
+            29,
+            21
+          ],
+          [
+            28,
+            22
+          ],
+          [
+            29,
+            22
+          ],
+          [
+            26,
+            23
+          ],
+          [
+            27,
+            23
+          ],
+          [
+            28,
+            23
+          ],
+          [
+            29,
+            23
+          ],
+          [
+            26,
+            24
+          ],
+          [
+            27,
+            24
+          ],
+          [
+            28,
+            24
+          ],
+          [
+            29,
+            24
+          ],
+          [
+            16,
+            25
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            27,
+            25
+          ],
+          [
+            28,
+            25
+          ],
+          [
+            29,
+            25
+          ]
+        ]
+      },
+      "excess": {
+        "dominant_share": 0.12114845938375349,
+        "low_variety_window_share": 0.05641025641025641
+      },
+      "limits": {
+        "low_variety_window_share": 0.04,
+        "dominant_share": 0.1
+      },
+      "review_reasons": [
+        "dominant_share exceeds reference-relative review limit",
+        "low_variety_window_share exceeds reference-relative review limit"
+      ],
+      "status": "unverified",
+      "note": "Exact tile repetition heuristic; crops are authored, not semantic building, vegetation or aesthetic recognition."
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "ade2c5d5d6ad1434a6066bffae4ead10561ba5f9e0b2ed8b082fcd0544b70c5d"
+}

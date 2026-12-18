@@ -946,11 +946,6 @@ static void MercuryLighthouseAerie_ConfrontSaturos(void) {
   MercuryLighthouseAerie_MiaInterrupts();
 }
 
-/// The levels the duel is balanced for: Isaac is raised to the first so that
-/// he can win alone, and Mia to the second so that she can beat Menardi alone.
-#define MIA_DUEL_ISAAC_LEVEL 14
-#define MIA_DUEL_MIA_LEVEL 24
-
 /// Equips the dedicated weapon for Mia's scripted solo duel. Does nothing
 /// if her inventory is full.
 static void MercuryLighthouseAerie_ArmMia(void) {
@@ -1019,6 +1014,14 @@ static void MercuryLighthouseAerie_SaturosFallsAndMiaRuns(void) {
   Actor_RunRepeatedMotion(ACTOR_SATUROS, 2);
   Event_WaitFrames(20);
   FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 30);
+  Event_SetMessageId(MsgWeyardMercuryAlexIvan);
+  FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
+  Event_SetMessageId(MsgWeyardMercuryAlexSaturos);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 20);
+  Event_SetMessageId(MsgWeyardMercuryAlexGaret);
+  FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  Event_SetMessageId(MsgWeyardMercuryAlexDoor);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 20);
   Event_SetMessageId(MsgDarkAerieSaturosStars);
   FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 20);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
@@ -1039,14 +1042,13 @@ static void MercuryLighthouseAerie_SaturosFallsAndMiaRuns(void) {
   // Skips the message left over from before the duel.
   gFieldWork->message++;
   FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 20);
-  // Mia alone is the party from here until she has dealt with Menardi. She
-  // is raised first so that she can win.
+  // Mia alone is the party until she has dealt with Menardi. Battle_Run
+  // owns the temporary level floor, not the persistent campaign unit.
   Party_RemoveMember(ISAAC);
   Party_RemoveMember(GARET);
   Party_RemoveMember(IVAN);
   Party_RemoveMember(MIA);
   Party_AddMember(MIA);
-  Unit_LevelUpTo(MIA, MIA_DUEL_MIA_LEVEL);
   MercuryLighthouseAerie_ArmMia();
   gSaveBlock.leaderActorId = MIA;
   Party_RestoreHpPp(1);
@@ -1140,24 +1142,65 @@ static void MercuryLighthouseAerie_DuelWon(void) {
 /// Lighthouse Aerie, at MERCURY_LIGHTHOUSE_AERIE_DUEL_AFTERMATH: the party
 /// sees Mia depart in pursuit of Menardi and the hostages.
 /// Isaac, Garet and Ivan remain to confront Saturos.
+static void MercuryLighthouseAerie_PlaceForDeparture(s32 miaHere) {
+  // The same composition is retained when Saturos resumes after the fade.
+  Actor_Get(ACTOR_LIFT_STATUE)->motionFlags = 0;
+  if (miaHere) {
+    Actor_SetPosition(ACTOR_MIA, PIXELS(296), PIXELS(216));
+  } else {
+    Actor_SetPosition(ACTOR_MIA, PIXELS(8), PIXELS(8));
+  }
+  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(328), PIXELS(216));
+  Actor_SetPosition(ACTOR_GARET, PIXELS(352), PIXELS(224));
+  Actor_SetPosition(ACTOR_IVAN, PIXELS(360), PIXELS(248));
+  Actor_SetPosition(ACTOR_SATUROS, PIXELS(352), PIXELS(192));
+  if (miaHere) {
+    Actor_FaceActor(ACTOR_MIA, ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MIA, 0);
+    Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);
+    Actor_FaceActor(ACTOR_IVAN, ACTOR_MIA, 0);
+  } else {
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_SATUROS, 0);
+    Actor_FaceActor(ACTOR_GARET, ACTOR_SATUROS, 0);
+    Actor_FaceActor(ACTOR_IVAN, ACTOR_SATUROS, 0);
+  }
+  Actor_FaceActor(ACTOR_SATUROS, ACTOR_PARTY_LEADER, 0);
+  FieldCamera_GetActor()->motionFlags = 0;
+  FieldCamera_MoveTo(PIXELS(320), -1, PIXELS(244), 0);
+  WaitFrames(1);
+  MapGrid_CenterOnFollowedPoint();
+  WaitFrames(1);
+  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_WaitFrames(30);
+}
+
 static void MercuryLighthouseAerie_MiaYields(void) {
   Event_Start();
-  MercuryLighthouseAerie_PlaceForConfrontation(2);
-  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
-  Actor_FaceDirection(ACTOR_MIA, FACING_EAST, 0);
-  Event_WaitFrames(40);
+  MercuryLighthouseAerie_PlaceForDeparture(1);
+  // Explicit message IDs preserve the approved dialogue while keeping the
+  // portrait and text in a fixed band away from the characters.
   Event_SetMessageId(MsgDarkDuelMiaLost);
-  MercuryLighthouseAerie_MiaSays();
-  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
+  Event_SetMessageId(MsgDarkDuelMiaStop);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
+  Event_SetMessageId(MsgDarkDuelIsaacNotEnemy);
+  FieldEvent_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
+  Event_SetMessageId(MsgDarkDuelMiaTrust);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
+  Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
   Event_WaitFrames(20);
-  MercuryLighthouseAerie_MiaSays();
+  Event_SetMessageId(MsgDarkDuelMiaKeepUp);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
   Actor_SetSpeed(ACTOR_MIA, PIXELS(4) / 5, PIXELS(2) / 5);
-  // She already stands past Garet, so she only has to walk on down the stairs.
-  Actor_WalkToAndWait(ACTOR_MIA, 280, 216);
+  Actor_WalkToAndWait(ACTOR_MIA, 272, 216);
+  Actor_WalkToAndWait(ACTOR_MIA, 272, 240);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_SATUROS, 0);
+  Actor_FaceActor(ACTOR_GARET, ACTOR_SATUROS, 0);
+  Actor_FaceActor(ACTOR_IVAN, ACTOR_SATUROS, 0);
   Event_WaitFrames(20);
-  // Without Mia, who is on her way to the beacon.
+  // Without Mia, who is pursuing Menardi and the hostages.
   Party_RemoveMember(ISAAC);
   Party_RemoveMember(GARET);
   Party_RemoveMember(IVAN);
@@ -1177,9 +1220,9 @@ static void MercuryLighthouseAerie_MiaYields(void) {
 /// to MercuryLighthouseAerie_SaturosFallsAndMiaRuns.
 static void MercuryLighthouseAerie_SaturosResumes(void) {
   Event_Start();
-  MercuryLighthouseAerie_PlaceForConfrontation(0);
+  MercuryLighthouseAerie_PlaceForDeparture(0);
   Event_SetMessageId(MsgDarkDuelSaturosResumes);
-  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
   Event_SetAfterBattleDestination((s32)&SceneId_MercuryLighthouseAerie, 2);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_TRET_MERCURY,
@@ -1270,6 +1313,8 @@ static void MercuryLighthouseAerie_MiaBeatsMenardi(void) {
   MercuryLighthouseAerie_SetUpMiaAlone();
   Event_SetMessageId(MsgDarkAerieMenardiRetreat);
   FieldEvent_ShowMessageThenWait(ACTOR_MENARDI, 0, 20);
+  Actor_FaceActor(ACTOR_MENARDI, ACTOR_FELIX, 20);
+  Actor_FaceActor(ACTOR_FELIX, ACTOR_MENARDI, 0);
   FieldEvent_ShowMessageThenWait(ACTOR_MENARDI, 0, 30);
   hostages[0] = ACTOR_MENARDI;
   hostages[1] = ACTOR_JENNA;
@@ -1322,6 +1367,13 @@ static void MercuryLighthouseAerie_MiaRejoinsParty(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionGaret);
+  FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionMia);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionVow);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  GameFlag_Set(FLAG_WEYARD_ALEX_DISCLOSED);
   FieldCamera_MoveTo(PIXELS(312), -1, PIXELS(216), 1);
   Actor_WalkTo(ACTOR_PARTY_LEADER, 312, 216);
   Actor_WalkTo(ACTOR_GARET, 312, 216);

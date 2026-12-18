@@ -1,0 +1,5 @@
+{
+  "base_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+  "seed_sha256": "b5010ff72cca9b86f6b2a81ef5866b22848b08440a1f3caa635b1e08fd3c2645",
+  "patch": "Garet free inventory slot 4: Hermes Water 0xb8; native R shortcut 0x44b8; no stat or live state edits."
+}

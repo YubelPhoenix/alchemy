@@ -1,0 +1,31 @@
+{
+  "name": "Northroad_DunrathCaptainExchange",
+  "doc": "Local captain exchange beat sheet; quest-generated control and state remain authoritative.",
+  "map": "Field_FabDunrathCitadelF3",
+  "actors": [
+    "ACTOR_FIRST_PLACED",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_FIRST_PLACED",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgDunrathRecordsCaptain"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgDunrathRecordsIsaacCaptain"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgDunrathRecordsCaptainReply"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgDunrathRecordsRecord"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Observatory_ExamineMaintenanceLens",
+  "doc": "Examine the relay-powered collimator; observe the light crossing its conduit.",
+  "scene": "SceneId_ObservatoryAscent",
+  "map": "Field_FabObservatoryAscent",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        392,
+        248
+      ]
+    },
+    {
+      "wait": 8
+    },
+    {
+      "camera": "leader"
+    },
+    {
+      "field_message": "MsgObservatoryMaintenanceLens"
+    }
+  ]
+}

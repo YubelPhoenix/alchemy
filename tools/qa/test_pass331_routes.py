@@ -28,11 +28,11 @@ int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(int c=0;c<2;c++){
  def test_aja_account_callback(self):
   code=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {','  Event_SetMessageId(MsgWeyardExecutionAja02);')
   run_c('''#include <assert.h>
-enum{FLAG_WEYARD_AJA_ACCOUNT_RETURNED,MsgWeyardExecutionKalayIsaac,MsgWeyardExecutionKalayAja,ACTOR_PARTY_LEADER,ACTOR_WEYARD_AJA};
+enum{FLAG_WEYARD_AJA_ACCOUNT_RETURNED,MsgWeyardExecutionKalayIsaac,MsgWeyardExecutionKalayAja,ACTOR_PARTY_LEADER,ACTOR_WEYARD_AJA,SPEAKER_WINDOW_ABOVE=0x4000,SPEAKER_PORTRAIT_LEFT=0x1000,SPEAKER_PORTRAIT_RIGHT=0x2000};
 static int flag,count,msg;
 static int GameFlag_Get(int v){assert(v==FLAG_WEYARD_AJA_ACCOUNT_RETURNED);return flag;}
 static void Event_SetMessageId(int m){msg=m;}
-static void Event_ShowMessageAndWait(int a,int f){assert(!f);assert((count==0&&a==ACTOR_PARTY_LEADER&&msg==MsgWeyardExecutionKalayIsaac)||(count==1&&a==ACTOR_WEYARD_AJA&&msg==MsgWeyardExecutionKalayAja));count++;}
+static void Event_ShowMessageAndWait(int a,int f){assert(!f);a &= 0xfff;assert((count==0&&a==ACTOR_PARTY_LEADER&&msg==MsgWeyardExecutionKalayIsaac)||(count==1&&a==ACTOR_WEYARD_AJA&&msg==MsgWeyardExecutionKalayAja));count++;}
 static void callback(void){
 '''+code+'''}
 int main(void){callback();assert(count==0);flag=1;callback();assert(count==2);return 0;}

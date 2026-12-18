@@ -1,0 +1,51 @@
+{
+  "map": "FabCaerVareth",
+  "editor_result": {
+    "saved": [
+      "/tmp/r263/stage/map.txt"
+    ],
+    "warnings": []
+  },
+  "base_sha": {
+    "map.txt": "805ae45061fd6139667502a9741811c7abcd3ec28c6b9012120c6e528e76763d",
+    "metatiles.tsv": "2d78cfef0cc559431b46fff73e7be88cad6f542acaeb24bd38006137fdb578d9",
+    "shapes.tsv": "e2aa96c58d8e3eb36f78313cab4b9e12b6b14ff81f75729cd0846f7fecb96c90",
+    "map.s": "5dad001123fd5f66ccf5449ff943dce65d938d60b9b448f0220f9b07bd891db5",
+    "tileset_anims.tsv": "2e5acb8bc9a1b9c046e69ced41072435aabc8526677461cedba6fd2d8e85a7d0",
+    "blend.tsv": "48332fe667bc51ac4a51ba0efe734441c90def55c60a26d7db275ecbbcf42f15"
+  },
+  "staged_sha": {
+    "map.txt": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+    "metatiles.tsv": "d0ab36ba1c7aa202eea0d21f0b93ca3a9f9567181e4d103db1fe299ed2ed2cef",
+    "shapes.tsv": "e2aa96c58d8e3eb36f78313cab4b9e12b6b14ff81f75729cd0846f7fecb96c90",
+    "map.s": "5dad001123fd5f66ccf5449ff943dce65d938d60b9b448f0220f9b07bd891db5",
+    "tileset_anims.tsv": "2e5acb8bc9a1b9c046e69ced41072435aabc8526677461cedba6fd2d8e85a7d0",
+    "blend.tsv": "48332fe667bc51ac4a51ba0efe734441c90def55c60a26d7db275ecbbcf42f15"
+  },
+  "changed_resolved_blocks": 1749,
+  "physical_records_preserved": 16384,
+  "foreground_and_flags_preserved": true,
+  "metatiles_before": 257,
+  "metatiles_after": 274,
+  "shared_palette_users": [
+    "FabCaerVareth",
+    "119"
+  ],
+  "shared_palette_sha256": "53b0aaf5e230ebb7ede1c9678180e890e9c01f834ff9cd6710df8163e5dead54",
+  "editor_raw_placeholders_normalized": [
+    [
+      104,
+      0,
+      0,
+      4095
+    ],
+    [
+      52,
+      1,
+      1,
+      4095
+    ]
+  ],
+  "compiler_identical_to_MapFactory_after_normalization": true,
+  "compressed_grid_sha256": "9f24b9746496e0c8f0317b1648e135db3e007e3eadaf3f77c02e83dd9db059b8"
+}

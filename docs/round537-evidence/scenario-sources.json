@@ -1,0 +1,7 @@
+{
+  "baseline": "tools/ashfall_devkit/runner/scenarios/pass459/round374/kalay-yes.json",
+  "kalay-yes": "tools/ashfall_devkit/runner/scenarios/pass459/round374/kalay-yes.json",
+  "kalay-no-east": "tools/ashfall_devkit/runner/scenarios/pass459/round374/kalay-no-east.json",
+  "desert-kept": "tools/ashfall_devkit/runner/scenarios/pass459/round374/desert-kept.json",
+  "desert-declined": "tools/ashfall_devkit/runner/scenarios/pass459/round374/desert-declined.json"
+}

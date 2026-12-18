@@ -1,0 +1,25 @@
+{
+  "name": "SdkProbe_ClerkScene",
+  "doc": "Detached diagnostic choreography only, using an existing message.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "SDK_PROBE_CLERK"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "SDK_PROBE_CLERK"
+    },
+    {
+      "say": "SDK_PROBE_CLERK",
+      "msg": "MsgWeyardGaolIntakeLedger"
+    },
+    {
+      "anim": "ACTOR_PARTY_LEADER",
+      "name": "NOD"
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

@@ -44,6 +44,7 @@
 	.set import.Event_StartScreenTransition, 1
 	.set import.Event_WaitTransitionFrames, 1
 	.set import.ItemDisplay_ShowItem, 1
+	.set import.Actor_SetAngleToward, 1
 	.set import.TreasureSpot_SetActorPosition, 1
 	.set import.Scene_PlayQueuedMusic, 1
 	.set import.Sound_PlaySong, 1

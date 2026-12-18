@@ -1,0 +1,703 @@
+{
+  "scenario": "R534 Lunpa connected decline and immediate key exchange",
+  "rom_sha256": "2488916b3b1689ca1cef8116dbf0900f04d4933f070209b08aa5e64f12d96d2e",
+  "elf_sha256": "a2db6ce2cf5771b16a4f40098519f30c2e349c47f9dcccc2dd17fa53b3b43f8e",
+  "scenario_sha256": "942969e5a5ce374a39ca81498b0e35c97175ee68c2615928d0f8f48acd8610fe",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LunpaFortressUpperFloor",
+    "entrance": 14,
+    "xz": [
+      264,
+      872
+    ],
+    "flags": [],
+    "clear": [
+      "0x941",
+      "0xf2e"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_LunpaFortressUpperFloor",
+          "flags": {
+            "0xf2e": 0
+          },
+          "item_count": {
+            "0xea": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xf2e": 0
+        },
+        "scene": 161,
+        "entrance": 14,
+        "sequence_result": 0,
+        "frame": 688,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 872.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "key-available"
+      },
+      "file": "key-available.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.16,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "interaction"
+      },
+      "file": "interaction.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "advance-1"
+      },
+      "file": "advance-1.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "advance-2"
+      },
+      "file": "advance-2.png"
+    },
+    {
+      "i": 11,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "advance-3"
+      },
+      "file": "advance-3.png"
+    },
+    {
+      "i": 13,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 14,
+      "step": {
+        "shot": "prompt-0"
+      },
+      "file": "prompt-0.png"
+    },
+    {
+      "i": 15,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 16,
+      "step": {
+        "shot": "prompt-1"
+      },
+      "file": "prompt-1.png"
+    },
+    {
+      "i": 17,
+      "step": {
+        "press": "B",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 18,
+      "step": {
+        "shot": "prompt-2"
+      },
+      "file": "prompt-2.png"
+    },
+    {
+      "i": 19,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 20,
+      "step": {
+        "shot": "left-key-behind"
+      },
+      "file": "left-key-behind.png"
+    },
+    {
+      "i": 21,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 20,
+        "wait": 0.8
+      },
+      "presses": 2
+    },
+    {
+      "i": 22,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xf2e": 0
+          },
+          "item_count": {
+            "0xea": 0
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xf2e": 0
+        },
+        "scene": 161,
+        "entrance": 14,
+        "sequence_result": 0,
+        "frame": 1336,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 871.5077667236328,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 23,
+      "step": {
+        "expect": {
+          "actor_near": {
+            "0": [
+              264,
+              868,
+              8
+            ]
+          },
+          "flags": {
+            "0x106": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x106": 0
+        },
+        "scene": 161,
+        "entrance": 14,
+        "sequence_result": 0,
+        "frame": 1336,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 871.5077667236328,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_near": {
+        "0": [
+          264.0,
+          871.5077667236328
+        ]
+      }
+    },
+    {
+      "i": 24,
+      "step": {
+        "shot": "key-still-available"
+      },
+      "file": "key-still-available.png"
+    },
+    {
+      "i": 25,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 26,
+      "step": {
+        "shot": "immediate-retry"
+      },
+      "file": "immediate-retry.png"
+    },
+    {
+      "i": 27,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "flags": {
+            "0x106": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x106": 0
+        },
+        "scene": 161,
+        "entrance": 14,
+        "sequence_result": 0,
+        "frame": 1433,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 792.4343566894531,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 8,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 29,
+      "step": {
+        "shot": "advance-1"
+      },
+      "file": "advance-1.png"
+    },
+    {
+      "i": 30,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 31,
+      "step": {
+        "shot": "advance-2"
+      },
+      "file": "advance-2.png"
+    },
+    {
+      "i": 32,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 33,
+      "step": {
+        "shot": "advance-3"
+      },
+      "file": "advance-3.png"
+    },
+    {
+      "i": 34,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 35,
+      "step": {
+        "shot": "prompt-0"
+      },
+      "file": "prompt-0.png"
+    },
+    {
+      "i": 36,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 37,
+      "step": {
+        "shot": "prompt-1"
+      },
+      "file": "prompt-1.png"
+    },
+    {
+      "i": 38,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 39,
+      "step": {
+        "shot": "select-member"
+      },
+      "file": "select-member.png"
+    },
+    {
+      "i": 40,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 41,
+      "step": {
+        "shot": "select-discard"
+      },
+      "file": "select-discard.png"
+    },
+    {
+      "i": 42,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 30,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 43,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xf2e": 1
+          },
+          "item_count": {
+            "0xea": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xf2e": 1
+        },
+        "scene": 161,
+        "entrance": 14,
+        "sequence_result": 0,
+        "frame": 1894,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 792.4343566894531,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 44,
+      "step": {
+        "shot": "key-collected"
+      },
+      "file": "key-collected.png"
+    },
+    {
+      "i": 45,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xf2e"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-45.png",
+      "file_saved": "save-done-45.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "4f47e767a118e84e80c5cc1e964ed283fed55b597478896599c034a70a61aff2",
+        "after_sha256": "89465e8459afaeb1c70c823e3c7f78fe5cfb8063bdfc6c29f7b192ac133de465",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              0,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              6,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "4f47e767a118e84e80c5cc1e964ed283fed55b597478896599c034a70a61aff2"
+        },
+        "file": "native-save-45.sav"
+      },
+      "saved_file": {
+        "scene": 161,
+        "flags": {
+          "0xf2e": 1
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 46,
+      "step": {
+        "reload": {
+          "scene": "SceneId_LunpaFortressUpperFloor",
+          "flags": {
+            "0xf2e": 1
+          },
+          "item_count": {
+            "0xea": 1
+          }
+        }
+      },
+      "input_save_sha256": "89465e8459afaeb1c70c823e3c7f78fe5cfb8063bdfc6c29f7b192ac133de465",
+      "state": {
+        "flags": {},
+        "scene": 161,
+        "entrance": 14,
+        "sequence_result": 0,
+        "frame": 628,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 792.4343566894531,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 47,
+      "step": {
+        "shot": "key-reloaded"
+      },
+      "file": "key-reloaded.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/r534/key-connected.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 161,
+    "entrance": 14,
+    "sequence_result": 0,
+    "frame": 580,
+    "x": 264.0,
+    "y": 0.0,
+    "z": 872.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 47,
+    "state": {
+      "flags": {},
+      "scene": 161,
+      "entrance": 14,
+      "sequence_result": 0,
+      "frame": 628,
+      "x": 264.0,
+      "y": 0.0,
+      "z": 792.4343566894531,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "4a98bc7a4aa7eb9a87c519d6c1e170b82a838e46c961ef51b19c8a99e1afb9ff",
+    "inputs": 116
+  }
+}

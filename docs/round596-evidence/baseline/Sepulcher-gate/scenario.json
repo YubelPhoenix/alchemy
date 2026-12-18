@@ -1,0 +1,59 @@
+{
+  "name": "Sepulcher-gate",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LowerWorld",
+    "entrance": 206,
+    "xz": [
+      8476,
+      4620
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xb13"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "outside"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.55,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF1",
+        "near": [
+          600,
+          600,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.4,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LowerWorld",
+        "near": [
+          8476,
+          4620,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

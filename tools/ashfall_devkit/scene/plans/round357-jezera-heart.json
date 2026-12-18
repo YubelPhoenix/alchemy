@@ -1,0 +1,96 @@
+{
+  "name": "SuhallaDesert_JezeraHeartExchange",
+  "doc": "Optional independent confrontation; Heart is a silhouette, Isaac is not Matthew; no identity disclosure or forced battle.",
+  "actors": [
+    "ACTOR_DESERT_BURGUNDY",
+    "ACTOR_DESERT_HEART",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_JEZERA_HEART_DESERT_MET",
+  "beats": [
+    {
+      "camera": [
+        440,
+        1200
+      ]
+    },
+    {
+      "face": "ACTOR_DESERT_HEART",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DESERT_HEART",
+      "msg": "MsgJezeraHeartHeart",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_DESERT_BURGUNDY",
+      "toward": "ACTOR_DESERT_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DESERT_BURGUNDY",
+      "msg": "MsgJezeraHeartJezera",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_DESERT_HEART",
+      "toward": "ACTOR_DESERT_BURGUNDY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DESERT_HEART",
+      "msg": "MsgJezeraHeartRetort",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_DESERT_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraHeartIsaac",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_DESERT_HEART",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DESERT_HEART",
+      "msg": "MsgJezeraHeartHeartReply",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_DESERT_BURGUNDY",
+      "toward": "ACTOR_DESERT_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DESERT_BURGUNDY",
+      "msg": "MsgJezeraHeartJezeraReply",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_DESERT_BURGUNDY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraHeartIsaacReply",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_DESERT_BURGUNDY",
+      "dir": "EAST",
+      "frames": 12
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

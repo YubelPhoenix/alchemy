@@ -1,0 +1,503 @@
+{
+  "schema": 2,
+  "id": "caer-vareth-regional-preview",
+  "map": "fab_caer_vareth",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "window-1",
+      "kind": "window",
+      "at": [
+        287,
+        269
+      ],
+      "radius": 5,
+      "layer": "field_palette",
+      "trigger": "ambient",
+      "priority": 90,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 1,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "window-2",
+      "kind": "window",
+      "at": [
+        496,
+        285
+      ],
+      "radius": 5,
+      "layer": "field_palette",
+      "trigger": "ambient",
+      "priority": 90,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 1,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "window-3",
+      "kind": "window",
+      "at": [
+        608,
+        285
+      ],
+      "radius": 5,
+      "layer": "field_palette",
+      "trigger": "ambient",
+      "priority": 90,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 1,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "window-4",
+      "kind": "window",
+      "at": [
+        224,
+        493
+      ],
+      "radius": 5,
+      "layer": "field_palette",
+      "trigger": "ambient",
+      "priority": 90,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 1,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "window-5",
+      "kind": "window",
+      "at": [
+        511,
+        493
+      ],
+      "radius": 5,
+      "layer": "field_palette",
+      "trigger": "ambient",
+      "priority": 90,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 1,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "window-6",
+      "kind": "window",
+      "at": [
+        63,
+        509
+      ],
+      "radius": 5,
+      "layer": "field_palette",
+      "trigger": "ambient",
+      "priority": 90,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 1,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "market-lantern-preview",
+      "kind": "lantern",
+      "at": [
+        290,
+        300
+      ],
+      "radius": 18,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 60,
+      "count": 1,
+      "phases": [
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "roof-smoke-preview",
+      "kind": "smoke",
+      "at": [
+        285,
+        256
+      ],
+      "radius": 20,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 3,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        160,
+        160,
+        160
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "evening-fireflies-preview",
+      "kind": "firefly",
+      "at": [
+        300,
+        328
+      ],
+      "radius": 30,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 4,
+      "phases": [
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "dust-reaction-preview",
+      "kind": "dust",
+      "at": [
+        280,
+        328
+      ],
+      "radius": 16,
+      "layer": "ground",
+      "trigger": "walk",
+      "priority": 50,
+      "count": 4,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        184,
+        144,
+        96
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "market-worldstate-preview",
+      "kind": "quest_visual",
+      "at": [
+        280,
+        328
+      ],
+      "radius": 15,
+      "layer": "behind_actors",
+      "trigger": "quest",
+      "priority": 70,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      },
+      "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+    },
+    {
+      "id": "water-reaction-preview",
+      "kind": "ripple",
+      "at": [
+        320,
+        320
+      ],
+      "radius": 16,
+      "layer": "ground",
+      "trigger": "water",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        96,
+        176,
+        208
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "square-candle-cue",
+      "kind": "lantern",
+      "at": [
+        248,
+        120
+      ],
+      "radius": 18,
+      "layer": "behind_actors",
+      "trigger": "event",
+      "priority": 85,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      },
+      "event": "Northroad_CaerVarethSquareExchange"
+    },
+    {
+      "id": "fountain-sound-candidate",
+      "kind": "soundscape",
+      "at": [
+        320,
+        320
+      ],
+      "radius": 48,
+      "layer": "audio",
+      "trigger": "ambient",
+      "priority": 30,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 1,
+        "work": 3
+      },
+      "song": "SE_AMBIENT_WATER"
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Existing exact window masks; all other placements are candidate overlays and need art/collision review."
+}

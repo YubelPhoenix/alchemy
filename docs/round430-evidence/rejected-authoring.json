@@ -1,0 +1,87 @@
+{
+  "status": "detached_static_pass",
+  "map": "fab_caer_vareth",
+  "map_row": 280,
+  "slot": 207,
+  "windows": 6,
+  "emissive_pixels": 404,
+  "new_tiles": 10,
+  "new_metatiles": 12,
+  "changed_cells": 12,
+  "day_pixel_identical": true,
+  "mask_exact": true,
+  "collision_metadata_identical": true,
+  "additional_sprite_slots": 0,
+  "additional_blend_layers": 0,
+  "shared_dependencies": {
+    "games/tbs/src/map/fab_caer_vareth/metatiles.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/shapes.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/map.txt": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/tileset_anims.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/blend.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/palette.png": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/tiles_a.png": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/tiles_b.png": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/tiles_c.png": [
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_d.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ]
+  },
+  "source_commit": "9242cedb871c5c31c2f7875e5df618df088ed551",
+  "runtime": "not registered or compiled; explicit palette policy and Claude coordination required",
+  "files": {
+    "Night.png": "50e67707cdbbf65d401d3c7cdeee76b4a40eb31dcbb8c4269696216fe9ddd784",
+    "tiles_a.png": "1f604b53524095d0449a1f151fd4e548413ecd9756043f6c8366245000b29d8b",
+    "Sunset.png": "fb7df30c6c016821d4b33e285e9a8c6605fc09b881c33cb71ceb08fd43d3ecec",
+    "tiles_c.png": "c5f1b2e073dd58552d65c105cb9b6de93f776199b719cc0cc82dddb0a549d3ca",
+    "Original.png": "68a849aae7d61db47ce36685e20ec099cfab566f6f848b1306f9c802382013d3",
+    "Mask.png": "1f32c05883a2613775fbd5410ce602206bd2a17f76c143e1284ffe2e30b20476",
+    "tiles_b.png": "c3a27bdfaa2865fa2a16f7f7a1ecaa41dac2f20bd93adfa05036dcda51f11054",
+    "map.txt": "c252b93f8d362cfbac7eef819a4f3294ab2c683ed5a57d7e73040e10a415674a",
+    "Day.png": "68a849aae7d61db47ce36685e20ec099cfab566f6f848b1306f9c802382013d3",
+    "metatiles.tsv": "68b4dfe049c9551ab1d6c3c62e6ab00aabf487b613223757753d8a55b76ae715",
+    "Dawn-midpoint.png": "1b4db1e1163e1673147fb532ddfaf3460adbf8b8e4ef61da3f5bc8097174a222",
+    "palette.png": "594a0c5f855167e665218445aa7fd1df2d333c48d92fd7a2ab7ef8489140908e"
+  },
+  "mode": "local_light",
+  "light_slots": {
+    "205": [
+      184,
+      192,
+      200
+    ],
+    "206": [
+      168,
+      168,
+      168
+    ],
+    "207": [
+      200,
+      216,
+      216
+    ]
+  }
+}

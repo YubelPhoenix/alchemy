@@ -4,6 +4,8 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "another_vale.h"
+#include "ashfall_day_night.h"
 
 /// Runs each frame of a battle. In a link battle it first checks the link:
 /// a connection lost for more than LINK_MAX_MISSED_FRAMES frames, or a
@@ -37,6 +39,10 @@ void BattleCamera_Update(void) {
   s32 *focus;
   s16 delta;
   u32 linkId;
+
+#if ASHFALL_DAY_NIGHT
+  AshfallBattle_PrepareAmbient(battle, view);
+#endif
 
   // The link check: a missed frame counts only while the link is down, and
   // any frame with it up resets the count.
@@ -104,6 +110,9 @@ void BattleIntro_AnnounceEncounter(s32 enemyCount) {
   s32 announced;
 
   battle = gBattleWork;
+  // The prologue announces no one.
+  if (AnotherVale_IsBattle())
+    return;
   MessageArgument_ClearAllFar();
   BattleEnemy_List(enemies);
 

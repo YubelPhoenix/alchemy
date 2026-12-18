@@ -1,0 +1,29 @@
+{
+  "name": "Suhalla Ash Jenna victory",
+  "ledger": [
+    {
+      "step": 0,
+      "coins_before": 0,
+      "coins_after": 2000,
+      "levels": {
+        "Isaac": 20,
+        "Garet": 19,
+        "Ivan": 19,
+        "Mia": 20
+      },
+      "enemy": 0,
+      "defeats": 1,
+      "xp_each": 9000,
+      "nominal_coin_gain": 2000,
+      "coin_gain": 2000
+    }
+  ],
+  "coins": 2000,
+  "party_xp": {
+    "Isaac": 29000,
+    "Garet": 29000,
+    "Ivan": 29000,
+    "Mia": 29000
+  },
+  "problems": []
+}

@@ -1,0 +1,148 @@
+{
+  "scenario": "R474 isolated powered instruments diagnostic",
+  "rom_sha256": "11fc447920dc0ff409bf5b18ae6b02422c1d4bf51968f6bce101b7f09b966cc2",
+  "elf_sha256": "e490642328fcae40d8fa60ece2241820e325e8b8e433479160ae868e5d549bbe",
+  "scenario_sha256": "e709fb11ffb5d848aca7cb2e6d36f52273e574666f2131075e43e6b537011607",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryAscent",
+    "entrance": 1,
+    "xz": [
+      392,
+      232
+    ],
+    "flags": [
+      "0xcea",
+      "0xb94"
+    ],
+    "clear": [
+      "0xbd5"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_ObservatoryAscent",
+          "flags": {
+            "0xb94": 1
+          },
+          "height": [
+            0,
+            1
+          ]
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb94": 1
+        },
+        "scene": 285,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 604,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "powered-floor"
+      },
+      "file": "powered-floor.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/scenarios/pass459/round474/powered.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 285,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 392.0,
+    "y": 0.0,
+    "z": 232.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 1,
+    "state": {
+      "flags": {},
+      "scene": 285,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 604,
+      "x": 392.0,
+      "y": 0.0,
+      "z": 232.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "79dab9834e7b02e77660aebe1c548c46d1ce7d0cb3f6fdaf28d30024e34e8679",
+    "inputs": 30
+  }
+}

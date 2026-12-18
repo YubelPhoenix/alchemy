@@ -1,0 +1,35 @@
+{
+  "name": "KalayTolbiDocks_AjaGateDialogue",
+  "doc": "Pre-boarding gate, inside the existing ticket event. Branch for prior introduction handled by caller.",
+  "actors": [
+    "ACTOR_KALAY_AJA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_KALAY_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_KALAY_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_KALAY_AJA",
+      "msg": "MsgAjaKalayGateDemand",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAjaKalayGateIsaac",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_KALAY_AJA",
+      "msg": "MsgAjaKalayGateThreat",
+      "window": "above"
+    }
+  ]
+}

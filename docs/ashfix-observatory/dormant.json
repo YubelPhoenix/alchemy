@@ -1,0 +1,150 @@
+{
+  "scenario": "observatory-dormant-control",
+  "rom_sha256": "6daf059d4df6a7a6a3469fe68091ca9a7725e7b5d2a92ddc8ec969676803499c",
+  "elf_sha256": "5b2f6236f70076084c573f72ddf3adc4998a0cd68c76fc54573446bd46485d84",
+  "scenario_sha256": "a04b549a5bc859fe133948243b040dbe16b04260693a0be8e86a3f2d61202161",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryAscent",
+    "entrance": 1,
+    "xz": [
+      392,
+      232
+    ],
+    "flags": [
+      "0xcea",
+      "0x901"
+    ],
+    "clear": [
+      "0xb94",
+      "0xbd5",
+      "0x21"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_ObservatoryAscent",
+          "flags": {
+            "0xb94": 0
+          },
+          "height": [
+            0,
+            1
+          ]
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb94": 0
+        },
+        "scene": 285,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 605,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 599,
+        "ppMax": 112,
+        "hp": 599,
+        "pp": 112,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "dormant-floor"
+      },
+      "file": "dormant-floor.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/workspace/scratch/0d37de3479f7/clean-ash17/dormant19.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 285,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 392.0,
+    "y": 0.0,
+    "z": 232.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 599,
+    "ppMax": 112,
+    "hp": 599,
+    "pp": 112,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 1,
+    "state": {
+      "flags": {},
+      "scene": 285,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 605,
+      "x": 392.0,
+      "y": 0.0,
+      "z": 232.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 599,
+      "ppMax": 112,
+      "hp": 599,
+      "pp": 112,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "7d5e7e00428a50b78220410e613a7595b9c248e3aaebc9937b9e588438de8aab",
+    "inputs": 30
+  }
+}

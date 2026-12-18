@@ -33,7 +33,7 @@ enum{FLAG_WEYARD_GOMA_BRIDGE_REWARDED,FLAG_KOLIMA_CURSE_LIFTED,FLAG_WEYARD_ASH_T
 static int f[5],full,adds,starts,ends,msg,cargo;
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;}
-static int PartyInventory_Add(int i){assert(i==ITEM_NUT);if(full)return -1;adds++;return 0;}
+static int PartyInventory_GiveItem(int i,int unused){assert(i==ITEM_NUT&&!unused);if(full)return -1;adds++;return 0;}
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
 static void Event_SetMessageId(int m){msg=m;}static void Event_ShowMessageAndWait(int a,int v){assert((a==ACTOR_YOUNG_MAN_WELCOME||a==ACTOR_PARTY_LEADER)&&!v);if(a==ACTOR_PARTY_LEADER)cargo++;}
 '''+ 'enum{'+','.join(msgs)+'};\n'+code+'''

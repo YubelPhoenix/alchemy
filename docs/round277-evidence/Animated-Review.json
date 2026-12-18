@@ -1,0 +1,152 @@
+{
+  "status": "detached-static-pass",
+  "row": 297,
+  "map": "FabEditorCapitalReview",
+  "private_resources": [
+    "palette.png",
+    "tiles_a.png",
+    "tiles_b.png",
+    "tiles_c.png",
+    "tiles_d.png"
+  ],
+  "encoded": {
+    "metatiles.delta1.lz": {
+      "source_sha256": "23a81e8c45a58901d3b18ef6a25c54b19ec6f0c1116683dfb443fa4e6cb3dcb9",
+      "encoded_sha256": "8a7d5624329ff3fd7a286e86600a07ff3532e9ede9ada7e48ba7f4241eae499a",
+      "bytes": 1614
+    },
+    "shapes.table.lz": {
+      "source_sha256": "bb0e93146f8d034367609f0544ad0c61ba1542b62f8b25c9613e2be28d51f264",
+      "encoded_sha256": "02d27b9609427f1032f6b347e199908b2a2008728c0661145a47f31f57c76425",
+      "bytes": 58
+    },
+    "map.grid.lz": {
+      "source_sha256": "5a272bc072491bdfe7a5b2a702657b8fec186b842de9644d47ee6a7b0a47748f",
+      "encoded_sha256": "86d8e6ea38e72e2abf409addac7e9d8702a0a7251eab7816cb1fb6409c0749dc",
+      "bytes": 3268
+    },
+    "tileset_anims.script.lz": {
+      "source_sha256": "eca4d87459384364854add614f0ef2fdaec5fd0e6c1ace9c9383c3905ada27ac",
+      "encoded_sha256": "9a0e07293885c6fa031121b9f2cc8d3ce3b58873c778d82a6c4ae4a6ed64087e",
+      "bytes": 386
+    },
+    "palette.gbapal.lz": {
+      "source_sha256": "a4d55db804d4fd6f3c375e32ff79b16d012c833b23682c8c242e00d68e78f208",
+      "encoded_sha256": "64bb4927bacfea1c3df3c95961ca41cc2b0179f1e82cfb7e5afd701360280e2f",
+      "bytes": 410
+    },
+    "tiles_a.4bpp.mtf": {
+      "source_sha256": "4b18b78b2e47c4bfda57a3fd9a449fa697302e5e7cd3135ce446794cd7e8327f",
+      "encoded_sha256": "6eafe0469f34546bb7fce0bf3c8fa51719a4187f249f37052be27a456d10b770",
+      "bytes": 10363
+    },
+    "tiles_b.4bpp.mtf": {
+      "source_sha256": "623cf2a187ed448e517be14103feb8e39d2776ddaed75335132f54068731ef91",
+      "encoded_sha256": "ad48a454ddb576d1ca3ade60fae1ce40e8bc4fc3898e90341156d82ee7e77519",
+      "bytes": 319
+    },
+    "tiles_c.4bpp.mtf": {
+      "source_sha256": "623cf2a187ed448e517be14103feb8e39d2776ddaed75335132f54068731ef91",
+      "encoded_sha256": "ad48a454ddb576d1ca3ade60fae1ce40e8bc4fc3898e90341156d82ee7e77519",
+      "bytes": 319
+    },
+    "tiles_d.4bpp.mtf": {
+      "source_sha256": "824899b162485678532ac8a22a64957ed739f9e91b3921efee4c790ba0d59bb0",
+      "encoded_sha256": "224ed1081e2ce4e5c832d9356d315934ddd4eebbad5f353ad6e0a9a3fb875c9d",
+      "bytes": 1582
+    }
+  },
+  "grid_records": 16384,
+  "raw_grid_equal": true,
+  "editor_pixels_equal": true,
+  "exact_noop_source_restored": true,
+  "nested_alderwatch": [
+    "Alderwatch_Exterior",
+    "Alderwatch_east_home",
+    "Alderwatch_hall",
+    "Alderwatch_inn",
+    "Alderwatch_item_shop",
+    "Alderwatch_south_home",
+    "Alderwatch_weapon_shop",
+    "Alderwatch_west_home"
+  ],
+  "registered_changes": [
+    "games/tbs/objects.tsv",
+    "games/tbs/src/field/maps.c",
+    "games/tbs/src/map/fab_editor_capital_review/map.s",
+    "games/tbs/src/map/fab_editor_capital_review/map.txt",
+    "games/tbs/src/map/fab_editor_capital_review/metatiles.tsv",
+    "games/tbs/src/map/fab_editor_capital_review/palette.png",
+    "games/tbs/src/map/fab_editor_capital_review/shapes.tsv",
+    "games/tbs/src/map/fab_editor_capital_review/tiles_a.png",
+    "games/tbs/src/map/fab_editor_capital_review/tiles_b.png",
+    "games/tbs/src/map/fab_editor_capital_review/tiles_c.png",
+    "games/tbs/src/map/fab_editor_capital_review/tiles_d.png",
+    "games/tbs/src/map/fab_editor_capital_review/tileset_anims.tsv",
+    "games/tbs/src/system/resource/directory.s"
+  ],
+  "diagnostic_block_edit": {
+    "at": [
+      0,
+      0
+    ],
+    "old": 87,
+    "new": 88,
+    "changed_records": 1
+  },
+  "animation": {
+    "editor_editable": false,
+    "simulation": {
+      "ticks": 60,
+      "channelScanEnd": 434,
+      "earlyScanEnd": false,
+      "channels": 5,
+      "pausedChannels": [],
+      "frameCopies": 160,
+      "writtenTiles": 28,
+      "changedTiles": 27,
+      "channelState": [
+        {
+          "channel": 0,
+          "start": 1,
+          "cursor": 257,
+          "timer": 0,
+          "paused": false
+        },
+        {
+          "channel": 1,
+          "start": 259,
+          "cursor": 283,
+          "timer": 0,
+          "paused": false
+        },
+        {
+          "channel": 2,
+          "start": 309,
+          "cursor": 325,
+          "timer": 0,
+          "paused": false
+        },
+        {
+          "channel": 3,
+          "start": 343,
+          "cursor": 391,
+          "timer": 0,
+          "paused": false
+        },
+        {
+          "channel": 4,
+          "start": 393,
+          "cursor": 433,
+          "timer": 0,
+          "paused": false
+        }
+      ]
+    },
+    "compiled": true
+  },
+  "independent_registry_verified": true,
+  "independent_render_missing": 0,
+  "native_verified": false,
+  "gameplay_installed": false
+}

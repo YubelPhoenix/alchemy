@@ -1,0 +1,12 @@
+   0.0s  camera pans to [288, 448]
+   0.0s  face ACTOR_MIA toward=ACTOR_WEYARD_KEGARE frames=8
+   0.0s  face ACTOR_WEYARD_KEGARE toward=ACTOR_MIA frames=8
+   0.0s  anim ACTOR_MIA name=SHAKE_HEAD
+   0.0s  ACTOR_MIA says MsgWeyardXianMiaNameClaim
+   2.5s  wait 16 frames
+   2.8s  face ACTOR_WEYARD_KEGARE toward=ACTOR_PARTY_LEADER frames=12
+   2.8s  ACTOR_WEYARD_KEGARE says MsgWeyardXianKegareNameClaim
+   5.3s  wait 20 frames
+   5.6s  face ACTOR_WEYARD_KEGARE toward=ACTOR_MIA frames=8
+   5.6s  camera back to the leader
+about 5.6 s; ok

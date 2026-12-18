@@ -1,0 +1,8 @@
+tools/out/ags-graphics games/tbs/src/graphics/monster/kegare.png games/tbs/src/graphics/monster/kegare.frames.lz
+arm-none-eabi-as --defsym TBS_EDITION_EN=1 -Iout/tbs-en -mcpu=arm7tdmi -mthumb-interwork -o out/tbs-en/obj/games/tbs/src/graphics/ui/icons.o games/tbs/src/graphics/ui/icons.s
+arm-none-eabi-as --defsym TBS_EDITION_EN=1 -Iout/tbs-en -mcpu=arm7tdmi -mthumb-interwork -o out/tbs-en/obj/games/tbs/src/graphics/monster/monster.o games/tbs/src/graphics/monster/monster.s
+Weyard/Rift/Alderwatch layout: 1815 messages, 2194 pages, maximum width 27; 0 violations
+python3 tools/dark_story/check_heart_canon.py games/tbs/text/en.po
+Heart/??? canon guard: 280 protected messages, 0 violations
+make[1]: *** [Makefile:119: games/tbs/src/graphics/sprite/sprites.spriteblocks] Terminated
+make: *** [Makefile:47: tbs-en] Terminated

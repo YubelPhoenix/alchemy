@@ -1,0 +1,3067 @@
+{
+  "round": 250,
+  "base": "c6076dfdf9",
+  "scenarios": [
+    {
+      "scenario": "decline-retry",
+      "report_sha256": "1eb6107405ac72985d2ad495bf5ad74d8c767e3fbf3635c043aa8ac76863c47a",
+      "route_sha256": "b0fca76377f245647d08f5ea885ab38889cf7da30a981803fe9b93331f8270d0",
+      "status": "passed",
+      "steps": 26,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "veylan-freight-yard",
+      "report_sha256": "628542702fdeead3f43388dc85b63b87684a71178deecf1762fd4e6a765b6d5d",
+      "route_sha256": "a2873de0bee93b0e8e1c5c945596be823abe32a8650b1cf20ee9b58dfdd5ef5c",
+      "status": "passed",
+      "steps": 31,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "veylan-functional-berth-owned",
+      "report_sha256": "ab2231ad5764a1d8b14e46eaeafd5a882c90a1c38f3fa47e378c558a1e1aa488",
+      "route_sha256": "3610ee87b9bbb3f41412e80e3814797605f2e92197abc6572b4607dac44c685d",
+      "status": "passed",
+      "steps": 37,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "veylan-garden-finish",
+      "report_sha256": "4e63ccea492ee0d021e0130a3a442a594e76a4045c3e2c9c4e0e38ee077c593f",
+      "route_sha256": "390ecafeb445dd17859fd468082103a64f2a3e4808e913a047b80cd99680b3b3",
+      "status": "passed",
+      "steps": 27,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "veylan-lodging-roundtrip",
+      "report_sha256": "1b75c8f0dde0705ba1199fd4727a9e555c274769fa27b75ada2ff795ec7c6186",
+      "route_sha256": "a7d27423f0a62f0f6288ce9cb3a004ae238b6755a7edf78c607328d33ad90276",
+      "status": "passed",
+      "steps": 30,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "veylan-pier-boundaries",
+      "report_sha256": "644aa2a5a0a5bc0588b70b2b7302207912e33896002af1ee9f14ebc2a1e523b3",
+      "route_sha256": "b6f55b96db8a54a37c4168530e4b296637e445e577844376d5c2dece7ca04c58",
+      "status": "passed",
+      "steps": 11,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      }
+    },
+    {
+      "scenario": "veylan-redesign-netmaker",
+      "report_sha256": "223551b41cdffed00c8b65aac3598180ce716f5aabfb31a9df6878bf8d731c9e",
+      "route_sha256": "d12a43539fcac458fe1ce1b2f334ebab0a67e24c2f2511cfbbf595eb0accf938",
+      "status": "passed",
+      "steps": 10,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      }
+    },
+    {
+      "scenario": "veylan-redesign-pilothome",
+      "report_sha256": "d71fd9c595d29d4817865fada9aee543f0a142907d81cb9e06f71cdcf4cdebf0",
+      "route_sha256": "7c837dedece530c90b0f8f67653fb357cc21261c96d4ac4d1775d7246ae12325",
+      "status": "passed",
+      "steps": 14,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    },
+    {
+      "scenario": "veylan-redesign-quayhome",
+      "report_sha256": "ff90715846573a23ae3e6511cab6ef45d8f94aaa730126dbef974f70fc79441c",
+      "route_sha256": "0ebbf6ef55277d18308061bade4f82072d7a64d5a31ac141cd522ddf669439f0",
+      "status": "passed",
+      "steps": 10,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      }
+    },
+    {
+      "scenario": "veylan-register-roundtrip",
+      "report_sha256": "7998acc149a09ee972e3d06a5557661b799d39310d5af519cd24cb942b00fbf7",
+      "route_sha256": "2529728a574899c7c85781e97e118c00de8a6ed5d2585559c92ac501a79899d2",
+      "status": "passed",
+      "steps": 84,
+      "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+      "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      }
+    }
+  ],
+  "steps": 280,
+  "probes": [
+    {
+      "report_sha256": "e053f0a12baa809df111d17e530c26b5f789f9c145dc5b84ecb3f2e79b67693d",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "4093e951e5625f989b6dcd1b706b5fb62af6d974628a94a910742ef27c69a47e",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-15-13-S": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              246,
+              216
+            ],
+            "results": [
+              "blocked",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            15,
+            13
+          ],
+          "dir": "S",
+          "start_obs": [
+            248.0,
+            216.0
+          ],
+          "observed_end": [
+            248.46188354492188,
+            216.956787109375
+          ],
+          "observed_cell": [
+            15,
+            13
+          ],
+          "enters": false,
+          "trace": [
+            [
+              248.46188354492188,
+              216.956787109375
+            ],
+            [
+              248.46188354492188,
+              216.956787109375
+            ],
+            [
+              248.46188354492188,
+              216.956787109375
+            ]
+          ],
+          "screenshot": "yard-15-13-S.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "a9973e49ed6ba5f53de75297801667135dba55c76eeab105a00989b2ff1af4bb",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "1ba6e75037630bed1a7ae01325aec6e402ac3b4251a48764f55069310bcdd112",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-14-13-SE": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              232,
+              216
+            ],
+            "results": [
+              "blocked"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            14,
+            13
+          ],
+          "dir": "SE",
+          "start_obs": [
+            232.0,
+            216.0
+          ],
+          "observed_end": [
+            232.0,
+            216.0
+          ],
+          "observed_cell": [
+            14,
+            13
+          ],
+          "enters": false,
+          "trace": [
+            [
+              232.0,
+              216.0
+            ],
+            [
+              232.0,
+              216.0
+            ],
+            [
+              232.0,
+              216.0
+            ]
+          ],
+          "screenshot": "yard-14-13-SE.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "2fb1b7ccc69e12fefd24eca27162f7497921b7ed42dd7a6225df412dc133f3b3",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "56d888878ecf8822c7dc234f8037678b2a23e682bd2cc1723c77ab2215e97a42",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-16-13-S": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              262,
+              216
+            ],
+            "results": [
+              "blocked",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            16,
+            13
+          ],
+          "dir": "S",
+          "start_obs": [
+            264.0,
+            216.0
+          ],
+          "observed_end": [
+            261.6899719238281,
+            216.956787109375
+          ],
+          "observed_cell": [
+            16,
+            13
+          ],
+          "enters": false,
+          "trace": [
+            [
+              261.6899719238281,
+              216.956787109375
+            ],
+            [
+              261.6899719238281,
+              216.956787109375
+            ],
+            [
+              261.6899719238281,
+              216.956787109375
+            ]
+          ],
+          "screenshot": "yard-16-13-S.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "47cd66c74707094a17da09963b6fd30a3d5f261d20b14ea1c9e9b528eb185606",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "167095046d07934e4b2ea9ec65419e11e8c06718ea1b9e4720171d312831b27e",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-17-13-SW": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              258,
+              217
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            17,
+            13
+          ],
+          "dir": "SW",
+          "start_obs": [
+            280.0,
+            216.0
+          ],
+          "observed_end": [
+            247.57118225097656,
+            218.02134704589844
+          ],
+          "observed_cell": [
+            15,
+            13
+          ],
+          "enters": null,
+          "trace": [
+            [
+              271.04930114746094,
+              218.02134704589844
+            ],
+            [
+              260.54840087890625,
+              218.02134704589844
+            ],
+            [
+              250.04750061035156,
+              218.02134704589844
+            ],
+            [
+              247.57118225097656,
+              218.02134704589844
+            ],
+            [
+              247.57118225097656,
+              218.02134704589844
+            ],
+            [
+              247.57118225097656,
+              218.02134704589844
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "4fee8ad1e520deba4539aac50197fc4cba409a42be7c64484d78b316d6b859ce",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "7f69b7a17d6633c79f12821562c439306e7c422548861a2842e0049eac042ab4",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-15-16-N": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              248,
+              262
+            ],
+            "results": [
+              "blocked",
+              "clear"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            15,
+            16
+          ],
+          "dir": "N",
+          "start_obs": [
+            248.0,
+            264.0
+          ],
+          "observed_end": [
+            249.14773559570312,
+            263.27459716796875
+          ],
+          "observed_cell": [
+            15,
+            16
+          ],
+          "enters": false,
+          "trace": [
+            [
+              249.14773559570312,
+              263.27459716796875
+            ],
+            [
+              249.14773559570312,
+              263.27459716796875
+            ],
+            [
+              249.14773559570312,
+              263.27459716796875
+            ]
+          ],
+          "screenshot": "yard-15-16-N.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "06a7bc828ae58e2afb96f044ad061d19f72d2b04db15c8a5749fe6ef9f1dd1e5",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "b8e905181413aba1260fd8845a7634b6dd432e3ae2a4a8179ff50f2b30cb210b",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-14-16-NE": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              253,
+              262
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            14,
+            16
+          ],
+          "dir": "NE",
+          "start_obs": [
+            232.0,
+            264.0
+          ],
+          "observed_end": [
+            301.91552734375,
+            231.1284942626953
+          ],
+          "observed_cell": [
+            18,
+            14
+          ],
+          "enters": null,
+          "trace": [
+            [
+              240.95037841796875,
+              261.97837829589844
+            ],
+            [
+              251.45115661621094,
+              261.97837829589844
+            ],
+            [
+              261.9519348144531,
+              261.97837829589844
+            ],
+            [
+              272.21527099609375,
+              260.83021545410156
+            ],
+            [
+              279.6403350830078,
+              253.40478515625
+            ],
+            [
+              287.0653991699219,
+              245.97935485839844
+            ],
+            [
+              294.49046325683594,
+              238.55392456054688
+            ],
+            [
+              301.91552734375,
+              231.1284942626953
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "d13556810bd44e7d3d60ef4a6bb166241c5f5150bb4bb58ecd775c78c08e3eef",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "d560203e2d1a2f8687dd72caf92090dbb35569ab952ecd0ba302ab5a130e3ea8",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-16-16-N": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              264,
+              262
+            ],
+            "results": [
+              "blocked",
+              "clear"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            16,
+            16
+          ],
+          "dir": "N",
+          "start_obs": [
+            264.0,
+            264.0
+          ],
+          "observed_end": [
+            265.1477355957031,
+            263.27459716796875
+          ],
+          "observed_cell": [
+            16,
+            16
+          ],
+          "enters": false,
+          "trace": [
+            [
+              265.1477355957031,
+              263.27459716796875
+            ],
+            [
+              265.1477355957031,
+              263.27459716796875
+            ],
+            [
+              265.1477355957031,
+              263.27459716796875
+            ]
+          ],
+          "screenshot": "yard-16-16-N.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "2b48c9d8bf63722aebf3d7c3b30c338790368f1f0a73195c5230140e993cc2b5",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "5950bae34fdf0e760aaa3de2f3dcef3714c627e46ce1e9b481d0cd74914d5513",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-17-16-NW": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              278,
+              242
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            17,
+            16
+          ],
+          "dir": "NW",
+          "start_obs": [
+            280.0,
+            264.0
+          ],
+          "observed_end": [
+            247.45506286621094,
+            193.8676300048828
+          ],
+          "observed_cell": [
+            15,
+            12
+          ],
+          "enters": null,
+          "trace": [
+            [
+              277.97837829589844,
+              255.04930114746094
+            ],
+            [
+              277.97837829589844,
+              244.54840087890625
+            ],
+            [
+              277.97837829589844,
+              234.04750061035156
+            ],
+            [
+              276.83021545410156,
+              223.78399658203125
+            ],
+            [
+              269.40478515625,
+              216.3585662841797
+            ],
+            [
+              261.97935485839844,
+              208.93313598632812
+            ],
+            [
+              254.55392456054688,
+              201.50770568847656
+            ],
+            [
+              247.45506286621094,
+              193.8676300048828
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "45c94ab3c972551686ebe442055a5980ad30fd77ca3b34dffc8b55cad81099ff",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "63a73956b35d8c898aa50568b186a85281866b2d04e087eeaad88f7ab1070fc0",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-21-17-S": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              342,
+              280
+            ],
+            "results": [
+              "blocked",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            21,
+            17
+          ],
+          "dir": "S",
+          "start_obs": [
+            344.0,
+            280.0
+          ],
+          "observed_end": [
+            341.6899719238281,
+            280.956787109375
+          ],
+          "observed_cell": [
+            21,
+            17
+          ],
+          "enters": false,
+          "trace": [
+            [
+              341.6899719238281,
+              280.956787109375
+            ],
+            [
+              341.6899719238281,
+              280.956787109375
+            ],
+            [
+              341.6899719238281,
+              280.956787109375
+            ]
+          ],
+          "screenshot": "yard-21-17-S.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "ea3aea5fd1199d51ee7eca31de1fcce5b1a9012dddbad65f973c1bfd3121878c",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "8b779c030ee020de85f515934e01bf9ca5e3257fb69d359c225ed0d11acea47f",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-20-17-SE": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              329,
+              301
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            20,
+            17
+          ],
+          "dir": "SE",
+          "start_obs": [
+            328.0,
+            280.0
+          ],
+          "observed_end": [
+            356.61412048339844,
+            345.65997314453125
+          ],
+          "observed_cell": [
+            22,
+            21
+          ],
+          "enters": null,
+          "trace": [
+            [
+              330.02134704589844,
+              288.95037841796875
+            ],
+            [
+              330.02134704589844,
+              299.45115661621094
+            ],
+            [
+              330.02134704589844,
+              309.9519348144531
+            ],
+            [
+              331.16941833496094,
+              320.21527099609375
+            ],
+            [
+              338.594482421875,
+              327.6403350830078
+            ],
+            [
+              346.01954650878906,
+              335.0653991699219
+            ],
+            [
+              353.4446105957031,
+              342.49046325683594
+            ],
+            [
+              356.61412048339844,
+              345.65997314453125
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "616655c4f27453d526ae134f6f2bcf685e21051086dc3bf85048f543b1b1932c",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "1faa6b7b8dcbbf82fd3c00cf41695de3aea1c4de23ce2b16ea78cff8d6a9f929",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-22-17-S": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              358,
+              280
+            ],
+            "results": [
+              "blocked",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            22,
+            17
+          ],
+          "dir": "S",
+          "start_obs": [
+            360.0,
+            280.0
+          ],
+          "observed_end": [
+            357.6899719238281,
+            280.956787109375
+          ],
+          "observed_cell": [
+            22,
+            17
+          ],
+          "enters": false,
+          "trace": [
+            [
+              357.6899719238281,
+              280.956787109375
+            ],
+            [
+              357.6899719238281,
+              280.956787109375
+            ],
+            [
+              357.6899719238281,
+              280.956787109375
+            ]
+          ],
+          "screenshot": "yard-22-17-S.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "701782a24c0989c0f74881bef81e98896dda18affa8e71670d1ba93a46aa1c16",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "d3f60364b184375e5d2f7cbb3217a5b0e8d2df0bc176bd45f20c0c3b41a0874b",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-23-17-SW": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              354,
+              281
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            23,
+            17
+          ],
+          "dir": "SW",
+          "start_obs": [
+            376.0,
+            280.0
+          ],
+          "observed_end": [
+            306.082275390625,
+            312.8696746826172
+          ],
+          "observed_cell": [
+            19,
+            19
+          ],
+          "enters": null,
+          "trace": [
+            [
+              367.04930114746094,
+              282.02134704589844
+            ],
+            [
+              356.54840087890625,
+              282.02134704589844
+            ],
+            [
+              346.04750061035156,
+              282.02134704589844
+            ],
+            [
+              335.78399658203125,
+              283.16941833496094
+            ],
+            [
+              328.3585662841797,
+              290.594482421875
+            ],
+            [
+              320.9331359863281,
+              298.01954650878906
+            ],
+            [
+              313.50770568847656,
+              305.4446105957031
+            ],
+            [
+              306.082275390625,
+              312.8696746826172
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "26f2ecce181f3845a65016d7def5d49dc32b5f374a751b12709ec812f695632e",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "784119392f5e2f61591889c23441a3f01fecab250536f1e7ab8443ee307905a2",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-21-20-N": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              344,
+              326
+            ],
+            "results": [
+              "blocked",
+              "clear"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            21,
+            20
+          ],
+          "dir": "N",
+          "start_obs": [
+            344.0,
+            328.0
+          ],
+          "observed_end": [
+            345.1477355957031,
+            327.27459716796875
+          ],
+          "observed_cell": [
+            21,
+            20
+          ],
+          "enters": false,
+          "trace": [
+            [
+              345.1477355957031,
+              327.27459716796875
+            ],
+            [
+              345.1477355957031,
+              327.27459716796875
+            ],
+            [
+              345.1477355957031,
+              327.27459716796875
+            ]
+          ],
+          "screenshot": "yard-21-20-N.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "c23ab834315a0392eab715f228107eb731e2454f97b4cf90516ee6d5dd1af8a0",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "ebe08065633e6bd9bc5bf7cf7afac9148161de50dc2a6f098291e5b41c26292d",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-20-20-NE": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              349,
+              326
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            20,
+            20
+          ],
+          "dir": "NE",
+          "start_obs": [
+            328.0,
+            328.0
+          ],
+          "observed_end": [
+            376.83155822753906,
+            286.2483825683594
+          ],
+          "observed_cell": [
+            23,
+            17
+          ],
+          "enters": null,
+          "trace": [
+            [
+              336.95037841796875,
+              325.97837829589844
+            ],
+            [
+              347.45115661621094,
+              325.97837829589844
+            ],
+            [
+              357.9519348144531,
+              325.97837829589844
+            ],
+            [
+              368.21527099609375,
+              324.83021545410156
+            ],
+            [
+              375.6403350830078,
+              317.40478515625
+            ],
+            [
+              376.83155822753906,
+              307.25018310546875
+            ],
+            [
+              376.83155822753906,
+              296.74928283691406
+            ],
+            [
+              376.83155822753906,
+              286.2483825683594
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "766466471c2157de169f84241ab9bf2e71869f6541d1d47f8c5e33bc2ec40f4b",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "251716187cea62ce5e4b7ddf5065453c4a4d2dc00a396aacfcf5d3bb16ec6f6c",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-22-20-N": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              360,
+              326
+            ],
+            "results": [
+              "blocked",
+              "clear"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            22,
+            20
+          ],
+          "dir": "N",
+          "start_obs": [
+            360.0,
+            328.0
+          ],
+          "observed_end": [
+            361.1477355957031,
+            327.27459716796875
+          ],
+          "observed_cell": [
+            22,
+            20
+          ],
+          "enters": false,
+          "trace": [
+            [
+              361.1477355957031,
+              327.27459716796875
+            ],
+            [
+              361.1477355957031,
+              327.27459716796875
+            ],
+            [
+              361.1477355957031,
+              327.27459716796875
+            ]
+          ],
+          "screenshot": "yard-22-20-N.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "8d4cdf245f23abfc2b7b12a9d22f22645c23e837facab9ebf9b807a07dad45b4",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "952c708b8f2083c44153f9c27d4abd810883bbd733291499cf25f7f1bab4016b",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-23-20-NW": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              374,
+              306
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            23,
+            20
+          ],
+          "dir": "NW",
+          "start_obs": [
+            376.0,
+            328.0
+          ],
+          "observed_end": [
+            343.1284942626953,
+            258.082275390625
+          ],
+          "observed_cell": [
+            21,
+            16
+          ],
+          "enters": null,
+          "trace": [
+            [
+              373.97837829589844,
+              319.04930114746094
+            ],
+            [
+              373.97837829589844,
+              308.54840087890625
+            ],
+            [
+              373.97837829589844,
+              298.04750061035156
+            ],
+            [
+              372.83021545410156,
+              287.78399658203125
+            ],
+            [
+              365.40478515625,
+              280.3585662841797
+            ],
+            [
+              357.97935485839844,
+              272.9331359863281
+            ],
+            [
+              350.5539245605469,
+              265.50770568847656
+            ],
+            [
+              343.1284942626953,
+              258.082275390625
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "95a193d4ef229177a55199cb2d161b229dbb341540f364cc547bab9a034d2ade",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "27e9ab199c34ad71e816b890a13984e69c63761ad04a3dd8308cb4eeb97f08e4",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-14-19-S": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              230,
+              312
+            ],
+            "results": [
+              "blocked",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            14,
+            19
+          ],
+          "dir": "S",
+          "start_obs": [
+            232.0,
+            312.0
+          ],
+          "observed_end": [
+            229.68997192382812,
+            312.956787109375
+          ],
+          "observed_cell": [
+            14,
+            19
+          ],
+          "enters": false,
+          "trace": [
+            [
+              229.68997192382812,
+              312.956787109375
+            ],
+            [
+              229.68997192382812,
+              312.956787109375
+            ],
+            [
+              229.68997192382812,
+              312.956787109375
+            ]
+          ],
+          "screenshot": "yard-14-19-S.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "fc291dfc30378a4aae23d8dfbe2c77c1bfb3c95e92128beb78e9a845c2c2da47",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "a97001d920172159c444c06c519eed464f0ad7af4c6a58ade8181131ca3ffdd4",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-13-19-SE": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              217,
+              333
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            13,
+            19
+          ],
+          "dir": "SE",
+          "start_obs": [
+            216.0,
+            312.0
+          ],
+          "observed_end": [
+            267.17291259765625,
+            360.70045471191406
+          ],
+          "observed_cell": [
+            16,
+            22
+          ],
+          "enters": null,
+          "trace": [
+            [
+              218.02134704589844,
+              320.95037841796875
+            ],
+            [
+              218.02134704589844,
+              331.45115661621094
+            ],
+            [
+              223.09393310546875,
+              340.17034912109375
+            ],
+            [
+              230.5189971923828,
+              347.5954132080078
+            ],
+            [
+              237.94406127929688,
+              355.0204772949219
+            ],
+            [
+              246.17135620117188,
+              360.70045471191406
+            ],
+            [
+              256.67213439941406,
+              360.70045471191406
+            ],
+            [
+              267.17291259765625,
+              360.70045471191406
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "da29d325a89ba559a8dda3bc322b2a0635c634d071ac704aca4949c8af4813be",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "194a952472abf9b40aae86f6c5517ce6d849b2992067f7a6d21f23f1aad1783e",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-14-21-N": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              232,
+              342
+            ],
+            "results": [
+              "blocked",
+              "clear"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            14,
+            21
+          ],
+          "dir": "N",
+          "start_obs": [
+            232.0,
+            344.0
+          ],
+          "observed_end": [
+            233.14773559570312,
+            343.27459716796875
+          ],
+          "observed_cell": [
+            14,
+            21
+          ],
+          "enters": false,
+          "trace": [
+            [
+              233.14773559570312,
+              343.27459716796875
+            ],
+            [
+              233.14773559570312,
+              343.27459716796875
+            ],
+            [
+              233.14773559570312,
+              343.27459716796875
+            ]
+          ],
+          "screenshot": "yard-14-21-N.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "0a38b668b0cda3fc8a180303c22803fb70f302c65df8c11c07990ff086411413",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "edd98370a6735fa5b7a3a266f261b6818587c0f5ac8d5932ef9b133dc801788a",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-15-21-NW": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              246,
+              322
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            15,
+            21
+          ],
+          "dir": "NW",
+          "start_obs": [
+            248.0,
+            344.0
+          ],
+          "observed_end": [
+            203.7783660888672,
+            278.70176696777344
+          ],
+          "observed_cell": [
+            12,
+            17
+          ],
+          "enters": null,
+          "trace": [
+            [
+              245.97837829589844,
+              335.04930114746094
+            ],
+            [
+              245.97837829589844,
+              324.54840087890625
+            ],
+            [
+              240.905517578125,
+              315.82891845703125
+            ],
+            [
+              233.48008728027344,
+              308.4034881591797
+            ],
+            [
+              226.05465698242188,
+              300.9780578613281
+            ],
+            [
+              218.6292266845703,
+              293.55262756347656
+            ],
+            [
+              211.20379638671875,
+              286.127197265625
+            ],
+            [
+              203.7783660888672,
+              278.70176696777344
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "200f0586352d1ed59a80f3aa9196b6a39234253051c2d7c411f9ebb3555bbda1",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "68785a5a753790dd940b0b4c7847dc2f84c81423a5926b9f0eb588a4b06c5cb8",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-12-19-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              216,
+              312
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            12,
+            19
+          ],
+          "dir": "E",
+          "start_obs": [
+            200.0,
+            312.0
+          ],
+          "observed_end": [
+            210.5007781982422,
+            312.0
+          ],
+          "observed_cell": [
+            13,
+            19
+          ],
+          "enters": true,
+          "trace": [
+            [
+              210.5007781982422,
+              312.0
+            ]
+          ],
+          "screenshot": "yard-12-19-E.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "91c2fc1e33cee2becfdd0d16ccfc9630ea2087d35a33cdc63bbf290107260b2e",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "35c3bf0b9c0b568251aad59eec595902e766e785725a033878953861bc47dacf",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-13-19-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              232,
+              312
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            13,
+            19
+          ],
+          "dir": "E",
+          "start_obs": [
+            216.0,
+            312.0
+          ],
+          "observed_end": [
+            226.5007781982422,
+            312.0
+          ],
+          "observed_cell": [
+            14,
+            19
+          ],
+          "enters": true,
+          "trace": [
+            [
+              226.5007781982422,
+              312.0
+            ]
+          ],
+          "screenshot": "yard-13-19-E.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "9b8ea4ead47f7ce64ba0dc794726f81d9a86f369e141e8694cd80b775a2e01a6",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "806673167541c7f8617be07d3d631a2ee81d6f8f00a20e67fcda325fec00f1c8",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-15-19-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              264,
+              312
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            15,
+            19
+          ],
+          "dir": "E",
+          "start_obs": [
+            248.0,
+            312.0
+          ],
+          "observed_end": [
+            258.5007781982422,
+            312.0
+          ],
+          "observed_cell": [
+            16,
+            19
+          ],
+          "enters": true,
+          "trace": [
+            [
+              258.5007781982422,
+              312.0
+            ]
+          ],
+          "screenshot": "yard-15-19-E.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "659da9ccc27952a04eb14e31078028dfcd3013bf656612979f8efca116e31741",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "2dc686efc32125f7a5388d6f515c625298b39e1938fbcc15ef6b0bc85c3f5718",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-18-20-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              312,
+              328
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            18,
+            20
+          ],
+          "dir": "E",
+          "start_obs": [
+            296.0,
+            328.0
+          ],
+          "observed_end": [
+            306.5007781982422,
+            328.0
+          ],
+          "observed_cell": [
+            19,
+            20
+          ],
+          "enters": true,
+          "trace": [
+            [
+              306.5007781982422,
+              328.0
+            ]
+          ],
+          "screenshot": "yard-18-20-E.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "30b972f1a44c489e943cd9fa2ae1bfcbf6983930a4d82da7cf30c5d6bfbe71ef",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "3b62dd53dff540761517b24897438c598ef5a71d4872c1c095e5ac99eafbc715",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-20-20-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              344,
+              328
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            20,
+            20
+          ],
+          "dir": "E",
+          "start_obs": [
+            328.0,
+            328.0
+          ],
+          "observed_end": [
+            338.5007781982422,
+            328.0
+          ],
+          "observed_cell": [
+            21,
+            20
+          ],
+          "enters": true,
+          "trace": [
+            [
+              338.5007781982422,
+              328.0
+            ]
+          ],
+          "screenshot": "yard-20-20-E.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    },
+    {
+      "report_sha256": "99e303e409022663a5dc10996180ca16461b99a773f446c38811a1c70a1b45ca",
+      "identity": {
+        "schema": 2,
+        "plan_sha256": "ebad5bba63b22c7e5b34cdb6c19780d25d52421c60ee057415e74d6b6221a0d3",
+        "map_sha256": "30ebbe8430d534c05ec7654639f2fccfd56fe06ccadce7bd5b3a3640fd74008e",
+        "mode": "diagnostic",
+        "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+        "elf_sha256": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260",
+        "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+      },
+      "probes": {
+        "yard-22-20-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              376,
+              328
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            22,
+            20
+          ],
+          "dir": "E",
+          "start_obs": [
+            360.0,
+            328.0
+          ],
+          "observed_end": [
+            370.5007781982422,
+            328.0
+          ],
+          "observed_cell": [
+            23,
+            20
+          ],
+          "enters": true,
+          "trace": [
+            [
+              370.5007781982422,
+              328.0
+            ]
+          ],
+          "screenshot": "yard-22-20-E.png",
+          "model_agrees": true
+        }
+      },
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "model_disagreements": []
+    }
+  ],
+  "static_audit": {
+    "map": "Field_FabPortVeylan",
+    "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+    "findings": [
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 12,
+        "gz": 23,
+        "metatile": 410,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 14,
+        "gz": 23,
+        "metatile": 1,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 15,
+        "gz": 23,
+        "metatile": 1,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 16,
+        "gz": 23,
+        "metatile": 3,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 18,
+        "gz": 23,
+        "metatile": 408,
+        "similarity": 1.0,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 21,
+        "gz": 5,
+        "metatile": 311,
+        "similarity": 0.945,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (95%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 25,
+        "gz": 5,
+        "metatile": 315,
+        "similarity": 0.945,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (95%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 3,
+        "gz": 25,
+        "metatile": 311,
+        "similarity": 0.934,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 21,
+        "gz": 6,
+        "metatile": 311,
+        "similarity": 0.926,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 15,
+        "gz": 8,
+        "metatile": 216,
+        "similarity": 0.926,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 32,
+        "gz": 19,
+        "metatile": 50,
+        "similarity": 0.922,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (92%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 12,
+        "gz": 26,
+        "metatile": 414,
+        "similarity": 0.902,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (90%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 6,
+        "gz": 23,
+        "metatile": 363,
+        "similarity": 0.895,
+        "walkable_neighbours": 3,
+        "why": "blocked cell art matches an adjacent walkable cell (89%); 3 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 4,
+        "gz": 8,
+        "metatile": 222,
+        "similarity": 0.891,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 23,
+        "gz": 7,
+        "metatile": 311,
+        "similarity": 0.836,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (84%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 17,
+        "gz": 8,
+        "metatile": 217,
+        "similarity": 0.824,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (82%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "probable",
+        "gx": 25,
+        "gz": 6,
+        "metatile": 320,
+        "similarity": 0.801,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (80%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H4_invisible_straight_barrier",
+        "cls": "probable",
+        "gx": 24,
+        "gz": 0,
+        "run": 3,
+        "axis": "x",
+        "why": "3 collinear blocked cells whose art is walkable elsewhere"
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 12,
+        "gz": 7,
+        "metatile": 1,
+        "why": "metatile 1 is walkable in 9/10 placements but blocked here",
+        "walkable_neighbours": 4,
+        "also": [
+          "H6_blocked_but_art_matches_open_neighbour"
+        ]
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 9,
+        "gz": 10,
+        "metatile": 1,
+        "why": "metatile 1 is walkable in 2/3 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 31,
+        "gz": 10,
+        "metatile": 75,
+        "why": "metatile 75 is walkable in 3/6 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 22,
+        "gz": 18,
+        "metatile": 123,
+        "why": "metatile 123 is walkable in 3/4 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 24,
+        "gz": 18,
+        "metatile": 16,
+        "why": "metatile 16 is walkable in 2/3 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 14,
+        "gz": 20,
+        "metatile": 1,
+        "why": "metatile 1 is walkable in 51/52 placements but blocked here",
+        "walkable_neighbours": 4
+      },
+      {
+        "kind": "H1_blocked_but_same_art_walkable",
+        "cls": "probable",
+        "gx": 27,
+        "gz": 24,
+        "metatile": 75,
+        "why": "metatile 75 is walkable in 3/6 placements but blocked here",
+        "walkable_neighbours": 2
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 4,
+        "gz": 7,
+        "metatile": 217,
+        "similarity": 0.945,
+        "why": "blocked cell collinear with flagged cell (4,8); art 95% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 20,
+        "gz": 7,
+        "metatile": 222,
+        "similarity": 0.945,
+        "why": "blocked cell collinear with flagged cell (19,7); art 95% like an open neighbour"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 25,
+        "gz": 23,
+        "metatile": 96,
+        "similarity": 0.793,
+        "walkable_neighbours": 4,
+        "why": "blocked cell art matches an adjacent walkable cell (79%); 4 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 28,
+        "gz": 24,
+        "metatile": 53,
+        "similarity": 0.793,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 17,
+        "gz": 7,
+        "metatile": 217,
+        "similarity": 0.789,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 12,
+        "gz": 25,
+        "metatile": 412,
+        "similarity": 0.785,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 25,
+        "gz": 7,
+        "metatile": 320,
+        "similarity": 0.781,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (78%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 18,
+        "gz": 26,
+        "metatile": 414,
+        "similarity": 0.781,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (78%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 15,
+        "gz": 9,
+        "metatile": 216,
+        "similarity": 0.766,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (77%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 18,
+        "gz": 25,
+        "metatile": 412,
+        "similarity": 0.762,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (76%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 16,
+        "gz": 10,
+        "metatile": 243,
+        "similarity": 0.734,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H6_blocked_but_art_matches_open_neighbour",
+        "cls": "heuristic",
+        "gx": 19,
+        "gz": 7,
+        "metatile": 217,
+        "similarity": 0.727,
+        "walkable_neighbours": 2,
+        "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 18,
+        "gz": 7,
+        "metatile": 217,
+        "similarity": 0.699,
+        "why": "blocked cell collinear with flagged cell (17,7); art 70% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 32,
+        "gz": 20,
+        "metatile": 53,
+        "similarity": 0.672,
+        "why": "blocked cell collinear with flagged cell (32,19); art 67% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 22,
+        "gz": 5,
+        "metatile": 311,
+        "similarity": 0.656,
+        "why": "blocked cell collinear with flagged cell (21,5); art 66% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 16,
+        "gz": 8,
+        "metatile": 217,
+        "similarity": 0.648,
+        "why": "blocked cell collinear with flagged cell (15,8); art 65% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 24,
+        "gz": 5,
+        "metatile": 311,
+        "similarity": 0.578,
+        "why": "blocked cell collinear with flagged cell (25,5); art 58% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 26,
+        "gz": 24,
+        "metatile": 53,
+        "similarity": 0.574,
+        "why": "blocked cell collinear with flagged cell (27,24); art 57% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 17,
+        "gz": 23,
+        "metatile": 3,
+        "similarity": 0.512,
+        "why": "blocked cell collinear with flagged cell (16,23); art 51% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 13,
+        "gz": 23,
+        "metatile": 433,
+        "similarity": 0.492,
+        "why": "blocked cell collinear with flagged cell (12,23); art 49% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 17,
+        "gz": 10,
+        "metatile": 217,
+        "similarity": 0.48,
+        "why": "blocked cell collinear with flagged cell (16,10); art 48% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 5,
+        "gz": 23,
+        "metatile": 311,
+        "similarity": 0.469,
+        "why": "blocked cell collinear with flagged cell (6,23); art 47% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 8,
+        "gz": 10,
+        "metatile": 196,
+        "similarity": 0.438,
+        "why": "blocked cell collinear with flagged cell (9,10); art 44% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 24,
+        "gz": 19,
+        "metatile": 78,
+        "similarity": 0.348,
+        "why": "blocked cell collinear with flagged cell (24,18); art 35% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 18,
+        "gz": 24,
+        "metatile": 408,
+        "similarity": 0.344,
+        "why": "blocked cell collinear with flagged cell (18,23); art 34% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 22,
+        "gz": 7,
+        "metatile": 311,
+        "similarity": 0.324,
+        "why": "blocked cell collinear with flagged cell (23,7); art 32% like an open neighbour"
+      },
+      {
+        "kind": "H7_barrier_continuation",
+        "cls": "heuristic",
+        "gx": 4,
+        "gz": 25,
+        "metatile": 311,
+        "similarity": 0.312,
+        "why": "blocked cell collinear with flagged cell (3,25); art 31% like an open neighbour"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 22,
+        "gz": 6,
+        "cells": 4,
+        "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 2,
+        "gz": 8,
+        "cells": 2,
+        "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 16,
+        "gz": 9,
+        "cells": 6,
+        "why": "6-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 28,
+        "gz": 12,
+        "cells": 1,
+        "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H5_isolated_walkable_island",
+        "cls": "heuristic",
+        "gx": 32,
+        "gz": 15,
+        "cells": 1,
+        "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+      },
+      {
+        "kind": "H2_walkable_but_same_art_blocked",
+        "cls": "heuristic",
+        "gx": 17,
+        "gz": 21,
+        "metatile": 387,
+        "why": "metatile 387 is blocked in 4/5 placements but walkable here",
+        "walkable_neighbours": 4
+      },
+      {
+        "kind": "H2_walkable_but_same_art_blocked",
+        "cls": "heuristic",
+        "gx": 30,
+        "gz": 24,
+        "metatile": 53,
+        "why": "metatile 53 is blocked in 7/8 placements but walkable here",
+        "walkable_neighbours": 4
+      }
+    ],
+    "missed_known": []
+  },
+  "map_factory": {
+    "spec": "port_veylan",
+    "out": "games/tbs/src/map/fab_port_veylan",
+    "evidence": "STATIC",
+    "status": "passed",
+    "structural": [],
+    "prefab_damage": [],
+    "manual_edits": [],
+    "reachability": {
+      "status": "passed",
+      "evidence": "STATIC",
+      "reachable_cells": 567,
+      "intended_unreachable": [],
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "targets": 43
+    },
+    "composition": {
+      "mirror_symmetry": 0.061,
+      "occupied_share": 0.47,
+      "largest_open_square": 7,
+      "placements": 68,
+      "prefab_use": {
+        "coast_north": 1,
+        "pier": 1,
+        "warehouse": 1,
+        "inn": 1,
+        "palm": 4,
+        "flower_bank": 5,
+        "shrub": 8,
+        "well": 1,
+        "cargo_pair": 6,
+        "pier_foot": 2,
+        "house_small": 1,
+        "house_east": 1,
+        "house_dome": 1,
+        "jars": 1,
+        "fence_h": 5,
+        "red_tree": 1,
+        "garden_fence_nw": 1,
+        "garden_fence_rail": 1,
+        "garden_fence_right": 4,
+        "garden_fence_left": 3,
+        "ground_kalay_23_23": 1,
+        "ground_kalay_3_13": 1,
+        "ground_kalay_5_27": 1,
+        "ground_kalay_23_12": 1,
+        "ground_kalay_24_18": 1,
+        "ground_kalay_11_18": 2,
+        "ground_kalay_5_31": 1,
+        "ground_kalay_17_27": 1,
+        "ground_kalay_31_31": 1,
+        "ground_kalay_24_25": 1,
+        "ground_kalay_11_20": 1,
+        "ground_kalay_0_28": 1,
+        "well_upper_clear": 1,
+        "finish_kalay_1_5": 1,
+        "finish_kalay_23_12": 2,
+        "finish_kalay_3_13": 1,
+        "yard_pots": 1
+      },
+      "mean_nearest_neighbour": 1.75,
+      "same_prefab_touching_across_ops": 13,
+      "notes": [
+        "mirror_symmetry above ~0.6 reads as artificial",
+        "largest_open_square under 3 reads as cluttered",
+        "composition numbers inform review; they do not approve a map"
+      ]
+    },
+    "budget": {
+      "status": "passed",
+      "evidence": "encoded with tools/out/ags-graphics",
+      "bytes": {
+        "map.grid.lz": 3176,
+        "metatiles.delta1.lz": 2464,
+        "shapes.table.lz": 40,
+        "tileset_anims.script.lz": 435,
+        "palette.gbapal.lz": 443,
+        "tiles_a.4bpp.mtf": 9826,
+        "tiles_b.4bpp.mtf": 5292,
+        "tiles_c.4bpp.mtf": 319,
+        "tiles_d.4bpp.mtf": 1907
+      },
+      "total": 23902,
+      "new_resources": 6,
+      "note": "composite: its own palette and four tile sheets (resources counted in total)"
+    },
+    "warnings": [],
+    "summary": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed"
+  },
+  "replay": {
+    "frames": 101,
+    "sample_frames": [
+      862,
+      870,
+      878,
+      886,
+      894,
+      902,
+      910,
+      916,
+      918,
+      926,
+      934,
+      942,
+      950,
+      958,
+      966,
+      972,
+      974,
+      982,
+      990,
+      998,
+      1006,
+      1014,
+      1015,
+      1022,
+      1030,
+      1038,
+      1046,
+      1054,
+      1058,
+      1062,
+      1070,
+      1078,
+      1086,
+      1094,
+      1102,
+      1110,
+      1118,
+      1126,
+      1134,
+      1142,
+      1150,
+      1158,
+      1166,
+      1174,
+      1182,
+      1190,
+      1198,
+      1206,
+      1214,
+      1222,
+      1230,
+      1238,
+      1246,
+      1254,
+      1262,
+      1270,
+      1278,
+      1286,
+      1294,
+      1302,
+      1310,
+      1318,
+      1326,
+      1334,
+      1342,
+      1350,
+      1358,
+      1366,
+      1374,
+      1382,
+      1390,
+      1398,
+      1401,
+      1406,
+      1414,
+      1422,
+      1430,
+      1438,
+      1446,
+      1454,
+      1462,
+      1470,
+      1478,
+      1486,
+      1487,
+      1494,
+      1502,
+      1510,
+      1518,
+      1526,
+      1530,
+      1534,
+      1542,
+      1550,
+      1558,
+      1566,
+      1574,
+      1582,
+      1590,
+      1598,
+      1603
+    ],
+    "reference_matches": {
+      "west-verge": true,
+      "verge-entry": true,
+      "north-of-rock": true,
+      "east-of-rock": true,
+      "freight-lane": true,
+      "approach": true,
+      "cargo-west": true,
+      "cargo-southwest": true,
+      "cargo-south": true
+    },
+    "rom_sha256": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+    "source_route_sha256": "a2873de0bee93b0e8e1c5c945596be823abe32a8650b1cf20ee9b58dfdd5ef5c"
+  },
+  "tools": {
+    "townforge": [
+      {
+        "op": "path",
+        "terrain": "cobble",
+        "points": [
+          [
+            0,
+            12
+          ],
+          [
+            35,
+            12
+          ]
+        ],
+        "width": 2,
+        "wobble": 0.0
+      },
+      {
+        "op": "path",
+        "terrain": "cobble",
+        "points": [
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ]
+        ],
+        "width": 2,
+        "wobble": 0.0
+      },
+      {
+        "op": "path",
+        "terrain": "cobble",
+        "points": [
+          [
+            19,
+            12
+          ],
+          [
+            19,
+            13
+          ]
+        ],
+        "width": 2,
+        "wobble": 0.0
+      }
+    ],
+    "assetforge": [
+      {
+        "source": "map_093",
+        "origin": [
+          6,
+          1
+        ],
+        "w": 1,
+        "h": 3,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          28,
+          5
+        ],
+        "w": 1,
+        "h": 1,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          24,
+          5
+        ],
+        "w": 1,
+        "h": 2,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          12,
+          8
+        ],
+        "w": 1,
+        "h": 1,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          19,
+          7
+        ],
+        "w": 1,
+        "h": 2,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          25,
+          8
+        ],
+        "w": 1,
+        "h": 3,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          28,
+          16
+        ],
+        "w": 2,
+        "h": 2,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          21,
+          19
+        ],
+        "w": 1,
+        "h": 1,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          9,
+          18
+        ],
+        "w": 1,
+        "h": 3,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          4,
+          23
+        ],
+        "w": 1,
+        "h": 1,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          2,
+          28
+        ],
+        "w": 1,
+        "h": 3,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          25,
+          28
+        ],
+        "w": 1,
+        "h": 3,
+        "uses": 1
+      },
+      {
+        "source": "map_093",
+        "origin": [
+          27,
+          28
+        ],
+        "w": 1,
+        "h": 3,
+        "uses": 1
+      },
+      {
+        "source": "map_106",
+        "origin": [
+          2,
+          3
+        ],
+        "w": 1,
+        "h": 1,
+        "uses": 1
+      }
+    ],
+    "eventforge": "check round244-jezera-veylan passed",
+    "not_run": [
+      "Dunforge",
+      "Quest Factory",
+      "Battleforge",
+      "Worldforge"
+    ]
+  }
+}

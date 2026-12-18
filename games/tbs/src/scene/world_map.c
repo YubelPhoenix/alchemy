@@ -296,6 +296,7 @@ enum WorldMapActorId {
   ACTOR_TO_MOGALL_FOREST_SIGN,
   /// ★ Named from its area name: Kalay Tunnel Entrance
   ACTOR_TO_KALAY_TUNNEL_ENTRANCE,
+  ACTOR_TO_OBSERVATORY = ACTOR_TO_KALAY_TUNNEL_ENTRANCE + 1,
   ACTOR_TO_MOONLIGHT_VILLAGE = ACTOR_TO_KALAY_TUNNEL_ENTRANCE + 2,
   /// After three signposts (SPRITE_SIGNPOST). Unused: they stand at
   /// the map's origin, out of the player's reach, and no code moves them.
@@ -335,11 +336,17 @@ enum WorldMapActorId {
 /* Never expand the fixed actor-ID table for maritime scenery. */
 STATIC_ASSERT(ACTOR_TO_AQUEDUCT < 66);
 STATIC_ASSERT(ACTOR_TO_MOONLIGHT_VILLAGE < 66);
+STATIC_ASSERT(ACTOR_TO_OBSERVATORY < 66);
 #if ASHFALL_NAVAL_EASTERN
 STATIC_ASSERT(ACTOR_TO_PORT_VEYLAN < 66);
 #endif
 
 /// Where the Umbral Rift's monolith stands: open meadow east of Vale.
+#define OBSERVATORY_ICON_X 5528
+#define OBSERVATORY_ICON_Z 3260
+/* Return west of the ruin, along the existing Suhalla south footpath. */
+#define OBSERVATORY_RETURN_X 5480
+#define OBSERVATORY_RETURN_Z 3288
 #define RIFT_MONOLITH_X 5624
 #define RIFT_MONOLITH_Z 1270
 
@@ -900,16 +907,20 @@ static void WorldMap_UpdateAreaContacts(void) {
 /// plays Hammet's caravan leaving (WORLD_MAP_TO_HAMMETS_CARAVAN_LEAVES); later
 /// it is Vault's door (WORLD_MAP_TO_VAULT_SOUTH).
 /* Guard the shared world-map trigger table against special entrances. */
-static void WorldMap_EnterAlderwatch(void) {
+/* Keep the identical coordinate/ordinary-table guard shared by GPT-owned
+ * optional icons. Preserve the fixed actor table and all unlock conditions. */
+static void WorldMap_EnterOptionalIcon(s32 actorId, s32 x, s32 z, s32 exit) {
   struct Actor *icon;
-  if (GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) == 0)
-    return;
-  icon = Actor_Lookup(ACTOR_TO_ALDERWATCH);
-  if (icon == NULL || icon->x.fixed != PIXELS(5960) ||
-      icon->z.fixed != PIXELS(1672))
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS)) return;
+  icon = Actor_Lookup(actorId);
+  if (icon == NULL || icon->x.fixed != PIXELS(x) || icon->z.fixed != PIXELS(z))
     return;
   Sound_PlaySong(SE_MAP_EXIT);
-  Import_EventSetExitRequest(WORLD_MAP_TO_ALDERWATCH);
+  Import_EventSetExitRequest(exit);
+}
+
+static void WorldMap_EnterAlderwatch(void) {
+  WorldMap_EnterOptionalIcon(ACTOR_TO_ALDERWATCH, 5960, 1672, WORLD_MAP_TO_ALDERWATCH);
 }
 
 static void WorldMap_EnterNorthroad(void) {
@@ -924,15 +935,15 @@ static void WorldMap_EnterNorthroad(void) {
   Import_EventSetExitRequest(WORLD_MAP_TO_NORTHROAD);
 }
 
+/* Optional ruin opens after Heart; no change to world terrain or actor count. */
+static void WorldMap_EnterObservatory(void) {
+  if (!GameFlag_Get(FLAG_DARK_HEART_BEATEN)) return;
+  WorldMap_EnterOptionalIcon(ACTOR_TO_OBSERVATORY, OBSERVATORY_ICON_X, OBSERVATORY_ICON_Z, WORLD_MAP_TO_OBSERVATORY);
+}
+
 static void WorldMap_EnterBlackmere(void) {
-  struct Actor *icon;
-  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
-      !GameFlag_Get(FLAG_BLACKMERE_PREVIEW)) return;
-  icon = Actor_Lookup(ACTOR_TO_BLACKMERE);
-  if (icon == NULL || icon->x.fixed != PIXELS(5530) ||
-      icon->z.fixed != PIXELS(1854)) return;
-  Sound_PlaySong(SE_MAP_EXIT);
-  Import_EventSetExitRequest(WORLD_MAP_TO_BLACKMERE);
+  if (!GameFlag_Get(FLAG_BLACKMERE_PREVIEW)) return;
+  WorldMap_EnterOptionalIcon(ACTOR_TO_BLACKMERE, 5530, 1854, WORLD_MAP_TO_BLACKMERE);
 }
 
 /* The old burial site is known only after reading the detention register. */
@@ -948,25 +959,15 @@ static void WorldMap_EnterOssuary(void) {
 }
 
 static void WorldMap_EnterMournhollow(void) {
-  struct Actor *icon;
-  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) || !GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) return;
-  icon = Actor_Lookup(ACTOR_TO_MOURNHOLLOW);
-  if (icon == NULL || icon->x.fixed != PIXELS(5482) || icon->z.fixed != PIXELS(1902)) return;
-  Sound_PlaySong(SE_MAP_EXIT);
-  Import_EventSetExitRequest(WORLD_MAP_TO_MOURNHOLLOW);
+  if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) return;
+  WorldMap_EnterOptionalIcon(ACTOR_TO_MOURNHOLLOW, 5482, 1902, WORLD_MAP_TO_MOURNHOLLOW);
 }
 
 /* Isolated Pass457 placement candidate: use the recovered Pass302 site.
  * Temporary native temple icon; no new flag, keep the northern story gate. */
 static void WorldMap_EnterForsakenParish(void) {
-  struct Actor *icon;
-  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
-      !GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) return;
-  icon = Actor_Lookup(ACTOR_TO_FORSAKEN_PARISH);
-  if (icon == NULL || icon->x.fixed != PIXELS(7530) ||
-      icon->z.fixed != PIXELS(1098)) return;
-  Sound_PlaySong(SE_MAP_EXIT);
-  Import_EventSetExitRequest(WORLD_MAP_TO_FORSAKEN_PARISH);
+  if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) return;
+  WorldMap_EnterOptionalIcon(ACTOR_TO_FORSAKEN_PARISH, 7530, 1098, WORLD_MAP_TO_FORSAKEN_PARISH);
 }
 
 /* Optional waterworks on the side spur east of the Altin Peak west-exit trail. */
@@ -985,14 +986,8 @@ static void WorldMap_EnterAqueduct(void) {
 
 /* Hidden until a resident of Xian supplies the route. */
 static void WorldMap_EnterVeilrest(void) {
-  struct Actor *icon;
-  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
-      !GameFlag_Get(FLAG_VEILREST_ROUTE_KNOWN)) return;
-  icon = Actor_Lookup(ACTOR_TO_VEILREST);
-  if (icon == NULL || icon->x.fixed != PIXELS(7478) ||
-      icon->z.fixed != PIXELS(1750)) return;
-  Sound_PlaySong(SE_MAP_EXIT);
-  Import_EventSetExitRequest(WORLD_MAP_TO_VEILREST);
+  if (!GameFlag_Get(FLAG_VEILREST_ROUTE_KNOWN)) return;
+  WorldMap_EnterOptionalIcon(ACTOR_TO_VEILREST, 7478, 1750, WORLD_MAP_TO_VEILREST);
 }
 
 #if ASHFALL_NAVAL_EASTERN
@@ -2647,6 +2642,8 @@ static void WorldMap_MiaBeatsMenardi(void) {
   Event_WaitFrames(40);
   Event_SetMessageId(MsgDarkAerieMenardiRetreat);
   WorldMap_MiaSay(ACTOR_WM_MENARDI, 20);
+  Actor_FaceActor(ACTOR_WM_MENARDI, ACTOR_WM_FELIX, 20);
+  Actor_FaceActor(ACTOR_WM_FELIX, ACTOR_WM_MENARDI, 0);
   WorldMap_MiaSay(ACTOR_WM_MENARDI, 30);
   Sound_PlaySong(SE_WARP);
   Actor_SetSpriteColorById(ACTOR_WM_MENARDI, SPRITE_COLOR_BLINK);
@@ -2703,6 +2700,13 @@ static void WorldMap_MiaRejoinsParty(void) {
   Event_SetMessageId(MsgDarkAerieIvanTogether);
   WorldMap_MiaSay(ACTOR_IVAN, 20);
   WorldMap_MiaSay(ACTOR_MIA, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionGaret);
+  WorldMap_MiaSay(ACTOR_GARET, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionMia);
+  WorldMap_MiaSay(ACTOR_MIA, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionVow);
+  WorldMap_MiaSay(ACTOR_MIA, 20);
+  GameFlag_Set(FLAG_WEYARD_ALEX_DISCLOSED);
   GameFlag_Set(FLAG_MERCURY_LIGHTHOUSE_AERIE_ALEX_APPEARED);
   GameFlag_Set(FLAG_SATUROS_BEATEN_AT_MERCURY);
   // Hand the world map back: it was frozen and zoomed in for the scene.
@@ -3853,6 +3857,7 @@ struct SceneEntrance gWorldSceneEntrances[] = {
     {WORLD_MAP_FROM_VEILREST, CONDITION_ALWAYS, 7478, 0, 1798, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_AQUEDUCT, CONDITION_ALWAYS, 6944, 0, 1732, FACING_WEST, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_MOONLIGHT_VILLAGE, CONDITION_ALWAYS, 6192, 0, 1432, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_OBSERVATORY, CONDITION_ALWAYS, OBSERVATORY_RETURN_X, 0, OBSERVATORY_RETURN_Z, FACING_WEST, 0, -1, -1, -1, -1, 0},
 #if ASHFALL_NAVAL_EASTERN
     {WORLD_MAP_FROM_PORT_VEYLAN, CONDITION_ALWAYS, 7912, 0, 3928, FACING_WEST, 0, -1, -1, -1, -1, 0},
 #endif
@@ -4002,6 +4007,7 @@ u32 gWorldMapExits[] = {
     SCENE_EXIT(WORLD_MAP_TO_VEILREST, Veilrest, 1),
     SCENE_EXIT(WORLD_MAP_TO_AQUEDUCT, AqueductGallery, 1),
     SCENE_EXIT(WORLD_MAP_TO_MOONLIGHT_VILLAGE, NorthroadMoonlightVillage, 1),
+    SCENE_EXIT(WORLD_MAP_TO_OBSERVATORY, ObservatoryExterior, 1),
 #if ASHFALL_NAVAL_EASTERN
     SCENE_EXIT(WORLD_MAP_TO_PORT_VEYLAN, NorthroadPortVeylan, 1),
 #endif
@@ -4109,8 +4115,8 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(7856), 0, PIXELS(1736), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_CAVE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(5480), 0, PIXELS(2088), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_SIGNPOST, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
-        0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_OBSERVATORY, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), (s32)gWorldMapAlignToMapScript,
+        PIXELS(OBSERVATORY_ICON_X), 0, PIXELS(OBSERVATORY_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_BLUE_ROOFED_TOWN, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(MOONLIGHT_ICON_X), 0, PIXELS(MOONLIGHT_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
@@ -4364,6 +4370,7 @@ struct Trigger gWorldTriggers[] = {
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_VEILREST), CONDITION_ALWAYS, EVENT(WorldMap_EnterVeilrest) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_AQUEDUCT), CONDITION_ALWAYS, EVENT(WorldMap_EnterAqueduct) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_MOONLIGHT_VILLAGE), CONDITION_ALWAYS, EVENT(WorldMap_EnterMoonlightVillage) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_OBSERVATORY), CONDITION_ALWAYS, EVENT(WorldMap_EnterObservatory) },
 #if ASHFALL_NAVAL_EASTERN
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_PORT_VEYLAN), CONDITION_ALWAYS, EVENT(WorldMap_EnterPortVeylan) },
 #endif

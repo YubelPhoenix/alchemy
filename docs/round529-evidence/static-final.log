@@ -1,0 +1,41 @@
+..............F....F..........................................           [100%]
+=================================== FAILURES ===================================
+_________________ test_aja_rushes_skip_only_their_cast_prelude _________________
+
+    def test_aja_rushes_skip_only_their_cast_prelude():
+        stage = (ROOT / 'battle/battle/staging.c').read_text()
+        branch = stage.split('/* Aja\'s three stock rush/burst techniques', 1)[1].split('if (plan->targetIds[0]', 1)[0]
+>       assert 'Unit_GetFar(plan->unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA' in branch
+E       AssertionError: assert 'Unit_GetFar(plan->unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA' in ' have their own approach and\n   * strike choreography. Do not play a spellcast before that motion. */\n  if ((mode &...S, 0);\n    else if (!isDjinni)\n      ElementGlow_Play(work.effect.user, plan->element, GLOW_STAR_FIELD, 0);\n  }\n  '
+
+tools/qa/test_aja_stock_moves.py:41: AssertionError
+_____________________ test_generated_event_and_safe_stages _____________________
+
+    def test_generated_event_and_safe_stages():
+        source=extract(live(X),'static void Xian_AjaSilkBargain(void) {','\n}\n')+'\n}'
+        plan=ROOT/'tools/ashfall_devkit/scene/plans/round195-aja-xian.json';j=json.loads(plan.read_text())
+        assert not ef.check(j,walkable=ef.map_walkable(j['map']))
+        # Each generated action is present in order (speaker framing is a local native adaptation).
+        generated=ef.to_c(j);seq=re.findall(r'Event_SetMessageId\(([^)]+)\)',generated)
+        assert re.findall(r'Event_SetMessageId\(([^)]+)\)',source)==seq
+        assert source.index('MsgAjaXianAgreement')<source.index('GameFlag_Set('+flag+')')<source.index('Event_End()')
+        assert source.index('!Actor_GetById(ACTOR_MAN_ON_KINU)')<source.index('Event_Start()')
+        m=core.Map(ROOT,'Field_Map072')
+        for direction in ('north','south'):
+            plan=json.loads((ROOT/f'tools/ashfall_devkit/scene/plans/round195-aja-stage-{direction}.json').read_text())
+            assert not ef.check(plan,walkable=ef.map_walkable(plan['map']))
+            for b in plan['beats']:
+                x,z=b['to']; c=m.cell(*m.actor_cell(x,z));assert c['behavior']==0 and c['shape_def']==(0,0,0,0)
+                assert f'Actor_WalkToAndWait(ACTOR_PARTY_LEADER, {x}, {z});' in source
+        # New callback cannot replay the first event or replace Kegare's relief flags.
+        assert f'{{ TRIGGER_TALK, ACTOR_WEYARD_AJA, {flag}, EVENT(Xian_AjaSilkBargain) }}' in live(X)
+>       assert f'IF_FLAG_SET({flag}), MSGNO(MsgAjaXianRepeat)' in live(X)
+E       assert 'IF_FLAG_SET(FLAG_WEYARD_AJA_XIAN_BARGAIN), MSGNO(MsgAjaXianRepeat)' in "/// @file\n/// SceneId_Xian, the village of Xian. Its houses, shops and inn are\n/// lacquer_rooms_b.c; Master Feh's ...ER_BLOCKED, CONDITION_ALWAYS, EVENT(Xian_MoveAsideForWaterCarrier) },\n    { TRIGGERS_END },\n};\n// clang-format on\n"
+E        +  where "/// @file\n/// SceneId_Xian, the village of Xian. Its houses, shops and inn are\n/// lacquer_rooms_b.c; Master Feh's ...ER_BLOCKED, CONDITION_ALWAYS, EVENT(Xian_MoveAsideForWaterCarrier) },\n    { TRIGGERS_END },\n};\n// clang-format on\n" = live('games/tbs/src/scene/xian.c')
+
+tools/qa/test_round195_aja_xian.py:71: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_aja_stock_moves.py::test_aja_rushes_skip_only_their_cast_prelude - AssertionError: assert 'Unit_GetFar(plan->unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA' in ' have their own approach and\n   * strike choreography. Do not play a spellcast before that motion. */\n  if ((mode &...S, 0);\n    else if (!isDjinni)\n      ElementGlow_Play(work.effect.user, plan->element, GLOW_STAR_FIELD, 0);\n  }\n  '
+FAILED tools/qa/test_round195_aja_xian.py::test_generated_event_and_safe_stages - assert 'IF_FLAG_SET(FLAG_WEYARD_AJA_XIAN_BARGAIN), MSGNO(MsgAjaXianRepeat)' in "/// @file\n/// SceneId_Xian, the village of Xian. Its houses, shops and inn are\n/// lacquer_rooms_b.c; Master Feh's ...ER_BLOCKED, CONDITION_ALWAYS, EVENT(Xian_MoveAsideForWaterCarrier) },\n    { TRIGGERS_END },\n};\n// clang-format on\n"
+ +  where "/// @file\n/// SceneId_Xian, the village of Xian. Its houses, shops and inn are\n/// lacquer_rooms_b.c; Master Feh's ...ER_BLOCKED, CONDITION_ALWAYS, EVENT(Xian_MoveAsideForWaterCarrier) },\n    { TRIGGERS_END },\n};\n// clang-format on\n" = live('games/tbs/src/scene/xian.c')
+2 failed, 60 passed in 2.44s

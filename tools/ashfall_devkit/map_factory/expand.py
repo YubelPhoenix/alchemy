@@ -65,6 +65,26 @@ def parse_actor_rows(body):
     return [(m[1], int(m[2]), int(m[3])) for m in re.finditer(pat, body)]
 
 
+def guarded_table_names(text, scene, ctype):
+    """Resolve simple scene-specific helpers with a negative scene guard.
+
+    Do not infer a table from a general dispatcher or a function that can
+    return multiple tables. Unsupported dispatch still fails closed.
+    """
+    guard = (r'\bif\s*\(\s*scene\s*!=\s*\(s32\)\s*&\s*SceneId_'
+             + re.escape(scene) + r'\s*\)\s*return\s+NULL\s*;')
+    signature = (r'\bstruct\s+' + re.escape(ctype)
+                 + r'\s*\*\s*\w+\s*\(\s*s32\s+scene\s*\)\s*\{([^{}]*)\}')
+    names = set()
+    for body in re.findall(signature, text):
+        if not re.match(r'\s*' + guard, body):
+            continue
+        returns = re.findall(r'\breturn\s+([^;]+);', body)
+        if len(returns) == 2 and returns[0].strip() == 'NULL' and re.fullmatch(r's[A-Z]\w+', returns[1].strip()):
+            names.add(returns[1].strip())
+    return names
+
+
 def scene_refs(s):
     """Coordinates other code depends on, for every scene drawn on this map row."""
     import sim
@@ -77,6 +97,7 @@ def scene_refs(s):
             # The scene's dispatch names its tables on the line that tests its id (SceneId_X or X_SCENE_IS(X)).
             names = {guess}
             for t in texts.values():
+                names |= guarded_table_names(t, sc, ctype)
                 for line in t.splitlines():
                     if re.search(r'\b(?:SceneId_)?' + re.escape(sc) + r'\b', line):
                         names |= set(re.findall(r'\b(s[A-Z]\w+)\b', line))

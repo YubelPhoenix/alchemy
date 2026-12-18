@@ -1,0 +1,24 @@
+{
+ "maps": {
+  "Field_FabCaerVareth": {
+   "row": 280,
+   "findings": [
+    [
+     "wall",
+     18,
+     22,
+     20,
+     0.87
+    ],
+    [
+     "wall",
+     15,
+     28,
+     28,
+     0.89
+    ]
+   ]
+  }
+ },
+ "unreadable": {}
+}

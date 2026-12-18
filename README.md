@@ -73,6 +73,8 @@ Keep a backup of your original ROM and save files. A fresh save is recommended f
 
 Ashfall is in its release-candidate phase. Current work focuses on stability, narrative continuity, gameplay testing and release presentation. A successful automated build does not guarantee that every gameplay sequence has been tested.
 
+Current assignments, owners and outstanding requirements are in [STATUS.md](STATUS.md), generated from the master tracker.
+
 For technical information, see the [build instructions](INSTALL.md), the [official Ashfall workflow](.github/workflows/build-ashfall.yml), and the original [Alchemy documentation](https://alchemy.pascalpixel.com).
 
 ## Credits

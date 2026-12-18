@@ -1,0 +1,16 @@
+{
+  "name": "R381 Suhalla Lalivero and spoken dialogue remediation",
+  "status": "failed",
+  "errors": [
+    "heart-desert-contact: review changed source suhalla_desert.c:SuhallaDesert_HeartRoadContact",
+    "heart-desert-duel: review changed source suhalla_desert.c:SuhallaDesert_TalkToHeart",
+    "heart-desert-duel: review changed source suhalla_desert.c:SuhallaDesert_HeartAftermath",
+    "jezera-heart-desert: review changed source suhalla_desert.c:SuhallaDesert_TalkToHeart",
+    "aja-heart-suhalla: review changed source suhalla_desert.c:SuhallaDesert_TalkToHeart",
+    "heart-kegare-suhalla: review changed source suhalla_desert.c:SuhallaDesert_TalkToHeart"
+  ],
+  "indexed_encounters": 41,
+  "native_status": "unverified",
+  "author_acceptance": "not_evaluated",
+  "note": "Selected scene C-flow only; no global setter exclusivity, inferred chronology beyond explicit modeled markers, semantic dialogue or complete encounter coverage claim."
+}

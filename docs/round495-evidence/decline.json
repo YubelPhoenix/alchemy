@@ -1,0 +1,71 @@
+{
+  "name": "R495 explicit refusal leaves latch shut",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      312,
+      504
+    ],
+    "flags": [
+      "0xbb9",
+      "0xb93",
+      "0xbd0",
+      "0xbd1"
+    ],
+    "clear": [
+      "0xbd2",
+      "0xbd3",
+      "0xbd4",
+      "0xbd6"
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "challenge"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "decline-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "flags": {
+          "0xbd2": 0,
+          "0xbd6": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "declined"
+    }
+  ]
+}

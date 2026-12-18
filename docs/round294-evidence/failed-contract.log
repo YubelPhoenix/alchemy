@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/ashfall-r266-recovered/docs/round294-evidence/benchmark.py", line 21, in <module>
+    b=m.Builder(e);b.build();m.render(b,path=D/'Benchmark.png');write('Placements',b.outdoor_furnishing)
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 478, in __init__
+    self.spec = spec; validate(spec)
+                      ~~~~~~~~^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 1236, in validate
+    need(isinstance(review, dict) and set(review) <= {'entry_id', 'edge_exits', 'max_open_square', 'min_occupied_share', 'min_interior_occupied_share', 'max_aligned_fronts', 'required_walk_cells'},
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'settlement_review: unknown or malformed review contract')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 49, in need
+    raise FabError(msg)
+mapfab.FabError: settlement_review: unknown or malformed review contract

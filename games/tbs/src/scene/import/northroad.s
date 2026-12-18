@@ -7,6 +7,7 @@
 	.set import.Event_SetMessageId, 1
 	.set import.Event_ShowMessageAndWait, 1
 	.set import.Inn_CheckIn, 1
+	.set import.Shop_Run, 1
 	.set import.FieldMessage_ShowAtActor, 1
 	.set import.Event_AskYesNoWithActorAnimation, 1
 	.set import.FieldMessage_Show, 1
@@ -20,4 +21,12 @@
 	.set import.Field_RequestBattleFromEncounterTable, 1
 	.set import.Event_SetAfterBattleDestination, 1
 	.set import.Event_SetDefeatDestination, 1
+	.set import.PartyInventory_CountItem, 1
+	.set import.PartyInventory_Remove, 1
+	.set import.FieldCamera_MoveWithinMapBounds, 1
+	.set import.Sound_PlaySong, 1
+	.set import.Event_SetDestination, 1
+	.set import.PartyInventory_GiveItem, 1
+	.set import.PartyInventory_HasSpace, 1
+	.set import.MapGrid_GetMetatileBehaviorAt, 1
 	.include "games/tbs/src/system/overlay.inc"

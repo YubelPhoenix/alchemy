@@ -1,0 +1,96 @@
+{
+  "name": "AnotherVale_aftermath",
+  "doc": "Post-TLA alternate-world origin. Anonymous alternate protagonist; no causal revelation. Native actor-bound portrait and voice; cinematic windows use checked catalogue without name labels.",
+  "movement": "routed",
+  "actors": [
+    "ACTOR_JENNA"
+  ],
+  "beats": [
+    {
+      "wait": 45
+    },
+    {
+      "field_message": "MsgAnotherValeLeavePlea"
+    },
+    {
+      "wait": 30
+    },
+    {
+      "field_message": "MsgAnotherValeLeaveAnger"
+    },
+    {
+      "wait": 55
+    },
+    {
+      "face": "ACTOR_JENNA",
+      "dir": "WEST",
+      "frames": 35
+    },
+    {
+      "field_message": "MsgAnotherValeNames"
+    },
+    {
+      "wait": 30
+    },
+    {
+      "face": "ACTOR_JENNA",
+      "dir": "EAST",
+      "frames": 35
+    },
+    {
+      "field_message": "MsgAnotherValeComeOut"
+    },
+    {
+      "wait": 65
+    },
+    {
+      "face": "ACTOR_JENNA",
+      "dir": "SOUTH",
+      "frames": 25
+    },
+    {
+      "field_message": "MsgAnotherValeComeOutAgain"
+    },
+    {
+      "wait": 70
+    },
+    {
+      "field_message": "MsgAnotherValeAbandoned"
+    },
+    {
+      "wait": 35
+    },
+    {
+      "field_message": "MsgAnotherValeDirection"
+    },
+    {
+      "wait": 40
+    },
+    {
+      "anim": "ACTOR_JENNA",
+      "name": "NOD"
+    },
+    {
+      "wait": 74
+    },
+    {
+      "field_message": "MsgAnotherValeAlone"
+    },
+    {
+      "wait": 105
+    },
+    {
+      "anim": "ACTOR_JENNA",
+      "name": "STAND"
+    },
+    {
+      "wait": 35
+    },
+    {
+      "field_message": "MsgAnotherValeResentment"
+    },
+    {
+      "wait": 75
+    }
+  ]
+}

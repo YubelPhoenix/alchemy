@@ -1,0 +1,62 @@
+{
+  "status": "static_pass",
+  "map_row": 255,
+  "source": "east wall aperture",
+  "anchor": [
+    648,
+    80
+  ],
+  "changed_pixels": 1334,
+  "bbox": [
+    624,
+    80,
+    663,
+    124
+  ],
+  "levels": {
+    "1": 496,
+    "2": 311,
+    "3": 527
+  },
+  "new_tiles": 28,
+  "new_metatiles": 9,
+  "banks": [
+    7,
+    8,
+    9
+  ],
+  "strips": [
+    [
+      96,
+      3,
+      3,
+      39,
+      5
+    ],
+    [
+      99,
+      3,
+      3,
+      39,
+      6
+    ],
+    [
+      102,
+      3,
+      3,
+      39,
+      7
+    ]
+  ],
+  "unpowered_exact": true,
+  "metadata_invariant": true,
+  "additional_actors": 0,
+  "additional_blend_layers": 0,
+  "source_hashes": {
+    "map.txt": "7c03bda87ec6aa71a7b674164e7e96a42583d1dc2802193edde992a0f9d4a759",
+    "metatiles.tsv": "47e92d6d71e1a4bd9f0e9d49e92b4e45fbaa7aebfa10d7836f3707f51798e98c",
+    "tiles_a.png": "ac6ab33751ac2841193fd93f8d530cc55b48453f4d01a3c3fa5b035376e0b9bf",
+    "tiles_b.png": "e8b5cfc80506543f1a65aff5040e4daf479701f3956648ab630cbbaa437881f3",
+    "palette.png": "f507640c054951d53c1d3714ca5c0c24c2e2233b690c8b6bb95504e136b4b510"
+  }
+}

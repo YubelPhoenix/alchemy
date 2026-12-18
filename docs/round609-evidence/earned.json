@@ -1,0 +1,157 @@
+{
+  "name": "R609 reunion earned",
+  "note": "Seeded diagnostic, not natural quest chain.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VeilrestFamilyHome",
+    "entrance": 1,
+    "xz": [
+      200,
+      144
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xbea",
+      "0xaeb",
+      "0xade",
+      "0xbe6"
+    ],
+    "clear": [
+      "0xbec"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "8": [
+            200,
+            120
+          ],
+          "9": [
+            168,
+            120
+          ],
+          "10": [
+            104,
+            168
+          ]
+        },
+        "flags": {
+          "0xbec": 0
+        }
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 3
+    },
+    {
+      "shot": "first-line"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbec": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.9,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            168,
+            120
+          ],
+          "10": [
+            136,
+            136
+          ]
+        },
+        "flags": {
+          "0xbec": 1,
+          "0xbea": 1,
+          "0xaeb": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "after"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbec",
+          "0xbea",
+          "0xaeb"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_VeilrestFamilyHome",
+        "flags": {
+          "0xbec": 1,
+          "0xbea": 1,
+          "0xaeb": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            168,
+            120
+          ],
+          "10": [
+            136,
+            136
+          ]
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    }
+  ]
+}

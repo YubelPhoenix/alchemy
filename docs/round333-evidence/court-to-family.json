@@ -1,0 +1,1273 @@
+{
+  "scenario": "court-to-family",
+  "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+  "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+  "scenario_sha256": "7c87b213b27ab0c1f8e80496b4e77f017dbb4fffa5556066dbf9cdea86ed1f4e",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn08",
+    "entrance": 1,
+    "xz": [
+      120,
+      108
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9b",
+      "0xb9c",
+      "0xb9d",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8",
+      "0xba9",
+      "0xbaa",
+      "0xbab",
+      "0xbac"
+    ],
+    "clear": [
+      "0xb9a",
+      "0xba3",
+      "0xbad",
+      "0xbb1"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 303,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 758,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 104.52056884765625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 280,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "first-page"
+      },
+      "file": "first-page.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "free": true,
+        "max": 40,
+        "reject_menu": true,
+        "shots": true
+      },
+      "presses": 7
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVarethIn08",
+          "flags": {
+            "0xbb1": 1,
+            "0xb9a": 0,
+            "0xbac": 1,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb9a": 0,
+          "0xbac": 1,
+          "0xbad": 0,
+          "0xbb1": 1
+        },
+        "scene": 303,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1125,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 104.52056884765625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "complete"
+      },
+      "file": "complete.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "walk_to": [
+          152,
+          120
+        ],
+        "tol": 5,
+        "budget": 140,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn08"
+      },
+      "end": {
+        "flags": {},
+        "scene": 303,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1204,
+        "x": 148.02291870117188,
+        "y": 0.0,
+        "z": 115.02134704589844,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          303,
+          120,
+          105
+        ],
+        [
+          303,
+          143,
+          105
+        ],
+        [
+          303,
+          143,
+          115
+        ],
+        [
+          303,
+          148,
+          115
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "walk_to": [
+          152,
+          152
+        ],
+        "tol": 5,
+        "budget": 140,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn08"
+      },
+      "end": {
+        "flags": {},
+        "scene": 303,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1264,
+        "x": 148.02291870117188,
+        "y": 0.0,
+        "z": 148.0595245361328,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          303,
+          148,
+          115
+        ],
+        [
+          303,
+          148,
+          142
+        ],
+        [
+          303,
+          148,
+          148
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.55,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVareth",
+          "entrance": 9,
+          "flags": {
+            "0xbb1": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbb1": 1
+        },
+        "scene": 295,
+        "entrance": 9,
+        "sequence_result": 0,
+        "frame": 1369,
+        "x": 472.0,
+        "y": 0.0,
+        "z": 552.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "outside-court"
+      },
+      "file": "outside-court.png"
+    },
+    {
+      "i": 12,
+      "step": {
+        "walk_to": [
+          472,
+          584
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadCaerVareth"
+      },
+      "end": {
+        "flags": {},
+        "scene": 295,
+        "entrance": 9,
+        "sequence_result": 0,
+        "frame": 1424,
+        "x": 472.0,
+        "y": 0.0,
+        "z": 580.0229187011719,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          295,
+          472,
+          552
+        ],
+        [
+          295,
+          472,
+          575
+        ],
+        [
+          295,
+          472,
+          580
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          408,
+          584
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadCaerVareth"
+      },
+      "end": {
+        "flags": {},
+        "scene": 295,
+        "entrance": 9,
+        "sequence_result": 0,
+        "frame": 1525,
+        "x": 411.4083557128906,
+        "y": 0.0,
+        "z": 580.0229187011719,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          295,
+          472,
+          580
+        ],
+        [
+          295,
+          437,
+          580
+        ],
+        [
+          295,
+          417,
+          580
+        ],
+        [
+          295,
+          411,
+          580
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "walk_to": [
+          408,
+          368
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadCaerVareth"
+      },
+      "end": {
+        "flags": {},
+        "scene": 295,
+        "entrance": 9,
+        "sequence_result": 0,
+        "frame": 1827,
+        "x": 411.4083557128906,
+        "y": 0.0,
+        "z": 372.1056365966797,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          295,
+          411,
+          580
+        ],
+        [
+          295,
+          411,
+          545
+        ],
+        [
+          295,
+          411,
+          511
+        ],
+        [
+          295,
+          411,
+          476
+        ],
+        [
+          295,
+          411,
+          442
+        ],
+        [
+          295,
+          411,
+          407
+        ],
+        [
+          295,
+          411,
+          380
+        ],
+        [
+          295,
+          411,
+          372
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "walk_to": [
+          392,
+          368
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadCaerVareth"
+      },
+      "end": {
+        "flags": {},
+        "scene": 295,
+        "entrance": 9,
+        "sequence_result": 0,
+        "frame": 1870,
+        "x": 395.42193603515625,
+        "y": 0.0,
+        "z": 372.1056365966797,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          295,
+          411,
+          372
+        ],
+        [
+          295,
+          398,
+          372
+        ],
+        [
+          295,
+          395,
+          372
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "walk_to": [
+          392,
+          328
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadCaerVareth"
+      },
+      "end": {
+        "flags": {},
+        "scene": 295,
+        "entrance": 9,
+        "sequence_result": 0,
+        "frame": 1952,
+        "x": 395.42193603515625,
+        "y": 0.0,
+        "z": 330.5723114013672,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          295,
+          395,
+          372
+        ],
+        [
+          295,
+          395,
+          341
+        ],
+        [
+          295,
+          395,
+          333
+        ],
+        [
+          295,
+          395,
+          331
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "walk_to": [
+          472,
+          328
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadCaerVareth"
+      },
+      "end": {
+        "flags": {},
+        "scene": 295,
+        "entrance": 9,
+        "sequence_result": 0,
+        "frame": 2065,
+        "x": 468.0493927001953,
+        "y": 0.0,
+        "z": 330.5723114013672,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          295,
+          395,
+          331
+        ],
+        [
+          295,
+          430,
+          331
+        ],
+        [
+          295,
+          461,
+          331
+        ],
+        [
+          295,
+          468,
+          331
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "press": "UP",
+        "hold": 0.45,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 19,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVarethIn03",
+          "flags": {
+            "0xbb1": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbb1": 1
+        },
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2162,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 20,
+      "step": {
+        "shot": "family-home"
+      },
+      "file": "family-home.png"
+    },
+    {
+      "i": 21,
+      "step": {
+        "walk_to": [
+          120,
+          216
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+      },
+      "end": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2216,
+        "x": 122.27680969238281,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          298,
+          136,
+          216
+        ],
+        [
+          298,
+          125,
+          216
+        ],
+        [
+          298,
+          123,
+          216
+        ],
+        [
+          298,
+          122,
+          216
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 22,
+      "step": {
+        "walk_to": [
+          120,
+          200
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+      },
+      "end": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2270,
+        "x": 122.27680969238281,
+        "y": 0.0,
+        "z": 202.2768096923828,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          298,
+          122,
+          216
+        ],
+        [
+          298,
+          122,
+          205
+        ],
+        [
+          298,
+          122,
+          203
+        ],
+        [
+          298,
+          122,
+          202
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 23,
+      "step": {
+        "walk_to": [
+          120,
+          184
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+      },
+      "end": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2326,
+        "x": 122.27680969238281,
+        "y": 0.0,
+        "z": 186.5474853515625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          298,
+          122,
+          202
+        ],
+        [
+          298,
+          122,
+          190
+        ],
+        [
+          298,
+          122,
+          187
+        ],
+        [
+          298,
+          122,
+          187
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 24,
+      "step": {
+        "walk_to": [
+          120,
+          168
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+      },
+      "end": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2369,
+        "x": 122.27680969238281,
+        "y": 0.0,
+        "z": 170.56101989746094,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          298,
+          122,
+          187
+        ],
+        [
+          298,
+          122,
+          174
+        ],
+        [
+          298,
+          122,
+          171
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 25,
+      "step": {
+        "walk_to": [
+          120,
+          152
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+      },
+      "end": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2412,
+        "x": 122.27680969238281,
+        "y": 0.0,
+        "z": 154.57455444335938,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          298,
+          122,
+          171
+        ],
+        [
+          298,
+          122,
+          158
+        ],
+        [
+          298,
+          122,
+          155
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 26,
+      "step": {
+        "walk_to": [
+          120,
+          136
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+      },
+      "end": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2455,
+        "x": 122.27680969238281,
+        "y": 0.0,
+        "z": 138.5880889892578,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          298,
+          122,
+          155
+        ],
+        [
+          298,
+          122,
+          142
+        ],
+        [
+          298,
+          122,
+          139
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 27,
+      "step": {
+        "walk_to": [
+          120,
+          120
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+      },
+      "end": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2498,
+        "x": 122.27680969238281,
+        "y": 0.0,
+        "z": 122.60162353515625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          298,
+          122,
+          139
+        ],
+        [
+          298,
+          122,
+          126
+        ],
+        [
+          298,
+          122,
+          123
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "walk_to": [
+          104,
+          120
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+      },
+      "end": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2554,
+        "x": 106.5474853515625,
+        "y": 0.0,
+        "z": 122.60162353515625,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          298,
+          122,
+          123
+        ],
+        [
+          298,
+          110,
+          123
+        ],
+        [
+          298,
+          107,
+          123
+        ],
+        [
+          298,
+          107,
+          123
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 29,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 30,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 31,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2680,
+        "x": 106.5474853515625,
+        "y": 0.0,
+        "z": 119.1221923828125,
+        "facing": 47424,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 276,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 32,
+      "step": {
+        "shot": "mother-response"
+      },
+      "file": "mother-response.png"
+    },
+    {
+      "i": 33,
+      "step": {
+        "free": true,
+        "max": 40,
+        "reject_menu": true,
+        "shots": true
+      },
+      "presses": 1
+    },
+    {
+      "i": 34,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVarethIn03",
+          "flags": {
+            "0xbb1": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbb1": 1
+        },
+        "scene": 298,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2753,
+        "x": 106.5474853515625,
+        "y": 0.0,
+        "z": 119.1221923828125,
+        "facing": 47424,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall-r325-recovered.F3RRC3/tools/ashfall_devkit/runner/scenarios/pass459/round261/court-to-family.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 303,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 120.0,
+    "y": 0.0,
+    "z": 108.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 34,
+    "state": {
+      "flags": {
+        "0xbb1": 1
+      },
+      "scene": 298,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 2753,
+      "x": 106.5474853515625,
+      "y": 0.0,
+      "z": 119.1221923828125,
+      "facing": 47424,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "6f1206e183684c25ff72847c42dd29c65ead4b89666250bf22d049d162b07ae0",
+    "inputs": 150
+  }
+}

@@ -161,7 +161,7 @@ const u8 gAbilityStaging[] = {
     0, // Retreat
     0, // Avoid
     0, // Outer Space (Heart, Ashfall)
-    0, // ?
+    0, // Healing Gust
     0, // ?
     0, // ?
     0, // ?
@@ -218,7 +218,7 @@ const u8 gAbilityStaging[] = {
     0, // ?
     0, // ?
     0, // ?
-    0, // ?
+    STAGING_ENEMY_CAST, // Vengeance
     STAGING_ATTACK, // Terra Strike
     STAGING_ATTACK, // Poison Cloud
     STAGING_ATTACK, // Deadly Poison
@@ -618,9 +618,9 @@ const u32 gAbilityAnimations[] = {
     0, // ?
     0, // ?
     0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    BATTLE_ANIM_WISH, // Aura (provisional native TBS effect)
+    BATTLE_ANIM_WISH | (1 << ANIM_VARIANT_SHIFT), // Healing Aura
+    BATTLE_ANIM_WISH | (2 << ANIM_VARIANT_SHIFT), // Cool Aura
     BATTLE_ANIM_CURE, // Cure
     BATTLE_ANIM_CURE | (1 << ANIM_VARIANT_SHIFT), // Cure Well
     BATTLE_ANIM_CURE | (2 << ANIM_VARIANT_SHIFT), // Potent Cure
@@ -683,7 +683,7 @@ const u32 gAbilityAnimations[] = {
     0, // Retreat
     0, // Avoid
     BATTLE_ANIM_OUTER_SPACE | ANIM_VIEW_REVERSED, // Outer Space (Heart, Ashfall)
-    0, // ?
+    BATTLE_ANIM_GUST | (ANIM_VARIANT_HEALING_GUST << ANIM_VARIANT_SHIFT), // Healing Gust
     0, // ?
     0, // ?
     0, // ?
@@ -740,7 +740,7 @@ const u32 gAbilityAnimations[] = {
     0, // ?
     0, // ?
     0, // ?
-    0, // ?
+    BATTLE_ANIM_VENGEANCE, // Vengeance
     0x6c | ANIM_BY_ID_RANGE, // Terra Strike
     0x6d | ANIM_BY_ID_RANGE, // Poison Cloud
     0x6e | ANIM_BY_ID_RANGE, // Deadly Poison

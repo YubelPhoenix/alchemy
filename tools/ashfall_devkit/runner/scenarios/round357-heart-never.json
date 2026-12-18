@@ -1,0 +1,46 @@
+{
+  "name": "R357 heart-never",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 1,
+    "xz": [
+      456,
+      1212
+    ],
+    "flags": [
+      "0x950"
+    ],
+    "clear": [
+      "0xa00",
+      "0xa01",
+      "0xa0e",
+      "0xbbe",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "16": [
+            424,
+            1176
+          ]
+        },
+        "flags": {
+          "0xbbe": 0
+        },
+        "actor_present": {
+          "18": false
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    }
+  ]
+}

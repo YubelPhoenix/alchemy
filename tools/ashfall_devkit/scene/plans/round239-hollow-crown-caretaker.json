@@ -1,0 +1,27 @@
+{
+  "name": "Northroad_HollowCrownCaretakerExchange",
+  "doc": "Local beat sheet; quest-generated control and state remain authoritative.",
+  "map": "Field_FabHollowCrownF1",
+  "actors": [
+    "ACTOR_FIRST_PLACED",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_FIRST_PLACED",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgHollowCrownKeeper"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgHollowCrownIsaacKeeper"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgHollowCrownKeeperReply"
+    }
+  ]
+}

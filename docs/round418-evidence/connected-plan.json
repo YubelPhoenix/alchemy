@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "selected": [
+    "eldermere_levy",
+    "varethia_hearing",
+    "dunrath_records"
+  ],
+  "external_flags": [],
+  "progression_review": {
+    "cases": [
+      {
+        "name": "unseeded"
+      }
+    ],
+    "goals": {
+      "named": {
+        "all": [
+          {
+            "flag": "dunrath_records__rewarded"
+          },
+          {
+            "flag": "eldermere_levy__named"
+          }
+        ]
+      },
+      "sealed": {
+        "all": [
+          {
+            "flag": "dunrath_records__rewarded"
+          },
+          {
+            "not_flag": "eldermere_levy__named"
+          }
+        ]
+      }
+    },
+    "invariants": [
+      {
+        "if": {
+          "flag": "eldermere_levy__named"
+        },
+        "requires": {
+          "flag": "eldermere_levy__resolved"
+        }
+      },
+      {
+        "if": {
+          "flag": "eldermere_levy__resolved"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "eldermere_levy__accepted"
+            },
+            {
+              "flag": "eldermere_levy__witness"
+            },
+            {
+              "flag": "eldermere_levy__ledger"
+            }
+          ]
+        }
+      },
+      {
+        "if": {
+          "flag": "varethia_hearing__filed"
+        },
+        "requires": {
+          "flag": "eldermere_levy__resolved"
+        }
+      },
+      {
+        "if": {
+          "flag": "varethia_hearing__archive"
+        },
+        "requires": {
+          "flag": "varethia_hearing__filed"
+        }
+      },
+      {
+        "if": {
+          "flag": "varethia_hearing__admitted"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "varethia_hearing__filed"
+            },
+            {
+              "flag": "eldermere_levy__resolved"
+            },
+            {
+              "any": [
+                {
+                  "flag": "varethia_hearing__archive"
+                },
+                {
+                  "flag": "eldermere_levy__named"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "if": {
+          "flag": "dunrath_records__admitted"
+        },
+        "requires": {
+          "flag": "varethia_hearing__admitted"
+        }
+      },
+      {
+        "if": {
+          "flag": "dunrath_records__testimony"
+        },
+        "requires": {
+          "flag": "dunrath_records__admitted"
+        }
+      },
+      {
+        "if": {
+          "flag": "dunrath_records__rewarded"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "dunrath_records__record"
+            },
+            {
+              "flag": "dunrath_records__testimony"
+            }
+          ]
+        }
+      }
+    ],
+    "award_limits": {
+      "coins": 120
+    },
+    "max_states": 1024
+  }
+}

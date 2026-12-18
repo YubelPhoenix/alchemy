@@ -12,6 +12,7 @@ MAP='games/tbs/src/map/fab_rift_nexus/'
 SCENE='games/tbs/src/scene/umbral_rift.c'
 def old(path):
  return subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT,text=True)
+@anchored('e383ae4694')  # exact historical grid superseded by Round210 bridge
 def test_states_replay_and_preserve_every_physical_cell():
  s=m.Source.get('fab_rift_nexus');w,h=s.W,s.H
  before=m.viewer.grid(old(MAP+'map.txt'))[1]

@@ -58,5 +58,8 @@ valid=1;flags[FLAG_WEYARD_MOGALL_FREIGHT_HEARD]=1;AltinPeak_ChallengeSupplyGuard
   self.assertIn('Row 179: Aja\'s Altin hired thief',enemies)
   self.assertIn('Row 180: paid crew leader',enemies)
   po=(ROOT/'games/tbs/text/en.po').read_text()
-  self.assertIn('Thieves are blocking',po)
+  # Check the actual ambush message, not obsolete prose in an unrelated entry.
+  threat=po.split('msgctxt "MsgWeyardAltinSupplyThreat"',1)[1].split('\n\n',1)[0]
+  self.assertIn('Thieves!',threat)
+  self.assertIn('cargo.',threat)
   self.assertNotIn('Monsters are blocking\\nthe way out. No relief',po)

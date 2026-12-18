@@ -75,6 +75,12 @@ class Gen:
         fam = [n for n in rows if n.startswith(P)]
         if not fam: die(f'no existing scene starts with family prefix {P}')
         code = {rows[n][1] for n in fam}
+        if len(code) != 1:
+            # A historical scene-id prefix can span dedicated overlays. Select
+            # the overlay from the entrances actually defined in this family.
+            local_tables = s.read(F['tables'])
+            fam = [n for n in fam if re.search(r'\bs' + re.escape(n) + r'Entrances\s*\[', local_tables)]
+            code = {rows[n][1] for n in fam}
         if len(code) != 1: die(f'family {P} scenes use several scene codes {sorted(code)}')
         code = code.pop(); new_rows = ''; externs = ''
         for sc in cfg['scenes']:
@@ -103,15 +109,19 @@ class Gen:
             blocks += f'static struct ActorTemplate s{n}Actors[] = {{\n' + ''.join(f'    {{ {a["sprite"]}, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS({a["x"]}), PIXELS(0), PIXELS({a["z"]}), FACING_{a.get("facing", "SOUTH")}, TALK_FACING_PARTY, 0 }},\n' for a in sc.get('actors', [])) + '    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },\n};\n'
             blocks += f'static struct Trigger s{n}Triggers[] = {{\n' + ''.join(f'    {{ TRIGGER_EXIT, {x["id"]}, CONDITION_ALWAYS, {x["id"]} }},\n' for x in sc.get('exits', [])) + ''.join(f'    {{ TRIGGER_TALK, {8 + i}, CONDITION_ALWAYS, MSGNO({s.msgname[a["say"]]}) }},\n' for i, a in enumerate(sc.get('actors', []))) + '    { TRIGGERS_END },\n};\n'
         s.write(T, tbl.rstrip('\n') + '\n' + blocks)
-        D = F['dispatch']; d = s.read(D)
-        for fn_tail, sfx in (('Entrance', 'Entrances'), ('Exit', 'Exits'), ('Actor', 'Actors'), ('Trigger', 'Triggers')):
+        D = F['dispatch']; d = s.read(D); end = '    /* scene_gen rows end */\n'; table = end in d
+        if table:                                  # one row a scene; every scene in the table is free of encounters
+            loud = [sc['name'] for sc in cfg['scenes'] if not sc.get('no_encounters', True)]
+            if loud: die(f'{loud}: every scene in {D} is free of encounters; clear the flag by hand for an exception')
+            d = d.replace(end, ''.join(f'    {macro.replace("_SCENE_IS", "_SCENE")}({sc["name"]}),\n' for sc in cfg['scenes']) + end, 1)
+        for fn_tail, sfx in (('Entrance', 'Entrances'), ('Exit', 'Exits'), ('Actor', 'Actors'), ('Trigger', 'Triggers')) if not table else ():
             pat = re.compile(r'(\n    return s' + P + r'(?:Fallback' + fn_tail + r'|No' + sfx + r')\w*;)')
             m = pat.search(d)
             if not m: die(f'dispatch fallback for {sfx} not found in {D}')
             ins = ''.join(f'\n    if ({macro}({sc["name"]})) return s{sc["name"]}{sfx};' for sc in cfg['scenes'])
             d = d[:m.start()] + ins + d[m.start():]
         s.write(D, d)
-        sf = s.read(F['scene_file']); flags = ''.join(f'    if ({macro}({sc["name"]})) {{ GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }}\n' for sc in cfg['scenes'] if sc.get('no_encounters', True))
+        sf = s.read(F['scene_file']); flags = ''.join(f'    if ({macro}({sc["name"]})) {{ GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }}\n' for sc in cfg['scenes'] if sc.get('no_encounters', True) and not table)
         m = re.search(r'(s32 ' + P + r'_Initialize\(void\) \{.*?)(    return 0;\n\})', sf, re.S)
         if flags:
             if not m: die(f'{P}_Initialize not found in {F["scene_file"]}')

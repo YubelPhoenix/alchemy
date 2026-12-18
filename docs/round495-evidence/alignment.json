@@ -1,0 +1,85 @@
+{
+ "formation": {
+  "formation": 419,
+  "members": [
+   [
+    57,
+    "",
+    2.9,
+    -80
+   ],
+   [
+    23,
+    "",
+    -1.0,
+    -80
+   ]
+  ],
+  "grounded_spread": 3.9,
+  "depths": [
+   -80
+  ]
+ },
+ "enemies": [
+  {
+   "sprite": 410,
+   "png": "orc.png",
+   "scale": "0xc0",
+   "draw": 2,
+   "adjust_y": 4,
+   "rest_foot_margin": 1,
+   "rest": 2.9,
+   "bob": 0.0,
+   "pose_landing": {
+    "leap": 0.0,
+    "cast": 1.0,
+    "damage": 0.0
+   },
+   "back_frame_drift": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "elevated": false,
+   "aja_table": false,
+   "class_id": 57,
+   "row": 49,
+   "depth": -80,
+   "battle_scale": 1.0,
+   "name": ""
+  },
+  {
+   "sprite": 404,
+   "png": "witch.png",
+   "scale": "0xc0",
+   "draw": 2,
+   "adjust_y": 4,
+   "rest_foot_margin": 5,
+   "rest": -1.0,
+   "bob": 1.9,
+   "pose_landing": {
+    "leap": 1.9,
+    "cast": 1.9,
+    "damage": -5.8
+   },
+   "back_frame_drift": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "elevated": false,
+   "aja_table": false,
+   "class_id": 23,
+   "row": 15,
+   "depth": -80,
+   "battle_scale": 1.0,
+   "name": ""
+  }
+ ],
+ "native_rest_median": 2.9,
+ "native_rest_range": [
+  -1.9,
+  7.0
+ ],
+ "problems": []
+}

@@ -1,7 +1,7 @@
 {
   "id": "port_veylan",
   "label": "PortVeylan",
-  "note": "Veylan terrain refinement: connected street and freight lane, raised south garden, preserved original doors and maritime wharf.",
+  "note": "Veylan native well court and freight approaches; reserved coast and all physics retained.",
   "library": "veylan",
   "size": [
     36,
@@ -4027,8 +4027,7 @@
           "at": [
             15,
             6
-          ],
-          "door": 2
+          ]
         },
         {
           "op": "place",
@@ -4241,9 +4240,9 @@
           "op": "exit",
           "id": 2,
           "rect": [
-            18,
+            19,
             12,
-            2,
+            1,
             1
           ]
         }
@@ -4566,6 +4565,3703 @@
           "cliff": null
         }
       ]
+    },
+    {
+      "name": "inland_ground_finish",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "ground_kalay_23_23",
+          "at": [
+            13,
+            10
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_3_13",
+          "at": [
+            14,
+            10
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_9",
+          "at": [
+            21,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_15_15",
+          "at": [
+            22,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_9",
+          "at": [
+            23,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_5_27",
+          "at": [
+            13,
+            11
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_23_12",
+          "at": [
+            14,
+            11
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_20",
+          "at": [
+            21,
+            11
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            22,
+            11
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_22",
+          "at": [
+            1,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            2,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            3,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            4,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_27",
+          "at": [
+            5,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            6,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            7,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_27",
+          "at": [
+            8,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            9,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            10,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_9",
+          "at": [
+            11,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_15_20",
+          "at": [
+            12,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_19",
+          "at": [
+            21,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            22,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_9",
+          "at": [
+            23,
+            12
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_24_25",
+          "at": [
+            1,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_24_18",
+          "at": [
+            2,
+            13
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_11_18",
+          "at": [
+            3,
+            13
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            4,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            5,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            6,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_1_17",
+          "at": [
+            7,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            8,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            9,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            10,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            11,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_20_19",
+          "at": [
+            12,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_21",
+          "at": [
+            16,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            17,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            18,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_15_15",
+          "at": [
+            19,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_26",
+          "at": [
+            20,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_16",
+          "at": [
+            21,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            22,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            23,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_30_30",
+          "at": [
+            1,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_5_31",
+          "at": [
+            2,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            6,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_9_28",
+          "at": [
+            7,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            8,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_15",
+          "at": [
+            9,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            10,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_9_28",
+          "at": [
+            11,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_14",
+          "at": [
+            12,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_31",
+          "at": [
+            13,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_31",
+          "at": [
+            14,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_9_28",
+          "at": [
+            17,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_20",
+          "at": [
+            18,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            19,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            20,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_16",
+          "at": [
+            21,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            22,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            23,
+            14
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_21",
+          "at": [
+            1,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_26",
+          "at": [
+            2,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            6,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_27",
+          "at": [
+            7,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            8,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            9,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            10,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            11,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_15_15",
+          "at": [
+            12,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            13,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_9",
+          "at": [
+            14,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_9",
+          "at": [
+            17,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_1_16",
+          "at": [
+            18,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            19,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            20,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_3_17",
+          "at": [
+            21,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            22,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            23,
+            15
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            2,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            6,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_18",
+          "at": [
+            7,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            8,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            9,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            10,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            11,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            12,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            13,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            14,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            15,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_28_15",
+          "at": [
+            16,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_16",
+          "at": [
+            17,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            18,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_16",
+          "at": [
+            19,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            20,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            21,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_15",
+          "at": [
+            22,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            23,
+            16
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_24_25",
+          "at": [
+            1,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            3,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_9",
+          "at": [
+            4,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_17_27",
+          "at": [
+            5,
+            17
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_11_18",
+          "at": [
+            6,
+            17
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            7,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            8,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            9,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            10,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            11,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            12,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_15",
+          "at": [
+            13,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            14,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            15,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            16,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            17,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            18,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_16",
+          "at": [
+            19,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            20,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            21,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_17",
+          "at": [
+            22,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            23,
+            17
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_22_18",
+          "at": [
+            4,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_31_31",
+          "at": [
+            5,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_24_25",
+          "at": [
+            6,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_11_18",
+          "at": [
+            7,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            8,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            9,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            10,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_10_28",
+          "at": [
+            11,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            12,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            13,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            14,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            15,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            16,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            17,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            18,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            19,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            20,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            23,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_11_20",
+          "at": [
+            5,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "ground_kalay_0_28",
+          "at": [
+            6,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_21",
+          "at": [
+            7,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            8,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_3_17",
+          "at": [
+            9,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            10,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_9_28",
+          "at": [
+            11,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            12,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            13,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            14,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            15,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_16",
+          "at": [
+            16,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            17,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_16",
+          "at": [
+            18,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            19,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            20,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_9",
+          "at": [
+            23,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_21",
+          "at": [
+            7,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            8,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_1_16",
+          "at": [
+            9,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            10,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_27",
+          "at": [
+            11,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_17",
+          "at": [
+            12,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            13,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_17",
+          "at": [
+            14,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_17",
+          "at": [
+            15,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_1_17",
+          "at": [
+            16,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_17",
+          "at": [
+            17,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_17",
+          "at": [
+            18,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            19,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            20,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            21,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            22,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            23,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_21",
+          "at": [
+            7,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            8,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_16",
+          "at": [
+            9,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            10,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            11,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            20,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_21",
+          "at": [
+            7,
+            22
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            8,
+            22
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_16",
+          "at": [
+            9,
+            22
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_10",
+          "at": [
+            10,
+            22
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            11,
+            22
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            20,
+            22
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_21",
+          "at": [
+            7,
+            23
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            8,
+            23
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_3_17",
+          "at": [
+            9,
+            23
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            10,
+            23
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_17_27",
+          "at": [
+            11,
+            23
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_31_23",
+          "at": [
+            22,
+            23
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_27",
+          "at": [
+            23,
+            23
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            8,
+            24
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_26_16",
+          "at": [
+            9,
+            24
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            10,
+            24
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_15_20",
+          "at": [
+            11,
+            24
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            8,
+            25
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_4_16",
+          "at": [
+            9,
+            25
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            10,
+            25
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_20_19",
+          "at": [
+            11,
+            25
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_26_15",
+          "at": [
+            7,
+            26
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_11",
+          "at": [
+            8,
+            26
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_13_16",
+          "at": [
+            9,
+            26
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_20",
+          "at": [
+            10,
+            26
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_15_24",
+          "at": [
+            11,
+            26
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_26",
+          "at": [
+            7,
+            27
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_1_16",
+          "at": [
+            8,
+            27
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_5_17",
+          "at": [
+            9,
+            27
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_15",
+          "at": [
+            10,
+            27
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_9",
+          "at": [
+            11,
+            27
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_12_21",
+          "at": [
+            2,
+            28
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            3,
+            28
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_14_9",
+          "at": [
+            4,
+            28
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            5,
+            28
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_27_18",
+          "at": [
+            6,
+            28
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_15_18",
+          "at": [
+            7,
+            28
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            8,
+            28
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "ground_kalay_16_28",
+          "at": [
+            11,
+            28
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "well_upper_clear",
+          "at": [
+            3,
+            14
+          ],
+          "replace_upper": true
+        }
+      ]
+    },
+    {
+      "name": "foundation_and_garden_surface",
+      "ops": [
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_1_5",
+          "at": [
+            8,
+            4
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_21_12",
+          "at": [
+            9,
+            5
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_1_5",
+          "at": [
+            10,
+            5
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            11,
+            5
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            12,
+            5
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_0_0",
+          "at": [
+            5,
+            6
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            9,
+            6
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_3_13",
+          "at": [
+            10,
+            6
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_21_12",
+          "at": [
+            11,
+            6
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            12,
+            6
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_0_0",
+          "at": [
+            5,
+            7
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_1_5",
+          "at": [
+            6,
+            7
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            7,
+            7
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_3_13",
+          "at": [
+            8,
+            7
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_21_12",
+          "at": [
+            9,
+            7
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_1_5",
+          "at": [
+            10,
+            7
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            11,
+            7
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            12,
+            7
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_0_0",
+          "at": [
+            5,
+            8
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_3_13",
+          "at": [
+            6,
+            8
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_21_12",
+          "at": [
+            7,
+            8
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_1_5",
+          "at": [
+            8,
+            8
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            9,
+            8
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_3_13",
+          "at": [
+            10,
+            8
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_21_12",
+          "at": [
+            11,
+            8
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            12,
+            8
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_0_0",
+          "at": [
+            5,
+            9
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_1_5",
+          "at": [
+            6,
+            9
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            7,
+            9
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_3_13",
+          "at": [
+            8,
+            9
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_21_12",
+          "at": [
+            9,
+            9
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_1_5",
+          "at": [
+            10,
+            9
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            11,
+            9
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            12,
+            9
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_0_0",
+          "at": [
+            5,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_3_13",
+          "at": [
+            6,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            9,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_3_13",
+          "at": [
+            10,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_21_12",
+          "at": [
+            11,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            12,
+            10
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_22_15",
+          "at": [
+            5,
+            11
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_15",
+          "at": [
+            6,
+            11
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_13_15",
+          "at": [
+            9,
+            11
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_15",
+          "at": [
+            10,
+            11
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_15",
+          "at": [
+            11,
+            11
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_24_13",
+          "at": [
+            12,
+            11
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "place",
+          "prefab": "finish_kalay_1_5",
+          "at": [
+            13,
+            22
+          ],
+          "replace_upper": true,
+          "omit_upper_layers": [
+            1,
+            2
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            14,
+            22
+          ],
+          "replace_upper": true,
+          "omit_upper_layers": [
+            1,
+            2
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "finish_kalay_3_13",
+          "at": [
+            13,
+            23
+          ],
+          "replace_upper": true,
+          "omit_upper_layers": [
+            1,
+            2
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            14,
+            23
+          ],
+          "replace_upper": true,
+          "omit_upper_layers": [
+            1,
+            2
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "finish_kalay_23_12",
+          "at": [
+            17,
+            22
+          ],
+          "layers": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "memorial_elevation_finish",
+      "elevation": 4,
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "garden_shade_left",
+          "rect": [
+            13,
+            23,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "garden_shade_right",
+          "rect": [
+            14,
+            23,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "garden_grass_left",
+          "rect": [
+            13,
+            24,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "garden_grass_right",
+          "rect": [
+            14,
+            24,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "garden_grass_right2",
+          "rect": [
+            17,
+            24,
+            1,
+            1
+          ]
+        },
+        {
+          "op": "terrace",
+          "side": "north",
+          "height": 4,
+          "edge_y": 23,
+          "x0": 13,
+          "x1": 15,
+          "cliff": null
+        }
+      ]
+    },
+    {
+      "name": "memorial_flower_accent",
+      "ops": [
+        {
+          "op": "overlay",
+          "prefab": "garden_kalay_flower",
+          "at": [
+            13,
+            22
+          ],
+          "layers": [
+            1
+          ],
+          "floor_only": false
+        }
+      ]
+    },
+    {
+      "name": "freight_court_verge",
+      "ops": [
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_16_18",
+          "at": [
+            12,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_4_18",
+          "at": [
+            13,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_5_18",
+          "at": [
+            14,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_9_18",
+          "at": [
+            15,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_11_18",
+          "at": [
+            16,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_15_19",
+          "at": [
+            12,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_1_5",
+          "at": [
+            13,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_23_12",
+          "at": [
+            14,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_3_13",
+          "at": [
+            15,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_12_19",
+          "at": [
+            16,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_15_19",
+          "at": [
+            12,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_1_5",
+          "at": [
+            13,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_23_12",
+          "at": [
+            14,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_3_13",
+          "at": [
+            15,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_12_19",
+          "at": [
+            16,
+            20
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_15_19",
+          "at": [
+            12,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_1_5",
+          "at": [
+            13,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_23_12",
+          "at": [
+            14,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_3_13",
+          "at": [
+            15,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_12_19",
+          "at": [
+            16,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_rock",
+          "at": [
+            14,
+            20
+          ],
+          "layers": [
+            1
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            14,
+            20
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "yard_pots",
+          "at": [
+            22,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_6_16",
+          "at": [
+            22,
+            18
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "yard_kalay_6_17",
+          "at": [
+            22,
+            19
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "stash",
+          "at": [
+            15,
+            14
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ],
+              [
+                255,
+                0
+              ]
+            ],
+            [
+              [
+                255,
+                0
+              ],
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            21,
+            18
+          ],
+          "cells": [
+            [
+              [
+                255,
+                0
+              ],
+              [
+                255,
+                0
+              ]
+            ],
+            [
+              [
+                255,
+                0
+              ],
+              [
+                255,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "native_court_approaches",
+      "ops": [
+        {
+          "op": "overlay",
+          "prefab": "well_court_margin",
+          "at": [
+            1,
+            13
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "loading_approach_paving",
+          "at": [
+            21,
+            21
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        },
+        {
+          "op": "overlay",
+          "prefab": "loading_approach_verge",
+          "at": [
+            21,
+            23
+          ],
+          "layers": [
+            0
+          ],
+          "floor_only": false
+        }
+      ]
     }
   ],
   "entrances": [
@@ -4630,5 +8326,13 @@
       "x": 15,
       "y": 25
     }
+  ],
+  "locked": [
+    [
+      24,
+      0,
+      12,
+      30
+    ]
   ]
 }

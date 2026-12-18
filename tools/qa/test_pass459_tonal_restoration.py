@@ -24,9 +24,11 @@ def test_prompt_and_record():
 
 def test_altin_corroboration_canon():
     facts=json.loads((ROOT/'docs/ashfall-narrative-canon.json').read_text())['facts']; f=next(f for f in facts if f['id']=='aja-reserve-evidence')
-    assert 'FLAG_WEYARD_ALTIN_SUPPLY_FILED' in f['learned']; s=(ROOT/'games/tbs/src/scene/kalay.c').read_text();assert s.count('GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED)')==3
+    assert 'FLAG_WEYARD_ALTIN_SUPPLY_FILED' in f['learned']; s=(ROOT/'games/tbs/src/scene/kalay.c').read_text();assert s.count('GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED)')==2 # legacy and shared choice; exact payout behavior tested in test_pass458_kalay_allowance.py
     b=s.split('static void Kalay_OfferReliefTravelAllowance(void) {')[1].split('static void Kalay_TalkAboutAjaRecords')[0]
     assert b.index('!GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED)')<b.index('GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED)')
+    shared=b.index('GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED)',b.index('Event_AskYesNoWithActorAnimation'))
+    assert shared<b.index('if (answer == 0)')<b.index('Party_AdjustCoins(100)')
 
 
 def test_distinct_voices_without_gate_changes():

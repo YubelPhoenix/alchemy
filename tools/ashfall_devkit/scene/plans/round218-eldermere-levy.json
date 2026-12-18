@@ -1,0 +1,52 @@
+{
+  "name": "Northroad_EldermereLevyExchange",
+  "doc": "Clerk and apprentice recognize what the double levy means. Called inside the quest event, not a nested event.",
+  "actors": [
+    "ACTOR_ELDERMERE_CLERK",
+    "ACTOR_ELDERMERE_APPRENTICE",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        504,
+        488
+      ]
+    },
+    {
+      "face": "ACTOR_ELDERMERE_CLERK",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_ELDERMERE_CLERK",
+      "msg": "MsgEldermereLevyLedger"
+    },
+    {
+      "face": "ACTOR_ELDERMERE_CLERK",
+      "toward": "ACTOR_ELDERMERE_APPRENTICE",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_ELDERMERE_APPRENTICE",
+      "toward": "ACTOR_ELDERMERE_CLERK",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_ELDERMERE_APPRENTICE",
+      "msg": "MsgEldermereApprenticeReacts"
+    },
+    {
+      "say": "ACTOR_ELDERMERE_CLERK",
+      "msg": "MsgEldermereClerkReply"
+    },
+    {
+      "face": "ACTOR_ELDERMERE_CLERK",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

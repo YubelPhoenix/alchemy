@@ -1,0 +1,11 @@
+{
+ "solvable": true,
+ "order": [
+  "east",
+  "west",
+  "descent",
+  "weight"
+ ],
+ "unreachable": [],
+ "evidence": "STATIC (collision model; heights not modelled)"
+}

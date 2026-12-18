@@ -1,0 +1,109 @@
+{
+  "map": 251,
+  "source": [
+    "Field_FabRiftNexus",
+    "Tileset_PaletteUmbralCross",
+    "Tileset_UmbralCrossCompositeA",
+    "Tileset_UmbralCrossCompositeB",
+    "Tileset_UmbralCrossCompositeC",
+    "Tileset_UmbralCrossCompositeD"
+  ],
+  "rect": [
+    19,
+    33,
+    2,
+    4
+  ],
+  "phases": [
+    {
+      "phase": 0,
+      "pixels": 613,
+      "bbox": [
+        306,
+        533,
+        334,
+        589
+      ]
+    },
+    {
+      "phase": 1,
+      "pixels": 555,
+      "bbox": [
+        306,
+        536,
+        334,
+        589
+      ]
+    },
+    {
+      "phase": 2,
+      "pixels": 589,
+      "bbox": [
+        306,
+        531,
+        334,
+        586
+      ]
+    },
+    {
+      "phase": 3,
+      "pixels": 649,
+      "bbox": [
+        306,
+        531,
+        334,
+        589
+      ]
+    },
+    {
+      "phase": 4,
+      "pixels": 611,
+      "bbox": [
+        306,
+        533,
+        334,
+        589
+      ]
+    },
+    {
+      "phase": 5,
+      "pixels": 529,
+      "bbox": [
+        306,
+        536,
+        334,
+        589
+      ]
+    },
+    {
+      "phase": 6,
+      "pixels": 576,
+      "bbox": [
+        306,
+        531,
+        334,
+        586
+      ]
+    },
+    {
+      "phase": 7,
+      "pixels": 628,
+      "bbox": [
+        306,
+        531,
+        334,
+        589
+      ]
+    }
+  ],
+  "new_tiles": 220,
+  "new_metatiles": 64,
+  "metadata_invariant": true,
+  "base_exact": true,
+  "all_phase_pairs_verified": true,
+  "shared_art_unchanged": true,
+  "source_hashes": {
+    "map.txt": "8d679e54ed16f03523a811ca5bae48cdbb3eb69bf577f64132ff7a69a799bff4",
+    "metatiles.tsv": "65bcae478730980a6d3c34a44e4416ec6c2016e37718d8021828b0c68ff140c2"
+  }
+}

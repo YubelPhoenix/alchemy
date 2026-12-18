@@ -15,7 +15,7 @@ def verify():
     cases=run(code,['FLAG_WEYARD_TUNNEL_SURVEY','FLAG_WEYARD_TUNNEL_DISTURBANCE','FLAG_WEYARD_HEART_RETURN'],lambda s,d,r: (['MsgWeyardTunnelGuardAfter']+(['MsgWeyardDisturbanceGuardAfter'] if d else [])+(['MsgWeyardHeartReturnAfter'] if r else [])) if s else [])
     ordered(k,'ACTOR_TUNNEL_GUARD, IF_FLAG_SET(FLAG_WEYARD_TUNNEL_DISTURBANCE), MSGNO(MsgWeyardDisturbanceGuardMind)','ACTOR_TUNNEL_GUARD, IF_FLAG_SET(FLAG_WEYARD_TUNNEL_SURVEY), MSGNO(MsgWeyardTunnelGuardThought)','ACTOR_TUNNEL_GUARD, CONDITION_ALWAYS, MSGNO(MsgKalayPassageClosedByOrders)')
     h=function(scene('suhalla_desert.c'),'SuhallaDesert_TalkToHeart')
-    code=block(h,'  if (GameFlag_Get(FLAG_WEYARD_TUNNEL_DISTURBANCE))','  if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN))').replace('SuhallaDesert_HeartSays();','')
+    code=block(h,'  if (GameFlag_Get(FLAG_WEYARD_TUNNEL_DISTURBANCE))','  if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN))').replace('SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);','').replace(' | SPEAKER_WINDOW_BOTTOM_BAND','')
     cases+=run(code,['FLAG_WEYARD_TUNNEL_DISTURBANCE'],lambda d:['MsgWeyardDisturbanceIsaac','MsgWeyardDisturbanceHeartAnswer'] if d else [])
     ordered(h,'MsgWeyardDisturbanceIsaac','MsgWeyardDisturbanceHeartAnswer','MsgWeyardHeartSearch','Field_RequestBattleFromEncounterTable','FLAG_DARK_HEART_FOUGHT')
     flags=(ROOT/'games/tbs/include/flags.h').read_text();assert re.findall(r'^#define\s+(\w+)\s+0x[aA]29\b',flags,re.M)==['FLAG_WEYARD_TUNNEL_DISTURBANCE']

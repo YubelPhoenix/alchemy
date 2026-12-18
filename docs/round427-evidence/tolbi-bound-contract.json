@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "R427 Tolbi existing Sarah / concealed Empyror exchange: correct native map binding",
+  "scene": "tolbi.c",
+  "function": "Tolbi_SarahEmpyrorExchange",
+  "event_plans": [
+    "tools/ashfall_devkit/scene/plans/round390-sarah-empyror-east.json",
+    "tools/ashfall_devkit/scene/plans/round390-sarah-empyror-west.json",
+    "tools/ashfall_devkit/scene/plans/round390-sarah-empyror-north.json",
+    "tools/ashfall_devkit/scene/plans/round390-sarah-empyror-south.json"
+  ],
+  "silent_returns": 1,
+  "silent_reason": "Opening guard returns before dialogue; four approach paths share identical dialogue, not necessarily native staging.",
+  "native_scene": "SceneId_Tolbi"
+}

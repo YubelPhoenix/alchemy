@@ -25,6 +25,53 @@ HP_OFF = 0x2c0 + 0x34      # gSaveBlock: leader unit stats hpMax,ppMax,hp,pp (s1
 class Fail(Exception): pass
 
 
+def validate_replay_route(route, scenario, identity):
+    """Reject truncated or reordered controller evidence before starting an emulator."""
+    def require(ok, message):
+        if not ok: raise Fail('invalid replay route: ' + message)
+    require(isinstance(route, dict) and route.get('version') == 1, 'version')
+    require(route.get('scenario_sha256') == identity.get('scenario_sha256'), 'scenario identity')
+    start = dict(scenario['start']); start.setdefault('mode', 'diagnostic')
+    require(route.get('start') == start, 'start contract')
+    sessions, boundaries = route.get('sessions'), route.get('boundaries')
+    steps = scenario['steps']
+    require(isinstance(sessions, list) and bool(sessions), 'missing sessions')
+    require(isinstance(boundaries, list) and len(boundaries) == len(steps), 'incomplete step boundaries')
+    require(all(isinstance(x, dict) for x in sessions + boundaries), 'malformed records')
+    require(len(sessions) == 1 + sum('reload' in st for st in steps), 'session count')
+    for i, sess in enumerate(sessions):
+        frames, timeline = sess.get('frames'), sess.get('timeline')
+        require(type(frames) is int and frames >= 0 and isinstance(timeline, list), 'session frame range')
+        require('save_sha256' in sess, 'missing start save identity')
+        require(i == 0 or bool(sess['save_sha256']), 'missing reload save identity')
+        last = -1
+        for event in timeline:
+            require(isinstance(event, list) and len(event) == 2, 'invalid input event')
+            at, mask = event
+            require(type(at) is int and 0 <= at <= frames and last <= at and type(mask) is int and 0 <= mask <= 0x3ff, 'invalid input frame or key mask')
+            last = at
+    session, last = 0, -1
+    for i, (step, b) in enumerate(zip(steps, boundaries)):
+        if 'reload' in step: session += 1; last = -1
+        require(type(b.get('index')) is int and b['index'] == i and b.get('session') == session, 'step order or session mismatch')
+        frame = b.get('frame')
+        require(type(frame) is int and 0 <= frame <= sessions[session]['frames'] and last <= frame, 'step frame out of order or range')
+        require(isinstance(b.get('state'), dict) and all(k in b['state'] for k in Run.REPLAY_KEYS), 'missing state readback')
+        if 'visual_sha256' in b:
+            h = b['visual_sha256']
+            require('shot' in step and isinstance(h,str) and len(h)==64 and all(c in '0123456789abcdef' for c in h), 'invalid visual checkpoint')
+        last = frame
+
+
+def visual_fingerprint(path):
+    """Decoded RGB, not PNG metadata; native GBA resolution only."""
+    from visual_pixels import decode_png, pixel_hash
+    try:
+        return pixel_hash(decode_png(Path(path).read_bytes(), 'native_frame'))
+    except (OSError, ValueError) as exc:
+        raise Fail(str(exc)) from exc
+
+
 def active_field_voice(g, symbols, field_work):
     """Native international WindowWork.voiceSound during a live field message.
 
@@ -63,18 +110,19 @@ def inventory_quantity(entries, item_id):
     return sum((entry >> 11) + 1 for entry in entries if entry & 0x1ff == item_id)
 
 
-def nm(elf):
+def nm(elf, tool="nm"):
     t = {}
-    for l in subprocess.check_output(['nm', str(elf)], text=True).splitlines():
+    for l in subprocess.check_output([str(tool), str(elf)], text=True).splitlines():
         p = l.split()
         if len(p) == 3: t[p[2]] = int(p[0], 16)
     return t
 
 class Run:
-    def __init__(s, sc, rom, elf, app, out, base, backend='qt'):
+    def __init__(s, sc, rom, elf, app, out, base, backend='qt', *, nm_tool='nm', host=None):
         s.sc, s.rom, s.elf, s.app, s.out, s.base = sc, Path(rom), Path(elf), Path(app), Path(out), Path(base); s.out.mkdir(parents=True, exist_ok=True)
         s.backend = backend
-        s.sym = nm(elf)
+        s.host = host
+        s.sym = nm(elf, nm_tool)
         rom_data = s.rom.read_bytes()
         s.voice_layout_en = rom_data[0xac:0xb0] == b'AGSE'
         s.rep = dict(scenario=sc.get('name'), rom_sha256=hashlib.sha256(rom_data).hexdigest(),
@@ -387,6 +435,29 @@ class Run:
             elif abs(dx) > tol: s.s.press('LEFT' if dx < 0 else 'RIGHT', 0.2, hold=0.3)
             else: s.s.press('UP' if dz < 0 else 'DOWN', 0.2, hold=0.3)
         return s.snap()
+    def native_flash_before(s):
+        """Observe an existing flash image or a provably unallocated blank cartridge.
+
+        mGBA's savedataClone reports zero bytes before the first flash access on
+        some fresh cartridges. Never normalize a truncated or previously loaded
+        save; record the raw observation separately from the erased baseline.
+        """
+        cartridge = s.s.work / 'qa.sav'
+        size = s.s.sync_save() if hasattr(s.s, 'sync_save') else None
+        raw = cartridge.read_bytes() if cartridge.exists() else None
+        if size is not None and (raw is None or size != len(raw)):
+            raise Fail('headless flash dump size mismatch')
+        if raw is not None and len(raw) == 16 * sp.SECTOR:
+            return raw, dict(kind='observed_flash', raw_bytes=len(raw), raw_sha256=hashlib.sha256(raw).hexdigest())
+        prior = any('native_write' in step for step in s.rep['steps'])
+        if (s.backend == 'headless' and size == 0 and raw == b'' and
+                getattr(s.s, 'save', False) is None and not prior):
+            return b'\xff' * (16 * sp.SECTOR), dict(kind='unallocated_blank_cartridge', raw_bytes=0,
+                raw_sha256=hashlib.sha256(raw).hexdigest())
+        if raw is None and size is None and not prior:
+            return b'\xff' * (16 * sp.SECTOR), dict(kind='missing_cartridge_file', raw_bytes=None, raw_sha256=None)
+        raise Fail('native save baseline is not an exact flash image or fresh unallocated cartridge')
+
     def step(s, i, st):
         rec = dict(i=i, step={k: v for k, v in st.items()})
         kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'fight', 'native_save', 'reload', 'press', 'shot', 'checkpoint', 'battle_checkpoint', 'remember_items', 'remember_coins', 'note', 'wait') if k in st), None)
@@ -537,6 +608,8 @@ class Run:
             if r.get('ending') != f.get('ending', 'victory'):
                 rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail(f'fight ended {r.get("ending")}, wanted {f.get("ending", "victory")}')
         elif kind == 'native_save':   # the game's own route: START -> Pause menu -> Save your quest -> file 1 -> Yes -> "saved"
+            cartridge = s.s.work / 'qa.sav'
+            before, baseline = s.native_flash_before()
             for k, w in (('START', 1.5), ('A', 1.5), ('A', 2.0), ('LEFT', 0.6)): s.s.press(k, w)
             rec['file_prompt'] = s.shot(f'save-prompt-{i}'); s.s.press('A', 3.0); rec['file_saved'] = s.shot(f'save-done-{i}')
             # A blank cartridge's slot can save without an overwrite prompt.
@@ -544,12 +617,20 @@ class Run:
             if s.dialogue_open(): s.s.press('A', 2.5)
             if s.dialogue_open(): raise Fail('save message still open')
             s.sleep(1.0)
-            if hasattr(s.s, 'sync_save'): s.s.sync_save()     # headless: write the cartridge file as the game left it
-            sav = sp.Sav((s.s.work / 'qa.sav').read_bytes()); b = sav.buffer(0)
+            dumped = s.s.sync_save() if hasattr(s.s, 'sync_save') else None
+            after = cartridge.read_bytes()
+            if dumped is not None and dumped != len(after): raise Fail('headless flash dump size mismatch after save')
+            rec['native_write'] = sp.native_write_receipt(before, after)
+            rec['native_write']['baseline'] = baseline
+            sav = sp.Sav(after); b = sav.buffer(0)
             rec['saved_file'] = dict(scene=sp.sb_get(b, 'sceneId'), flags={n: sp.flag_get(b, int(str(n), 0)) for n in st['native_save'].get('flags', [])}, coins=int.from_bytes(b[sp.SAVEBLOCK_OFF + 16:sp.SAVEBLOCK_OFF + 20], 'little'))
-            s.saved = s.out / f'native-save-{i}.sav'; s.saved.write_bytes((s.s.work / 'qa.sav').read_bytes()); s.rep['evidence']['save'] = 'NATIVE save through the game\'s own Pause menu; the cartridge file was read back'
+            s.saved = s.out / f'native-save-{i}.sav'; s.saved.write_bytes(after); rec['native_write']['file'] = s.saved.name; s.rep['evidence']['save'] = 'NATIVE save through the game\'s own Pause menu; the cartridge file was read back'
         elif kind == 'reload':        # power-cycle with the natively written save and Continue with ordinary keys
             if not getattr(s, 'saved', None): raise Fail('reload needs a native_save step first')
+            rec['input_save_sha256'] = hashlib.sha256(s.saved.read_bytes()).hexdigest()
+            receipts = [step['native_write'] for step in s.rep['steps'] if 'native_write' in step]
+            if not receipts or receipts[-1]['after_sha256'] != rec['input_save_sha256']:
+                raise Fail('reload input differs from verified native Save output')
             s.s.stop(); s.start_session(s.saved); s.continue_game(); rec['state'] = s.snap()
             if st['reload'] != True and s.check(st['reload']): raise Fail(f'after reload: {s.check(st["reload"])}')
         else: raise Fail(f'unknown step {sorted(st)}')
@@ -607,7 +688,7 @@ class Run:
     def start_session(s, save):
         if s.backend == 'headless':
             from headless.headless_driver import HeadlessSession
-            s.s = HeadlessSession(s.rom, s.out / f'session{getattr(s, "n", 0)}', save=save); s.n = getattr(s, 'n', 0) + 1; s.s.start()
+            s.s = HeadlessSession(s.rom, s.out / f'session{getattr(s, "n", 0)}', save=save, host=getattr(s, 'host', None)); s.n = getattr(s, 'n', 0) + 1; s.s.start()
             s.sessions = getattr(s, 'sessions', []) + [dict(session=s.s, save_sha256=hashlib.sha256(Path(save).read_bytes()).hexdigest() if save else None)]
             s.g = s.s.gdb(); s.sleep(3.3); s.rep['focus'] = 'headless mgba_host (libmgba 0.10.5)'
             s.rep['evidence']['inputs'] = 'ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time'
@@ -647,12 +728,15 @@ class Run:
         the state after every scenario step against the recording and every `expect` step's own assertions. The
         first difference stops the run as a route divergence (the game, the ROM or the start changed); nothing is
         patched to make it match."""
+        s.s = None
         s.rep['status'] = 'running'; s.rep['replay'] = dict(route_sha256=hashlib.sha256(json.dumps(route, sort_keys=True).encode()).hexdigest())
         try:
-            if route.get('version') != 1:
-                raise Fail('unknown route version')
-            if route.get('scenario_sha256') != s.rep.get('scenario_sha256'):
-                raise Fail('route was recorded for a different version of this scenario')
+            validate_replay_route(route, s.sc, s.rep)
+            if (s.out / 'session0').exists():
+                raise Fail('replay requires a fresh output directory')
+            missing = [n for n in s.sc.get('requires_symbols', []) if n not in s.sym]
+            if missing: raise Fail(f'ROM/ELF lacks required symbols {missing}')
+            s.rep['replay']['elf_changed'] = route.get('elf_sha256') != s.rep.get('elf_sha256')
             if route.get('rom_sha256') != s.rep.get('rom_sha256'):
                 s.rep['replay']['rom_changed'] = True        # allowed, and said: the checks decide whether it still holds
             s.make_save()
@@ -669,14 +753,28 @@ class Run:
                     diff = {key: (b['state'].get(key), now.get(key)) for key in s.REPLAY_KEYS if b['state'].get(key) != now.get(key)}
                     if diff:
                         raise Fail(f'route diverged after step {b["index"]}: {diff}')
-                    if 'expect' in st:
-                        bad = s.check(st['expect'])
-                        if bad:
-                            raise Fail(f'step {b["index"]} expect failed on replay: {bad}')
+                    if 'remember_items' in st:
+                        s.item_base = {hex(int(str(n),0)): s.item_count(int(str(n),0)) for n in st['remember_items']}
+                    if 'remember_coins' in st: s.coin_base = now['coins']
+                    for condition in ('expect', 'until', 'reload', 'conditions'):
+                        if isinstance(st.get(condition), dict):
+                            bad = s.check(st[condition])
+                            if bad: raise Fail(f'step {b["index"]} {condition} failed on replay: {bad}')
+                    if 'shot' in st:
+                        file = s.shot(f'replay-visual-{b["index"]}')
+                        actual = visual_fingerprint(s.out / file)
+                        expected = b.get('visual_sha256')
+                        s.rep.setdefault('visual_checkpoints', []).append(dict(index=b['index'], file=file, expected=expected, actual=actual, status='unverified' if expected is None else 'identical' if expected==actual else 'changed'))
+                    s.rep['steps'].append(dict(index=b['index'], session=k, frame=b['frame'], state=now))
                     s.rep['last_completed'] = dict(index=b['index'], state=now); s.write_report()
-                s.s.replay_until(sess['timeline'], sess['frames'], pos)
+                pos = s.s.replay_until(sess['timeline'], sess['frames'], pos)
+                if pos != len(sess['timeline']) or s.s.frames != sess['frames']:
+                    raise Fail(f'route session {k}: incomplete input or frame coverage')
                 s.s.sync_save(); s.next_save = s.out / f'replay-session-{k}.sav'
                 s.next_save.write_bytes((s.s.work / 'qa.sav').read_bytes()); s.s.stop()
+            s.rep['replay']['coverage'] = dict(required=len(s.sc['steps']), verified=len(s.rep['steps']), sessions=len(route['sessions']))
+            visual = s.rep.get('visual_checkpoints', [])
+            s.rep['visual_status'] = 'review-required' if any(v['status']!='identical' for v in visual) else 'pixel-identical' if visual else 'unverified'
             s.rep['ok'] = True; s.rep['status'] = 'passed'
             s.rep['evidence']['inputs'] = 'recorded controller route replayed frame-exact through the core key register (headless libmgba 0.10.5)'
         except Fail as e: s.rep['error'] = str(e); s.rep['status'] = 'failed'; s.rep['failure_kind'] = 'route'
@@ -702,10 +800,13 @@ class Run:
                 s.rep['current_step'] = dict(index=i, step=st, last_state=last_state)
                 s.write_report()
                 s.step(i, st)
-                last_state = s.snap()
+                conditions = next((st[k] for k in ('expect', 'until', 'reload', 'conditions') if isinstance(st.get(k), dict)), {})
+                last_state = s.observe(conditions)
                 s.rep['last_completed'] = dict(index=i, state=last_state)
                 if s.backend == 'headless':
-                    s.boundaries = getattr(s, 'boundaries', []) + [dict(index=i, session=len(s.sessions) - 1, frame=s.s.frames, state=last_state)]
+                    boundary = dict(index=i, session=len(s.sessions) - 1, frame=s.s.frames, state=last_state)
+                    if 'shot' in st: boundary['visual_sha256'] = visual_fingerprint(s.out / s.rep['steps'][-1]['file'])
+                    s.boundaries = getattr(s, 'boundaries', []) + [boundary]
                 s.rep.pop('loop_progress', None)
                 s.write_report()
             s.rep['ok'] = True

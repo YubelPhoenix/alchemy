@@ -1,0 +1,19 @@
+   0.0s  camera pans to [648, 548]
+   0.0s  ACTOR_DUNRATH_PRISONER walks to [648, 520] (start unknown: not timed)
+   0.0s  face ACTOR_DUNRATH_PRISONER toward=ACTOR_PARTY_LEADER
+   0.0s  ACTOR_DUNRATH_PRISONER says MsgDunrathDeparturePrisoner
+   2.5s  face ACTOR_DUNRATH_WARDER toward=ACTOR_DUNRATH_PRISONER
+   2.5s  ACTOR_DUNRATH_WARDER says MsgDunrathDepartureWarder
+   5.0s  camera follows ACTOR_DUNRATH_PRISONER
+   5.0s  ACTOR_DUNRATH_PRISONER walks to [648, 600]
+   5.7s  ACTOR_DUNRATH_PRISONER walks to [584, 600]
+   6.2s  ACTOR_DUNRATH_PRISONER walks to [520, 600]
+   6.7s  ACTOR_DUNRATH_PRISONER walks to [456, 600]
+   7.3s  ACTOR_DUNRATH_PRISONER walks to [456, 616]
+   7.4s  ACTOR_DUNRATH_PRISONER walks to [424, 616]
+   7.7s  ACTOR_DUNRATH_PRISONER walks to [424, 664]
+   8.1s  ACTOR_DUNRATH_PRISONER walks to [408, 664]
+   8.2s  ACTOR_DUNRATH_PRISONER walks to [408, 680]
+   8.3s  camera back to the leader
+   8.3s  wait 60 frames
+about 9.3 s; ok

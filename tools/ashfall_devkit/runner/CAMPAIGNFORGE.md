@@ -94,3 +94,22 @@ your glibc is 2.39 or newer. Otherwise build from the tarball.
 ## Recovery
 Every change is on `claude/campaignforge`. The runner without `--backend headless` or `--replay` behaves as
 before. `--library` and `--resume` are opt-in. Reverting the branch's commits restores the previous runner.
+
+### Replay coverage and visual checkpoints (R282)
+
+Replay preflight requires all scenario boundaries in order, the expected reload-session count, a complete bounded controller timeline and the recorded start contract. Replay rechecks `expect`, `until`, reload and checkpoint conditions; remembers read-only item/coin baselines. Explicit `shot` steps recorded by the headless backend carry decoded native 240×160 RGB fingerprints. Replay captures a separate PNG and marks each checkpoint identical, changed or unverified. Pixel changes require review; they do not automatically mean a gameplay regression, and identical pixels are not author approval. Legacy route files without visual hashes remain visually unverified. The report's replay coverage is separate from natural or visual acceptance. Native save-step contents, battle outcomes and every specialized step's side effects are not comprehensively revalidated by replay yet.
+
+## Paired diagnostic checkpoint archives (R313)
+
+`paired_checkpoint_review.py PLAN FIRST SECOND --out NEW_REPORT` independently
+checks two archived diagnostic `review.json` files and all named native-size PNG
+checkpoints against a pinned plan: exact ROM/ELF and report identities, ordered
+checkpoint names and frames, controller masks, complete step receipt indices,
+battle entry/outcome and explicit expected state. It compares all resulting
+checkpoint state, PNG and decoded-pixel hashes, controller events and step
+receipts, except the battle's nondeterministic host elapsed seconds. It never
+runs an emulator, accepts a save, or promotes an archived comparison to a live
+Director/native/visual gate. `docs/round313-evidence/Paired-Checkpoint-Plan.json`
+reproduces the R312 isolated diagnostic archive with its two extracted session
+directories. Plan fingerprints were derived from the archived reports; a passing
+comparison is integrity/consistency evidence, not independent proof of provenance.

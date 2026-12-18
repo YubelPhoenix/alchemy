@@ -1,0 +1,79 @@
+{
+ "map": "Field_FabDfFurnishedReviewF2",
+ "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+ "findings": [
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 32,
+   "gz": 6,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 457/467 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 7,
+   "gz": 7,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 457/467 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 8,
+   "gz": 7,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 457/467 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 31,
+   "gz": 14,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 457/467 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 32,
+   "gz": 14,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 457/467 placements but blocked here",
+   "walkable_neighbours": 3
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 34,
+   "gz": 27,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 457/467 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 12,
+   "gz": 30,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 457/467 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 34,
+   "gz": 31,
+   "metatile": 3,
+   "why": "metatile 3 is walkable in 457/467 placements but blocked here",
+   "walkable_neighbours": 4
+  }
+ ],
+ "missed_known": []
+}

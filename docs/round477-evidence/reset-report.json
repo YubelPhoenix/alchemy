@@ -1,0 +1,225 @@
+{
+  "scenario": "pass459-sanctum-reveal-reset",
+  "rom_sha256": "5b17bf2cabea6a885295338bc2117b1b564668542677270ac18aec806d92935e",
+  "elf_sha256": "01f2aab5c706cb5b2ef00dd1bf61a81328a640e970db609912d34c1bc9766e38",
+  "scenario_sha256": "0c4a742d3e1bf8e794505e9e42aa7d23bccf6598e9e33cc0610007a05c28dbd6",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      616,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3",
+      "0xce0"
+    ],
+    "clear": [
+      "0xce3",
+      "0xce4",
+      "0xce5",
+      "0xce6",
+      "0xce1",
+      "0xce2"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_ForbiddenSanctum",
+          "flags": {
+            "0xce3": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xce3": 0
+        },
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 603,
+        "x": 616.0,
+        "y": 0.0,
+        "z": 296.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "circle-before"
+      },
+      "file": "circle-before.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "L",
+        "hold": 0.35,
+        "wait": 3
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "reveal-response"
+      },
+      "file": "reveal-response.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xce0": 0,
+            "0xce1": 0,
+            "0xce2": 0,
+            "0xce3": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0
+        },
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 881,
+        "x": 616.0,
+        "y": 0.0,
+        "z": 296.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "circle-after"
+      },
+      "file": "circle-after.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/work/tools/ashfall_devkit/runner/scenarios/pass459-sanctum-reveal-reset.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 269,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 616.0,
+    "y": 0.0,
+    "z": 296.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 6,
+    "state": {
+      "flags": {},
+      "scene": 269,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 881,
+      "x": 616.0,
+      "y": 0.0,
+      "z": 296.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "8686c2b042ba1b26512f2a33b63a384de70ad1201c87b99ac1f81479886f5ccb",
+    "inputs": 34
+  }
+}

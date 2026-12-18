@@ -34,6 +34,7 @@
 	.set import.Actor_SetAngleToward, 1
 	.set import.Actor_ConfigureSpriteColor, 1
 	.set import.Actor_SetSpriteColor, 1
+	.set import.PartyInventory_GiveItem, 1
 	.set import.Event_SetMessageId, 1
 	.set import.FieldMessage_ShowAtActor, 1
 	.set import.Event_ShowMessageAndWait, 1

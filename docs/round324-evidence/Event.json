@@ -1,0 +1,367 @@
+{
+  "name": "SdkProbe_ClerkScene",
+  "doc": "Detached R324 advanced Eventforge choreography; no production scene.",
+  "map": "Field_FabDfFurnishedReviewF1",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "SDK_PROBE_WATCH",
+    "SDK_PROBE_CLERK",
+    "SDK_PROBE_RELIEF"
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_PARTY_LEADER": [
+        232,
+        520
+      ],
+      "SDK_PROBE_WATCH": [
+        168,
+        520
+      ],
+      "SDK_PROBE_CLERK": [
+        216,
+        520
+      ],
+      "SDK_PROBE_RELIEF": [
+        168,
+        568
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "4": [
+        136,
+        464,
+        248,
+        536
+      ],
+      "4.yes.1": [
+        136,
+        464,
+        248,
+        536
+      ],
+      "4.no.0": [
+        136,
+        464,
+        248,
+        536
+      ]
+    }
+  },
+  "shots": {
+    "require_motion": true,
+    "initial_camera": "leader",
+    "actor_bounds": {
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        0
+      ],
+      "SDK_PROBE_WATCH": [
+        -8,
+        -24,
+        8,
+        0
+      ],
+      "SDK_PROBE_CLERK": [
+        -8,
+        -24,
+        8,
+        0
+      ],
+      "SDK_PROBE_RELIEF": [
+        -8,
+        -24,
+        8,
+        0
+      ]
+    },
+    "beats": {
+      "1": {
+        "window": "none",
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "SDK_PROBE_WATCH",
+          "SDK_PROBE_CLERK"
+        ],
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          64
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "3": {
+        "window": "none",
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "SDK_PROBE_WATCH",
+          "SDK_PROBE_CLERK"
+        ],
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          64
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "4": {
+        "window": "bottom",
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "SDK_PROBE_WATCH",
+          "SDK_PROBE_CLERK"
+        ],
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          64
+        ],
+        "occluders": [
+          [
+            -120,
+            5,
+            120,
+            60
+          ],
+          [
+            24,
+            -35,
+            64,
+            5
+          ],
+          [
+            -40,
+            -100,
+            56,
+            -69
+          ]
+        ]
+      },
+      "4.yes.0": {
+        "window": "none",
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "SDK_PROBE_WATCH",
+          "SDK_PROBE_CLERK"
+        ],
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          64
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "4.yes.1": {
+        "window": "bottom",
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "SDK_PROBE_WATCH",
+          "SDK_PROBE_CLERK"
+        ],
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          64
+        ],
+        "occluders": [
+          [
+            -120,
+            42,
+            120,
+            80
+          ]
+        ]
+      },
+      "4.yes.2": {
+        "window": "none",
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "SDK_PROBE_WATCH",
+          "SDK_PROBE_CLERK"
+        ],
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          64
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "4.no.0": {
+        "window": "bottom",
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "SDK_PROBE_WATCH",
+          "SDK_PROBE_CLERK"
+        ],
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          64
+        ],
+        "occluders": [
+          [
+            -120,
+            42,
+            120,
+            80
+          ]
+        ]
+      },
+      "5": {
+        "window": "none",
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "SDK_PROBE_WATCH",
+          "SDK_PROBE_CLERK"
+        ],
+        "safe_rect": [
+          -112,
+          -88,
+          112,
+          64
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  },
+  "beats": [
+    {
+      "wait": 8
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        232,
+        504
+      ],
+      "speed": 1
+    },
+    {
+      "camera": [
+        192,
+        544
+      ]
+    },
+    {
+      "together": [
+        {
+          "walk": "SDK_PROBE_WATCH",
+          "to": [
+            152,
+            520
+          ],
+          "speed": 1
+        },
+        {
+          "walk": "SDK_PROBE_CLERK",
+          "to": [
+            200,
+            520
+          ],
+          "speed": 2
+        }
+      ]
+    },
+    {
+      "ask": "SDK_PROBE_CLERK",
+      "msg": "MsgSdkProbePatrolOffer",
+      "window": "bottom",
+      "portrait": "right",
+      "yes": [
+        {
+          "together": [
+            {
+              "walk": "SDK_PROBE_WATCH",
+              "to": [
+                152,
+                488
+              ],
+              "speed": 1
+            },
+            {
+              "walk": "SDK_PROBE_CLERK",
+              "to": [
+                200,
+                488
+              ],
+              "speed": 2
+            }
+          ]
+        },
+        {
+          "say": "SDK_PROBE_WATCH",
+          "msg": "MsgSdkProbePatrolAccepted",
+          "window": "bottom"
+        },
+        {
+          "together": [
+            {
+              "walk": "SDK_PROBE_WATCH",
+              "to": [
+                152,
+                520
+              ],
+              "speed": 1
+            },
+            {
+              "walk": "SDK_PROBE_CLERK",
+              "to": [
+                200,
+                520
+              ],
+              "speed": 2
+            }
+          ]
+        }
+      ],
+      "no": [
+        {
+          "say": "SDK_PROBE_WATCH",
+          "msg": "MsgSdkProbePatrolDeclined",
+          "window": "bottom"
+        }
+      ]
+    },
+    {
+      "together": [
+        {
+          "walk": "SDK_PROBE_WATCH",
+          "to": [
+            168,
+            520
+          ],
+          "speed": 1
+        },
+        {
+          "walk": "SDK_PROBE_CLERK",
+          "to": [
+            216,
+            520
+          ],
+          "speed": 2
+        }
+      ]
+    },
+    {
+      "camera": "leader"
+    },
+    {
+      "wait": 12
+    }
+  ]
+}

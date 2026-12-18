@@ -13,8 +13,8 @@ typedef int s32;typedef unsigned u32;
 #define STATIC_ASSERT(x) _Static_assert(x,#x)
 #define BOSS_RESERVED_BITS 0xc000000fU
 #define BOSS_LAST_AIM_BITS (7u<<26)
-enum {BOSS_AIM_STOCK=-1,ABILITY_TARGET_FOES=1,ABILITY_FORMULA_MASK=15,ABILITY_FORMULA_ATTACK=1,ABILITY_EFFECT_NONE=0,ABILITY_EFFECT_HAUNT=5};
-struct Unit {int hp,defendLevel,haunt,defenseStage;u32 aiActionIndex;};
+enum {BOSS_AIM_STOCK=-1,ABILITY_TARGET_FOES=1,ABILITY_FORMULA_MASK=15,ABILITY_FORMULA_ATTACK=1,ABILITY_EFFECT_NONE=0,ABILITY_EFFECT_HAUNT=5,ABILITY_EFFECT_DEFENSE_DOWN_2=6};
+struct Unit {int hp,defendLevel,haunt,defenseStage,def;u32 aiActionIndex;};
 struct BattleAction {int slot;};struct AbilityDefinition {int range,targetMode,flags,effect;};
 static struct Unit units[4],ash;static int present=1;
 static struct Unit *Unit_GetFar(int i){assert(i>=0&&i<4);return &units[i];}
@@ -37,6 +37,17 @@ int main(void){
  a.effect=0;assert(BossAI_AshGateChooseTarget(&a,ids,4)==3);units[3].defenseStage=0;assert(BossAI_AshGateChooseTarget(&a,ids,4)==-1);
  units[0].defenseStage=-1;assert(BossAI_AshGateChooseTarget(&a,ids,4)==0);
  units[3].defenseStage=-2;assert(BossAI_AshGateChooseTarget(&a,ids,4)==3);units[3].defendLevel=1;assert(BossAI_AshGateChooseTarget(&a,ids,4)==0);
+ // Meltdown prefers the highest intact defense, but never intentionally
+ // selects a guarded, downed, or already broken target.
+ a.effect=ABILITY_EFFECT_DEFENSE_DOWN_2;
+ units[0]=(struct Unit){.hp=30,.def=100};
+ units[1]=(struct Unit){.hp=30,.def=220};
+ units[2]=(struct Unit){.hp=0,.def=999};
+ units[3]=(struct Unit){.hp=100,.def=350,.defenseStage=-2};
+ assert(BossAI_AshGateChooseTarget(&a,ids,4)==1);
+ units[1].defendLevel=1;assert(BossAI_AshGateChooseTarget(&a,ids,4)==0);
+ units[0].defenseStage=-1;assert(BossAI_AshGateChooseTarget(&a,ids,4)==-1);
+ units[3].defenseStage=0;assert(BossAI_AshGateChooseTarget(&a,ids,4)==3);
  a.range=2;assert(BossAI_AshGateChooseTarget(&a,ids,4)==-1);a.range=1;a.targetMode=0;assert(BossAI_AshGateChooseTarget(&a,ids,4)==-1);return 0;
 }''')
 

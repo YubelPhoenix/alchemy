@@ -1,0 +1,6 @@
+FAILED tools/qa/test_round343_dunrath_rescue.py::test_append_only_flags_and_messages - AssertionError: assert False
+FAILED tools/qa/test_round343_dunrath_rescue.py::test_existing_shared_sections_and_royal_quest_unchanged - AssertionError: assert ('/* Northroad...TS_END,\n};\n' == '/* Northroad...TS_END,\n};\n'
+FAILED tools/qa/test_round344_dunrath_supplies.py::test_only_warder_talk_changed - assert '/* Northroad...t_End();\n}\n' == '/* Northroad...t_End();\n}\n'
+FAILED tools/qa/test_round344_dunrath_supplies.py::test_append_only_messages_and_flags - AssertionError: assert False
+FAILED tools/qa/test_round498_dunrath_departure.py::test_scope - AssertionError: assert '/* Northroad..._END },\n};\n' == '/* Northroad..._END },\n};\n'
+5 failed, 13 passed in 1.44s

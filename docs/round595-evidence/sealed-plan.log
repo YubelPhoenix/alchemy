@@ -1,0 +1,10 @@
+   0.0s  camera pans to [536, 488]
+   0.0s  wait 24 frames
+   0.4s  camera follows ACTOR_ELDERMERE_APPRENTICE
+   0.4s  ACTOR_ELDERMERE_APPRENTICE walks to [536, 504] (start unknown: not timed)
+   0.4s  ACTOR_ELDERMERE_APPRENTICE walks to [328, 504]
+   2.1s  face ACTOR_ELDERMERE_APPRENTICE toward=ACTOR_ELDERMERE_MILLER frames=8
+   2.1s  face ACTOR_ELDERMERE_MILLER toward=ACTOR_ELDERMERE_APPRENTICE frames=8
+   2.1s  ACTOR_ELDERMERE_APPRENTICE says MsgEldermereSharedShift
+   4.6s  camera back to the leader
+about 4.6 s; ok

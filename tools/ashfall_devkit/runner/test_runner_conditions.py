@@ -422,3 +422,35 @@ def test_free_readback_captures_and_targets_one_choice():
     assert inputs == ['A', 'RIGHT', 'A', 'A']
     assert shots == ['free-7-000', 'free-7-001', 'free-7-002']
     assert r.rep['steps'][0]['presses'] == 3
+
+class NativeFlashBaseline(unittest.TestCase):
+    def baseline(self, raw, *, supplied=None, prior=False, size=None):
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as tmp:
+            r=object.__new__(Run); r.backend='headless'
+            r.rep={'steps':[{'native_write':{}}] if prior else []}
+            p=Path(tmp)/'qa.sav'; p.write_bytes(raw)
+            r.s=SimpleNamespace(work=p.parent,save=supplied,sync_save=Mock(return_value=len(raw) if size is None else size))
+            return r.native_flash_before()
+
+    def test_unallocated_fresh_flash(self):
+        import hashlib
+        data, observation=self.baseline(b'')
+        self.assertEqual(data,b'\xff'*65536)
+        self.assertEqual(observation,dict(kind='unallocated_blank_cartridge',raw_bytes=0,raw_sha256=hashlib.sha256(b'').hexdigest()))
+
+    def test_exact_flash_is_not_normalized(self):
+        data, observation=self.baseline(b'\x11'*65536,supplied='existing.sav')
+        self.assertEqual(data,b'\x11'*65536)
+        self.assertEqual(observation['kind'],'observed_flash')
+
+    def test_refuse_empty_loaded_or_written_flash(self):
+        for args in ({'supplied':'existing.sav'},{'prior':True}):
+            with self.assertRaises(Fail): self.baseline(b'',**args)
+
+    def test_refuse_partial_and_mismatched_dump(self):
+        with self.assertRaises(Fail): self.baseline(b'\xff'*1024)
+        with self.assertRaises(Fail): self.baseline(b'',size=65536)

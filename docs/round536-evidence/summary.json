@@ -1,0 +1,65 @@
+{
+  "base": "6aeb8e003b57c961051513a3a5379717a7700a28",
+  "category": "mandatory campaign aftermath",
+  "scope": "Altin Remnants supply reward: in-conversation native item exchange; prior R10 independent pickup/retry gate was met. No new story or difficulty. Diagnostic only; no natural route acceptance.",
+  "baseline_steps": 8,
+  "final_steps": 87,
+  "scenarios": {
+    "baseline": {
+      "ok": true,
+      "steps": 8,
+      "rom_sha256": "7bf857625e3eb34b618673a3a52e1a8a82c259bf05f40b2af9c73022a8cff4c4",
+      "elf_sha256": "a78080917638387e9ef521a6b88b812fb9d97c14a662466477b20982c691abeb"
+    },
+    "retry": {
+      "ok": true,
+      "steps": 62,
+      "rom_sha256": "df371b1c4d217d4d357a04c66ae7cb423518d11093f0f9490ad468f5cec2c047",
+      "elf_sha256": "6a586432b96f943c8a9eb5b559f364cc2aec23af48eb034d0c9c1ec07159646c"
+    },
+    "normal": {
+      "ok": true,
+      "steps": 16,
+      "rom_sha256": "df371b1c4d217d4d357a04c66ae7cb423518d11093f0f9490ad468f5cec2c047",
+      "elf_sha256": "6a586432b96f943c8a9eb5b559f364cc2aec23af48eb034d0c9c1ec07159646c"
+    },
+    "unearned": {
+      "ok": true,
+      "steps": 9,
+      "rom_sha256": "df371b1c4d217d4d357a04c66ae7cb423518d11093f0f9490ad468f5cec2c047",
+      "elf_sha256": "6a586432b96f943c8a9eb5b559f364cc2aec23af48eb034d0c9c1ec07159646c"
+    }
+  },
+  "replay_steps": 62,
+  "exact_rgb_checks": 24,
+  "gif_samples": 163,
+  "host_tests": {
+    "passed": 5,
+    "failed": 1,
+    "expected_failure": 1,
+    "failure": "Historical 12899 exact wording assertion (unchanged source/PO); no dialogue edit in R536."
+  },
+  "static_story_contracts": 8531,
+  "alloc_errors": 0,
+  "alloc_warnings": 8,
+  "new_shared_allocations": 0,
+  "limitations": [
+    "First retry probe pressed B twice and exchanged a Herb rather than declining; corrected controller sequence and reran.",
+    "Existing miner dialogue occludes part of actor when window expands; no camera change this round.",
+    "No connected natural Altin or Kalay route, no Kegare restitution branch replay, no remote CI."
+  ],
+  "artifacts": {
+    "Ashfall-R536-native-reward.gif": {
+      "bytes": 3099138,
+      "sha256": "233a40c6bff4e2005cb0f3fdcab11895470d65886f15db5014842ef620e4cfdc"
+    },
+    "Ashfall-R536-native-overview.png": {
+      "bytes": 136577,
+      "sha256": "9de86068e2d0c0e117d37904e5770c807a8814b8f6b3fe494efc35b0268f25b9"
+    },
+    "Ashfall-R536-native-contact-sheet.png": {
+      "bytes": 395378,
+      "sha256": "a42f3310a08e0116b3a55feda29d456d8e235cdfea50871bb3888f80056091f8"
+    }
+  }
+}

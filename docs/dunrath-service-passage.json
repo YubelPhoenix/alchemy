@@ -1,0 +1,7 @@
+{
+  "name": "Northroad_DunrathServicePassageHint",
+  "map": "Field_FabDunrathCitadelF3",
+  "scene": "SceneId_NorthroadDunrathCitadelF3",
+  "actors": ["ACTOR_PARTY_LEADER"],
+  "beats": [{"field_message": "MsgDunrathServicePassage"}]
+}

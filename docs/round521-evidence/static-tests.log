@@ -1,0 +1,18 @@
+......................ss.ss.............x..x...                          [100%]
+=============================== warnings summary ===============================
+tools/qa/test_pass457_crossbone_shard.py::test_old_art_kept_and_graphics_budget
+tools/qa/test_pass457_crossbone_shard.py::test_old_art_kept_and_graphics_budget
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/qa/test_pass457_crossbone_shard.py:46: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    assert list(a.getdata())[:160]==list(b.getdata())[:160]
+
+tools/qa/test_pass457_crossbone_shard.py::test_old_art_kept_and_graphics_budget
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/composite.py:67: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    rgb = list(im.convert('RGB').getdata())
+
+tools/qa/test_pass457_crossbone_shard.py::test_old_art_kept_and_graphics_budget
+tools/qa/test_pass457_crossbone_shard.py::test_old_art_kept_and_graphics_budget
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/composite.py:76: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    tiles += _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+41 passed, 4 skipped, 2 xfailed, 5 warnings in 0.50s

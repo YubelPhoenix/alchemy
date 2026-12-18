@@ -1,0 +1,204 @@
+{
+  "scenario": "R613 ordinary defeat and recovery: shore",
+  "rom_sha256": "7edb62a291e331c8fc9d0cab44fa500dc6fe06ff69f9dac9b3d231a0c8568623",
+  "elf_sha256": "ca39756ee8920a86795df73a5eedb2ce3e6b2d459b880638fddd03d374db4ab4",
+  "scenario_sha256": "b2eb9247f2af897a63faf0994172f849bcf18304bcccf54f774c4b79c1ed1c0d",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LowerWorld",
+    "entrance": 201,
+    "xz": [
+      9180,
+      4356
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4"
+    ],
+    "clear": [
+      "0xb13",
+      "0xb14",
+      "0xb15",
+      "0x160",
+      "0x161",
+      "0xea2",
+      "0xea3",
+      "0xe99"
+    ],
+    "injure": {
+      "hp": 1,
+      "pp": 0,
+      "gauge_hp": 1,
+      "gauge_pp": 0
+    }
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "fight": {
+          "ending": "defeat",
+          "max_seconds": 90,
+          "settle": 5,
+          "plan": [
+            "defend"
+          ]
+        }
+      },
+      "battle": {
+        "ending": "defeat",
+        "sequence_result": -1,
+        "formation": 311,
+        "seconds": 1.627,
+        "game_seconds": 33.133,
+        "result_before": 0,
+        "return_scene": 314
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xea0",
+            "0xea1",
+            "0xea2",
+            "0xea3",
+            "0xea4",
+            "0xe99",
+            "0xb13",
+            "0xb14",
+            "0xb15"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-1.png",
+      "file_saved": "save-done-1.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "4fe046315dabfeb925879062999a92d77a395d9a04fc4f0022229ff2d014aad3",
+        "after_sha256": "cac41f30a9a3b815b2f5c190653f9ebd578a4e5c05bd60edf73a06a48150f4b2",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              6,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              2,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "4fe046315dabfeb925879062999a92d77a395d9a04fc4f0022229ff2d014aad3"
+        },
+        "file": "native-save-1.sav"
+      },
+      "saved_file": {
+        "scene": 314,
+        "flags": {
+          "0xea0": 1,
+          "0xea1": 1,
+          "0xea2": 0,
+          "0xea3": 0,
+          "0xea4": 1,
+          "0xe99": 0,
+          "0xb13": 0,
+          "0xb14": 0,
+          "0xb15": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "cac41f30a9a3b815b2f5c190653f9ebd578a4e5c05bd60edf73a06a48150f4b2",
+      "state": {
+        "flags": {},
+        "scene": 314,
+        "entrance": 207,
+        "sequence_result": -1,
+        "frame": 610,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 1,
+        "pp": 0,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "status": "passed"
+}

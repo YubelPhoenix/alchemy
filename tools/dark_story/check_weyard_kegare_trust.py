@@ -70,7 +70,7 @@ event();printf("|%d:%d:%d:%d|",flags,writes,starts,ends);event();printf("|%d:%d:
             lines,final,w2=expected(new)
             assert parse(out[2])==base+lines,(bits,mode,out)
             assert out[3]==f'{final}:{w+w2}:2:2';n+=2
-    k=function(lal,'Lalivero_TalkToKegare');intro=block(k,'  if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY))','    Event_SetMessageId(MsgDarkKegareName);');r=run(intro,['FLAG_WEYARD_KEGARE_EARLY','FLAG_WEYARD_KEGARE_LALIVERO_TRUST'],lambda early,trust:['MsgWeyardEarlyKegareRecall','MsgWeyardEarlyKegareRecallMia'] if early else ['MsgWeyardKegareTrustBattle'] if trust else ['MsgDarkKegareRise','MsgDarkKegareIsaac'])
+    k=function(lal,'Lalivero_TalkToKegare');intro=block(k,'  if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY))','    // The earlier disguise was witnessed');r=run(intro,['FLAG_WEYARD_KEGARE_EARLY','FLAG_WEYARD_KEGARE_LALIVERO_TRUST'],lambda early,trust:['MsgWeyardKegareReunionOpening','MsgWeyardKegareReunionForest'] if early else ['MsgWeyardKegareTrustBattle'] if trust else ['MsgDarkKegareRise','MsgDarkKegareIsaac'])
     assert 'Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 2)' in k and 'Field_RequestBattle' not in code
     assert lal.count('EVENT(Lalivero_OldManAfterVenus)')==1 and lal.index('MSGNO(MsgWeyardKegareTrustThought)')<lal.index('MSGNO(MsgLaliveroTheOceanIsSoRoughSince)')
     po=(ROOT/'games/tbs/text/en.po').read_text();names=('Man','Claim','Mia','Doubt','Answer','Ivan','Refusal','Repeat','AfterWin','Thought','Battle')

@@ -1,0 +1,98 @@
+{
+  "id": "veylan_rescue_rigging",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_veylan_medical.inc",
+  "flags": [
+    "funded"
+  ],
+  "messages": {
+    "offer": "The rescue boat needs a new hauling line. Can you spare forty coins?",
+    "short": "Forty coins will buy enough rope. Come back when you can spare it.",
+    "declined": "Keep your money. A sailor should never leave port without enough to get home.",
+    "funded": "Thank you. I will send the money to our netmaker. The next rescue will be safer.",
+    "dockhand": "The netmaker sent us a new line. With the medicine aboard, we are ready to take the injured off the shoals."
+  },
+  "npcs": [
+    {
+      "name": "dockhand",
+      "table": "sNorthroadPortVeylanTriggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_VEYLAN_MEDICAL_DELIVERED"
+              },
+              {
+                "flag": "funded"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "dockhand"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_VEYLAN_MEDICAL_DELIVERED"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
+              },
+              {
+                "not_flag": "FLAG_ASHFALL_NAVAL_BEACH"
+              },
+              {
+                "not_flag": "funded"
+              }
+            ]
+          },
+          "script": [
+            {
+              "if": {
+                "coins_at_least": 40
+              },
+              "then": [
+                {
+                  "ask": "offer",
+                  "yes": [
+                    {
+                      "take_coins": 40
+                    },
+                    {
+                      "set": "funded"
+                    },
+                    {
+                      "say": "funded"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "say": "declined"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": "short"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

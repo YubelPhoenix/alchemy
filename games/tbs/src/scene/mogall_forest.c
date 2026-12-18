@@ -97,7 +97,12 @@
 #include "sprite_ids.h"
 #include "item_ids.h"
 #include "songs.h"
+#include "heart_campaign.h"
+#include "resource_ids.h"
 #include "heap.h"
+#define Event_PlaySong Sound_PlaySong
+#include "ash_warp.h"
+#undef Event_PlaySong
 
 /// Actors of the first area (SceneId_MogallForestSign), numbered in the
 /// order of gMogallForestSign_ActorTemplates.
@@ -223,7 +228,8 @@ enum MogallForestKillerApeActorId {
   /// (its render)
   ACTOR_THIRD_AREA_EAST_APE_STUMP,
   ACTOR_THIRD_AREA_TRAIL_GLINT,
-  ACTOR_THIRD_AREA_STRANDED_TRAVELER
+  ACTOR_THIRD_AREA_STRANDED_TRAVELER,
+  ACTOR_THIRD_AREA_ASH_JENNA
 };
 
 /// The animations of a river log's sprite (SPRITE_LOG_NORTH_SOUTH and
@@ -463,15 +469,49 @@ const struct SceneExitRegion *MogallForest_GetRegions(void) { return NULL; }
 const u32 *MogallForest_GetExits(void) { return gMogallForest_Exits; }
 
 static s32 MogallForest_ShouldMeetKegare(void) {
-  return gSaveBlock.entrance == MOGALL_FOREST_SIGN_FROM_WORLD_MAP &&
+  return (gSaveBlock.entrance == MOGALL_FOREST_SIGN_FROM_WORLD_MAP ||
+      gSaveBlock.entrance == MOGALL_FOREST_SIGN_AFTER_KEGARE) &&
       !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
       GameFlag_Get(FLAG_DARK_MIA_REUNITED) && GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
       !GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) && !GameFlag_Get(FLAG_COLOSSO_OVER);
 }
 
+static void MogallForest_FinishKegare(void) {
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(-64), PIXELS(-64));
+  Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_MIA, PIXELS(-64), PIXELS(-64));
+}
+
 static void MogallForest_MeetKegare(void) {
   if (!MogallForest_ShouldMeetKegare()) return;
   Event_Start();
+  if (gSaveBlock.entrance == MOGALL_FOREST_SIGN_AFTER_KEGARE &&
+      gSaveBlock.sequenceResult == 1) {
+    Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(160), PIXELS(72));
+    Actor_SetPosition(ACTOR_MIA, PIXELS(136), PIXELS(80));
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_NORMAL);
+    Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_NORMAL);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_MIA, 0);
+    Actor_FaceActor(ACTOR_MIA, ACTOR_WEYARD_KEGARE_FOREST, 0);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE_FOREST, 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Event_SetMessageId(MsgKegareMogallWon);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_FOREST | SPEAKER_WINDOW_ABOVE, 0);
+    Event_SetMessageId(MsgKegareMogallMiaAfter);
+    Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_FOREST, 216, 72);
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
+    Event_WaitFrames(12);
+    Event_SetMessageId(MsgKegareMogallIsaacAfter);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+    GameFlag_Set(FLAG_KEGARE_MOGALL_WON);
+    GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY);
+    MogallForest_FinishKegare();
+    Event_End();
+    return;
+  }
   Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(216), PIXELS(72));
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
   Actor_SetPosition(ACTOR_MIA, PIXELS(136), PIXELS(80));
@@ -498,22 +538,44 @@ static void MogallForest_MeetKegare(void) {
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
   Actor_SetAnimationAndWait(ACTOR_WEYARD_KEGARE_FOREST, ANIM_SHAKE_HEAD);
   Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_PARTY_LEADER, 0);
-  Event_SetMessageId(MsgWeyardEarlyKegare2);
+  if (GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE)) {
+    Event_SetMessageId(MsgKegareImilEcho);
+  } else {
+    Event_SetMessageId(MsgWeyardEarlyKegare2);
+  }
   Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
-  Event_SetMessageId(MsgWeyardEarlyKegareIsaac);
+  if (GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE)) {
+    Event_SetMessageId(MsgKegareImilMogallRecall);
+  } else {
+    Event_SetMessageId(MsgWeyardEarlyKegareIsaac);
+  }
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyKegare3);
   Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
-  /* Retreat into the eastern tree line and shed the visible likeness. */
-  Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_FOREST, 216, 72);
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
-  Event_WaitFrames(12);
-  GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY);
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_HIDDEN);
-  Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(-64), PIXELS(-64));
-  Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_HIDDEN);
-  Actor_SetPosition(ACTOR_MIA, PIXELS(-64), PIXELS(-64));
+  Event_SetMessageId(MsgKegareMogallThreat);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_FOREST | SPEAKER_WINDOW_ABOVE, 0);
+  Event_SetMessageId(MsgKegareMogallMiaBefore);
+  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
+  // Only the victory arrival completes this encounter. Native defeat sends
+  // the player to the title screen; Continue permits a fresh attempt.
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_KEGARE_MOGALL, 0);
+  gSaveBlock.sequenceResult = 0;
+  gSaveBlock.battleMusic = MUS_BOSS_BATTLE;
+  gSaveBlock.special = (u16)(s32)&ResourceId_MogallForestBackdrop;
+  Event_SetAfterBattleDestination((s32)&SceneId_MogallForestSign,
+                                  MOGALL_FOREST_SIGN_AFTER_KEGARE);
+  Event_SetDefeatDestination(-1, -1);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Event_End();
+}
+
+// Optional witness, never a gate on the traveler or the forest exit.
+static s32 MogallForest_AshEscortAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
+      GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
+      !GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
+      !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) &&
+      !GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET);
 }
 
 const struct ActorTemplate *MogallForest_GetActorTemplates(void) {
@@ -531,6 +593,12 @@ const struct ActorTemplate *MogallForest_GetActorTemplates(void) {
     return gMogallForestQuartz_ActorTemplates;
   }
   if (selector == (s32)&SceneId_MogallForestKillerApe) {
+    gMogallForestKillerApe_ActorTemplates[ACTOR_THIRD_AREA_ASH_JENNA - ACTOR_FIRST_PLACED].condition =
+        GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
+        !GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET) &&
+        !GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
+        !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET) ? FLAG_ASH_JENNA_MOGALL_MET : IF_FLAG_SET(FLAG_ASH_JENNA_MOGALL_MET));
     return gMogallForestKillerApe_ActorTemplates;
   }
   return gMogallForestSidePaths_ActorTemplates;
@@ -1461,9 +1529,66 @@ static void MogallForest_UpdateRescue(void) {
   }
 }
 
+static void MogallForest_UpdateAshEscort(void) {
+  struct Actor *ash = Actor_GetById(ACTOR_THIRD_AREA_ASH_JENNA);
+  if (!ash) return;
+  if (MogallForest_AshEscortAvailable()) {
+    Actor_SetPosition(ACTOR_THIRD_AREA_ASH_JENNA, PIXELS(168), PIXELS(456));
+    ash->collisionFlags = ACTOR_NEAR_TALK;
+    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_ASH_JENNA, SPRITE_COLOR_NORMAL);
+  } else {
+    ash->collisionFlags = ACTOR_NOT_TARGETED;
+    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_ASH_JENNA, SPRITE_COLOR_HIDDEN);
+    Actor_SetPosition(ACTOR_THIRD_AREA_ASH_JENNA, PIXELS(-64), PIXELS(-64));
+  }
+}
+
+static void MogallForest_AshEscortExchange(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_EARLY) ||
+      !GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) ||
+      GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) ||
+      GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) ||
+      GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET) ||
+      !Actor_GetById(ACTOR_THIRD_AREA_ASH_JENNA)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_THIRD_AREA_ASH_JENNA, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgAshMogallOpening);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_THIRD_AREA_ASH_JENNA, 8);
+  Event_SetMessageId(MsgAshMogallIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_THIRD_AREA_ASH_JENNA, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgAshMogallQuestion);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_THIRD_AREA_ASH_JENNA, 8);
+  Event_SetMessageId(MsgAshMogallAnswer);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_THIRD_AREA_ASH_JENNA, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgAshMogallThreat);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_THIRD_AREA_ASH_JENNA, 8);
+  Event_SetMessageId(MsgAshMogallRefusal);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceDirection(ACTOR_THIRD_AREA_ASH_JENNA, FACING_EAST, 12);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  GameFlag_Set(FLAG_ASH_JENNA_MOGALL_MET);
+  AshWarp_Out(ACTOR_THIRD_AREA_ASH_JENNA);
+  MogallForest_UpdateAshEscort();
+  Event_End();
+}
+
 static void MogallForest_RescueSay(s32 message) {
+  // The clearing ends just below the actors. The normal bottom window
+  // covers both sprites here; Eventforge keeps the speech above them.
   Event_SetMessageId(message);
-  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 0);
+  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER |
+                           SPEAKER_WINDOW_ABOVE, 0);
 }
 
 static void MogallForest_CompleteRescue(void) {
@@ -1495,6 +1620,7 @@ static void MogallForest_EscortTraveler(void) {
     GameFlag_Clear(FLAG_WEYARD_MOGALL_ESCORT_PENDING);
     GameFlag_Set(FLAG_WEYARD_MOGALL_ESCORT_DONE);
     MogallForest_UpdateRescue();
+    MogallForest_UpdateAshEscort();
   }
   Event_End();
 }
@@ -1909,6 +2035,7 @@ s32 MogallForest_Initialize(void) {
     }
     MogallForest_UpdateTrailMarker();
     MogallForest_UpdateRescue();
+    MogallForest_UpdateAshEscort();
   }
   return 0;
 }
@@ -2013,6 +2140,7 @@ struct SceneEntrance gMogallForestSign_Entrances[] = {
     { MOGALL_FOREST_SIGN_RIVER_FROM_SOUTHWEST_CLEARING, CONDITION_ALWAYS, 416, 0, 264, FACING_SOUTH, 0, 288, 240, 672, 624, 0 },
     { MOGALL_FOREST_SIGN_FROM_MOGALL_FOREST_SIDE_PATHS_EAST, CONDITION_ALWAYS, 560, 0, 264, FACING_SOUTH, 0, 288, 240, 672, 624, 0 },
     { MOGALL_FOREST_SIGN_FROM_MOGALL_FOREST_QUARTZ, CONDITION_ALWAYS, 648, 0, 344, FACING_WEST, 0, 288, 240, 672, 624, 0 },
+    { MOGALL_FOREST_SIGN_AFTER_KEGARE, CONDITION_ALWAYS, 136, 0, 64, FACING_EAST, 0, 0, 0, 272, 224, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2213,6 +2341,8 @@ struct ActorTemplate gMogallForestKillerApe_ActorTemplates[] = {
         PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH + FACING_STEP, TALK_FACING_KEEP, 0 },
     { SPRITE_MAN_IN_GREEN_SHIRT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(-64), 0, PIXELS(-64), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_ASH_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2299,6 +2429,7 @@ struct Trigger gMogallForestKillerApe_Triggers[] = {
      EVENT(MogallForest_CheckRescue)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 56, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING),
      EVENT(MogallForest_FindSplint)},
+    {TRIGGER_TALK, ACTOR_THIRD_AREA_ASH_JENNA, FLAG_ASH_JENNA_MOGALL_MET, EVENT(MogallForest_AshEscortExchange)},
     {TRIGGER_TALK, ACTOR_THIRD_AREA_STRANDED_TRAVELER,
      IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING), EVENT(MogallForest_TalkRescue)},
     {PSYNERGY_ON_ACTOR(ABILITY_PLY), ACTOR_THIRD_AREA_STRANDED_TRAVELER,

@@ -1,0 +1,35 @@
+{
+  "source": "map_119",
+  "rect": [
+    26,
+    24,
+    1,
+    1
+  ],
+  "sha256": "03ea18fa7f7d895d78b81f4bff030348062054d975e8dcf39d8b1b401d4c4649",
+  "art": [
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "blocked": [
+    [
+      0,
+      0
+    ]
+  ],
+  "overhead": [],
+  "edge_contacts": [
+    [
+      1,
+      -1,
+      0
+    ]
+  ],
+  "missing_art_cells": [],
+  "footprint_matches": true,
+  "status": "review-required",
+  "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+}

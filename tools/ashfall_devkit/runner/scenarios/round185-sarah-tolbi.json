@@ -1,0 +1,108 @@
+{
+  "name": "Round185 Tolbi Xian relay and repeat",
+  "note": "Diagnostic approach with list closed; original No spar choice, Save/Continue.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      232,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0xa5d",
+      "0xb2a"
+    ],
+    "clear": [
+      "0x8ed",
+      "0x950",
+      "0xb2b",
+      "0xa5b"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0xb2a": 1,
+          "0xb2b": 0,
+          "0x8ed": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.1
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb2b": 1
+        }
+      },
+      "max": 25,
+      "wait": 1.0,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "shot": "relay-complete"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 60,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "dialogue": "closed",
+        "flags": {
+          "0xb2a": 1,
+          "0xb2b": 1,
+          "0x8ed": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb2a",
+          "0xb2b",
+          "0x8ed"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0xb2a": 1,
+          "0xb2b": 1,
+          "0x8ed": 0
+        }
+      }
+    },
+    {
+      "shot": "relay-reloaded"
+    }
+  ]
+}

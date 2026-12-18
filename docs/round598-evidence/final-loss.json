@@ -1,0 +1,284 @@
+{
+  "scenario": "R598 fresh required defeat",
+  "rom_sha256": "6049e8b43e148fa8a217d38052efaaa460854771e2365047f29fe455cd588bae",
+  "elf_sha256": "6ade97730f2b8ce4ad472988974b9651beddfdab5add6864421ecbdfa20e9121",
+  "scenario_sha256": "76ec0cd3b0a3319f1523e19320006bdf4dcae9bcd7d92c62d7a02b65169f09a4",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 1,
+    "xz": [
+      120,
+      400
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0xbdc",
+      "0xb87"
+    ],
+    "clear": [
+      "0x89f",
+      "0x897",
+      "0xaa2",
+      "0xaa3",
+      "0x8e2",
+      "0x8e4",
+      "0xbeb"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_SuhallaGateCheckpoint",
+          "flags": {
+            "0x89f": 0,
+            "0xbeb": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x89f": 0,
+          "0xbeb": 0
+        },
+        "scene": 169,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 630,
+        "x": 120.0,
+        "y": 128.0,
+        "z": 400.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.35,
+        "wait": 3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2,
+        "max": 100,
+        "shots": true
+      },
+      "presses": 37
+    },
+    {
+      "i": 3,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "entrance": 387,
+          "flags": {
+            "0xbeb": 1,
+            "0x8e2": 0,
+            "0x8e4": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8e2": 0,
+          "0x8e4": 1,
+          "0xbeb": 1
+        },
+        "scene": 510,
+        "entrance": 387,
+        "sequence_result": 0,
+        "frame": 3941,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "battle"
+      },
+      "file": "battle.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "until": {
+          "sequence_result": -1
+        },
+        "press": "A",
+        "hold": 0.25,
+        "wait": 0.3,
+        "max": 240
+      },
+      "presses": 12
+    },
+    {
+      "i": 7,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "sequence_result": -1,
+          "flags": {
+            "0xbeb": 1,
+            "0x8e2": 0,
+            "0x8e4": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8e2": 0,
+          "0x8e4": 0,
+          "0xbeb": 1
+        },
+        "scene": 0,
+        "entrance": 0,
+        "sequence_result": -1,
+        "frame": 4385,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 1,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "defeat"
+      },
+      "file": "defeat.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r598-native/loss.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 169,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 582,
+    "x": 120.0,
+    "y": 128.0,
+    "z": 400.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {},
+      "scene": 0,
+      "entrance": 0,
+      "sequence_result": -1,
+      "frame": 4385,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 1,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "6bec927816c35292bc5cd92c19b7fcb86f357e673f894b1d17392dfcaf9d1aad",
+    "inputs": 132
+  }
+}

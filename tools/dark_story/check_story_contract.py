@@ -245,11 +245,17 @@ def check_flags_and_quest_order() -> None:
             == "a1dda57b2634ccb4e1b95099c0fca375108e8163",
             "Kegare's portrait must not change Mia's approved original art")
     kegare_icon = (ROOT / "games/tbs/src/graphics/ui/icons/icon_71.png").read_bytes()
-    # OWNER DECISION (Pass 178): the private line deliberately keeps Mia's exact mugshot for Kegare; main uses a
-    # modified blue-iris portrait.  Do not replace without explicit authorization (docs/qa/KEGARE_DECISION.md).
-    require(kegare_icon == mia and
-            kegare_icon == (ROOT / "assets/kegare/mugshot_32.png").read_bytes(),
-            "Kegare must use Mia's exact approved portrait")
+    # R505 owner explicitly authorized black hair on Kegare's independent mug.
+    # Mia's donor remains byte-identical; compare against the deterministic recolor.
+    from PIL import Image
+    import numpy as np
+    from kegare_palette import portrait
+    with Image.open(ROOT / "assets/kegare/mugshot_32.png") as source, Image.open(ROOT / "games/tbs/src/graphics/ui/icons/icon_71.png") as revised:
+        expected = portrait(source)
+        require(np.array_equal(np.array(revised), np.array(expected)) and revised.getpalette() == expected.getpalette(),
+                "Kegare portrait differs from approved black-hair recolor")
+    require((ROOT / "assets/kegare/mugshot_32.png").read_bytes() == mia,
+            "Kegare's original Mia portrait donor changed")
     # Kegare has an independent actor ID; never fall back to the default male voice.
     speakers = read("games/tbs/src/overworld/fxdata.c")
     # Voice tables are now sentinel-terminated, not fixed at 134 rows.
@@ -479,7 +485,8 @@ def check_mystery_rescue_encounter() -> None:
             < approach.index("Party_RemoveMember(GARET)"),
             "Companions must respond before Isaac fights alone")
     require(aftermath.index("Party_AddMember(MIA);")
-            < aftermath.index("Event_SetMessageId(MsgDarkMystery15)"),
+            < min(aftermath.index("Event_SetMessageId(MsgDarkMystery15)"),
+                  aftermath.index("Event_SetMessageId(MsgWeyardMysteryVenusAfterQuestion)")),
             "Restore Mia before showing the victory sequence")
     require("Event_SetMessageId(MsgDarkMysteryMiaAfter)" in aftermath,
             "Mia's thirty-year foreshadowing is missing")
@@ -537,7 +544,8 @@ def check_mystery_rescue_encounter() -> None:
     for message_id, approved_text in approved_prebattle.items():
         require(lines[message_id] == approved_text,
                 f"Isaac/??? pre-battle dialogue changed without approval: {message_id}")
-    require("Event_SetMessageId(MsgDarkMysteryIsaacSuspects);" in approach
+    require("Event_SetMessageId(othersKnown ? MsgDarkMysteryIsaacSuspects :" in approach
+            and "Event_SetMessageId(othersKnown ? MsgWeyardMysteryVenusOthersSeenIsaac :" in approach
             and "Event_SetMessageId(MsgDarkMysteryGaretAfter);" in aftermath
             and "Event_SetMessageId(MsgDarkMysteryIsaacAfter);" in aftermath,
             "Isaac's discovery and full-party aftermath must be staged")
@@ -668,8 +676,27 @@ def check_dormant_palette_cache_is_disabled() -> None:
     scene_manager = read("games/tbs/src/overworld/overworld/scene_manager.c")
     require("ASH_TINT_BYTES" not in color,
             "Dormant ash tint must not allocate unused EWRAM")
-    require("work = AllocHeapSlotEwram(HEAP_SLOT_PALETTE_FADE, sizeof(*work));" in color,
-            "Palette fade must use original heap allocation size")
+    # The R421 staged day/night renderer reserves an actual scene-local
+    # preparation buffer, not the old dormant ash-tint cache. Guard the
+    # entire allocation expression and the zero-scratch policy for other
+    # scenes; do not waive the original no-unused-cache invariant.
+    init = function(color, "PaletteFade_Initialize")
+    if "AshfallTown_PrepBytes" in init:
+        require(re.search(r"unsigned\s+bytes\s*=\s*sizeof\(\*work\);\s*"
+                          r"#if ASHFALL_DAY_NIGHT\s*bytes\s*\+=\s*AshfallTown_PrepBytes\(\);\s*#endif", init) is not None,
+                "Palette fade must start from the original allocation and add only enabled lighting scratch")
+        require(re.findall(r"\bbytes\s*(?:[+*/-]?=)[^;]+;", init) ==
+                ["bytes=sizeof(*work);", "bytes+=AshfallTown_PrepBytes();"],
+                "Palette fade must not add another heap cache")
+        require("work = AllocHeapSlotEwram(HEAP_SLOT_PALETTE_FADE, bytes);" in init and
+                "Dma_Fill32(0, work, bytes);" in init,
+                "Palette fade must allocate and clear the same scene-local size")
+        lighting = read("games/tbs/src/game/ashfall_lighting.c")
+        require(re.search(r"unsigned\s+AshfallTown_PrepBytes\(void\)\s*\{\s*return AshfallTown_Policy\(\)\s*\?\s*sizeof\(struct AshfallPalettePrep\)\s*:\s*0;\s*\}", lighting) is not None,
+                "Ineligible scenes must allocate zero staged palette scratch")
+    else:
+        require("work = AllocHeapSlotEwram(HEAP_SLOT_PALETTE_FADE, sizeof(*work));" in init,
+                "Palette fade must use original heap allocation size when staged lighting is absent")
     require("PaletteFade_KeepAshTint" not in scene_manager,
             "Disabled palette renderer must not be scheduled")
 

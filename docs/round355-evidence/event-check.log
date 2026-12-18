@@ -1,0 +1,21 @@
+   0.0s  camera pans to [224, 436]
+   0.0s  face ACTOR_WEYARD_AJA toward=ACTOR_BURGUNDY_BEFORE_VENUS frames=8
+   0.0s  ACTOR_WEYARD_AJA says MsgJezeraAjaOrder
+   2.5s  face ACTOR_BURGUNDY_BEFORE_VENUS toward=ACTOR_WEYARD_AJA frames=8
+   2.5s  ACTOR_BURGUNDY_BEFORE_VENUS says MsgJezeraAjaScorn
+   5.0s  face ACTOR_WEYARD_AJA toward=ACTOR_BURGUNDY_BEFORE_VENUS frames=8
+   5.0s  ACTOR_WEYARD_AJA says MsgJezeraAjaAja
+   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_CAPTAIN frames=8
+   7.5s  ACTOR_PARTY_LEADER says MsgJezeraAjaIsaac
+  10.0s  face ACTOR_WEYARD_CAPTAIN toward=ACTOR_PARTY_LEADER frames=8
+  10.0s  ACTOR_WEYARD_CAPTAIN says MsgJezeraAjaCaptain
+  12.5s  face ACTOR_BURGUNDY_BEFORE_VENUS toward=ACTOR_PARTY_LEADER frames=8
+  12.5s  ACTOR_BURGUNDY_BEFORE_VENUS says MsgJezeraAjaJezera
+  15.0s  face ACTOR_PARTY_LEADER toward=ACTOR_BURGUNDY_BEFORE_VENUS frames=8
+  15.0s  ACTOR_PARTY_LEADER says MsgJezeraAjaIsaacReply
+  17.5s  face ACTOR_WEYARD_AJA toward=ACTOR_PARTY_LEADER frames=8
+  17.5s  ACTOR_WEYARD_AJA says MsgJezeraAjaAjaReply
+  20.0s  face ACTOR_WEYARD_AJA toward=ACTOR_WEYARD_CAPTAIN
+  20.0s  face ACTOR_WEYARD_CAPTAIN toward=ACTOR_WEYARD_AJA
+  20.0s  camera back to the leader
+about 20.0 s; ok

@@ -1,0 +1,12 @@
+......................................................                   [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_reflection_receiver_source_mask
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/test_reflection_fieldfx.py:15: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    assert sum(v!=0 for v in m.getdata())==1557
+
+tools/ashfall_devkit/test_reflection_fieldfx.py::test_reflection_receiver_source_mask
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/atmosphere/reflection.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    receipt=dict(status='detached_receiver_mask_only',map=plan['map'],map_row=s.row,rect=plan['rect'],visible_pixels=sum(v!=0 for v in mask.getdata()),animated_tiles=used,full_8px_receivers=full,mask_sha256=hashlib.sha256(mask.tobytes()).hexdigest(),runtime='not registered; animation-frame occlusion and shared renderer coordination pending')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+54 passed, 2 warnings in 6.96s

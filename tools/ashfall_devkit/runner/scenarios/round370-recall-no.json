@@ -1,0 +1,148 @@
+{
+  "name": "R370 recall-no",
+  "note": "Diagnostic fixture; ordinary native controller input, not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Altin",
+    "entrance": 5,
+    "xz": [
+      200,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0x909",
+      "0xcf9",
+      "0xa21",
+      "0x881",
+      "0xa24"
+    ],
+    "clear": [
+      "0xb37",
+      "0x950",
+      "0x8e5",
+      "0xbc1",
+      "0x87a",
+      "0x90a",
+      "0xa25",
+      "0xbcc",
+      "0xa30"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "28": [
+            200,
+            272
+          ]
+        },
+        "flags": {
+          "0xbc1": 0,
+          "0x87a": 0,
+          "0x90a": 0,
+          "0xb37": 0,
+          "0x909": 1
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 28
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbc1": 1
+        }
+      },
+      "max": 32,
+      "wait": 1.0,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbc1": 1,
+          "0x87a": 0,
+          "0x90a": 0,
+          "0xb37": 0,
+          "0x909": 1,
+          "0xbcc": 0,
+          "0xa30": 0
+        },
+        "dialogue": "closed",
+        "actor_present": {
+          "28": false
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbc1",
+          "0x87a",
+          "0x90a",
+          "0xb37",
+          "0x909"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Altin",
+        "flags": {
+          "0xbc1": 1,
+          "0x87a": 0,
+          "0x90a": 0,
+          "0xb37": 0,
+          "0x909": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "28": false
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

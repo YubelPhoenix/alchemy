@@ -1,0 +1,1 @@
+{"scenario": "R368 callback-1", "ok": false, "error": "FileExistsError: [Errno 17] File exists: '/tmp/r368/native/round368-callback-1/battle-start.checkpoint'"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

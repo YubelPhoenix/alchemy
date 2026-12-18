@@ -1,0 +1,260 @@
+{
+  "name": "round478-survey-golem-cadence-victory",
+  "note": "Seeded diagnostic party and Sanctuary entrance; ordinary controller challenge, fight, reward and Save/Continue. Not natural acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernSanctuary",
+    "entrance": 1,
+    "xz": [
+      264,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f",
+      "0xa50"
+    ],
+    "clear": [
+      "0xa51",
+      "0xa52",
+      "0xa53"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "Sanctuary-arrival"
+    },
+    {
+      "walk_to": [
+        264,
+        344
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernSanctuary"
+    },
+    {
+      "walk_to": [
+        264,
+        296
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernSanctuary"
+    },
+    {
+      "walk_to": [
+        232,
+        296
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernSanctuary"
+    },
+    {
+      "walk_to": [
+        232,
+        232
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernSanctuary"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 0,
+          "0xa53": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "warning"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.65,
+      "max": 18
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 396,
+        "sequence_result": 0,
+        "flags": {
+          "0xa51": 1,
+          "0xa52": 0,
+          "0xa53": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "guardian-party-readback"
+    },
+    {
+      "fight": {
+        "max_seconds": 300,
+        "start_seconds": 12,
+        "settle": 5,
+        "plan": [
+          "attack",
+          "attack",
+          "attack",
+          "attack"
+        ]
+      }
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "entrance": 3,
+        "sequence_result": 1,
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1
+        }
+      }
+    },
+    {
+      "shot": "victory-return"
+    },
+    {
+      "remember_items": [
+        "0xbd"
+      ]
+    },
+    {
+      "walk_to": [
+        248,
+        105
+      ],
+      "tol": 2,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.07,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-confirmed"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 18,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "repeat-reward"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa51",
+          "0xa52",
+          "0xa53"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-reload"
+    }
+  ]
+}

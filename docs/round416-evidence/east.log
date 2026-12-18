@@ -1,0 +1,1 @@
+{"scenario": "R416 radius18 east", "ok": false, "error": "walk_to did not reach (328,392) within 5: (335.0,399.0)"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

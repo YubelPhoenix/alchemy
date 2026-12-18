@@ -1,0 +1,77 @@
+heart-pair-first: Fuchin Temple OR Altin | alternate first contact | Explicit dialogue and refusal.
+heart-pair-kalay: Kalay palace grounds | conditional reunion | Explicit dialogue.
+heart-pair-tunnel: Kalay tunnel entrance | optional investigation | Present and addressed; no explicit leader speech in this function.
+  OPEN: Review Isaac’s agency in this existing scene; do not silently rewrite.
+heart-private-return: Kalay tunnel entrance | optional return | Conditional map question plus player choice.
+  OPEN: R374 implements persistent choice and recall; natural earned connected route and characterization acceptance remain open.
+heart-pair-break: Kalay palace grounds | conditional confrontation | Explicit dialogue.
+sarah-heart-survey: Kalay Survey Cavern excavation | optional meeting | Explicit hostile recognition and spoken response; exchanges a direct warning with Sarah before her investigation.
+  OPEN: R372 re-read confirms hostile recognition and reciprocal Sarah/Isaac dialogue already implemented in R225; preserve. Six exact-build seeded native Survey regressions pass; author characterization, full visual review and natural progression remain open.
+heart-desert-contact: Suhalla Desert south | conditional road contact | Player warning choice, no explicit leader dialogue in contact.
+heart-desert-duel: Suhalla Desert south | optional confrontation and battle | Explicit dialogue and optional battle.
+rift-pair-echoes: Umbral Rift fountain, maze, memory | echoes, not physical meetings | Isaac comments after fountain/maze; Mia after memory.
+rift-throne: Umbral Rift throne | optional live confrontation and aftermath | Explicit dialogue.
+mystery-venus: Venus Lighthouse exterior | optional solo confrontation; Heart discussed, not present | Explicit dialogue.
+aja-kegare-xian: Xian | conditional direct exchange | Round236: Isaac walks to separate orchard position, questions one-day escort if road is blocked; Aja answers with a turn-back condition. Kegare retains independent request and credit. Isaac returns to original integer position.
+  OPEN: No dedicated witness flag; relief alone does not establish exchange. Connected southern diagnostic verified, northern navigation and author staging/character review open.
+sarah-aja-tolbi: Tolbi | conditional direct exchange | Present; surrounding Sarah event contains Isaac dialogue.
+  OPEN: No dedicated exchange flag; future callback needs evidence.
+sarah-ash-lalivero: Lalivero | conditional direct exchange | Present; surrounding farewell addresses Isaac.
+  OPEN: R340 relocated Ash to open lane; connected diagnostic witness, follow-up, no-witness and departed controls pass. Alternate approach, full visual/author review and natural arrival remain open.
+jezera-nythera-first: Nythera | conditional first physical encounter | Explicit response and aftermath dialogue.
+jezera-veylan-aid: Port Veylan | conditional aid with choice | Explicit question and real Yes/No response.
+  OPEN: Natural traversal, independent recurring actions/relationships, alternate approach staging and visual acceptance remain open.
+aja-commander-courtyard: Babi Palace entrance courtyard | conditional character-to-character confrontation | Directly challenges the commander over risk to the drivers, asks Aja about the grain route, later asks about the wagons in Suhalla if he witnessed the dispute.
+  OPEN: R351 final diagnostic close north approach, same-visit appearance and witness-gated Suhalla callback passed; alternate approaches failed intermediate tests and some portrait boxes obscure Aja/captain. Natural route and author visual approval remain open.
+aja-ash-docks: Tolbi Docks before Colosso | conditional direct conflict | Explicit objection to involving sailors.
+  OPEN: Alternate approach, actor footprint and safe-anchor skip coverage remain open; no additional cinematic duel.
+jezera-suhalla-healing: Suhalla Gate | conditional optional observation of wounded guard | Initiates optional conversation; existing Ply action is independent and never forced.
+  OPEN: Native seeded branch controls passed; full connected earned treatment route, alternate approach, moving shot and author approval remain open. Lower textbox partially obscures east guard.
+wraith-maze-spoken: Umbral Rift / Twin Maze | optional spoken encounter | Leader turns toward apparition; Ivan replies for himself.
+wraith-ritual-greeting: Umbral Rift / Ritual Room | conditional reunion or first spoken contact | Existing party exchange; Ivan addresses his own confusion.
+jezera-sarah-tolbi: Tolbi after Colosso | conditional direct exchange | Two spoken interjections, directly challenges contempt and chooses to support Sarah.
+  OPEN: R352 both approach directions, same-scene repeat and native Save/Continue passed; independent fresh-entry controls restore original position. Full natural campaign access, later consequence, boundary review and author visual approval remain open. No relation to Aja or Kegare beyond actual witness.
+jezera-kegare-lalivero: Lalivero after Venus | conditional direct exchange and later Mia callback | Two spoken interventions addressed directly to Kegare and Jezera.
+  OPEN: R354 six final native diagnostics/66 steps: witnessed exchange, same-map native Continue and repeat, never-met and unearned trust controls, witnessed first challenge with and without Mogall, unwitnessed challenge to battle entry. Callback samples read back; battle unit validation, victory, connected earned prior trust and subsequent challenge route, alternate talk approaches and full visual review remain open.
+jezera-aja-lalivero: Lalivero before Venus | conditional dispute and later witness callback | Questions Aja and the captain, defends refugees, and recalls the captain’s testimony if he sees the existing confrontation.
+  OPEN: Native and editorial verification pending; do not mark relationship complete.
+jezera-ash-tolbi: Tolbi after Colosso; Lalivero after Venus | conditional embedded confrontation and later farewell variant | Directly rejects threats to his friends and physically turns away; existing active dialogue retained.
+  OPEN: R356 five final-build native diagnostics/66 steps passed, including original fallback, before/after Sarah exchange, both farewell variants and Save/Continue. Existing Tolbi and Lalivero scenes preserved. Continuous earned Tolbi-to-Lalivero chain, natural route, all approach/actor visibility and author review remain open.
+jezera-heart-desert: Southern Suhalla Desert after Colosso | optional direct contact, independent of challenge | Questions Heart, insists on deciding his own actions.
+  OPEN: Final native diagnostic initial contact and never-met control passed; Xian witnessed/unwitnessed Lalivero recall and original relief skip pass. Heart challenge callback remains static-only. Earned campaign and visual/editorial review remain open.
+jezera-kegare-xian: Xian before Altin relief is completed | optional direct contact | Directly tells Jezera to stand aside and defends people waiting for food.
+  OPEN: Final native diagnostic initial contact and never-met control passed; Xian witnessed/unwitnessed Lalivero recall and original relief skip pass. Heart challenge callback remains static-only. Earned campaign and visual/editorial review remain open.
+ash-jenna-mogall-escort: Mogall forest after the traveler escort, before Lamakan | optional post-rescue confrontation | Answers and questions her, rejects her threat.
+  OPEN: R358 final native diagnostics 7/7, including contact, Save/Continue, escort bypass, both Lamakan variants and three absence controls. Full earned route and visual/editorial review remain open.
+sarah-altin-road: Drained Altin, before Lamakan and first arrival at Kalay | optional midgame investigation | Questions her investigation and warns her about the desert.
+  OPEN: R359 final 8/8 native diagnostics (44 steps), including five absence controls, witnessed/unwitnessed Kalay, and Save/Continue. Narrativeforge full scoped pass. Natural earned route, physical relief activity, actual travel and wider editorial/visual review remain open.
+heart-mystery-imil-light: Cured Imil, after Mercury and before Fuchin/Mogall | optional early independent inquiry | Questions her presence at the lighthouse and asks both strangers who they are.
+  OPEN: R360 final 12/12 native diagnostic passes/70 steps, including both Imil contacts, save/reload, six absence controls, and both Fuchin/Altin variants. Natural earned route, staged exit, full visual/editorial review and broader character arcs remain open.
+kegare-imil-glimpse: Cured Imil after reunion, before Mogall | optional concealed encounter | Questions her attention to Mia and unsettling suggestion.
+  OPEN: Native and editorial verification pending.
+kegare-suhalla-road: Suhalla after Babi audience, before gate/Lalivero | optional recurring encounter | Questions the impersonation and asks her to return under her own name.
+  OPEN: R362 final 12 native diagnostic cases/86 steps passed, including four contacts and native Save/Continue, six absence controls and both challenge entries; witness-dependent callback and final dialogue images reviewed. Natural connected route, arbitrary diagonal/civilian clearance, battle victory and editorial/author review open. No physical healing verified.
+jezera-mystery-xian: Xian, post-Mercury and before first Altin drain, orchard relief actors absent | optional direct confrontation | Refuses to demonstrate Psynergy on command and rejects Jezera’s claim to authority; speaks again to Heart if witnessed.
+  OPEN: R363 17 exact-build seeded diagnostics/126 steps pass; four cardinal approaches, ten absence controls, post-relief and both later Heart branches. Visual samples and east motion replay reviewed; natural route, diagonal and moving civilian clearance, literary/author review open.
+aja-heart-suhalla: Suhalla village, after Babi audience and Aja command witness | optional direct conflict and later callback | Warns Heart of the existing bargain and asks about her independent route later.
+  OPEN: Sampled dialogue actors clear; diagonal and moving civilian clearance, continuous motion and earned linked route remain open.
+ash-jenna-heart-altin: Drained Altin, upper road, before Lamakan | optional direct conflict and later callback | Challenges both, chooses to leave and recalls Heart’s refusal later.
+  OPEN: Sampled principal actor dialogue clear; incidental lower resident obscured by some dialogue, full motion replay, north/south physical access, diagonal and moving civilian clearance and earned route unverified.
+ash-jenna-kegare-xian: Xian after relief, before Altin | optional direct conflict and later callback | Rejects replacing Mia, recognizes Kegare’s own work, challenges her later use of Mia’s trust.
+  OPEN: Sampled dialogue reviewed, full motion replay, diagonal and moving civilian clearance, earned chain and same-visit activation after prior encounter clears remain open.
+ash-jenna-empyror-altin: Drained Altin, after Heart departs and before Lamakan | optional direct exchange with specific future payoff | Questions the stranger’s knowledge of Jenna and recognizes the later fulfillment.
+  OPEN: Full moving footage, north/south/diagonal contact, moving civilian clearance, naturally earned sequence and author visual/editorial review remain open; initial hidden shadow and civilian overlap corrected.
+heart-kegare-suhalla: Suhalla road, after Aja returns to captain | optional direct exchange with later recall | Challenges impersonation on Mia’s behalf, later recalls Heart’s own stated desire.
+  OPEN: Natural acquisition, continuous movement, moving civilian and diagonal clearance, editorial/author review remain open.
+kegare-empyror-xian: Xian orchard after relief, with competing scenes absent | optional direct exchange with later recall | Questions foreknowledge and challenges the choice; recalls the offer in Altin.
+  OPEN: Tight south composition, full continuous movement, diagonal/civilian clearance, earned Xian-to-Altin route and author visual/editorial review remain open; prior active orchard meetings require reentry before new actor templates are reevaluated.
+sarah-kegare-altin: Altin drained ledge during original medicine incident, if Sarah has not departed | optional direct exchange with restitution-dependent recall | Identifies Kegare’s deception, asks Sarah to stay with the miner, and reports the medicine outcome.
+  OPEN: Earliest medicine dialogue already has portrait overlap on some approaches; Sarah callback portrait partly covers Isaac. Continuous motion, diagonal and moving civilian clearance, naturally acquired chain and author review remain open; initial south fixture lower level could not interact, initial upper-level movement corrected. Southern initial contact has measured seven-pixel center spacing; separation staged before new dialogue.
+sarah-empyror-tolbi: Tolbi after Colosso, vacant Aja anchor | optional direct exchange with post-Venus eyewitness recall | Asks why the stranger will not help, insists Sheba speaks for herself, and questions foreknowledge after witnessing Venus.
+  OPEN: Initial civilian alignment and portrait overlap refined; north composition remains tight. Continuous motion, diagonal and moving civilian clearance, earned connected route and author visual/editorial review remain open. Initial callback fixtures targeted incorrect coordinates; east-side contact corrected. Existing active competing Tolbi actors require reentry for template reevaluation.
+41 indexed encounters/groups; 5 source/structure errors; coverage incomplete.
+ERROR: kegare-suhalla-road: review changed source suhalla.c:Suhalla_KegareRoadExchange
+ERROR: jezera-mystery-xian: review changed source xian.c:Xian_JezeraEmpyrorExchange
+ERROR: ash-jenna-kegare-xian: review changed source xian.c:Xian_AshKegareExchange
+ERROR: kegare-empyror-xian: review changed source xian.c:Xian_KegareEmpyrorExchange
+ERROR: sarah-empyror-tolbi: review changed source tolbi.c:Tolbi_SarahEmpyrorExchange

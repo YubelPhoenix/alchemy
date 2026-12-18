@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "mode": "ordinary_no_items_no_hooks",
+  "row": 17,
+  "memory": 0,
+  "retry": true,
+  "pp": 0,
+  "sealed": false,
+  "challenged": false,
+  "picks": [
+    {
+      "roll": 0,
+      "target_eligible": true
+    },
+    {
+      "roll": 145,
+      "target_eligible": true
+    }
+  ]
+}

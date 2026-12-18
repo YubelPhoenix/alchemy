@@ -1,0 +1,4 @@
+5b17bf2cabea6a885295338bc2117b1b564668542677270ac18aec806d92935e  out/tbs-en/tbs-en.gba
+01f2aab5c706cb5b2ef00dd1bf61a81328a640e970db609912d34c1bc9766e38  out/tbs-en/tbs-en.elf
+9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae  ../build-kit/qa/pass247/original.sav
+1fe786fdfd5d3596d55f542fb3a6edc2a976401f5c797ef988200294048488a0  /mnt/data/R477-native-sanctum-walk.gif

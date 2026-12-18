@@ -1,0 +1,224 @@
+{
+  "problems": [],
+  "unknown": [],
+  "reviewed": [
+    {
+      "beat": "2",
+      "branch": [],
+      "camera": [
+        216,
+        196
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -32,
+          -36,
+          -16,
+          -10
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          -8,
+          -36,
+          24,
+          -10
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        216,
+        196
+      ],
+      "world_envelopes": {
+        "ACTOR_PARTY_LEADER": [
+          184,
+          160,
+          200,
+          186
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          208,
+          160,
+          240,
+          186
+        ]
+      }
+    },
+    {
+      "beat": "6",
+      "branch": [],
+      "camera": [
+        216,
+        196
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -32,
+          -36,
+          -16,
+          -10
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          8,
+          -36,
+          24,
+          -10
+        ]
+      }
+    },
+    {
+      "beat": "8",
+      "branch": [],
+      "camera": [
+        216,
+        196
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -32,
+          -36,
+          -16,
+          -10
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          8,
+          -36,
+          24,
+          -10
+        ]
+      }
+    },
+    {
+      "beat": "10",
+      "branch": [],
+      "camera": [
+        216,
+        196
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -32,
+          -36,
+          -16,
+          -10
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          8,
+          -36,
+          24,
+          -10
+        ]
+      }
+    },
+    {
+      "beat": "12",
+      "branch": [],
+      "camera": [
+        216,
+        196
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -32,
+          -36,
+          -16,
+          -10
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          8,
+          -36,
+          24,
+          -10
+        ]
+      }
+    },
+    {
+      "beat": "14",
+      "branch": [],
+      "camera": [
+        216,
+        196
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -32,
+          -36,
+          -16,
+          -10
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          8,
+          -36,
+          24,
+          -10
+        ]
+      }
+    },
+    {
+      "beat": "16",
+      "branch": [],
+      "camera": [
+        216,
+        196
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -32,
+          -36,
+          -16,
+          -10
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          8,
+          -36,
+          32,
+          -10
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        216,
+        196
+      ],
+      "world_envelopes": {
+        "ACTOR_PARTY_LEADER": [
+          184,
+          160,
+          200,
+          186
+        ],
+        "ACTOR_WEYARD_KEGARE": [
+          224,
+          160,
+          248,
+          186
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "branch": [],
+      "modeled_frames": 108,
+      "unmodeled": [
+        "10: player dialogue time",
+        "12: player dialogue time",
+        "14: player dialogue time",
+        "6: player dialogue time",
+        "8: player dialogue time",
+        "camera settling"
+      ],
+      "final_camera": "ACTOR_PARTY_LEADER",
+      "final_positions": {
+        "ACTOR_WEYARD_KEGARE": [
+          240,
+          184
+        ],
+        "ACTOR_PARTY_LEADER": [
+          192,
+          184
+        ]
+      }
+    }
+  ],
+  "evidence": "STATIC authored settled and opt-in swept camera-relative geometry; native footage required"
+}

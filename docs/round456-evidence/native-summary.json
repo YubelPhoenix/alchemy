@@ -1,0 +1,374 @@
+{
+  "run_count": 29,
+  "runs": {
+    "canopy-day": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "phases": [
+        2
+      ]
+    },
+    "canopy-night": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "phases": [
+        0
+      ]
+    },
+    "cat": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "min_distance": 18.473114013671875
+    },
+    "crown": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 1200,
+      "held_clock_ticks": 1200,
+      "menu_clock_ticks": 0,
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "footprints/candidate": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "peak_footprints": 4,
+      "walk_distance": 46.61131286621094
+    },
+    "footprints/control": {
+      "ok": true,
+      "rom_sha256": "48ff80ec246ed0375d737f366abefd45b766fd6957094c03c368fa7d8918af6e",
+      "elf_sha256": "f80fccd17b9fb9c9d1fa80eecf947a9eab3f6246841a33d4a92b82f63bf3a23d",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "peak_footprints": 4,
+      "walk_distance": 46.61131286621094
+    },
+    "footprints/stone-control": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "peak_footprints": 0,
+      "walk_distance": 46.61131286621094
+    },
+    "locked": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "phases": []
+    },
+    "motes/aligned": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "peak_motes": 1,
+      "positive_samples": 79
+    },
+    "motes/control": {
+      "ok": true,
+      "rom_sha256": "48ff80ec246ed0375d737f366abefd45b766fd6957094c03c368fa7d8918af6e",
+      "elf_sha256": "f80fccd17b9fb9c9d1fa80eecf947a9eab3f6246841a33d4a92b82f63bf3a23d",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "peak_motes": 1,
+      "positive_samples": 79
+    },
+    "motes/locked": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "peak_motes": 0,
+      "positive_samples": 0
+    },
+    "optical-transfer": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "holds": {
+        "locked": {
+          "engine": 600,
+          "clock": 600,
+          "phases": [],
+          "samples": 151,
+          "x": 648.0,
+          "z": 424.0
+        },
+        "earned": {
+          "engine": 600,
+          "clock": 600,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "samples": 151,
+          "x": 442.6068878173828,
+          "z": 282.7554168701172
+        },
+        "continued": {
+          "engine": 600,
+          "clock": 600,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "samples": 151,
+          "x": 442.6068878173828,
+          "z": 282.7554168701172
+        },
+        "returned": {
+          "engine": 600,
+          "clock": 600,
+          "phases": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "samples": 151,
+          "x": 436.2884826660156,
+          "z": 277.39027404785156
+        }
+      }
+    },
+    "relay": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "pre_phase": 3,
+      "during_phase": 6,
+      "resume_phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "reading_clock_ticks": 0
+    },
+    "resident": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "min_distance": 48.0,
+      "travel": {
+        "interior_ordinary_resident_unchanged": true,
+        "return_original_resident_route": true,
+        "two_extra_strict_holds": true
+      }
+    },
+    "ripple-day/day": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "peak_ripple": 1,
+      "positive_samples": 291
+    },
+    "ripple-far/far": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "peak_ripple": 0,
+      "positive_samples": 0
+    },
+    "ripple-night/night": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "peak_ripple": 1,
+      "positive_samples": 291
+    },
+    "sound": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "held_engine_frames": 600,
+      "held_clock_ticks": 600,
+      "menu_clock_ticks": 0,
+      "positive_samples": 45
+    },
+    "summit": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "pre_phase": 1,
+      "during_phase": 0,
+      "resume_phases": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reading_clock_ticks": 0
+    },
+    "task-table/candidate-capital": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7"
+    },
+    "task-table/candidate-exterior": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7"
+    },
+    "task-table/candidate-hall": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7"
+    },
+    "task-table/candidate-summit": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7"
+    },
+    "task-table/control-capital": {
+      "ok": true,
+      "rom_sha256": "48ff80ec246ed0375d737f366abefd45b766fd6957094c03c368fa7d8918af6e",
+      "elf_sha256": "f80fccd17b9fb9c9d1fa80eecf947a9eab3f6246841a33d4a92b82f63bf3a23d"
+    },
+    "task-table/control-exterior": {
+      "ok": true,
+      "rom_sha256": "48ff80ec246ed0375d737f366abefd45b766fd6957094c03c368fa7d8918af6e",
+      "elf_sha256": "f80fccd17b9fb9c9d1fa80eecf947a9eab3f6246841a33d4a92b82f63bf3a23d"
+    },
+    "task-table/control-hall": {
+      "ok": true,
+      "rom_sha256": "48ff80ec246ed0375d737f366abefd45b766fd6957094c03c368fa7d8918af6e",
+      "elf_sha256": "f80fccd17b9fb9c9d1fa80eecf947a9eab3f6246841a33d4a92b82f63bf3a23d"
+    },
+    "task-table/control-summit": {
+      "ok": true,
+      "rom_sha256": "48ff80ec246ed0375d737f366abefd45b766fd6957094c03c368fa7d8918af6e",
+      "elf_sha256": "f80fccd17b9fb9c9d1fa80eecf947a9eab3f6246841a33d4a92b82f63bf3a23d"
+    },
+    "wind-smoke": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "engine_halves": [
+        600,
+        600
+      ],
+      "clock_halves": [
+        600,
+        600
+      ],
+      "menu_clock_ticks": 0,
+      "peak": 1
+    },
+    "wind-transfer": {
+      "ok": true,
+      "rom_sha256": "df870f518e0835493b45d82ca2745ae1a6ad646d70510ddf805f376ac93ab24d",
+      "elf_sha256": "f0e5633574d9896ff657deb1bc3177f4a950965667ba00cc7d9c75b042fa2de7",
+      "engine_halves": [
+        600,
+        600
+      ],
+      "clock_halves": [
+        600,
+        600
+      ],
+      "menu_clock_ticks": 0,
+      "peak": 1,
+      "travel": {
+        "interior_particle_count": 0,
+        "return_peak": 1,
+        "return_profile_samples": 14
+      }
+    }
+  }
+}

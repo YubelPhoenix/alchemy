@@ -5,6 +5,7 @@
 
 #include "../event_commands_internal.h"
 #include "ashfall_extended_world.h"
+#include "ashfall_lower_world.h"
 #include "ashfall_naval_pilot.h"
 
 #if ASHFALL_NAVAL_EASTERN
@@ -38,8 +39,8 @@
 ///@{
 #if ASHFALL_EXTENDED_WORLD
 #define WORLD_MAP_CURSOR_MIN_X ASHFALL_OVERVIEW_LEFT
-#define WORLD_MAP_CURSOR_MAX_X (ASHFALL_OVERVIEW_LEFT + ASHFALL_OVERVIEW_WIDTH - 1)
-#define WORLD_MAP_CURSOR_MAX_Y (ASHFALL_OVERVIEW_TOP + ASHFALL_OVERVIEW_HEIGHT - 1)
+#define WORLD_MAP_CURSOR_MAX_X 233
+#define WORLD_MAP_CURSOR_MAX_Y 155
 #else
 #define WORLD_MAP_CURSOR_MIN_X 16
 #define WORLD_MAP_CURSOR_MAX_X (WORLD_MAP_SCREEN_WIDTH - 1)
@@ -69,6 +70,21 @@ STATIC_ASSERT(sizeof(union WorldPictureMarkerPart) ==
 #else
 #define WORLD_MAP_MARKER_ALLOCATION_SIZE 32
 #endif
+
+/// The lower world's rows, in enum LowerWorldPlace order from its first actor:
+/// {tile << 16 | flag, the name's own message}.
+#define LOWER_ROW(place, name) 0x10000 | (FLAG_LOWER_WORLD_FOUND_FIRST + place), name
+static const s32 sLowerWorldMarkers[] = {
+    LOWER_ROW(LOWER_PASSAGE, MsgLowerWorldPassage),
+    LOWER_ROW(LOWER_PORT_VEYLAN, MsgLowerWorldPortVeylan),
+    LOWER_ROW(LOWER_ELDERMERE, MsgLowerWorldEldermere),
+    LOWER_ROW(LOWER_CAER_VARETH, MsgLowerWorldCaerVareth),
+    LOWER_ROW(LOWER_DUNRATH, MsgLowerWorldDunrath),
+    LOWER_ROW(LOWER_HOLLOW_CROWN, MsgLowerWorldHollowCrown),
+    LOWER_ROW(LOWER_SEPULCHER, MsgLowerWorldSepulcher),
+    -1, -1,
+};
+#undef LOWER_ROW
 
 /// Scratch work while WorldPicture_Show owns gMapGridCellBuffer. Setup runs
 /// before the marker task; cleanup removes its window before map graphics reuse
@@ -173,8 +189,8 @@ void FieldEffect_SetupResourcesAndWindow(void) {
     work->cursorY.fixed = WORLD_MAP_SCREEN_HEIGHT << 15;
   } else {
 #if ASHFALL_EXTENDED_WORLD
-    work->cursorX.fixed = PIXELS(Ashfall_OverviewX(actor->x.fixed));
-    work->cursorY.fixed = PIXELS(Ashfall_OverviewY(actor->z.fixed));
+    work->cursorX.fixed = PIXELS(AshfallWorlds_ChartX(actor->x.fixed));
+    work->cursorY.fixed = PIXELS(AshfallWorlds_ChartY(actor->z.fixed));
 #else
     work->cursorX.fixed = (((actor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
                            WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE)
@@ -277,6 +293,8 @@ void WorldPicture_UpdateMarkers(void) {
 #endif
   nearestMarker = -1;
   nearestDistanceSquared = WORLD_PICTURE_NAME_RANGE;
+  if (ASHFALL_IN_LOWER_WORLD)
+    place = sLowerWorldMarkers;
   blend = gWorldMap_MarkerBlendCycle[(gFrameCount >> 1) &
                                      (WORLD_MAP_MARKER_BLEND_STEPS - 1)];
 
@@ -294,8 +312,8 @@ void WorldPicture_UpdateMarkers(void) {
 #endif
     if (areaActor != NULL) {
 #if ASHFALL_EXTENDED_WORLD
-      cursorX = Ashfall_OverviewX(areaActor->x.fixed);
-      cursorY = Ashfall_OverviewY(areaActor->z.fixed);
+      cursorX = AshfallWorlds_ChartX(areaActor->x.fixed);
+      cursorY = AshfallWorlds_ChartY(areaActor->z.fixed);
       work->cursorX.fixed = PIXELS(cursorX);
       work->cursorY.fixed = PIXELS(cursorY);
 #else
@@ -342,7 +360,9 @@ void WorldPicture_UpdateMarkers(void) {
   // with no marker and -1 ends the table. A row is (tile << 16 | flag, map id).
   for (markerIndex = 0; markerIndex < WORLD_MAP_MARKER_CAPACITY;
        markerIndex++) {
-    if (markerIndex != leader && markerIndex < WORLD_MAP_FIRST_AREA_ACTOR)
+    if (markerIndex != leader &&
+        markerIndex < (ASHFALL_IN_LOWER_WORLD ? ACTOR_FIRST_PLACED
+                                              : WORLD_MAP_FIRST_AREA_ACTOR))
       continue;
     if (markerIndex == 0) {
       if (GameFlag_GetFar(FLAG_WORLD_MAP_LEFT))
@@ -383,10 +403,10 @@ void WorldPicture_UpdateMarkers(void) {
 
     // Field x starts at 4096; the picture covers 4096 square world pixels.
 #if ASHFALL_EXTENDED_WORLD
-    if (!Ashfall_ExtendedPositionInBounds(areaActor->x.fixed, areaActor->z.fixed))
+    if (!AshfallWorlds_InBounds(areaActor->x.fixed, areaActor->z.fixed))
       continue;
-    x = Ashfall_OverviewX(areaActor->x.fixed);
-    y = Ashfall_OverviewY(areaActor->z.fixed);
+    x = AshfallWorlds_ChartX(areaActor->x.fixed);
+    y = AshfallWorlds_ChartY(areaActor->z.fixed);
 #else
     x = ((areaActor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
         WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE;
@@ -417,14 +437,14 @@ void WorldPicture_UpdateMarkers(void) {
       Oam_AddSpriteAtDepth(&WORLD_MAP_MARKER_VIEW(marker++), y);
   }
   // Show Alderwatch independently of the legacy visited-area table.
-  if (GameFlag_GetFar(FLAG_SCENE_TEMP_35)) {
+  if (!ASHFALL_IN_LOWER_WORLD && GameFlag_GetFar(FLAG_SCENE_TEMP_35)) {
     areaActor = Actor_Lookup(57);
     if (areaActor != NULL && areaActor->x.fixed == PIXELS(5960) &&
         areaActor->z.fixed == PIXELS(1672) &&
         marker < &work->markers[WORLD_MAP_MARKER_CAPACITY - 1]) {
 #if ASHFALL_EXTENDED_WORLD
-      x = Ashfall_OverviewX(areaActor->x.fixed);
-      y = Ashfall_OverviewY(areaActor->z.fixed);
+      x = AshfallWorlds_ChartX(areaActor->x.fixed);
+      y = AshfallWorlds_ChartY(areaActor->z.fixed);
 #else
       x = ((areaActor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
           WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE;
@@ -489,8 +509,8 @@ void WorldPicture_UpdateMarkers(void) {
   /* Ownership and last berth are serialized; the parked hull actor is not.
    * Use the live leader position only while aboard. The ship is displayed
    * even when its local hull is culled or the party is on another shore. */
-  if (GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL) &&
-      GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED) &&
+  if (GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_TRIAL)) &&
+      GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_OWNED)) &&
       marker < &work->markers[WORLD_MAP_MARKER_CAPACITY - 1]) {
     s32 shipX = PIXELS(NAVAL_PILOT_WATER_X);
     s32 shipZ = PIXELS(NAVAL_PILOT_WATER_Z);
@@ -501,9 +521,9 @@ void WorldPicture_UpdateMarkers(void) {
         shipZ = areaActor->z.fixed;
       }
     }
-    if (Ashfall_ExtendedPositionInBounds(shipX, shipZ)) {
-      x = Ashfall_OverviewX(shipX);
-      y = Ashfall_OverviewY(shipZ);
+    if (AshfallWorlds_InBounds(shipX, shipZ)) {
+      x = AshfallWorlds_ChartX(shipX);
+      y = AshfallWorlds_ChartY(shipZ);
       WORLD_MAP_MARKER_VIEW(marker).objectMode = OBJ_MODE_NORMAL;
       WORLD_MAP_MARKER_VIEW(marker).tile = tileBase + WORLD_MAP_SHIP_TILE;
       WORLD_MAP_MARKER_VIEW(marker).x = x - 4;
@@ -536,7 +556,9 @@ void WorldPicture_UpdateMarkers(void) {
       if (nearestMarker == 0)
         nearestName = MsgPresentLocation;
       else
-        nearestName = Area_GetNameIndex(nearestName, 1) + MsgDebugEntryName;
+        nearestName = ASHFALL_IN_LOWER_WORLD
+                          ? nearestName
+                          : Area_GetNameIndex(nearestName, 1) + MsgDebugEntryName;
       Text_MeasureMessageFar(nearestName, &width, &height);
       cursorX = nearestX;
       cursorY = nearestY;
@@ -572,7 +594,8 @@ void WorldPicture_Show(s32 picture) {
   struct FieldWork *work =
       AllocHeapSlotEwram(HEAP_SLOT_FIELD, sizeof(struct FieldWork));
   struct ActorSystemWork *menu = HEAP_SLOT_BLOCK(HEAP_SLOT_ACTOR_SYSTEM);
-  s32 resource = (s32)&ResourceId_WorldMapPicture;
+  s32 resource = ASHFALL_IN_LOWER_WORLD ? (s32)&ResourceId_WorldMapPictureLower
+                                        : (s32)&ResourceId_WorldMapPicture;
   struct TilesetAnim *layer;
   u8 savedFlags[sizeof(gridState->animations) /
                 sizeof(gridState->animations[0])];

@@ -1,0 +1,12 @@
+rom_main_01: 0x08009000-0x08015000  used  0xbd20  free   0x2e0 (736 bytes) TIGHT
+rom_main_02: 0x08015000-0x08077700  used 0x36c58  free 0x2baa8 (178856 bytes) 
+rom_main_03: 0x08077700-0x0808a020  used  0xf7c8  free  0x3158 (12632 bytes) 
+rom_main_04: 0x0808a020-0x080a1800  used 0x16348  free  0x1498 (5272 bytes) 
+rom_main_05: 0x080a1800-0x080b0000  used  0xe314  free   0x4ec (1260 bytes) 
+rom_main_06: 0x080b0000-0x080b5000  used  0x4c8c  free   0x374 (884 bytes) TIGHT
+rom_main_07: 0x080b5000-0x080c9c00  used 0x10c70  free  0x3f90 (16272 bytes) 
+rom_main_08: 0x080c9c00-0x080f0000  used 0x261fc  free   0x204 (516 bytes) TIGHT
+rom_main_09: 0x080f0000-0x080f2000  used  0x1770  free   0x890 (2192 bytes) 
+rom_main_10: 0x080f2000-0x080f4000  used  0x1aae  free   0x552 (1362 bytes) 
+rom_main_11: 0x080f4000-0x080f6000  used  0x1426  free   0xbda (3034 bytes) 
+rom_main_12: 0x080f6000-0x080f9000  used  0x273e  free   0x8c2 (2242 bytes) 

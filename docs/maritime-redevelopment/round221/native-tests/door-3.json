@@ -1,0 +1,44 @@
+{
+  "name": "Caer Vareth door 3",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 4,
+    "xz": [
+      472,
+      328
+    ]
+  },
+  "steps": [
+    {
+      "shot": "outside"
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn03"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "entrance": 4
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

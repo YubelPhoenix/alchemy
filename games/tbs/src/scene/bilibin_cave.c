@@ -89,6 +89,7 @@
 #include "map_grid_scroll.h"
 #include "text/msg_ids.h"
 #include "ash_warp.h"
+#include "resource_ids.h"
 
 /// In Bilibin Cave's ice room, a movable torch has melted the third puddle's
 /// ice pillar.
@@ -218,15 +219,40 @@ const u32 *BilibinCave_GetExits(void) { return gBilibinCaveExits; }
 // Only a genuine south-side arrival may run the first meeting.
 static s32 BilibinCave_ShouldMeetAshJenna(void) {
   return gSaveBlock.sceneId == (s32)&SceneId_BilibinCaveEntrance &&
-      gSaveBlock.entrance == BILIBIN_CAVE_ENTRANCE_FROM_WORLD_MAP &&
+      (gSaveBlock.entrance == BILIBIN_CAVE_ENTRANCE_FROM_WORLD_MAP ||
+       gSaveBlock.entrance == BILIBIN_CAVE_ENTRANCE_AFTER_ASH_JENNA) &&
       !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
-      !GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
+      !GameFlag_Get(FLAG_ASH_JENNA_BILIBIN_WON) &&
       !GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY);
+}
+
+static void BilibinCave_AshSay(s32 message) {
+  Event_SetMessageId(message);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE | SPEAKER_WINDOW_ABOVE, 0, 20);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
 }
 
 static void BilibinCave_MeetAshJenna(void) {
   if (!BilibinCave_ShouldMeetAshJenna()) return;
   Event_Start();
+  if (gSaveBlock.entrance == BILIBIN_CAVE_ENTRANCE_AFTER_ASH_JENNA &&
+      gSaveBlock.sequenceResult == 1) {
+    Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(104), PIXELS(424));
+    Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_CAVE, 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    BilibinCave_AshSay(MsgAshBilibinAfter);
+    Event_SetMessageId(MsgAshBilibinIsaacAfter);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_CAVE, 264, 424);
+    Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(-64), PIXELS(-64));
+    GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
+    GameFlag_Set(FLAG_ASH_JENNA_BILIBIN_WON);
+    Event_End();
+    return;
+  }
   Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(264), PIXELS(424));
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_CAVE, 0);
   Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
@@ -236,19 +262,27 @@ static void BilibinCave_MeetAshJenna(void) {
   Actor_WalkToAndWait(ACTOR_WEYARD_ASH_CAVE, 104, 424);
   Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_CAVE, 0);
-  Event_SetMessageId(MsgWeyardEarlyAsh1);
-  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE, 0, 20);
-  Event_SetMessageId(MsgWeyardEarlyAshIsaac);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  Event_SetMessageId(MsgWeyardEarlyAsh2);
-  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE, 0, 20);
-  Event_SetMessageId(MsgWeyardEarlyAshRefusal);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  Event_SetMessageId(MsgWeyardEarlyAsh3);
-  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE, 0, 20);
-  Actor_WalkToAndWait(ACTOR_WEYARD_ASH_CAVE, 264, 424);
-  Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(-64), PIXELS(-64));
-  GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
+    BilibinCave_AshSay(MsgWeyardEarlyAsh1);
+    Event_SetMessageId(MsgWeyardEarlyAshIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
+    BilibinCave_AshSay(MsgWeyardEarlyAsh2);
+    Event_SetMessageId(MsgWeyardEarlyAshRefusal);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
+  } else {
+    BilibinCave_AshSay(MsgAshBilibinRecall);
+  }
+  BilibinCave_AshSay(MsgAshBilibinThreat);
+  Event_SetMessageId(MsgAshBilibinIsaacBefore);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ASH_JENNA_BILIBIN, 0);
+  gSaveBlock.sequenceResult = 0;
+  gSaveBlock.battleMusic = MUS_BOSS_BATTLE;
+  gSaveBlock.special = (u16)(s32)&ResourceId_SnowfieldBackdrop;
+  Event_SetAfterBattleDestination((s32)&SceneId_BilibinCaveEntrance,
+                                  BILIBIN_CAVE_ENTRANCE_AFTER_ASH_JENNA);
+  Event_SetDefeatDestination(-1, -1);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Event_End();
 }
 
@@ -257,8 +291,9 @@ const struct ActorTemplate *BilibinCave_GetActorTemplates(void) {
 
   if (sceneId == (s32)&SceneId_BilibinCaveEntrance) {
     gBilibinCaveEntranceActorTemplates[ACTOR_WEYARD_ASH_CAVE - ACTOR_FIRST_PLACED].condition =
-        BilibinCave_ShouldMeetAshJenna() ? FLAG_WEYARD_ASH_EARLY :
-        (GameFlag_Get(FLAG_WEYARD_ASH_EARLY) ? FLAG_WEYARD_ASH_EARLY : IF_FLAG_SET(FLAG_WEYARD_ASH_EARLY));
+        BilibinCave_ShouldMeetAshJenna() ? FLAG_ASH_JENNA_BILIBIN_WON :
+        (GameFlag_Get(FLAG_ASH_JENNA_BILIBIN_WON) ? FLAG_ASH_JENNA_BILIBIN_WON :
+         IF_FLAG_SET(FLAG_ASH_JENNA_BILIBIN_WON));
     return gBilibinCaveEntranceActorTemplates;
   }
   if (sceneId == (s32)&SceneId_BilibinCaveRapier) {
@@ -699,6 +734,8 @@ struct SceneEntrance gBilibinCaveEntranceEntrances[] = {
      342, 0, 254, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {BILIBIN_CAVE_ENTRANCE_FROM_BILIBIN_CAVE_RAPIER_NORTH, CONDITION_ALWAYS,
      440, 0, 136, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {BILIBIN_CAVE_ENTRANCE_AFTER_ASH_JENNA, CONDITION_ALWAYS, 99, 0, 447,
+     FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 

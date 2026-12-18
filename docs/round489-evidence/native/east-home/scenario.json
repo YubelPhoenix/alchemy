@@ -1,0 +1,78 @@
+{
+  "name": "R489 east-home",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 6,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ],
+    "xz": [
+      552,
+      184
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "outside"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowEastHome"
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Mournhollow"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          552,
+          184,
+          16
+        ],
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# R543 — Connected Tret post-defense cure
+- R542 prerequisite `e235f9b248`; no production game changes. The R540 water fixture put the item in inactive Garet, and its seeded shortcut was unsuitable for proving normal cure. Reconstructed four-member fixture byte-identically, retaining normal menu acquisition/use behavior.
+- Actual Campaignforge native scenario: premature Water blocked, walked to Laurel, second Mind Read, walked to Tret, normal Items → Garet → Hermes' Water → Use, healed forest, water removed and one Empty Bottle returned. Native Save/Continue and repeated cured dialogue retained flag and inventory; 64 steps and 18 pixel-identical replay checks.
+- Seeded post-defense state; random encounters disabled explicitly (0x160); starting character stats are diagnostic. Not natural progression, root-defense victory, defeat/retry or representative difficulty evidence. Four focused existing C tests pass. No shared allocations, main merge or remote CI claim.
+- Reproduce with `tret_cure_fixture.py` and `scenarios/r543/tret-cure.json` using the pinned Pass247 fixture and R542 ROM/ELF. See `docs/round543-evidence/summary.json`.

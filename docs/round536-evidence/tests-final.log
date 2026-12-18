@@ -1,0 +1,19 @@
+....F.x                                                                  [100%]
+=================================== FAILURES ===================================
+______________ test_registered_new_dialogue_and_knowledge_limits _______________
+
+    def test_registered_new_dialogue_and_knowledge_limits():
+        p='games/tbs/text/en.po'; now=entries((ROOT/p).read_text()); parent=entries(subprocess.check_output(['git','show','feab2dbd06:'+p],cwd=ROOT,text=True)); baseline=entries(subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True))
+        ledger=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text()); add={x['id'] for x in ledger['additions']}
+        for i in ('12916','12917','12918'):
+            assert i in now and i in add and i not in parent
+        assert parent['06739']==baseline['06739'] and now['06739']!=parent['06739']
+        for i in range(12895,12900):
+            k=str(i); assert now[k]!=parent[k] and 'Aja' not in now[k][1]
+>       assert 'this docket alone' in now['12899'][1]
+E       assert 'this docket alone' in "I'm glad you saved them.\\nI'll file a copy.{page_break}I can't say who changed\\nthe route. Take yours to\\nthe docks, too.{end_wait}"
+
+tools/qa/test_pass457_relief_aftermath.py:34: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass457_relief_aftermath.py::test_registered_new_dialogue_and_knowledge_limits - assert 'this docket alone' in "I'm glad you saved them.\\nI'll file a copy.{page_break}I can't say who changed\\nthe route. Take yours to\\nthe docks, too.{end_wait}"
+1 failed, 5 passed, 1 xfailed in 1.16s

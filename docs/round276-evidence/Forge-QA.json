@@ -1,0 +1,411 @@
+{
+ "status": "unverified",
+ "evidence": "STATIC (collision model, tables, composite limits); native play is the runner scenario",
+ "maps": [
+  {
+   "spec": "df_arch_review_f1",
+   "status": "unverified",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "dungeon_architecture": {
+     "status": "review-required",
+     "chambers": [
+      {
+       "id": "intake",
+       "role": "entry",
+       "area": 85,
+       "bounding_area": 100
+      },
+      {
+       "id": "archive",
+       "role": "key",
+       "area": 92,
+       "bounding_area": 108
+      },
+      {
+       "id": "upper",
+       "role": "storage",
+       "area": 100,
+       "bounding_area": 120
+      },
+      {
+       "id": "cache",
+       "role": "treasure",
+       "area": 87,
+       "bounding_area": 99
+      }
+     ],
+     "planned_cells": 462,
+     "reachable_cells": 462,
+     "missing_cells": [],
+     "unexpected_cells": [],
+     "isolated_unplanned_cells": [],
+     "links": [
+      {
+       "between": [
+        "intake",
+        "archive"
+       ],
+       "forward_cells": 20,
+       "reverse_cells": 20
+      },
+      {
+       "between": [
+        "archive",
+        "upper"
+       ],
+       "forward_cells": 23,
+       "reverse_cells": 23
+      },
+      {
+       "between": [
+        "upper",
+        "cache"
+       ],
+       "forward_cells": 21,
+       "reverse_cells": 21
+      },
+      {
+       "between": [
+        "intake",
+        "cache"
+       ],
+       "forward_cells": 22,
+       "reverse_cells": 22
+      }
+     ],
+     "interest_points": [
+      {
+       "kind": "clue",
+       "cell": [
+        7,
+        25
+       ],
+       "label": "Intake records",
+       "chamber": "intake"
+      },
+      {
+       "kind": "clue",
+       "cell": [
+        11,
+        16
+       ],
+       "label": "Archive records",
+       "chamber": "archive"
+      },
+      {
+       "kind": "reward",
+       "cell": [
+        33,
+        24
+       ],
+       "label": "Supply cache",
+       "chamber": "cache"
+      }
+     ],
+     "shortcuts": [
+      {
+       "between": [
+        "intake",
+        "cache"
+       ],
+       "open_cells": 22,
+       "closed_cells": 64,
+       "cells_saved": 42,
+       "cut_cells": [
+        [
+         20,
+         29
+        ],
+        [
+         20,
+         30
+        ]
+       ]
+      }
+     ],
+     "problems": [],
+     "evidence": "static terrain; shortcut blocked cells and interest points are diagnostic only"
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 2
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [],
+     "reachable_cells": 462
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.876,
+      "occupied_share": 0.274,
+      "largest_open_square": 10,
+      "placements": 0,
+      "prefab_use": {},
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      42,
+      40
+     ],
+     "metatiles": 4,
+     "metatile_limit": 4095,
+     "shapes": 1,
+     "shape_limit": 256,
+     "actors": 2,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "df_arch_review_f2",
+   "status": "unverified",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "dungeon_architecture": {
+     "status": "review-required",
+     "chambers": [
+      {
+       "id": "intake",
+       "role": "entry",
+       "area": 85,
+       "bounding_area": 100
+      },
+      {
+       "id": "archive",
+       "role": "cells",
+       "area": 92,
+       "bounding_area": 108
+      },
+      {
+       "id": "upper",
+       "role": "boss",
+       "area": 109,
+       "bounding_area": 120
+      },
+      {
+       "id": "cache",
+       "role": "treasure",
+       "area": 93,
+       "bounding_area": 132
+      }
+     ],
+     "planned_cells": 467,
+     "reachable_cells": 467,
+     "missing_cells": [],
+     "unexpected_cells": [],
+     "isolated_unplanned_cells": [],
+     "links": [
+      {
+       "between": [
+        "intake",
+        "archive"
+       ],
+       "forward_cells": 20,
+       "reverse_cells": 20
+      },
+      {
+       "between": [
+        "archive",
+        "upper"
+       ],
+       "forward_cells": 23,
+       "reverse_cells": 23
+      },
+      {
+       "between": [
+        "upper",
+        "cache"
+       ],
+       "forward_cells": 21,
+       "reverse_cells": 21
+      },
+      {
+       "between": [
+        "intake",
+        "cache"
+       ],
+       "forward_cells": 22,
+       "reverse_cells": 22
+      }
+     ],
+     "interest_points": [
+      {
+       "kind": "clue",
+       "cell": [
+        7,
+        25
+       ],
+       "label": "Intake records",
+       "chamber": "intake"
+      },
+      {
+       "kind": "clue",
+       "cell": [
+        11,
+        16
+       ],
+       "label": "Archive records",
+       "chamber": "archive"
+      },
+      {
+       "kind": "encounter",
+       "cell": [
+        30,
+        9
+       ],
+       "label": "Guard approach",
+       "chamber": "upper"
+      },
+      {
+       "kind": "reward",
+       "cell": [
+        33,
+        24
+       ],
+       "label": "Supply cache",
+       "chamber": "cache"
+      }
+     ],
+     "shortcuts": [
+      {
+       "between": [
+        "intake",
+        "cache"
+       ],
+       "open_cells": 22,
+       "closed_cells": 64,
+       "cells_saved": 42,
+       "cut_cells": [
+        [
+         20,
+         29
+        ],
+        [
+         20,
+         30
+        ]
+       ]
+      }
+     ],
+     "problems": [],
+     "evidence": "static terrain; shortcut blocked cells and interest points are diagnostic only"
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 2
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [],
+     "reachable_cells": 467
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.877,
+      "occupied_share": 0.273,
+      "largest_open_square": 8,
+      "placements": 0,
+      "prefab_use": {},
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      42,
+      40
+     ],
+     "metatiles": 4,
+     "metatile_limit": 4095,
+     "shapes": 1,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  }
+ ],
+ "flags": {
+  "status": "passed",
+  "generated": 0,
+  "outside_owner_range": {},
+  "duplicate_values": {},
+  "duplicates": 0,
+  "note": "duplicates predating the generators are listed as a warning, not caused here"
+ },
+ "summary": {
+  "df_arch_review_f1": [
+   "dungeon_architecture"
+  ],
+  "df_arch_review_f2": [
+   "dungeon_architecture"
+  ]
+ }
+}

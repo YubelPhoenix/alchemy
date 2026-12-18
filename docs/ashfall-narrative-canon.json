@@ -19,10 +19,13 @@
   },
   "Heart": {
    "learned": [
-    "FLAG_DARK_HEART_MET"
+    "FLAG_DARK_HEART_MET",
+    "FLAG_WEYARD_PAIR_KALAY",
+    "FLAG_WEYARD_PAIR_SURVEY",
+    "FLAG_WEYARD_TUNNEL_SURVEY"
    ],
    "introduced_by": [],
-   "note": "Draft: Heart's first named meeting. TODO confirm the introducing line."
+   "note": "Kalay: MsgWeyardPairKalayMystery explicitly addresses Heart in the party's presence before the only PAIR_KALAY and PAIR_SURVEY setters; the only TUNNEL_SURVEY setter requires PAIR_SURVEY. Name and setter order also present at first imported source 234950936b. No new revelation or alternate dialogue."
   },
   "Aja": {
    "learned": [],
@@ -69,8 +72,8 @@
     "FLAG_WEYARD_KEGARE_EARLY"
    ],
    "references": [
-    "MsgWeyardEarlyKegareRecall",
-    "MsgWeyardEarlyKegareRecallMia",
+    "MsgWeyardKegareReunionOpening",
+    "MsgWeyardKegareReunionForest",
     "MsgWeyardCampaignSearchKegare"
    ]
   },
@@ -249,6 +252,9 @@
    "by": "Retired 2026-11-28; flags 0x884-0x886 reserved"
   }
  ],
+ "external_flag_clears": {
+  "FLAG_ASHFALL_NAVAL_EAST_DOCK": "games/tbs/src/field/field/naval_pilot.inc"
+ },
  "story_implies": {
   "about": "Mandatory progression implications the code cannot derive (later story flag implies earlier). Add as verified. The engine already derives implications from where flags are set (cflow.SceneModel.implications).",
   "FLAG_COLOSSO_OVER": [],

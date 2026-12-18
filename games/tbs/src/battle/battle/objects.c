@@ -4,6 +4,7 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "heart_campaign.h"
 
 #define UNIT_MAX 14 ///< the party's and the enemies' units together
 
@@ -39,6 +40,34 @@ void BattleObject_UpdateSpritePriorities(void) {
         actor = slot->actor;
 
         BattleStatusIcon_Cycle(slot);
+        // The Wraith's phase aura is a body layer, independent of status icons.
+        if (actor != 0 && Unit_GetFar(unitIds[unitIndex])->id ==
+            ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH) {
+          struct Unit *unit = Unit_GetFar(unitIds[unitIndex]);
+          struct Sprite *body = GetMotionRecord(actor, 0);
+          if (body != 0) {
+            s32 i;
+            s32 handle = 0;
+            for (i = 0; i < 4; i++) {
+              if (body->entries[i] != 0 &&
+                  body->entries[i]->animationId == WRAITH_AURA_SPRITE)
+                handle = (s32)body->entries[i];
+            }
+            if (unit->hp > 0 && (unit->aiActionIndex & WRAITH_AWAKENED_BIT)) {
+              if (!handle) {
+                handle = Sprite_AddAnimFar(body, WRAITH_AURA_SPRITE);
+                if (handle > 0) {
+                  ((struct SpriteAnim *)handle)->priority = 2;
+                  SpriteAnim_StartFar((struct SpriteAnim *)handle, 0);
+                  body->dirty = 1;
+                }
+              }
+            } else if (handle > 0) {
+              Sprite_RemoveAnimFar(body, handle);
+              body->dirty = 1;
+            }
+          }
+        }
         if (slot->shadowEntry != 0) {
           record = GetMotionRecord(actor, 0);
 
@@ -116,6 +145,12 @@ void BattleObject_UpdateSpritePriorities(void) {
         case ACTOR_SPRITE_ONE: {
           record = actor->sprite;
           record->image.priority = sidePriorities[1];
+          // Only Aja crosses into the party's depth band. Equal OAM
+          // priority lets the native distance ordering decide overlap;
+          // never bring the entire enemy side over the whole party.
+          if (IS_AJA_ENEMY(Unit_GetFar(unitIds[unitIndex])->id) &&
+              (record->lastNo == POSE_LEAP || record->lastNo == 6))
+            record->image.priority = sidePriorities[0];
           break;
         }
         case ACTOR_SPRITE_GROUP: {
@@ -319,6 +354,19 @@ s32 BattleObject_UpdatePose(s32 unitId) {
     pose = POSE_ENEMY_DOWN - pose;
   }
 
+  // Keep the Wise One's eye open throughout the prologue battle. The
+  // final Meteor sequence owns his deliberate eye closure.
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE) {
+    if (unit->hp == 0)
+      pose = WISE_ONE_POSE_EYE_CLOSES;
+    else if (unit->hp * 3 < unit->hpMax)
+      pose = WISE_ONE_POSE_CRITICAL;
+    else if (unit->hp * 3 < unit->hpMax * 2)
+      pose = WISE_ONE_POSE_FACING;
+    else
+      pose = WISE_ONE_POSE_WATCHING;
+  }
+
   Actor_SelectAnimationFar(BattleObject_Get(unitId)->actor, pose);
   Actor_SetAnimationSpeedFar(BattleObject_Get(unitId)->actor,
                              (unitId & 3) + 14);
@@ -476,7 +524,7 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
         if ((spriteId = battleObject->overlay) != 0) {
           entry =
               (struct SpriteAnimHeadView *)Sprite_AddAnimFar(record, spriteId);
-          entry->priority = 1;
+          entry->priority = spriteId == SPRITE_WISE_ONE_BARRIER ? 2 : 1;
         }
         if ((spriteId = battleObject->animation) != 0) {
           entry =
@@ -485,7 +533,13 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
           SpriteAnim_StartFar((struct SpriteAnim *)entry, 0);
           entry->priority = 3;
         }
-        if ((spriteId = battleObject->shadow) != 0) {
+        if (IS_AJA_ENEMY(Unit_GetFar(unitId)->id) &&
+            (battleObject->resource & SPRITE_ID_MASK) == 493) {
+          // Body pose offsets must never move the ground shadow. Use the
+          // existing independent projected shadow (also visible mid-leap).
+          record->flags |= SPRITE_FLAG_SHADOW;
+          battleObject->shadowEntry = 0;
+        } else if ((spriteId = battleObject->shadow) != 0) {
           if (record->width == 32)
             spriteId = NARROW_SHADOW_SPRITE;
           entry =

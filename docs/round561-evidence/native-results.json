@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "north",
+    "ok": true,
+    "steps": 19,
+    "rom_sha256": "a8fe36fe3b9980ab6bef831bccef927bd885e0e23d19c6feea692f05d8a1640f",
+    "classification": "seeded diagnostic native; not natural campaign",
+    "report": "docs/round561-evidence/north-report.json"
+  },
+  {
+    "scenario": "south",
+    "ok": true,
+    "steps": 29,
+    "rom_sha256": "a8fe36fe3b9980ab6bef831bccef927bd885e0e23d19c6feea692f05d8a1640f",
+    "classification": "seeded diagnostic native; not natural campaign",
+    "report": "docs/round561-evidence/south-report.json"
+  },
+  {
+    "scenario": "north-entry2",
+    "ok": true,
+    "steps": 10,
+    "rom_sha256": "a8fe36fe3b9980ab6bef831bccef927bd885e0e23d19c6feea692f05d8a1640f",
+    "classification": "seeded diagnostic native; not natural campaign",
+    "report": "docs/round561-evidence/north-entry2-report.json"
+  },
+  {
+    "scenario": "legacy",
+    "ok": true,
+    "steps": 3,
+    "rom_sha256": "a8fe36fe3b9980ab6bef831bccef927bd885e0e23d19c6feea692f05d8a1640f",
+    "classification": "seeded diagnostic native; not natural campaign",
+    "report": "docs/round561-evidence/legacy-report.json"
+  },
+  {
+    "scenario": "loss",
+    "ok": true,
+    "steps": 9,
+    "rom_sha256": "a8fe36fe3b9980ab6bef831bccef927bd885e0e23d19c6feea692f05d8a1640f",
+    "classification": "seeded diagnostic native; not natural campaign",
+    "report": "docs/round561-evidence/loss-report.json"
+  },
+  {
+    "scenario": "attack-final",
+    "ok": true,
+    "steps": 19,
+    "rom_sha256": "a8fe36fe3b9980ab6bef831bccef927bd885e0e23d19c6feea692f05d8a1640f",
+    "classification": "seeded diagnostic native; not natural campaign",
+    "report": "docs/round561-evidence/attack-final-report.json"
+  }
+]

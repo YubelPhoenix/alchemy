@@ -1,0 +1,93 @@
+{
+  "name": "round209-rescue-beach",
+  "requires_symbols": [
+    "MsgVeylanRescueRiggingOffer",
+    "MsgVeylanRescueRiggingFunded"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      200,
+      284
+    ],
+    "flags": [
+      "0xb18",
+      "0xb13",
+      "0xb14",
+      "0xb15",
+      "0xb46",
+      "0xb8b",
+      "0xb47",
+      "0xb8c",
+      "0xb8d",
+      "0xb8e",
+      "0xb40"
+    ],
+    "clear": [
+      "0xb95"
+    ],
+    "coins": 100,
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "dialogue": "closed",
+        "coins": 100,
+        "flags": {
+          "0xb95": 0,
+          "0xb8e": 1
+        },
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "dockhand-talk"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "shots": true,
+      "reject_menu": true,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "dialogue": "closed",
+        "coins": 100,
+        "flags": {
+          "0xb95": 0,
+          "0xb8e": 1
+        },
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "shot": "after-control"
+    }
+  ]
+}

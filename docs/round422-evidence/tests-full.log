@@ -1,0 +1,1161 @@
+..................EEEEEEEEEEEE....................                       [100%]
+==================================== ERRORS ====================================
+_________ ERROR at setup of TownLighting.test_all_day_colors_unchanged _________
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+---------------------------- Captured stderr setup -----------------------------
+/tmp/tmpxbqesbzb/test.c: In function ‘AshfallTown_PaletteEntry’:
+/tmp/tmpxbqesbzb/test.c:94:10: error: implicit declaration of function ‘AfPaletteEntry’ [-Wimplicit-function-declaration]
+   94 |   return AfPaletteEntry(work->palette[i], level, weight, policy == 3, emissive);
+      |          ^~~~~~~~~~~~~~
+/tmp/tmpxbqesbzb/test.c: In function ‘AshfallTown_BuildAmbient’:
+/tmp/tmpxbqesbzb/test.c:99:27: error: implicit declaration of function ‘AfPaletteWeight’ [-Wimplicit-function-declaration]
+   99 |   unsigned i, c, weight = AfPaletteWeight(level);
+      |                           ^~~~~~~~~~~~~~~
+/tmp/tmpxbqesbzb/test.c: In function ‘AshfallTown_RefreshPalette’:
+/tmp/tmpxbqesbzb/test.c:158:57: error: ‘struct PaletteFade’ has no member named ‘delta’
+  158 |   target=work->target; current=work->current; delta=work->delta;
+      |                                                         ^~
+/tmp/tmpxbqesbzb/test.c:162:39: error: implicit declaration of function ‘AfPaletteStep16’ [-Wimplicit-function-declaration]
+  162 |     j=c&0x7c00; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
+      |                                       ^~~~~~~~~~~~~~~
+/tmp/tmpxbqesbzb/test.c:169:23: error: implicit declaration of function ‘Iwram_ClearWords’ [-Wimplicit-function-declaration]
+  169 |   if(i==COLOR_HALF*3) Iwram_ClearWords(delta,COLOR_HALF*3*sizeof(u16));
+      |                       ^~~~~~~~~~~~~~~~
+/tmp/tmpxbqesbzb/test.c:172:26: error: ‘struct PaletteFade’ has no member named ‘step’
+  172 |   work->duration=16; work->step=0;
+      |                          ^~
+/tmp/tmpxbqesbzb/test.c: In function ‘live’:
+/tmp/tmpxbqesbzb/test.c:194:102: error: too few arguments to function ‘AshfallTown_PaletteEntry’
+  194 | unsigned live(unsigned c,unsigned grade,unsigned policy,unsigned index){work.palette[index]=c;return AshfallTown_PaletteEntry(&work,index,grade,policy);}
+      |                                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpxbqesbzb/test.c:90:17: note: declared here
+   90 | static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpxbqesbzb/test.c:194:153: error: control reaches end of non-void function [-Werror=return-type]
+  194 | unsigned live(unsigned c,unsigned grade,unsigned policy,unsigned index){work.palette[index]=c;return AshfallTown_PaletteEntry(&work,index,grade,policy);}
+      |                                                                                                                                                         ^
+cc1: all warnings being treated as errors
+____________ ERROR at setup of TownLighting.test_emissive_endpoints ____________
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+__________ ERROR at setup of TownLighting.test_exact_scene_allowlist ___________
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+___________ ERROR at setup of TownLighting.test_lamp_pixel_ownership ___________
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+____________ ERROR at setup of TownLighting.test_live_field_grades _____________
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+_ ERROR at setup of TownLighting.test_outdoor_palette_blue_readable_and_day_exact _
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+_ ERROR at setup of TownLighting.test_palette_preserves_original_and_obj_half __
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+______ ERROR at setup of TownLighting.test_refresh_and_protected_targets _______
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+_______________ ERROR at setup of TownLighting.test_restoration ________________
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+___________ ERROR at setup of TownLighting.test_static_donor_scripts ___________
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+____ ERROR at setup of TownLighting.test_sunset_amber_midpoint_and_refresh _____
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+__________ ERROR at setup of TownLighting.test_tint_monotone_channels __________
+
+cls = <class 'test_pass459_town_lighting.TownLighting'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass459_town_lighting.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass459_town_lighting.py:55: in compile_policy
+    subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Wer...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+=============================== warnings summary ===============================
+tools/qa/test_pass459_day_night.py: 84 warnings
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/battleforge/night_backdrops.py:42: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    assert len(im.getpalette()) == 384 and max(im.getdata()) < 128
+
+tools/qa/test_pass459_day_night.py: 70 warnings
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/battleforge/night_backdrops.py:64: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    pixels=list(im.getdata()); p=im.getpalette()
+
+tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/test_atmosphereforge.py:38: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    with Image.open(out/'palette.png') as im: d['palette']=list(im.convert('RGB').getdata())
+
+tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write
+tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write
+tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/test_atmosphereforge.py:41: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    with Image.open(out/f'tiles_{letter}.png') as im: d['art'].append((im.width,[v&15 for v in im.getdata()]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_all_day_colors_unchanged - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_emissive_endpoints - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_exact_scene_allowlist - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_lamp_pixel_ownership - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_live_field_grades - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_outdoor_palette_blue_readable_and_day_exact - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_palette_preserves_original_and_obj_half - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_refresh_and_protected_targets - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_restoration - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_static_donor_scripts - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_sunset_amber_midpoint_and_refresh - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+ERROR tools/qa/test_pass459_town_lighting.py::TownLighting::test_tint_monotone_channels - subprocess.CalledProcessError: Command '['cc', '-shared', '-fPIC', '-O2', '-Wall', '-Werror', '-Wno-pointer-to-int-cast', '-I', '/mnt/data/ashfall-recovery/r403-narrative-subset/games/tbs/include', '/tmp/tmpxbqesbzb/test.c', '-o', '/tmp/tmpxbqesbzb/test.so']' returned non-zero exit status 1.
+38 passed, 158 warnings, 12 errors in 8.99s

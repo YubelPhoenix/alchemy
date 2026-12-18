@@ -9,7 +9,7 @@ SIN16 = (0, 25080, 46341, 60547, 65536, 60547, 46341, 25080, 0, -25080, -46341, 
 CARD = {'E': (0, 1, 0), 'S': (4, 0, 1), 'W': (8, -1, 0), 'N': (12, 0, -1)}   # name: (heading, dgx, dgz)
 
 def ground_at(m, x, z, layer=0, ground=0):
-    return m.terrain.point(m.d, m.lookup, layer, x, z, ground).get('heightQ16', ground)
+    return m.terrain.ground_height(m.d, m.lookup, layer, x, z, ground)
 
 def probe(m, xq, zq, ground, heading, layer=0):
     return m.terrain.movement_probe(m.d, m.lookup, layer, xq, zq, ground, heading)

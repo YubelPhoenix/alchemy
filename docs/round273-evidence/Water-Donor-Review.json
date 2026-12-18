@@ -1,0 +1,23 @@
+{
+ "name": "water",
+ "status": "no-threshold-flags",
+ "sha256": "c948d40a96456bf7063237bae9febc93f2ae19849d23acdc3ff4d6ff542f26ae",
+ "blocks": [
+  {
+   "source": "map_106",
+   "rect": [
+    26,
+    4,
+    1,
+    1
+   ],
+   "nonflat_or_special_cells": [],
+   "overhead_cells": [],
+   "unresolved_tiles": [],
+   "transparent_pixels": 0
+  }
+ ],
+ "seams": [],
+ "flags": [],
+ "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+}

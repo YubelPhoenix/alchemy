@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "R298 chronology and lexical diagnostics",
+  "stages": [
+    {
+      "id": "chronology",
+      "depends_on": [],
+      "check": {
+        "kind": "narrative",
+        "plan": "docs/round298-evidence/Chronology-Manifest.json"
+      }
+    },
+    {
+      "id": "negative",
+      "depends_on": [],
+      "check": {
+        "kind": "narrative",
+        "plan": "docs/round298-evidence/Negative-Manifest.json"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "chronology",
+        "negative"
+      ],
+      "gate": "native"
+    },
+    {
+      "id": "author",
+      "depends_on": [
+        "native"
+      ],
+      "gate": "author"
+    }
+  ]
+}

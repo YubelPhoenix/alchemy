@@ -1,0 +1,20 @@
+........................F.X............................................. [ 98%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_repository_ledger_and_status_are_current _________________
+
+    def test_repository_ledger_and_status_are_current():
+>       assert bv.main([]) == 0
+E       assert 1 == 0
+E        +  where 1 = <function main at 0x7f1a9fee1940>([])
+E        +    where <function main at 0x7f1a9fee1940> = bv.main
+
+tools/qa/test_tracker_schema.py:258: AssertionError
+----------------------------- Captured stdout call -----------------------------
+beat ledger: 32 threads, 75 beats, 5 concealed subjects, 3 protected files; 1 errors
+ERROR: protected tools/dark_story/heart_canon_pass14.json changed; author review required
+=========================== short test summary info ============================
+FAILED tools/qa/test_tracker_schema.py::test_repository_ledger_and_status_are_current - assert 1 == 0
+ +  where 1 = <function main at 0x7f1a9fee1940>([])
+ +    where <function main at 0x7f1a9fee1940> = bv.main
+1 failed, 71 passed, 1 xpassed in 0.70s

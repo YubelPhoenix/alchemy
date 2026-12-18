@@ -1,0 +1,105 @@
+{
+  "name": "Round195 Xian active bargain north-south public lane",
+  "note": "Check actor-visible route across original village path; no talk or new quest flags.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      408,
+      344
+    ],
+    "flags": [
+      "0xa11",
+      "0x845",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0xa21",
+      "0x3"
+    ],
+    "clear": [
+      "0xb91",
+      "0x909",
+      "0x895",
+      "0x950",
+      "0xa3f",
+      "0xa0f"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "28": [
+            392,
+            304
+          ],
+          "10": [
+            420,
+            304
+          ]
+        },
+        "flags": {
+          "0xb91": 0
+        }
+      }
+    },
+    {
+      "shot": "south-start"
+    },
+    {
+      "walk_to": [
+        408,
+        264
+      ],
+      "tol": 5,
+      "budget": 75
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Xian",
+        "near": [
+          408,
+          264,
+          5
+        ],
+        "dialogue": "closed",
+        "flags": {
+          "0xb91": 0
+        }
+      }
+    },
+    {
+      "shot": "north-end"
+    },
+    {
+      "walk_to": [
+        408,
+        344
+      ],
+      "tol": 5,
+      "budget": 75
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Xian",
+        "near": [
+          408,
+          344,
+          5
+        ],
+        "dialogue": "closed",
+        "flags": {
+          "0xb91": 0
+        }
+      }
+    },
+    {
+      "shot": "south-return"
+    }
+  ]
+}

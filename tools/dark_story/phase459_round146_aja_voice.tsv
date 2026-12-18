@@ -1,0 +1,16 @@
+# Round 146: revisions to existing optional Aja dialogue, no ID allocations.
+11372	MsgWeyardAjaTolbiMerchant01	Just a few sacks, please!\nMy men are waiting\nfor their pay.{end_wait}
+11373	MsgWeyardAjaTolbiAja01	You signed the deed.\nThe grain is mine,\nas is the storehouse.{end_wait}
+11374	MsgWeyardAjaTolbiIsaacKnown	Aja! What did you do\nto this man?{end_wait}
+11375	MsgWeyardAjaTolbiIsaacUnknown	What did you do\nto this man?{end_wait}
+11376	MsgWeyardAjaTolbiAja02	His creditors wanted\nhis home too. I bought\ntheir claims in Kalay.{page_break}He chose his home.\nI would have done\nthe same.{end_wait}
+11377	MsgWeyardAjaTolbiMerchant02	But my men! What am I\nsupposed to tell their\nchildren?{end_wait}
+11378	MsgWeyardAjaTolbiAja03	Send the men to me.\nI have grain to move.{page_break}I will pay them myself.\nYour debts, however,\nare still your own.{end_wait}
+11380	MsgWeyardAjaTolbiAjaThought	I won't leave my men\nat another's mercy.\nNot again.{end_wait}
+11385	MsgWeyardAjaPalaceAja01	I have enough grain\nfor your expedition.{page_break}In exchange, I want\na copy of the records\nof your routes.{end_wait}
+11388	MsgWeyardAjaPalaceAja02	My grain must reach\nthe men who need it.{page_break}Would you have them\nmarch hungry? The map\ncosts him nothing.{end_wait}
+11390	MsgWeyardAjaPalaceAja03	It stays with me.\nThe grain will be here\nby morning.{end_wait}
+11391	MsgWeyardAjaPalaceAjaAfter	A fine palace. But it\nis the roads that hold\na country together.{end_wait}
+11393	MsgWeyardAjaPalaceAjaThought	So these are the posts\nI could cut off.\nGood.{end_wait}
+11396	MsgWeyardAjaPalaceAjaThoughtBefore	I need not take a fort\nif I can cut the road\nthat feeds it.{end_wait}
+11685	MsgWeyardAjaDockFinalOrder	Have the grain loaded.\nNo sack leaves without\nmy permission.{end_wait}

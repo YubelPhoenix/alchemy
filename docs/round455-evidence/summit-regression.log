@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "error": null,
+  "pre_phase": 1,
+  "during_phase": 0,
+  "resume_phases": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "reading_clock_ticks": 0
+}

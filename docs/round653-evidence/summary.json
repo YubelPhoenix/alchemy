@@ -1,0 +1,67 @@
+{
+  "round": 653,
+  "base": "4179e5a9424fb37fb057e8f674a4701de73e8af5",
+  "scope": "Tret seeded connected defeat, native Continue, victory, Laurel confirmation, actual Hermes Water menu cure, repeat and native Continue; Lower Weyard static regression audit. No production code change. No natural acceptance.",
+  "rom_sha256": "884b1bbed1a1304ff2fd4b351d605971d815c6b323038c32ad425e255bca780d",
+  "elf_sha256": "d3d64b4414797ba07d663ef9773cae71166c6baf4df9d1bda607e29d5cb4dde7",
+  "fixture": {
+    "base_level12_sha256": "c886381ae5a21e57f1de5c672262870b2db70adcefe011d1fdfcf31ff707dabd",
+    "with_water_sha256": "85c2fbe1b98d6e6b4470f664576e6872fbdd5f1936cd3141316bca87c3e40ba1",
+    "change": "Garet empty inventory slot 5 (0-based): 0xb8; recompute save checksum; earlier flags and shortcuts explicitly seeded by scenario."
+  },
+  "steps": 85,
+  "native_saves": 2,
+  "cold_continues": 2,
+  "fights": [
+    {
+      "ending": "defeat",
+      "formation": 402,
+      "rounds": 34,
+      "queued_commands": 95,
+      "game_seconds": 313.75
+    },
+    {
+      "ending": "victory",
+      "formation": 402,
+      "rounds": 1,
+      "queued_commands": 4,
+      "game_seconds": 35.1
+    }
+  ],
+  "host_tests": 22,
+  "world_audit": {
+    "matched_R617_fields": {
+      "hashes": true,
+      "grid": true,
+      "sample_px": true,
+      "west_berth_hull_component": true,
+      "veylan_berth_hull_component": true,
+      "same_sea_component": true,
+      "excluded_abyss_samples": true,
+      "beach_encoding_window": true,
+      "regions": true,
+      "registered_places": true,
+      "land_fragments": true,
+      "walk_components": true,
+      "water_components": true,
+      "blocked_terrain_components": true,
+      "notes": true
+    },
+    "registered_returns": 7,
+    "return_clear": 7,
+    "potential_beach_lanes": 2245,
+    "encodable_beach_lanes": 580,
+    "same_hull_component": true,
+    "excluded_abyss_samples": 251776,
+    "classification": "static source data, not native travel"
+  },
+  "protected_tla_archive_sha256": "e7f7fcfc44225d6b0586c6f77f206aa40b44cf346e2a6450d11de1e8e1d92371",
+  "protected_tla_rom_sha256": "a083ec9c74389e71f071e23264e011326c9e9a704784d4671c7ddade65172510",
+  "limitations": [
+    "seeded level12 diagnostic, not natural campaign; two clues and prior Tret defeat pre-set",
+    "post-victory gate tested by ordinary talk; item shortcut premature-use control exists from R543",
+    "prior replay failures: old controller unintended victory; weak all-attack fixture loses; invalid item shortcut; field menu and page navigation mis-selection; final queued-action checks and native cure passed",
+    "no geography changes; beach encoding limitation remains; no actual surface/world travel or natural balance acceptance",
+    "no Eventforge, map editing, or production source change required for this scoped replay"
+  ]
+}

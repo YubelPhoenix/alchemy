@@ -1,0 +1,24 @@
+[
+  {
+    "spec": "docs/maritime-redevelopment/round218/eldermere-town.json",
+    "sha256": "bfeeb464c94140b674edfcb84a09c8cd2b30163047c5b369b000baf2e76bd401",
+    "size": [
+      42,
+      34
+    ],
+    "doors": [],
+    "notes": [],
+    "status": "historical-layout-replay-only"
+  },
+  {
+    "spec": "docs/maritime-redevelopment/round220/caer-vareth-town.json",
+    "sha256": "87afec4984dc0086ade63c97e0d4fa68e6f59979f827180ca11545d4532e139a",
+    "size": [
+      52,
+      38
+    ],
+    "doors": [],
+    "notes": [],
+    "status": "historical-layout-replay-only"
+  }
+]

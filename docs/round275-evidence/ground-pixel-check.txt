@@ -1,0 +1,1 @@
+Ground-only native source renderer: RGB pixel parity across all 704x704 pixels, before and after composite furnishing. No native emulator claim.

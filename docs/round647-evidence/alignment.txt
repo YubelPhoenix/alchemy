@@ -1,0 +1,10 @@
+{
+ "formation": null,
+ "enemies": [],
+ "native_rest_median": 2.9,
+ "native_rest_range": [
+  -1.9,
+  7.0
+ ],
+ "problems": []
+}

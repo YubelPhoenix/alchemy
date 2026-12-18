@@ -1,0 +1,88 @@
+{
+  "name": "R493 court-from-street",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "xz": [
+      232,
+      232
+    ]
+  },
+  "steps": [
+    {
+      "walk_to": [
+        184,
+        232
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "walk_to": [
+        120,
+        232
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "expect": {
+        "height": [
+          14,
+          18
+        ]
+      }
+    },
+    {
+      "shot": "court-arrival"
+    },
+    {
+      "walk_to": [
+        120,
+        232
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "walk_to": [
+        184,
+        232
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "walk_to": [
+        232,
+        232
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "shot": "street-return"
+    }
+  ]
+}

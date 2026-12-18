@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
 from narrative.cflow import SceneModel, AND, implies, paths_without  # noqa: E402
-from narrative.catalogue import Catalogue, plain  # noqa: E402
+from narrative.catalogue import Catalogue, plain, decoded_ability_names  # noqa: E402
 
 CANON = 'docs/ashfall-narrative-canon.json'
 REGISTRY = 'docs/ashfall-canon-registry.json'
@@ -51,7 +51,20 @@ class Engine:
         for b, a in self.canon.get('story_implies', {}).items():
             if isinstance(a, list):
                 extra[self.fl.key(b)] = {self.fl.key(x) for x in a}
-        self.closure = self.model.implications(extra)
+        # SceneModel reads scene C only. A source-validated external clear site
+        # prevents a mutable state from becoming a permanent history fact.
+        external_cleared = set()
+        for flag, path in self.canon.get('external_flag_clears', {}).items():
+            if flag not in self.fl.value:
+                raise ValueError(f'unknown external mutable flag: {flag}')
+            source = (self.root / path).resolve()
+            if not source.is_relative_to(self.root.resolve()) or not source.is_file():
+                raise ValueError(f'invalid external clear source: {path}')
+            code = re.sub(r'/\*.*?\*/|//[^\n]*', '', source.read_text(), flags=re.S)
+            if not re.search(r'\b(?:GameFlag_Clear(?:Far)?|Event_ClearFlag)\s*\(\s*' + re.escape(flag) + r'\s*\)', code):
+                raise ValueError(f'no external clear evidence for {flag}: {path}')
+            external_cleared.add(self.fl.key(flag))
+        self.closure = self.model.implications(extra, external_cleared)
         self.shown = []   # (ctx, Display, full dnf, Function or None)
         for d, full, f in self.model.displays():
             ctx = self.cat.resolve(d.symbol, d.offset)
@@ -161,6 +174,10 @@ class Engine:
     def orphans(self):
         """Narrative Coverage: Ashfall lines (absent from vanilla) the code never shows, directly or sequentially."""
         referenced = set(self.by_ctx)
+        # These are explicit non-scene decoder references, not orphan story text.
+        # Do not exclude them from revelation or other catalogue-wide guards.
+        self.ability_name_references = decoded_ability_names(self.root, self.cat)
+        referenced |= {c for row in self.ability_name_references for c in row['messages']}
         raw_ids = set()
         for u in self.model.units.values():
             for f in u.functions.values():

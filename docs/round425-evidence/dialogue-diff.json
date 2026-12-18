@@ -1,0 +1,18 @@
+{
+  "MsgAshKegareXianWork": [
+    "I carried those crates.\\nShe did not.",
+    "My arms still ache.\\nMia didn't carry them."
+  ],
+  "MsgAshKegareXianRefusal": [
+    "I do not need your help.",
+    "I don't need your help."
+  ],
+  "MsgKegareEmpyrorXianIsaacEnd": [
+    "If he needs it, leave it.\\nYou can choose.",
+    "If he needs it, leave it.\\nIt's up to you, not Mia."
+  ],
+  "MsgKegareEmpyrorAltinReply": [
+    "He offered it to me.\\nI did not force him.",
+    "He offered it to me.\\nI didn't force him."
+  ]
+}

@@ -111,8 +111,34 @@ enum SuhallaActorId {
   /// inn (its render)
   ACTOR_SPROUT,
   ACTOR_WEYARD_AJA,
-  ACTOR_WEYARD_CAPTAIN
+  ACTOR_WEYARD_CAPTAIN,
+  ACTOR_WEYARD_KEGARE,
+  ACTOR_WEYARD_HEART
 };
+
+// Heart arrives to investigate the desert, after her established meeting with Isaac.
+// Her optional encounter is separate from the captain and never gates departure.
+static s32 Suhalla_AjaHeartEligible(void) {
+  return GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) &&
+      GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) &&
+      !GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) &&
+      !GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN) &&
+      !GameFlag_Get(FLAG_DARK_HEART_MET) &&
+      !GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
+      !GameFlag_Get(FLAG_DARK_HEART_BEATEN) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_BEATEN) &&
+      !GameFlag_Get(FLAG_AJA_HEART_SUHALLA_MET);
+}
+
+static void Suhalla_PlaceHeart(void) {
+  if (Suhalla_AjaHeartEligible() &&
+      GameFlag_Get(FLAG_WEYARD_AJA_COMMAND_WITNESSED) &&
+      Actor_GetById(ACTOR_WEYARD_HEART)) {
+    Actor_SetPosition(ACTOR_WEYARD_HEART, PIXELS(144), PIXELS(184));
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART, SPRITE_COLOR_BLACK);
+  }
+}
 
 // The supply bargain becomes a direct seizure of local command.
 // Witnessing the conversation is optional; the main quest is not gated on it.
@@ -137,6 +163,12 @@ static void Suhalla_WitnessAjaCommand(void) {
     Event_SetMessageId(MsgWeyardAjaSuhallaAccountReply);
     Event_ShowMessageAndWait(ACTOR_WEYARD_AJA,0);
   }
+  if (GameFlag_Get(FLAG_AJA_KALAY_DUEL_WON)) {
+    Event_SetMessageId(MsgAjaKalayRoadRecall);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+    Event_SetMessageId(MsgAjaKalayRoadIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
   Event_SetMessageId(MsgWeyardSuhallaAja03);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
@@ -144,7 +176,16 @@ static void Suhalla_WitnessAjaCommand(void) {
   Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN, 0);
   Event_SetMessageId(MsgWeyardSuhallaAja04);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  // The courtyard confrontation is optional knowledge, not a prerequisite.
+  if (GameFlag_Get(FLAG_WEYARD_AJA_COMMANDER_MET)) {
+    Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgAjaCommanderSuhallaAsk);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgAjaCommanderSuhallaReply);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  }
   GameFlag_Set(FLAG_WEYARD_AJA_COMMAND_WITNESSED);
+  Suhalla_PlaceHeart();
   Event_End();
 }
 
@@ -196,12 +237,406 @@ const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }
 
 const u32 *Scene_GetExits(void) { return gSuhallaExits; }
 
+static s32 Suhalla_KegareRoadAvailable(void) {
+  return GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) &&
+      GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
+      GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      !GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) &&
+      !GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_BEATEN) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_PENDING) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_WON) &&
+      !GameFlag_Get(FLAG_KEGARE_SUHALLA_MET);
+}
+
 /// Suhalla's people, who stand elsewhere after Babi's audience.
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) != 0) {
+    gSuhallaActorTemplatesLater[ACTOR_WEYARD_KEGARE - ACTOR_FIRST_PLACED].condition =
+        Suhalla_KegareRoadAvailable() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_KEGARE_SUHALLA_MET) ? FLAG_KEGARE_SUHALLA_MET : IF_FLAG_SET(FLAG_KEGARE_SUHALLA_MET));
+    gSuhallaActorTemplatesLater[ACTOR_WEYARD_HEART - ACTOR_FIRST_PLACED].condition =
+        Suhalla_AjaHeartEligible() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_AJA_HEART_SUHALLA_MET) ? FLAG_AJA_HEART_SUHALLA_MET : IF_FLAG_SET(FLAG_AJA_HEART_SUHALLA_MET));
     return gSuhallaActorTemplatesLater;
   }
   return gSuhallaActorTemplates;
+}
+
+static void Suhalla_KegareRoadExchange(void) {
+  if (!GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) ||
+      !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      !GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) ||
+      GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_MET) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_BEATEN) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_PENDING) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_WON) ||
+      GameFlag_Get(FLAG_KEGARE_SUHALLA_MET) ||
+      !Actor_GetById(ACTOR_WEYARD_KEGARE)) return;
+  Event_Start();
+  if (Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed < PIXELS(216)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(216), -1, PIXELS(196), 1);
+    FieldCamera_WaitForArrival();
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 232, 184);
+    Event_WaitFrames(6);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgKegareSuhallaHelp);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgKegareSuhallaIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgKegareSuhallaPraise);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgKegareSuhallaIsaacName);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgKegareSuhallaFear);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_EAST, 12);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 240, 184);
+    Event_WaitFrames(10);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  } else {
+    FieldCamera_MoveWithinMapBounds(PIXELS(216), -1, PIXELS(196), 1);
+    FieldCamera_WaitForArrival();
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_WEST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 200, 184);
+    Event_WaitFrames(6);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgKegareSuhallaHelp);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgKegareSuhallaIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgKegareSuhallaPraise);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgKegareSuhallaIsaacName);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgKegareSuhallaFear);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_WEST, 12);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 72, 184);
+    Event_WaitFrames(10);
+  }
+  GameFlag_Set(FLAG_KEGARE_SUHALLA_MET);
+  Actor_ReleaseById(ACTOR_WEYARD_KEGARE);
+  gSuhallaActorTemplatesLater[ACTOR_WEYARD_KEGARE - ACTOR_FIRST_PLACED].condition = FLAG_KEGARE_SUHALLA_MET;
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  Event_End();
+}
+
+// Eventforge continuation after Aja returns to her captain. Kegare goes back
+// to the same road anchor; the separate road conversation remains available.
+static void Suhalla_HeartKegareExchange(void) {
+  if (!Suhalla_KegareRoadAvailable() || !Actor_GetById(ACTOR_WEYARD_KEGARE) ||
+      !Actor_GetById(ACTOR_WEYARD_HEART) || GameFlag_Get(FLAG_HEART_KEGARE_SUHALLA_MET)) return;
+  if (Actor_GetById(ACTOR_PARTY_LEADER)->z.fixed < PIXELS(176)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(176), -1, PIXELS(208), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 208, 184);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaQuestion);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaIdentify);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaChoice);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaAnswer);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaHeart);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaKegare);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaEnd);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 216, 184);
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_SOUTH, 0);
+  } else {
+    FieldCamera_MoveWithinMapBounds(PIXELS(176), -1, PIXELS(216), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 208, 184);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaQuestion);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaIdentify);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaChoice);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaAnswer);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaHeart);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaKegare);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgHeartKegareSuhallaEnd);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 216, 184);
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_SOUTH, 0);
+  }
+  GameFlag_Set(FLAG_HEART_KEGARE_SUHALLA_MET);
+}
+
+// Eventforge generated approach-specific choreography. Heart's silhouette and
+// portrait speaking flag follow the existing concealed-character convention.
+static void Suhalla_AjaHeartExchange(void) {
+  if (!GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) ||
+      !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      !GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      !GameFlag_Get(FLAG_WEYARD_AJA_COMMAND_WITNESSED) ||
+      GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) ||
+      GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN) ||
+      GameFlag_Get(FLAG_DARK_HEART_MET) ||
+      GameFlag_Get(FLAG_DARK_HEART_FOUGHT) ||
+      GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
+      GameFlag_Get(FLAG_AJA_HEART_SUHALLA_MET) ||
+      !Actor_GetById(ACTOR_WEYARD_HEART) || !Actor_GetById(ACTOR_WEYARD_AJA)) return;
+  Event_Start();
+  if (Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed > PIXELS(152)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(144), -1, PIXELS(216), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_HEART, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART, 128, 184);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 144, 232);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 112, 196);
+    Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgAjaHeartOffer);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_AJA, 8);
+    Event_SetMessageId(MsgAjaHeartRefusal);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgAjaHeartIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAjaHeartReply);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_AJA, 8);
+    Event_SetMessageId(MsgAjaHeartResolve);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 144, 232);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 152, 248);
+  } else if (Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed < PIXELS(136)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(144), -1, PIXELS(216), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_HEART, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART, 176, 184);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 144, 232);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 112, 196);
+    Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgAjaHeartOffer);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_AJA, 8);
+    Event_SetMessageId(MsgAjaHeartRefusal);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgAjaHeartIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAjaHeartReply);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_AJA, 8);
+    Event_SetMessageId(MsgAjaHeartResolve);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 144, 232);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 152, 248);
+  } else {
+    FieldCamera_MoveWithinMapBounds(PIXELS(144), -1, PIXELS(216), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_HEART, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART, 176, 184);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 144, 232);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 112, 196);
+    Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgAjaHeartOffer);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_AJA, 8);
+    Event_SetMessageId(MsgAjaHeartRefusal);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART, 8);
+    Event_SetMessageId(MsgAjaHeartIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAjaHeartReply);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART, ACTOR_WEYARD_AJA, 8);
+    Event_SetMessageId(MsgAjaHeartResolve);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 144, 232);
+    Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 152, 248);
+  }
+  Suhalla_HeartKegareExchange();
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Sound_PlaySong(SE_WARP);
+  Event_WaitFrames(32);
+  Actor_ReleaseById(ACTOR_WEYARD_HEART);
+  GameFlag_Set(FLAG_AJA_HEART_SUHALLA_MET);
+  Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  Event_End();
 }
 
 /// A woman asks whether the party is trying to get to Lalivero. She's
@@ -299,6 +734,7 @@ s32 Scene_Initialize(void) {
     GameFlag_Set(FLAG_BABI_SPOKE_AFTER_COLOSSO);
   }
 
+  Suhalla_PlaceHeart();
   work = gFieldWork;
   work->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
   work->transitionFrames = 24;
@@ -392,6 +828,10 @@ struct ActorTemplate gSuhallaActorTemplatesLater[] = {
         PIXELS(152), 0, PIXELS(248), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SPRITE_SOLDIER, FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN, MOVEMENT_TYPE_STAND,
         PIXELS(168), 0, PIXELS(248), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_KEGARE, FLAG_KEGARE_SUHALLA_MET, MOVEMENT_TYPE_STAND,
+        PIXELS(216), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_AJA_HEART_SUHALLA_MET, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -439,6 +879,8 @@ struct Trigger gSuhallaTriggers[] = {
 };
 
 struct Trigger gSuhallaTriggersLater[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_KEGARE, FLAG_KEGARE_SUHALLA_MET, EVENT(Suhalla_KegareRoadExchange) },
+    { TRIGGER_TALK, ACTOR_WEYARD_HEART, FLAG_AJA_HEART_SUHALLA_MET, EVENT(Suhalla_AjaHeartExchange) },
     { TRIGGER_TALK, ACTOR_WEYARD_CAPTAIN, IF_FLAG_SET(FLAG_SUHALLA_GATE_ATTACK_SEEN), MSGNO(MsgWeyardSuhallaCaptainAfter) },
     { TRIGGER_TALK, ACTOR_WEYARD_AJA, FLAG_WEYARD_AJA_COMMAND_WITNESSED, EVENT(Suhalla_WitnessAjaCommand) },
     { TRIGGER_TALK, ACTOR_WEYARD_CAPTAIN, FLAG_WEYARD_AJA_COMMAND_WITNESSED, EVENT(Suhalla_WitnessAjaCommand) },

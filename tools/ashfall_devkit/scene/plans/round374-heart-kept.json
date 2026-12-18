@@ -1,0 +1,14 @@
+{
+  "name": "SuhallaDesert_HeartConfidenceKept",
+  "doc": "R374 existing Suhalla reunion response; parent event owns flags, portraits and battle handoff.",
+  "actors": [
+    "ACTOR_DESERT_HEART",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_DESERT_HEART",
+      "msg": "MsgHeartConfidenceKeptRecall"
+    }
+  ]
+}

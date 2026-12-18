@@ -1,0 +1,534 @@
+{
+ "id": "dunrath_records_candidate_f1",
+ "label": "DunrathRecordsCandidateF1",
+ "library": "gaol",
+ "size": [
+  52,
+  44
+ ],
+ "seed": 220,
+ "note": "Three-floor Dunrath draft: gate/detention, garrison/archive, command vault. Placeholder quest and formations are not authorized or installed; local layout only.",
+ "sections": [
+  {
+   "name": "floor",
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "void"
+    },
+    {
+     "op": "slice",
+     "autotile": "hall",
+     "rects": [
+      [
+       19,
+       31,
+       11,
+       8
+      ],
+      [
+       42,
+       26,
+       6,
+       5
+      ],
+      [
+       3,
+       23,
+       7,
+       5
+      ],
+      [
+       15,
+       18,
+       7,
+       7
+      ],
+      [
+       38,
+       15,
+       10,
+       5
+      ],
+      [
+       23,
+       6,
+       7,
+       5
+      ],
+      [
+       18,
+       35,
+       8,
+       2
+      ],
+      [
+       18,
+       21,
+       2,
+       16
+      ],
+      [
+       6,
+       21,
+       14,
+       2
+      ],
+      [
+       6,
+       21,
+       2,
+       6
+      ],
+      [
+       18,
+       21,
+       10,
+       2
+      ],
+      [
+       26,
+       8,
+       2,
+       15
+      ],
+      [
+       26,
+       8,
+       19,
+       2
+      ],
+      [
+       43,
+       8,
+       2,
+       11
+      ],
+      [
+       43,
+       17,
+       4,
+       2
+      ],
+      [
+       45,
+       17,
+       2,
+       13
+      ],
+      [
+       24,
+       35,
+       23,
+       2
+      ],
+      [
+       45,
+       28,
+       2,
+       9
+      ],
+      [
+       6,
+       35,
+       20,
+       2
+      ],
+      [
+       6,
+       25,
+       2,
+       12
+      ],
+      [
+       24,
+       39,
+       2,
+       5
+      ],
+      [
+       26,
+       0,
+       2,
+       6
+      ],
+      [
+       2,
+       2,
+       2,
+       1
+      ]
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      27,
+      8
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "bars2",
+     "at": [
+      26,
+      3
+     ]
+    },
+    {
+     "op": "exit",
+     "id": 1,
+     "rect": [
+      24,
+      43,
+      2,
+      1
+     ]
+    },
+    {
+     "op": "exit",
+     "id": 2,
+     "rect": [
+      26,
+      0,
+      2,
+      1
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      20,
+      30
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      25,
+      30
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      21,
+      34
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      26,
+      35
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      43,
+      25
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "bed",
+     "at": [
+      42,
+      26
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      45,
+      28
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      45,
+      29
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      4,
+      22
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crate_pair",
+     "at": [
+      3,
+      27
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crate",
+     "at": [
+      3,
+      27
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crate",
+     "at": [
+      3,
+      24
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      4,
+      27
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      4,
+      27
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      16,
+      17
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shelves",
+     "at": [
+      20,
+      18
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shelves_b",
+     "at": [
+      19,
+      18
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "desk",
+     "at": [
+      17,
+      20
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      19,
+      23
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      19,
+      20
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      39,
+      14
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "bed",
+     "at": [
+      46,
+      15
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      46,
+      17
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      46,
+      18
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      24,
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "entrances": [
+  {
+   "id": 1,
+   "x": 24,
+   "y": 41
+  },
+  {
+   "id": 2,
+   "x": 26,
+   "y": 2
+  }
+ ],
+ "npcs": [
+  {
+   "x": 26,
+   "y": 33
+  }
+ ],
+ "generator": {
+  "tool": "dunforge",
+  "dungeon": "dunrath_records_candidate",
+  "floor": 1,
+  "seed": 220,
+  "puzzle": {
+   "target": [
+    27,
+    8
+   ],
+   "pillar": [
+    25,
+    8
+   ],
+   "gate": [
+    26,
+    3,
+    2,
+    1
+   ],
+   "open_from": [
+    2,
+    2
+   ],
+   "room": 5,
+   "actor": 9
+  },
+  "rooms": [
+   {
+    "rect": [
+     19,
+     31,
+     11,
+     8
+    ],
+    "role": "entry"
+   },
+   {
+    "rect": [
+     42,
+     26,
+     6,
+     5
+    ],
+    "role": "cells"
+   },
+   {
+    "rect": [
+     3,
+     23,
+     7,
+     5
+    ],
+    "role": "storage"
+   },
+   {
+    "rect": [
+     15,
+     18,
+     7,
+     7
+    ],
+    "role": "archive"
+   },
+   {
+    "rect": [
+     38,
+     15,
+     10,
+     5
+    ],
+    "role": "cells"
+   },
+   {
+    "rect": [
+     23,
+     6,
+     7,
+     5
+    ],
+    "role": "storage"
+   }
+  ],
+  "links": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ]
+ }
+}

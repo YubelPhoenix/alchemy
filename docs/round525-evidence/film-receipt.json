@@ -1,0 +1,156 @@
+{
+  "rom_sha256": "01524e11c466d857a1101204bac2ce7e2045be6f440834dc0e344e34b89871b1",
+  "elf_sha256": "a364bd4e9935ebbfcddb7c754f981f24860c4e0548932ae71f5dfc8f3830eea3",
+  "samples_per_session": [
+    92,
+    87,
+    1
+  ],
+  "rgb_checks": [
+    {
+      "session": 0,
+      "frame": 882,
+      "shot": "cargo-isaac",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 981,
+      "shot": "cargo-witness-first",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1080,
+      "shot": "cargo-witness-second",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1179,
+      "shot": "bridge-thanks",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1278,
+      "shot": "gift-a",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1333,
+      "shot": "gift-1",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1388,
+      "shot": "gift-2",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1443,
+      "shot": "gift-3",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1498,
+      "shot": "gift-4",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1553,
+      "shot": "back-1",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1608,
+      "shot": "back-2",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1663,
+      "shot": "confirm",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 2009,
+      "shot": "declined",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 742,
+      "shot": "decline-continue",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 878,
+      "shot": "retry-offer",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 933,
+      "shot": "retry-1",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 988,
+      "shot": "retry-2",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 1043,
+      "shot": "retry-3",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 1098,
+      "shot": "retry-4",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 1153,
+      "shot": "retry-5",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 1208,
+      "shot": "retry-6",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 1508,
+      "shot": "exchange-success",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 1638,
+      "shot": "repeat-warning",
+      "rgb_match": true
+    },
+    {
+      "session": 2,
+      "frame": 742,
+      "shot": "reward-continue",
+      "rgb_match": true
+    }
+  ],
+  "source": "Exact Campaignforge controller replay of diagnostic cartridge and two earned native saves; no live writes; label outside game viewport."
+}

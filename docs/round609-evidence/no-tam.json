@@ -1,0 +1,69 @@
+{
+  "name": "R609 reunion no-tam",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VeilrestFamilyHome",
+    "entrance": 1,
+    "xz": [
+      200,
+      144
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaeb"
+    ],
+    "clear": [
+      "0xbea",
+      "0xbec"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_present": {
+          "8": true,
+          "9": true,
+          "10": false
+        },
+        "flags": {
+          "0xbec": 0
+        }
+      }
+    },
+    {
+      "shot": "start-control"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "mother-control"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbec": 0
+        }
+      }
+    }
+  ]
+}

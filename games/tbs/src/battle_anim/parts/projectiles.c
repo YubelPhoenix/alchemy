@@ -1028,8 +1028,8 @@ void BattleAnim_SetApproachMotion(s32 id, s32 targetId, s32 frames) {
   s32 stepZ = dz >> 8;
   s32 speed;
 
-  /* Use the same approach as Aja's ordinary sword strike. */
-  if (Unit_GetFar(id)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
+  /* Match the scoped native sword leap, including its vertical arc. */
+  if (IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(id)->id)) {
     BattleMotion_ApproachTargetFar(id, targetId, frames, 0);
     return;
   }

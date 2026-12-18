@@ -1,0 +1,494 @@
+{
+  "scenario": "R492 woodland-from-gate",
+  "rom_sha256": "ac8a8d12300b604d25f52da5442c876624c301113c61fdd3266faa62253c493f",
+  "elf_sha256": "cec0ad1ae36e352430f0514b141da61f7dc86e9e57083f4511d71352549e020d",
+  "scenario_sha256": "e4d1659a7892b4e6b7624f486b4afc95d2e4689d7860c982bcd33ea3577a3e21",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11"
+    ],
+    "xz": [
+      312,
+      632
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "walk_to": [
+          312,
+          600
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 703,
+        "x": 312.0,
+        "y": 0.0,
+        "z": 602.4886322021484,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          312,
+          632
+        ],
+        [
+          211,
+          312,
+          609
+        ],
+        [
+          211,
+          312,
+          604
+        ],
+        [
+          211,
+          312,
+          602
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          88,
+          600
+        ],
+        "tol": 3,
+        "budget": 120,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1032,
+        "x": 90.65179443359375,
+        "y": 0.0,
+        "z": 602.1058959960938,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          312,
+          602
+        ],
+        [
+          211,
+          278,
+          602
+        ],
+        [
+          211,
+          243,
+          602
+        ],
+        [
+          211,
+          208,
+          602
+        ],
+        [
+          211,
+          174,
+          602
+        ],
+        [
+          211,
+          139,
+          602
+        ],
+        [
+          211,
+          105,
+          602
+        ],
+        [
+          211,
+          94,
+          602
+        ],
+        [
+          211,
+          91,
+          602
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          88,
+          520
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1202,
+        "x": 90.65179443359375,
+        "y": 32.0,
+        "z": 522.7056427001953,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          91,
+          602
+        ],
+        [
+          211,
+          91,
+          571
+        ],
+        [
+          211,
+          91,
+          551
+        ],
+        [
+          211,
+          91,
+          535
+        ],
+        [
+          211,
+          91,
+          525
+        ],
+        [
+          211,
+          91,
+          523
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "height": [
+            30,
+            34
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1202,
+        "x": 90.65179443359375,
+        "y": 32.0,
+        "z": 522.7056427001953,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "woodland-from-road"
+      },
+      "file": "woodland-from-road.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "walk_to": [
+          88,
+          600
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1364,
+        "x": 90.65179443359375,
+        "y": 0.0,
+        "z": 597.4598083496094,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          91,
+          523
+        ],
+        [
+          211,
+          91,
+          553
+        ],
+        [
+          211,
+          91,
+          573
+        ],
+        [
+          211,
+          91,
+          589
+        ],
+        [
+          211,
+          91,
+          596
+        ],
+        [
+          211,
+          91,
+          597
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "walk_to": [
+          312,
+          600
+        ],
+        "tol": 3,
+        "budget": 120,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1704,
+        "x": 309.7337341308594,
+        "y": 0.0,
+        "z": 597.8424987792969,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          91,
+          597
+        ],
+        [
+          211,
+          125,
+          597
+        ],
+        [
+          211,
+          160,
+          598
+        ],
+        [
+          211,
+          194,
+          598
+        ],
+        [
+          211,
+          229,
+          598
+        ],
+        [
+          211,
+          263,
+          598
+        ],
+        [
+          211,
+          298,
+          598
+        ],
+        [
+          211,
+          307,
+          598
+        ],
+        [
+          211,
+          309,
+          598
+        ],
+        [
+          211,
+          310,
+          598
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "gate-return"
+      },
+      "file": "gate-return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round492/native/woodland-from-gate/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 211,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 312.0,
+    "y": 0.0,
+    "z": 632.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 211,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1704,
+      "x": 309.7337341308594,
+      "y": 0.0,
+      "z": 597.8424987792969,
+      "facing": 0,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "5a7e74000f49610df9d3a1dd8f6b3ca460d9201a05b3230d9e11cc74540dbf03",
+    "inputs": 92
+  }
+}

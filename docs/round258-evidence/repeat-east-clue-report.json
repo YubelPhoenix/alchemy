@@ -1,0 +1,231 @@
+{
+  "scenario": "repeat-east-clue",
+  "rom_sha256": "a85e197104b320944696e9de861cad1980932268297b467d3f4d1678b6178630",
+  "elf_sha256": "9da94c29aeb873ac892a3476fecd0690ad96ca7a764ee3d7290593bbe109c7f3",
+  "scenario_sha256": "08f1d83862bbfa6701dabb21f6e94dec38e3d1d768ea15fdb2c97cfc89a5b764",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF1",
+    "entrance": 1,
+    "xz": [
+      632,
+      464
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xba9",
+      "0xbaa",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "press": "UP",
+        "hold": 0.06,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 675,
+        "x": 632.0,
+        "y": 0.0,
+        "z": 461.523681640625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "repeat-east"
+      },
+      "file": "repeat-east.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true,
+        "shots": true
+      },
+      "presses": 3
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF1",
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 0,
+            "0xbaa": 0,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 0,
+          "0xbaa": 0,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 783,
+        "x": 632.0,
+        "y": 0.0,
+        "z": 461.523681640625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round258/repeat-east-clue.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 310,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 632.0,
+    "y": 0.0,
+    "z": 464.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 5,
+    "state": {
+      "flags": {},
+      "scene": 310,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 783,
+      "x": 632.0,
+      "y": 0.0,
+      "z": 461.523681640625,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "081aed5ea96c17cca50ab4985f424c14d9773f3e0a9f2d663e0343197d1ec0de",
+    "inputs": 40
+  }
+}

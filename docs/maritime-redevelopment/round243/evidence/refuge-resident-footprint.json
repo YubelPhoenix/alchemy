@@ -1,0 +1,294 @@
+{
+  "scenario": "refuge-resident-footprint",
+  "rom_sha256": "a1c524f6b85839bebd2a8f7e8ec1fc64b1e6825d300241b28e9bb67864a9ceb4",
+  "elf_sha256": "25f1a375816af8561534bda2e274d10c8442a20c59d165ee696ca9902e7c1a20",
+  "scenario_sha256": "c0f71eef06390e191d37f268da21ec67e8bd4e687de7faee8f3fede8311f18a9",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn06",
+    "entrance": 1,
+    "xz": [
+      168,
+      136
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9b",
+      "0xb9c",
+      "0xb9d",
+      "0xbae"
+    ],
+    "coins": 70
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "actor_near": {
+            "9": [
+              168,
+              120,
+              0
+            ]
+          },
+          "actor_present": {
+            "9": true
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 301,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 136.0,
+        "facing": 49152,
+        "coins": 70,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_near": {
+        "9": [
+          168.0,
+          120.0
+        ]
+      },
+      "actor_present": {
+        "9": [
+          168.0,
+          120.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.65,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "outside": [
+            161,
+            114,
+            175,
+            126
+          ],
+          "actor_near": {
+            "9": [
+              168,
+              120,
+              0
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 301,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 689,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 134.51190185546875,
+        "facing": 49152,
+        "coins": 70,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_near": {
+        "9": [
+          168.0,
+          120.0
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "footprint"
+      },
+      "file": "footprint.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 301,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 768,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 134.51190185546875,
+        "facing": 49152,
+        "coins": 70,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 9,
+        "voice_sound": 276,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 40,
+        "reject_menu": true,
+        "shots": true
+      },
+      "presses": 4
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "coins": 70,
+          "flags": {
+            "0xbae": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbae": 1
+        },
+        "scene": 301,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 988,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 134.51190185546875,
+        "facing": 49152,
+        "coins": 70,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round243/refuge-resident-footprint.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 301,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 168.0,
+    "y": 0.0,
+    "z": 136.0,
+    "facing": 49152,
+    "coins": 70,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 301,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 988,
+      "x": 168.0,
+      "y": 0.0,
+      "z": 134.51190185546875,
+      "facing": 49152,
+      "coins": 70,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "e36fe047acda2ea4c547e595014e6e0fda2d730532eefbabd574bf568f2280ca",
+    "inputs": 44
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "R287 deliberately unaffordable purchase",
+  "budgets": [
+    {
+      "name": "Purchase before reward",
+      "party": {
+        "Isaac": 232463
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "shop": 38,
+          "item": 181,
+          "quantity": 2
+        },
+        {
+          "enemy": 178,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": []
+}

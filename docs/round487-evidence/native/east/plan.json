@@ -1,0 +1,29 @@
+{
+  "name": "R487 Caer Vareth east",
+  "map": "Field_FabCaerVareth",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      808,
+      344
+    ]
+  },
+  "probes": [
+    {
+      "name": "east",
+      "from": [
+        50,
+        21
+      ],
+      "dir": "E",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

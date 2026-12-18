@@ -1,0 +1,69 @@
+{
+  "name": "Actual shop door art centered approach",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      408,
+      472
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xbe9"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "near": [
+          408,
+          472,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "visible-door"
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 1.4
+    },
+    {
+      "shot": "after-up"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermereIn05",
+        "near": [
+          136,
+          216,
+          10
+        ]
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "near": [
+          408,
+          472,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

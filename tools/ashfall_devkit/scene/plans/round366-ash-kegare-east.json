@@ -1,0 +1,493 @@
+{
+  "name": "Xian_AshKegareEast",
+  "doc": "R366 after Xian relief; mutually exclusive with prior Empyror scene; distinct responses to isolation.",
+  "actors": [
+    "ACTOR_WEYARD_ASH_XIAN",
+    "ACTOR_WEYARD_KEGARE_XIAN",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_ASH_KEGARE_XIAN_MET",
+  "map": "Field_Map074",
+  "beats": [
+    {
+      "camera": [
+        296,
+        440
+      ]
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_XIAN",
+      "dir": "WEST",
+      "frames": 6
+    },
+    {
+      "walk": "ACTOR_WEYARD_KEGARE_XIAN",
+      "to": [
+        248,
+        392
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_XIAN",
+      "dir": "WEST",
+      "frames": 6
+    },
+    {
+      "walk": "ACTOR_WEYARD_ASH_XIAN",
+      "to": [
+        288,
+        408
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_XIAN",
+      "toward": "ACTOR_WEYARD_KEGARE_XIAN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_XIAN",
+      "msg": "MsgAshKegareXianQuestion",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_XIAN",
+      "toward": "ACTOR_WEYARD_ASH_XIAN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_XIAN",
+      "msg": "MsgAshKegareXianWork",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_XIAN",
+      "toward": "ACTOR_WEYARD_KEGARE_XIAN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_XIAN",
+      "msg": "MsgAshKegareXianBait",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_ASH_XIAN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAshKegareXianIsaac",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_XIAN",
+      "toward": "ACTOR_WEYARD_ASH_XIAN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_XIAN",
+      "msg": "MsgAshKegareXianRefusal",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_XIAN",
+      "toward": "ACTOR_WEYARD_KEGARE_XIAN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_XIAN",
+      "msg": "MsgAshKegareXianAsh",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_KEGARE_XIAN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAshKegareXianIsaacEnd",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_XIAN",
+      "dir": "WEST",
+      "frames": 8
+    },
+    {
+      "walk": "ACTOR_WEYARD_KEGARE_XIAN",
+      "to": [
+        232,
+        392
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_XIAN",
+      "dir": "WEST",
+      "frames": 8
+    },
+    {
+      "walk": "ACTOR_WEYARD_ASH_XIAN",
+      "to": [
+        272,
+        408
+      ],
+      "speed": 1
+    },
+    {
+      "wait": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_WEYARD_ASH_XIAN": [
+        312,
+        408
+      ],
+      "ACTOR_WEYARD_KEGARE_XIAN": [
+        280,
+        392
+      ],
+      "ACTOR_PARTY_LEADER": [
+        336,
+        408
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "6": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "8": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "10": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "12": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "14": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "16": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "18": [
+        192,
+        352,
+        400,
+        456
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_WEYARD_ASH_XIAN": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_WEYARD_KEGARE_XIAN": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "2": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "4": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_XIAN"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "6": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN",
+          "ACTOR_WEYARD_ASH_XIAN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "8": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN",
+          "ACTOR_WEYARD_ASH_XIAN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "10": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN",
+          "ACTOR_WEYARD_ASH_XIAN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "12": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN",
+          "ACTOR_WEYARD_ASH_XIAN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "14": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN",
+          "ACTOR_WEYARD_ASH_XIAN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "16": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN",
+          "ACTOR_WEYARD_ASH_XIAN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "18": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN",
+          "ACTOR_WEYARD_ASH_XIAN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "20": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_XIAN"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "22": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_XIAN"
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  }
+}

@@ -351,6 +351,8 @@ enum {
   GROUND_FLOOR_DOOR_FLAG = FLAG_AREA_TEMP_5A
 };
 
+enum { LUNPA_GROUND_FLOOR_DOOR_COUNT = 2 };
+
 /// The map grid layers the dark passages show
 /// (MapGrid_SetShownLayers): BG1 to BG3, BG1 being
 /// MAPGRID_LAYER_OVERHEAD and its circles of light.
@@ -657,10 +659,16 @@ static void LunpaFortress_UnlockUpperFloorDoor(void) {
 /// Draws one of LunpaFortressGroundFloor's cell doors open and lets the party
 /// through.
 static void LunpaFortress_OpenGroundFloorDoor(s32 doorIndex) {
-  // BUG: the third door's trigger and flag (GROUND_FLOOR_DOOR_FLAG + 2) ask for
-  // index 2, past the two doors gLunpaFortressGroundFloorDoorCells holds.
-  s32 doorCellX = gLunpaFortressGroundFloorDoorCells[doorIndex * 2];
-  s32 doorCellY = gLunpaFortressGroundFloorDoorCells[doorIndex * 2 + 1];
+  s32 doorCellX;
+  s32 doorCellY;
+
+  // The ground floor has two doors: the northern cell and eastern passage.
+  // Ignore a stale or invalid third index rather than reading past the table.
+  if (doorIndex < 0 || doorIndex >= LUNPA_GROUND_FLOOR_DOOR_COUNT) {
+    return;
+  }
+  doorCellX = gLunpaFortressGroundFloorDoorCells[doorIndex * 2];
+  doorCellY = gLunpaFortressGroundFloorDoorCells[doorIndex * 2 + 1];
 
   MapGrid_CopyCells(1, 0x50, 1, 3, doorCellX, doorCellY);
   MapGrid_CopyCells(2, 0x50, 1, 1, doorCellX + 1, doorCellY);
@@ -668,23 +676,23 @@ static void LunpaFortress_OpenGroundFloorDoor(s32 doorIndex) {
                                 doorCellY - 0x3e);
 }
 
-/// LunpaFortressGroundFloor: facing a cell door with the Cell Key opens it with
-/// a rumble.
-static void LunpaFortress_UnlockGroundFloorDoor(void) {
-  struct FieldWork *work;
-  s32 doorTrigger;
-
-  work = gFieldWork;
-  if (PartyInventory_FindMember(ITEM_CELL_KEY) != -1) {
-    doorTrigger = work->stepTrigger;
-    LunpaFortress_OpenGroundFloorDoor(doorTrigger -
-                                      MB_LUNPA_FORTRESS_FIRST_DOOR);
-    Event_PlaySong(SE_GATE_MOVE);
-    MapGrid_SetShake(PIXELS(3), PIXELS(3), Q16_ONE);
-    MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
-    GameFlag_Set(doorTrigger +
-                 (GROUND_FLOOR_DOOR_FLAG - MB_LUNPA_FORTRESS_FIRST_DOOR));
+/// Opens a keyed ground-floor door without queuing a field request.
+static void LunpaFortress_TryUnlockGroundFloorDoor(s32 doorIndex) {
+  if (doorIndex < 0 || doorIndex >= LUNPA_GROUND_FLOOR_DOOR_COUNT ||
+      PartyInventory_FindMember(ITEM_CELL_KEY) == -1) {
+    return;
   }
+  LunpaFortress_OpenGroundFloorDoor(doorIndex);
+  Event_PlaySong(SE_GATE_MOVE);
+  MapGrid_SetShake(PIXELS(3), PIXELS(3), Q16_ONE);
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  GameFlag_Set(GROUND_FLOOR_DOOR_FLAG + doorIndex);
+}
+
+/// LunpaFortressGroundFloor: facing a cell door with the Cell Key opens it.
+static void LunpaFortress_UnlockGroundFloorDoor(void) {
+  LunpaFortress_TryUnlockGroundFloorDoor(
+      gFieldWork->stepTrigger - MB_LUNPA_FORTRESS_FIRST_DOOR);
 }
 
 /// Lunpa Fortress, every scene: searching a cell door without the Cell Key,
@@ -779,6 +787,10 @@ static void UNUSED LunpaFortress_DoNothingD(void) {}
 /// LunpaFortressUpperFloor: the leader steps up and takes the Cell Key. Catch
 /// on the key hanging there, or talking to it, starts this.
 static void LunpaFortress_TakeCellKey(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 approachX = leader->x.fixed / PIXELS(1);
+  s32 approachZ = leader->z.fixed / PIXELS(1);
+
   Actor_ResetAndSetPositionInMode2(ACTOR_PARTY_LEADER, 264, 792);
   Actor_WaitForMoveById(ACTOR_PARTY_LEADER);
   Actor_ArmCallback(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
@@ -792,6 +804,13 @@ static void LunpaFortress_TakeCellKey(void) {
   if (PartyInventory_FindMember(ITEM_CELL_KEY) != -1) {
     GameFlag_Set(FLAG_LUNPA_FORTRESS_CELL_KEY);
     Import_ActorSetPosition(ACTOR_UPPER_FLOOR_CELL_KEY, 0, 0);
+  } else {
+    // Return to the interaction point so the player can retry without
+    // retracing the scripted pickup walk. Face the still-available key.
+    Actor_ResetAndSetPositionInMode2(ACTOR_PARTY_LEADER, approachX, approachZ);
+    Actor_WaitForMoveById(ACTOR_PARTY_LEADER);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_UPPER_FLOOR_CELL_KEY, 0);
+    Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
   }
 }
 /// Where the patrolling pair cannot see the leader: the west end of their
@@ -1295,19 +1314,21 @@ static s32 LunpaFortress_IsGuardNearViewCenter(s32 actorId) {
 /// Every frame in LunpaFortressGroundFloor: walking into the second cell door's
 /// column with the Cell Key unlocks it.
 static void LunpaFortress_CheckGroundFloorDoorApproach(void) {
-
   struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
 
+  // This task runs during scene initialization too. Do not trigger a door
+  // until SceneManager has started the opening transition. In particular,
+  // never use stepTrigger as scratch storage: a pending request can suppress
+  // the opening transition and leave the map and sprites hidden.
+  if (gFieldWork->transitionActive == 0) {
+    return;
+  }
   if (GameFlag_Get(GROUND_FLOOR_DOOR_FLAG + 1) == 0) {
     s32 playerX = leader->x.fixed / PIXELS(16);
     s32 playerZ = leader->z.fixed / PIXELS(16);
 
     if (playerX == 43 && playerZ > 28 && playerZ <= 31) {
-      s16 *touchedTrigger = &gFieldWork->stepTrigger;
-      s32 doorTrigger = MB_LUNPA_FORTRESS_FIRST_DOOR + 1;
-
-      *touchedTrigger = doorTrigger;
-      LunpaFortress_UnlockGroundFloorDoor();
+      LunpaFortress_TryUnlockGroundFloorDoor(1);
     }
   }
 }
@@ -3492,9 +3513,6 @@ static void LunpaFortress_RestoreGroundFloorDoors(void) {
   if (GameFlag_Get(GROUND_FLOOR_DOOR_FLAG + 1)) {
     LunpaFortress_OpenGroundFloorDoor(1);
   }
-  if (GameFlag_Get(GROUND_FLOOR_DOOR_FLAG + 2)) {
-    LunpaFortress_OpenGroundFloorDoor(2);
-  }
 }
 
 /// LunpaFortressUpperFloor's opened cell doors stay open.
@@ -3856,8 +3874,6 @@ struct Trigger gLunpaFortressGroundFloorTriggers[] = {
     { STEP_TRIGGER_FACING(FACING_SOUTH), MB_LUNPA_FORTRESS_FIRST_DOOR, GROUND_FLOOR_DOOR_FLAG, EVENT(LunpaFortress_UnlockGroundFloorDoor) },
     { STEP_TRIGGER_FACING(FACING_NORTH), MB_LUNPA_FORTRESS_FIRST_DOOR + 1, GROUND_FLOOR_DOOR_FLAG + 1, EVENT(LunpaFortress_UnlockGroundFloorDoor) },
     { STEP_TRIGGER_FACING(FACING_SOUTH), MB_LUNPA_FORTRESS_FIRST_DOOR + 1, GROUND_FLOOR_DOOR_FLAG + 1, EVENT(LunpaFortress_UnlockGroundFloorDoor) },
-    { STEP_TRIGGER_FACING(FACING_NORTH), MB_LUNPA_FORTRESS_FIRST_DOOR + 2, GROUND_FLOOR_DOOR_FLAG + 2, EVENT(LunpaFortress_UnlockGroundFloorDoor) },
-    { STEP_TRIGGER_FACING(FACING_SOUTH), MB_LUNPA_FORTRESS_FIRST_DOOR + 2, GROUND_FLOOR_DOOR_FLAG + 2, EVENT(LunpaFortress_UnlockGroundFloorDoor) },
     { TRIGGER_STEP, 50, FLAG_LUNPA_FORTRESS_ENTRANCE_GUARD_CAUGHT_PARTY, EVENT(LunpaFortress_EntranceGuardThrowsPartyOut) },
     { TRIGGER_STEP, 51, FLAG_LUNPA_FORTRESS_SENTRIES_CAUGHT_PARTY, EVENT(LunpaFortress_SentriesThrowPartyOut) },
     { TRIGGER_TALK, ACTOR_GROUND_FLOOR_MAN_WONDERING_ABOUT_DONPA, CONDITION_ALWAYS, MSGNO(MsgLunpaDonpaResting) },

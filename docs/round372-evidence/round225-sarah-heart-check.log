@@ -1,0 +1,33 @@
+   0.0s  camera pans to [360, 368]
+   0.0s  face SURVEY_ACTOR_HEART toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  face ACTOR_PARTY_LEADER toward=SURVEY_ACTOR_HEART frames=8
+   0.0s  face SURVEY_ACTOR_SARAH toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  SURVEY_ACTOR_HEART says MsgSurveyHeartRecognizesIsaac
+   2.5s  wait 12 frames
+   2.7s  ACTOR_PARTY_LEADER says MsgSurveyIsaacChallengesHeart
+   5.2s  wait 12 frames
+   5.4s  SURVEY_ACTOR_HEART says MsgSurveyHeartDismissesIsaac
+   7.9s  wait 12 frames
+   8.1s  face SURVEY_ACTOR_SARAH toward=ACTOR_PARTY_LEADER frames=8
+   8.1s  face ACTOR_PARTY_LEADER toward=SURVEY_ACTOR_SARAH frames=8
+   8.1s  SURVEY_ACTOR_SARAH says MsgSurveySarahAddressesIsaac
+  10.6s  wait 12 frames
+  10.8s  ACTOR_PARTY_LEADER says MsgSurveyIsaacWarnsSarah
+  13.3s  wait 12 frames
+  13.5s  face SURVEY_ACTOR_SARAH toward=SURVEY_ACTOR_HEART frames=8
+  13.5s  face SURVEY_ACTOR_HEART toward=SURVEY_ACTOR_SARAH frames=8
+  13.5s  face ACTOR_PARTY_LEADER toward=SURVEY_ACTOR_SARAH frames=8
+  13.5s  SURVEY_ACTOR_SARAH says MsgSurveySarahHeartAsk
+  16.0s  wait 12 frames
+  16.2s  SURVEY_ACTOR_HEART says MsgSurveyHeartSarahAnswer
+  18.7s  wait 12 frames
+  18.9s  SURVEY_ACTOR_SARAH says MsgSurveySarahHeartOffer
+  21.4s  wait 12 frames
+  21.6s  SURVEY_ACTOR_HEART says MsgSurveyHeartSarahRefuse
+  24.1s  wait 12 frames
+  24.3s  SURVEY_ACTOR_SARAH says MsgSurveySarahHeartResolve
+  26.8s  wait 12 frames
+  27.0s  SURVEY_ACTOR_SARAH walks to [280, 328] (start unknown: not timed)
+  27.0s  SURVEY_ACTOR_SARAH walks to [280, 360]
+  27.5s  SURVEY_ACTOR_SARAH walks to [232, 360]
+about 28.3 s; ok

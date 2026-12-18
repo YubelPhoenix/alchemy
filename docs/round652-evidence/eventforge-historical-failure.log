@@ -1,0 +1,1 @@
+PROBLEM: beat 6: DETENTION_PRISONER walks 400 pixels in one call; from 181 the engine teleports it (set "movement": "routed")

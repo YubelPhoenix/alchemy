@@ -1,0 +1,1339 @@
+{
+  "reach": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 1436,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 12,
+    "settlement": {
+      "entry_id": 1,
+      "unreachable_entrances": [],
+      "invalid_actor_anchors": [],
+      "undeclared_open_edges": [],
+      "invalid_declared_exits": [],
+      "note": "Static terrain only; scene and reciprocal world routing still require native verification."
+    }
+  },
+  "heights": {
+    "32": 872,
+    "0": 550
+  },
+  "entries": [
+    {
+      "id": 1,
+      "x": 5,
+      "y": 36,
+      "pixel": [
+        88,
+        584
+      ],
+      "height": 0
+    },
+    {
+      "id": 2,
+      "x": 6,
+      "y": 22,
+      "pixel": [
+        104,
+        360
+      ],
+      "height": 32
+    },
+    {
+      "id": 3,
+      "x": 15,
+      "y": 22,
+      "pixel": [
+        248,
+        360
+      ],
+      "height": 32
+    },
+    {
+      "id": 4,
+      "x": 29,
+      "y": 22,
+      "pixel": [
+        472,
+        360
+      ],
+      "height": 32
+    },
+    {
+      "id": 5,
+      "x": 36,
+      "y": 22,
+      "pixel": [
+        584,
+        360
+      ],
+      "height": 32
+    },
+    {
+      "id": 6,
+      "x": 46,
+      "y": 20,
+      "pixel": [
+        744,
+        328
+      ],
+      "height": 32
+    },
+    {
+      "id": 7,
+      "x": 6,
+      "y": 34,
+      "pixel": [
+        104,
+        552
+      ],
+      "height": 0
+    },
+    {
+      "id": 8,
+      "x": 15,
+      "y": 33,
+      "pixel": [
+        248,
+        536
+      ],
+      "height": 0
+    },
+    {
+      "id": 9,
+      "x": 29,
+      "y": 34,
+      "pixel": [
+        472,
+        552
+      ],
+      "height": 0
+    },
+    {
+      "id": 10,
+      "x": 46,
+      "y": 32,
+      "pixel": [
+        744,
+        520
+      ],
+      "height": 0
+    }
+  ],
+  "trigger_ids": {
+    "6": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "10": 1,
+    "8": 1,
+    "7": 1,
+    "9": 1
+  },
+  "relocated_inn": {
+    "from_rect": [
+      1,
+      25,
+      4,
+      9
+    ],
+    "to_rect": [
+      5,
+      25,
+      4,
+      9
+    ],
+    "return_anchor": {
+      "id": 7,
+      "x": 6,
+      "y": 34,
+      "pixel": [
+        104,
+        552
+      ],
+      "height": 0
+    }
+  },
+  "stairs": [
+    10,
+    24,
+    40
+  ],
+  "changes": [
+    1212,
+    175,
+    163
+  ],
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 1,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 2,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 5,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 7,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 8,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 9,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 10,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 11,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 14,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 15,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 16,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 17,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 18,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 19,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 20,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 21,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 23,
+      "gz": 1,
+      "metatile": 258,
+      "why": "metatile 258 is walkable in 16/23 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 1,
+      "metatile": 258,
+      "why": "metatile 258 is walkable in 16/23 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 25,
+      "gz": 1,
+      "metatile": 258,
+      "why": "metatile 258 is walkable in 16/23 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 26,
+      "gz": 1,
+      "metatile": 258,
+      "why": "metatile 258 is walkable in 16/23 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 27,
+      "gz": 1,
+      "metatile": 258,
+      "why": "metatile 258 is walkable in 16/23 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 28,
+      "gz": 1,
+      "metatile": 258,
+      "why": "metatile 258 is walkable in 16/23 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 30,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 31,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 32,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 33,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 34,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 35,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 36,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 37,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 38,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 39,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 40,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 41,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 42,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 43,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 44,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 45,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 46,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 47,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 48,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 49,
+      "gz": 1,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 50,
+      "gz": 1,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 1,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 2,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 5,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 8,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 9,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 10,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 16,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 17,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 18,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 20,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 21,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 22,
+      "gz": 2,
+      "metatile": 260,
+      "why": "metatile 260 is walkable in 17/18 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 2,
+      "metatile": 262,
+      "why": "metatile 262 is walkable in 21/24 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 25,
+      "gz": 2,
+      "metatile": 262,
+      "why": "metatile 262 is walkable in 21/24 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 26,
+      "gz": 2,
+      "metatile": 262,
+      "why": "metatile 262 is walkable in 21/24 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 27,
+      "gz": 2,
+      "metatile": 262,
+      "why": "metatile 262 is walkable in 6/7 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 29,
+      "gz": 2,
+      "metatile": 264,
+      "why": "metatile 264 is walkable in 11/12 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 30,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 32,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 33,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 34,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 36,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 37,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 38,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 43,
+      "gz": 2,
+      "metatile": 258,
+      "why": "metatile 258 is walkable in 16/23 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 45,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 46,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 48,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 49,
+      "gz": 2,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 50,
+      "gz": 2,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 39,
+      "gz": 5,
+      "metatile": 44,
+      "why": "metatile 44 is walkable in 77/82 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 41,
+      "gz": 5,
+      "metatile": 44,
+      "why": "metatile 44 is walkable in 77/82 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 15,
+      "gz": 6,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 9/10 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 21,
+      "gz": 6,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 158/161 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 39,
+      "gz": 6,
+      "metatile": 39,
+      "why": "metatile 39 is walkable in 10/12 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 40,
+      "gz": 6,
+      "metatile": 44,
+      "why": "metatile 44 is walkable in 77/82 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 41,
+      "gz": 6,
+      "metatile": 39,
+      "why": "metatile 39 is walkable in 10/12 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 47,
+      "gz": 7,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 168/171 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 8,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 168/171 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 30,
+      "gz": 9,
+      "metatile": 39,
+      "why": "metatile 39 is walkable in 69/72 placements but blocked here"
+    },
+    {
+      "kind": "H2_walkable_but_same_art_blocked",
+      "cls": "probable",
+      "gx": 14,
+      "gz": 13,
+      "metatile": 125,
+      "why": "metatile 125 is blocked in 22/27 placements but walkable here"
+    },
+    {
+      "kind": "H2_walkable_but_same_art_blocked",
+      "cls": "probable",
+      "gx": 16,
+      "gz": 13,
+      "metatile": 125,
+      "why": "metatile 125 is blocked in 22/27 placements but walkable here"
+    },
+    {
+      "kind": "H2_walkable_but_same_art_blocked",
+      "cls": "probable",
+      "gx": 18,
+      "gz": 13,
+      "metatile": 125,
+      "why": "metatile 125 is blocked in 22/27 placements but walkable here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 37,
+      "gz": 15,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 158/161 placements but blocked here"
+    },
+    {
+      "kind": "H2_walkable_but_same_art_blocked",
+      "cls": "probable",
+      "gx": 29,
+      "gz": 16,
+      "metatile": 125,
+      "why": "metatile 125 is blocked in 22/27 placements but walkable here"
+    },
+    {
+      "kind": "H2_walkable_but_same_art_blocked",
+      "cls": "probable",
+      "gx": 31,
+      "gz": 16,
+      "metatile": 125,
+      "why": "metatile 125 is blocked in 22/27 placements but walkable here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 36,
+      "gz": 17,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 158/161 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 37,
+      "gz": 17,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 168/171 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 35,
+      "gz": 19,
+      "metatile": 262,
+      "why": "metatile 262 is walkable in 8/9 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 38,
+      "gz": 19,
+      "metatile": 262,
+      "why": "metatile 262 is walkable in 38/39 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 35,
+      "gz": 20,
+      "metatile": 39,
+      "why": "metatile 39 is walkable in 9/10 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 36,
+      "gz": 20,
+      "metatile": 44,
+      "why": "metatile 44 is walkable in 77/82 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 37,
+      "gz": 20,
+      "metatile": 39,
+      "why": "metatile 39 is walkable in 69/72 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 38,
+      "gz": 20,
+      "metatile": 44,
+      "why": "metatile 44 is walkable in 77/82 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 35,
+      "gz": 25,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 26,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 14,
+      "gz": 26,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 15,
+      "gz": 26,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 16,
+      "gz": 26,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 17,
+      "gz": 26,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 27,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 28,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 34,
+      "gz": 28,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 36,
+      "gz": 28,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 29,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 15,
+      "gz": 29,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 14/15 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 17,
+      "gz": 29,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 87/119 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 30,
+      "metatile": 141,
+      "why": "metatile 141 is walkable in 3/4 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 30,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 31,
+      "metatile": 79,
+      "why": "metatile 79 is walkable in 75/126 placements but blocked here"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 1,
+      "gz": 1,
+      "run": 21,
+      "axis": "x",
+      "why": "21 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 2,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 8,
+      "gz": 2,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 26,
+      "run": 5,
+      "axis": "x",
+      "why": "5 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 26,
+      "run": 6,
+      "axis": "z",
+      "why": "6 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 16,
+      "gz": 2,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 20,
+      "gz": 2,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 23,
+      "gz": 1,
+      "run": 6,
+      "axis": "x",
+      "why": "6 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 2,
+      "run": 4,
+      "axis": "x",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 30,
+      "gz": 1,
+      "run": 21,
+      "axis": "x",
+      "why": "21 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 32,
+      "gz": 2,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 35,
+      "gz": 20,
+      "run": 4,
+      "axis": "x",
+      "why": "4 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 36,
+      "gz": 2,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 39,
+      "gz": 6,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 48,
+      "gz": 2,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 4,
+      "gz": 18,
+      "cells": 6,
+      "why": "6-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 44,
+      "gz": 16,
+      "cells": 6,
+      "why": "6-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 44,
+      "gz": 28,
+      "cells": 6,
+      "why": "6-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 36,
+      "gz": 18,
+      "cells": 4,
+      "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 7,
+      "gz": 18,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 47,
+      "gz": 16,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 47,
+      "gz": 28,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ]
+}

@@ -1,0 +1,1104 @@
+.....................F............F....                                  [100%]
+=================================== FAILURES ===================================
+________________________________ test_callback _________________________________
+
+    def test_callback():
+>    p='games/tbs/src/scene/suhalla_desert.c';s=(ROOT/p).read_text();a=s.index('  if (GameFlag_Get('+FLAG+')) {');b=s.index('  Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionSearch',a);assert s[:a]+s[b:]==old(p);assert 'MsgAjaHeartRecallIsaac' in s[a:b] and 'MsgAjaHeartRecallReply' in s[a:b]
+                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    AssertionError: assert '/// @file\n/...S_END},\n};\n' == '/// @file\n/...S_END},\n};\n'
+E      
+E      Skipping 45454 identical leading characters in diff, use -v to show
+E        ();
+E      +   }
+E      +   if (GameFlag_Get(FLAG_HEART_KEGARE_SUHALLA_MET)) {
+E      +     Event_SetMessageId(MsgHeartKegareDesertRecall);
+E      +     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E      +     Event_SetMessageId(MsgHeartKegareDesertReply);
+E      +     SuhallaDesert_HeartSays();
+E          }
+E          Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionSearch :
+E              MsgWeyardHeartSearch);
+E          SuhallaDesert_HeartSays();
+E          // Isaac recalls her own investigation only if he heard about the map.
+E          // Heart's search serves her survival, not a reconciliation with Isaac.
+E          if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY) ||
+E              GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+E            Event_SetMessageId(MsgWeyardHeartMapLeverageIsaac);
+E            Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E            Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
+E            SuhallaDesert_HeartSays();
+E          }
+E          // Isaac can offer the physical survey findings without betraying Heart's
+E          // private return to Kalay. Neither changes her motive or the duel.
+E          if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+E              GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+E            Event_SetMessageId(MsgWeyardSurveyHeartEvidence);
+E            Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E            Event_SetMessageId(MsgWeyardSurveyHeartReply);
+E            SuhallaDesert_HeartSays();
+E          }
+E          Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionReady :
+E              MsgDarkHeartIsaacReady);
+E          Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E          // Do not replace an unrelated queued battle or commit a rejected request.
+E          if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+E              GameFlag_Get(FLAG_LINK_BATTLE)) {
+E            Event_End();
+E            return;
+E          }
+E          oldSpecial = gSaveBlock.special;
+E          oldMusic = gSaveBlock.battleMusic;
+E          Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 3);
+E          if (gFieldWork->encounter != FORMATION_HEART_CAMPAIGN) {
+E            gFieldWork->encounter = 0;
+E            gSaveBlock.special = oldSpecial;
+E            gSaveBlock.battleMusic = oldMusic;
+E            Event_End();
+E            return;
+E          }
+E          // Only the confirmed encounter may consume a new sequence result.
+E          gSaveBlock.sequenceResult = 0;
+E          GameFlag_Set(FLAG_DARK_HEART_FOUGHT);
+E          gFieldWork->transition =
+E              SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+E          Event_SetAfterBattleDestination((s32)&SceneId_SuhallaDesertSouth,
+E                                          SUHALLA_FROM_HEART_BATTLE);
+E          // A defeat goes to the restart point (the last Sanctum).
+E          Event_SetDefeatDestination(-1, -1);
+E          Battle_SetType(BATTLE_TYPE_SCRIPTED);
+E          gSaveBlock.battleMusic = MUS_ASHFALL_HEART;
+E          Event_End();
+E        }
+E        
+E        /// After Heart's defeat, she rejects Isaac's explanation, vows revenge,
+E        /// then withdraws; the encounter completion flag prevents a repeat.
+E        static void SuhallaDesert_HeartAftermath(void) {
+E          Event_Start();
+E          // Run from the scene's start-up: bring the picture in before anyone speaks.
+E          MapGrid_CenterOnFollowedPoint();
+E          WaitFrames(1);
+E          Event_StartScreenTransition();
+E          Event_WaitTransitionFrames();
+E          Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+E              GameFlag_Get(FLAG_DARK_RIFT_BEATEN)) ?
+E              MsgWeyardHeartDesertReunionLost : MsgDarkHeartBeaten);
+E          SuhallaDesert_HeartSays();
+E          Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E          SuhallaDesert_HeartSays();
+E          SuhallaDesert_HeartSays();
+E          if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
+E            Event_SetMessageId(MsgWeyardHeartAfterDefeatChoice);
+E            SuhallaDesert_HeartSays();
+E          }
+E          Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+E          Event_WaitFrames(40);
+E          Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_HIDDEN);
+E          Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(-64), PIXELS(-64));
+E          GameFlag_Set(FLAG_DARK_HEART_BEATEN);
+E          GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+E          Event_End();
+E        }
+E        
+E        /// Restore Heart only in the southern desert, clear of the Iodem event and storms.
+E        static void SuhallaDesert_SetupHeart(void) {
+E          GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+E          if (GameFlag_Get(FLAG_DARK_HEART_BEATEN)) {
+E            GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+E            return;
+E          }
+E          if (!GameFlag_Get(FLAG_COLOSSO_OVER)) {
+E            GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+E            return;
+E          }
+E          Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(HEART_X), PIXELS(HEART_Z));
+E          Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK);
+E          Actor_FaceDirection(ACTOR_DESERT_HEART, FACING_SOUTH, 0);
+E          if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) &&
+E              !GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) &&
+E              !GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
+E              Actor_GetById(ACTOR_DESERT_BURGUNDY))
+E            Actor_SetPosition(ACTOR_DESERT_BURGUNDY, PIXELS(456), PIXELS(1196));
+E          if (GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
+E              gSaveBlock.entrance == SUHALLA_FROM_HEART_BATTLE &&
+E              gSaveBlock.sequenceResult == 1 &&
+E              !GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+E            SuhallaDesert_HeartAftermath();
+E          } else {
+E            // Loss, flight, or a stale test-save flag must permit a retry.
+E            GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+E          }
+E        }
+E        
+E        s32 Scene_Initialize(void) {
+E          struct MapGridScrollAnimView *gridState;
+E        
+E          if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall ||
+E              gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit ||
+E              gSaveBlock.sceneId == (s32)&SceneId_ObservatoryAscent ||
+E              gSaveBlock.sceneId == (s32)&SceneId_ObservatoryExterior) {
+E            Observatory_RestoreSummitPosition();
+E            Observatory_Initialize();
+E            Sound_PlaySong(MUS_DUNGEON);
+E            return 0;
+E          }
+E          gridState = HEAP_SLOT_BLOCK(HEAP_SLOT_MAP_GRID);
+E          ((struct FieldWork *)HEAP_SLOT_BLOCK(HEAP_SLOT_FIELD))->transition =
+E              SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_SHAPE);
+E          if (FieldGameFlag_GetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT) != 0) {
+E            gSaveBlock.movementMode = LEADER_MOVEMENT_AIRBORNE;
+E            Task_AddFrame(SuhallaDesert_UpdateCaptureTimer, TASK_PASS_FRAME);
+E          }
+E          if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertNorth ||
+E              gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+E            sSuhallaDesertSavedColor = SUHALLA_REVEAL_PALETTE_COLOR;
+E            SuhallaDesert_RevealEnds();
+E          }
+E          if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertNorth) {
+E            SuhallaDesert_SetUpFirstMapStorms();
+E          } else if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+E            SuhallaDesert_SetUpSecondMapStorms();
+E            SuhallaDesert_SetupHeart();
+E          } else {
+E            Sound_PlaySong(SE_STOP_ACTION_SE);
+E          }
+E          if (gSaveBlock.entrance == ENTRANCE_DEFAULT) {
+E            gridState->flags &= ~DISPCNT_BG1_ON;
+E          }
+E          return 0;
+E        }
+E        
+E        /// The first scene's storms on entry: a doused storm counts as risen, the
+E        /// others start small (unless the party is coming back to where it stood), and
+E        /// the sand haze is faded in if a storm has risen before.
+E        static void SuhallaDesert_SetUpFirstMapStorms(void) {
+E          // Trial: sharing the blend tail through an ordinary inline shrinks this
+E          // function from 0x144 to 0x138 bytes in tbs-en; retain the original body.
+E          struct Actor *actor;
+E          s32 stormId;
+E          s32 stormAlpha = 0;
+E        
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN);
+E          }
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 1)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN);
+E          }
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 2)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN);
+E          }
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 3)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_FOURTH_SANDSTORM_RISEN);
+E          }
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 4)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_FIFTH_SANDSTORM_RISEN);
+E          }
+E          for (stormId = ACTOR_FIRST_SANDSTORM; stormId <= ACTOR_LAST_SANDSTORM;
+E               stormId++) {
+E            actor = Actor_GetById(stormId);
+E            if (actor != 0) {
+E              if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+E                actor->scaleX = Q16_ONE / 32;
+E                actor->scaleY = Q16_ONE / 32;
+E              }
+E              actor->sprite->flags = 0;
+E            }
+E          }
+E          IO_WRITE_QUEUE_PUSH((u32)&REG_BLDCNT, SUHALLA_DESERT_HAZE_BLEND, IO_WRITE_16);
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN)) {
+E            stormAlpha = 16;
+E            Scene_QueueMusic(SE_SANDSTORM);
+E          }
+E          // BLEND_ALPHA(stormAlpha, 16 - stormAlpha), whose operand order compiles
+E          // differently.
+E          IO_WRITE_QUEUE_PUSH((u32)&REG_BLDALPHA, ((16 - stormAlpha) << 8) | stormAlpha,
+E                              IO_WRITE_16);
+E        }
+E        
+E        /// The second scene's storms on entry, as the first scene's; the fourth storm's
+E        /// first sprite part takes parameter 10, and once the chasing storm has been
+E        /// doused it is gone for good.
+E        static void SuhallaDesert_SetUpSecondMapStorms(void) {
+E          // Trial: the same blend-tail inline shrinks this function from 0x158 to 0x14c
+E          // bytes in tbs-en; retain the original body.
+E          struct Actor *actor;
+E          struct Sprite *sprite;
+E          s32 stormId;
+E          s32 stormAlpha = 0;
+E        
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN);
+E          }
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 1)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN);
+E          }
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 2)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN);
+E          }
+E          for (stormId = ACTOR_FIRST_SANDSTORM; stormId < ACTOR_FOURTH_SANDSTORM;
+E               stormId++) {
+E            actor = Actor_GetById(stormId);
+E            if (actor != 0) {
+E              if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+E                actor->scaleX = Q16_ONE / 32;
+E                actor->scaleY = Q16_ONE / 32;
+E              }
+E              sprite = actor->sprite;
+E              sprite->flags = 0;
+E            }
+E          }
+E          actor = Actor_GetById(ACTOR_FOURTH_SANDSTORM);
+E          if (actor != 0) {
+E            struct SpriteAnim *part;
+E        
+E            sprite = actor->sprite;
+E            part = sprite->entries[0];
+E            if (part != 0) {
+E              part->colorMode = 10;
+E            }
+E            sprite->dirty = 1;
+E            sprite->flags = 0;
+E          }
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 4)) {
+E            GameFlag_Set(FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_DOUSED);
+E          }
+E          IO_WRITE_QUEUE_PUSH((u32)&REG_BLDCNT, SUHALLA_DESERT_HAZE_BLEND, IO_WRITE_16);
+E          if (GameFlag_Get(FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN)) {
+E            stormAlpha = 16;
+E            Scene_QueueMusic(SE_SANDSTORM);
+E          }
+E          // BLEND_ALPHA(stormAlpha, 16 - stormAlpha), whose operand order compiles
+E          // differently.
+E          IO_WRITE_QUEUE_PUSH((u32)&REG_BLDALPHA, ((16 - stormAlpha) << 8) | stormAlpha,
+E                              IO_WRITE_16);
+E        }
+E        
+E        s32 gFieldEffect_ShortScript[] = {
+E            SC_WAIT(1),           SC_LOOP(22, SC_TOP), SC_WAIT(1),
+E            SC_POSITION(0, 0, 0), SC_WAIT(1),          SC_RELEASE,
+E        };
+E        
+E        s32 gFieldEffect_MediumScript[] = {
+E            SC_WAIT(1),           SC_LOOP(44, SC_TOP), SC_WAIT(1),
+E            SC_POSITION(0, 0, 0), SC_WAIT(1),          SC_RELEASE,
+E        };
+E        
+E        s32 gFieldEffect_LongScript[] = {
+E            SC_WAIT(1),           SC_LOOP(126, SC_TOP), SC_WAIT(1),
+E            SC_POSITION(0, 0, 0), SC_WAIT(1),           SC_RELEASE,
+E        };
+E        
+E        const s32 *gFieldEffect_DurationScripts[] = {
+E            gFieldEffect_ShortScript,
+E            gFieldEffect_MediumScript,
+E            gFieldEffect_LongScript,
+E        };
+E        
+E        s32 gSuhallaDesertStormScript[] = {
+E            SC_CALL(SuhallaDesert_ClearActorSpriteAndCollisionFlags),
+E            SC_CALL(SuhallaDesert_ToggleActorActive),
+E            SC_END,
+E        };
+E        
+E        s32 gSuhallaDesertFourthStormScript[] = {
+E            SC_CALL(SuhallaDesert_ClearActorSpriteAndCollisionFlags),
+E            SC_CALL(SuhallaDesert_ToggleActorActive),
+E            SC_END,
+E        };
+E        
+E        struct SceneEntrance gSuhallaDesertEntrancesOther[] = {
+E            {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 256, 0, 100, FACING_SOUTH, 0, -1, -1,
+E             -1, -1, 0},
+E            {SCENE_TABLE_END},
+E        };
+E        
+E        struct SceneEntrance gSuhallaDesertNorthEntrances[] = {
+E            {SUHALLA_DESERT_NORTH_FROM_WORLD_MAP, CONDITION_ALWAYS, 264, 0, 56,
+E             FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+E            {SUHALLA_DESERT_NORTH_FROM_SUHALLA_DESERT_SOUTH, CONDITION_ALWAYS, 24, 0,
+E             936, FACING_EAST, 0, -1, -1, -1, -1, 0},
+E            {SCENE_TABLE_END},
+E        };
+E        
+E        struct SceneEntrance gSuhallaDesertSouthEntrances[] = {
+E            {SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_NORTH, CONDITION_ALWAYS, 488, 0,
+E             456, FACING_WEST, 0, -1, -1, -1, -1, 0},
+E            {SUHALLA_DESERT_SOUTH_FROM_WORLD_MAP, CONDITION_ALWAYS, 488, 0, 1208,
+E             FACING_WEST, 0, -1, -1, -1, -1, 0},
+E            {SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_EAST, CONDITION_ALWAYS, 440,
+E             0, 624, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+E            {SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_WEST, CONDITION_ALWAYS, 56,
+E             0, 624, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+E            {SUHALLA_FROM_HEART_BATTLE, CONDITION_ALWAYS, HEART_X, 0, HEART_RETURN_Z,
+E             FACING_NORTH, 0, -1, -1, -1, -1, 0},
+E            {6, CONDITION_ALWAYS, 456, 0, 1192, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+E            {SCENE_TABLE_END},
+E        };
+E        
+E        struct SceneEntrance gSuhallaDesertCavesEntrances[] = {
+E            {SUHALLA_DESERT_CAVES_FROM_SUHALLA_DESERT_SOUTH_WEST, CONDITION_ALWAYS, 72,
+E             0, 248, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+E            {SUHALLA_DESERT_CAVES_WEST_FROM_EAST, CONDITION_ALWAYS, 440, 0, 152,
+E             FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+E            {SUHALLA_DESERT_CAVES_EAST_FROM_WEST, CONDITION_ALWAYS, 632, 0, 152,
+E             FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+E            {SUHALLA_DESERT_CAVES_FROM_SUHALLA_DESERT_SOUTH_EAST, CONDITION_ALWAYS, 648,
+E             0, 280, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+E            {SCENE_TABLE_END},
+E        };
+E        
+E        u32 gSuhallaDesertExits[] = {
+E            SCENE_EXITS(SuhallaDesertNorth),
+E            SCENE_EXIT(SUHALLA_DESERT_NORTH_TO_WORLD_MAP, WorldMap,
+E                       WORLD_MAP_FROM_SUHALLA_DESERT_NORTH),
+E            SCENE_EXIT(SUHALLA_DESERT_NORTH_TO_SUHALLA_DESERT_SOUTH, SuhallaDesertSouth,
+E                       SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_NORTH),
+E            SCENE_EXITS(SuhallaDesertSouth),
+E            SCENE_EXIT(SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_NORTH, SuhallaDesertNorth,
+E                       SUHALLA_DESERT_NORTH_FROM_SUHALLA_DESERT_SOUTH),
+E            SCENE_EXIT(SUHALLA_DESERT_SOUTH_TO_WORLD_MAP, WorldMap,
+E                       WORLD_MAP_FROM_SUHALLA_DESERT_SOUTH),
+E            SCENE_EXIT(SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_CAVES_EAST,
+E                       SuhallaDesertCaves,
+E                       SUHALLA_DESERT_CAVES_FROM_SUHALLA_DESERT_SOUTH_EAST),
+E            SCENE_EXIT(SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_CAVES_WEST,
+E                       SuhallaDesertCaves,
+E                       SUHALLA_DESERT_CAVES_FROM_SUHALLA_DESERT_SOUTH_WEST),
+E            SCENE_EXITS(SuhallaDesertCaves),
+E            SCENE_EXIT(SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_WEST,
+E                       SuhallaDesertSouth,
+E                       SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_WEST),
+E            SCENE_EXIT(SUHALLA_DESERT_CAVES_WEST_TO_EAST, SuhallaDesertCaves,
+E                       SUHALLA_DESERT_CAVES_EAST_FROM_WEST),
+E            SCENE_EXIT(SUHALLA_DESERT_CAVES_EAST_TO_WEST, SuhallaDesertCaves,
+E                       SUHALLA_DESERT_CAVES_WEST_FROM_EAST),
+E            SCENE_EXIT(SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_EAST,
+E                       SuhallaDesertSouth,
+E                       SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_EAST),
+E            SCENE_EXITS(ObservatoryExterior),
+E            SCENE_EXIT(1, WorldMap, WORLD_MAP_FROM_OBSERVATORY),
+E            SCENE_EXIT(2, ObservatoryHall, 1),
+E            SCENE_EXITS(ObservatoryHall),
+E            SCENE_EXIT(1, ObservatoryExterior, 2),
+E            SCENE_EXIT(2, ObservatoryAscent, 1),
+E            SCENE_EXITS(ObservatoryAscent),
+E            SCENE_EXIT(1, ObservatoryHall, 2),
+E            SCENE_EXIT(2, ObservatorySummit, 1),
+E            SCENE_EXITS(ObservatorySummit),
+E            SCENE_EXIT(1, ObservatoryAscent, 2),
+E            SCENE_EXITS_END,
+E        };
+E        
+E        struct ActorTemplate gSuhallaDesertActorTemplatesOther[] = {
+E            {SCENE_TABLE_END},
+E        };
+E        
+E        // clang-format off
+E        struct ActorTemplate gSuhallaDesertNorthActorTemplates[] = {
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED, (s32)gSuhallaDesertStormScript,
+E                PIXELS(56), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 1, (s32)gSuhallaDesertStormScript,
+E                PIXELS(456), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 2, (s32)gSuhallaDesertStormScript,
+E                PIXELS(120), 0, PIXELS(712), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 3, (s32)gSuhallaDesertStormScript,
+E                PIXELS(264), 0, PIXELS(712), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 4, (s32)gSuhallaDesertStormScript,
+E                PIXELS(440), 0, PIXELS(744), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+E            { SPRITE_IODEM, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+E                0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+E            { SCENE_TABLE_END },
+E        };
+E        
+E        struct ActorTemplate gSuhallaDesertSouthActorTemplates[] = {
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED, (s32)gSuhallaDesertStormScript,
+E                PIXELS(216), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 1, (s32)gSuhallaDesertStormScript,
+E                PIXELS(296), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 2, (s32)gSuhallaDesertStormScript,
+E                PIXELS(408), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 3, (s32)gSuhallaDesertFourthStormScript,
+E                PIXELS(376), 0, PIXELS(632), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+E            { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 4, MOVEMENT_TYPE_RESET_ACTION,
+E                0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+E            { SPRITE_IODEM, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+E                0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+E            { SPRITE_STONE_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION,
+E                0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+E            { MARS_DJINNI, FLAG_DJINNI(DJINNI_FLASH), MOVEMENT_TYPE_STAND,
+E                PIXELS(72), 0, PIXELS(696), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+E            {SPRITE_WOMAN_WITH_PURPLE_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+E             PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0},
+E            {SPRITE_STONE_PILLAR, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), MOVEMENT_TYPE_STAND,
+E             PIXELS(456), 0, PIXELS(1176), FACING_SOUTH, TALK_FACING_KEEP, 0},
+E            {SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+E             PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_KEEP, 0},
+E            { SCENE_TABLE_END },
+E        };
+E        
+E        struct ActorTemplate gSuhallaDesertCavesActorTemplates[] = {
+E            { SCENE_TABLE_END },
+E        };
+E        
+E        s32 gSuhallaDesertChaseScript[] = {
+E            SC_CALL(SuhallaDesert_ChaseLeader),
+E            SC_END,
+E        };
+E        
+E        /// The first two scenes' events, in one table. Its exits keep their numbers,
+E        /// since each scene's exit table gives them its own ways out: exit 1 is
+E        /// SUHALLA_DESERT_NORTH_TO_WORLD_MAP in the first and
+E        /// SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_NORTH in the second.
+E        struct Trigger gSuhallaDesertTriggersOther[] = {
+E            {TRIGGER_TALK, ACTOR_OBSERVATORY_MARKER, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), EVENT(Observatory_DesertEnter)},
+E            {TRIGGER_TALK, ACTOR_DESERT_BURGUNDY, FLAG_JEZERA_HEART_DESERT_MET,
+E             EVENT(SuhallaDesert_JezeraHeartExchange)},
+E            {TRIGGER_TALK, ACTOR_DESERT_HEART, FLAG_DARK_HEART_BEATEN,
+E             EVENT(SuhallaDesert_TalkToHeart)},
+E            { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+E            { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+E            { TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3 },
+E        #if !TBS_PATCH_1
+E            { TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4 },
+E        #else
+E            { TRIGGER_EXIT | TRIGGER_FLAG_FACING | FACING_NORTH, 4, CONDITION_ALWAYS, 4 },
+E        #endif
+E            { TRIGGER_STEP, 9, FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA, EVENT(SuhallaDesert_IodemAsksWhetherToPressOn) },
+E            { TRIGGER_STEP, 41, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED, EVENT(SuhallaDesert_CaughtByFirstStorm) },
+E            { TRIGGER_STEP, 42, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 1, EVENT(SuhallaDesert_CaughtBySecondStorm) },
+E            { TRIGGER_STEP, 43, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 2, EVENT(SuhallaDesert_CaughtByThirdStorm) },
+E            { TRIGGER_STEP, 44, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 3, EVENT(SuhallaDesert_CaughtByFourthStorm) },
+E            { TRIGGER_STEP, 45, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 4, EVENT(SuhallaDesert_CaughtByFifthStorm) },
+E            { TRIGGER_STEP, 51, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED, EVENT(SuhallaDesert_CaughtByFirstStorm) },
+E            { TRIGGER_STEP, 52, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 1, EVENT(SuhallaDesert_CaughtBySecondStorm) },
+E            { TRIGGER_STEP, 53, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 2, EVENT(SuhallaDesert_CaughtByThirdStorm) },
+E            { TRIGGER_STEP, 61, FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN, EVENT(SuhallaDesert_FirstStormRises) },
+E            { TRIGGER_STEP, 62, FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN, EVENT(SuhallaDesert_SecondStormRises) },
+E            { TRIGGER_STEP, 63, FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN, EVENT(SuhallaDesert_ThirdStormRises) },
+E            { TRIGGER_STEP, 64, FLAG_SUHALLA_DESERT_FOURTH_SANDSTORM_RISEN, EVENT(SuhallaDesert_FourthStormRises) },
+E            { TRIGGER_STEP, 65, FLAG_SUHALLA_DESERT_FIFTH_SANDSTORM_RISEN, EVENT(SuhallaDesert_FifthStormRises) },
+E            { TRIGGER_STEP, 71, FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN, EVENT(SuhallaDesert_FirstStormRises) },
+E            { TRIGGER_STEP, 72, FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN, EVENT(SuhallaDesert_SecondStormRises) },
+E            { TRIGGER_STEP, 73, FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN, EVENT(SuhallaDesert_ThirdStormRises) },
+E            { TRIGGER_STEP, 54, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 3, EVENT(SuhallaDesert_CaughtByFourthStorm) },
+E            { TRIGGER_STEP, 81, FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_SET_OFF, EVENT(SuhallaDesert_StormGivesChase) },
+E            { TRIGGER_TALK, ACTOR_FLASH, CONDITION_ALWAYS, EVENT(SuhallaDesert_FightFlash) },
+E            { EXAMINE_TRIGGER(EXAMINE_SILENT), TREASURE_SPOT_PSYNERGY_STONE, FLAG_SUHALLA_DESERT_PSYNERGY_STONE, FIND_PSYNERGY_STONE },
+E            { EXAMINE_TRIGGER(EXAMINE_CHEST), 103, FLAG_SUHALLA_DESERT_VIRTUOUS_ARMLET, FIND_ITEM(ITEM_VIRTUOUS_ARMLET) },
+E            { EXAMINE_TRIGGER(EXAMINE_CHEST), 104, FLAG_SUHALLA_DESERT_LUCKY_MEDAL, FIND_ITEM(ITEM_LUCKY_MEDAL) },
+E            { EXAMINE_TRIGGER(EXAMINE_CHEST), 101, FLAG_SUHALLA_DESERT_COOKIE, FIND_ITEM(ITEM_COOKIE) },
+E            { EXAMINE_TRIGGER(EXAMINE_CHEST), 102, FLAG_SUHALLA_DESERT_MIMIC_BEATEN, FIND_MIMIC | 6 },
+E            { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+E            { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM + 1, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+E            { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM + 2, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+E            { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM + 3, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+E            { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM + 4, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+E            { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+E            { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM + 1, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+E            { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM + 2, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+E            { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM + 3, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+E            { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM + 4, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+E            { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, CONDITION_ALWAYS, EVENT(SuhallaDesert_RevealStarts) },
+E            { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_FADES), 0, CONDITION_ALWAYS, EVENT(SuhallaDesert_RevealEnds) },
+E            { TRIGGER_RAISED, RAISED_SANDSTORM_CARRIES_PARTY_AWAY, CONDITION_ALWAYS, EVENT(SuhallaDesert_StormCarriesPartyAway) },
+E            { TRIGGER_RAISED, RAISED_CHASING_SANDSTORM_CATCHES, CONDITION_ALWAYS, EVENT(SuhallaDesert_CaughtByFifthStorm) },
+E            { TRIGGERS_END },
+E        };
+E        // clang-format on
+E        
+E        struct Trigger gSuhallaDesertCavesTriggers[] = {
+E            {TRIGGER_EXIT, 1, CONDITION_ALWAYS,
+E             SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_WEST},
+E            {TRIGGER_EXIT | EXIT_STYLE_STAIRS_UP, 2, CONDITION_ALWAYS, 2},
+E            {TRIGGER_EXIT | EXIT_STYLE_STAIRS_DOWN, 3, CONDITION_ALWAYS, 3},
+E            {TRIGGER_EXIT, 4, CONDITION_ALWAYS,
+E             SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_EAST},
+E            {TRIGGERS_END},
+E        };
+
+tools/qa/test_round364_aja_heart.py:16: AssertionError
+_________________________ test_text_delta_and_forecast _________________________
+
+    def test_text_delta_and_forecast():
+     p='games/tbs/text/en.po';old=at(BASE,p);cur=(ROOT/p).read_text()
+     def records(t):return {m[1]:m[2] for m in re.finditer(r'msgid "(\d+)"\nmsgstr "([^\n]*)"',t)}
+     a,b=records(old),records(cur);assert {i for i in a if a[i]!=b[i]}=={'13567','13568','13574','13594'}
+>    assert set(b)-set(a)=={str(i) for i in range(13626,13632)}
+E    AssertionError: assert {'13626', '13... '13631', ...} == {'13626', '13...630', '13631'}
+E      
+E      Extra items in the left set:
+E      '13638'
+E      '13633'
+E      '13632'
+E      '13640'
+E      '13637'
+E      '13641'
+E      '13634'
+E      '13639'
+E      '13636'
+E      '13635'
+E      
+E      Full diff:
+E        {
+E            '13626',
+E            '13627',
+E            '13628',
+E            '13629',
+E            '13630',
+E            '13631',
+E      +     '13632',
+E      +     '13633',
+E      +     '13634',
+E      +     '13635',
+E      +     '13636',
+E      +     '13637',
+E      +     '13638',
+E      +     '13639',
+E      +     '13640',
+E      +     '13641',
+E        }
+
+tools/qa/test_round367_ash_empyror.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round364_aja_heart.py::test_callback - AssertionError: assert '/// @file\n/...S_END},\n};\n' == '/// @file\n/...S_END},\n};\n'
+  
+  Skipping 45454 identical leading characters in diff, use -v to show
+    ();
+  +   }
+  +   if (GameFlag_Get(FLAG_HEART_KEGARE_SUHALLA_MET)) {
+  +     Event_SetMessageId(MsgHeartKegareDesertRecall);
+  +     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  +     Event_SetMessageId(MsgHeartKegareDesertReply);
+  +     SuhallaDesert_HeartSays();
+      }
+      Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionSearch :
+          MsgWeyardHeartSearch);
+      SuhallaDesert_HeartSays();
+      // Isaac recalls her own investigation only if he heard about the map.
+      // Heart's search serves her survival, not a reconciliation with Isaac.
+      if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY) ||
+          GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+        Event_SetMessageId(MsgWeyardHeartMapLeverageIsaac);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
+        SuhallaDesert_HeartSays();
+      }
+      // Isaac can offer the physical survey findings without betraying Heart's
+      // private return to Kalay. Neither changes her motive or the duel.
+      if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+          GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+        Event_SetMessageId(MsgWeyardSurveyHeartEvidence);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardSurveyHeartReply);
+        SuhallaDesert_HeartSays();
+      }
+      Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionReady :
+          MsgDarkHeartIsaacReady);
+      Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+      // Do not replace an unrelated queued battle or commit a rejected request.
+      if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+          GameFlag_Get(FLAG_LINK_BATTLE)) {
+        Event_End();
+        return;
+      }
+      oldSpecial = gSaveBlock.special;
+      oldMusic = gSaveBlock.battleMusic;
+      Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 3);
+      if (gFieldWork->encounter != FORMATION_HEART_CAMPAIGN) {
+        gFieldWork->encounter = 0;
+        gSaveBlock.special = oldSpecial;
+        gSaveBlock.battleMusic = oldMusic;
+        Event_End();
+        return;
+      }
+      // Only the confirmed encounter may consume a new sequence result.
+      gSaveBlock.sequenceResult = 0;
+      GameFlag_Set(FLAG_DARK_HEART_FOUGHT);
+      gFieldWork->transition =
+          SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+      Event_SetAfterBattleDestination((s32)&SceneId_SuhallaDesertSouth,
+                                      SUHALLA_FROM_HEART_BATTLE);
+      // A defeat goes to the restart point (the last Sanctum).
+      Event_SetDefeatDestination(-1, -1);
+      Battle_SetType(BATTLE_TYPE_SCRIPTED);
+      gSaveBlock.battleMusic = MUS_ASHFALL_HEART;
+      Event_End();
+    }
+    
+    /// After Heart's defeat, she rejects Isaac's explanation, vows revenge,
+    /// then withdraws; the encounter completion flag prevents a repeat.
+    static void SuhallaDesert_HeartAftermath(void) {
+      Event_Start();
+      // Run from the scene's start-up: bring the picture in before anyone speaks.
+      MapGrid_CenterOnFollowedPoint();
+      WaitFrames(1);
+      Event_StartScreenTransition();
+      Event_WaitTransitionFrames();
+      Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+          GameFlag_Get(FLAG_DARK_RIFT_BEATEN)) ?
+          MsgWeyardHeartDesertReunionLost : MsgDarkHeartBeaten);
+      SuhallaDesert_HeartSays();
+      Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+      SuhallaDesert_HeartSays();
+      SuhallaDesert_HeartSays();
+      if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
+        Event_SetMessageId(MsgWeyardHeartAfterDefeatChoice);
+        SuhallaDesert_HeartSays();
+      }
+      Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+      Event_WaitFrames(40);
+      Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_HIDDEN);
+      Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(-64), PIXELS(-64));
+      GameFlag_Set(FLAG_DARK_HEART_BEATEN);
+      GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+      Event_End();
+    }
+    
+    /// Restore Heart only in the southern desert, clear of the Iodem event and storms.
+    static void SuhallaDesert_SetupHeart(void) {
+      GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+      if (GameFlag_Get(FLAG_DARK_HEART_BEATEN)) {
+        GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+        return;
+      }
+      if (!GameFlag_Get(FLAG_COLOSSO_OVER)) {
+        GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+        return;
+      }
+      Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(HEART_X), PIXELS(HEART_Z));
+      Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK);
+      Actor_FaceDirection(ACTOR_DESERT_HEART, FACING_SOUTH, 0);
+      if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) &&
+          !GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) &&
+          !GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
+          Actor_GetById(ACTOR_DESERT_BURGUNDY))
+        Actor_SetPosition(ACTOR_DESERT_BURGUNDY, PIXELS(456), PIXELS(1196));
+      if (GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
+          gSaveBlock.entrance == SUHALLA_FROM_HEART_BATTLE &&
+          gSaveBlock.sequenceResult == 1 &&
+          !GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+        SuhallaDesert_HeartAftermath();
+      } else {
+        // Loss, flight, or a stale test-save flag must permit a retry.
+        GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+      }
+    }
+    
+    s32 Scene_Initialize(void) {
+      struct MapGridScrollAnimView *gridState;
+    
+      if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall ||
+          gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit ||
+          gSaveBlock.sceneId == (s32)&SceneId_ObservatoryAscent ||
+          gSaveBlock.sceneId == (s32)&SceneId_ObservatoryExterior) {
+        Observatory_RestoreSummitPosition();
+        Observatory_Initialize();
+        Sound_PlaySong(MUS_DUNGEON);
+        return 0;
+      }
+      gridState = HEAP_SLOT_BLOCK(HEAP_SLOT_MAP_GRID);
+      ((struct FieldWork *)HEAP_SLOT_BLOCK(HEAP_SLOT_FIELD))->transition =
+          SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_SHAPE);
+      if (FieldGameFlag_GetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT) != 0) {
+        gSaveBlock.movementMode = LEADER_MOVEMENT_AIRBORNE;
+        Task_AddFrame(SuhallaDesert_UpdateCaptureTimer, TASK_PASS_FRAME);
+      }
+      if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertNorth ||
+          gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+        sSuhallaDesertSavedColor = SUHALLA_REVEAL_PALETTE_COLOR;
+        SuhallaDesert_RevealEnds();
+      }
+      if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertNorth) {
+        SuhallaDesert_SetUpFirstMapStorms();
+      } else if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+        SuhallaDesert_SetUpSecondMapStorms();
+        SuhallaDesert_SetupHeart();
+      } else {
+        Sound_PlaySong(SE_STOP_ACTION_SE);
+      }
+      if (gSaveBlock.entrance == ENTRANCE_DEFAULT) {
+        gridState->flags &= ~DISPCNT_BG1_ON;
+      }
+      return 0;
+    }
+    
+    /// The first scene's storms on entry: a doused storm counts as risen, the
+    /// others start small (unless the party is coming back to where it stood), and
+    /// the sand haze is faded in if a storm has risen before.
+    static void SuhallaDesert_SetUpFirstMapStorms(void) {
+      // Trial: sharing the blend tail through an ordinary inline shrinks this
+      // function from 0x144 to 0x138 bytes in tbs-en; retain the original body.
+      struct Actor *actor;
+      s32 stormId;
+      s32 stormAlpha = 0;
+    
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN);
+      }
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 1)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN);
+      }
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 2)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN);
+      }
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 3)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_FOURTH_SANDSTORM_RISEN);
+      }
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 4)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_FIFTH_SANDSTORM_RISEN);
+      }
+      for (stormId = ACTOR_FIRST_SANDSTORM; stormId <= ACTOR_LAST_SANDSTORM;
+           stormId++) {
+        actor = Actor_GetById(stormId);
+        if (actor != 0) {
+          if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+            actor->scaleX = Q16_ONE / 32;
+            actor->scaleY = Q16_ONE / 32;
+          }
+          actor->sprite->flags = 0;
+        }
+      }
+      IO_WRITE_QUEUE_PUSH((u32)&REG_BLDCNT, SUHALLA_DESERT_HAZE_BLEND, IO_WRITE_16);
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN)) {
+        stormAlpha = 16;
+        Scene_QueueMusic(SE_SANDSTORM);
+      }
+      // BLEND_ALPHA(stormAlpha, 16 - stormAlpha), whose operand order compiles
+      // differently.
+      IO_WRITE_QUEUE_PUSH((u32)&REG_BLDALPHA, ((16 - stormAlpha) << 8) | stormAlpha,
+                          IO_WRITE_16);
+    }
+    
+    /// The second scene's storms on entry, as the first scene's; the fourth storm's
+    /// first sprite part takes parameter 10, and once the chasing storm has been
+    /// doused it is gone for good.
+    static void SuhallaDesert_SetUpSecondMapStorms(void) {
+      // Trial: the same blend-tail inline shrinks this function from 0x158 to 0x14c
+      // bytes in tbs-en; retain the original body.
+      struct Actor *actor;
+      struct Sprite *sprite;
+      s32 stormId;
+      s32 stormAlpha = 0;
+    
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN);
+      }
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 1)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN);
+      }
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 2)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN);
+      }
+      for (stormId = ACTOR_FIRST_SANDSTORM; stormId < ACTOR_FOURTH_SANDSTORM;
+           stormId++) {
+        actor = Actor_GetById(stormId);
+        if (actor != 0) {
+          if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+            actor->scaleX = Q16_ONE / 32;
+            actor->scaleY = Q16_ONE / 32;
+          }
+          sprite = actor->sprite;
+          sprite->flags = 0;
+        }
+      }
+      actor = Actor_GetById(ACTOR_FOURTH_SANDSTORM);
+      if (actor != 0) {
+        struct SpriteAnim *part;
+    
+        sprite = actor->sprite;
+        part = sprite->entries[0];
+        if (part != 0) {
+          part->colorMode = 10;
+        }
+        sprite->dirty = 1;
+        sprite->flags = 0;
+      }
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 4)) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_DOUSED);
+      }
+      IO_WRITE_QUEUE_PUSH((u32)&REG_BLDCNT, SUHALLA_DESERT_HAZE_BLEND, IO_WRITE_16);
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN)) {
+        stormAlpha = 16;
+        Scene_QueueMusic(SE_SANDSTORM);
+      }
+      // BLEND_ALPHA(stormAlpha, 16 - stormAlpha), whose operand order compiles
+      // differently.
+      IO_WRITE_QUEUE_PUSH((u32)&REG_BLDALPHA, ((16 - stormAlpha) << 8) | stormAlpha,
+                          IO_WRITE_16);
+    }
+    
+    s32 gFieldEffect_ShortScript[] = {
+        SC_WAIT(1),           SC_LOOP(22, SC_TOP), SC_WAIT(1),
+        SC_POSITION(0, 0, 0), SC_WAIT(1),          SC_RELEASE,
+    };
+    
+    s32 gFieldEffect_MediumScript[] = {
+        SC_WAIT(1),           SC_LOOP(44, SC_TOP), SC_WAIT(1),
+        SC_POSITION(0, 0, 0), SC_WAIT(1),          SC_RELEASE,
+    };
+    
+    s32 gFieldEffect_LongScript[] = {
+        SC_WAIT(1),           SC_LOOP(126, SC_TOP), SC_WAIT(1),
+        SC_POSITION(0, 0, 0), SC_WAIT(1),           SC_RELEASE,
+    };
+    
+    const s32 *gFieldEffect_DurationScripts[] = {
+        gFieldEffect_ShortScript,
+        gFieldEffect_MediumScript,
+        gFieldEffect_LongScript,
+    };
+    
+    s32 gSuhallaDesertStormScript[] = {
+        SC_CALL(SuhallaDesert_ClearActorSpriteAndCollisionFlags),
+        SC_CALL(SuhallaDesert_ToggleActorActive),
+        SC_END,
+    };
+    
+    s32 gSuhallaDesertFourthStormScript[] = {
+        SC_CALL(SuhallaDesert_ClearActorSpriteAndCollisionFlags),
+        SC_CALL(SuhallaDesert_ToggleActorActive),
+        SC_END,
+    };
+    
+    struct SceneEntrance gSuhallaDesertEntrancesOther[] = {
+        {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 256, 0, 100, FACING_SOUTH, 0, -1, -1,
+         -1, -1, 0},
+        {SCENE_TABLE_END},
+    };
+    
+    struct SceneEntrance gSuhallaDesertNorthEntrances[] = {
+        {SUHALLA_DESERT_NORTH_FROM_WORLD_MAP, CONDITION_ALWAYS, 264, 0, 56,
+         FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+        {SUHALLA_DESERT_NORTH_FROM_SUHALLA_DESERT_SOUTH, CONDITION_ALWAYS, 24, 0,
+         936, FACING_EAST, 0, -1, -1, -1, -1, 0},
+        {SCENE_TABLE_END},
+    };
+    
+    struct SceneEntrance gSuhallaDesertSouthEntrances[] = {
+        {SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_NORTH, CONDITION_ALWAYS, 488, 0,
+         456, FACING_WEST, 0, -1, -1, -1, -1, 0},
+        {SUHALLA_DESERT_SOUTH_FROM_WORLD_MAP, CONDITION_ALWAYS, 488, 0, 1208,
+         FACING_WEST, 0, -1, -1, -1, -1, 0},
+        {SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_EAST, CONDITION_ALWAYS, 440,
+         0, 624, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+        {SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_WEST, CONDITION_ALWAYS, 56,
+         0, 624, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+        {SUHALLA_FROM_HEART_BATTLE, CONDITION_ALWAYS, HEART_X, 0, HEART_RETURN_Z,
+         FACING_NORTH, 0, -1, -1, -1, -1, 0},
+        {6, CONDITION_ALWAYS, 456, 0, 1192, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+        {SCENE_TABLE_END},
+    };
+    
+    struct SceneEntrance gSuhallaDesertCavesEntrances[] = {
+        {SUHALLA_DESERT_CAVES_FROM_SUHALLA_DESERT_SOUTH_WEST, CONDITION_ALWAYS, 72,
+         0, 248, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+        {SUHALLA_DESERT_CAVES_WEST_FROM_EAST, CONDITION_ALWAYS, 440, 0, 152,
+         FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+        {SUHALLA_DESERT_CAVES_EAST_FROM_WEST, CONDITION_ALWAYS, 632, 0, 152,
+         FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+        {SUHALLA_DESERT_CAVES_FROM_SUHALLA_DESERT_SOUTH_EAST, CONDITION_ALWAYS, 648,
+         0, 280, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+        {SCENE_TABLE_END},
+    };
+    
+    u32 gSuhallaDesertExits[] = {
+        SCENE_EXITS(SuhallaDesertNorth),
+        SCENE_EXIT(SUHALLA_DESERT_NORTH_TO_WORLD_MAP, WorldMap,
+                   WORLD_MAP_FROM_SUHALLA_DESERT_NORTH),
+        SCENE_EXIT(SUHALLA_DESERT_NORTH_TO_SUHALLA_DESERT_SOUTH, SuhallaDesertSouth,
+                   SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_NORTH),
+        SCENE_EXITS(SuhallaDesertSouth),
+        SCENE_EXIT(SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_NORTH, SuhallaDesertNorth,
+                   SUHALLA_DESERT_NORTH_FROM_SUHALLA_DESERT_SOUTH),
+        SCENE_EXIT(SUHALLA_DESERT_SOUTH_TO_WORLD_MAP, WorldMap,
+                   WORLD_MAP_FROM_SUHALLA_DESERT_SOUTH),
+        SCENE_EXIT(SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_CAVES_EAST,
+                   SuhallaDesertCaves,
+                   SUHALLA_DESERT_CAVES_FROM_SUHALLA_DESERT_SOUTH_EAST),
+        SCENE_EXIT(SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_CAVES_WEST,
+                   SuhallaDesertCaves,
+                   SUHALLA_DESERT_CAVES_FROM_SUHALLA_DESERT_SOUTH_WEST),
+        SCENE_EXITS(SuhallaDesertCaves),
+        SCENE_EXIT(SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_WEST,
+                   SuhallaDesertSouth,
+                   SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_WEST),
+        SCENE_EXIT(SUHALLA_DESERT_CAVES_WEST_TO_EAST, SuhallaDesertCaves,
+                   SUHALLA_DESERT_CAVES_EAST_FROM_WEST),
+        SCENE_EXIT(SUHALLA_DESERT_CAVES_EAST_TO_WEST, SuhallaDesertCaves,
+                   SUHALLA_DESERT_CAVES_WEST_FROM_EAST),
+        SCENE_EXIT(SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_EAST,
+                   SuhallaDesertSouth,
+                   SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_EAST),
+        SCENE_EXITS(ObservatoryExterior),
+        SCENE_EXIT(1, WorldMap, WORLD_MAP_FROM_OBSERVATORY),
+        SCENE_EXIT(2, ObservatoryHall, 1),
+        SCENE_EXITS(ObservatoryHall),
+        SCENE_EXIT(1, ObservatoryExterior, 2),
+        SCENE_EXIT(2, ObservatoryAscent, 1),
+        SCENE_EXITS(ObservatoryAscent),
+        SCENE_EXIT(1, ObservatoryHall, 2),
+        SCENE_EXIT(2, ObservatorySummit, 1),
+        SCENE_EXITS(ObservatorySummit),
+        SCENE_EXIT(1, ObservatoryAscent, 2),
+        SCENE_EXITS_END,
+    };
+    
+    struct ActorTemplate gSuhallaDesertActorTemplatesOther[] = {
+        {SCENE_TABLE_END},
+    };
+    
+    // clang-format off
+    struct ActorTemplate gSuhallaDesertNorthActorTemplates[] = {
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED, (s32)gSuhallaDesertStormScript,
+            PIXELS(56), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 1, (s32)gSuhallaDesertStormScript,
+            PIXELS(456), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 2, (s32)gSuhallaDesertStormScript,
+            PIXELS(120), 0, PIXELS(712), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 3, (s32)gSuhallaDesertStormScript,
+            PIXELS(264), 0, PIXELS(712), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 4, (s32)gSuhallaDesertStormScript,
+            PIXELS(440), 0, PIXELS(744), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+        { SPRITE_IODEM, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+            0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        { SCENE_TABLE_END },
+    };
+    
+    struct ActorTemplate gSuhallaDesertSouthActorTemplates[] = {
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED, (s32)gSuhallaDesertStormScript,
+            PIXELS(216), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 1, (s32)gSuhallaDesertStormScript,
+            PIXELS(296), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 2, (s32)gSuhallaDesertStormScript,
+            PIXELS(408), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 3, (s32)gSuhallaDesertFourthStormScript,
+            PIXELS(376), 0, PIXELS(632), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        { SPRITE_SANDSTORM, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 4, MOVEMENT_TYPE_RESET_ACTION,
+            0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        { SPRITE_IODEM, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+            0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        { SPRITE_STONE_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION,
+            0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        { MARS_DJINNI, FLAG_DJINNI(DJINNI_FLASH), MOVEMENT_TYPE_STAND,
+            PIXELS(72), 0, PIXELS(696), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+        {SPRITE_WOMAN_WITH_PURPLE_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+         PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0},
+        {SPRITE_STONE_PILLAR, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), MOVEMENT_TYPE_STAND,
+         PIXELS(456), 0, PIXELS(1176), FACING_SOUTH, TALK_FACING_KEEP, 0},
+        {SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+         PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_KEEP, 0},
+        { SCENE_TABLE_END },
+    };
+    
+    struct ActorTemplate gSuhallaDesertCavesActorTemplates[] = {
+        { SCENE_TABLE_END },
+    };
+    
+    s32 gSuhallaDesertChaseScript[] = {
+        SC_CALL(SuhallaDesert_ChaseLeader),
+        SC_END,
+    };
+    
+    /// The first two scenes' events, in one table. Its exits keep their numbers,
+    /// since each scene's exit table gives them its own ways out: exit 1 is
+    /// SUHALLA_DESERT_NORTH_TO_WORLD_MAP in the first and
+    /// SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_NORTH in the second.
+    struct Trigger gSuhallaDesertTriggersOther[] = {
+        {TRIGGER_TALK, ACTOR_OBSERVATORY_MARKER, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), EVENT(Observatory_DesertEnter)},
+        {TRIGGER_TALK, ACTOR_DESERT_BURGUNDY, FLAG_JEZERA_HEART_DESERT_MET,
+         EVENT(SuhallaDesert_JezeraHeartExchange)},
+        {TRIGGER_TALK, ACTOR_DESERT_HEART, FLAG_DARK_HEART_BEATEN,
+         EVENT(SuhallaDesert_TalkToHeart)},
+        { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+        { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+        { TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3 },
+    #if !TBS_PATCH_1
+        { TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4 },
+    #else
+        { TRIGGER_EXIT | TRIGGER_FLAG_FACING | FACING_NORTH, 4, CONDITION_ALWAYS, 4 },
+    #endif
+        { TRIGGER_STEP, 9, FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA, EVENT(SuhallaDesert_IodemAsksWhetherToPressOn) },
+        { TRIGGER_STEP, 41, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED, EVENT(SuhallaDesert_CaughtByFirstStorm) },
+        { TRIGGER_STEP, 42, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 1, EVENT(SuhallaDesert_CaughtBySecondStorm) },
+        { TRIGGER_STEP, 43, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 2, EVENT(SuhallaDesert_CaughtByThirdStorm) },
+        { TRIGGER_STEP, 44, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 3, EVENT(SuhallaDesert_CaughtByFourthStorm) },
+        { TRIGGER_STEP, 45, FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED + 4, EVENT(SuhallaDesert_CaughtByFifthStorm) },
+        { TRIGGER_STEP, 51, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED, EVENT(SuhallaDesert_CaughtByFirstStorm) },
+        { TRIGGER_STEP, 52, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 1, EVENT(SuhallaDesert_CaughtBySecondStorm) },
+        { TRIGGER_STEP, 53, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 2, EVENT(SuhallaDesert_CaughtByThirdStorm) },
+        { TRIGGER_STEP, 61, FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN, EVENT(SuhallaDesert_FirstStormRises) },
+        { TRIGGER_STEP, 62, FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN, EVENT(SuhallaDesert_SecondStormRises) },
+        { TRIGGER_STEP, 63, FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN, EVENT(SuhallaDesert_ThirdStormRises) },
+        { TRIGGER_STEP, 64, FLAG_SUHALLA_DESERT_FOURTH_SANDSTORM_RISEN, EVENT(SuhallaDesert_FourthStormRises) },
+        { TRIGGER_STEP, 65, FLAG_SUHALLA_DESERT_FIFTH_SANDSTORM_RISEN, EVENT(SuhallaDesert_FifthStormRises) },
+        { TRIGGER_STEP, 71, FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN, EVENT(SuhallaDesert_FirstStormRises) },
+        { TRIGGER_STEP, 72, FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN, EVENT(SuhallaDesert_SecondStormRises) },
+        { TRIGGER_STEP, 73, FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN, EVENT(SuhallaDesert_ThirdStormRises) },
+        { TRIGGER_STEP, 54, FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED + 3, EVENT(SuhallaDesert_CaughtByFourthStorm) },
+        { TRIGGER_STEP, 81, FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_SET_OFF, EVENT(SuhallaDesert_StormGivesChase) },
+        { TRIGGER_TALK, ACTOR_FLASH, CONDITION_ALWAYS, EVENT(SuhallaDesert_FightFlash) },
+        { EXAMINE_TRIGGER(EXAMINE_SILENT), TREASURE_SPOT_PSYNERGY_STONE, FLAG_SUHALLA_DESERT_PSYNERGY_STONE, FIND_PSYNERGY_STONE },
+        { EXAMINE_TRIGGER(EXAMINE_CHEST), 103, FLAG_SUHALLA_DESERT_VIRTUOUS_ARMLET, FIND_ITEM(ITEM_VIRTUOUS_ARMLET) },
+        { EXAMINE_TRIGGER(EXAMINE_CHEST), 104, FLAG_SUHALLA_DESERT_LUCKY_MEDAL, FIND_ITEM(ITEM_LUCKY_MEDAL) },
+        { EXAMINE_TRIGGER(EXAMINE_CHEST), 101, FLAG_SUHALLA_DESERT_COOKIE, FIND_ITEM(ITEM_COOKIE) },
+        { EXAMINE_TRIGGER(EXAMINE_CHEST), 102, FLAG_SUHALLA_DESERT_MIMIC_BEATEN, FIND_MIMIC | 6 },
+        { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+        { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM + 1, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+        { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM + 2, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+        { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM + 3, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+        { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_FIRST_SANDSTORM + 4, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseCastAtStorm) },
+        { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+        { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM + 1, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+        { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM + 2, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+        { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM + 3, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+        { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_FIRST_SANDSTORM + 4, IF_FLAG_SET(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM), EVENT(SuhallaDesert_DouseStorm) },
+        { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, CONDITION_ALWAYS, EVENT(SuhallaDesert_RevealStarts) },
+        { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_FADES), 0, CONDITION_ALWAYS, EVENT(SuhallaDesert_RevealEnds) },
+        { TRIGGER_RAISED, RAISED_SANDSTORM_CARRIES_PARTY_AWAY, CONDITION_ALWAYS, EVENT(SuhallaDesert_StormCarriesPartyAway) },
+        { TRIGGER_RAISED, RAISED_CHASING_SANDSTORM_CATCHES, CONDITION_ALWAYS, EVENT(SuhallaDesert_CaughtByFifthStorm) },
+        { TRIGGERS_END },
+    };
+    // clang-format on
+    
+    struct Trigger gSuhallaDesertCavesTriggers[] = {
+        {TRIGGER_EXIT, 1, CONDITION_ALWAYS,
+         SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_WEST},
+        {TRIGGER_EXIT | EXIT_STYLE_STAIRS_UP, 2, CONDITION_ALWAYS, 2},
+        {TRIGGER_EXIT | EXIT_STYLE_STAIRS_DOWN, 3, CONDITION_ALWAYS, 3},
+        {TRIGGER_EXIT, 4, CONDITION_ALWAYS,
+         SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_EAST},
+        {TRIGGERS_END},
+    };
+FAILED tools/qa/test_round367_ash_empyror.py::test_text_delta_and_forecast - AssertionError: assert {'13626', '13... '13631', ...} == {'13626', '13...630', '13631'}
+  
+  Extra items in the left set:
+  '13638'
+  '13633'
+  '13632'
+  '13640'
+  '13637'
+  '13641'
+  '13634'
+  '13639'
+  '13636'
+  '13635'
+  
+  Full diff:
+    {
+        '13626',
+        '13627',
+        '13628',
+        '13629',
+        '13630',
+        '13631',
+  +     '13632',
+  +     '13633',
+  +     '13634',
+  +     '13635',
+  +     '13636',
+  +     '13637',
+  +     '13638',
+  +     '13639',
+  +     '13640',
+  +     '13641',
+    }
+2 failed, 37 passed in 1.77s

@@ -1,0 +1,170 @@
+{
+  "name": "round191-medical-deliver",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      200,
+      284
+    ],
+    "flags": [
+      "0xb18",
+      "0xb13",
+      "0xb14",
+      "0xb15",
+      "0xb46",
+      "0xb8b",
+      "0xb47",
+      "0xb8c",
+      "0xb8d"
+    ],
+    "clear": [
+      "0xb8e",
+      "0xb95",
+      "0xb40"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb8d": 1,
+          "0xb8e": 0
+        },
+        "coins": 100,
+        "item_count": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "shots": true,
+      "reject_menu": true,
+      "pre": "RIGHT"
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb8d": 1,
+          "0xb8e": 0
+        },
+        "coins": 100,
+        "item_count": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb8d": 1,
+          "0xb8e": 1
+        },
+        "coins": 200,
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb8d",
+          "0xb8e"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "flags": {
+          "0xb8d": 1,
+          "0xb8e": 1
+        },
+        "coins": 200
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "shots": true,
+      "reject_menu": true,
+      "pre": "RIGHT",
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb8d": 1,
+          "0xb8e": 1,
+          "0xb95": 0
+        },
+        "coins": 200,
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    }
+  ]
+}

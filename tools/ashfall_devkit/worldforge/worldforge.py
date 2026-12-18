@@ -195,7 +195,14 @@ def main():
     s.add_argument('--index', type=int, default=0)
     s.add_argument('--seed', type=int, default=0)
     s.set_defaults(func=cmd_tile)
+    s = sub.add_parser('sites', help='read-only site review against current authored table')
+    s.add_argument('plan', type=Path)
+    s.add_argument('--clearance', type=int, default=8)
+    s.set_defaults(func=None)
     a = p.parse_args()
+    if a.func is None:
+        from sites import main as site_main
+        return site_main([str(a.plan), '--clearance', str(a.clearance)])
     if a.reference is None:
         from reference import stock_reference
         a.reference = stock_reference()
@@ -207,4 +214,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

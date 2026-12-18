@@ -1,0 +1,261 @@
+{
+  "scenario": "R358 Lamakan fallback",
+  "rom_sha256": "c29100c22a4a46785c1756c42b09a6e815930284b4a54429761ed6e207e1c7ed",
+  "elf_sha256": "dfd312132e3b81caf09dd528de40a593bb3f574875858e289ba59a4918d83e7a",
+  "scenario_sha256": "fc96f5fab77ea334bd9bc06704eb18589c98fba783b34a46818b8ef0068dd659",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertManticore",
+    "entrance": 3,
+    "xz": [
+      168,
+      248
+    ],
+    "flags": [
+      "0x881",
+      "0xa20",
+      "0x3",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8b9",
+      "0x90a",
+      "0xa07",
+      "0xbc0"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x8b9": 0,
+            "0xbc0": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8b9": 0,
+          "0xbc0": 0
+        },
+        "scene": 91,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 603,
+        "x": 168.0,
+        "y": -32.0,
+        "z": 248.0,
+        "facing": 49152,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.35,
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 91,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 744,
+        "x": 168.0,
+        "y": -32.0,
+        "z": 248.0,
+        "facing": 49152,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 268
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "first"
+      },
+      "file": "first.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "until": {
+          "flags": {
+            "0x8b9": 1
+          }
+        },
+        "max": 30,
+        "wait": 1.0,
+        "hold": 0.15,
+        "shots": true
+      },
+      "presses": 8
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 6,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x8b9": 1,
+            "0xbc0": 0,
+            "0x90a": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8b9": 1,
+          "0x90a": 0,
+          "0xbc0": 0
+        },
+        "scene": 91,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 1319,
+        "x": 168.0,
+        "y": -32.0,
+        "z": 248.0,
+        "facing": 49152,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "complete"
+      },
+      "file": "complete.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall-r349/tools/ashfall_devkit/runner/scenarios/round358-lamakan-0.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 91,
+    "entrance": 3,
+    "sequence_result": 1,
+    "frame": 557,
+    "x": 168.0,
+    "y": -32.0,
+    "z": 248.0,
+    "facing": 16384,
+    "coins": 1033,
+    "hpMax": 120,
+    "ppMax": 29,
+    "hp": 74,
+    "pp": 5,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 8,
+    "state": {
+      "flags": {},
+      "scene": 91,
+      "entrance": 3,
+      "sequence_result": 1,
+      "frame": 1319,
+      "x": 168.0,
+      "y": -32.0,
+      "z": 248.0,
+      "facing": 49152,
+      "coins": 1033,
+      "hpMax": 120,
+      "ppMax": 29,
+      "hp": 74,
+      "pp": 5,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "96a7abd784a93b39153807089e42e32d686268b1c3e623bdc056222fd2f77f29",
+    "inputs": 48
+  }
+}

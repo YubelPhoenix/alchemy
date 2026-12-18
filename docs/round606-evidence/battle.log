@@ -1,0 +1,71 @@
+........................................................................ [ 48%]
+...................................FFF.................................. [ 97%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+____________________________ test_original_function ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-29/test_original_function0')
+
+    def test_original_function(tmp_path):
+>       ids,_,_=s.policy();raw=s.CALC.read_text()
+                ^^^^^^^^^^
+
+tools/ashfall_devkit/battleforge/test_status_hit.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def policy():
+        text=CALC.read_text(); enum=UNIT.read_text().split('enum AbilityEffect {',1)[1].split('};',1)[0]
+        ids={k:int(v) for k,v in re.findall(r'ABILITY_EFFECT_(\w+)\s*=\s*(\d+)',enum)}
+>       if sorted(ids.values())!=list(range(70)):raise ValueError('native effect enum changed')
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: native effect enum changed
+
+tools/ashfall_devkit/battleforge/status_hit.py:22: ValueError
+______________________ test_refusal_does_not_consume_seed ______________________
+
+    def test_refusal_does_not_consume_seed():
+        for effect in ('CURE_POISON','RESTORE','CURE_ALL','REVIVE'):
+>           r=s.review(contract(effect=effect));assert not r['hit'] and r['rng_calls']==0 and r['seed_after']==0
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/battleforge/test_status_hit.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/battleforge/status_hit.py:43: in review
+    ids,rates,falloff=policy();effect=c['effect'];target=c['target'];weak=c['weak_effects']
+                      ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def policy():
+        text=CALC.read_text(); enum=UNIT.read_text().split('enum AbilityEffect {',1)[1].split('};',1)[0]
+        ids={k:int(v) for k,v in re.findall(r'ABILITY_EFFECT_(\w+)\s*=\s*(\d+)',enum)}
+>       if sorted(ids.values())!=list(range(70)):raise ValueError('native effect enum changed')
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: native effect enum changed
+
+tools/ashfall_devkit/battleforge/status_hit.py:22: ValueError
+_____________ test_fourth_weakness_ignored_and_negative_truncation _____________
+
+    def test_fourth_weakness_ignored_and_negative_truncation():
+>       c=contract(weak_effects=['NONE']*3+['VENOM'],distance=1,caster_level=0,target_level=15,target=dict.fromkeys(s.FIELDS,0)|{'luck':99,'hp':100});r=s.review(c);assert r['score']==-137 and r['threshold']==-82
+                                                                                                                                                        ^^^^^^^^^^^
+
+tools/ashfall_devkit/battleforge/test_status_hit.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/battleforge/status_hit.py:43: in review
+    ids,rates,falloff=policy();effect=c['effect'];target=c['target'];weak=c['weak_effects']
+                      ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def policy():
+        text=CALC.read_text(); enum=UNIT.read_text().split('enum AbilityEffect {',1)[1].split('};',1)[0]
+        ids={k:int(v) for k,v in re.findall(r'ABILITY_EFFECT_(\w+)\s*=\s*(\d+)',enum)}
+>       if sorted(ids.values())!=list(range(70)):raise ValueError('native effect enum changed')
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: native effect enum changed
+
+tools/ashfall_devkit/battleforge/status_hit.py:22: ValueError
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/battleforge/test_status_hit.py::test_original_function - ValueError: native effect enum changed
+FAILED tools/ashfall_devkit/battleforge/test_status_hit.py::test_refusal_does_not_consume_seed - ValueError: native effect enum changed
+FAILED tools/ashfall_devkit/battleforge/test_status_hit.py::test_fourth_weakness_ignored_and_negative_truncation - ValueError: native effect enum changed
+3 failed, 144 passed in 40.07s

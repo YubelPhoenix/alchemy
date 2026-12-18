@@ -344,7 +344,11 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   }
   Actor_FaceActor(ACTOR_WEYARD_HEART_EARLY, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_EARLY, ACTOR_PARTY_LEADER, 0);
-  Event_SetMessageId(MsgWeyardEarlyHeart1);
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET)) {
+    Event_SetMessageId(MsgWeyardImilHeartRecall);
+  } else {
+    Event_SetMessageId(MsgWeyardEarlyHeart1);
+  }
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_EARLY, 0, 20);
   Portrait_CloseWindow(0);
@@ -352,11 +356,19 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
-  Event_SetMessageId(MsgWeyardEarlyMystery1);
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET)) {
+    Event_SetMessageId(MsgWeyardImilMysteryRecall);
+  } else {
+    Event_SetMessageId(MsgWeyardEarlyMystery1);
+  }
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
-  Event_SetMessageId(MsgWeyardEarlyPairIsaac);
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET)) {
+    Event_SetMessageId(MsgWeyardImilIsaacRecall);
+  } else {
+    Event_SetMessageId(MsgWeyardEarlyPairIsaac);
+  }
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyHeart2);
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);

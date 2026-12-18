@@ -1,0 +1,14 @@
+{
+ "status": "unverified",
+ "summary": {
+  "sdk_settlement_benchmark": [
+   "outdoor_furnishing",
+   "layered_boundary",
+   "settlement_composition",
+   "islands",
+   "island_provenance",
+   "block_topology"
+  ]
+ },
+ "flags": "not_applicable"
+}

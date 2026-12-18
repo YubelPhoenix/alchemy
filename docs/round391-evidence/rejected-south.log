@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 306, in main
+    r=capture(a,json.loads(Path(a.plan).read_text()),json.loads(Path(a.route).read_text()),json.loads(Path(a.scenario).read_text()))
+  File "/tmp/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 233, in capture
+    validate_replay_route(route,scenario,dict(scenario_sha256=scsha))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall/tools/ashfall_devkit/runner/ashfall_runner.py", line 33, in validate_replay_route
+    require(route.get('scenario_sha256') == identity.get('scenario_sha256'), 'scenario identity')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall/tools/ashfall_devkit/runner/ashfall_runner.py", line 31, in require
+    if not ok: raise Fail('invalid replay route: ' + message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ashfall_runner.Fail: invalid replay route: scenario identity

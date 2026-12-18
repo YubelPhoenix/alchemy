@@ -1,0 +1,317 @@
+{
+  "name": "Imil_KegareGlimpse",
+  "doc": "Concealed early Kegare encounter; west approach staging contract. Mogall remains first visible mimicry.",
+  "actors": [
+    "ACTOR_WEYARD_KEGARE_IMIL",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_KEGARE_IMIL_GLIMPSE",
+  "beats": [
+    {
+      "camera": [
+        356,
+        448
+      ]
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_IMIL",
+      "dir": "EAST",
+      "frames": 8
+    },
+    {
+      "walk": "ACTOR_WEYARD_KEGARE_IMIL",
+      "to": [
+        376,
+        440
+      ],
+      "speed": 1
+    },
+    {
+      "wait": 6
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_IMIL",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_IMIL",
+      "msg": "MsgKegareImilWatch",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_KEGARE_IMIL",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgKegareImilIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_IMIL",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_IMIL",
+      "msg": "MsgKegareImilQuestion",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_KEGARE_IMIL",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgKegareImilIsaacReply",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_IMIL",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_IMIL",
+      "msg": "MsgKegareImilExit",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_IMIL",
+      "dir": "EAST",
+      "frames": 12
+    },
+    {
+      "walk": "ACTOR_WEYARD_KEGARE_IMIL",
+      "to": [
+        384,
+        440
+      ],
+      "speed": 1
+    },
+    {
+      "wait": 12
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "map": "Field_Map051",
+  "staging": {
+    "positions": {
+      "ACTOR_WEYARD_KEGARE_IMIL": [
+        352,
+        440
+      ],
+      "ACTOR_PARTY_LEADER": [
+        334,
+        440
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "5": [
+        300,
+        405,
+        410,
+        470
+      ],
+      "7": [
+        300,
+        405,
+        410,
+        470
+      ],
+      "9": [
+        300,
+        405,
+        410,
+        470
+      ],
+      "11": [
+        300,
+        405,
+        410,
+        470
+      ],
+      "13": [
+        300,
+        405,
+        410,
+        470
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_WEYARD_KEGARE_IMIL": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "2": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_IMIL",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "5": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_IMIL",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ]
+        ]
+      },
+      "7": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_IMIL",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -80,
+            0,
+            -36,
+            40
+          ]
+        ]
+      },
+      "9": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_IMIL",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ]
+        ]
+      },
+      "11": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_IMIL",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -80,
+            0,
+            -36,
+            40
+          ]
+        ]
+      },
+      "13": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_IMIL",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ]
+        ]
+      },
+      "15": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_IMIL",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  }
+}

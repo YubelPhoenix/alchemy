@@ -1,0 +1,136 @@
+{
+  "name": "round172-mystery-returning-victory",
+  "note": "Strengthened diagnostic party; real battle victory, revised aftermath and persistence; not representative balance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VenusLighthouseEntry",
+    "entrance": 0,
+    "xz": [
+      88,
+      248
+    ],
+    "flags": [
+      "0x950",
+      "0x96f",
+      "0x9b7",
+      "0x981",
+      "0xb1c",
+      "0xb1d",
+      "0xa22",
+      "0xa23",
+      "0xa0e"
+    ],
+    "clear": [
+      "0x8db",
+      "0xa0b",
+      "0x8dc"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_VenusLighthouseEntry",
+        "dialogue": "closed",
+        "flags": {
+          "0xb1c": 1,
+          "0xb1d": 1,
+          "0x8db": 0,
+          "0xa0b": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.05,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "max": 100,
+      "wait": 0.8,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 395,
+        "flags": {
+          "0xa0b": 1,
+          "0x8db": 0,
+          "0xb1c": 1,
+          "0xb1d": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "mystery-entry"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 0.5
+      }
+    },
+    {
+      "shot": "aftermath-start"
+    },
+    {
+      "until": {
+        "scene": "SceneId_VenusLighthouseEntry",
+        "flags": {
+          "0xa0b": 0,
+          "0x8db": 1
+        },
+        "dialogue": "closed"
+      },
+      "max": 120,
+      "wait": 0.85,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "shot": "after-victory"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa0b",
+          "0x8db"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VenusLighthouseEntry",
+        "flags": {
+          "0xa0b": 0,
+          "0x8db": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "after-continue"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "error": null,
+  "stages": [
+    0,
+    3
+  ],
+  "holds": {
+    "earned": [
+      600,
+      600
+    ],
+    "continued": [
+      600,
+      600
+    ]
+  }
+}

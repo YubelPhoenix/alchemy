@@ -1,0 +1,80 @@
+{
+  "name": "Tolbi_SarahAjaExchange",
+  "doc": "Optional encounter when Sarah has verified the passenger lead and Aja has completed her dock negotiations.",
+  "actors": [
+    "ACTOR_TOLBI_AJA",
+    "ACTOR_TOLBI_SARAH",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        248,
+        336
+      ]
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_TOLBI_AJA",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_TOLBI_AJA",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahAjaQuestion"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_AJA",
+      "msg": "MsgAjaSarahAnswer"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahAjaDemand"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_AJA",
+      "msg": "MsgAjaSarahWarning"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahAjaResolve"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "walk": "ACTOR_TOLBI_AJA",
+      "to": [
+        264,
+        440
+      ]
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "camera": [
+        232,
+        336
+      ]
+    }
+  ]
+}

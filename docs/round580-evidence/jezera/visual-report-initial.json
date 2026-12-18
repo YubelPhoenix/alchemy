@@ -1,0 +1,6 @@
+{
+  "status": "unverified",
+  "reason": "visual checkpoint is not a native 240x160 frame",
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated"
+}

@@ -528,12 +528,16 @@ s32 BattleStaging_RunAttack(struct BattleTurn *plan, s32 mode) {
   Unit_GetFar(work.effect.targets[0]);
   critical = plan->targetCritical[0];
   missed = plan->targetMultiplier[0] == 0;
+  if (Unit_GetFar(work.effect.targets[0])->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE)
+    missed = 0;
 
   // The run up: as long as the attacker's POSE_LEAP, with its class's hop
   // height (16.16).
   animation = GetMotionRecord(BattleObject_Get(plan->unitId)->actor, 0);
   frames =
-      SpriteAnim_SumCommandLengthsFar(animation->entries[0]->animationId, 2, 1);
+      IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(work.effect.user)->id)
+          ? ASHFALL_SWORD_LEAP_FRAMES
+          : SpriteAnim_SumCommandLengthsFar(animation->entries[0]->animationId, 2, 1);
   BattleMotion_ApproachTarget(work.effect.user, work.effect.targets[0], frames,
                               BattleSprite_GetAttackHop(unit->id) << 16);
   Actor_SetAnimationSpeedFar(BattleObject_Get(work.effect.user)->actor, 16);
@@ -671,7 +675,9 @@ UNUSED s32 BattleStaging_RunPlainAttack(struct BattleTurn *input, s32 flags) {
   missed = flags & 2;
   animation = GetMotionRecord(BattleObject_Get(savedInput->unitId)->actor, 0);
   frames =
-      SpriteAnim_SumCommandLengthsFar(animation->entries[0]->animationId, 2, 1);
+      IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(work.effect.user)->id)
+          ? ASHFALL_SWORD_LEAP_FRAMES
+          : SpriteAnim_SumCommandLengthsFar(animation->entries[0]->animationId, 2, 1);
   BattleMotion_ApproachTarget(work.effect.user, savedInput->targetIds[0],
                               frames, 0);
   Actor_SetAnimationSpeedFar(BattleObject_Get(work.effect.user)->actor, 16);
@@ -933,7 +939,7 @@ s32 BattleStaging_RunPsynergyCast(struct BattleTurn *plan, s32 mode) {
   /* Aja's three stock rush/burst techniques have their own approach and
    * strike choreography. Do not play a spellcast before that motion. */
   if ((mode & CAST_ENEMY) &&
-      Unit_GetFar(plan->unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA &&
+      IS_AJA_ENEMY(Unit_GetFar(plan->unitId)->id) &&
       (plan->abilityId == 0x1c8 || plan->abilityId == 0x1d4 ||
        plan->abilityId == 0x1d7)) {
     Actor_SelectAnimationFar(object, POSE_STANDING);
@@ -984,6 +990,10 @@ s32 BattleStaging_RunPsynergyCast(struct BattleTurn *plan, s32 mode) {
       BattleBackground_RestorePalette();
     }
     BattlePlayback_WaitForReady();
+    // Sword techniques can end in a held strike away from the anchor.
+    // Return before changing to idle, which would discard the leap pose.
+    if (IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(work.effect.user)->id))
+      BattleMotion_ReturnToSpot(work.effect.user);
     Actor_SelectAnimationFar(object, POSE_STANDING);
     for (targetIndex = 0; targetIndex != work.effect.targetCount; targetIndex++)
       BattleMotion_ReturnToSpot(work.effect.targets[targetIndex]);

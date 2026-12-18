@@ -1,0 +1,54 @@
+{
+  "name": "R497 grate-treatment",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      568,
+      248
+    ],
+    "flags": [
+      "0xbb9",
+      "0xbd0",
+      "0xbd1",
+      "0xbd2",
+      "0xbd3"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention"
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "walk_to": [
+        584,
+        248
+      ],
+      "tol": 3,
+      "budget": 35,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "shot": "center"
+    },
+    {
+      "walk_to": [
+        600,
+        248
+      ],
+      "tol": 3,
+      "budget": 35,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "shot": "beyond"
+    }
+  ]
+}

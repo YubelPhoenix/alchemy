@@ -1,0 +1,547 @@
+{
+  "identity": {
+    "rom": "0f68ec0255a51a146952d6d9856293efb23ffe2678f657c044e9bcb40fce2002",
+    "elf": "9222b71f566f2b6c8e17191e8e07a967927c8e331e11c25a33960652e6cfded9",
+    "save": "923780f6e9d6079011f4146d2f1bf38c6cd2733ae7909664f16d1ff1c60ccdd6",
+    "plan": "2afccc9bb4fb461299cb12ad9b66dcf4fa609fc098308fbb0a89ff29acad6294",
+    "route": "fbcf762ef89247775d00e02604b0ff02623b7bd8b595161d7e66eb9463b3f88d",
+    "scenario": "36cbd6764ef67a6611a91000617bc23209abc7c91ee0961704d9df060a912207"
+  },
+  "actor_bindings_sha256": "25974b55982ffb32f19158d8aecda6a23dcddeb7f82a45f11a0d03b6fbb8c920",
+  "catalogue_sha256": "b6514d7bec6b0adf31c909ef74f84a27a6ef3f640934d12d10ad54fb69e6a71b",
+  "host_sha256": "4f5b5ea8d5ecefcc1f95dd39080041d90bd8473f292fed4c3750451d37546e56",
+  "reviewer_sha256": "cf1c3b0ea4bb939fb667cda087048e4f279946127ce7f8a6a0cca4a131af14c9",
+  "actors": {
+    "ACTOR_PARTY_LEADER": 0,
+    "ACTOR_WEYARD_EMPYROR_FORECAST": 34,
+    "ACTOR_WEYARD_KEGARE_FORECAST": 35
+  },
+  "checkpoints_verified": [
+    802,
+    935,
+    1094,
+    1841
+  ],
+  "obj_pixel_review": [
+    {
+      "beat": 8,
+      "samples": 76,
+      "unknown_frames": [],
+      "overlaps": [],
+      "clipped": [],
+      "status": "disjoint_obj_masks"
+    },
+    {
+      "beat": 10,
+      "samples": 57,
+      "unknown_frames": [],
+      "overlaps": [],
+      "clipped": [],
+      "status": "disjoint_obj_masks"
+    },
+    {
+      "beat": 12,
+      "samples": 57,
+      "unknown_frames": [],
+      "overlaps": [],
+      "clipped": [],
+      "status": "disjoint_obj_masks"
+    },
+    {
+      "beat": 14,
+      "samples": 57,
+      "unknown_frames": [],
+      "overlaps": [],
+      "clipped": [],
+      "status": "disjoint_obj_masks"
+    },
+    {
+      "beat": 16,
+      "samples": 57,
+      "unknown_frames": [],
+      "overlaps": [],
+      "clipped": [],
+      "status": "disjoint_obj_masks"
+    },
+    {
+      "beat": 18,
+      "samples": 57,
+      "unknown_frames": [],
+      "overlaps": [],
+      "clipped": [],
+      "status": "disjoint_obj_masks"
+    },
+    {
+      "beat": 20,
+      "samples": 57,
+      "unknown_frames": [],
+      "overlaps": [],
+      "clipped": [],
+      "status": "disjoint_obj_masks"
+    }
+  ],
+  "native_stage_intervals": [
+    {
+      "id": "field_approach",
+      "first": 802,
+      "last": 935,
+      "max_gap": 4,
+      "actors": [
+        "ACTOR_WEYARD_EMPYROR_FORECAST",
+        "ACTOR_WEYARD_KEGARE_FORECAST",
+        "ACTOR_PARTY_LEADER"
+      ]
+    },
+    {
+      "id": "entrance_to_first_dialogue",
+      "first": 935,
+      "last": 1094,
+      "max_gap": 4,
+      "actors": [
+        "ACTOR_WEYARD_EMPYROR_FORECAST",
+        "ACTOR_WEYARD_KEGARE_FORECAST",
+        "ACTOR_PARTY_LEADER"
+      ]
+    }
+  ],
+  "native_stage_review": [
+    {
+      "id": "field_approach",
+      "first": 802,
+      "last": 935,
+      "actors": [
+        "ACTOR_PARTY_LEADER",
+        "ACTOR_WEYARD_EMPYROR_FORECAST",
+        "ACTOR_WEYARD_KEGARE_FORECAST"
+      ],
+      "max_gap": 4,
+      "samples": 134,
+      "coverage_problems": [],
+      "unknown": [],
+      "overlaps": [],
+      "clipped": [],
+      "pair_summary": [
+        {
+          "actors": [
+            "ACTOR_PARTY_LEADER",
+            "ACTOR_WEYARD_EMPYROR_FORECAST"
+          ],
+          "known_samples": 134,
+          "unknown_samples": 0,
+          "overlap_samples": 0,
+          "max_overlap_pixels": 0,
+          "peak_frames": [],
+          "status": "no_observed_overlap"
+        },
+        {
+          "actors": [
+            "ACTOR_PARTY_LEADER",
+            "ACTOR_WEYARD_KEGARE_FORECAST"
+          ],
+          "known_samples": 134,
+          "unknown_samples": 0,
+          "overlap_samples": 0,
+          "max_overlap_pixels": 0,
+          "peak_frames": [],
+          "status": "no_observed_overlap"
+        },
+        {
+          "actors": [
+            "ACTOR_WEYARD_EMPYROR_FORECAST",
+            "ACTOR_WEYARD_KEGARE_FORECAST"
+          ],
+          "known_samples": 134,
+          "unknown_samples": 0,
+          "overlap_samples": 0,
+          "max_overlap_pixels": 0,
+          "peak_frames": [],
+          "status": "no_observed_overlap"
+        }
+      ],
+      "status": "disjoint_obj_masks"
+    },
+    {
+      "id": "entrance_to_first_dialogue",
+      "first": 935,
+      "last": 1094,
+      "actors": [
+        "ACTOR_PARTY_LEADER",
+        "ACTOR_WEYARD_EMPYROR_FORECAST",
+        "ACTOR_WEYARD_KEGARE_FORECAST"
+      ],
+      "max_gap": 4,
+      "samples": 160,
+      "coverage_problems": [],
+      "unknown": [],
+      "overlaps": [],
+      "clipped": [],
+      "pair_summary": [
+        {
+          "actors": [
+            "ACTOR_PARTY_LEADER",
+            "ACTOR_WEYARD_EMPYROR_FORECAST"
+          ],
+          "known_samples": 160,
+          "unknown_samples": 0,
+          "overlap_samples": 0,
+          "max_overlap_pixels": 0,
+          "peak_frames": [],
+          "status": "no_observed_overlap"
+        },
+        {
+          "actors": [
+            "ACTOR_PARTY_LEADER",
+            "ACTOR_WEYARD_KEGARE_FORECAST"
+          ],
+          "known_samples": 160,
+          "unknown_samples": 0,
+          "overlap_samples": 0,
+          "max_overlap_pixels": 0,
+          "peak_frames": [],
+          "status": "no_observed_overlap"
+        },
+        {
+          "actors": [
+            "ACTOR_WEYARD_EMPYROR_FORECAST",
+            "ACTOR_WEYARD_KEGARE_FORECAST"
+          ],
+          "known_samples": 160,
+          "unknown_samples": 0,
+          "overlap_samples": 0,
+          "max_overlap_pixels": 0,
+          "peak_frames": [],
+          "status": "no_observed_overlap"
+        }
+      ],
+      "status": "disjoint_obj_masks"
+    }
+  ],
+  "obj_decoder_sha256": "110c27e3ba15884549e013f709431eb836ac42edbeb58efdaa0efeb4a0546e7a",
+  "motion_review": {},
+  "background_review": null,
+  "interval": [
+    802,
+    1841,
+    1
+  ],
+  "beats": [
+    {
+      "beat": 8,
+      "message": 13642,
+      "speaker": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "frame": 1094,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          132,
+          22,
+          164,
+          54
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          96,
+          35,
+          128,
+          67
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          56,
+          19,
+          88,
+          51
+        ]
+      },
+      "first_sample": 1019,
+      "last_sample": 1094,
+      "sample_count": 76,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 10,
+      "message": 13643,
+      "speaker": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "frame": 1175,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          132,
+          22,
+          164,
+          54
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          96,
+          35,
+          128,
+          67
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          56,
+          19,
+          88,
+          51
+        ]
+      },
+      "first_sample": 1119,
+      "last_sample": 1175,
+      "sample_count": 57,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 12,
+      "message": 13644,
+      "speaker": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "frame": 1256,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          132,
+          22,
+          164,
+          54
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          96,
+          35,
+          128,
+          67
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          56,
+          19,
+          88,
+          51
+        ]
+      },
+      "first_sample": 1200,
+      "last_sample": 1256,
+      "sample_count": 57,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 14,
+      "message": 13645,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1337,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          132,
+          22,
+          164,
+          54
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          96,
+          35,
+          128,
+          67
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          56,
+          19,
+          88,
+          51
+        ]
+      },
+      "first_sample": 1281,
+      "last_sample": 1337,
+      "sample_count": 57,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 16,
+      "message": 13646,
+      "speaker": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "frame": 1418,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          132,
+          22,
+          164,
+          54
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          96,
+          35,
+          128,
+          67
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          56,
+          19,
+          88,
+          51
+        ]
+      },
+      "first_sample": 1362,
+      "last_sample": 1418,
+      "sample_count": 57,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 18,
+      "message": 13648,
+      "speaker": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "frame": 1499,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          132,
+          22,
+          164,
+          54
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          96,
+          35,
+          128,
+          67
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          56,
+          19,
+          88,
+          51
+        ]
+      },
+      "first_sample": 1443,
+      "last_sample": 1499,
+      "sample_count": 57,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 20,
+      "message": 13647,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1580,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          132,
+          22,
+          164,
+          54
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          96,
+          35,
+          128,
+          67
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          56,
+          19,
+          88,
+          51
+        ]
+      },
+      "first_sample": 1524,
+      "last_sample": 1580,
+      "sample_count": 57,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    }
+  ],
+  "motion": {
+    "camera": {
+      "observed_distance_px": 152.88,
+      "first": [
+        802,
+        [
+          312.0,
+          0.0,
+          432.0
+        ]
+      ],
+      "last": [
+        1841,
+        [
+          324.9770965576172,
+          0.0,
+          395.9521942138672
+        ]
+      ],
+      "absent_samples": 0
+    },
+    "ACTOR_PARTY_LEADER": {
+      "observed_distance_px": 49.025,
+      "first": [
+        802,
+        [
+          312.0,
+          0.0,
+          432.0
+        ]
+      ],
+      "last": [
+        1841,
+        [
+          324.9770965576172,
+          0.0,
+          395.9521942138672
+        ]
+      ],
+      "absent_samples": 0
+    },
+    "ACTOR_WEYARD_EMPYROR_FORECAST": {
+      "observed_distance_px": 48.029,
+      "first": [
+        802,
+        [
+          304.0,
+          0.0,
+          392.0
+        ]
+      ],
+      "last": [
+        1841,
+        null
+      ],
+      "absent_samples": 198
+    },
+    "ACTOR_WEYARD_KEGARE_FORECAST": {
+      "observed_distance_px": 16.008,
+      "first": [
+        802,
+        [
+          248.0,
+          0.0,
+          392.0
+        ]
+      ],
+      "last": [
+        1841,
+        null
+      ],
+      "absent_samples": 198
+    }
+  },
+  "source_link": null,
+  "queued_transfer": {
+    "eligible": 1039,
+    "exact_matches": 1039,
+    "mismatches": [],
+    "skipped": 0,
+    "scope": "consecutive queued/hardware OAM byte equality only; no actor mask acceptance"
+  },
+  "hardware_alignment": {
+    "exact_frames": 1039,
+    "resolved_actor_observations": 2721
+  },
+  "evidence": "seeded native replay; OAM rectangles and optional opaque OBJ masks, not complete PPU visibility; environmental occlusion, timing quality, exact message identity beyond ordinary settled cursor, unsampled frames and other routes require review"
+}

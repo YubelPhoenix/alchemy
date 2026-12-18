@@ -1,0 +1,4 @@
+   0.0s  ACTOR_PARTY_LEADER says MsgWeyardAltinSupplyDocket
+   2.5s  ACTOR_PARTY_LEADER says MsgWeyardAltinSupplyThreat
+   5.0s  ACTOR_PARTY_LEADER asks MsgWeyardAltinSupplyPrepare: yes -> 0 beats, no -> 1 beats (longer branch timed)
+about 10.0 s; ok

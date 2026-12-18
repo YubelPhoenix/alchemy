@@ -1,0 +1,16 @@
+{
+  "name": "Detached civic neighborhoods",
+  "status": "failed",
+  "base_sha256": "163a157ff7c6e477c2a8f89a7ae4210b2c8be797bca46e318444b35e76ae5fba",
+  "library_sha256": "fc3bb36e2e753de337febb435d69629bb48d6650b8d4ae6c63387bfc73e8500f",
+  "plan_sha256": "d0eaac6cd1caebfbb016a91fcd4f4fed7d16a50343e08a3f6772c126afd8c599",
+  "attempts": [
+    {
+      "seed": 322,
+      "status": "failed",
+      "reason": "feature seam excess 23.500 exceeds limit 22"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated"
+}

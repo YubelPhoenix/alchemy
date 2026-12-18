@@ -1,0 +1,66 @@
+{
+  "sha256": "d59296960fdb927664c4db152481c363aa5c66bac2e2c13cc775293aca551ca7",
+  "north": 3,
+  "south": 3,
+  "strips": [
+    [
+      0,
+      0,
+      1,
+      3
+    ],
+    [
+      10,
+      0,
+      1,
+      3
+    ],
+    [
+      35,
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      10,
+      1,
+      1
+    ],
+    [
+      35,
+      10,
+      1,
+      1
+    ],
+    [
+      0,
+      38,
+      1,
+      3
+    ],
+    [
+      10,
+      38,
+      1,
+      3
+    ],
+    [
+      35,
+      38,
+      1,
+      3
+    ]
+  ],
+  "strip_sha256": [
+    "b834e81b8eef16389976e896bc79354f19e76f27e86e6fde6db0d7af09941728",
+    "93c6412c975c2eb084836f37348f6ef5705d0a5ef5f9f789a5345877c067a9b6",
+    "2aa7815b8df15f066e3783df869cd0975f92e3eb56447e5695151985c4c8f949",
+    "322691decc63a90fa7708753a83321192d8a591f0528887494a8691aeca878ec",
+    "8c1ef2f50ce10d669f6e672ec6a46adac927cd94d74f3b417f61f7b56de10025",
+    "bce4bb989cf2724cb383835361739c6e212a2ed97792d5ef488d1a71c9aa7377",
+    "30b18233f0e620f4100003759d6f5f7ba1059661f5adcde66dd67d2b63c52351",
+    "cb5736012b0448fa1e14307492797dfc6bc0e51ea4275384287f6385db15bd57"
+  ],
+  "note": "Exact authored frame donor; joins and runtime priority require visual/native review."
+}

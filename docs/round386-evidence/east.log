@@ -1,0 +1,58 @@
+{
+  "samples": 208,
+  "checkpoints": [
+    802,
+    921,
+    1662
+  ],
+  "beats": [
+    {
+      "beat": 4,
+      "message": 13662,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "status": "unobserved"
+    },
+    {
+      "beat": 6,
+      "message": 13663,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "status": "unobserved"
+    },
+    {
+      "beat": 8,
+      "message": 13664,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "status": "unobserved"
+    },
+    {
+      "beat": 10,
+      "message": 13665,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "status": "unobserved"
+    },
+    {
+      "beat": 12,
+      "message": 13666,
+      "speaker": "ACTOR_TOLBI_EMPYROR",
+      "status": "unobserved"
+    },
+    {
+      "beat": 14,
+      "message": 13667,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "status": "unobserved"
+    },
+    {
+      "beat": 16,
+      "message": 13668,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "status": "unobserved"
+    },
+    {
+      "beat": 18,
+      "message": 13669,
+      "speaker": "ACTOR_TOLBI_SARAH",
+      "status": "unobserved"
+    }
+  ]
+}

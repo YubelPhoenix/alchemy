@@ -1,0 +1,4 @@
+   0.0s  face ACTOR_PARTY_LEADER dir=NORTH
+   0.0s  ACTOR_FIRST_PLACED says MsgSepulcherEast
+   2.5s  ACTOR_PARTY_LEADER says MsgSepulcherIsaacEast
+about 5.0 s; ok

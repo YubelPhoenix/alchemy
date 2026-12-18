@@ -1,0 +1,132 @@
+{
+  "name": "round176-ash-coda-gate",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      128,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x950",
+      "0x9a7",
+      "0x88d",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa0a",
+      "0xb87",
+      "0xa2c",
+      "0xa33",
+      "0xa3b",
+      "0xa28",
+      "0xa64",
+      "0xa7c",
+      "0xae6"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa0a": 0,
+          "0xb87": 0,
+          "0x8e2": 1,
+          "0xa2c": 0,
+          "0xa33": 0,
+          "0xa3b": 0,
+          "0xa28": 0,
+          "0xa64": 0,
+          "0xa7c": 0,
+          "0xae6": 0
+        },
+        "actor_xz": {
+          "26": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 26
+      }
+    },
+    {
+      "shot": "opening"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa0a": 1
+        }
+      },
+      "press": "A",
+      "max": 120,
+      "hold": 0.16,
+      "wait": 0.8,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa0a": 1,
+          "0xb87": 0,
+          "0x8e2": 1,
+          "0xa2c": 0,
+          "0xa33": 0,
+          "0xa3b": 0,
+          "0xa28": 0,
+          "0xa64": 0,
+          "0xa7c": 0,
+          "0xae6": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "coda-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa0a"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "flags": {
+          "0xa0a": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0xa0a": 1
+        }
+      }
+    }
+  ],
+  "note": "Seeded diagnostic independent dock/gate history; no natural route claimed."
+}

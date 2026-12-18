@@ -1,0 +1,21 @@
+{
+  "base": "6f0535aecc625e9ccd8897a1ea00795ee2d3e635",
+  "native_cases": 7,
+  "changed_celestial_indices": [
+    60,
+    91,
+    92,
+    99,
+    126,
+    127
+  ],
+  "lower_day_night_equal": true,
+  "surface_unchanged": true,
+  "lower_field_equal": true,
+  "town_day_night_and_continue_equal": true,
+  "other_bg_and_obj_unchanged": true,
+  "held_600_frames_fixed_palette_clock_advances": true,
+  "rom_sha256": "f3dc4fa6ec1082cca32f79384e5e39cac5d513011fc5ef01686374b5c0f405e9",
+  "elf_sha256": "fb43aa974de2dcb16745cc06329e7c750fb674873cfde1a7f6ba625cd3f0ef0c",
+  "scope": "Seeded mGBA 0.10.5 diagnostic; grassland battle only, Veylan exterior, not natural or full interior/region acceptance."
+}

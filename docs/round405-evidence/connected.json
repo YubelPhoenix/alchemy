@@ -1,0 +1,579 @@
+{
+  "schema": 1,
+  "status": "static_pass",
+  "inputs": {
+    "/tmp/ashfall/games/tbs/include/flags.h": "522e39b0b730b919a439f348ca85244b11e8c2e91bac4ddc4c2fac7599a255f9",
+    "/tmp/ashfall/docs/quests/caer_refuge.json": "c2f3d9f175b36577e53e3fb4c835672ff1cf6354f6cebab279988c877ba830dd",
+    "/tmp/ashfall/games/tbs/src/scene/quest_caer_refuge.inc": "5d05b5edf8375ceb12c7f7947a511b908944f6ddf588d50ce2901372dd784856",
+    "/tmp/ashfall/games/tbs/src/scene/northroad.c": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+    "/tmp/ashfall/docs/quests/dunrath_records.json": "b8b4830507d6027c4a7ad8c4e196ce2eb2156921dd1af298bfff363be27d1ec0",
+    "/tmp/ashfall/games/tbs/src/scene/quest_dunrath_records.inc": "efc2c7289593f5fd2528dd95401af71733affc80d9f37657378791161d6a3801",
+    "/tmp/ashfall/docs/quests/eldermere_levy.json": "1445b40564d0ac13a9d7d64c017807411ac5289e691c41bb93ee4026ab1948b1",
+    "/tmp/ashfall/games/tbs/src/scene/quest_eldermere_levy.inc": "8cd2d144502e384da136a6baf4ee53eb329ddb03e5a7c734bef78dd5f05b1476",
+    "/tmp/ashfall/docs/quests/hollow_crown.json": "b3e660dc7284fe8ce060f7fdd8b6e8db768edd78c5165202b3032e5004885e15",
+    "/tmp/ashfall/games/tbs/src/scene/quest_hollow_crown.inc": "1815215a64e477c23df6f296100ea1236973d9a3d88b54a223b10efa4cea51da",
+    "/tmp/ashfall/docs/quests/sepulcher.json": "fc02d08127859482530d02bea278390acd37214971f97e42fb849562ab9954dd",
+    "/tmp/ashfall/games/tbs/src/scene/quest_sepulcher.inc": "ee93a2d9d91fb75902ac63c2348bee4a820947c379184872a9b9b7a8e74f651c",
+    "/tmp/ashfall/docs/quests/varethia_hearing.json": "76079654dbb799db3a4fbb7663182dcfc384857281d6d8cd4135c60e3fa2ebe5",
+    "/tmp/ashfall/games/tbs/src/scene/quest_varethia_hearing.inc": "15b71d48093742cffa25ca97ce26ace2bc7d599ab11da611804cef396cf114b5",
+    "/tmp/ashfall/docs/quests/varethia_return.json": "f2213c958144c89b40634aea97ffe00baab54bf3234209dd267e25d5660c9c1f",
+    "/tmp/ashfall/games/tbs/src/scene/quest_varethia_return.inc": "889a554ad05a988eadc5a7b27488ff873e82e66fe0fd310697df1a38f5e0ee71",
+    "/tmp/ashfall/docs/quests/veylan_dispatch.json": "4ffe8ca6ce85a6a2bf2feb3d914179fe3753fa174934d76c6609691591a5c695",
+    "/tmp/ashfall/games/tbs/src/scene/quest_veylan_dispatch.inc": "188cc5dc8e4d2b57fe8bfbf50282c494f1d7ee3ed5996b9f25d0155c837c5ae3",
+    "/tmp/ashfall/docs/quests/veylan_medical.json": "996b88ecab3ffcb723c885f09336a96fedbaa02462588b042d84661c30ae1017",
+    "/tmp/ashfall/games/tbs/src/scene/quest_veylan_medical.inc": "c6ba89229f5d9f13359a0c20240750bc72a41c00a1c00746b73d688cc9d3b027",
+    "/tmp/ashfall/docs/quests/veylan_rescue_rigging.json": "221f8dfb909a1703e8aef3db0b1b4c1a6782df32c5632db724cbd350461a9d5f",
+    "/tmp/ashfall/games/tbs/src/scene/quest_veylan_rescue_rigging.inc": "8493eb52d81bef02d0bb16afe5b59ffb7ab4a35a6596f68d4818a1ef075ff9cf",
+    "/tmp/ashfall/docs/quests/veylan_signal.json": "6afa05990106b9991401714b9734e97a0b2ef26c87338f72cb44e6be19d1aef7",
+    "/tmp/ashfall/games/tbs/src/scene/quest_veylan_signal.inc": "a64dd4dc92003f6e8ec194b61c952769c8110289f8fe9a98b56fb9d73e98c732"
+  },
+  "changed_inputs": [],
+  "inventory": {
+    "quests": {
+      "caer_refuge": {
+        "config": "docs/quests/caer_refuge.json",
+        "config_sha256": "c2f3d9f175b36577e53e3fb4c835672ff1cf6354f6cebab279988c877ba830dd",
+        "include": "games/tbs/src/scene/quest_caer_refuge.inc",
+        "include_sha256": "5d05b5edf8375ceb12c7f7947a511b908944f6ddf588d50ce2901372dd784856",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      },
+      "dunrath_records": {
+        "config": "docs/quests/dunrath_records.json",
+        "config_sha256": "b8b4830507d6027c4a7ad8c4e196ce2eb2156921dd1af298bfff363be27d1ec0",
+        "include": "games/tbs/src/scene/quest_dunrath_records.inc",
+        "include_sha256": "efc2c7289593f5fd2528dd95401af71733affc80d9f37657378791161d6a3801",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      },
+      "eldermere_levy": {
+        "config": "docs/quests/eldermere_levy.json",
+        "config_sha256": "1445b40564d0ac13a9d7d64c017807411ac5289e691c41bb93ee4026ab1948b1",
+        "include": "games/tbs/src/scene/quest_eldermere_levy.inc",
+        "include_sha256": "8cd2d144502e384da136a6baf4ee53eb329ddb03e5a7c734bef78dd5f05b1476",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      },
+      "hollow_crown": {
+        "config": "docs/quests/hollow_crown.json",
+        "config_sha256": "b3e660dc7284fe8ce060f7fdd8b6e8db768edd78c5165202b3032e5004885e15",
+        "include": "games/tbs/src/scene/quest_hollow_crown.inc",
+        "include_sha256": "1815215a64e477c23df6f296100ea1236973d9a3d88b54a223b10efa4cea51da",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": true,
+        "battles": false
+      },
+      "sepulcher": {
+        "config": "docs/quests/sepulcher.json",
+        "config_sha256": "fc02d08127859482530d02bea278390acd37214971f97e42fb849562ab9954dd",
+        "include": "games/tbs/src/scene/quest_sepulcher.inc",
+        "include_sha256": "ee93a2d9d91fb75902ac63c2348bee4a820947c379184872a9b9b7a8e74f651c",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": true,
+        "battles": false
+      },
+      "varethia_hearing": {
+        "config": "docs/quests/varethia_hearing.json",
+        "config_sha256": "76079654dbb799db3a4fbb7663182dcfc384857281d6d8cd4135c60e3fa2ebe5",
+        "include": "games/tbs/src/scene/quest_varethia_hearing.inc",
+        "include_sha256": "15b71d48093742cffa25ca97ce26ace2bc7d599ab11da611804cef396cf114b5",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      },
+      "varethia_return": {
+        "config": "docs/quests/varethia_return.json",
+        "config_sha256": "f2213c958144c89b40634aea97ffe00baab54bf3234209dd267e25d5660c9c1f",
+        "include": "games/tbs/src/scene/quest_varethia_return.inc",
+        "include_sha256": "889a554ad05a988eadc5a7b27488ff873e82e66fe0fd310697df1a38f5e0ee71",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      },
+      "veylan_dispatch": {
+        "config": "docs/quests/veylan_dispatch.json",
+        "config_sha256": "4ffe8ca6ce85a6a2bf2feb3d914179fe3753fa174934d76c6609691591a5c695",
+        "include": "games/tbs/src/scene/quest_veylan_dispatch.inc",
+        "include_sha256": "188cc5dc8e4d2b57fe8bfbf50282c494f1d7ee3ed5996b9f25d0155c837c5ae3",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      },
+      "veylan_medical": {
+        "config": "docs/quests/veylan_medical.json",
+        "config_sha256": "996b88ecab3ffcb723c885f09336a96fedbaa02462588b042d84661c30ae1017",
+        "include": "games/tbs/src/scene/quest_veylan_medical.inc",
+        "include_sha256": "c6ba89229f5d9f13359a0c20240750bc72a41c00a1c00746b73d688cc9d3b027",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      },
+      "veylan_rescue_rigging": {
+        "config": "docs/quests/veylan_rescue_rigging.json",
+        "config_sha256": "221f8dfb909a1703e8aef3db0b1b4c1a6782df32c5632db724cbd350461a9d5f",
+        "include": "games/tbs/src/scene/quest_veylan_rescue_rigging.inc",
+        "include_sha256": "8493eb52d81bef02d0bb16afe5b59ffb7ab4a35a6596f68d4818a1ef075ff9cf",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      },
+      "veylan_signal": {
+        "config": "docs/quests/veylan_signal.json",
+        "config_sha256": "6afa05990106b9991401714b9734e97a0b2ef26c87338f72cb44e6be19d1aef7",
+        "include": "games/tbs/src/scene/quest_veylan_signal.inc",
+        "include_sha256": "a64dd4dc92003f6e8ec194b61c952769c8110289f8fe9a98b56fb9d73e98c732",
+        "scene": "games/tbs/src/scene/northroad.c",
+        "scene_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+        "physical_puzzles": false,
+        "battles": false
+      }
+    },
+    "dependencies": [
+      {
+        "consumer": "caer_refuge",
+        "producer": "eldermere_levy",
+        "flag": "FLAG_ELDERMERE_LEVY_NAMED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "caer_refuge",
+        "producer": "varethia_hearing",
+        "flag": "FLAG_VARETHIA_HEARING_ADMITTED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "dunrath_records",
+        "producer": "varethia_hearing",
+        "flag": "FLAG_VARETHIA_HEARING_ADMITTED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "hollow_crown",
+        "producer": "dunrath_records",
+        "flag": "FLAG_DUNRATH_RECORDS_RECORD",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "sepulcher",
+        "producer": "hollow_crown",
+        "flag": "FLAG_HOLLOW_CROWN_PROOF",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "varethia_hearing",
+        "producer": "eldermere_levy",
+        "flag": "FLAG_ELDERMERE_LEVY_NAMED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "varethia_hearing",
+        "producer": "eldermere_levy",
+        "flag": "FLAG_ELDERMERE_LEVY_RESOLVED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "varethia_return",
+        "producer": "dunrath_records",
+        "flag": "FLAG_DUNRATH_RECORDS_RECORD",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "varethia_return",
+        "producer": "eldermere_levy",
+        "flag": "FLAG_ELDERMERE_LEVY_NAMED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "varethia_return",
+        "producer": "hollow_crown",
+        "flag": "FLAG_HOLLOW_CROWN_PROOF",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "varethia_return",
+        "producer": "sepulcher",
+        "flag": "FLAG_SEPULCHER_PROOF",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "varethia_return",
+        "producer": "varethia_hearing",
+        "flag": "FLAG_VARETHIA_HEARING_ADMITTED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_dispatch",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_dispatch",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_OWNED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_dispatch",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_TRIAL",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_dispatch",
+        "producer": null,
+        "flag": "FLAG_VEYLAN_DISPATCH_RECEIVED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_dispatch",
+        "producer": "veylan_signal",
+        "flag": "FLAG_VEYLAN_SIGNAL_SUPPLIED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_medical",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_medical",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_OWNED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_medical",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_TRIAL",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_medical",
+        "producer": "veylan_dispatch",
+        "flag": "FLAG_VEYLAN_DISPATCH_REWARDED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_medical",
+        "producer": null,
+        "flag": "FLAG_VEYLAN_MEDICAL_LOADED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_medical",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_BEACH",
+        "kind": "not_flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_rescue_rigging",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_rescue_rigging",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_OWNED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_rescue_rigging",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_TRIAL",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_rescue_rigging",
+        "producer": "veylan_medical",
+        "flag": "FLAG_VEYLAN_MEDICAL_DELIVERED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_rescue_rigging",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_BEACH",
+        "kind": "not_flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_signal",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_signal",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_OWNED",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_signal",
+        "producer": null,
+        "flag": "FLAG_ASHFALL_NAVAL_TRIAL",
+        "kind": "flag",
+        "source_reference": true
+      },
+      {
+        "consumer": "veylan_signal",
+        "producer": null,
+        "flag": "FLAG_VEYLAN_REGISTER_REWARDED",
+        "kind": "flag",
+        "source_reference": true
+      }
+    ],
+    "flags_sha256": "522e39b0b730b919a439f348ca85244b11e8c2e91bac4ddc4c2fac7599a255f9"
+  },
+  "selected": [
+    "eldermere_levy",
+    "varethia_hearing",
+    "dunrath_records"
+  ],
+  "external_assumptions": [],
+  "review": {
+    "status": "static_pass",
+    "cases": [
+      {
+        "name": "unseeded",
+        "states": 21,
+        "transitions": 170,
+        "goals_reached": [
+          "named",
+          "sealed"
+        ],
+        "errors": [],
+        "limits": [],
+        "required_routes": [],
+        "goal_witnesses": {
+          "named": [
+            {
+              "npc": "eldermere_levy__petitioner",
+              "kind": "talk",
+              "answers": [
+                "yes"
+              ],
+              "messages": [
+                "eldermere_levy__offer",
+                "eldermere_levy__accepted"
+              ]
+            },
+            {
+              "npc": "eldermere_levy__miller",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "eldermere_levy__witness"
+              ]
+            },
+            {
+              "npc": "eldermere_levy__clerk",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "eldermere_levy__ledger"
+              ]
+            },
+            {
+              "npc": "eldermere_levy__petitioner",
+              "kind": "talk",
+              "answers": [
+                "yes"
+              ],
+              "messages": [
+                "eldermere_levy__choose",
+                "eldermere_levy__named"
+              ]
+            },
+            {
+              "npc": "varethia_hearing__registrar",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "varethia_hearing__named",
+                "varethia_hearing__admit_named"
+              ]
+            },
+            {
+              "npc": "dunrath_records__gate_guard",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "dunrath_records__writ",
+                "dunrath_records__isaac_gate",
+                "dunrath_records__gate_reply"
+              ]
+            },
+            {
+              "npc": "dunrath_records__clerk",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "dunrath_records__clerk",
+                "dunrath_records__isaac_clerk",
+                "dunrath_records__clerk_reply"
+              ]
+            },
+            {
+              "npc": "dunrath_records__captain",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "dunrath_records__captain",
+                "dunrath_records__isaac_captain",
+                "dunrath_records__captain_reply",
+                "dunrath_records__record",
+                "dunrath_records__reward"
+              ]
+            }
+          ],
+          "sealed": [
+            {
+              "npc": "eldermere_levy__petitioner",
+              "kind": "talk",
+              "answers": [
+                "yes"
+              ],
+              "messages": [
+                "eldermere_levy__offer",
+                "eldermere_levy__accepted"
+              ]
+            },
+            {
+              "npc": "eldermere_levy__miller",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "eldermere_levy__witness"
+              ]
+            },
+            {
+              "npc": "eldermere_levy__clerk",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "eldermere_levy__ledger"
+              ]
+            },
+            {
+              "npc": "eldermere_levy__petitioner",
+              "kind": "talk",
+              "answers": [
+                "no"
+              ],
+              "messages": [
+                "eldermere_levy__choose",
+                "eldermere_levy__sealed"
+              ]
+            },
+            {
+              "npc": "varethia_hearing__registrar",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "varethia_hearing__sealed"
+              ]
+            },
+            {
+              "npc": "varethia_hearing__rollkeeper",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "varethia_hearing__archive"
+              ]
+            },
+            {
+              "npc": "varethia_hearing__registrar",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "varethia_hearing__admit_sealed"
+              ]
+            },
+            {
+              "npc": "dunrath_records__gate_guard",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "dunrath_records__writ",
+                "dunrath_records__isaac_gate",
+                "dunrath_records__gate_reply"
+              ]
+            },
+            {
+              "npc": "dunrath_records__clerk",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "dunrath_records__clerk",
+                "dunrath_records__isaac_clerk",
+                "dunrath_records__clerk_reply"
+              ]
+            },
+            {
+              "npc": "dunrath_records__captain",
+              "kind": "talk",
+              "answers": [],
+              "messages": [
+                "dunrath_records__captain",
+                "dunrath_records__isaac_captain",
+                "dunrath_records__captain_reply",
+                "dunrath_records__record",
+                "dunrath_records__reward"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "errors": [],
+    "limits": [],
+    "scope": "abstract NPC interactions only; not native progression"
+  },
+  "native_status": "unverified",
+  "scope": "composed authored NPC contracts; no physical access, generated C equivalence or native route proof"
+}

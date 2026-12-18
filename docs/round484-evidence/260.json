@@ -1,0 +1,132 @@
+{
+  "town": "Nythera",
+  "row": 260,
+  "map": "fab_moonlight_keeper_home",
+  "label": "Field_FabMoonlightKeeperHome",
+  "scenes": [
+    "NorthroadMoonlightKeeperHome"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    15,
+    13
+  ],
+  "edge_count": 52,
+  "edge_kinds": {
+    "blocked": 52
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 6,
+      "metatile": 49,
+      "why": "metatile 49 is walkable in 3/4 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 13,
+      "gz": 1,
+      "metatile": 0,
+      "similarity": 1.0,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 13,
+      "gz": 4,
+      "metatile": 0,
+      "similarity": 1.0,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 2,
+      "gz": 11,
+      "metatile": 27,
+      "similarity": 1.0,
+      "why": "blocked cell collinear with flagged cell (2,10); art 100% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 11,
+      "metatile": 27,
+      "similarity": 1.0,
+      "why": "blocked cell collinear with flagged cell (11,10); art 100% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 2,
+      "gz": 10,
+      "metatile": 137,
+      "similarity": 0.793,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 10,
+      "metatile": 152,
+      "similarity": 0.793,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 13,
+      "gz": 5,
+      "metatile": 0,
+      "similarity": 0.777,
+      "why": "blocked cell collinear with flagged cell (13,4); art 78% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 6,
+      "gz": 10,
+      "metatile": 142,
+      "similarity": 0.727,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 7,
+      "gz": 10,
+      "metatile": 144,
+      "similarity": 0.441,
+      "why": "blocked cell collinear with flagged cell (6,10); art 44% like an open neighbour"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 10,
+      "gz": 4,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 1,
+    "heuristic": 10
+  },
+  "status": "static-only"
+}

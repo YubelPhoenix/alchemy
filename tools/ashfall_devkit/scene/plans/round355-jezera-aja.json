@@ -1,0 +1,115 @@
+{
+  "name": "Lalivero_JezeraAjaExchange",
+  "doc": "Optional pre-execution dispute on the existing street; no forced execution or change of outcome.",
+  "actors": [
+    "ACTOR_BURGUNDY_BEFORE_VENUS",
+    "ACTOR_WEYARD_AJA",
+    "ACTOR_WEYARD_CAPTAIN",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_JEZERA_AJA_LALIVERO_MET",
+  "beats": [
+    {
+      "camera": [
+        224,
+        436
+      ]
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_BURGUNDY_BEFORE_VENUS",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgJezeraAjaOrder",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_BURGUNDY_BEFORE_VENUS",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_BURGUNDY_BEFORE_VENUS",
+      "msg": "MsgJezeraAjaScorn",
+      "window": "above"
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_BURGUNDY_BEFORE_VENUS",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgJezeraAjaAja",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_CAPTAIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraAjaIsaac",
+      "window": "above",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_CAPTAIN",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_CAPTAIN",
+      "msg": "MsgJezeraAjaCaptain",
+      "window": "above"
+    },
+    {
+      "face": "ACTOR_BURGUNDY_BEFORE_VENUS",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_BURGUNDY_BEFORE_VENUS",
+      "msg": "MsgJezeraAjaJezera",
+      "window": "above"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_BURGUNDY_BEFORE_VENUS",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraAjaIsaacReply",
+      "window": "above",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgJezeraAjaAjaReply",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_WEYARD_CAPTAIN"
+    },
+    {
+      "face": "ACTOR_WEYARD_CAPTAIN",
+      "toward": "ACTOR_WEYARD_AJA"
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

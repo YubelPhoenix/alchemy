@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "R418 connected quest contract and unverified native dependency",
+  "stages": [
+    {
+      "id": "connected",
+      "depends_on": [],
+      "check": {
+        "kind": "quest_connected",
+        "plan": "docs/round418-evidence/connected-plan.json"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "connected"
+      ],
+      "gate": "native"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+   0.0s  ACTOR_AJA_DOWNFALL says MsgWeyardDownfallLoad
+   2.5s  wait 48 frames
+   3.3s  ACTOR_AJA_DOWNFALL says MsgWeyardDownfallOrders
+   5.8s  face ACTOR_WEST_SOLDIER toward=ACTOR_AJA_DOWNFALL
+   5.8s  ACTOR_WEST_SOLDIER says MsgWeyardDownfallBuried
+   8.3s  face ACTOR_EAST_SOLDIER toward=ACTOR_AJA_DOWNFALL
+   8.3s  ACTOR_EAST_SOLDIER says MsgWeyardDownfallBors
+  10.8s  ACTOR_AJA_DOWNFALL says MsgWeyardDownfallWounded
+  13.3s  face ACTOR_VILLAGER_BLAMING_TOLBI toward=ACTOR_AJA_DOWNFALL
+  13.3s  ACTOR_VILLAGER_BLAMING_TOLBI says MsgWeyardDownfallTable
+  15.8s  together: ACTOR_IODEM to [152, 368], ACTOR_DOWNFALL_GUARD_WEST to [104, 352], ACTOR_DOWNFALL_GUARD_EAST to [104, 384]
+  15.8s  face ACTOR_AJA_DOWNFALL toward=ACTOR_IODEM
+  15.8s  ACTOR_IODEM says MsgWeyardDownfallIodem
+  18.3s  face ACTOR_AJA_DOWNFALL toward=ACTOR_WEST_SOLDIER
+  18.3s  wait 12 frames
+  18.5s  face ACTOR_AJA_DOWNFALL toward=ACTOR_VILLAGER_BLAMING_TOLBI
+  18.5s  wait 12 frames
+  18.7s  face ACTOR_AJA_DOWNFALL toward=ACTOR_PARTY_LEADER
+  18.7s  ACTOR_PARTY_LEADER walks to [160, 376] (start unknown: not timed)
+  18.7s  together: ACTOR_WEST_SOLDIER to [208, 368], ACTOR_EAST_SOLDIER to [208, 392], ACTOR_VILLAGER_BLAMING_TOLBI to [176, 352]
+  18.7s  wait 18 frames
+  19.0s  face ACTOR_AJA_DOWNFALL toward=ACTOR_PARTY_LEADER
+  19.0s  ACTOR_AJA_DOWNFALL says MsgWeyardDownfallMany
+  21.5s  ACTOR_PARTY_LEADER says MsgWeyardDownfallSeal
+  24.0s  wait 30 frames
+  24.5s  ACTOR_AJA_DOWNFALL says MsgWeyardDownfallLittle
+  27.0s  ACTOR_AJA_DOWNFALL walks to [184, 360] (start unknown: not timed)
+  27.0s  ACTOR_AJA_DOWNFALL walks to [280, 360]
+  28.6s  face ACTOR_GARET toward=ACTOR_IVAN
+  28.6s  ACTOR_GARET says MsgWeyardDownfallGaret
+  31.1s  face ACTOR_IVAN toward=ACTOR_GARET
+  31.1s  ACTOR_IVAN says MsgWeyardDownfallIvan
+about 33.6 s; ok

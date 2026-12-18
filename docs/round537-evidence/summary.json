@@ -1,0 +1,70 @@
+{
+  "base": "c8cc17a94211dee2c5ffed4697e725bd24b060aa",
+  "category": "principal character",
+  "scope": "Nine existing English messages revised in Kalay confidentiality choice and Suhalla recall; existing runtime C, staging, allocations and protected text unchanged.",
+  "scenarios": {
+    "baseline": {
+      "ok": true,
+      "steps": 27,
+      "rom_sha256": "df371b1c4d217d4d357a04c66ae7cb423518d11093f0f9490ad468f5cec2c047",
+      "elf_sha256": "6a586432b96f943c8a9eb5b559f364cc2aec23af48eb034d0c9c1ec07159646c"
+    },
+    "kalay-yes": {
+      "ok": true,
+      "steps": 27,
+      "rom_sha256": "ab949cd6dc14014eae171601cca897fe791cc64d9a699c89dbc248f921c35450",
+      "elf_sha256": "89deb2f29919338702e606140c9f0a4a4931242cdfde5b0eb9a65007c0ab91f6"
+    },
+    "kalay-no-east": {
+      "ok": true,
+      "steps": 29,
+      "rom_sha256": "ab949cd6dc14014eae171601cca897fe791cc64d9a699c89dbc248f921c35450",
+      "elf_sha256": "89deb2f29919338702e606140c9f0a4a4931242cdfde5b0eb9a65007c0ab91f6"
+    },
+    "desert-kept": {
+      "ok": true,
+      "steps": 10,
+      "rom_sha256": "ab949cd6dc14014eae171601cca897fe791cc64d9a699c89dbc248f921c35450",
+      "elf_sha256": "89deb2f29919338702e606140c9f0a4a4931242cdfde5b0eb9a65007c0ab91f6"
+    },
+    "desert-declined": {
+      "ok": true,
+      "steps": 10,
+      "rom_sha256": "ab949cd6dc14014eae171601cca897fe791cc64d9a699c89dbc248f921c35450",
+      "elf_sha256": "89deb2f29919338702e606140c9f0a4a4931242cdfde5b0eb9a65007c0ab91f6"
+    }
+  },
+  "exact_rgb_checks": 25,
+  "gif_samples": 236,
+  "host_tests": {
+    "passed": 6,
+    "failed": 2,
+    "baseline_same_failures": true
+  },
+  "static_story_contracts": 8531,
+  "canon_protected_messages": 280,
+  "layout_violations": 0,
+  "alloc_errors": 0,
+  "alloc_warnings": 8,
+  "new_allocations": 0,
+  "limitations": [
+    "Independent seeded diagnostics only; not a connected Kalay-to-Suhalla route or a battle outcome.",
+    "Existing Suhalla Isaac portrait overlaps Heart silhouette; Kalay choice menu partly overlaps guard. No new choreography.",
+    "Historical Eventforge map reference corrected in review plan, initial build timed out and resumed successfully.",
+    "No remote CI or author acceptance."
+  ],
+  "artifacts": {
+    "Ashfall-R537-native-overview.png": {
+      "bytes": 78833,
+      "sha256": "d7f21d74445fb1c63c9cd6d5156d4bdc2850b59cf3545f3d8d17482aa71d0227"
+    },
+    "Ashfall-R537-native-confidence.gif": {
+      "bytes": 6192875,
+      "sha256": "4c6dbf738036759e887c8a4038ef6134ef6afa5e06f0aeddf5d2534d5cb16209"
+    },
+    "Ashfall-R537-native-contact-sheet.png": {
+      "bytes": 220920,
+      "sha256": "1bff3f85de04d3cdcbd56ba2f889370473adac001b790a2526264a6540ca7e59"
+    }
+  }
+}

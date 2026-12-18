@@ -1,0 +1,7 @@
+# Round208 optional optical archive
+13272	MsgObservatoryRelayHint	The three beams meet here.\nStand on the marked relay\nand cast Reveal.{end_wait}
+13273	MsgObservatoryRelayDark	The receiver is dark.\nAll three lenses must\nfirst be aligned.{end_wait}
+13274	MsgObservatoryRelayOpen	A hidden channel shines.\nThe archive shutter\nslides open.{end_wait}
+13275	MsgObservatoryArchiveLight	The charts follow light\nfrom tower to tower.\nEach beam has a path.{end_wait}
+13276	MsgObservatoryArchiveGap	One route was erased.\nOnly the points where\nit began and ended remain.{end_wait}
+13277	MsgObservatoryRelayReady	Light now reaches the\narchive. The shutter\nis open.{end_wait}

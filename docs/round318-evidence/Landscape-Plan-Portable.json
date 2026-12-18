@@ -1,0 +1,529 @@
+{
+  "schema": 1,
+  "name": "Framed settlement composition selection",
+  "base": {
+    "path": "../round307-evidence/Landscape-Spec.json",
+    "sha256": "5754cfc9222aba4cf4c2a6e2c8cfe816c891ca4a763d09e7f4a8911d279c8c7f"
+  },
+  "seeds": [
+    318,
+    319,
+    320
+  ],
+  "section_id": "composition_landscape",
+  "exact_palette": true,
+  "clusters": [
+    {
+      "id": "north_open",
+      "rect": [
+        2,
+        3,
+        9,
+        7
+      ],
+      "focus": [
+        5,
+        5
+      ],
+      "radius": 7,
+      "elevation": 0,
+      "count": 2,
+      "min_distinct": 2,
+      "surfaces": [
+        "grass"
+      ],
+      "props": [
+        {
+          "name": "blossom",
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461",
+            "edge_contacts": [
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "name": "stone",
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315",
+            "edge_contacts": [
+              [
+                1,
+                -1,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "name": "tolbi_boulder",
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+            "edge_contacts": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "south_west",
+      "rect": [
+        1,
+        25,
+        9,
+        7
+      ],
+      "focus": [
+        3,
+        29
+      ],
+      "radius": 7,
+      "elevation": 0,
+      "count": 2,
+      "min_distinct": 2,
+      "surfaces": [
+        "grass"
+      ],
+      "props": [
+        {
+          "name": "blossom",
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461",
+            "edge_contacts": [
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "name": "stone",
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315",
+            "edge_contacts": [
+              [
+                1,
+                -1,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "name": "tolbi_boulder",
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+            "edge_contacts": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "south_center",
+      "rect": [
+        10,
+        28,
+        12,
+        5
+      ],
+      "focus": [
+        16,
+        30
+      ],
+      "radius": 7,
+      "elevation": 0,
+      "count": 2,
+      "min_distinct": 2,
+      "surfaces": [
+        "grass"
+      ],
+      "props": [
+        {
+          "name": "blossom",
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461",
+            "edge_contacts": [
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "name": "stone",
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315",
+            "edge_contacts": [
+              [
+                1,
+                -1,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "name": "tolbi_boulder",
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+            "edge_contacts": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "east_verge",
+      "rect": [
+        27,
+        20,
+        8,
+        7
+      ],
+      "focus": [
+        31,
+        24
+      ],
+      "radius": 7,
+      "elevation": 0,
+      "count": 2,
+      "min_distinct": 2,
+      "surfaces": [
+        "grass"
+      ],
+      "props": [
+        {
+          "name": "blossom",
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461",
+            "edge_contacts": [
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "name": "stone",
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315",
+            "edge_contacts": [
+              [
+                1,
+                -1,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "name": "tolbi_boulder",
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+            "edge_contacts": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "north_east",
+      "rect": [
+        27,
+        3,
+        8,
+        5
+      ],
+      "focus": [
+        31,
+        5
+      ],
+      "radius": 7,
+      "elevation": 0,
+      "count": 1,
+      "min_distinct": 1,
+      "surfaces": [
+        "grass"
+      ],
+      "props": [
+        {
+          "name": "blossom",
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461",
+            "edge_contacts": [
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "name": "stone",
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315",
+            "edge_contacts": [
+              [
+                1,
+                -1,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "name": "tolbi_boulder",
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "w": 1,
+          "h": 1,
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "overhead": [],
+          "reviewed_outdoor": {
+            "sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+            "edge_contacts": []
+          }
+        }
+      ]
+    }
+  ],
+  "composition_selection": {
+    "reference": {
+      "image": {
+        "path": "Alderwatch.png",
+        "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+      },
+      "rect": [
+        16,
+        48,
+        544,
+        560
+      ]
+    },
+    "candidate_rect": [
+      16,
+      48,
+      544,
+      480
+    ],
+    "window_size": 5,
+    "max_window_unique": 4,
+    "max_excess": {
+      "low_variety_window_share": 0.065,
+      "dominant_share": 0.13
+    },
+    "min_low_variety_improvement": 0.005
+  }
+}

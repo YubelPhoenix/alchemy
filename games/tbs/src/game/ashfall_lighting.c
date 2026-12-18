@@ -22,20 +22,51 @@ unsigned AshfallMoonlight_Update(int x, int z, unsigned previous) {
 }
 #if ASHFALL_DAY_NIGHT
 #include "scene_ids.h"
+#include "ashfall_lower_world.h"
 #include "resource_ids.h"
 #include "speaker.h"
 #include "battle_work.h"
 #include "battle_display.h"
 #include "farcall/runtime.h"
 #include "../battle/battle/night_backdrop_palettes.inc"
+#include "ashfall_atmosphere_palette_fast.h"
+#include "iwram_call.h"
 
+extern volatile u32 gFrameCount;
 #define COLOR_HALF 224
+/* The towns of the lower world have no sun, at any hour. In the open, the
+ * crystal roof's thin blue-green light; in a room, lamp and hearth alone, with
+ * nothing brighter than they are behind a window; in deep stone, less again. */
+enum { BELOW_OPEN = 8, BELOW_ROOM, BELOW_STONE };
+static unsigned AshfallBelow_Color(unsigned c, unsigned policy, unsigned i, unsigned lamp) {
+  static const u8 light[3][5] = {
+    /* keeps its colour, red, green, blue (of 64), brightest allowed */
+    {42, 28, 39, 46, 21}, {52, 47, 37, 29, 22}, {44, 38, 44, 50, 22}};
+  const u8 *l = light[policy - BELOW_OPEN];
+  s32 ch[3], lum, k, top = 0;
+  ch[0] = c & 31; ch[1] = (c >> 5) & 31; ch[2] = (c >> 10) & 31;
+  if (lamp) return 30u | (23u << 5) | (11u << 10);
+  lum = (2 * ch[0] + 5 * ch[1] + ch[2]) >> 3;
+  for (k = 0; k < 3; k++) {
+    ch[k] = ((lum * (64 - l[0]) + ch[k] * l[0]) * l[k + 1] + 2048) >> 12;
+    if (ch[k] > top) top = ch[k];
+  }
+  /* Daylight is what stands out: draw the brightest colours down together. */
+  if (i && top > l[4] - 4)
+    for (k = 0; k < 3; k++) ch[k] = ch[k] * ((l[4] - 4) * 2 + top) / (3 * top);
+  return ch[0] | (ch[1] << 5) | (ch[2] << 10);
+}
 /* Experimental exterior policy: settlement exteriors and exposed dungeon maps.
  * Enclosed chambers and protected story arenas retain their own lighting.
  * The permanently dark moonlit village is not registered yet. */
 static unsigned AshfallTown_Policy(void) {
+  if (AshfallWorlds_IsBelow() && !ASHFALL_IN_LOWER_WORLD) {
+    if (ASHFALL_OUTDOOR_TOWN(gSaveBlock.sceneId)) return BELOW_OPEN;
+    return gSaveBlock.sceneId >= (s32)&SceneId_NorthroadDunrathCitadelF1 ? BELOW_STONE : BELOW_ROOM;
+  }
   /* SceneId symbols are linker absolute values, not C case constants. */
   if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Blackmere) return 2;
+  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadCaerVareth) return 4;
   if (ASHFALL_OUTDOOR_TOWN(gSaveBlock.sceneId)) return 1;
   if (ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.sceneId)) return 3;
   return 0;
@@ -43,53 +74,91 @@ static unsigned AshfallTown_Policy(void) {
 
 static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
                                          unsigned i, unsigned level,
-                                         unsigned policy) {
-  /* Blackmere's slot 95 is the seven existing lamp cores, confirmed
-   * by a visible-pixel audit. No other map gets this slot by default. */
-  unsigned day = work->palette[i], sunset, night;
-  unsigned emissive = policy == 2 && i == 95;
-  if (!level) return day;
-  sunset = policy == 3 ? AshfallOutdoor_Color(day, 3) : AshfallTown_Color(day, 3, emissive);
-  if (level <= 128u)
-    return AshfallBattle_Mix(day, sunset, AshfallBattle_Ease(level));
-  night = policy == 3 ? AshfallOutdoor_Color(day, 6) : AshfallTown_Color(day, 6, emissive);
-  return AshfallBattle_Mix(sunset, night, AshfallBattle_Ease(level-128u));
+                                         unsigned policy, unsigned weight) {
+  unsigned emissive = (policy == 2 && i == 95) || (policy == 4 && i == 191);
+  if (policy >= BELOW_OPEN) return AshfallBelow_Color(work->palette[i], policy, i, emissive);
+  if (policy == 4 && i >= 205 && i <= 207)
+    return AfLocalLightEntry(work->palette[i], level, weight);
+  return AfPaletteEntry(work->palette[i], level, weight, policy == 3, emissive);
 }
 
 static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
                                      unsigned level, unsigned policy) {
-  unsigned i, c;
+  unsigned i, c, weight = AfPaletteWeight(level);
   if (!policy) return;
   for (i = 0; i < COLOR_HALF; ++i) {
-    c = AshfallTown_PaletteEntry(work, i, level, policy);
+    c = AshfallTown_PaletteEntry(work, i, level, policy, weight);
     dst[3*i] = c & 0x7c00;
     dst[3*i+1] = (c & 0x3e0) << 5;
     dst[3*i+2] = (c & 31) << 10;
   }
 }
 
-/* A clock change may replace only a settled, previously ambient target.
- * Explicit script tints keep ownership until the engine requests NONE again.
- * Source palette, OBJ targets, hardware blend and animation scripts are
- * untouched. The usual palette task queues the updated palette at VBlank. */
+/* Detached trial: 32 colours of palette preparation per field tick.
+ * Separate scene-local scratch, allocated only for eligible outdoor maps.
+ * Do not change any live target/current/delta until all entries validate.
+ * Revalidate both source and previous target at commit so script/weather
+ * changes while a batch was prepared cannot be overwritten. */
+struct AshfallPalettePrep {
+  u16 source[COLOR_HALF], before[COLOR_HALF], after[COLOR_HALF];
+  unsigned grade, cursor, policy;
+};
+unsigned AshfallTown_PrepBytes(void) {
+  return AshfallTown_Policy() ? sizeof(struct AshfallPalettePrep) : 0;
+}
 static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
   struct PaletteFade *work = gPaletteFadeWork;
+  struct AshfallPalettePrep *prep;
   unsigned policy = AshfallTown_Policy();
   unsigned level = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
-  unsigned i, c;
-  if (!policy || !work || *lastLevel == level || work->duration) return;
-  for (i = 1; i < COLOR_HALF; ++i) {
-    c = AshfallTown_PaletteEntry(work, i, *lastLevel, policy);
-    if (work->target[3*i] != (c & 0x7c00) ||
-        work->target[3*i+1] != ((c & 0x3e0) << 5) ||
-        work->target[3*i+2] != ((c & 31) << 10)) {
-      *lastLevel = level;
-      return;
+  unsigned i, j, c, weight, oldWeight, end;
+  u16 *target, *current, *delta;
+  if (!policy || policy >= BELOW_OPEN || !work) return;
+  prep = (struct AshfallPalettePrep *)(work+1);
+  if (*lastLevel == level || work->duration) { prep->cursor=0; return; }
+  if (prep->cursor && (prep->grade != level || prep->policy != policy)) prep->cursor=0;
+  if (!prep->cursor) { prep->grade=level; prep->policy=policy; }
+  i=prep->cursor;
+  /* Give the final preparation batch its own tick too. The next tick
+   * rechecks grade, policy, duration and ownership before atomic commit. */
+  if(i<COLOR_HALF) {
+    end=i+32; if(end>COLOR_HALF) end=COLOR_HALF;
+    weight=AfPaletteWeight(level); oldWeight=AfPaletteWeight(*lastLevel);
+    for (;i<end;++i) {
+      prep->source[i]=work->palette[i];
+      prep->before[i]=AshfallTown_PaletteEntry(work,i,*lastLevel,policy,oldWeight);
+      prep->after[i]=AshfallTown_PaletteEntry(work,i,level,policy,weight);
     }
+    prep->cursor=i;
+    return;
   }
-  AshfallTown_BuildAmbient(work, work->target, level, policy);
-  PaletteFade_StartInterpolation(16);
-  *lastLevel = level;
+  prep->cursor=0;
+  /* Source changes restart preparation; target changes yield to script tint
+   * exactly as the previous ambient ownership test did. */
+  for(i=0;i<COLOR_HALF;++i) if(prep->source[i]!=work->palette[i]) return;
+  for(i=1;i<COLOR_HALF;++i) {
+    c=prep->before[i]; j=i*3;
+    if(work->target[j]!=(c&0x7c00) || work->target[j+1]!=((c&0x3e0)<<5) ||
+       work->target[j+2]!=((c&31)<<10)) { *lastLevel=level; return; }
+  }
+  /* All source and target checks passed. Commit atomically within one tick,
+   * preserving the original 16-frame fade and full BG + OBJ delta semantics. */
+  target=work->target; current=work->current; delta=work->delta;
+  for(i=0;i<COLOR_HALF;++i) {
+    c=prep->after[i];
+    /* Fuse target writes with exact channel steps. No second BG pass. */
+    j=c&0x7c00; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
+    j=(c&0x3e0)<<5; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
+    j=(c&31)<<10; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
+  }
+  /* OBJ is ordinarily settled. Compare all channels before taking the
+   * zero-step shortcut; otherwise preserve the complete original steps. */
+  for(i=0;i<COLOR_HALF*3;++i) if(target[i]!=current[i]) break;
+  if(i==COLOR_HALF*3) Iwram_ClearWords(delta,COLOR_HALF*3*sizeof(u16));
+  else for(i=0;i<COLOR_HALF*3;++i)
+    delta[i]=AfPaletteStep16((s16)target[i]-(s16)current[i]);
+  work->duration=16; work->step=0;
+  *lastLevel=level;
 }
 
 void AshfallTown_ApplyAmbient(struct PaletteFade *work, u16 *dst) {
@@ -103,7 +172,14 @@ unsigned AshfallLighting_Level(void) {
 
 void AshfallLighting_Tick(int world, unsigned *lastLevel) {
   gSaveBlock.ashfallDayClock = AshfallClock_Advance(gSaveBlock.ashfallDayClock);
-  if (world) {
+  if (world && ASHFALL_IN_LOWER_WORLD) {
+    /* No sun: the crystal sky breathes, eight steps of four seconds. The
+     * overlay (scene/lower_world.c) colours it. */
+    static const u8 breath[8] = {0, 0, 1, 2, 2, 2, 1, 0};
+    REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 |
+                 BLDCNT_EFFECT_DARKEN | BLDCNT_TGT2_ALL;
+    REG_BLDY = breath[(gFrameCount >> 8) & 7];
+  } else if (world) {
     /* TLA Kibombo: BG1-3 only; neither sprites nor UI. The hardware
      * world-map pilot remains brightness-only, unlike outdoor maps. */
     REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 |
@@ -123,9 +199,13 @@ void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
   unsigned amount, i;
   if (gSaveBlock.battleType != BATTLE_TYPE_NORMAL ||
       (gSaveBlock.returnScene != (s16)(s32)&SceneId_WorldMap &&
+       gSaveBlock.returnScene != (s16)(s32)&SceneId_LowerWorld &&
        !ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.returnScene) &&
        !ASHFALL_OUTDOOR_TOWN(gSaveBlock.returnScene))) return;
   amount = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+  /* Below there is no day: every field is fought over in the night palette. */
+  if (gSaveBlock.returnScene == (s16)(s32)&SceneId_LowerWorld)
+    amount = ASHFALL_NIGHT_LEVEL;
   if (!amount) return;
   if ((u16)resourceId == (u16)(s32)&ResourceId_GrasslandBackdrop)
     { night = NightPalette_grassland; sunset = SunsetPalette_grassland; }
@@ -160,6 +240,18 @@ void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
   if (!night) return;
   for (i = 0; i < 128; i++)
     palette[i] = AshfallClock_SunsetColor(palette[i], sunset[i], night[i], amount);
+  /* The grassland bitmap reserves these indices exclusively for its surface
+   * moon and stars. Restore each underlying sky colour below Weyard: the
+   * crystal roof is not a night sky. Keep terrain, effects and surface art. */
+  if (gSaveBlock.returnScene == (s16)(s32)&SceneId_LowerWorld &&
+      (u16)resourceId == (u16)(s32)&ResourceId_GrasslandBackdrop) {
+    palette[60] = palette[96];
+    palette[127] = palette[96];
+    palette[99] = palette[95];
+    palette[126] = palette[96];
+    palette[91] = palette[97];
+    palette[92] = palette[94];
+  }
 }
 /* One environment only until live spell and performance controls pass. */
 int AshfallBattle_GrasslandEligible(s32 resourceId) {
@@ -182,55 +274,139 @@ static unsigned AshfallBattle_GrasslandColor(unsigned day, unsigned i,
   return AshfallBattle_SkyMix(SunsetPalette_grassland[i], NightPalette_grassland[base],
       NightPalette_grassland[i], weight, stars);
 }
-void AshfallBattle_GrasslandPalette(const u16 *day, u16 *dest, unsigned grade) {
-  unsigned i, phase = grade > 128u ? grade-128u : grade;
+#define BATTLE_AMBIENT_COLORS 128u
+#define BATTLE_AMBIENT_BATCH 32u
+
+static void AshfallBattle_GrasslandBatch(const u16 *day, u16 *dest,
+                                         unsigned grade, unsigned start,
+                                         unsigned end) {
+  unsigned i;
+  unsigned phase = grade > 128u ? grade - 128u : grade;
   unsigned weight = AshfallBattle_Ease(phase);
   unsigned stars = grade > 128u ? AshfallBattle_StarEase(phase) : 0;
-  for (i = 0; i < 128; ++i)
+  for (i = start; i < end; ++i)
     dest[i] = AshfallBattle_GrasslandColor(day[i], i, grade, weight, stars);
 }
-/* Never seize palette ownership from an animation. Both the engine's source
- * palette and visible palette must still match our last ambient grade. */
-int AshfallBattle_GrasslandRefresh(const u16 *day, u16 *palette,
-                                  volatile u16 *hardware, unsigned before, unsigned after) {
-  unsigned i, phase = before > 128u ? before-128u : before;
-  unsigned weight = AshfallBattle_Ease(phase);
-  unsigned stars = before > 128u ? AshfallBattle_StarEase(phase) : 0;
-  for (i = 0; i < 128; ++i) {
-    if (hardware[i] != palette[i] ||
-        palette[i] != AshfallBattle_GrasslandColor(day[i], i, before, weight, stars)) return 0;
-  }
-  AshfallBattle_GrasslandPalette(day, palette, after);
-  for (i = 0; i < 128; ++i) hardware[i] = palette[i];
-  return 1;
+
+void AshfallBattle_GrasslandPalette(const u16 *day, u16 *dest, unsigned grade) {
+  AshfallBattle_GrasslandBatch(day, dest, grade, 0, BATTLE_AMBIENT_COLORS);
 }
+
+/* Compare against the cached applied colors, not an expensive reconstruction.
+ * Return a reason before writing anything when an effect owns either palette. */
+enum AshfallAmbientResult {
+  AMBIENT_COMMITTED,
+  AMBIENT_SOURCE_OWNED,
+  AMBIENT_HARDWARE_OWNED,
+  AMBIENT_NOT_READY,
+  AMBIENT_BUSY,
+  AMBIENT_STALE
+};
+
+static unsigned AshfallBattle_CommitPrepared(const u16 *expected,
+    const u16 *pending, u16 *palette, volatile u16 *hardware) {
+  unsigned i;
+  for (i = 0; i < BATTLE_AMBIENT_COLORS; ++i) {
+    if (palette[i] != expected[i]) return AMBIENT_SOURCE_OWNED;
+    if (hardware[i] != expected[i]) return AMBIENT_HARDWARE_OWNED;
+  }
+  for (i = 0; i < BATTLE_AMBIENT_COLORS; ++i) {
+    palette[i] = pending[i];
+    hardware[i] = pending[i];
+  }
+  return AMBIENT_COMMITTED;
+}
+
+/* Appended to the battle-local EWRAM allocation, preserving the original
+ * background work layout. The frame task publishes a completed batch through
+ * cursor; VBlank owns the applied slot and only consumes a complete palette. */
+struct AshfallBattlePalettePrep {
+  u16 colors[2][BATTLE_AMBIENT_COLORS];
+  unsigned appliedSlot;
+  volatile unsigned cursor;
+  unsigned pendingGrade;
+  unsigned lastResult;
+};
+
+unsigned AshfallBattle_AmbientBytes(void) {
+  return sizeof(struct BattleBackgroundWork) + sizeof(struct AshfallBattlePalettePrep);
+}
+
 void AshfallBattle_LoadAmbient(s32 resourceId, const u16 *day, u16 *palette,
                                struct BattleBackgroundWork *view) {
+  struct AshfallBattlePalettePrep *prep = (struct AshfallBattlePalettePrep *)(view + 1);
+  unsigned i;
   view->ambientResource = 0;
   if (AshfallBattle_GrasslandEligible(resourceId)) {
-    view->ambientResource = resourceId;
     view->ambientGrade = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
     AshfallBattle_GrasslandPalette(day, palette, view->ambientGrade);
+    for (i = 0; i < BATTLE_AMBIENT_COLORS; ++i)
+      prep->colors[0][i] = palette[i];
+    prep->appliedSlot = 0;
+    prep->cursor = 0;
+    prep->pendingGrade = view->ambientGrade;
+    prep->lastResult = AMBIENT_NOT_READY;
+    view->ambientResource = resourceId;
   } else {
     AshfallBattle_ApplyNightPalette(resourceId, palette);
   }
 }
-/* Reuse the existing VBlank task; advance the saved clock even while an
- * alternate summon background owns the palette. Resume gradually. */
+
+/* The main-loop camera task prepares at most 32 colors per engine frame.
+ * A ready palette remains untouched until VBlank consumes or discards it.
+ * This also lets preparation finish while a spell temporarily owns hardware. */
+void AshfallBattle_PrepareAmbient(struct BattleWork *battle,
+                                  struct BattleBackgroundWork *view) {
+  struct AshfallBattlePalettePrep *prep = (struct AshfallBattlePalettePrep *)(view + 1);
+  unsigned target, next, start, end;
+  if (!view->ambientResource || !AshfallBattle_GrasslandEligible(battle->background)) return;
+  start = prep->cursor;
+  if (start == BATTLE_AMBIENT_COLORS) return;
+  target = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
+  if (target == (unsigned)view->ambientGrade) return;
+  next = target > (unsigned)view->ambientGrade ? view->ambientGrade + 1 : view->ambientGrade - 1;
+  if (start && prep->pendingGrade != next) start = 0;
+  prep->pendingGrade = next;
+  end = start + BATTLE_AMBIENT_BATCH;
+  AshfallBattle_GrasslandBatch(Resource_GetTableEntryFar(view->ambientResource),
+      prep->colors[prep->appliedSlot ^ 1u], next, start, end);
+  prep->cursor = end;
+}
+
+/* The saved clock is independent of palette ownership. VBlank only compares
+ * and copies cached colors; it never blends colors or seizes an effect palette. */
 void AshfallBattle_StepAmbient(struct BattleWork *battle, struct BattleBackgroundWork *view,
                                volatile u16 *hardware) {
-  unsigned target, next;
-  /* The clock is independent of the backdrop. Even an ordinary indoor
-   * encounter consumes time; only its visuals are exempt. Scripted battles
-   * pause the clock and keep authored lighting. */
+  struct AshfallBattlePalettePrep *prep = (struct AshfallBattlePalettePrep *)(view + 1);
+  unsigned target, next, result;
   if (gSaveBlock.battleType != BATTLE_TYPE_NORMAL) return;
   gSaveBlock.ashfallDayClock = AshfallClock_Advance(gSaveBlock.ashfallDayClock);
-  if (!AshfallBattle_GrasslandEligible(battle->background)) return;
-  if (!view->ambientResource || view->busy || battle->brightness != (1 << 16)) return;
+  if (!AshfallBattle_GrasslandEligible(battle->background) || !view->ambientResource) return;
+  if (view->busy || battle->brightness != (1 << 16)) {
+    prep->lastResult = AMBIENT_BUSY;
+    return;
+  }
+  if (prep->cursor != BATTLE_AMBIENT_COLORS) {
+    prep->lastResult = AMBIENT_NOT_READY;
+    return;
+  }
   target = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
-  if (target == (unsigned)view->ambientGrade || (gSaveBlock.ashfallDayClock & 7u)) return;
   next = target > (unsigned)view->ambientGrade ? view->ambientGrade + 1 : view->ambientGrade - 1;
-  if (AshfallBattle_GrasslandRefresh(Resource_GetTableEntryFar(view->ambientResource),
-      battle->palette, hardware, view->ambientGrade, next)) view->ambientGrade = next;
+  if (target == (unsigned)view->ambientGrade || prep->pendingGrade != next) {
+    prep->lastResult = AMBIENT_STALE;
+    prep->cursor = 0;
+    return;
+  }
+  /* Keep the ordinary eight-tick cadence, but repay effect-induced debt
+   * one prepared grade at a time as soon as the effect releases ownership. */
+  if (target == next && (gSaveBlock.ashfallDayClock & 7u)) return;
+  result = AshfallBattle_CommitPrepared(prep->colors[prep->appliedSlot],
+      prep->colors[prep->appliedSlot ^ 1u], battle->palette, hardware);
+  prep->lastResult = result;
+  if (result == AMBIENT_COMMITTED) {
+    view->ambientGrade = next;
+    prep->appliedSlot ^= 1u;
+    prep->cursor = 0;
+  }
 }
 #endif

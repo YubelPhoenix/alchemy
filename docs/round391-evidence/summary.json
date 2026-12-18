@@ -1,0 +1,246 @@
+{
+  "east": {
+    "samples": 290,
+    "checkpoints": [
+      802,
+      921,
+      1947
+    ],
+    "beats": 8,
+    "geometry_candidate": 8,
+    "pixel_status": {
+      "disjoint_obj_masks": 8
+    },
+    "unknown_frames": 0,
+    "overlap_records": 0,
+    "motion": {
+      "ACTOR_TOLBI_EMPYROR": {
+        "status": "candidate",
+        "problems": [],
+        "unknown": [],
+        "runs": [
+          {
+            "first": 896,
+            "last": 928,
+            "poses": [
+              15,
+              18,
+              30
+            ],
+            "full_cycle": false
+          },
+          {
+            "first": 1680,
+            "last": 1900,
+            "poses": [
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "full_cycle": true
+          }
+        ]
+      }
+    },
+    "background": {
+      "status": "candidate",
+      "proximity": [],
+      "unknown": [],
+      "dialogue_samples": 126,
+      "clearance_px": 18
+    },
+    "rom": "df485c682de9806a01ace99bd8a57d9239de63168f62e7b165057a719f74e63c",
+    "decoder": "15788c42238166ab0dd46074d5e7b3aa85712d88681cd739ac51483df485ecf5"
+  },
+  "north": {
+    "samples": 290,
+    "checkpoints": [
+      802,
+      921,
+      1947
+    ],
+    "beats": 8,
+    "geometry_candidate": 7,
+    "pixel_status": {
+      "disjoint_obj_masks": 7,
+      "unresolved": 1
+    },
+    "unknown_frames": 1,
+    "overlap_records": 0,
+    "motion": {
+      "ACTOR_TOLBI_EMPYROR": {
+        "status": "candidate",
+        "problems": [],
+        "unknown": [],
+        "runs": [
+          {
+            "first": 948,
+            "last": 984,
+            "poses": [
+              15,
+              18,
+              30
+            ],
+            "full_cycle": false
+          },
+          {
+            "first": 1680,
+            "last": 1904,
+            "poses": [
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "full_cycle": true
+          }
+        ]
+      }
+    },
+    "background": {
+      "status": "candidate",
+      "proximity": [],
+      "unknown": [],
+      "dialogue_samples": 120,
+      "clearance_px": 18
+    },
+    "rom": "df485c682de9806a01ace99bd8a57d9239de63168f62e7b165057a719f74e63c",
+    "decoder": "15788c42238166ab0dd46074d5e7b3aa85712d88681cd739ac51483df485ecf5"
+  },
+  "south": {
+    "samples": 290,
+    "checkpoints": [
+      802,
+      921,
+      1947
+    ],
+    "beats": 8,
+    "geometry_candidate": 8,
+    "pixel_status": {
+      "disjoint_obj_masks": 8
+    },
+    "unknown_frames": 0,
+    "overlap_records": 0,
+    "motion": {
+      "ACTOR_TOLBI_EMPYROR": {
+        "status": "candidate",
+        "problems": [],
+        "unknown": [],
+        "runs": [
+          {
+            "first": 892,
+            "last": 924,
+            "poses": [
+              15,
+              18,
+              30
+            ],
+            "full_cycle": false
+          },
+          {
+            "first": 1680,
+            "last": 1900,
+            "poses": [
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "full_cycle": true
+          }
+        ]
+      }
+    },
+    "background": {
+      "status": "candidate",
+      "proximity": [],
+      "unknown": [],
+      "dialogue_samples": 129,
+      "clearance_px": 18
+    },
+    "rom": "df485c682de9806a01ace99bd8a57d9239de63168f62e7b165057a719f74e63c",
+    "decoder": "15788c42238166ab0dd46074d5e7b3aa85712d88681cd739ac51483df485ecf5"
+  },
+  "west": {
+    "samples": 290,
+    "checkpoints": [
+      802,
+      921,
+      1947
+    ],
+    "beats": 8,
+    "geometry_candidate": 8,
+    "pixel_status": {
+      "disjoint_obj_masks": 8
+    },
+    "unknown_frames": 0,
+    "overlap_records": 0,
+    "motion": {
+      "ACTOR_TOLBI_EMPYROR": {
+        "status": "candidate",
+        "problems": [],
+        "unknown": [],
+        "runs": [
+          {
+            "first": 896,
+            "last": 928,
+            "poses": [
+              15,
+              18,
+              30
+            ],
+            "full_cycle": false
+          },
+          {
+            "first": 1680,
+            "last": 1900,
+            "poses": [
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "full_cycle": true
+          }
+        ]
+      }
+    },
+    "background": {
+      "status": "candidate",
+      "proximity": [],
+      "unknown": [],
+      "dialogue_samples": 123,
+      "clearance_px": 18
+    },
+    "rom": "df485c682de9806a01ace99bd8a57d9239de63168f62e7b165057a719f74e63c",
+    "decoder": "15788c42238166ab0dd46074d5e7b3aa85712d88681cd739ac51483df485ecf5"
+  },
+  "altin": {
+    "samples": 317,
+    "checkpoints": [
+      742,
+      867,
+      1995
+    ],
+    "beats": 7,
+    "geometry_candidate": 0,
+    "pixel_status": {
+      "unresolved": 7
+    },
+    "unknown_frames": 32,
+    "overlap_records": 0,
+    "motion": {},
+    "background": null,
+    "rom": "df485c682de9806a01ace99bd8a57d9239de63168f62e7b165057a719f74e63c",
+    "decoder": "15788c42238166ab0dd46074d5e7b3aa85712d88681cd739ac51483df485ecf5"
+  }
+}

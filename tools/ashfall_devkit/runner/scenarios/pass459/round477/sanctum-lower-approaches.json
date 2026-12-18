@@ -1,0 +1,263 @@
+{
+  "name": "R477 Sanctum new lower approaches",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      632
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3"
+    ],
+    "clear": [
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3",
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ForbiddenSanctum",
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        376,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "entrance"
+    },
+    {
+      "walk_to": [
+        280,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "west-mouth"
+    },
+    {
+      "walk_to": [
+        200,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "west-inlay"
+    },
+    {
+      "walk_to": [
+        200,
+        568
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "west-gallery"
+    },
+    {
+      "walk_to": [
+        200,
+        552
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "west-threshold"
+    },
+    {
+      "walk_to": [
+        200,
+        520
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "west-rite"
+    },
+    {
+      "walk_to": [
+        200,
+        552
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        200,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        376,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "return-spine"
+    },
+    {
+      "walk_to": [
+        488,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "east-mouth"
+    },
+    {
+      "walk_to": [
+        568,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "east-inlay"
+    },
+    {
+      "walk_to": [
+        568,
+        568
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "east-gallery"
+    },
+    {
+      "walk_to": [
+        568,
+        552
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "east-threshold"
+    },
+    {
+      "walk_to": [
+        568,
+        520
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "east-rite"
+    },
+    {
+      "walk_to": [
+        568,
+        552
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        568,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        376,
+        600
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "return"
+    },
+    {
+      "walk_to": [
+        376,
+        632
+      ],
+      "tol": 3,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "exit-approach"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    }
+  ]
+}

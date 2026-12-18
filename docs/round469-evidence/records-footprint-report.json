@@ -1,0 +1,170 @@
+{
+  "scenario": "R469 records-footprint",
+  "rom_sha256": "f01635c65bf76e0940c143af03c16548ddc06dbb57360ca52fb2da5dfc4e5cd5",
+  "elf_sha256": "d41983c3a43c7b2c649414bcaf03f25b66a20c7427ead1cc13093fcdeb4dbe4b",
+  "scenario_sha256": "fee761b2a530795c11076cc8c347a1c8cae84df71500d2ff5b23a77ac16a9ba0",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      104,
+      472
+    ],
+    "flags": [
+      "0xbb9"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_GaolDetention"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 312,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 630,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 472.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "before"
+      },
+      "file": "before.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.8,
+        "wait": 0.7
+      }
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r469/records-footprint.json",
+  "status": "failed",
+  "current_step": {
+    "index": 3,
+    "step": {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "z": {
+          "min": 464
+        }
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 312,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 720,
+      "x": 105.14773559570312,
+      "y": 0.0,
+      "z": 471.27459716796875,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 312,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 582,
+    "x": 104.0,
+    "y": 0.0,
+    "z": 472.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 312,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 720,
+      "x": 105.14773559570312,
+      "y": 0.0,
+      "z": 471.27459716796875,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "KeyError: 'max'"
+}

@@ -1,0 +1,29 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_append_only _______________________________
+
+    def test_append_only():
+>    p='games/tbs/text/en.po';old=at(BASE,p);new=before_round372((ROOT/p).read_text());assert new.startswith(old)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../r388/base-test/test_round371_sarah_empyror.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:32: in before_round372
+    current = before_round373(current)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n'
+
+    def before_round373(current):
+        """Reverse only exact receipt blocks; never discard unreviewed drift."""
+        receipt = ROOT / 'docs/round373-evidence/dialogue-diff.json'
+        for row in json.loads(receipt.read_text()):
+>           assert current.count(row['after_block']) == 1, row['id']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 6045
+
+tools/qa/round_source_scope.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED ../r388/base-test/test_round371_sarah_empyror.py::test_append_only - AssertionError: 6045
+1 failed, 3 deselected in 0.11s

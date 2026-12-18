@@ -1,0 +1,52 @@
+{
+  "base": "09f44ca62897bde605966407e521bdc1f73edb41",
+  "native_scenarios": {
+    "normal": {
+      "steps": 14,
+      "scenario": "Crossbone existing Catch Nut approach",
+      "rom_sha256": "fba18d0b28997df20a9d3c54fe817e0e13fe891b8d3ba3abe5282aa36cf8df23",
+      "elf_sha256": "db426921311ed9590b414f766c16d92f04669bb2e191e7536b540d407b91d88f",
+      "ok": true
+    },
+    "reapproach": {
+      "steps": 52,
+      "scenario": "Crossbone Nut: decline, reapproach, exchange, persistence",
+      "rom_sha256": "fba18d0b28997df20a9d3c54fe817e0e13fe891b8d3ba3abe5282aa36cf8df23",
+      "elf_sha256": "db426921311ed9590b414f766c16d92f04669bb2e191e7536b540d407b91d88f",
+      "ok": true
+    },
+    "pillar": {
+      "steps": 10,
+      "scenario": "Round105 second-floor pillar sinks and opens passage",
+      "rom_sha256": "fba18d0b28997df20a9d3c54fe817e0e13fe891b8d3ba3abe5282aa36cf8df23",
+      "elf_sha256": "db426921311ed9590b414f766c16d92f04669bb2e191e7536b540d407b91d88f",
+      "ok": true
+    },
+    "final-facing": {
+      "steps": 49,
+      "scenario": "R527 immediate same-position Catch retry",
+      "rom_sha256": "fba18d0b28997df20a9d3c54fe817e0e13fe891b8d3ba3abe5282aa36cf8df23",
+      "elf_sha256": "db426921311ed9590b414f766c16d92f04669bb2e191e7536b540d407b91d88f",
+      "ok": true
+    }
+  },
+  "native_steps": 125,
+  "native_replay_rgb_checks": 22,
+  "host_tests": {
+    "passed": 16,
+    "expected_failures": 2,
+    "broader_run": "interrupted; not accepted as complete"
+  },
+  "shared_allocations": 0,
+  "evidence_scope": "Seeded diagnostic; same-position x/y/z unchanged after refusal and accepted retry, facing fixed on refusal only. Natural connected route and full optional-area acceptance open.",
+  "artifacts": {
+    "Ashfall-R527-native-contact-sheet.png": {
+      "bytes": 107603,
+      "sha256": "7afc255730962930664a41f3d019d23a0204dabb5a2317c5f0d6d73f31f8e62c"
+    },
+    "Ashfall-R527-native-retry.gif": {
+      "bytes": 4987714,
+      "sha256": "e37400a23eb8a5881c1a1558e9b59ac5800e3c3da38588a715ddbf2487ee40f0"
+    }
+  }
+}

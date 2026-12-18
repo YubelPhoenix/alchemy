@@ -1,0 +1,96 @@
+{
+  "base": "676e08c2582f459867c3711f21802c24fe102eaf",
+  "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+  "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b",
+  "scenarios": [
+    {
+      "name": "already-met-control",
+      "ok": true,
+      "steps": 18,
+      "report": "docs/round260-evidence/already-met-control-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "connected",
+      "ok": true,
+      "steps": 29,
+      "report": "docs/round260-evidence/connected-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "exchange-accept",
+      "ok": true,
+      "steps": 18,
+      "report": "docs/round260-evidence/exchange-accept-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "exchange-decline",
+      "ok": true,
+      "steps": 18,
+      "report": "docs/round260-evidence/exchange-decline-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "landfall-accept",
+      "ok": true,
+      "steps": 11,
+      "report": "docs/round260-evidence/landfall-accept-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "landfall-decline",
+      "ok": true,
+      "steps": 13,
+      "report": "docs/round260-evidence/landfall-decline-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "merchant-late",
+      "ok": true,
+      "steps": 8,
+      "report": "docs/round260-evidence/merchant-late-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "merchant-reply",
+      "ok": true,
+      "steps": 8,
+      "report": "docs/round260-evidence/merchant-reply-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "merchant-unearned",
+      "ok": true,
+      "steps": 8,
+      "report": "docs/round260-evidence/merchant-unearned-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    },
+    {
+      "name": "no-decoy",
+      "ok": true,
+      "steps": 18,
+      "report": "docs/round260-evidence/no-decoy-report.json",
+      "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+      "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b"
+    }
+  ],
+  "steps": 149,
+  "all_pass": true,
+  "initial_landfall_decline": "Driver advanced A after dialogue closed; corrected explicit right/confirm passed; initial FAIL-5.png retained outside source.",
+  "limitations": [
+    "Seeded prior story flags; actual landfall-to-Aja movement in connected case; not natural campaign arrival.",
+    "188 static inherited Ashcol findings; geometry untouched.",
+    "No exhaustive actor avoidance sweep; if both spawn anchors occupied the optional exchange is skipped, Aja bargain still proceeds.",
+    "Native silent replay; no audible voice acceptance or full CI."
+  ]
+}

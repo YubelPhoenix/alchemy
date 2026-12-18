@@ -92,9 +92,9 @@ def test_generated_source_shape():
     assert all('QuestWatchPatrol_' in l for l in head)                     # first match for both actors
     assert 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 12' in head[1]
     assert 'gSaveBlock.sequenceResult == 3' in inc and 'Event_SetAfterBattleDestination((s32)&SceneId_Alderwatch, 1)' in inc
-    assert inc.index('PartyInventory_GiveItem') < inc.index('GameFlag_Set(FLAG_WATCH_PATROL_BOMBS_GIVEN)')
+    assert inc.index('if (!QuestWatchPatrol_GiveBatch(ITEM_SMOKE_BOMB, 3))') < inc.index('GameFlag_Set(FLAG_WATCH_PATROL_BOMBS_GIVEN)') < inc.index('QuestWatchPatrol_BatchReceipt(ITEM_SMOKE_BOMB)')
     assert 'GameFlag_Get(FLAG_WEYARD_ALDERWATCH_AJA_REPORT)' in inc         # the original conditional rows are reproduced
-    imp = g.files['games/tbs/src/scene/import/alderwatch.s']; assert '.set import.PartyInventory_GiveItem, 1' in imp
+    imp = g.files['games/tbs/src/scene/import/alderwatch.s']; assert all(f'.set import.{name}, 1' in imp for name in ('PartyInventory_Add', 'Party_ListMembers', 'Unit_Get', 'Item_GetDirect'))
 @needs_tree
 def test_scenarios_after_apply(tmp_path):
     w = tmp_path / 'w'; subprocess.run(['git', 'clone', '-q', '--depth', '1', 'file://' + str(TREE), str(w)], check=True)

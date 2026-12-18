@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "frame": 1987,
+      "equal": false
+    },
+    {
+      "frame": 2011,
+      "equal": false
+    },
+    {
+      "frame": 2035,
+      "equal": false
+    },
+    {
+      "frame": 2059,
+      "equal": false
+    },
+    {
+      "frame": 2083,
+      "equal": false
+    },
+    {
+      "frame": 2107,
+      "equal": false
+    },
+    {
+      "frame": 2131,
+      "equal": false
+    },
+    {
+      "frame": 2155,
+      "equal": false
+    },
+    {
+      "frame": 2179,
+      "equal": false
+    },
+    {
+      "frame": 2203,
+      "equal": false
+    },
+    {
+      "frame": 2227,
+      "equal": false
+    },
+    {
+      "frame": 2251,
+      "equal": false
+    },
+    {
+      "frame": 2275,
+      "equal": false
+    },
+    {
+      "frame": 5275,
+      "equal": false
+    },
+    {
+      "frame": 5299,
+      "equal": false
+    }
+  ],
+  "matched": 0,
+  "samples": 66,
+  "timeline_scope": "two disjoint cast windows; native frame numbers preserved"
+}

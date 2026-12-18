@@ -1,0 +1,45 @@
+{
+  "name": "R469 treatment-footprint",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      568,
+      120
+    ],
+    "flags": [
+      "0xbb9",
+      "0xbd2",
+      "0xbd3"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention"
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "z": {
+          "min": 112,
+          "max": 640
+        }
+      }
+    },
+    {
+      "shot": "blocked"
+    }
+  ]
+}

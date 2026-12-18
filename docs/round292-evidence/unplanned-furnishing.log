@@ -1,0 +1,18 @@
+planned [{'district': 'homes', 'prefab': 'tolbi_house', 'x': 6, 'y': 10, 'kind': 'house'}, {'district': 'homes', 'prefab': 'tolbi_dome', 'x': 14, 'y': 9, 'kind': 'house'}, {'district': 'homes', 'prefab': 'tolbi_cottage', 'x': 14, 'y': 25, 'kind': 'house'}, {'district': 'market', 'prefab': 'tolbi_inn', 'x': 19, 'y': 11, 'kind': 'inn'}, {'district': 'market', 'prefab': 'tolbi_shop', 'x': 20, 'y': 26, 'kind': 'shop'}] [{'band': 'homes', 'role': 'residential', 'x': 5, 'y': 14}, {'band': 'homes', 'role': 'residential', 'x': 16, 'y': 17}, {'band': 'market', 'role': 'commercial', 'x': 25, 'y': 18}, {'band': 'market', 'role': 'commercial', 'x': 29, 'y': 12}]
+base {'status': 'passed', 'evidence': 'STATIC', 'reachable_cells': 743, 'intended_unreachable': [], 'unreachable_triggers': [], 'unreachable_targets': [], 'targets': 15, 'settlement': {'entry_id': 1, 'unreachable_entrances': [], 'invalid_actor_anchors': [], 'undeclared_open_edges': [], 'invalid_declared_exits': [], 'note': 'Static terrain only; scene and reciprocal world routing still require native verification.', 'unreachable_required_walk_cells': []}} {'status': 'no-threshold-flags', 'flags': [], 'occupied_share': 0.232, 'largest_open_square': 9, 'aligned_fronts': 1, 'front_rows': {10: 1, 11: 1, 12: 1, 26: 1, 27: 1}, 'note': 'Thresholds are review aids; visual approval and native movement remain independent.'}
+Traceback (most recent call last):
+  File "/tmp/ashfall-r266-recovered/docs/round292-evidence/benchmark.py", line 25, in <module>
+    c=m.Builder(e);c.build();m.render(c,path=D/'Benchmark.png');write('Placements',c.outdoor_furnishing)
+                   ~~~~~~~^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 518, in build
+    getattr(self, 'op_' + op['op'])(sec, rect, i, op, self.rng(sec, i))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 1029, in op_furnish_outdoor
+    placed=assetforge.furnish_outdoor(self,op['props'],zone,op.get('elevation',self.elev),op['count'],
+                                      rng.randrange(2**32), (sec['name'],i,'assetforge_outdoor'),op.get('reserved',[]))
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/assetforge.py", line 462, in furnish_outdoor
+    mapfab.need(len(out)==count, f'assetforge: outdoor zone fits {len(out)}/{count}; reduce count or redesign zone')
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 49, in need
+    raise FabError(msg)
+mapfab.FabError: assetforge: outdoor zone fits 0/3; reduce count or redesign zone

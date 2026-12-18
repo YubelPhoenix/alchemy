@@ -526,7 +526,7 @@ msgstr "Sabre: lance Vive Lame"
 
 msgctxt "message"
 msgid "00123"
-msgstr "?"
+msgstr "Sabre: lance Vengeance"
 
 msgctxt "message"
 msgid "00124"
@@ -1602,7 +1602,7 @@ msgstr "Cimeterre"
 
 msgctxt "message"
 msgid "00392"
-msgstr "?"
+msgstr "Epée Tisiphone"
 
 msgctxt "message"
 msgid "00393"
@@ -2678,7 +2678,7 @@ msgstr "Cimeterres"
 
 msgctxt "message"
 msgid "00661"
-msgstr "?"
+msgstr "Epées Tisiphone"
 
 msgctxt "message"
 msgid "00662"
@@ -4646,15 +4646,15 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01153"
-msgstr "?"
+msgstr "Aura"
 
 msgctxt "message"
 msgid "01154"
-msgstr "?"
+msgstr "Aura cure"
 
 msgctxt "message"
 msgid "01155"
-msgstr "?"
+msgstr "Aura fraîche"
 
 msgctxt "message"
 msgid "01156"
@@ -5134,7 +5134,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01275"
-msgstr "?"
+msgstr "Vengeance"
 
 msgctxt "message"
 msgid "01276"
@@ -6722,15 +6722,15 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01672"
-msgstr "?"
+msgstr "Rend 50 PV à tout le groupe."
 
 msgctxt "message"
 msgid "01673"
-msgstr "?"
+msgstr "Rend 100 PV à tout le groupe."
 
 msgctxt "message"
 msgid "01674"
-msgstr "?"
+msgstr "Rend 200 PV à tout le groupe."
 
 msgctxt "message"
 msgid "01675"

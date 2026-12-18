@@ -1,0 +1,210 @@
+{
+  "rom_sha256": "6abc9bb655ae5a026e6a79153b7c95bbc7ca01aa2baf70e4cab4a672a8863f6c",
+  "elf_sha256": "6eb30f4bb4c3ed4ec84c4456a641b42bbc89b755ae6d7bb0db195a7e055730ef",
+  "probe_sha256": "5f292d9c02623f186c4163a564534a2e7f87592446753489eaf0446aff9dcc41",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+  "held_ok": false,
+  "engine_frames": 599,
+  "clock_ticks": 600,
+  "misses": 1,
+  "miss_offsets": [
+    3
+  ],
+  "miss_diagnostics": [
+    {
+      "offset": 3,
+      "engine_delta": 0,
+      "clock_delta": 1,
+      "vblank_delta": 1,
+      "refresh_due_at_observed_boundary": false,
+      "grade_changed": false,
+      "palette_changed": false,
+      "before": {
+        "phase": 72186,
+        "engine": 1632,
+        "vblank": 1700,
+        "lag": 1,
+        "lag_shown": 1,
+        "render_pending": 0,
+        "tasks_running": 1,
+        "target_yaw": 8192,
+        "camera_frames": 0,
+        "mode": 2,
+        "frame": 1701,
+        "formation": 195,
+        "backdrop": 56,
+        "brightness": 65536,
+        "busy": 0,
+        "resource": 56,
+        "grade": 175,
+        "clock_grade": 175,
+        "type": 0,
+        "return_scene": 2,
+        "source_matches_hardware": true,
+        "bg": "e9c4886a59d742f6b738e93e7dd464b0728c63da3ad131a06977369e27ad70a7",
+        "other_bg": "e4e0ba6e76114234087a2d9204bde8d88860268b9b1a47a7c27448bce04ee9e9",
+        "obj": "d7d7b2d2c938a253a59bb7cad46ac60bd2a9c11ed726b58de1f28700b077973a"
+      },
+      "after": {
+        "phase": 72187,
+        "engine": 1632,
+        "vblank": 1701,
+        "lag": 0,
+        "lag_shown": 2,
+        "render_pending": 1,
+        "tasks_running": 0,
+        "target_yaw": 8192,
+        "camera_frames": 0,
+        "mode": 2,
+        "frame": 1702,
+        "formation": 195,
+        "backdrop": 56,
+        "brightness": 65536,
+        "busy": 0,
+        "resource": 56,
+        "grade": 175,
+        "clock_grade": 175,
+        "type": 0,
+        "return_scene": 2,
+        "source_matches_hardware": true,
+        "bg": "e9c4886a59d742f6b738e93e7dd464b0728c63da3ad131a06977369e27ad70a7",
+        "other_bg": "e4e0ba6e76114234087a2d9204bde8d88860268b9b1a47a7c27448bce04ee9e9",
+        "obj": "d7d7b2d2c938a253a59bb7cad46ac60bd2a9c11ed726b58de1f28700b077973a"
+      }
+    }
+  ],
+  "palette_matches": 601,
+  "grade_matches": 601,
+  "environment_hashes": 15,
+  "other_bg_hashes": 1,
+  "obj_hashes": 1,
+  "active_ok": false,
+  "active_diagnostics": {
+    "samples": 477,
+    "emulated_frames": 3617,
+    "engine_frames": 3502,
+    "clock_ticks": 3617,
+    "max_sample_gap": 8,
+    "hardware_mismatch_samples": 144,
+    "full_brightness_mismatch_samples": 22,
+    "max_grade_delta": 6,
+    "max_eligible_grade_delta": 6,
+    "final_grade_delta": 0,
+    "skipped_samples": []
+  },
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "party": {
+    "active": true,
+    "formation": 195,
+    "party": [
+      {
+        "hp_max": 45,
+        "pp_max": 16,
+        "hp": 45,
+        "pp": 16,
+        "unit": 0
+      },
+      {
+        "hp_max": 43,
+        "pp_max": 16,
+        "hp": 43,
+        "pp": 16,
+        "unit": 1
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 161,
+        "pp_max": 19,
+        "hp": 161,
+        "pp": 19,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "combat": {
+    "ending": "timeout",
+    "game_seconds": 60.283,
+    "initial": {
+      "active": true,
+      "formation": 195,
+      "party": [
+        {
+          "hp_max": 45,
+          "pp_max": 16,
+          "hp": 45,
+          "pp": 16,
+          "unit": 0
+        },
+        {
+          "hp_max": 43,
+          "pp_max": 16,
+          "hp": 43,
+          "pp": 16,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 161,
+          "pp_max": 19,
+          "hp": 161,
+          "pp": 19,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "last": {
+      "active": true,
+      "formation": 195,
+      "party": [
+        {
+          "hp_max": 45,
+          "pp_max": 16,
+          "hp": 45,
+          "pp": 4,
+          "unit": 0
+        },
+        {
+          "hp_max": 43,
+          "pp_max": 16,
+          "hp": 21,
+          "pp": 16,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 161,
+          "pp_max": 19,
+          "hp": 152,
+          "pp": 9,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "reported_commands": [
+      "psy:0",
+      "attack",
+      "psy:0",
+      "attack",
+      "psy:0",
+      "attack",
+      "psy:0",
+      "attack",
+      "psy:0",
+      "attack"
+    ]
+  },
+  "fixture_initial_failure": "Default four-party assertion failed: recovered early-game cartridge has two live members. Explicit --expected-party 2 retains strict size check.",
+  "samples.json_sha256": "a012294fd70c62337b8343c089d1ef3a202486c1bb3d05ab59e28609b03fb6f0",
+  "active-samples.json_sha256": "9d30608dda02f97a07edbe219632c7520785ee82e90e4475e085bc0b8886137f"
+}

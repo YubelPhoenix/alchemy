@@ -1,0 +1,2298 @@
+[
+  {
+    "name": "NorthroadWaystation",
+    "baseline": {
+      "ok": true,
+      "scene": 225,
+      "entrance": 1,
+      "position": [
+        216.0,
+        0.0,
+        392.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          200.0
+        ],
+        "9": [
+          376.0,
+          0.0,
+          248.0
+        ],
+        "10": [
+          360.0,
+          0.0,
+          328.0
+        ],
+        "11": [
+          248.0,
+          0.0,
+          360.0
+        ],
+        "12": [
+          184.0,
+          0.0,
+          296.0
+        ],
+        "13": [
+          296.0,
+          0.0,
+          168.0
+        ],
+        "14": [
+          184.0,
+          0.0,
+          168.0
+        ],
+        "15": [
+          328.0,
+          0.0,
+          168.0
+        ],
+        "16": [
+          168.0,
+          0.0,
+          312.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 225,
+      "entrance": 1,
+      "position": [
+        216.0,
+        0.0,
+        392.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          200.0
+        ],
+        "9": [
+          376.0,
+          0.0,
+          248.0
+        ],
+        "10": [
+          360.0,
+          0.0,
+          328.0
+        ],
+        "11": [
+          248.0,
+          0.0,
+          360.0
+        ],
+        "12": [
+          184.0,
+          0.0,
+          296.0
+        ],
+        "13": [
+          296.0,
+          0.0,
+          168.0
+        ],
+        "14": [
+          184.0,
+          0.0,
+          168.0
+        ],
+        "15": [
+          328.0,
+          0.0,
+          168.0
+        ],
+        "16": [
+          168.0,
+          0.0,
+          312.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadRefuge",
+    "baseline": {
+      "ok": true,
+      "scene": 226,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ],
+        "9": [
+          200.0,
+          0.0,
+          136.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 226,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ],
+        "9": [
+          200.0,
+          0.0,
+          136.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadStorehouse",
+    "baseline": {
+      "ok": true,
+      "scene": 227,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        184.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          120.0
+        ],
+        "9": [
+          120.0,
+          0.0,
+          104.0
+        ],
+        "10": [
+          88.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 227,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        184.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          120.0
+        ],
+        "9": [
+          120.0,
+          0.0,
+          104.0
+        ],
+        "10": [
+          88.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadHome",
+    "baseline": {
+      "ok": true,
+      "scene": 228,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        184.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          168.0,
+          0.0,
+          168.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 228,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        184.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          168.0,
+          0.0,
+          168.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadPortVeylan",
+    "baseline": {
+      "ok": true,
+      "scene": 259,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        424.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          200.0,
+          0.0,
+          264.0
+        ],
+        "9": [
+          360.0,
+          0.0,
+          360.0
+        ],
+        "10": [
+          280.0,
+          0.0,
+          312.0
+        ],
+        "11": [
+          536.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 259,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        424.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          200.0,
+          0.0,
+          264.0
+        ],
+        "9": [
+          360.0,
+          0.0,
+          360.0
+        ],
+        "10": [
+          280.0,
+          0.0,
+          312.0
+        ],
+        "11": [
+          536.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadVeylanStorehouse",
+    "baseline": {
+      "ok": true,
+      "scene": 260,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        200.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          136.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 260,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        200.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          136.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadVeylanLodging",
+    "baseline": {
+      "ok": true,
+      "scene": 261,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        200.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          136.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 261,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        200.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          136.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadVeylanNetmaker",
+    "baseline": {
+      "ok": true,
+      "scene": 263,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 263,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadVeylanQuayHome",
+    "baseline": {
+      "ok": true,
+      "scene": 264,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 264,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadVeylanPilotHome",
+    "baseline": {
+      "ok": true,
+      "scene": 265,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        152.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 265,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        152.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadMoonlightVillage",
+    "baseline": {
+      "ok": true,
+      "scene": 275,
+      "entrance": 1,
+      "position": [
+        296.0,
+        0.0,
+        488.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          264.0
+        ],
+        "9": [
+          360.0,
+          32.0,
+          104.0
+        ],
+        "10": [
+          232.0,
+          32.0,
+          184.0
+        ],
+        "11": [
+          216.0,
+          0.0,
+          264.0
+        ],
+        "12": [
+          104.0,
+          32.0,
+          168.0
+        ],
+        "13": [
+          344.0,
+          0.0,
+          456.0
+        ],
+        "14": [
+          344.0,
+          0.0,
+          232.0
+        ],
+        "15": [
+          216.0,
+          0.0,
+          456.0
+        ],
+        "16": [
+          296.0,
+          0.0,
+          344.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 275,
+      "entrance": 1,
+      "position": [
+        296.0,
+        0.0,
+        488.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          264.0
+        ],
+        "9": [
+          360.0,
+          32.0,
+          104.0
+        ],
+        "10": [
+          232.0,
+          32.0,
+          184.0
+        ],
+        "11": [
+          216.0,
+          0.0,
+          264.0
+        ],
+        "12": [
+          104.0,
+          32.0,
+          168.0
+        ],
+        "13": [
+          344.0,
+          0.0,
+          456.0
+        ],
+        "14": [
+          344.0,
+          0.0,
+          232.0
+        ],
+        "15": [
+          216.0,
+          0.0,
+          456.0
+        ],
+        "16": [
+          296.0,
+          0.0,
+          344.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadMoonlightKeeperHome",
+    "baseline": {
+      "ok": true,
+      "scene": 276,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 276,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadMoonlightInn",
+    "baseline": {
+      "ok": true,
+      "scene": 277,
+      "entrance": 1,
+      "position": [
+        120.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          120.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 277,
+      "entrance": 1,
+      "position": [
+        120.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          152.0,
+          0.0,
+          120.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadMoonlightWesternHome",
+    "baseline": {
+      "ok": true,
+      "scene": 278,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        152.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 278,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        152.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadMoonlightEasternHome",
+    "baseline": {
+      "ok": true,
+      "scene": 279,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 279,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadMoonlightMeetingHouse",
+    "baseline": {
+      "ok": true,
+      "scene": 280,
+      "entrance": 1,
+      "position": [
+        168.0,
+        0.0,
+        248.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          168.0,
+          0.0,
+          136.0
+        ]
+      },
+      "frames": 771
+    },
+    "patch": {
+      "ok": true,
+      "scene": 280,
+      "entrance": 1,
+      "position": [
+        168.0,
+        0.0,
+        248.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          168.0,
+          0.0,
+          136.0
+        ]
+      },
+      "frames": 771
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadNytheraAccess",
+    "baseline": {
+      "ok": true,
+      "scene": 281,
+      "entrance": 1,
+      "position": [
+        232.0,
+        0.0,
+        424.0
+      ],
+      "no_encounters": 1,
+      "actors": {},
+      "frames": 771
+    },
+    "patch": {
+      "ok": true,
+      "scene": 281,
+      "entrance": 1,
+      "position": [
+        232.0,
+        0.0,
+        424.0
+      ],
+      "no_encounters": 1,
+      "actors": {},
+      "frames": 771
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadNytheraReflection",
+    "baseline": {
+      "ok": true,
+      "scene": 282,
+      "entrance": 1,
+      "position": [
+        264.0,
+        0.0,
+        488.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          248.0,
+          0.0,
+          328.0
+        ]
+      },
+      "frames": 771
+    },
+    "patch": {
+      "ok": true,
+      "scene": 282,
+      "entrance": 1,
+      "position": [
+        264.0,
+        0.0,
+        488.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          248.0,
+          0.0,
+          328.0
+        ]
+      },
+      "frames": 771
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadNytheraSpillway",
+    "baseline": {
+      "ok": true,
+      "scene": 283,
+      "entrance": 1,
+      "position": [
+        264.0,
+        0.0,
+        488.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          264.0,
+          0.0,
+          360.0
+        ]
+      },
+      "frames": 771
+    },
+    "patch": {
+      "ok": true,
+      "scene": 283,
+      "entrance": 1,
+      "position": [
+        264.0,
+        0.0,
+        488.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          264.0,
+          0.0,
+          360.0
+        ]
+      },
+      "frames": 771
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadNytheraReceiver",
+    "baseline": {
+      "ok": true,
+      "scene": 284,
+      "entrance": 1,
+      "position": [
+        264.0,
+        0.0,
+        456.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          264.0,
+          0.0,
+          184.0
+        ],
+        "9": [
+          264.0,
+          0.0,
+          152.0
+        ]
+      },
+      "frames": 771
+    },
+    "patch": {
+      "ok": true,
+      "scene": 284,
+      "entrance": 1,
+      "position": [
+        264.0,
+        0.0,
+        456.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          264.0,
+          0.0,
+          184.0
+        ],
+        "9": [
+          264.0,
+          0.0,
+          152.0
+        ]
+      },
+      "frames": 771
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadEldermere",
+    "baseline": {
+      "ok": true,
+      "scene": 288,
+      "entrance": 1,
+      "position": [
+        24.0,
+        0.0,
+        488.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          532.4430999755859,
+          32.0,
+          264.6487579345703
+        ],
+        "9": [
+          152.0,
+          32.0,
+          248.0
+        ],
+        "10": [
+          296.0,
+          0.0,
+          504.0
+        ],
+        "11": [
+          56.0,
+          0.0,
+          504.0
+        ],
+        "12": [
+          472.0,
+          0.0,
+          488.0
+        ],
+        "13": [
+          536.0,
+          0.0,
+          488.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 288,
+      "entrance": 1,
+      "position": [
+        24.0,
+        0.0,
+        488.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          532.4430999755859,
+          32.0,
+          264.6487579345703
+        ],
+        "9": [
+          152.0,
+          32.0,
+          248.0
+        ],
+        "10": [
+          296.0,
+          0.0,
+          504.0
+        ],
+        "11": [
+          56.0,
+          0.0,
+          504.0
+        ],
+        "12": [
+          472.0,
+          0.0,
+          488.0
+        ],
+        "13": [
+          536.0,
+          0.0,
+          488.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadEldermereIn01",
+    "baseline": {
+      "ok": true,
+      "scene": 289,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 289,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadEldermereIn02",
+    "baseline": {
+      "ok": true,
+      "scene": 290,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        264.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 290,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        264.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadEldermereIn03",
+    "baseline": {
+      "ok": true,
+      "scene": 291,
+      "entrance": 1,
+      "position": [
+        200.0,
+        0.0,
+        200.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 291,
+      "entrance": 1,
+      "position": [
+        200.0,
+        0.0,
+        200.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadEldermereIn04",
+    "baseline": {
+      "ok": true,
+      "scene": 292,
+      "entrance": 1,
+      "position": [
+        72.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          120.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 292,
+      "entrance": 1,
+      "position": [
+        72.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          120.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadEldermereIn05",
+    "baseline": {
+      "ok": true,
+      "scene": 293,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          120.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 293,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          120.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadEldermereIn06",
+    "baseline": {
+      "ok": true,
+      "scene": 294,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 294,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVareth",
+    "baseline": {
+      "ok": true,
+      "scene": 295,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        584.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          200.0,
+          32.0,
+          344.0
+        ],
+        "9": [
+          728.0,
+          32.0,
+          344.0
+        ],
+        "10": [
+          424.0,
+          32.0,
+          344.0
+        ],
+        "11": [
+          296.0,
+          32.0,
+          344.0
+        ],
+        "12": [
+          568.0,
+          0.0,
+          568.0
+        ],
+        "13": [
+          424.0,
+          0.0,
+          568.0
+        ],
+        "14": [
+          216.0,
+          0.0,
+          568.0
+        ],
+        "15": [
+          360.0,
+          0.0,
+          568.0
+        ],
+        "16": [
+          136.0,
+          32.0,
+          120.0
+        ],
+        "17": [
+          168.0,
+          32.0,
+          152.0
+        ],
+        "18": [
+          552.0,
+          32.0,
+          152.0
+        ],
+        "19": [
+          680.0,
+          32.0,
+          120.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 295,
+      "entrance": 1,
+      "position": [
+        88.0,
+        0.0,
+        584.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          200.0,
+          32.0,
+          344.0
+        ],
+        "9": [
+          728.0,
+          32.0,
+          344.0
+        ],
+        "10": [
+          424.0,
+          32.0,
+          344.0
+        ],
+        "11": [
+          296.0,
+          32.0,
+          344.0
+        ],
+        "12": [
+          568.0,
+          0.0,
+          568.0
+        ],
+        "13": [
+          424.0,
+          0.0,
+          568.0
+        ],
+        "14": [
+          216.0,
+          0.0,
+          568.0
+        ],
+        "15": [
+          360.0,
+          0.0,
+          568.0
+        ],
+        "16": [
+          136.0,
+          32.0,
+          120.0
+        ],
+        "17": [
+          168.0,
+          32.0,
+          152.0
+        ],
+        "18": [
+          552.0,
+          32.0,
+          152.0
+        ],
+        "19": [
+          680.0,
+          32.0,
+          120.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn01",
+    "baseline": {
+      "ok": true,
+      "scene": 296,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 296,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn02",
+    "baseline": {
+      "ok": true,
+      "scene": 297,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 297,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn03",
+    "baseline": {
+      "ok": true,
+      "scene": 298,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          104.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 298,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          104.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn04",
+    "baseline": {
+      "ok": true,
+      "scene": 299,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        152.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 299,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        152.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          88.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn05",
+    "baseline": {
+      "ok": true,
+      "scene": 300,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 300,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn06",
+    "baseline": {
+      "ok": true,
+      "scene": 301,
+      "entrance": 1,
+      "position": [
+        120.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          72.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 301,
+      "entrance": 1,
+      "position": [
+        120.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          72.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn07",
+    "baseline": {
+      "ok": true,
+      "scene": 302,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          136.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 302,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          136.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn08",
+    "baseline": {
+      "ok": true,
+      "scene": 303,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 303,
+      "entrance": 1,
+      "position": [
+        152.0,
+        0.0,
+        168.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          88.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadCaerVarethIn09",
+    "baseline": {
+      "ok": true,
+      "scene": 304,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          104.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 304,
+      "entrance": 1,
+      "position": [
+        136.0,
+        0.0,
+        216.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          104.0,
+          0.0,
+          104.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadDunrathCitadelF1",
+    "baseline": {
+      "ok": true,
+      "scene": 305,
+      "entrance": 1,
+      "position": [
+        392.0,
+        0.0,
+        664.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          424.0,
+          0.0,
+          536.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 305,
+      "entrance": 1,
+      "position": [
+        392.0,
+        0.0,
+        664.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          424.0,
+          0.0,
+          536.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadDunrathCitadelF2",
+    "baseline": {
+      "ok": true,
+      "scene": 306,
+      "entrance": 1,
+      "position": [
+        408.0,
+        0.0,
+        664.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          200.0
+        ],
+        "9": [
+          296.0,
+          0.0,
+          328.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 306,
+      "entrance": 1,
+      "position": [
+        408.0,
+        0.0,
+        664.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          184.0,
+          0.0,
+          200.0
+        ],
+        "9": [
+          296.0,
+          0.0,
+          328.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadDunrathCitadelF3",
+    "baseline": {
+      "ok": true,
+      "scene": 307,
+      "entrance": 1,
+      "position": [
+        408.0,
+        0.0,
+        664.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          328.0
+        ],
+        "9": [
+          584.0,
+          0.0,
+          488.0
+        ],
+        "10": [
+          520.0,
+          0.0,
+          488.0
+        ],
+        "11": [
+          680.0,
+          0.0,
+          504.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 307,
+      "entrance": 1,
+      "position": [
+        408.0,
+        0.0,
+        664.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          120.0,
+          0.0,
+          328.0
+        ],
+        "9": [
+          584.0,
+          0.0,
+          488.0
+        ],
+        "10": [
+          520.0,
+          0.0,
+          488.0
+        ],
+        "11": [
+          680.0,
+          0.0,
+          504.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadHollowCrownF1",
+    "baseline": {
+      "ok": true,
+      "scene": 308,
+      "entrance": 1,
+      "position": [
+        600.0,
+        0.0,
+        600.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          632.0,
+          0.0,
+          440.0
+        ],
+        "9": [
+          264.0,
+          0.0,
+          360.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 308,
+      "entrance": 1,
+      "position": [
+        600.0,
+        0.0,
+        600.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          632.0,
+          0.0,
+          440.0
+        ],
+        "9": [
+          264.0,
+          0.0,
+          360.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadHollowCrownF2",
+    "baseline": {
+      "ok": true,
+      "scene": 309,
+      "entrance": 1,
+      "position": [
+        296.0,
+        0.0,
+        600.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          552.0,
+          0.0,
+          168.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 309,
+      "entrance": 1,
+      "position": [
+        296.0,
+        0.0,
+        600.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          552.0,
+          0.0,
+          168.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadSepulcherF1",
+    "baseline": {
+      "ok": true,
+      "scene": 310,
+      "entrance": 1,
+      "position": [
+        600.0,
+        0.0,
+        600.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          632.0,
+          0.0,
+          440.0
+        ],
+        "9": [
+          200.0,
+          0.0,
+          408.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 310,
+      "entrance": 1,
+      "position": [
+        600.0,
+        0.0,
+        600.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          632.0,
+          0.0,
+          440.0
+        ],
+        "9": [
+          200.0,
+          0.0,
+          408.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  },
+  {
+    "name": "NorthroadSepulcherF2",
+    "baseline": {
+      "ok": true,
+      "scene": 311,
+      "entrance": 1,
+      "position": [
+        328.0,
+        0.0,
+        600.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          216.0,
+          0.0,
+          152.0
+        ],
+        "9": [
+          216.0,
+          0.0,
+          328.0
+        ]
+      },
+      "frames": 802
+    },
+    "patch": {
+      "ok": true,
+      "scene": 311,
+      "entrance": 1,
+      "position": [
+        328.0,
+        0.0,
+        600.0
+      ],
+      "no_encounters": 1,
+      "actors": {
+        "8": [
+          216.0,
+          0.0,
+          152.0
+        ],
+        "9": [
+          216.0,
+          0.0,
+          328.0
+        ]
+      },
+      "frames": 802
+    },
+    "equal": true
+  }
+]

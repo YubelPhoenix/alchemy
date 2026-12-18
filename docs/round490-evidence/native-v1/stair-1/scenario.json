@@ -1,0 +1,70 @@
+{
+  "name": "R490 stair-1",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "xz": [
+      168,
+      280
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "below"
+    },
+    {
+      "walk_to": [
+        168,
+        232
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_Veilrest"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "above"
+    },
+    {
+      "walk_to": [
+        168,
+        280
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_Veilrest"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

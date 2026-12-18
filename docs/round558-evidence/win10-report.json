@@ -1,0 +1,564 @@
+{
+  "scenario": "R558 attack11",
+  "rom_sha256": "c9752c368557e98392e9a97558740ebbcb0b6125b234224cc0a207eea02685c1",
+  "elf_sha256": "688eccbba8639ed5b910ba807c35e5e6d5bc55c7d836c07c63e16ea636340584",
+  "scenario_sha256": "5fe8596a13ae411a885baad294a6c78cee2532d2455228e21265ad2f1a82320a",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BilibinCaveEntrance",
+    "entrance": 1,
+    "xz": [
+      99,
+      447
+    ],
+    "clear": [
+      "0xa20",
+      "0x881",
+      "0x109",
+      "0xbdc",
+      "0x8e0",
+      "0xa05",
+      "0x3"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.8,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "world-exit"
+      },
+      "file": "world-exit.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_WorldMap"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 2,
+        "entrance": 35,
+        "sequence_result": 0,
+        "frame": 746,
+        "x": 5990.0,
+        "y": 0.0,
+        "z": 804.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 147,
+        "ppMax": 35,
+        "hp": 147,
+        "pp": 35,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.65,
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "reentry"
+      },
+      "file": "reentry.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": "SceneId_BilibinCaveEntrance"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 49,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 827,
+        "x": 99.0,
+        "y": 0.0,
+        "z": 447.0,
+        "facing": 64064,
+        "coins": 0,
+        "hpMax": 147,
+        "ppMax": 35,
+        "hp": 147,
+        "pp": 35,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "wait": 2.8
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.6,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 11
+    },
+    {
+      "i": 8,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "flags": {
+            "0xbdc": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbdc": 0
+        },
+        "scene": 510,
+        "entrance": 423,
+        "sequence_result": 0,
+        "frame": 1582,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 147,
+        "ppMax": 35,
+        "hp": 147,
+        "pp": 35,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "battle_checkpoint": "ash-jenna-entry"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 423,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "1": 1,
+              "75": 1,
+              "119": 1,
+              "145": 1,
+              "180": 4
+            },
+            "unit": 0,
+            "level": 10,
+            "hp": 147,
+            "hp_max": 147,
+            "pp": 35,
+            "pp_max": 35,
+            "attack": 77,
+            "defense": 68,
+            "agility": 39,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "1": 1,
+              "75": 1,
+              "119": 1,
+              "145": 1,
+              "180": 4
+            },
+            "unit": 1,
+            "level": 10,
+            "hp": 136,
+            "hp_max": 136,
+            "pp": 40,
+            "pp_max": 40,
+            "attack": 75,
+            "defense": 52,
+            "agility": 42,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "55": 1,
+              "92": 1,
+              "136": 1,
+              "166": 1,
+              "180": 4
+            },
+            "unit": 2,
+            "level": 10,
+            "hp": 80,
+            "hp_max": 80,
+            "pp": 107,
+            "pp_max": 107,
+            "attack": 33,
+            "defense": 33,
+            "agility": 91,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 10,
+            "hp": 460,
+            "hp_max": 460,
+            "pp": 20,
+            "pp_max": 20,
+            "attack": 60,
+            "defense": 22,
+            "agility": 43,
+            "enemy_id": 193
+          }
+        ]
+      },
+      "file": "ash-jenna-entry.png"
+    },
+    {
+      "i": 11,
+      "step": {
+        "fight": {
+          "ending": "victory",
+          "max_seconds": 300,
+          "settle": 5
+        }
+      },
+      "battle": {
+        "ending": "victory",
+        "sequence_result": 1,
+        "formation": 423,
+        "seconds": 17.559,
+        "game_seconds": 120.133,
+        "result_before": 0,
+        "return_scene": 49
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "until": {
+          "scene": "SceneId_BilibinCaveEntrance",
+          "flags": {
+            "0xbdc": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 5
+    },
+    {
+      "i": 13,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 14,
+      "step": {
+        "expect": {
+          "scene": "SceneId_BilibinCaveEntrance",
+          "flags": {
+            "0xbdc": 1,
+            "0xa20": 1
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa20": 1,
+          "0xbdc": 1
+        },
+        "scene": 49,
+        "entrance": 4,
+        "sequence_result": 1,
+        "frame": 9027,
+        "x": 99.0,
+        "y": 0.0,
+        "z": 447.0,
+        "facing": 51392,
+        "coins": 180,
+        "hpMax": 147,
+        "ppMax": 35,
+        "hp": 41,
+        "pp": 35,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "shot": "victory-aftermath"
+      },
+      "file": "victory-aftermath.png"
+    },
+    {
+      "i": 16,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xbdc",
+            "0xa20"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-16.png",
+      "file_saved": "save-done-16.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "16e33ec674f76f3f8d90d53e0bae42aa0e467a21f099155ec2db0a926f145a46",
+        "after_sha256": "e18a28afe50f8b428f57d82c76ff1f4e3da5f0d22c4da167cd7e47f6efe16180",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              0,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              4,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "16e33ec674f76f3f8d90d53e0bae42aa0e467a21f099155ec2db0a926f145a46"
+        },
+        "file": "native-save-16.sav"
+      },
+      "saved_file": {
+        "scene": 49,
+        "flags": {
+          "0xbdc": 1,
+          "0xa20": 1
+        },
+        "coins": 180
+      }
+    },
+    {
+      "i": 17,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "e18a28afe50f8b428f57d82c76ff1f4e3da5f0d22c4da167cd7e47f6efe16180",
+      "state": {
+        "flags": {},
+        "scene": 49,
+        "entrance": 4,
+        "sequence_result": 1,
+        "frame": 602,
+        "x": 99.0,
+        "y": 0.0,
+        "z": 447.0,
+        "facing": 51392,
+        "coins": 180,
+        "hpMax": 147,
+        "ppMax": 35,
+        "hp": 41,
+        "pp": 35,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 18,
+      "step": {
+        "expect": {
+          "scene": "SceneId_BilibinCaveEntrance",
+          "flags": {
+            "0xbdc": 1,
+            "0xa20": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa20": 1,
+          "0xbdc": 1
+        },
+        "scene": 49,
+        "entrance": 4,
+        "sequence_result": 1,
+        "frame": 602,
+        "x": 99.0,
+        "y": 0.0,
+        "z": 447.0,
+        "facing": 51392,
+        "coins": 180,
+        "hpMax": 147,
+        "ppMax": 35,
+        "hp": 41,
+        "pp": 35,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 19,
+      "step": {
+        "shot": "continued"
+      },
+      "file": "continued.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/r558/attack11.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 49,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 99.0,
+    "y": 0.0,
+    "z": 447.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 147,
+    "ppMax": 35,
+    "hp": 147,
+    "pp": 35,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 19,
+    "state": {
+      "flags": {},
+      "scene": 49,
+      "entrance": 4,
+      "sequence_result": 1,
+      "frame": 602,
+      "x": 99.0,
+      "y": 0.0,
+      "z": 447.0,
+      "facing": 51392,
+      "coins": 180,
+      "hpMax": 147,
+      "ppMax": 35,
+      "hp": 41,
+      "pp": 35,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "89fc57bf61a238714acf99680d843cdbe5086d525b4cd47776c8f7648b769473",
+    "inputs": 372
+  }
+}

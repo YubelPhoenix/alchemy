@@ -3,7 +3,7 @@
   "name": "Forbidden Sanctum",
   "group": "Dungeons",
   "tracker_known": "Previously established assignment; Pass459 restored actual registered 48×42 annex and reworked art, with native diagnostic proof.; Round103: Ritual Room expanded from 16x13 to 34x16 with a complete native Venus Lighthouse reliquary, 62 new traversable cells and two victory-opened gate cells. Original ritual layers, Wraith dialogue/battle/reward, flags and return anchor preserved except relocated Sanctum exit. Native actual Wraith victory (boosted diagnostic party) opens annex; separate closed control, continuous two-way Sanctum route, clue, no accidental Antidote, and native Save/Continue pass. Original Sanctum inscription and Reveal clue now use native event callbacks rather than incorrect talk-message encoding; both native clue readbacks pass. Initial false menu/readback and unintended item result retained. No natural arrival or representative balance claim.",
-  "tracker_next": "Full unseeded ritual and guardian outcome, visual polish and natural arrival.; Round103: author review of convergence architecture, legacy pre-expansion cartridge Continue, full natural Maze-to-Wraith-to-Sanctum progression, Wraith reward pickup and full-bag retry, all four unseeded rites and guardian victory/reward remain open.",
+  "tracker_next": "Improve distinct architecture, furniture/elevation and convergence; verify full-bag freed-slot retry, defeat/retry, representative balance and natural Wraith-to-Sanctum route; preserve four rites and guardian reward.",
   "purpose": "OPEN: build and verify the approved design (2026-12-06): A sealed place where Alchemy was attempted through ritual; fragments explain why such knowledge was sealed",
   "player_objective": "OPEN: build and verify the approved design (2026-12-06): Restore four ritual circles in the right order to open the inner archive",
   "why_the_party_visits": "OPEN: build and verify the approved design (2026-12-06): Reached from the far side of the Umbral Rift's optional Ritual room",
@@ -17,7 +17,7 @@
   "environmental_animations": "Four inlays switch to element-colored states on cast, reset together on incorrect order, restore on load. Discrete state change, not continuously animated.",
   "narrative_connections": "OPEN: build and verify the approved design (2026-12-06): Attempts to open a way between worlds and their cost; never reveals ???; the Vengeful Wraith stays separate",
   "persistence": "OPEN: build and verify the approved design (2026-12-06): Restored circles and the archive stay open after save/reload",
-  "architecture_review": "TLA map183 masonry, custom archive dais and dark inlays; existing walk cells retained. Further furniture/elevation and author visual approval needed.; Round103: Ritual Room expanded from 16x13 to 34x16 with a complete native Venus Lighthouse reliquary, 62 new traversable cells and two victory-opened gate cells. Original ritual layers, Wraith dialogue/battle/reward, flags and return anchor preserved except relocated Sanctum exit. Native actual Wraith victory (boosted diagnostic party) opens annex; separate closed control, continuous two-way Sanctum route, clue, no accidental Antidote, and native Save/Continue pass. Original Sanctum inscription and Reveal clue now use native event callbacks rather than incorrect talk-message encoding; both native clue readbacks pass. Initial false menu/readback and unintended item result retained. No natural arrival or representative balance claim.",
+  "architecture_review": "TLA map183 masonry, custom archive dais and dark inlays; existing walk cells retained. Further furniture/elevation and author visual approval needed.; Round103: Ritual Room expanded from 16x13 to 34x16 with a complete native Venus Lighthouse reliquary, 62 new traversable cells and two victory-opened gate cells. Original ritual layers, Wraith dialogue/battle/reward, flags and return anchor preserved except relocated Sanctum exit. Native actual Wraith victory (boosted diagnostic party) opens annex; separate closed control, continuous two-way Sanctum route, clue, no accidental Antidote, and native Save/Continue pass. Original Sanctum inscription and Reveal clue now use native event callbacks rather than incorrect talk-message encoding; both native clue readbacks pass. Initial false menu/readback and unintended item result retained. No natural arrival or representative balance claim.; Round149: archive relief, floor plaques, ritual niches and distinct seal graphics installed; visible collision/trigger values and existing rite art strips unchanged. Source-level only; native/author review still open.; R178 two inscription galleries +90 traversable cells; R193 rite feedback and R194 complete four-rite diagnostic route/guardian/reward/reciprocal annex verified. Architecture and natural route remain open.; R477 two connected lower approach galleries with 78 new flat walkable cells, existing rite strips and old floor unchanged; clipped donor artwork and recurring edge seam corrected, native captured. Full furnishing/elevation remains open.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -72,6 +72,30 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "Round103 recovery evidence/sanctum-reveal-hint-final2/report.json SHA256 72dd32b3d5d470dad3f295466cdfbd68464af105069a95b660118f7143f3710c"
+    },
+    {
+      "test": "R194 four rites, Warden victory, Psy Crystal, repeat guard and reciprocal annex Save/Continue; 209 steps",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-round194-sanctum-connected.md"
+    },
+    {
+      "test": "R477 lower approaches and 8 cardinal/diagonal contact probes; native gate/galleries/Reveal and reward regression controls",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-round477-sanctum-approaches.md"
+    },
+    {
+      "test": "R477 full four-rite connected diagnostic with suitable late-game party",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "docs/ashfall-round477-sanctum-approaches.md; Move dialogue failed with solo kit fixture"
+    },
+    {
+      "test": "R515 connected four-rite and archive approach on exact ROM; 74 steps, synthetic four-party fixture",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-round515-sanctum-clues.md"
     }
   ],
   "visual_findings": [
@@ -82,13 +106,18 @@
     },
     {
       "finding": "No matching native map registration located by name in current source; recover actual historical design before expanding.",
-      "status": "open",
-      "evidence": "Pass378 map registry inventory; absence of name is not proof no assets exist elsewhere."
+      "status": "resolved",
+      "evidence": "Pass378 map registry inventory; absence of name is not proof no assets exist elsewhere.; superseded by actual registered map and R194 connected diagnostics."
     },
     {
       "finding": "Pass459 source-rendered map and native mGBA screenshots, coherent masonry and circles; further polish required.",
       "status": "open",
       "evidence": "Ashfall-Pass459-Sanctum-Kegare.zip"
+    },
+    {
+      "finding": "Round149 source preview: formerly unmarked archive and entrance inscriptions have floor plaques, elemental niches and a two-ring relief; seal artwork now matches closed/open collision state.",
+      "status": "open",
+      "evidence": "docs/ashfall-round149-forbidden-archive.md"
     }
   ],
   "map_inventory": [

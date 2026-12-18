@@ -2,10 +2,10 @@
 
 /* NorthroadWaystation */
 static struct SceneEntrance sNorthroadWaystationEntrances[] = {
-{ 1, CONDITION_ALWAYS, 216, 0, 392, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 136, 0, 184, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 3, CONDITION_ALWAYS, 376, 0, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 4, CONDITION_ALWAYS, 120, 0, 360, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 280, 0, 456, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 264, 32, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 3, CONDITION_ALWAYS, 440, 0, 216, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 4, CONDITION_ALWAYS, 392, 0, 424, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadWaystationExits[] = {
@@ -17,15 +17,15 @@ SCENE_EXIT(4, NorthroadHome, 1),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadWaystationActors[] = {
-    { SPRITE_OLD_WOMAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(200), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Caretaker */
-    { SPRITE_STOUT_MAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(376), PIXELS(0), PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* SupplyKeeper */
-    { SPRITE_YOUNG_MAN_IN_BLUE_JACKET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(360), PIXELS(0), PIXELS(328), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Traveler */
-    { SPRITE_OLD_MAN_IN_BLUE_CAP, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(248), PIXELS(0), PIXELS(360), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Watcher */
-    { SPRITE_WOMAN_IN_GREEN_APRON, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(296), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Resident */
-    { SPRITE_FIRE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(296), PIXELS(0), PIXELS(168), FACING_SOUTH, TALK_FACING_KEEP, 0 }, /* HearthFire */
-    { SPRITE_TORCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(168), FACING_SOUTH, TALK_FACING_KEEP, 0 }, /* RefugeTorch */
-    { SPRITE_TORCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(328), PIXELS(0), PIXELS(168), FACING_SOUTH, TALK_FACING_KEEP, 0 }, /* StorehouseTorch */
-    { SPRITE_TORCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), PIXELS(0), PIXELS(312), FACING_SOUTH, TALK_FACING_KEEP, 0 }, /* HomeTorch */
+    { SPRITE_OLD_WOMAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(296), PIXELS(0), PIXELS(200), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Caretaker */
+    { SPRITE_STOUT_MAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(408), PIXELS(0), PIXELS(232), FACING_EAST, TALK_FACING_PARTY, 0 }, /* SupplyKeeper */
+    { SPRITE_YOUNG_MAN_IN_BLUE_JACKET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(344), PIXELS(0), PIXELS(312), FACING_WEST, TALK_FACING_PARTY, 0 }, /* Traveler */
+    { SPRITE_OLD_MAN_IN_BLUE_CAP, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(216), PIXELS(0), PIXELS(440), FACING_EAST, TALK_FACING_PARTY, 0 }, /* Watcher */
+    { SPRITE_WOMAN_IN_GREEN_APRON, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(344), PIXELS(0), PIXELS(408), FACING_EAST, TALK_FACING_PARTY, 0 }, /* Resident */
+    { SPRITE_FIRE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(312), PIXELS(0), PIXELS(312), FACING_SOUTH, TALK_FACING_KEEP, 0 }, /* HearthFire */
+    { SPRITE_TORCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(232), PIXELS(0), PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0 }, /* RefugeTorch */
+    { SPRITE_TORCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(424), PIXELS(0), PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0 }, /* StorehouseTorch */
+    { SPRITE_TORCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(360), PIXELS(0), PIXELS(408), FACING_SOUTH, TALK_FACING_KEEP, 0 }, /* HomeTorch */
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadWaystationTriggers[] = {
@@ -142,6 +142,10 @@ static struct ActorTemplate sNorthroadPortVeylanActors[] = {
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadPortVeylanTriggers[] = {
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanRescueRigging_TalkDockhand) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanMedical_TalkDockhand) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanDispatch_TalkDockhand) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanSignal_TalkDockhand) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_MindReadDockhand) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_TalkDockhand) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
@@ -178,7 +182,7 @@ static struct ActorTemplate sNorthroadVeylanStorehouseActors[] = {
 };
 static struct Trigger sNorthroadVeylanStorehouseTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_MindReadKeeper) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_TalkKeeper) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanRegionalLead) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstKeeper) },
     { TRIGGERS_END },
@@ -221,7 +225,7 @@ static struct ActorTemplate sNorthroadVeylanNetmakerActors[] = {
 };
 static struct Trigger sNorthroadVeylanNetmakerTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanResidentialNetmakerTalk) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanNetmaker) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgVeylanResidentialNetmakerThought) },
     { TRIGGERS_END },
 };
@@ -269,269 +273,619 @@ static struct Trigger sNorthroadVeylanPilotHomeTriggers[] = {
     { TRIGGERS_END },
 };
 
-/* NorthroadMoonlightVillage (Map Factory map row 265). Exterior rebuilt Dec 9 2026 (moonlight_village.py); entrances and
- * resident stands follow its DOORS/NPCS, terraces stand 32 px high. Jezera (actors 16/17) keeps her original route. */
-static struct SceneEntrance sNorthroadMoonlightVillageEntrances[] = {
-{ 1, CONDITION_ALWAYS, 296, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 184, 32, 184, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 3, CONDITION_ALWAYS, 440, 32, 184, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 4, CONDITION_ALWAYS, 88, 0, 424, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 5, CONDITION_ALWAYS, 472, 0, 408, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 6, CONDITION_ALWAYS, 72, 32, 184, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 7, CONDITION_ALWAYS, 216, 0, 216, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadEldermere (scene_gen eldermere: Map Factory map row 273) */
+static struct SceneEntrance sNorthroadEldermereEntrances[] = {
+{ 1, CONDITION_ALWAYS, 24, 0, 488, FACING_EAST, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 152, 32, 280, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 3, CONDITION_ALWAYS, 264, 32, 296, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 4, CONDITION_ALWAYS, 408, 32, 264, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 5, CONDITION_ALWAYS, 264, 0, 456, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 6, CONDITION_ALWAYS, 408, 0, 472, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 7, CONDITION_ALWAYS, 600, 0, 456, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadMoonlightVillageExits[] = {
-SCENE_EXITS(NorthroadMoonlightVillage),
-SCENE_EXIT(1, WorldMap, WORLD_MAP_FROM_MOONLIGHT_VILLAGE),
-SCENE_EXIT(2, NorthroadMoonlightKeeperHome, 1),
-SCENE_EXIT(3, NorthroadMoonlightInn, 1),
-SCENE_EXIT(4, NorthroadMoonlightWesternHome, 1),
-SCENE_EXIT(5, NorthroadMoonlightEasternHome, 1),
-SCENE_EXIT(6, NorthroadMoonlightMeetingHouse, 1),
-SCENE_EXIT(7, NorthroadNytheraAccess, 1),
+static u32 sNorthroadEldermereExits[] = {
+SCENE_EXITS(NorthroadEldermere),
+SCENE_EXIT(2, NorthroadEldermereIn01, 1),
+SCENE_EXIT(3, NorthroadEldermereIn02, 1),
+SCENE_EXIT(4, NorthroadEldermereIn03, 1),
+SCENE_EXIT(5, NorthroadEldermereIn04, 1),
+SCENE_EXIT(6, NorthroadEldermereIn05, 1),
+SCENE_EXIT(7, NorthroadEldermereIn06, 1),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadMoonlightVillageActors[] = {
-    /* Template height is relative to terrain, not absolute elevation. */
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(264), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(360), PIXELS(0), PIXELS(104), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(232), PIXELS(0), PIXELS(184), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(216), PIXELS(0), PIXELS(264), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(104), PIXELS(0), PIXELS(168), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(344), PIXELS(0), PIXELS(456), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(344), PIXELS(0), PIXELS(232), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(216), PIXELS(0), PIXELS(456), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_BURGUNDY, FLAG_MOONLIGHT_ATTACK_SEEN, MOVEMENT_TYPE_STAND, PIXELS(296), PIXELS(0), PIXELS(344), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND, PIXELS(168), PIXELS(0), PIXELS(440), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+static struct ActorTemplate sNorthroadEldermereActors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_CLOSE, PIXELS(536), PIXELS(0), PIXELS(264), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_WITH_PONYTAIL, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), PIXELS(0), PIXELS(264), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_MAN_IN_GREEN_SHIRT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(296), PIXELS(0), PIXELS(504), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_APRON, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(56), PIXELS(0), PIXELS(504), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MAN_WITH_GLASSES, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(472), PIXELS(0), PIXELS(488), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_YOUNG_MAN_WITH_BROWN_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(536), PIXELS(0), PIXELS(488), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadMoonlightVillageTriggers[] = {
-    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+static struct Trigger sNorthroadEldermereTriggers[] = {
+    { TRIGGER_TALK, 12, CONDITION_ALWAYS, EVENT(QuestEldermereLevy_TalkClerk) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, EVENT(QuestEldermereLevy_TalkMiller) },
+    { TRIGGER_TALK, 11, CONDITION_ALWAYS, EVENT(Northroad_TalkEldermerePetitioner) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
     { TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3 },
     { TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4 },
     { TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5 },
     { TRIGGER_EXIT, 6, CONDITION_ALWAYS, 6 },
     { TRIGGER_EXIT, 7, CONDITION_ALWAYS, 7 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside0) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside0Mind) },
-    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside1) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside1Mind) },
-    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside2) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 10, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside2Mind) },
-    { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside3) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 11, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside3Mind) },
-    { TRIGGER_TALK, 12, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside4) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 12, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside4Mind) },
-    { TRIGGER_TALK, 13, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside5) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 13, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside5Mind) },
-    { TRIGGER_TALK, 14, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside6) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 14, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside6Mind) },
-    { TRIGGER_TALK, 15, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside7) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 15, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside7Mind) },
-    { TRIGGER_TALK, 17, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightVisitorReturn) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 17, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightVisitorReturnMind) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereResidential0) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereResidential1) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereCommercial2) },
+    { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereCommercial3) },
+    { TRIGGER_TALK, 12, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereMaritime4) },
+    { TRIGGER_TALK, 13, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereMaritime5) },
     { TRIGGERS_END },
 };
 
-/* NorthroadMoonlightKeeperHome (scene_gen moonlight_local: Map Factory map row 260) */
-static struct SceneEntrance sNorthroadMoonlightKeeperHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 152, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadEldermereIn01 (scene_gen eldermere: Map Factory map row 274) */
+static struct SceneEntrance sNorthroadEldermereIn01Entrances[] = {
+{ 1, CONDITION_ALWAYS, 88, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadMoonlightKeeperHomeExits[] = {
-SCENE_EXITS(NorthroadMoonlightKeeperHome),
-SCENE_EXIT(1, NorthroadMoonlightVillage, 2),
+static u32 sNorthroadEldermereIn01Exits[] = {
+SCENE_EXITS(NorthroadEldermereIn01),
+SCENE_EXIT(1, NorthroadEldermere, 2),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadMoonlightKeeperHomeActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+static struct ActorTemplate sNorthroadEldermereIn01Actors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(104), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadMoonlightKeeperHomeTriggers[] = {
+static struct Trigger sNorthroadEldermereIn01Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside2) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside2Mind) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereIn01) },
     { TRIGGERS_END },
 };
 
-/* NorthroadMoonlightInn (scene_gen moonlight_local: Map Factory map row 261) */
-static struct SceneEntrance sNorthroadMoonlightInnEntrances[] = {
-{ 1, CONDITION_ALWAYS, 120, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadEldermereIn02 (scene_gen eldermere: Map Factory map row 275) */
+static struct SceneEntrance sNorthroadEldermereIn02Entrances[] = {
+{ 1, CONDITION_ALWAYS, 88, 0, 264, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadMoonlightInnExits[] = {
-SCENE_EXITS(NorthroadMoonlightInn),
-SCENE_EXIT(1, NorthroadMoonlightVillage, 3),
+static u32 sNorthroadEldermereIn02Exits[] = {
+SCENE_EXITS(NorthroadEldermereIn02),
+SCENE_EXIT(1, NorthroadEldermere, 3),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadMoonlightInnActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+static struct ActorTemplate sNorthroadEldermereIn02Actors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(104), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadMoonlightInnTriggers[] = {
+static struct Trigger sNorthroadEldermereIn02Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkMoonlightInn) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside3Mind) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereIn02) },
     { TRIGGERS_END },
 };
 
-/* NorthroadMoonlightWesternHome (scene_gen moonlight_local: Map Factory map row 262) */
-static struct SceneEntrance sNorthroadMoonlightWesternHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadEldermereIn03 (scene_gen eldermere: Map Factory map row 276) */
+static struct SceneEntrance sNorthroadEldermereIn03Entrances[] = {
+{ 1, CONDITION_ALWAYS, 200, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadMoonlightWesternHomeExits[] = {
-SCENE_EXITS(NorthroadMoonlightWesternHome),
-SCENE_EXIT(1, NorthroadMoonlightVillage, 4),
+static u32 sNorthroadEldermereIn03Exits[] = {
+SCENE_EXITS(NorthroadEldermereIn03),
+SCENE_EXIT(1, NorthroadEldermere, 4),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadMoonlightWesternHomeActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+static struct ActorTemplate sNorthroadEldermereIn03Actors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadMoonlightWesternHomeTriggers[] = {
+static struct Trigger sNorthroadEldermereIn03Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside4) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside4Mind) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereIn03) },
     { TRIGGERS_END },
 };
 
-/* NorthroadMoonlightEasternHome (scene_gen moonlight_local: Map Factory map row 263) */
-static struct SceneEntrance sNorthroadMoonlightEasternHomeEntrances[] = {
+/* NorthroadEldermereIn04 (scene_gen eldermere: Map Factory map row 277) */
+static struct SceneEntrance sNorthroadEldermereIn04Entrances[] = {
+{ 1, CONDITION_ALWAYS, 72, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadEldermereIn04Exits[] = {
+SCENE_EXITS(NorthroadEldermereIn04),
+SCENE_EXIT(1, NorthroadEldermere, 5),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadEldermereIn04Actors[] = {
+    { SPRITE_MAN_WITH_DARK_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadEldermereIn04Triggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkEldermereInn) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadEldermereIn05 (scene_gen eldermere: Map Factory map row 278) */
+static struct SceneEntrance sNorthroadEldermereIn05Entrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadEldermereIn05Exits[] = {
+SCENE_EXITS(NorthroadEldermereIn05),
+SCENE_EXIT(1, NorthroadEldermere, 6),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadEldermereIn05Actors[] = {
+    { SPRITE_YOUNG_MAN_IN_GREEN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadEldermereIn05Triggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkEldermereShop) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadEldermereIn06 (scene_gen eldermere: Map Factory map row 279) */
+static struct SceneEntrance sNorthroadEldermereIn06Entrances[] = {
+{ 1, CONDITION_ALWAYS, 88, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadEldermereIn06Exits[] = {
+SCENE_EXITS(NorthroadEldermereIn06),
+SCENE_EXIT(1, NorthroadEldermere, 7),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadEldermereIn06Actors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(104), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadEldermereIn06Triggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereIn06) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVareth (scene_gen caer_vareth: Map Factory map row 280) */
+static struct SceneEntrance sNorthroadCaerVarethEntrances[] = {
+{ 1, CONDITION_ALWAYS, 400, 0, 576, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 104, 32, 360, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 3, CONDITION_ALWAYS, 248, 32, 360, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 4, CONDITION_ALWAYS, 472, 32, 360, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 5, CONDITION_ALWAYS, 584, 32, 360, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 6, CONDITION_ALWAYS, 744, 32, 328, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 7, CONDITION_ALWAYS, 104, 0, 552, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 8, CONDITION_ALWAYS, 248, 0, 536, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 9, CONDITION_ALWAYS, 472, 0, 552, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 10, CONDITION_ALWAYS, 744, 0, 520, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethExits[] = {
+SCENE_EXITS(NorthroadCaerVareth),
+SCENE_EXIT(2, NorthroadCaerVarethIn01, 1),
+SCENE_EXIT(3, NorthroadCaerVarethIn02, 1),
+SCENE_EXIT(4, NorthroadCaerVarethIn03, 1),
+SCENE_EXIT(5, NorthroadCaerVarethIn04, 1),
+SCENE_EXIT(6, NorthroadCaerVarethIn05, 1),
+SCENE_EXIT(7, NorthroadCaerVarethIn06, 1),
+SCENE_EXIT(8, NorthroadCaerVarethIn07, 1),
+SCENE_EXIT(9, NorthroadCaerVarethIn08, 1),
+SCENE_EXIT(10, NorthroadCaerVarethIn09, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethActors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), PIXELS(0), PIXELS(344), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(728), PIXELS(0), PIXELS(344), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(424), PIXELS(0), PIXELS(344), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(296), PIXELS(0), PIXELS(344), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(568), PIXELS(0), PIXELS(568), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(456), PIXELS(0), PIXELS(568), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(216), PIXELS(0), PIXELS(568), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(360), PIXELS(0), PIXELS(568), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), PIXELS(0), PIXELS(152), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(552), PIXELS(0), PIXELS(152), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(680), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethTriggers[] = {
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3 },
+    { TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4 },
+    { TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5 },
+    { TRIGGER_EXIT, 6, CONDITION_ALWAYS, 6 },
+    { TRIGGER_EXIT, 7, CONDITION_ALWAYS, 7 },
+    { TRIGGER_EXIT, 8, CONDITION_ALWAYS, 8 },
+    { TRIGGER_EXIT, 9, CONDITION_ALWAYS, 9 },
+    { TRIGGER_EXIT, 10, CONDITION_ALWAYS, 10 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethResidential0) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethResidential1) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethResidential2) },
+    { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethResidential3) },
+    { TRIGGER_TALK, 12, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethCommercial4) },
+    { TRIGGER_TALK, 13, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethCommercial5) },
+    { TRIGGER_TALK, 14, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethCommercial6) },
+    { TRIGGER_TALK, 15, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethCommercial7) },
+    { TRIGGER_TALK, 16, CONDITION_ALWAYS, EVENT(Northroad_CaerVarethSquareExchange) },
+    { TRIGGER_TALK, 17, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethMaritime9) },
+    { TRIGGER_TALK, 18, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethMaritime10) },
+    { TRIGGER_TALK, 19, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethMaritime11) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethIn01 (scene_gen caer_vareth: Map Factory map row 281) */
+static struct SceneEntrance sNorthroadCaerVarethIn01Entrances[] = {
 { 1, CONDITION_ALWAYS, 136, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadMoonlightEasternHomeExits[] = {
-SCENE_EXITS(NorthroadMoonlightEasternHome),
-SCENE_EXIT(1, NorthroadMoonlightVillage, 5),
+static u32 sNorthroadCaerVarethIn01Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn01),
+SCENE_EXIT(1, NorthroadCaerVareth, 2),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadMoonlightEasternHomeActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+static struct ActorTemplate sNorthroadCaerVarethIn01Actors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadMoonlightEasternHomeTriggers[] = {
+static struct Trigger sNorthroadCaerVarethIn01Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside5) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside5Mind) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn01) },
     { TRIGGERS_END },
 };
 
-/* NorthroadMoonlightMeetingHouse (scene_gen moonlight_local: Map Factory map row 264) */
-static struct SceneEntrance sNorthroadMoonlightMeetingHouseEntrances[] = {
-{ 1, CONDITION_ALWAYS, 168, 0, 248, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadCaerVarethIn02 (scene_gen caer_vareth: Map Factory map row 282) */
+static struct SceneEntrance sNorthroadCaerVarethIn02Entrances[] = {
+{ 1, CONDITION_ALWAYS, 152, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadMoonlightMeetingHouseExits[] = {
-SCENE_EXITS(NorthroadMoonlightMeetingHouse),
-SCENE_EXIT(1, NorthroadMoonlightVillage, 6),
+static u32 sNorthroadCaerVarethIn02Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn02),
+SCENE_EXIT(1, NorthroadCaerVareth, 3),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadMoonlightMeetingHouseActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), PIXELS(0), PIXELS(136), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+static struct ActorTemplate sNorthroadCaerVarethIn02Actors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadMoonlightMeetingHouseTriggers[] = {
+static struct Trigger sNorthroadCaerVarethIn02Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgNytheraKeeperAfter) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgNytheraKeeperAfterMind) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6Mind) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn02) },
     { TRIGGERS_END },
 };
 
-/* NorthroadNytheraAccess (scene_gen nythera_facility: Map Factory map row 266) */
-static struct SceneEntrance sNorthroadNytheraAccessEntrances[] = {
-{ 1, CONDITION_ALWAYS, 232, 0, 424, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 232, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadCaerVarethIn03 (scene_gen caer_vareth: Map Factory map row 283) */
+static struct SceneEntrance sNorthroadCaerVarethIn03Entrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadNytheraAccessExits[] = {
-SCENE_EXITS(NorthroadNytheraAccess),
-SCENE_EXIT(1, NorthroadMoonlightVillage, 7),
-SCENE_EXIT(2, NorthroadNytheraReflection, 1),
+static u32 sNorthroadCaerVarethIn03Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn03),
+SCENE_EXIT(1, NorthroadCaerVareth, 4),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadNytheraAccessActors[] = {
+static struct ActorTemplate sNorthroadCaerVarethIn03Actors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, FLAG_CAER_TESTIMONY_ATTENDING, MOVEMENT_TYPE_STAND, PIXELS(104), PIXELS(0), PIXELS(104), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadNytheraAccessTriggers[] = {
+static struct Trigger sNorthroadCaerVarethIn03Triggers[] = {
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestCaerTestimony_TalkHome) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaReturn_TalkMother) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn03) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethIn04 (scene_gen caer_vareth: Map Factory map row 284) */
+static struct SceneEntrance sNorthroadCaerVarethIn04Entrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethIn04Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn04),
+SCENE_EXIT(1, NorthroadCaerVareth, 5),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethIn04Actors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethIn04Triggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn04) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethIn05 (scene_gen caer_vareth: Map Factory map row 285) */
+static struct SceneEntrance sNorthroadCaerVarethIn05Entrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethIn05Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn05),
+SCENE_EXIT(1, NorthroadCaerVareth, 6),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethIn05Actors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethIn05Triggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn05) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethIn06 (scene_gen caer_vareth: Map Factory map row 286) */
+static struct SceneEntrance sNorthroadCaerVarethIn06Entrances[] = {
+{ 1, CONDITION_ALWAYS, 120, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethIn06Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn06),
+SCENE_EXIT(1, NorthroadCaerVareth, 7),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethIn06Actors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(72), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, IF_FLAG_SET(FLAG_CAER_REFUGE_SHELTERED), MOVEMENT_TYPE_STAND, PIXELS(168), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethIn06Triggers[] = {
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestCaerRefuge_TalkResident) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestCaerRefuge_TalkKeeper) },
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn06) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethIn07 (scene_gen caer_vareth: Map Factory map row 287) */
+static struct SceneEntrance sNorthroadCaerVarethIn07Entrances[] = {
+{ 1, CONDITION_ALWAYS, 152, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethIn07Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn07),
+SCENE_EXIT(1, NorthroadCaerVareth, 8),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethIn07Actors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethIn07Triggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkCaerVarethShop) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethIn08 (scene_gen caer_vareth: Map Factory map row 288) */
+static struct SceneEntrance sNorthroadCaerVarethIn08Entrances[] = {
+{ 1, CONDITION_ALWAYS, 152, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethIn08Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn08),
+SCENE_EXIT(1, NorthroadCaerVareth, 9),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethIn08Actors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, IF_FLAG_SET(FLAG_CAER_TESTIMONY_ATTENDING), MOVEMENT_TYPE_STAND, PIXELS(168), 0, PIXELS(120), FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethIn08Triggers[] = {
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestSepulcherRecord_TalkRegistrar) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestCaerTestimony_TalkRegistrar) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestCaerTestimony_TalkWitness) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaReturn_TalkRegistrar) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaHearing_TalkRegistrar) },
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn08) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethIn09 (scene_gen caer_vareth: Map Factory map row 289) */
+static struct SceneEntrance sNorthroadCaerVarethIn09Entrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethIn09Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn09),
+SCENE_EXIT(1, NorthroadCaerVareth, 10),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethIn09Actors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(104), PIXELS(0), PIXELS(104), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethIn09Triggers[] = {
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaHearing_TalkRollkeeper) },
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn09) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadDunrathCitadelF1 (scene_gen dunrath_citadel: Map Factory map row 290) */
+static struct SceneEntrance sNorthroadDunrathCitadelF1Entrances[] = {
+{ 1, CONDITION_ALWAYS, 392, 0, 664, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 424, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadDunrathCitadelF1Exits[] = {
+SCENE_EXITS(NorthroadDunrathCitadelF1),
+SCENE_EXIT(2, NorthroadDunrathCitadelF2, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadDunrathCitadelF1Actors[] = {
+    { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(424), PIXELS(0), PIXELS(536), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadDunrathCitadelF1Triggers[] = {
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestDunrathRecords_TalkGateGuard) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
     { TRIGGERS_END },
 };
 
-/* NorthroadNytheraReflection (scene_gen nythera_facility: Map Factory map row 267) */
-static struct SceneEntrance sNorthroadNytheraReflectionEntrances[] = {
-{ 1, CONDITION_ALWAYS, 264, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 264, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadDunrathCitadelF2 (scene_gen dunrath_citadel: Map Factory map row 291) */
+static struct SceneEntrance sNorthroadDunrathCitadelF2Entrances[] = {
+{ 1, CONDITION_ALWAYS, 408, 0, 664, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 632, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadNytheraReflectionExits[] = {
-SCENE_EXITS(NorthroadNytheraReflection),
-SCENE_EXIT(1, NorthroadNytheraAccess, 2),
-SCENE_EXIT(2, NorthroadNytheraSpillway, 1),
+static u32 sNorthroadDunrathCitadelF2Exits[] = {
+SCENE_EXITS(NorthroadDunrathCitadelF2),
+SCENE_EXIT(1, NorthroadDunrathCitadelF1, 2),
+SCENE_EXIT(2, NorthroadDunrathCitadelF3, 1),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadNytheraReflectionActors[] = {
-    { SPRITE_STONE_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(248), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+static struct ActorTemplate sNorthroadDunrathCitadelF2Actors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(200), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    /* The statue guards the optional accounts annex; native Move works from either side. */
+    { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(296), PIXELS(0), PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadNytheraReflectionTriggers[] = {
+static struct Trigger sNorthroadDunrathCitadelF2Triggers[] = {
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestDunrathRecords_TalkClerk) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_EXIT, 2, IF_FLAG_SET(FLAG_NYTHERA_REFLECTOR_ALIGNED), 2 },
-    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_FIRST_PLACED, FLAG_NYTHERA_REFLECTOR_ALIGNED, EVENT(Northroad_MoveReflectionStone) },
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), 9, CONDITION_ALWAYS, 0 },
+    /* Reuse the previously shadowed local idle message; no new shared text row. */
+    { EXAMINE_TRIGGER(EXAMINE_SHELF), 200, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgDunrathCitadelDunrathCitadelKeyIdle)) },
     { TRIGGERS_END },
 };
 
-/* NorthroadNytheraSpillway (scene_gen nythera_facility: Map Factory map row 268) */
-static struct SceneEntrance sNorthroadNytheraSpillwayEntrances[] = {
-{ 1, CONDITION_ALWAYS, 264, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 264, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadDunrathCitadelF3 (scene_gen dunrath_citadel: Map Factory map row 292) */
+static struct SceneEntrance sNorthroadDunrathCitadelF3Entrances[] = {
+{ 1, CONDITION_ALWAYS, 408, 0, 664, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadNytheraSpillwayExits[] = {
-SCENE_EXITS(NorthroadNytheraSpillway),
-SCENE_EXIT(1, NorthroadNytheraReflection, 2),
-SCENE_EXIT(2, NorthroadNytheraReceiver, 1),
+static u32 sNorthroadDunrathCitadelF3Exits[] = {
+SCENE_EXITS(NorthroadDunrathCitadelF3),
+SCENE_EXIT(1, NorthroadDunrathCitadelF2, 2),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadNytheraSpillwayActors[] = {
-    { SPRITE_PUDDLE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(264), 0, PIXELS(360), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+static struct ActorTemplate sNorthroadDunrathCitadelF3Actors[] = {
+    { SPRITE_SOLDIER_IN_SPIKED_HELMET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(328), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_SPIRAL_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(584), PIXELS(0), PIXELS(488), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MAN_IN_TEAL_SHIRT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(520), PIXELS(0), PIXELS(488), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(680), PIXELS(0), PIXELS(504), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadNytheraSpillwayTriggers[] = {
+static struct Trigger sNorthroadDunrathCitadelF3Triggers[] = {
+    { PSYNERGY_ON_ACTOR(ABILITY_FORCE), 9, FLAG_DUNRATH_CELL_RELEASED, EVENT(Northroad_DunrathForce) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(Northroad_DunrathTalkPost) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, EVENT(Northroad_DunrathTalkPrisoner) },
+    { TRIGGER_TALK, 11, CONDITION_ALWAYS, EVENT(Northroad_DunrathTalkWarder) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestDunrathRecords_TalkCaptain) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_EXIT, 2, IF_FLAG_SET(FLAG_NYTHERA_COOLANT_FROZEN), 2 },
-    { PSYNERGY_ON_ACTOR(ABILITY_FROST), ACTOR_FIRST_PLACED, FLAG_NYTHERA_COOLANT_FROZEN, EVENT(Northroad_FreezeSpillway) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgDunrathCitadelDunrathCitadelBossIdle) },
     { TRIGGERS_END },
 };
 
-/* NorthroadNytheraReceiver (scene_gen nythera_facility: Map Factory map row 269) */
-static struct SceneEntrance sNorthroadNytheraReceiverEntrances[] = {
-{ 1, CONDITION_ALWAYS, 264, 0, 456, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 264, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+/* NorthroadHollowCrownF1 (scene_gen hollow_crown: Map Factory map row 293) */
+static struct SceneEntrance sNorthroadHollowCrownF1Entrances[] = {
+{ 1, CONDITION_ALWAYS, 600, 0, 600, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 120, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
-static u32 sNorthroadNytheraReceiverExits[] = {
-SCENE_EXITS(NorthroadNytheraReceiver),
-SCENE_EXIT(1, NorthroadNytheraSpillway, 2),
+static u32 sNorthroadHollowCrownF1Exits[] = {
+SCENE_EXITS(NorthroadHollowCrownF1),
+SCENE_EXIT(2, NorthroadHollowCrownF2, 1),
 SCENE_EXITS_END,
 };
-static struct ActorTemplate sNorthroadNytheraReceiverActors[] = {
-    { SPRITE_STONE_STATUE, FLAG_NYTHERA_GUARD_WON, MOVEMENT_TYPE_STAND,
-      PIXELS(264), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_BLUE_ORB, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(264), 0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+static struct ActorTemplate sNorthroadHollowCrownF1Actors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE_CAP, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(632), PIXELS(0), PIXELS(440), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_APRON, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(264), PIXELS(0), PIXELS(360), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-static struct Trigger sNorthroadNytheraReceiverTriggers[] = {
+static struct Trigger sNorthroadHollowCrownF1Triggers[] = {
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestHollowCrown_TalkStonecarver) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestHollowCrown_TalkCaretaker) },
+    { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, FLAG_HOLLOW_CROWN_SEAL_OPEN, EVENT(QuestHollowCrown_RevealBurialSeal) },
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgHollowCrownHollowCrownEntryIdle) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgHollowCrownHollowCrownKeyIdle) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadHollowCrownF2 (scene_gen hollow_crown: Map Factory map row 294) */
+static struct SceneEntrance sNorthroadHollowCrownF2Entrances[] = {
+{ 1, CONDITION_ALWAYS, 296, 0, 600, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 552, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadHollowCrownF2Exits[] = {
+SCENE_EXITS(NorthroadHollowCrownF2),
+SCENE_EXIT(1, NorthroadHollowCrownF1, 2),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadHollowCrownF2Actors[] = {
+    { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(552), PIXELS(0), PIXELS(168), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    /* Procession statue: Move it north into the recessed wall bay. */
+    { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(328), PIXELS(0), PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadHollowCrownF2Triggers[] = {
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestHollowCrown_TalkMemorial) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, ACTOR_FIRST_PLACED, FLAG_NYTHERA_GUARD_WON, EVENT(Northroad_ChallengeReceiver) },
-    { TRIGGER_TALK, ACTOR_FIRST_PLACED + 1, CONDITION_ALWAYS, EVENT(Northroad_ContainReceiver) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgHollowCrownHollowCrownBossIdle) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), 9, CONDITION_ALWAYS, 0 },
+    { TRIGGERS_END },
+};
+
+/* NorthroadSepulcherF1 (scene_gen sepulcher: Map Factory map row 295) */
+static struct SceneEntrance sNorthroadSepulcherF1Entrances[] = {
+{ 1, CONDITION_ALWAYS, 600, 0, 600, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 184, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadSepulcherF1Exits[] = {
+SCENE_EXITS(NorthroadSepulcherF1),
+SCENE_EXIT(2, NorthroadSepulcherF2, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadSepulcherF1Actors[] = {
+    { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(632), PIXELS(0), PIXELS(440), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), PIXELS(0), PIXELS(408), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadSepulcherF1Triggers[] = {
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkWest) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkEast) },
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgSepulcherSepulcherEntryIdle) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgSepulcherSepulcherKeyIdle) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadSepulcherF2 (scene_gen sepulcher: Map Factory map row 296) */
+static struct SceneEntrance sNorthroadSepulcherF2Entrances[] = {
+{ 1, CONDITION_ALWAYS, 328, 0, 600, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 216, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SEPULCHER_GUARD_RETURN, CONDITION_ALWAYS, SEPULCHER_GUARD_X, 0, SEPULCHER_GUARD_Z+32, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadSepulcherF2Exits[] = {
+SCENE_EXITS(NorthroadSepulcherF2),
+SCENE_EXIT(1, NorthroadSepulcherF1, 2),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadSepulcherF2Actors[] = {
+    { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(216), PIXELS(0), PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_SPIRAL_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(216), PIXELS(0), PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(SEPULCHER_WEST_X), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(SEPULCHER_EAST_X), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_GOLDEN_STATUE, FLAG_SEPULCHER_GUARD_WON, MOVEMENT_TYPE_STAND, PIXELS(SEPULCHER_GUARD_X), 0, PIXELS(SEPULCHER_GUARD_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadSepulcherF2Triggers[] = {
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, EVENT(QuestSepulcherRecord_TalkWesternSeal) },
+    { PSYNERGY_ON_ACTOR(ABILITY_FORCE), 9, FLAG_SEPULCHER_WEIGHT, EVENT(QuestSepulcher_ForceWeight) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkRam) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkMemorial) },
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgSepulcherSepulcherBossIdle) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgSepulcherSepulcherRamIdle) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), SEPULCHER_WEST_STATUE, FLAG_SEPULCHER_WEST_SOCKET, EVENT(QuestSepulcher_WestSocket) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), SEPULCHER_EAST_STATUE, FLAG_SEPULCHER_EAST_SOCKET, EVENT(QuestSepulcher_EastSocket) },
+    { TRIGGER_TALK, SEPULCHER_WEST_STATUE, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkOffering) },
+    { TRIGGER_TALK, SEPULCHER_EAST_STATUE, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkOffering) },
+    { TRIGGER_TALK, SEPULCHER_GUARD_ACTOR, FLAG_SEPULCHER_GUARD_WON, EVENT(QuestSepulcher_Guardian) },
     { TRIGGERS_END },
 };

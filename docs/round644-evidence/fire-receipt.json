@@ -1,0 +1,61 @@
+{
+  "source": "games/tbs/src/graphics/sprite/spr_247.png",
+  "source_sha256": "03e829a9d6de80557f065d443b45f8e55cd051e644cc20b0738fbd4d59602197",
+  "frames": 5,
+  "frames_per_pose": 4,
+  "roof_anchors": [
+    [
+      51,
+      24,
+      2,
+      0
+    ],
+    [
+      62,
+      25,
+      2,
+      7
+    ],
+    [
+      104,
+      29,
+      1,
+      4
+    ],
+    [
+      116,
+      25,
+      1,
+      13
+    ],
+    [
+      155,
+      25,
+      0,
+      9
+    ],
+    [
+      173,
+      21,
+      0,
+      2
+    ],
+    [
+      187,
+      27,
+      0,
+      15
+    ]
+  ],
+  "tiles": [
+    128,
+    147
+  ],
+  "palette_banks": [
+    3,
+    4,
+    5
+  ],
+  "max_objects": 45,
+  "status": "generated; native verification separate"
+}

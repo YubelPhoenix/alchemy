@@ -1,0 +1,90 @@
+{
+  "east": {
+    "samples": 74,
+    "moving_intervals": 61,
+    "walk_intervals": 60,
+    "observed_walk_bases": [
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+    ],
+    "resource": 490,
+    "actor_absent_at_end": true,
+    "checkpoints": [
+      802,
+      921,
+      1890
+    ],
+    "rom_sha256": "12366779846849c75d45234d0891029f2809bab43733fa967d17da45ffd86b0e",
+    "scope": "departure-only replay; not complete dialogue or cinematic acceptance"
+  },
+  "west": {
+    "samples": 74,
+    "moving_intervals": 61,
+    "walk_intervals": 60,
+    "observed_walk_bases": [
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+    ],
+    "resource": 490,
+    "actor_absent_at_end": true,
+    "checkpoints": [
+      802,
+      921,
+      1890
+    ],
+    "rom_sha256": "12366779846849c75d45234d0891029f2809bab43733fa967d17da45ffd86b0e",
+    "scope": "departure-only replay; not complete dialogue or cinematic acceptance"
+  },
+  "north": {
+    "samples": 60,
+    "moving_intervals": 48,
+    "walk_intervals": 47,
+    "observed_walk_bases": [
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+    ],
+    "resource": 490,
+    "actor_absent_at_end": true,
+    "checkpoints": [
+      802,
+      921,
+      1833
+    ],
+    "rom_sha256": "12366779846849c75d45234d0891029f2809bab43733fa967d17da45ffd86b0e",
+    "scope": "departure-only replay; not complete dialogue or cinematic acceptance"
+  },
+  "south": {
+    "samples": 74,
+    "moving_intervals": 60,
+    "walk_intervals": 59,
+    "observed_walk_bases": [
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+    ],
+    "resource": 490,
+    "actor_absent_at_end": true,
+    "checkpoints": [
+      802,
+      921,
+      1890
+    ],
+    "rom_sha256": "12366779846849c75d45234d0891029f2809bab43733fa967d17da45ffd86b0e",
+    "scope": "departure-only replay; not complete dialogue or cinematic acceptance"
+  }
+}

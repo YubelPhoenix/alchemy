@@ -1,0 +1,157 @@
+{
+  "base": "f75672774a75c1e1c41f864c7a05ab71260b8812",
+  "scenarios": {
+    "baseline": {
+      "scenario": "Sarah Vault announced fourth-turn sweep",
+      "rom_sha256": "fba18d0b28997df20a9d3c54fe817e0e13fe891b8d3ba3abe5282aa36cf8df23",
+      "elf_sha256": "db426921311ed9590b414f766c16d92f04669bb2e191e7536b540d407b91d88f",
+      "ok": false,
+      "error": "FileNotFoundError: mgba_host not built: /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/headless/out/mgba_host (see headless/README.md)",
+      "steps": 0
+    },
+    "baseline2": {
+      "scenario": "Sarah Vault announced fourth-turn sweep",
+      "rom_sha256": "fba18d0b28997df20a9d3c54fe817e0e13fe891b8d3ba3abe5282aa36cf8df23",
+      "elf_sha256": "db426921311ed9590b414f766c16d92f04669bb2e191e7536b540d407b91d88f",
+      "ok": false,
+      "error": "ValueError: plan must contain supported battle commands",
+      "steps": 15
+    },
+    "baseline3": {
+      "scenario": "Sarah Vault announced fourth-turn sweep",
+      "rom_sha256": "fba18d0b28997df20a9d3c54fe817e0e13fe891b8d3ba3abe5282aa36cf8df23",
+      "elf_sha256": "db426921311ed9590b414f766c16d92f04669bb2e191e7536b540d407b91d88f",
+      "ok": true,
+      "error": null,
+      "steps": 25,
+      "last_completed": {
+        "index": 24,
+        "state": {
+          "flags": {},
+          "scene": 20,
+          "entrance": 93,
+          "sequence_result": 1,
+          "frame": 603,
+          "x": 392.0,
+          "y": 0.0,
+          "z": 400.0,
+          "facing": 49152,
+          "coins": 150,
+          "hpMax": 118,
+          "ppMax": 30,
+          "hp": 118,
+          "pp": 12,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      }
+    },
+    "candidate": {
+      "scenario": "Sarah Vault announced fourth-turn sweep",
+      "rom_sha256": "75460efb809b7cc89a34855ecb791800a8cb5a44b71f80c4b89d15fd7600d8ae",
+      "elf_sha256": "be924daaad815b4817507e5d686b8754c2825775c41d79c6927ef43ab2f50cca",
+      "ok": true,
+      "error": null,
+      "steps": 25,
+      "last_completed": {
+        "index": 24,
+        "state": {
+          "flags": {},
+          "scene": 20,
+          "entrance": 93,
+          "sequence_result": 1,
+          "frame": 603,
+          "x": 392.0,
+          "y": 0.0,
+          "z": 360.0,
+          "facing": 0,
+          "coins": 150,
+          "hpMax": 118,
+          "ppMax": 30,
+          "hp": 118,
+          "pp": 12,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      }
+    },
+    "defer": {
+      "scenario": "vault-sarah-first-inquiry",
+      "rom_sha256": "75460efb809b7cc89a34855ecb791800a8cb5a44b71f80c4b89d15fd7600d8ae",
+      "elf_sha256": "be924daaad815b4817507e5d686b8754c2825775c41d79c6927ef43ab2f50cca",
+      "ok": true,
+      "error": null,
+      "steps": 17,
+      "last_completed": {
+        "index": 16,
+        "state": {
+          "flags": {},
+          "scene": 20,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 1824,
+          "x": 392.0,
+          "y": 0.0,
+          "z": 390.5144348144531,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 118,
+          "ppMax": 30,
+          "hp": 118,
+          "pp": 30,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      }
+    },
+    "defeat": {
+      "scenario": "Level-five Vault attack-only defeat control",
+      "rom_sha256": "75460efb809b7cc89a34855ecb791800a8cb5a44b71f80c4b89d15fd7600d8ae",
+      "elf_sha256": "be924daaad815b4817507e5d686b8754c2825775c41d79c6927ef43ab2f50cca",
+      "ok": true,
+      "error": null,
+      "steps": 18,
+      "last_completed": {
+        "index": 17,
+        "state": {
+          "flags": {},
+          "scene": 0,
+          "entrance": 0,
+          "sequence_result": -1,
+          "frame": 5414,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 99,
+          "ppMax": 26,
+          "hp": 1,
+          "pp": 26,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      }
+    }
+  },
+  "native_candidate_steps": 60,
+  "static_tests": 38,
+  "replay_rgb_checks": 8,
+  "gif_frames": 100,
+  "shared_allocations": 0,
+  "scope": "Seeded diagnostic, actual native victory plus Save/Continue, refusal and defeat sampled at title return. Settled dialogue shot modeled; departure native samples only. Natural arrival, full defeat-to-retry and author artistic review open. Initial environment/path and incorrect tactical adapter attempts retained in summary. Build initially lacked ARM toolchain PATH; recovered via existing build kit. No remote CI.",
+  "artifacts": {
+    "Ashfall-R528-native-contact-sheet.png": {
+      "bytes": 132456,
+      "sha256": "58c186f32314804a7f2c21f7dfa08ee65a59f9bafa4428a0e08fc42598fc7d50"
+    },
+    "Ashfall-R528-native-staging.gif": {
+      "bytes": 3836713,
+      "sha256": "a413825768e0f3dad420ecd5d82e889959c528792a5e554f842786305ae16e0a"
+    }
+  }
+}

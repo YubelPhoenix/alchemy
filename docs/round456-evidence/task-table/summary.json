@@ -1,0 +1,371 @@
+{
+  "callbacks": {
+    "NorthroadCaerVareth": 33603445,
+    "ObservatoryExterior": 33591773,
+    "ObservatoryHall": 33591809,
+    "ObservatorySummit": 33591849
+  },
+  "overlay_sha256": {
+    "capital": "a936884ae02bab57f9a5e0b1e30a07af258bd3f4a322be65e6b09aedf95dd7b1",
+    "observatory": "d76905ed66add8436baa526655d72ef45ab0787dfce2f13f55615a17c3ce5089"
+  },
+  "runs": {
+    "control-capital": {
+      "ok": true,
+      "error": null,
+      "rows": [
+        {
+          "label": "before",
+          "scene": "NorthroadCaerVareth",
+          "occupied": 15,
+          "free": 5,
+          "regional_callbacks": [],
+          "engine": 734,
+          "clock": 90122
+        },
+        {
+          "label": "held",
+          "scene": "NorthroadCaerVareth",
+          "occupied": 15,
+          "free": 5,
+          "regional_callbacks": [],
+          "engine": 1334,
+          "clock": 90722
+        },
+        {
+          "label": "interior",
+          "scene": "NorthroadCaerVarethIn03",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [],
+          "engine": 1678,
+          "clock": 91041
+        },
+        {
+          "label": "interior-held",
+          "scene": "NorthroadCaerVarethIn03",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [],
+          "engine": 2278,
+          "clock": 91641
+        },
+        {
+          "label": "returned",
+          "scene": "NorthroadCaerVareth",
+          "occupied": 15,
+          "free": 5,
+          "regional_callbacks": [],
+          "engine": 2433,
+          "clock": 91771
+        }
+      ]
+    },
+    "control-hall": {
+      "ok": true,
+      "error": null,
+      "rows": [
+        {
+          "label": "before",
+          "scene": "ObservatoryHall",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [],
+          "engine": 710,
+          "clock": 30098
+        },
+        {
+          "label": "held",
+          "scene": "ObservatoryHall",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [],
+          "engine": 1310,
+          "clock": 30698
+        },
+        {
+          "label": "ascent",
+          "scene": "ObservatoryAscent",
+          "occupied": 6,
+          "free": 14,
+          "regional_callbacks": [],
+          "engine": 2073,
+          "clock": 31436
+        },
+        {
+          "label": "ascent-held",
+          "scene": "ObservatoryAscent",
+          "occupied": 6,
+          "free": 14,
+          "regional_callbacks": [],
+          "engine": 2673,
+          "clock": 32036
+        },
+        {
+          "label": "returned",
+          "scene": "ObservatoryHall",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [],
+          "engine": 2767,
+          "clock": 32105
+        }
+      ]
+    },
+    "control-exterior": {
+      "ok": true,
+      "error": null,
+      "rows": [
+        {
+          "label": "before",
+          "scene": "ObservatoryExterior",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [],
+          "engine": 739,
+          "clock": 30127
+        },
+        {
+          "label": "held",
+          "scene": "ObservatoryExterior",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [],
+          "engine": 1339,
+          "clock": 30727
+        }
+      ]
+    },
+    "control-summit": {
+      "ok": true,
+      "error": null,
+      "rows": [
+        {
+          "label": "before",
+          "scene": "ObservatorySummit",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [],
+          "engine": 708,
+          "clock": 30096
+        },
+        {
+          "label": "held",
+          "scene": "ObservatorySummit",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [],
+          "engine": 1308,
+          "clock": 30696
+        }
+      ]
+    },
+    "candidate-capital": {
+      "ok": true,
+      "error": null,
+      "rows": [
+        {
+          "label": "before",
+          "scene": "NorthroadCaerVareth",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [
+            "NorthroadCaerVareth"
+          ],
+          "engine": 735,
+          "clock": 90123
+        },
+        {
+          "label": "held",
+          "scene": "NorthroadCaerVareth",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [
+            "NorthroadCaerVareth"
+          ],
+          "engine": 1335,
+          "clock": 90723
+        },
+        {
+          "label": "interior",
+          "scene": "NorthroadCaerVarethIn03",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [],
+          "engine": 1679,
+          "clock": 91042
+        },
+        {
+          "label": "interior-held",
+          "scene": "NorthroadCaerVarethIn03",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [],
+          "engine": 2279,
+          "clock": 91642
+        },
+        {
+          "label": "returned",
+          "scene": "NorthroadCaerVareth",
+          "occupied": 8,
+          "free": 12,
+          "regional_callbacks": [
+            "NorthroadCaerVareth"
+          ],
+          "engine": 2435,
+          "clock": 91773
+        }
+      ]
+    },
+    "candidate-hall": {
+      "ok": true,
+      "error": null,
+      "rows": [
+        {
+          "label": "before",
+          "scene": "ObservatoryHall",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [
+            "ObservatoryHall"
+          ],
+          "engine": 710,
+          "clock": 30098
+        },
+        {
+          "label": "held",
+          "scene": "ObservatoryHall",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [
+            "ObservatoryHall"
+          ],
+          "engine": 1310,
+          "clock": 30698
+        },
+        {
+          "label": "ascent",
+          "scene": "ObservatoryAscent",
+          "occupied": 6,
+          "free": 14,
+          "regional_callbacks": [],
+          "engine": 2073,
+          "clock": 31436
+        },
+        {
+          "label": "ascent-held",
+          "scene": "ObservatoryAscent",
+          "occupied": 6,
+          "free": 14,
+          "regional_callbacks": [],
+          "engine": 2673,
+          "clock": 32036
+        },
+        {
+          "label": "returned",
+          "scene": "ObservatoryHall",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [
+            "ObservatoryHall"
+          ],
+          "engine": 2767,
+          "clock": 32105
+        }
+      ]
+    },
+    "candidate-exterior": {
+      "ok": true,
+      "error": null,
+      "rows": [
+        {
+          "label": "before",
+          "scene": "ObservatoryExterior",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [
+            "ObservatoryExterior"
+          ],
+          "engine": 739,
+          "clock": 30127
+        },
+        {
+          "label": "held",
+          "scene": "ObservatoryExterior",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [
+            "ObservatoryExterior"
+          ],
+          "engine": 1339,
+          "clock": 30727
+        }
+      ]
+    },
+    "candidate-summit": {
+      "ok": true,
+      "error": null,
+      "rows": [
+        {
+          "label": "before",
+          "scene": "ObservatorySummit",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [
+            "ObservatorySummit"
+          ],
+          "engine": 708,
+          "clock": 30096
+        },
+        {
+          "label": "held",
+          "scene": "ObservatorySummit",
+          "occupied": 7,
+          "free": 13,
+          "regional_callbacks": [
+            "ObservatorySummit"
+          ],
+          "engine": 1308,
+          "clock": 30696
+        }
+      ]
+    }
+  },
+  "checks": {
+    "capital": {
+      "free_slot_deltas": [
+        7,
+        7,
+        0,
+        0,
+        7
+      ],
+      "pass": true
+    },
+    "hall": {
+      "free_slot_deltas": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "pass": true
+    },
+    "exterior": {
+      "free_slot_deltas": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    "summit": {
+      "free_slot_deltas": [
+        0,
+        0
+      ],
+      "pass": true
+    }
+  },
+  "ok": true
+}

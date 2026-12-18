@@ -1,0 +1,143 @@
+{
+  "name": "R597 Jezera unveiled",
+  "note": "Independent diagnostic; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      352,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0x950",
+      "0xb41"
+    ],
+    "clear": [
+      "0x9a7"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "actor_present": {
+          "28": true
+        },
+        "flags": {
+          "0xcfa": 1,
+          "0xb41": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "28": [
+            376,
+            184
+          ]
+        }
+      }
+    },
+    {
+      "shot": "visitor-approach"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 28
+      }
+    },
+    {
+      "shot": "encounter"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind-read"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcfa",
+          "0xb41"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xcfa": 1,
+          "0xb41": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "28": true
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 28
+      }
+    },
+    {
+      "shot": "reloaded-dialogue"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    }
+  ]
+}

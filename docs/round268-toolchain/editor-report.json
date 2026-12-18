@@ -1,0 +1,20 @@
+{
+  "status": "detached editor grid roundtrip",
+  "edit_counts": {
+    "block": 1886,
+    "collision": 544,
+    "shape": 2974
+  },
+  "records": 16384,
+  "resolved_three_planes_equal": true,
+  "raw_encoded_grid_equal": true,
+  "raw_byte_differences": 0,
+  "raw_byte_offsets": [],
+  "forge_grid_sha256": "efed87b718bb7ca76b346445a46b0e31c2379037095d3936b04bc8ad4dba1e5a",
+  "editor_grid_sha256": "efed87b718bb7ca76b346445a46b0e31c2379037095d3936b04bc8ad4dba1e5a",
+  "blocker": null,
+  "native_resource_registration": false,
+  "editor_saved": [
+    "/tmp/r268-editor-stage/map.txt"
+  ]
+}

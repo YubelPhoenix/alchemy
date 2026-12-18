@@ -1,0 +1,43 @@
+{
+  "name": "R469 records-footprint",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      104,
+      472
+    ],
+    "flags": [
+      "0xbb9"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention"
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "z": {
+          "min": 464,
+          "max": 640
+        }
+      }
+    },
+    {
+      "shot": "blocked"
+    }
+  ]
+}

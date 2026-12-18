@@ -1,0 +1,33 @@
+{
+  "name": "R552 Eldermere east",
+  "map": "Field_FabEldermere",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "xz": [
+      648,
+      280
+    ]
+  },
+  "probes": [
+    {
+      "name": "east",
+      "from": [
+        40,
+        17
+      ],
+      "dir": "E",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

@@ -584,7 +584,7 @@ const struct Trigger *Kalay_GetTriggers(void) {
 /// Sarah's next message, shown with her own mugshot.
 static void Kalay_SarahSays(void) {
   GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
-  Event_ShowMessageThenWait(ACTOR_SARAH | SARAH_SCENE_SPEAKER_FLAGS, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
 }
 
@@ -604,6 +604,10 @@ static void Kalay_TalkToSarah(void) {
   } else {
     Event_SetMessageId(MsgDarkSarahGreet);
     Kalay_SarahSays();
+    if (GameFlag_Get(FLAG_SARAH_ALTIN_MET)) {
+      Event_SetMessageId(MsgSarahAltinRecall);
+      Kalay_SarahSays();
+    }
     Event_SetMessageId(MsgWeyardSarahKalayChecked);
     Kalay_SarahSays();
   }
@@ -661,6 +665,22 @@ static void Kalay_TalkToSarah(void) {
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
   }
+  // Relay the earned Xian road watch at the first available meeting.
+  // Lalivero remains the fallback if this conversation is skipped.
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED)) {
+    Actor_FaceActor(ACTOR_SARAH, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgSarahXianRelayIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
+    Event_WaitFrames(12);
+    Actor_SetAnimationAndWait(ACTOR_SARAH, ANIM_NOD);
+    Event_SetMessageId(MsgSarahXianRelayAnswer);
+    Kalay_SarahSays();
+    Event_WaitFrames(8);
+    Event_SetMessageId(MsgSarahXianRelayPlan);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED);
+  }
   // This action is independent of battle victory; preserve it after defeat.
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) && Actor_GetById(ACTOR_ITEM_MERCHANT)) {
@@ -707,7 +727,7 @@ static void Kalay_SarahAftermath(void) {
 // The pair compare their map with a road Isaac has actually traveled.
 static void Kalay_PairSay(s32 message, s32 actor) {
   Event_SetMessageId(message);
-  if (actor == ACTOR_PALACE_HEART || actor == ACTOR_TUNNEL_HEART) GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  if ((actor & 0xfff) == ACTOR_PALACE_HEART || (actor & 0xfff) == ACTOR_TUNNEL_HEART) GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_ShowMessageThenWait(actor, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
@@ -922,6 +942,53 @@ static void Kalay_TalkToTunnelMystery(void) {
   else Kalay_TalkToTunnelPair();
 }
 
+// Eventforge Round 189: separate the two sprites before opening dialogue.
+static void Kalay_HeartReturnStage(void) {
+  struct Actor *heart = Actor_Get(ACTOR_TUNNEL_HEART);
+  if (heart->x.part.pixel == 216 && heart->z.part.pixel == 232) {
+    s32 target = Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel <= 216 ? 240 : 208;
+    Actor_SetSpeed(ACTOR_TUNNEL_HEART, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_TUNNEL_HEART, target, 232);
+  }
+  FieldCamera_MoveTo(PIXELS(224), -1, PIXELS(248), 0);
+  Event_WaitFrames(1);
+}
+
+// Only the private return opts into the bottom band. The existing message
+// helper masks speaker placement bits when selecting Heart's voice/portrait.
+#define Kalay_HeartReturnSay(message, actor) \
+    Kalay_PairSay((message), (actor) | SPEAKER_WINDOW_BOTTOM_BAND)
+
+// Eventforge Round 189: already inside the optional private-return event.
+static void Kalay_HeartReturnConfidence(void) {
+  s32 answer;
+  Actor_FaceDirection(ACTOR_TUNNEL_HEART, FACING_WEST, 8);
+  Actor_ShowEmote(ACTOR_TUNNEL_HEART, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Event_WaitFrames(18);
+  Actor_FaceActor(ACTOR_TUNNEL_HEART, ACTOR_PARTY_LEADER, 8);
+  Kalay_HeartReturnSay(MsgHeartReturnFear, ACTOR_TUNNEL_HEART);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_SetMessageId(MsgHeartReturnPlea);
+  Event_OpenMessage(ACTOR_TUNNEL_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  answer = Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  // One-shot return. YesNoMenu_Run normalizes cancel to NO (0/1).
+  // The two allocated flags are adjacent to keep Kalay below its overlay limit.
+  GameFlag_Set(FLAG_HEART_CONFIDENCE_KEPT + answer);
+  if (answer == 0) {
+    Actor_SetAnimationAndWait(ACTOR_TUNNEL_HEART, ANIM_NOD);
+    Kalay_HeartReturnSay(MsgHeartReturnTrust, ACTOR_TUNNEL_HEART);
+  } else {
+    Actor_FaceDirection(ACTOR_TUNNEL_HEART, FACING_WEST, 8);
+    Event_WaitFrames(18);
+    Actor_FaceActor(ACTOR_TUNNEL_HEART, ACTOR_PARTY_LEADER, 8);
+    Kalay_HeartReturnSay(MsgHeartReturnRefuse, ACTOR_TUNNEL_HEART);
+  }
+  Kalay_HeartReturnSay(MsgHeartReturnGuardLimit, ACTOR_TUNNEL_GUARD);
+}
+
 // A separate optional encounter on reentry. Heart chooses to conceal her
 // search, rather than merely being distracted by Isaac during an assignment.
 static void Kalay_TalkToTunnelHeart(void) {
@@ -933,20 +1000,22 @@ static void Kalay_TalkToTunnelHeart(void) {
   if (!Kalay_HeartReturnAvailable() || !Actor_GetById(ACTOR_TUNNEL_HEART) ||
       !Actor_GetById(ACTOR_TUNNEL_GUARD)) return;
   Event_Start();
-  Actor_FaceActor(ACTOR_TUNNEL_HEART, ACTOR_TUNNEL_GUARD, 0);
-  Actor_FaceActor(ACTOR_TUNNEL_GUARD, ACTOR_TUNNEL_HEART, 0);
-  Kalay_PairSay(MsgWeyardHeartReturnAsk, ACTOR_TUNNEL_HEART);
-  Kalay_PairSay(MsgWeyardHeartReturnGuard, ACTOR_TUNNEL_GUARD);
-  Kalay_PairSay(MsgWeyardHeartReturnSecret, ACTOR_TUNNEL_HEART);
+  Kalay_HeartReturnStage();
+  Actor_FaceActor(ACTOR_TUNNEL_HEART, ACTOR_TUNNEL_GUARD, 8);
+  Actor_FaceActor(ACTOR_TUNNEL_GUARD, ACTOR_TUNNEL_HEART, 8);
+  Kalay_HeartReturnSay(MsgWeyardHeartReturnAsk, ACTOR_TUNNEL_HEART);
+  Kalay_HeartReturnSay(MsgWeyardHeartReturnGuard, ACTOR_TUNNEL_GUARD);
+  Kalay_HeartReturnSay(MsgWeyardHeartReturnSecret, ACTOR_TUNNEL_HEART);
   Actor_SetAnimationAndWait(ACTOR_TUNNEL_GUARD, ANIM_SHAKE_HEAD);
-  Kalay_PairSay(MsgWeyardHeartReturnRefusal, ACTOR_TUNNEL_GUARD);
+  Kalay_HeartReturnSay(MsgWeyardHeartReturnRefusal, ACTOR_TUNNEL_GUARD);
   if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_TUNNEL_HEART, 0);
-    Kalay_PairSay(MsgWeyardHeartMapQuestion, ACTOR_PARTY_LEADER);
+    Kalay_HeartReturnSay(MsgWeyardHeartMapQuestion, ACTOR_PARTY_LEADER);
     Actor_FaceActor(ACTOR_TUNNEL_HEART, ACTOR_PARTY_LEADER, 0);
-    Kalay_PairSay(MsgWeyardHeartMapDeflection, ACTOR_TUNNEL_HEART);
+    Kalay_HeartReturnSay(MsgWeyardHeartMapDeflection, ACTOR_TUNNEL_HEART);
   }
-  Kalay_PairSay(MsgWeyardHeartReturnChoice, ACTOR_TUNNEL_HEART);
+  Kalay_HeartReturnConfidence();
+  Kalay_HeartReturnSay(MsgWeyardHeartReturnChoice, ACTOR_TUNNEL_HEART);
   Sound_PlaySong(SE_WARP);
   Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
   Event_WaitFrames(32);
@@ -1186,27 +1255,30 @@ static void Kalay_ReceiveAjaLetterWarning(void) {
 
 // The returned signed account changes how caravan families view the records.
 // Keep the separate warning from the watch if it was actually delivered.
+static void Kalay_CaravanSay(s32 message) {
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+}
+
 static void Kalay_DeliverKegareRouteWarning(void) {
   if (!GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED) ||
       !GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) return;
   if (!GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)) {
     Event_SetMessageId(MsgWeyardKegareRouteRelay);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-    Event_SetMessageId(MsgWeyardKegareRouteReply);
-    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    Event_ShowMessageAndWait(GameFlag_Get(FLAG_IN_PARTY(MIA)) ?
+        ACTOR_MIA : ACTOR_PARTY_LEADER, 0);
+    Kalay_CaravanSay(MsgWeyardKegareRouteReply);
+    Actor_SetAnimationAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, ANIM_NOD);
     GameFlag_Set(FLAG_WEYARD_KEGARE_WARNING_DELIVERED);
   } else {
-    Event_SetMessageId(MsgWeyardKegareRouteRepeat);
-    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    Kalay_CaravanSay(MsgWeyardKegareRouteRepeat);
   }
 }
 static void Kalay_CaravanWarningOnly(void) {
   Event_Start();
-  Event_SetMessageId(MsgKalayHammetOnJourney);
-  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  Kalay_CaravanSay(MsgKalayHammetOnJourney);
   if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
-    Event_SetMessageId(MsgWeyardAjaLetterCaravan);
-    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    Kalay_CaravanSay(MsgWeyardAjaLetterCaravan);
   }
   Kalay_DeliverKegareRouteWarning();
   Event_End();
@@ -1215,24 +1287,20 @@ static void Kalay_CaravanWarningOnly(void) {
 static void Kalay_CaravanAccountAftermath(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
-    Event_SetMessageId(MsgWeyardAjaLetterCaravan);
-    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    Kalay_CaravanSay(MsgWeyardAjaLetterCaravan);
   }
   if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
-    Event_SetMessageId(MsgWeyardAjaCaravanAccountAfter);
-    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    Kalay_CaravanSay(MsgWeyardAjaCaravanAccountAfter);
   }
   // The Suhalla relay is independent of the Kalay account and warning.
   // Report only the local refusal; no claim that other posts obey it.
   if (GameFlag_Get(FLAG_WEYARD_AJA_SUHALLA_RELAY)) {
     Event_SetMessageId(MsgWeyardAjaCaravanRelayIsaac);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-    Event_SetMessageId(MsgWeyardAjaCaravanRelayReply);
-    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    Kalay_CaravanSay(MsgWeyardAjaCaravanRelayReply);
   }
   if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
-    Event_SetMessageId(MsgWeyardAjaCargoCaravanAfter);
-    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    Kalay_CaravanSay(MsgWeyardAjaCargoCaravanAfter);
   }
   Kalay_DeliverKegareRouteWarning();
   Event_End();
@@ -1283,7 +1351,7 @@ static void Kalay_AjaAccount(void) {
 // The docket closes either way. The allowance comes from the merchant,
 // not from the relief cargo already left with the miners. No new save flag.
 static void Kalay_OfferReliefTravelAllowance(void) {
-  s32 before, received;
+  s32 before, received, answer;
   if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) ||
       GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) return;
   // Legacy saves that first file after Colosso do not reopen the travel offer.
@@ -1293,10 +1361,11 @@ static void Kalay_OfferReliefTravelAllowance(void) {
   }
   Event_SetMessageId(MsgWeyardAltinTravelAllowance);
   FieldMessage_ShowAtActor(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
-  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+  answer = Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0);
+  // Both answers file the docket, with no yield before the optional payout.
+  GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+  if (answer == 0) {
     before = gSaveBlock.coins;
-    // No yield between recording the filing and changing the wallet.
-    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
     Party_AdjustCoins(100);
     received = gSaveBlock.coins - before;
     if (received > 0) {
@@ -1305,7 +1374,6 @@ static void Kalay_OfferReliefTravelAllowance(void) {
     }
     Event_SetMessageId(MsgWeyardAltinTravelAllowanceAccept);
   } else {
-    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
     Event_SetMessageId(MsgWeyardAltinTravelAllowanceLeave);
   }
   Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);

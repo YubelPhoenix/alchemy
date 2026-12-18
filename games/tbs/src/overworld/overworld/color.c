@@ -373,12 +373,15 @@ void PaletteFade_Build(u32 mode, u16 *src, u16 *dst, s32 half) {
 /// SceneManager_Run on scene load.
 void PaletteFade_Initialize(void) {
   struct PaletteFade *work;
+  unsigned bytes=sizeof(*work);
+#if ASHFALL_DAY_NIGHT
+  bytes+=AshfallTown_PrepBytes();
+#endif
 
-  // Ashfall's deferred tint effect is disabled; allocate only the original
-  // palette work size. The abandoned cache consumed extra EWRAM in every
-  // location, including the world map, even though nothing updated it.
-  work = AllocHeapSlotEwram(HEAP_SLOT_PALETTE_FADE, sizeof(*work));
-  Dma_Fill32(0, work, sizeof(*work));
+  // Only eligible exterior scenes reserve staged ambient palette scratch.
+  // Interior and world-map work retain the original allocation.
+  work = AllocHeapSlotEwram(HEAP_SLOT_PALETTE_FADE, bytes);
+  Dma_Fill32(0, work, bytes);
   Dma_Set((void *)BG_PLTT, &work->palette[0],
           (DMA_ENABLE | DMA_32BIT) << 16 | (COLOR_HALF / 2), REG_DMA3);
   Dma_Set((void *)OBJ_PLTT, &work->palette[COLOR_HALF],

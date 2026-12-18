@@ -1,0 +1,38 @@
+{
+ "quest": "eldermere_levy",
+ "files": [
+  "games/tbs/include/flags.h",
+  "games/tbs/src/scene/northroad.c",
+  "games/tbs/src/scene/northroad_scene_tables.inc",
+  "games/tbs/src/scene/quest_eldermere_levy.inc",
+  "games/tbs/text/en.po"
+ ],
+ "flags": {
+  "accepted": "0xb96",
+  "witness": "0xb97",
+  "ledger": "0xb98",
+  "resolved": "0xb99",
+  "named": "0xb9a"
+ },
+ "messages": {
+  "offer": 13306,
+  "accepted": 13307,
+  "declined": 13308,
+  "waiting": 13309,
+  "witness": 13310,
+  "witness_repeat": 13311,
+  "ledger": 13312,
+  "ledger_repeat": 13313,
+  "choose": 13314,
+  "named": 13315,
+  "sealed": 13316,
+  "after_named": 13317,
+  "after_sealed": 13318,
+  "miller_named": 13319,
+  "miller_sealed": 13320,
+  "clerk_after": 13321
+ },
+ "errors": [],
+ "warnings": [],
+ "ok": true
+}

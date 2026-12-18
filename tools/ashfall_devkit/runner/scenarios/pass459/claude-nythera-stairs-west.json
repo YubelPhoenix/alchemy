@@ -1,12 +1,12 @@
 {
- "name": "Nythera rebuilt exterior: west stairs up to the terrace (32 px) and down",
+ "name": "Nythera cliffside exterior: western stair, terrace to high shelf, 64 to 96 px and back",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_NorthroadMoonlightVillage",
   "entrance": 1,
   "xz": [
-   120,
-   280
+   168,
+   328
   ],
   "flags": [
    "0x855",
@@ -23,8 +23,8 @@
    "expect": {
     "scene": "SceneId_NorthroadMoonlightVillage",
     "height": [
-     0,
-     3
+     63,
+     67
     ]
    }
   },
@@ -36,8 +36,8 @@
   {
    "expect": {
     "height": [
-     31,
-     33
+     95,
+     99
     ]
    }
   },
@@ -52,8 +52,8 @@
   {
    "expect": {
     "height": [
-     0,
-     3
+     63,
+     67
     ]
    }
   },

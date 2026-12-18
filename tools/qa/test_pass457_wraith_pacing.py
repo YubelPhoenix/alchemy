@@ -15,6 +15,7 @@ typedef int s32;typedef unsigned u32;
 #define BOSS_RESERVED_BITS (0xfu|0xc0000000u)
 #define BOSS_LAST_AIM_BITS (7u<<26)
 #define ENEMY_ROW_VENGEFUL_WRAITH 166
+#define WRAITH_AWAKENED_BIT (1u << 10)
 struct Unit {u32 aiActionIndex;int hp,hpMax,psySeal,pp,attackStage;};
 struct BattleAction {int slot;};
 struct BossPartyView {int alive,buffed;};
@@ -38,11 +39,12 @@ int main(void){
   unsigned seen=0;
   for(int phase=0;phase<2;phase++){
     w.hp=phase?4500:9000;
+    if(phase)w.aiActionIndex|=WRAITH_AWAKENED_BIT;else w.aiActionIndex&=~WRAITH_AWAKENED_BIT;
     for(buffed=0;buffed<2;buffed++)for(roll=0;roll<256;roll++){
       int s=pick();assert(!lethal(s));seen|=1u<<s;
     }
   }
-  assert(seen==((1u<<WRAITH_THUNDERSTORM)|(1u<<WRAITH_ASURA)|(1u<<WRAITH_CYCLONE_SLASH)|(1u<<WRAITH_STORM_BLESSING)|(1u<<WRAITH_IMPACT)|(1u<<WRAITH_BREAK)));
+  assert(seen==((1u<<WRAITH_THUNDERSTORM)|(1u<<WRAITH_ASURA)|(1u<<WRAITH_CYCLONE_SLASH)|(1u<<WRAITH_HEALING_GUST)|(1u<<WRAITH_IMPACT)|(1u<<WRAITH_BREAK)));
   BossAI_WraithBeginRound();assert(pick()==WRAITH_DEATH_SIZE);stage(pick());
   BossAI_WraithBeginRound();assert(!lethal(pick()));
   BossAI_WraithBeginRound();assert(pick()==WRAITH_ANNIHILATION);

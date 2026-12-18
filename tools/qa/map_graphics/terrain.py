@@ -63,6 +63,13 @@ def cell_index(d,layer,x,z):
     # Engine adds linear offsets, not independent visual x/y wrapping.
     return idx if 0<=idx<len(d['cells']) else None
 
+def ground_height(d,lookup,layer,x,z,ground):
+    """The height portion of point(), without raster or diagnostic probes."""
+    idx=cell_index(d,layer,x,z)
+    if idx is None:return ground
+    _,_,s=d['cells'][idx]
+    return height(tuple(d['shapes'][s]),x%16,z%16,lookup)
+
 def point(d,lookup,layer,x,z,ground):
     idx=cell_index(d,layer,x,z)
     out=dict(actorPixel=[x,z],layer=layer,visualLayerEnabled=bool(d['header'][4+layer]),localPixel=[x%16,z%16],actorGroundQ16=ground)

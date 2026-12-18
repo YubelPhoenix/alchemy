@@ -1,0 +1,86 @@
+{
+  "id": "terrace_fixture",
+  "label": "TerraceFixture",
+  "size": [
+    44,
+    44
+  ],
+  "seed": 274,
+  "library": "docs/round267-evidence/capital.tsv",
+  "layout": "organic_terrace",
+  "ground": "grass",
+  "paving": "cobble",
+  "districts": [
+    {
+      "name": "upper_homes",
+      "kind": "residential",
+      "tier": "upper",
+      "count": 3,
+      "buildings": [
+        "tolbi_house",
+        "tolbi_cottage",
+        "tolbi_dome"
+      ]
+    },
+    {
+      "name": "lower_market",
+      "kind": "commercial",
+      "tier": "lower",
+      "count": 3,
+      "buildings": [
+        "tolbi_shop",
+        "tolbi_inn",
+        "tolbi_cottage"
+      ]
+    }
+  ],
+  "terrace": {
+    "height": 4,
+    "edge_y": 23,
+    "columns": [
+      9,
+      27
+    ]
+  },
+  "spaces": [
+    {
+      "district": "upper_homes",
+      "kind": "garden",
+      "size": [
+        9,
+        9
+      ],
+      "feature": "af_alder_planting_bed"
+    },
+    {
+      "district": "lower_market",
+      "kind": "courtyard",
+      "size": [
+        6,
+        6
+      ],
+      "feature": "af_kalay_well",
+      "solid_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "vegetation": 0,
+  "npcs": 2,
+  "terrain_review": {}
+}

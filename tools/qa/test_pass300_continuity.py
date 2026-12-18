@@ -28,8 +28,9 @@ enum{FLAG_WEYARD_PAIR_KALAY,FLAG_WEYARD_HEART_MAP_WITNESSED,MsgWeyardHeartMapLev
 static int f[2],msg,count;
 static int GameFlag_Get(int v){return f[v];}
 static void Event_SetMessageId(int m){msg=m;}
-static void Event_ShowMessageThenWait(int a,int b,int c){assert(a==ACTOR_PARTY_LEADER&&!b&&c==2&&msg==MsgWeyardHeartMapLeverageIsaac);count++;}
-static void SuhallaDesert_HeartSays(void){assert(msg==MsgWeyardHeartMapLeverageReply&&count==1);count++;}
+#define SPEAKER_WINDOW_BOTTOM_BAND 0xc000
+static void Event_ShowMessageThenWait(int a,int b,int c){assert(a==(ACTOR_PARTY_LEADER|0xc000)&&!b&&c==2&&msg==MsgWeyardHeartMapLeverageIsaac);count++;}
+static void SuhallaDesert_HeartSays(int framing){assert(framing==0xc000);assert(msg==MsgWeyardHeartMapLeverageReply&&count==1);count++;}
 static void callback(void){'''+body+'''}
 int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++){f[0]=a;f[1]=b;count=0;callback();assert(count==2*(a||b));}return 0;}
 ''')

@@ -1,0 +1,1808 @@
+[
+  {
+    "map": "fab_caer_vareth",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in01",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in02",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in03",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in04",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in05",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in06",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in07",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in08",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_caer_vareth_in09",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_dunrath_citadel_f1",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_dunrath_citadel_f2",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_dunrath_citadel_f3",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_eldermere",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_eldermere_in01",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_eldermere_in02",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_eldermere_in03",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_eldermere_in04",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_eldermere_in05",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_eldermere_in06",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_forbidden_sanctum",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_gaol_service_lower",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_hollow_crown_f1",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_hollow_crown_f2",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_hr_f1",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_hr_f2",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_hr_f3",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_moonlight_eastern_home",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_moonlight_inn",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_moonlight_keeper_home",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_moonlight_western_home",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_moonlightmeeting",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_moonlightvillage",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_nythera_access",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_nythera_receiver",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_nythera_reflection",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_nythera_spillway",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_observatory_ascent",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_observatory_desert_hall",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_observatory_desert_summit",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_observatory_exterior",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_port_veylan",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_rift_archive",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_rift_fractured",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_rift_nexus",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_sepulcher_f1",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_sepulcher_f2",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_veylan_lodging",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_veylan_netmaker",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_veylan_pilot_home",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_veylan_quay_home",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "fab_veylan_storehouse",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "gondowan_passage",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_000",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_001",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_002",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_002",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_002",
+    "file": "map_it.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_003",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_004",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_005",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_006",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_007",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_008",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_009",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_010",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_011",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_012",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_013",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_014",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_015",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_016",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_017",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_018",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_019",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_020",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_021",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_022",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_023",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_023",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_024",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_024",
+    "file": "map_de.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_025",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_026",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_027",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_028",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_029",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_030",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_031",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_032",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_033",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_034",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_034",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_035",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_035",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_036",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_037",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_038",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_039",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_039",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_040",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_041",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_042",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_043",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_044",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_045",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_046",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_047",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_048",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_049",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_050",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_051",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_051",
+    "file": "map_de.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_051",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_052",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_053",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_054",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_055",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_056",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_057",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_058",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_059",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_060",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_061",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_062",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_063",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_064",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_065",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_066",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_067",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_068",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_069",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_070",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_071",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_072",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_073",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_074",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_075",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_076",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_077",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_078",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_079",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_080",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_081",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_082",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_083",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_084",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_085",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_086",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_087",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_088",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_089",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_090",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_091",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_092",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_093",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_094",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_095",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_096",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_097",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_098",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_099",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_100",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_101",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_102",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_103",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_104",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_105",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_106",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_107",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_108",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_109",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_110",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_110",
+    "file": "map_ja.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_111",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_112",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_113",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_114",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_115",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_115",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_116",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_117",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_118",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_118",
+    "file": "map_ja.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_119",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_120",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_121",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_122",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_123",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_124",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_125",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_126",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_127",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_128",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_129",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_130",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_131",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_132",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_133",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_133",
+    "file": "map_de.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_134",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_134",
+    "file": "map_de.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_135",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_135",
+    "file": "map_de.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_135",
+    "file": "map_ja.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_136",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_137",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_138",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_139",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_140",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_140",
+    "file": "map_ja.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_141",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_142",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_143",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_144",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_145",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_146",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_147",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_148",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_148",
+    "file": "map_ja.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_149",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_150",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_151",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_152",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_152",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_153",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_154",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_155",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_156",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_157",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_158",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_159",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_159",
+    "file": "map_de.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_160",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_161",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_162",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_163",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_163",
+    "file": "map_ja.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_164",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_164",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_165",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_166",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_167",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_168",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_169",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_170",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_171",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "map_180",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_181",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_182",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_183",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_184",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_190",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_191",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_192",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_aqueductgallery",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_aqueductregulator",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_blackmere",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_blackmere_clerkhome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_blackmere_familyhome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_blackmere_workshop",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_blackmeredepot",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_blackmerehome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_exporttrial",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_gaolarchive",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_gaolintake",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_gaolward",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_kalaysurveyancientchamber",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_kalaysurveycavern",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_kalaysurveyentrancestudy",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_kalaysurveyexcavationoriginal",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_kalaysurveyfloodedoriginal",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_kalaysurveyriftgolemsanctuary",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_mournhollow",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_mournhollowcottage",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_mournholloweasthome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_mournhollowhome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_mournhollowprovisioner",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_mournhollowrecords",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_northroadhome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_northroadrefuge",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_northroadstorehouse",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_northroadwaystation",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_ossuarygallery",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_ossuaryvault",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_parishexterior",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_parishhall",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_parishmenderhome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_parishpantry",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_parishreaderhome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_parishshelter",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_veilrestexterior",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_veilrestfamilyhome",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_veilrestinfirmary",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_veilrestkitchen",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_veilrestlodging",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_editor_veilrestprovisioner",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "map_harmel_chapel",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": false
+  },
+  {
+    "map": "venus_entrance",
+    "file": "map.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "venus_entrance",
+    "file": "map_es.txt",
+    "result": "exact",
+    "source_text_equal": true
+  },
+  {
+    "map": "venus_entrance",
+    "file": "map_fr.txt",
+    "result": "exact",
+    "source_text_equal": true
+  }
+]

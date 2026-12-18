@@ -1,0 +1,9 @@
+{
+  "status": "encoded",
+  "isolated": true,
+  "native_runtime": false,
+  "encoder": "tools/out/ags-graphics",
+  "input_sha256": "255e5ca88e5f50e987be65ae54e7878dc428774abd58256d376af36b95d2c958",
+  "assembly_sha256": "33066827c1c9e7479db5b9615681ef1b1a1fa46e7d78300cb5f2be91cc3d663e",
+  "assembly_bytes": 51996
+}

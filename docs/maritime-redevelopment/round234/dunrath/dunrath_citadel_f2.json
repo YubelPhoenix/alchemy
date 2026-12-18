@@ -1,0 +1,886 @@
+{
+  "id": "dunrath_citadel_f2",
+  "label": "DunrathCitadelF2",
+  "library": "gaol",
+  "size": [
+    52,
+    44
+  ],
+  "seed": 220,
+  "note": "Local Dunrath floor; no external route. Foreground floor details withheld pending native rendering; overlapping furnishings culled. R535: internal inspection gallery joins western archive route to central ward; retain all installed manual furnishing corrections outside footprint. R545: optional sealed accounts annex north of gallery; native Move statue blocks single-cell neck; inspect payment record; no new shared allocations.",
+  "sections": [
+    {
+      "name": "floor",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              22,
+              32,
+              7,
+              7
+            ],
+            [
+              36,
+              30,
+              8,
+              6
+            ],
+            [
+              4,
+              29,
+              8,
+              8
+            ],
+            [
+              24,
+              21,
+              6,
+              6
+            ],
+            [
+              8,
+              10,
+              6,
+              6
+            ],
+            [
+              36,
+              7,
+              6,
+              6
+            ],
+            [
+              25,
+              35,
+              4,
+              2
+            ],
+            [
+              27,
+              24,
+              2,
+              13
+            ],
+            [
+              25,
+              35,
+              17,
+              2
+            ],
+            [
+              40,
+              33,
+              2,
+              4
+            ],
+            [
+              8,
+              35,
+              19,
+              2
+            ],
+            [
+              8,
+              33,
+              2,
+              4
+            ],
+            [
+              8,
+              33,
+              5,
+              2
+            ],
+            [
+              11,
+              13,
+              2,
+              22
+            ],
+            [
+              39,
+              33,
+              3,
+              2
+            ],
+            [
+              39,
+              10,
+              2,
+              25
+            ],
+            [
+              27,
+              33,
+              15,
+              2
+            ],
+            [
+              27,
+              24,
+              2,
+              11
+            ],
+            [
+              27,
+              24,
+              14,
+              2
+            ],
+            [
+              39,
+              10,
+              2,
+              16
+            ],
+            [
+              25,
+              39,
+              2,
+              5
+            ],
+            [
+              39,
+              0,
+              2,
+              7
+            ],
+            [
+              11,
+              24,
+              13,
+              2
+            ],
+            [
+              16,
+              21,
+              6,
+              6
+            ],
+            [
+              16,
+              14,
+              7,
+              5
+            ],
+            [
+              18,
+              19,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            25,
+            43,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 2,
+          "rect": [
+            39,
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            23,
+            31
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            37,
+            29
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            42,
+            29
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            42,
+            31
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            5,
+            28
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            10,
+            28
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            8,
+            29
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves_b",
+          "at": [
+            4,
+            29
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            7,
+            32
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            25,
+            20
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            29,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            24,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            9,
+            9
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            37,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            36,
+            7
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            38,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inspection gallery",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            17,
+            20
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            21,
+            20
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            16,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves_b",
+          "at": [
+            20,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            18,
+            23
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            17,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sealed accounts annex",
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            17,
+            13
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            21,
+            13
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            16,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves_b",
+          "at": [
+            21,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            20,
+            16
+          ]
+        },
+        {
+          "op": "event",
+          "behavior": 200,
+          "at": [
+            20,
+            16
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 25,
+      "y": 41
+    },
+    {
+      "id": 2,
+      "x": 39,
+      "y": 2
+    }
+  ],
+  "npcs": [
+    {
+      "x": 11,
+      "y": 12
+    },
+    {
+      "x": 18,
+      "y": 20,
+      "kind": "movable statue"
+    }
+  ],
+  "generator": {
+    "tool": "dunforge",
+    "dungeon": "dunrath_citadel",
+    "floor": 2,
+    "seed": 220,
+    "puzzle": null,
+    "rooms": [
+      {
+        "rect": [
+          22,
+          32,
+          7,
+          7
+        ],
+        "role": "entry"
+      },
+      {
+        "rect": [
+          36,
+          30,
+          8,
+          6
+        ],
+        "role": "storage"
+      },
+      {
+        "rect": [
+          4,
+          29,
+          8,
+          8
+        ],
+        "role": "archive"
+      },
+      {
+        "rect": [
+          24,
+          21,
+          6,
+          6
+        ],
+        "role": "cells"
+      },
+      {
+        "rect": [
+          8,
+          10,
+          6,
+          6
+        ],
+        "role": "key"
+      },
+      {
+        "rect": [
+          36,
+          7,
+          6,
+          6
+        ],
+        "role": "archive"
+      }
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "locked": [
+    [
+      0,
+      0,
+      52,
+      1
+    ],
+    [
+      0,
+      1,
+      52,
+      1
+    ],
+    [
+      0,
+      2,
+      52,
+      1
+    ],
+    [
+      0,
+      3,
+      52,
+      1
+    ],
+    [
+      0,
+      4,
+      52,
+      1
+    ],
+    [
+      0,
+      5,
+      52,
+      1
+    ],
+    [
+      0,
+      6,
+      52,
+      1
+    ],
+    [
+      0,
+      7,
+      52,
+      1
+    ],
+    [
+      0,
+      8,
+      52,
+      1
+    ],
+    [
+      0,
+      9,
+      52,
+      1
+    ],
+    [
+      0,
+      10,
+      52,
+      1
+    ],
+    [
+      0,
+      11,
+      52,
+      1
+    ],
+    [
+      0,
+      12,
+      14,
+      1
+    ],
+    [
+      25,
+      12,
+      27,
+      1
+    ],
+    [
+      0,
+      13,
+      14,
+      1
+    ],
+    [
+      25,
+      13,
+      27,
+      1
+    ],
+    [
+      0,
+      14,
+      14,
+      1
+    ],
+    [
+      25,
+      14,
+      27,
+      1
+    ],
+    [
+      0,
+      15,
+      14,
+      1
+    ],
+    [
+      25,
+      15,
+      27,
+      1
+    ],
+    [
+      0,
+      16,
+      14,
+      1
+    ],
+    [
+      25,
+      16,
+      27,
+      1
+    ],
+    [
+      0,
+      17,
+      14,
+      1
+    ],
+    [
+      25,
+      17,
+      27,
+      1
+    ],
+    [
+      0,
+      18,
+      14,
+      1
+    ],
+    [
+      25,
+      18,
+      27,
+      1
+    ],
+    [
+      0,
+      19,
+      14,
+      1
+    ],
+    [
+      25,
+      19,
+      27,
+      1
+    ],
+    [
+      0,
+      20,
+      14,
+      1
+    ],
+    [
+      17,
+      20,
+      1,
+      1
+    ],
+    [
+      21,
+      20,
+      1,
+      1
+    ],
+    [
+      25,
+      20,
+      27,
+      1
+    ],
+    [
+      0,
+      21,
+      52,
+      1
+    ],
+    [
+      0,
+      22,
+      52,
+      1
+    ],
+    [
+      0,
+      23,
+      52,
+      1
+    ],
+    [
+      0,
+      24,
+      52,
+      1
+    ],
+    [
+      0,
+      25,
+      52,
+      1
+    ],
+    [
+      0,
+      26,
+      52,
+      1
+    ],
+    [
+      0,
+      27,
+      52,
+      1
+    ],
+    [
+      0,
+      28,
+      52,
+      1
+    ],
+    [
+      0,
+      29,
+      52,
+      1
+    ],
+    [
+      0,
+      30,
+      52,
+      1
+    ],
+    [
+      0,
+      31,
+      52,
+      1
+    ],
+    [
+      0,
+      32,
+      52,
+      1
+    ],
+    [
+      0,
+      33,
+      52,
+      1
+    ],
+    [
+      0,
+      34,
+      52,
+      1
+    ],
+    [
+      0,
+      35,
+      52,
+      1
+    ],
+    [
+      0,
+      36,
+      52,
+      1
+    ],
+    [
+      0,
+      37,
+      52,
+      1
+    ],
+    [
+      0,
+      38,
+      52,
+      1
+    ],
+    [
+      0,
+      39,
+      52,
+      1
+    ],
+    [
+      0,
+      40,
+      52,
+      1
+    ],
+    [
+      0,
+      41,
+      52,
+      1
+    ],
+    [
+      0,
+      42,
+      52,
+      1
+    ],
+    [
+      0,
+      43,
+      52,
+      1
+    ]
+  ]
+}

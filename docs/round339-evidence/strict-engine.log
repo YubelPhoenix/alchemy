@@ -1,0 +1,3 @@
+NEW PROVEN: NCE-contradictory-state-MsgVeylanMedicalMainlandOffer-Lalivero_OfferCoastalReliefBoat: MsgVeylanMedicalMainlandOffer needs a flag state that cannot occur (FLAG_VEYLAN_DISPATCH_ACCEPTED implies FLAG_ASHFALL_NAVAL_EAST_DOCK) (games/tbs/src/scene/lalivero.c:362 Lalivero_OfferCoastalReliefBoat)
+NEW PROVEN: NCE-name-before-learned-Heart-MsgSurveyCrewHeartQuestion: ACTOR_PARTY_LEADER says "Heart" on a path before the party learns the name (games/tbs/src/scene/survey_cavern.c:334 SurveyExcavation_WitnessExchange)
+narrative check: 2 new proven findings, 0 resolved

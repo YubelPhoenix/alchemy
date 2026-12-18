@@ -1,0 +1,10 @@
+387 [{'inventory': {'28': 1}, 'unit': 128, 'level': 33, 'hp': 2800, 'hp_max': 2800, 'pp': 300, 'pp_max': 300, 'attack': 250, 'defense': 130, 'agility': 140, 'enemy_id': 8}]
+round 1 captures 0
+round 2 captures 0
+round 3 captures 0
+round 4 captures 0
+round 5 captures 0
+round 6 captures 0
+round 7 captures 0
+round 8 captures 25
+OK True

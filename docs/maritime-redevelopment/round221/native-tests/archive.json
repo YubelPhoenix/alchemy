@@ -1,0 +1,47 @@
+{
+  "name": "archive",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn09",
+    "entrance": 1,
+    "xz": [
+      104,
+      124
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9b"
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "dialogue"
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn09",
+        "flags": {
+          "0xb9b": 1,
+          "0xb9c": 1,
+          "0xb9d": 0
+        }
+      }
+    },
+    {
+      "shot": "resolved"
+    }
+  ]
+}

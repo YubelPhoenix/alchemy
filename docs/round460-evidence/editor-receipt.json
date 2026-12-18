@@ -1,0 +1,1001 @@
+{
+  "status": "compiled_detached",
+  "config": {
+    "schema": 1,
+    "sound_radius": 80,
+    "ripple_cadence": 64
+  },
+  "maps": {
+    "fab_caer_vareth": {
+      "image": "fab_caer_vareth.png",
+      "width": 832,
+      "height": 608,
+      "map_row": 280
+    },
+    "fab_observatory_exterior": {
+      "image": "fab_observatory_exterior.png",
+      "width": 512,
+      "height": 576,
+      "map_row": 271
+    },
+    "fab_observatory_desert_hall": {
+      "image": "fab_observatory_desert_hall.png",
+      "width": 768,
+      "height": 512,
+      "map_row": 255
+    }
+  },
+  "adapters": [
+    {
+      "id": "fireflies",
+      "map": "fab_caer_vareth",
+      "header": "caer_vareth_fireflies.inc",
+      "installed_sha256": "5a4a424d888dcd12abd27be9ad33c16e8383ebbf89024106309683c4c861e09d",
+      "generated_sha256": "5a4a424d888dcd12abd27be9ad33c16e8383ebbf89024106309683c4c861e09d",
+      "matches_installed": true,
+      "plan": {
+        "schema": 2,
+        "id": "caer-vareth-garden-fireflies",
+        "map": "fab_caer_vareth",
+        "policy": "outdoor",
+        "clock": "cycle",
+        "ownership": "detached",
+        "budget": {
+          "obj": 16,
+          "tiles": 96,
+          "palette": 16,
+          "blend": 1,
+          "audio": 1,
+          "work": 80
+        },
+        "effects": [
+          {
+            "id": "garden-fireflies",
+            "kind": "firefly",
+            "at": [
+              568,
+              424
+            ],
+            "radius": 32,
+            "layer": "behind_actors",
+            "trigger": "ambient",
+            "priority": 50,
+            "count": 1,
+            "phases": [
+              "dawn",
+              "dusk",
+              "night"
+            ],
+            "rgb": [
+              248,
+              200,
+              88
+            ],
+            "transition_frames": 24,
+            "intensity": 112,
+            "blocks_player": false,
+            "cost": {
+              "obj": 1,
+              "tiles": 2,
+              "palette": 0,
+              "blend": 0,
+              "audio": 0,
+              "work": 3
+            }
+          }
+        ],
+        "artistic_review": "pending",
+        "note": "Scene-local garden glimmers, native sparkle art; no shared graphics or water changes. Artistic review pending."
+      },
+      "receipt": {
+        "status": "static_pass",
+        "map_row": 280,
+        "constants": {
+          "CV_FLY_X": 568,
+          "CV_FLY_Z": 424,
+          "CV_FLY_MIN_FREE": 10,
+          "CV_FLY_SPRITE": 285,
+          "CV_FLY_ANIMATION": 1,
+          "CV_FLY_LIFETIME": 24,
+          "CV_FLY_SCALE": 16384,
+          "CV_FLY_PEAK_SCALE": 32768,
+          "CV_FLY_DIM_SCALE": 24576,
+          "CV_FLY_END_SCALE": 8192,
+          "CV_FLY_STEP": 6,
+          "CV_FLY_MIN_DARKNESS": 4,
+          "CV_FLY_CADENCE_DIM": 128,
+          "CV_FLY_CADENCE_DARK": 64
+        },
+        "anchors": [
+          552,
+          568,
+          600
+        ],
+        "asset_sha256": "fc61384c6983eb741e68d6949adc200252d660d68f145afa8d3b269ecb20f800",
+        "animation_sha256": "5e238979a8ec2627eee313c41b6aa3e9995d73b28447805b05aadfc5cb84d2d5",
+        "header_sha256": "5a4a424d888dcd12abd27be9ad33c16e8383ebbf89024106309683c4c861e09d",
+        "profile_sha256": "5437fca157586331a227c7ccacaf501feae140331f528a24bb0c298b27f72ca9",
+        "runtime_status": "requires scene adapter"
+      }
+    },
+    {
+      "id": "smoke",
+      "map": "fab_caer_vareth",
+      "header": "caer_vareth_smoke.inc",
+      "installed_sha256": "8ded2f58b4277f8b71d1d107e5ba8e5f5729876159a7b61d676f04f26a15029d",
+      "generated_sha256": "8ded2f58b4277f8b71d1d107e5ba8e5f5729876159a7b61d676f04f26a15029d",
+      "matches_installed": true,
+      "plan": {
+        "schema": 2,
+        "id": "caer-vareth-chimney-smoke",
+        "map": "fab_caer_vareth",
+        "policy": "outdoor",
+        "clock": "cycle",
+        "ownership": "detached",
+        "budget": {
+          "obj": 16,
+          "tiles": 96,
+          "palette": 16,
+          "blend": 1,
+          "audio": 1,
+          "work": 80
+        },
+        "effects": [
+          {
+            "id": "chimney-smoke",
+            "kind": "smoke",
+            "at": [
+              616,
+              216
+            ],
+            "radius": 24,
+            "layer": "behind_actors",
+            "trigger": "ambient",
+            "priority": 50,
+            "count": 1,
+            "phases": [
+              "dawn",
+              "day",
+              "dusk",
+              "night"
+            ],
+            "rgb": [
+              160,
+              160,
+              160
+            ],
+            "transition_frames": 20,
+            "intensity": 112,
+            "blocks_player": false,
+            "cost": {
+              "obj": 1,
+              "tiles": 2,
+              "palette": 0,
+              "blend": 0,
+              "audio": 0,
+              "work": 3
+            }
+          }
+        ],
+        "artistic_review": "pending",
+        "note": "Existing stone chimney; native greyscale puff; no shared asset changes."
+      },
+      "receipt": {
+        "status": "static_pass",
+        "map_row": 280,
+        "constants": {
+          "CV_SMOKE_X": 616,
+          "CV_SMOKE_Z": 216,
+          "CV_SMOKE_SPRITE": 222,
+          "CV_SMOKE_ANIMATION": 1,
+          "CV_SMOKE_CADENCE": 64,
+          "CV_SMOKE_LIFETIME": 20,
+          "CV_SMOKE_SCALE": 32768,
+          "CV_SMOKE_MIN_FREE": 10
+        },
+        "asset_sha256": "31d220be2fe4bd39b9eb79b1369fef149a2c6d658477bf27ace50d05d6d874da",
+        "animation_sha256": "d9f72438aa774218ff90703fa72a33539a08e69da5d917af3e7b05444aad9155",
+        "header_sha256": "8ded2f58b4277f8b71d1d107e5ba8e5f5729876159a7b61d676f04f26a15029d",
+        "runtime_status": "requires scene adapter"
+      }
+    },
+    {
+      "id": "ripple",
+      "map": "fab_caer_vareth",
+      "header": "caer_vareth_ripple.inc",
+      "installed_sha256": "ce461a9010624c0c4f80e4963100dd6876e4222816003e31372c455d639bd99d",
+      "generated_sha256": "ce461a9010624c0c4f80e4963100dd6876e4222816003e31372c455d639bd99d",
+      "matches_installed": true,
+      "plan": {
+        "schema": 2,
+        "id": "caer-vareth-fountain-ripple",
+        "map": "fab_caer_vareth",
+        "policy": "outdoor",
+        "clock": "cycle",
+        "ownership": "detached",
+        "budget": {
+          "obj": 16,
+          "tiles": 96,
+          "palette": 16,
+          "blend": 1,
+          "audio": 1,
+          "work": 80
+        },
+        "effects": [
+          {
+            "id": "fountain-ripple",
+            "kind": "ripple",
+            "at": [
+              416,
+              72
+            ],
+            "radius": 24,
+            "layer": "ground",
+            "trigger": "ambient",
+            "priority": 50,
+            "count": 1,
+            "phases": [
+              "dawn",
+              "day",
+              "dusk",
+              "night"
+            ],
+            "rgb": [
+              32,
+              160,
+              248
+            ],
+            "transition_frames": 30,
+            "intensity": 96,
+            "blocks_player": false,
+            "cost": {
+              "obj": 1,
+              "tiles": 2,
+              "palette": 0,
+              "blend": 0,
+              "audio": 0,
+              "work": 3
+            }
+          }
+        ],
+        "artistic_review": "pending",
+        "note": "Independent native ripple at existing fountain, no shared water or blend changes.",
+        "ripple_cadence": 64
+      },
+      "receipt": {
+        "map": "fab_caer_vareth",
+        "map_row": 280,
+        "constants": {
+          "CV_RIPPLE_X": 416,
+          "CV_RIPPLE_Z": 72,
+          "CV_RIPPLE_SPRITE": 24,
+          "CV_RIPPLE_ANIMATION": 2,
+          "CV_RIPPLE_CADENCE": 64,
+          "CV_RIPPLE_LIFETIME": 30,
+          "CV_RIPPLE_SCALE": 32768,
+          "CV_RIPPLE_MIN_FREE": 10
+        },
+        "asset_sha256": "fc2b3d743322917d32daa7be9b2c5586580ec97c9ef68ba3a9cd025ea5d72b07",
+        "animation_sha256": "86f86b29c19ab9b233922ba1f894876a94c287f8c1b3faef5b94c3aacaba0efc",
+        "header_sha256": "ce461a9010624c0c4f80e4963100dd6876e4222816003e31372c455d639bd99d",
+        "evidence": "source-bound native sprite; runtime verification separate"
+      }
+    },
+    {
+      "id": "cat",
+      "map": "fab_caer_vareth",
+      "header": "caer_vareth_cat.inc",
+      "installed_sha256": "4463bb97c3dc430489470887b8696da53f493ed391267c5cdf0e0b7e7e025990",
+      "generated_sha256": "4463bb97c3dc430489470887b8696da53f493ed391267c5cdf0e0b7e7e025990",
+      "matches_installed": true,
+      "plan": {
+        "schema": 2,
+        "id": "caer-vareth-garden-cat",
+        "map": "fab_caer_vareth",
+        "policy": "outdoor",
+        "clock": "cycle",
+        "ownership": "detached",
+        "budget": {
+          "obj": 16,
+          "tiles": 96,
+          "palette": 16,
+          "blend": 1,
+          "audio": 1,
+          "work": 80
+        },
+        "effects": [
+          {
+            "id": "garden-cat",
+            "kind": "animal",
+            "at": [
+              488,
+              392
+            ],
+            "radius": 64,
+            "layer": "behind_actors",
+            "trigger": "ambient",
+            "priority": 50,
+            "count": 1,
+            "phases": [
+              "dawn",
+              "day",
+              "dusk",
+              "night"
+            ],
+            "rgb": [
+              208,
+              176,
+              112
+            ],
+            "transition_frames": 96,
+            "intensity": 112,
+            "blocks_player": false,
+            "cost": {
+              "obj": 1,
+              "tiles": 48,
+              "palette": 16,
+              "blend": 0,
+              "audio": 0,
+              "work": 3
+            }
+          }
+        ],
+        "artistic_review": "pending",
+        "note": "Native domestic cat on reviewed garden grass, bounded east/west patrol, native local collision, turns away when blocked; no quest or passage obstruction permitted."
+      },
+      "receipt": {
+        "status": "static_pass",
+        "map_row": 280,
+        "constants": {
+          "CV_CAT_WEST": 488,
+          "CV_CAT_EAST": 552,
+          "CV_CAT_Z": 392,
+          "CV_CAT_SPRITE": 136,
+          "CV_CAT_IDLE": 1,
+          "CV_CAT_WALK": 2,
+          "CV_CAT_SPEED": 32768,
+          "CV_CAT_MIN_FREE": 10,
+          "CV_CAT_PAUSE_WEST": 96,
+          "CV_CAT_PAUSE_EAST": 144,
+          "CV_CAT_RADIUS": 14
+        },
+        "asset_sha256": "e54c75414acaeab841378284fb451d08598ec0a224badd13a83454bdc21a56e7",
+        "animation_sha256": "326a0438383b41e73bdc2416b56963a58d9f354557148202cabe3090da2a14c8",
+        "header_sha256": "4463bb97c3dc430489470887b8696da53f493ed391267c5cdf0e0b7e7e025990",
+        "runtime_status": "requires scene adapter"
+      }
+    },
+    {
+      "id": "wind",
+      "map": "fab_caer_vareth",
+      "header": "caer_vareth_wind.inc",
+      "installed_sha256": "32d7bd06541fe8c8c19e614abd058e1625504e0bf389779e4660596798f5d6b4",
+      "generated_sha256": "32d7bd06541fe8c8c19e614abd058e1625504e0bf389779e4660596798f5d6b4",
+      "matches_installed": true,
+      "plan": {
+        "schema": 2,
+        "id": "caer-vareth-breeze",
+        "map": "fab_caer_vareth",
+        "policy": "outdoor",
+        "clock": "cycle",
+        "ownership": "detached",
+        "budget": {
+          "obj": 16,
+          "tiles": 96,
+          "palette": 16,
+          "blend": 1,
+          "audio": 1,
+          "work": 80
+        },
+        "effects": [
+          {
+            "id": "capital-breeze",
+            "kind": "wind",
+            "at": [
+              592,
+              320
+            ],
+            "radius": 160,
+            "layer": "behind_actors",
+            "trigger": "ambient",
+            "priority": 50,
+            "count": 1,
+            "phases": [
+              "dawn",
+              "day",
+              "dusk",
+              "night"
+            ],
+            "rgb": [
+              160,
+              160,
+              160
+            ],
+            "transition_frames": 150,
+            "intensity": 112,
+            "blocks_player": false,
+            "cost": {
+              "obj": 1,
+              "tiles": 2,
+              "palette": 0,
+              "blend": 0,
+              "audio": 0,
+              "work": 3
+            }
+          }
+        ],
+        "artistic_review": "pending",
+        "note": "Local wind drives two existing particle families; no extra sprite, palette, fog or blend.",
+        "wind": {
+          "period": 1200,
+          "segment": 150,
+          "velocity_knots": [
+            0,
+            16384,
+            40960,
+            24576,
+            0,
+            -24576,
+            -40960,
+            -16384,
+            0
+          ],
+          "consumers": [
+            "chimney-smoke",
+            "garden-fireflies"
+          ]
+        }
+      },
+      "receipt": {
+        "status": "static_pass",
+        "map_row": 280,
+        "period": 1200,
+        "segment": 150,
+        "velocity_knots": [
+          0,
+          16384,
+          40960,
+          24576,
+          0,
+          -24576,
+          -40960,
+          -16384,
+          0
+        ],
+        "consumers": [
+          "chimney-smoke",
+          "garden-fireflies"
+        ],
+        "header_sha256": "32d7bd06541fe8c8c19e614abd058e1625504e0bf389779e4660596798f5d6b4",
+        "profile_sha256": "465f4879b47fbaaae8aedec3c3c181406b076494a901985c922f00963964489a",
+        "runtime_status": "requires scene adapter"
+      }
+    },
+    {
+      "id": "resident",
+      "map": "fab_caer_vareth",
+      "header": "caer_vareth_routine.inc",
+      "installed_sha256": "b219ff97665a9f37932fd67c7fe68adcb21b8a02bc0b462eb808581e636e2068",
+      "generated_sha256": "b219ff97665a9f37932fd67c7fe68adcb21b8a02bc0b462eb808581e636e2068",
+      "matches_installed": true,
+      "plan": {
+        "schema": 2,
+        "id": "caer-vareth-resident-routine",
+        "map": "fab_caer_vareth",
+        "policy": "outdoor",
+        "clock": "cycle",
+        "ownership": "detached",
+        "budget": {
+          "obj": 1,
+          "tiles": 0,
+          "palette": 0,
+          "blend": 0,
+          "audio": 0,
+          "work": 3
+        },
+        "effects": [
+          {
+            "id": "residential-elder",
+            "kind": "routine",
+            "at": [
+              200,
+              344
+            ],
+            "radius": 32,
+            "layer": "behind_actors",
+            "trigger": "ambient",
+            "priority": 50,
+            "count": 1,
+            "phases": [
+              "day"
+            ],
+            "rgb": [
+              32,
+              160,
+              248
+            ],
+            "transition_frames": 1,
+            "intensity": 96,
+            "blocks_player": false,
+            "cost": {
+              "obj": 1,
+              "tiles": 0,
+              "palette": 0,
+              "blend": 0,
+              "audio": 0,
+              "work": 3
+            },
+            "actor": "ACTOR_FIRST_PLACED",
+            "route": [
+              [
+                200,
+                344
+              ],
+              [
+                232,
+                344
+              ]
+            ]
+          }
+        ],
+        "artistic_review": "pending",
+        "note": "Existing talkable resident, no extra sprite or narrative.",
+        "routine": {
+          "period": 512,
+          "speed": 32768,
+          "night_home": true,
+          "contact_clearance": 24,
+          "collision_radius": 14
+        }
+      },
+      "receipt": {
+        "map_row": 280,
+        "constants": {
+          "CV_RESIDENT_ID": "ACTOR_FIRST_PLACED",
+          "CV_RESIDENT_HOME": 200,
+          "CV_RESIDENT_DAY": 232,
+          "CV_RESIDENT_Z": 344,
+          "CV_RESIDENT_PERIOD": 512,
+          "CV_RESIDENT_SPEED": 32768,
+          "CV_RESIDENT_CLEARANCE": 24,
+          "CV_RESIDENT_RADIUS": 14
+        },
+        "existing_actor": 8,
+        "original_message": "MsgCaerVarethCaerVarethResidential0",
+        "checked_cells": 3,
+        "header_sha256": "b219ff97665a9f37932fd67c7fe68adcb21b8a02bc0b462eb808581e636e2068",
+        "status": "source_bound; native verification separate"
+      }
+    },
+    {
+      "id": "sound",
+      "map": "fab_caer_vareth",
+      "header": "caer_vareth_sound.inc",
+      "installed_sha256": "0c4491ffc71acabf9e7b70eafe288ecea47d3383c017e7fc59390627586b3faf",
+      "generated_sha256": "0c4491ffc71acabf9e7b70eafe288ecea47d3383c017e7fc59390627586b3faf",
+      "matches_installed": true,
+      "plan": {
+        "schema": 2,
+        "id": "caer-vareth-fountain-sound",
+        "map": "fab_caer_vareth",
+        "policy": "outdoor",
+        "clock": "cycle",
+        "ownership": "detached",
+        "budget": {
+          "obj": 0,
+          "tiles": 0,
+          "palette": 0,
+          "blend": 0,
+          "audio": 1,
+          "work": 3
+        },
+        "effects": [
+          {
+            "id": "fountain-drops",
+            "kind": "soundscape",
+            "at": [
+              416,
+              72
+            ],
+            "radius": 80,
+            "layer": "audio",
+            "trigger": "ambient",
+            "priority": 50,
+            "count": 1,
+            "phases": [
+              "dawn",
+              "day",
+              "dusk",
+              "night"
+            ],
+            "rgb": [
+              32,
+              160,
+              248
+            ],
+            "transition_frames": 1,
+            "intensity": 96,
+            "blocks_player": false,
+            "cost": {
+              "obj": 0,
+              "tiles": 0,
+              "palette": 0,
+              "blend": 0,
+              "audio": 1,
+              "work": 3
+            },
+            "song": "SE_DRIP"
+          }
+        ],
+        "artistic_review": "pending",
+        "note": "Finite native drop cue from existing fountain; no looping action-channel water effect.",
+        "soundscape": {
+          "cadence": 256,
+          "audio_player_policy": "all_non_bgm_idle"
+        }
+      },
+      "receipt": {
+        "map": "fab_caer_vareth",
+        "map_row": 280,
+        "source": [
+          416,
+          72
+        ],
+        "radius": 80,
+        "cadence": 256,
+        "song": "SE_DRIP",
+        "song_id": 106,
+        "player": 7,
+        "asset_sha256": "ad80f11bd351a7fc5a6e4a9809f6bef7638bbd18bf62670bbe727f7fe04c32bb",
+        "header_sha256": "0c4491ffc71acabf9e7b70eafe288ecea47d3383c017e7fc59390627586b3faf",
+        "status": "source_bound; native runtime verification separate"
+      }
+    },
+    {
+      "id": "footprints",
+      "map": "fab_observatory_exterior",
+      "header": "observatory_footprint_sand.inc",
+      "installed_sha256": "8c5bfe61c6c3bb2b1c5197fb631961e6b19092023435dd294e5192bbbcd03778",
+      "generated_sha256": "8c5bfe61c6c3bb2b1c5197fb631961e6b19092023435dd294e5192bbbcd03778",
+      "matches_installed": true,
+      "plan": {
+        "map": "fab_observatory_exterior",
+        "rect": [
+          8,
+          27,
+          14,
+          7
+        ],
+        "sand_metatiles": [
+          4,
+          5,
+          33,
+          88
+        ]
+      },
+      "receipt": {
+        "map": "fab_observatory_exterior",
+        "map_row": 271,
+        "eligible_cells": 70,
+        "rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2031616,
+          2090496,
+          2080512,
+          2092544,
+          2063872,
+          2096128,
+          3796480,
+          0,
+          0
+        ],
+        "material_ids": [
+          4,
+          5,
+          33,
+          88
+        ],
+        "header_sha256": "8c5bfe61c6c3bb2b1c5197fb631961e6b19092023435dd294e5192bbbcd03778",
+        "evidence": "source mask; native verification separate"
+      }
+    },
+    {
+      "id": "motes",
+      "map": "fab_observatory_desert_hall",
+      "header": "observatory_motes.inc",
+      "installed_sha256": "539d714f81e8a93a8a3a13bfa46bbe22f3795ba1aa3ac738621376bfe802fb13",
+      "generated_sha256": "539d714f81e8a93a8a3a13bfa46bbe22f3795ba1aa3ac738621376bfe802fb13",
+      "matches_installed": true,
+      "plan": {
+        "schema": 2,
+        "id": "observatory-optical-motes",
+        "map": "fab_observatory_desert_hall",
+        "policy": "interior",
+        "clock": "fixed",
+        "ownership": "detached",
+        "budget": {
+          "obj": 16,
+          "tiles": 96,
+          "palette": 16,
+          "blend": 1,
+          "audio": 1,
+          "work": 80
+        },
+        "effects": [
+          {
+            "id": "optical-motes",
+            "kind": "dust",
+            "at": [
+              440,
+              280
+            ],
+            "radius": 40,
+            "layer": "ground",
+            "trigger": "quest",
+            "priority": 50,
+            "count": 1,
+            "phases": [
+              "fixed"
+            ],
+            "rgb": [
+              208,
+              176,
+              112
+            ],
+            "transition_frames": 24,
+            "intensity": 112,
+            "blocks_player": false,
+            "cost": {
+              "obj": 1,
+              "tiles": 2,
+              "palette": 0,
+              "blend": 0,
+              "audio": 0,
+              "work": 3
+            },
+            "flag": "FLAG_OBSERVATORY_ALIGNED"
+          }
+        ],
+        "artistic_review": "pending",
+        "note": "Local optical motes pilot on existing aligned beam; no puzzle change. Native sparkle asset and bounded adapter."
+      },
+      "receipt": {
+        "status": "static_pass",
+        "map_row": 255,
+        "constants": {
+          "OBS_MOTE_X": 440,
+          "OBS_MOTE_Z": 280,
+          "OBS_MOTE_RADIUS": 40,
+          "OBS_MOTE_LIFETIME": 24,
+          "OBS_MOTE_CADENCE": 32,
+          "OBS_MOTE_MIN_FREE": 8,
+          "OBS_MOTE_SPRITE": 285,
+          "OBS_MOTE_ANIMATION": 1,
+          "OBS_MOTE_SCALE": 32768
+        },
+        "asset_sha256": "fc61384c6983eb741e68d6949adc200252d660d68f145afa8d3b269ecb20f800",
+        "animation_sha256": "5e238979a8ec2627eee313c41b6aa3e9995d73b28447805b05aadfc5cb84d2d5",
+        "header_sha256": "539d714f81e8a93a8a3a13bfa46bbe22f3795ba1aa3ac738621376bfe802fb13",
+        "profile_sha256": "7f3c44b6abf23ae2d4bd9da3dd4023f7b54ae199492f93d12fe77bb849b44a83",
+        "runtime_status": "requires scene adapter"
+      }
+    }
+  ],
+  "guard_headers": [
+    {
+      "header": "capital_regional_profiles.inc",
+      "sha256": "46b8d7b740abffa0dcfd971e407711bf29f68f3d17ff764a86583ce6d6e431a2"
+    },
+    {
+      "header": "observatory_regional_profiles.inc",
+      "sha256": "43344f87fc4ed3f58120ea90af88c282bbb6009dd72d2af891d0111da79c5695"
+    },
+    {
+      "header": "caer_vareth_admission.inc",
+      "sha256": "a65ae1524fc187519da6f3c1dcb195e994885b61fdca3cae67394d178e05108f"
+    }
+  ],
+  "regional_profiles": [
+    {
+      "scene": "NorthroadCaerVareth",
+      "map": "Field_FabCaerVareth",
+      "lighting": "cycle",
+      "group": "capital",
+      "tasks": [
+        "Northroad_UpdateCaerFireflies",
+        "Northroad_UpdateCaerSmoke",
+        "Northroad_UpdateCaerRipple",
+        "Northroad_UpdateCaerCat",
+        "Northroad_UpdateCaerWind",
+        "Northroad_UpdateCaerCanopy",
+        "Northroad_UpdateCaerSound",
+        "Northroad_UpdateCaerResident"
+      ],
+      "map_row": 280
+    },
+    {
+      "scene": "NorthroadCaerVarethIn03",
+      "map": "Field_FabCaerVarethIn03",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 283
+    },
+    {
+      "scene": "ObservatoryExterior",
+      "map": "Field_FabObservatoryExterior",
+      "lighting": "cycle",
+      "group": "observatory",
+      "tasks": [
+        "Observatory_UpdateFootprints"
+      ],
+      "map_row": 271
+    },
+    {
+      "scene": "ObservatoryHall",
+      "map": "Field_FabObservatoryDesertHall",
+      "lighting": "authored",
+      "group": "observatory",
+      "tasks": [
+        "Observatory_UpdateMotes",
+        "Observatory_UpdatePulse"
+      ],
+      "map_row": 255
+    },
+    {
+      "scene": "ObservatoryAscent",
+      "map": "Field_FabObservatoryAscent",
+      "lighting": "authored",
+      "group": "observatory",
+      "tasks": [],
+      "map_row": 270
+    },
+    {
+      "scene": "ObservatorySummit",
+      "map": "Field_FabObservatoryDesertSummit",
+      "lighting": "cycle",
+      "group": "observatory",
+      "tasks": [
+        "Observatory_UpdateHeat"
+      ],
+      "map_row": 256
+    },
+    {
+      "scene": "NorthroadCaerVarethIn01",
+      "map": "Field_FabCaerVarethIn01",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 281
+    },
+    {
+      "scene": "NorthroadCaerVarethIn02",
+      "map": "Field_FabCaerVarethIn02",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 282
+    },
+    {
+      "scene": "NorthroadCaerVarethIn04",
+      "map": "Field_FabCaerVarethIn04",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 284
+    },
+    {
+      "scene": "NorthroadCaerVarethIn05",
+      "map": "Field_FabCaerVarethIn05",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 285
+    },
+    {
+      "scene": "NorthroadCaerVarethIn06",
+      "map": "Field_FabCaerVarethIn06",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 286
+    },
+    {
+      "scene": "NorthroadCaerVarethIn07",
+      "map": "Field_FabCaerVarethIn07",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 287
+    },
+    {
+      "scene": "NorthroadCaerVarethIn08",
+      "map": "Field_FabCaerVarethIn08",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 288
+    },
+    {
+      "scene": "NorthroadCaerVarethIn09",
+      "map": "Field_FabCaerVarethIn09",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": [],
+      "map_row": 289
+    }
+  ],
+  "admission_costs": [
+    {
+      "name": "FIRE_FLY",
+      "sprite": 285,
+      "tier": "cosmetic",
+      "width": 8,
+      "height": 8,
+      "blocks": 1,
+      "art_sha256": "fc61384c6983eb741e68d6949adc200252d660d68f145afa8d3b269ecb20f800",
+      "animation_sha256": "5e238979a8ec2627eee313c41b6aa3e9995d73b28447805b05aadfc5cb84d2d5",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    },
+    {
+      "name": "SMOKE",
+      "sprite": 222,
+      "tier": "cosmetic",
+      "width": 16,
+      "height": 16,
+      "blocks": 4,
+      "art_sha256": "31d220be2fe4bd39b9eb79b1369fef149a2c6d658477bf27ace50d05d6d874da",
+      "animation_sha256": "d9f72438aa774218ff90703fa72a33539a08e69da5d917af3e7b05444aad9155",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    },
+    {
+      "name": "RIPPLE",
+      "sprite": 24,
+      "tier": "cosmetic",
+      "width": 32,
+      "height": 16,
+      "blocks": 8,
+      "art_sha256": "fc2b3d743322917d32daa7be9b2c5586580ec97c9ef68ba3a9cd025ea5d72b07",
+      "animation_sha256": "86f86b29c19ab9b233922ba1f894876a94c287f8c1b3faef5b94c3aacaba0efc",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    },
+    {
+      "name": "CAT",
+      "sprite": 136,
+      "tier": "resident",
+      "width": 32,
+      "height": 32,
+      "blocks": 16,
+      "art_sha256": "e54c75414acaeab841378284fb451d08598ec0a224badd13a83454bdc21a56e7",
+      "animation_sha256": "326a0438383b41e73bdc2416b56963a58d9f354557148202cabe3090da2a14c8",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    }
+  ],
+  "native_status": "not verified by compilation; run exact-build native probes"
+}

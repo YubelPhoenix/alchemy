@@ -1,0 +1,14 @@
+# Pass 459 — Round 189: Heart's private confidence at Kalay
+
+Runtime source checkpoint `225dc2afc8b6ab1014de72b2818e314410e24923`; ROM SHA256 `be70c940862fdd36eec45c07546b092a1cdbbe3e01d011f62b40b09c67e18add`; ELF SHA256 `519bc3f8582ce2f1c2a41b8111ded57bbe2fe4138b5afb835721f51a4a05f414`.
+
+## Recovery and implementation
+- Verified prerequisite bundles and restored clean Round188 HEAD `7b58288d3d81e9fb7b3e7ef9fb6cf8bc0b0e222c`. Verified offline tool checksums and reproduced its exact ROM and ELF hashes before edits. Direct GitHub transport remains blocked by DNS; no remote refs modified.
+- Active GPT assignment heart-r145-01. Eventforge plans checked and generated for private confidence and two staging approaches, then adapted to existing scene lifetime, portraits and voices. Heart recoils, turns to Isaac and expresses fear of returning empty-handed; a real Yes/No menu leads to a nod and thanks or turning away and asking for time. Guard retains refusal and independent agency. Existing private-return trigger, concealed name, earlier history, departure flag 0xa2e, and tunnel state preserved. The choice changes the immediate response only, not saved relationship state.
+- Runtime scope: optional Heart function and local helper in kalay.c, shared speech helper masks band bits before identifying Heart (unflagged callers unchanged), append-only text IDs 13221–13225. No new flags, encounters, maps, combat, mandatory or Claude-reserved content. Two initial builds failed strict 2 KiB overlay reserve (1904 and 2032 bytes free); common-code optimization restores gate without weakening it. Final Kalay overlay 30,712/32,768 bytes, 2,056 free (only 8 beyond reserve).
+
+## Evidence
+- Final exact-build mGBA diagnostics: Yes 27 steps, No 29, east approach No 29; all pass (85 steps). Native Save/Continue, 0xa2e persists, transient speaking flag clears, Heart absent after departure/reload; tunnel-open and Heart-defeated flags remain unset. These begin from explicitly patched diagnostic saves, not natural arrival. Alternative witness eligibility covered by host availability enumeration, not a fresh native route.
+- Initial probe screenshot showed overlap and window obstruction. Camera/staging revised, final screenshots reviewed; main silhouettes and window are clearer, foliage still partly overlaps actors depending on approach and choice menu touches guard's head. No author visual acceptance. No extra rounds solely for framing.
+- 11 focused tests passed (Eventforge and scope/text); 11,264 host availability cases, 8,468 static story contracts, protected 280 lines. Full repository suite and fresh remote CI not rerun. Actual paired throne victory/aftermath, natural arrival and release approval remain open. No balance or final completion claim.
+- Continue with Observatory interior dedicated lens rooms next, preserve all ownership boundaries, defer aura work.

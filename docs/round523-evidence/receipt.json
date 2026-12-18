@@ -1,0 +1,802 @@
+{
+  "baseline": {
+    "rom_sha256": "ed1e272f229508d8826bca5d9e17260460b22b6f7aeb0a58cfb3bc72f7fc1aa7",
+    "elf_sha256": "1718f8d63447d37af7f08d9fbaee6b7277883d300838d991ca682def62cb1f0d",
+    "steps": 25,
+    "ok": true,
+    "ending": "victory",
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 76,
+          "pp": 24,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 59,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 0,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "rounds": 13,
+    "defend_commands": [],
+    "cure_commands": 2,
+    "first_sweep_hp": {
+      "4": [
+        84,
+        80
+      ],
+      "5": [
+        84,
+        58
+      ]
+    },
+    "route_sha256": "feea33079acf9fd95c60e973b228ce864d3bae6b284b9ca0d75fcd264c2a485e"
+  },
+  "guard": {
+    "rom_sha256": "b948fadeaa85828ecce354022ba616f5aa1371153f585ae332703ba77c4d2e54",
+    "elf_sha256": "7a7124cc52f93959ebe6edd469539208204e92396cdcd84607ce8021457fbf5d",
+    "steps": 25,
+    "ok": true,
+    "ending": "victory",
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 12,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 71,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 0,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "rounds": 21,
+    "defend_commands": [
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        1
+      ]
+    ],
+    "cure_commands": 6,
+    "first_sweep_hp": {
+      "4": [
+        71,
+        80
+      ],
+      "5": [
+        63,
+        70
+      ]
+    },
+    "route_sha256": "2ba701fb9a062048fa0e2578c428b88a6b69e8ad2ecf7529dc2576feb7fc751f"
+  },
+  "no-guard": {
+    "rom_sha256": "b948fadeaa85828ecce354022ba616f5aa1371153f585ae332703ba77c4d2e54",
+    "elf_sha256": "7a7124cc52f93959ebe6edd469539208204e92396cdcd84607ce8021457fbf5d",
+    "steps": 25,
+    "ok": true,
+    "ending": "victory",
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 69,
+          "pp": 15,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 82,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 0,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "rounds": 17,
+    "defend_commands": [],
+    "cure_commands": 5,
+    "first_sweep_hp": {
+      "4": [
+        71,
+        80
+      ],
+      "5": [
+        55,
+        60
+      ]
+    },
+    "route_sha256": "ca7fdd8e12ec1713ddf4ed3a79043e9e91eda9e5e095797aa8dbc3af0e1a7f4b"
+  },
+  "guard5": {
+    "rom_sha256": "b948fadeaa85828ecce354022ba616f5aa1371153f585ae332703ba77c4d2e54",
+    "elf_sha256": "7a7124cc52f93959ebe6edd469539208204e92396cdcd84607ce8021457fbf5d",
+    "steps": 25,
+    "ok": true,
+    "ending": "victory",
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 99,
+          "pp_max": 26,
+          "hp": 99,
+          "pp": 26,
+          "unit": 0
+        },
+        {
+          "hp_max": 81,
+          "pp_max": 25,
+          "hp": 81,
+          "pp": 25,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 99,
+          "pp_max": 26,
+          "hp": 72,
+          "pp": 2,
+          "unit": 0
+        },
+        {
+          "hp_max": 81,
+          "pp_max": 25,
+          "hp": 21,
+          "pp": 25,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 0,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "rounds": 30,
+    "defend_commands": [
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        24,
+        1
+      ],
+      [
+        28,
+        0
+      ],
+      [
+        28,
+        1
+      ]
+    ],
+    "cure_commands": 8,
+    "first_sweep_hp": {
+      "4": [
+        52,
+        58
+      ],
+      "5": [
+        44,
+        47
+      ]
+    },
+    "route_sha256": "60fffcc03469a86742160a1169ff99e4417fe08cb63f420ea68ba734ba4ea0e7"
+  },
+  "defeat": {
+    "rom_sha256": "b948fadeaa85828ecce354022ba616f5aa1371153f585ae332703ba77c4d2e54",
+    "elf_sha256": "7a7124cc52f93959ebe6edd469539208204e92396cdcd84607ce8021457fbf5d",
+    "steps": 18,
+    "ok": true,
+    "ending": "defeat",
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 99,
+          "pp_max": 26,
+          "hp": 99,
+          "pp": 26,
+          "unit": 0
+        },
+        {
+          "hp_max": 81,
+          "pp_max": 25,
+          "hp": 81,
+          "pp": 25,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 99,
+          "pp_max": 26,
+          "hp": 0,
+          "pp": 26,
+          "unit": 0
+        },
+        {
+          "hp_max": 81,
+          "pp_max": 25,
+          "hp": 0,
+          "pp": 25,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 217,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "rounds": 8,
+    "defend_commands": [],
+    "cure_commands": 0,
+    "first_sweep_hp": {
+      "4": [
+        52,
+        58
+      ],
+      "5": [
+        36,
+        36
+      ]
+    },
+    "route_sha256": "c3f049e8ca585957fb646de42b6e56c31810242f47da24193b6d4fc6bdcc5b2b"
+  },
+  "replay": {
+    "ok": true,
+    "steps": 25,
+    "visual_status": "pixel-identical",
+    "visual_checkpoints": [
+      {
+        "index": 0,
+        "file": "replay-visual-0.png",
+        "expected": "46f7ef2b9cd469997d72bf1a927ab9617250b9f1129c31df3ff618c799075d06",
+        "actual": "46f7ef2b9cd469997d72bf1a927ab9617250b9f1129c31df3ff618c799075d06",
+        "status": "identical"
+      },
+      {
+        "index": 4,
+        "file": "replay-visual-4.png",
+        "expected": "5e13e659d12d7636c4c53dd98eb6319ed939ee80c5cb2fb028528fa4327a97e5",
+        "actual": "5e13e659d12d7636c4c53dd98eb6319ed939ee80c5cb2fb028528fa4327a97e5",
+        "status": "identical"
+      },
+      {
+        "index": 6,
+        "file": "replay-visual-6.png",
+        "expected": "355facece1e488a7ff1ea9f5c2774aaff786417647407e86e16fbc88b3bb7dee",
+        "actual": "355facece1e488a7ff1ea9f5c2774aaff786417647407e86e16fbc88b3bb7dee",
+        "status": "identical"
+      },
+      {
+        "index": 10,
+        "file": "replay-visual-10.png",
+        "expected": "0a5382c1ffdf71b822d9149e3eefc95ede08525b18e9336a4f23c5053bb879bd",
+        "actual": "0a5382c1ffdf71b822d9149e3eefc95ede08525b18e9336a4f23c5053bb879bd",
+        "status": "identical"
+      },
+      {
+        "index": 14,
+        "file": "replay-visual-14.png",
+        "expected": "d2ed97b1226acef80241fd21e98033dfee9200812b3219e32b954ac68fb65ded",
+        "actual": "d2ed97b1226acef80241fd21e98033dfee9200812b3219e32b954ac68fb65ded",
+        "status": "identical"
+      },
+      {
+        "index": 16,
+        "file": "replay-visual-16.png",
+        "expected": "e020515f0f3dade5a960009abec9f26cbe51e40f66801b043e1a9a27af6caf16",
+        "actual": "e020515f0f3dade5a960009abec9f26cbe51e40f66801b043e1a9a27af6caf16",
+        "status": "identical"
+      },
+      {
+        "index": 20,
+        "file": "replay-visual-20.png",
+        "expected": "30cc094419c875f986171059ae9a3aa5131d1b0cfee11d40f7a5e86089cc56c3",
+        "actual": "30cc094419c875f986171059ae9a3aa5131d1b0cfee11d40f7a5e86089cc56c3",
+        "status": "identical"
+      },
+      {
+        "index": 24,
+        "file": "replay-visual-24.png",
+        "expected": "aab674dd0b1e8b5af8e6459a271e8b00be8f011ab905ae62ab7d8f32661582c4",
+        "actual": "aab674dd0b1e8b5af8e6459a271e8b00be8f011ab905ae62ab7d8f32661582c4",
+        "status": "identical"
+      }
+    ]
+  },
+  "film": {
+    "samples": 446,
+    "session0_rgb_checks": [
+      742,
+      930,
+      1500,
+      1746,
+      1962,
+      13020,
+      13443
+    ],
+    "session1_rgb_checks": [
+      711
+    ],
+    "rom_sha256": "b948fadeaa85828ecce354022ba616f5aa1371153f585ae332703ba77c4d2e54"
+  },
+  "fixture": {
+    "level7": {
+      "classification": "synthetic diagnostic inputs; NOT natural acquisition or balance approval",
+      "level": 7,
+      "djinn_per_hero": null,
+      "djinn_by_member": [
+        1,
+        0
+      ],
+      "seed": 457,
+      "rom_sha256": "ed1e272f229508d8826bca5d9e17260460b22b6f7aeb0a58cfb3bc72f7fc1aa7",
+      "source_sha256": "f17d97ff0b4e3d460b1b6e46d99f4f3e726568d618420eef311bc4420664c2b4",
+      "output_sha256": "93ea7fa27ebc19f7568a7b83c954765532c86714d5aee50929665b1f36812e84",
+      "party": [
+        {
+          "unit": 0,
+          "name": "Isaac",
+          "inherited_level": 1,
+          "level": 7,
+          "base_stats": [
+            87,
+            40,
+            44,
+            17,
+            36,
+            3
+          ],
+          "derived_stats": {
+            "hp": 118,
+            "pp": 30,
+            "attack": 57,
+            "defense": 28,
+            "agility": 32,
+            "luck": 4,
+            "hp_regen": 0,
+            "pp_regen": 0,
+            "turns": 1
+          },
+          "class_id": 1,
+          "element_levels": [
+            64,
+            3,
+            1,
+            2
+          ],
+          "djinn_masks": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            528,
+            601,
+            639,
+            6324
+          ]
+        },
+        {
+          "unit": 1,
+          "name": "Garet",
+          "inherited_level": 1,
+          "level": 7,
+          "base_stats": [
+            101,
+            38,
+            35,
+            23,
+            27,
+            2
+          ],
+          "derived_stats": {
+            "hp": 101,
+            "pp": 30,
+            "attack": 51,
+            "defense": 22,
+            "agility": 29,
+            "luck": 2,
+            "hp_regen": 0,
+            "pp_regen": 0,
+            "turns": 1
+          },
+          "class_id": 10,
+          "element_levels": [
+            1,
+            2,
+            54,
+            3
+          ],
+          "djinn_masks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            528,
+            601,
+            639,
+            6324
+          ]
+        }
+      ],
+      "elf_sha256": "1718f8d63447d37af7f08d9fbaee6b7277883d300838d991ca682def62cb1f0d"
+    },
+    "level5": {
+      "classification": "synthetic diagnostic inputs; NOT natural acquisition or balance approval",
+      "level": 5,
+      "djinn_per_hero": null,
+      "djinn_by_member": [
+        1,
+        0
+      ],
+      "seed": 457,
+      "rom_sha256": "b948fadeaa85828ecce354022ba616f5aa1371153f585ae332703ba77c4d2e54",
+      "source_sha256": "f17d97ff0b4e3d460b1b6e46d99f4f3e726568d618420eef311bc4420664c2b4",
+      "output_sha256": "3c2e04aee2e886c61864f816c695aa40f60799ec8df857bf522804582fd28975",
+      "party": [
+        {
+          "unit": 0,
+          "name": "Isaac",
+          "inherited_level": 1,
+          "level": 5,
+          "base_stats": [
+            71,
+            34,
+            34,
+            16,
+            27,
+            3
+          ],
+          "derived_stats": {
+            "hp": 99,
+            "pp": 26,
+            "attack": 46,
+            "defense": 27,
+            "agility": 24,
+            "luck": 4,
+            "hp_regen": 0,
+            "pp_regen": 0,
+            "turns": 1
+          },
+          "class_id": 1,
+          "element_levels": [
+            64,
+            3,
+            1,
+            2
+          ],
+          "djinn_masks": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            528,
+            601,
+            639,
+            6324
+          ]
+        },
+        {
+          "unit": 1,
+          "name": "Garet",
+          "inherited_level": 1,
+          "level": 5,
+          "base_stats": [
+            81,
+            32,
+            27,
+            18,
+            21,
+            2
+          ],
+          "derived_stats": {
+            "hp": 81,
+            "pp": 25,
+            "attack": 42,
+            "defense": 18,
+            "agility": 23,
+            "luck": 2,
+            "hp_regen": 0,
+            "pp_regen": 0,
+            "turns": 1
+          },
+          "class_id": 10,
+          "element_levels": [
+            1,
+            2,
+            54,
+            3
+          ],
+          "djinn_masks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inventory": [
+            528,
+            601,
+            639,
+            6324
+          ]
+        }
+      ],
+      "elf_sha256": "7a7124cc52f93959ebe6edd469539208204e92396cdcd84607ce8021457fbf5d"
+    }
+  },
+  "static_tests": "..........................................                               [100%]\n42 passed in 4.56s",
+  "progression_status": "static_pass",
+  "allocation": {
+    "formation_count": 421,
+    "enemy_count": 184,
+    "new_rows": 0,
+    "registry_validator": "awaiting Claude"
+  }
+}

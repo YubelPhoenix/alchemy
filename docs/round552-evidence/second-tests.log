@@ -1,0 +1,784 @@
+...EEEFE................FFFFFFFFFFFFF......                              [100%]
+==================================== ERRORS ====================================
+_________ ERROR at setup of test_tiered_routes_and_independent_stairs __________
+
+town = {'districts': [{'buildings': ['tolbi_house', 'tolbi_cottage', 'tolbi_dome'], 'count': 3, 'kind': 'residential', 'name'...commercial', 'name': 'lower_market', ...}], 'ground': 'grass', 'id': 'terrace_fixture', 'label': 'TerraceFixture', ...}
+
+    @pytest.fixture(scope='module')
+    def generated(town):
+>       p=tf.Plan(town).build();s=p.exterior_spec();b=mf.Builder(s);b.build()
+          ^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_organic_terrace.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+_________ ERROR at setup of test_public_space_rings_and_authored_well __________
+
+town = {'districts': [{'buildings': ['tolbi_house', 'tolbi_cottage', 'tolbi_dome'], 'count': 3, 'kind': 'residential', 'name'...commercial', 'name': 'lower_market', ...}], 'ground': 'grass', 'id': 'terrace_fixture', 'label': 'TerraceFixture', ...}
+
+    @pytest.fixture(scope='module')
+    def generated(town):
+>       p=tf.Plan(town).build();s=p.exterior_spec();b=mf.Builder(s);b.build()
+          ^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_organic_terrace.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+__________ ERROR at setup of test_unfinished_perimeter_is_not_a_pass ___________
+
+town = {'districts': [{'buildings': ['tolbi_house', 'tolbi_cottage', 'tolbi_dome'], 'count': 3, 'kind': 'residential', 'name'...commercial', 'name': 'lower_market', ...}], 'ground': 'grass', 'id': 'terrace_fixture', 'label': 'TerraceFixture', ...}
+
+    @pytest.fixture(scope='module')
+    def generated(town):
+>       p=tf.Plan(town).build();s=p.exterior_spec();b=mf.Builder(s);b.build()
+          ^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_organic_terrace.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+____________ ERROR at setup of test_invalid_required_cell_contract _____________
+
+town = {'districts': [{'buildings': ['tolbi_house', 'tolbi_cottage', 'tolbi_dome'], 'count': 3, 'kind': 'residential', 'name'...commercial', 'name': 'lower_market', ...}], 'ground': 'grass', 'id': 'terrace_fixture', 'label': 'TerraceFixture', ...}
+
+    @pytest.fixture(scope='module')
+    def generated(town):
+>       p=tf.Plan(town).build();s=p.exterior_spec();b=mf.Builder(s);b.build()
+          ^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_organic_terrace.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+=================================== FAILURES ===================================
+______________________ test_bad_stairs_and_space_requests ______________________
+
+town = {'districts': [{'buildings': ['tolbi_house', 'tolbi_cottage', 'tolbi_dome'], 'count': 3, 'kind': 'residential', 'name'...commercial', 'name': 'lower_market', ...}], 'ground': 'grass', 'id': 'terrace_fixture', 'label': 'TerraceFixture', ...}
+
+    def test_bad_stairs_and_space_requests(town):
+        for key,value,match in [('columns',[9,10],'overlapping'),('treads',[0,2],'contiguous'),('height',3,'height')]:
+            t=copy.deepcopy(town);t['terrace'][key]=value
+>           with pytest.raises(mf.FabError,match=match): tf.Plan(t).build()
+                                                         ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_organic_terrace.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+town = {'districts': [{'buildings': ['tolbi_house', 'tolbi_cottage', 'tolbi_dome'], 'count': 3, 'kind': 'residential', 'name'...commercial', 'name': 'lower_market', ...}], 'ground': 'grass', 'id': 'terrace_fixture', 'label': 'TerraceFixture', ...}
+
+    def test_bad_stairs_and_space_requests(town):
+        for key,value,match in [('columns',[9,10],'overlapping'),('treads',[0,2],'contiguous'),('height',3,'height')]:
+            t=copy.deepcopy(town);t['terrace'][key]=value
+>           with pytest.raises(mf.FabError,match=match): tf.Plan(t).build()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Regex pattern did not match.
+E             Expected regex: 'overlapping'
+E             Actual message: 'library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_organic_terrace.py:69: AssertionError
+_________________________ test_legacy_recipe_unchanged _________________________
+
+    def test_legacy_recipe_unchanged():
+        t=json.loads((ROOT/'docs/round318-evidence/Town-Input.json').read_text())
+>       assert tf.Plan(t,300).build().exterior_spec()==json.loads((ROOT/'docs/round307-evidence/Benchmark-Spec.json').read_text())
+               ^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+____________ test_actual_native_donor_regions_and_independent_audit ____________
+
+    def test_actual_native_donor_regions_and_independent_audit():
+>       t=town(); p,attempts=tf.plan_candidates(t,[319,320]); assert p.seed==320
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:844: in plan_candidates
+    p=Plan(town,seed).build()
+      ^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+___________________ test_invalid_regions[None-all districts] ___________________
+
+bad = None, reason = 'all districts'
+
+    @pytest.mark.parametrize('bad,reason',[(None,'all districts'),([1,1,34,14],'outside usable'),([1,15,34,14],'overlapping'),([True,3,34,14],'all districts')])
+    def test_invalid_regions(bad,reason):
+        t=town();t['districts'][1]['region']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = None, reason = 'all districts'
+
+    @pytest.mark.parametrize('bad,reason',[(None,'all districts'),([1,1,34,14],'outside usable'),([1,15,34,14],'overlapping'),([True,3,34,14],'all districts')])
+    def test_invalid_regions(bad,reason):
+        t=town();t['districts'][1]['region']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'all districts'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:40: AssertionError
+__________________ test_invalid_regions[bad1-outside usable] ___________________
+
+bad = [1, 1, 34, 14], reason = 'outside usable'
+
+    @pytest.mark.parametrize('bad,reason',[(None,'all districts'),([1,1,34,14],'outside usable'),([1,15,34,14],'overlapping'),([True,3,34,14],'all districts')])
+    def test_invalid_regions(bad,reason):
+        t=town();t['districts'][1]['region']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = [1, 1, 34, 14], reason = 'outside usable'
+
+    @pytest.mark.parametrize('bad,reason',[(None,'all districts'),([1,1,34,14],'outside usable'),([1,15,34,14],'overlapping'),([True,3,34,14],'all districts')])
+    def test_invalid_regions(bad,reason):
+        t=town();t['districts'][1]['region']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'outside usable'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:40: AssertionError
+____________________ test_invalid_regions[bad2-overlapping] ____________________
+
+bad = [1, 15, 34, 14], reason = 'overlapping'
+
+    @pytest.mark.parametrize('bad,reason',[(None,'all districts'),([1,1,34,14],'outside usable'),([1,15,34,14],'overlapping'),([True,3,34,14],'all districts')])
+    def test_invalid_regions(bad,reason):
+        t=town();t['districts'][1]['region']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = [1, 15, 34, 14], reason = 'overlapping'
+
+    @pytest.mark.parametrize('bad,reason',[(None,'all districts'),([1,1,34,14],'outside usable'),([1,15,34,14],'overlapping'),([True,3,34,14],'all districts')])
+    def test_invalid_regions(bad,reason):
+        t=town();t['districts'][1]['region']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'overlapping'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:40: AssertionError
+___________________ test_invalid_regions[bad3-all districts] ___________________
+
+bad = [True, 3, 34, 14], reason = 'all districts'
+
+    @pytest.mark.parametrize('bad,reason',[(None,'all districts'),([1,1,34,14],'outside usable'),([1,15,34,14],'overlapping'),([True,3,34,14],'all districts')])
+    def test_invalid_regions(bad,reason):
+        t=town();t['districts'][1]['region']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = [True, 3, 34, 14], reason = 'all districts'
+
+    @pytest.mark.parametrize('bad,reason',[(None,'all districts'),([1,1,34,14],'outside usable'),([1,15,34,14],'overlapping'),([True,3,34,14],'all districts')])
+    def test_invalid_regions(bad,reason):
+        t=town();t['districts'][1]['region']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'all districts'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:40: AssertionError
+__________________________ test_bands_refuse_regions ___________________________
+
+    def test_bands_refuse_regions():
+        t=town(); t['layout']='bands';t.pop('quality_limits')
+>       with pytest.raises(mf.FabError,match='regions require organic'): tf.Plan(t).build()
+                                                                         ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+    def test_bands_refuse_regions():
+        t=town(); t['layout']='bands';t.pop('quality_limits')
+>       with pytest.raises(mf.FabError,match='regions require organic'): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'regions require organic'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:44: AssertionError
+_________ test_native_donor_branched_streets_preserve_declared_routes __________
+
+    def test_native_donor_branched_streets_preserve_declared_routes():
+>       p,attempts=tf.plan_candidates(branched(),[321,322]); assert p.seed==322
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:844: in plan_candidates
+    p=Plan(town,seed).build()
+      ^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+________ test_street_network_refuses_bad_paths[bad0-cardinal segments] _________
+
+bad = [[[0, 19], [15, 18]]], reason = 'cardinal segments'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = [[[0, 19], [15, 18]]], reason = 'cardinal segments'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'cardinal segments'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: AssertionError
+_________ test_street_network_refuses_bad_paths[bad1-existing street] __________
+
+bad = [[[0, 19], [15, 19]], [[14, 20], [14, 25]]], reason = 'existing street'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = [[[0, 19], [15, 19]], [[14, 20], [14, 25]]], reason = 'existing street'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'existing street'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: AssertionError
+__________ test_street_network_refuses_bad_paths[bad2-outside usable] __________
+
+bad = [[[0, 19], [15, 19], [15, 2]]], reason = 'outside usable'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = [[[0, 19], [15, 19], [15, 2]]], reason = 'outside usable'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'outside usable'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: AssertionError
+_________ test_street_network_refuses_bad_paths[bad3-redundant branch] _________
+
+bad = [[[0, 19], [15, 19]], [[15, 19], [14, 19]]], reason = 'redundant branch'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = [[[0, 19], [15, 19]], [[15, 19], [14, 19]]], reason = 'redundant branch'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'redundant branch'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: AssertionError
+__________ test_street_network_refuses_bad_paths[bad4-outside usable] __________
+
+bad = [[[0, 19], [35, 19]]], reason = 'outside usable'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+                                                      ^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/townforge.py:87: in __init__
+    self.lib = mapfab.Library(town['library'], mixed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:173: in __init__
+    self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False
+msg = 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+
+During handling of the above exception, another exception occurred:
+
+bad = [[[0, 19], [35, 19]]], reason = 'outside usable'
+
+    @pytest.mark.parametrize('bad,reason',[
+        ([[[0,19],[15,18]]],'cardinal segments'),
+        ([[[0,19],[15,19]],[[14,20],[14,25]]],'existing street'),
+        ([[[0,19],[15,19],[15,2]]],'outside usable'),
+        ([[[0,19],[15,19]],[[15,19],[14,19]]],'redundant branch'),
+        ([[[0,19],[35,19]]],'outside usable'),
+    ])
+    def test_street_network_refuses_bad_paths(bad,reason):
+        t=branched(); t['street_network']['paths']=bad
+>       with pytest.raises(mf.FabError,match=reason): tf.Plan(t).build()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'outside usable'
+E         Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:72: AssertionError
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_boundary_preserves_only_declared_opening
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_strict_ground_review_rejects_unreviewed
+  /mnt/data/ashfall/tools/ashfall_devkit/map_factory/composite.py:190: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/map_factory/test_organic_terrace.py::test_bad_stairs_and_space_requests - AssertionError: Regex pattern did not match.
+  Expected regex: 'overlapping'
+  Actual message: 'library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_legacy_recipe_unchanged - mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_actual_native_donor_regions_and_independent_audit - mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_invalid_regions[None-all districts] - AssertionError: Regex pattern did not match.
+  Expected regex: 'all districts'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_invalid_regions[bad1-outside usable] - AssertionError: Regex pattern did not match.
+  Expected regex: 'outside usable'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_invalid_regions[bad2-overlapping] - AssertionError: Regex pattern did not match.
+  Expected regex: 'overlapping'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_invalid_regions[bad3-all districts] - AssertionError: Regex pattern did not match.
+  Expected regex: 'all districts'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_bands_refuse_regions - AssertionError: Regex pattern did not match.
+  Expected regex: 'regions require organic'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_native_donor_branched_streets_preserve_declared_routes - mapfab.FabError: library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_street_network_refuses_bad_paths[bad0-cardinal segments] - AssertionError: Regex pattern did not match.
+  Expected regex: 'cardinal segments'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_street_network_refuses_bad_paths[bad1-existing street] - AssertionError: Regex pattern did not match.
+  Expected regex: 'existing street'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_street_network_refuses_bad_paths[bad2-outside usable] - AssertionError: Regex pattern did not match.
+  Expected regex: 'outside usable'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_street_network_refuses_bad_paths[bad3-redundant branch] - AssertionError: Regex pattern did not match.
+  Expected regex: 'redundant branch'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_street_network_refuses_bad_paths[bad4-outside usable] - AssertionError: Regex pattern did not match.
+  Expected regex: 'outside usable'
+  Actual message: 'library docs/round307-evidence/benchmark.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round307-evidence/benchmark.tsv.tsv not found'
+ERROR tools/ashfall_devkit/map_factory/test_organic_terrace.py::test_tiered_routes_and_independent_stairs - mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+ERROR tools/ashfall_devkit/map_factory/test_organic_terrace.py::test_public_space_rings_and_authored_well - mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+ERROR tools/ashfall_devkit/map_factory/test_organic_terrace.py::test_unfinished_perimeter_is_not_a_pass - mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+ERROR tools/ashfall_devkit/map_factory/test_organic_terrace.py::test_invalid_required_cell_contract - mapfab.FabError: library docs/round267-evidence/capital.tsv: /mnt/data/ashfall/tools/ashfall_devkit/map_factory/prefabs/docs/round267-evidence/capital.tsv.tsv not found
+14 failed, 25 passed, 2 warnings, 4 errors in 4.78s

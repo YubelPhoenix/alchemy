@@ -5,6 +5,7 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "another_vale.h"
 
 /// Clears every status and stat change of a unit that goes down, recalculates
 /// its stats and rebuilds its status icons.
@@ -311,6 +312,10 @@ u32 BattlePlayback_Push(u32 opcode, u32 operand) {
   struct BattlePlaybackQueue *queue = &gBattleWork->playback.queue;
   u32 index = queue->count;
 
+  // Preserve the distinction between shell integrity and bodily damage.
+  if ((opcode == PLAYBACK_MESSAGE || opcode == PLAYBACK_MESSAGE_NO_WAIT) &&
+      AnotherVale_HidesMessage(queue, operand))
+    opcode = PLAYBACK_CLEAR_ARGUMENTS;
   queue->opcodes[index] = opcode;
   queue->operands[index] = operand;
   queue->count = index + 1;

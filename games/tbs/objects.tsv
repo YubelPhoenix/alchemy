@@ -1080,6 +1080,8 @@ main	rom_tail_03	games/tbs/src/field/atropos_aura_data	.rodata
 main	rom_tail_03	games/tbs/sound/songs/mus_aja_battle	.rodata
 main	rom_tail_03	games/tbs/sound/songs/mus_ashfall_antagonists	.rodata
 main	rom_tail_03	games/tbs/sound/songs/mus_alderwatch_v4	.rodata
+main	rom_tail_03	games/tbs/sound/songs/mus_another_vale_doom	.rodata
+main	rom_tail_03	games/tbs/sound/songs/another_vale_doom_voices	.rodata
 main	rom_tail_03	games/tbs/src/game/enemies	.rodata
 main	rom_tail_03	games/tbs/src/scene/ship_rooms_rom	.rodata
 main	rom_tail_03	games/tbs/src/scene/vale_rom	.rodata
@@ -1095,6 +1097,15 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 468	text	games/tbs/src/scene/entry/gaol
 468	text	games/tbs/src/scene/gaol
 468	text	games/tbs/src/scene/import/gaol
+557	text	games/tbs/src/scene/entry/nythera
+557	text	games/tbs/src/scene/nythera
+557	text	games/tbs/src/scene/import/nythera
+55a	text	games/tbs/src/scene/entry/another_vale
+55a	text	games/tbs/src/scene/another_vale
+55a	text	games/tbs/src/scene/import/another_vale
+55c	text	games/tbs/src/scene/entry/lower_world
+55c	text	games/tbs/src/scene/lower_world
+55c	text	games/tbs/src/scene/import/lower_world
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1106,6 +1117,8 @@ main	rom_tail_02	games/tbs/src/map/fab_veylan_storehouse/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_lodging/map
 main	rom_tail_02	games/tbs/src/map/map_editor_mournholloweasthome/map
 main	rom_main_02	games/tbs/src/field/naval_eastern
+main	rom_main_02	games/tbs/src/field/ashfall_worlds
+main	rom_main_02	games/tbs/src/field/eventforge_walk
 main	rom_tail_02	games/tbs/src/map/fab_veylan_netmaker/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_quay_home/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_pilot_home/map
@@ -1128,5 +1141,40 @@ main	rom_tail_02	games/tbs/src/map/fab_nythera_access/map
 main	rom_tail_02	games/tbs/src/map/fab_nythera_reflection/map
 main	rom_tail_02	games/tbs/src/map/fab_nythera_spillway/map
 main	rom_tail_02	games/tbs/src/map/fab_nythera_receiver/map
+main	rom_tail_02	games/tbs/src/map/fab_observatory_ascent/map
+main	rom_tail_02	games/tbs/src/map/fab_observatory_exterior/map
+main	rom_tail_02	games/tbs/src/map/fab_gaol_service_lower/map
+main	rom_tail_02	games/tbs/src/map/fab_eldermere/map
+main	rom_tail_02	games/tbs/src/map/fab_eldermere_in01/map
+main	rom_tail_02	games/tbs/src/map/fab_eldermere_in02/map
+main	rom_tail_02	games/tbs/src/map/fab_eldermere_in03/map
+main	rom_tail_02	games/tbs/src/map/fab_eldermere_in04/map
+main	rom_tail_02	games/tbs/src/map/fab_eldermere_in05/map
+main	rom_tail_02	games/tbs/src/map/fab_eldermere_in06/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in01/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in02/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in03/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in04/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in05/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in06/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in07/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in08/map
+main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in09/map
+main	rom_tail_02	games/tbs/src/map/fab_dunrath_citadel_f1/map
+main	rom_tail_02	games/tbs/src/map/fab_dunrath_citadel_f2/map
+main	rom_tail_02	games/tbs/src/map/fab_dunrath_citadel_f3/map
+main	rom_tail_02	games/tbs/src/map/fab_hollow_crown_f1/map
+main	rom_tail_02	games/tbs/src/map/fab_hollow_crown_f2/map
+main	rom_tail_02	games/tbs/src/map/fab_sepulcher_f1/map
+main	rom_tail_02	games/tbs/src/map/fab_sepulcher_f2/map
+main	rom_tail_02	games/tbs/src/map/fab_gaol_detention/map
 main	rom_tail_02	games/tbs/src/battle/formations
 main	rom_tail_02	games/tbs/src/battle/debug_presets
+main	rom_tail_02	games/tbs/src/scene/nythera_fog_bank
+main	rom_tail_02	games/tbs/src/graphics/battle_bg/another_vale
+main	rom_tail_02	games/tbs/src/battle/another_vale_battle
+main	rom_tail_02	games/tbs/src/map/lower_world
+main	rom_tail_02	games/tbs/src/field/another_vale_film
+main	rom_tail_02	games/tbs/src/graphics/another_vale_film
+main	rom_tail_02	games/tbs/src/battle_anim/parts/vengeance

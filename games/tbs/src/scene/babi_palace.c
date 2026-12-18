@@ -244,7 +244,8 @@ enum {
   /// to Colosso entrants." (MsgBabiPalaceSomeOfTheRoomsInThe)
   ACTOR_SECOND_GUARD = 9,
   ACTOR_COURTYARD_AJA = 10,
-  ACTOR_COURTYARD_QUARTERMASTER = 11
+  ACTOR_COURTYARD_QUARTERMASTER = 11,
+  ACTOR_COURTYARD_COMMANDER = 12
 };
 
 /// The attendant has led the party to the beds; talking again sends the
@@ -348,10 +349,27 @@ const u32 *BabiPalace_GetExits(void) { return gBabiPalace_Exits; }
 /// rescue, during the finals or after Colosso.
 static struct ActorTemplate sWeyardPalaceOutsideDeparted[];
 
+static s32 BabiPalace_AjaCommanderRosterAvailable(void) {
+  return GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) &&
+      !GameFlag_Get(FLAG_DARK_MYSTERY_DONE) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_BEATEN) &&
+      !GameFlag_Get(FLAG_WEYARD_AJA_COMMANDER_MET);
+}
+
+static s32 BabiPalace_AjaCommanderAvailable(void) {
+  return BabiPalace_AjaCommanderRosterAvailable() &&
+      GameFlag_Get(FLAG_WEYARD_AJA_SUPPLY_WITNESSED);
+}
+
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_BabiPalaceEntrance) {
     if (GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) && GameFlag_Get(FLAG_COLOSSO_OVER))
       return sWeyardPalaceOutsideDeparted;
+    gBabiPalace_OutsideActorTemplates[ACTOR_COURTYARD_COMMANDER - ACTOR_FIRST_PLACED].condition =
+        BabiPalace_AjaCommanderRosterAvailable() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_WEYARD_AJA_COMMANDER_MET) ? FLAG_WEYARD_AJA_COMMANDER_MET :
+         IF_FLAG_SET(FLAG_WEYARD_AJA_COMMANDER_MET));
     return gBabiPalace_OutsideActorTemplates;
   }
   if (GameFlag_Get(FLAG_COLOSSO_OVER) != 0) {
@@ -2550,26 +2568,147 @@ static void BabiPalace_ExamineWell(void) {
 // Only the witnessed conversation is recorded; it never gates the main story.
 static void BabiPalace_WitnessAjaSupply(void) {
   Event_Start();
-  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_COURTYARD_QUARTERMASTER, 0);
-  Actor_FaceActor(ACTOR_COURTYARD_QUARTERMASTER, ACTOR_COURTYARD_AJA, 0);
+  // Eventforge: docs/aja/palace-round168-beats.json; stage on the flat courtyard strip.
+  FieldCamera_MoveWithinMapBounds(PIXELS(240), -1, PIXELS(396), 1);
+  FieldCamera_WaitForArrival();
+  Actor_WalkToAndWait(ACTOR_COURTYARD_AJA, 224, 416);
+  Actor_WalkToAndWait(ACTOR_COURTYARD_QUARTERMASTER, 248, 416);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 272, 416);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_COURTYARD_QUARTERMASTER, 8);
+  Actor_FaceActor(ACTOR_COURTYARD_QUARTERMASTER, ACTOR_COURTYARD_AJA, 8);
   Event_SetMessageId(MsgWeyardAjaPalaceQuartermaster01);
-  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER, 0);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER | SPEAKER_WINDOW_ABOVE, 0);
+  Event_WaitFrames(10);
   Event_SetMessageId(MsgWeyardAjaPalaceAja01);
-  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA, 0);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
+  Actor_ShowEmote(ACTOR_COURTYARD_QUARTERMASTER, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
+  Event_WaitFrames(12);
   Event_SetMessageId(MsgWeyardAjaPalaceQuartermaster02);
-  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER, 0);
-  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_PARTY_LEADER, 0);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER | SPEAKER_WINDOW_ABOVE, 0);
+  Actor_FaceActor(ACTOR_COURTYARD_QUARTERMASTER, ACTOR_PARTY_LEADER, 8);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_COURTYARD_AJA, 8);
   Event_SetMessageId(MsgWeyardAjaPalaceIsaac01);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_RIGHT, 0);
+  Event_WaitFrames(15);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_PARTY_LEADER, 8);
   Event_SetMessageId(MsgWeyardAjaPalaceAja02);
-  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA, 0);
-  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_COURTYARD_QUARTERMASTER, 0);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_COURTYARD_QUARTERMASTER, 8);
+  Actor_FaceActor(ACTOR_COURTYARD_QUARTERMASTER, ACTOR_COURTYARD_AJA, 8);
+  Actor_ShowEmote(ACTOR_COURTYARD_QUARTERMASTER, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 0);
+  Event_WaitFrames(24);
+  Actor_FaceDirection(ACTOR_COURTYARD_QUARTERMASTER, FACING_EAST, 8);
+  Event_WaitFrames(12);
+  Actor_FaceActor(ACTOR_COURTYARD_QUARTERMASTER, ACTOR_COURTYARD_AJA, 8);
   Event_SetMessageId(MsgWeyardAjaPalaceQuartermaster03);
-  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER, 0);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER | SPEAKER_WINDOW_ABOVE, 0);
+  Event_WaitFrames(12);
   Event_SetMessageId(MsgWeyardAjaPalaceAja03);
-  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA, 0);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
+  Actor_WalkToAndWait(ACTOR_COURTYARD_QUARTERMASTER, 240, 384);
+  Actor_SetPosition(ACTOR_COURTYARD_QUARTERMASTER, PIXELS(240), PIXELS(384));
+  Actor_WalkToAndWait(ACTOR_COURTYARD_AJA, 240, 408);
+  Actor_SetPosition(ACTOR_COURTYARD_AJA, PIXELS(240), PIXELS(408));
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   GameFlag_Set(FLAG_WEYARD_AJA_SUPPLY_WITNESSED);
+  // The commander approaches now, not on an unexplained return visit.
+  if (BabiPalace_AjaCommanderAvailable() && Actor_GetById(ACTOR_COURTYARD_COMMANDER)) {
+    Actor_SetPosition(ACTOR_COURTYARD_COMMANDER, PIXELS(224), PIXELS(392));
+    Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_BLACK);
+  }
   Event_End();
+}
+
+/// Optional confrontation after the supply bargain, before Babi audience. The commander demands a caravan place; Aja refuses and instructs the quartermaster. No new duel or identity reveal.
+/// Generated by Eventforge (tools/ashfall_devkit/scene/eventforge.py); provisional until a native run.
+static void BabiPalace_AjaCommanderExchange(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 originX, originZ, stageZ, stageLeader;
+  if (!leader || !BabiPalace_AjaCommanderAvailable() || !Actor_GetById(ACTOR_COURTYARD_COMMANDER) ||
+      !Actor_GetById(ACTOR_COURTYARD_AJA) || !Actor_GetById(ACTOR_COURTYARD_QUARTERMASTER)) return;
+  originX = leader->x.part.pixel;
+  originZ = leader->z.part.pixel;
+  stageZ = originZ <= 392 ? 376 : 416;
+  // Only stage the leader through the known flat central lane. A talk from
+  // the raised verge must not script a fall across its retaining edge.
+  stageLeader = leader->y.part.pixel == 0 && originX >= 224 && originX <= 240 &&
+      originZ >= 360 && originZ <= 424;
+  Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(232), -1, PIXELS(448), 1);
+  FieldCamera_WaitForArrival();
+  Actor_SetSpeed(ACTOR_COURTYARD_QUARTERMASTER, PIXELS(2), PIXELS(2) / 2);
+  Actor_WalkToAndWait(ACTOR_COURTYARD_QUARTERMASTER, 272, 384);
+  Actor_SetSpeed(ACTOR_COURTYARD_AJA, PIXELS(2), PIXELS(2) / 2);
+  Actor_WalkToAndWait(ACTOR_COURTYARD_AJA, 256, 408);
+  // Move around the speaker, not through her position. The staging lane is flat.
+  if (stageLeader) {
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, originX, stageZ);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 240, stageZ);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 240, 376);
+  }
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_COURTYARD_COMMANDER, 8);
+  Actor_FaceActor(ACTOR_COURTYARD_COMMANDER, ACTOR_COURTYARD_AJA, 8);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_COURTYARD_COMMANDER, 8);
+  Event_SetMessageId(MsgAjaCommanderCommanderDemand);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_COMMANDER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Event_WaitFrames(8);
+  Event_SetMessageId(MsgAjaCommanderAjaRefusal);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  Event_WaitFrames(8);
+  Event_SetMessageId(MsgAjaCommanderCommanderThreat);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_COMMANDER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_ShowEmote(ACTOR_COURTYARD_QUARTERMASTER, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
+  Event_WaitFrames(12);
+  Event_SetMessageId(MsgAjaCommanderAjaDefiance);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  Event_WaitFrames(8);
+  Actor_FaceActor(ACTOR_COURTYARD_COMMANDER, ACTOR_PARTY_LEADER, 8);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_COURTYARD_COMMANDER, 8);
+  Event_SetMessageId(MsgAjaCommanderIsaacInterject);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Event_SetMessageId(MsgAjaCommanderReplyIsaac);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_COMMANDER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_COURTYARD_COMMANDER, ACTOR_COURTYARD_AJA, 8);
+  Event_SetMessageId(MsgAjaCommanderCommanderDeparture);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_COMMANDER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Event_WaitFrames(12);
+  Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(24);
+  Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_COURTYARD_COMMANDER, PIXELS(-64), PIXELS(-64));
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_COURTYARD_AJA, 8);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgAjaCommanderIsaacQuestion);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Event_SetMessageId(MsgAjaCommanderAjaResponse);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  Actor_SetSpeed(ACTOR_COURTYARD_AJA, PIXELS(2), PIXELS(2) / 2);
+  Actor_WalkToAndWait(ACTOR_COURTYARD_AJA, 256, 392);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_COURTYARD_QUARTERMASTER, 8);
+  Actor_FaceActor(ACTOR_COURTYARD_QUARTERMASTER, ACTOR_COURTYARD_AJA, 8);
+  Event_SetMessageId(MsgAjaCommanderAjaOrder);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  Event_SetMessageId(MsgAjaCommanderQuartermasterReply);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_SetSpeed(ACTOR_COURTYARD_AJA, PIXELS(2), PIXELS(2) / 2);
+  Actor_WalkToAndWait(ACTOR_COURTYARD_AJA, 256, 408);
+  Actor_SetSpeed(ACTOR_COURTYARD_AJA, PIXELS(2), PIXELS(2) / 2);
+  if (stageLeader) {
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 240, stageZ);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, originX, stageZ);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, originX, originZ);
+  }
+  Actor_WalkToAndWait(ACTOR_COURTYARD_AJA, 240, 408);
+  Actor_SetSpeed(ACTOR_COURTYARD_QUARTERMASTER, PIXELS(2), PIXELS(2) / 2);
+  Actor_WalkToAndWait(ACTOR_COURTYARD_QUARTERMASTER, 240, 384);
+  Actor_SetPosition(ACTOR_COURTYARD_QUARTERMASTER, PIXELS(240), PIXELS(384));
+  Actor_SetPosition(ACTOR_COURTYARD_AJA, PIXELS(240), PIXELS(408));
+  Actor_FaceActor(ACTOR_COURTYARD_QUARTERMASTER, ACTOR_COURTYARD_AJA, 8);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_PARTY_LEADER, 8);
+
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  GameFlag_Set(FLAG_WEYARD_AJA_COMMANDER_MET);
+  Event_End();      // control and the camera return to the leader
 }
 
 /// Returns the triggers for the scene and the story, as for the actor
@@ -2603,6 +2742,15 @@ s32 BabiPalace_ApplyEntryState(void) {
   s32 set;
 
   BabiPalace_CloseDoors();
+  if (gSaveBlock.sceneId == (s32)&SceneId_BabiPalaceEntrance &&
+      BabiPalace_AjaCommanderRosterAvailable() && Actor_GetById(ACTOR_COURTYARD_COMMANDER)) {
+    if (BabiPalace_AjaCommanderAvailable())
+      Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_BLACK);
+    else {
+      Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_HIDDEN);
+      Actor_SetPosition(ACTOR_COURTYARD_COMMANDER, PIXELS(-64), PIXELS(-64));
+    }
+  }
   // XXX (no evidence): what BABI_PALACE_AFTER_BABI_SAVED and
   // BABI_PALACE_AFTER_COLOSSO were made for; only the debug scene selector
   // reaches them, and nothing in the ROM says why they set these story flags.
@@ -2815,6 +2963,8 @@ struct ActorTemplate gBabiPalace_OutsideActorTemplates[] = {
         PIXELS(240), 0, PIXELS(408), FACING_NORTH, TALK_FACING_PARTY, 0 },
     { SPRITE_SOLDIER, IF_FLAG_SET(FLAG_COLOSSO_OVER), MOVEMENT_TYPE_STAND,
         PIXELS(240), 0, PIXELS(384), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_AJA_COMMANDER_MET, MOVEMENT_TYPE_STAND,
+        PIXELS(224), 0, PIXELS(392), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -3183,6 +3333,9 @@ struct Trigger gBabiPalace_OutsideTriggersAfterColosso[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COURTYARD_QUARTERMASTER, IF_FLAG_SET(FLAG_BABI_SPOKE_AFTER_COLOSSO), MSGNO(MsgWeyardPalaceQuartermasterDepartedThought) },
     { TRIGGER_TALK, ACTOR_COURTYARD_AJA, FLAG_WEYARD_AJA_SUPPLY_WITNESSED, EVENT(BabiPalace_WitnessAjaSupply) },
     { TRIGGER_TALK, ACTOR_COURTYARD_QUARTERMASTER, FLAG_WEYARD_AJA_SUPPLY_WITNESSED, EVENT(BabiPalace_WitnessAjaSupply) },
+    { TRIGGER_TALK, ACTOR_COURTYARD_COMMANDER, CONDITION_ALWAYS, EVENT(BabiPalace_AjaCommanderExchange) },
+    { TRIGGER_TALK, ACTOR_COURTYARD_AJA, IF_FLAG_SET(FLAG_WEYARD_AJA_COMMANDER_MET), MSGNO(MsgAjaCommanderAjaAfter) },
+    { TRIGGER_TALK, ACTOR_COURTYARD_QUARTERMASTER, IF_FLAG_SET(FLAG_WEYARD_AJA_COMMANDER_MET), MSGNO(MsgAjaCommanderQuartermasterAfter) },
     { TRIGGER_TALK, ACTOR_COURTYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaPalaceAjaAfter) },
     { TRIGGER_TALK, ACTOR_COURTYARD_QUARTERMASTER, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaPalaceQuartermasterAfter) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COURTYARD_AJA, FLAG_WEYARD_AJA_SUPPLY_WITNESSED, MSGNO(MsgWeyardAjaPalaceAjaThoughtBefore) },

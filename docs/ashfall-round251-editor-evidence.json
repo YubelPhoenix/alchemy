@@ -1,0 +1,99 @@
+{
+  "baseline": "55eed12f555dcb7685dbdea89153e8ab67fad1aa",
+  "map_count": 285,
+  "map": "FabPortVeylan",
+  "grid_noop_compiler_exact": true,
+  "art_edit": {
+    "changed_cells": [
+      [
+        12,
+        19
+      ]
+    ],
+    "old": 478,
+    "new": 2
+  },
+  "palette_edit": {
+    "index": 210,
+    "old": [
+      184,
+      176,
+      176
+    ],
+    "new": [
+      248,
+      0,
+      248
+    ],
+    "shared_maps": []
+  },
+  "animation_channels": 3,
+  "animation_frame_editable": 3,
+  "animation_noop_exact": true,
+  "animation_edit": {
+    "id": 0,
+    "ticks_before": 1,
+    "ticks_after": 2,
+    "changed_halfwords": [
+      12
+    ]
+  },
+  "grid_audit": {
+    "files": 301,
+    "exact": 301,
+    "source_text_equal": 197,
+    "companion_patch_tables_preserved": true,
+    "first_attempt_holds": [
+      "gondowan_passage",
+      "venus_entrance"
+    ]
+  },
+  "native": [
+    {
+      "scenario": "R250 freight yard landscaping and cargo approach",
+      "steps": 31,
+      "ok": true,
+      "rom_sha256": "0d72d69ead8224aa145debd52e08cdb2bde221fa39449c1ed83c728a7e5b1853",
+      "elf_sha256": "059e13e048bf16520cbdeaaaae359e0aa96fa4f6bc024d7566dda0dba2907c2b",
+      "scenario_sha256": "dbb0817a6241aad4c0212836bb770aa4075a46f966486609e0ec536fed3686df",
+      "start_mode": "diagnostic"
+    },
+    {
+      "scenario": "Round249 Veylan garden corrected level, barriers and save persistence",
+      "steps": 27,
+      "ok": true,
+      "rom_sha256": "0d72d69ead8224aa145debd52e08cdb2bde221fa39449c1ed83c728a7e5b1853",
+      "elf_sha256": "059e13e048bf16520cbdeaaaae359e0aa96fa4f6bc024d7566dda0dba2907c2b",
+      "scenario_sha256": "eafbe745df7b32cfec7c5e283e33fe9ec1eee7a590701942b0161fbf20809f40",
+      "start_mode": "diagnostic"
+    },
+    {
+      "scenario": "Port Veylan register complete diagnostic loop",
+      "steps": 84,
+      "ok": true,
+      "rom_sha256": "0d72d69ead8224aa145debd52e08cdb2bde221fa39449c1ed83c728a7e5b1853",
+      "elf_sha256": "059e13e048bf16520cbdeaaaae359e0aa96fa4f6bc024d7566dda0dba2907c2b",
+      "scenario_sha256": "c0a85a17eedd453f64ef3c38cc99f37c8f447d53ec4cb50dcb1c024fc722edb0",
+      "start_mode": "diagnostic"
+    }
+  ],
+  "restored": {
+    "gba": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+    "elf": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260"
+  },
+  "production": {
+    "gba": "42dae4c1f56e1c396f7773fcfe3010c6b106fce36c93e33ef84c9457fdd43a87",
+    "elf": "86e76472517ade29440da89964eb13f68f8fbb2a6cabf5a64f2fbb1fb9e80260"
+  },
+  "upstream_commit": "3ef8a306a3a7c938c01a589176ce0d526a2b6cb2",
+  "zip_sha256": "2269b3e1c7cabb9975f50579bcf4c9f6935b1ea742acc55fa37c9c9d87c58579",
+  "upstream_blob_checks": 6,
+  "limitations": [
+    "Adapter deliberately Ashfall legacy-only; unconditional hex parser is not suitable for current upstream decimal legacy files.",
+    "Actual editor Python APIs tested, not desktop GUI or all server routes.",
+    "BPS/export mod packaging not tested.",
+    "No complete checker/door/sign safety validation.",
+    "Three exceptional animation scripts held from Round 247.",
+    "No production map writes or full CI."
+  ]
+}

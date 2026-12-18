@@ -589,6 +589,10 @@ static void LamakanDesert_AshJennaFinale(void) {
   LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgWeyardAshIsaacRefuses);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  if (GameFlag_Get(FLAG_ASH_EMPYROR_ALTIN_MET)) {
+    Event_SetMessageId(MsgAshEmpyrorLamakanRecall);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  }
   // Isaac recalls the last confirmed sighting; Ash Jenna exploits uncertainty.
   // Neither knows or reveals the current location of Felix or Jenna here.
   Event_SetMessageId(MsgWeyardAshFelixQuestion);
@@ -654,6 +658,18 @@ static void LamakanDesert_AshJennaWatches(void) {
     Event_SetMessageId(MsgDarkLamakanJennaWatch);
     LamakanDesert_AshJennaSays();
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  }
+  if (GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET)) {
+    Event_SetMessageId(MsgAshMogallRecall);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  }
+  if (GameFlag_Get(FLAG_ASH_HEART_ALTIN_MET)) {
+    Event_SetMessageId(MsgAshHeartLamakanIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgAshHeartLamakanAsh);
+    LamakanDesert_AshJennaSays();
   }
   Event_SetMessageId(MsgDarkLamakanJennaUndo);
   LamakanDesert_AshJennaSays();

@@ -1,5 +1,5 @@
 {
-  "source_checkpoint": "da4c6ddbbf97144f19d27fa44b79ca2741ff5ed0",
+  "source_checkpoint": "ac32a20bd14f70a37f2f07272e6533010a8278b2",
   "scope": "All added registered field map rows; not visual or gameplay approval. EditorExportTrial is Harmel exterior. Reused vanilla maps and overworld features are separately reviewed. Re-run after every new registration.",
   "registered_maps": [
     {
@@ -672,6 +672,230 @@
         "NorthroadNytheraReceiver"
       ],
       "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 270,
+      "scenes": [
+        "ObservatoryAscent"
+      ],
+      "owner": "observatory",
+      "status": "review_required"
+    },
+    {
+      "row": 271,
+      "scenes": [
+        "ObservatoryExterior"
+      ],
+      "owner": "observatory",
+      "status": "review_required"
+    },
+    {
+      "row": 272,
+      "scenes": [
+        "GaolServiceLower"
+      ],
+      "owner": "gaol",
+      "status": "review_required"
+    },
+    {
+      "row": 273,
+      "scenes": [
+        "NorthroadEldermere"
+      ],
+      "owner": "eldermere",
+      "status": "review_required"
+    },
+    {
+      "row": 274,
+      "scenes": [
+        "NorthroadEldermereIn01"
+      ],
+      "owner": "eldermere",
+      "status": "review_required"
+    },
+    {
+      "row": 275,
+      "scenes": [
+        "NorthroadEldermereIn02"
+      ],
+      "owner": "eldermere",
+      "status": "review_required"
+    },
+    {
+      "row": 276,
+      "scenes": [
+        "NorthroadEldermereIn03"
+      ],
+      "owner": "eldermere",
+      "status": "review_required"
+    },
+    {
+      "row": 277,
+      "scenes": [
+        "NorthroadEldermereIn04"
+      ],
+      "owner": "eldermere",
+      "status": "review_required"
+    },
+    {
+      "row": 278,
+      "scenes": [
+        "NorthroadEldermereIn05"
+      ],
+      "owner": "eldermere",
+      "status": "review_required"
+    },
+    {
+      "row": 279,
+      "scenes": [
+        "NorthroadEldermereIn06"
+      ],
+      "owner": "eldermere",
+      "status": "review_required"
+    },
+    {
+      "row": 280,
+      "scenes": [
+        "NorthroadCaerVareth"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 281,
+      "scenes": [
+        "NorthroadCaerVarethIn01"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 282,
+      "scenes": [
+        "NorthroadCaerVarethIn02"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 283,
+      "scenes": [
+        "NorthroadCaerVarethIn03"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 284,
+      "scenes": [
+        "NorthroadCaerVarethIn04"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 285,
+      "scenes": [
+        "NorthroadCaerVarethIn05"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 286,
+      "scenes": [
+        "NorthroadCaerVarethIn06"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 287,
+      "scenes": [
+        "NorthroadCaerVarethIn07"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 288,
+      "scenes": [
+        "NorthroadCaerVarethIn08"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 289,
+      "scenes": [
+        "NorthroadCaerVarethIn09"
+      ],
+      "owner": "caer-vareth",
+      "status": "review_required"
+    },
+    {
+      "row": 290,
+      "scenes": [
+        "NorthroadDunrathCitadelF1"
+      ],
+      "owner": "dunrath-citadel",
+      "status": "review_required"
+    },
+    {
+      "row": 291,
+      "scenes": [
+        "NorthroadDunrathCitadelF2"
+      ],
+      "owner": "dunrath-citadel",
+      "status": "review_required"
+    },
+    {
+      "row": 292,
+      "scenes": [
+        "NorthroadDunrathCitadelF3"
+      ],
+      "owner": "dunrath-citadel",
+      "status": "review_required"
+    },
+    {
+      "row": 293,
+      "scenes": [
+        "NorthroadHollowCrownF1"
+      ],
+      "owner": "hollow-crown",
+      "status": "review_required"
+    },
+    {
+      "row": 294,
+      "scenes": [
+        "NorthroadHollowCrownF2"
+      ],
+      "owner": "hollow-crown",
+      "status": "review_required"
+    },
+    {
+      "row": 295,
+      "scenes": [
+        "NorthroadSepulcherF1"
+      ],
+      "owner": "sepulcher-of-kings",
+      "status": "review_required"
+    },
+    {
+      "row": 296,
+      "scenes": [
+        "NorthroadSepulcherF2"
+      ],
+      "owner": "sepulcher-of-kings",
+      "status": "review_required"
+    },
+    {
+      "row": 297,
+      "scenes": [
+        "GaolDetention"
+      ],
+      "owner": "gaol",
       "status": "review_required"
     }
   ],

@@ -1,0 +1,46 @@
+{
+  "narrative": {
+    "exit": 1,
+    "tail": ".....................................................FFF.F               [100%]\n=================================== FAILURES ===================================\nE   ValueError: vanilla baseline not available\n/mnt/data/ashfall-r563/tools/ashfall_devkit/literary/trace.py:338: ValueError: vanilla baseline not available\nE   ValueError: vanilla baseline not available\n/mnt/data/ashfall-r563/tools/ashfall_devkit/literary/trace.py:338: ValueError: vanilla baseline not available\nE   ValueError: vanilla baseline not available\n/mnt/data/ashfall-r563/tools/ashfall_devkit/literary/trace.py:338: ValueError: vanilla baseline not available\nE   ValueError: vanilla baseline not available\n/mnt/data/ashfall-r563/tools/ashfall_devkit/literary/trace.py:338: ValueError: vanilla baseline not available\n=========================== short test summary info ============================\nFAILED tools/ashfall_devkit/test_dialogue_contract.py::test_real_contracts[xian-2-2] - ValueError: vanilla baseline not available\nFAILED tools/ashfall_devkit/test_dialogue_contract.py::test_real_contracts[tolbi-4-4] - ValueError: vanilla baseline not available\nFAILED tools/ashfall_devkit/test_dialogue_contract.py::test_real_contracts[kalay-2-2] - ValueError: vanilla baseline not available\nFAILED tools/ashfall_devkit/test_dialogue_contract.py::test_bound_tolbi_contract_uses_correct_native_map - ValueError: vanilla baseline not available\n4 failed, 54 passed in 3.28s\n"
+  },
+  "event": {
+    "exit": "timeout",
+    "tail": "........................................................................ [ 61%]\n..........................."
+  },
+  "visual": {
+    "exit": 0,
+    "tail": ".........................................                                [100%]\n41 passed in 9.34s\n"
+  },
+  "map-asset-dungeon": {
+    "exit": 0,
+    "tail": "........................                                                 [100%]\n=============================== warnings summary ===============================\ntools/ashfall_devkit/map_factory/test_terrain_contract.py::test_boundary_preserves_only_declared_opening\ntools/ashfall_devkit/map_factory/test_terrain_contract.py::test_strict_ground_review_rejects_unreviewed\n  /mnt/data/ashfall-r563/tools/ashfall_devkit/map_factory/composite.py:217: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.\n    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n24 passed, 2 warnings in 1.94s\n"
+  },
+  "world": {
+    "exit": 1,
+    "tail": "commit}']' returned non-zero exit status 128.; origin/main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'origin/main^{commit}']' returned non-zero exit status 128.; main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'main^{commit}']' returned non-zero exit status 128.)\nERROR tools/ashfall_devkit/worldforge/test_geography.py::test_angara_classes_are_geographic - RuntimeError: Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit (5508cb3c1c23a34a50cf2d2029034721611e309d: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', '5508cb3c1c23a34a50cf2d2029034721611e309d^{commit}']' returned non-zero exit status 128.; origin/main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'origin/main^{commit}']' returned non-zero exit status 128.; main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'main^{commit}']' returned non-zero exit status 128.)\nERROR tools/ashfall_devkit/worldforge/test_geography.py::test_quilting_copies_native_patches - RuntimeError: Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit (5508cb3c1c23a34a50cf2d2029034721611e309d: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', '5508cb3c1c23a34a50cf2d2029034721611e309d^{commit}']' returned non-zero exit status 128.; origin/main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'origin/main^{commit}']' returned non-zero exit status 128.; main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'main^{commit}']' returned non-zero exit status 128.)\nERROR tools/ashfall_devkit/worldforge/test_geography.py::test_repair_and_passes_make_one_walkable_continent - RuntimeError: Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit (5508cb3c1c23a34a50cf2d2029034721611e309d: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', '5508cb3c1c23a34a50cf2d2029034721611e309d^{commit}']' returned non-zero exit status 128.; origin/main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'origin/main^{commit}']' returned non-zero exit status 128.; main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'main^{commit}']' returned non-zero exit status 128.)\n1 failed, 19 passed, 4 errors in 7.09s\n"
+  },
+  "battle": {
+    "exit": "timeout",
+    "tail": ".................................................."
+  },
+  "progression": {
+    "exit": 0,
+    "tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 13.92s\n"
+  },
+  "atmosphere-lighting": {
+    "exit": 1,
+    "tail": "', '/tmp/tmpghfuzxdu/lighting.c', '-o', '/tmp/tmpghfuzxdu/lighting.so']' returned non-zero exit status 1.\n/usr/lib/python3.13/subprocess.py:577: subprocess.CalledProcessError: Command '['cc', '-std=c89', '-Wall', '-Werror', '-shared', '-fPIC', '-O2', '-I', '/mnt/data/ashfall-r563/games/tbs/include', '/tmp/tmpghfuzxdu/lighting.c', '-o', '/tmp/tmpghfuzxdu/lighting.so']' returned non-zero exit status 1.\n=========================== short test summary info ============================\nFAILED tools/ashfall_devkit/test_lighting_audit.py::test_compiled_engine_lighting_parity - subprocess.CalledProcessError: Command '['cc', '-std=c89', '-Wall', '-Werror', '-shared', '-fPIC', '-O2', '-I', '/mnt/data/ashfall-r563/games/tbs/include', '/tmp/tmpghfuzxdu/lighting.c', '-o', '/tmp/tmpghfuzxdu/lighting.so']' returned non-zero exit status 1.\nERROR tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write - subprocess.CalledProcessError: Command '['git', '-C', '/mnt/data/ashfall-r563', 'worktree', 'add', '--detach', '/tmp/ashfall-emissive-test-ypu_z3k6/source', 'accb56ad504f0366ffe408a448cbd379661a8497']' returned non-zero exit status 128.\nERROR tools/ashfall_devkit/test_atmosphereforge.py::test_refuse_unsafe_palette[9-exclusive bank referenced] - subprocess.CalledProcessError: Command '['git', '-C', '/mnt/data/ashfall-r563', 'worktree', 'add', '--detach', '/tmp/ashfall-emissive-test-ypu_z3k6/source', 'accb56ad504f0366ffe408a448cbd379661a8497']' returned non-zero exit status 128.\nERROR tools/ashfall_devkit/test_atmosphereforge.py::test_refuse_unsafe_palette[14-bank must be a field bank] - subprocess.CalledProcessError: Command '['git', '-C', '/mnt/data/ashfall-r563', 'worktree', 'add', '--detach', '/tmp/ashfall-emissive-test-ypu_z3k6/source', 'accb56ad504f0366ffe408a448cbd379661a8497']' returned non-zero exit status 128.\nERROR tools/ashfall_devkit/test_atmosphereforge.py::test_mask_drift - subprocess.CalledProcessError: Command '['git', '-C', '/mnt/data/ashfall-r563', 'worktree', 'add', '--detach', '/tmp/ashfall-emissive-test-ypu_z3k6/source', 'accb56ad504f0366ffe408a448cbd379661a8497']' returned non-zero exit status 128.\nERROR tools/ashfall_devkit/test_atmosphereforge.py::test_overlapping_masks - subprocess.CalledProcessError: Command '['git', '-C', '/mnt/data/ashfall-r563', 'worktree', 'add', '--detach', '/tmp/ashfall-emissive-test-ypu_z3k6/source', 'accb56ad504f0366ffe408a448cbd379661a8497']' returned non-zero exit status 128.\n1 failed, 10 passed, 5 errors in 3.24s\n"
+  },
+  "campaign": {
+    "exit": 0,
+    "tail": "................................................................         [100%]\n64 passed in 0.74s\n"
+  },
+  "collision": {
+    "exit": "timeout",
+    "tail": "............................................."
+  },
+  "save": {
+    "exit": 0,
+    "tail": "....................................................                     [100%]\n52 passed in 1.80s\n"
+  }
+}

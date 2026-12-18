@@ -1,0 +1,8 @@
+   0.0s  ACTOR_CAER_CANDLEKEEPER stages 24px away from leader X (native route required)
+   0.4s  camera pans to [152, 128]
+   0.4s  face ACTOR_CAER_CANDLEKEEPER toward=ACTOR_CAER_BELLWITNESS
+   0.4s  ACTOR_CAER_CANDLEKEEPER says MsgCaerVarethCaerVarethMaritime8
+   2.9s  face ACTOR_CAER_BELLWITNESS toward=ACTOR_CAER_CANDLEKEEPER
+   2.9s  ACTOR_CAER_BELLWITNESS says MsgCaerVarethCaerVarethMaritime9
+   5.4s  ACTOR_CAER_CANDLEKEEPER restores original anchor
+about 5.8 s; ok

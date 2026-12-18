@@ -468,7 +468,9 @@ class Project:
     def render(self,i,selected=None):
         im,missing,_=self.render_detailed(i,selected); return im,missing
     def animation_state(self,i,ticks):
-        d=self.load(i)
+        return self.animation_state_for(self.load(i),ticks)
+    def animation_state_for(self,d,ticks):
+        """Use the supplied generated/source scene, not its donor map row."""
         require(type(ticks) is int and 0<=ticks<=animation.MAX_TICKS,'Invalid animation tick')
         if d['animText'] is None:
             require(d['animationInventory'] is not None,'Animation script unavailable')
@@ -490,10 +492,14 @@ class Project:
         d=self.load(i) if scene_data is None else scene_data; hd=d['header']; w=(hd[2]-hd[0])*8; h=(hd[3]-hd[1])*8
         require(not dynamic_blend or blend_report is not None,'Dynamic blend requires a blend report')
         if dynamic_blend and animation_ticks is None: animation_ticks=0
-        blend_state=self.blend_state(i,animation_ticks) if dynamic_blend else d['blendInventory']
+        if dynamic_blend:
+            require(not d['blendExpected'] or d['blendInventory'] is not None,'Blend script unavailable or invalid')
+            blend_state=blend_timeline(d['blendText'],animation_ticks)
+        else:
+            blend_state=d['blendInventory']
         overrides=None
         if animation_ticks is not None:
-            overrides,state=self.animation_state(i,animation_ticks)
+            overrides,state=self.animation_state_for(d,animation_ticks)
             if animation_report is not None: animation_report.update(state)
         require(reference_report is None or blend_report is None,'Window reference preview is raw only')
         reference=self.window_reference() if reference_report is not None else None

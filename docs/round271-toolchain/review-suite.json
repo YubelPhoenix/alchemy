@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "R271 independent current-tool regressions",
+  "checks": [
+    {
+      "id": "capital-detached",
+      "kind": "map",
+      "spec": "docs/round268-toolchain/capital-review.json",
+      "built": "/tmp/r267-final/map"
+    },
+    {
+      "id": "hollow-crown-puzzle",
+      "kind": "quest",
+      "plan": "docs/maritime-redevelopment/round239/hollow_crown/hollow_crown_solve.json"
+    },
+    {
+      "id": "aja-docks-event",
+      "kind": "event",
+      "plan": "tools/ashfall_devkit/scene/plans/round260-aja-ash-docks.json"
+    },
+    {
+      "id": "battle-allocation",
+      "kind": "battle"
+    },
+    {
+      "id": "varethia-sites",
+      "kind": "world",
+      "plan": "docs/round261-evidence/overworld-sites.json"
+    },
+    {
+      "id": "alderwatch-static-audit",
+      "kind": "collision",
+      "map": "alderwatch/exterior"
+    }
+  ]
+}

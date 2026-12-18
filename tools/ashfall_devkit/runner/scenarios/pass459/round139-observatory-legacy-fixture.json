@@ -1,0 +1,49 @@
+{
+  "name": "round139-old-summit-cartridge",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatorySummit",
+    "entrance": 1,
+    "xz": [
+      248,
+      328
+    ],
+    "flags": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0xcf0"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          -1,
+          1
+        ],
+        "flags": {
+          "0xcea": 1,
+          "0xcf0": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcea",
+          "0xcf0"
+        ]
+      }
+    },
+    {
+      "shot": "legacy-summit"
+    }
+  ]
+}

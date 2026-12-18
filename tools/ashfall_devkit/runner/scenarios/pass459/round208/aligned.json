@@ -1,0 +1,237 @@
+{
+  "name": "round208-archive-aligned",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      472,
+      312
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef",
+      "0xcf0",
+      "0xb94"
+    ],
+    "shortcut_l": "0x90"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xb94": 0
+        }
+      }
+    },
+    {
+      "shot": "relay-before"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 5
+    },
+    {
+      "shot": "archive-open-message"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xb94": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xb94": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        472,
+        328
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "open-shutter"
+    },
+    {
+      "walk_to": [
+        472,
+        424
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "archive-entry"
+    },
+    {
+      "walk_to": [
+        520,
+        424
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        520,
+        408
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "archive-light-record"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "walk_to": [
+        520,
+        456
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        440,
+        456
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        440,
+        452
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "archive-gap-record"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb94",
+          "0xcea"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xb94": 1
+        }
+      }
+    },
+    {
+      "shot": "archive-reloaded"
+    },
+    {
+      "walk_to": [
+        472,
+        456
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        472,
+        312
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "returned-relay"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xb94": 1
+        }
+      }
+    }
+  ]
+}

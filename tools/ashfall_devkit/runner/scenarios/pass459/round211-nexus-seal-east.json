@@ -1,0 +1,193 @@
+{
+  "name": "round211-nexus-seal-east",
+  "note": "Paired native locked-gate diagnostic; assert retreat after refusal, repeat lock, save/reload and exit control. Legacy crossing keeps direct route.",
+  "requires_symbols": [
+    "MsgRiftNexusGate",
+    "SceneId_UmbralNexus"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralNexus",
+    "entrance": 1,
+    "xz": [
+      335,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb6f"
+    ],
+    "clear": [
+      "0x8f6",
+      "0xb6e"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralNexus",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 1
+        },
+        "dialogue": "open"
+      },
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 20
+    },
+    {
+      "shot": "gate-locked"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.6,
+      "shots": true
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralNexus",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 1
+        },
+        "dialogue": "closed",
+        "x": {
+          "min": 326,
+          "max": 330
+        },
+        "z": {
+          "min": 134,
+          "max": 138
+        }
+      }
+    },
+    {
+      "shot": "safe-retreat"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.3,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralNexus",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 1
+        },
+        "dialogue": "closed",
+        "z": {
+          "min": 145,
+          "max": 180
+        }
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralNexus",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 1
+        },
+        "dialogue": "open"
+      },
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 20
+    },
+    {
+      "shot": "second-refusal"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.6,
+      "shots": true
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralNexus",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 1
+        },
+        "dialogue": "closed",
+        "x": {
+          "min": 326,
+          "max": 330
+        },
+        "z": {
+          "min": 134,
+          "max": 138
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb6e",
+          "0xb6f"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralNexus",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 1
+        },
+        "dialogue": "closed",
+        "x": {
+          "min": 326,
+          "max": 330
+        },
+        "z": {
+          "min": 134,
+          "max": 138
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.3,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralNexus",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 1
+        },
+        "dialogue": "closed",
+        "z": {
+          "min": 145,
+          "max": 180
+        }
+      }
+    },
+    {
+      "shot": "post-reload-retreat"
+    }
+  ]
+}

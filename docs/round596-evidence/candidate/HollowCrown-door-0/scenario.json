@@ -1,0 +1,73 @@
+{
+  "name": "HollowCrown-door-0",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadHollowCrownF1",
+    "entrance": 2,
+    "xz": [
+      120,
+      40
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xb13",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xbb0",
+      "0xbb1",
+      "0xbb2",
+      "0xbb3",
+      "0xbb4",
+      "0xbb5",
+      "0xbb6"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF2",
+        "near": [
+          296,
+          600,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "near": [
+          120,
+          40,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

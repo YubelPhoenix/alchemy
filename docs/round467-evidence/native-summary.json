@@ -1,0 +1,995 @@
+{
+  "mournhollow": {
+    "cases": {
+      "day": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 30122,
+          "end_phase": 30722,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "de94b30a4a61505d66f3ad2b8707cde807a04f5fb6bc204a1d3a609bd64ebd73",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "de94b30a4a61505d66f3ad2b8707cde807a04f5fb6bc204a1d3a609bd64ebd73",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 31281,
+          "end_phase": 31881,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "36ed78a02d6bf30ed8d04f0ebafc012fb607ebab260332117629ed78882d0b40",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "36ed78a02d6bf30ed8d04f0ebafc012fb607ebab260332117629ed78882d0b40",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": true,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "dusk": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 8,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 72821,
+          "end_phase": 73421,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "5bd06ba67198fc9214ad6f853ff07e180b08f8d5771e9c7435d175a11fb68053",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "d662a73b1ecc15c2cc82ad123d560d48c3fa5acb462b7d25817aaa30cb7a16ef",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": true,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "night": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 90121,
+          "end_phase": 90721,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "e50d9a1a333f4cdb3db85c6f4494a7b4fc27969e352d8d9794b9d5a3256ac659",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "e50d9a1a333f4cdb3db85c6f4494a7b4fc27969e352d8d9794b9d5a3256ac659",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 91280,
+          "end_phase": 91880,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "36ed78a02d6bf30ed8d04f0ebafc012fb607ebab260332117629ed78882d0b40",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "36ed78a02d6bf30ed8d04f0ebafc012fb607ebab260332117629ed78882d0b40",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": true,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "dawn": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 8,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 2821,
+          "end_phase": 3421,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "5bd06ba67198fc9214ad6f853ff07e180b08f8d5771e9c7435d175a11fb68053",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "69772ff56c5affd3414f5be626dd3ea6a55fb6fa97dc7dc30086564ce53780ac",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": true,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      }
+    },
+    "outdoor_day_night_distinct": true,
+    "interior_day_night_identical": true,
+    "protected_banks_across_phases": true,
+    "ok": true
+  },
+  "veilrest": {
+    "cases": {
+      "day": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 30121,
+          "end_phase": 30721,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "0a0e3c758d8006b46e2fbe8b20c800f9bb1615cacb4415e2898ae2c8bbc671f2",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "0a0e3c758d8006b46e2fbe8b20c800f9bb1615cacb4415e2898ae2c8bbc671f2",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 30980,
+          "end_phase": 31580,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": true,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "dusk": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 10,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 72821,
+          "end_phase": 73421,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "95fff07efd431dd3b76f0fa71fe28e8b18a99d75510b0d9de331a7a06096d099",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "a4e8c920e8d0b8ecfcd587f32f99bd3c7c05c7a3f1b86bb5a784a18fb9e66d6a",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": true,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "night": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 90121,
+          "end_phase": 90721,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "f62d3121b17197f233c1c38eeae87e3ab8e8ef6e2ffc7bf95c39273834a168bf",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "f62d3121b17197f233c1c38eeae87e3ab8e8ef6e2ffc7bf95c39273834a168bf",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 90980,
+          "end_phase": 91580,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": true,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "dawn": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 11,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 2821,
+          "end_phase": 3421,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "95fff07efd431dd3b76f0fa71fe28e8b18a99d75510b0d9de331a7a06096d099",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "3091842cf2dead7b7f89baf5fcd0430410aaa7f0602bbc6b78368d81abbb6e5e",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": true,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "rollover": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 107721,
+          "end_phase": 321,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "f62d3121b17197f233c1c38eeae87e3ab8e8ef6e2ffc7bf95c39273834a168bf",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "f62d3121b17197f233c1c38eeae87e3ab8e8ef6e2ffc7bf95c39273834a168bf",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": true,
+        "save_continue": {
+          "saved": 418,
+          "loaded": 479,
+          "delta": 61,
+          "scene": 247,
+          "pass_": true
+        },
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      }
+    },
+    "outdoor_day_night_distinct": true,
+    "interior_day_night_identical": true,
+    "protected_banks_across_phases": true,
+    "ok": true
+  },
+  "forsaken-parish": {
+    "cases": {
+      "day": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 30120,
+          "end_phase": 30720,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "0ecf05b4cd8df2fb18367ea76f6fa7654d4268b4dba1415e38120fd05c1cdc54",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "0ecf05b4cd8df2fb18367ea76f6fa7654d4268b4dba1415e38120fd05c1cdc54",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 31036,
+          "end_phase": 31636,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "72cacf35843b9974d6fdeb9142b588cbd18e9cc818be99ae45c2a984b556a2ad",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "72cacf35843b9974d6fdeb9142b588cbd18e9cc818be99ae45c2a984b556a2ad",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": true,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "dusk": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 11,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 72819,
+          "end_phase": 73419,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "cdd78a34be73ec5d5345e3944f9f115e6e575ce26baae880a038cf2e94138097",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "f02bcd152f1c96a3183b59ac59bb28135af68f0966384bfde3aebedce978dfbc",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": true,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "night": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 90119,
+          "end_phase": 90719,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "2f1f47b9dac41d4e53e0a1532acfc04d3485e28e61e5a7fd58d7ac61dcb60b23",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "2f1f47b9dac41d4e53e0a1532acfc04d3485e28e61e5a7fd58d7ac61dcb60b23",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 91035,
+          "end_phase": 91635,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "72cacf35843b9974d6fdeb9142b588cbd18e9cc818be99ae45c2a984b556a2ad",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "72cacf35843b9974d6fdeb9142b588cbd18e9cc818be99ae45c2a984b556a2ad",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": true,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "dawn": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 12,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 2819,
+          "end_phase": 3419,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "cdd78a34be73ec5d5345e3944f9f115e6e575ce26baae880a038cf2e94138097",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "748a173636c2ff9df7ac200c205fc720647ba3a7d020b636902e894c1974b51b",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": true,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      }
+    },
+    "outdoor_day_night_distinct": true,
+    "interior_day_night_identical": true,
+    "protected_banks_across_phases": true,
+    "ok": true
+  },
+  "eldermere": {
+    "cases": {
+      "day": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 30126,
+          "end_phase": 30726,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "dddba81f8352cdb3d7c8150ca44641f7f737356dcc608b657d3ceab975d71c9d",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "dddba81f8352cdb3d7c8150ca44641f7f737356dcc608b657d3ceab975d71c9d",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 30954,
+          "end_phase": 31554,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": true,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "dusk": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 11,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 72825,
+          "end_phase": 73425,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "f396dbc57fc8adcfd3b43dfb4c4f468e3bab52b9ceda73682fbd8351580c037c",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "ea6902f95346e46a57469d85bc9ce84e9f334fd421d2b61d813c0e9ab7521c40",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": true,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "night": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 90125,
+          "end_phase": 90725,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "d92e82f8aa8a17241c498f97f09d67b6beb2bf7162c8c314518e0784f5e0b5da",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "d92e82f8aa8a17241c498f97f09d67b6beb2bf7162c8c314518e0784f5e0b5da",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 1,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 90953,
+          "end_phase": 91553,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "menu_paused": true,
+        "transition_observed": null,
+        "protected_banks_stable": true,
+        "return_palette_same": true,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      },
+      "dawn": {
+        "ok": true,
+        "error": null,
+        "exterior": {
+          "engine": 600,
+          "clock": 600,
+          "emulated": 600,
+          "bad_intervals": [],
+          "palettes": {
+            "ambient_bg": 12,
+            "reserved_bg": 1,
+            "actor_obj": 1,
+            "reserved_obj": 1
+          },
+          "start_phase": 2825,
+          "end_phase": 3425,
+          "scene_constant": true,
+          "position_constant": true,
+          "first_palette": {
+            "ambient_bg": "f396dbc57fc8adcfd3b43dfb4c4f468e3bab52b9ceda73682fbd8351580c037c",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "last_palette": {
+            "ambient_bg": "8481f39466998575e28ba2178ef4b86987af74b09ce95446d450c968abd5b9c8",
+            "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+            "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+            "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+          },
+          "strict_pass": true
+        },
+        "interior": null,
+        "menu_paused": true,
+        "transition_observed": true,
+        "protected_banks_stable": true,
+        "return_palette_same": null,
+        "timing_pass": true,
+        "rollover_observed": null,
+        "save_continue": null,
+        "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+        "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01"
+      }
+    },
+    "outdoor_day_night_distinct": true,
+    "interior_day_night_identical": true,
+    "protected_banks_across_phases": true,
+    "ok": true
+  }
+}

@@ -1,0 +1,1768 @@
+{
+  "evidence": "diagnostic native gameplay",
+  "strategy": "plan",
+  "rounds": [],
+  "snapshots": [
+    {
+      "t": 2.0,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 531,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 298,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 410,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 5200,
+          "pp": 210,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 5.2,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 531,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 298,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 410,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 5200,
+          "pp": 210,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 7.3,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 531,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 298,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 410,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 5200,
+          "pp": 210,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 9.4,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 531,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 298,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 410,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 5200,
+          "pp": 210,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 27.8,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 479,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 216,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 293,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 4729,
+          "pp": 194,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 31.0,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 479,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 216,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 293,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 4729,
+          "pp": 194,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 33.1,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 479,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 216,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 293,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 4729,
+          "pp": 194,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 35.3,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 479,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 216,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 293,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 4729,
+          "pp": 194,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 59.8,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 329,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 216,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 303,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 4121,
+          "pp": 173,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 62.9,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 329,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 216,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 303,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 4121,
+          "pp": 173,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 65.0,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 580,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 329,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 216,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 303,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 4121,
+          "pp": 173,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 85.5,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 535,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 241,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 158,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 313,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3872,
+          "pp": 154,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 88.6,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 535,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 241,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 158,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 313,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3872,
+          "pp": 154,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 90.8,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 535,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 241,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 158,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 313,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3872,
+          "pp": 154,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 109.2,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 543,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 165,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 107,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 116,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3545,
+          "pp": 136,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 112.3,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 543,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 165,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 107,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 116,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3545,
+          "pp": 136,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 114.5,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 543,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 165,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 107,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 116,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3545,
+          "pp": 136,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 116.6,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 543,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 165,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 107,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 116,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3545,
+          "pp": 136,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 137.0,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 551,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 100,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 62,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3010,
+          "pp": 120,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 140.2,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 551,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 100,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 62,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3010,
+          "pp": 120,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 142.3,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 551,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 100,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 62,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 3010,
+          "pp": 120,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 162.7,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 559,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 0,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 72,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 2535,
+          "pp": 99,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 165.9,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 559,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 0,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 72,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 2535,
+          "pp": 99,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 186.3,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 497,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 0,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 82,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 2179,
+          "pp": 80,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 189.5,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 497,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 0,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 82,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 2179,
+          "pp": 80,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 205.8,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 381,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 0,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 0,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 1850,
+          "pp": 62,
+          "unit": 0
+        }
+      ]
+    },
+    {
+      "t": 221.2,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 147,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 531,
+          "pp_max": 136,
+          "hp": 0,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 298,
+          "pp_max": 280,
+          "hp": 0,
+          "pp": 280,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 0,
+          "pp": 253,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 5200,
+          "pp_max": 210,
+          "hp": 1604,
+          "pp": 46,
+          "unit": 0
+        }
+      ]
+    }
+  ],
+  "plan": [
+    "attack",
+    "attack",
+    "attack",
+    "psy:4"
+  ],
+  "commands": [
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 580,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 531,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 298,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 410,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 5200,
+            "pp": 210,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 580,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 479,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 216,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 293,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 4729,
+            "pp": 194,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 580,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 329,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 216,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 303,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 4121,
+            "pp": 173,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 535,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 241,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 158,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 313,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 3872,
+            "pp": 154,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 543,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 165,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 107,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 116,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 3545,
+            "pp": 136,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 551,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 100,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 0,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 62,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 3010,
+            "pp": 120,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 559,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 0,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 0,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 72,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 2535,
+            "pp": 99,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 497,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 0,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 0,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 82,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 2179,
+            "pp": 80,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 381,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 0,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 0,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 0,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 1850,
+            "pp": 62,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "requested": "attack",
+      "actual": "attack",
+      "snapshot": {
+        "active": true,
+        "formation": 410,
+        "party": [
+          {
+            "hp_max": 580,
+            "pp_max": 107,
+            "hp": 147,
+            "pp": 107,
+            "unit": 0
+          },
+          {
+            "hp_max": 531,
+            "pp_max": 136,
+            "hp": 0,
+            "pp": 136,
+            "unit": 1
+          },
+          {
+            "hp_max": 298,
+            "pp_max": 280,
+            "hp": 0,
+            "pp": 280,
+            "unit": 2
+          },
+          {
+            "hp_max": 410,
+            "pp_max": 253,
+            "hp": 0,
+            "pp": 253,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 5200,
+            "pp_max": 210,
+            "hp": 1604,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    }
+  ],
+  "last": {
+    "active": true,
+    "formation": 410,
+    "party": [
+      {
+        "hp_max": 580,
+        "pp_max": 107,
+        "hp": 0,
+        "pp": 107,
+        "unit": 0
+      },
+      {
+        "hp_max": 531,
+        "pp_max": 136,
+        "hp": 0,
+        "pp": 136,
+        "unit": 1
+      },
+      {
+        "hp_max": 298,
+        "pp_max": 280,
+        "hp": 0,
+        "pp": 280,
+        "unit": 2
+      },
+      {
+        "hp_max": 410,
+        "pp_max": 253,
+        "hp": 0,
+        "pp": 253,
+        "unit": 3
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 5200,
+        "pp_max": 210,
+        "hp": 1357,
+        "pp": 32,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "formation": 410,
+  "initial": {
+    "active": true,
+    "formation": 410,
+    "party": [
+      {
+        "hp_max": 580,
+        "pp_max": 107,
+        "hp": 580,
+        "pp": 107,
+        "unit": 0
+      },
+      {
+        "hp_max": 531,
+        "pp_max": 136,
+        "hp": 531,
+        "pp": 136,
+        "unit": 1
+      },
+      {
+        "hp_max": 298,
+        "pp_max": 280,
+        "hp": 298,
+        "pp": 280,
+        "unit": 2
+      },
+      {
+        "hp_max": 410,
+        "pp_max": 253,
+        "hp": 410,
+        "pp": 253,
+        "unit": 3
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 5200,
+        "pp_max": 210,
+        "hp": 5200,
+        "pp": 210,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "result_before": 0,
+  "final": {
+    "active": true,
+    "formation": 410,
+    "party": [
+      {
+        "hp_max": 580,
+        "pp_max": 107,
+        "hp": 0,
+        "pp": 107,
+        "unit": 0
+      },
+      {
+        "hp_max": 531,
+        "pp_max": 136,
+        "hp": 0,
+        "pp": 136,
+        "unit": 1
+      },
+      {
+        "hp_max": 298,
+        "pp_max": 280,
+        "hp": 0,
+        "pp": 280,
+        "unit": 2
+      },
+      {
+        "hp_max": 410,
+        "pp_max": 253,
+        "hp": 0,
+        "pp": 253,
+        "unit": 3
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 5200,
+        "pp_max": 210,
+        "hp": 1357,
+        "pp": 32,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "return_scene": 8,
+  "sequence_result": -1,
+  "ending": "defeat",
+  "seconds": 13.793,
+  "game_seconds": 236.533
+}

@@ -94,6 +94,8 @@
 #include "songs.h"
 #include "heap.h"
 #include "map_grid.h"
+#include "map_grid_scroll.h"
+#include "ashfall_day_night.h"
 #include "fixed_math.h"
 #include "unit/window/window.h"
 #include "event_inline.h"
@@ -141,7 +143,8 @@ enum {
   /// ★ Named from the game: "Flash" (MsgDjinnName)
   ACTOR_FLASH,
   ACTOR_DESERT_HEART,
-  ACTOR_OBSERVATORY_MARKER
+  ACTOR_OBSERVATORY_MARKER,
+  ACTOR_DESERT_BURGUNDY
 };
 
 enum { SUHALLA_FROM_HEART_BATTLE = 5, HEART_X = 424, HEART_Z = 1176,
@@ -254,8 +257,10 @@ static s32 SuhallaDesert_ToggleActorActive(struct Actor *interpreter) {
 const struct SceneEntrance *Scene_GetEntrances(void) {
   s16 selector = gSaveBlock.sceneId;
 
+  if (selector == (s32)&SceneId_ObservatoryExterior) return sObservatoryExteriorEntrances;
   if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallEntrances;
   if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitEntrances;
+  if (selector == (s32)&SceneId_ObservatoryAscent) return sObservatoryAscentEntrances;
   if (selector == (s32)&SceneId_SuhallaDesertNorth) {
     return gSuhallaDesertNorthEntrances;
   }
@@ -277,7 +282,9 @@ const u32 *Scene_GetExits(void) { return gSuhallaDesertExits; }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   s16 selector = gSaveBlock.sceneId;
   if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallActors;
-  if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitActors;
+  if (selector == (s32)&SceneId_ObservatorySummit ||
+      selector == (s32)&SceneId_ObservatoryAscent ||
+      selector == (s32)&SceneId_ObservatoryExterior) return sObservatorySummitActors;
 
   if (selector == (s32)&SceneId_SuhallaDesertNorth) {
     return gSuhallaDesertNorthActorTemplates;
@@ -532,7 +539,7 @@ static void SuhallaDesert_FifthStormRises(void) {
 /// head first for the guard gate ahead, Suhalla Gate, and leave Sheba to the
 /// soldiers there, and rejoins the party. Sets
 /// FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA.
-static void SuhallaDesert_HeartSays(void);
+static void SuhallaDesert_HeartSays(s32 framing);
 
 /* The original Sheba search remains the reason for crossing the desert.
  * Heart interrupts Iodem's report from her existing position, then lets the
@@ -547,11 +554,11 @@ static void SuhallaDesert_HeartRoadContact(void) {
   Actor_FaceActor(ACTOR_IODEM, ACTOR_DESERT_HEART, 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 0);
   Event_SetMessageId(MsgWeyardHeartRoadContact);
-  SuhallaDesert_HeartSays();
+  SuhallaDesert_HeartSays(0);
   Event_SetMessageId(MsgWeyardHeartRoadIodem);
   Event_ShowMessageThenWait(ACTOR_IODEM, 0, 20);
   Event_SetMessageId(MsgWeyardHeartRoadThreat);
-  SuhallaDesert_HeartSays();
+  SuhallaDesert_HeartSays(0);
   Actor_FaceActor(ACTOR_IODEM, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardHeartRoadWarnChoice);
   FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
@@ -868,8 +875,10 @@ static s32 SuhallaDesert_RevealStarts(void) {
 /// The third scene's exits, or the storms, Iodem, treasure and Reveal of the
 /// first two.
 const struct Trigger *Scene_GetTriggers(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryExterior) return sObservatoryExteriorTriggers;
   if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall) return sObservatoryHallTriggers;
   if (gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) return sObservatorySummitTriggers;
+  if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryAscent) return sObservatoryAscentTriggers;
   if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertCaves) {
     return gSuhallaDesertCavesTriggers;
   }
@@ -879,9 +888,9 @@ const struct Trigger *Scene_GetTriggers(void) {
 /// Sets a scene up as the party enters: a capture goes on spinning, Reveal's
 /// color is saved, and the first two scenes set up their storms.
 /// Heart's next message, shown with her own mugshot.
-static void SuhallaDesert_HeartSays(void) {
+static void SuhallaDesert_HeartSays(s32 framing) {
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
-  Event_ShowMessageThenWait(ACTOR_DESERT_HEART, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_DESERT_HEART | framing, 0, 20);
   Portrait_CloseWindow(0);
   GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
   // Whoever spoke before her must not leave a mugshot up.
@@ -889,10 +898,86 @@ static void SuhallaDesert_HeartSays(void) {
   Portrait_CloseWindow(1);
 }
 
+// Optional contact near Heart's existing challenge, not part of the Iodem route.
+static void SuhallaDesert_JezeraHeartExchange(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+      !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      !GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
+      GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+      GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) ||
+      !Actor_GetById(ACTOR_DESERT_HEART) || !Actor_GetById(ACTOR_DESERT_BURGUNDY))
+    return;
+  Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(440), -1, PIXELS(1200), 1);
+  FieldCamera_WaitForArrival();
+  Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgJezeraHeartHeart);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Actor_FaceActor(ACTOR_DESERT_BURGUNDY, ACTOR_DESERT_HEART, 8);
+  Event_SetMessageId(MsgJezeraHeartJezera);
+  Event_ShowMessageAndWait(ACTOR_DESERT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_DESERT_BURGUNDY, 8);
+  Event_SetMessageId(MsgJezeraHeartRetort);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 8);
+  if (GameFlag_Get(FLAG_JEZERA_EMPYROR_XIAN_MET)) {
+    Event_SetMessageId(MsgJezeraEmpyrorHeartRecall);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+    Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgJezeraEmpyrorHeartAnswer);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  }
+  Event_SetMessageId(MsgJezeraHeartIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgJezeraHeartHeartReply);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Actor_FaceActor(ACTOR_DESERT_BURGUNDY, ACTOR_DESERT_HEART, 8);
+  Event_SetMessageId(MsgJezeraHeartJezeraReply);
+  Event_ShowMessageAndWait(ACTOR_DESERT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_BURGUNDY, 8);
+  Event_SetMessageId(MsgJezeraHeartIsaacReply);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceDirection(ACTOR_DESERT_BURGUNDY, FACING_EAST, 12);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  GameFlag_Set(FLAG_JEZERA_HEART_DESERT_MET);
+  Actor_ConfigureSpriteColor(ACTOR_DESERT_BURGUNDY, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_DESERT_BURGUNDY, PIXELS(-64), PIXELS(-64));
+  Event_End();
+}
+
+// Keep both bodies in view, even when Isaac initiates the duel face-to-face.
+// Heart steps away from the leader's side of her original contact point.
+static void SuhallaDesert_FrameHeartDuel(void) {
+  s32 x = Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed <= PIXELS(HEART_X) ?
+      HEART_X + 32 : HEART_X - 32;
+  Actor_SetSpeed(ACTOR_DESERT_HEART, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_DESERT_HEART, x, HEART_Z);
+  Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 0);
+}
+
 /// Heart recognizes Matthew in Isaac's face. Her defeat by Matthew taught her
 /// not to hold back her Dark Adept abilities; this encounter tests that resolve.
 static void SuhallaDesert_TalkToHeart(void) {
   s16 oldSpecial, oldMusic;
+  s32 recognized;
   if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
       !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
       !Actor_GetById(ACTOR_DESERT_HEART) || gFieldWork->encounter != 0 ||
@@ -900,102 +985,150 @@ static void SuhallaDesert_TalkToHeart(void) {
     return;
   Event_Start();
   GameFlag_Set(FLAG_DARK_HEART_MET);
-  Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);
-  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ?
-      MsgWeyardEarlyHeartRecall : MsgDarkHeartShock);
-  SuhallaDesert_HeartSays();
-  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) != 0)
-    Event_SetMessageId(MsgDarkHeartRiftRecognition);
-  else
-    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ?
-        MsgWeyardEarlyHeartRecallIsaac : MsgDarkHeartIsaacName);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
-  Event_SetMessageId(MsgDarkHeartSameFace);
-  SuhallaDesert_HeartSays();
-  // Heart continues her accusation; only Isaac responds.
-  SuhallaDesert_HeartSays();
-  SuhallaDesert_HeartSays();
+  SuhallaDesert_FrameHeartDuel();
+  // Gondowan establishes a fight, not a spoken name. Only earlier
+  // introductions or the Rift establish her knowledge of the name.
+  recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
+  if (recognized) {
+    Event_SetMessageId(MsgWeyardHeartDesertReunion);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+    Event_SetMessageId(MsgWeyardHeartDesertReunionIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+    Event_SetMessageId(MsgWeyardHeartDesertReunionFear);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+  } else {
+    // The brief road contact need not have included a personal introduction.
+    if (GameFlag_Get(FLAG_HEART_GONDOWAN_WON))
+      Event_SetMessageId(MsgHeartGondowanRecall);
+    else
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ?
+          MsgWeyardHeartDesertRoadAgain : MsgDarkHeartShock);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+    Event_SetMessageId(MsgDarkHeartIsaacName);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+    Event_SetMessageId(MsgDarkHeartSameFace);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+  }
+  if (GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET)) {
+    Event_SetMessageId(MsgJezeraHeartRecall);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+    Event_SetMessageId(MsgJezeraHeartAnswer);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageThenWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  }
   if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
     Event_SetMessageId(MsgWeyardPairKalayDesertRecall);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
     if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
       Event_SetMessageId(MsgWeyardHeartSurveyPressure);
-      SuhallaDesert_HeartSays();
+      SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
     }
   } else if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
     Event_SetMessageId(MsgWeyardHeartIsaacMap);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
   }
   if (GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY)) {
     Event_SetMessageId(MsgWeyardTunnelDesertHeart);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   } else if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
     Event_SetMessageId(MsgWeyardSurveyDesertHeart);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
   if (GameFlag_Get(FLAG_WEYARD_TUNNEL_DISTURBANCE)) {
     Event_SetMessageId(MsgWeyardDisturbanceIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
     Event_SetMessageId(MsgWeyardDisturbanceHeartAnswer);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
   if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
     Event_SetMessageId(MsgWeyardHeartReturnRecall);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
-    Event_SetMessageId(MsgWeyardHeartReturnAnswer);
-    SuhallaDesert_HeartSays();
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+    // A promise yields a private account; a refusal leaves the independent
+    // Survey evidence as Isaac's alternative. Neither bit means a legacy save.
+    if (GameFlag_Get(FLAG_HEART_CONFIDENCE_KEPT) &&
+        !GameFlag_Get(FLAG_HEART_CONFIDENCE_DECLINED)) {
+      Event_SetMessageId(MsgHeartConfidenceKeptRecall);
+    } else if (GameFlag_Get(FLAG_HEART_CONFIDENCE_DECLINED)) {
+      Event_SetMessageId(MsgHeartConfidenceDeclinedRecall);
+    } else {
+      Event_SetMessageId(MsgWeyardHeartReturnAnswer);
+    }
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
     // Isaac witnessed her choice to investigate without her companion.
     Event_SetMessageId(MsgWeyardHeartIndependenceQuestion);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
     Event_SetMessageId(MsgWeyardHeartIndependenceAnswer);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
   // The road duel is optional and can precede Heart's desert encounter.
   // Every completed road route tells Isaac what Matthew did to Heart.
   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
     Event_SetMessageId(MsgWeyardHeartRoadRecallIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
     Event_SetMessageId(MsgWeyardHeartRoadRecallAnswer);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
   if (GameFlag_Get(FLAG_WEYARD_PAIR_BREAK)) {
     Event_SetMessageId(MsgWeyardPairBreakDesert);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
   // The earlier mandatory decision to alert Kalay has a later consequence.
   // Isaac supplies the information; Heart does not know the private choice.
   if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED) &&
       GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED)) {
     Event_SetMessageId(MsgWeyardHeartPatrolIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
     Event_SetMessageId(MsgWeyardHeartPatrolAnswer);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
-  Event_SetMessageId(MsgWeyardHeartSearch);
-  SuhallaDesert_HeartSays();
+  if (GameFlag_Get(FLAG_HEART_KEGARE_SUHALLA_MET)) {
+    Event_SetMessageId(MsgHeartKegareDesertRecall);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+    Event_SetMessageId(MsgHeartKegareDesertReply);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+  }
+  if (GameFlag_Get(FLAG_AJA_HEART_SUHALLA_MET)) {
+    Event_SetMessageId(MsgAjaHeartRecallIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+    Event_SetMessageId(MsgAjaHeartRecallReply);
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+  }
+  Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionSearch :
+      MsgWeyardHeartSearch);
+  SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   // Isaac recalls her own investigation only if he heard about the map.
   // Heart's search serves her survival, not a reconciliation with Isaac.
   if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY) ||
       GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
     Event_SetMessageId(MsgWeyardHeartMapLeverageIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
     Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
   // Isaac can offer the physical survey findings without betraying Heart's
   // private return to Kalay. Neither changes her motive or the duel.
   if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
       GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
     Event_SetMessageId(MsgWeyardSurveyHeartEvidence);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
     Event_SetMessageId(MsgWeyardSurveyHeartReply);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
-  Event_SetMessageId(MsgDarkHeartIsaacReady);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  Event_SetMessageId(recognized ? MsgWeyardHeartDesertReunionReady :
+      MsgDarkHeartIsaacReady);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
   // Do not replace an unrelated queued battle or commit a rejected request.
   if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
       GameFlag_Get(FLAG_LINK_BATTLE)) {
+    Actor_WalkToAndWait(ACTOR_DESERT_HEART, HEART_X, HEART_Z);
     Event_End();
     return;
   }
@@ -1006,6 +1139,7 @@ static void SuhallaDesert_TalkToHeart(void) {
     gFieldWork->encounter = 0;
     gSaveBlock.special = oldSpecial;
     gSaveBlock.battleMusic = oldMusic;
+    Actor_WalkToAndWait(ACTOR_DESERT_HEART, HEART_X, HEART_Z);
     Event_End();
     return;
   }
@@ -1032,14 +1166,18 @@ static void SuhallaDesert_HeartAftermath(void) {
   WaitFrames(1);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  Event_SetMessageId(MsgDarkHeartBeaten);
-  SuhallaDesert_HeartSays();
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
-  SuhallaDesert_HeartSays();
-  SuhallaDesert_HeartSays();
+  SuhallaDesert_FrameHeartDuel();
+  Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_HEART_GONDOWAN_WON) ||
+      GameFlag_Get(FLAG_DARK_RIFT_BEATEN)) ?
+      MsgWeyardHeartDesertReunionLost : MsgDarkHeartBeaten);
+  SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+  SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
+  SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
     Event_SetMessageId(MsgWeyardHeartAfterDefeatChoice);
-    SuhallaDesert_HeartSays();
+    SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
   Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
   Event_WaitFrames(40);
@@ -1064,6 +1202,11 @@ static void SuhallaDesert_SetupHeart(void) {
   Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(HEART_X), PIXELS(HEART_Z));
   Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK);
   Actor_FaceDirection(ACTOR_DESERT_HEART, FACING_SOUTH, 0);
+  if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) &&
+      !GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) &&
+      !GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
+      Actor_GetById(ACTOR_DESERT_BURGUNDY))
+    Actor_SetPosition(ACTOR_DESERT_BURGUNDY, PIXELS(456), PIXELS(1196));
   if (GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
       gSaveBlock.entrance == SUHALLA_FROM_HEART_BATTLE &&
       gSaveBlock.sequenceResult == 1 &&
@@ -1079,7 +1222,10 @@ s32 Scene_Initialize(void) {
   struct MapGridScrollAnimView *gridState;
 
   if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall ||
-      gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) {
+      gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit ||
+      gSaveBlock.sceneId == (s32)&SceneId_ObservatoryAscent ||
+      gSaveBlock.sceneId == (s32)&SceneId_ObservatoryExterior) {
+    Observatory_RestoreSummitPosition();
     Observatory_Initialize();
     Sound_PlaySong(MUS_DUNGEON);
     return 0;
@@ -1317,11 +1463,17 @@ u32 gSuhallaDesertExits[] = {
     SCENE_EXIT(SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_EAST,
                SuhallaDesertSouth,
                SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_EAST),
+    SCENE_EXITS(ObservatoryExterior),
+    SCENE_EXIT(1, WorldMap, WORLD_MAP_FROM_OBSERVATORY),
+    SCENE_EXIT(2, ObservatoryHall, 1),
     SCENE_EXITS(ObservatoryHall),
-    SCENE_EXIT(1, SuhallaDesertSouth, 6),
+    SCENE_EXIT(1, ObservatoryExterior, 2),
+    SCENE_EXIT(2, ObservatoryAscent, 1),
+    SCENE_EXITS(ObservatoryAscent),
+    SCENE_EXIT(1, ObservatoryHall, 2),
     SCENE_EXIT(2, ObservatorySummit, 1),
     SCENE_EXITS(ObservatorySummit),
-    SCENE_EXIT(1, ObservatoryHall, 2),
+    SCENE_EXIT(1, ObservatoryAscent, 2),
     SCENE_EXITS_END,
 };
 
@@ -1367,6 +1519,8 @@ struct ActorTemplate gSuhallaDesertSouthActorTemplates[] = {
      PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {SPRITE_STONE_PILLAR, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), MOVEMENT_TYPE_STAND,
      PIXELS(456), 0, PIXELS(1176), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+     PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_KEEP, 0},
     { SCENE_TABLE_END },
 };
 
@@ -1385,6 +1539,8 @@ s32 gSuhallaDesertChaseScript[] = {
 /// SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_NORTH in the second.
 struct Trigger gSuhallaDesertTriggersOther[] = {
     {TRIGGER_TALK, ACTOR_OBSERVATORY_MARKER, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), EVENT(Observatory_DesertEnter)},
+    {TRIGGER_TALK, ACTOR_DESERT_BURGUNDY, FLAG_JEZERA_HEART_DESERT_MET,
+     EVENT(SuhallaDesert_JezeraHeartExchange)},
     {TRIGGER_TALK, ACTOR_DESERT_HEART, FLAG_DARK_HEART_BEATEN,
      EVENT(SuhallaDesert_TalkToHeart)},
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },

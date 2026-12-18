@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "status": "static_pass",
+  "name": "Capital market dialogue preserves existing quest state",
+  "inputs": {
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save.h": "29ae0b637b7635f7949734f6aa05740405518cc11883896ae083e52764882bc2",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save_block.h": "b239aced1ddd20d5a405d26bcd5d694b3dbb7f49da7225988ceff72fa444d4c1",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/flags.h": "8f89d90a0d1e8fece95762668443002430cfafb471beeedd68445384947d354c",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/runtime/runtime/save.c": "1f179c931fbafea80a77f483b8ad64c07ec1c9ced57925747e95a7c8af360cf8",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/window/screens/save.c": "254cb01cd9f461a92f913f38759ac51a16dd20b6f0c0e79c3d8ae7ce5a7eee8c",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/ewram.s": "39bb18a6553c28980c19f23c6f6baee6a611f337dd6b5449a42dfd97295f7487",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/game/item.h": "00d79b04987e6b5b16e183c85efe68be335b6f43887cc9d5eb7d91bd2819e66b",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/item_ids.h": "8f793c8ee58924b1760a7658d335f34a5455d2477ecce81581332ed1b99339e8",
+    "/mnt/data/r342-capital/Market-save/native-save-1.sav": "6e6fc7f57e0093a60588e2bb4476a7c0546ddf8a66e527f62afd106287f25eb0",
+    "/mnt/data/r342-capital/Market-save/native-save-10.sav": "d2ed96abcfd5c107945b693db259a52ebdef257347e05833b794d7cd4229c0d4"
+  },
+  "checks": {
+    "before": {
+      "sectors": [
+        {
+          "sector": 0,
+          "record": 0,
+          "counter": 2,
+          "checksum_valid": true
+        },
+        {
+          "sector": 14,
+          "record": 3,
+          "counter": 2,
+          "checksum_valid": true
+        }
+      ],
+      "files": {
+        "0": {
+          "sectors": [
+            0,
+            14
+          ],
+          "counters": [
+            2,
+            2
+          ],
+          "play_time": 5170,
+          "coins": 0,
+          "build_stamp": 31454,
+          "scene": 295,
+          "entrance": 1,
+          "restart_scene": 8
+        }
+      },
+      "warnings": [],
+      "errors": []
+    },
+    "after": {
+      "sectors": [
+        {
+          "sector": 10,
+          "record": 0,
+          "counter": 3,
+          "checksum_valid": true
+        },
+        {
+          "sector": 12,
+          "record": 3,
+          "counter": 3,
+          "checksum_valid": true
+        }
+      ],
+      "files": {
+        "0": {
+          "sectors": [
+            10,
+            12
+          ],
+          "counters": [
+            3,
+            3
+          ],
+          "play_time": 6158,
+          "coins": 0,
+          "build_stamp": 31454,
+          "scene": 295,
+          "entrance": 1,
+          "restart_scene": 8
+        }
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  "errors": [],
+  "contract": {
+    "before_flags": {
+      "FLAG_ELDERMERE_LEVY_RESOLVED": false,
+      "FLAG_ELDERMERE_LEVY_NAMED": false,
+      "FLAG_DUNRATH_RECORDS_ADMITTED": false
+    },
+    "require_flags": {
+      "FLAG_ELDERMERE_LEVY_RESOLVED": false,
+      "FLAG_ELDERMERE_LEVY_NAMED": false,
+      "FLAG_DUNRATH_RECORDS_ADMITTED": false
+    },
+    "preserve_coins": true,
+    "preserve_inventory": true
+  },
+  "native_status": "unverified",
+  "migration_acceptance": "not_evaluated",
+  "reward_observations": {
+    "scope": "all eight serialized inventories; packed counts, not active party",
+    "coins": [
+      0,
+      0
+    ],
+    "items": {},
+    "flags": {
+      "FLAG_DUNRATH_RECORDS_ADMITTED": [
+        0,
+        0
+      ],
+      "FLAG_ELDERMERE_LEVY_NAMED": [
+        0,
+        0
+      ],
+      "FLAG_ELDERMERE_LEVY_RESOLVED": [
+        0,
+        0
+      ]
+    }
+  }
+}

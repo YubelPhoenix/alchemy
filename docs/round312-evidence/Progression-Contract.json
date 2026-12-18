@@ -1,0 +1,51 @@
+{
+  "schema": 2,
+  "name": "R312 patrol formation diagnostic resource model",
+  "budgets": [],
+  "equipment": [],
+  "routes": [
+    {
+      "name": "Same formation 400 member rows; explicit solo survivor, not a native reward receipt",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 0,
+      "initial": {
+        "Isaac": {
+          "xp": 258229,
+          "bag": []
+        }
+      },
+      "stages": [
+        {
+          "id": "patrol",
+          "requires": [],
+          "steps": [
+            {
+              "enemy": 22,
+              "count": 1,
+              "survivors": [
+                "Isaac"
+              ]
+            },
+            {
+              "enemy": 110,
+              "count": 1,
+              "survivors": [
+                "Isaac"
+              ]
+            },
+            {
+              "enemy": 112,
+              "count": 1,
+              "survivors": [
+                "Isaac"
+              ]
+            }
+          ],
+          "checkpoints": []
+        }
+      ]
+    }
+  ]
+}

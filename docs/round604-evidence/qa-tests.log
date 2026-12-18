@@ -1,0 +1,15 @@
+
+==================================== ERRORS ====================================
+__________ ERROR collecting tools/qa/test_round119_archive_staging.py __________
+E   subprocess.CalledProcessError: Command '['git', 'show', '93a611c2ce:games/tbs/src/scene/umbral_rift.c']' returned non-zero exit status 128.
+------------------------------- Captured stderr --------------------------------
+fatal: invalid object name '93a611c2ce'.
+________ ERROR collecting tools/qa/test_round222_survey_relationship.py ________
+E   subprocess.CalledProcessError: Command '['git', 'show', 'd1df95cc624200af426fc5b16419ea790ba3b0a3:games/tbs/src/scene/survey_excavation_scene.inc']' returned non-zero exit status 128.
+------------------------------- Captured stderr --------------------------------
+fatal: path 'games/tbs/src/scene/survey_excavation_scene.inc' exists on disk, but not in 'd1df95cc624200af426fc5b16419ea790ba3b0a3'
+=========================== short test summary info ============================
+ERROR tools/qa/test_round119_archive_staging.py - subprocess.CalledProcessError: Command '['git', 'show', '93a611c2ce:games/tbs/src/scene/umbral_rift.c']' returned non-zero exit status 128.
+ERROR tools/qa/test_round222_survey_relationship.py - subprocess.CalledProcessError: Command '['git', 'show', 'd1df95cc624200af426fc5b16419ea790ba3b0a3:games/tbs/src/scene/survey_excavation_scene.inc']' returned non-zero exit status 128.
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 32.00s

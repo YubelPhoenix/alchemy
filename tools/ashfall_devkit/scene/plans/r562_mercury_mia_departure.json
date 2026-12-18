@@ -1,0 +1,161 @@
+{
+  "name": "MercuryLighthouseAerie_MiaDepartureR562",
+  "doc": "Native departure choreography; scene owns pre-fade placements, actual 4/5 speed, party membership and battle transition. All original messages preserved.",
+  "scene": "SceneId_MercuryLighthouseAerie",
+  "map": "Field_Map059",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_GARET",
+    "ACTOR_IVAN",
+    "ACTOR_MIA",
+    "ACTOR_SATUROS"
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_MIA": [
+        296,
+        216
+      ],
+      "ACTOR_PARTY_LEADER": [
+        328,
+        216
+      ],
+      "ACTOR_GARET": [
+        352,
+        224
+      ],
+      "ACTOR_IVAN": [
+        360,
+        248
+      ],
+      "ACTOR_SATUROS": [
+        352,
+        192
+      ]
+    },
+    "clearance_px": 16,
+    "speaker_safe_rects": {
+      "6": [
+        240,
+        176,
+        400,
+        264
+      ],
+      "7": [
+        240,
+        176,
+        400,
+        264
+      ],
+      "8": [
+        240,
+        176,
+        400,
+        264
+      ],
+      "9": [
+        240,
+        176,
+        400,
+        264
+      ],
+      "12": [
+        240,
+        176,
+        400,
+        264
+      ]
+    }
+  },
+  "beats": [
+    {
+      "face": "ACTOR_MIA",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_MIA"
+    },
+    {
+      "face": "ACTOR_GARET",
+      "toward": "ACTOR_MIA"
+    },
+    {
+      "face": "ACTOR_IVAN",
+      "toward": "ACTOR_MIA"
+    },
+    {
+      "face": "ACTOR_SATUROS",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "wait": 30
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkDuelMiaLost",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkDuelMiaStop",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgDarkDuelIsaacNotEnemy",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkDuelMiaTrust",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "anim": "ACTOR_PARTY_LEADER",
+      "name": "NOD"
+    },
+    {
+      "wait": 20
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkDuelMiaKeepUp",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "walk": "ACTOR_MIA",
+      "to": [
+        272,
+        216
+      ]
+    },
+    {
+      "walk": "ACTOR_MIA",
+      "to": [
+        272,
+        240
+      ]
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_SATUROS"
+    },
+    {
+      "face": "ACTOR_GARET",
+      "toward": "ACTOR_SATUROS"
+    },
+    {
+      "face": "ACTOR_IVAN",
+      "toward": "ACTOR_SATUROS"
+    },
+    {
+      "wait": 20
+    }
+  ]
+}

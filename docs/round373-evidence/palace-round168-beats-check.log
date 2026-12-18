@@ -1,0 +1,32 @@
+   0.0s  camera pans to [240, 396]
+   0.0s  ACTOR_COURTYARD_AJA walks to [224, 416] (start unknown: not timed)
+   0.0s  ACTOR_COURTYARD_QUARTERMASTER walks to [248, 416] (start unknown: not timed)
+   0.0s  ACTOR_PARTY_LEADER walks to [272, 416] (start unknown: not timed)
+   0.0s  face ACTOR_COURTYARD_AJA toward=ACTOR_COURTYARD_QUARTERMASTER frames=8
+   0.0s  face ACTOR_COURTYARD_QUARTERMASTER toward=ACTOR_COURTYARD_AJA frames=8
+   0.0s  ACTOR_COURTYARD_QUARTERMASTER says MsgWeyardAjaPalaceQuartermaster01
+   2.5s  wait 10 frames
+   2.7s  ACTOR_COURTYARD_AJA says MsgWeyardAjaPalaceAja01
+   5.2s  emote ACTOR_COURTYARD_QUARTERMASTER kind=QUESTION
+   5.2s  wait 12 frames
+   5.4s  ACTOR_COURTYARD_QUARTERMASTER says MsgWeyardAjaPalaceQuartermaster02
+   7.9s  face ACTOR_COURTYARD_QUARTERMASTER toward=ACTOR_PARTY_LEADER frames=8
+   7.9s  face ACTOR_PARTY_LEADER toward=ACTOR_COURTYARD_AJA frames=8
+   7.9s  ACTOR_PARTY_LEADER says MsgWeyardAjaPalaceIsaac01
+  10.4s  wait 15 frames
+  10.6s  face ACTOR_COURTYARD_AJA toward=ACTOR_PARTY_LEADER frames=8
+  10.6s  ACTOR_COURTYARD_AJA says MsgWeyardAjaPalaceAja02
+  13.1s  face ACTOR_COURTYARD_AJA toward=ACTOR_COURTYARD_QUARTERMASTER frames=8
+  13.1s  face ACTOR_COURTYARD_QUARTERMASTER toward=ACTOR_COURTYARD_AJA frames=8
+  13.1s  emote ACTOR_COURTYARD_QUARTERMASTER kind=ELLIPSIS
+  13.1s  wait 24 frames
+  13.5s  face ACTOR_COURTYARD_QUARTERMASTER dir=EAST frames=8
+  13.5s  wait 12 frames
+  13.7s  face ACTOR_COURTYARD_QUARTERMASTER toward=ACTOR_COURTYARD_AJA frames=8
+  13.7s  ACTOR_COURTYARD_QUARTERMASTER says MsgWeyardAjaPalaceQuartermaster03
+  16.2s  wait 12 frames
+  16.4s  ACTOR_COURTYARD_AJA says MsgWeyardAjaPalaceAja03
+  18.9s  ACTOR_COURTYARD_QUARTERMASTER walks to [240, 384]
+  19.5s  ACTOR_COURTYARD_AJA walks to [240, 408]
+  19.8s  camera back to the leader
+about 19.8 s; ok

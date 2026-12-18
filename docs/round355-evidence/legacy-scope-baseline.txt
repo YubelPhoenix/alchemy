@@ -1,0 +1,1 @@
+R179 exact outside-function equality already fails at R354 fe175a958a against the fixed historical 562d2bdd base. No waiver or alteration to historical test. R355 independent exact function regression proves only the witness callback differs from R354.

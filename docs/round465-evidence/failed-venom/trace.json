@@ -1,0 +1,15 @@
+[
+  {
+    "label": "party",
+    "frame": 1752,
+    "engine": 1678,
+    "phase": 72235,
+    "menu": "party",
+    "actor": -1,
+    "poison": 2,
+    "hp": 35,
+    "mia_pp": 83,
+    "seed": 12345,
+    "actions": []
+  }
+]

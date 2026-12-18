@@ -1,0 +1,3 @@
+7fc86895c4af4f3732bef32d5f12bc5a861c32a460a0a7744d88c4620e1edefc  /tmp/r328-kegare-candidate/out/tbs-en/tbs-en.gba
+8134f08a63679e30bfea89ba10aa4db50082d863feaf14afa709e8534ad5b941  /tmp/r328-kegare-candidate/out/tbs-en/tbs-en.elf
+4f5b5ea8d5ecefcc1f95dd39080041d90bd8473f292fed4c3750451d37546e56  /tmp/r328-native-kit/mgba-headless/mgba_host

@@ -5,16 +5,8 @@ from test_pass295_continuity import ROOT, SC, section, run_c
 T=ROOT/'games/tbs'
 class FormationBounds(unittest.TestCase):
  def test_limit_covers_all_table_rows(self):
-  table=(T/'src/battle/formations.c').read_text().split('gFormations[] = {',1)[1].split('};',1)[0]
-  # Count only top-level initializers, not nested arrays or comments.
-  table=re.sub(r'//[^\n]*|/\*[\s\S]*?\*/','',table)
-  depth=count=0
-  for c in table:
-   if c=='{':
-    if depth==0: count+=1
-    depth+=1
-   elif c=='}':depth-=1
-  self.assertEqual(depth,0)
+  import sys; sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/battleforge')); import battleforge
+  count=len(battleforge.parse_array(T/'src/battle/formations.c','gFormations'))  # by id, designated entries included
   header=(T/'include/heart_campaign.h').read_text()
   b=(T/'src/battle/battle/formation.c').read_text()
   name=re.search(r'#define FORMATION_COUNT \((FORMATION_\w+) \+ 1\)',b).group(1)

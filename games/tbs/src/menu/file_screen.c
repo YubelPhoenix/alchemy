@@ -1,8 +1,10 @@
+#include "ashfall_lower_world.h"
 /// @file
 /// The File Screen overlay: the Golden Sun logo, the start menu (new game,
 /// continue, copy and delete), the door to the Battle Arena and the transfer of
 /// a save's data, by link or as a password.
 
+#include "another_vale.h"
 #include "scene_ids.h"
 #include "unit/menu/file_screen.h"
 #include "unit/overworld/overworld.h"
@@ -511,7 +513,9 @@ menu_top:;
     // Hidden button codes expand the list of names offered for a new game:
     // Isaac alone, with the first code to Mia, with the second to Sheba. B on
     // the first name goes back to the menu.
+    v5 = gRandomSeed;
     SaveBlock_InitializeDefaults();
+    ANOTHER_VALE_SEED = v5;
     WindowColor_Apply(gSaveBlock.windowColor[0], gSaveBlock.windowColor[1]);
     v5 = 1;
     v7 = 0;
@@ -536,8 +540,10 @@ menu_top:;
       }
     }
     Party_StartChildhood();
-    gSaveBlock.sceneId = (s32)&SceneId_CottageRoomsB;
-    gSaveBlock.entrance = COTTAGE_ROOMS_B_FROM_VALE_PLAZA_SOUTHEAST;
+    // Ashfall: the playable prologue first. It ends at the title, which hands
+    // over to Isaac's bedroom with this same new game.
+    gSaveBlock.sceneId = (s32)&SceneId_AnotherVale;
+    gSaveBlock.entrance = ANOTHER_VALE_FROM_FILE_SCREEN;
     goto leave;
   }
   // Continue a file where it was saved, except: a file from another build of
@@ -582,8 +588,7 @@ menu_top:;
       // A file whose saved destination is the title or file screen (it was
       // saved mid-transition) would resume on a black screen, so it resumes
       // at its restart point like a file from another build.
-      state->sceneId = state->restartScene;
-      state->entrance = state->restartEntrance;
+      AshfallWorlds_Recover(state->sceneId);
       GameFlag_Clear(FLAG_KEEP_PARTY_POSITION);
     } else if ((gKeysHeld & (KEY_L | KEY_START)) == (KEY_L | KEY_START)) {
       if (FileScreen_GetSaveRecoveryBlockMask() != 0) {
@@ -591,8 +596,7 @@ menu_top:;
                           FIELD_MESSAGE_ZOOM | FIELD_MESSAGE_LOWER);
         goto menu_top;
       }
-      state->sceneId = state->restartScene;
-      state->entrance = state->restartEntrance;
+      AshfallWorlds_Recover(state->sceneId);
       GameFlag_Clear(FLAG_KEEP_PARTY_POSITION);
       GameFlag_Set(FLAG_SAVE_RESTARTED_AT_SANCTUM);
     } else if (state->playTime !=
@@ -615,8 +619,7 @@ menu_top:;
                           FIELD_MESSAGE_ZOOM | FIELD_MESSAGE_LOWER);
         goto menu_top;
       }
-      state->sceneId = state->restartScene;
-      state->entrance = state->restartEntrance;
+      AshfallWorlds_Recover(state->sceneId);
       GameFlag_Clear(FLAG_KEEP_PARTY_POSITION);
       GameFlag_Set(FLAG_SAVE_RECOVERED_AT_SANCTUM);
     }

@@ -1,0 +1,778 @@
+large valid royal_planting_bed [(18, 2), (19, 2), (20, 2), (18, 3), (19, 3)]
+royal_planting_bed 1 of 1
+large valid south_east_shade_grove [(30, 21), (31, 21), (30, 22), (31, 22), (32, 22), (33, 22), (34, 22), (30, 23), (31, 23), (32, 23), (33, 23), (34, 23), (35, 23), (36, 23), (30, 24), (31, 24), (32, 24), (33, 24), (34, 24), (35, 24)]
+south_east_shade_grove 1 of 2
+large valid east_shade_grove [(48, 22), (42, 23), (43, 23), (44, 23), (45, 23), (46, 23), (47, 23), (48, 23), (42, 24), (43, 24), (44, 24), (45, 24), (46, 24), (47, 24), (48, 24)]
+east_shade_grove 1 of 2
+residential_well 1 of 1
+north_civic_grove 3 of 5
+north_east_garden 3 of 4
+west_market_verge 2 of 4
+south_civic_garden 2 of 5
+east_residential_garden 2 of 5
+southern_house_yards 2 of 6
+west_gate_garden 0 of 4
+assetforge placements 18
+{
+  "status": "DETACHED STATIC \u2014 no native installation",
+  "placements": 18,
+  "by_type": {
+    "alder_planting_bed": 1,
+    "complete_palm": 3,
+    "kalay_well": 1,
+    "alder_hedge": 2,
+    "kalay_blossom": 2,
+    "bilibin_shrub": 6,
+    "tolbi_urn": 1,
+    "alder_herbs": 1,
+    "tolbi_pot_gold": 1
+  },
+  "by_zone": {
+    "royal_planting_bed": 1,
+    "south_east_shade_grove": 1,
+    "east_shade_grove": 1,
+    "residential_well": 1,
+    "north_civic_grove": 3,
+    "north_east_garden": 3,
+    "west_market_verge": 2,
+    "south_civic_garden": 2,
+    "east_residential_garden": 2,
+    "southern_house_yards": 2
+  },
+  "actual_assetforge_and_recipe_pixel_identical": true,
+  "ground_collision_identical": true,
+  "static_ashcol_candidates": 137,
+  "reachability": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 1472,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 26
+  },
+  "composition": {
+    "mirror_symmetry": 0.135,
+    "occupied_share": 0.246,
+    "largest_open_square": 9,
+    "placements": 217,
+    "prefab_use": {
+      "tolbi_dome": 3,
+      "tolbi_house_b": 2,
+      "tolbi_house": 1,
+      "tolbi_cottage": 1,
+      "tolbi_inn": 1,
+      "tolbi_shop": 1,
+      "fountain": 1,
+      "market_produce": 1,
+      "market_crockery": 1,
+      "jar_pair": 1,
+      "bank_face_a": 58,
+      "bank_face_b": 44,
+      "bank_face_c": 58,
+      "bank_face_d": 43,
+      "gate_arch": 1
+    },
+    "mean_nearest_neighbour": 1.29,
+    "same_prefab_touching_across_ops": 28,
+    "notes": [
+      "mirror_symmetry above ~0.6 reads as artificial",
+      "largest_open_square under 3 reads as cluttered",
+      "composition numbers inform review; they do not approve a map"
+    ]
+  },
+  "composite_budget": {
+    "tiles": 449,
+    "tile_limit": 1024,
+    "palette_rows": 11,
+    "palette_limit": 14,
+    "source_rows": 17,
+    "colour_merge_steps": 0,
+    "sources": [
+      "alderwatch/exterior",
+      "map_031",
+      "map_093",
+      "map_119"
+    ],
+    "animated_tiles": 27,
+    "animation_frames_in_sheet_d": 0,
+    "unresolved_tile_words": 0,
+    "rows_beyond_map_palette": 0
+  },
+  "all_door_returns_and_npc_approaches_reachable": true,
+  "edge_reachable": [
+    [
+      5,
+      37
+    ],
+    [
+      6,
+      37
+    ]
+  ],
+  "placement_records": [
+    {
+      "source": "alderwatch/exterior",
+      "origin": [
+        21,
+        27
+      ],
+      "at": [
+        18,
+        2
+      ],
+      "w": 7,
+      "h": 7,
+      "name": "alder_planting_bed",
+      "zone": "royal_planting_bed",
+      "blocked": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_119",
+      "origin": [
+        12,
+        7
+      ],
+      "at": [
+        30,
+        21
+      ],
+      "w": 3,
+      "h": 4,
+      "name": "complete_palm",
+      "zone": "south_east_shade_grove",
+      "blocked": [
+        [
+          1,
+          3
+        ]
+      ],
+      "overhead": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "source": "map_119",
+      "origin": [
+        12,
+        7
+      ],
+      "at": [
+        48,
+        22
+      ],
+      "w": 3,
+      "h": 4,
+      "name": "complete_palm",
+      "zone": "east_shade_grove",
+      "blocked": [
+        [
+          1,
+          3
+        ]
+      ],
+      "overhead": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "source": "map_093",
+      "origin": [
+        28,
+        16
+      ],
+      "at": [
+        22,
+        25
+      ],
+      "w": 2,
+      "h": 2,
+      "name": "kalay_well",
+      "zone": "residential_well",
+      "blocked": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "alderwatch/exterior",
+      "origin": [
+        3,
+        7
+      ],
+      "at": [
+        28,
+        3
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "alder_hedge",
+      "zone": "north_civic_grove",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "alderwatch/exterior",
+      "origin": [
+        3,
+        7
+      ],
+      "at": [
+        32,
+        3
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "alder_hedge",
+      "zone": "north_civic_grove",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_093",
+      "origin": [
+        21,
+        19
+      ],
+      "at": [
+        27,
+        7
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "kalay_blossom",
+      "zone": "north_civic_grove",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        46,
+        2
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "north_east_garden",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        38,
+        9
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "north_east_garden",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        42,
+        2
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "north_east_garden",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        2,
+        17
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "west_market_verge",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_119",
+      "origin": [
+        26,
+        24
+      ],
+      "at": [
+        5,
+        21
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "tolbi_urn",
+      "zone": "west_market_verge",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_093",
+      "origin": [
+        21,
+        19
+      ],
+      "at": [
+        21,
+        22
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "kalay_blossom",
+      "zone": "south_civic_garden",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "alderwatch/exterior",
+      "origin": [
+        4,
+        7
+      ],
+      "at": [
+        35,
+        26
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "alder_herbs",
+      "zone": "south_civic_garden",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_119",
+      "origin": [
+        12,
+        7
+      ],
+      "at": [
+        43,
+        23
+      ],
+      "w": 3,
+      "h": 4,
+      "name": "complete_palm",
+      "zone": "east_residential_garden",
+      "blocked": [
+        [
+          1,
+          3
+        ]
+      ],
+      "overhead": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        40,
+        25
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "east_residential_garden",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        19,
+        29
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "southern_house_yards",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    },
+    {
+      "source": "map_119",
+      "origin": [
+        34,
+        10
+      ],
+      "at": [
+        45,
+        29
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "tolbi_pot_gold",
+      "zone": "southern_house_yards",
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": []
+    }
+  ],
+  "limitations": [
+    "No native build or world route, composite palette and animation require native review.",
+    "This is a furnishing trial, not architectural acceptance."
+  ]
+}

@@ -1,0 +1,19 @@
+aja-kegare-xian: Xian | conditional direct exchange | Round236: Isaac walks to separate orchard position, questions one-day escort if road is blocked; Aja answers with a turn-back condition. Kegare retains independent request and credit. Isaac returns to original integer position.
+  OPEN: No dedicated witness flag; relief alone does not establish exchange. Connected southern diagnostic verified, northern navigation and author staging/character review open.
+sarah-aja-tolbi: Tolbi | conditional direct exchange | Present; surrounding Sarah event contains Isaac dialogue.
+  OPEN: No dedicated exchange flag; future callback needs evidence.
+aja-commander-courtyard: Babi Palace entrance courtyard | conditional character-to-character confrontation | Directly challenges the commander over risk to the drivers, asks Aja about the grain route, later asks about the wagons in Suhalla if he witnessed the dispute.
+  OPEN: R351 final diagnostic close north approach, same-visit appearance and witness-gated Suhalla callback passed; alternate approaches failed intermediate tests and some portrait boxes obscure Aja/captain. Natural route and author visual approval remain open.
+aja-ash-docks: Tolbi Docks before Colosso | conditional direct conflict | Explicit objection to involving sailors.
+  OPEN: Alternate approach, actor footprint and safe-anchor skip coverage remain open; no additional cinematic duel.
+jezera-aja-lalivero: Lalivero before Venus | conditional dispute and later witness callback | Questions Aja and the captain, defends refugees, and recalls the captain’s testimony if he sees the existing confrontation.
+  OPEN: Native and editorial verification pending; do not mark relationship complete.
+aja-heart-suhalla: Suhalla village, after Babi audience and Aja command witness | optional direct conflict and later callback | Warns Heart of the existing bargain and asks about her independent route later.
+  OPEN: Sampled dialogue actors clear; diagonal and moving civilian clearance, continuous motion and earned linked route remain open.
+41 indexed encounters/groups; 6 source/structure errors; coverage incomplete.
+ERROR: heart-desert-contact: review changed source suhalla_desert.c:SuhallaDesert_HeartRoadContact
+ERROR: heart-desert-duel: review changed source suhalla_desert.c:SuhallaDesert_TalkToHeart
+ERROR: heart-desert-duel: review changed source suhalla_desert.c:SuhallaDesert_HeartAftermath
+ERROR: jezera-heart-desert: review changed source suhalla_desert.c:SuhallaDesert_TalkToHeart
+ERROR: aja-heart-suhalla: review changed source suhalla_desert.c:SuhallaDesert_TalkToHeart
+ERROR: heart-kegare-suhalla: review changed source suhalla_desert.c:SuhallaDesert_TalkToHeart

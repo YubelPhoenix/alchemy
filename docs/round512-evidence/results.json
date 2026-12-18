@@ -1,0 +1,20 @@
+{
+ "verdict": "PASS",
+ "passed": 1,
+ "total": 1,
+ "source": "runtime commit 1584816cccb80f04a7e4394c7eb2f14bd9dd22c8; verified R511 base 40660c77cd02b8e70029030025abb152403615f5",
+ "roms": [
+  "da1837d01ed56ca8b257d9573f96e3b80b3312ec34f677a696a384c1f731b62d  out/tbs-en/tbs-en.gba",
+  "3e290fffc39f655026eb881abad820cf6854c3e592c4ff23380018b51e41e173  out/tbs-en/tbs-en.elf"
+ ],
+ "results": [
+  {
+   "kind": "native scenario",
+   "name": "natural-opening",
+   "passed": true,
+   "why": "",
+   "rom_sha256": "da1837d01ed56ca8b257d9573f96e3b80b3312ec34f677a696a384c1f731b62d",
+   "report": "report.json"
+  }
+ ]
+}

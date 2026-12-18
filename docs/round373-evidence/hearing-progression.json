@@ -1,0 +1,63 @@
+{
+  "status": "static_pass",
+  "cases": [
+    {
+      "name": "named",
+      "states": 3,
+      "transitions": 6,
+      "goals_reached": [
+        "admitted"
+      ],
+      "errors": [],
+      "limits": [],
+      "required_routes": []
+    },
+    {
+      "name": "sealed",
+      "states": 4,
+      "transitions": 8,
+      "goals_reached": [
+        "admitted"
+      ],
+      "errors": [],
+      "limits": [],
+      "required_routes": []
+    },
+    {
+      "name": "legacy_named",
+      "states": 4,
+      "transitions": 8,
+      "goals_reached": [
+        "admitted"
+      ],
+      "errors": [],
+      "limits": [],
+      "required_routes": []
+    },
+    {
+      "name": "legacy_sealed",
+      "states": 2,
+      "transitions": 4,
+      "goals_reached": [
+        "admitted"
+      ],
+      "errors": [],
+      "limits": [],
+      "required_routes": []
+    },
+    {
+      "name": "unearned",
+      "states": 1,
+      "transitions": 2,
+      "goals_reached": [
+        "no_petition"
+      ],
+      "errors": [],
+      "limits": [],
+      "required_routes": []
+    }
+  ],
+  "errors": [],
+  "limits": [],
+  "scope": "abstract NPC interactions only; not native progression"
+}

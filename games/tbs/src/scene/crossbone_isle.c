@@ -92,6 +92,7 @@
 #include "item_ids.h"
 #include "actor_script.h"
 #include "actor.h"
+#include "orbit.h"
 #include "fixed_math.h"
 #include "flags.h"
 #include "songs.h"
@@ -350,14 +351,36 @@ const struct Trigger *Scene_GetTriggers(void) {
   return gCrossboneIsle_CorridorTriggers;
 }
 
-/// Catch on the Nut circling on Crossbone Isle: the party gets it
-/// (FLAG_CROSSBONE_ISLE_NUT_CAUGHT).
+/// The floating Nut's original map anchor, also used by its actor template.
+#define CROSSBONE_NUT_X PIXELS(344)
+#define CROSSBONE_NUT_Z PIXELS(280)
+// The native floating center above this specific 160-pixel terrace.
+#define CROSSBONE_NUT_FLOAT_Y PIXELS(192)
+
+/// Catch commits the pickup only when the native inventory accepts the Nut.
 static void CrossboneIsle_CatchNut(void) {
+  OrbitingMapActor *nut;
+
   Event_Start();
-  Import_ActorSetPosition(ACTOR_ISLE_NUT, 0, 0);
-  GameFlag_Set(FLAG_CROSSBONE_ISLE_NUT_CAUGHT);
   ItemDisplay_ShowItem(ITEM_NUT, 3);
-  PartyInventory_GiveItem(ITEM_NUT, 0);
+  if (PartyInventory_GiveItem(ITEM_NUT, 0) != -1) {
+    Import_ActorSetPosition(ACTOR_ISLE_NUT, 0, 0);
+    GameFlag_Set(FLAG_CROSSBONE_ISLE_NUT_CAUGHT);
+  } else {
+    // Catch has moved the actor off map and reset its motion fields, which
+    // alias both orbit centers. Restore the original float without
+    // reinitializing its sprite cache or adding another 32 pixels of height.
+    nut = (OrbitingMapActor *)Actor_Get(ACTOR_ISLE_NUT);
+    nut->orbitAngle = 0;
+    nut->orbitCenterX = CROSSBONE_NUT_X;
+    nut->orbitCenterY = CROSSBONE_NUT_FLOAT_Y;
+    nut->x = CROSSBONE_NUT_X;
+    nut->y = nut->orbitCenterY;
+    nut->z = CROSSBONE_NUT_Z;
+    // Item display turns the leader toward the camera. Face the
+    // restored Nut so Catch can be retried without moving.
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_ISLE_NUT, 0);
+  }
   Event_End();
 }
 
@@ -2240,7 +2263,7 @@ struct ActorTemplate gCrossboneIsle_NoActorTemplates[] = {
 
 struct ActorTemplate gCrossboneIsle_IsleActorTemplates[] = {
     { SPRITE_BLANK, FLAG_CROSSBONE_ISLE_NUT_CAUGHT, MOVEMENT_TYPE_RESET_ACTION,
-        PIXELS(344), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        CROSSBONE_NUT_X, 0, CROSSBONE_NUT_Z, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_LOG_WEST_EAST, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION,
         PIXELS(144), 0, PIXELS(392), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_LOG_WEST_EAST, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION,

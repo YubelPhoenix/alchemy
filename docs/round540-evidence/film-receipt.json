@@ -1,0 +1,43 @@
+{
+  "rom_sha256": "ce5d9d2e728232b490cfd0ac4713315ea2b5b5987f77faa35ac4694959faed62",
+  "elf_sha256": "dd15694490e00167c1159524f419b7309585d73bd543c4546ac96f7f18f6fa23",
+  "checks": [
+    [
+      0,
+      742,
+      "approach"
+    ],
+    [
+      0,
+      877,
+      "laurel"
+    ],
+    [
+      0,
+      950,
+      "after"
+    ],
+    [
+      0,
+      1115,
+      "mind-read"
+    ],
+    [
+      0,
+      1283,
+      "ready"
+    ],
+    [
+      1,
+      742,
+      "continued"
+    ],
+    [
+      1,
+      837,
+      "ready-after-continue"
+    ]
+  ],
+  "gif_samples": 146,
+  "interval": "session 1 F742\u20131449 stride 6, cut to session 2 F742\u2013909 stride 6; no interpolation"
+}

@@ -1,0 +1,207 @@
+{
+  "scenario": "R352 Jezera/Sarah sarah-departed",
+  "rom_sha256": "6c42abd1bdd57a6c4c9f31a569bb5511316e5e1885ee8e28acbd47ee16e5c8d0",
+  "elf_sha256": "d8c5195535c77e47e94c7dfcf51ed7e444bc99dffbf68a820600b67bf546cf07",
+  "scenario_sha256": "f9f2ab0a700f34a09f57a6e9832741c1e9d4a15f1895e800da5c4f7c62ab20f4",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      264,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0x950",
+      "0xcfa",
+      "0x8ed"
+    ],
+    "clear": [
+      "0xbba",
+      "0x8db",
+      "0x8dc"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Tolbi",
+          "flags": {
+            "0xbba": 0
+          },
+          "actor_present": {
+            "35": true,
+            "34": false
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbba": 0
+        },
+        "scene": 135,
+        "entrance": 1,
+        "sequence_result": 1,
+        "frame": 662,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 308.0,
+        "facing": 16384,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_present": {
+        "35": [
+          456.0,
+          232.0
+        ],
+        "34": null
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "35": [
+              456,
+              232
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 135,
+        "entrance": 1,
+        "sequence_result": 1,
+        "frame": 662,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 308.0,
+        "facing": 16384,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "35": [
+          456.0,
+          232.0
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "original-anchor"
+      },
+      "file": "original-anchor.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall-r349/tools/ashfall_devkit/runner/scenarios/round352-jezera-sarah-departed.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 135,
+    "entrance": 1,
+    "sequence_result": 1,
+    "frame": 557,
+    "x": 264.0,
+    "y": 0.0,
+    "z": 308.0,
+    "facing": 16384,
+    "coins": 1033,
+    "hpMax": 120,
+    "ppMax": 29,
+    "hp": 74,
+    "pp": 5,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 3,
+    "state": {
+      "flags": {},
+      "scene": 135,
+      "entrance": 1,
+      "sequence_result": 1,
+      "frame": 662,
+      "x": 264.0,
+      "y": 0.0,
+      "z": 308.0,
+      "facing": 16384,
+      "coins": 1033,
+      "hpMax": 120,
+      "ppMax": 29,
+      "hp": 74,
+      "pp": 5,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "7497bc29a9df9a45ea6d8dc6f2f8e59f2838ba929451f86e9232481a711e1ed5",
+    "inputs": 30
+  }
+}

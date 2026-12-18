@@ -1,0 +1,134 @@
+{
+ "plan": "R494 observe_19_2_S",
+ "map": "Field_EditorBlackmere",
+ "probes": {
+  "observe_19_2_S": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     310,
+     24
+    ],
+    "results": [
+     "blocked",
+     "slide"
+    ]
+   },
+   "expect": "observe",
+   "status": "observed",
+   "cell": [
+    19,
+    1
+   ],
+   "dir": "S",
+   "start_obs": [
+    312.0,
+    24.0
+   ],
+   "samples": [
+    {
+     "x": 312.0,
+     "y": 0.0,
+     "z": 24.0,
+     "scene": 231,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 309.6899719238281,
+     "y": 0.0,
+     "z": 24.956787109375,
+     "scene": 231,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 309.6899719238281,
+     "y": 0.0,
+     "z": 24.956787109375,
+     "scene": 231,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 309.6899719238281,
+     "y": 0.0,
+     "z": 24.956787109375,
+     "scene": 231,
+     "facing": 16384,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    309.6899719238281,
+    24.956787109375
+   ],
+   "observed_cell": [
+    19,
+    1
+   ],
+   "enters": false,
+   "trace": [
+    [
+     309.6899719238281,
+     24.956787109375
+    ],
+    [
+     309.6899719238281,
+     24.956787109375
+    ],
+    [
+     309.6899719238281,
+     24.956787109375
+    ]
+   ],
+   "screenshot": "observe_19_2_S.png",
+   "screenshot_sha256": "2cd3898474ada8d842cc1b8c61b12063cb983d8bffc77217e42034fa1bf075ee",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "13b484bc30c25c369b90c86900a9a32e3f3a34719c5e7497fc9938e8b010ce02",
+  "map_sha256": "af684ec0ccc65ee9c439d751fa3ce851262053dffba8510a63f79f749e0de9f0",
+  "mode": "diagnostic",
+  "rom_sha256": "5c3e28743964f37d1ddfae7a5b63a6ff01211363156a9ce8c1b34ed9a74eabe3",
+  "elf_sha256": "79f87a558f498119f3d6b6615e9467a4dd2bea4d51674689564c41068e487457",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 0,
+  "failed": 0,
+  "unverified": 0,
+  "observed": 1
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 1,
+  "untested": []
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 231,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 579,
+  "x": 312.0,
+  "y": 0.0,
+  "z": 24.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

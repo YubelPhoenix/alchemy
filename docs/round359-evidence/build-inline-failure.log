@@ -1,0 +1,8 @@
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3a8.elf
+WARNING resource_3a8.elf: 30744/32768 bytes, 2024 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3a8.elf out/tbs-en/overlays/resource_3a8.bin
+WARNING resource_3a8.elf: 30744/32768 bytes, 2024 bytes free
+ERROR: resource_3a8.elf: new growth below 2 KiB reserve requires reviewed optimization or baseline update
+WARNING  resource_3a8.elf     used=30744 free= 2024 growth=+5056 B
+make[1]: *** [Makefile:287: overlay-capacity] Error 1
+make: *** [Makefile:47: tbs-en] Error 2

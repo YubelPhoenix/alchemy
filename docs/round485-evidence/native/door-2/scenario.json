@@ -1,0 +1,44 @@
+{
+  "name": "R485 Caer Vareth door 2",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 3,
+    "xz": [
+      248,
+      328
+    ]
+  },
+  "steps": [
+    {
+      "shot": "outside"
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn02"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "entrance": 3
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

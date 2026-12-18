@@ -1,0 +1,23 @@
+{
+  "name": "R376_altin_miner",
+  "doc": "Existing dialogue branch review, not replacement of runtime parent event; actual flags, movement, camera and battle remain in existing C.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_MAN_WATERS_SUBSIDED",
+    "ACTOR_MIA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAltinHoldAskMiner"
+    },
+    {
+      "say": "ACTOR_MAN_WATERS_SUBSIDED",
+      "msg": "MsgWeyardAltinHoldMiner"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardAltinHoldMiaAnswer"
+    }
+  ]
+}

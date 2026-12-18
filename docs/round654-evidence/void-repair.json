@@ -1,0 +1,181 @@
+{
+ "map": "Field_FabRiftFractured",
+ "file": "/mnt/data/ashfall/games/tbs/src/map/fab_rift_fractured/map.txt",
+ "applied": true,
+ "changes": [
+  {
+   "gx": 37,
+   "gz": 7,
+   "line": 8,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 8,
+   "line": 9,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 9,
+   "line": 10,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 10,
+   "line": 11,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 11,
+   "line": 12,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 12,
+   "line": 13,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 13,
+   "line": 14,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 14,
+   "line": 15,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 15,
+   "line": 16,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 16,
+   "line": 17,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 37,
+   "gz": 17,
+   "line": 18,
+   "col": 37,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 36,
+   "gz": 16,
+   "line": 17,
+   "col": 36,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 36,
+   "gz": 17,
+   "line": 18,
+   "col": 36,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 25,
+   "gz": 16,
+   "line": 17,
+   "col": 25,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 25,
+   "gz": 17,
+   "line": 18,
+   "col": 25,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 4,
+   "gz": 17,
+   "line": 18,
+   "col": 4,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  },
+  {
+   "gx": 5,
+   "gz": 17,
+   "line": 18,
+   "col": 5,
+   "old": "0:0:0",
+   "new": "0:ff:0",
+   "note": "",
+   "changed": true
+  }
+ ],
+ "noops": [],
+ "sha256_before": "3e977121ddcc7eadd1ba370deb0556fc7911b6dd4549d25af01c689795ac2ce5",
+ "sha256_after": "c974c1dbfe6f34217e01520183b19a1e8c96d82670ff0f42b374023248df5f38",
+ "journal": "/mnt/data/ashfall/out/collision_journal/Field_FabRiftFractured/20261218T002339.json"
+}

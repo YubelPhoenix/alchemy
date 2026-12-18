@@ -5,7 +5,7 @@ from test_pass295_continuity import run_c
 ROOT=Path(__file__).resolve().parents[2]
 def test_independent_evidence_and_no_premature_revocation():
     s=(ROOT/'games/tbs/src/scene/lalivero.c').read_text()
-    body=s[s.index('static void Lalivero_OrderSay('):s.index('static void Lalivero_TalkToAshJenna(')]
+    body=s[s.index('static void Lalivero_OrderSay('):s.index('static void Lalivero_SarahAshExchange(')]
     flags=sorted(set(re.findall(r'FLAG_\w+',body)))
     msgs=sorted(set(re.findall(r'Msg\w+',body)))
     actors=sorted(set(re.findall(r'ACTOR_\w+',body)))
@@ -52,11 +52,18 @@ for(int mask=0;mask<8;mask++)for(choice=0;choice<2;choice++){
  assert(!bits[FLAG_WEYARD_LALIVERO_ORDER_REQUEST]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&!moves);
  if(earned){
   Lalivero_ResidentBeforeVenus();
+  // A witnessed captain scene defers the actual revocation until the new farewell.
   Lalivero_WestSoldierAfterVenus();
-  assert(bits[FLAG_WEYARD_LALIVERO_ORDER_REQUEST]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&!moves);
-  Lalivero_EastSoldierAfterVenus();assert(bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]);
+  assert(!bits[FLAG_WEYARD_LALIVERO_ORDER_REQUEST]&&!bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&!moves);
+  bits[FLAG_WEYARD_LALIVERO_ORDER_REQUEST]=1; // partially completed legacy errand
+  Lalivero_EastSoldierAfterVenus();assert(!bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]);
+  bits[FLAG_WEYARD_LALIVERO_ORDER_COPY]=1;
+  Lalivero_WestSoldierAfterVenus();assert(!bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&!moves);
+  // Old saves already beyond farewell retain the original independent route.
+  bits[FLAG_IODEM_FAREWELL_SEEN]=1;
   Lalivero_WestSoldierAfterVenus();assert(bits[FLAG_WEYARD_LALIVERO_ORDER_REVOKED]&&moves==3);
   Lalivero_WestSoldierAfterVenus();assert(moves==3);
+
  }
 }
 return 0;}

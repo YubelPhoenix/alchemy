@@ -1,0 +1,85 @@
+{
+  "schema": 2,
+  "scope": "isolated synthetic level-35 party, blank cartridge, controller input, no user save",
+  "rom_sha256": "80f10023b965a8453c1af8515258c80a0c1d48e127315564088e5f73d18a8118",
+  "elf_sha256": "dd55f1bdf5a17b81ccc95c5792bdff6f703d56df5ab32b4e1ebd419622ef2aa3",
+  "report_sha256": [
+    "33245421550421c1c73f752d2ebd056dd11252a5cc2cd8b6aa5fe7b36a2126c2",
+    "54450eb7191f4ebc09c027817c17ec19d8bd821dab78e4b32557f87a1654ba00"
+  ],
+  "checkpoints": [
+    "entry",
+    "accepted",
+    "defeat",
+    "healed",
+    "retry-victory",
+    "blocked",
+    "capacity-cleared",
+    "before-save",
+    "reward-retry",
+    "duplicate-blocked",
+    "watch-reward",
+    "trade",
+    "after-save"
+  ],
+  "receipt_count": 57,
+  "battles": [
+    {
+      "checkpoint": "battle-request",
+      "formation": 400,
+      "ending": "defeat",
+      "sequence_result": -1,
+      "return_scene": 312
+    },
+    {
+      "checkpoint": "retry-battle-request",
+      "formation": 400,
+      "ending": "victory",
+      "sequence_result": 3,
+      "return_scene": 312
+    }
+  ],
+  "state_checks": {
+    "entry": {
+      "hp": 1,
+      "bombs": 29
+    },
+    "defeat": {
+      "sequence_result": -1,
+      "hp": 1,
+      "coins": 0,
+      "flags": {
+        "0xbb2": 0,
+        "0xbb3": 0,
+        "0xbb4": 0,
+        "0xbb5": 1,
+        "0xbb6": 0,
+        "0xbb7": 0,
+        "0xbb8": 0
+      }
+    },
+    "healed": {
+      "hp": 51
+    },
+    "retry-victory": {
+      "sequence_result": 3,
+      "coins": 72
+    },
+    "blocked": {
+      "bombs": 29
+    },
+    "capacity-cleared": {
+      "bombs": 27
+    },
+    "reward-retry": {
+      "bombs": 30
+    },
+    "duplicate-blocked": {
+      "bombs": 30
+    },
+    "after-save": {
+      "bombs": 28,
+      "coins": 142
+    }
+  }
+}

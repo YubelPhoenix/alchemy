@@ -3,6 +3,7 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "heart_campaign.h"
 
 // The window work's byte that marks a message window busy; it moved when the
 // international editions grew the work.
@@ -266,6 +267,20 @@ static void DebugBattle_RunAshfallDiagnostic(void) {
     GameFlag_ClearFar(FLAG_CHILDHOOD);
     DebugParty_LoadPreset(0);
     gSaveBlock.special = (s32)&ResourceId_SuhallaGateBackdrop;
+#if ASHFALL_DIAG_ENCOUNTER == FORMATION_ANOTHER_VALE || defined(ASHFALL_DIAG_JENNA)
+    {
+      // The prologue's party: Jenna alone, her Mars Djinn ready to summon.
+      s32 i;
+
+      DebugParty_LoadPreset(-1);
+      Party_AddMemberFar(JENNA);
+      Unit_LevelUpToFar(JENNA, 35);
+      for (i = 0; i < 4; i++)
+        Djinn_GiveFar(JENNA, 2, i);
+      Unit_CalculateFar(JENNA);
+      gSaveBlock.special = (s32)&ResourceId_ValeStormBackdrop;
+    }
+#endif
     GameFlag_SetFar(FLAG_DEBUG_BATTLE);
     Battle_Run(ASHFALL_DIAG_ENCOUNTER);
   }

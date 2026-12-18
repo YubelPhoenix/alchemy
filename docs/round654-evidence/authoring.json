@@ -1,0 +1,143 @@
+{
+  "donor": {
+    "source": "fab_rift_fractured",
+    "rect": [
+      11,
+      13,
+      3,
+      2
+    ],
+    "sha256": "a22da70f605370930c598be92d42359de7151a35247460821bfe404b2e4cc27a",
+    "art": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "blocked": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "overhead": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "edge_contacts": [],
+    "missing_art_cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "footprint_matches": false,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "target": [
+    13,
+    33
+  ],
+  "changed": [
+    [
+      1,
+      13,
+      33
+    ],
+    [
+      1,
+      14,
+      33
+    ],
+    [
+      1,
+      15,
+      33
+    ],
+    [
+      0,
+      13,
+      34
+    ],
+    [
+      1,
+      13,
+      34
+    ],
+    [
+      0,
+      14,
+      34
+    ],
+    [
+      1,
+      14,
+      34
+    ],
+    [
+      0,
+      15,
+      34
+    ],
+    [
+      1,
+      15,
+      34
+    ]
+  ],
+  "gallery_floor_before": 59,
+  "gallery_floor_after": 56
+}

@@ -140,3 +140,22 @@ def test_replay_refuses_a_route_behind_the_session():
     s = _fake_session(); s.run(100)
     with pytest.raises(hd.HeadlessError):
         s.replay_until([[50, 1]], 120)
+
+
+def test_native_pixel_replay_on_synthetic_cartridge(tmp_path):
+    """Real mGBA, synthetic ROM: same controller timeline and decoded pixels."""
+    import pytest
+    try: hd.host_path()
+    except FileNotFoundError: pytest.skip('headless host not built')
+    sys.path.insert(0,str(HERE.parent))
+    from ashfall_runner import visual_fingerprint
+    rom=tmp_path/'fixture.gba'; rom.write_bytes(test_rom())
+    with hd.HeadlessSession(rom,tmp_path/'live').start() as live:
+        live.run(30); live.press('RIGHT',0.1); live.press('A',0.1); live.run(20)
+        live.frame(tmp_path/'live.png'); frames=live.frames; timeline=live.timeline[:]
+        ram=live.gdb().read(0x02000000,6)
+    with hd.HeadlessSession(rom,tmp_path/'replay').start() as replay:
+        assert replay.replay_until(timeline,frames)==len(timeline)
+        replay.frame(tmp_path/'replay.png')
+        assert replay.gdb().read(0x02000000,6)==ram
+    assert visual_fingerprint(tmp_path/'live.png')==visual_fingerprint(tmp_path/'replay.png')

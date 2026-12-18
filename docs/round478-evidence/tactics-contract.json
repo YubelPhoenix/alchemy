@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "row": 172,
+  "expected_abilities": [
+    106,
+    4,
+    108,
+    1,
+    2,
+    165,
+    1,
+    4
+  ],
+  "parties": [
+    {
+      "label": "synthetic-level30-diagnostic",
+      "members": [
+        {
+          "name": "Isaac",
+          "level": 30,
+          "hp": 422,
+          "atk": 340,
+          "def": 207,
+          "agi": 130
+        },
+        {
+          "name": "Garet",
+          "level": 30,
+          "hp": 370,
+          "atk": 329,
+          "def": 156,
+          "agi": 117
+        },
+        {
+          "name": "Ivan",
+          "level": 30,
+          "hp": 222,
+          "atk": 189,
+          "def": 123,
+          "agi": 296
+        },
+        {
+          "name": "Mia",
+          "level": 30,
+          "hp": 314,
+          "atk": 229,
+          "def": 183,
+          "agi": 126
+        }
+      ]
+    }
+  ]
+}

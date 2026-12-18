@@ -1,0 +1,134 @@
+{
+  "name": "Round167 Aja courtyard optional supply negotiation and persistence",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      264,
+      408
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x96f",
+      "0xa1a"
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardAjaPalaceQuartermaster01",
+    "MsgWeyardAjaPalaceAja03"
+  ],
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "10": [
+            240,
+            408
+          ],
+          "11": [
+            240,
+            384
+          ]
+        },
+        "flags": {
+          "0xa1a": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10,
+        "flags": {
+          "0xa1a": 0
+        }
+      }
+    },
+    {
+      "shot": "negotiation-first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa1a": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.9,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa1a": 1
+        },
+        "actor_xz": {
+          "10": [
+            240,
+            408
+          ],
+          "11": [
+            240,
+            384
+          ]
+        }
+      }
+    },
+    {
+      "shot": "control-returned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa1a",
+          "0x950"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_BabiPalaceEntrance",
+        "flags": {
+          "0xa1a": 1,
+          "0x950": 1
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa1a": 1
+        }
+      }
+    }
+  ]
+}

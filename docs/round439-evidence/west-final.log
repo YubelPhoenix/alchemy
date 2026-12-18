@@ -1,0 +1,1 @@
+{"scenario": "R426 wider orchard west", "ok": false, "error": "walk_to did not reach (296,392) within 5: (283.0,392.0)"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

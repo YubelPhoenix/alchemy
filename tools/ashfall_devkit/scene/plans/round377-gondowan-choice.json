@@ -1,0 +1,30 @@
+{
+  "name": "R377_gondowan_choice",
+  "doc": "Existing scene branch excerpt; parent choreography, flag gates and battle code unchanged. Not an integrated replacement.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_FIRST_SOLDIER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_FIRST_SOLDIER",
+      "msg": "MsgWeyardGondowanRoute"
+    },
+    {
+      "ask": "ACTOR_FIRST_SOLDIER",
+      "msg": "MsgWeyardGondowanRouteChoice",
+      "yes": [
+        {
+          "say": "ACTOR_FIRST_SOLDIER",
+          "msg": "MsgWeyardGondowanNorth"
+        }
+      ],
+      "no": [
+        {
+          "say": "ACTOR_FIRST_SOLDIER",
+          "msg": "MsgWeyardGondowanSouth"
+        }
+      ]
+    }
+  ]
+}

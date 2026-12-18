@@ -1,0 +1,209 @@
+{
+  "name": "R253 inland loading approach",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      312,
+      344
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "near": [
+          312,
+          344,
+          3
+        ],
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "freight-approach-start"
+    },
+    {
+      "walk_to": [
+        344,
+        344
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          344,
+          344,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "former-timber-north"
+    },
+    {
+      "walk_to": [
+        360,
+        344
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          360,
+          344,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "former-timber-east"
+    },
+    {
+      "walk_to": [
+        376,
+        344
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          376,
+          344,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "reserved-edge"
+    },
+    {
+      "walk_to": [
+        376,
+        360
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          376,
+          360,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "loading-approach"
+    },
+    {
+      "walk_to": [
+        376,
+        344
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          376,
+          344,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "dockhand-east-return"
+    },
+    {
+      "walk_to": [
+        360,
+        344
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          360,
+          344,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "dockhand-north-return"
+    },
+    {
+      "walk_to": [
+        344,
+        344
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          344,
+          344,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "freight-return"
+    }
+  ]
+}

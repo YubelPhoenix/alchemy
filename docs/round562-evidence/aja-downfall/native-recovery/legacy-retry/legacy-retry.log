@@ -1,0 +1,1 @@
+{"scenario": "R562 Aja downfall legacy control", "ok": false, "error": "dialogue still open after max presses"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

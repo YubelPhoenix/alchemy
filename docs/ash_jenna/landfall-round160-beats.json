@@ -1,0 +1,90 @@
+{
+  "name": "KalayTolbiDocks_AshLandfallStaging",
+  "doc": "Round160: fixed dock arrival anchors; camera and reaction choreography only. Integrate with native warp, voice flags, portraits and caller-owned event wrapper.",
+  "map": "Field_Map106",
+  "actors": [
+    "ACTOR_DOCKS_ASH_DECOY",
+    "ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        360,
+        344
+      ]
+    },
+    {
+      "face": "ACTOR_DOCKS_ASH_DECOY",
+      "toward": "ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP",
+      "toward": "ACTOR_DOCKS_ASH_DECOY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DOCKS_ASH_DECOY",
+      "msg": "MsgWeyardAshDockBait"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "emote": "ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP",
+      "kind": "QUESTION"
+    },
+    {
+      "wait": 24
+    },
+    {
+      "anim": "ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP",
+      "name": "SHAKE_HEAD"
+    },
+    {
+      "say": "ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP",
+      "msg": "MsgWeyardAshDockWitnessResists"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP",
+      "frames": 8
+    },
+    {
+      "wait": 16
+    },
+    {
+      "face": "ACTOR_DOCKS_ASH_DECOY",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_DOCKS_ASH_DECOY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAshDockIsaac"
+    },
+    {
+      "wait": 20
+    },
+    {
+      "say": "ACTOR_DOCKS_ASH_DECOY",
+      "msg": "MsgWeyardAshDockThreat"
+    },
+    {
+      "wait": 18
+    },
+    {
+      "face": "ACTOR_DOCKS_ASH_DECOY",
+      "dir": "NORTH",
+      "frames": 8
+    },
+    {
+      "wait": 12
+    }
+  ]
+}

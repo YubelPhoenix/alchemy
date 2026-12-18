@@ -1,0 +1,218 @@
+{
+  "name": "R481 supply wing current relocated ledger contact and cache",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      104,
+      312
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f",
+      "0xb92",
+      "0xb93"
+    ],
+    "clear": [
+      "0xb9f"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "flags": {
+          "0xb93": 1,
+          "0xb9f": 0
+        }
+      }
+    },
+    {
+      "shot": "open-gate"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.4
+    },
+    {
+      "shot": "wing-entered"
+    },
+    {
+      "walk_to": [
+        104,
+        440
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        72,
+        432
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.16,
+      "wait": 0.4
+    },
+    {
+      "shot": "ledger-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "shot": "ledger"
+    },
+    {
+      "free": true,
+      "max": 22,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "walk_to": [
+        104,
+        440
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        104,
+        424
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        168,
+        424
+      ],
+      "tol": 8,
+      "budget": 100,
+      "map": "fab_gaol_service_lower",
+      "avoid": [
+        [
+          3,
+          27
+        ],
+        [
+          11,
+          26
+        ]
+      ]
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "cache"
+    },
+    {
+      "free": true,
+      "max": 22,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb9f": 1
+        },
+        "item_count": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "free": true,
+      "max": 22,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb9f": 1
+        },
+        "item_count": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa95",
+          "0xb8f",
+          "0xb92",
+          "0xb93",
+          "0xb9f"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "flags": {
+          "0xb9f": 1
+        },
+        "item_count": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "persisted"
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+ "status": "passed",
+ "evidence": "STATIC (collision model, tables, composite limits); native play is the runner scenario",
+ "maps": [
+  {
+   "spec": "eldermere",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 7
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [],
+     "reachable_cells": 987
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {
+      "bilibin_narrow": 1,
+      "bilibin_house": 1,
+      "bilibin_cottage": 1,
+      "vault_inn": 1,
+      "bilibin_shop": 1,
+      "vault_house": 1
+     },
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.176,
+      "occupied_share": 0.317,
+      "largest_open_square": 12,
+      "placements": 36,
+      "prefab_use": {
+       "bilibin_narrow": 1,
+       "bilibin_house": 1,
+       "bilibin_cottage": 1,
+       "tree_pair": 7,
+       "vault_inn": 1,
+       "bilibin_shop": 1,
+       "vault_house": 1,
+       "common_well": 1,
+       "grain_sacks": 1,
+       "stockade": 21
+      },
+      "mean_nearest_neighbour": 4.04,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      42,
+      34
+     ],
+     "metatiles": 261,
+     "metatile_limit": 4095,
+     "shapes": 13,
+     "shape_limit": 256,
+     "actors": 6,
+     "actor_limit": 24,
+     "composite": {
+      "tiles": 586,
+      "tile_limit": 1024,
+      "palette_rows": 14,
+      "palette_limit": 14,
+      "source_rows": 20,
+      "colour_merge_steps": 1,
+      "sources": [
+       "map_017",
+       "map_031"
+      ],
+      "animated_tiles": 0,
+      "animation_frames_in_sheet_d": 0,
+      "unresolved_tile_words": 0,
+      "rows_beyond_map_palette": 1
+     },
+     "note": "composite merged colours up to 1 GBA step(s) apart to fit 14 palette rows"
+    }
+   }
+  },
+  {
+   "spec": "eldermere_in01",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       7
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       14,
+       6
+      ]
+     ],
+     "reachable_cells": 49
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.326,
+      "occupied_share": 0.597,
+      "largest_open_square": 4,
+      "placements": 1,
+      "prefab_use": {
+       "room_hearth": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      18,
+      16
+     ],
+     "metatiles": 266,
+     "metatile_limit": 4095,
+     "shapes": 11,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "eldermere_in02",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       7
+      ]
+     ],
+     "reachable_cells": 67
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.347,
+      "occupied_share": 0.542,
+      "largest_open_square": 6,
+      "placements": 1,
+      "prefab_use": {
+       "room_hearth_wide": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      20,
+      19
+     ],
+     "metatiles": 281,
+     "metatile_limit": 4095,
+     "shapes": 12,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "eldermere_in03",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [],
+     "reachable_cells": 50
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.304,
+      "occupied_share": 0.622,
+      "largest_open_square": 4,
+      "placements": 1,
+      "prefab_use": {
+       "room_kitchen": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      18,
+      15
+     ],
+     "metatiles": 279,
+     "metatile_limit": 4095,
+     "shapes": 10,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "eldermere_in04",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       14,
+       4
+      ],
+      [
+       17,
+       4
+      ]
+     ],
+     "reachable_cells": 84
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.331,
+      "occupied_share": 0.696,
+      "largest_open_square": 3,
+      "placements": 1,
+      "prefab_use": {
+       "room_long": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      21,
+      16
+     ],
+     "metatiles": 293,
+     "metatile_limit": 4095,
+     "shapes": 6,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "eldermere_in05",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       5
+      ]
+     ],
+     "reachable_cells": 49
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.303,
+      "occupied_share": 0.66,
+      "largest_open_square": 3,
+      "placements": 1,
+      "prefab_use": {
+       "room_study": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      14,
+      17
+     ],
+     "metatiles": 238,
+     "metatile_limit": 4095,
+     "shapes": 10,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "eldermere_in06",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       7
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       14,
+       6
+      ]
+     ],
+     "reachable_cells": 49
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.326,
+      "occupied_share": 0.597,
+      "largest_open_square": 4,
+      "placements": 1,
+      "prefab_use": {
+       "room_hearth": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      18,
+      16
+     ],
+     "metatiles": 266,
+     "metatile_limit": 4095,
+     "shapes": 11,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  }
+ ],
+ "flags": {
+  "status": "passed",
+  "generated": 0,
+  "outside_owner_range": {},
+  "duplicate_values": {},
+  "duplicates": 0,
+  "note": "duplicates predating the generators are listed as a warning, not caused here"
+ },
+ "summary": {
+  "eldermere": [],
+  "eldermere_in01": [],
+  "eldermere_in02": [],
+  "eldermere_in03": [],
+  "eldermere_in04": [],
+  "eldermere_in05": [],
+  "eldermere_in06": []
+ }
+}

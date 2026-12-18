@@ -1,0 +1,14 @@
+ADVISORY resource_373.elf: 29504/32768 bytes, 3264 bytes free
+ADVISORY resource_39c.elf: 28908/32768 bytes, 3860 bytes free
+ADVISORY resource_3a8.elf: 30720/32768 bytes, 2048 bytes free
+ADVISORY resource_3bf.elf: 28828/32768 bytes, 3940 bytes free
+ADVISORY resource_3c8.elf: 30648/32768 bytes, 2120 bytes free
+ADVISORY resource_44f.elf: 30684/32768 bytes, 2084 bytes free
+ADVISORY resource_371.elf: 30616/32768 bytes, 2152 bytes free
+ADVISORY resource_373.elf: 29504/32768 bytes, 3264 bytes free
+ADVISORY resource_39c.elf: 28908/32768 bytes, 3860 bytes free
+ADVISORY resource_3a8.elf: 30720/32768 bytes, 2048 bytes free
+ADVISORY resource_3bf.elf: 28828/32768 bytes, 3940 bytes free
+ADVISORY resource_3c8.elf: 30648/32768 bytes, 2120 bytes free
+ADVISORY resource_44f.elf: 30684/32768 bytes, 2084 bytes free
+ADVISORY resource_371.elf: 30616/32768 bytes, 2152 bytes free

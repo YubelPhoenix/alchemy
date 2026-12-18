@@ -1,0 +1,78 @@
+{
+  "name": "R495 early solo defeat does not earn latch",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      312,
+      504
+    ],
+    "flags": [
+      "0xbb9",
+      "0xb93",
+      "0xbd0",
+      "0xbd1"
+    ],
+    "clear": [
+      "0xbd2",
+      "0xbd3",
+      "0xbd4",
+      "0xbd6"
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "challenge"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 419,
+        "flags": {
+          "0xbd2": 0,
+          "0xbd6": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 30
+    },
+    {
+      "wait": 3
+    },
+    {
+      "battle_checkpoint": "detention-defeat-entry"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 120,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd2": 0,
+          "0xbd3": 0,
+          "0xbd4": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-return"
+    }
+  ]
+}

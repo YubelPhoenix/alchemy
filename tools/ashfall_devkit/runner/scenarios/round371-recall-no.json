@@ -1,0 +1,102 @@
+{
+  "name": "R371 recall-no",
+  "note": "Diagnostic post-Venus save; tests the new eyewitness report, No choice, persistence, no duplicate report on return. No natural route claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      200,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0x8ed"
+    ],
+    "clear": [
+      "0xb39",
+      "0x8ee",
+      "0x8e6",
+      "0xaf1",
+      "0xb19",
+      "0x8e8",
+      "0x8eb",
+      "0xbcd"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 0,
+          "0xbcd": 0
+        },
+        "actor_xz": {
+          "27": [
+            176,
+            216
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.3,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb39": 1
+        }
+      },
+      "max": 65,
+      "wait": 1.1,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 65,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0xbcd": 0,
+          "0x8ee": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "deferred"
+    }
+  ]
+}

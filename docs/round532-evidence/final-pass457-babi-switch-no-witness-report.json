@@ -1,0 +1,310 @@
+{
+  "scenario": "Pass457 Truth Door refuses revealed switch without witness",
+  "rom_sha256": "54f0886001264d7f64b816bdd22ee7115facdc047dd88ff28607616b21beaa21",
+  "elf_sha256": "3d1a8a533bfe58fb42dd5f94ad094eb54f84c19f1a326384e4cc655103dc69b8",
+  "scenario_sha256": "c76bfee6ad8f356fb5986c0707144930a7ab88e6e0b6c4cb8cc19a7f8f996410",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiLighthouseStoneDoor",
+    "entrance": 2,
+    "xz": [
+      280,
+      280
+    ],
+    "flags": [
+      "0x8e2",
+      "0x89f",
+      "0x988"
+    ],
+    "clear": [
+      "0x989",
+      "0x985",
+      "0xac7"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x988": 1,
+            "0xac7": 0,
+            "0x989": 0,
+            "0x985": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x985": 0,
+          "0x988": 1,
+          "0x989": 0,
+          "0xac7": 0
+        },
+        "scene": 174,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 631,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 280.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.22,
+        "wait": 0.25
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "facing": 49152,
+          "near": [
+            280,
+            272,
+            6
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 174,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 659,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 268.49603271484375,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "L",
+        "hold": 0.25,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "UP",
+        "hold": 0.14,
+        "wait": 0.25
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "facing": 49152,
+          "near": [
+            280,
+            264,
+            6
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 174,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 786,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 263.0104675292969,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "switch-revealed"
+      },
+      "file": "switch-revealed.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "missing-witness"
+      },
+      "file": "missing-witness.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 40,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 10,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x989": 0,
+            "0x985": 0,
+            "0xac7": 0
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0x985": 0,
+          "0x989": 0,
+          "0xac7": 0
+        },
+        "scene": 174,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 965,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 263.0104675292969,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/scenarios/pass457-babi-switch-no-witness.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 174,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 280.0,
+    "y": 0.0,
+    "z": 280.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 422,
+    "ppMax": 87,
+    "hp": 422,
+    "pp": 87,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 10,
+    "state": {
+      "flags": {
+        "0x985": 0,
+        "0x989": 0,
+        "0xac7": 0
+      },
+      "scene": 174,
+      "entrance": 2,
+      "sequence_result": 0,
+      "frame": 965,
+      "x": 280.0,
+      "y": 0.0,
+      "z": 263.0104675292969,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 422,
+      "ppMax": 87,
+      "hp": 422,
+      "pp": 87,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "40c81afc7fd76b83558b28392ff6b0300271b00cec299c8e0365c504e4b024e5",
+    "inputs": 42
+  }
+}

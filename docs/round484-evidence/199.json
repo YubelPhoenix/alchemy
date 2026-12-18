@@ -1,0 +1,55 @@
+{
+  "town": "Alderwatch",
+  "row": 199,
+  "map": "alderwatch/village_hall",
+  "label": "Field_Alderwatch_hall",
+  "scenes": [
+    "AlderwatchHall"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    15,
+    15
+  ],
+  "edge_count": 56,
+  "edge_kinds": {
+    "blocked": 54,
+    "event": 2
+  },
+  "edge_nonblocked": [
+    {
+      "cell": [
+        9,
+        14
+      ],
+      "kind": "event",
+      "behavior": 1
+    },
+    {
+      "cell": [
+        10,
+        14
+      ],
+      "kind": "event",
+      "behavior": 1
+    }
+  ],
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 8,
+      "metatile": 65,
+      "why": "metatile 65 is walkable in 12/15 placements but blocked here",
+      "walkable_neighbours": 2
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 1
+  },
+  "status": "static-only"
+}

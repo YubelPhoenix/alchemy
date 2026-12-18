@@ -1,0 +1,118 @@
+{
+  "name": "R474 maintenance instrument footprint contact",
+  "map": "Field_FabObservatoryAscent",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryAscent",
+    "entrance": 1,
+    "xz": [
+      392,
+      232
+    ],
+    "flags": [
+      "0xcea",
+      "0xb94"
+    ],
+    "clear": [
+      "0xbd5"
+    ]
+  },
+  "probes": [
+    {
+      "name": "bench-front-left",
+      "from": [
+        20,
+        14
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    },
+    {
+      "name": "bench-front-right",
+      "from": [
+        21,
+        14
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    },
+    {
+      "name": "bench-corner-southwest",
+      "from": [
+        19,
+        14
+      ],
+      "dir": "NE",
+      "expect": "blocked"
+    },
+    {
+      "name": "bench-corner-southeast",
+      "from": [
+        22,
+        14
+      ],
+      "dir": "NW",
+      "expect": "blocked"
+    },
+    {
+      "name": "drive-front-left",
+      "from": [
+        27,
+        14
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    },
+    {
+      "name": "drive-front-right",
+      "from": [
+        28,
+        14
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    },
+    {
+      "name": "drive-corner-southwest",
+      "from": [
+        26,
+        14
+      ],
+      "dir": "NE",
+      "expect": "blocked"
+    },
+    {
+      "name": "drive-corner-southeast",
+      "from": [
+        29,
+        14
+      ],
+      "dir": "NW",
+      "expect": "blocked"
+    },
+    {
+      "name": "bench-east",
+      "from": [
+        22,
+        13
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    },
+    {
+      "name": "drive-west",
+      "from": [
+        26,
+        13
+      ],
+      "dir": "E",
+      "expect": "blocked"
+    }
+  ],
+  "navigation": "terrain-route",
+  "limits": {
+    "total_s": 90,
+    "probe_s": 8,
+    "presses": 6
+  }
+}

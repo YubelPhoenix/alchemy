@@ -13,9 +13,9 @@
 06857	MsgKalayInteriorsImAnAdultNowIDont	I'm old enough to\nwork and earn money.{page_break}I should be old enough\nto choose where I travel.{end_wait}
 06858	MsgKalayInteriorsIDontCareHowMySon	Let him call me unfair. I'd\nrather have an angry son\nthan no son at all.{end_wait}
 06859	MsgKalayInteriorsTheMostImportantSkillForA	A good merchant knows a\nfine blade from a poor one\nbefore he sets a price.{end_wait}
-06860	MsgKalayInteriorsMySonReceivedHisKnackFor	My son learned to bargain\nfrom Lord Hammet. Now he\ntries it on me at supper.{end_wait}
-06861	MsgKalayInteriorsTheMostImportantThingIsNot	Never cheat a customer.\nHammet taught me that.{page_break}People remember who\ntreated them fairly,\nand they come back.{end_wait}
-06862	MsgKalayInteriorsMySonIsVeryTightWith	My son counts every coin.{page_break}Even when I ask him to buy\ndinner, he wants to know\nwhat he'll get in return.{end_wait}
+06860	MsgKalayInteriorsMySonReceivedHisKnackFor	My son received his\nknack for business from\nLord Hammet.{end_wait}
+06861	MsgKalayInteriorsTheMostImportantThingIsNot	Hammet taught me never\nto cheat a customer.{page_break}A man who trusts me will\ncome back. That's worth\nmore than one big sale!{end_wait}
+06862	MsgKalayInteriorsMySonIsVeryTightWith	My son is very tight\nwith money, even when it\ncomes to me.{page_break}I feel like I am living\nwith a merchant...\nActually, he is one!{end_wait}
 06871	MsgKalayGoingTolbiAlso	Are you going to Tolbi too?{end_now}
 06874	MsgKalayInteriorsEveryoneIsGoingToTolbiTo	Everyone at the inn is\ntalking about Colosso.{page_break}It'll be strange\nwhen they all leave.{end_wait}
 06875	MsgKalayInteriorsIveSignedOnForATour	I've paid for\nthe Tolbi tour.{page_break}I've been saving\nall year. Now I can\nbarely keep still.{end_wait}

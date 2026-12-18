@@ -1,0 +1,6 @@
+   0.0s  camera pans to [400, 320]
+   0.0s  face ACTOR_WEYARD_AJA toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_AJA frames=8
+   0.0s  ACTOR_WEYARD_AJA says MsgAjaXianDuelWon
+   2.5s  ACTOR_WEYARD_AJA says MsgAjaXianDuelAfter
+about 5.0 s; ok

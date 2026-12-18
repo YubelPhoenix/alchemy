@@ -17,7 +17,7 @@
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
   "narrative_connections": "Blackmere, Forgotten Gaol, Mournhollow and Ossuary existing regional investigation; anonymity preserved.",
   "persistence": "Native report and 3 new flags persisted on Continue (diagnostic prior archive). ",
-  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review; Pass457 regional approaches: 22 native ground-art changes connect ration yard and west residential lanes, no behavior, shape, triggers, actors or rewards altered. Native final 826 clear lane and 828 connected ration yard round trip passed. Visual approval, natural arrival, theft/quest full chain and overall architecture open.; Pass458 revised workshop and depot interior furnishings and stock bays. Remaining rooms/exterior remain open.",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review; Pass457 regional approaches: 22 native ground-art changes connect ration yard and west residential lanes, no behavior, shape, triggers, actors or rewards altered. Native final 826 clear lane and 828 connected ration yard round trip passed. Visual approval, natural arrival, theft/quest full chain and overall architecture open.; Pass458 revised workshop and depot interior furnishings and stock bays. Remaining rooms/exterior remain open.; R493 native 16px west civic court, rearranged props and enclosed gate. 19 reachable raised flat cells; 6/6 entry anchors; no ordinary open edge. Artistic and full collision review still open.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -102,6 +102,12 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "Ashfall-Pass458-Blackmere-Interiors-Recovery.zip; docs/ashfall-pass458-blackmere-evidence.json"
+    },
+    {
+      "test": "R493 final ROM: stairs, five doors, theft/reconciliation/Continue and stock, 7 ledge/gate probes",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "round493-evidence/native; native-results.json; native-doors-results.json"
     }
   ],
   "visual_findings": [
@@ -119,6 +125,11 @@
       "finding": "Pass438 closes north road against visible stone wall, adds supply crates, bench and lantern and two residents; existing settlement still needs wider architectural review and full collision sweep.",
       "status": "open",
       "evidence": "Ashfall-Pass438-Native-Evidence.png; static before/after map renders"
+    },
+    {
+      "finding": "R493 matched Ashcol 38 remaining exterior candidates; full lighting, moving footage and artistic approval remain open",
+      "status": "open",
+      "evidence": "round493-evidence/ashcol-after.json"
     }
   ],
   "map_inventory": [

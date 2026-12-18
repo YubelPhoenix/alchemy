@@ -1,0 +1,285 @@
+{
+  "status": "passed",
+  "diff": {
+    "pixels": 430080,
+    "changed_pixels": 2246,
+    "max_channel_delta": 77,
+    "changed_bbox": [
+      96,
+      130,
+      559,
+      512
+    ]
+  },
+  "unplanned_changed_pixels": 0,
+  "ground_pixels_preserved": true,
+  "placements": [
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        6,
+        30
+      ],
+      "screen_at": [
+        6,
+        30
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        12,
+        29
+      ],
+      "screen_at": [
+        12,
+        29
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        4,
+        8
+      ],
+      "at": [
+        6,
+        9
+      ],
+      "screen_at": [
+        6,
+        9
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "review_sha256": "1beb56bff9d28da9823d81698afa1da2792777a736ae86bfe4ff60fa07397098"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        12,
+        13
+      ],
+      "screen_at": [
+        12,
+        13
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        4,
+        8
+      ],
+      "at": [
+        28,
+        8
+      ],
+      "screen_at": [
+        28,
+        8
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "review_sha256": "1beb56bff9d28da9823d81698afa1da2792777a736ae86bfe4ff60fa07397098"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        31,
+        17
+      ],
+      "at": [
+        33,
+        12
+      ],
+      "screen_at": [
+        33,
+        12
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "review_sha256": "04acf56619088e0651f664a00a3a6df43496cdc9cff8ef52a1b3fb7c7145ec50"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        34,
+        28
+      ],
+      "screen_at": [
+        34,
+        28
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    },
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        12,
+        20
+      ],
+      "at": [
+        34,
+        31
+      ],
+      "screen_at": [
+        34,
+        31
+      ],
+      "elevation": 0,
+      "solid": [
+        [
+          0,
+          0
+        ]
+      ],
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "review_sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5"
+    }
+  ]
+}

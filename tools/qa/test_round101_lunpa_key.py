@@ -20,9 +20,13 @@ def test_key_pickup_retains_actor_if_declined():
     body=section('lunpa_fortress.c','static void LunpaFortress_TakeCellKey(void) {','/// Where the patrolling pair')
     run_c(STUB+r'''
 #define Import_ActorSetPosition Actor_SetPosition
-#define Actor_ResetAndSetPositionInMode2(a,x,z) ((void)0)
+struct Actor {struct {int fixed;} x,z;int facing;};
+static struct Actor leader={{264},{868},32768};
+static struct Actor *Actor_GetById(int a){assert(a==ACTOR_PARTY_LEADER);return &leader;}
+static void Actor_ResetAndSetPositionInMode2(int a,int x,int z){assert(a==ACTOR_PARTY_LEADER);leader.x.fixed=x;leader.z.fixed=z;}
 #define Actor_WaitForMoveById(a) ((void)0)
-#define Actor_ArmCallback(a,b,c) ((void)0)
+static void Actor_ArmCallback(int a,int b,int c){assert(a==ACTOR_PARTY_LEADER&&c==0);leader.facing=b;}
+static void Actor_FaceActor(int a,int b,int c){assert(a==ACTOR_PARTY_LEADER&&b==ACTOR_UPPER_FLOOR_CELL_KEY&&c==0);leader.facing=49152;}
 #define Event_WaitFrames(a) ((void)0)
 #define Import_ActorSetAnimation(a,b) ((void)0)
 #define ItemDisplay_ShowItem(a,b) ((void)0)
@@ -30,7 +34,8 @@ static int PartyInventory_GiveItem(int i,int unused){assert(i==ITEM_CELL_KEY);he
 '''+body+r'''
 int main(void){(void)GameFlag_Get;(void)GameFlag_Clear;
 accepted=0;LunpaFortress_TakeCellKey();assert(!held&&!flags[0]&&!hidden);
-accepted=1;LunpaFortress_TakeCellKey();assert(held&&flags[0]&&hidden==1);return 0;}
+assert(leader.x.fixed==264&&leader.z.fixed==868&&leader.facing==49152);
+accepted=1;LunpaFortress_TakeCellKey();assert(held&&flags[0]&&hidden==1);assert(leader.z.fixed==792);return 0;}
 ''')
 
 def test_key_reentry_state_matrix():
@@ -45,4 +50,9 @@ def test_rescue_and_trigger_tables_unchanged():
     live=(ROOT/p).read_text()
     for a,b in [('static void LunpaFortress_FindHammet(void) {','static void LunpaFortress_TalkToDonpa(void) {'),('struct ActorTemplate gLunpaFortressUpperFloorActorTemplates[] = {','u32 gLunpaFortressGroundFloorDoorCells[] = {')]:
         def extract(s):return s[s.index(a):s.index(b,s.index(a))]
-        assert extract(old)==extract(live)
+        # R534 removes only the two phantom ground-floor step triggers.
+        expected = extract(old)
+        if a.startswith("struct ActorTemplate"):
+            expected = "".join(line for line in expected.splitlines(keepends=True)
+                if not ("MB_LUNPA_FORTRESS_FIRST_DOOR + 2" in line and "GROUND_FLOOR_DOOR_FLAG + 2" in line))
+        assert expected==extract(live)

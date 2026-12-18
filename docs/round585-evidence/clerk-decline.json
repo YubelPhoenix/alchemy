@@ -1,0 +1,86 @@
+{
+  "name": "R585 clerk decline",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereClerkHome",
+    "entrance": 1,
+    "xz": [
+      120,
+      152
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xae1"
+    ],
+    "clear": [
+      "0xae2",
+      "0xae3",
+      "0xb07",
+      "0xb3e",
+      "0xb3f"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "initial"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.85,
+      "times": 2
+    },
+    {
+      "shot": "choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "decline-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae2": 0,
+          "0xae3": 0,
+          "0xb3e": 0,
+          "0xb3f": 0
+        }
+      }
+    }
+  ]
+}

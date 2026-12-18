@@ -68,9 +68,16 @@ def derived_stats(base, elemental, equipment, djinn_records, class_record, lit):
     return stats,elements,bonus
 
 
-def generate(rom, symbols, raw, level=40, djinn=6, seed=457):
-    if not 30 <= level <= 55 or not 1 <= djinn <= 7:
-        raise ValueError('diagnostic range: level 30–55, 1–7 native Djinn per hero')
+def generate(rom, symbols, raw, level=40, djinn=6, seed=457, *, vault=False):
+    # Vault precedes Ivan joining the party. Use only the first Venus Djinni
+    # and modest starter-town equipment, never the endgame gear profile.
+    roster = HEROES[:2] if vault else HEROES
+    counts_by_member = (1, 0) if vault else (djinn,) * len(roster)
+    gear = ((0x10, 0x59, 0x7f),) * 2 if vault else GEAR
+    supplies = ((0xb4, 4),) if vault else SUPPLIES
+    if not ((5 <= level <= 7 and djinn == 1) if vault else
+            (30 <= level <= 55 and 1 <= djinn <= 7)):
+        raise ValueError('diagnostic range: Vault level 5–7, one Venus Djinni; otherwise level 30–55, 1–7 per hero')
     if len(raw) != 65536:
         raise ValueError('expected isolated 64 KiB cartridge')
     def record(name, row, size):
@@ -81,9 +88,12 @@ def generate(rom, symbols, raw, level=40, djinn=6, seed=457):
     sav = sp.Sav(raw)
     b = sav.buffer(0)
     sb = sp.SAVEBLOCK_OFF
-    if [i for i in range(8) if sp.flag_get(b, i)] != list(range(4)) or list(b[sb+0x1f8:sb+0x1fc]) != list(range(4)) or sp.flag_get(b, 0x20):
-        raise ValueError('require adult Isaac/Garet/Ivan/Mia in native order')
-    if any(sp.flag_get(b, 48+20*e+j) for e in range(4) for j in range(djinn, 20)):
+    if ([i for i in range(8) if sp.flag_get(b, i)] != list(range(len(roster))) or
+            list(b[sb+0x1f8:sb+0x1f8+len(roster)]) != list(range(len(roster))) or
+            sp.flag_get(b, 0x20)):
+        raise ValueError('require selected adult party in native order')
+    element_counts = {e: n for e, n in zip(ELEMENTS, counts_by_member)}
+    if any(sp.flag_get(b, 48+20*e+j) for e in range(4) for j in range(element_counts.get(e, 0), 20)):
         raise ValueError('would remove a previously earned Djinn; choose another base')
     rng = random.Random(seed)
     series = struct.unpack('<16i', record('gClass_SeriesByElements', 0, 64))
@@ -91,7 +101,8 @@ def generate(rom, symbols, raw, level=40, djinn=6, seed=457):
     # All selected Djinn are Set, so no recovery queue may survive the copy.
     b[sb+0x14:sb+0x118] = bytes(0x104)
     manifest = []
-    for unit, element in enumerate(ELEMENTS):
+    for unit, element in enumerate(ELEMENTS[:len(roster)]):
+        djinn = counts_by_member[unit]
         off = sb + 0x2c0 + unit*0x14c
         if b[off+0x128] != unit or b[off:off+15].split(b'\0')[0].decode() != HEROES[unit]:
             raise ValueError('base cartridge has unexpected unit identity')
@@ -134,13 +145,13 @@ def generate(rom, symbols, raw, level=40, djinn=6, seed=457):
                 if rec[2] == 6 or rec[3]&8:
                     retained.append(item)
         inv=[]; types=set()
-        for item in GEAR[unit]:
+        for item in gear[unit]:
             rec=record('gItem_DefinitionTable',item,0x2c)
             typ,flags,mask=rec[2],rec[3],struct.unpack_from('<H',rec,4)[0]
             if typ not in (1,2,3,4) or typ in types or flags&3 or not (mask&(1<<unit)):
                 raise ValueError(f'illegal equipment {item:#x} for {HEROES[unit]}')
             types.add(typ); inv.append(item|0x200)
-        for item,count in SUPPLIES:
+        for item,count in supplies:
             if not record('gItem_DefinitionTable',item,0x2c)[3]&0x10:
                 raise ValueError('supply is not stackable')
             inv.append(item|((count-1)<<11))
@@ -162,23 +173,25 @@ def generate(rom, symbols, raw, level=40, djinn=6, seed=457):
             sp.flag_put(b,48+20*element+j,1)
             sp.flag_put(b,128+20*element+j,0)
         manifest.append(dict(unit=unit,name=HEROES[unit],inherited_level=old,level=level,base_stats=base_stats,derived_stats=dict(hp=hp,pp=pp,attack=atk,defense=defense,agility=agi,luck=luck,hp_regen=hpregen,pp_regen=ppregen,turns=turns),class_id=cls,element_levels=levels,djinn_masks=masks,inventory=inv))
-    b[0x0c]=level; b[0x0d]=manifest[0]['class_id']; b[0x18:0x1c]=bytes([djinn]*4); b[0x22]=4*djinn
+    b[0x0c]=level; b[0x0d]=manifest[0]['class_id']
+    b[0x18:0x1c]=bytes(counts_by_member + (0,) * (4-len(roster)))
+    b[0x22]=sum(counts_by_member)
     stamp=sp.rom_build_stamp(rom,symbols['Resource_BuildStamp'])
     sp.stamp_diagnostic_buffer(b,stamp)
     sav.store(0,b)
     result=bytes(sav.d)
     if sp.Sav(result).buffer(0)!=b: raise ValueError('save sector round-trip failed')
-    return result, dict(classification='synthetic diagnostic inputs; NOT natural acquisition or balance approval',level=level,djinn_per_hero=djinn,seed=seed,rom_sha256=digest(rom),source_sha256=digest(raw),output_sha256=digest(result),party=manifest)
+    return result, dict(classification='synthetic diagnostic inputs; NOT natural acquisition or balance approval',level=level,djinn_per_hero=None if vault else counts_by_member[0],djinn_by_member=list(counts_by_member),seed=seed,rom_sha256=digest(rom),source_sha256=digest(raw),output_sha256=digest(result),party=manifest)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('rom','elf','base','out'): p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--level',type=int,default=40); p.add_argument('--djinn',type=int,default=6);p.add_argument('--seed',type=int,default=457)
+    p.add_argument('--level',type=int,default=40); p.add_argument('--djinn',type=int,default=6);p.add_argument('--seed',type=int,default=457); p.add_argument('--vault',action='store_true')
     a=p.parse_args()
     if a.out.exists(): raise ValueError('refuse to overwrite existing cartridge')
     symbols={x[2]:int(x[0],16) for line in subprocess.check_output(['nm',str(a.elf)],text=True).splitlines() if len(x:=line.split())==3}
-    data,report=generate(a.rom.read_bytes(),symbols,a.base.read_bytes(),a.level,a.djinn,a.seed)
+    data,report=generate(a.rom.read_bytes(),symbols,a.base.read_bytes(),a.level,a.djinn,a.seed,vault=a.vault)
     report['elf_sha256']=digest(a.elf.read_bytes())
     a.out.write_bytes(data); a.out.with_suffix('.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))

@@ -1,0 +1,550 @@
+{
+  "scenario": "R493 blackmere-ration-approach",
+  "rom_sha256": "5c3e28743964f37d1ddfae7a5b63a6ff01211363156a9ce8c1b34ed9a74eabe3",
+  "elf_sha256": "79f87a558f498119f3d6b6615e9467a4dd2bea4d51674689564c41068e487457",
+  "scenario_sha256": "2b98db144372e2b23cb2b8f12f734a290f1a4a5a9c377e10f8626c75d06d67cf",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      248,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Blackmere"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 136.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "central-street"
+      },
+      "file": "central-street.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          392,
+          136
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Blackmere",
+        "map": "map_editor_blackmere",
+        "avoid": [
+          [
+            200,
+            200
+          ],
+          [
+            296,
+            264
+          ],
+          [
+            216,
+            72
+          ],
+          [
+            264,
+            88
+          ],
+          [
+            376,
+            168
+          ]
+        ]
+      },
+      "route": {
+        "cells": 10,
+        "waypoints": [
+          [
+            392,
+            136
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 834,
+        "x": 387.76939392089844,
+        "y": 0.0,
+        "z": 136.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          248,
+          136
+        ],
+        [
+          231,
+          283,
+          136
+        ],
+        [
+          231,
+          317,
+          136
+        ],
+        [
+          231,
+          352,
+          136
+        ],
+        [
+          231,
+          380,
+          136
+        ],
+        [
+          231,
+          388,
+          136
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "ration-yard-approach"
+      },
+      "file": "ration-yard-approach.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "walk_to": [
+          392,
+          184
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Blackmere",
+        "map": "map_editor_blackmere",
+        "avoid": [
+          [
+            200,
+            200
+          ],
+          [
+            296,
+            264
+          ],
+          [
+            216,
+            72
+          ],
+          [
+            264,
+            88
+          ],
+          [
+            376,
+            168
+          ]
+        ]
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            392,
+            184
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 904,
+        "x": 387.76939392089844,
+        "y": 0.0,
+        "z": 179.06869506835938,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          388,
+          136
+        ],
+        [
+          231,
+          388,
+          171
+        ],
+        [
+          231,
+          388,
+          179
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "ration-yard-interior"
+      },
+      "file": "ration-yard-interior.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "walk_to": [
+          392,
+          136
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Blackmere",
+        "map": "map_editor_blackmere",
+        "avoid": [
+          [
+            200,
+            200
+          ],
+          [
+            296,
+            264
+          ],
+          [
+            216,
+            72
+          ],
+          [
+            264,
+            88
+          ],
+          [
+            376,
+            168
+          ]
+        ]
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            392,
+            136
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 985,
+        "x": 387.76939392089844,
+        "y": 0.0,
+        "z": 138.53843688964844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          388,
+          179
+        ],
+        [
+          231,
+          388,
+          149
+        ],
+        [
+          231,
+          388,
+          141
+        ],
+        [
+          231,
+          388,
+          139
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "walk_to": [
+          248,
+          136
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Blackmere",
+        "map": "map_editor_blackmere",
+        "avoid": [
+          [
+            200,
+            200
+          ],
+          [
+            296,
+            264
+          ],
+          [
+            216,
+            72
+          ],
+          [
+            264,
+            88
+          ],
+          [
+            376,
+            168
+          ]
+        ]
+      },
+      "route": {
+        "cells": 10,
+        "waypoints": [
+          [
+            248,
+            136
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1188,
+        "x": 252.08946228027344,
+        "y": 0.0,
+        "z": 138.1557159423828,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          388,
+          139
+        ],
+        [
+          231,
+          353,
+          138
+        ],
+        [
+          231,
+          319,
+          138
+        ],
+        [
+          231,
+          284,
+          138
+        ],
+        [
+          231,
+          259,
+          138
+        ],
+        [
+          231,
+          252,
+          138
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "near": [
+            248,
+            136,
+            7
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1188,
+        "x": 252.08946228027344,
+        "y": 0.0,
+        "z": 138.1557159423828,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "returned-to-street"
+      },
+      "file": "returned-to-street.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round493/native/blackmere-ration-approach/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 231,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 248.0,
+    "y": 0.0,
+    "z": 136.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {},
+      "scene": 231,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1188,
+      "x": 252.08946228027344,
+      "y": 0.0,
+      "z": 138.1557159423828,
+      "facing": 32768,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "8270590144a59879067cf3c40b1cb3304388f60fca8fa926cab6af89777063ce",
+    "inputs": 62
+  }
+}

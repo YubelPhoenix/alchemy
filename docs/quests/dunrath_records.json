@@ -1,0 +1,165 @@
+{
+  "id": "dunrath_records",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_varethia_hearing.inc",
+  "flags": [
+    "admitted",
+    "testimony",
+    "record",
+    "rewarded"
+  ],
+  "messages": {
+    "no_writ": "The court has no power here without its writ.",
+    "writ": "You have the court writ? The captain was ordered to burn the burial roster. I let the clerk hide below.",
+    "isaac_gate": "Who gave that order?",
+    "gate_reply": "Both seals bear the same date. That is why I let her live. Find her in the lower archive.",
+    "gate_again": "Find the clerk below. I will not report your visit.",
+    "clerk_locked": "I cannot trust a stranger with the last copy. Speak to the guard at the entrance.",
+    "clerk": "They recorded a second burial before the king died. I copied both dates. Neither claimant can explain them.",
+    "isaac_clerk": "Two burials for one king?",
+    "clerk_reply": "The captain has the original. Ask him about the bells. Tell him I did not destroy the copy.",
+    "clerk_again": "The original is with the captain. Do not lose my testimony.",
+    "captain_locked": "Bring the clerk here in word, not in chains. I will hear no claim without her testimony.",
+    "captain": "She kept the copy? Good. I have served both seals. Neither will hear what I saw in the crypt.",
+    "isaac_captain": "What happened there?",
+    "captain_reply": "The king lay dead. Then his own voice called from the sealed vault. The bells rang twice. I took the roster before they could burn it.",
+    "record": "Take the record to the court. The broken crown was carried to the old hollow. Find why it was divided.",
+    "reward": "Take this for the road. It is my pay, not the court's.",
+    "after": "I will keep the clerk safe. The old hollow holds the next answer."
+  },
+  "npcs": [
+    {
+      "name": "gate_guard",
+      "table": "sNorthroadDunrathCitadelF1Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "admitted"
+          },
+          "script": [
+            {
+              "say": "gate_again"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+          },
+          "script": [
+            {
+              "say": "writ"
+            },
+            {
+              "say_leader": "isaac_gate"
+            },
+            {
+              "say": "gate_reply"
+            },
+            {
+              "set": "admitted"
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "say": "no_writ"
+        }
+      ]
+    },
+    {
+      "name": "clerk",
+      "table": "sNorthroadDunrathCitadelF2Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "testimony"
+          },
+          "script": [
+            {
+              "say": "clerk_again"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "admitted"
+          },
+          "script": [
+            {
+              "say": "clerk"
+            },
+            {
+              "say_leader": "isaac_clerk"
+            },
+            {
+              "say": "clerk_reply"
+            },
+            {
+              "set": "testimony"
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "say": "clerk_locked"
+        }
+      ]
+    },
+    {
+      "name": "captain",
+      "table": "sNorthroadDunrathCitadelF3Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "rewarded"
+          },
+          "script": [
+            {
+              "say": "after"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "testimony"
+          },
+          "script": [
+            {
+              "say": "captain"
+            },
+            {
+              "say_leader": "isaac_captain"
+            },
+            {
+              "say": "captain_reply"
+            },
+            {
+              "say": "record"
+            },
+            {
+              "set": "record"
+            },
+            {
+              "say": "reward"
+            },
+            {
+              "give_coins": 120,
+              "once_flag": "rewarded"
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "say": "captain_locked"
+        }
+      ]
+    }
+  ]
+}

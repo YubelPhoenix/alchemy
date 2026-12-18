@@ -39,8 +39,9 @@ static void Event_OpenMessage(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v&&msg
 static int Event_AskYesNoWithActorAnimation(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v);return no;}
 static void VenusLighthouse_IsaacAnswers(void){assert(msg==MsgWeyardSurveyMysteryEvidence);isaac++;}
 static void VenusLighthouse_MysterySays(void){assert(msg==MsgWeyardSurveyMysteryReply);mystery++;}
-static void Event_ShowMessageThenWait(int a,int b,int c){assert(a==ACTOR_PARTY_LEADER&&!b&&c==2&&msg==MsgWeyardSurveyHeartEvidence);h++;}
-static void SuhallaDesert_HeartSays(void){assert(msg==MsgWeyardSurveyHeartReply);h++;}
+#define SPEAKER_WINDOW_BOTTOM_BAND 0xc000
+static void Event_ShowMessageThenWait(int a,int b,int c){assert(a==(ACTOR_PARTY_LEADER|0xc000)&&!b&&c==2&&msg==MsgWeyardSurveyHeartEvidence);h++;}
+static void SuhallaDesert_HeartSays(int framing){assert(framing==0xc000);assert(msg==MsgWeyardSurveyHeartReply);h++;}
 static void UmbralRift_Say(int m,int a){assert((ri==0&&a==ACTOR_PARTY_LEADER&&m==MsgWeyardSurveyRiftIsaac)||(ri==1&&a==ACTOR_RIFT_MYSTERY&&m==MsgWeyardSurveyRiftReply));ri++;}
 '''+ 'static void disclose(void){\n'+code+'}\nstatic void heart(void){\n'+heart+'}\nstatic void rift(void){\n'+rift+'}\n'+'''
 int main(void){for(int compared=0;compared<2;compared++)for(int shared=0;shared<2;shared++)for(no=0;no<2;no++)for(int returned=0;returned<2;returned++){

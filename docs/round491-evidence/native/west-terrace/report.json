@@ -1,0 +1,597 @@
+{
+  "scenario": "R491 west-terrace",
+  "rom_sha256": "d459c4ecdb0a05c6629b370a750dff5d76f58fdf83c58b1b12c096ff6bfa525d",
+  "elf_sha256": "01cb4b80b74f22703141d13154a5458b4ba5c5c9aae270965bc480310c965818",
+  "scenario_sha256": "e4f0550ac07da9c184047713d5dbe26d05552646bfb54eed8a5180598d008230",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "xz": [
+      152,
+      264
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "height": [
+            0,
+            2
+          ],
+          "scene": "SceneId_ForsakenParish"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 626,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "lower-memorial"
+      },
+      "file": "lower-memorial.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          152,
+          184
+        ],
+        "tol": 3,
+        "budget": 50,
+        "expect_scene": "SceneId_ForsakenParish"
+      },
+      "end": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 790,
+        "x": 152.0,
+        "y": 32.0,
+        "z": 186.8693389892578,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          245,
+          152,
+          264
+        ],
+        [
+          245,
+          152,
+          233
+        ],
+        [
+          245,
+          152,
+          212
+        ],
+        [
+          245,
+          152,
+          195
+        ],
+        [
+          245,
+          152,
+          188
+        ],
+        [
+          245,
+          152,
+          187
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "height": [
+            30,
+            34
+          ],
+          "scene": "SceneId_ForsakenParish"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 790,
+        "x": 152.0,
+        "y": 32.0,
+        "z": 186.8693389892578,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "walk_to": [
+          104,
+          184
+        ],
+        "tol": 3,
+        "budget": 50,
+        "expect_scene": "SceneId_ForsakenParish"
+      },
+      "end": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 876,
+        "x": 106.45440673828125,
+        "y": 32.0,
+        "z": 186.8693389892578,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          245,
+          152,
+          187
+        ],
+        [
+          245,
+          117,
+          187
+        ],
+        [
+          245,
+          109,
+          187
+        ],
+        [
+          245,
+          106,
+          187
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "walk_to": [
+          104,
+          232
+        ],
+        "tol": 3,
+        "budget": 50,
+        "expect_scene": "SceneId_ForsakenParish"
+      },
+      "end": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 959,
+        "x": 106.07168579101562,
+        "y": 32.0,
+        "z": 229.3260498046875,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          245,
+          106,
+          187
+        ],
+        [
+          245,
+          106,
+          219
+        ],
+        [
+          245,
+          106,
+          227
+        ],
+        [
+          245,
+          106,
+          229
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "height": [
+            30,
+            34
+          ],
+          "scene": "SceneId_ForsakenParish"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 959,
+        "x": 106.07168579101562,
+        "y": 32.0,
+        "z": 229.3260498046875,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "new-west-overlook"
+      },
+      "file": "new-west-overlook.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "walk_to": [
+          104,
+          184
+        ],
+        "tol": 3,
+        "budget": 50,
+        "expect_scene": "SceneId_ForsakenParish"
+      },
+      "end": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1042,
+        "x": 106.07168579101562,
+        "y": 32.0,
+        "z": 186.77481079101562,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          245,
+          106,
+          229
+        ],
+        [
+          245,
+          106,
+          197
+        ],
+        [
+          245,
+          106,
+          188
+        ],
+        [
+          245,
+          106,
+          187
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          152,
+          184
+        ],
+        "tol": 3,
+        "budget": 50,
+        "expect_scene": "SceneId_ForsakenParish"
+      },
+      "end": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1126,
+        "x": 149.610595703125,
+        "y": 32.0,
+        "z": 186.77481079101562,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          245,
+          106,
+          187
+        ],
+        [
+          245,
+          139,
+          187
+        ],
+        [
+          245,
+          147,
+          187
+        ],
+        [
+          245,
+          150,
+          187
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "walk_to": [
+          152,
+          264
+        ],
+        "tol": 3,
+        "budget": 50,
+        "expect_scene": "SceneId_ForsakenParish"
+      },
+      "end": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1288,
+        "x": 149.610595703125,
+        "y": 0.0,
+        "z": 261.69114685058594,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          245,
+          150,
+          187
+        ],
+        [
+          245,
+          150,
+          217
+        ],
+        [
+          245,
+          150,
+          238
+        ],
+        [
+          245,
+          150,
+          254
+        ],
+        [
+          245,
+          150,
+          260
+        ],
+        [
+          245,
+          150,
+          262
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "expect": {
+          "height": [
+            0,
+            2
+          ],
+          "scene": "SceneId_ForsakenParish"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 245,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1288,
+        "x": 149.610595703125,
+        "y": 0.0,
+        "z": 261.69114685058594,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "west-return"
+      },
+      "file": "west-return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round491/native/west-terrace/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 245,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 578,
+    "x": 152.0,
+    "y": 0.0,
+    "z": 264.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 12,
+    "state": {
+      "flags": {},
+      "scene": 245,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1288,
+      "x": 149.610595703125,
+      "y": 0.0,
+      "z": 261.69114685058594,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "a600aa83c7083dafd7e97cab56dde3f89ba5e3fc6696d86076dff20f4df34e5b",
+    "inputs": 76
+  }
+}

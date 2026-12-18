@@ -1,0 +1,65 @@
+{
+  "forward": {
+    "solvable": true,
+    "order": [
+      "north1",
+      "north2",
+      "north3"
+    ],
+    "unreachable": [],
+    "cast_positions": [
+      [
+        "f2",
+        18,
+        21
+      ],
+      [
+        "f2",
+        18,
+        20
+      ],
+      [
+        "f2",
+        18,
+        19
+      ]
+    ],
+    "states": 4
+  },
+  "without_move": {
+    "solvable": false,
+    "order": null,
+    "unreachable": [],
+    "states": 1,
+    "closed_cast_positions": 0
+  },
+  "original_route_without_move": {
+    "solvable": true,
+    "order": [],
+    "unreachable": [],
+    "cast_positions": [],
+    "states": 1
+  },
+  "reverse": {
+    "solvable": true,
+    "order": [
+      "south1",
+      "south2"
+    ],
+    "unreachable": [],
+    "cast_positions": [
+      [
+        "f2",
+        18,
+        19
+      ],
+      [
+        "f2",
+        18,
+        20
+      ]
+    ],
+    "states": 3
+  },
+  "scope": "static idealized actor destinations; native displacement and collision required"
+}

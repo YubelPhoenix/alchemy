@@ -12,4 +12,19 @@
 	.set import.Import_EventSetExitRequest, 1
 	.set import.Actor_OffsetPositionAndReset, 1
 	.set import.Sound_PlaySong, 1
+	.set import.Event_Start, 1
+	.set import.Event_End, 1
+	.set import.Actor_GetById, 1
+	.set import.Actor_SetSpeedParameters, 1
+	.set import.Actor_SetAngleToward, 1
+	.set import.Actor_SetPositionAndCommit, 1
+	.set import.Actor_WaitForMoveById, 1
+	.set import.Actor_ReleaseById, 1
+	.set import.FieldCamera_MoveWithinMapBounds, 1
+	.set import.FieldCamera_WaitForArrival, 1
+	.set import.FieldCamera_FollowActor, 1
+	.set import.Portrait_CloseWindow, 1
+	.set import.Import_ActorSetPosition, 1
+	.set import.Actor_ConfigureSpriteColor, 1
+	.set import.GameFlag_Clear, 1
 	.include "games/tbs/src/system/overlay.inc"

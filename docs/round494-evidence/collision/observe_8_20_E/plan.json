@@ -1,0 +1,43 @@
+{
+  "name": "R494 observe_8_20_E",
+  "map": "Field_EditorBlackmere",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "xz": [
+      120,
+      328
+    ]
+  },
+  "probes": [
+    {
+      "name": "observe_8_20_E",
+      "from": [
+        7,
+        20
+      ],
+      "dir": "E",
+      "expect": "observe",
+      "cls": "probable",
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "target": [
+        8,
+        20
+      ]
+    }
+  ],
+  "unplanned": [],
+  "limits": {
+    "total_s": 25,
+    "probe_s": 15,
+    "presses": 8
+  },
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav"
+}

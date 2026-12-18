@@ -1,0 +1,20 @@
+# Round 274 — Townforge two-tier neighborhoods and public spaces
+
+Base `9fa3f95441`. Author-directed toolchain-only hold. No changes to gameplay source, accepted maps, default donor libraries, Claude-owned content, or cinematic branches. No push or merge.
+
+## Implementation
+- Opt-in `organic_terrace`: separate upper/lower district lane networks, native Map Factory south-facing terrace operation, explicit nonoverlapping stair columns/treads, ground/screen margin for cliff art, protected stair throats and full lots. Reject unsupported height/geometry and insufficient tier depth. Existing flat organic and bands remain available. No legacy scatter on terraces pending reviewed height-aware furnishing. This is a single straight retaining wall, not freeform multi-tier terrain.
+- Both organic modes accept explicitly requested garden/courtyard lots with full prefab plus walking ring, reserved before building selection, route from the district network, whole-prefab placement and reserved space. Foreign scene triggers in nonbuilding donors require explicit authored solid replacement; the well donor contains behavior 90, replaced with solid collision at its four authored footprint cells. No imported native event or new gameplay flag. Whole-prefab footprint checks are structural, not complete-art recognition.
+- Map Factory `settlement_review.required_walk_cells` validates bounds and checks every exact required walking cell from the main entry. Adjacency alone is insufficient. Townforge forwards optional terrain review, including the empty opt-in contract.
+
+## Detached actual fixture
+`docs/round274-evidence/Terrace-Input.json` -> `townforge.Plan(...).build().exterior_spec()` -> `mapfab.Builder(...).build()` -> `mapfab.render` and `forge_qa.qa_spec`. Input uses existing R267 detached curated library; no production palette or map changed. 44x44, two elevations, two stair approaches, six buildings at six distinct entrance depths, four NPC anchors, garden and well courtyard. 52 exact ring cells reachable and reserved. All seven entrances including main gate, four NPCs and public rings reachable from main entrance; 1,638 static reachable cells. No incomplete-building flags. Either staircase alone serves upper district; blocking both isolates its returns. A deliberately blocked ring cell fails exact walking-cell review. Composite resource model: 391/1024 tiles, 12/14 palette rows, 237/4095 metatiles, 21/256 shapes.
+
+**Failed overall**: 169 undeclared open perimeter cells, maximum open square 16 vs 12 threshold, wall occupancy 8.6% vs 20% threshold. Actual render is visibly sparse, with straight retaining wall, an incomplete-looking garden donor margin, linear paths and no perimeter/furnishing. Paving donor retains nonflat/special-source flag even though repeated joins do not trigger heuristic; grass has no threshold flags. Three isolated walkable-region warnings. No attempt to clear these flags by lowering standards. Not a game map, not author visual acceptance, no ROM or native collision verification. Complete physical boundaries for elevated maps, terrain transitions, donor artwork integrity and elevation-aware outdoor furnishing remain open.
+
+## Tests
+- Final focused `python -m pytest -q tools/ashfall_devkit/map_factory/test_organic_terrace.py`: 5 passed (24.30 s), five new test functions.
+- Earlier combined `test_organic_terrace.py test_settlement_review.py`: 11 passed (24.51 s). Earlier initial flat/asset `test_neighborhood_assets.py`: 5 passed (22.16 s). These are overlapping checks, not 21 unique tests. Final broader run timed out (14 progress dots; no completion count); preserve incomplete evidence. No full CI or native verification claimed.
+- Tracker report --check returned successfully with no output. No change in tracker acceptance.
+
+Next: Assetforge screen/ground height-aware complete-object placement, donor contamination classification, functional outdoor furnishing. Elevated boundary generation and compact visual composition remain unresolved; revisit Townforge before release of content hold.

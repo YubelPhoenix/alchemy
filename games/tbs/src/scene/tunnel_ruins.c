@@ -96,6 +96,7 @@
 #include "songs.h"
 #include "audio_engine_symbols.h"
 #include "item_ids.h"
+#include "ashfall_lower_world.h"
 
 /// The actors of TunnelRuinsGreatStatue, in the order of its
 /// actor templates: two pairs of pillars to push or Move, three small pillars,
@@ -1499,6 +1500,68 @@ static void TunnelRuins_MarkPushPillarCells(void) {
       Actor_GetById(ACTOR_EAST_PILLAR_B)->z.fixed >> 20, 1, 1, MB_WALL);
 }
 
+/// The tunnel with no end, in the north wall of the long passage: the way to the
+/// world below (include/ashfall_lower_world.h). The doorway's cells are those of
+/// the sinking pillars' room, whose own exit behavior gives way to this one's.
+enum { LOWER_DOOR_COLUMN = 50, LOWER_DOOR_ROW = 23, MB_LOWER_DOOR = 19, MB_LOWER_DOOR_SEALED = 20 };
+static void TunnelRuins_DrawLowerDoor(void) {
+  MapGrid_CopyCells(45, 3, 3, 4, LOWER_DOOR_COLUMN - 1, LOWER_DOOR_ROW - 1);
+  MapGrid_CopyCells(45, 6, 1, 1, LOWER_DOOR_COLUMN + 1, LOWER_DOOR_ROW + 2);
+  /* The upper layer, 64 columns on: the glow of the wall's edge goes round it. */
+  MapGrid_CopyCellsTo(108, 3, LOWER_DOOR_COLUMN + 62, LOWER_DOOR_ROW - 1, 5, 2);
+  Field_SetMetatileBehaviorAt(0, PIXELS(LOWER_DOOR_COLUMN * 16 + 8),
+                              PIXELS(LOWER_DOOR_ROW * 16 + 24), MB_LOWER_DOOR);
+}
+/// The original finale's durable return milestone follows Sheba's fall.
+/// FLAG_VENUS_LIGHTHOUSE_LIT is transient on area changes; the discovery
+/// latch alone is not proof of campaign progress either.
+static s32 TunnelRuins_CanDescend(void) {
+  return GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED);
+}
+/// The wall opens the first time the party passes it after Venus.
+/// Reached by walking along the wall: metatile behavior 20.
+static void TunnelRuins_OpenLowerDoor(void) {
+  if (!TunnelRuins_CanDescend())
+    return;
+  Event_Start();
+  Sound_PlaySong(SE_STONE_RUMBLE);
+  MapGrid_SetScreenShake(PIXELS(1), 0, Q16_ONE);
+  Event_WaitFrames(50);
+  GameFlag_Set(FLAG_LOWER_WORLD_DOOR_OPEN);
+  TunnelRuins_DrawLowerDoor();
+  Sound_PlaySong(SE_HEAVY_IMPACT);
+  MapGrid_SetScreenShake(0, 0, 0);
+  Event_WaitFrames(30);
+  Event_End();
+}
+static void TunnelRuins_SetLowerDoor(void) {
+  s32 i;
+  /* Coming back up is leaving the world below. */
+  GameFlag_Clear(FLAG_LOWER_WORLD_PARTY_BELOW);
+  /* Legacy saves already below may return to the corridor outside the wall.
+   * Keep their discovery latch and ship, but do not reopen early. */
+  if (!TunnelRuins_CanDescend()) {
+    struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+    /* Old saves may have been made on the open stair's tiles, which are
+     * now solid. Move only that footprint to the original corridor. */
+    if (leader->x.part.pixel >= (LOWER_DOOR_COLUMN - 1) * 16 &&
+        leader->x.part.pixel < (LOWER_DOOR_COLUMN + 2) * 16 &&
+        leader->z.part.pixel >= (LOWER_DOOR_ROW - 1) * 16 &&
+        leader->z.part.pixel < LOWER_DOOR_ROW * 16 + 56) {
+      Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, 808, 448);
+    }
+    return;
+  }
+  if (GameFlag_Get(FLAG_LOWER_WORLD_DOOR_OPEN)) {
+    TunnelRuins_DrawLowerDoor();
+    return;
+  }
+  for (i = -1; i <= 1; i++)
+    Field_SetMetatileBehaviorAt(0, PIXELS((LOWER_DOOR_COLUMN + i) * 16 + 8),
+                                PIXELS(LOWER_DOOR_ROW * 16 + 56),
+                                MB_LOWER_DOOR_SEALED);
+}
+
 /// On entering a room: the puzzle as it was left, and the path the statue in
 /// Venus Lighthouse opened (FLAG_VENUS_LIGHTHOUSE_FIRST_PATH or _SECOND_PATH).
 /// Retreat leads back to
@@ -1637,6 +1700,11 @@ s32 TunnelRuins_Initialize(void) {
       Actor_GetById(ACTOR_SMALL_PILLAR_B)->update = UPDATE_BY_RELATIVE_DEPTH;
       Actor_GetById(ACTOR_SMALL_PILLAR_C)->update = UPDATE_BY_RELATIVE_DEPTH;
       Task_AddFrame(TunnelRuins_UpdateTrackedActor, TASK_PASS_FRAME);
+      break;
+    case TUNNEL_RUINS_GREAT_STATUE_LONG_PASSAGE_FROM_WHIRLWIND_ROOM:
+    case TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_NORTH:
+    case TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD:
+      TunnelRuins_SetLowerDoor();
       break;
     }
   } else {
@@ -1931,15 +1999,17 @@ struct SceneEntrance gTunnelRuinsGreatStatueEntrances[] = {
     {TUNNEL_RUINS_GREAT_STATUE_WHIRLWIND_ROOM_FROM_LONG_PASSAGE,
      CONDITION_ALWAYS, 568, 0, 872, FACING_SOUTH, 0, 368, 720, 608, 976, 0},
     {TUNNEL_RUINS_GREAT_STATUE_LONG_PASSAGE_FROM_WHIRLWIND_ROOM,
-     CONDITION_ALWAYS, 776, 0, 432, FACING_NORTH, 0, 688, 368, 928, 640, 0},
+     CONDITION_ALWAYS, 776, 0, 432, FACING_NORTH, 0, 688, 352, 928, 640, 0},
     {TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_NORTH,
-     CONDITION_ALWAYS, 840, 0, 608, FACING_NORTH, 0, 688, 368, 928, 640, 0},
+     CONDITION_ALWAYS, 840, 0, 608, FACING_NORTH, 0, 688, 352, 928, 640, 0},
     {TUNNEL_RUINS_GREAT_STATUE_COLUMNS_SOUTH_FROM_SINKING_PILLARS,
      CONDITION_ALWAYS, 744, 0, 792, FACING_SOUTH, 0, 688, 736, 928, 976, 0},
     {TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_SOUTHWEST,
      CONDITION_ALWAYS, 744, 0, 944, FACING_NORTH, 0, 688, 736, 928, 976, 0},
     {TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST,
      CONDITION_ALWAYS, 872, 0, 880, FACING_NORTH, 0, 688, 736, 928, 976, 0},
+    {TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD, CONDITION_ALWAYS, 808, 0, 408,
+     FACING_SOUTH, 0, 688, 352, 928, 640, 0},
     {SCENE_TABLE_END},
 };
 
@@ -2051,6 +2121,8 @@ u32 gTunnelRuinsExits[] = {
         TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST,
         TunnelRuinsLadyStatues,
         TUNNEL_RUINS_LADY_STATUES_FROM_TUNNEL_RUINS_GREAT_STATUE_SOUTHEAST),
+    SCENE_EXIT(TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD, LowerWorld,
+               LOWER_WORLD_FROM_FIRST + LOWER_PASSAGE),
     SCENE_EXITS(TunnelRuinsLadyStatues),
     SCENE_EXIT(TUNNEL_RUINS_LADY_STATUES_TO_TUNNEL_RUINS_GREAT_STATUE_NORTH,
                TunnelRuinsGreatStatue,
@@ -2202,6 +2274,8 @@ struct Trigger gTunnelRuinsGreatStatueTriggers[] = {
     {TRIGGER_EXIT, 16, CONDITION_ALWAYS, TUNNEL_RUINS_GREAT_STATUE_COLUMNS_SOUTH_TO_SINKING_PILLARS},
     {TRIGGER_EXIT, 17, CONDITION_ALWAYS, TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHWEST},
     {TRIGGER_EXIT, 18, CONDITION_ALWAYS, TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST},
+    {TRIGGER_EXIT, 19, CONDITION_ALWAYS, TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD},
+    {TRIGGER_STEP, 20, FLAG_LOWER_WORLD_DOOR_OPEN, EVENT(TunnelRuins_OpenLowerDoor)},
     {STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 23, CONDITION_ALWAYS, EVENT(TunnelRuins_JumpDownLedge)},
     {STEP_TRIGGER_WALKING_INTO(FACING_WEST), 23, CONDITION_ALWAYS,
         EVENT(TunnelRuins_HopWest)},

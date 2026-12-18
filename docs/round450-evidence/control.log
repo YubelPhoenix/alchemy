@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/capital_soundscape_probe.py", line 50, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/capital_soundscape_probe.py", line 13, in main
+    p.add_argument('--case',choices=('day','night','far','control','interior'),required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
+                                                                                                               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 724, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/mnt/data/r450/control'

@@ -1,0 +1,12 @@
+{
+  "name": "Northroad_CaerRefugeRelief",
+  "doc": "Local authored relief beat; Quest Factory owns native state, money, and alternate branch control.",
+  "map": "Field_FabCaerVarethIn06",
+  "actors": ["ACTOR_FIRST_PLACED", "ACTOR_PARTY_LEADER"],
+  "beats": [
+    {"face":"ACTOR_PARTY_LEADER","toward":"ACTOR_FIRST_PLACED"},
+    {"say":"ACTOR_FIRST_PLACED","msg":"MsgCaerRefugeNeed"},
+    {"say":"ACTOR_PARTY_LEADER","msg":"MsgCaerRefugeIsaac"},
+    {"ask":"ACTOR_FIRST_PLACED","msg":"MsgCaerRefugeOffer","yes":[{"say":"ACTOR_FIRST_PLACED","msg":"MsgCaerRefugeAccepted"}],"no":[{"say":"ACTOR_FIRST_PLACED","msg":"MsgCaerRefugeDecline"}]}
+  ]
+}

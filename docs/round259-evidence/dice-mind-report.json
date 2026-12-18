@@ -1,0 +1,237 @@
+{
+  "scenario": "Round259 dice-mind",
+  "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+  "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+  "scenario_sha256": "d95b1bd3746be6bc1f1659392fde3a7113078f2c645e39f1e6751086d41960e3",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_StuccoRoomsC",
+    "entrance": 10,
+    "xz": [
+      184,
+      116
+    ],
+    "flags": [
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa5c",
+      "0x950",
+      "0x962"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_StuccoRoomsC",
+          "actor_xz": {
+            "13": [
+              184,
+              104
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 137,
+        "entrance": 10,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 184.0,
+        "y": 0.0,
+        "z": 116.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "13": [
+          184.0,
+          104.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.35
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "L",
+        "hold": 0.3,
+        "wait": 3
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 137,
+        "entrance": 10,
+        "sequence_result": 0,
+        "frame": 801,
+        "x": 184.0,
+        "y": 0.0,
+        "z": 116.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "mind"
+      },
+      "file": "mind.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 12,
+        "wait": 0.9
+      },
+      "presses": 1
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 137,
+        "entrance": 10,
+        "sequence_result": 0,
+        "frame": 883,
+        "x": 184.0,
+        "y": 0.0,
+        "z": 116.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round259/dice-mind.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 137,
+    "entrance": 10,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 184.0,
+    "y": 0.0,
+    "z": 116.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 580,
+    "ppMax": 107,
+    "hp": 580,
+    "pp": 107,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 6,
+    "state": {
+      "flags": {},
+      "scene": 137,
+      "entrance": 10,
+      "sequence_result": 0,
+      "frame": 883,
+      "x": 184.0,
+      "y": 0.0,
+      "z": 116.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 580,
+      "ppMax": 107,
+      "hp": 580,
+      "pp": 107,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "da4df698dd5dbf0f546d1a61669f5b57ec3f8293fcd2c11046edc4e463ff8b8f",
+    "inputs": 38
+  }
+}

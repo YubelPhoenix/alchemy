@@ -1,0 +1,71 @@
+{
+  "map": 280,
+  "shrubs": [
+    [
+      17,
+      18
+    ],
+    [
+      31,
+      32
+    ]
+  ],
+  "phases": [
+    {
+      "phase": 0,
+      "pixels": 262,
+      "bbox": [
+        285,
+        299,
+        528,
+        536
+      ]
+    },
+    {
+      "phase": 1,
+      "pixels": 66,
+      "bbox": [
+        290,
+        299,
+        528,
+        528
+      ]
+    },
+    {
+      "phase": 2,
+      "pixels": 0,
+      "bbox": null
+    },
+    {
+      "phase": 3,
+      "pixels": 34,
+      "bbox": [
+        291,
+        299,
+        528,
+        527
+      ]
+    },
+    {
+      "phase": 4,
+      "pixels": 34,
+      "bbox": [
+        291,
+        299,
+        528,
+        527
+      ]
+    }
+  ],
+  "new_tiles": 7,
+  "new_metatiles": 4,
+  "metadata_invariant": true,
+  "base_exact": true,
+  "all_phase_pairs_verified": true,
+  "palette_unchanged": true,
+  "source_hashes": {
+    "map.txt": "66ba2eec17709c3279837779e85a14e2a272b5e94c5f5c3db893c07eb697640f",
+    "metatiles.tsv": "b8db6546dbec31b8b3581d54c5dc12209aa296ddcd924a4293afc0acbd13212a",
+    "tiles_b.png": "a1c6cb0f0c3ff3429e91fc71e486f3460900a3ede5e8e3fec3f72e13a1ad6a71"
+  }
+}

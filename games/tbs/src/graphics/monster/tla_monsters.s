@@ -15,3 +15,7 @@ Monster_TlaMummySprites:
 	.global Monster_TlaSkullMageSprites
 Monster_TlaSkullMageSprites:
 	.incbin "games/tbs/src/graphics/monster/tla_skull_mage.frames.lz"
+	.balign 4, 0
+	.global Monster_WiseOneSprites
+Monster_WiseOneSprites:
+	.incbin "games/tbs/src/graphics/monster/wise_one.frames.lz"

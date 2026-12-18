@@ -5,23 +5,26 @@ sys.path.insert(0,str(ROOT/'tools/qa/map_graphics'))
 import viewer
 class OssuaryGuardian(unittest.TestCase):
  def test_return_and_reward(self):
-  code=section('gaol.c','static void OssuaryGuardianReturn(void)','static void OssuaryVigilReward(void)')
+  code=section('gaol.c','static void OssuaryGuardianReturn(void)','/* The two revealed marks are sufficient. Retain compared saves. */')
   symbols=sorted(set(re.findall(r'(?:FLAG_\w+|MsgWeyardOssuary\w+)',code)))
   run_c('''#include <assert.h>
 #include <stdint.h>
 #include <string.h>
 typedef intptr_t s32;typedef uint16_t u16;typedef int16_t s16;
 static char SceneId_OssuaryVault,ResourceId_SolSanctumBackdrop;
-enum{ITEM_SPIRIT_ARMLET,ACTOR_PARTY_LEADER,ACTOR_SYSTEM_MAP,ENCOUNTER_ZONE_OSSUARY_GUARDIAN=119,FORMATION_OSSUARY_GUARDIAN=405,BATTLE_TYPE_SCRIPTED=3};
+enum{ITEM_SPIRIT_ARMLET,ACTOR_PARTY_LEADER,ACTOR_GARET,ACTOR_IVAN,ACTOR_MIA,ACTOR_SYSTEM_MAP,ENCOUNTER_ZONE_OSSUARY_GUARDIAN=119,FORMATION_OSSUARY_GUARDIAN=405,BATTLE_TYPE_SCRIPTED=3};
 '''+ 'enum{'+','.join(symbols)+',N};\n'+'''
-static int f[N],starts,ends,full,adds,attempts,msg,choice,asked,request,ok,after,defeat,type;
+#define FLAG_IN_PARTY(c) (N + (c))
+enum {GARET,IVAN,MIA};
+static int f[N+3],starts,ends,full,adds,attempts,msg,choice,asked,request,ok,after,defeat,type;
 static struct{int encounter,mode;}fw,*gFieldWork=&fw;
 static struct{int entrance,sequenceResult,special,battleMusic;}gSaveBlock;
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}static void GameFlag_Clear(int x){f[x]=0;}
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
 static void FieldMessage_Show(int m,int a){assert(a==1);msg=m;}
-static void Event_SetMessageId(int m){assert(m==MsgWeyardOssuaryGuardianChoice);}
-static void Event_OpenMessage(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v);}
+static void Event_SetMessageId(int m){msg=m;}
+static void Event_ShowMessageAndWait(int a,int v){assert(!v);}
+static void Event_OpenMessage(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v&&msg==MsgWeyardOssuaryGuardianChoice);}
 static int Event_AskYesNoWithActorAnimation(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v);asked++;return choice;}
 static int PartyInventory_Add(int i){assert(i==ITEM_SPIRIT_ARMLET);attempts++;if(full)return -1;adds++;return 0;}
 static void Field_RequestBattleFromEncounterTable(int z,int i){assert(z==119&&!i);request++;fw.encounter=ok?405:99;gSaveBlock.special=55;gSaveBlock.battleMusic=66;}

@@ -1,0 +1,23 @@
+{
+  "name": "Lalivero_AshJennaCodaReaction",
+  "doc": "Round176 reunion: acknowledge each other before the first exchange. Existing caller owns the event and conditional dialogue.",
+  "actors": [
+    "ACTOR_LALIVERO_ASH_JENNA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_LALIVERO_ASH_JENNA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 0
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_LALIVERO_ASH_JENNA",
+      "frames": 0
+    },
+    {
+      "wait": 12
+    }
+  ]
+}

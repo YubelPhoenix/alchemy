@@ -1,0 +1,497 @@
+[
+  {
+    "frame": "before.png",
+    "delta": 1238,
+    "bbox": [
+      136,
+      64,
+      175,
+      108
+    ]
+  },
+  {
+    "frame": "east-04.png",
+    "delta": 1238,
+    "bbox": [
+      136,
+      64,
+      175,
+      108
+    ]
+  },
+  {
+    "frame": "east-08.png",
+    "delta": 1238,
+    "bbox": [
+      135,
+      64,
+      174,
+      108
+    ]
+  },
+  {
+    "frame": "east-12.png",
+    "delta": 1238,
+    "bbox": [
+      132,
+      64,
+      171,
+      108
+    ]
+  },
+  {
+    "frame": "east-16.png",
+    "delta": 1222,
+    "bbox": [
+      129,
+      64,
+      168,
+      108
+    ]
+  },
+  {
+    "frame": "east-20.png",
+    "delta": 1185,
+    "bbox": [
+      125,
+      64,
+      164,
+      108
+    ]
+  },
+  {
+    "frame": "east-24.png",
+    "delta": 1089,
+    "bbox": [
+      122,
+      64,
+      161,
+      108
+    ]
+  },
+  {
+    "frame": "east-28.png",
+    "delta": 1004,
+    "bbox": [
+      118,
+      64,
+      157,
+      108
+    ]
+  },
+  {
+    "frame": "east-32.png",
+    "delta": 945,
+    "bbox": [
+      114,
+      64,
+      153,
+      108
+    ]
+  },
+  {
+    "frame": "east-36.png",
+    "delta": 951,
+    "bbox": [
+      110,
+      64,
+      149,
+      108
+    ]
+  },
+  {
+    "frame": "east-40.png",
+    "delta": 946,
+    "bbox": [
+      106,
+      64,
+      145,
+      108
+    ]
+  },
+  {
+    "frame": "east-44.png",
+    "delta": 928,
+    "bbox": [
+      102,
+      64,
+      141,
+      108
+    ]
+  },
+  {
+    "frame": "east-48.png",
+    "delta": 930,
+    "bbox": [
+      100,
+      64,
+      139,
+      108
+    ]
+  },
+  {
+    "frame": "hold-120.png",
+    "delta": 1238,
+    "bbox": [
+      136,
+      64,
+      175,
+      108
+    ]
+  },
+  {
+    "frame": "hold-240.png",
+    "delta": 1238,
+    "bbox": [
+      136,
+      64,
+      175,
+      108
+    ]
+  },
+  {
+    "frame": "hold-600.png",
+    "delta": 1238,
+    "bbox": [
+      136,
+      64,
+      175,
+      108
+    ]
+  },
+  {
+    "frame": "menu.png",
+    "delta": 0,
+    "bbox": null
+  },
+  {
+    "frame": "northeast-04.png",
+    "delta": 1238,
+    "bbox": [
+      133,
+      61,
+      172,
+      105
+    ]
+  },
+  {
+    "frame": "northeast-08.png",
+    "delta": 1238,
+    "bbox": [
+      132,
+      62,
+      171,
+      106
+    ]
+  },
+  {
+    "frame": "northeast-12.png",
+    "delta": 1238,
+    "bbox": [
+      131,
+      64,
+      170,
+      108
+    ]
+  },
+  {
+    "frame": "northeast-16.png",
+    "delta": 1238,
+    "bbox": [
+      129,
+      66,
+      168,
+      110
+    ]
+  },
+  {
+    "frame": "northeast-20.png",
+    "delta": 1238,
+    "bbox": [
+      127,
+      68,
+      166,
+      112
+    ]
+  },
+  {
+    "frame": "northeast-24.png",
+    "delta": 1237,
+    "bbox": [
+      124,
+      71,
+      163,
+      115
+    ]
+  },
+  {
+    "frame": "northeast-28.png",
+    "delta": 1226,
+    "bbox": [
+      122,
+      73,
+      161,
+      117
+    ]
+  },
+  {
+    "frame": "northeast-32.png",
+    "delta": 1221,
+    "bbox": [
+      119,
+      76,
+      158,
+      120
+    ]
+  },
+  {
+    "frame": "southwest-04.png",
+    "delta": 1218,
+    "bbox": [
+      115,
+      79,
+      154,
+      123
+    ]
+  },
+  {
+    "frame": "southwest-08.png",
+    "delta": 1217,
+    "bbox": [
+      115,
+      79,
+      154,
+      123
+    ]
+  },
+  {
+    "frame": "southwest-12.png",
+    "delta": 1231,
+    "bbox": [
+      117,
+      78,
+      156,
+      122
+    ]
+  },
+  {
+    "frame": "southwest-16.png",
+    "delta": 1238,
+    "bbox": [
+      119,
+      76,
+      158,
+      120
+    ]
+  },
+  {
+    "frame": "southwest-20.png",
+    "delta": 1238,
+    "bbox": [
+      121,
+      74,
+      160,
+      118
+    ]
+  },
+  {
+    "frame": "southwest-24.png",
+    "delta": 1238,
+    "bbox": [
+      124,
+      71,
+      163,
+      115
+    ]
+  },
+  {
+    "frame": "southwest-28.png",
+    "delta": 1238,
+    "bbox": [
+      126,
+      68,
+      165,
+      112
+    ]
+  },
+  {
+    "frame": "southwest-32.png",
+    "delta": 1238,
+    "bbox": [
+      129,
+      65,
+      168,
+      109
+    ]
+  },
+  {
+    "frame": "travel-east.png",
+    "delta": 963,
+    "bbox": [
+      98,
+      64,
+      137,
+      108
+    ]
+  },
+  {
+    "frame": "travel-northeast.png",
+    "delta": 1216,
+    "bbox": [
+      116,
+      79,
+      155,
+      123
+    ]
+  },
+  {
+    "frame": "travel-southwest.png",
+    "delta": 1238,
+    "bbox": [
+      132,
+      62,
+      171,
+      106
+    ]
+  },
+  {
+    "frame": "travel-start.png",
+    "delta": 1238,
+    "bbox": [
+      136,
+      64,
+      175,
+      108
+    ]
+  },
+  {
+    "frame": "travel-west.png",
+    "delta": 1238,
+    "bbox": [
+      132,
+      61,
+      171,
+      105
+    ]
+  },
+  {
+    "frame": "west-04.png",
+    "delta": 917,
+    "bbox": [
+      97,
+      64,
+      136,
+      108
+    ]
+  },
+  {
+    "frame": "west-08.png",
+    "delta": 917,
+    "bbox": [
+      97,
+      64,
+      136,
+      108
+    ]
+  },
+  {
+    "frame": "west-12.png",
+    "delta": 917,
+    "bbox": [
+      97,
+      64,
+      136,
+      108
+    ]
+  },
+  {
+    "frame": "west-16.png",
+    "delta": 943,
+    "bbox": [
+      99,
+      64,
+      138,
+      108
+    ]
+  },
+  {
+    "frame": "west-20.png",
+    "delta": 960,
+    "bbox": [
+      102,
+      64,
+      141,
+      108
+    ]
+  },
+  {
+    "frame": "west-24.png",
+    "delta": 992,
+    "bbox": [
+      105,
+      64,
+      144,
+      108
+    ]
+  },
+  {
+    "frame": "west-28.png",
+    "delta": 1072,
+    "bbox": [
+      109,
+      64,
+      148,
+      108
+    ]
+  },
+  {
+    "frame": "west-32.png",
+    "delta": 1152,
+    "bbox": [
+      113,
+      64,
+      152,
+      108
+    ]
+  },
+  {
+    "frame": "west-36.png",
+    "delta": 1223,
+    "bbox": [
+      117,
+      64,
+      156,
+      108
+    ]
+  },
+  {
+    "frame": "west-40.png",
+    "delta": 1238,
+    "bbox": [
+      121,
+      64,
+      160,
+      108
+    ]
+  },
+  {
+    "frame": "west-44.png",
+    "delta": 1238,
+    "bbox": [
+      124,
+      64,
+      163,
+      108
+    ]
+  },
+  {
+    "frame": "west-48.png",
+    "delta": 1238,
+    "bbox": [
+      128,
+      63,
+      167,
+      107
+    ]
+  }
+]

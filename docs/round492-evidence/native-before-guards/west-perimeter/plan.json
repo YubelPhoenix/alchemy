@@ -1,0 +1,35 @@
+{
+  "name": "R492 Alderwatch west-perimeter",
+  "map": "Field_Alderwatch_Exterior",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11"
+    ],
+    "xz": [
+      24,
+      600
+    ]
+  },
+  "probes": [
+    {
+      "name": "west-perimeter",
+      "from": [
+        1,
+        37
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

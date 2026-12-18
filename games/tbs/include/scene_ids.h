@@ -475,6 +475,8 @@ extern char SceneId_HollowRootsF2;
 extern char SceneId_HollowRootsF3;
 extern char SceneId_ObservatoryHall;
 extern char SceneId_ObservatorySummit;
+extern char SceneId_ObservatoryAscent;
+extern char SceneId_ObservatoryExterior;
 /// ★ Named from what the player sees: two caves under the desert, reached
 /// through its two cave mouths (its render)
 extern char SceneId_SuhallaDesertCaves;
@@ -609,12 +611,38 @@ extern char SceneId_NorthroadNytheraAccess;
 extern char SceneId_NorthroadNytheraReflection;
 extern char SceneId_NorthroadNytheraSpillway;
 extern char SceneId_NorthroadNytheraReceiver;
+extern char SceneId_NorthroadEldermere;
+extern char SceneId_NorthroadEldermereIn01;
+extern char SceneId_NorthroadEldermereIn02;
+extern char SceneId_NorthroadEldermereIn03;
+extern char SceneId_NorthroadEldermereIn04;
+extern char SceneId_NorthroadEldermereIn05;
+extern char SceneId_NorthroadEldermereIn06;
+extern char SceneId_NorthroadCaerVareth;
+extern char SceneId_NorthroadCaerVarethIn01;
+extern char SceneId_NorthroadCaerVarethIn02;
+extern char SceneId_NorthroadCaerVarethIn03;
+extern char SceneId_NorthroadCaerVarethIn04;
+extern char SceneId_NorthroadCaerVarethIn05;
+extern char SceneId_NorthroadCaerVarethIn06;
+extern char SceneId_NorthroadCaerVarethIn07;
+extern char SceneId_NorthroadCaerVarethIn08;
+extern char SceneId_NorthroadCaerVarethIn09;
+extern char SceneId_NorthroadDunrathCitadelF1;
+extern char SceneId_NorthroadDunrathCitadelF2;
+extern char SceneId_NorthroadDunrathCitadelF3;
+extern char SceneId_NorthroadHollowCrownF1;
+extern char SceneId_NorthroadHollowCrownF2;
+extern char SceneId_NorthroadSepulcherF1;
+extern char SceneId_NorthroadSepulcherF2;
 /// Ashfall: one past the last row of gScenes (field/scenes.s).
 extern char SceneId_Count;
 
 extern char SceneId_GaolIntake;
 extern char SceneId_GaolWard;
 extern char SceneId_GaolArchive;
+extern char SceneId_GaolServiceLower;
+extern char SceneId_GaolDetention;
 extern char SceneId_OssuaryGallery;
 extern char SceneId_Mournhollow;
 extern char SceneId_MournhollowRecords;
@@ -643,4 +671,6 @@ extern char SceneId_BlackmereClerkHome;
 extern char SceneId_Blackmere;
 extern char SceneId_BlackmereDepot;
 extern char SceneId_BlackmereHome;
+extern char SceneId_AnotherVale;
+extern char SceneId_LowerWorld;
 #endif

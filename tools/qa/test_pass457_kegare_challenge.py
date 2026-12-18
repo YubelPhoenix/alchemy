@@ -47,13 +47,16 @@ if(decision){SAY(MsgWeyardKegareChallengeDefer);SAY(MsgWeyardKegareMiaDefer);}
 else{
  if(met){SAY(MsgWeyardKegareChallengeReturn);}
  else{
-  if(HAS(FLAG_WEYARD_KEGARE_EARLY)){SAY(MsgWeyardEarlyKegareRecall);SAY(MsgWeyardEarlyKegareRecallMia);}
+  if(HAS(FLAG_KEGARE_ALTIN_GATE_WON)){SAY(HAS(FLAG_WEYARD_KEGARE_EARLY)?MsgKegareRoadOpening:MsgKegareAltinOnlyOpening);SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)&&HAS(FLAG_KEGARE_MOGALL_WON))?MsgKegareRoadMia:MsgKegareAltinOnlyMia);}
+  else if(HAS(FLAG_WEYARD_KEGARE_EARLY)){SAY(MsgWeyardKegareReunionOpening);SAY(MsgWeyardKegareReunionForest);}
   else if(HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)){SAY(MsgWeyardKegareTrustBattle);}
   else{SAY(MsgDarkKegareRise);SAY(MsgDarkKegareIsaac);}
-  SAY(MsgDarkKegareName);
+  if(HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)&&HAS(FLAG_JEZERA_KEGARE_LALIVERO_MET)){SAY(MsgJezeraKegareChallengeMia);SAY(MsgJezeraKegareChallengeKegare);}
+  SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_KEGARE_ALTIN_GATE_WON)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionName:MsgDarkKegareName);
   if(HAS(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)){SAY(MsgWeyardKegareLaliveroRecall);}
   if(HAS(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)){SAY(MsgWeyardKegareRouteMia);SAY(MsgWeyardKegareRouteAnswer);}
   if(HAS(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)){SAY(MsgWeyardKegareAltinMia);SAY(MsgWeyardKegareAltinAnswer);}
+  if(HAS(FLAG_KEGARE_SUHALLA_MET)){SAY(MsgKegareSuhallaMiaRecall);SAY(MsgKegareSuhallaAnswer);}
   if(HAS(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)){
    SAY(MsgWeyardKegareMedicineMia);SAY(MsgWeyardKegareMedicineAnswer);
    if(HAS(FLAG_WEYARD_ALTIN_SHOP_CLEARED)){SAY(MsgWeyardKegareMinerMia);SAY(MsgWeyardKegareMinerAnswer);}
@@ -63,7 +66,7 @@ else{
    if(HAS(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)){SAY(HAS(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS)?MsgWeyardKegareManifestMia:MsgWeyardKegareManifestNamed);SAY(MsgWeyardKegareManifestAnswer);}
    else{SAY(MsgWeyardKegareManifestUnrecorded);SAY(MsgWeyardKegareManifestUnrecordedAnswer);}
   }
-  SAY(MsgDarkKegareMiaRefutes);SAY(MsgDarkKegareThreatens);
+  SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_KEGARE_ALTIN_GATE_WON)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionMia:MsgDarkKegareMiaRefutes);SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_KEGARE_ALTIN_GATE_WON)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionThreat:MsgDarkKegareThreatens);
  }
  SAY(MsgDarkKegareMiaResolves);SAY(MsgDarkKegareIsaacReady);
 }
@@ -72,7 +75,7 @@ assert(count==n);assert(!memcmp(logbuf,expected,n*sizeof(int)));
 ''')
 
 def test_direct_attack_only_prioritizes_living_sealed_mia():
-    p=ROOT/'games/tbs/src/battle/battle/boss_ai.c';s=p.read_text();code=s[s.index('  // The campaign double follows'):s.index('  // Lalivero Kegare tries')]
+    p=ROOT/'games/tbs/src/battle/battle/boss_ai.c';s=p.read_text();code=s[s.index('  // The campaign double follows'):s.index('  // Kegare tries')]
     run_c('''#include <assert.h>
 typedef int s32;
 enum{ENEMY_ID_FIRST=8,ENEMY_ROW_KEGARE_CAMPAIGN=170,ALLY_MAX=7,MIA=3,ABILITY_FORMULA_MASK=15,ABILITY_FORMULA_ATTACK=3,ABILITY_EFFECT_DRAIN_PP=1,ABILITY_EFFECT_SEAL=2,BOSS_AIM_STOCK=-1};

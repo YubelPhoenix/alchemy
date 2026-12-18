@@ -1,0 +1,34 @@
+{
+ "solvable": true,
+ "order": [
+  "ledger",
+  "roster",
+  "victory_and_latch",
+  "rescue"
+ ],
+ "unreachable": [],
+ "cast_positions": [
+  [
+   "lower",
+   7,
+   29
+  ],
+  [
+   "lower",
+   35,
+   29
+  ],
+  [
+   "lower",
+   19,
+   31
+  ],
+  [
+   "lower",
+   9,
+   11
+  ]
+ ],
+ "states": 6,
+ "evidence": "STATIC (collision model; heights not modelled)"
+}

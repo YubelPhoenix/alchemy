@@ -1,0 +1,112 @@
+{
+  "name": "Northroad_DunrathDeparture",
+  "doc": "Below Weyard the rescued prisoner can leave on request; on the surface he waits for dusk. Warder remains at post to cover departure and preserve reward eligibility.",
+  "map": "Field_FabDunrathCitadelF3",
+  "scene": "SceneId_NorthroadDunrathCitadelF3",
+  "actors": [
+    "ACTOR_DUNRATH_PRISONER",
+    "ACTOR_DUNRATH_WARDER",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_DUNRATH_PRISONER_DEPARTED",
+  "beats": [
+    {
+      "camera": [
+        648,
+        548
+      ]
+    },
+    {
+      "walk": "ACTOR_DUNRATH_PRISONER",
+      "to": [
+        648,
+        520
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_DUNRATH_PRISONER",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_DUNRATH_PRISONER",
+      "msg": "MsgDunrathDeparturePrisoner"
+    },
+    {
+      "face": "ACTOR_DUNRATH_WARDER",
+      "toward": "ACTOR_DUNRATH_PRISONER"
+    },
+    {
+      "say": "ACTOR_DUNRATH_WARDER",
+      "msg": "MsgDunrathDepartureWarder"
+    },
+    {
+      "camera": {
+        "follow": "ACTOR_DUNRATH_PRISONER"
+      }
+    },
+    {
+      "walk": "ACTOR_DUNRATH_PRISONER",
+      "to": [
+        648,
+        600
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_DUNRATH_PRISONER",
+      "to": [
+        456,
+        600
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_DUNRATH_PRISONER",
+      "to": [
+        456,
+        616
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_DUNRATH_PRISONER",
+      "to": [
+        424,
+        616
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_DUNRATH_PRISONER",
+      "to": [
+        424,
+        664
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_DUNRATH_PRISONER",
+      "to": [
+        408,
+        664
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_DUNRATH_PRISONER",
+      "to": [
+        408,
+        680
+      ],
+      "speed": 2
+    },
+    {
+      "camera": "leader"
+    },
+    {
+      "wait": 60
+    }
+  ],
+  "movement": "routed"
+}

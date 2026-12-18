@@ -1,0 +1,94 @@
+{
+  "name": "R351 Suhalla callback witness 1",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      136,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0x962",
+      "0xa1a",
+      "0xbaf"
+    ],
+    "clear": [
+      "0xa1b",
+      "0x89f",
+      "0x9b8",
+      "0xa38"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "17": [
+            152,
+            248
+          ],
+          "18": [
+            168,
+            248
+          ]
+        },
+        "flags": {
+          "0xbaf": 1,
+          "0xa1b": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 17
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa1b": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.9,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbaf": 1,
+          "0xa1b": 1
+        }
+      }
+    },
+    {
+      "shot": "after"
+    }
+  ]
+}

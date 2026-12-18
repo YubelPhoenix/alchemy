@@ -1,0 +1,9 @@
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_KEGARE_BEFORE_VENUS
+   0.0s  face ACTOR_KEGARE_BEFORE_VENUS toward=ACTOR_PARTY_LEADER
+   0.0s  ACTOR_KEGARE_BEFORE_VENUS says MsgKegareRoadOpening
+   2.5s  ACTOR_MIA says MsgKegareRoadMia
+   5.0s  ACTOR_KEGARE_BEFORE_VENUS says MsgWeyardKegareReunionName
+   7.5s  ACTOR_KEGARE_BEFORE_VENUS says MsgWeyardKegareReunionThreat
+  10.0s  ACTOR_MIA says MsgDarkKegareMiaResolves
+  12.5s  ACTOR_PARTY_LEADER says MsgDarkKegareIsaacReady
+about 15.0 s; ok

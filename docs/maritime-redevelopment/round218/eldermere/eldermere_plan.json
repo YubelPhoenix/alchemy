@@ -1,0 +1,319 @@
+{
+  "id": "eldermere",
+  "note": "Varethia inland farming village candidate; native local scene, no public overworld link until Claude coordinates regional geography.",
+  "maps": [
+    "eldermere.json",
+    "eldermere_in01.json",
+    "eldermere_in02.json",
+    "eldermere_in03.json",
+    "eldermere_in04.json",
+    "eldermere_in05.json",
+    "eldermere_in06.json"
+  ],
+  "scenes": {
+    "id": "eldermere",
+    "family": {
+      "prefix": "Northroad",
+      "scene_file": "games/tbs/src/scene/northroad.c",
+      "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+      "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+    },
+    "messages": {
+      "eldermere_residential_0": "We sowed before the seals changed. The new steward wants a second harvest tax.",
+      "eldermere_residential_1": "My sister went to Caer Vareth to plead our case. Her letters stopped.",
+      "eldermere_commercial_2": "Veylan needs our grain, but the road patrol takes a sack from every cart.",
+      "eldermere_commercial_3": "Two claimants send orders under the same crown. Which one do we obey?",
+      "eldermere_maritime_4": "The miller kept a copy of the first levy. That is why the patrol watches him.",
+      "eldermere_maritime_5": "Father hides the seed grain beneath the hearth. He says spring cannot wait for kings.",
+      "eldermere_in01": "The old king signed this deed. The steward says it no longer counts.",
+      "eldermere_in02": "I sew new coats for the children. The winter does not care who wears the crown.",
+      "eldermere_in03": "They took my brother to Dunrath. His crime was refusing a second levy.",
+      "eldermere_in04": "I have a bed for anyone who comes here hungry, even a soldier.",
+      "eldermere_in05": "I keep the seed grain separate. Without it there is no spring crop.",
+      "eldermere_in06": "Once the bells marked planting day. Now they ring when the patrol comes."
+    },
+    "scenes": [
+      {
+        "name": "NorthroadEldermere",
+        "map": "eldermere",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 24,
+            "z": 488,
+            "facing": "EAST"
+          },
+          {
+            "id": 2,
+            "x": 88,
+            "z": 264,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 3,
+            "x": 232,
+            "z": 280,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 4,
+            "x": 424,
+            "z": 264,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 5,
+            "x": 264,
+            "z": 456,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 6,
+            "x": 392,
+            "z": 472,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 7,
+            "x": 600,
+            "z": 456,
+            "facing": "SOUTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 2,
+            "to": "NorthroadEldermereIn01",
+            "entrance": 1
+          },
+          {
+            "id": 3,
+            "to": "NorthroadEldermereIn02",
+            "entrance": 1
+          },
+          {
+            "id": 4,
+            "to": "NorthroadEldermereIn03",
+            "entrance": 1
+          },
+          {
+            "id": 5,
+            "to": "NorthroadEldermereIn04",
+            "entrance": 1
+          },
+          {
+            "id": 6,
+            "to": "NorthroadEldermereIn05",
+            "entrance": 1
+          },
+          {
+            "id": 7,
+            "to": "NorthroadEldermereIn06",
+            "entrance": 1
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 504,
+            "z": 296,
+            "say": "eldermere_residential_0"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_WITH_PONYTAIL",
+            "x": 152,
+            "z": 296,
+            "say": "eldermere_residential_1"
+          },
+          {
+            "sprite": "SPRITE_MAN_IN_GREEN_SHIRT",
+            "x": 296,
+            "z": 504,
+            "say": "eldermere_commercial_2"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_APRON",
+            "x": 56,
+            "z": 504,
+            "say": "eldermere_commercial_3"
+          },
+          {
+            "sprite": "SPRITE_MAN_WITH_GLASSES",
+            "x": 472,
+            "z": 488,
+            "say": "eldermere_maritime_4"
+          },
+          {
+            "sprite": "SPRITE_YOUNG_MAN_WITH_BROWN_HAIR",
+            "x": 536,
+            "z": 488,
+            "say": "eldermere_maritime_5"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadEldermereIn01",
+        "map": "eldermere_in01",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 88,
+            "z": 216,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadEldermere",
+            "entrance": 2
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 184,
+            "z": 104,
+            "say": "eldermere_in01"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadEldermereIn02",
+        "map": "eldermere_in02",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 88,
+            "z": 264,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadEldermere",
+            "entrance": 3
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 184,
+            "z": 104,
+            "say": "eldermere_in02"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadEldermereIn03",
+        "map": "eldermere_in03",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 200,
+            "z": 200,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadEldermere",
+            "entrance": 4
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 184,
+            "z": 88,
+            "say": "eldermere_in03"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadEldermereIn04",
+        "map": "eldermere_in04",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 168,
+            "z": 216,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadEldermere",
+            "entrance": 5
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 152,
+            "z": 88,
+            "say": "eldermere_in04"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadEldermereIn05",
+        "map": "eldermere_in05",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 88,
+            "z": 232,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadEldermere",
+            "entrance": 6
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 72,
+            "z": 120,
+            "say": "eldermere_in05"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadEldermereIn06",
+        "map": "eldermere_in06",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 88,
+            "z": 216,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadEldermere",
+            "entrance": 7
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 184,
+            "z": 104,
+            "say": "eldermere_in06"
+          }
+        ]
+      }
+    ]
+  },
+  "owner": "gpt"
+}

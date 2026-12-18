@@ -1,0 +1,18 @@
+[
+  {
+    "label": "before",
+    "clock": 30246,
+    "scene": 295,
+    "talk": null,
+    "x": 136.0,
+    "z": 108.0
+  },
+  {
+    "label": "first",
+    "clock": 30252,
+    "scene": 295,
+    "talk": null,
+    "x": 136.0,
+    "z": 104.52056884765625
+  }
+]

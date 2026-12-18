@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "R286 environment controls",
+  "stages": [
+    {
+      "id": "environment",
+      "depends_on": [],
+      "check": {
+        "kind": "environment",
+        "plan": "docs/round286-evidence/Environment-Manifest.json"
+      }
+    },
+    {
+      "id": "negative",
+      "depends_on": [],
+      "check": {
+        "kind": "environment",
+        "plan": "docs/round286-evidence/Negative-Manifest.json"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "environment",
+        "negative"
+      ],
+      "gate": "native"
+    },
+    {
+      "id": "visual",
+      "depends_on": [
+        "native"
+      ],
+      "gate": "visual"
+    },
+    {
+      "id": "author",
+      "depends_on": [
+        "visual"
+      ],
+      "gate": "author"
+    }
+  ]
+}

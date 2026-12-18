@@ -1,0 +1,9630 @@
+{
+  "rom_sha256": "7b4513846ba7ea17acab5f16679958854ac34333cbdbb0cebe2b7a27483bcd07",
+  "elf_sha256": "412e3b81ec42ddc08e463bae352f6abc0959e3b39f8aef48f592516184bcaddb",
+  "ordinary_inputs": true,
+  "samples": [
+    {
+      "at": 3360,
+      "round_flags": 0,
+      "shell": {
+        "frame": 255,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 255,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3363,
+      "round_flags": 0,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 2,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3378,
+      "round_flags": 0,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 4,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3393,
+      "round_flags": 0,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3408,
+      "round_flags": 0,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3423,
+      "round_flags": 0,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3441,
+      "round_flags": 0,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3456,
+      "round_flags": 0,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3468,
+      "round_flags": 0,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3483,
+      "round_flags": 0,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3498,
+      "round_flags": 0,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3513,
+      "round_flags": 0,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3528,
+      "round_flags": 0,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3543,
+      "round_flags": 0,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3558,
+      "round_flags": 0,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3585,
+      "round_flags": 0,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3600,
+      "round_flags": 0,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3615,
+      "round_flags": 0,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3630,
+      "round_flags": 0,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3645,
+      "round_flags": 0,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3651,
+      "round_flags": 0,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3654,
+      "round_flags": 0,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3657,
+      "round_flags": 0,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3663,
+      "round_flags": 0,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3666,
+      "round_flags": 0,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3669,
+      "round_flags": 0,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3675,
+      "round_flags": 0,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3678,
+      "round_flags": 0,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3681,
+      "round_flags": 0,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3687,
+      "round_flags": 0,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3690,
+      "round_flags": 0,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3693,
+      "round_flags": 0,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3699,
+      "round_flags": 0,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3702,
+      "round_flags": 0,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3705,
+      "round_flags": 0,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3711,
+      "round_flags": 0,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3714,
+      "round_flags": 0,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3717,
+      "round_flags": 0,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3723,
+      "round_flags": 0,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3726,
+      "round_flags": 0,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3732,
+      "round_flags": 0,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3747,
+      "round_flags": 0,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3759,
+      "round_flags": 0,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3774,
+      "round_flags": 1,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3777,
+      "round_flags": 1,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3792,
+      "round_flags": 1,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3807,
+      "round_flags": 1,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3822,
+      "round_flags": 1,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3837,
+      "round_flags": 1,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3852,
+      "round_flags": 1,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3867,
+      "round_flags": 1,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3882,
+      "round_flags": 1,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3897,
+      "round_flags": 1,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3912,
+      "round_flags": 1,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3927,
+      "round_flags": 1,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3942,
+      "round_flags": 1,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3969,
+      "round_flags": 1,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3984,
+      "round_flags": 1,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 3999,
+      "round_flags": 1,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4014,
+      "round_flags": 1,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4029,
+      "round_flags": 1,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4032,
+      "round_flags": 1,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4035,
+      "round_flags": 1,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4041,
+      "round_flags": 1,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4044,
+      "round_flags": 1,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4047,
+      "round_flags": 1,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4053,
+      "round_flags": 1,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4056,
+      "round_flags": 1,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4059,
+      "round_flags": 1,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4065,
+      "round_flags": 1,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4068,
+      "round_flags": 1,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4071,
+      "round_flags": 1,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4077,
+      "round_flags": 1,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4080,
+      "round_flags": 1,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4083,
+      "round_flags": 1,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4089,
+      "round_flags": 1,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4092,
+      "round_flags": 1,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4095,
+      "round_flags": 1,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4101,
+      "round_flags": 1,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4104,
+      "round_flags": 1,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4107,
+      "round_flags": 1,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4113,
+      "round_flags": 1,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 0,
+        "base": 0,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4119,
+      "round_flags": 1,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4131,
+      "round_flags": 1,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4146,
+      "round_flags": 1,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 10,
+        "base": 10,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4158,
+      "round_flags": 2,
+      "shell": {
+        "frame": 3,
+        "base": 3,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4164,
+      "round_flags": 2,
+      "shell": {
+        "frame": 4,
+        "base": 4,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4167,
+      "round_flags": 2,
+      "shell": {
+        "frame": 5,
+        "base": 5,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4173,
+      "round_flags": 2,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4188,
+      "round_flags": 2,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4203,
+      "round_flags": 2,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4218,
+      "round_flags": 2,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4230,
+      "round_flags": 2,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4242,
+      "round_flags": 2,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4257,
+      "round_flags": 2,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4269,
+      "round_flags": 2,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4281,
+      "round_flags": 2,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4296,
+      "round_flags": 2,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4308,
+      "round_flags": 2,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4320,
+      "round_flags": 2,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4338,
+      "round_flags": 2,
+      "shell": {
+        "frame": 3,
+        "base": 3,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4344,
+      "round_flags": 2,
+      "shell": {
+        "frame": 4,
+        "base": 4,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4353,
+      "round_flags": 2,
+      "shell": {
+        "frame": 5,
+        "base": 5,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4359,
+      "round_flags": 2,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4371,
+      "round_flags": 2,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4374,
+      "round_flags": 2,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4389,
+      "round_flags": 2,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4392,
+      "round_flags": 3,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4404,
+      "round_flags": 3,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4419,
+      "round_flags": 3,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4434,
+      "round_flags": 3,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4449,
+      "round_flags": 3,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4464,
+      "round_flags": 3,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4479,
+      "round_flags": 3,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4494,
+      "round_flags": 3,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4509,
+      "round_flags": 3,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4524,
+      "round_flags": 3,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4539,
+      "round_flags": 3,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4554,
+      "round_flags": 3,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4569,
+      "round_flags": 3,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4584,
+      "round_flags": 3,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4599,
+      "round_flags": 3,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4614,
+      "round_flags": 3,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4626,
+      "round_flags": 3,
+      "shell": {
+        "frame": 3,
+        "base": 3,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4635,
+      "round_flags": 3,
+      "shell": {
+        "frame": 4,
+        "base": 4,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4641,
+      "round_flags": 3,
+      "shell": {
+        "frame": 5,
+        "base": 5,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4647,
+      "round_flags": 3,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4659,
+      "round_flags": 3,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4662,
+      "round_flags": 3,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4677,
+      "round_flags": 3,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4680,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4692,
+      "round_flags": 4,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4707,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4722,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4737,
+      "round_flags": 4,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4752,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4767,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4782,
+      "round_flags": 4,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4797,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4812,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4827,
+      "round_flags": 4,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4842,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4857,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4872,
+      "round_flags": 4,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4887,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4902,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4929,
+      "round_flags": 4,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4944,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4959,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4974,
+      "round_flags": 4,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4989,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4992,
+      "round_flags": 4,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 4995,
+      "round_flags": 4,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5001,
+      "round_flags": 4,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5007,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5016,
+      "round_flags": 4,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5019,
+      "round_flags": 4,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5025,
+      "round_flags": 4,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5028,
+      "round_flags": 4,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5031,
+      "round_flags": 4,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5037,
+      "round_flags": 4,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5043,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5055,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5064,
+      "round_flags": 4,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5067,
+      "round_flags": 4,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5073,
+      "round_flags": 4,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5079,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5091,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5100,
+      "round_flags": 4,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5115,
+      "round_flags": 4,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5118,
+      "round_flags": 5,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5124,
+      "round_flags": 5,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5127,
+      "round_flags": 5,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5133,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5148,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5160,
+      "round_flags": 5,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5172,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5187,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5199,
+      "round_flags": 5,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5214,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5226,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5241,
+      "round_flags": 5,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5256,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5268,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5280,
+      "round_flags": 5,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5295,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5307,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5319,
+      "round_flags": 5,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5334,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5346,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5358,
+      "round_flags": 5,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5373,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5388,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5394,
+      "round_flags": 5,
+      "shell": {
+        "frame": 3,
+        "base": 3,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5403,
+      "round_flags": 5,
+      "shell": {
+        "frame": 4,
+        "base": 4,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5409,
+      "round_flags": 5,
+      "shell": {
+        "frame": 5,
+        "base": 5,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5415,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5427,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5430,
+      "round_flags": 5,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5445,
+      "round_flags": 5,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5448,
+      "round_flags": 6,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5460,
+      "round_flags": 6,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5475,
+      "round_flags": 6,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5490,
+      "round_flags": 6,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5505,
+      "round_flags": 6,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5520,
+      "round_flags": 6,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5535,
+      "round_flags": 6,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5550,
+      "round_flags": 6,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5565,
+      "round_flags": 6,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5580,
+      "round_flags": 6,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5595,
+      "round_flags": 6,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5610,
+      "round_flags": 6,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5625,
+      "round_flags": 6,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5640,
+      "round_flags": 6,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5655,
+      "round_flags": 6,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5670,
+      "round_flags": 6,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5682,
+      "round_flags": 6,
+      "shell": {
+        "frame": 3,
+        "base": 3,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5691,
+      "round_flags": 6,
+      "shell": {
+        "frame": 4,
+        "base": 4,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5697,
+      "round_flags": 6,
+      "shell": {
+        "frame": 5,
+        "base": 5,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5703,
+      "round_flags": 6,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5715,
+      "round_flags": 6,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5718,
+      "round_flags": 6,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5733,
+      "round_flags": 6,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5736,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5748,
+      "round_flags": 7,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5763,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5778,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5793,
+      "round_flags": 7,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5808,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5823,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5838,
+      "round_flags": 7,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5853,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5868,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5883,
+      "round_flags": 7,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5898,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5913,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5928,
+      "round_flags": 7,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5943,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5958,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 5985,
+      "round_flags": 7,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6000,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6015,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6030,
+      "round_flags": 7,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6045,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6048,
+      "round_flags": 7,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6051,
+      "round_flags": 7,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6057,
+      "round_flags": 7,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6060,
+      "round_flags": 7,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6063,
+      "round_flags": 7,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6069,
+      "round_flags": 7,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6072,
+      "round_flags": 7,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6075,
+      "round_flags": 7,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6081,
+      "round_flags": 7,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6084,
+      "round_flags": 7,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6087,
+      "round_flags": 7,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6093,
+      "round_flags": 7,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6096,
+      "round_flags": 7,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6099,
+      "round_flags": 7,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6105,
+      "round_flags": 7,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6108,
+      "round_flags": 7,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6111,
+      "round_flags": 7,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6117,
+      "round_flags": 7,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6120,
+      "round_flags": 7,
+      "shell": {
+        "frame": 6,
+        "base": 6,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6123,
+      "round_flags": 7,
+      "shell": {
+        "frame": 7,
+        "base": 7,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6129,
+      "round_flags": 7,
+      "shell": {
+        "frame": 8,
+        "base": 8,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6135,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6147,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 1,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6156,
+      "round_flags": 7,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6171,
+      "round_flags": 7,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6174,
+      "round_flags": 8,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6186,
+      "round_flags": 8,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6201,
+      "round_flags": 8,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6216,
+      "round_flags": 8,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6231,
+      "round_flags": 8,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6246,
+      "round_flags": 8,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6258,
+      "round_flags": 8,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6273,
+      "round_flags": 8,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6288,
+      "round_flags": 8,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6303,
+      "round_flags": 8,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6414,
+      "round_flags": 8,
+      "shell": {
+        "frame": 2,
+        "base": 2,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6438,
+      "round_flags": 8,
+      "shell": {
+        "frame": 0,
+        "base": 0,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6510,
+      "round_flags": 8,
+      "shell": {
+        "frame": 1,
+        "base": 1,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6588,
+      "round_flags": 136,
+      "shell": {
+        "frame": 9,
+        "base": 9,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6621,
+      "round_flags": 136,
+      "shell": {
+        "frame": 10,
+        "base": 10,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6627,
+      "round_flags": 136,
+      "shell": {
+        "frame": 11,
+        "base": 11,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6639,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6726,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 5,
+        "base": 5,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "captures": [
+    "01800-exploration.png",
+    "03324-entry.png",
+    "03360-shell-255-round-0.png",
+    "03363-shell-0-round-0.png",
+    "03378-shell-1-round-0.png",
+    "03393-shell-2-round-0.png",
+    "03645-shell-6-round-0.png",
+    "03651-shell-7-round-0.png",
+    "03654-shell-8-round-0.png",
+    "04158-shell-3-round-2.png",
+    "04164-shell-4-round-2.png",
+    "04167-shell-5-round-2.png",
+    "06588-shell-9-round-136.png",
+    "06588-departure-1.png",
+    "06621-shell-10-round-136.png",
+    "06627-shell-11-round-136.png",
+    "06639-shell-12-round-136.png",
+    "06726-shell-12-round-136.png",
+    "06774-departure-6.png",
+    "06789-departure-11.png",
+    "06804-departure-16.png",
+    "06819-departure-21.png",
+    "06834-departure-26.png",
+    "06987-aftermath-entry.png",
+    "06987-aftermath.png",
+    "07107-aftermath.png",
+    "07227-aftermath.png",
+    "07347-aftermath.png",
+    "07467-aftermath.png",
+    "07587-aftermath.png",
+    "07707-aftermath.png",
+    "07827-aftermath.png",
+    "07947-aftermath.png",
+    "08067-aftermath.png",
+    "08187-aftermath.png",
+    "08307-aftermath.png",
+    "08652-bedroom.png"
+  ],
+  "battle_entry_frame": 3324,
+  "scene": [
+    8,
+    20
+  ],
+  "frames": 8652,
+  "timeline": [
+    [
+      198,
+      8
+    ],
+    [
+      209,
+      0
+    ],
+    [
+      248,
+      8
+    ],
+    [
+      259,
+      0
+    ],
+    [
+      298,
+      1
+    ],
+    [
+      309,
+      0
+    ],
+    [
+      348,
+      1
+    ],
+    [
+      359,
+      0
+    ],
+    [
+      398,
+      1
+    ],
+    [
+      409,
+      0
+    ],
+    [
+      448,
+      1
+    ],
+    [
+      455,
+      0
+    ],
+    [
+      515,
+      1
+    ],
+    [
+      522,
+      0
+    ],
+    [
+      582,
+      1
+    ],
+    [
+      589,
+      0
+    ],
+    [
+      649,
+      1
+    ],
+    [
+      656,
+      0
+    ],
+    [
+      716,
+      1
+    ],
+    [
+      723,
+      0
+    ],
+    [
+      783,
+      1
+    ],
+    [
+      790,
+      0
+    ],
+    [
+      850,
+      1
+    ],
+    [
+      857,
+      0
+    ],
+    [
+      917,
+      1
+    ],
+    [
+      924,
+      0
+    ],
+    [
+      984,
+      1
+    ],
+    [
+      991,
+      0
+    ],
+    [
+      1051,
+      1
+    ],
+    [
+      1058,
+      0
+    ],
+    [
+      1118,
+      1
+    ],
+    [
+      1125,
+      0
+    ],
+    [
+      1185,
+      1
+    ],
+    [
+      1192,
+      0
+    ],
+    [
+      3324,
+      1
+    ],
+    [
+      3326,
+      0
+    ],
+    [
+      3372,
+      1
+    ],
+    [
+      3374,
+      0
+    ],
+    [
+      3420,
+      1
+    ],
+    [
+      3422,
+      0
+    ],
+    [
+      3468,
+      1
+    ],
+    [
+      3470,
+      0
+    ],
+    [
+      3516,
+      1
+    ],
+    [
+      3518,
+      0
+    ],
+    [
+      3564,
+      1
+    ],
+    [
+      3566,
+      0
+    ],
+    [
+      3612,
+      1
+    ],
+    [
+      3614,
+      0
+    ],
+    [
+      3660,
+      1
+    ],
+    [
+      3662,
+      0
+    ],
+    [
+      3708,
+      1
+    ],
+    [
+      3710,
+      0
+    ],
+    [
+      3756,
+      1
+    ],
+    [
+      3758,
+      0
+    ],
+    [
+      3804,
+      1
+    ],
+    [
+      3806,
+      0
+    ],
+    [
+      3852,
+      1
+    ],
+    [
+      3854,
+      0
+    ],
+    [
+      3900,
+      1
+    ],
+    [
+      3902,
+      0
+    ],
+    [
+      3948,
+      1
+    ],
+    [
+      3950,
+      0
+    ],
+    [
+      3996,
+      1
+    ],
+    [
+      3998,
+      0
+    ],
+    [
+      4044,
+      1
+    ],
+    [
+      4046,
+      0
+    ],
+    [
+      4092,
+      1
+    ],
+    [
+      4094,
+      0
+    ],
+    [
+      4140,
+      1
+    ],
+    [
+      4142,
+      0
+    ],
+    [
+      4188,
+      1
+    ],
+    [
+      4190,
+      0
+    ],
+    [
+      4236,
+      1
+    ],
+    [
+      4238,
+      0
+    ],
+    [
+      4284,
+      1
+    ],
+    [
+      4286,
+      0
+    ],
+    [
+      4332,
+      1
+    ],
+    [
+      4334,
+      0
+    ],
+    [
+      4380,
+      1
+    ],
+    [
+      4382,
+      0
+    ],
+    [
+      4428,
+      1
+    ],
+    [
+      4430,
+      0
+    ],
+    [
+      4476,
+      1
+    ],
+    [
+      4478,
+      0
+    ],
+    [
+      4524,
+      1
+    ],
+    [
+      4526,
+      0
+    ],
+    [
+      4572,
+      1
+    ],
+    [
+      4574,
+      0
+    ],
+    [
+      4620,
+      1
+    ],
+    [
+      4622,
+      0
+    ],
+    [
+      4668,
+      1
+    ],
+    [
+      4670,
+      0
+    ],
+    [
+      4716,
+      1
+    ],
+    [
+      4718,
+      0
+    ],
+    [
+      4764,
+      1
+    ],
+    [
+      4766,
+      0
+    ],
+    [
+      4812,
+      1
+    ],
+    [
+      4814,
+      0
+    ],
+    [
+      4860,
+      1
+    ],
+    [
+      4862,
+      0
+    ],
+    [
+      4908,
+      1
+    ],
+    [
+      4910,
+      0
+    ],
+    [
+      4956,
+      1
+    ],
+    [
+      4958,
+      0
+    ],
+    [
+      5004,
+      1
+    ],
+    [
+      5006,
+      0
+    ],
+    [
+      5052,
+      1
+    ],
+    [
+      5054,
+      0
+    ],
+    [
+      5100,
+      1
+    ],
+    [
+      5102,
+      0
+    ],
+    [
+      5148,
+      1
+    ],
+    [
+      5150,
+      0
+    ],
+    [
+      5196,
+      1
+    ],
+    [
+      5198,
+      0
+    ],
+    [
+      5244,
+      1
+    ],
+    [
+      5246,
+      0
+    ],
+    [
+      5292,
+      1
+    ],
+    [
+      5294,
+      0
+    ],
+    [
+      5340,
+      1
+    ],
+    [
+      5342,
+      0
+    ],
+    [
+      5388,
+      1
+    ],
+    [
+      5390,
+      0
+    ],
+    [
+      5436,
+      1
+    ],
+    [
+      5438,
+      0
+    ],
+    [
+      5484,
+      1
+    ],
+    [
+      5486,
+      0
+    ],
+    [
+      5532,
+      1
+    ],
+    [
+      5534,
+      0
+    ],
+    [
+      5580,
+      1
+    ],
+    [
+      5582,
+      0
+    ],
+    [
+      5628,
+      1
+    ],
+    [
+      5630,
+      0
+    ],
+    [
+      5676,
+      1
+    ],
+    [
+      5678,
+      0
+    ],
+    [
+      5724,
+      1
+    ],
+    [
+      5726,
+      0
+    ],
+    [
+      5772,
+      1
+    ],
+    [
+      5774,
+      0
+    ],
+    [
+      5820,
+      1
+    ],
+    [
+      5822,
+      0
+    ],
+    [
+      5868,
+      1
+    ],
+    [
+      5870,
+      0
+    ],
+    [
+      5916,
+      1
+    ],
+    [
+      5918,
+      0
+    ],
+    [
+      5964,
+      1
+    ],
+    [
+      5966,
+      0
+    ],
+    [
+      6012,
+      1
+    ],
+    [
+      6014,
+      0
+    ],
+    [
+      6060,
+      1
+    ],
+    [
+      6062,
+      0
+    ],
+    [
+      6108,
+      1
+    ],
+    [
+      6110,
+      0
+    ],
+    [
+      6156,
+      1
+    ],
+    [
+      6158,
+      0
+    ],
+    [
+      6204,
+      1
+    ],
+    [
+      6206,
+      0
+    ],
+    [
+      6252,
+      1
+    ],
+    [
+      6254,
+      0
+    ],
+    [
+      6300,
+      1
+    ],
+    [
+      6302,
+      0
+    ],
+    [
+      6348,
+      1
+    ],
+    [
+      6350,
+      0
+    ],
+    [
+      6396,
+      1
+    ],
+    [
+      6398,
+      0
+    ],
+    [
+      6444,
+      1
+    ],
+    [
+      6446,
+      0
+    ],
+    [
+      6492,
+      1
+    ],
+    [
+      6494,
+      0
+    ],
+    [
+      6540,
+      1
+    ],
+    [
+      6542,
+      0
+    ],
+    [
+      6588,
+      1
+    ],
+    [
+      6590,
+      0
+    ],
+    [
+      6636,
+      1
+    ],
+    [
+      6638,
+      0
+    ],
+    [
+      6684,
+      1
+    ],
+    [
+      6686,
+      0
+    ],
+    [
+      6732,
+      1
+    ],
+    [
+      6734,
+      0
+    ],
+    [
+      6780,
+      1
+    ],
+    [
+      6782,
+      0
+    ],
+    [
+      6828,
+      1
+    ],
+    [
+      6830,
+      0
+    ],
+    [
+      6876,
+      1
+    ],
+    [
+      6878,
+      0
+    ],
+    [
+      6924,
+      1
+    ],
+    [
+      6926,
+      0
+    ],
+    [
+      6972,
+      1
+    ],
+    [
+      6974,
+      0
+    ],
+    [
+      7020,
+      1
+    ],
+    [
+      7022,
+      0
+    ],
+    [
+      7068,
+      1
+    ],
+    [
+      7070,
+      0
+    ],
+    [
+      7116,
+      1
+    ],
+    [
+      7118,
+      0
+    ],
+    [
+      7164,
+      1
+    ],
+    [
+      7166,
+      0
+    ],
+    [
+      7212,
+      1
+    ],
+    [
+      7214,
+      0
+    ],
+    [
+      7260,
+      1
+    ],
+    [
+      7262,
+      0
+    ],
+    [
+      7308,
+      1
+    ],
+    [
+      7310,
+      0
+    ],
+    [
+      7356,
+      1
+    ],
+    [
+      7358,
+      0
+    ],
+    [
+      7404,
+      1
+    ],
+    [
+      7406,
+      0
+    ],
+    [
+      7452,
+      1
+    ],
+    [
+      7454,
+      0
+    ],
+    [
+      7500,
+      1
+    ],
+    [
+      7502,
+      0
+    ],
+    [
+      7548,
+      1
+    ],
+    [
+      7550,
+      0
+    ],
+    [
+      7596,
+      1
+    ],
+    [
+      7598,
+      0
+    ],
+    [
+      7644,
+      1
+    ],
+    [
+      7646,
+      0
+    ],
+    [
+      7692,
+      1
+    ],
+    [
+      7694,
+      0
+    ],
+    [
+      7740,
+      1
+    ],
+    [
+      7742,
+      0
+    ],
+    [
+      7788,
+      1
+    ],
+    [
+      7790,
+      0
+    ],
+    [
+      7836,
+      1
+    ],
+    [
+      7838,
+      0
+    ],
+    [
+      7884,
+      1
+    ],
+    [
+      7886,
+      0
+    ],
+    [
+      7932,
+      1
+    ],
+    [
+      7934,
+      0
+    ],
+    [
+      7980,
+      1
+    ],
+    [
+      7982,
+      0
+    ],
+    [
+      8028,
+      1
+    ],
+    [
+      8030,
+      0
+    ],
+    [
+      8076,
+      1
+    ],
+    [
+      8078,
+      0
+    ],
+    [
+      8124,
+      1
+    ],
+    [
+      8126,
+      0
+    ],
+    [
+      8172,
+      1
+    ],
+    [
+      8174,
+      0
+    ],
+    [
+      8220,
+      1
+    ],
+    [
+      8222,
+      0
+    ],
+    [
+      8268,
+      1
+    ],
+    [
+      8270,
+      0
+    ],
+    [
+      8316,
+      1
+    ],
+    [
+      8318,
+      0
+    ],
+    [
+      8364,
+      1
+    ],
+    [
+      8366,
+      0
+    ],
+    [
+      8412,
+      1
+    ],
+    [
+      8414,
+      0
+    ],
+    [
+      8460,
+      1
+    ],
+    [
+      8462,
+      0
+    ],
+    [
+      8508,
+      1
+    ],
+    [
+      8510,
+      0
+    ],
+    [
+      8556,
+      1
+    ],
+    [
+      8558,
+      0
+    ],
+    [
+      8604,
+      1
+    ],
+    [
+      8606,
+      0
+    ]
+  ],
+  "seen_shell_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    255
+  ],
+  "rise": [
+    {
+      "at": 6588,
+      "round_flags": 136,
+      "shell": {
+        "frame": 9,
+        "base": 9,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 0.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 3,
+        "frame": 5,
+        "base": 5,
+        "step": 14,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6762,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 2.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6765,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 8.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6768,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 14.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6771,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 20.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6774,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 26.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6777,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 32.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6780,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 38.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6783,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 44.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6786,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 50.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6789,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 56.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6792,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 62.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6795,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 68.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6798,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 74.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6801,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 80.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6804,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 86.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6807,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 92.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6810,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 98.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6813,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 104.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6816,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 110.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6819,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 116.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6822,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 122.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6825,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 128.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6828,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 134.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6831,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 140.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6834,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 146.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6837,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 152.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6840,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 158.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": 6843,
+      "round_flags": 136,
+      "shell": {
+        "frame": 12,
+        "base": 12,
+        "kind": 1
+      },
+      "body": {
+        "x": -80.0,
+        "y": 160.0,
+        "z": 0.0,
+        "ax": -80.0,
+        "az": 0.0,
+        "facing": 0,
+        "pose": 7,
+        "frame": 20,
+        "base": 20,
+        "step": 16,
+        "anim": 512
+      },
+      "spoils": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "aftermath_entry_frame": 6987,
+  "flash_sha256": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063"
+}

@@ -1,0 +1,171 @@
+{
+  "round": 652,
+  "base": "23fcc48b4aa71f41bf86ca1b4189857986f006d2",
+  "classification": "new playable post-rescue two-lane return passage; seeded native diagnostics",
+  "runs": {
+    "earned-v2": {
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 93,
+        "state": {
+          "flags": {
+            "0xbd0": 1,
+            "0xbd1": 1,
+            "0xbd2": 1,
+            "0xbd3": 1,
+            "0xbd4": 1
+          },
+          "scene": 312,
+          "entrance": 1,
+          "sequence_result": 2,
+          "frame": 2163,
+          "x": 328.0,
+          "y": 0.0,
+          "z": 600.0,
+          "facing": 49152,
+          "coins": 219,
+          "hpMax": 497,
+          "ppMax": 98,
+          "hp": 497,
+          "pp": 98,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "rom_sha256": "884b1bbed1a1304ff2fd4b351d605971d815c6b323038c32ad425e255bca780d",
+      "steps": 94,
+      "native_saves": 1
+    },
+    "legacy-v2": {
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 312,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 1072,
+          "x": 584.0,
+          "y": 0.0,
+          "z": 172.08656311035156,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 45,
+          "ppMax": 16,
+          "hp": 45,
+          "pp": 16,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "rom_sha256": "884b1bbed1a1304ff2fd4b351d605971d815c6b323038c32ad425e255bca780d",
+      "steps": 8,
+      "native_saves": 0
+    }
+  },
+  "collision_probes": {
+    "closed-south": {
+      "status": "passed",
+      "observed_cell": [
+        36,
+        23
+      ],
+      "enters": false,
+      "model_agrees": true
+    },
+    "closed-north": {
+      "status": "passed",
+      "observed_cell": [
+        37,
+        21
+      ],
+      "enters": false,
+      "model_agrees": true
+    },
+    "west-wall": {
+      "status": "passed",
+      "observed_cell": [
+        36,
+        20
+      ],
+      "enters": false,
+      "model_agrees": true
+    },
+    "east-wall": {
+      "status": "passed",
+      "observed_cell": [
+        37,
+        24
+      ],
+      "enters": false,
+      "model_agrees": true
+    }
+  },
+  "failed_initial_attempts": {
+    "earned": {
+      "ok": false,
+      "error": "walk_to: Field_FabGaolDetention: no route from cell (36, 21) to cell (36, 23) in the collision model",
+      "last_completed": {
+        "index": 60,
+        "state": {
+          "flags": {},
+          "scene": 312,
+          "entrance": 2,
+          "sequence_result": 2,
+          "frame": 9247,
+          "x": 581.7894134521484,
+          "y": 0.0,
+          "z": 341.0222473144531,
+          "facing": 16384,
+          "coins": 219,
+          "hpMax": 497,
+          "ppMax": 98,
+          "hp": 497,
+          "pp": 98,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "rom_sha256": "884b1bbed1a1304ff2fd4b351d605971d815c6b323038c32ad425e255bca780d",
+      "steps": 62,
+      "native_saves": 0
+    },
+    "legacy": {
+      "ok": false,
+      "error": "walk_to: Field_FabGaolDetention: no route from cell (36, 23) to cell (36, 21) in the collision model",
+      "last_completed": {
+        "index": 2,
+        "state": {
+          "flags": {},
+          "scene": 312,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 730,
+          "x": 584.0,
+          "y": 0.0,
+          "z": 379.4083557128906,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 45,
+          "ppMax": 16,
+          "hp": 45,
+          "pp": 16,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "rom_sha256": "884b1bbed1a1304ff2fd4b351d605971d815c6b323038c32ad425e255bca780d",
+      "steps": 4,
+      "native_saves": 0
+    }
+  },
+  "rom_sha256": "884b1bbed1a1304ff2fd4b351d605971d815c6b323038c32ad425e255bca780d",
+  "elf_sha256": "d3d64b4414797ba07d663ef9773cae71166c6baf4df9d1bda607e29d5cb4dde7"
+}

@@ -1,0 +1,36 @@
+{
+  "members": [
+    {
+      "name": "Isaac",
+      "level": 35,
+      "hp": 580,
+      "atk": 405,
+      "agi": 148,
+      "def": 234
+    },
+    {
+      "name": "Garet",
+      "level": 35,
+      "hp": 533,
+      "atk": 409,
+      "agi": 138,
+      "def": 184
+    },
+    {
+      "name": "Ivan",
+      "level": 35,
+      "hp": 297,
+      "atk": 228,
+      "agi": 370,
+      "def": 134
+    },
+    {
+      "name": "Mia",
+      "level": 35,
+      "hp": 410,
+      "atk": 271,
+      "agi": 172,
+      "def": 188
+    }
+  ]
+}

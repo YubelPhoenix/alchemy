@@ -1,0 +1,9 @@
+# Round 500 — Sepulcher of Kings deferred offering
+
+Base R499 `654314fc6cd36db45bab7f2389b582ee228cb2a1` with exact manifest ROM/ELF hashes. Source commit `577b9a4c146287392f18d3720504f2aa8ff64e9c`.
+
+The royal oath is earned independently of the offering: existing proof flag `0xbac` gates the first discovery dialogue, and existing reward flag `0xbad` gates the Psy Crystal. No new flags, map changes, item statistics or public world routes. Message 13433 now names the pending offering. Existing full-pack refusal, puzzle gates and one-time item award are preserved.
+
+Actual Quest Factory model and solver executed, plus native Campaignforge mGBA 0.10.5 runner. Five final diagnostic scenarios, 136 steps, passed: connected rites (51), reverse rites (20), no-proof control (6), gallery-locked control (8), and full-bag/discard/retry (51). Retry verifies actual one-Herb discard, exactly one Psy Crystal, dialogue not repeated, duplicate prevention and native Save/Continue. The first retry attempt failed at a field-menu/facing input after the actual discard; evidence retained. These are seeded diagnostic starts, not a natural campaign run. Native panel captures in `docs/round500-evidence`.
+
+13 focused host tests passed, including 32 combinations of actual extracted C handler, actual Quest Factory visit model, original map-gallery guard and solver tests. An extended host test invocation timed out; no full-suite pass claimed. Static story contracts 8530, beat ledger 75 beats/0 errors. Build and capacity gates passed; Northroad overlay still has 2084 bytes free. No new native collision clearance, guardian, architecture or lighting acceptance, no other forge needed for this narrowly scoped repair. No remote writes. Natural campaign access, full substantive dungeon development, broader artistic review and full CI remain open. Standing author/Claude ownership and 30/25/15/10/10/10 rotation unchanged.

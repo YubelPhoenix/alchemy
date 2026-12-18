@@ -1,0 +1,19 @@
+{
+  "status": "static_pass",
+  "scope": "post-action HP mutations and Reaper countdown only; no native hit eligibility or recalculation",
+  "hp_after": 35,
+  "grim_reaper_after": 0,
+  "events": [
+    {
+      "kind": "poison",
+      "nominal_damage": 19,
+      "hp_before": 54,
+      "hp_after": 35
+    }
+  ],
+  "sources": {
+    "games/tbs/src/battle/battle/turn_end.c": "f2e47de5b6f5a331f9f590ee7a9d2f2d068aeb44c1449e1412b63617f47de370",
+    "games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+    "games/tbs/src/game/game/units.c": "8239b6e47dcb7a58d4177c8e8ba1c86d0f7b8933ef2a0de834e9bf1084c4e0a7"
+  }
+}

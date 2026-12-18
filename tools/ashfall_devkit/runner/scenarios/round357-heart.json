@@ -1,0 +1,117 @@
+{
+  "name": "R357 heart",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 1,
+    "xz": [
+      456,
+      1212
+    ],
+    "flags": [
+      "0x950",
+      "0xcfa"
+    ],
+    "clear": [
+      "0xa00",
+      "0xa01",
+      "0xa0e",
+      "0xbbe"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "16": [
+            424,
+            1176
+          ],
+          "18": [
+            456,
+            1196
+          ]
+        },
+        "flags": {
+          "0xbbe": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 18
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbbe": 1
+        }
+      },
+      "max": 40,
+      "wait": 1.2,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 8,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbbe": 1,
+          "0xa00": 0,
+          "0xa01": 0
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbbe",
+          "0xa00",
+          "0xa01"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SuhallaDesertSouth",
+        "flags": {
+          "0xbbe": 1,
+          "0xa00": 0,
+          "0xa01": 0
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

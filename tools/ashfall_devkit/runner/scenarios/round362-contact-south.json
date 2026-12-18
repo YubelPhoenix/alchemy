@@ -1,0 +1,127 @@
+{
+  "name": "R362 contact-south",
+  "note": "Private seeded diagnostic; not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      216,
+      208
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0x87a",
+      "0xa21",
+      "0x3",
+      "0x1",
+      "0x2"
+    ],
+    "clear": [
+      "0x89f",
+      "0x9b8",
+      "0xa0f",
+      "0x8b7",
+      "0x8ea",
+      "0xbc4",
+      "0x8e9"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "19": [
+            216,
+            184
+          ]
+        },
+        "flags": {
+          "0xbc4": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 19
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbc4": 1
+        }
+      },
+      "max": 20,
+      "wait": 1.0,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbc4": 1,
+          "0xa0f": 0,
+          "0x8e9": 0
+        },
+        "dialogue": "closed",
+        "actor_present": {
+          "19": false
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbc4",
+          "0xa0f",
+          "0x8e9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Suhalla",
+        "flags": {
+          "0xbc4": 1,
+          "0xa0f": 0,
+          "0x8e9": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "19": false
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

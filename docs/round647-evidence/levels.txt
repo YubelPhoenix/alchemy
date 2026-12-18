@@ -1,0 +1,11 @@
+against 1 x row 191
+party  heroes  rounds to win  HP lost in one enemy round  worst on one hero   (synthetic parties, plain attacks only)
+   8      3         838.1               87.0%                 407.0%
+  10      3         838.1               74.8%                 361.2%
+  11      3         838.1               55.3%                 260.7%
+  12      4         628.6               48.9%                 320.2%
+  14      4         628.6               35.3%                 225.4%
+  17      4         628.6               30.0%                 196.4%
+  19      4          74.3               21.9%                 151.9%
+  30      4          15.5                9.2%                  76.8%
+  35      4          13.1                7.6%                  63.6%

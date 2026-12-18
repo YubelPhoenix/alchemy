@@ -31,3 +31,7 @@ Field_EditorOssuaryGallery:
 .LField_EditorOssuaryGallery_MARKERS:
 	treasure_spots_end
 	.balign 4, 0
+	.global Tileset_EditorOssuaryPalette
+Tileset_EditorOssuaryPalette:
+	.incbin "games/tbs/src/map/map_editor_ossuarygallery/palette.gbapal.lz"
+	.balign 4, 0

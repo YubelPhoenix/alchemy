@@ -1,0 +1,70 @@
+{
+  "name": "R604 post-reveal Nythera wording diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 5,
+    "xz": [
+      456,
+      656
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc",
+      "0xcfd",
+      "0xcff",
+      "0xb41",
+      "0xb42"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "actor_present": {
+          "17": true
+        },
+        "flags": {
+          "0xb41": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 17
+      }
+    },
+    {
+      "shot": "talk"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.75,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "complete"
+    }
+  ]
+}

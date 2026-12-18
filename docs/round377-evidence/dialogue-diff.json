@@ -1,0 +1,202 @@
+[
+  {
+    "id": 6487,
+    "context": "MsgAlpineCrossingLamaTempleThisIsLamaTempleWelcomeTravelers",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Welcome to Lama Temple.\\nRest while you can.{page_break}Beyond us lies Lamakan\\nDesert. Its heat is\\nnot to be taken lightly.{end_wait}",
+    "after": "This is Lama Temple.\\nWelcome, travelers.{page_break}The Lamakan Desert ahead\\nis a very hot land. Rest\\nwell before you go.{end_wait}",
+    "before_block": "msgctxt \"MsgAlpineCrossingLamaTempleThisIsLamaTempleWelcomeTravelers\"\nmsgid \"06487\"\nmsgstr \"\"\n\"Welcome to Lama Temple.\\n\"\n\"Rest while you can.{page_break}Beyond us lies Lamakan\\n\"\n\"Desert. Its heat is\\n\"\n\"not to be taken lightly.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAlpineCrossingLamaTempleThisIsLamaTempleWelcomeTravelers\"\nmsgid \"06487\"\nmsgstr \"This is Lama Temple.\\nWelcome, travelers.{page_break}The Lamakan Desert ahead\\nis a very hot land. Rest\\nwell before you go.{end_wait}\""
+  },
+  {
+    "id": 6669,
+    "context": "MsgAlpineCrossingLamaTempleHowNiceItWouldBeIf",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "If I could see the\\nfuture, perhaps I\\nwouldn't fear it.{end_wait}",
+    "after": "How nice it would be\\nif I could see the\\nfuture.{end_wait}",
+    "before_block": "msgctxt \"MsgAlpineCrossingLamaTempleHowNiceItWouldBeIf\"\nmsgid \"06669\"\nmsgstr \"\"\n\"If I could see the\\n\"\n\"future, perhaps I\\n\"\n\"wouldn't fear it.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAlpineCrossingLamaTempleHowNiceItWouldBeIf\"\nmsgid \"06669\"\nmsgstr \"How nice it would be\\nif I could see the\\nfuture.{end_wait}\""
+  },
+  {
+    "id": 6671,
+    "context": "MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases",
+    "issues": "N7,N9",
+    "kind": "vanilla restoration",
+    "before": "Your eyes may fail\\nyou out there.\\nTrust Reveal.{end_wait}",
+    "after": "With Reveal, you will find\\noases with your mind,\\nnot with your eyes.{end_wait}",
+    "before_block": "msgctxt \"MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases\"\nmsgid \"06671\"\nmsgstr \"\"\n\"Your eyes may fail\\n\"\n\"you out there.\\n\"\n\"Trust Reveal.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases\"\nmsgid \"06671\"\nmsgstr \"With Reveal, you will find\\noases with your mind,\\nnot with your eyes.{end_wait}\""
+  },
+  {
+    "id": 6688,
+    "context": "MsgAlpineCrossingLamaTempleWeMovedTheRocksNowPeople",
+    "issues": "N1,N8,N9",
+    "kind": "vanilla restoration",
+    "before": "The rocks are finally\\nout of the way.{page_break}At least travelers can\\nuse the road again.{end_wait}",
+    "after": "We moved the rocks.\\nNow people can pass.{end_wait}",
+    "before_block": "msgctxt \"MsgAlpineCrossingLamaTempleWeMovedTheRocksNowPeople\"\nmsgid \"06688\"\nmsgstr \"The rocks are finally\\nout of the way.{page_break}At least travelers can\\nuse the road again.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAlpineCrossingLamaTempleWeMovedTheRocksNowPeople\"\nmsgid \"06688\"\nmsgstr \"We moved the rocks.\\nNow people can pass.{end_wait}\""
+  },
+  {
+    "id": 3614,
+    "context": "MsgTolbiSpringWinningOrLosingIsPureLuck",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "It's luck, not a promise.\\nI can't give anyone\\nback what they lose.{end_wait}",
+    "after": "Winning or losing\\nis pure luck. I ain't\\ncheatin' nobody.{end_wait}",
+    "before_block": "msgctxt \"MsgTolbiSpringWinningOrLosingIsPureLuck\"\nmsgid \"03614\"\nmsgstr \"It's luck, not a promise.\\nI can't give anyone\\nback what they lose.{end_wait}\"",
+    "after_block": "msgctxt \"MsgTolbiSpringWinningOrLosingIsPureLuck\"\nmsgid \"03614\"\nmsgstr \"Winning or losing\\nis pure luck. I ain't\\ncheatin' nobody.{end_wait}\""
+  },
+  {
+    "id": 3639,
+    "context": "MsgTolbiTossLuckyMedal",
+    "issues": "N1,N7,N9",
+    "kind": "vanilla restoration",
+    "before": "A Lucky Medal is worth\\nmore than a coin.{page_break}Mine bought me one night\\nof sleep. Nobody sleeps\\nwell now.{end_wait}",
+    "after": "If you toss a Lucky\\nMedal and you get\\nreally lucky,{page_break}you'll get a better\\nprize than you\\nwould with a coin.{end_wait}",
+    "before_block": "msgctxt \"MsgTolbiTossLuckyMedal\"\nmsgid \"03639\"\nmsgstr \"\"\n\"A Lucky Medal is worth\\n\"\n\"more than a coin.{page_break}Mine bought me one night\\n\"\n\"of sleep. Nobody sleeps\\n\"\n\"well now.{end_wait}\"",
+    "after_block": "msgctxt \"MsgTolbiTossLuckyMedal\"\nmsgid \"03639\"\nmsgstr \"If you toss a Lucky\\nMedal and you get\\nreally lucky,{page_break}you'll get a better\\nprize than you\\nwould with a coin.{end_wait}\""
+  },
+  {
+    "id": 3648,
+    "context": "MsgTolbiAhIGuessIJustDont",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Ah. Luck left with the sun.\\nAnd you?{end_wait}",
+    "after": "Ah... I guess I just don't\\nhave very much luck.\\nHow about you?{end_wait}",
+    "before_block": "msgctxt \"MsgTolbiAhIGuessIJustDont\"\nmsgid \"03648\"\nmsgstr \"\"\n\"Ah. Luck left with the sun.\\n\"\n\"And you?{end_wait}\"",
+    "after_block": "msgctxt \"MsgTolbiAhIGuessIJustDont\"\nmsgid \"03648\"\nmsgstr \"Ah... I guess I just don't\\nhave very much luck.\\nHow about you?{end_wait}\""
+  },
+  {
+    "id": 3649,
+    "context": "MsgTolbiIKeepLosingCoinsButI",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I keep losing coins, but I\\ncan't stop. Everyone's\\nlosing something lately.{end_wait}",
+    "after": "I keep losing coins,\\nbut I just can't stop!\\nWhat's wrong with me?{end_wait}",
+    "before_block": "msgctxt \"MsgTolbiIKeepLosingCoinsButI\"\nmsgid \"03649\"\nmsgstr \"\"\n\"I keep losing coins, but I\\n\"\n\"can't stop. Everyone's\\n\"\n\"losing something lately.{end_wait}\"",
+    "after_block": "msgctxt \"MsgTolbiIKeepLosingCoinsButI\"\nmsgid \"03649\"\nmsgstr \"I keep losing coins,\\nbut I just can't stop!\\nWhat's wrong with me?{end_wait}\""
+  },
+  {
+    "id": 9142,
+    "context": "MsgTolbiInteriorsHeyChefSoWhatIfYou",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Chef, enough! We know\\nyou missed Colosso.{page_break}You're not the only\\none who had to work!{end_wait}",
+    "after": "Hey, Chef! So what if\\nyou missed it again?\\nGrow up, you big baby!{end_wait}",
+    "before_block": "msgctxt \"MsgTolbiInteriorsHeyChefSoWhatIfYou\"\nmsgid \"09142\"\nmsgstr \"Chef, enough! We know\\nyou missed Colosso.{page_break}You're not the only\\none who had to work!{end_wait}\"",
+    "after_block": "msgctxt \"MsgTolbiInteriorsHeyChefSoWhatIfYou\"\nmsgid \"09142\"\nmsgstr \"Hey, Chef! So what if\\nyou missed it again?\\nGrow up, you big baby!{end_wait}\""
+  },
+  {
+    "id": 9148,
+    "context": "MsgTolbiInteriorsIfMomHadJustBoughtMe",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "If Mother bought\\nme a souvenir,{page_break}at least I'd have something\\nto do while we wait.{end_wait}",
+    "after": "If Mom had just bought\\nme some souvenirs, this\\nwould be more fun.{end_wait}",
+    "before_block": "msgctxt \"MsgTolbiInteriorsIfMomHadJustBoughtMe\"\nmsgid \"09148\"\nmsgstr \"If Mother bought\\nme a souvenir,{page_break}at least I'd have something\\nto do while we wait.{end_wait}\"",
+    "after_block": "msgctxt \"MsgTolbiInteriorsIfMomHadJustBoughtMe\"\nmsgid \"09148\"\nmsgstr \"If Mom had just bought\\nme some souvenirs, this\\nwould be more fun.{end_wait}\""
+  },
+  {
+    "id": 12189,
+    "context": "MsgWeyardLamakanSurveyTracks",
+    "issues": "N3,N4,N8",
+    "kind": "editorial revision",
+    "before": "Footprints in the dust.\\nThey lead toward Kalay.{page_break}We have a direction,\\nbut we still need to find\\nout who left them.{page_break}There are more prints\\nfarther up the cave. We\\ncould use Reveal there.{end_wait}",
+    "after": "Look at these tracks.\\nThey lead toward Kalay.\\nReveal the upper passage.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardLamakanSurveyTracks\"\nmsgid \"12189\"\nmsgstr \"\"\n\"Footprints in the dust.\\n\"\n\"They lead toward Kalay.{page_break}We have a direction,\\n\"\n\"but we still need to find\\n\"\n\"out who left them.{page_break}There are more prints\\n\"\n\"farther up the cave. We\\n\"\n\"could use Reveal there.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardLamakanSurveyTracks\"\nmsgid \"12189\"\nmsgstr \"Look at these tracks.\\nThey lead toward Kalay.\\nReveal the upper passage.{end_wait}\""
+  },
+  {
+    "id": 12186,
+    "context": "MsgWeyardLamakanSurveyFound",
+    "issues": "N3,N4,N8",
+    "kind": "editorial revision",
+    "before": "The tracks are recorded.\\nLet's continue to Kalay\\nand see what we can learn.{end_wait}",
+    "after": "We have seen enough.\\nWe follow the trail\\ntoward Kalay.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardLamakanSurveyFound\"\nmsgid \"12186\"\nmsgstr \"\"\n\"The tracks are recorded.\\n\"\n\"Let's continue to Kalay\\n\"\n\"and see what we can learn.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardLamakanSurveyFound\"\nmsgid \"12186\"\nmsgstr \"We have seen enough.\\nWe follow the trail\\ntoward Kalay.{end_wait}\""
+  },
+  {
+    "id": 12884,
+    "context": "MsgWeyardAshFelixLeverage",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "You still think I will\\nlead you to them.{page_break}What if I sent you\\nin the wrong direction?\\nHow far would you go?{end_wait}",
+    "after": "Would you follow me\\nif I said yes, Isaac?\\nEven now?{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAshFelixLeverage\"\nmsgid \"12884\"\nmsgstr \"You still think I will\\nlead you to them.{page_break}What if I sent you\\nin the wrong direction?\\nHow far would you go?{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAshFelixLeverage\"\nmsgid \"12884\"\nmsgstr \"Would you follow me\\nif I said yes, Isaac?\\nEven now?{end_wait}\""
+  },
+  {
+    "id": 12885,
+    "context": "MsgWeyardAshFelixAnswer",
+    "issues": "N2,N8",
+    "kind": "editorial revision",
+    "before": "I have no reason\\nto trust your word.\\nWe will find them.{end_wait}",
+    "after": "Not without proof.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAshFelixAnswer\"\nmsgid \"12885\"\nmsgstr \"I have no reason\\nto trust your word.\\nWe will find them.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAshFelixAnswer\"\nmsgid \"12885\"\nmsgstr \"Not without proof.{end_wait}\""
+  },
+  {
+    "id": 12916,
+    "context": "MsgWeyardAshSearchAccepted",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "I knew you would.\\nAll I had to do was\\nsay her name.{page_break}How many empty caves\\nwill it take before\\nyou stop looking?{end_wait}",
+    "after": "Just like him.\\nOne word from me, and\\noff you go.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAshSearchAccepted\"\nmsgid \"12916\"\nmsgstr \"I knew you would.\\nAll I had to do was\\nsay her name.{page_break}How many empty caves\\nwill it take before\\nyou stop looking?{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAshSearchAccepted\"\nmsgid \"12916\"\nmsgstr \"Just like him.\\nOne word from me, and\\noff you go.{end_wait}\""
+  },
+  {
+    "id": 12917,
+    "context": "MsgWeyardAshSearchRefused",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "Then keep walking.\\nIf she is waiting there,\\nlet her wait.{page_break}You will wonder about it\\nlong after you have\\nforgotten this place.{end_wait}",
+    "after": "Go on, then.\\nI hope you can sleep\\nwithout knowing.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAshSearchRefused\"\nmsgid \"12917\"\nmsgstr \"Then keep walking.\\nIf she is waiting there,\\nlet her wait.{page_break}You will wonder about it\\nlong after you have\\nforgotten this place.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAshSearchRefused\"\nmsgid \"12917\"\nmsgstr \"Go on, then.\\nI hope you can sleep\\nwithout knowing.{end_wait}\""
+  },
+  {
+    "id": 11808,
+    "context": "MsgWeyardSarahListOffer",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "Someone offered to sell\\nme a passenger list.{page_break}He said my sketch matched\\na girl aboard a ship.{page_break}I nearly paid him.\\nBut I would be\\nchasing another face.{end_wait}",
+    "after": "A man offered me a list.\\nHe swore my sketch\\nmatched a passenger.{page_break}I nearly paid him.\\nI will not be fooled again.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahListOffer\"\nmsgid \"11808\"\nmsgstr \"Someone offered to sell\\nme a passenger list.{page_break}He said my sketch matched\\na girl aboard a ship.{page_break}I nearly paid him.\\nBut I would be\\nchasing another face.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahListOffer\"\nmsgid \"11808\"\nmsgstr \"A man offered me a list.\\nHe swore my sketch\\nmatched a passenger.{page_break}I nearly paid him.\\nI will not be fooled again.{end_wait}\""
+  },
+  {
+    "id": 11809,
+    "context": "MsgWeyardSarahListAsk",
+    "issues": "N2,N4,N8",
+    "kind": "editorial revision",
+    "before": "The man in the green\\nbandana at the docks\\nworks around the ships.{page_break}Would you ask him if\\nsuch a list exists?{end_wait}",
+    "after": "Ask the sailor with the\\ngreen bandana. Would he\\nknow if it is real?{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahListAsk\"\nmsgid \"11809\"\nmsgstr \"The man in the green\\nbandana at the docks\\nworks around the ships.{page_break}Would you ask him if\\nsuch a list exists?{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahListAsk\"\nmsgid \"11809\"\nmsgstr \"Ask the sailor with the\\ngreen bandana. Would he\\nknow if it is real?{end_wait}\""
+  },
+  {
+    "id": 11581,
+    "context": "MsgWeyardAshLeadReveal",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "You should've seen him.\\nHe couldn't wait to be\\nthe one to bring news.{page_break}Now when someone tells\\nyou Jenna's alive,\\nyou'll think of me.{end_wait}",
+    "after": "He was so eager to help!\\nNow even good news will\\nmake you flinch.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAshLeadReveal\"\nmsgid \"11581\"\nmsgstr \"You should've seen him.\\nHe couldn't wait to be\\nthe one to bring news.{page_break}Now when someone tells\\nyou Jenna's alive,\\nyou'll think of me.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAshLeadReveal\"\nmsgid \"11581\"\nmsgstr \"He was so eager to help!\\nNow even good news will\\nmake you flinch.{end_wait}\""
+  },
+  {
+    "id": 12287,
+    "context": "MsgWeyardGondowanRoute",
+    "issues": "N4,N5,N8",
+    "kind": "editorial revision",
+    "before": "We have one spare guard.\\nHe can warn the caravans\\nor the Suhalla outpost.{end_wait}",
+    "after": "One guard to spare.\\nThe caravans are north;\\nthe outpost is south.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardGondowanRoute\"\nmsgid \"12287\"\nmsgstr \"We have one spare guard.\\nHe can warn the caravans\\nor the Suhalla outpost.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardGondowanRoute\"\nmsgid \"12287\"\nmsgstr \"One guard to spare.\\nThe caravans are north;\\nthe outpost is south.{end_wait}\""
+  }
+]

@@ -1,0 +1,2 @@
+quest caer_refuge: FAIL; 5 files, 1 flags, 10 messages; paths None
+  error: quest_factory: the golden path changes nothing: check the test start flags

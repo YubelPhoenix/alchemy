@@ -1,0 +1,35 @@
+OK       resource_3c3.elf     used= 7400 free=25368 growth=+2504 B
+OK       resource_3ca.elf     used= 7256 free=25512 growth=+0 B
+OK       resource_557.elf     used= 7256 free=25512 growth=new
+OK       resource_393.elf     used= 7008 free=25760 growth=+0 B
+OK       resource_44a.elf     used= 6896 free=25872 growth=new
+OK       resource_385.elf     used= 6880 free=25888 growth=+60 B
+OK       resource_3c1.elf     used= 6856 free=25912 growth=+4176 B
+OK       resource_3b0.elf     used= 6468 free=26300 growth=+0 B
+OK       resource_389.elf     used= 6384 free=26384 growth=+0 B
+OK       resource_370.elf     used= 6024 free=26744 growth=+0 B
+OK       resource_3ce.elf     used= 5772 free=26996 growth=+0 B
+OK       resource_387.elf     used= 5420 free=27348 growth=+44 B
+OK       resource_38e.elf     used= 5384 free=27384 growth=+1348 B
+OK       resource_398.elf     used= 5088 free=27680 growth=+336 B
+OK       resource_3c2.elf     used= 5068 free=27700 growth=+0 B
+OK       resource_3a9.elf     used= 4232 free=28536 growth=+368 B
+OK       resource_3ac.elf     used= 3784 free=28984 growth=+512 B
+OK       resource_379.elf     used= 3766 free=29002 growth=+0 B
+OK       resource_3a1.elf     used= 3704 free=29064 growth=+132 B
+OK       resource_38a.elf     used= 3656 free=29112 growth=+1076 B
+OK       resource_38c.elf     used= 3572 free=29196 growth=+0 B
+OK       resource_386.elf     used= 3216 free=29552 growth=+160 B
+OK       resource_3cd.elf     used= 2768 free=30000 growth=+0 B
+OK       resource_390.elf     used= 2404 free=30364 growth=+0 B
+OK       resource_36f.elf     used= 1912 free=30856 growth=+0 B
+OK       resource_397.elf     used= 1560 free=31208 growth=+0 B
+OK       resource_384.elf     used= 1232 free=31536 growth=+0 B
+OK       resource_3cc.elf     used=  672 free=32096 growth=+0 B
+OK       resource_388.elf     used=  500 free=32268 growth=+0 B
+OK       resource_37e.elf     used=  420 free=32348 growth=-112 B
+OK       resource_37d.elf     used=  376 free=32392 growth=+0 B
+OK       resource_37c.elf     used=  344 free=32424 growth=+0 B
+arm-none-eabi-objcopy -O binary --pad-to 0x08800000 out/tbs-en/tbs-en.elf out/tbs-en/tbs-en.gba
+tools/out/ags-header out/tbs-en/tbs-en.gba --silent
+bff84ef938b6101f56de539707b716f9e4b836926649c67af6f28dbb1eddcb07  out/tbs-en/tbs-en.gba

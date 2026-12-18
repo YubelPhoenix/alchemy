@@ -2785,7 +2785,7 @@ static void VenusLighthouse_IsaacAnswers(void) {
 /// "???" outside Venus Lighthouse after Colosso.
 /// Talking starts her optional duel; defeat returns to the last Sanctum.
 static void VenusLighthouse_TalkToMysteryLeader(void) {
-  s32 othersKnown;
+  s32 othersKnown, recognized;
   s16 oldSpecial, oldMusic;
   if (gSaveBlock.sceneId != (s32)&SceneId_VenusLighthouseEntry ||
       GameFlag_Get(FLAG_COLOSSO_OVER) == 0 ||
@@ -2795,19 +2795,27 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
       GameFlag_Get(FLAG_LINK_BATTLE))
     return;
   Event_Start();
-  // The Rift and the solo duel are independently optional.
-  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) != 0)
-    Event_SetMessageId(MsgDarkMysteryRiftRecognition);
-  else
-    Event_SetMessageId(MsgDarkMystery01);
+  // The pair's earlier meeting and the road contact do not require a Rift win.
+  recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
+      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET);
+  Event_SetMessageId(recognized ? MsgWeyardMysteryVenusReunion :
+      MsgDarkMystery01);
   VenusLighthouse_IsaacAnswers();
-  // The approved exchange is untouched; only unseen encounters branch.
-  Event_SetMessageId(MsgDarkMystery02);
+  Event_SetMessageId(recognized ? MsgWeyardMysteryVenusReunionReply :
+      MsgDarkMystery02);
   VenusLighthouse_MysterySays();
   VenusLighthouse_IsaacAnswers();
   if (GameFlag_Get(FLAG_DARK_HEART_MET) ||
       GameFlag_Get(FLAG_DARK_HEART_BEATEN)) {
-    Event_SetMessageId(MsgDarkMystery04);
+    Event_SetMessageId(recognized ? MsgWeyardMysteryVenusHeartKnown :
+        MsgDarkMystery04);
+    VenusLighthouse_MysterySays();
+    VenusLighthouse_IsaacAnswers();
+    VenusLighthouse_MysterySays();
+  } else if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_DARK_RIFT_BEATEN)) {
+    Event_SetMessageId(MsgWeyardMysteryVenusHeartSeen);
     VenusLighthouse_MysterySays();
     VenusLighthouse_IsaacAnswers();
     VenusLighthouse_MysterySays();
@@ -2819,7 +2827,8 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
     Event_SetMessageId(MsgDarkMysteryHeartExplains);
     VenusLighthouse_MysterySays();
   }
-  Event_SetMessageId(MsgDarkMystery07);
+  Event_SetMessageId(recognized ? MsgWeyardMysteryVenusObjection :
+      MsgDarkMystery07);
   VenusLighthouse_IsaacAnswers();
   VenusLighthouse_MysterySays();
   VenusLighthouse_IsaacAnswers();
@@ -2831,16 +2840,20 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
        GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) ||
        GameFlag_Get(FLAG_DARK_SARAH_TOLBI_FOUGHT) ||
        GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT));
-  if (othersKnown)
-    Event_SetMessageId(MsgDarkMystery11);
+  if (recognized)
+    Event_SetMessageId(othersKnown ? MsgWeyardMysteryVenusOthersSeen :
+        MsgWeyardMysteryVenusOthersUnseen);
   else
-    Event_SetMessageId(MsgDarkMysteryOthersUnknown);
+    Event_SetMessageId(othersKnown ? MsgDarkMystery11 :
+        MsgDarkMysteryOthersUnknown);
   VenusLighthouse_MysterySays();
   // Isaac asks about possible future encounters, not battles already won.
-  if (othersKnown)
-    Event_SetMessageId(MsgDarkMysteryIsaacSuspects);
+  if (recognized)
+    Event_SetMessageId(othersKnown ? MsgWeyardMysteryVenusOthersSeenIsaac :
+        MsgWeyardMysteryVenusOthersUnseenIsaac);
   else
-    Event_SetMessageId(MsgDarkMysteryIsaacUnknown);
+    Event_SetMessageId(othersKnown ? MsgDarkMysteryIsaacSuspects :
+        MsgDarkMysteryIsaacUnknown);
   VenusLighthouse_IsaacAnswers();
   // Only a public warning can be raised here; she cannot know a private choice.
   if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED) &&
@@ -2973,14 +2986,31 @@ static void VenusLighthouse_MysteryLeaderAftermath(void) {
     Event_End();
     return;
   }
-  Event_SetMessageId(MsgDarkMystery15);
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
+      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET)) {
+    Event_SetMessageId(MsgWeyardMysteryVenusAfterQuestion);
+    VenusLighthouse_IsaacAnswers();
+    VenusLighthouse_MysterySays();
+    Event_SetMessageId(MsgDarkMystery17);
+  } else {
+    Event_SetMessageId(MsgDarkMystery15);
+    VenusLighthouse_IsaacAnswers();
+    VenusLighthouse_MysterySays();
+  }
+  VenusLighthouse_MysterySays();
   VenusLighthouse_IsaacAnswers();
   VenusLighthouse_MysterySays();
   VenusLighthouse_MysterySays();
-  VenusLighthouse_IsaacAnswers();
-  VenusLighthouse_MysterySays();
-  VenusLighthouse_MysterySays();
-  VenusLighthouse_IsaacAnswers();
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
+      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET)) {
+    Event_SetMessageId(MsgWeyardMysteryVenusAfterOrders);
+    VenusLighthouse_IsaacAnswers();
+    Event_SetMessageId(MsgDarkMystery22);
+  } else {
+    VenusLighthouse_IsaacAnswers();
+  }
   VenusLighthouse_MysterySays();
   VenusLighthouse_MysterySays();
   VenusLighthouse_MysterySays();

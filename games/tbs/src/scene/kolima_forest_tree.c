@@ -257,6 +257,16 @@ static void KolimaForestTree_TalkToLaurel(void) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD) ?
         MsgWeyardTretLaurelReminder : MsgWeyardTretLaurelCannotSpeak);
     Event_ShowMessageAndWait(ACTOR_LAUREL, 0);
+  } else if (GameFlag_Get(FLAG_TRET_DEFEATED) &&
+             GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_CONFIRM)) {
+    // Speaking aloud is not the final Mind Read; keep the confirmation gate.
+    Event_SetMessageId(MsgWeyardTretConfirmHint);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  } else if (GameFlag_Get(FLAG_TRET_DEFEATED) &&
+             GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD) &&
+             GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD)) {
+    Event_SetMessageId(MsgWeyardTretConfirmLaurel);
+    Event_ShowMessageAndWait(ACTOR_LAUREL, 0);
   } else if (Event_GetFlag(FLAG_MET_LAUREL) != 0) {
     Event_SetMessageId(MsgKolimaLeaveBeforeForest);
     Event_ShowMessageAndWait(ACTOR_LAUREL, 0);

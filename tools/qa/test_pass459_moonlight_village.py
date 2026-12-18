@@ -1,161 +1,130 @@
-"""Static source acceptance for the linked moonlight village (Nythera), rebuilt layout of December 9, 2026."""
-import sys,tempfile,unittest
-from PIL import Image
+"""Static source acceptance for Nythera's cliffside exterior (approved December 15, 2026), as installed in games/."""
+import re, sys, tempfile, unittest
 from pathlib import Path
-from types import SimpleNamespace
-ROOT=Path(__file__).resolve().parents[2]
-sys.path[:0]=[str(ROOT/'tools/ashfall_devkit/map_factory'),str(ROOT/'tools/qa/collision')]
-import moonlight_village as v
-import mapfab,core,sim,viewer,terrain
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / 'tools/ashfall_devkit/map_factory'), str(ROOT / 'tools/qa/collision'), str(ROOT / 'tools/qa/map_graphics')]
+from PIL import Image
+import nythera_blockout as n, sim, viewer, composition_bench as bench
+TBS = ROOT / 'games/tbs/src'
+
 
 class Village(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp=tempfile.TemporaryDirectory();cls.out=Path(cls.tmp.name);cls.d=v.build(cls.out)
-    @classmethod
-    def tearDownClass(cls):cls.tmp.cleanup()
-    def test_graphics_budget(self):
-        r=self.d['report'];self.assertLessEqual(r['tiles'],1024);self.assertLessEqual(r['palette_rows'],14)
-        self.assertLessEqual(r['animation_frames_in_sheet_d'],512);self.assertEqual(r['unresolved_tile_words'],0)
-        self.assertEqual(r['colour_merge_steps'],0)
-        with Image.open(self.out/'palette.png') as im:
-            self.assertTrue(all(c%8==0 for c in im.getpalette()))
-    def test_layout_architecture_and_reachable_doors(self):
-        """Approved December 9 layout: separate buildings, never on water, every door's reciprocal arrival."""
-        def rect(r):
-            x,y,w,h=r
-            return {(i,j) for i in range(x,x+w) for j in range(y,y+h)}
-        wx,wy,ww,wh=v.WATERFALL[4],v.WATERFALL[5],v.WATERFALL[2],v.WATERFALL[3]
-        water=rect((wx,wy,ww,wh))|rect(v.POND)
-        buildings=self.d['buildings']; placed=set()
-        for name,box in buildings.items():
-            area=rect(box)
-            self.assertFalse(area & water,name)
-            self.assertFalse(area & placed,name)
-            placed |= area
-        self.assertEqual(len(buildings),5)
-        tables=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
-        exterior=tables.split('sNorthroadMoonlightVillageEntrances[] = {',1)[1].split('};',1)[0]
-        for name,(x,y) in v.DOORS.items():
-            up=x in v.LIP and y<=v.LIP[x]+v.SH
-            self.assertIn(f'{{ {v.DOOR_IDS[name]}, CONDITION_ALWAYS, {16*x+8}, {v.HEIGHT*8 if up else 0}, {16*(y+1)+8},',exterior)
-        (fx,fy),=v.FACILITY_DOORS
-        self.assertIn(f'{{ 7, CONDITION_ALWAYS, {16*fx+8}, 0, {16*(fy+1)+8},',exterior)
-        # The cliff steps: no single straight band.
-        self.assertGreaterEqual(len(set(v.LIP.values())),5)
+        cls.cv, cls.plan = n.build(); cls.tables = (TBS / 'scene/nythera_scene_tables.inc').read_text(); cls.scene = (TBS / 'scene/nythera.c').read_text()
+        project = viewer.Project(str(ROOT)); cls.m = bench.open_map(bench.find_row('NorthroadMoonlightVillage', project), project)   # the installed files
+        cls.seen, _ = sim.reach(cls.m, [(11, 52)], dynamic_blocked=[(x, n.ground_row(x, y)) for x, y in n.RESIDENTS.values()])
 
-    def test_reflection_plane_and_no_tile_grid_fog(self):
-        """BG2 holds only the Moon Pool's water, drawn in front of its reflection on BG3 (Garoh's own order); the
-        rejected tile-grid cloud layer and its blend are gone (the drifting fog is a separate, coordinated change)."""
-        px,py,pw,ph=v.POND
-        for y,row in enumerate(self.d['metatile_words'][1]):
-            for x,words in enumerate(row):
-                if not(px<=x<px+pw and py<=y<py+ph):self.assertFalse(any(words),(x,y))
-        self.assertTrue(any(any(w) for row in self.d['metatile_words'][1][py:py+ph] for w in row[px:px+pw]))
-        self.assertNotIn('mist',self.d)
-        self.assertNotIn('tla/map_220',self.d['source_maps'])
-        state=viewer.blend_inventory((self.out/'blend.tsv').read_text())
-        self.assertNotEqual(state.get('effect'),'alpha')
-        self.assertEqual(self.d['priority'],[3,2,1])
+    @staticmethod
+    def picture(path):
+        with Image.open(path) as im:
+            return im.mode, im.size, im.getpalette(), im.tobytes()
 
-    def test_waterfall_never_meets_the_pool(self):
-        self.assertIn('tbs/map_020',self.d['source_maps'])
-        self.assertEqual(self.d['waterfall'],list(v.WATERFALL))
-        blocked=set(map(tuple,self.d['blocked']))
-        wx,wy,ww,wh=v.WATERFALL[4],v.WATERFALL[5],v.WATERFALL[2],v.WATERFALL[3]
-        px,py,pw,ph=v.POND
-        self.assertTrue({(x,y) for x in range(wx,wx+ww) for y in range(0,py)} <= blocked)
-        self.assertGreater(py,wy+wh)                 # rows of boulders between the basin and the still water
-        self.assertFalse(blocked & v.VIEWPOINTS)
-        frames={}
-        for line in (self.out/'tileset_anims.tsv').read_text().splitlines():
-            f=line.split('\t')
-            if f[0]=='frame':frames.setdefault(int(f[3],0),set()).add(int(f[1],0))
-        moving={dst for dst,src in frames.items() if len(src)>1}
-        words={w&1023 for li in (0,1,2) for row in self.d['metatile_words'][li][wy:wy+wh] for cell in row[wx:wx+ww] for w in cell}
-        self.assertTrue(words & moving)
+    def table(self, name):
+        return self.tables.split(f'sNorthroadMoonlightVillage{name}[] = {{', 1)[1].split('\n};', 1)[0]
 
-    def test_native_movement(self):
-        # Use the actual encoded-source grid, not the design BFS.
-        _,cells,_=viewer.grid((self.out/'map.txt').read_text())
-        m=core.Map.__new__(core.Map);m.cells=cells;m.d=dict(cells=cells,shapes=viewer.table((self.out/'shapes.tsv').read_text(),['u8']*4),
-            header=[0,0,2*v.W,2*v.H,3,2,1,1,1,1,0,0],layers=[[0,0,16,16,0,0,255,255],[2*v.W,0,16,16,0,0,255,255],[0,2*v.H,16,16,0,0,255,255]])
-        m.terrain=terrain;m.lookup=mapfab.project().terrain_tables();m.gx0=m.gz0=0;m.gx1=v.W;m.gz1=v.H
-        seen,_=sim.reach(m,[v.ENTRY],dynamic_blocked=v.NPCS)
-        self.assertTrue(v.VIEWPOINTS <= seen)
-        treads={x for sx in v.STAIRS for x in (sx,sx+1)}
-        for sx in v.STAIRS:
-            ey=v.LIP[sx]+v.SH
-            for x in (sx,sx+1):
-                self.assertIn((x,ey-2),seen); self.assertIn((x,ey+2),seen)
-                for y in range(ey-2,ey+2):
-                    self.assertTrue(sim.edge(m,x,y,'S'),(x,y,'S'))
-                    self.assertTrue(sim.edge(m,x,y+1,'N'),(x,y+1,'N'))
-        # Retaining edges: nowhere else climbs from the lower ground onto a terrace.
-        for x,lip in v.LIP.items():
-            ey=lip+v.SH
-            if x in treads or (x,ey) in v.FACILITY_DOORS or x in (0,v.W-1):continue
-            self.assertFalse(sim.edge(m,x,ey+1,'N'),(x,ey+1))
-        self.assertTrue(v.FACILITY_DOORS <= seen)
-        for x,y in v.FACILITY_DOORS:
-            self.assertTrue(sim.edge(m,x,y+1,'N'),(x,y,'N'))
-            self.assertFalse(sim.edge(m,x,y,'N'),(x,y,'upper terrace'))
-        self.assertEqual(len(seen),self.d['reachable_cells'])
-        self.assertTrue(set(v.DOORS.values())<seen)
-        px,py,pw,ph=v.POND
-        self.assertFalse(seen&{(x,y) for y in range(py,py+ph) for x in range(px,px+pw) if not(x in v.LIP and y<=v.LIP[x]+v.SH)})
-        for x,y in v.NPCS:self.assertTrue(any((x+dx,y+dy) in seen for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]))
-    def test_local_registration(self):
-        self.assertTrue(self.d['registered'])
-        directory=(ROOT/'games/tbs/src/system/resource/directory.s').read_text()
-        self.assertIn('resource Field_FabMoonlightVillage, Field_FabMoonlightVillage',directory)
-        registered=ROOT/'games/tbs/src/map/fab_moonlightvillage/map.txt'
-        self.assertEqual(registered.read_text(),(self.out/'map.txt').read_text())
-        _,cells,_=viewer.grid(registered.read_text())
-        for name,(x,y) in v.DOORS.items():
-            self.assertEqual(cells[y*128+x][1],v.DOOR_IDS[name])
-        tables=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
-        for name in ('KeeperHome','Inn','WesternHome','EasternHome','MeetingHouse'):
-            self.assertIn('NorthroadMoonlight'+name+'Exits',tables)
-        for x,y in v.FACILITY_DOORS:
-            self.assertEqual(cells[y*128+x][1],v.FACILITY_EXIT)
-        self.assertIn('SCENE_EXIT(7, NorthroadNytheraAccess, 1)',tables)
-        self.assertIn('SCENE_EXIT(1, NorthroadMoonlightVillage, 7)',tables)
-        self.assertEqual(cells[v.ENTRY[1]*128+v.ENTRY[0]][1],1)
-        self.assertIn("SCENE_EXIT(1, WorldMap, WORLD_MAP_FROM_MOONLIGHT_VILLAGE)",tables)
-        # Baked Garoh art must not receive a second global tint.
-        self.assertNotIn('SceneId_NorthroadMoonlightVillage',(ROOT/'games/tbs/include/ashfall_day_night.h').read_text())
+    def test_installed_files_are_the_generators(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            n.write_native(self.cv, Path(tmp))
+            for f in Path(tmp).iterdir():
+                mine = TBS / 'map/fab_moonlightvillage' / f.name
+                if f.suffix == '.png':                             # PNG bytes depend on the encoder; the picture may not
+                    self.assertEqual(*(self.picture(q) for q in (f, mine)), f.name)
+                else:
+                    self.assertEqual(f.read_bytes(), mine.read_bytes(), f.name)
+        self.assertEqual(n.walkable_inc(self.cv), (TBS / 'scene/nythera_exterior_walkable.inc').read_text())
 
-    def test_terrace_actors_ground_relative_and_inn_service(self):
-        tables=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
-        actors=tables.split('sNorthroadMoonlightVillageActors[] = {',1)[1].split('};',1)[0]
-        # Spawn adds terrain height; nonzero template height would float.
-        self.assertNotIn('PIXELS(48)',actors)
-        self.assertEqual(actors.count('PIXELS(0)'),10)
-        self.assertIn('IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN)',actors)
-        inn=tables.split('sNorthroadMoonlightInnActors[] = {',1)[1].split('};',1)[0]
-        self.assertIn('PIXELS(152), PIXELS(0), PIXELS(120)',inn)
-        self.assertIn('EVENT(Northroad_TalkMoonlightInn)',tables)
-        service=(ROOT/'games/tbs/src/scene/northroad.c').read_text()
-        self.assertIn('Inn_CheckIn(INN_MOONLIGHT_VILLAGE, ACTOR_FIRST_PLACED)',service)
-        price=(ROOT/'games/tbs/src/shop/shop/inn.c').read_text()
-        self.assertIn('if (innId == INN_MOONLIGHT_VILLAGE)\n    return 10;',price)
+    def test_budget(self):
+        r = self.plan['report']
+        self.assertLessEqual(r['tiles'], 1024); self.assertLessEqual(r['palette_rows'], 14); self.assertLessEqual(r['animation_frames_in_sheet_d'], 512); self.assertEqual(r['unresolved_tile_words'], 0)
+
+    def test_tables_follow_the_layout(self):
+        ent, act = n.scene_rows()
+        for row in ent: self.assertIn(row, self.table('Entrances'))
+        for row in act: self.assertIn(row, self.table('Actors'))
+        self.assertIn('SCENE_EXIT(7, NorthroadNytheraAccess, 1)', self.tables); self.assertIn('SCENE_EXIT(1, NorthroadMoonlightVillage, 7)', self.tables)
+
+    def test_every_door_resident_and_bridge_is_reached_with_the_residents_in_place(self):
+        behaviour = lambda c: self.m.cell(*c)['behavior']
+        for name, (x, y) in n.doors().items():
+            c = (x, n.ground_row(x, y)); self.assertIn(c, self.seen, name); self.assertEqual(behaviour(c), n.DOOR_IDS[name])
+            self.assertIn((x, n.ground_row(x, y + 1)), self.seen, name)
+        self.assertEqual(behaviour(tuple(self.plan['cave'])), n.FACILITY_EXIT); self.assertIn(tuple(self.plan['cave']), self.seen)
+        self.assertEqual({behaviour((x, n.ground_row(x, y))) for x, y in n.EXIT}, {1})
+        for i, (x, y) in n.RESIDENTS.items():
+            g = n.ground_row(x, y); self.assertTrue(any((x + a, g + b) in self.seen for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))), i)
+        for c in self.plan['bridges']: self.assertIn(tuple(c), self.seen)
+
+    def test_levels_join_only_by_stairs(self):
+        steps = {(x + c, lip + hi // 2 - 1 + k) for x, lip, hi, lo in n.STAIRS for c in (0, 1) for k in range(3)}
+        for x, z in self.seen:
+            for dx, dz, d in bench.CARD:
+                c = (x + dx, z + dz)
+                if c in self.seen and not {c, (x, z)} & steps and self.cv.shape[c][1] != self.cv.shape[(x, z)][1]:
+                    self.assertFalse(sim.edge(self.m, x, z, d), ((x, z), d))
+
+    def test_every_tread_is_walked_straight_from_landing_to_landing(self):
+        """Ayre's native finding: two stairs met a building at the top, so the climb stopped partway at 60.5 and 92.5 px."""
+        for x, lip, hi, lo in n.STAIRS:
+            for c in (x, x + 1):
+                foot, head = lip + hi // 2 + 2, lip + hi // 2 - 2      # the flat cells below and above the three tread rows
+                for start, heading, end, height in ((foot, 12, head, hi), (head, 4, foot, lo)):
+                    w = sim.walk(self.m, c * 16 + 8, start * 16 + 8, heading, abs(head - foot) * 16)
+                    self.assertIsNone(w['blocked_at'], (c, start, w['result'])); self.assertEqual(w['final'], (c * 16 + 8, end * 16 + 8))
+                    self.assertEqual(sim.ground_at(self.m, *w['final']) / 65536, height * 8)
+
+    def test_first_meeting_windows_clear_both_characters(self):
+        """The bottom band (messages.c: top row = 20 - height) starts under Isaac's feet; a box over a speaker's head would not fit."""
+        s = self.scene.split('static void Northroad_MoonlightFirstArrival(void) {', 1)[1].split('/* She flees', 1)[0]
+        said = re.findall(r'Event_SetMessageId\((\w+)\);\s*Event_ShowMessageThenWait\((\w+)( \| SPEAKER_WINDOW_BOTTOM_BAND)?', s)
+        self.assertEqual(len(said), 3); self.assertTrue(all(flag for _, _, flag in said))
+        po = (ROOT / 'games/tbs/text/en.po').read_text(); camera = min(800 - 96, 2 * n.H * 8 - 160)
+        for name, _, _ in said:
+            body = re.search(r'msgctxt "' + name + r'"\nmsgid "\d+"\nmsgstr ((?:"[^\n]*"\n?)+)', po)[1]; text = ''.join(re.findall(r'"(.*)"', body))
+            lines = max(page.count('\\n') + 1 for page in text.replace('{end_wait}', '').split('{page_break}')); height = 2 * lines + 2
+            self.assertGreaterEqual((20 - height) * 8, 800 - camera, name)
+
+    def test_first_arrival_is_staged_once_and_cannot_be_avoided(self):
+        s = self.scene.split('static void Northroad_MoonlightFirstArrival(void) {', 1)[1].split('s32 Nythera_Initialize', 1)[0]
+        for m in ('Apology', 'Isaac', 'Fascination', 'Aftermath'): self.assertIn('MsgMoonlightFirstAttack' + m, s)
+        self.assertNotIn('Battle', s); self.assertIn('if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN)', s)
+        self.assertLess(s.index('Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY)'), s.index('MsgMoonlightFirstAttackAftermath'))
+        self.assertLess(s.index('MsgMoonlightFirstAttackAftermath'), s.index('GameFlag_Set(FLAG_MOONLIGHT_ATTACK_SEEN)'))
+        import json, nythera_storyboard as ns
+        plan = json.loads(ns.PLAN.read_text()); self.assertEqual(ns.check(self.m, plan), [])
+        walks = [(b['walk'], *b['to']) for b in plan['beats'] if 'walk' in b]
+        blow = self.scene.split('static void Northroad_MoonlightHitIsaac(void) {', 1)[1].split('\n}', 1)[0]; s = s.replace('Northroad_MoonlightHitIsaac();', blow)
+        self.assertEqual(walks, [(a, int(x), int(z)) for a, x, z in re.findall(r'Actor_(?:Walk|Move)ToAndWait\((\w+), (\d+), (\d+)\)', s)])   # code and plan agree
+
+    def test_kept_positions_settle_on_open_ground(self):
+        self.assertIn('Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(176), PIXELS(840))', self.scene); self.assertIn((176 // 16, 840 // 16), self.seen)
+
+    def test_moon_pool_planes_and_no_global_tint(self):
+        # The pool's water is on the middle layer over its reflection; walls, steps and bridge decks share that layer (under people).
+        px, py, pw, ph = n.POND
+        self.assertTrue(any(any(self.cv.cells[1][y][x]) for y in range(py, py + ph) for x in range(px, px + pw)))
+        self.assertNotIn('SceneId_NorthroadMoonlightVillage', (ROOT / 'games/tbs/include/ashfall_day_night.h').read_text())
+
+    def test_fog_is_scene_local_and_bounded(self):
+        state = viewer.blend_inventory((TBS / 'map/fab_moonlightvillage/blend.tsv').read_text())
+        self.assertEqual(state['firstTargets'], [])                    # only semi-transparent sprites blend; no layer turns to glass
+        fog = (TBS / 'scene/nythera_fog.inc').read_text()
+        import nythera_storyboard as ns
+        bank, drift = ns.fog_tables(fog)
+        self.assertEqual(ns.FOG_BANK.read_text(), ns.fog_bank_c(ns.fog_bank())); self.assertEqual(bank, ns.fog_bank())   # generated, never hand-edited; nothing is drawn at run time
+        self.assertTrue(all(not bank[y][x] for y in range(32) for x in range(128) if y in (0, 31) or x in (0, 127)))   # no bank is cut at its edge
+        self.assertTrue(all(w[2] >= 240 + 128 and w[3] >= 160 + 32 for w in drift)); self.assertGreaterEqual(len({tuple(w[2:4]) for w in drift}), 12)   # wraps off screen, each in its own box
+        self.assertEqual(len(drift), 12); self.assertEqual(max(map(max, bank)), 12)
+        self.assertIn('Oam_AddSpriteAtDepth(sprite, 0)', fog); self.assertIn('0xdc00', fog)      # last depth slot; palette 13, priority 3
+        self.assertNotIn('PLTT', fog); self.assertIn('if (gVramCacheEntries[entry].size != FOG_BYTES)\n    return;', fog)
+        self.assertIn('(REG_DISPCNT & FOG_WINDOWS_ON)', fog)
+        self.assertEqual(self.scene.count('Nythera_StartFog();'), 1)
+
+    def test_inn_service_and_area_names(self):
+        self.assertIn('EVENT(Northroad_TalkMoonlightInn)', self.tables); self.assertIn('Inn_CheckIn(INN_MOONLIGHT_VILLAGE, ACTOR_FIRST_PLACED);', self.scene)
+        self.assertIn('if (innId == INN_MOONLIGHT_VILLAGE)\n    return 10;', (TBS / 'shop/shop/inn.c').read_text())
+        rules = (TBS / 'overworld/scene_rules.s').read_text()
+        for room in ('Village', 'KeeperHome', 'Inn', 'WesternHome', 'EasternHome', 'MeetingHouse'): self.assertIn('scene_name NorthroadMoonlight' + room + ', -1, 10632', rules)
 
 
-    def test_first_arrival_dialogue_and_dry_retreat(self):
-        c=(ROOT/'games/tbs/src/scene/northroad.c').read_text()
-        intro=c.split('static void Northroad_MoonlightFirstArrival(void) {',1)[1].split('s32 Northroad_Initialize',1)[0]
-        for name in ('Apology','Isaac','Fascination','Aftermath'):
-            self.assertIn('MsgMoonlightFirstAttack'+name,intro)
-        self.assertEqual(intro.count('Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2)'),2)
-        self.assertIn('Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY)',intro)
-        path=v.JEZERA_CELLS        # mid-screen staging of December 9 (Isaac walks to 296,408; she lunges from 296,344)
-        for z in ('296, 408','296, 344','296, 376','296, 398','296, 384','232, 344','232, 312'):self.assertIn(z,intro)
-        self.assertFalse(path & (set(map(tuple,self.d['blocked'])) | set(v.NPCS)))
-        self.assertIn('tla/map_054',self.d['source_maps'])
-        self.assertIn('tla/map_055',self.d['source_maps'])
-        rules=(ROOT/'games/tbs/src/overworld/scene_rules.s').read_text()
-        for room in ('Village','KeeperHome','Inn','WesternHome','EasternHome','MeetingHouse'):
-            self.assertIn('scene_name NorthroadMoonlight'+room+', -1, 10632',rules)
-
-if __name__=='__main__':unittest.main()
+if __name__ == '__main__': unittest.main()

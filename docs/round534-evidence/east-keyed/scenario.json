@@ -1,0 +1,55 @@
+{
+  "name": "R534 east-keyed",
+  "note": "Key earned by connected native exchange; diagnostic ground-floor entry, not natural rescue.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LunpaFortressGroundFloor",
+    "entrance": 18,
+    "xz": [
+      696,
+      504
+    ],
+    "flags": [
+      "0x35c"
+    ],
+    "clear": [
+      "0x35a",
+      "0x35b"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LunpaFortressGroundFloor",
+        "item_count": {
+          "0xea": 1
+        },
+        "flags": {
+          "0x35c": 1
+        }
+      }
+    },
+    {
+      "shot": "entry"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x35b": 1,
+          "0x35c": 1
+        }
+      }
+    },
+    {
+      "shot": "door-open"
+    }
+  ]
+}

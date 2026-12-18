@@ -213,3 +213,135 @@ share (10%, the threshold being their 90th-percentile join). Dec 8, five seeds e
 python3 hallbrush.py demo map_009 map_012 --png P [--seed N]     a Dunforge plan in that style (static preview)
 python3 hallbrush.py selftest MAP                                redraw a native map from its own walk mask
 ```
+
+### Opt-in neighborhood and donor contracts (R272)
+
+- Townforge `layout: "organic"` supports flat, inland, unlocked sites with one to three residential/commercial districts, each with a requested `count` of 1–12 buildings (default 3). It plans connected side lanes to complete reserved lots, different facade depths, and resident anchors beside lanes. Unfit building counts fail instead of silently dropping a building. Legacy `bands` remains the default. Waterfronts and locked regeneration remain unsupported in organic modes; use explicit spaces rather than the legacy plaza option. Select `organic_terrace` for the two-tier inland mode below. The strict settlement contract flags incomplete physical boundaries, excessive empty squares and low occupancy; these are design-review thresholds, not visual acceptance. No automatic boundary art is invented. Legacy library foliage and terrain are not magically corrected by this planner.
+- Map Factory `place` accepts `whole_prefab: true` to refuse a rectangle clipped by its section/map (including elevated art above the map) or overlapping reserved/solid ground. It does not certify donor art, and existing recipes are unchanged unless opted in.
+- `python assetforge.py review-donor PROP.json` reads a native source rectangle (`source`, `origin`, `w`, `h`, `cells`, `overhead`), reports actual native blocked and visible footprints, possible adjacent upper-layer contacts, and a SHA-256 of source cell/shape/metatile/pixel/palette evidence. Adjacent art can be unrelated; inspect the native donor before recording `reviewed_donor: {"sha256": "...", "edge_contacts": [...]}`. A digest is not visual approval. `furnish(..., require_review=True)` verifies the recorded source and contacts before stamping and excludes pre-existing upper artwork, solid cells and reserved cells; `protect_existing=True` enables only that placement protection. Native donor elevations and ambiguous ground-only artwork still require separate review. Legacy callers retain previous placement behavior. Harvest deduplication now distinguishes local metatile table definitions and tilesets rather than comparing indices alone.
+
+### Opt-in terrain donor and perimeter contracts (R273)
+
+`python3 mapfab.py review-terrain LIB NAME` reports nonflat/special source cells, upper-layer context,
+transparent or unresolved ground and strong palette-resolved aligned repeat seams for texture blocks.
+A report includes a SHA256 over the sampled ground art and associated source metadata. This is a
+heuristic, not a proof of semantic completeness; grass, path edges and deliberate patterns still
+need visual inspection. Row-offset phases, weighted single-cell adjacency and native animation
+are not covered by the seam comparison.
+
+Add `"terrain_review": {}` to a map spec to include this review for sampled fills and paths.
+`{"strict":true,"reviewed":{"ground":"<sha256>","cobble":"<sha256>"}}` requires a matching
+fingerprint for every sampled terrain. A reviewed digest acknowledges findings, not gameplay
+approval. Do not copy a digest without inspecting the donor. Mixed texture dimensions are rejected
+in review mode. Legacy specs and default library files remain unchanged.
+
+`boundary` {terrain, reviewed_sha256} applies a wall-tagged donor along the full flat map's
+perimeter except the cells in `settlement_review.edge_exits`. It refuses reserved/occupied cells,
+existing overhead art, stale fingerprints and unresolved/transparent ground. Use it after paths
+and before explicit `exit` operations. The donor still needs a visible physical boundary and
+appropriate edge transitions: a solid collision tile alone is insufficient. Verify the scene's
+reciprocal exit and native movement independently. This is not a coastline or cliff generator.
+
+### Two-tier organic neighborhoods and public lots (R274)
+
+Select `layout: "organic_terrace"` with inland districts tagged `tier: "upper"` or
+`"lower"` (at least one of each). Supply `terrace: {height: 4, edge_y: 23,
+cliff: "cliff", stairs: "stairs", treads: [1,2], columns: [9,27]}` for a library
+containing compatible native cliff/stair donors. The planner makes separate
+connected lane networks, protects the cliff's screen band and reserves both
+stair throats. Old `bands` and flat `organic` modes remain supported. The
+new mode is limited to one south-facing retaining wall and a single raised tier;
+waterfronts, locked-regeneration and complete elevated perimeter art are not supported.
+Legacy foliage scatter is deliberately withheld for the raised layout pending
+height-aware Assetforge protection. This is not a finished-town generator.
+
+Both organic modes accept `spaces`, e.g. `{district: "market", kind: "courtyard",
+size: [6,6], feature: "reviewed_well", terrain: "cobble", solid_cells:
+[[0,0],[1,0],[0,1],[1,1]]}`. A lot reserves the full prefab and a one-cell walking
+ring before buildings are planned; an explicit lane connects it to the district.
+`solid_cells` are authored collision replacements relative to the feature, not
+inferred collision; every copied foreign scene trigger must be covered or the
+planner refuses the feature. This does not port an event or establish donor
+visual quality. The emitted `settlement_review.required_walk_cells` is checked
+from the main entry, and any blocked/disconnected ring cell fails validation.
+The optional Round 273 `terrain_review` contract passes through to Map Factory.
+See `docs/round274-evidence/Terrace-Input.json` for a detached diagnostic with a
+garden and well. The example deliberately fails perimeter and density checks.
+
+### Reviewed outdoor furnishing (opt-in)
+
+`assetforge.py discover-overlay MAP X Y` proposes a native upper-layer object rectangle by following visible indexed pixels across metatile boundaries. It is not approval; neighboring art can merge and disconnected fragments can be missed. Inspect the entire donor, including all upper layers. `assetforge.py review-outdoor PROP.json` records its visible upper-art coverage, original collision observations, explicit recipient solid/overhead footprint and digest. The review requires `source`, `origin`, `w`, `h`, `cells` (explicit solid art cells), `overhead` (remaining visible cells). After reviewing, pin the digest and acknowledged `edge_contacts` under `reviewed_outdoor`. Crops touching the donor map edge are refused.
+
+Map Factory `furnish_outdoor` takes `rect` (ground-coordinate zone), `elevation` (even shape-table height), `count`, `props` (reviewed donor objects), optional `reserved`. It must follow all geometry operations. A complete placement requires flat unoccupied ground and a one-cell approach ring on that tier, plus an unobstructed projected upper-layer rectangle. It preserves recipient ground and shapes and changes behavior only at the explicit solid base. It rejects insufficient placement count rather than silently dropping objects. This is a conservative static planning contract; Forge QA explicitly requires native rendering/actor/route review. See `docs/round275-evidence/Fixture-Spec.json` for a reproducible detached two-tier example. This mode does not replace legacy indoor furnishing.
+
+### Dunforge authored architecture (Round 276, diagnostic only)
+
+`docs/round276-evidence/Architecture-Fixture.json` demonstrates the optional
+`architecture` array, one plan per floor, currently with `puzzle:false` and
+slice-wall libraries (not native hall doors). Each chamber has a unique `id`,
+`role`, union of `rects`, and `anchor`; optional `points` reserve clue, reward
+or encounter positions for later scene/quest/battle authoring. Links specify
+`between` chamber IDs and their own corridor rectangles. Corridor footprints
+must meet only their two endpoints and must not intersect or touch other
+corridors. Nonfinal floors designate a `down` chamber. `closed` on a link is
+an optional diagnostic cut (rectangle list), not an installed gate.
+
+Dunforge validates the geometry, all planned interior cells, independent
+bidirectional corridor travel, occupied actor approaches, and the distance
+benefit and accessibility of individual and jointly closed shortcuts with
+Map Factory and the existing terrain simulator. Forge QA rechecks the
+contract against the rendered floor spec; a clean static review remains
+`review-required`. The integration and combine tools refuse these diagnostic
+plans. This mode does not automatically generate irregular shapes, furnish
+chambers, install shortcut flags, or implement interest-point interactions;
+those require reviewed Assetforge, Quest Factory, Eventforge and Battleforge
+work. Legacy generated layouts and Move puzzle code retain their old mode.
+
+### Hallbrush performance (Round 291)
+
+The learned `Model` interns the four sampled artwork edges for every donor
+cell. Non-native seam costs are cached by ordered artwork-edge IDs (maximum
+65,536 entries per model); native coordinate adjacency is evaluated first and
+never inferred from matching pixels. Treat learned artwork as immutable for
+that model's lifetime. Each `draw` also reuses candidate rankings for identical
+widest layout windows, scoped to that draw, and avoids evaluating replacement
+blocks when no nonnegative seam cost could improve the current patch. The
+candidate pool, rarity cost, iteration order, native adjacency bonus, pin
+semantics and seam acceptance thresholds are unchanged. Pins are copied once
+and never modified in the caller's dictionary.
+
+For performance comparisons, use identical source revisions, donor maps,
+plans, seeds, Python hash seeds and settings; compare selected source cells,
+backoff levels and decoded render pixels, not just seam statistics. Report
+cold model construction separately from drawing. This optimization does not
+establish native gameplay or author acceptance.
+
+### Composite resource contracts
+
+A composite recipe may declare `resource_budget`, e.g.
+`{"max_palette_rows":13,"max_tiles":900,"max_channel_error":0,"max_animation_frames":400}`.
+Limits are optional individually, but at least one must be supplied. The builder refuses a candidate
+before writing it if its selected limit is exceeded or source tile/palette references are unresolved.
+Color error is maximum absolute RGB channel displacement after authored palette scaling; it is not a
+perceptual or native lighting metric. The report counts free rows and writable slots inside allocated
+rows; fixed imported rows are conservatively not counted as writable. Capacity does not guarantee that
+an arbitrary new donor can fit. Environmentforge accepts the same contract in a landscape plan,
+retains any stricter base requirements, and rejects failing seed attempts without exporting a recipe.
+Forge Director checks that generation and fresh disk-build receipts preserve the declared limits.
+These are static allocation checks, not native or artistic acceptance.
+
+### Layered native perimeter (opt-in, flat organic settlements)
+
+`layered_boundary` takes `profile` (`source`, `rect: [x,y,w,h]`, `north`, `south`, `repeat: [interior-column,interior-row]`, all relative to the source rect except its origin) and `reviewed_sha256` from `boundary_profile.review(profile)`. It repeats a reviewed horizontal column, the original corner strips, and a reviewed side row. The strips must have flat `MB_WALL` source records and visible, resolved upper-layer art with safe metadata. It supports a one-column side wall, north/south thicknesses, and declared side-edge exit triggers only; it is not a coastline, elevated terrain or arbitrary gate builder. Townforge's flat organic input accepts the same object without `op` and reserves the full thickness before generating lots. Forge QA checks surviving art and metadata; frame cells are excluded from interior density. This is a static donor contract, not semantic or native approval. See `docs/round307-evidence/Town-Input.json` and `Landscape-Spec.json` for detached diagnostics.
+
+### Land-first settlement candidates (R562, Claude)
+
+`python3 townforge.py settlement specs/settlements/eldermere_candidate.json --out /tmp/eldermere --best 12 --map`
+selects a detached candidate using the land-first generator. Use `--seed N` for a specific site;
+all candidates must pass movement and foreground-layer checks. Candidate output cannot target `games/`.
+The exported map files, previews and plan are **static**, not a production registration or a native test.
+The existing `town`, `preview`, `combine` and `tour` commands retain their existing behavior.
+Existing-town replacement still requires an explicit mapping of stable scene/door/actor IDs, quest and
+service preservation, legacy save migration and native reciprocal-route verification. Do not copy a
+detached export directly into a production map. Streams/bridges, additional art kits and integration
+remain open; the current Eldermere example has five doors, not the existing six interiors.

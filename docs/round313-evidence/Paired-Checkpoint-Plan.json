@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "scope": "isolated synthetic level-35 party, blank cartridge, controller input, no user save",
+  "rom_sha256": "c4e7e81fef9793c6bf955f21afff0cc99b67197273a4046838eddfb69f907204",
+  "elf_sha256": "333a2612d673947329f5529cb5507c2fa56c72423c83d9a439ce68077afe2cef",
+  "checkpoints": [
+    "entry",
+    "offer",
+    "declined",
+    "accepted",
+    "not-ready",
+    "victory",
+    "reward",
+    "repeat-reward",
+    "watch-reward",
+    "trade-decline",
+    "trade",
+    "clerk"
+  ],
+  "receipt_count": 22,
+  "formation": 400,
+  "ending": "victory",
+  "sequence_result": 3,
+  "return_scene": 312,
+  "state_checks": {
+    "entry": {
+      "coins": 0,
+      "bombs": 0
+    },
+    "victory": {
+      "coins": 72,
+      "sequence_result": 3
+    },
+    "reward": {
+      "bombs": 3
+    },
+    "repeat-reward": {
+      "bombs": 3
+    },
+    "watch-reward": {
+      "coins": 112
+    },
+    "trade-decline": {
+      "coins": 112,
+      "bombs": 3
+    },
+    "trade": {
+      "coins": 142,
+      "bombs": 1
+    },
+    "clerk": {
+      "coins": 142,
+      "bombs": 1
+    }
+  },
+  "report_sha256": [
+    "bd7c9bb96427ce21958164bfd587bc2b491dd4f274ce1f2e2efae3e9abadb6f2",
+    "6a6050896192e711c41ecdc62a90ef309f21179b1514c3ff85d946d7974fcd4d"
+  ]
+}

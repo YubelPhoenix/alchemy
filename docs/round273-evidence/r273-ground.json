@@ -1,0 +1,93 @@
+{
+ "name": "ground",
+ "status": "no-threshold-flags",
+ "sha256": "ce4cc84a2c7a8dc865b65ccc9a07d123f04b27773d35b9de8670a9b7ba0c8824",
+ "blocks": [
+  {
+   "source": "map_031",
+   "rect": [
+    21,
+    27,
+    4,
+    2
+   ],
+   "nonflat_or_special_cells": [],
+   "overhead_cells": [],
+   "unresolved_tiles": [],
+   "transparent_pixels": 0
+  },
+  {
+   "source": "map_031",
+   "rect": [
+    0,
+    30,
+    4,
+    2
+   ],
+   "nonflat_or_special_cells": [],
+   "overhead_cells": [],
+   "unresolved_tiles": [],
+   "transparent_pixels": 0
+  }
+ ],
+ "seams": [
+  {
+   "a": 0,
+   "b": 0,
+   "axis": "horizontal",
+   "edge_jump": 4.125,
+   "interior_jump": 7.744
+  },
+  {
+   "a": 0,
+   "b": 0,
+   "axis": "vertical",
+   "edge_jump": 5.562,
+   "interior_jump": 4.925
+  },
+  {
+   "a": 0,
+   "b": 1,
+   "axis": "horizontal",
+   "edge_jump": 2.188,
+   "interior_jump": 7.744
+  },
+  {
+   "a": 0,
+   "b": 1,
+   "axis": "vertical",
+   "edge_jump": 6.0,
+   "interior_jump": 4.925
+  },
+  {
+   "a": 1,
+   "b": 0,
+   "axis": "horizontal",
+   "edge_jump": 4.125,
+   "interior_jump": 6.963
+  },
+  {
+   "a": 1,
+   "b": 0,
+   "axis": "vertical",
+   "edge_jump": 4.0,
+   "interior_jump": 5.887
+  },
+  {
+   "a": 1,
+   "b": 1,
+   "axis": "horizontal",
+   "edge_jump": 2.188,
+   "interior_jump": 6.963
+  },
+  {
+   "a": 1,
+   "b": 1,
+   "axis": "vertical",
+   "edge_jump": 5.375,
+   "interior_jump": 5.887
+  }
+ ],
+ "flags": [],
+ "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+}

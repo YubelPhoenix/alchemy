@@ -1,0 +1,52 @@
+{
+  "schema": 2,
+  "id": "observatory-desert-bird",
+  "map": "fab_observatory_exterior",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "desert-bird",
+      "kind": "bird",
+      "at": [
+        72,
+        504
+      ],
+      "radius": 80,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "day"
+      ],
+      "rgb": [
+        208,
+        176,
+        112
+      ],
+      "transition_frames": 192,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 48,
+        "palette": 16,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    }
+  ],
+  "artistic_review": "rejected",
+  "note": "Native bird flight, day-only, non-solid and bounded. Conservative authored sprite-sheet/palette cost, not measured VRAM or palette allocation. Anchor is the launch point; flight spans 384 pixels. Author rejected seagull habitat and sideways flight in R435; historical diagnostic only. Do not install."
+}

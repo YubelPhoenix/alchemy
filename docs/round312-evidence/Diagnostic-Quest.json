@@ -1,0 +1,303 @@
+{
+  "id": "sdk_probe_patrol",
+  "note": "Detached Round 312 diagnostic only; not production or canon.",
+  "scene_file": "games/tbs/src/scene/gaol.c",
+  "include_after": "gaol_strips.inc",
+  "enter_hook": {
+    "file": "games/tbs/src/scene/gaol.c",
+    "after": " GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);"
+  },
+  "stages": [
+    "accepted",
+    "done"
+  ],
+  "flags": [
+    "bombs_given",
+    "thanked",
+    "traded"
+  ],
+  "battles": {
+    "patrol": {
+      "zone": "ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD",
+      "slot": 0,
+      "formation": "FORMATION_GOMA_BRIDGE_GUARD",
+      "enemies": 3,
+      "return_scene": "SceneId_SdkTestFloor1",
+      "return_entrance": 1
+    }
+  },
+  "messages": {
+    "offer": "Raiders have been seen on the south road. Will you drive them off for us?",
+    "accepted": "Thank you. Tell me when you are ready to go.",
+    "declined": "I understand. We will hold the gate as long as we can.",
+    "ready": "The raiders are close. Shall we go now?",
+    "later": "Then rest a while. They will not wait forever.",
+    "reward": "They are gone. Take these smoke bombs. They served me well.",
+    "bag_full": "Your packs are full. Come back when you have room.",
+    "after": "The road is quiet again, thanks to you.",
+    "watch_thanks": "You cleared the road? Here, this is from the watch.",
+    "trade": "Could you spare two of those smoke bombs? I will pay thirty coins.",
+    "trade_done": "Much obliged. These will keep the gate safe.",
+    "trade_no": "No matter. Keep them."
+  },
+  "npcs": [
+    {
+      "name": "gate_relief",
+      "table": "sdkFloor1Tr",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "stage": "done"
+          },
+          "script": [
+            {
+              "say": "after"
+            }
+          ]
+        },
+        {
+          "if": {
+            "won": "patrol"
+          },
+          "script": [
+            {
+              "say": "reward"
+            },
+            {
+              "give_item": "ITEM_SMOKE_BOMB",
+              "count": 3,
+              "stackable": true,
+              "once_flag": "bombs_given",
+              "full_say": "bag_full"
+            },
+            {
+              "if": {
+                "flag": "bombs_given"
+              },
+              "then": [
+                {
+                  "stage": "done"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "stage": "accepted"
+          },
+          "script": [
+            {
+              "ask": "ready",
+              "yes": [
+                {
+                  "battle": "patrol"
+                }
+              ],
+              "no": [
+                {
+                  "say": "later"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "ask": "offer",
+          "yes": [
+            {
+              "stage": "accepted"
+            },
+            {
+              "say": "accepted"
+            }
+          ],
+          "no": [
+            {
+              "say": "declined"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gate_watch",
+      "table": "sdkFloor1Tr",
+      "actor": 9,
+      "when": [
+        {
+          "if": {
+            "all": [
+              {
+                "stage": "done"
+              },
+              {
+                "not_flag": "thanked"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "watch_thanks"
+            },
+            {
+              "give_coins": 40,
+              "once_flag": "thanked"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "thanked"
+              },
+              {
+                "not_flag": "traded"
+              },
+              {
+                "has_item": "ITEM_SMOKE_BOMB",
+                "count": 2
+              }
+            ]
+          },
+          "script": [
+            {
+              "ask": "trade",
+              "yes": [
+                {
+                  "take_item": "ITEM_SMOKE_BOMB",
+                  "count": 2
+                },
+                {
+                  "give_coins": 30,
+                  "once_flag": "traded"
+                },
+                {
+                  "say": "trade_done"
+                }
+              ],
+              "no": [
+                {
+                  "say": "trade_no"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "start": {
+      "scene": "SceneId_SdkTestFloor1",
+      "entrance": 1,
+      "flags": [],
+      "coins": 0
+    },
+    "npcs": {
+      "gate_relief": {
+        "scene": "SceneId_SdkTestFloor1",
+        "map": "fab_df_furnished_review_f1",
+        "stand": [
+          152,
+          568
+        ],
+        "face": "RIGHT"
+      },
+      "gate_watch": {
+        "scene": "SceneId_SdkTestFloor1",
+        "map": "fab_df_furnished_review_f1",
+        "stand": [
+          152,
+          520
+        ],
+        "face": "RIGHT"
+      }
+    },
+    "items_not_held": [
+      "ITEM_SMOKE_BOMB"
+    ]
+  },
+  "progression_review": {
+    "cases": [
+      {
+        "name": "fresh",
+        "coins": 100
+      },
+      {
+        "name": "full-bag",
+        "coins": 100,
+        "bag_full": true
+      },
+      {
+        "name": "accepted-old-save",
+        "flags": [
+          "stage_accepted"
+        ],
+        "coins": 100
+      }
+    ],
+    "goals": {
+      "complete": {
+        "all": [
+          {
+            "stage": "done"
+          },
+          {
+            "flag": "thanked"
+          }
+        ]
+      }
+    },
+    "invariants": [
+      {
+        "if": {
+          "flag": "bombs_given"
+        },
+        "requires": {
+          "won": "patrol"
+        }
+      },
+      {
+        "if": {
+          "stage": "done"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "bombs_given"
+            },
+            {
+              "won": "patrol"
+            }
+          ]
+        }
+      },
+      {
+        "if": {
+          "flag": "thanked"
+        },
+        "requires": {
+          "stage": "done"
+        }
+      },
+      {
+        "if": {
+          "flag": "traded"
+        },
+        "requires": {
+          "flag": "thanked"
+        }
+      }
+    ],
+    "award_limits": {
+      "coins": 70,
+      "ITEM_SMOKE_BOMB": 3
+    },
+    "max_states": 256
+  }
+}

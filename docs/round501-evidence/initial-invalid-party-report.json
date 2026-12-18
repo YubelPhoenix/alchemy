@@ -1,0 +1,195 @@
+{
+  "scenario": "R501 Xian Aja native offer and combat admission",
+  "rom_sha256": "d10239e4b031ce96616718bb5fd1c66d8a197d7f17fad735ecd803d177aedff1",
+  "elf_sha256": "a5fa73c43f81a876e974434180d7646a15e5b4434a2763c64a451ddff1265024",
+  "scenario_sha256": "a46d479dbe0fbe9609cd69719bc743d91f635725938f4d6b682299a1bfe758c1",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      392,
+      328
+    ],
+    "flags": [
+      "0xa11",
+      "0x845",
+      "0xb91",
+      "0x881",
+      "0x3"
+    ],
+    "clear": [
+      "0x909",
+      "0x895",
+      "0x950",
+      "0xbd8",
+      "0xbd9",
+      "0xbda"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 2
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "offer"
+      },
+      "file": "offer.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "max": 18,
+        "hold": 0.15,
+        "wait": 1.0,
+        "shots": true
+      },
+      "presses": 3
+    },
+    {
+      "i": 6,
+      "step": {
+        "wait": 3
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "battle"
+      },
+      "file": "battle.png"
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/r501probe.json",
+  "status": "failed",
+  "current_step": {
+    "index": 8,
+    "step": {
+      "battle_checkpoint": "entry"
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 420,
+      "sequence_result": 0,
+      "frame": 1227,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 72,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 578,
+    "x": 392.0,
+    "y": 0.0,
+    "z": 328.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 420,
+      "sequence_result": 0,
+      "frame": 1227,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "ValueError: Invalid live battle unit list: 0"
+}

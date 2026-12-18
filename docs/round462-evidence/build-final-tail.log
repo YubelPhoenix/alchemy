@@ -1,0 +1,80 @@
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c1.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b7.elf out/tbs-en/overlays/resource_3b7.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b7.bin out/tbs-en/overlays/resource_3b7.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c2.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b5.elf out/tbs-en/overlays/resource_3b5.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b5.bin out/tbs-en/overlays/resource_3b5.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c3.elf
+resource_3b9.elf: 16824/32768 bytes, 15944 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b6.elf out/tbs-en/overlays/resource_3b6.bin
+resource_3ba.elf: 18440/32768 bytes, 14328 bytes free
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b6.bin out/tbs-en/overlays/resource_3b6.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c4.elf
+resource_3be.elf: 8320/32768 bytes, 24448 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3bb.elf out/tbs-en/overlays/resource_3bb.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3bb.bin out/tbs-en/overlays/resource_3bb.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c5.elf
+resource_3bd.elf: 19044/32768 bytes, 13724 bytes free
+resource_3bc.elf: 23624/32768 bytes, 9144 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b9.elf out/tbs-en/overlays/resource_3b9.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b9.bin out/tbs-en/overlays/resource_3b9.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c6.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3ba.elf out/tbs-en/overlays/resource_3ba.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3ba.bin out/tbs-en/overlays/resource_3ba.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c7.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3be.elf out/tbs-en/overlays/resource_3be.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3be.bin out/tbs-en/overlays/resource_3be.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c8.elf
+ADVISORY resource_3bf.elf: 28828/32768 bytes, 3940 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3bd.elf out/tbs-en/overlays/resource_3bd.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3bd.bin out/tbs-en/overlays/resource_3bd.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c9.elf
+resource_3c0.elf: 15992/32768 bytes, 16776 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3bc.elf out/tbs-en/overlays/resource_3bc.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3bc.bin out/tbs-en/overlays/resource_3bc.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ca.elf
+resource_3c3.elf: 7328/32768 bytes, 25440 bytes free
+resource_3c1.elf: 6856/32768 bytes, 25912 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3bf.elf out/tbs-en/overlays/resource_3bf.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3bf.bin out/tbs-en/overlays/resource_3bf.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3cb.elf
+resource_3c2.elf: 5068/32768 bytes, 27700 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c0.elf out/tbs-en/overlays/resource_3c0.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c0.bin out/tbs-en/overlays/resource_3c0.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3cc.elf
+resource_3c5.elf: 16480/32768 bytes, 16288 bytes free
+resource_3c6.elf: 22328/32768 bytes, 10440 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c3.elf out/tbs-en/overlays/resource_3c3.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c3.bin out/tbs-en/overlays/resource_3c3.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3cd.elf
+resource_3c7.elf: 8664/32768 bytes, 24104 bytes free
+ADVISORY resource_3c8.elf: 30648/32768 bytes, 2120 bytes free
+resource_3c4.elf: 16764/32768 bytes, 16004 bytes free
+resource_3c9.elf: 26504/32768 bytes, 6264 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c6.elf out/tbs-en/overlays/resource_3c6.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c6.bin out/tbs-en/overlays/resource_3c6.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ce.elf
+resource_3ca.elf: 7256/32768 bytes, 25512 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c9.elf out/tbs-en/overlays/resource_3c9.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c9.bin out/tbs-en/overlays/resource_3c9.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3d5.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c2.elf out/tbs-en/overlays/resource_3c2.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c2.bin out/tbs-en/overlays/resource_3c2.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_424.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c1.elf out/tbs-en/overlays/resource_3c1.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c1.bin out/tbs-en/overlays/resource_3c1.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_44a.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c5.elf out/tbs-en/overlays/resource_3c5.bin
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c7.elf out/tbs-en/overlays/resource_3c7.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c7.bin out/tbs-en/overlays/resource_3c7.lz
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c5.bin out/tbs-en/overlays/resource_3c5.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_44f.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_468.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c8.elf out/tbs-en/overlays/resource_3c8.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c8.bin out/tbs-en/overlays/resource_3c8.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_36f.elf out/tbs-en/overlays/resource_370.elf out/tbs-en/overlays/resource_371.elf out/tbs-en/overlays/resource_372.elf out/tbs-en/overlays/resource_373.elf out/tbs-en/overlays/resource_374.elf out/tbs-en/overlays/resource_375.elf out/tbs-en/overlays/resource_376.elf out/tbs-en/overlays/resource_377.elf out/tbs-en/overlays/resource_378.elf out/tbs-en/overlays/resource_379.elf out/tbs-en/overlays/resource_37a.elf out/tbs-en/overlays/resource_37b.elf out/tbs-en/overlays/resource_37c.elf out/tbs-en/overlays/resource_37d.elf out/tbs-en/overlays/resource_37e.elf out/tbs-en/overlays/resource_37f.elf out/tbs-en/overlays/resource_380.elf out/tbs-en/overlays/resource_381.elf out/tbs-en/overlays/resource_382.elf out/tbs-en/overlays/resource_383.elf out/tbs-en/overlays/resource_384.elf out/tbs-en/overlays/resource_385.elf out/tbs-en/overlays/resource_386.elf out/tbs-en/overlays/resource_387.elf out/tbs-en/overlays/resource_388.elf out/tbs-en/overlays/resource_389.elf out/tbs-en/overlays/resource_38a.elf out/tbs-en/overlays/resource_38b.elf out/tbs-en/overlays/resource_38c.elf out/tbs-en/overlays/resource_38d.elf out/tbs-en/overlays/resource_38e.elf out/tbs-en/overlays/resource_38f.elf out/tbs-en/overlays/resource_390.elf out/tbs-en/overlays/resource_391.elf out/tbs-en/overlays/resource_392.elf out/tbs-en/overlays/resource_393.elf out/tbs-en/overlays/resource_394.elf out/tbs-en/overlays/resource_395.elf out/tbs-en/overlays/resource_396.elf out/tbs-en/overlays/resource_397.elf out/tbs-en/overlays/resource_398.elf out/tbs-en/overlays/resource_399.elf out/tbs-en/overlays/resource_39a.elf out/tbs-en/overlays/resource_39b.elf out/tbs-en/overlays/resource_39c.elf out/tbs-en/overlays/resource_39d.elf out/tbs-en/overlays/resource_39e.elf out/tbs-en/overlays/resource_39f.elf out/tbs-en/overlays/resource_3a0.elf out/tbs-en/overlays/resource_3a1.elf out/tbs-en/overlays/resource_3a2.elf out/tbs-en/overlays/resource_3a3.elf out/tbs-en/overlays/resource_3a4.elf out/tbs-en/overlays/resource_3a5.elf out/tbs-en/overlays/resource_3a6.elf out/tbs-en/overlays/resource_3a7.elf out/tbs-en/overlays/resource_3a8.elf out/tbs-en/overlays/resource_3a9.elf out/tbs-en/overlays/resource_3aa.elf out/tbs-en/overlays/resource_3ab.elf out/tbs-en/overlays/resource_3ac.elf out/tbs-en/overlays/resource_3ad.elf out/tbs-en/overlays/resource_3ae.elf out/tbs-en/overlays/resource_3af.elf out/tbs-en/overlays/resource_3b0.elf out/tbs-en/overlays/resource_3b1.elf out/tbs-en/overlays/resource_3b2.elf out/tbs-en/overlays/resource_3b3.elf out/tbs-en/overlays/resource_3b4.elf out/tbs-en/overlays/resource_3b5.elf out/tbs-en/overlays/resource_3b6.elf out/tbs-en/overlays/resource_3b7.elf out/tbs-en/overlays/resource_3b8.elf out/tbs-en/overlays/resource_3b9.elf out/tbs-en/overlays/resource_3ba.elf out/tbs-en/overlays/resource_3bb.elf out/tbs-en/overlays/resource_3bc.elf out/tbs-en/overlays/resource_3bd.elf out/tbs-en/overlays/resource_3be.elf out/tbs-en/overlays/resource_3bf.elf out/tbs-en/overlays/resource_3c0.elf out/tbs-en/overlays/resource_3c1.elf out/tbs-en/overlays/resource_3c2.elf out/tbs-en/overlays/resource_3c3.elf out/tbs-en/overlays/resource_3c4.elf out/tbs-en/overlays/resource_3c5.elf out/tbs-en/overlays/resource_3c6.elf out/tbs-en/overlays/resource_3c7.elf out/tbs-en/overlays/resource_3c8.elf out/tbs-en/overlays/resource_3c9.elf out/tbs-en/overlays/resource_3ca.elf out/tbs-en/overlays/resource_3cb.elf out/tbs-en/overlays/resource_3cc.elf out/tbs-en/overlays/resource_3cd.elf out/tbs-en/overlays/resource_3ce.elf out/tbs-en/overlays/resource_3d5.elf out/tbs-en/overlays/resource_424.elf out/tbs-en/overlays/resource_44a.elf out/tbs-en/overlays/resource_44f.elf out/tbs-en/overlays/resource_468.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c4.elf out/tbs-en/overlays/resource_3c4.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c4.bin out/tbs-en/overlays/resource_3c4.lz
+resource_3cd.elf: 2768/32768 bytes, 30000 bytes free
+make[1]: *** [Makefile:293: out/tbs-en/overlays/resource_44a.lz] Terminated
+make: *** [Makefile:47: tbs-en] Terminated

@@ -1,0 +1,271 @@
+diff --git a/games/tbs/include/ashfall_atmosphere_palette_fast.h b/games/tbs/include/ashfall_atmosphere_palette_fast.h
+index 85351ec0c2..e48a9b0462 100644
+--- a/games/tbs/include/ashfall_atmosphere_palette_fast.h
++++ b/games/tbs/include/ashfall_atmosphere_palette_fast.h
+@@ -34,6 +34,19 @@ static __inline__ unsigned AfPaletteEntry(unsigned day,unsigned grade,unsigned w
+   else night=((r*9u+8u)>>4)|(((g*11u+8u)>>4)<<5)|(((b*12u+8u)>>4)<<10);
+   return AfPaletteMix(sunset,night,weight);
+ }
++/* Map-owned reflected illumination: preserve material contrast and daylight.
++ * Separate from the source emitter; dusk is subtle, night stronger. */
++static __inline__ unsigned AfLocalLightEntry(unsigned day,unsigned grade,unsigned weight) {
++  unsigned r,g,b,lum,warm,sunset,night;
++  if(!grade) return day;
++  r=day&31u; g=(day>>5)&31u; b=(day>>10)&31u;
++  lum=((2u*r+4u*g+b+3u)*293u)>>11;
++  warm=(lum>27u?31u:lum+4u)|(lum<<5)|((lum>7u?lum-7u:0u)<<10);
++  sunset=AfPaletteMix(AfPaletteEntry(day,128u,256u,0,0),warm,32u);
++  if(grade<=128u) return AfPaletteMix(day,sunset,weight);
++  night=AfPaletteMix(AfPaletteEntry(day,256u,256u,0,0),warm,112u);
++  return AfPaletteMix(sunset,night,weight);
++}
+ /* C signed division truncates toward zero. Negate before shifting so the
+  * ARM arithmetic right shift never rounds a negative delta toward -infinity.
+  * All signed 16-bit channel pairs produce differences in -65535..65535. */
+diff --git a/games/tbs/src/game/ashfall_lighting.c b/games/tbs/src/game/ashfall_lighting.c
+index a95701ce25..6bee6113dd 100644
+--- a/games/tbs/src/game/ashfall_lighting.c
++++ b/games/tbs/src/game/ashfall_lighting.c
+@@ -48,6 +48,8 @@ static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
+                                          unsigned i, unsigned level,
+                                          unsigned policy, unsigned weight) {
+   unsigned emissive = (policy == 2 && i == 95) || (policy == 4 && i == 191);
++  if (policy == 4 && i >= 205 && i <= 207)
++    return AfLocalLightEntry(work->palette[i], level, weight);
+   return AfPaletteEntry(work->palette[i], level, weight, policy == 3, emissive);
+ }
+ 
+diff --git a/games/tbs/src/map/fab_caer_vareth/map.txt b/games/tbs/src/map/fab_caer_vareth/map.txt
+index ca1ddc5a34..5f37ba566f 100644
+--- a/games/tbs/src/map/fab_caer_vareth/map.txt
++++ b/games/tbs/src/map/fab_caer_vareth/map.txt
+@@ -16,8 +16,8 @@ grid:128x128	at:0,0	fill:0:0:0
+ 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 c04f:ff:7 c04f:ff:7 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 86:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 108:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 8d:0:0 60:ff:7 8d:0:0 4f:0:0 8d:0:0 1:0:1 1:0:1 1:0:1 1:0:1 50:0:6 1:0:1 1:0:1 54:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 63:0:6 64:0:6 65:0:6 66:0:6 68:0:6 69:0:6 1:0:1 1:0:1 1:0:1
+ 8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 60:ff:7 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 9b:0:8 9c:0:8 9b:0:8 9c:0:8 8d:0:0 4f:0:0 8d:0:0 b1:ff:0 8d:ff:0 8d:ff:0 b2:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 70:ff:7 72:ff:7 4f:0:0 8d:0:0 4f:0:0 1:0:1 1:0:1 1:0:1 57:0:6 59:0:6 5b:0:6 5b:0:6 5e:0:6 61:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 89:0:9 61:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 6c:0:6 6d:0:6 6e:0:6 71:0:6 73:0:6 1:0:1 1:0:1 1:0:1
+ 4f:0:0 8d:0:0 4f:0:0 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 8d:0:0 60:ff:7 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 8d:ff:a 8d:0:0 4f:0:0 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 7e:0:8 7d:0:8 7e:0:8 7d:0:8 4f:0:0 8d:0:0 4f:0:0 b3:ff:0 4f:0:0 8d:0:0 8b:ff:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 101:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 103:0:0 4f:0:0 8d:0:0 1:0:1 1:0:1 1:0:1 63:0:6 64:0:6 65:0:6 66:0:6 68:0:6 69:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 61:0:9 131:0:9 132:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 9f:0:9 61:0:9 1:0:1 1:0:1 1:0:1 57:0:0 1:0:1 9f:0:0 61:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1
+-8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 70:ff:7 72:ff:7 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:ff:a 4f:0:0 92:ff:a 93:ff:a 95:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 a1:ff:a 108:0:0 8d:0:0 a4:ff:a a6:f3:b 4f:0:0 8d:0:0 b1:ff:0 8d:0:0 4f:0:0 8b:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 105:0:0 106:0:0 7c:6:7 106:0:0 107:0:0 108:0:0 8d:0:0 4f:0:0 1:0:1 1:0:1 1:0:1 6a:0:6 6c:0:6 6d:0:6 6e:0:6 71:0:6 73:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 71:0:9 94:0:9 133:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 134:0:9 136:0:9 a7:0:9 1:0:1 1:0:1 91:0:0 6e:0:0 13a:0:0 13c:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+-102:0:0 102:0:0 102:0:0 102:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 97:ff:a 99:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 a8:ff:a a9:ff:a aa:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 b4:ff:0 a9:ff:0 b5:ff:0 95:ff:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 102:0:0 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 7b:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 135:0:9 ac:0:9 1:0:1 1:0:1 1:0:1 98:0:0 79:0:0 13b:0:0 ac:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
++8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 70:ff:7 72:ff:7 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:ff:a 4f:0:0 92:ff:a 93:ff:a 95:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 a1:ff:a 108:0:0 8d:0:0 a4:ff:a a6:f3:b 4f:0:0 8d:0:0 b1:ff:0 8d:0:0 4f:0:0 8b:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 105:0:0 106:0:0 7c:6:7 106:0:0 107:0:0 108:0:0 8d:0:0 4f:0:0 1:0:1 1:0:1 1:0:1 6a:0:6 6c:0:6 6d:0:6 6e:0:6 71:0:6 73:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 71:0:9 141:0:9 142:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 134:0:9 136:0:9 a7:0:9 1:0:1 1:0:1 91:0:0 6e:0:0 13a:0:0 13c:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
++102:0:0 102:0:0 102:0:0 102:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 97:ff:a 99:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 a8:ff:a a9:ff:a aa:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 b4:ff:0 a9:ff:0 b5:ff:0 95:ff:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 102:0:0 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 7b:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 143:0:9 144:0:9 1:0:1 1:0:1 1:0:1 98:0:0 79:0:0 147:0:0 148:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 7c:2:7 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 9a:3:a 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 ad:4:a 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 80b6:5:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 106:0:0 106:0:0 8106:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+@@ -30,8 +30,8 @@ grid:128x128	at:0,0	fill:0:0:0
+ 4f:0:0 8d:0:0 c0:ff:a 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 4f:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 60:ff:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 108:0:0 8d:0:0 4f:0:0 8d:0:0 86:ff:a 8d:0:0 4f:ff:0 8d:0:0 4f:ff:0 8d:0:0 104:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 8d:0:0 60:ff:7 8d:0:0 4f:0:0 8d:0:0 1:0:1 be:0:9 79:0:9 c1:0:9 87:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 e3:0:0 e4:0:0 e5:0:0 e6:0:0 e8:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 129:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 63:0:6 64:0:6 65:0:6 66:0:6 68:0:6 69:0:6 1:0:1 1:0:1 1:0:1
+ 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:0 8d:0:0 804f:ff:d 8d:0:0 8d:ff:0 ee:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 108:0:0 4f:0:0 8d:0:0 4f:0:0 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 8109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 70:ff:7 72:ff:7 4f:0:0 8d:0:0 4f:0:0 1:0:1 c3:0:9 c4:0:9 c5:0:9 87:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 64:0:0 65:0:0 1:0:1 68:0:0 ec:0:0 ef:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 89:0:9 61:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 6c:0:6 6d:0:6 6e:0:6 71:0:6 73:0:6 1:0:1 1:0:1 1:0:1
+ 4f:0:0 8d:0:0 8d:ff:8 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 4f:ff:0 404f:0:d 404f:0:d 4070:0:d 93:0:e f6:0:f 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 8d:ff:a 8d:0:0 4f:0:0 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 103:0:0 4f:0:0 8d:0:0 1:0:1 64:0:9 65:0:9 ba:0:9 68:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 12e:0:0 130:0:0 6e:0:0 f3:0:0 f4:0:0 f7:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 61:0:9 137:0:9 138:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1
+-8d:0:0 8d:0:8 8d:0:8 8d:0:8 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:0 fa:ff:0 fd:ff:0 fe:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 8d:ff:a 4f:0:0 92:ff:a 93:ff:a 95:ff:a 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 8109:0:0 27:0:0 2c:0:0 10a:0:0 10b:0:0 105:0:0 106:0:0 7c:a:7 106:0:0 107:0:0 108:0:0 8d:0:0 4f:0:0 1:0:1 c7:0:9 6e:0:9 12b:0:9 12c:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 12f:0:0 fb:0:0 79:0:0 7b:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 71:0:9 94:0:9 139:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+-102:0:0 c9:ff:a ca:ff:a b5:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 80ff:8:0 102:0:0 102:0:0 100:0:10 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 97:ff:a 99:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 102:0:0 1:0:1 98:0:9 79:0:9 cb:0:9 12d:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 7b:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
++8d:0:0 8d:0:8 8d:0:8 8d:0:8 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:0 fa:ff:0 fd:ff:0 fe:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 8d:ff:a 4f:0:0 92:ff:a 93:ff:a 95:ff:a 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 8109:0:0 27:0:0 2c:0:0 10a:0:0 10b:0:0 105:0:0 106:0:0 7c:a:7 106:0:0 107:0:0 108:0:0 8d:0:0 4f:0:0 1:0:1 c7:0:9 6e:0:9 12b:0:9 12c:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 13f:0:0 140:0:0 79:0:0 7b:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 71:0:9 145:0:9 146:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
++102:0:0 c9:ff:a ca:ff:a b5:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 80ff:8:0 102:0:0 102:0:0 100:0:10 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 97:ff:a 99:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 102:0:0 1:0:1 98:0:9 79:0:9 13d:0:9 13e:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 7b:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 106:0:0 106:0:0 ce:7:a cf:f2:b 8d:f2:b 106:0:0 106:0:0 8106:0:0 106:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 106:0:0 9a:9:a 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 8106:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 106:0:0 106:0:0 8106:0:0 1:0:1 1:0:1 1:0:1 d0:0:9 d1:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+diff --git a/games/tbs/src/map/fab_caer_vareth/metatiles.tsv b/games/tbs/src/map/fab_caer_vareth/metatiles.tsv
+index 9d51e3c30b..fd9ca01d38 100644
+--- a/games/tbs/src/map/fab_caer_vareth/metatiles.tsv
++++ b/games/tbs/src/map/fab_caer_vareth/metatiles.tsv
+@@ -316,3 +316,15 @@ top_left:u16	top_right:u16	bottom_left:u16	bottom_right:u16
+ 0x2529	0x2126	0x2549	0xb004
+ 0x2569	0xb005	0x2589	0x2186
+ 0x2127	0x2524	0xb006	0x2544
++0x2569	0x2567	0x2589	0xc007
++0xb003	0x2564	0xc008	0x2584
++0x2164	0xb005	0x2184	0xc009
++0x2167	0x2169	0xc00a	0x2189
++0x2565	0x2567	0x2585	0xc00b
++0xb003	0x2564	0xc00c	0x2584
++0x2569	0xb005	0x2589	0xc009
++0x2167	0x2564	0xc00a	0x2584
++0x2565	0x2567	0x2585	0xc00b
++0xb003	0x2564	0xc00c	0x2584
++0x2569	0xb005	0x2589	0xc009
++0x2167	0x2564	0xc00a	0x2584
+diff --git a/games/tbs/src/map/fab_caer_vareth/palette.png b/games/tbs/src/map/fab_caer_vareth/palette.png
+index 61d6485fa3..eb245503a2 100644
+Binary files a/games/tbs/src/map/fab_caer_vareth/palette.png and b/games/tbs/src/map/fab_caer_vareth/palette.png differ
+diff --git a/games/tbs/src/map/fab_caer_vareth/tiles_b.png b/games/tbs/src/map/fab_caer_vareth/tiles_b.png
+index c28b869749..d57a2aa21f 100644
+Binary files a/games/tbs/src/map/fab_caer_vareth/tiles_b.png and b/games/tbs/src/map/fab_caer_vareth/tiles_b.png differ
+diff --git a/tools/ashfall_devkit/atmosphereforge.py b/tools/ashfall_devkit/atmosphereforge.py
+index 794cf8378a..52990ab415 100644
+--- a/tools/ashfall_devkit/atmosphereforge.py
++++ b/tools/ashfall_devkit/atmosphereforge.py
+@@ -31,6 +31,15 @@ def grade_color(day,grade,emissive=False,*,outdoor=False):
+     return mix(day,sunset,ease(grade)) if grade<=128 else mix(sunset,night,ease(grade-128))
+ 
+ 
++def local_light_color(day,grade):
++    # Match AfLocalLightEntry: warm bounced light, not a fully emissive surface.
++    sunset=grade_color(day,128); night=grade_color(day,256)
++    r,g,b=((day>>s)&31 for s in (0,5,10)); lum=(2*r+4*g+b+3)//7
++    warm=min(31,lum+4)|(lum<<5)|(max(0,lum-7)<<10)
++    sunset=mix(sunset,warm,32); night=mix(night,warm,112)
++    return mix(day,sunset,ease(grade)) if grade<=128 else mix(sunset,night,ease(grade-128))
++
++
+ def author(plan,out):
+     s=m.Source.get(plan['map']); p=m.project(); d=copy.deepcopy(s.d)
+     require(not d['issues'],'unresolved source dependencies')
+@@ -57,14 +66,22 @@ def author(plan,out):
+     require(bank not in {e>>12 for row in d['mt'] for e in row},'exclusive bank referenced by existing metatiles')
+     used.update(a+512 for a in animated)
+     used.update(a+512 for a in d['animationInventory']['sourceTiles'] if a<1536)
+-    target=tuple(plan['source_rgb']); require(len(target)==3 and all(type(v) is int and 0<=v<=248 and v%8==0 for v in target),'source RGB must be RGB555-aligned')
++    # Multiple source colors are used for reflected illumination; preserve each
++    # daylight shade instead of collapsing the patch to an emitter color.
++    targets=[tuple(c) for c in plan.get('source_rgbs',[plan.get('source_rgb',[])])]
++    local=plan.get('mode')=='local_light'
++    require(1<=len(targets)<=4 and len(set(targets))==len(targets) and (local or len(targets)==1),'invalid target colors')
++    require(all(len(c)==3 and all(type(v) is int and 0<=v<=248 and v%8==0 for v in c) for c in targets),'source RGB must be RGB555-aligned')
++    target_slots={c:16-len(targets)+i for i,c in enumerate(targets)}
+     selected=defaultdict(set); expected=set(); order=sorted(range(3),key=lambda j:(d['header'][4+j],-j))
+     for src in plan['sources']:
+         x,y,w,h=src['rect']; require(w>0 and h>0 and x>=0 and y>=0 and x+w<=base.width and y+h<=base.height,'source bounds')
+         count=0
+         for py in range(y,y+h):
+             for px in range(x,x+w):
+-                if base.getpixel((px,py))!=(*target,255): continue
++                pixel=base.getpixel((px,py))
++                if pixel[3]!=255 or pixel[:3] not in target_slots: continue
++                target=pixel[:3]
+                 require((px,py) not in expected,'overlapping emitters'); expected.add((px,py)); count+=1
+                 for li in order:
+                     if d['header'][4+li]==0: continue
+@@ -82,16 +99,17 @@ def author(plan,out):
+     colors=set(); tiles={}
+     for key,mask in selected.items():
+         a,e=entries[key]; pix=m.viewer.tile_pixels(d['art'],a,e)
++        require(not local or not any(v and (e>>12)*16+v in plan.get('existing_emissive_slots',[]) for v in pix),'local light tile contains an existing emissive pixel')
+         cols=[d['palette'][(e>>12)*16+v] if v else None for v in pix]; tiles[key]=cols
+         colors.update(c for i,c in enumerate(cols) if c is not None and i not in mask)
+-    require(len(colors)<=14,'exclusive bank cannot hold all nonemissive colors')
++    require(len(colors)<=15-len(targets),'exclusive bank cannot hold all nonemissive colors')
+     colors=sorted(colors); lut={c:i+1 for i,c in enumerate(colors)}
+     for c,i in lut.items(): d['palette'][bank*16+i]=c
+-    d['palette'][slot]=target
++    for c,i in target_slots.items(): d['palette'][bank*16+i]=c
+     replacements={}; alloc={}; original_count=len(d['mt']); changes={}
+     for key,cols in sorted(tiles.items()):
+         li,x,y,k=key; cb=d['header'][7+li]*512
+-        idx=tuple(15 if i in selected[key] else lut[c] if c is not None else 0 for i,c in enumerate(cols))
++        idx=tuple(target_slots[c] if i in selected[key] else lut[c] if c is not None else 0 for i,c in enumerate(cols))
+         cache=(cb,idx)
+         if cache not in alloc:
+             a=next((a for a in range(max(512,cb),min(2048,cb+1024)) if a not in used),None)
+@@ -107,15 +125,34 @@ def author(plan,out):
+         c=((old[0]&0xf000)|(len(d['mt'])-1),old[1],old[2]); d['cells'][i]=c; changes[(gx,gy)]=c
+     day,missing,_=p.render_detailed(s.row,scene_data=d); require(not missing and day.tobytes()==base.tobytes(),'day art changed')
+     # Sentinel validates exactly the intended visible pixels changed, no spill to other windows/terrain.
+-    probe=copy.deepcopy(d); probe['palette'][slot]=(248,0,248)
++    probe=copy.deepcopy(d)
++    for i in target_slots.values(): probe['palette'][bank*16+i]=(248,0,248)
+     sentinel,missing,_=p.render_detailed(s.row,scene_data=probe); require(not missing,'sentinel render unresolved')
+     delta={(x,y) for y in range(day.height) for x in range(day.width) if day.getpixel((x,y))!=sentinel.getpixel((x,y))}
+     require(delta==expected,'emissive mask leaks or is occluded')
++    if local:
++        # Day equality alone cannot detect accidental loss of existing nighttime
++        # emission. Compare complete rendered maps under each native grade.
++        previous=set(plan.get('existing_emissive_slots',[])); slots={bank*16+j for j in target_slots.values()}
++        for g in (64,128,192,256):
++            before=copy.deepcopy(s.d); after=copy.deepcopy(d)
++            before['palette']=[unpack(grade_color(rgb555(c),g,i in previous)) for i,c in enumerate(before['palette'])]
++            after['palette']=[unpack(local_light_color(rgb555(c),g) if i in slots else grade_color(rgb555(c),g,i in previous)) for i,c in enumerate(after['palette'])]
++            bi,miss,_=p.render_detailed(s.row,scene_data=before); ai,miss2,_=p.render_detailed(s.row,scene_data=after)
++            require(not miss and not miss2,'grade ownership render unresolved')
++            from PIL import ImageChops
++            # RGB conversion prevents RGBA getbbox's alpha-only default.
++            difference=ImageChops.difference(bi.convert('RGB'),ai.convert('RGB'))
++            box=difference.getbbox()
++            if box:
++                x0,y0,x1,y1=box
++                require(all((x,y) in expected for y in range(y0,y1) for x in range(x0,x1) if difference.getpixel((x,y))!=(0,0,0)),'graded spill changes existing art outside mask')
++
+     require(all(old[1:]==new[1:] and old[0]&0xf000==new[0]&0xf000 for old,new in zip(s.d['cells'],d['cells'])),'collision/behavior metadata changed')
+     out.mkdir(parents=True,exist_ok=False)
+     base.save(out/'Original.png'); day.save(out/'Day.png'); sentinel.save(out/'Mask.png')
+     for name,g in [('Sunset',128),('Night',256),('Dawn-midpoint',64)]:
+-        grade=copy.deepcopy(d); grade['palette']=[unpack(grade_color(rgb555(c),g,i==slot)) for i,c in enumerate(d['palette'])]
++        grade=copy.deepcopy(d); grade['palette']=[unpack(local_light_color(rgb555(c),g) if local and i in {bank*16+j for j in target_slots.values()} else grade_color(rgb555(c),g,(i==slot and not local) or (local and i in plan.get('existing_emissive_slots',[])))) for i,c in enumerate(d['palette'])]
+         im,missing,_=p.render_detailed(s.row,scene_data=grade); require(not missing,'grade render unresolved'); im.save(out/f'{name}.png')
+     # Export candidate native-format resources; no registration or source mutation.
+     src=m.ROOT/m.MAPDIR/s.dir
+@@ -132,6 +169,7 @@ def author(plan,out):
+             with Image.open(source) as im: candidate=im.copy()
+             candidate.putdata(data); candidate.save(dest)
+     receipt=dict(status='detached_static_pass',map=plan['map'],map_row=s.row,slot=slot,windows=len(plan['sources']),emissive_pixels=len(expected),new_tiles=len(alloc),new_metatiles=len(d['mt'])-original_count,changed_cells=len(changes),day_pixel_identical=True,mask_exact=True,collision_metadata_identical=True,additional_sprite_slots=0,additional_blend_layers=0,shared_dependencies=d['dependencies'],source_commit=__import__('subprocess').check_output(['git','-C',str(m.ROOT),'rev-parse','HEAD'],text=True).strip(),runtime='not registered or compiled; explicit palette policy and Claude coordination required',files={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in out.iterdir()})
++    if local: receipt.update(mode='local_light',graded_mask_isolated=True,light_slots={str(bank*16+i):list(c) for c,i in target_slots.items()})
+     (out/'Receipt.json').write_text(json.dumps(receipt,indent=2)+'\n'); return receipt
+ 
+ if __name__=='__main__':
+diff --git a/tools/ashfall_devkit/runner/lighting_emissive_probe.py b/tools/ashfall_devkit/runner/lighting_emissive_probe.py
+index 0b29b7b3ad..c93085850e 100644
+--- a/tools/ashfall_devkit/runner/lighting_emissive_probe.py
++++ b/tools/ashfall_devkit/runner/lighting_emissive_probe.py
+@@ -15,10 +15,12 @@ def main():
+     p=argparse.ArgumentParser(description=__doc__)
+     for arg in ('rom','elf','control-rom','control-elf','base','out'):
+         p.add_argument('--'+arg,type=Path,required=True)
++    p.add_argument('--light-spill',action='store_true',help='verify R430 local wall light, R429 emissive control')
++    p.add_argument('--dawn-phase',type=int,default=2700)
+     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
+     sc0={'name':'capital-emissive','start':{'mode':'diagnostic','scene':'SceneId_NorthroadCaerVareth','entrance':1,'xz':[280,328],'flags':['0x96f','0x89f']},'steps':[]}
+     reports={}
+-    for label,initial,control in [('control-day',30000,True),('control-night',90000,True),('day',30000,False),('night',90000,False),('dusk',72700,False),('dawn',2700,False)]:
++    for label,initial,control in [('control-day',30000,True),('control-night',90000,True),('day',30000,False),('night',90000,False),('dusk',72700,False),('dawn',a.dawn_phase,False)]:
+         folder=a.out/label;folder.mkdir();sc=dict(sc0,name='capital-'+label)
+         sav=sp.Sav(a.base.read_bytes());buf=sav.buffer(0);struct.pack_into('<I',buf,sp.SAVEBLOCK_OFF+8,TAG|initial);sav.store(0,buf)
+         seed=folder/'seed.sav';seed.write_bytes(sav.d)
+@@ -31,15 +33,21 @@ def main():
+             r.shot('before')
+             for i in range(601):
+                 pal=r.g.read(0x05000000,1024)
+-                rows.append(dict(emulated=i,engine=int.from_bytes(r.g.read(r.sym['gPlayTimeFrames'],4),'little'),phase=clock(),palette=hardware_banks(pal),slot191=int.from_bytes(pal[382:384],'little')))
++                rows.append(dict(emulated=i,engine=int.from_bytes(r.g.read(r.sym['gPlayTimeFrames'],4),'little'),phase=clock(),palette=hardware_banks(pal),slot191=int.from_bytes(pal[382:384],'little'),spill_slots=list(struct.unpack_from('<3H',pal,410))))
+                 if i<600:r.s.run(1)
+-            rep.update(summarize(rows));rep['slots']=sorted({x['slot191'] for x in rows});r.shot('after')
++            rep.update(summarize(rows));rep['slots']=sorted({x['slot191'] for x in rows});rep['spill_slots']=[sorted({x['spill_slots'][i] for x in rows}) for i in range(3)];r.shot('after')
+             assert rep['threshold_pass'], 'strict 600-frame gate'
+             if not control:
+                 assert rep['palette_distinct_samples']['actor_obj']==rep['palette_distinct_samples']['reserved_obj']==rep['palette_distinct_samples']['reserved_bg']==1,'ownership bank changed'
+                 if label=='day':assert rep['slots']==[0x1ccA],rep['slots'] # (80,48,56) RGB555
+                 if label=='night':assert rep['slots']==[0x2f3f],rep['slots']
+                 if label in ('dusk','dawn'):assert len(rep['slots'])>1,'no informative emissive transition'
++                if a.light_spill:
++                    from atmosphereforge import rgb555, local_light_color
++                    colors=[rgb555(c) for c in [(184,192,200),(168,168,168),(200,216,216)]]
++                    if label in ('day','night'):
++                        assert rep['spill_slots']==[[local_light_color(c,0 if label=='day' else 256)] for c in colors],rep['spill_slots']
++                    else:assert all(len(x)>1 for x in rep['spill_slots']),'no informative spill transition'
+                 if label in ('dusk','dawn','night'):
+                     r.s.press('START',wait=1.5); assert r.flag(0x106),'menu failed';c=clock();r.s.run(120);assert c==clock(),'menu clock advanced';r.s.press('B',wait=1.5);assert not r.flag(0x106),'menu did not close';rep['menu_pause']=True
+                 if label=='night':
+@@ -49,6 +57,6 @@ def main():
+         finally:
+             if r.s:r.s.stop()
+             rep['status']='passed' if rep['ok'] else 'failed';(folder/'frames.json').write_text(json.dumps(rows,indent=2));r.write_report()
+-        reports[label]={k:rep.get(k) for k in ('ok','error','engine_frames','clock_ticks','palette_distinct_samples','slots','menu_pause','save_continue','rom_sha256','elf_sha256')};print(label,json.dumps(reports[label]),flush=True)
++        reports[label]={k:rep.get(k) for k in ('ok','error','engine_frames','clock_ticks','palette_distinct_samples','slots','spill_slots','menu_pause','save_continue','rom_sha256','elf_sha256')};print(label,json.dumps(reports[label]),flush=True)
+     (a.out/'summary.json').write_text(json.dumps(reports,indent=2));return 0 if all(r['ok'] for r in reports.values()) else 1
+ if __name__=='__main__':raise SystemExit(main())
+diff --git a/tools/qa/test_pass459_town_lighting.py b/tools/qa/test_pass459_town_lighting.py
+index cf887a183d..e95384c18b 100644
+--- a/tools/qa/test_pass459_town_lighting.py
++++ b/tools/qa/test_pass459_town_lighting.py
+@@ -188,6 +188,16 @@ class TownLighting(unittest.TestCase):
+                     self.assertEqual([vals[g] for g in (0,128,256)],[endpoint(n) for n in (0,3,6)])
+                     for a,b in zip(vals,vals[1:]):
+                         self.assertLessEqual(max(abs(((a>>k)&31)-((b>>k)&31)) for k in (0,5,10)),1)
++    def test_capital_local_light_policy(self):
++        # Only the three explicitly authored spill slots may receive warm light.
++        sys.path.insert(0,str(ROOT/'tools/ashfall_devkit'))
++        from atmosphereforge import local_light_color
++        for i in (204,205,206,207,208):
++            for c in (0x6717,0x56b5,0x6f79):
++                for g in range(257):
++                    for policy in (1,2,3,4):
++                        want=local_light_color(c,g) if policy==4 and 205<=i<=207 else self.lib.live(c,g,policy,200)
++                        self.assertEqual(self.lib.live(c,g,policy,i),want)
+     def test_tint_monotone_channels(self):
+         for c in range(32768):
+             v=self.lib.color(c,6,0)

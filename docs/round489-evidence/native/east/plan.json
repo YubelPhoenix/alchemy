@@ -1,0 +1,43 @@
+{
+  "name": "R489 Mournhollow east",
+  "map": "Field_EditorMournhollow",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ],
+    "xz": [
+      584,
+      248
+    ]
+  },
+  "probes": [
+    {
+      "name": "east",
+      "from": [
+        36,
+        15
+      ],
+      "dir": "E",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

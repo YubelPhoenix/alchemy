@@ -18,6 +18,7 @@ static void FieldMessage_Show(int m,int v){assert(v==1);last=m;}
 static void Event_SetMessageId(int m){last=m;}static void Event_OpenMessage(int a,int v){assert(a==ACTOR_FIRST_PLACED&&!v);}
 static int Event_AskYesNoWithActorAnimation(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v);asks++;return choice;}
 static int PartyInventory_Add(int i){assert(i==ITEM_VIAL||i==ITEM_SMOKE_BOMB);attempts++;if(full)return -1;adds++;return 0;}
+static int PartyInventory_GiveItem(int i,int unused){assert(i==ITEM_SMOKE_BOMB&&!unused);return PartyInventory_Add(i);}
 static int PartyInventory_FindMember(int i){assert(i==ITEM_HERB);return herbs?0:-1;}
 static void PartyInventory_Remove(int i){assert(i==ITEM_HERB&&herbs>0);herbs--;removes++;}
 static void Event_ShowMessageAndWait(int a,int v){assert(a==ACTOR_MAN_WATERS_SUBSIDED&&!v);}

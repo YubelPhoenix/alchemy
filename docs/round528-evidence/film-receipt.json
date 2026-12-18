@@ -1,0 +1,60 @@
+{
+  "rom_sha256": "75460efb809b7cc89a34855ecb791800a8cb5a44b71f80c4b89d15fd7600d8ae",
+  "elf_sha256": "be924daaad815b4817507e5d686b8754c2825775c41d79c6927ef43ab2f50cca",
+  "samples": [
+    89,
+    16
+  ],
+  "gif_frames": 100,
+  "rgb_checks": [
+    {
+      "session": 0,
+      "frame": 742,
+      "shot": "before",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 930,
+      "shot": "inquiry",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1500,
+      "shot": "met",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1746,
+      "shot": "choice",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1962,
+      "shot": "battle-entry",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 13020,
+      "shot": "field-return",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 13443,
+      "shot": "victory-aftermath",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 711,
+      "shot": "victory-continue",
+      "rgb_match": true
+    }
+  ],
+  "source": "Exact Campaignforge controller replay; native saves and frames, no live writes; label outside viewport."
+}

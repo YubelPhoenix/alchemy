@@ -1,0 +1,5 @@
+{
+  "schema":1,"name":"R286 scoped environment review",
+  "scene_policies":{"Alderwatch":"town","Blackmere":"town","NorthroadPortVeylan":"town","NorthroadCaerVareth":"town","ObservatoryExterior":"dungeon","ObservatorySummit":"dungeon","AlderwatchInn":"excluded","NorthroadCaerVarethIn01":"excluded","ObservatoryHall":"excluded","NorthroadMoonlightVillage":"excluded","NorthroadNytheraAccess":"excluded"},
+  "maps":[{"row":196,"label":"Field_Alderwatch_Exterior","ticks":[0,1,13,49,61,85],"expect_visible_animation":true},{"row":280,"label":"Field_FabCaerVareth","ticks":[0,1,6,16,31,61],"expect_visible_animation":true},{"row":216,"label":"Field_EditorBlackmere","ticks":[0,1,60],"expect_visible_animation":false}]
+}

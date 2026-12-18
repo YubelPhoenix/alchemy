@@ -1,0 +1,280 @@
+{
+  "scenario": "Round259 merchant-mind",
+  "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+  "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+  "scenario_sha256": "a18bd676315aad539a2692d4acc31bce80528bcf23c8f8b34f443281566906ec",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_StuccoRoomsA",
+    "entrance": 4,
+    "xz": [
+      163,
+      416
+    ],
+    "flags": [
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa5c",
+      "0x950",
+      "0x962"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_StuccoRoomsA",
+          "actor_xz": {
+            "14": [
+              183,
+              416
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 100,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 163.0,
+        "y": 0.0,
+        "z": 416.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "14": [
+          183.0,
+          416.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.35
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "L",
+        "hold": 0.3,
+        "wait": 3
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 100,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 812,
+        "x": 163.0,
+        "y": 0.0,
+        "z": 416.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "first-page"
+      },
+      "file": "first-page.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "A",
+        "hold": 0.14,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 100,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 876,
+        "x": 163.0,
+        "y": 0.0,
+        "z": 416.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "second-page"
+      },
+      "file": "second-page.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "free": true,
+        "max": 12,
+        "wait": 0.7,
+        "reject_menu": true
+      },
+      "presses": 1
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 100,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 947,
+        "x": 163.0,
+        "y": 0.0,
+        "z": 416.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round259/merchant-mind.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 100,
+    "entrance": 4,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 163.0,
+    "y": 0.0,
+    "z": 416.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 580,
+    "ppMax": 107,
+    "hp": 580,
+    "pp": 107,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {},
+      "scene": 100,
+      "entrance": 4,
+      "sequence_result": 0,
+      "frame": 947,
+      "x": 163.0,
+      "y": 0.0,
+      "z": 416.0,
+      "facing": 0,
+      "coins": 0,
+      "hpMax": 580,
+      "ppMax": 107,
+      "hp": 580,
+      "pp": 107,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "279b76a22c46cd20d2d3d3d6e29fd089bb493252cc2118a7ea0e1de37b23c003",
+    "inputs": 40
+  }
+}

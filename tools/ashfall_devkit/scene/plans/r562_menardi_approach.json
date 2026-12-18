@@ -1,0 +1,40 @@
+{
+  "name": "WorldMap_menardi_approach",
+  "doc": "Dialogue and facing contract for existing world-map event; native world-map geometry, zoom, battle and warp are not modeled.",
+  "actors": [
+    "ACTOR_MIA",
+    "ACTOR_WM_MENARDI",
+    "ACTOR_WM_JENNA",
+    "ACTOR_WM_FELIX"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkAerieMiaJenna"
+    },
+    {
+      "say": "ACTOR_WM_MENARDI",
+      "msg": "MsgDarkAerieMenardiWhichReal"
+    },
+    {
+      "say": "ACTOR_WM_JENNA",
+      "msg": "MsgDarkAerieKradenWarn"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkAerieMiaFear"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkAerieMiaGiveBack"
+    },
+    {
+      "say": "ACTOR_WM_MENARDI",
+      "msg": "MsgDarkAerieMenardiAlone"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkAerieMiaAngry"
+    }
+  ]
+}

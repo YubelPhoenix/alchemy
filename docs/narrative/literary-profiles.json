@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "source": "docs/ashfall-character-voice-guide.md; author R357/R366 clarifications; review cues, not automatic prohibitions",
+  "characters": {
+    "isaac": {
+      "voice": "Practical, compassionate, direct; questions and decisions.",
+      "review_terms": [
+        "authorization",
+        "documentation",
+        "corroboration"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "garet": {
+      "voice": "Impulsive, expressive, informal, familiar loyalty and humor.",
+      "review_terms": [
+        "authorization",
+        "corroboration",
+        "therefore",
+        "nevertheless"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "ivan": {
+      "voice": "Curious, perceptive, tentative; distinguishes inference from proof.",
+      "review_terms": [
+        "inevitable",
+        "certainly"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "mia": {
+      "voice": "Warm, measured, attentive to injury, practical care; firm when challenged.",
+      "review_terms": [
+        "authorization",
+        "documentation",
+        "docket"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "jenna": {
+      "voice": "Preserve canonical warmth, temper and pursuit gap.",
+      "review_terms": [
+        "documentation"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "felix": {
+      "voice": "Preserve canonical reserve and separation from Isaac.",
+      "review_terms": [
+        "documentation"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "sheba": {
+      "voice": "Child in captivity; agency and practical fears.",
+      "review_terms": [
+        "authorization",
+        "corroboration",
+        "documentation"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "kraden": {
+      "voice": "Excitable scholarly curiosity; retain ambiguity of knowledge.",
+      "review_terms": [],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "aja": {
+      "voice": "Controlled, economical, leverage and influence; concealed possessor, no remorse assumption.",
+      "review_terms": [],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "ash-jenna": {
+      "voice": "Personal cruelty and fear of abandonment; attacks hope and trust without redemption.",
+      "review_terms": [
+        "documentation",
+        "corroboration"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "kegare": {
+      "voice": "Unsettling mimicry and calculated intimacy; avoid stock proverbs.",
+      "review_terms": [
+        "authorization",
+        "documentation"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "heart": {
+      "voice": "Proud, defensive, impatient; guarded vulnerability; defers to leader under pressure.",
+      "review_terms": [
+        "forgive me",
+        "please forgive",
+        "i beg"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "sarah": {
+      "voice": "Specific questions, skepticism, independent practical action.",
+      "review_terms": [
+        "therefore",
+        "documentation"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "jezera": {
+      "voice": "Aloof, arrogant, contempt for humanity; fascination with Isaac is not devotion.",
+      "review_terms": [
+        "i love you",
+        "my beloved"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "mystery": {
+      "voice": "Concealed female High Empyror; concise authority and bounded foreknowledge; no premature reveal.",
+      "review_terms": [
+        "i had no idea",
+        "i just learned"
+      ],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "atropos": {
+      "voice": "Preserve established canon; do not infer a new voice.",
+      "review_terms": [],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    },
+    "wraith": {
+      "voice": "Distinct convergence witness; no repetitive greetings.",
+      "review_terms": [],
+      "knowledge": "Respect encounter and beat ledgers; no invented facts or protected revelations."
+    }
+  }
+}

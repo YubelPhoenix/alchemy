@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Nythera exterior (map row 265), rebuilt to the approved December 9 layout from authentic Garoh art."""
+"""Nythera exterior of December 9, 2026. SUPERSEDED as the map's generator by nythera_blockout.py (December 15); kept for its night
+palettes and as the record of that layout. Do not run it into games/."""
 import argparse,json,os,random
 from pathlib import Path
 from types import SimpleNamespace

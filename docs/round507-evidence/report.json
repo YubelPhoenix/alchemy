@@ -1,0 +1,401 @@
+{
+  "scenario": "Kegare optional challenge accept, diagnostic Lalivero",
+  "rom_sha256": "858f46227d68b9455846cef02173ca49144a2864e7994bea6b5db2a0497b2799",
+  "elf_sha256": "561786fb60b095aba047733f581590434328c8b4d65f1daaf38c829e81882b03",
+  "scenario_sha256": "743be7416778e0933846db9e865ad2b00d2c007ec5f0377c5ef9ffac167cbe92",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      392,
+      336
+    ],
+    "flags": [
+      "0x950",
+      "0x873",
+      "0x9a7",
+      "0x9b8",
+      "0x8ee",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa0f",
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0xa2b",
+      "0xa21",
+      "0xa1c"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "actor_xz": {
+            "28": [
+              392,
+              312
+            ]
+          },
+          "flags": {
+            "0xa0f": 0,
+            "0x8b6": 0,
+            "0x8b7": 0,
+            "0x8ea": 0,
+            "0x8e9": 0,
+            "0xa2b": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8e9": 0,
+          "0x8ea": 0,
+          "0xa0f": 0,
+          "0xa2b": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 625,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 336.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 299,
+        "ppMax": 66,
+        "hp": 299,
+        "pp": 66,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "28": [
+          392.0,
+          312.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "flags": {
+            "0xa0f": 0,
+            "0x8b6": 0,
+            "0x8b7": 0,
+            "0x8ea": 0,
+            "0x8e9": 0,
+            "0xa2b": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8e9": 0,
+          "0x8ea": 0,
+          "0xa0f": 0,
+          "0xa2b": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 777,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 330.5144348144531,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 299,
+        "ppMax": 66,
+        "hp": 299,
+        "pp": 66,
+        "talk_actor": 28,
+        "voice_sound": 268,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "challenge-choice"
+      },
+      "file": "challenge-choice.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "wait": 6
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "field-staging"
+      },
+      "file": "field-staging.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "max": 90,
+        "hold": 0.18,
+        "wait": 0.8,
+        "shots": true
+      },
+      "presses": 19
+    },
+    {
+      "i": 9,
+      "step": {
+        "wait": 3
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "battle"
+      },
+      "file": "battle.png"
+    },
+    {
+      "i": 11,
+      "step": {
+        "battle_checkpoint": "kegare-formation"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 394,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "3": 1,
+              "77": 1,
+              "120": 1,
+              "151": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 0,
+            "level": 19,
+            "hp": 299,
+            "hp_max": 299,
+            "pp": 66,
+            "pp_max": 66,
+            "attack": 198,
+            "defense": 150,
+            "agility": 87,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "3": 1,
+              "77": 1,
+              "120": 1,
+              "151": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 1,
+            "level": 19,
+            "hp": 264,
+            "hp_max": 264,
+            "pp": 64,
+            "pp_max": 64,
+            "attack": 224,
+            "defense": 117,
+            "agility": 79,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "61": 1,
+              "93": 1,
+              "128": 1,
+              "161": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 2,
+            "level": 19,
+            "hp": 160,
+            "hp_max": 160,
+            "pp": 169,
+            "pp_max": 169,
+            "attack": 137,
+            "defense": 80,
+            "agility": 252,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "61": 1,
+              "93": 1,
+              "128": 1,
+              "161": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 3,
+            "level": 19,
+            "hp": 222,
+            "hp_max": 222,
+            "pp": 154,
+            "pp_max": 154,
+            "attack": 170,
+            "defense": 118,
+            "agility": 127,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 34,
+            "hp": 5600,
+            "hp_max": 5600,
+            "pp": 180,
+            "pp_max": 180,
+            "attack": 350,
+            "defense": 100,
+            "agility": 160,
+            "enemy_id": 178
+          }
+        ]
+      },
+      "file": "kegare-formation.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/r504-scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 178,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 577,
+    "x": 392.0,
+    "y": 0.0,
+    "z": 336.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 299,
+    "ppMax": 66,
+    "hp": 299,
+    "pp": 66,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 11,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 394,
+      "sequence_result": 0,
+      "frame": 2539,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 299,
+      "ppMax": 66,
+      "hp": 299,
+      "pp": 66,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "861dbfb9dbaff821df0f21f879a2ec1bb774e6e9b44d010142aa58edac713c1e",
+    "inputs": 76
+  }
+}

@@ -1,0 +1,17 @@
+.x..F...........................................       [100%]
+=================================== FAILURES ===================================
+____________________ test_exact_append_and_flag_allocation _____________________
+
+    def test_exact_append_and_flag_allocation():
+        p=(ROOT/PO).read_text(); old=at(BASE,PO)
+>       assert p.startswith(old)
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x3cb8bbf0>('# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...EmpyrorRecallSarah"\nmsgid "13671"\nmsgstr "Perhaps. But I will\\nlook for them, not\\nchase her answers.{end_wait}"\n')
+E        +    where <built-in method startswith of str object at 0x3cb8bbf0> = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n'.startswith
+
+tools/qa/test_round374_heart_choice.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round374_heart_choice.py::test_exact_append_and_flag_allocation - assert False
+ +  where False = <built-in method startswith of str object at 0x3cb8bbf0>('# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...EmpyrorRecallSarah"\nmsgid "13671"\nmsgstr "Perhaps. But I will\\nlook for them, not\\nchase her answers.{end_wait}"\n')
+ +    where <built-in method startswith of str object at 0x3cb8bbf0> = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n'.startswith
+1 failed, 46 passed, 1 xfailed, 18 subtests passed in 0.84s

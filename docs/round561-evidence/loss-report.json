@@ -1,0 +1,391 @@
+{
+  "scenario": "R561 Gondowan Heart defeat",
+  "rom_sha256": "a8fe36fe3b9980ab6bef831bccef927bd885e0e23d19c6feea692f05d8a1640f",
+  "elf_sha256": "33dd230d20a9c3c0543ff79ba4d0c5ae880864991933068b74dc7c204b5af755",
+  "scenario_sha256": "71e0d9a4abeabe5ddfd016956e1a30f3afeb8019e584b1203dfd776f6ce4008f",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GondowanPassage",
+    "entrance": 2,
+    "xz": [
+      152,
+      440
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0x9a0",
+      "0xac0"
+    ],
+    "clear": [
+      "0xbe0",
+      "0xbe1",
+      "0xac1",
+      "0xac2",
+      "0xac3",
+      "0xac4",
+      "0xac8",
+      "0x98a",
+      "0x110",
+      "0xa01",
+      "0xa22",
+      "0xa0e"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_GondowanPassage",
+          "flags": {
+            "0xbe0": 0,
+            "0xbe1": 1,
+            "0xac0": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xac0": 1,
+          "0xbe0": 0,
+          "0xbe1": 1
+        },
+        "scene": 152,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 440.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 1.2,
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "heart-opening"
+      },
+      "file": "heart-opening.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.6,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 4
+    },
+    {
+      "i": 4,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "entrance": 426,
+          "flags": {
+            "0xbe0": 0,
+            "0xac0": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xac0": 1,
+          "0xbe0": 0
+        },
+        "scene": 510,
+        "entrance": 426,
+        "sequence_result": 0,
+        "frame": 1048,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "battle_checkpoint": "heart-gondowan-entry"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 426,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "15": 1,
+              "89": 1,
+              "127": 1,
+              "180": 3
+            },
+            "unit": 0,
+            "level": 1,
+            "hp": 45,
+            "hp_max": 45,
+            "pp": 16,
+            "pp_max": 16,
+            "attack": 25,
+            "defense": 14,
+            "agility": 10,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "15": 1,
+              "89": 1,
+              "127": 1,
+              "180": 2
+            },
+            "unit": 1,
+            "level": 1,
+            "hp": 43,
+            "hp_max": 43,
+            "pp": 16,
+            "pp_max": 16,
+            "attack": 24,
+            "defense": 12,
+            "agility": 9,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "55": 1,
+              "90": 1,
+              "136": 1,
+              "166": 1,
+              "180": 1
+            },
+            "unit": 2,
+            "level": 4,
+            "hp": 41,
+            "hp_max": 41,
+            "pp": 57,
+            "pp_max": 57,
+            "attack": 19,
+            "defense": 21,
+            "agility": 45,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "57": 1,
+              "104": 1,
+              "128": 1,
+              "157": 1,
+              "180": 1,
+              "187": 1,
+              "188": 1
+            },
+            "unit": 3,
+            "level": 10,
+            "hp": 105,
+            "hp_max": 105,
+            "pp": 83,
+            "pp_max": 83,
+            "attack": 73,
+            "defense": 52,
+            "agility": 45,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 23,
+            "hp": 1350,
+            "hp_max": 1350,
+            "pp": 48,
+            "pp_max": 48,
+            "attack": 128,
+            "defense": 48,
+            "agility": 96,
+            "enemy_id": 196
+          }
+        ]
+      },
+      "file": "heart-gondowan-entry.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "fight": {
+          "ending": "defeat",
+          "max_seconds": 300,
+          "settle": 5
+        }
+      },
+      "battle": {
+        "ending": "defeat",
+        "sequence_result": -1,
+        "formation": 426,
+        "seconds": 3.272,
+        "game_seconds": 34.583,
+        "result_before": 0,
+        "return_scene": 0
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbe0": 0,
+            "0xac3": 0,
+            "0xac8": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xac3": 0,
+          "0xac8": 0,
+          "0xbe0": 0
+        },
+        "scene": 0,
+        "entrance": 0,
+        "sequence_result": -1,
+        "frame": 3188,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 1,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r561/loss.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 152,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 152.0,
+    "y": 0.0,
+    "z": 440.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 8,
+    "state": {
+      "flags": {
+        "0xac3": 0,
+        "0xac8": 0,
+        "0xbe0": 0
+      },
+      "scene": 0,
+      "entrance": 0,
+      "sequence_result": -1,
+      "frame": 3188,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 1,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "06edb7534c25334fd264e353c0152a0faca20f8ed054c32de1824a70ebc6b5fa",
+    "inputs": 118
+  }
+}

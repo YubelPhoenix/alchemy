@@ -1,0 +1,87 @@
+{
+  "map": "fab_caer_vareth",
+  "exclusive_bank": 12,
+  "mode": "local_light",
+  "source_rgbs": [
+    [
+      184,
+      192,
+      200
+    ],
+    [
+      168,
+      168,
+      168
+    ],
+    [
+      200,
+      216,
+      216
+    ]
+  ],
+  "existing_emissive_slots": [
+    191
+  ],
+  "sources": [
+    {
+      "id": "window-1-spill",
+      "rect": [
+        281,
+        280,
+        13,
+        5
+      ],
+      "expected_pixels": 51
+    },
+    {
+      "id": "window-2-spill",
+      "rect": [
+        490,
+        296,
+        13,
+        5
+      ],
+      "expected_pixels": 25
+    },
+    {
+      "id": "window-3-spill",
+      "rect": [
+        602,
+        296,
+        13,
+        5
+      ],
+      "expected_pixels": 25
+    },
+    {
+      "id": "window-4-spill",
+      "rect": [
+        218,
+        504,
+        13,
+        5
+      ],
+      "expected_pixels": 25
+    },
+    {
+      "id": "window-5-spill",
+      "rect": [
+        505,
+        504,
+        13,
+        5
+      ],
+      "expected_pixels": 51
+    },
+    {
+      "id": "window-6-spill",
+      "rect": [
+        121,
+        520,
+        13,
+        5
+      ],
+      "expected_pixels": 25
+    }
+  ]
+}

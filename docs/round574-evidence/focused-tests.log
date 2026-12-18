@@ -1,0 +1,287 @@
+.FF......................                                                [100%]
+=================================== FAILURES ===================================
+______________________ HeartCombat.test_campaign_aim_only ______________________
+
+self = <test_pass392_heart_combat.HeartCombat testMethod=test_campaign_aim_only>
+
+        def test_campaign_aim_only(self):
+            s = (ROOT/'games/tbs/src/battle/battle/boss_ai.c').read_text()
+            start = s.index('  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN &&')
+            branch = s[start:s.index('  // The campaign double follows', start)]
+>           run_c('''#include <assert.h>
+    #include <stddef.h>
+    typedef int s32;
+    enum {ISAAC=0, ALLY_MAX=7, ENEMY_ID_FIRST=8, ENEMY_ROW_HEART_CAMPAIGN=169,
+     ABILITY_TARGET_FOES=1, ABILITY_EFFECT_ATTACK_DOWN_2=8, BOSS_AIM_STOCK=-1};
+    struct Unit {int id,hp,atk;};
+    struct Ability {int range,targetMode,effect;};
+    static struct Unit party[4];
+    static struct Unit *Unit_GetFar(int id){assert(id>=0&&id<4);return &party[id];}
+    static int choose(int id,int userId,int range,int targetMode,int effect,const int *unitIds,int count){
+     struct Unit u={id,1,1},*user=&u;struct Ability a={range,targetMode,effect},*action=&a;int i;
+    ''' +branch+'''
+    return -99;
+    }
+    int main(void){
+     int ids[4]={1,2,3,0};
+     for(int j=0;j<4;j++)party[j]=(struct Unit){j,100,100+j};
+     for(int row=0;row<184;row++)for(int uid=0;uid<2;uid++)for(int range=1;range<5;range++)for(int mode=0;mode<2;mode++)for(int n=0;n<5;n++)for(int place=-1;place<4;place++){
+      for(int j=0;j<4;j++)ids[j]=j==place?0:(j%3)+1;
+      int expected=row==169&&uid&&range==1&&mode&&place>=0&&place<n?place:-99;
+      assert(choose(row+8,uid?128:0,range,mode,0,ids,n)==expected);
+     }
+     int order[4]={2,0,3,1};
+     party[0].atk=369;party[1].atk=377;party[2].atk=210;party[3].atk=250;
+     assert(choose(177,128,1,1,8,order,4)==3);
+     party[1].atk=280;assert(choose(177,128,1,1,8,order,4)==1);
+     party[1].atk=369;assert(choose(177,128,1,1,8,order,4)==1);
+     party[0].hp=0;assert(choose(177,128,1,1,8,order,4)==3);
+     party[1].hp=0;assert(choose(177,128,1,1,8,order,4)==2);
+     party[2].hp=party[3].hp=0;assert(choose(177,128,1,1,8,order,4)==-99);
+     assert(choose(109,128,1,1,8,order,4)==-99);
+     assert(choose(173,128,1,1,8,order,4)==-99);
+     assert(choose(177,128,3,1,8,order,4)==-99);
+     assert(choose(177,128,1,0,8,order,4)==-99);
+     return 0;
+    }
+    ''')
+
+tools/qa/test_pass392_heart_combat.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/ashfall-r563/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/m...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/ashfall-r563/games/tbs/src/scene', '/tmp/tmpd88oxzkj/test.c', '-o', '/tmp/tmpd88oxzkj/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmpd88oxzkj/test.c: In function ‘choose’:
+/tmp/tmpd88oxzkj/test.c:40:36: error: ‘ENEMY_ROW_KEGARE_CAMPAIGN’ undeclared (first use in this function); did you mean ‘ENEMY_ROW_HEART_CAMPAIGN’?
+   40 |   if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                    ENEMY_ROW_HEART_CAMPAIGN
+/tmp/tmpd88oxzkj/test.c:40:36: note: each undeclared identifier is reported only once for each function it appears in
+/tmp/tmpd88oxzkj/test.c:42:35: error: ‘struct Ability’ has no member named ‘element’
+   42 |       action->range == 3 && action->element == ELEMENT_MERCURY &&
+      |                                   ^~
+/tmp/tmpd88oxzkj/test.c:42:48: error: ‘ELEMENT_MERCURY’ undeclared (first use in this function)
+   42 |       action->range == 3 && action->element == ELEMENT_MERCURY &&
+      |                                                ^~~~~~~~~~~~~~~
+/tmp/tmpd88oxzkj/test.c:43:14: error: ‘struct Ability’ has no member named ‘flags’
+   43 |       (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_DAMAGE &&
+      |              ^~
+/tmp/tmpd88oxzkj/test.c:43:24: error: ‘ABILITY_FORMULA_MASK’ undeclared (first use in this function)
+   43 |       (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_DAMAGE &&
+      |                        ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmpd88oxzkj/test.c:43:49: error: ‘ABILITY_FORMULA_DAMAGE’ undeclared (first use in this function)
+   43 |       (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_DAMAGE &&
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpd88oxzkj/test.c:44:13: error: ‘struct Ability’ has no member named ‘power’
+   44 |       action->power == 90 && ((user->aiActionIndex >> 1) & 7) == 7) {
+      |             ^~
+/tmp/tmpd88oxzkj/test.c:44:36: error: ‘struct Unit’ has no member named ‘aiActionIndex’
+   44 |       action->power == 90 && ((user->aiActionIndex >> 1) & 7) == 7) {
+      |                                    ^~
+/tmp/tmpd88oxzkj/test.c:47:25: error: ‘MIA’ undeclared (first use in this function)
+   47 |       if (unitIds[i] == MIA && member->hp > 0 && member->pp > 0 &&
+      |                         ^~~
+/tmp/tmpd88oxzkj/test.c:47:58: error: ‘struct Unit’ has no member named ‘pp’; did you mean ‘hp’?
+   47 |       if (unitIds[i] == MIA && member->hp > 0 && member->pp > 0 &&
+      |                                                          ^~
+      |                                                          hp
+/tmp/tmpd88oxzkj/test.c:48:18: error: ‘struct Unit’ has no member named ‘psySeal’
+   48 |           !member->psySeal)
+      |                  ^~
+____________________ HeartCombat.test_native_in_order_cycle ____________________
+
+self = <test_pass392_heart_combat.HeartCombat testMethod=test_native_in_order_cycle>
+
+        def test_native_in_order_cycle(self):
+            s=(ROOT/'games/tbs/src/game/enemies.c').read_text()
+            row=s[s.index('// Row 169:'):s.index('// Row 170:')]
+            self.assertIn('.turns = 2,',row)
+            self.assertIn('.actionStrategy = ACTION_STRATEGY_IN_ORDER,',row)
+            self.assertIn('.targetStrategy = TARGET_STRATEGY_RANDOM,',row)
+            abilities=re.search(r'\.abilities\s*=\s*\{([^}]+)\}',row)[1]
+            slots=[x.strip() for x in abilities.split(',')]
+            self.assertEqual(slots,['ABILITY_HEARTRENDER','429','ABILITY_ATTACK','166','176','429','ABILITY_ATTACK','429'])
+            src=(ROOT/'games/tbs/src/battle/battle/enemy_ai.c').read_text()
+            a=src.index('    selection = selectionMemory->selection;');b=src.index('    break;',a)
+>           run_c('''#include <assert.h>
+    struct State{unsigned selection:3;unsigned initialized:1;};
+    static struct State memory,*selectionMemory=&memory;
+    enum {ENEMY_ID_FIRST=8, ENEMY_ROW_HEART_CAMPAIGN=169, ENEMY_ROW_SURVEY_GOLEM=172, ENEMY_ROW_LENS_SENTINEL=177, ENEMY_ROW_RITE_WARDEN=178};
+    struct Unit {int id;};
+    static struct Unit heart={ENEMY_ID_FIRST+ENEMY_ROW_HEART_CAMPAIGN}, *unit=&heart;
+    static unsigned choose(int retry,int failedChoices){unsigned selection;int sarahVault=0;
+    '''+src[a:b]+'''
+    return selection;}
+    int main(void){for(int k=0;k<32;k++){assert(choose(0,0)==(unsigned)(k%8));assert(choose(1,0)==(unsigned)(k%8));assert(choose(1,1)==2);assert(memory.selection==(unsigned)((k+1)%8));}return 0;}
+    ''')
+
+tools/qa/test_pass392_heart_combat.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/ashfall-r563/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/m...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/ashfall-r563/games/tbs/src/scene', '/tmp/tmpxllo6eit/test.c', '-o', '/tmp/tmpxllo6eit/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmpxllo6eit/test.c: In function ‘choose’:
+/tmp/tmpxllo6eit/test.c:28:45: error: ‘ENEMY_ROW_CISTERN_BEAST’ undeclared (first use in this function)
+   28 |                unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST)
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpxllo6eit/test.c:28:45: note: each undeclared identifier is reported only once for each function it appears in
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass392_heart_combat.py::HeartCombat::test_campaign_aim_only - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/ashfall-r563/games/tbs/src/scene', '/tmp/tmpd88oxzkj/test.c', '-o', '/tmp/tmpd88oxzkj/test']' returned non-zero exit status 1.
+FAILED tools/qa/test_pass392_heart_combat.py::HeartCombat::test_native_in_order_cycle - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/ashfall-r563/games/tbs/src/scene', '/tmp/tmpxllo6eit/test.c', '-o', '/tmp/tmpxllo6eit/test']' returned non-zero exit status 1.
+2 failed, 23 passed in 2.39s

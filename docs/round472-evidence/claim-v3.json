@@ -1,0 +1,160 @@
+{
+  "name": "R472 warder reward approach with explicit facing",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF3",
+    "entrance": 1,
+    "xz": [
+      680,
+      464
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xbb6",
+      "0xbb7"
+    ],
+    "clear": [
+      "0xbb8"
+    ],
+    "shortcut_r": "0x8e",
+    "coins": 200,
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 0
+        },
+        "item_count": {
+          "0xe3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbb6",
+          "0xbb7",
+          "0xbb8",
+          "0xba0"
+        ]
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.35,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 16384,
+        "near": [
+          680,
+          484,
+          9
+        ],
+        "actor_xz": {
+          "11": [
+            680,
+            504
+          ]
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 1
+        },
+        "item_count": {
+          "0xe3": 1
+        },
+        "coins": 200
+      }
+    },
+    {
+      "shot": "claimed"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 1
+        },
+        "item_count": {
+          "0xe3": 1
+        },
+        "coins": 200
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbb6",
+          "0xbb7",
+          "0xbb8",
+          "0xba0"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 1
+        },
+        "item_count": {
+          "0xe3": 1
+        },
+        "coins": 200
+      }
+    },
+    {
+      "shot": "persisted"
+    }
+  ]
+}

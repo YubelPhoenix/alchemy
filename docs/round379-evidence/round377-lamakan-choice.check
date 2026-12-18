@@ -1,0 +1,6 @@
+   0.0s  ACTOR_PARTY_LEADER says MsgWeyardAshFelixQuestion
+   2.5s  ACTOR_LAMAKAN_ASH_JENNA says MsgWeyardAshFelixLeverage
+   5.0s  ACTOR_PARTY_LEADER says MsgWeyardAshFelixAnswer
+   7.5s  ACTOR_LAMAKAN_ASH_JENNA says MsgWeyardAshCaveBait
+  10.0s  ACTOR_PARTY_LEADER asks MsgWeyardAshCaveChoice: yes -> 1 beats, no -> 1 beats (longer branch timed)
+about 15.0 s; ok

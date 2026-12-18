@@ -1,0 +1,237 @@
+{
+  "name": "Tolbi_SarahEmpyrorNorthR388",
+  "doc": "R388 collision-corrected departure on actual Tolbi map; original dialogue and approach retained; offscreen exit requires native review",
+  "actors": [
+    "ACTOR_TOLBI_SARAH",
+    "ACTOR_TOLBI_EMPYROR",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "map": "Field_Map119",
+  "beats": [
+    {
+      "camera": [
+        256,
+        332
+      ]
+    },
+    {
+      "walk": "ACTOR_TOLBI_SARAH",
+      "to": [
+        216,
+        288
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        280,
+        296
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        264,
+        304
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorName",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_TOLBI_EMPYROR",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorQuestion",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorLimit",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_EMPYROR",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahEmpyrorIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_EMPYROR",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_EMPYROR",
+      "msg": "MsgSarahEmpyrorPurpose",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorSarah",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahEmpyrorIsaacEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEmpyrorSarahEnd",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        280,
+        320
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        296,
+        320
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_EMPYROR",
+      "to": [
+        296,
+        432
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_TOLBI_SARAH",
+      "to": [
+        232,
+        296
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "dir": "SOUTH",
+      "frames": 0
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_TOLBI_SARAH": [
+        232,
+        296
+      ],
+      "ACTOR_TOLBI_EMPYROR": [
+        264,
+        296
+      ],
+      "ACTOR_PARTY_LEADER": [
+        264,
+        280
+      ]
+    },
+    "clearance_px": 10,
+    "speaker_safe_rects": {
+      "5": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "7": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "9": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "11": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "13": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "15": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "17": [
+        144,
+        240,
+        368,
+        384
+      ],
+      "19": [
+        144,
+        240,
+        368,
+        384
+      ]
+    }
+  }
+}

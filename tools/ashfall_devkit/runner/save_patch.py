@@ -20,22 +20,59 @@ class Sav:
             if h[:7] == b'CAMELOT' and h[7] != 16:
                 yield i, h[7], struct.unpack_from('<H', h, 8)[0], struct.unpack_from('<H', h, 10)[0]
     def sector_of(self, rec):
-        c = [(cnt, i) for i, r, ck, cnt in self.sectors() if r == rec and self._ok(i)]
+        c = [(cnt, i) for i, r, ck, cnt in self.sectors() if r == rec and cnt > 0 and self._ok(i)]
         if not c: raise KeyError(f'no valid sector for record {rec}')
-        return max(c)[1]
+        return max(c, key=lambda x: (x[0], -x[1]))[1]  # native scan keeps earlier sector on ties
     def _sum(self, i):
         p = i * SECTOR + HDR; return sum(self.d[p:p + SUM_BYTES]) & 0xffff
     def _ok(self, i): return self._sum(i) == struct.unpack_from('<H', self.d, i * SECTOR + 8)[0]
     def buffer(self, f):
+        if type(f) is not int or not 0 <= f < 3: raise ValueError('invalid save file index')
         return bytearray(self.d[self.sector_of(f) * SECTOR + HDR:][:PAY] + self.d[self.sector_of(f + 3) * SECTOR + HDR:][:PAY])
     def store(self, f, buf):
-        for k, rec in enumerate((f, f + 3)):
-            i = self.sector_of(rec); p = i * SECTOR + HDR
+        if type(f) is not int or not 0 <= f < 3: raise ValueError('invalid save file index')
+        if len(buf) != 2 * PAY: raise ValueError('invalid save buffer size')
+        # Resolve BOTH records before changing either. A missing second half
+        # must not leave the in-memory diagnostic image partially patched.
+        sectors = [self.sector_of(rec) for rec in (f, f + 3)]
+        for k, i in enumerate(sectors):
+            p = i * SECTOR + HDR
             self.d[p:p + PAY] = buf[k * PAY:(k + 1) * PAY]
             struct.pack_into('<H', self.d, i * SECTOR + 8, self._sum(i))
-def flag_get(buf, n): return (buf[FLAGS_OFF + ((n & 0xfff) >> 3)] >> (n & 7)) & 1
+def native_write_receipt(before, after, slot=0):
+    """Prove both selected flash records advanced after one native Save.
+
+    This is cartridge-write evidence, not proof of natural progression. The
+    engine resets counters from 65000 to 1 after invalidating the high copy.
+    An erased cartridge is allowed; an unchanged or partial write is not.
+    """
+    import hashlib
+    if type(slot) is not int or not 0 <= slot < 3:
+        raise ValueError('invalid save file index')
+    if len(before) != 16 * SECTOR or len(after) != 16 * SECTOR:
+        raise ValueError('native receipt requires exact 64 KiB flash images')
+    old, new = Sav(before), Sav(after)
+    records = []
+    for record in (slot, slot + 3):
+        def chosen(sav):
+            try: i = sav.sector_of(record)
+            except KeyError: return None
+            return i, struct.unpack_from('<H', sav.d, i * SECTOR + 10)[0]
+        a, b = chosen(old), chosen(new)
+        expected = 1 if a is None or a[1] == 65000 else a[1] + 1
+        if b is None or b[1] != expected or not 1 <= b[1] <= 65000:
+            raise ValueError(f'native save record {record} did not advance: {a} -> {b}, expected {expected}')
+        records.append(dict(record=record, before=a, after=b))
+    return dict(slot=slot, before_sha256=hashlib.sha256(before).hexdigest(),
+                after_sha256=hashlib.sha256(after).hexdigest(), records=records)
+
+
+def flag_offset(n):
+    if type(n) is not int or not 0 <= n < 4096: raise ValueError('flag outside persisted 12-bit range')
+    return FLAGS_OFF + (n >> 3)
+def flag_get(buf, n): return (buf[flag_offset(n)] >> (n & 7)) & 1
 def flag_put(buf, n, v):
-    i = FLAGS_OFF + ((n & 0xfff) >> 3); b = 1 << (n & 7); buf[i] = (buf[i] | b) if v else (buf[i] & ~b & 0xff)
+    i = flag_offset(n); b = 1 << (n & 7); buf[i] = (buf[i] | b) if v else (buf[i] & ~b & 0xff)
 def sb_get(buf, k):
     o, n = SB[k]; return int.from_bytes(buf[SAVEBLOCK_OFF + o:SAVEBLOCK_OFF + o + n], 'little', signed=True)
 def sb_put(buf, k, v):

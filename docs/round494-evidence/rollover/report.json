@@ -1,0 +1,209 @@
+{
+  "scenario": "lighting-coverage-blackmere-rollover",
+  "rom_sha256": "5c3e28743964f37d1ddfae7a5b63a6ff01211363156a9ce8c1b34ed9a74eabe3",
+  "elf_sha256": "79f87a558f498119f3d6b6615e9467a4dd2bea4d51674689564c41068e487457",
+  "scenario_sha256": "d426e32698c32012dc107eda6638e205d613256b32616f37942f4246c8b3cef8",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "xz": [
+      88,
+      152
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "native_save": {}
+      },
+      "file_prompt": "save-prompt-0.png",
+      "file_saved": "save-done-0.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "d2e0bd19b81d97a436e6aa85529cab9b973f17be4b8ff990dc305a39cf55b6fc",
+        "after_sha256": "6ce5edb8cc24d279d00236f439cdc3a92018ca36c543baa59eb9871b11c0d388",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              9,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              2,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "d2e0bd19b81d97a436e6aa85529cab9b973f17be4b8ff990dc305a39cf55b6fc"
+        },
+        "file": "native-save-0.sav"
+      },
+      "saved_file": {
+        "scene": 231,
+        "flags": {},
+        "coins": 0
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "6ce5edb8cc24d279d00236f439cdc3a92018ca36c543baa59eb9871b11c0d388",
+      "state": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 88.0,
+        "y": 0.0,
+        "z": 152.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "seed_phase": 107600,
+  "route_sha256": "11a4a769a14c9c7cd84ae3e413fb0e327420711def82cdd3110e56c98e02580c",
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 231,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 88.0,
+    "y": 0.0,
+    "z": 152.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "exterior": {
+    "engine": 600,
+    "clock": 600,
+    "emulated": 600,
+    "bad_intervals": [],
+    "palettes": {
+      "ambient_bg": 1,
+      "reserved_bg": 1,
+      "actor_obj": 1,
+      "reserved_obj": 1
+    },
+    "start_phase": 107721,
+    "end_phase": 321,
+    "scene_constant": true,
+    "position_constant": true,
+    "first_palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    },
+    "last_palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    },
+    "strict_pass": true
+  },
+  "menu_paused": true,
+  "timing_pass": true,
+  "transition_observed": null,
+  "rollover_observed": true,
+  "save_continue": {
+    "saved": 418,
+    "loaded": 479,
+    "delta": 61,
+    "scene": 231,
+    "pass_": true
+  },
+  "protected_banks_stable": true,
+  "status": "passed"
+}

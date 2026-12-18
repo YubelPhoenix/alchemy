@@ -1,0 +1,6 @@
+   0.0s  field message MsgAnotherValeWatchQuestion
+   2.5s  field message MsgAnotherValeWatchReply
+   5.0s  field message MsgAnotherValeWatchDenial
+   7.5s  field message MsgAnotherValeWatchDemand
+  10.0s  field message MsgAnotherValeWatchAnswer
+about 12.5 s; ok

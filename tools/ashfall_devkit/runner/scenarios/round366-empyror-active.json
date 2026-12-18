@@ -1,0 +1,57 @@
+{
+  "name": "R366 empyror-active",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      336,
+      408
+    ],
+    "flags": [
+      "0xa22",
+      "0xcfa",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0x3",
+      "0x881",
+      "0xa20",
+      "0xa21",
+      "0xa3f"
+    ],
+    "clear": [
+      "0x909",
+      "0x895",
+      "0x87a",
+      "0x950",
+      "0xa0f",
+      "0xbc8",
+      "0xbbf",
+      "0x8fd",
+      "0x8b9",
+      "0xbc5"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "32": false,
+          "33": false,
+          "30": true,
+          "31": true
+        },
+        "flags": {
+          "0xbc5": 0
+        }
+      }
+    },
+    {
+      "shot": "absent"
+    }
+  ]
+}

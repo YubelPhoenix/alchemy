@@ -1,0 +1,340 @@
+entrances [{'id': 1, 'x': 5, 'y': 32}, {'id': 2, 'x': 16, 'y': 11}, {'id': 3, 'x': 3, 'y': 10}, {'id': 4, 'x': 24, 'y': 10}, {'id': 6, 'x': 35, 'y': 10}, {'id': 5, 'x': 25, 'y': 21}, {'id': 7, 'x': 3, 'y': 26}, {'id': 8, 'x': 12, 'y': 30}, {'id': 9, 'x': 33, 'y': 29}, {'id': 10, 'x': 23, 'y': 31}]
+reach 917 missing doors []
+shape stats Counter({(0, 0, 0, 0): 809, (0, 4, 0, 0): 383, (0, 4, 252, 252): 40, (0, 4, 248, 248): 31, (0, 0, 252, 252): 29, (0, 0, 248, 248): 24, (0, 8, 248, 248): 13, (0, 2, 0, 0): 10, (2, 4, 2, 0): 6, (2, 2, 0, 0): 6, (0, 8, 0, 0): 2, (7, 0, 2, 248): 2, (7, 4, 6, 248): 1, (3, 4, 2, 0): 1, (4, 4, 2, 0): 1, (1, 4, 2, 0): 1, (1, 2, 0, 0): 1})
+upper foliage placements 3
+western_grove 1
+market_service 1
+cottage_verge 0
+east_garden 0
+family_well 2
+gate_grove 4
+residential_garden 1
+east_yards 2
+western_market_edge 0
+central_garden 2
+{
+  "status": "detached static",
+  "size": [
+    40,
+    34
+  ],
+  "footprint_reduction": 0.312,
+  "entrances": [
+    {
+      "id": 1,
+      "x": 5,
+      "y": 32
+    },
+    {
+      "id": 2,
+      "x": 16,
+      "y": 11
+    },
+    {
+      "id": 3,
+      "x": 3,
+      "y": 10
+    },
+    {
+      "id": 4,
+      "x": 24,
+      "y": 10
+    },
+    {
+      "id": 6,
+      "x": 35,
+      "y": 10
+    },
+    {
+      "id": 5,
+      "x": 25,
+      "y": 21
+    },
+    {
+      "id": 7,
+      "x": 3,
+      "y": 26
+    },
+    {
+      "id": 8,
+      "x": 12,
+      "y": 30
+    },
+    {
+      "id": 9,
+      "x": 33,
+      "y": 29
+    },
+    {
+      "id": 10,
+      "x": 23,
+      "y": 31
+    }
+  ],
+  "reachability": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 898,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 26
+  },
+  "composition": {
+    "mirror_symmetry": 0.457,
+    "occupied_share": 0.326,
+    "largest_open_square": 6,
+    "placements": 156,
+    "prefab_use": {
+      "tolbi_dome": 3,
+      "tolbi_house_b": 2,
+      "tolbi_house": 1,
+      "tolbi_cottage": 1,
+      "tolbi_inn": 1,
+      "tolbi_shop": 1,
+      "fountain": 1,
+      "market_produce": 1,
+      "market_crockery": 1,
+      "jar_pair": 1,
+      "bank_face_a": 36,
+      "bank_face_b": 36,
+      "bank_face_c": 35,
+      "bank_face_d": 35,
+      "gate_arch": 1
+    },
+    "mean_nearest_neighbour": 1.33,
+    "same_prefab_touching_across_ops": 2,
+    "notes": [
+      "mirror_symmetry above ~0.6 reads as artificial",
+      "largest_open_square under 3 reads as cluttered",
+      "composition numbers inform review; they do not approve a map"
+    ]
+  },
+  "composite_budget": {
+    "tiles": 497,
+    "tile_limit": 1024,
+    "palette_rows": 13,
+    "palette_limit": 14,
+    "source_rows": 19,
+    "colour_merge_steps": 0,
+    "sources": [
+      "alderwatch/exterior",
+      "map_031",
+      "map_093",
+      "map_119"
+    ],
+    "animated_tiles": 27,
+    "animation_frames_in_sheet_d": 0,
+    "unresolved_tile_words": 0,
+    "rows_beyond_map_palette": 0
+  },
+  "static_ashcol_candidates": 136,
+  "assetforge_placements": [
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        4,
+        14
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "western_grove"
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        11,
+        19
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "market_service"
+    },
+    {
+      "source": "map_093",
+      "origin": [
+        28,
+        16
+      ],
+      "at": [
+        27,
+        26
+      ],
+      "w": 2,
+      "h": 2,
+      "name": "kalay_well",
+      "zone": "family_well"
+    },
+    {
+      "source": "map_093",
+      "origin": [
+        21,
+        19
+      ],
+      "at": [
+        30,
+        30
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "kalay_blossom",
+      "zone": "family_well"
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        2,
+        31
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "gate_grove"
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        6,
+        27
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "gate_grove"
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        3,
+        28
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "gate_grove"
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        9,
+        30
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "gate_grove"
+    },
+    {
+      "source": "map_093",
+      "origin": [
+        21,
+        19
+      ],
+      "at": [
+        18,
+        28
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "kalay_blossom",
+      "zone": "residential_garden"
+    },
+    {
+      "source": "alderwatch/exterior",
+      "origin": [
+        4,
+        7
+      ],
+      "at": [
+        33,
+        31
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "alder_herbs",
+      "zone": "east_yards"
+    },
+    {
+      "source": "map_119",
+      "origin": [
+        26,
+        24
+      ],
+      "at": [
+        37,
+        31
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "tolbi_urn",
+      "zone": "east_yards"
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        19,
+        14
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "central_garden"
+    },
+    {
+      "source": "map_031",
+      "origin": [
+        0,
+        27
+      ],
+      "at": [
+        23,
+        14
+      ],
+      "w": 1,
+      "h": 1,
+      "name": "bilibin_shrub",
+      "zone": "central_garden"
+    }
+  ],
+  "assetforge_recipe_pixel_identical": true,
+  "reachable_edge": [
+    [
+      5,
+      33
+    ],
+    [
+      6,
+      33
+    ]
+  ]
+}

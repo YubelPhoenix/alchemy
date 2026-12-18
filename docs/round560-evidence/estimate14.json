@@ -1,0 +1,71 @@
+{
+ "rounds_to_fell": 10.2,
+ "enemy_round_share_of_party_hp": 0.066,
+ "enemy_round_share_of_weakest": 0.393,
+ "focused_burst_share": 0.549,
+ "regeneration_warning": false,
+ "members_faster": 1,
+ "modeled_party_damage_per_round": 128.0,
+ "party_damage_range": [
+  122,
+  134
+ ],
+ "member_outgoing_rolls": [
+  [
+   45,
+   46,
+   47,
+   48
+  ],
+  [
+   51,
+   52,
+   53,
+   54
+  ],
+  [
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   25,
+   26,
+   27,
+   28
+  ]
+ ],
+ "member_incoming_rolls": [
+  [
+   13,
+   14,
+   15,
+   16
+  ],
+  [
+   23,
+   24,
+   25,
+   26
+  ],
+  [
+   32,
+   33,
+   34,
+   35
+  ],
+  [
+   22,
+   23,
+   24,
+   25
+  ]
+ ],
+ "source_hashes": {
+  "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+  "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+  "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+ },
+ "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+}

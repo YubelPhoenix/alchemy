@@ -1,0 +1,63 @@
+{
+  "name": "R552 door-2",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermereIn02",
+    "entrance": 1,
+    "xz": [
+      88,
+      264
+    ]
+  },
+  "steps": [
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "entrance": 3,
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "outside"
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermereIn02"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "entrance": 3,
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

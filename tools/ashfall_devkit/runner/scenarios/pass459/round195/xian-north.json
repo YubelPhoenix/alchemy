@@ -1,0 +1,192 @@
+{
+  "name": "Round195 Aja Xian xian-north",
+  "note": "Patched starting location and prerequisite flags; witness flag initially clear, all dialogue and save earned with controller. Kegare relief remains independently present.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      392,
+      280
+    ],
+    "flags": [
+      "0xa11",
+      "0x845",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0xa21",
+      "0x3"
+    ],
+    "clear": [
+      "0xb91",
+      "0x909",
+      "0x895",
+      "0x950",
+      "0xa3f",
+      "0xa0f"
+    ]
+  },
+  "requires_symbols": [
+    "MsgAjaXianAgreement",
+    "MsgAjaXianRepeat"
+  ],
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Xian",
+        "actor_xz": {
+          "28": [
+            392,
+            304
+          ],
+          "10": [
+            420,
+            304
+          ],
+          "26": [
+            280,
+            392
+          ]
+        },
+        "flags": {
+          "0xb91": 0,
+          "0xa3f": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 4.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xb91": 0
+        }
+      }
+    },
+    {
+      "shot": "merchant-first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb91": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb91": 1,
+          "0xa3f": 0
+        },
+        "actor_xz": {
+          "28": [
+            392,
+            304
+          ],
+          "10": [
+            420,
+            304
+          ],
+          "26": [
+            280,
+            392
+          ]
+        },
+        "near": [
+          408,
+          280,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "bargain-complete"
+    },
+    {
+      "walk_to": [
+        392,
+        280
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        392,
+        280
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 28,
+        "flags": {
+          "0xb91": 1
+        }
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb91",
+          "0xa3f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Xian",
+        "flags": {
+          "0xb91": 1,
+          "0xa3f": 0
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

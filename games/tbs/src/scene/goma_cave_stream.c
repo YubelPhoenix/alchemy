@@ -139,13 +139,15 @@ static void GomaCaveBridge_Guard(void) {
       gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
       GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(480), -1, PIXELS(320), 1);
+  FieldCamera_WaitForArrival();
   Event_SetMessageId(MsgWeyardGomaBridgeGuard);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
   Event_SetMessageId(MsgWeyardGomaBridgeChoice);
-  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  Event_OpenMessage(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
     Event_SetMessageId(MsgWeyardGomaBridgeRetreat);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
     Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
     Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 552, 312);
     Event_End();

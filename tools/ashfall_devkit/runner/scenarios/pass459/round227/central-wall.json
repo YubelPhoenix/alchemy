@@ -1,0 +1,66 @@
+{
+  "name": "Round227 central-wall native collision probe",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      120,
+      408
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f",
+      "0xb92",
+      "0xb93"
+    ],
+    "clear": [
+      "0xb9f"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "x": {
+          "min": 118,
+          "max": 122
+        },
+        "z": {
+          "min": 406,
+          "max": 410
+        }
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.65,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "x": {
+          "min": 112,
+          "max": 127
+        }
+      }
+    },
+    {
+      "shot": "blocked"
+    }
+  ]
+}

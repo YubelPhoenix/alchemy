@@ -69,6 +69,29 @@ def test_timelines_place_text_invoked_by_number():
     assert 'venus' in {e['segment'] for e in NARR['timeline']['mystery']}
 
 
+def test_heart_and_high_empyror_are_distinct_source_identities():
+    assert nv.characters_in('MsgWeyardEarlyHeart1', "That face...") == {'heart'}
+    assert nv.characters_in('MsgWeyardEarlyMystery1', "Look again.") == {'mystery'}
+    assert nv.characters_in('MsgJezeraHeartHeart', "Do not mock me.") == {'jezera', 'heart'}
+    scenes = nv.scene_index()
+    for name in ('fuchin_temple.c', 'altin.c'):
+        assert {'heart', 'mystery'} <= scenes[name]['actors']
+        assert 'heart' not in scenes[name]['sprites']  # shared generic sprite is not identity
+    for c in ('heart', 'mystery'):
+        assert {'fuchin', 'altin'} <= {e['segment'] for e in NARR['timeline'][c] if e['actor_reference']}
+    assert not any(e['segment'] == 'babi' and e['actor_reference'] for e in NARR['timeline']['heart'])
+
+
+def test_jezera_is_recognized_without_revealing_name_or_other_villagers():
+    assert nv.characters_in('MsgMoonlightBilibinVisitor', "You again.") == {'jezera'}
+    assert 'jezera' not in nv.characters_in('MsgMoonlightVillager', "It is dark.")
+    assert 'jezera' in nv.scene_index()['northroad_scene_tables.inc']['sprites']
+    assert {'bilibin', 'tolbi', 'gondowan', 'lalivero'} <= {e['segment'] for e in NARR['timeline']['jezera'] if e['sprite']}
+    assert 'NARRATIVE-gap-jezera-bilibin-tolbi' not in ids(NARR, 'NARRATIVE-gap')
+    assert any(e['scene'] == 'xian.c' and e['segment'] == 'mogall' and e['sprite'] for e in NARR['timeline']['jezera'])
+    assert nv.scene_index()['xian.c']['segment'] == 'mogall'
+
+
 import connectivity_validator as wv  # noqa: E402
 
 CONN = wv.analyse(use_terrain=False)

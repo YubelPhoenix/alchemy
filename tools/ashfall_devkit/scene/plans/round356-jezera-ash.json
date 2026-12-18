@@ -1,0 +1,71 @@
+{
+  "name": "Tolbi_JezeraAshExchange",
+  "doc": "Embedded in existing post-Colosso Ash Jenna confrontation; actor facing makes abandonment visible, no new battle or origin revelation. Caller owns event wrapper.",
+  "actors": [
+    "ACTOR_TOLBI_BURGUNDY",
+    "ACTOR_TOLBI_ASH_JENNA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_JEZERA_ASH_TOLBI_MET",
+  "beats": [
+    {
+      "camera": [
+        248,
+        300
+      ]
+    },
+    {
+      "face": "ACTOR_TOLBI_BURGUNDY",
+      "toward": "ACTOR_TOLBI_ASH_JENNA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_BURGUNDY",
+      "msg": "MsgJezeraAshScorn",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_TOLBI_ASH_JENNA",
+      "toward": "ACTOR_TOLBI_BURGUNDY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_ASH_JENNA",
+      "msg": "MsgJezeraAshAsh",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_TOLBI_BURGUNDY",
+      "msg": "MsgJezeraAshDismiss",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_TOLBI_BURGUNDY",
+      "dir": "EAST",
+      "frames": 12
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_ASH_JENNA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraAshIsaac",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "dir": "SOUTH",
+      "frames": 12
+    },
+    {
+      "face": "ACTOR_TOLBI_ASH_JENNA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

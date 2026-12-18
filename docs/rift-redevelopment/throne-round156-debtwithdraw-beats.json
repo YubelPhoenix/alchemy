@@ -1,0 +1,20 @@
+{
+  "name": "UmbralRift_AftermathDebtWithdraw",
+  "doc": "Round 156 optional throne aftermath; inline in the existing victory event, preserve portrait-aware dialogue and original event lifecycle.",
+  "map": "Field_Map180",
+  "actors": [
+    "ACTOR_RIFT_HEART",
+    "ACTOR_RIFT_MYSTERY",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "walk": "ACTOR_RIFT_HEART",
+      "to": [
+        376,
+        152
+      ],
+      "speed": 1
+    }
+  ]
+}

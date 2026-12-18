@@ -1,0 +1,572 @@
+{
+ "plan": "R475 Eldermere ground adjacency",
+ "map": "Field_FabEldermere",
+ "probes": {
+  "35-10-W": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     552,
+     168
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    35,
+    10
+   ],
+   "dir": "W",
+   "start_obs": [
+    568.0,
+    171.5175018310547
+   ],
+   "samples": [
+    {
+     "x": 568.0,
+     "y": 0.0,
+     "z": 171.5175018310547,
+     "scene": 288,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 557.4990997314453,
+     "y": 0.0,
+     "z": 171.5175018310547,
+     "scene": 288,
+     "facing": 32768,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    557.4990997314453,
+    171.5175018310547
+   ],
+   "observed_cell": [
+    34,
+    10
+   ],
+   "enters": true,
+   "trace": [
+    [
+     557.4990997314453,
+     171.5175018310547
+    ]
+   ],
+   "screenshot": "35-10-W.png",
+   "screenshot_sha256": "12ffa1ddbf85747418d4de59a64828f829c50496cd4533432589b4f6261d21f0",
+   "model_agrees": true
+  },
+  "35-10-E": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     584,
+     168
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    35,
+    10
+   ],
+   "dir": "E",
+   "start_obs": [
+    563.9876708984375,
+    171.5175018310547
+   ],
+   "samples": [
+    {
+     "x": 563.9876708984375,
+     "y": 0.0,
+     "z": 171.5175018310547,
+     "scene": 288,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 574.4884490966797,
+     "y": 0.0,
+     "z": 171.5175018310547,
+     "scene": 288,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 584.9892272949219,
+     "y": 0.0,
+     "z": 171.5175018310547,
+     "scene": 288,
+     "facing": 0,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    584.9892272949219,
+    171.5175018310547
+   ],
+   "observed_cell": [
+    36,
+    10
+   ],
+   "enters": true,
+   "trace": [
+    [
+     574.4884490966797,
+     171.5175018310547
+    ],
+    [
+     584.9892272949219,
+     171.5175018310547
+    ]
+   ],
+   "screenshot": "35-10-E.png",
+   "screenshot_sha256": "9665e2c3182d4c7c14e8203503c0b47ebfeb907e8af44386d5a0c7e1382b1493",
+   "model_agrees": true
+  },
+  "35-10-NW": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     551,
+     151
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    35,
+    10
+   ],
+   "dir": "NW",
+   "start_obs": [
+    569.0027618408203,
+    171.5175018310547
+   ],
+   "samples": [
+    {
+     "x": 569.0027618408203,
+     "y": 0.0,
+     "z": 171.5175018310547,
+     "scene": 288,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 561.5773315429688,
+     "y": 0.0,
+     "z": 164.09207153320312,
+     "scene": 288,
+     "facing": 40960,
+     "dialogue": false
+    },
+    {
+     "x": 554.1519012451172,
+     "y": 0.0,
+     "z": 156.66664123535156,
+     "scene": 288,
+     "facing": 40960,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    554.1519012451172,
+    156.66664123535156
+   ],
+   "observed_cell": [
+    34,
+    9
+   ],
+   "enters": true,
+   "trace": [
+    [
+     561.5773315429688,
+     164.09207153320312
+    ],
+    [
+     554.1519012451172,
+     156.66664123535156
+    ]
+   ],
+   "screenshot": "35-10-NW.png",
+   "screenshot_sha256": "eca0b0ec74a22974a57959ba83916ea30934c0cf8266321cfd8d64c267dd122a",
+   "model_agrees": true
+  },
+  "35-10-NE": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     584,
+     151
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    35,
+    10
+   ],
+   "dir": "NE",
+   "start_obs": [
+    567.1290435791016,
+    164.15826416015625
+   ],
+   "samples": [
+    {
+     "x": 567.1290435791016,
+     "y": 0.0,
+     "z": 164.15826416015625,
+     "scene": 288,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 574.5541076660156,
+     "y": 0.0,
+     "z": 156.7328338623047,
+     "scene": 288,
+     "facing": 57344,
+     "dialogue": false
+    },
+    {
+     "x": 581.9791717529297,
+     "y": 0.0,
+     "z": 149.30740356445312,
+     "scene": 288,
+     "facing": 57344,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    581.9791717529297,
+    149.30740356445312
+   ],
+   "observed_cell": [
+    36,
+    9
+   ],
+   "enters": true,
+   "trace": [
+    [
+     574.5541076660156,
+     156.7328338623047
+    ],
+    [
+     581.9791717529297,
+     149.30740356445312
+    ]
+   ],
+   "screenshot": "35-10-NE.png",
+   "screenshot_sha256": "e0f281474e2ec3d93e966502f675fe4d4c34399b1559891c7688aa489641f890",
+   "model_agrees": true
+  },
+  "32-14-N": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     520,
+     216
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    32,
+    14
+   ],
+   "dir": "N",
+   "start_obs": [
+    523.3936614990234,
+    226.9501190185547
+   ],
+   "samples": [
+    {
+     "x": 523.3936614990234,
+     "y": 0.0,
+     "z": 226.9501190185547,
+     "scene": 288,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 523.3936614990234,
+     "y": 0.0,
+     "z": 216.44921875,
+     "scene": 288,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    523.3936614990234,
+    216.44921875
+   ],
+   "observed_cell": [
+    32,
+    13
+   ],
+   "enters": true,
+   "trace": [
+    [
+     523.3936614990234,
+     216.44921875
+    ]
+   ],
+   "screenshot": "32-14-N.png",
+   "screenshot_sha256": "4a0382a8d64db470583261ce1203cad15f6e91afe13d3beb5f736acce019284a",
+   "model_agrees": true
+  },
+  "37-14-N": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     600,
+     216
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    37,
+    14
+   ],
+   "dir": "N",
+   "start_obs": [
+    596.0211181640625,
+    226.9499969482422
+   ],
+   "samples": [
+    {
+     "x": 596.0211181640625,
+     "y": 0.0,
+     "z": 226.9499969482422,
+     "scene": 288,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 596.0211181640625,
+     "y": 0.0,
+     "z": 216.4490966796875,
+     "scene": 288,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    596.0211181640625,
+    216.4490966796875
+   ],
+   "observed_cell": [
+    37,
+    13
+   ],
+   "enters": true,
+   "trace": [
+    [
+     596.0211181640625,
+     216.4490966796875
+    ]
+   ],
+   "screenshot": "37-14-N.png",
+   "screenshot_sha256": "40ef232c7e4cfae7dfc76960b84c6dd7bf921d94aefc9c9631aa87311a733657",
+   "model_agrees": true
+  },
+  "32-6-S": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     520,
+     120
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    32,
+    6
+   ],
+   "dir": "S",
+   "start_obs": [
+    524.3957366943359,
+    108.24307250976562
+   ],
+   "samples": [
+    {
+     "x": 524.3957366943359,
+     "y": 0.0,
+     "z": 108.24307250976562,
+     "scene": 288,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 524.3957366943359,
+     "y": 0.0,
+     "z": 118.74385070800781,
+     "scene": 288,
+     "facing": 16384,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    524.3957366943359,
+    118.74385070800781
+   ],
+   "observed_cell": [
+    32,
+    7
+   ],
+   "enters": true,
+   "trace": [
+    [
+     524.3957366943359,
+     118.74385070800781
+    ]
+   ],
+   "screenshot": "32-6-S.png",
+   "screenshot_sha256": "21133a7f593b4fd38765cf4ea63986b9d129b8ba825e16b9c97bf68f7623796c",
+   "model_agrees": true
+  },
+  "37-7-S": {
+   "predicted": {
+    "enters": true,
+    "final_px": [
+     600,
+     136
+    ],
+    "results": [
+     "clear"
+    ]
+   },
+   "expect": "pass",
+   "status": "passed",
+   "cell": [
+    37,
+    7
+   ],
+   "dir": "S",
+   "start_obs": [
+    596.0201416015625,
+    118.74385070800781
+   ],
+   "samples": [
+    {
+     "x": 596.0201416015625,
+     "y": 0.0,
+     "z": 118.74385070800781,
+     "scene": 288,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 596.0201416015625,
+     "y": 0.0,
+     "z": 129.24462890625,
+     "scene": 288,
+     "facing": 16384,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    596.0201416015625,
+    129.24462890625
+   ],
+   "observed_cell": [
+    37,
+    8
+   ],
+   "enters": true,
+   "trace": [
+    [
+     596.0201416015625,
+     129.24462890625
+    ]
+   ],
+   "screenshot": "37-7-S.png",
+   "screenshot_sha256": "43a0f980b3308743f560e5249bff536c1e164933cac05c744896d4182685ba59",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "baf679609f468b38de95d12c5611ad0d243dba1038bc9f884c8d33776bba0583",
+  "map_sha256": "8ae1ab620f7fdf8a8aeab7aacaed587fe577773cdfd445450123312edf61db74",
+  "mode": "diagnostic",
+  "rom_sha256": "2f86ddf5ac4ee2dd7daffc9a9745367915e722fd83fd56e49b28a1ba5961e382",
+  "elf_sha256": "7b9c3cd22b9f3cb637688436a6cc4fb1fc0c9bbd018aac87633878a9580b1d44",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 8,
+  "failed": 0,
+  "unverified": 0,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 8,
+  "tested": 8,
+  "untested": []
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 288,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 583,
+  "x": 568.0,
+  "y": 0.0,
+  "z": 176.0,
+  "facing": 49152,
+  "coins": 200,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

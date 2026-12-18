@@ -1,0 +1,66 @@
+{
+  "name": "Round227 east-wall native collision probe",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      200,
+      440
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f",
+      "0xb92",
+      "0xb93"
+    ],
+    "clear": [
+      "0xb9f"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "x": {
+          "min": 198,
+          "max": 202
+        },
+        "z": {
+          "min": 438,
+          "max": 442
+        }
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.65,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "x": {
+          "min": 192,
+          "max": 207
+        }
+      }
+    },
+    {
+      "shot": "blocked"
+    }
+  ]
+}

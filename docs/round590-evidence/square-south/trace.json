@@ -1,0 +1,172 @@
+[
+  {
+    "label": "before",
+    "clock": 30242,
+    "scene": 295,
+    "talk": null,
+    "speaker": 0,
+    "next_message": 0,
+    "x": 136.0,
+    "z": 140.0
+  },
+  {
+    "label": "wait-message",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 0,
+    "next_message": 0,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "wait-message",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 0,
+    "next_message": 0,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "wait-message",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 0,
+    "next_message": 0,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "wait-message",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 16,
+    "next_message": 13333,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "first-start",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 16,
+    "next_message": 13333,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "first-held",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 16,
+    "next_message": 13333,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "advance-0",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 16,
+    "next_message": 13333,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "advance-1",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 16,
+    "next_message": 13333,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "advance-2",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 17,
+    "next_message": 13334,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "wait-message",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 17,
+    "next_message": 13334,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "second-start",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 17,
+    "next_message": 13334,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "second-held",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 17,
+    "next_message": 13334,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "finish-0",
+    "clock": 30257,
+    "scene": 295,
+    "talk": 16,
+    "speaker": 17,
+    "next_message": 13335,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "finish-1",
+    "clock": 30275,
+    "scene": 295,
+    "talk": null,
+    "speaker": 17,
+    "next_message": 13335,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "released",
+    "clock": 30365,
+    "scene": 295,
+    "talk": null,
+    "speaker": 17,
+    "next_message": 13335,
+    "x": 136.0,
+    "z": 134.51443481445312
+  },
+  {
+    "label": "walk",
+    "clock": 30377,
+    "scene": 295,
+    "talk": null,
+    "speaker": 17,
+    "next_message": 13335,
+    "x": 136.0,
+    "z": 145.0152130126953
+  }
+]

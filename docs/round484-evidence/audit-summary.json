@@ -1,0 +1,234 @@
+{
+  "source_commit": "0eee10490fa6fcd86abc83a3bc472eeb7ec362b9",
+  "game_tree": "06187947726a966f5692f00a74bfba354ae1b5e0",
+  "scope": "All ten registered original settlement exteriors and 59 related interior/facility maps; excludes detached uninstalled candidate sites and unrelated dungeons.",
+  "map_count": 69,
+  "classes": {
+    "probable": 759,
+    "heuristic": 686
+  },
+  "graphics_errors": 0,
+  "graphics_candidates": 7,
+  "environment_flow_failed": 0,
+  "maps_with_animation_channels": 42,
+  "native_status": "not_run in R484; preserve previous independent evidence; no new native or artistic acceptance",
+  "towns": [
+    {
+      "name": "Alderwatch",
+      "map_row": 196,
+      "maps": 8,
+      "ordinary_perimeter_cells": 0,
+      "ordinary_perimeter_cells_reachable": 0,
+      "event_edge_cells": 2,
+      "exterior_findings": 86,
+      "all_findings": 145,
+      "ordinary_interior_edge_maps": [],
+      "entrance_anchors": 10,
+      "reachable_anchors": 10,
+      "event_ids": 9,
+      "reachable_or_touchable_event_ids": 9,
+      "source_lighting": "town",
+      "visualforge": "static_pass"
+    },
+    {
+      "name": "Northern Waystation",
+      "map_row": 210,
+      "maps": 4,
+      "ordinary_perimeter_cells": 0,
+      "ordinary_perimeter_cells_reachable": 0,
+      "event_edge_cells": 4,
+      "exterior_findings": 46,
+      "all_findings": 113,
+      "ordinary_interior_edge_maps": [],
+      "entrance_anchors": 4,
+      "reachable_anchors": 4,
+      "event_ids": 4,
+      "reachable_or_touchable_event_ids": 4,
+      "source_lighting": "town",
+      "visualforge": "unverified"
+    },
+    {
+      "name": "Blackmere",
+      "map_row": 216,
+      "maps": 6,
+      "ordinary_perimeter_cells": 2,
+      "ordinary_perimeter_cells_reachable": 2,
+      "event_edge_cells": 2,
+      "exterior_findings": 42,
+      "all_findings": 177,
+      "ordinary_interior_edge_maps": [],
+      "entrance_anchors": 6,
+      "reachable_anchors": 6,
+      "event_ids": 6,
+      "reachable_or_touchable_event_ids": 6,
+      "source_lighting": "town",
+      "visualforge": "static_pass"
+    },
+    {
+      "name": "Mournhollow",
+      "map_row": 225,
+      "maps": 6,
+      "ordinary_perimeter_cells": 0,
+      "ordinary_perimeter_cells_reachable": 0,
+      "event_edge_cells": 2,
+      "exterior_findings": 52,
+      "all_findings": 154,
+      "ordinary_interior_edge_maps": [],
+      "entrance_anchors": 6,
+      "reachable_anchors": 6,
+      "event_ids": 8,
+      "reachable_or_touchable_event_ids": 8,
+      "source_lighting": "town",
+      "visualforge": "static_pass"
+    },
+    {
+      "name": "Forsaken Parish",
+      "map_row": 230,
+      "maps": 6,
+      "ordinary_perimeter_cells": 14,
+      "ordinary_perimeter_cells_reachable": 14,
+      "event_edge_cells": 0,
+      "exterior_findings": 115,
+      "all_findings": 172,
+      "ordinary_interior_edge_maps": [],
+      "entrance_anchors": 6,
+      "reachable_anchors": 6,
+      "event_ids": 6,
+      "reachable_or_touchable_event_ids": 6,
+      "source_lighting": "town",
+      "visualforge": "unverified"
+    },
+    {
+      "name": "Veilrest",
+      "map_row": 232,
+      "maps": 6,
+      "ordinary_perimeter_cells": 23,
+      "ordinary_perimeter_cells_reachable": 19,
+      "event_edge_cells": 3,
+      "exterior_findings": 98,
+      "all_findings": 186,
+      "ordinary_interior_edge_maps": [
+        {
+          "row": 240,
+          "map": "map_editor_veilrestfamilyhome",
+          "cells": 68
+        },
+        {
+          "row": 241,
+          "map": "map_editor_veilrestprovisioner",
+          "cells": 46
+        },
+        {
+          "row": 242,
+          "map": "map_editor_veilrestkitchen",
+          "cells": 3
+        },
+        {
+          "row": 243,
+          "map": "map_editor_veilrestlodging",
+          "cells": 6
+        }
+      ],
+      "entrance_anchors": 6,
+      "reachable_anchors": 6,
+      "event_ids": 10,
+      "reachable_or_touchable_event_ids": 10,
+      "source_lighting": "town",
+      "visualforge": "unverified"
+    },
+    {
+      "name": "Port Veylan",
+      "map_row": 244,
+      "maps": 6,
+      "ordinary_perimeter_cells": 0,
+      "ordinary_perimeter_cells_reachable": 0,
+      "event_edge_cells": 0,
+      "exterior_findings": 59,
+      "all_findings": 90,
+      "ordinary_interior_edge_maps": [],
+      "entrance_anchors": 6,
+      "reachable_anchors": 6,
+      "event_ids": 6,
+      "reachable_or_touchable_event_ids": 6,
+      "source_lighting": "town",
+      "visualforge": "static_pass"
+    },
+    {
+      "name": "Nythera",
+      "map_row": 265,
+      "maps": 10,
+      "ordinary_perimeter_cells": 0,
+      "ordinary_perimeter_cells_reachable": 0,
+      "event_edge_cells": 1,
+      "exterior_findings": 143,
+      "all_findings": 180,
+      "ordinary_interior_edge_maps": [
+        {
+          "row": 264,
+          "map": "fab_moonlightmeeting",
+          "cells": 2
+        },
+        {
+          "row": 266,
+          "map": "fab_nythera_access",
+          "cells": 4
+        },
+        {
+          "row": 267,
+          "map": "fab_nythera_reflection",
+          "cells": 4
+        },
+        {
+          "row": 268,
+          "map": "fab_nythera_spillway",
+          "cells": 4
+        },
+        {
+          "row": 269,
+          "map": "fab_nythera_receiver",
+          "cells": 2
+        }
+      ],
+      "entrance_anchors": 7,
+      "reachable_anchors": 7,
+      "event_ids": 7,
+      "reachable_or_touchable_event_ids": 7,
+      "source_lighting": "excluded",
+      "visualforge": "static_pass"
+    },
+    {
+      "name": "Eldermere",
+      "map_row": 273,
+      "maps": 7,
+      "ordinary_perimeter_cells": 0,
+      "ordinary_perimeter_cells_reachable": 0,
+      "event_edge_cells": 0,
+      "exterior_findings": 29,
+      "all_findings": 64,
+      "ordinary_interior_edge_maps": [],
+      "entrance_anchors": 7,
+      "reachable_anchors": 7,
+      "event_ids": 6,
+      "reachable_or_touchable_event_ids": 6,
+      "source_lighting": "town",
+      "visualforge": "unverified"
+    },
+    {
+      "name": "Caer Vareth",
+      "map_row": 280,
+      "maps": 10,
+      "ordinary_perimeter_cells": 176,
+      "ordinary_perimeter_cells_reachable": 176,
+      "event_edge_cells": 0,
+      "exterior_findings": 87,
+      "all_findings": 164,
+      "ordinary_interior_edge_maps": [],
+      "entrance_anchors": 10,
+      "reachable_anchors": 10,
+      "event_ids": 9,
+      "reachable_or_touchable_event_ids": 9,
+      "source_lighting": "town",
+      "visualforge": "unverified"
+    }
+  ]
+}

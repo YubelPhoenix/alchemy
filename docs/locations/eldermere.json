@@ -1,0 +1,59 @@
+{
+ "id": "eldermere",
+ "name": "Eldermere — Varethia",
+ "group": "Settlements",
+ "tracker_known": "R218 installed town and six interiors (273–279), six residents, levy petition both branches; R219 door6 repaired and six reciprocal doors retested; R220 native inn and supply shop installed. Public entry unplaced.",
+ "tracker_next": "Connect Veylan lead and petition consequences to capital; improve agriculture/civic architecture, resident staging, culture and local gameplay; coordinate overworld icon, route and reciprocal access.",
+ "purpose": "Agricultural settlement affected by rival levy demands and succession conflict.",
+ "player_objective": "Investigate rival levies and choose named or protected witness petition.",
+ "why_the_party_visits": "OPEN: develop and verify why the party visits; Connect Veylan lead and petition consequences to capital; improve agriculture/civic architecture, resident staging, culture and local gameplay; coordinate overworld icon, route and reciprocal access.",
+ "entrances": "Six local doors diagnostically verified; OPEN: public world approach and marker coordination.",
+ "exits": "Six reciprocal interior routes verified; OPEN: public world return.",
+ "required_progression": "OPEN: develop and verify required progression; Connect Veylan lead and petition consequences to capital; improve agriculture/civic architecture, resident staging, culture and local gameplay; coordinate overworld icon, route and reciprocal access.",
+ "quest_and_puzzle_dependencies": "Existing five-flag Two Seals, One Harvest petition; both named/sealed branches persist.",
+ "npc_interactions": "Six exterior residents, clerk/apprentice exchange, working supply counter and inn; staging and distinct voices need review.",
+ "encounters": "OPEN: develop and verify encounters; Connect Veylan lead and petition consequences to capital; improve agriculture/civic architecture, resident staging, culture and local gameplay; coordinate overworld icon, route and reciprocal access.",
+ "rewards": "Working supply shop and ten-coin inn; petition narrative consequences to capital need connected verification.",
+ "environmental_animations": "OPEN: develop and verify environmental animations; Connect Veylan lead and petition consequences to capital; improve agriculture/civic architecture, resident staging, culture and local gameplay; coordinate overworld icon, route and reciprocal access.",
+ "narrative_connections": "OPEN: develop and verify narrative connections; Connect Veylan lead and petition consequences to capital; improve agriculture/civic architecture, resident staging, culture and local gameplay; coordinate overworld icon, route and reciprocal access.",
+ "persistence": "Named and sealed R218/219 diagnostic Save/Continue passed; old interior migration and connected chain open.",
+ "architecture_review": "42x34 exterior and six interiors installed; R220 native furnished shop and inn. Distinct architecture, field, boundary and staging need visual review. R475 adds two low crop plots, 59 ground cells, no physics changes; rectilinear, clipped trees and sparse architecture still unapproved.",
+ "native_tests": [
+  {
+   "test": "Earned regional arrival-to-completion and Save/Continue",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": ""
+  },
+  {
+   "test": "R219 six reciprocal doors and named/sealed petition Save/Continue",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/ashfall-round219-varethia.md"
+  },
+  {
+   "test": "R220 shop purchase and inn rest/return",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/ashfall-round220-varethia.md"
+  },
+  {
+   "test": "R475 aisle/cross-plot, named/sealed persistence, eight ground contact probes",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/ashfall-round475-eldermere-fields.md"
+  }
+ ],
+ "visual_findings": [
+  {
+   "finding": "Full author visual approval pending; installed/candidate status as recorded above.",
+   "status": "open",
+   "evidence": "docs/maritime-redevelopment/round218/README.md; docs/ashfall-round219-varethia.md; docs/ashfall-round220-varethia.md"
+  },
+  {
+   "finding": "Cultivated plots installed; organic borders, equipment, resident activity and surrounding architecture still open. 27 existing static findings remain.",
+   "status": "open",
+   "evidence": "docs/ashfall-round475-eldermere-fields.md"
+  }
+ ]
+}

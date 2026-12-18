@@ -1,0 +1,146 @@
+{
+  "id": "veylan_dispatch",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_veylan_signal.inc",
+  "flags": [
+    "accepted",
+    "rewarded"
+  ],
+  "messages": {
+    "offer": "Will you carry a warning to Lalivero? The shoals here have shifted. Their relief boats need a safer approach.",
+    "accepted": "Tell the soldier who authorized your boat. Bring back his answer, if you can.",
+    "declined": "Another skipper may take it. I hope someone does.",
+    "waiting": "The soldier in Lalivero should know which boats are still out.",
+    "reward": "They will warn the next crew? Good. Take these sixty coins for your passage.",
+    "after": "The relief boats know the safer approach now. Thank you."
+  },
+  "npcs": [
+    {
+      "name": "dockhand",
+      "table": "sNorthroadPortVeylanTriggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "rewarded"
+          },
+          "script": [
+            {
+              "say": "after"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
+              },
+              {
+                "flag": "FLAG_VEYLAN_SIGNAL_SUPPLIED"
+              },
+              {
+                "flag": "accepted"
+              },
+              {
+                "flag": "FLAG_VEYLAN_DISPATCH_RECEIVED"
+              }
+            ]
+          },
+          "script": [
+            {
+              "give_coins": 60,
+              "once_flag": "rewarded"
+            },
+            {
+              "say": "reward"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "accepted"
+          },
+          "script": [
+            {
+              "say": "waiting"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
+              },
+              {
+                "flag": "FLAG_VEYLAN_SIGNAL_SUPPLIED"
+              }
+            ]
+          },
+          "script": [
+            {
+              "ask": "offer",
+              "yes": [
+                {
+                  "set": "accepted"
+                },
+                {
+                  "say": "accepted"
+                }
+              ],
+              "no": [
+                {
+                  "say": "declined"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "start": {
+      "scene": "SceneId_NorthroadPortVeylan",
+      "entrance": 1,
+      "flags": [
+        "0xb18",
+        "0xb13",
+        "0xb14",
+        "0xb15",
+        "0xb46"
+      ],
+      "coins": 100,
+      "external_flags": [
+        "FLAG_ASHFALL_NAVAL_TRIAL",
+        "FLAG_ASHFALL_NAVAL_OWNED",
+        "FLAG_ASHFALL_NAVAL_EAST_DOCK",
+        "FLAG_VEYLAN_SIGNAL_SUPPLIED"
+      ]
+    },
+    "npcs": {
+      "dockhand": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "stand": [
+          200,
+          288
+        ],
+        "face": "UP"
+      }
+    },
+    "base_save": "goma-bridge-early.sav"
+  }
+}

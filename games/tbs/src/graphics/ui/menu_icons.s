@@ -257,6 +257,7 @@ gItemIcons:
 	.4byte Icon_Item252
 	.4byte Icon_Item253
 	.4byte Icon_Item254
+	.4byte Icon_Item255
 	.global gItemIconsEnd
 gItemIconsEnd:
 	.4byte -1
@@ -778,6 +779,8 @@ Icon_Item253:
 	.incbin "games/tbs/src/graphics/ui/menu_icons/item_253.icon4"
 Icon_Item254:
 	.incbin "games/tbs/src/graphics/ui/menu_icons/item_254.icon4"
+Icon_Item255:
+	.incbin "games/tbs/src/graphics/ui/menu_icons/item_255.icon4"
 	.balign 4, 0
 	.balign 4
 	.global gPsynergyIcons
@@ -942,6 +945,9 @@ gPsynergyIcons:
 	.4byte Icon_Psynergy157
 	.4byte Icon_Psynergy158
 	.4byte Icon_Psynergy159
+	.4byte Icon_Psynergy160
+	.4byte Icon_Psynergy161
+	.4byte Icon_Psynergy162
 	.global gPsynergyIconsEnd
 gPsynergyIconsEnd:
 	.4byte -1
@@ -1289,6 +1295,12 @@ Icon_Psynergy158:
 	.incbin "games/tbs/src/graphics/ui/menu_icons/psynergy_158.icon4"
 Icon_Psynergy159:
 	.incbin "games/tbs/src/graphics/ui/menu_icons/psynergy_159.icon4"
+Icon_Psynergy160:
+	.incbin "games/tbs/src/graphics/ui/menu_icons/psynergy_160.icon4"
+Icon_Psynergy161:
+	.incbin "games/tbs/src/graphics/ui/menu_icons/psynergy_161.icon4"
+Icon_Psynergy162:
+	.incbin "games/tbs/src/graphics/ui/menu_icons/psynergy_162.icon4"
 	.balign 4, 0
 	.balign 4
 	.global gIcon_MiscIconPointers

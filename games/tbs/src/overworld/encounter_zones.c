@@ -742,9 +742,9 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {391, 391, 391, 391, 391, 391, 391, 391},
         .weights = {10, 10, 10, 10, 10, 10, 10, 10},
     },
-    // 109: Aja, slot 0 only. Rate and all random weights are zero.
+    // 109: Aja, slot 0 Alderwatch, slot 1 Xian, slot 2 Kalay. No random weights.
     {
-        .enemies = {392},
+        .enemies = {392, FORMATION_AJA_XIAN, FORMATION_AJA_KALAY},
     },
     // 110: Rift Golem, scripted only. No random encounter weights.
     {
@@ -821,6 +821,31 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .level = 18,
         .enemies = {FORMATION_NYTHERA_RECEIVER_GUARD},
+    },
+    // 125: Forgotten Gaol detention lock, scripted only.
+    {
+        .level = 17,
+        .enemies = {FORMATION_GAOL_DETENTION_GUARD},
+    },
+    // 126: Kegare, slot 0 Mogall, slot 1 Altin. No random weights.
+    {
+        .level = 13,
+        .enemies = {FORMATION_KEGARE_MOGALL, FORMATION_KEGARE_ALTIN},
+    },
+    // 127: scripted early Ash Jenna, never a random encounter.
+    {
+        .level = 10,
+        .enemies = {FORMATION_ASH_JENNA_BILIBIN, FORMATION_HEART_GONDOWAN},
+    },
+    // 128: the Sunken Aqueduct's guardian, scripted only.
+    {
+        .level = 19,
+        .enemies = {FORMATION_CISTERN_BEAST},
+    },
+    // 129: Sepulcher royal trial, no random weights.
+    {
+        .level = 32,
+        .enemies = {FORMATION_ROYAL_SENTINEL},
     },
 };
 // clang-format on

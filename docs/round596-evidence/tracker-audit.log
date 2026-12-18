@@ -1,0 +1,444 @@
+Pass 456: 72 tracked assignments; 443 warnings; 0 release-blocking errors (compared with db5809f599ea51babe2f213108d3026e54b69b0c)
+WARN: Pass 457 remains open; official checkpoint 456 unchanged
+WARN: Working pass 596 records later development without closing the official open pass
+WARN: waystation: 34 passes since last known work
+WARN: mournhollow: 10 passes since last known work
+WARN: survey: 137 passes since last known work
+WARN: gaol: 99 passes since last known work
+WARN: ossuary: 34 passes since last known work
+WARN: aqueduct: 34 passes since last known work
+WARN: observatory: 122 passes since last known work
+WARN: hollow-roots: 34 passes since last known work
+WARN: forbidden-sanctum: 81 passes since last known work
+WARN: aja: 20 passes since last known work
+WARN: ash-jenna: 14 passes since last known work
+WARN: kegare: 36 passes since last known work
+WARN: sarah: 45 passes since last known work
+WARN: heart: 22 passes since last known work
+WARN: mystery: 137 passes since last known work
+WARN: vale: 139 passes since last known work
+WARN: goma: 82 passes since last known work
+WARN: bilibin: 71 passes since last known work
+WARN: tret: 53 passes since last known work
+WARN: mercury: 34 passes since last known work
+WARN: mogall: 41 passes since last known work
+WARN: fuchin: 137 passes since last known work
+WARN: altin: 36 passes since last known work
+WARN: lamakan: 137 passes since last known work
+WARN: kalay: 37 passes since last known work
+WARN: tolbi: 137 passes since last known work
+WARN: babi: 64 passes since last known work
+WARN: gondowan: 35 passes since last known work
+WARN: lalivero: 34 passes since last known work
+WARN: venus: 159 passes since last known work
+WARN: formations: 33 passes since last known work
+WARN: gear: 132 passes since last known work
+WARN: abilities: 131 passes since last known work
+WARN: architecture: 33 passes since last known work
+WARN: sprites: 137 passes since last known work
+WARN: dialogue: 28 passes since last known work
+WARN: continuity: 137 passes since last known work
+WARN: tracker: 33 passes since last known work
+WARN: rift: 137 passes since last known work
+WARN: wraith: 137 passes since last known work
+WARN: side-areas: 58 passes since last known work
+WARN: map-editor: 151 passes since last known work
+WARN: legacy-audit: 140 passes since last known work
+WARN: maritime-e1: 167 passes since last known work
+WARN: maritime-e2: 12 passes since last known work
+WARN: maritime-e3: 7 passes since last known work
+WARN: maritime-e4: 12 passes since last known work
+WARN: maritime-e5: 12 passes since last known work
+WARN: maritime-e6: 139 passes since last known work
+WARN: nythera: 34 passes since last known work
+WARN: imported-enemies: last substantive pass unknown; inspect history
+WARN: caer-vareth: 6 passes since last known work
+WARN: spectator-duel: 137 passes since last known work
+WARN: atmosphereforge: 33 passes since last known work
+WARN: another-vale: 17 passes since last known work
+WARN: 231 open location manifest items (python3 tools/qa/location_manifest.py check --show-open); they block acceptance only
+WARN: blackmere: unresolved native failure from pass 457: gaol-archive-report: expect: leader facing 53248 != 49152
+WARN: blackmere: unresolved native failure from pass 457: Pass457 Blackmere depot new stock bay and original ledger: unfinished tool interruption
+WARN: blackmere: unresolved native failure from pass 457: Pass457 Blackmere depot original ledger after stock bay expansion: expect: flag 0xaa5 != 1
+WARN: blackmere: unresolved native failure from pass 457: Retained historical evidence note: Pass457 evidence 687–689: arrival input/save acknowledgement failures; native entry assert
+WARN: blackmere: unresolved native failure from pass 457: Retained historical evidence note: 690 interrupted before full arrival assertion; 691 is diagnostic sprite inspection only.
+WARN: blackmere: unresolved native failure from pass 457: Retained historical evidence note: 692–695/698 retained launch/input/clue failures; Final native diagnostic report 699 status
+WARN: blackmere: unresolved native failure from pass 459: blackmere-family-clue-reclaim (NPC identity batch): field menu opened instead of expected dialogue
+WARN: waystation: unresolved native failure from pass 459: waystation-connected: Expected 0 Nut; base fixture contains 1.
+WARN: mournhollow: last_known_pass 586 disagrees with audited implementation pass 585
+WARN: mournhollow: 11 passes since last implementation (tracker date 586)
+WARN: mournhollow: pass log records substantive work in 586, after the audited implementation pass 585
+WARN: mournhollow: unresolved native failure from pass 457: next-mournhollow-reconstruction-success: dialogue still open after max presses
+WARN: mournhollow: unresolved native failure from pass 457: next-mournhollow-reconstruction-success-retry: dialogue still open after max presses
+WARN: mournhollow: unresolved native failure from pass 457: mournhollow-full-investigation: walk_to did not reach (344,296) within 4: (404.6,295.1)
+WARN: mournhollow: unresolved native failure from pass 457: Pass457 Mournhollow east home north entry south return and native Continue: unfinished tool interruption
+WARN: mournhollow: unresolved native failure from pass 457: Pass457 east home local doorway roundtrip: expect: scene 262 != SceneId_Mournhollow(240)
+WARN: mournhollow: unresolved native failure from pass 457: Pass457 east home reciprocal door and interior traversal: expect: scene 262 != SceneId_Mournhollow(240)
+WARN: mournhollow: unresolved native failure from pass 457: Pass457 east home table inspection and save: unfinished tool interruption
+WARN: mournhollow: unresolved native failure from pass 457: Pass457 east home table inspection from north: unfinished tool interruption
+WARN: parish: unresolved native failure from pass 459: parish-drop-probe: expect: item 0xb4 changed by 0, wanted -1
+WARN: parish: unresolved native failure from pass 491: R491 full-bag: expect: item 0xb4 changed by 0, wanted -1
+WARN: parish: unresolved native failure from pass 491: R491 full-bag-item-menu: expect: item 0xb4 changed by 0, wanted -1
+WARN: parish: unresolved native failure from pass 491: R491 west-gate-diagonal: unverified diagonal sliding contact; blocked probe did not hold position
+WARN: parish: unresolved native failure from pass 491: R491 east-gate-diagonal: unverified diagonal sliding contact; blocked probe did not hold position
+WARN: parish: unresolved native failure from pass 491: R491 central-ledge-diagonal: unverified diagonal sliding contact; blocked probe did not hold position
+WARN: veilrest: unresolved native failure from pass 457: next-veilrest-water-delivery-focused: dialogue still open after max presses
+WARN: veilrest: unresolved native failure from pass 457: next-veilrest-water-delivery-focused-retry: dialogue still open after max presses
+WARN: veilrest: unresolved native failure from pass 457: veilrest-garden: dialogue still open after max presses
+WARN: veilrest: unresolved native failure from pass 457: veilrest-garden-adjacent: walk_to did not reach (184,232) within 3: (214.9,234.2)
+WARN: veilrest: unresolved native failure from pass 457: veilrest-garden-detour: dialogue still open after max presses
+WARN: veilrest: unresolved native failure from pass 457: veilrest-courtyard-claim: walk_to did not reach (200,280) within 3: (205.2,280.0); corrected tolerance retry passed
+WARN: veilrest: unresolved native failure from pass 457: veilrest-caretaker-full: AssertionError(('conversation remains open', {12785}))
+WARN: veilrest: unresolved native failure from pass 457: veilrest-caretaker-tend: AssertionError(('conversation remains open', {12787}))
+WARN: veilrest: unresolved native failure from pass 457: veilrest-caretaker-full: AssertionError(('conversation remains open', {12785}))
+WARN: veilrest: unresolved native failure from pass 457: veilrest-caretaker-tend: AssertionError(('conversation remains open', {12787}))
+WARN: veilrest: unresolved native failure from pass 457: veilrest-caretaker-tend: Fail('walk_to did not reach (192,224) within 5: (214.6,228.5)')
+WARN: veilrest: unresolved native failure from pass 457: veilrest-caretaker-tend: AssertionError({'cursor': 12787, 'dialogue': False, 'state': {'flags': {'0xaeb': 1, '0xafd
+WARN: veilrest: unresolved native failure from pass 457: pass458-veilrest-water-accept: expect: leader facing 53248 != 49152
+WARN: survey: last_known_pass 459 disagrees with audited implementation pass 478
+WARN: survey: 118 passes since last implementation (tracker date 459)
+WARN: survey: unresolved native failure from pass 457: Pass457 Survey sanctuary actual defeat clears pending before Sanctum return: unfinished tool interruption
+WARN: survey: unresolved native failure from pass 457: Pass457 Survey low-level defeat with bounded native controller inputs: unfinished tool interruption
+WARN: survey: unresolved native failure from pass 457: Pass457 Survey actual defeat from two-member 1HP diagnostic fixture: unfinished tool interruption
+WARN: survey: unresolved native failure from pass 457: Pass457 Survey actual defeat from injured earned Bilibin save diagnostic: unfinished tool interruption
+WARN: survey: unresolved native failure from pass 457: survey-sanctuary-reward-persistence: field menu opened instead of expected dialogue
+WARN: survey: unresolved native failure from pass 457: survey-sanctuary-reward-persistence-retry: interrupted during native save
+WARN: gaol: unresolved native failure from pass 456: gaol-report-decline-explicit: expect: leader facing 53248 != 49152
+WARN: gaol: unresolved native failure from pass 456: revised-gaol-report-decline-explicit: dialogue still open after max presses
+WARN: gaol: unresolved native failure from pass 457: gaol-full: dialogue still open after max presses
+WARN: gaol: unresolved native failure from pass 457: gaol-full-retry: expect: leader facing 0 != 49152
+WARN: gaol: unresolved native failure from pass 457: gaol-full-retry2: expect: dialogue is open, wanted closed raw={'event_flag': 1}
+WARN: gaol: unresolved native failure from pass 457: next-gaol-archive-vest-reward: expect: item 0xb6 quantity 3 != 0
+WARN: gaol: unresolved native failure from pass 457: next-gaol-archive-vest-reward-party: expect: leader facing 16384 != 49152
+WARN: gaol: unresolved native failure from pass 457: next-gaol-vest-existing-save-reload: existing save continued in scene 81, expected SceneId_GaolArchive
+WARN: gaol: unresolved native failure from pass 457: gaol-archive-report: expect: leader facing 53248 != 49152
+WARN: gaol: unresolved native failure from pass 457: Pass457 Blackmere depot new stock bay and original ledger: unfinished tool interruption
+WARN: gaol: unresolved native failure from pass 457: Pass457 Blackmere depot original ledger after stock bay expansion: expect: flag 0xaa5 != 1
+WARN: gaol: unresolved native failure from pass 457: gaol-archive-vest-equip (741): Wrong facing; corrected reward interaction in 742
+WARN: gaol: unresolved native failure from pass 457: gaol-archive-vest-equip-retry (742): Vest and Vial claim verified; wrong menu item selected, interrupted; actual equip not acce
+WARN: gaol: unresolved native failure from pass 457: gaol-locker-native-bag-retry (919): Diagonal facing 57344 instead of north opened field menu after actual Herb use; reward ass
+WARN: gaol: unresolved native failure from pass 459: round77 gaol-chain1: walk_to stopped on north exit before transition
+WARN: gaol: unresolved native failure from pass 459: round77 gaol-chain2: Invalid straight shortcut to east ward after selector
+WARN: gaol: unresolved native failure from pass 459: round110 register-south initial: expect: leader facing 4096 != 49152
+WARN: gaol: unresolved native failure from pass 459: round110 register-west initial: expect: leader facing 12288 != 0
+WARN: gaol: unresolved native failure from pass 459: round110 register-east initial: expect: leader facing 20480 != 32768
+WARN: gaol: unresolved native failure from pass 459: round188 wing-evidence-retry: field menu opened instead of expected dialogue
+WARN: gaol: unresolved native failure from pass 459: round188 wing-evidence-retry2: walk_to did not reach (632,340) within 3: (637.0,329.0)
+WARN: gaol: unresolved native failure from pass 459: round192 workshop initial: walk_to did not reach (136,264) within 5: (139.5,269.9)
+WARN: gaol: unresolved native failure from pass 459: round226 legacy connected-infirmary and centered retry: Force cast failed to set 0xb92; ram remained [216,120]. Separate wrong-direction/retry dia
+WARN: gaol: unresolved native failure from pass 459: round232 extra connected north approach retry: walk_to did not reach (200,136) within 5: (204.2,111.3)
+WARN: ossuary: last_known_pass 562 disagrees with audited implementation pass 459
+WARN: ossuary: 137 passes since last implementation (tracker date 562)
+WARN: ossuary: unresolved native failure from pass 457: blackmere-ossuary-impression-report: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: ossuary: unresolved native failure from pass 457: ossuary-continuous: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: ossuary: unresolved native failure from pass 457: ossuary-continuous-aligned: expect: flag 0xb05 != 1
+WARN: ossuary: unresolved native failure from pass 457: ossuary-continuous-native: expect: flag 0xb05 != 1
+WARN: ossuary: unresolved native failure from pass 457: ossuary-continuous-retry: until {'flags': {'0xb05': 1}} not reached in 3 presses: ['flag 0xb05 != 1']
+WARN: ossuary: unresolved native failure from pass 457: ossuary-earned-register-recall: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: ossuary: unresolved native failure from pass 457: ossuary-guardian-reward: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: ossuary: unresolved native failure from pass 458: ossuary-east-crypt/native: dialogue still open after max presses
+WARN: aqueduct: unresolved native failure from pass 456: aqueduct-regulator-completion: expect: item 0xb6 quantity 3 != 0
+WARN: aqueduct: unresolved native failure from pass 456: revised-aqueduct-regulator-party: walk_to did not reach (312,104) within 4: (314.7,167.3)
+WARN: observatory: 137 passes since last implementation (tracker date 474)
+WARN: ash-jenna: unresolved native failure from pass 457: pass457-dock-trace-accept (910): source reply capture assertion expected cursor 12447 during display; actual display cursor
+WARN: ash-jenna: unresolved native failure from pass 457: ash-jenna-warning-brief-accept: Choice cursor advanced to 11645; driver incorrectly expected 11644. Both defaulted to Yes.
+WARN: ash-jenna: unresolved native failure from pass 457: ash-jenna-warning-brief-decline: Choice cursor advanced to 11645; driver incorrectly expected 11644. Both defaulted to Yes.
+WARN: kegare: unresolved native failure from pass 457: kegare-entry: until pending flag 0x8ea not reached in 65 presses; initial north approach and overly rest
+WARN: kegare: unresolved native failure from pass 457: kegare-victory: Fail('native outcome did not complete')
+WARN: kegare: unresolved native failure from pass 457: kegare-victory-observe: Fail('native outcome did not complete')
+WARN: kegare: unresolved native failure from pass 457: kegare-victory-guarded: Fail('native outcome did not complete')
+WARN: kegare: unresolved native failure from pass 459: round74-kegare-north-approach-victory: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: sarah: unresolved native failure from pass 457: balanced2-tolbi-sarah-late-trace: until flag 0xad3 not reached; screenshot shows field menu rather than Sarah dialogue; clos
+WARN: sarah: unresolved native failure from pass 457: pass457-sarah-stale-lalivero: expect: dialogue is open, wanted closed raw={'event_flag': 1}
+WARN: sarah: unresolved native failure from pass 457: Pass457 Sarah Kalay returning challenge and actual victory: fight ended defeat, wanted victory; attack-only injured party; actual victory outstanding
+WARN: sarah: unresolved native failure from pass 459: sarah-native: expect: talk actor None != 15
+WARN: heart: unresolved native failure from pass 457: heart: until {'flags': {'0xa00': 1}} not reached in 85 presses: ['flag 0xa00 != 1']; initial inte
+WARN: heart: unresolved native failure from pass 457: Pass457 Heart live portrait and voice: unfinished tool interruption
+WARN: heart: unresolved native failure from pass 457: Pass457 Heart live portrait and voice: expect: active scripted field voice None != 268
+WARN: heart: unresolved native failure from pass 457: Pass457 Heart live voice and persistent portrait: unfinished tool interruption
+WARN: heart: unresolved native failure from pass 459: Round73 paired throne victory and persistent aftermath: fight ended defeat, wanted victory
+WARN: heart: unresolved native failure from pass 459: round76-throne-tactical-command-probe: fight ended defeat, wanted victory
+WARN: heart: unresolved native failure from pass 459: round77 ordinary-tactical: fight ended defeat, wanted victory
+WARN: heart: unresolved native failure from pass 459: round77 tactical1 strengthened-fixture: fight ended defeat, wanted victory
+WARN: heart: unresolved native failure from pass 459: round108-v1-aftermath: boosted attack-only pair battle ended defeat, scene 88, sequence_result -1; victory return
+WARN: mystery: unresolved native failure from pass 457: mystery: until {'flags': {'0xa0b': 1}} not reached in 85 presses: ['flag 0xa0b != 1']; initial inte
+WARN: mystery: unresolved native failure from pass 457: Pass457 Heart live portrait and voice: unfinished tool interruption
+WARN: mystery: unresolved native failure from pass 457: rift-commander-forge: Forge command test expected wrong Mars element index; actual selected 0x200; corrected in 
+WARN: mystery: unresolved native failure from pass 457: rift-commander-forge: Native actual buff removal observed but test required cooldown before staged action ended;
+WARN: mystery: unresolved native failure from pass 459: Round73 paired throne victory and persistent aftermath: fight ended defeat, wanted victory
+WARN: mystery: unresolved native failure from pass 459: round76-throne-tactical-command-probe: fight ended defeat, wanted victory
+WARN: mystery: unresolved native failure from pass 459: round77 ordinary-tactical: fight ended defeat, wanted victory
+WARN: mystery: unresolved native failure from pass 459: round77 tactical1 strengthened-fixture: fight ended defeat, wanted victory
+WARN: mystery: unresolved native failure from pass 459: round108-v1-aftermath: boosted attack-only pair battle ended defeat, scene 88, sequence_result -1; victory return
+WARN: vale: unresolved native failure from pass 457: storm-ascent-trial: walk_to did not reach (440,744) within 7: (428.8,775.3)
+WARN: vale: unresolved native failure from pass 457: storm-central-approach: walk_to did not reach (312,648) within 7: (296.6,658.7)
+WARN: vale: unresolved native failure from pass 457: storm-west-ascent: walk_to did not reach (328,744) within 7: (334.6,757.9)
+WARN: vale: unresolved native failure from pass 457: storm-garet-join: until {'flags': {'0x836': 1}} not reached in 20 presses: ['flag 0x836 != 1']
+WARN: vale: unresolved native failure from pass 457: storm-model-route: walk_to did not reach (360,664) within 5: (336.4,666.1)
+WARN: vale: unresolved native failure from pass 457: storm-felix-east-detour: walk_to did not reach (440,760) within 6: (456.9,728.6)
+WARN: vale: unresolved native failure from pass 457: storm-felix-rescue: walk_to did not reach (56,760) within 6: (60.6,640.8)
+WARN: vale: unresolved native failure from pass 457: storm-felix-central: walk_to did not reach (328,920) within 6: (304.6,916.6)
+WARN: vale: unresolved native failure from pass 457: storm-west-waterfall: walk_to did not reach (104,712) within 6: (93.5,616.7)
+WARN: vale: unresolved native failure from pass 457: impact-baseline: until {'flags': {'0x841': 1}} not reached in 160 presses: ['flag 0x841 != 1']
+WARN: vale: unresolved native failure from pass 459: bridge-probe: walk_to did not reach (200,1094) within 6: (184.9,1111.3)
+WARN: vale: unresolved native failure from pass 459: bridge-probe2: walk_to did not reach (200,1120) within 7: (184.9,1111.0)
+WARN: vale: unresolved native failure from pass 459: vale-south-bank: walk_to did not reach (104,1416) within 6: (117.8,1429.8)
+WARN: vale: unresolved native failure from pass 459: vale-south-ladder: walk_to did not reach (120,1400) within 6: (124.8,1429.8)
+WARN: vale: unresolved native failure from pass 459: vale-riverbank-route: walk_to ended in scene 510, wanted 3
+WARN: vale: unresolved native failure from pass 459: vale-plaza-help: until {'scene': 'SceneId_ValePlaza', 'flags': {'0x840': 1}} not reached in 130 presses: ['
+WARN: vale: unresolved native failure from pass 459: vale-plaza-help-south: until {'scene': 'SceneId_ValePlaza', 'flags': {'0x840': 1}} not reached in 75 presses: ['f
+WARN: vale: unresolved native failure from pass 459: vale-dialogue-07186-behind: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: vale: unresolved native failure from pass 459: vale-dialogue-07186-front: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: vale: unresolved native failure from pass 459: vale-dialogue-07186-unclaimed: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: vale: unresolved native failure from pass 459: vale-dialogue-07219-reunion: KeyError: 'xz'
+WARN: vale: unresolved native failure from pass 459: vale-survivor-return: until {'flags': {'0xb10': 1, '0x839': 1}} not reached in 120 presses: ['flag 0xb10 != 1', 
+WARN: goma: last_known_pass 514 disagrees with audited implementation pass 457
+WARN: goma: 139 passes since last implementation (tracker date 514); only tests since (last evidence pass 525)
+WARN: goma: pass log records substantive work in 459, after the audited implementation pass 457
+WARN: goma: unresolved native failure from pass 457: pass457-goma-actual-move: until {'flags': {'0xab5': 0, '0xada': 1}} not reached in 12 presses: ['flag 0xab5 != 0', '
+WARN: goma: unresolved native failure from pass 457: pass457-goma-actual-move-right: until {'flags': {'0xab5': 0, '0xada': 1}} not reached in 12 presses: ['flag 0xab5 != 0', '
+WARN: goma: unresolved native failure from pass 457: pass457-goma-move-actor-probe: expect: flag 0xab5 != 0; flag 0xada != 1; actor 8 position [392.0, 184.0] != [-64, -64]
+WARN: goma: unresolved native failure from pass 457: pass457-goma-raised-trail-move: expect: flag 0xab5 != 0; flag 0xada != 1; actor 8 position [392.0, 216.0] != [-64, -64]
+WARN: goma: unresolved native failure from pass 457: pass457-goma-raised-trail-save-continue: Execution timeout at native Save/Continue; unfinished
+WARN: goma: unresolved native failure from pass 457: pass457-goma-raised-trail-save-continue: unfinished tool timeout
+WARN: goma: unresolved native failure from pass 457: pass457-goma-native-saved-cargo-to-guard: walk_to did not reach (440,216) within 7: (396.7,215.2)
+WARN: goma: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin: unfinished tool interruption
+WARN: goma: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin: dialogue still open after max presses
+WARN: goma: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin-direct: unfinished tool interruption
+WARN: goma: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin-direct: walk_to did not reach (264,352) within 8: (240.0,472.0)
+WARN: goma: unresolved native failure from pass 457: pass457-guard-save-bilibin-ash-and-reward: field menu opened instead of expected dialogue
+WARN: goma: unresolved native failure from pass 457: pass457-guard-save-bilibin-ash-flag-reward: expect: dialogue is open, wanted closed raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: goma: unresolved native failure from pass None: round21-goma-earned-save-move: Round21: earned-save stump/ivy visibility and Move interaction unresolved; preserve native
+WARN: bilibin: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin: unfinished tool interruption
+WARN: bilibin: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin: dialogue still open after max presses
+WARN: bilibin: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin-direct: unfinished tool interruption
+WARN: bilibin: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin-direct: walk_to did not reach (264,352) within 8: (240.0,472.0)
+WARN: bilibin: unresolved native failure from pass 457: pass457-guard-save-bilibin-ash-and-reward: field menu opened instead of expected dialogue
+WARN: bilibin: unresolved native failure from pass 457: pass457-guard-save-bilibin-ash-flag-reward: expect: dialogue is open, wanted closed raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: tret: 56 passes since last implementation (tracker date 543); only tests since (last evidence pass 543)
+WARN: tret: unresolved native failure from pass 459: bank-tret-control-victory: control defeat, sequence_result -1
+WARN: mercury: unresolved native failure from pass 457: imil-inn: expect: talk actor None != 17
+WARN: mercury: unresolved native failure from pass 457: imil-old-man-retry: expect: talk actor None != 9
+WARN: fuchin: unresolved native failure from pass 456: nyunpa-trial-accept: trial flag 0x891 not reached in 40 presses
+WARN: fuchin: unresolved native failure from pass 457: pass457-fuchin-sacrifice-dialogue: interrupted after wrong initial choice; both intended revised branches passed in separate 
+WARN: altin: unresolved native failure from pass 457: xian-hsu-assisted: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: altin: unresolved native failure from pass 457: xian-hsu-assisted-north-approach: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: altin: unresolved native failure from pass 457: xian-hsu-away-north-approach: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: lamakan: unresolved native failure from pass 457: lamakan-full-route: expect: flag 0xacb != 1
+WARN: lamakan: unresolved native failure from pass 457: lamakan-full-route-retry: walk_to did not reach (136,232) within 3: (136.0,221.9)
+WARN: lamakan: unresolved native failure from pass 457: lamakan-full-route-final: AttributeError: 'bool' object has no attribute 'get'
+WARN: kalay: unresolved native failure from pass 457: Pass457 Sarah Kalay returning challenge and actual victory: fight ended defeat, wanted victory; attack-only injured party; actual victory outstanding
+WARN: kalay: unresolved native failure from pass 457: kalay-altin-docket-file (743): Interrupted dialogue loop; flag assertion passed on retry 744, remaining dialogue not acce
+WARN: tolbi: unresolved native failure from pass 455: final-v4/tolbi-docks-seasick: expect: talk actor None != 10 (retry asserted on the wrong post-Colosso actor; pre-Colosso
+WARN: tolbi: unresolved native failure from pass 457: pass457-dock-trace-accept (910): source reply capture assertion expected cursor 12447 during display; actual display cursor
+WARN: altmiller: unresolved native failure from pass 456: altmiller-activation-retry: dialogue still open after max presses
+WARN: altmiller: unresolved native failure from pass 457: balanced2-altmiller-activation-retry: dialogue still open after max presses; screenshot shows field menu; closer diagnostic pass
+WARN: altmiller: unresolved native failure from pass 457: balanced-full-rock: walk_to did not reach (568,200) within 2: (570.3,204.5); no completed full puzzle
+WARN: altmiller: unresolved native failure from pass 457: next-altmiller-babi-rescue: dialogue still open after max presses
+WARN: altmiller: unresolved native failure from pass 457: next-altmiller-babi-rescue-trace: dialogue still open after max presses
+WARN: altmiller: unresolved native failure from pass 457: next-altmiller-babi-rescue-west: dialogue still open after max presses
+WARN: altmiller: unresolved native failure from pass 457: next-altmiller-chamber: walk_to did not reach (408,152) within 5: (413.7,167.1)
+WARN: altmiller: unresolved native failure from pass 457: next-altmiller-chamber2: walk_to did not reach (504,170) within 5: (489.4,167.1)
+WARN: altmiller: unresolved native failure from pass 457: next-altmiller-full-reachable: dialogue still open after max presses
+WARN: babi: 139 passes since last implementation (tracker date 532); only tests since (last evidence pass 459)
+WARN: babi: unresolved native failure from pass 456: babi-first-opening: opening flag 0x989 not reached in 30 presses
+WARN: babi: unresolved native failure from pass 457: even-babi-first-opening: until {'flags': {'0x989': 1}} not reached in 30 presses: ['flag 0x989 != 1']
+WARN: babi: unresolved native failure from pass 457: even-babi-post-intro-switch: walk_to did not reach (304,304) within 5: (321.8,341.8)
+WARN: babi: unresolved native failure from pass 457: even-babi-switch-close: until {'flags': {'0x989': 1}} not reached in 30 presses: ['flag 0x989 != 1']
+WARN: babi: unresolved native failure from pass 457: even-babi-west-aisle: until {'flags': {'0x989': 1}} not reached in 30 presses: ['flag 0x989 != 1']
+WARN: babi: unresolved native failure from pass 457: even-babi-west-switch: walk_to did not reach (280,304) within 5: (296.6,309.8)
+WARN: gondowan: last_known_pass 561 disagrees with audited implementation pass 457
+WARN: gondowan: 139 passes since last implementation (tracker date 561); only tests since (last evidence pass 459)
+WARN: lalivero: last_known_pass 562 disagrees with audited implementation pass 459
+WARN: lalivero: 137 passes since last implementation (tracker date 562)
+WARN: venus: last_known_pass 437 disagrees with audited implementation pass 457
+WARN: venus: 139 passes since last implementation (tracker date 437)
+WARN: formations: unresolved native failure from pass 457: Pass457 Survey sanctuary actual defeat clears pending before Sanctum return: unfinished tool interruption
+WARN: formations: unresolved native failure from pass 457: Pass457 Survey low-level defeat with bounded native controller inputs: unfinished tool interruption
+WARN: formations: unresolved native failure from pass 457: Pass457 Survey actual defeat from two-member 1HP diagnostic fixture: unfinished tool interruption
+WARN: formations: unresolved native failure from pass 457: Pass457 Survey actual defeat from injured earned Bilibin save diagnostic: unfinished tool interruption
+WARN: formations: unresolved native failure from pass 457: Pass457 Sarah Kalay returning challenge and actual victory: fight ended defeat, wanted victory; attack-only injured party; actual victory outstanding
+WARN: formations: unresolved native failure from pass 457: harmel-atropos-cadence-entry (738): Interrupted during introduction before formation 391 initialized
+WARN: formations: unresolved native failure from pass 459: round77 ordinary-tactical: fight ended defeat, wanted victory
+WARN: formations: unresolved native failure from pass 459: round77 tactical1 strengthened-fixture: fight ended defeat, wanted victory
+WARN: gear: unresolved native failure from pass 457: gaol-full: dialogue still open after max presses
+WARN: gear: unresolved native failure from pass 457: gaol-full-retry: expect: leader facing 0 != 49152
+WARN: gear: unresolved native failure from pass 457: gaol-full-retry2: expect: dialogue is open, wanted closed raw={'event_flag': 1}
+WARN: gear: unresolved native failure from pass 457: gaol-archive-vest-equip (741): Wrong facing; corrected reward interaction in 742
+WARN: gear: unresolved native failure from pass 457: gaol-archive-vest-equip-retry (742): Vest and Vial claim verified; wrong menu item selected, interrupted; actual equip not acce
+WARN: abilities: 137 passes since last implementation (tracker date 465)
+WARN: architecture: unresolved native failure from pass 457: mournhollow-full-investigation: walk_to did not reach (344,296) within 4: (404.6,295.1)
+WARN: architecture: unresolved native failure from pass 457: Pass457 Blackmere depot new stock bay and original ledger: unfinished tool interruption
+WARN: architecture: unresolved native failure from pass 457: Pass457 Blackmere depot original ledger after stock bay expansion: expect: flag 0xaa5 != 1
+WARN: sprites: unresolved native failure from pass 457: Pass457 Heart live portrait and voice: unfinished tool interruption
+WARN: sprites: unresolved native failure from pass 457: Pass457 Heart live portrait and voice: expect: active scripted field voice None != 268
+WARN: sprites: unresolved native failure from pass 457: Pass457 Heart live voice and persistent portrait: unfinished tool interruption
+WARN: dialogue: last_known_pass 568 disagrees with audited implementation pass 562
+WARN: dialogue: 34 passes since last implementation (tracker date 568)
+WARN: dialogue: pass log records substantive work in 568, after the audited implementation pass 562
+WARN: dialogue: unresolved native failure from pass 457: imil-inn: expect: talk actor None != 17
+WARN: dialogue: unresolved native failure from pass 457: imil-old-man-retry: expect: talk actor None != 9
+WARN: dialogue: unresolved native failure from pass 459: vale-dialogue-07186-behind: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: dialogue: unresolved native failure from pass 459: vale-dialogue-07186-front: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: dialogue: unresolved native failure from pass 459: vale-dialogue-07186-unclaimed: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: dialogue: unresolved native failure from pass 459: vale-dialogue-07219-reunion: KeyError: 'xz'
+WARN: native: unresolved native failure from pass 457: gaol-archive-report: expect: leader facing 53248 != 49152
+WARN: native: unresolved native failure from pass 457: storm-garet-join: until {'flags': {'0x836': 1}} not reached in 20 presses: ['flag 0x836 != 1']
+WARN: native: unresolved native failure from pass 457: storm-model-route: walk_to did not reach (360,664) within 5: (336.4,666.1)
+WARN: native: unresolved native failure from pass 457: imil-inn: expect: talk actor None != 17
+WARN: native: unresolved native failure from pass 457: imil-old-man-retry: expect: talk actor None != 9
+WARN: native: unresolved native failure from pass 457: storm-felix-east-detour: walk_to did not reach (440,760) within 6: (456.9,728.6)
+WARN: native: unresolved native failure from pass 457: storm-felix-rescue: walk_to did not reach (56,760) within 6: (60.6,640.8)
+WARN: native: unresolved native failure from pass 457: mournhollow-full-investigation: walk_to did not reach (344,296) within 4: (404.6,295.1)
+WARN: native: unresolved native failure from pass 457: storm-felix-central: walk_to did not reach (328,920) within 6: (304.6,916.6)
+WARN: native: unresolved native failure from pass 457: storm-west-waterfall: walk_to did not reach (104,712) within 6: (93.5,616.7)
+WARN: native: unresolved native failure from pass 457: impact-baseline: until {'flags': {'0x841': 1}} not reached in 160 presses: ['flag 0x841 != 1']
+WARN: native: unresolved native failure from pass 457: blackmere-ossuary-impression-report: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: native: unresolved native failure from pass 457: ossuary-continuous: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: native: unresolved native failure from pass 457: ossuary-continuous-aligned: expect: flag 0xb05 != 1
+WARN: native: unresolved native failure from pass 457: ossuary-continuous-native: expect: flag 0xb05 != 1
+WARN: native: unresolved native failure from pass 457: ossuary-continuous-retry: until {'flags': {'0xb05': 1}} not reached in 3 presses: ['flag 0xb05 != 1']
+WARN: native: unresolved native failure from pass 457: ossuary-earned-register-recall: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: native: unresolved native failure from pass 457: ossuary-guardian-reward: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: native: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin: dialogue still open after max presses
+WARN: native: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin-direct: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: pass457-earned-goma-to-bilibin-direct: walk_to did not reach (264,352) within 8: (240.0,472.0)
+WARN: native: unresolved native failure from pass 457: pass457-guard-save-bilibin-ash-and-reward: field menu opened instead of expected dialogue
+WARN: native: unresolved native failure from pass 457: pass457-guard-save-bilibin-ash-flag-reward: expect: dialogue is open, wanted closed raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: native: unresolved native failure from pass 457: Pass457 Mournhollow east home north entry south return and native Continue: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 east home local doorway roundtrip: expect: scene 262 != SceneId_Mournhollow(240)
+WARN: native: unresolved native failure from pass 457: Pass457 east home reciprocal door and interior traversal: expect: scene 262 != SceneId_Mournhollow(240)
+WARN: native: unresolved native failure from pass 457: Pass457 east home table inspection and save: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 east home table inspection from north: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 final Wraith entry from stale pending, confirmed formation: expect: sequence_result=1 != 0
+WARN: native: unresolved native failure from pass 457: Pass457 Wraith stale result one, retry and actual formation: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Wraith four-party defeat and retry safety: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Heart live portrait and voice: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Survey sanctuary actual defeat clears pending before Sanctum return: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Survey low-level defeat with bounded native controller inputs: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Survey actual defeat from two-member 1HP diagnostic fixture: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Survey actual defeat from injured earned Bilibin save diagnostic: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Heart live portrait and voice: expect: active scripted field voice None != 268
+WARN: native: unresolved native failure from pass 457: Pass457 Heart live voice and persistent portrait: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Blackmere depot new stock bay and original ledger: unfinished tool interruption
+WARN: native: unresolved native failure from pass 457: Pass457 Blackmere depot original ledger after stock bay expansion: expect: flag 0xaa5 != 1
+WARN: native: unresolved native failure from pass 457: xian-hsu-assisted: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: native: unresolved native failure from pass 457: xian-hsu-assisted-north-approach: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: native: unresolved native failure from pass 457: xian-hsu-away-north-approach: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: native: unresolved native failure from pass 457: Pass457 Sarah Kalay returning challenge and actual victory: fight ended defeat, wanted victory; attack-only injured party; actual victory outstanding
+WARN: native: unresolved native failure from pass 457: harmel-atropos-cadence-entry (738): Interrupted during introduction before formation 391 initialized
+WARN: native: unresolved native failure from pass 457: gaol-archive-vest-equip (741): Wrong facing; corrected reward interaction in 742
+WARN: native: unresolved native failure from pass 457: gaol-archive-vest-equip-retry (742): Vest and Vial claim verified; wrong menu item selected, interrupted; actual equip not acce
+WARN: native: unresolved native failure from pass 457: kalay-altin-docket-file (743): Interrupted dialogue loop; flag assertion passed on retry 744, remaining dialogue not acce
+WARN: native: unresolved native failure from pass 457: pass457-dock-trace-accept (910): source reply capture assertion expected cursor 12447 during display; actual display cursor
+WARN: native: unresolved native failure from pass 457: gaol-locker-native-bag-retry (919): Diagonal facing 57344 instead of north opened field menu after actual Herb use; reward ass
+WARN: native: unresolved native failure from pass 457: rift-commander-forge: Forge command test expected wrong Mars element index; actual selected 0x200; corrected in 
+WARN: native: unresolved native failure from pass 457: rift-commander-forge: Native actual buff removal observed but test required cooldown before staged action ended;
+WARN: native: unresolved native failure from pass 457: altin-crew-exposed-0: Fixture HP gauge mismatch; no qualifying injured target after battle stat recalculation.
+WARN: native: unresolved native failure from pass 457: altin-crew-exposed-3: Fixture HP gauge mismatch; no qualifying injured target after battle stat recalculation.
+WARN: native: unresolved native failure from pass 457: altin-crew-exposed-0: Premature transition phase-0 target assertion, actual action not staged yet.
+WARN: native: unresolved native failure from pass 457: ash-jenna-warning-brief-accept: Choice cursor advanced to 11645; driver incorrectly expected 11644. Both defaulted to Yes.
+WARN: native: unresolved native failure from pass 457: ash-jenna-warning-brief-decline: Choice cursor advanced to 11645; driver incorrectly expected 11644. Both defaulted to Yes.
+WARN: native: unresolved native failure from pass 459: bank-old-save: save message still open
+WARN: native: unresolved native failure from pass 459: parish-drop-probe: expect: item 0xb4 changed by 0, wanted -1
+WARN: native: unresolved native failure from pass 459: vale-riverbank-route: walk_to ended in scene 510, wanted 3
+WARN: native: unresolved native failure from pass 459: vale-plaza-help: until {'scene': 'SceneId_ValePlaza', 'flags': {'0x840': 1}} not reached in 130 presses: ['
+WARN: native: unresolved native failure from pass 459: vale-plaza-help-south: until {'scene': 'SceneId_ValePlaza', 'flags': {'0x840': 1}} not reached in 75 presses: ['f
+WARN: native: unresolved native failure from pass 459: vale-dialogue-07186-behind: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: native: unresolved native failure from pass 459: vale-dialogue-07186-front: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: native: unresolved native failure from pass 459: vale-dialogue-07186-unclaimed: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: native: unresolved native failure from pass 459: vale-dialogue-07219-reunion: KeyError: 'xz'
+WARN: native: unresolved native failure from pass 459: vale-survivor-return: until {'flags': {'0xb10': 1, '0x839': 1}} not reached in 120 presses: ['flag 0xb10 != 1', 
+WARN: native: unresolved native failure from pass 459: sarah-native: expect: talk actor None != 15
+WARN: native: unresolved native failure from pass 459: round74-kegare-north-approach-victory: expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', '
+WARN: native: unresolved native failure from pass 459: round76-throne-tactical-command-probe: fight ended defeat, wanted victory
+WARN: native: unresolved native failure from pass 459: round77 ordinary-tactical: fight ended defeat, wanted victory
+WARN: native: unresolved native failure from pass 459: round77 tactical1 strengthened-fixture: fight ended defeat, wanted victory
+WARN: continuity: unresolved native failure from pass 457: imil-inn: expect: talk actor None != 17
+WARN: continuity: unresolved native failure from pass 457: imil-old-man-retry: expect: talk actor None != 9
+WARN: continuity: unresolved native failure from pass 457: Pass457 Sarah Kalay returning challenge and actual victory: fight ended defeat, wanted victory; attack-only injured party; actual victory outstanding
+WARN: tracker: unresolved native failure from pass 457: gaol-archive-report: expect: leader facing 53248 != 49152
+WARN: tracker: unresolved native failure from pass 457: storm-garet-join: until {'flags': {'0x836': 1}} not reached in 20 presses: ['flag 0x836 != 1']
+WARN: tracker: unresolved native failure from pass 457: storm-model-route: walk_to did not reach (360,664) within 5: (336.4,666.1)
+WARN: tracker: unresolved native failure from pass 457: imil-inn: expect: talk actor None != 17
+WARN: tracker: unresolved native failure from pass 457: imil-old-man-retry: expect: talk actor None != 9
+WARN: tracker: unresolved native failure from pass 457: storm-felix-east-detour: walk_to did not reach (440,760) within 6: (456.9,728.6)
+WARN: tracker: unresolved native failure from pass 457: storm-felix-rescue: walk_to did not reach (56,760) within 6: (60.6,640.8)
+WARN: tracker: unresolved native failure from pass 457: mournhollow-full-investigation: walk_to did not reach (344,296) within 4: (404.6,295.1)
+WARN: tracker: unresolved native failure from pass 457: storm-felix-central: walk_to did not reach (328,920) within 6: (304.6,916.6)
+WARN: tracker: unresolved native failure from pass 457: storm-west-waterfall: walk_to did not reach (104,712) within 6: (93.5,616.7)
+WARN: tracker: unresolved native failure from pass 457: impact-baseline: until {'flags': {'0x841': 1}} not reached in 160 presses: ['flag 0x841 != 1']
+WARN: tracker: unresolved native failure from pass 457: blackmere-ossuary-impression-report: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: tracker: unresolved native failure from pass 457: ossuary-continuous: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: tracker: unresolved native failure from pass 457: ossuary-continuous-aligned: expect: flag 0xb05 != 1
+WARN: tracker: unresolved native failure from pass 457: ossuary-continuous-native: expect: flag 0xb05 != 1
+WARN: tracker: unresolved native failure from pass 457: ossuary-continuous-retry: until {'flags': {'0xb05': 1}} not reached in 3 presses: ['flag 0xb05 != 1']
+WARN: tracker: unresolved native failure from pass 457: ossuary-earned-register-recall: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: tracker: unresolved native failure from pass 457: ossuary-guardian-reward: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-reconciled/tool
+WARN: tracker: unresolved native failure from pass 457: Pass457 Sarah Kalay returning challenge and actual victory: fight ended defeat, wanted victory; attack-only injured party; actual victory outstanding
+WARN: rift: unresolved native failure from pass 457: Pass457 final Wraith entry from stale pending, confirmed formation: expect: sequence_result=1 != 0
+WARN: rift: unresolved native failure from pass 457: Pass457 Wraith stale result one, retry and actual formation: unfinished tool interruption
+WARN: rift: unresolved native failure from pass 457: Pass457 Wraith four-party defeat and retry safety: unfinished tool interruption
+WARN: rift: unresolved native failure from pass 457: Pass457 Heart live portrait and voice: expect: active scripted field voice None != 268
+WARN: rift: unresolved native failure from pass 457: Pass457 Heart live voice and persistent portrait: unfinished tool interruption
+WARN: rift: unresolved native failure from pass 457: causeway-new-courts-native-first-look: interrupted at first wait; booted to scene 205 and recorded native start.png, movement not
+WARN: rift: unresolved native failure from pass 457: Retained historical evidence note: 700–701 isolated launcher failures; exact-build diagnostics 702–703 pass; full natural acc
+WARN: rift: unresolved native failure from pass 457: 704 native-circuit: Western Reveal anchor activation range too narrow; corrected in 705.
+WARN: rift: unresolved native failure from pass 457: 708 fractured entry: Input stopped short of Crossbone exit; corrected in 709.
+WARN: rift: unresolved native failure from pass 457: 709 fractured circuit: Premature A opened field menu; diagnostic 710 tests both discoveries and Maze exit separat
+WARN: rift: unresolved native failure from pass 457: 711 Archive reward: Premature flag check while record dialogue open; 712 verified both flags after close.
+WARN: rift: unresolved native failure from pass 457: 720 Harmel entry: interrupted during dialogue
+WARN: rift: unresolved native failure from pass 457: 721 Harmel retry: battle checkpoint outside initialized battle
+WARN: rift: unresolved native failure from pass 457: harmel-atropos-cadence-entry (738): Interrupted during introduction before formation 391 initialized
+WARN: rift: unresolved native failure from pass 457: rift-commander-forge: Forge command test expected wrong Mars element index; actual selected 0x200; corrected in 
+WARN: rift: unresolved native failure from pass 457: rift-commander-forge: Native actual buff removal observed but test required cooldown before staged action ended;
+WARN: rift: unresolved native failure from pass 459: Round73 paired throne victory and persistent aftermath: fight ended defeat, wanted victory
+WARN: rift: unresolved native failure from pass 459: round76-throne-tactical-command-probe: fight ended defeat, wanted victory
+WARN: rift: unresolved native failure from pass 459: round77 ordinary-tactical: fight ended defeat, wanted victory
+WARN: rift: unresolved native failure from pass 459: round77 tactical1 strengthened-fixture: fight ended defeat, wanted victory
+WARN: rift: unresolved native failure from pass 459: round108-v1-aftermath: boosted attack-only pair battle ended defeat, scene 88, sequence_result -1; victory return
+WARN: wraith: unresolved native failure from pass 457: Pass457 final Wraith entry from stale pending, confirmed formation: expect: sequence_result=1 != 0
+WARN: wraith: unresolved native failure from pass 457: Pass457 Wraith stale result one, retry and actual formation: unfinished tool interruption
+WARN: wraith: unresolved native failure from pass 457: Pass457 Wraith four-party defeat and retry safety: unfinished tool interruption
+WARN: wraith: unresolved native failure from pass 457: Wraith pacing build native entry (diagnostic): pre-boot namespace failure and single-session timeout
+WARN: wraith: unresolved native failure from pass None: Round67 level-35 basic attack party: fight ended defeat, wanted victory
+WARN: side-areas: 62 passes since last implementation (tracker date 538)
+WARN: side-areas: unresolved native failure from pass 534: R534 east-keyed and east-try16: R534 seeded east passage entrances 18 and 16 produce black native frames despite unlock fl
+WARN: legacy-audit: 218 passes since last implementation (tracker date 456); only tests since (last evidence pass 456)
+WARN: maritime-e1: last_known_pass 429 disagrees with audited implementation pass 457
+WARN: maritime-e1: 139 passes since last implementation (tracker date 429)
+WARN: maritime-e1: unresolved native failure from pass 457: lalivero-east-dock-roundtrip: walk_to ended in scene 178, wanted 2
+WARN: maritime-e1: unresolved native failure from pass 457: lalivero-east-dock-roundtrip-retry: walk_to ended in scene 178, wanted 2
+WARN: maritime-e1: unresolved native failure from pass 457: original-dock-approach: walk_to ended in scene 177, wanted 2
+WARN: maritime-e1: unresolved native failure from pass 457: west-dock-walk: walk_to did not reach (5988,2856) within 1.5: (5990.5,2853.3)
+WARN: maritime-e1: unresolved native failure from pass 457: acquire: walk_to ended in scene 510, wanted 2
+WARN: maritime-e1: unresolved native failure from pass 457: acquire-with-battle: Interrupted during native battle, no completion/exit status. Last step: 18
+WARN: maritime-e2: unresolved native failure from pass 457: ship-chart-first: 160-byte cache allocation rounded down; hand sprite overwrote ship tile. Fixed with 192-by
+WARN: maritime-e2: unresolved native failure from pass 457: ship-chart-roundtrip: Unverified straight reverse route blocked; restored proven 65-leg route; full final roundt
+WARN: maritime-e3: unresolved native failure from pass 459: round181-veylan-dispatch-mainland-arrival: Random battle scene 510 interrupted inland walk from earned mainland save; connected deliv
+WARN: nythera: 39 passes since last implementation (tracker date 562); only tests since (last evidence pass 562)
+WARN: eldermere: unresolved native failure from pass 480: R480 perimeter diagonal prop contacts: Eight diagonal prop contacts inconclusive; public overworld route not installed.
+WARN: caer-vareth: unresolved native failure from pass None: docs/maritime-redevelopment/round243/evidence/boundary-5.json: South elevation-edge disagreement from (10,8); southeast (13,8) inconclusive in boundary-4
+WARN: caer-vareth: unresolved native failure from pass None: docs/round263-evidence/movement-probes.json: Ground-24-22-NE predicted clear but blocked by nearby NPC (likely actor footprint); retain
+WARN: atmosphereforge: unresolved native failure from pass None: docs/round348-evidence/Dusk-recheck.json: Detached trial: dusk advances 574 engine frames per 600 emulated; short Start press did no
+WARN: atmosphereforge: unresolved native failure from pass None: docs/round524-evidence/summary.json: R524: all Ashfall held runs 599/600; active timeouts and missed frames; full active vanill
+WARN: allocation: mandatory_campaign 0% of the last 12 passes (target 30%)
+WARN: allocation: original_world_expansion 83% of the last 12 passes (target 25%)
+WARN: ending: no native gameplay evidence yet (source)
+WARN: maritime-e4: no native gameplay evidence yet (source)
+WARN: maritime-e5: no native gameplay evidence yet (source)
+WARN: continuity review outstanding: Northern Waystation: `Northroad_TalkWoodkeeper` previously required an unrelated winter allocation f
+WARN: continuity review outstanding: Babi Lighthouse: `BabiLighthouse_FaranAsksPartyToOpenDoor` presents the eyewitness before the party 
+WARN: continuity review outstanding: Forgotten Gaol / Blackmere: `ArchiveRegister` records the burial location and missing release entrie
+WARN: continuity review outstanding: Sol Sanctum: `sol_sanctum_elemental_star_room.c` and the English catalog confirm that the negotiatio
+WARN: continuity review outstanding: End-of-Pass-371 user review: Aqueduct layout and objective are not accepted. The waterfall must have
+WARN: continuity review outstanding: Gondowan/Suhalla: `SuhallaGate_DispatchRelief` treated an accepted request as though cloth were alre
+WARN: continuity review outstanding: Survey Cavern: a worker's tools logically existed before the guardian report. The crate can be exami
+WARN: continuity review outstanding: The optional northern Lamakan trace now remains discoverable after the mandatory cave survey has bee
+WARN: continuity review outstanding: Altmiller now gives existing activation retry guidance when the wrong first rock is turned, and rese
+WARN: continuity review outstanding: Tolbi: Isaac can now share Lamakan's independently recorded upper trace with Sarah before her option
+WARN: continuity review outstanding: Survey Cavern: after the optional alcove victory, offer the Silt Boots before the Psy Crystal. One r
+WARN: continuity review outstanding: Mercury: partially joined channel pipes now restore to their corresponding connected coordinates, wi
+WARN: continuity review outstanding: Venus: repeated route choices use shortened effects and camera movement; the first selection is unch
+WARN: continuity review outstanding: The written collapse report was gated on `FLAG_WEYARD_HEART_RETURN`, even though the established tex

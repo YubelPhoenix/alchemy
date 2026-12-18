@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "Deliberately wrong interior policy",
+  "scene_policies": {
+    "AlderwatchInn": "town"
+  },
+  "maps": []
+}

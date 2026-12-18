@@ -1,0 +1,65 @@
+{
+  "name": "R488 stair-1",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      136,
+      328
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "below"
+    },
+    {
+      "walk_to": [
+        136,
+        280
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "above"
+    },
+    {
+      "walk_to": [
+        136,
+        328
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

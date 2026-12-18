@@ -84,7 +84,11 @@ jobs:
           cat "$RUNNER_TEMP/narrative/narrative.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Master tracker (errors block; warnings are work in progress)
         run: |
-          python3 tools/qa/master_tracker.py --github
+          base="${{ github.event.pull_request.base.sha }}"
+          python3 tools/qa/master_tracker.py --github ${base:+--against "$base"}
+          python3 tools/qa/tracker_report.py --check
+          python3 tools/qa/beat_validator.py --github ${base:+--base "$base"}
+          python3 tools/qa/tracker_schema.py
           python3 tools/qa/master_tracker.py checkpoint --out "$RUNNER_TEMP/checkpoint" >/dev/null
           cat "$RUNNER_TEMP/checkpoint/CHECKPOINT.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Map graphics guard (Pass 220, static)

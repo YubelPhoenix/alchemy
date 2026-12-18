@@ -1,0 +1,109 @@
+{
+  "name": "R477 Sanctum new approach contacts",
+  "map": "Field_FabForbiddenSanctum",
+  "start": {
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      632
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3"
+    ],
+    "clear": [
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3",
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ]
+  },
+  "probes": [
+    {
+      "name": "west opening",
+      "from": [
+        12,
+        35
+      ],
+      "dir": "N",
+      "expect": "pass"
+    },
+    {
+      "name": "west return",
+      "from": [
+        12,
+        34
+      ],
+      "dir": "S",
+      "expect": "pass"
+    },
+    {
+      "name": "east opening",
+      "from": [
+        35,
+        35
+      ],
+      "dir": "N",
+      "expect": "pass"
+    },
+    {
+      "name": "east return",
+      "from": [
+        35,
+        34
+      ],
+      "dir": "S",
+      "expect": "pass"
+    },
+    {
+      "name": "west south wall",
+      "from": [
+        12,
+        38
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    },
+    {
+      "name": "east south wall",
+      "from": [
+        35,
+        38
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    },
+    {
+      "name": "west diagonal floor",
+      "from": [
+        12,
+        37
+      ],
+      "dir": "NW",
+      "expect": "pass"
+    },
+    {
+      "name": "east diagonal floor",
+      "from": [
+        35,
+        37
+      ],
+      "dir": "NE",
+      "expect": "pass"
+    }
+  ],
+  "limits": {
+    "total_s": 90,
+    "probe_s": 14,
+    "presses": 60
+  }
+}

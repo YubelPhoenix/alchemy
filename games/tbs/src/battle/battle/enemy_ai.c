@@ -82,6 +82,7 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
   u8 effect;
   u8 targetMode;
   s32 punish;
+  s32 sarahVault;
 
   /// Picks a place in the action list from a 0-255 roll and eight weights:
   /// the first place whose running total passes the roll, else place 0.
@@ -124,6 +125,9 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
   selectionMemory = (struct BattleAIState *)&unit->aiActionIndex;
   actionStrategy = &enemy->actionStrategy;
   itemActionMask = &enemy->itemActions;
+  sarahVault = unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH &&
+      !GameFlag_GetFar(FLAG_DARK_SARAH_STAGE_BIT0) &&
+      !GameFlag_GetFar(FLAG_DARK_SARAH_STAGE_BIT1);
 
   // Ash Jenna, the super boss of Vale, punishes a summon rush (see
   // BattleTurnOrder_Sort, which also lets her act first that round): she says
@@ -143,7 +147,8 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
 
   // A place in the action list, by the enemy's strategy.
 select_again:
-  strategyKind = *actionStrategy;
+  // Only the introductory spar teaches an ordered, announced rhythm.
+  strategyKind = sarahVault ? ACTION_STRATEGY_IN_ORDER : *actionStrategy;
   switch (strategyKind) {
   // The three weight tables are in battle_data.s.
   case ACTION_STRATEGY_EVEN:
@@ -169,7 +174,33 @@ select_again:
     // bits.
     selection = selectionMemory->selection;
     if (retry != 0) {
-      selectionMemory->selection = selection + 1;
+      // These optional bosses have authored eight-action cycles.
+      // A sealed/unaffordable spell or a pointless buff must not consume
+      // the next scheduled technique too. Re-picks use their existing Attack
+      // slot without advancing the cycle a second time; all other rows keep
+      // the stock re-pick policy.
+      if (failedChoices != 0 &&
+          unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LENS_SENTINEL)
+        selection = 5;
+      else if (failedChoices != 0 &&
+               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_RITE_WARDEN)
+        selection = 6;
+      else if (failedChoices != 0 &&
+               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM)
+        selection = 3;
+      else if (failedChoices != 0 &&
+               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN)
+        selection = 2;
+      else if (failedChoices != 0 &&
+               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST)
+        selection = 0; // Attack without consuming another warning-cycle slot.
+      else if (failedChoices != 0 &&
+               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_ROYAL_SENTINEL)
+        selection = 1; // Preserve the defensive cycle when a buff cannot be used.
+      else if (failedChoices != 0 && sarahVault)
+        selection = 0; // Legal basic attack; keep the announced rhythm.
+      else
+        selectionMemory->selection = selection + 1;
     }
     break;
   case ACTION_STRATEGY_NEXT_PICK:
@@ -184,8 +215,11 @@ select_again:
   // a re-pick after a refused move obeys them too. This only reads the battle:
   // what the boss did is recorded after its turn was staged. Any other enemy
   // gets its pick back unchanged. Ash Jenna's punish pick is never touched.
-  if (retry != 0 && punish == 0)
+  if (retry != 0 && punish == 0) {
+    if (failedChoices == 0)
+      BossAI_WraithAwaken(unit, request->unitId);
     selection = BossAI_ChooseSlot(unit, selection, failedChoices == 0);
+  }
 
 #ifdef ASHFALL_DIAG_BATTLE
   // Diagnostic ROM only: Aja walks her eight places in order, one a turn, so
@@ -220,6 +254,14 @@ select_again:
     abilityId = ABILITY_ANNIHILATION;
     useItem = 0;
   }
+  // Preserve the early Bilibin balance pending intended-party native tests.
+  // Later Ash Jenna fights share the signature weapon's native 35% proc.
+  if (retry != 0 && failedChoices == 0 && !useItem &&
+      IS_ASH_JENNA_ENEMY(unit->id) &&
+      unit->id != ENEMY_ID_FIRST + ENEMY_ROW_ASH_JENNA_BILIBIN &&
+      (abilityId == ABILITY_ATTACK || abilityId == ABILITY_SEVERE_BLOW) &&
+      (Battle_RandomFar() & 0xffff) < (35 * 65536 / 100))
+    abilityId = ABILITY_VENGEANCE;
   request->command = COMMAND_ENEMY_ABILITY;
   if (useItem != 0 && retry != 0) {
     if (!(INVENTORY_ITEM_ID_MASK & unit->inventory[0])) {
@@ -308,6 +350,12 @@ select_again:
       switch (request->command) {
       case COMMAND_DEFEND:
       case COMMAND_TOTAL_DEFENSE:
+        // A guard kept here is already committed and is not re-picked on
+        // dispatch. Consume that slot once, or the Survey Golem never
+        // progresses beyond the guard in its authored cycle.
+        if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM &&
+            *actionStrategy == ACTION_STRATEGY_IN_ORDER)
+          selectionMemory->selection = selection + 1;
         break;
       default:
         goto done;
@@ -351,7 +399,13 @@ select_again:
     switch (targetMode) {
     case ABILITY_TARGET_ALLIES:
     case ABILITY_TARGET_SELF:
-      allyTarget = BattleAI_ChooseTarget(request->unitId, ability);
+      // Spasm is the Beast's warning, not merely a useful self-heal.
+      // Preserve the warning even when the party has dealt no damage.
+      if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST &&
+          abilityId == ABILITY_SPASM)
+        allyTarget = Battle_FindTaggedSlotByValue(request->unitId);
+      else
+        allyTarget = BattleAI_ChooseTarget(request->unitId, ability);
       if (allyTarget == TARGET_PICK_SIDE_EMPTY) {
         allyIsParty = 0;
         if (request->unitId <= (u32)ALLY_MAX)

@@ -1,0 +1,66 @@
+{
+  "name": "Round259 mother-talk",
+  "note": "Independent seeded room readback; Mind Read shortcut is diagnostic.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_StuccoRoomsA",
+    "entrance": 4,
+    "xz": [
+      100,
+      369
+    ],
+    "flags": [
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa5c",
+      "0x950",
+      "0x962"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_StuccoRoomsA",
+        "actor_xz": {
+          "15": [
+            120,
+            369
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.35
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "shot": "first-page"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

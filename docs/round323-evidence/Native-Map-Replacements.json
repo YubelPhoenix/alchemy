@@ -1,0 +1,10 @@
+{
+  "games/tbs/src/map/fab_df_furnished_review_f1/map.txt": {
+    "before": "a037fd9a284b4bc409216b1c77222ca1d0ffb7ee1fbd58928efd4bce18ea29ca",
+    "after": "fcbaca0432c45e3e8775dc7c031a9bca63864b5831e0e355483ef5d3290f331d"
+  },
+  "games/tbs/src/map/fab_df_furnished_review_f2/map.txt": {
+    "before": "597f6373e2eb57e259dc18ea8e0b45b40920cd8aab39ecddda95af0a318e0a11",
+    "after": "96ee16ed262ff06cffaa355b9e1655b3d2baeb32b790cda031be8027dd43fe8c"
+  }
+}

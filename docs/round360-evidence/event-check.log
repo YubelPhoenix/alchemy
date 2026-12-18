@@ -1,0 +1,16 @@
+   0.0s  face ACTOR_WEYARD_MYSTERY_IMIL toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  ACTOR_WEYARD_MYSTERY_IMIL says MsgWeyardImilMysteryQuestion
+   2.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_MYSTERY_IMIL frames=8
+   2.5s  ACTOR_PARTY_LEADER says MsgWeyardImilPairIsaac
+   5.0s  face ACTOR_WEYARD_HEART_IMIL toward=ACTOR_PARTY_LEADER frames=8
+   5.0s  ACTOR_WEYARD_HEART_IMIL says MsgWeyardImilHeartObjection
+   7.5s  face ACTOR_WEYARD_MYSTERY_IMIL toward=ACTOR_WEYARD_HEART_IMIL frames=8
+   7.5s  ACTOR_WEYARD_MYSTERY_IMIL says MsgWeyardImilMysteryOrder
+  10.0s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_MYSTERY_IMIL frames=8
+  10.0s  ACTOR_PARTY_LEADER says MsgWeyardImilPairRefusal
+  12.5s  face ACTOR_WEYARD_MYSTERY_IMIL toward=ACTOR_PARTY_LEADER frames=8
+  12.5s  ACTOR_WEYARD_MYSTERY_IMIL says MsgWeyardImilMysteryExit
+  15.0s  face ACTOR_WEYARD_MYSTERY_IMIL dir=EAST frames=12
+  15.0s  face ACTOR_WEYARD_HEART_IMIL toward=ACTOR_WEYARD_MYSTERY_IMIL frames=8
+  15.0s  camera back to the leader
+about 15.0 s; ok

@@ -1,0 +1,64 @@
+{
+  "schema": 2,
+  "name": "R414 Aja-Heart scoped dialogue remediation",
+  "scenes": [
+    "suhalla.c",
+    "suhalla_desert.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "aja-heart-suhalla",
+      "witness_flag": "FLAG_AJA_HEART_SUHALLA_MET",
+      "callbacks": [
+        "MsgAjaHeartRecallIsaac",
+        "MsgAjaHeartRecallReply"
+      ],
+      "speaker_bindings": {
+        "MsgAjaHeartRecallIsaac": [
+          "suhalla_desert.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgAjaHeartRecallReply": [
+          "suhalla_desert.c:ACTOR_DESERT_HEART"
+        ]
+      }
+    }
+  ],
+  "chronology": [
+    {
+      "id": "aja-heart-suhalla-witness",
+      "encounter": "aja-heart-suhalla",
+      "flag": "FLAG_AJA_HEART_SUHALLA_MET",
+      "anchors": [
+        "suhalla.c:Suhalla_AjaHeartExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_WEYARD_PAIR_EARLY",
+        "FLAG_WEYARD_AJA_COMMAND_WITNESSED"
+      ],
+      "forbidden_flags": [
+        "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+        "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+        "FLAG_DARK_HEART_MET",
+        "FLAG_DARK_HEART_FOUGHT",
+        "FLAG_DARK_HEART_BEATEN",
+        "FLAG_DARK_RIFT_BEATEN"
+      ],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "aja-heart-suhalla",
+      "scene": "suhalla.c",
+      "function": "Suhalla_AjaHeartExchange",
+      "speakers": {
+        "ACTOR_WEYARD_AJA": "aja",
+        "ACTOR_WEYARD_HEART": "heart",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

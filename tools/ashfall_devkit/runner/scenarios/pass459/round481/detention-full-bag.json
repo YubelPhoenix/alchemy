@@ -1,0 +1,304 @@
+{
+  "name": "R481 detention full inventory, actual discard and retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      584,
+      168
+    ],
+    "flags": [
+      "0xbb9",
+      "0xb93",
+      "0xbd0",
+      "0xbd1",
+      "0xbd2",
+      "0xbd3"
+    ],
+    "clear": [
+      "0xbd4"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_near": {
+          "8": [
+            584,
+            152,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xbd",
+        "0xb4"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "full-bag-dialogue"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd0": 1,
+          "0xbd1": 1,
+          "0xbd2": 1,
+          "0xbd3": 1,
+          "0xbd4": 0
+        },
+        "item_delta": {
+          "0xb4": 0,
+          "0xbd": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "claim-preserved"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.14,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd4": 0
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "walk_to": [
+        584,
+        168
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "retry"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd0": 1,
+          "0xbd1": 1,
+          "0xbd2": 1,
+          "0xbd3": 1,
+          "0xbd4": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd0": 1,
+          "0xbd1": 1,
+          "0xbd2": 1,
+          "0xbd3": 1,
+          "0xbd4": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbd0",
+          "0xbd1",
+          "0xbd2",
+          "0xbd3",
+          "0xbd4"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbd0": 1,
+          "0xbd1": 1,
+          "0xbd2": 1,
+          "0xbd3": 1,
+          "0xbd4": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "continued"
+    },
+    {
+      "expect": {
+        "actor_near": {
+          "8": [
+            584,
+            152,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

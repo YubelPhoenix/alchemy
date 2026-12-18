@@ -1,0 +1,103 @@
+[
+  {
+    "case": "alderwatch",
+    "ok": false,
+    "error": "AssertionError((69834, 70404, 570))",
+    "observations": [
+      {
+        "label": "before",
+        "phase": 69834,
+        "frame": 599,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      },
+      {
+        "label": "after-600-frames",
+        "phase": 70404,
+        "frame": 1169,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "3dedd5be8b45234f3aae67a73f7ba1592cc2c6e4bbb50209a7828d3431eef514"
+      }
+    ],
+    "save_phase": null,
+    "continue_phase": null
+  },
+  {
+    "case": "bilibin",
+    "ok": false,
+    "error": "AssertionError((75261, 75833, 572))",
+    "observations": [
+      {
+        "label": "before",
+        "phase": 75261,
+        "frame": 626,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "bd3b146eba45aad9ab6694ede439b27ca0d789616aa4e871f8bd7c6752895e14"
+      },
+      {
+        "label": "after-600-frames",
+        "phase": 75833,
+        "frame": 1198,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "bd3b146eba45aad9ab6694ede439b27ca0d789616aa4e871f8bd7c6752895e14"
+      }
+    ],
+    "save_phase": null,
+    "continue_phase": null
+  },
+  {
+    "case": "veylan",
+    "ok": false,
+    "error": "AssertionError((10434, 11017, 583))",
+    "observations": [
+      {
+        "label": "before",
+        "phase": 10434,
+        "frame": 599,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "baefafe9696851243e2b0f089dc3aaaebc346c1f74bfdedce4f8ff770efb5d24"
+      },
+      {
+        "label": "after-600-frames",
+        "phase": 11017,
+        "frame": 1182,
+        "menu": {
+          "0x106": 0
+        },
+        "palette_sha256": "baefafe9696851243e2b0f089dc3aaaebc346c1f74bfdedce4f8ff770efb5d24"
+      }
+    ],
+    "save_phase": null,
+    "continue_phase": null
+  },
+  {
+    "case": "veylan-lodging-day",
+    "ok": true,
+    "error": null,
+    "entry_phase": 30037,
+    "interior_phase": 30827,
+    "palette_sha256": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773"
+  },
+  {
+    "case": "veylan-lodging-night",
+    "ok": true,
+    "error": null,
+    "entry_phase": 90036,
+    "interior_phase": 90826,
+    "palette_sha256": "521bce90896fa3a8ae90d7ffd99060bc06f672bf40c7689791a30d7377b49773"
+  },
+  {
+    "case": "lodging-palette-day-night-control",
+    "ok": true
+  }
+]

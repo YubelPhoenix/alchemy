@@ -1,0 +1,293 @@
+{
+  "scenario": "refuge-sealed",
+  "rom_sha256": "a1c524f6b85839bebd2a8f7e8ec1fc64b1e6825d300241b28e9bb67864a9ceb4",
+  "elf_sha256": "25f1a375816af8561534bda2e274d10c8442a20c59d165ee696ca9902e7c1a20",
+  "scenario_sha256": "9cb5c609fb5b2d4e9fbbee8ef864af448dd34952f4eceacd045b9cab881ac24f",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn06",
+    "entrance": 1,
+    "xz": [
+      72,
+      104
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9b",
+      "0xb9c",
+      "0xb9d"
+    ],
+    "clear": [
+      "0xbae"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadCaerVarethIn06",
+          "actor_present": {
+            "8": true,
+            "9": false
+          },
+          "flags": {
+            "0xbae": 0
+          },
+          "coins": 100
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbae": 0
+        },
+        "scene": 301,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 72.0,
+        "y": 0.0,
+        "z": 104.0,
+        "facing": 49152,
+        "coins": 100,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_present": {
+        "8": [
+          72.0,
+          88.0
+        ],
+        "9": null
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "before"
+      },
+      "file": "before.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 301,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 740,
+        "x": 72.0,
+        "y": 0.0,
+        "z": 102.51190185546875,
+        "facing": 49152,
+        "coins": 100,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 280,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "keeper-need"
+      },
+      "file": "keeper-need.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 40,
+        "reject_menu": true,
+        "shots": true,
+        "pre": "RIGHT"
+      },
+      "presses": 5
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbae": 0
+          },
+          "coins": 100,
+          "actor_present": {
+            "9": false
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbae": 1
+        },
+        "scene": 301,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1109,
+        "x": 72.0,
+        "y": 0.0,
+        "z": 102.51190185546875,
+        "facing": 49152,
+        "coins": 70,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": false,
+      "actor_present": {
+        "9": null
+      },
+      "file": "FAIL-7.png",
+      "bad": [
+        "flag 0xbae != 0",
+        "coins=70 not in [100,100]"
+      ]
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round243/refuge-sealed.json",
+  "status": "failed",
+  "current_step": {
+    "index": 7,
+    "step": {
+      "expect": {
+        "flags": {
+          "0xbae": 0
+        },
+        "coins": 100,
+        "actor_present": {
+          "9": false
+        }
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 301,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1109,
+      "x": 72.0,
+      "y": 0.0,
+      "z": 102.51190185546875,
+      "facing": 49152,
+      "coins": 70,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 301,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 72.0,
+    "y": 0.0,
+    "z": 104.0,
+    "facing": 49152,
+    "coins": 100,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 6,
+    "state": {
+      "flags": {},
+      "scene": 301,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1109,
+      "x": 72.0,
+      "y": 0.0,
+      "z": 102.51190185546875,
+      "facing": 49152,
+      "coins": 70,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "expect: flag 0xbae != 0; coins=70 not in [100,100]"
+}

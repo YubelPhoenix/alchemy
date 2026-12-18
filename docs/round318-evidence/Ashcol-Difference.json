@@ -1,0 +1,93 @@
+{
+  "baseline_findings": 64,
+  "candidate_findings": 73,
+  "new_findings": [
+    [
+      "H1_blocked_but_same_art_walkable",
+      2,
+      26
+    ],
+    [
+      "H1_blocked_but_same_art_walkable",
+      2,
+      29
+    ],
+    [
+      "H1_blocked_but_same_art_walkable",
+      4,
+      4
+    ],
+    [
+      "H1_blocked_but_same_art_walkable",
+      7,
+      4
+    ],
+    [
+      "H1_blocked_but_same_art_walkable",
+      14,
+      31
+    ],
+    [
+      "H1_blocked_but_same_art_walkable",
+      20,
+      30
+    ],
+    [
+      "H1_blocked_but_same_art_walkable",
+      28,
+      25
+    ],
+    [
+      "H1_blocked_but_same_art_walkable",
+      31,
+      5
+    ],
+    [
+      "H1_blocked_but_same_art_walkable",
+      31,
+      25
+    ]
+  ],
+  "lost_findings": [],
+  "new_solid_cells": [
+    [
+      2,
+      26
+    ],
+    [
+      2,
+      29
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      14,
+      31
+    ],
+    [
+      20,
+      30
+    ],
+    [
+      28,
+      25
+    ],
+    [
+      31,
+      5
+    ],
+    [
+      31,
+      25
+    ]
+  ],
+  "unexpected_new_findings": [],
+  "native_status": "unverified",
+  "note": "Static difference by kind/cell only; no waivers and all findings retained."
+}

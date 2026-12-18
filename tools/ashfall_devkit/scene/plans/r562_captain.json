@@ -1,0 +1,135 @@
+{
+  "name": "Lalivero_WitnessAjaExecution",
+  "doc": "Approved Draft 2 section 4, dialogue and actor movement on first-visit main road. Native scene owns initial actor creation, impact presentation and cleanup.",
+  "scene": "SceneId_Lalivero",
+  "map": "Field_Map159",
+  "actors": [
+    "ACTOR_WEYARD_AJA",
+    "ACTOR_WEYARD_CAPTAIN",
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_GARET",
+    "ACTOR_MIA",
+    "ACTOR_AJA_GUARD_WEST",
+    "ACTOR_AJA_GUARD_EAST"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgWeyardCaptainSeal",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_WEYARD_CAPTAIN",
+      "msg": "MsgWeyardCaptainVoice",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgWeyardCaptainDifficulty",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        208,
+        416
+      ],
+      "speed": 2
+    },
+    {
+      "song": "SE_HEAVY_IMPACT"
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        216,
+        416
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_AJA_GUARD_WEST",
+      "to": [
+        232,
+        408
+      ]
+    },
+    {
+      "walk": "ACTOR_AJA_GUARD_EAST",
+      "to": [
+        232,
+        432
+      ]
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgWeyardCaptainGaret",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_AJA_GUARD_WEST",
+      "msg": "MsgWeyardCaptainSoldier",
+      "window": "above"
+    },
+    {
+      "walk": "ACTOR_MIA",
+      "to": [
+        208,
+        432
+      ]
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardCaptainMia",
+      "window": "above"
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        248,
+        440
+      ]
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        192,
+        440
+      ]
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        192,
+        432
+      ]
+    },
+    {
+      "say": "ACTOR_WEYARD_CAPTAIN",
+      "msg": "MsgWeyardCaptainLast",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgWeyardCaptainChoice",
+      "window": "above",
+      "portrait": "left"
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        216,
+        424
+      ]
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        104,
+        424
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+3141f5ee969e315b1afc55022b190af1d4b0f280554a3e20754c1609e4acca2d  /tmp/r328-kegare-candidate/out/tbs-en/tbs-en.gba
+05cd0e7e0fd724c4106546eebd7ebb27cc264a6d153cbf0525255cc673c66cef  /tmp/r328-kegare-candidate/out/tbs-en/tbs-en.elf

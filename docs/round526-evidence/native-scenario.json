@@ -1,0 +1,1180 @@
+{
+  "name": "R526 Dunrath inspection annex and existing connected writ route",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF1",
+    "entrance": 1,
+    "xz": [
+      392,
+      664
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb99",
+      "0xb9b",
+      "0xb9c",
+      "0xb9d"
+    ],
+    "clear": [
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3"
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF1",
+        "flags": {
+          "0xba0": 0,
+          "0xba1": 0,
+          "0xba2": 0,
+          "0xba3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "shot": "entrance"
+    },
+    {
+      "walk_to": [
+        424,
+        559
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "guard"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF1",
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 0,
+          "0xba2": 0,
+          "0xba3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "walk_to": [
+        472,
+        520
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "entry-east"
+    },
+    {
+      "walk_to": [
+        520,
+        520
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "annex-west"
+    },
+    {
+      "walk_to": [
+        552,
+        456
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "annex-north"
+    },
+    {
+      "walk_to": [
+        616,
+        488
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "annex-east"
+    },
+    {
+      "walk_to": [
+        568,
+        552
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "annex-south"
+    },
+    {
+      "walk_to": [
+        568,
+        584
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "southern-loop"
+    },
+    {
+      "walk_to": [
+        648,
+        584
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "east-corridor"
+    },
+    {
+      "walk_to": [
+        728,
+        584
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "east-turn"
+    },
+    {
+      "walk_to": [
+        728,
+        472
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "east-cell-south"
+    },
+    {
+      "walk_to": [
+        712,
+        440
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "east-cell-north"
+    },
+    {
+      "walk_to": [
+        728,
+        376
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "east-link"
+    },
+    {
+      "walk_to": [
+        728,
+        296
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "north-cell-east"
+    },
+    {
+      "walk_to": [
+        632,
+        280
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "north-cell-west"
+    },
+    {
+      "walk_to": [
+        696,
+        216
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "north-link"
+    },
+    {
+      "walk_to": [
+        696,
+        152
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "north-turn"
+    },
+    {
+      "walk_to": [
+        584,
+        152
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "north-hall"
+    },
+    {
+      "walk_to": [
+        488,
+        152
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "storage-east"
+    },
+    {
+      "walk_to": [
+        424,
+        120
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "storage-north"
+    },
+    {
+      "walk_to": [
+        424,
+        56
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "stair-approach"
+    },
+    {
+      "walk_to": [
+        424,
+        232
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "central-hall-north"
+    },
+    {
+      "walk_to": [
+        424,
+        312
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "central-hall-south"
+    },
+    {
+      "walk_to": [
+        360,
+        360
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "archive-east"
+    },
+    {
+      "walk_to": [
+        312,
+        376
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "archive-south"
+    },
+    {
+      "walk_to": [
+        264,
+        312
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "archive-north"
+    },
+    {
+      "walk_to": [
+        200,
+        360
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "west-hall"
+    },
+    {
+      "walk_to": [
+        120,
+        360
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "west-turn"
+    },
+    {
+      "walk_to": [
+        120,
+        408
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "west-storage"
+    },
+    {
+      "walk_to": [
+        104,
+        472
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "west-link"
+    },
+    {
+      "walk_to": [
+        104,
+        536
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "west-link-south"
+    },
+    {
+      "walk_to": [
+        120,
+        584
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "southwest-turn"
+    },
+    {
+      "walk_to": [
+        216,
+        584
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "southwest-hall"
+    },
+    {
+      "walk_to": [
+        328,
+        584
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "entry-west"
+    },
+    {
+      "walk_to": [
+        296,
+        472
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "west-archive-connector"
+    },
+    {
+      "walk_to": [
+        312,
+        520
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "west-entry-connector"
+    },
+    {
+      "walk_to": [
+        392,
+        616
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 200
+    },
+    {
+      "wait": 0.3
+    },
+    {
+      "shot": "entry-south"
+    },
+    {
+      "walk_to": [
+        424,
+        24
+      ],
+      "map": "fab_dunrath_citadel_f1",
+      "avoid": [
+        [
+          26,
+          33
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "until": {
+        "scene": "SceneId_NorthroadDunrathCitadelF2"
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.7,
+      "max": 12
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF2"
+      }
+    },
+    {
+      "shot": "floor1-to-2"
+    },
+    {
+      "walk_to": [
+        184,
+        223
+      ],
+      "map": "fab_dunrath_citadel_f2",
+      "avoid": [
+        [
+          11,
+          12
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "clerk"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF2",
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 0,
+          "0xba3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "walk_to": [
+        632,
+        24
+      ],
+      "map": "fab_dunrath_citadel_f2",
+      "avoid": [
+        [
+          11,
+          12
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "until": {
+        "scene": "SceneId_NorthroadDunrathCitadelF3"
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.7,
+      "max": 12
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF3"
+      }
+    },
+    {
+      "shot": "floor2-to-3"
+    },
+    {
+      "walk_to": [
+        120,
+        351
+      ],
+      "map": "fab_dunrath_citadel_f3",
+      "avoid": [
+        [
+          7,
+          20
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "captain"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF3",
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 1,
+          "0xba3": 1
+        },
+        "coins": 320
+      }
+    },
+    {
+      "shot": "record-earned"
+    },
+    {
+      "walk_to": [
+        120,
+        351
+      ],
+      "map": "fab_dunrath_citadel_f3",
+      "avoid": [
+        [
+          7,
+          20
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "captain-repeat"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF3",
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 1,
+          "0xba3": 1
+        },
+        "coins": 320
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xba0",
+          "0xba1",
+          "0xba2",
+          "0xba3"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF3",
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 1,
+          "0xba3": 1
+        },
+        "coins": 320
+      }
+    },
+    {
+      "shot": "persisted"
+    },
+    {
+      "walk_to": [
+        408,
+        672
+      ],
+      "map": "fab_dunrath_citadel_f3",
+      "avoid": [
+        [
+          7,
+          20
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "until": {
+        "scene": "SceneId_NorthroadDunrathCitadelF2"
+      },
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 0.7,
+      "max": 12
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF2"
+      }
+    },
+    {
+      "shot": "floor3-to-2"
+    },
+    {
+      "walk_to": [
+        408,
+        672
+      ],
+      "map": "fab_dunrath_citadel_f2",
+      "avoid": [
+        [
+          11,
+          12
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "until": {
+        "scene": "SceneId_NorthroadDunrathCitadelF1"
+      },
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 0.7,
+      "max": 12
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF1"
+      }
+    },
+    {
+      "shot": "floor2-to-1"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF1",
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 1,
+          "0xba3": 1
+        },
+        "coins": 320
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

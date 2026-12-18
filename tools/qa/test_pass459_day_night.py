@@ -95,18 +95,22 @@ class DayNight(unittest.TestCase):
     def test_live_palette_ownership(self):
         p=Path(self.tmp.name)
         src=LIGHTING.read_text()
-        fn=src[src.index('static unsigned AshfallBattle_GrasslandColor'):src.index('void AshfallBattle_LoadAmbient')]
-        (p/'live.c').write_text('typedef unsigned short u16;\n#include "ashfall_day_night.h"\n#include "night_backdrop_palettes.inc"\n'+fn)
+        fn=src[src.index('static unsigned AshfallBattle_GrasslandColor'):src.index('/* Appended to the battle-local EWRAM allocation')]
+        (p/'live.c').write_text('typedef unsigned short u16;\n#include "ashfall_day_night.h"\n#include "night_backdrop_palettes.inc"\n'+fn+'\nunsigned commit(const u16 *expected, const u16 *pending, u16 *source, u16 *visible) {return AshfallBattle_CommitPrepared(expected, pending, source, visible); }\nvoid batch(const u16 *day, u16 *dst, unsigned grade, unsigned start, unsigned end) {AshfallBattle_GrasslandBatch(day,dst,grade,start,end); }\n')
         subprocess.run(['cc','-shared','-fPIC','-O2','-I',str(HEADER.parent),'-I',str(BATTLE.parent),str(p/'live.c'),'-o',str(p/'live.so')],check=True)
         lib=ctypes.CDLL(str(p/'live.so'));arr=ctypes.c_ushort*128
         ptr=ctypes.POINTER(ctypes.c_ushort)
         lib.AshfallBattle_GrasslandPalette.argtypes=[ptr,ptr,ctypes.c_uint]
-        lib.AshfallBattle_GrasslandRefresh.argtypes=[ptr,ptr,ptr,ctypes.c_uint,ctypes.c_uint]
-        day=arr(*([0x7fff]*128)); source=arr(); visible=arr()
+        lib.commit.argtypes=[ptr,ptr,ptr,ptr]
+        lib.batch.argtypes=[ptr,ptr,ctypes.c_uint,ctypes.c_uint,ctypes.c_uint]
+        day=arr(*([0x7fff]*128)); source=arr(); visible=arr(); expected=arr(); pending=arr()
         lib.AshfallBattle_GrasslandPalette(day,source,128)
         self.assertEqual(list(source),art.sunset_palette_for('grassland'))
         visible[:]=source[:]
-        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,128,129),1)
+        expected[:]=source[:]
+        lib.AshfallBattle_GrasslandPalette(day,pending,129)
+        self.assertEqual(lib.commit(expected,pending,source,visible),0)
+        self.assertEqual(list(source),list(pending))
         self.assertEqual(list(source),list(visible))
         # Check the compiled mixer across every grade and actual source art.
         im=Image.open(art.ART/'grassland.png'); rgb=im.getpalette()
@@ -114,6 +118,9 @@ class DayNight(unittest.TestCase):
         samples=[]
         for grade in range(257):
             lib.AshfallBattle_GrasslandPalette(original,source,grade)
+            for start in range(0,128,32):
+                lib.batch(original,pending,grade,start,start+32)
+            self.assertEqual(list(source),list(pending))
             samples.append(list(source))
         self.assertEqual(samples[0],list(original))
         self.assertEqual(samples[128],art.sunset_palette_for('grassland'))
@@ -127,12 +134,18 @@ class DayNight(unittest.TestCase):
         lib.AshfallBattle_GrasslandPalette(day,source,129)
         visible[:]=source[:]
         # A spell may edit hardware or both source and hardware. Neither is ours.
+        expected[:]=source[:]
+        lib.AshfallBattle_GrasslandPalette(day,pending,130)
         visible[5]^=1;old=list(source);old_visible=list(visible)
-        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,129,130),0)
+        self.assertEqual(lib.commit(expected,pending,source,visible),2)
         self.assertEqual(list(source),old);self.assertEqual(list(visible),old_visible)
         source[5]=visible[5];old=list(source)
-        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,129,130),0)
+        self.assertEqual(lib.commit(expected,pending,source,visible),1)
         self.assertEqual(list(source),old)
+        source[:]=expected[:]; visible[:]=expected[:]
+        self.assertEqual(lib.commit(expected,pending,source,visible),0)
+        self.assertEqual(list(source),list(pending))
+        self.assertEqual(list(visible),list(pending))
         lib.AshfallBattle_GrasslandPalette(day,source,256)
         self.assertEqual(list(source),art.palette_for('grassland'))
     def test_sunset_art_palette_and_geometry(self):
@@ -155,11 +168,11 @@ class DayNight(unittest.TestCase):
                 p=art.palette_for(name);self.assertEqual(len(p),128)
                 self.assertTrue(all(0<=c<32768 for c in p))
                 self.assertNotEqual(night.getpalette(),im.getpalette())
-    def test_experimental_guard_and_pause_scope(self):
-        self.assertIn('#define ASHFALL_DAY_NIGHT 0',HEADER.read_text())
+    def test_default_enabled_and_pause_scope(self):
+        self.assertIn('#define ASHFALL_DAY_NIGHT 1',HEADER.read_text())
         s=FIELD.read_text();i=s.index('AshfallLighting_Tick(')
-        # Shared field guard now surrounds both the optional clock and the
-        # always-on local valley update. Clock itself must remain opt-in.
+        # Shared field guard protects the default-on clock and local valley
+        # update from menu, transition and scripted ownership.
         guard=s.rfind('if (actor && Field_CountRequests()',0,i)
         self.assertGreaterEqual(guard,0)
         self.assertIn('#if ASHFALL_DAY_NIGHT',s[guard:i])
@@ -190,21 +203,26 @@ class DayNight(unittest.TestCase):
         code=['typedef unsigned short u16; typedef short s16; typedef int s32;',
               '#define NULL ((void*)0)', '#define BATTLE_TYPE_NORMAL 0', '#define BATTLE_TYPE_SCRIPTED 3', '#define BATTLE_TYPE_NO_ESCAPE 2',
               '#include "ashfall_day_night.h"', '#include "night_backdrop_palettes.inc"',
-              'static char SceneId_WorldMap; static char otherScene;',
+              'static char SceneId_WorldMap; static char SceneId_LowerWorld; static char otherScene;',
               *['static char SceneId_'+n+';' for n in re.findall(r'&SceneId_(\w+)',HEADER.read_text())],
               'static struct {s16 returnScene; unsigned battleType,ashfallDayClock;} gSaveBlock;']
         code+=['static char ResourceId_'+name+';' for name in names]
         code+=[fn,'static char *resources[] = {'+', '.join('&ResourceId_'+name for name in names)+'};',
-               'void apply(int id,int world,int type,unsigned clock,u16 *p) {gSaveBlock.returnScene=(s16)(s32)(world==1?&SceneId_WorldMap:world==2?&SceneId_ObservatorySummit:&otherScene); gSaveBlock.battleType=type;gSaveBlock.ashfallDayClock=clock;AshfallBattle_ApplyNightPalette((s32)resources[id],p);}']
+               'void apply(int id,int world,int type,unsigned clock,u16 *p) {gSaveBlock.returnScene=(s16)(s32)(world==1?&SceneId_WorldMap:world==2?&SceneId_ObservatorySummit:world==3?&SceneId_LowerWorld:&otherScene); gSaveBlock.battleType=type;gSaveBlock.ashfallDayClock=clock;AshfallBattle_ApplyNightPalette((s32)resources[id],p);}']
         (p/'selector.c').write_text('\n'.join(code))
         subprocess.run(['cc','-shared','-fPIC','-O2','-Wno-pointer-to-int-cast','-I',str(HEADER.parent),'-I',str(BATTLE.parent),str(p/'selector.c'),'-o',str(p/'selector.so')],check=True)
         lib=ctypes.CDLL(str(p/'selector.so'));lib.apply.argtypes=[ctypes.c_int]*3+[ctypes.c_uint,ctypes.POINTER(ctypes.c_ushort)]
         for i in range(len(names)):
-            for world,kind,phase in [(1,0,75600),(1,0,10800),(0,0,75600),(1,3,75600),(2,0,75600),(2,0,10800),(2,3,75600),(1,0,70200),(2,0,70200),(0,0,70200),(2,3,70200),(2,2,75600),(2,4,75600),(2,5,75600)]:
+            for world,kind,phase in [(1,0,75600),(1,0,10800),(0,0,75600),(1,3,75600),(2,0,75600),(2,0,10800),(2,3,75600),(1,0,70200),(2,0,70200),(0,0,70200),(2,3,70200),(2,2,75600),(2,4,75600),(2,5,75600),(3,0,10800),(3,0,75600),(3,0,70200),(3,3,75600),(3,2,75600)]:
                 values=[0x7fff]*128;arr=(ctypes.c_ushort*128)(*values)
                 lib.apply(i,world,kind,TAG|phase,arr)
                 want=art.palette_for(table_names[i]) if i<len(table_names) and world and kind==0 and phase==75600 else values
                 if i<len(table_names) and world and kind==0 and phase==70200: want=art.sunset_palette_for(table_names[i])
+                if world==3 and kind==0 and i<len(table_names):
+                    want=art.palette_for(table_names[i])[:]
+                    if table_names[i]=='grassland':
+                        from grassland_sky import CELESTIAL
+                        for slot,(base,_,_) in CELESTIAL.items(): want[slot]=want[base]
                 self.assertEqual(list(arr),want,(i,world,kind,phase))
     def test_all_backgrounds_accounted_for(self):
         self.assertEqual(set(art.BIOMES)|set(art.PROTECTED),{p.stem for p in art.ART.glob("*.png")})

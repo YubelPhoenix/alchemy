@@ -1,12 +1,12 @@
 {
- "name": "Nythera rebuilt exterior: keeper door, in and back (reciprocal entrance 2)",
+ "name": "Nythera cliffside exterior: keeper door, in and back (reciprocal entrance 2)",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_NorthroadMoonlightVillage",
   "entrance": 2,
   "xz": [
-   184,
-   184
+   520,
+   280
   ],
   "flags": [
    "0x855",
@@ -23,8 +23,8 @@
    "expect": {
     "scene": "SceneId_NorthroadMoonlightVillage",
     "near": [
-     184,
-     184,
+     520,
+     280,
      4
     ]
    }
@@ -54,8 +54,8 @@
    "expect": {
     "scene": "SceneId_NorthroadMoonlightVillage",
     "near": [
-     184,
-     184,
+     520,
+     280,
      12
     ]
    }

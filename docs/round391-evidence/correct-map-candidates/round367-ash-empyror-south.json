@@ -1,0 +1,341 @@
+{
+  "name": "Altin_AshEmpyrorSouth",
+  "doc": "R367 continuation after Heart has left the R365 encounter. Empyror appears on east ledge; outer event owns control and sets witness.",
+  "actors": [
+    "ACTOR_WEYARD_ASH_ROAD",
+    "ACTOR_WEYARD_EMPYROR_ROAD",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "map": "Field_Map075",
+  "beats": [
+    {
+      "camera": [
+        408,
+        208
+      ]
+    },
+    {
+      "walk": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "to": [
+        464,
+        184
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "toward": "ACTOR_WEYARD_ASH_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "msg": "MsgAshEmpyrorAltinForecast",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_ROAD",
+      "toward": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_ROAD",
+      "msg": "MsgAshEmpyrorAltinAsh",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAshEmpyrorAltinIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "msg": "MsgAshEmpyrorAltinReply",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_ASH_ROAD",
+      "toward": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_ASH_ROAD",
+      "msg": "MsgAshEmpyrorAltinAshEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "dir": "EAST",
+      "frames": 8
+    },
+    {
+      "walk": "ACTOR_WEYARD_EMPYROR_ROAD",
+      "to": [
+        472,
+        184
+      ],
+      "speed": 1
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_WEYARD_ASH_ROAD": [
+        368,
+        184
+      ],
+      "ACTOR_WEYARD_EMPYROR_ROAD": [
+        472,
+        184
+      ],
+      "ACTOR_PARTY_LEADER": [
+        392,
+        208
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "3": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "5": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "7": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "9": [
+        280,
+        128,
+        536,
+        240
+      ],
+      "11": [
+        280,
+        128,
+        536,
+        240
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": [
+      408,
+      208
+    ],
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_WEYARD_ASH_ROAD": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_WEYARD_EMPYROR_ROAD": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "1": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_EMPYROR_ROAD"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "3": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_EMPYROR_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "5": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_EMPYROR_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "7": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_EMPYROR_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "9": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_EMPYROR_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "11": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_ASH_ROAD",
+          "ACTOR_WEYARD_EMPYROR_ROAD",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "13": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_EMPYROR_ROAD"
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  },
+  "scene": "SceneId_Altin"
+}

@@ -1,0 +1,131 @@
+{
+  "round": 237,
+  "base": "4b1d8d67546ce379a670fa69095ac362cb354f12",
+  "qa_commit": "d96f4dd0a98d39b20529895c11bd505ea6d0be3a",
+  "runtime_changes": false,
+  "fixture_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd",
+  "reports": {
+    "retry": {
+      "runner_ok": false,
+      "steps": 33,
+      "error": "expect: item 0xb4 changed by 0, wanted -1",
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "scenario_sha256": "d22f9d51c4bdca7c36a2f919e509f88e1536c4e0c6b2c4da3d9206e19de28491"
+    },
+    "retry2": {
+      "runner_ok": true,
+      "steps": 46,
+      "error": null,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "scenario_sha256": "e0e64a49214061843f5f7f7bd6701f7498b40d83924ccad3ff7245ccf497b7be",
+      "scenario": "tools/ashfall_devkit/runner/scenarios/pass459/round237/blade-retry.json",
+      "scenario_matches": true
+    },
+    "equip": {
+      "runner_ok": false,
+      "steps": 25,
+      "error": "save message still open",
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "scenario_sha256": "82dc476dae1277ec5b7f6a945d7c84aea9169c64269b41dc32e3c47bdccefd9b"
+    },
+    "equip2": {
+      "runner_ok": true,
+      "steps": 27,
+      "error": null,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "scenario_sha256": "57723653d6c5e69b2ac3eb73d4f1cb53839d76f8f8c3563c9616eca06208a590"
+    },
+    "equip3": {
+      "runner_ok": true,
+      "steps": 46,
+      "error": null,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "scenario_sha256": "43afc41c64175d04949d58ce39ad5dc5775278e4eec937a4aeb34183b2b903d2",
+      "readback_rejected": "Both saved inventory entries were 0x219; remove did not execute despite quantity assertion."
+    },
+    "equip4": {
+      "runner_ok": true,
+      "steps": 44,
+      "error": null,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "scenario_sha256": "002583894c8acfbbf438908e87b7dd062bd0f585575fd9e4f2392ff9d4f6b34d"
+    },
+    "equip-final": {
+      "runner_ok": true,
+      "steps": 54,
+      "error": null,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "scenario_sha256": "43e317bc8bd43099d7a27a38c176e9e0e1ed6421aa1d389d20611a42782dff7a",
+      "scenario": "tools/ashfall_devkit/runner/scenarios/pass459/round237/blade-equip.json",
+      "scenario_matches": true
+    }
+  },
+  "readback": {
+    "equipped": {
+      "sha256": "de341a2e14b35a5b2b16b706a8b93544135c43a4d7cba643b8837458d8336e15",
+      "inventory": [
+        537
+      ],
+      "level": 1,
+      "class_id": 200,
+      "attack": 160,
+      "defense": 8,
+      "agility": 13,
+      "base_attack": 18,
+      "base_defense": 8,
+      "base_agility": 12,
+      "flags": {
+        "0x919": 1,
+        "0x8f8": 1,
+        "0x8f9": 1
+      }
+    },
+    "removed": {
+      "sha256": "ea0973d9793655854108be283f2c3e2c76b5b2243c585879776c39418696e3d8",
+      "inventory": [
+        25
+      ],
+      "level": 1,
+      "class_id": 200,
+      "attack": 19,
+      "defense": 8,
+      "agility": 13,
+      "base_attack": 18,
+      "base_defense": 8,
+      "base_agility": 12,
+      "flags": {
+        "0x919": 1,
+        "0x8f8": 1,
+        "0x8f9": 1
+      }
+    },
+    "delta": {
+      "attack": 141,
+      "defense": 0,
+      "agility": 0
+    }
+  },
+  "forge_exit_codes": {
+    "map": 0,
+    "battle": 0,
+    "town": 0,
+    "event": 0,
+    "asset": 0,
+    "world": 0,
+    "ashcol": 1,
+    "quest": 0,
+    "ashcol-retry": 0,
+    "dun": 0,
+    "campaign": 0
+  },
+  "ashcol_static_findings": 32,
+  "battleforge_allocation_problems": [],
+  "focused_tests": "18 passed"
+}

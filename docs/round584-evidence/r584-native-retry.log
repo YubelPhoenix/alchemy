@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/tmp/r584-check.py", line 13, in <module>
+    r.make_save();r.start_session(r.save);r.continue_game();r.s.run(60);a=state('01-tunnel')
+                                                                          ~~~~~^^^^^^^^^^^^^
+  File "/tmp/r584-check.py", line 11, in state
+    st=r.snap(F);st['label']=label;r.rep['observations'].append(st);r.s.shot(root/(label+'.png'));r.write_report();print(label,st,flush=True);return st
+  File "/mnt/data/ashfall-r563/tools/ashfall_devkit/runner/ashfall_runner.py", line 322, in snap
+    st = s.state(flag_ids); return {k: v for k, v in st.items() if not k.startswith('_')}
+  File "/mnt/data/ashfall-r563/tools/ashfall_devkit/runner/ashfall_runner.py", line 209, in state
+    flags = s.read_flags_halted(flag_ids) if flag_ids else {}
+            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/mnt/data/ashfall-r563/tools/ashfall_devkit/runner/ashfall_runner.py", line 282, in read_flags_halted
+    if any(not 0 <= n <= 0xfff for n in ids):
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/ashfall-r563/tools/ashfall_devkit/runner/ashfall_runner.py", line 282, in <genexpr>
+    if any(not 0 <= n <= 0xfff for n in ids):
+               ^^^^^^^^^^^^^^^
+TypeError: '<=' not supported between instances of 'int' and 'str'

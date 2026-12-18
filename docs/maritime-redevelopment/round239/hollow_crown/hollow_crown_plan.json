@@ -1,0 +1,273 @@
+{
+  "id": "hollow_crown",
+  "owner": "gpt",
+  "note": "Local two-floor ruin; physical Reveal seal and Dunrath burial investigation. Public link held.",
+  "maps": [
+    "hollow_crown_f1.json",
+    "hollow_crown_f2.json"
+  ],
+  "scenes": {
+    "id": "hollow_crown",
+    "family": {
+      "prefix": "Northroad",
+      "scene_file": "games/tbs/src/scene/northroad.c",
+      "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+      "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+    },
+    "messages": {
+      "hollow_crown_entry_idle": "The stones are all we have left.",
+      "hollow_crown_key_idle": "Look beneath the royal crest.",
+      "hollow_crown_boss_idle": "The names have worn away."
+    },
+    "scenes": [
+      {
+        "name": "NorthroadHollowCrownF1",
+        "map": "hollow_crown_f1",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 600,
+            "z": 600,
+            "facing": "NORTH"
+          },
+          {
+            "id": 2,
+            "x": 120,
+            "z": 40,
+            "facing": "SOUTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 2,
+            "to": "NorthroadHollowCrownF2",
+            "entrance": 1
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE_CAP",
+            "x": 632,
+            "z": 440,
+            "say": "hollow_crown_entry_idle"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_APRON",
+            "x": 264,
+            "z": 360,
+            "say": "hollow_crown_key_idle"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadHollowCrownF2",
+        "map": "hollow_crown_f2",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 296,
+            "z": 600,
+            "facing": "NORTH"
+          },
+          {
+            "id": 2,
+            "x": 552,
+            "z": 200,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadHollowCrownF1",
+            "entrance": 2
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_STONE_STATUE",
+            "x": 552,
+            "z": 168,
+            "say": "hollow_crown_boss_idle"
+          }
+        ]
+      }
+    ]
+  },
+  "quest": {
+    "id": "hollow_crown",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "include_after": "quest_dunrath_records.inc",
+    "enter_hook": {
+      "file": "games/tbs/src/scene/northroad.c",
+      "after": "if (NORTHROAD_SCENE_IS(NorthroadHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }"
+    },
+    "flags": [
+      "learned",
+      "inscription",
+      "seal_open",
+      "proof"
+    ],
+    "messages": {
+      "locked": "No soldiers beyond this point. We buried enough people.",
+      "keeper": "The captain gave you the roster? My sons carried those coffins. Only one came home.",
+      "isaac_keeper": "Then the second burial was real?",
+      "keeper_reply": "I saw both processions. Ask the stonecarver in the west hall. She worked on the old seal.",
+      "keeper_again": "Find the stonecarver. The northern arch was sealed after the second burial.",
+      "carver_locked": "Who told you to come here?",
+      "carver": "They ordered me to cut the same name twice. When I refused, they sealed the lower shrine.",
+      "isaac_carver": "Can we get inside?",
+      "carver_reply": "The northern wall hides an arch. Use Reveal close to the crest. The stone remembers its shape.",
+      "carver_again": "Use Reveal before the sealed northern arch.",
+      "memorial_locked": "The inscription is too worn to make sense of it.",
+      "memorial": "Two crowns, one king. One borne beneath the earth. One laid upon the man who returned.",
+      "isaac_memorial": "Someone came back wearing his face?",
+      "memorial_end": "The last crown lies where the first kings sleep. Seek the Sepulcher of Kings.",
+      "memorial_again": "The first kings sleep in the Sepulcher."
+    },
+    "puzzles": {
+      "burial_seal": {
+        "kind": "reveal_hollow",
+        "table": "sNorthroadHollowCrownF1Triggers",
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "cells": [
+          7,
+          5,
+          2,
+          2
+        ],
+        "open_from": [
+          7,
+          3
+        ],
+        "flag": "seal_open",
+        "requires": "inscription"
+      }
+    },
+    "npcs": [
+      {
+        "name": "caretaker",
+        "table": "sNorthroadHollowCrownF1Triggers",
+        "actor": 8,
+        "when": [
+          {
+            "if": {
+              "flag": "learned"
+            },
+            "script": [
+              {
+                "say": "keeper_again"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "FLAG_DUNRATH_RECORDS_RECORD"
+            },
+            "script": [
+              {
+                "say": "keeper"
+              },
+              {
+                "say_leader": "isaac_keeper"
+              },
+              {
+                "say": "keeper_reply"
+              },
+              {
+                "set": "learned"
+              }
+            ]
+          }
+        ],
+        "script": [
+          {
+            "say": "locked"
+          }
+        ]
+      },
+      {
+        "name": "stonecarver",
+        "table": "sNorthroadHollowCrownF1Triggers",
+        "actor": 9,
+        "when": [
+          {
+            "if": {
+              "flag": "inscription"
+            },
+            "script": [
+              {
+                "say": "carver_again"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "learned"
+            },
+            "script": [
+              {
+                "say": "carver"
+              },
+              {
+                "say_leader": "isaac_carver"
+              },
+              {
+                "say": "carver_reply"
+              },
+              {
+                "set": "inscription"
+              }
+            ]
+          }
+        ],
+        "script": [
+          {
+            "say": "carver_locked"
+          }
+        ]
+      },
+      {
+        "name": "memorial",
+        "table": "sNorthroadHollowCrownF2Triggers",
+        "actor": 8,
+        "when": [
+          {
+            "if": {
+              "flag": "proof"
+            },
+            "script": [
+              {
+                "say": "memorial_again"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "seal_open"
+            },
+            "script": [
+              {
+                "say": "memorial"
+              },
+              {
+                "say_leader": "isaac_memorial"
+              },
+              {
+                "say": "memorial_end"
+              },
+              {
+                "set": "proof"
+              }
+            ]
+          }
+        ],
+        "script": [
+          {
+            "say": "memorial_locked"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+ADVISORY resource_371.elf: 30616/32768 bytes, 2152 bytes free
+ADVISORY resource_373.elf: 29504/32768 bytes, 3264 bytes free
+ADVISORY resource_39c.elf: 28908/32768 bytes, 3860 bytes free
+ADVISORY resource_3a8.elf: 30720/32768 bytes, 2048 bytes free
+WARNING resource_3b1.elf: 31956/32768 bytes, 812 bytes free
+ADVISORY resource_3bf.elf: 28828/32768 bytes, 3940 bytes free
+ADVISORY resource_3c8.elf: 30648/32768 bytes, 2120 bytes free
+ADVISORY resource_44f.elf: 30648/32768 bytes, 2120 bytes free
+WARNING  resource_3b1.elf     used=31956 free=  812 growth=+0 B
+ADVISORY resource_3a8.elf     used=30720 free= 2048 growth=+5032 B
+ADVISORY resource_3c8.elf     used=30648 free= 2120 growth=-140 B
+ADVISORY resource_44f.elf     used=30648 free= 2120 growth=new
+ADVISORY resource_371.elf     used=30616 free= 2152 growth=+1496 B
+ADVISORY resource_373.elf     used=29504 free= 3264 growth=+440 B
+ADVISORY resource_39c.elf     used=28908 free= 3860 growth=+212 B
+ADVISORY resource_3bf.elf     used=28828 free= 3940 growth=-1752 B
+OK       resource_468.elf     used=26728 free= 6040 growth=new
+OK       resource_3c9.elf     used=26504 free= 6264 growth=+0 B
+OK       resource_3b8.elf     used=26136 free= 6632 growth=+2268 B
+OK       resource_383.elf     used=25972 free= 6796 growth=+120 B
+OK       resource_3af.elf     used=23664 free= 9104 growth=+192 B
+OK       resource_3bc.elf     used=23624 free= 9144 growth=+0 B
+OK       resource_3a4.elf     used=23380 free= 9388 growth=+2288 B
+OK       resource_39e.elf     used=23112 free= 9656 growth=+1488 B
+OK       resource_372.elf     used=22540 free=10228 growth=-76 B
+OK       resource_3c6.elf     used=22328 free=10440 growth=+9264 B
+OK       resource_380.elf     used=20324 free=12444 growth=-12 B
+OK       resource_3bb.elf     used=19624 free=13144 growth=+0 B
+OK       resource_3bd.elf     used=19044 free=13724 growth=+340 B
+OK       resource_39f.elf     used=18872 free=13896 growth=+2400 B
+OK       resource_3ba.elf     used=18440 free=14328 growth=+0 B
+OK       resource_3d5.elf     used=18324 free=14444 growth=+10212 B
+OK       resource_399.elf     used=17124 free=15644 growth=+2792 B
+OK       resource_3a5.elf     used=16834 free=15934 growth=+2640 B
+OK       resource_3b9.elf     used=16824 free=15944 growth=+0 B
+OK       resource_378.elf     used=16784 free=15984 growth=+0 B
+OK       resource_3c4.elf     used=16764 free=16004 growth=+0 B
+OK       resource_3a0.elf     used=16560 free=16208 growth=+8984 B
+OK       resource_3c5.elf     used=16480 free=16288 growth=-908 B
+OK       resource_3a3.elf     used=16344 free=16424 growth=+6992 B
+OK       resource_374.elf     used=16084 free=16684 growth=+0 B
+OK       resource_3b2.elf     used=15972 free=16796 growth=+176 B
+OK       resource_3b5.elf     used=15568 free=17200 growth=+6184 B
+OK       resource_3c0.elf     used=15484 free=17284 growth=+7694 B
+OK       resource_381.elf     used=15068 free=17700 growth=+0 B
+OK       resource_3ae.elf     used=14848 free=17920 growth=+5120 B
+OK       resource_38f.elf     used=14844 free=17924 growth=+784 B
+OK       resource_3b3.elf     used=14140 free=18628 growth=+0 B
+OK       resource_391.elf     used=13212 free=19556 growth=+0 B
+OK       resource_39a.elf     used=13100 free=19668 growth=+0 B
+OK       resource_39d.elf     used=12836 free=19932 growth=-40 B
+OK       resource_37a.elf     used=12680 free=20088 growth=+148 B
+OK       resource_38d.elf     used=12464 free=20304 growth=+0 B
+OK       resource_39b.elf     used=12284 free=20484 growth=+0 B
+OK       resource_3b4.elf     used=12164 free=20604 growth=+0 B
+OK       resource_382.elf     used=11904 free=20864 growth=+536 B
+OK       resource_396.elf     used=11836 free=20932 growth=+96 B
+OK       resource_377.elf     used=11592 free=21176 growth=+0 B
+OK       resource_395.elf     used=11424 free=21344 growth=+1088 B
+OK       resource_37b.elf     used=11412 free=21356 growth=+144 B
+OK       resource_38b.elf     used=10820 free=21948 growth=+2168 B
+OK       resource_3ab.elf     used=10164 free=22604 growth=+612 B
+OK       resource_37f.elf     used= 9888 free=22880 growth=+0 B
+OK       resource_3a6.elf     used= 9872 free=22896 growth=+0 B
+OK       resource_3aa.elf     used= 9104 free=23664 growth=+340 B
+OK       resource_392.elf     used= 9040 free=23728 growth=+2080 B
+OK       resource_3a7.elf     used= 8844 free=23924 growth=+88 B
+OK       resource_376.elf     used= 8800 free=23968 growth=+0 B
+OK       resource_375.elf     used= 8784 free=23984 growth=+398 B
+OK       resource_3c7.elf     used= 8664 free=24104 growth=+0 B
+OK       resource_394.elf     used= 8576 free=24192 growth=+160 B
+OK       resource_3b7.elf     used= 8540 free=24228 growth=+32 B
+OK       resource_3be.elf     used= 8320 free=24448 growth=+748 B
+OK       resource_3cb.elf     used= 8020 free=24748 growth=+0 B
+OK       resource_424.elf     used= 7804 free=24964 growth=+704 B
+OK       resource_3ad.elf     used= 7756 free=25012 growth=+0 B
+OK       resource_3b6.elf     used= 7660 free=25108 growth=+0 B
+OK       resource_3a2.elf     used= 7648 free=25120 growth=+0 B
+OK       resource_3c3.elf     used= 7328 free=25440 growth=+2432 B
+OK       resource_3ca.elf     used= 7256 free=25512 growth=+0 B
+OK       resource_393.elf     used= 7008 free=25760 growth=+0 B
+OK       resource_44a.elf     used= 6896 free=25872 growth=new
+OK       resource_385.elf     used= 6880 free=25888 growth=+60 B
+OK       resource_3c1.elf     used= 6856 free=25912 growth=+4176 B
+OK       resource_3b0.elf     used= 6468 free=26300 growth=+0 B
+OK       resource_389.elf     used= 6384 free=26384 growth=+0 B
+OK       resource_370.elf     used= 6024 free=26744 growth=+0 B
+OK       resource_3ce.elf     used= 5772 free=26996 growth=+0 B
+OK       resource_387.elf     used= 5420 free=27348 growth=+44 B
+OK       resource_38e.elf     used= 5384 free=27384 growth=+1348 B
+OK       resource_3c2.elf     used= 5068 free=27700 growth=+0 B
+OK       resource_398.elf     used= 4760 free=28008 growth=+8 B
+OK       resource_3a9.elf     used= 4232 free=28536 growth=+368 B
+OK       resource_3ac.elf     used= 3784 free=28984 growth=+512 B
+OK       resource_379.elf     used= 3766 free=29002 growth=+0 B
+OK       resource_3a1.elf     used= 3704 free=29064 growth=+132 B
+OK       resource_38a.elf     used= 3592 free=29176 growth=+1012 B
+OK       resource_38c.elf     used= 3572 free=29196 growth=+0 B
+OK       resource_386.elf     used= 3216 free=29552 growth=+160 B
+OK       resource_3cd.elf     used= 2768 free=30000 growth=+0 B
+OK       resource_390.elf     used= 2404 free=30364 growth=+0 B
+OK       resource_36f.elf     used= 1912 free=30856 growth=+0 B
+OK       resource_397.elf     used= 1560 free=31208 growth=+0 B
+OK       resource_384.elf     used= 1232 free=31536 growth=+0 B
+OK       resource_3cc.elf     used=  672 free=32096 growth=+0 B
+OK       resource_388.elf     used=  500 free=32268 growth=+0 B
+OK       resource_37e.elf     used=  420 free=32348 growth=-112 B
+OK       resource_37d.elf     used=  376 free=32392 growth=+0 B
+OK       resource_37c.elf     used=  344 free=32424 growth=+0 B
+cdaf57f74adf63cf96e1073a76a232a4f1c87dc3e6bdb067b34e9fb31a498534  out/tbs-en/tbs-en.gba

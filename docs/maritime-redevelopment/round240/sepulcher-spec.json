@@ -1,0 +1,47 @@
+{
+  "id": "sepulcher",
+  "label": "Sepulcher",
+  "owner": "gpt",
+  "note": "Royal burial complex local-only, no public geography; generic battle not installed.",
+  "seed": 240,
+  "size": [
+    48,
+    40
+  ],
+  "library": "rift_crossbone",
+  "floors": 2,
+  "rooms": 5,
+  "loops": 1,
+  "family": {
+    "prefix": "Northroad",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+  },
+  "entry": {
+    "to": "SepulcherProvisionalWorldLink",
+    "entrance": 1
+  },
+  "battle": {
+    "zone": "ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD",
+    "slot": 0,
+    "formation": "FORMATION_GOMA_BRIDGE_GUARD",
+    "enemies": 3,
+    "return_scene": "SceneId_NorthroadDfGaolF2",
+    "return_entrance": 2
+  },
+  "reward": {
+    "coins": 120
+  },
+  "enter_hook": {
+    "file": "games/tbs/src/scene/northroad.c",
+    "after": "if (NORTHROAD_SCENE_IS(NorthroadHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }"
+  },
+  "hall": {
+    "maps": [
+      "map_191"
+    ],
+    "tileset": "map_191",
+    "stairs": false
+  }
+}

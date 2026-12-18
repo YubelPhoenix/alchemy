@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch, Mock
 import pytest
-from tactical_probe import decode_menu, committed, select, fight
+from tactical_probe import decode_menu, committed, select, fight, cure_or_attack
 
 
 def work(actor, icons, ability=0):
@@ -55,3 +55,24 @@ def test_wrong_actor_never_blind_confirms():
 def test_requires_explicit_plan():
     with pytest.raises(ValueError):
         fight(Mock(),Mock(),Path('.'),plan=None)
+
+
+def test_cure_policy_targets_living_wounded_member_and_respects_pp():
+    party = [dict(unit=0, hp=118, hp_max=118, pp=30),
+             dict(unit=1, hp=50, hp_max=101, pp=30)]
+    assert cure_or_attack({'party': party}, 0) == 'cure:1'
+    party[0]['hp'] = 35
+    assert cure_or_attack({'party': party}, 0) == 'cure:0'
+    party[0]['pp'] = 2
+    assert cure_or_attack({'party': party}, 0) == 'attack'
+    party[0]['hp'], party[0]['pp'], party[1]['hp'] = 118, 30, 0
+    assert cure_or_attack({'party': party}, 0) == 'attack'
+
+
+def test_paged_psynergy_cursor_readback():
+    raw = work(0, (1, 0, 1))
+    struct.pack_into('<ii', raw, 0x30, 2, 5)
+    struct.pack_into('<H', raw, 0x96 + 7 * 2, 90)
+    state = decode_menu(raw)
+    assert state['row'] + state['page'] == 7
+    assert state['abilities'][7] == 90

@@ -1,0 +1,617 @@
+{
+  "scenario": "R615 Heart gondowan-only",
+  "rom_sha256": "68bd8eb6ea6e827d696f904dafebd6bd0d9cc1e52ea4c0623ba174c2684859a6",
+  "elf_sha256": "e0f97e8dafa0fd3c8e10ef9d71f07f5ce9005d46faec416a54adc1c51d208ea2",
+  "scenario_sha256": "9a0a37289a94d0691777e0e398b9ac2c0ae74562b31cc57bf6238a49a9b80f73",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 1,
+    "xz": [
+      424,
+      1204
+    ],
+    "flags": [
+      "0x950",
+      "0xbe0"
+    ],
+    "clear": [
+      "0xa00",
+      "0xa01",
+      "0xa0e",
+      "0xa22",
+      "0x8dc"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x950": 1,
+            "0xa00": 0,
+            "0xa01": 0,
+            "0xa22": 0,
+            "0x8dc": 0,
+            "0xbe0": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8dc": 0,
+          "0x950": 1,
+          "0xa00": 0,
+          "0xa01": 0,
+          "0xa22": 0,
+          "0xbe0": 1
+        },
+        "scene": 165,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 630,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1204.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 815,
+        "ppMax": 145,
+        "hp": 815,
+        "pp": 145,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.35,
+        "wait": 0.6
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "facing": 49152,
+          "near": [
+            424,
+            1198,
+            8
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 165,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 687,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1190.4898986816406,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 815,
+        "ppMax": 145,
+        "hp": 815,
+        "pp": 145,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "hold": 0.25,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "heart-confrontation"
+      },
+      "file": "heart-confrontation.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xa0e": 1
+          },
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa0e": 1
+        },
+        "scene": 165,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 750,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1190.4898986816406,
+        "facing": 61056,
+        "coins": 0,
+        "hpMax": 815,
+        "ppMax": 145,
+        "hp": 815,
+        "pp": 145,
+        "talk_actor": 16,
+        "voice_sound": 268,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.55,
+        "max": 65,
+        "shots": true
+      },
+      "presses": 18
+    },
+    {
+      "i": 7,
+      "step": {
+        "wait": 3,
+        "shots": true
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "battle_checkpoint": "heart-formation"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 393,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "9": 1,
+              "84": 1,
+              "124": 1,
+              "151": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 0,
+            "level": 45,
+            "hp": 815,
+            "hp_max": 815,
+            "pp": 145,
+            "pp_max": 145,
+            "attack": 501,
+            "defense": 277,
+            "agility": 210,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "6": 1,
+              "82": 1,
+              "123": 1,
+              "152": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 1,
+            "level": 45,
+            "hp": 762,
+            "hp_max": 762,
+            "pp": 165,
+            "pp_max": 165,
+            "attack": 527,
+            "defense": 225,
+            "agility": 195,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "63": 1,
+              "112": 1,
+              "142": 1,
+              "170": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 2,
+            "level": 45,
+            "hp": 413,
+            "hp_max": 413,
+            "pp": 351,
+            "pp_max": 351,
+            "attack": 283,
+            "defense": 158,
+            "agility": 477,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "64": 1,
+              "113": 1,
+              "141": 1,
+              "171": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 3,
+            "level": 45,
+            "hp": 566,
+            "hp_max": 566,
+            "pp": 321,
+            "pp_max": 321,
+            "attack": 339,
+            "defense": 231,
+            "agility": 220,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 30,
+            "hp": 4400,
+            "hp_max": 4400,
+            "pp": 150,
+            "pp_max": 150,
+            "attack": 300,
+            "defense": 95,
+            "agility": 145,
+            "enemy_id": 177
+          }
+        ]
+      },
+      "file": "heart-formation.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "fight": {
+          "ending": "victory",
+          "max_seconds": 420,
+          "settle": 5,
+          "plan": [
+            "attack",
+            "attack",
+            "attack",
+            "attack"
+          ]
+        }
+      },
+      "battle": {
+        "ending": "victory",
+        "sequence_result": 1,
+        "formation": 393,
+        "seconds": 14.454,
+        "game_seconds": 223.317,
+        "result_before": 0,
+        "return_scene": 165
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "heart-aftermath-start"
+      },
+      "file": "heart-aftermath-start.png"
+    },
+    {
+      "i": 11,
+      "step": {
+        "until": {
+          "flags": {
+            "0xa01": 1,
+            "0xa00": 0
+          }
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.6,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 8
+    },
+    {
+      "i": 12,
+      "step": {
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "expect": {
+          "scene": "SceneId_SuhallaDesertSouth",
+          "flags": {
+            "0xa01": 1,
+            "0xa00": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa00": 0,
+          "0xa01": 1
+        },
+        "scene": 165,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 13762,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1192.0,
+        "facing": 60672,
+        "coins": 1800,
+        "hpMax": 815,
+        "ppMax": 145,
+        "hp": 469,
+        "pp": 145,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "shot": "heart-departed"
+      },
+      "file": "heart-departed.png"
+    },
+    {
+      "i": 15,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xa01",
+            "0xa00",
+            "0xbe0"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-15.png",
+      "file_saved": "save-done-15.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "d1979372e09da93372f2c8fb6fcab333333d87137cf06f0df4c04efb150b273f",
+        "after_sha256": "6c9ebf8bcb974db3d70256fda9e119bf0cdc465f72bae99f7c6cdb3a0f9dffbc",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              3,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              13,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "d1979372e09da93372f2c8fb6fcab333333d87137cf06f0df4c04efb150b273f"
+        },
+        "file": "native-save-15.sav"
+      },
+      "saved_file": {
+        "scene": 165,
+        "flags": {
+          "0xa01": 1,
+          "0xa00": 0,
+          "0xbe0": 1
+        },
+        "coins": 1800
+      }
+    },
+    {
+      "i": 16,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "6c9ebf8bcb974db3d70256fda9e119bf0cdc465f72bae99f7c6cdb3a0f9dffbc",
+      "state": {
+        "flags": {},
+        "scene": 165,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 633,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1192.0,
+        "facing": 60672,
+        "coins": 1800,
+        "hpMax": 815,
+        "ppMax": 145,
+        "hp": 469,
+        "pp": 145,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 17,
+      "step": {
+        "expect": {
+          "scene": "SceneId_SuhallaDesertSouth",
+          "flags": {
+            "0xa01": 1,
+            "0xa00": 0,
+            "0xbe0": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa00": 0,
+          "0xa01": 1,
+          "0xbe0": 1
+        },
+        "scene": 165,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 633,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1192.0,
+        "facing": 60672,
+        "coins": 1800,
+        "hpMax": 815,
+        "ppMax": 145,
+        "hp": 469,
+        "pp": 145,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "shot": "heart-continue"
+      },
+      "file": "heart-continue.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/ashfall-r612/docs/round615-evidence/gondowan-only-scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 165,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 582,
+    "x": 424.0,
+    "y": 0.0,
+    "z": 1204.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 815,
+    "ppMax": 145,
+    "hp": 815,
+    "pp": 145,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 18,
+    "state": {
+      "flags": {},
+      "scene": 165,
+      "entrance": 5,
+      "sequence_result": 1,
+      "frame": 633,
+      "x": 424.0,
+      "y": 0.0,
+      "z": 1192.0,
+      "facing": 60672,
+      "coins": 1800,
+      "hpMax": 815,
+      "ppMax": 145,
+      "hp": 469,
+      "pp": 145,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "09813a5de4dcc14c8e85fcc08165d5268a47b5fa6d28998af2c36aadf616fadc",
+    "inputs": 566
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "Round228 grate ground-layer walkover",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      72,
+      424
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f",
+      "0xb92",
+      "0xb93"
+    ],
+    "clear": [
+      "0xb9f"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "near": [
+          72,
+          424,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "walk_to": [
+        88,
+        424
+      ],
+      "tol": 2,
+      "budget": 35
+    },
+    {
+      "expect": {
+        "near": [
+          88,
+          424,
+          2
+        ],
+        "scene": "SceneId_GaolServiceLower"
+      }
+    },
+    {
+      "shot": "standing-on-detail"
+    },
+    {
+      "walk_to": [
+        120,
+        424
+      ],
+      "tol": 3,
+      "budget": 45
+    },
+    {
+      "expect": {
+        "near": [
+          120,
+          424,
+          3
+        ],
+        "scene": "SceneId_GaolServiceLower"
+      }
+    },
+    {
+      "shot": "passed-detail"
+    }
+  ]
+}

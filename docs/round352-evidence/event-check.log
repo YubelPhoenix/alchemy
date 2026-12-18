@@ -1,0 +1,16 @@
+   0.0s  camera pans to [248, 336]
+   0.0s  face ACTOR_TOLBI_SARAH toward=ACTOR_TOLBI_BURGUNDY frames=8
+   0.0s  face ACTOR_TOLBI_BURGUNDY toward=ACTOR_TOLBI_SARAH frames=8
+   0.0s  ACTOR_TOLBI_SARAH says MsgJezeraSarahAsk
+   2.5s  ACTOR_TOLBI_BURGUNDY says MsgJezeraSarahScorn
+   5.0s  face ACTOR_PARTY_LEADER toward=ACTOR_TOLBI_BURGUNDY frames=8
+   5.0s  ACTOR_PARTY_LEADER says MsgJezeraSarahIsaac
+   7.5s  face ACTOR_TOLBI_BURGUNDY toward=ACTOR_PARTY_LEADER frames=8
+   7.5s  ACTOR_TOLBI_BURGUNDY says MsgJezeraSarahReply
+  10.0s  ACTOR_TOLBI_SARAH says MsgJezeraSarahDismiss
+  12.5s  face ACTOR_PARTY_LEADER toward=ACTOR_TOLBI_SARAH frames=8
+  12.5s  ACTOR_PARTY_LEADER says MsgJezeraSarahIsaacChoice
+  15.0s  ACTOR_TOLBI_BURGUNDY says MsgJezeraSarahLast
+  17.5s  face ACTOR_TOLBI_SARAH dir=SOUTH
+  17.5s  camera back to the leader
+about 17.5 s; ok

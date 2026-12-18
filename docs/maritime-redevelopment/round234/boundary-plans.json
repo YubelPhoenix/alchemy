@@ -1,0 +1,932 @@
+[
+  {
+    "name": "f1-18-19-S",
+    "map": "Field_FabDunrathCitadelF1",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF1",
+      "entrance": 1,
+      "xz": [
+        296,
+        312
+      ]
+    },
+    "probes": [
+      {
+        "name": "f1-18-19-S",
+        "from": [
+          18,
+          19
+        ],
+        "dir": "S",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f1-18-21-N",
+    "map": "Field_FabDunrathCitadelF1",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF1",
+      "entrance": 1,
+      "xz": [
+        296,
+        344
+      ]
+    },
+    "probes": [
+      {
+        "name": "f1-18-21-N",
+        "from": [
+          18,
+          21
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f1-19-20-W",
+    "map": "Field_FabDunrathCitadelF1",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF1",
+      "entrance": 1,
+      "xz": [
+        312,
+        328
+      ]
+    },
+    "probes": [
+      {
+        "name": "f1-19-20-W",
+        "from": [
+          19,
+          20
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f1-23-10-W",
+    "map": "Field_FabDunrathCitadelF1",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF1",
+      "entrance": 1,
+      "xz": [
+        376,
+        168
+      ]
+    },
+    "probes": [
+      {
+        "name": "f1-23-10-W",
+        "from": [
+          23,
+          10
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f1-26-3-W",
+    "map": "Field_FabDunrathCitadelF1",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF1",
+      "entrance": 1,
+      "xz": [
+        424,
+        56
+      ]
+    },
+    "probes": [
+      {
+        "name": "f1-26-3-W",
+        "from": [
+          26,
+          3
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f1-30-8-N",
+    "map": "Field_FabDunrathCitadelF1",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF1",
+      "entrance": 1,
+      "xz": [
+        488,
+        136
+      ]
+    },
+    "probes": [
+      {
+        "name": "f1-30-8-N",
+        "from": [
+          30,
+          8
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f1-39-8-N",
+    "map": "Field_FabDunrathCitadelF1",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF1",
+      "entrance": 1,
+      "xz": [
+        632,
+        136
+      ]
+    },
+    "probes": [
+      {
+        "name": "f1-39-8-N",
+        "from": [
+          39,
+          8
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f1-44-12-E",
+    "map": "Field_FabDunrathCitadelF1",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF1",
+      "entrance": 1,
+      "xz": [
+        712,
+        200
+      ]
+    },
+    "probes": [
+      {
+        "name": "f1-44-12-E",
+        "from": [
+          44,
+          12
+        ],
+        "dir": "E",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-8-10-W",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        136,
+        168
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-8-10-W",
+        "from": [
+          8,
+          10
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-8-31-S",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        136,
+        504
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-8-31-S",
+        "from": [
+          8,
+          31
+        ],
+        "dir": "S",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-8-33-N",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        136,
+        536
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-8-33-N",
+        "from": [
+          8,
+          33
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-9-32-W",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        152,
+        520
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-9-32-W",
+        "from": [
+          9,
+          32
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-13-14-E",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        216,
+        232
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-13-14-E",
+        "from": [
+          13,
+          14
+        ],
+        "dir": "E",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-36-9-W",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        584,
+        152
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-36-9-W",
+        "from": [
+          36,
+          9
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-39-3-W",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        632,
+        56
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-39-3-W",
+        "from": [
+          39,
+          3
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-39-8-S",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        632,
+        136
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-39-8-S",
+        "from": [
+          39,
+          8
+        ],
+        "dir": "S",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-39-10-N",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        632,
+        168
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-39-10-N",
+        "from": [
+          39,
+          10
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-40-9-W",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        648,
+        152
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-40-9-W",
+        "from": [
+          40,
+          9
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f2-40-14-E",
+    "map": "Field_FabDunrathCitadelF2",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF2",
+      "entrance": 1,
+      "xz": [
+        648,
+        232
+      ]
+    },
+    "probes": [
+      {
+        "name": "f2-40-14-E",
+        "from": [
+          40,
+          14
+        ],
+        "dir": "E",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-3-18-W",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        56,
+        296
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-3-18-W",
+        "from": [
+          3,
+          18
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-10-33-S",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        168,
+        536
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-10-33-S",
+        "from": [
+          10,
+          33
+        ],
+        "dir": "S",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-10-35-N",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        168,
+        568
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-10-35-N",
+        "from": [
+          10,
+          35
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-11-34-W",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        184,
+        552
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-11-34-W",
+        "from": [
+          11,
+          34
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-17-18-E",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        280,
+        296
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-17-18-E",
+        "from": [
+          17,
+          18
+        ],
+        "dir": "E",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-20-18-S",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        328,
+        296
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-20-18-S",
+        "from": [
+          20,
+          18
+        ],
+        "dir": "S",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-20-20-N",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        328,
+        328
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-20-20-N",
+        "from": [
+          20,
+          20
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-21-19-W",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        344,
+        312
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-21-19-W",
+        "from": [
+          21,
+          19
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-24-20-N",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        392,
+        328
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-24-20-N",
+        "from": [
+          24,
+          20
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-31-16-W",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        504,
+        264
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-31-16-W",
+        "from": [
+          31,
+          16
+        ],
+        "dir": "W",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  },
+  {
+    "name": "f3-38-18-N",
+    "map": "Field_FabDunrathCitadelF3",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadDunrathCitadelF3",
+      "entrance": 1,
+      "xz": [
+        616,
+        296
+      ]
+    },
+    "probes": [
+      {
+        "name": "f3-38-18-N",
+        "from": [
+          38,
+          18
+        ],
+        "dir": "N",
+        "expect": "blocked",
+        "note": "wall or repaired desk"
+      }
+    ],
+    "limits": {
+      "total_s": 25,
+      "probe_s": 15,
+      "presses": 8
+    },
+    "base_save": "/tmp/r219-evidence/fixture/native-save-13.sav"
+  }
+]

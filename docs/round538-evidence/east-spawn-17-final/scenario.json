@@ -1,0 +1,33 @@
+{
+  "name": "R538 authored east spawn 17",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LunpaFortressGroundFloor",
+    "entrance": 17,
+    "xz": [
+      888,
+      520
+    ],
+    "flags": [
+      "0x35b",
+      "0x35c"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LunpaFortressGroundFloor",
+        "entrance": 17,
+        "flags": {
+          "0x35b": 1
+        }
+      }
+    },
+    {
+      "shot": "entry"
+    }
+  ]
+}

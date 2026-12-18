@@ -1,0 +1,21 @@
+# Round 311 — Isolated native benchmark scenes
+
+Base `2689d6e374e8e4d433c2c388e64ea3117c98719e`. Production gameplay tree `6035e1b89aa7836903e2976dcd7ac11c5a0f9f29` remains unchanged. No main merge, push, production install, player save or mandatory campaign action. The benchmark is not accepted visually.
+
+## Implementation and evidence
+- R310-specific `detached_scene_benchmark.py` checks the external shadow's map registration, exact source and grid fingerprints, and production path separation before staging four shadow-only source files. Appends scene IDs 312–314 with map rows 297–299; uses the existing Gaol ABI with early diagnostic-only table returns, initialized game defaults and a direct diagnostic boot. Existing scene rows, map art, map grids and original scene behavior branches are not changed by the script. It does not populate resident actors, register house interiors, implement gates/quests or expose normal campaign access. Production `games/` remains frozen. Source-staged diagnostic boot is NOT natural play or a saved-player fixture.
+- Compiled the detached diagnostic using the original offline compiler. First invocation timed out; resumed build completed and linked. Diagnostic ROM SHA256 `799c924a99fbd81bb958d4a5a9783b4c89455dc77336822ca9295e9086d159ef`, ELF `b7bd76855e784f7d76a9b119da0f9bb7734de8806b124f9708b61eea10d96c1e`. Not a clean build. Production ROM/ELF unchanged (`7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094`, `3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9`).
+- Actual Campaignforge headless mGBA driver plus collision-aware pathing, ordinary key input and read-only RAM. Two initial 11-checkpoint runs passed. Extended two independent 13-checkpoint runs (A/B in final evidence) passed with identical controller timelines, frames, PNG fingerprints and actor coordinates. Four scene transitions: floor1 to town, town to floor1, floor1 to floor2, floor2 to floor1. Five selected collision checks: dungeon cardinal and diagonal wall, town wall, floor2 crate and desk. Native actor height remains zero on tested flat routes. Floor1 north and floor2 interior reached, no teleport, no save injection. All selected steps are diagnostic. Native furniture appears faint, matching the prior blend concern; settlement still barren. These scoped checks do not certify every wall, prop, entrance, NPC or blend state.
+- Actual Ashcol audits against exact registered row labels: floor1 8 candidates, floor2 8, town 64; 80 retained. Initial folder alias invocation failed, then actual row-label runs passed execution. No candidate waived on basis of this limited movement suite. All 120 planned floor-specific probes are not certified; two targeted furniture checks are separate. No migration, Save/Continue, actor occlusion, quest, battle or full CI run. Final focused tests 39/39; four new staging guard cases. Tracker freshness check completed.
+
+## Reproduction
+With the R310 detached registration restored, use the actual pinned offline build kit. Stage once, in external shadow only:
+```
+python tools/ashfall_devkit/map_factory/detached_scene_benchmark.py /tmp/r310/registration-v2/shadow
+JOBS=12 bash /tmp/r267-kit/build-local.sh /tmp/r310/registration-v2/shadow /tmp/r267-kit/tools
+```
+Then run `tools/ashfall_devkit/runner/detached_scene_probe.py --shadow ... --out <new external folder> --nm <pinned arm-none-eabi-nm> --host <pinned mgba_host> --rom-hash <actual diagnostic hash> --elf-hash <actual diagnostic hash>` twice. Compare steps, timeline and frame hashes. Never distribute raw ROM, ELF, save or savestate. Audit via `python tools/qa/collision/ashcol.py --root <shadow> audit Field_FabDfFurnishedReviewF1 --json <output>` and analogous F2/Town labels. Final test invocation:
+```
+PYTHONPATH=tools/qa/map_graphics:tools/qa/collision python -m pytest -q tools/ashfall_devkit/map_factory/test_detached_scene_benchmark.py tools/ashfall_devkit/map_factory/test_detached_registration.py tools/ashfall_devkit/test_native_scenario.py
+```
+Next R312: scoped diagnostic narrative, quest and combat integration. R313 persistence on fresh diagnostic state, not user save. Keep R315 conditional; remaining architecture and native coverage defects visible.

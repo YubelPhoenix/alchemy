@@ -1,0 +1,35 @@
+{
+  "name": "SuhallaGate_AshFraming",
+  "scene": "SceneId_SuhallaGateCheckpoint",
+  "map": "Field_Map152",
+  "actors": [
+    "ACTOR_ASH_JENNA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        176,
+        428
+      ]
+    },
+    {
+      "say": "ACTOR_ASH_JENNA",
+      "msg": "MsgDarkAshGateGreet",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAshGateTestimonyIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_ASH_JENNA",
+      "msg": "MsgWeyardAshGateTestimonyReply",
+      "window": "bottom",
+      "portrait": "right"
+    }
+  ]
+}

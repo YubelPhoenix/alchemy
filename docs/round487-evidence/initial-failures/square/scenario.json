@@ -1,0 +1,73 @@
+{
+  "name": "R487 elevated square exchange",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      136,
+      140
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "dialogue": "open",
+        "talk_actor": 16
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "second"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "dialogue": "closed",
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "released"
+    }
+  ]
+}

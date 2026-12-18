@@ -1,0 +1,137 @@
+{
+  "name": "round257-warden-low-level-defeat",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3"
+    ],
+    "clear": [
+      "0xce4",
+      "0xce5",
+      "0xce6",
+      "0x3"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "gate-before"
+    },
+    {
+      "walk_to": [
+        376,
+        104
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "archive-reached"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "shot": "guardian-offer"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 410,
+        "flags": {
+          "0xce4": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.05,
+      "wait": 0.12,
+      "max": 160
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 90,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "scene": 8,
+        "entrance": 16,
+        "sequence_result": -1,
+        "flags": {
+          "0xce0": 1,
+          "0xce1": 1,
+          "0xce2": 1,
+          "0xce3": 1,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xce0",
+          "0xce1",
+          "0xce2",
+          "0xce3",
+          "0xce4",
+          "0xce5",
+          "0xce6"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": 8,
+        "flags": {
+          "0xce0": 1,
+          "0xce1": 1,
+          "0xce2": 1,
+          "0xce3": 1,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "shot": "continue-after-defeat"
+    }
+  ],
+  "note": "Deliberately weak solo diagnostic; rite flags seeded. No natural progression or representative balance."
+}

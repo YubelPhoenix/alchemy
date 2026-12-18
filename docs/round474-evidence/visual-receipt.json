@@ -1,0 +1,17 @@
+{
+  "native_replay_frames": 106,
+  "frame_range": [
+    3234,
+    4075
+  ],
+  "sample_every_frames": 8,
+  "changed_native_pixels": 347,
+  "changed_bbox": [
+    60,
+    68,
+    185,
+    124
+  ],
+  "rom_sha256": "11fc447920dc0ff409bf5b18ae6b02422c1d4bf51968f6bce101b7f09b966cc2",
+  "elf_sha256": "e490642328fcae40d8fa60ece2241820e325e8b8e433479160ae868e5d549bbe"
+}

@@ -1,0 +1,487 @@
+{
+  "scenario": "R493 civic-stairs",
+  "rom_sha256": "5c3e28743964f37d1ddfae7a5b63a6ff01211363156a9ce8c1b34ed9a74eabe3",
+  "elf_sha256": "79f87a558f498119f3d6b6615e9467a4dd2bea4d51674689564c41068e487457",
+  "scenario_sha256": "e306282b256ea1c08f3c40df004aba15373927833c10290c120cbeaf98d3a771",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "xz": [
+      120,
+      232
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "height": [
+            0,
+            2
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "lower-landing"
+      },
+      "file": "lower-landing.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          120,
+          184
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 736,
+        "x": 120.0,
+        "y": 16.0,
+        "z": 186.1346435546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          120,
+          232
+        ],
+        [
+          231,
+          120,
+          207
+        ],
+        [
+          231,
+          120,
+          191
+        ],
+        [
+          231,
+          120,
+          188
+        ],
+        [
+          231,
+          120,
+          186
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "height": [
+            14,
+            18
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 736,
+        "x": 120.0,
+        "y": 16.0,
+        "z": 186.1346435546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "upper-court"
+      },
+      "file": "upper-court.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "walk_to": [
+          88,
+          184
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 806,
+        "x": 90.48863220214844,
+        "y": 16.0,
+        "z": 186.1346435546875,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          120,
+          186
+        ],
+        [
+          231,
+          97,
+          186
+        ],
+        [
+          231,
+          92,
+          186
+        ],
+        [
+          231,
+          90,
+          186
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "height": [
+            14,
+            18
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 806,
+        "x": 90.48863220214844,
+        "y": 16.0,
+        "z": 186.1346435546875,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "upper-west"
+      },
+      "file": "upper-west.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "walk_to": [
+          120,
+          184
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 874,
+        "x": 117.99354553222656,
+        "y": 16.0,
+        "z": 186.1346435546875,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          90,
+          186
+        ],
+        [
+          231,
+          111,
+          186
+        ],
+        [
+          231,
+          117,
+          186
+        ],
+        [
+          231,
+          118,
+          186
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          120,
+          232
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_Blackmere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 997,
+        "x": 117.99354553222656,
+        "y": 0.0,
+        "z": 230.04278564453125,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          231,
+          118,
+          186
+        ],
+        [
+          231,
+          118,
+          215
+        ],
+        [
+          231,
+          118,
+          221
+        ],
+        [
+          231,
+          118,
+          225
+        ],
+        [
+          231,
+          118,
+          229
+        ],
+        [
+          231,
+          118,
+          230
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "expect": {
+          "height": [
+            0,
+            2
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 997,
+        "x": 117.99354553222656,
+        "y": 0.0,
+        "z": 230.04278564453125,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "returned"
+      },
+      "file": "returned.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round493/native/civic-stairs/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 231,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 120.0,
+    "y": 0.0,
+    "z": 232.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 11,
+    "state": {
+      "flags": {},
+      "scene": 231,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 997,
+      "x": 117.99354553222656,
+      "y": 0.0,
+      "z": 230.04278564453125,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "75fe9a6856e9db81758bb3e27857d9fc5ccbf2e84a2c12c747bb305edd93a118",
+    "inputs": 62
+  }
+}

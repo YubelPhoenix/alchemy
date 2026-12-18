@@ -1,0 +1,47 @@
+{
+  "id": "sepulcher-of-kings",
+  "name": "Sepulcher of Kings — Varethia",
+  "group": "Dungeons",
+  "tracker_known": "Proposed royal burial complex for older culture, traditions and Alchemy/convergence discoveries. No installed runtime source identified.; R240 installs two 48×40 native burial floors (295–296), five rooms/one loop each, dual inscription prerequisite in either order, two physical gates, aligned Force counterweight, first-crown oath and one Psy Crystal. Five exact-build diagnostic scenarios, 95 steps; repeat/reward persistence, full bag refusal and both transitions. Zero static Ashcol findings; no guardian, public access or visual acceptance.",
+  "tracker_next": "Preserve both floors, six earned flags, counterweight and royal oath. Develop distinct royal architecture, guardian/reward balance, meaningful additional exploration and succession court return; coordinate reciprocal world access and icon with Claude. Natural regional progression, earned Force, full bag recovery and visual approval remain open.",
+  "purpose": "Royal burial complex and ancient oath; explore the relationship between the succession and a guarded threshold.",
+  "player_objective": "Bring Hollow Crown proof, read both inscriptions, open descent, operate Force counterweight, examine first-crown memorial.",
+  "why_the_party_visits": "Hollow Crown memorial points to the first kings.",
+  "entrances": "Two local floors, reciprocal F1 north/F2 south; public approach capped.",
+  "exits": "Local reciprocal floor transition, public access held.",
+  "required_progression": "Hollow Crown 0xba7 -> 0xba8 and 0xba9 in either order -> 0xbaa descent -> 0xbab weight -> 0xbac oath -> 0xbad reward.",
+  "quest_and_puzzle_dependencies": "Two physical 2×2 gates; dual inscriptions and aligned Force counterweight, state restored on entry.",
+  "npc_interactions": "Two epitaph monuments, stone weight, and first-crown memorial; Isaac participates.",
+  "encounters": "No combat installed. Guardian and encounters open.",
+  "rewards": "One Psy Crystal, separate proof and reward flags; full inventory refusal verified, free-slot retry open.",
+  "environmental_animations": "Native Force cast and state changes; dedicated ambient effects open.",
+  "narrative_connections": "Consumes Hollow Crown proof; ancient oath, no culprit or returned king identity revealed. Court return and public links open.",
+  "persistence": "Native local Save/Continue, item and actor/gate state and return verified.",
+  "architecture_review": "Two five-room looped 48×40 floors; sparse repeated Crossbone masonry, tall memorial sprite, no unique crown art. Author review open.",
+  "native_tests": [
+    {
+      "test": "Earned regional arrival-to-completion and Save/Continue",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "R240 connected 51-step route and four controls, 95 native diagnostic steps",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-round240-sepulcher.md"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "Full author visual approval pending; installed/candidate status as recorded above.",
+      "status": "open",
+      "evidence": "docs/ashfall-round219-varethia.md"
+    },
+    {
+      "finding": "Sparse repeated architecture, tall monuments, dedicated crown art and guardian remain open.",
+      "status": "open",
+      "evidence": "docs/ashfall-round240-sepulcher.md"
+    }
+  ]
+}

@@ -150,8 +150,8 @@ if len(icons) <= 69 or icons[69] != "ICON_69":
 # overflow the enemy sprite cache before the runtime sees a frame.
 aja = Image.open(GFX / "monster/aja.png")
 aja_anim = GFX / "sprite/spr_493.tsv"
-if aja.mode != "P" or aja.size != (64, 34 * 64):
-    fail("Aja must retain the approved 34 indexed 64x64 frame slots")
+if aja.mode != "P" or aja.size != (64, 36 * 64):
+    fail("Aja must retain the approved 36 indexed 64x64 frame slots")
 else:
     shared = Image.open(ROOT / "games/tbs/src/system/memory/basic.png").getpalette()[:672]
     if aja.getpalette()[:672] != shared or max(aja.tobytes()) > 223:
@@ -173,7 +173,8 @@ else:
                     run += 1
                 i += run
             decoded_size += 1
-        if n % 2 == 0 and n != 4:
+        # Standing, cast, damage and slash poses have their own backs; the run and spin do not.
+        if n in (2, 28, 30, 32, 34):
             paired = aja.crop((0, (n + 1) * 64, 64, (n + 2) * 64)).tobytes()
             if pixels != paired:
                 fail(f"Aja frames {n}/{n+1} must be identical")

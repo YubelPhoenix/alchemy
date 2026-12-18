@@ -1,0 +1,38 @@
+{
+  "name": "observatory-dormant-control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryAscent",
+    "entrance": 1,
+    "xz": [
+      392,
+      232
+    ],
+    "flags": [
+      "0xcea",
+      "0x901"
+    ],
+    "clear": [
+      "0xb94",
+      "0xbd5",
+      "0x21"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xb94": 0
+        },
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "dormant-floor"
+    }
+  ]
+}

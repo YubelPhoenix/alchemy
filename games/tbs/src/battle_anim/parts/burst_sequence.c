@@ -11,6 +11,11 @@
 /// Abilities: Gust (BATTLE_ANIM_GUST); Rapid Smash, Sonic Smash, Slice
 /// (BATTLE_ANIM_RAPID_SMASH).
 void BattleAnim_RunGust(struct BattleAnimArgs *args) {
+  if (args->kind == BATTLE_ANIM_GUST &&
+      args->variant == ANIM_VARIANT_HEALING_GUST) {
+    BattleAnim_RunBurstSequence(args, BURST_SEQUENCE_GUST_DOUBLE);
+    return;
+  }
   if (args->variant == ANIM_VARIANT_BASIC) {
     BattleAnim_RunBurstSequence(args, BURST_SEQUENCE_GUST);
     return;
@@ -124,6 +129,8 @@ void BattleAnim_RunBurstSequence(struct BattleAnimArgs *args, s32 mode) {
   s32 col;
   s32 i;
   s32 j;
+  s32 healing = args->kind == BATTLE_ANIM_GUST &&
+                args->variant == ANIM_VARIANT_HEALING_GUST;
 
   work = *(gHeapSlots + HEAP_SLOT_BATTLE_ANIM);
   canvas = *(gHeapSlots + HEAP_SLOT_BATTLE_CANVAS);
@@ -198,11 +205,14 @@ void BattleAnim_RunBurstSequence(struct BattleAnimArgs *args, s32 mode) {
       mote->velocityX = -mote->velocityX;
     mote->variant = -1; // frames left (negative: not out yet)
   }
-  if (Unit_GetFar(work->args->user)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
-    // Swift Strike's first flash is at frame two. Let Aja's grounded sword
-    // approach reach contact first, rather than crossing the field in four.
-    BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0], 15, 0);
-    WaitFrames(13);
+  if (healing) {
+    // The Wraith casts on her own side; reuse Gust without rushing herself.
+    Sound_PlaySongFar(SE_WHOOSH);
+  } else if (IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(work->args->user)->id)) {
+    // The first flash is at frame two; reserve the full airborne approach.
+    BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0],
+                                   ASHFALL_SWORD_LEAP_FRAMES, 0);
+    WaitFrames(ASHFALL_SWORD_LEAP_FRAMES - 2);
   } else {
     BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0], 4, 0);
   }
@@ -261,21 +271,30 @@ void BattleAnim_RunBurstSequence(struct BattleAnimArgs *args, s32 mode) {
       if (frame == start + 2) {
         // The hit; the last strike ends the attack.
         // A flash row fills the canvas with level 47.
-        if (gBurstSequence_Styles[mode][BURST_SEQUENCE_FLASH] == 1)
+        if (!healing && gBurstSequence_Styles[mode][BURST_SEQUENCE_FLASH] == 1)
           Iwram_FillWords(canvas, CANVAS_BYTES, CANVAS_FILL_WORD(47));
-        BattleAnim_TintBattler(work->args->targets[0], SPRITE_COLOR_WHITE,
-                               POSE_DAMAGE, 0, 4);
-        if (i == bursts - 1) {
-          BattleMotion_ApplyKnockbackFar(work->args->targets[0],
-                                         KNOCKBACK_HURL);
-          work->shakeFrames = 8;
-          ANIM_SHOW_DAMAGE(SE_HEAVY_IMPACT);
+        if (healing) {
+          BattleAnim_TintBattler(work->args->targets[0], SPRITE_COLOR_WHITE,
+                                 -1, 0, 4);
+          if (i == bursts - 1)
+            ANIM_SHOW_DAMAGE(SE_RECOVERY);
+          else
+            Sound_PlaySongFar(SE_WHOOSH);
         } else {
-          if (i & 1)
+          BattleAnim_TintBattler(work->args->targets[0], SPRITE_COLOR_WHITE,
+                                 POSE_DAMAGE, 0, 4);
+          if (i == bursts - 1) {
             BattleMotion_ApplyKnockbackFar(work->args->targets[0],
-                                           KNOCKBACK_JOLT);
-          work->shakeFrames = 4;
-          Sound_PlaySongFar(SE_HEAVY_IMPACT);
+                                           KNOCKBACK_HURL);
+            work->shakeFrames = 8;
+            ANIM_SHOW_DAMAGE(SE_HEAVY_IMPACT);
+          } else {
+            if (i & 1)
+              BattleMotion_ApplyKnockbackFar(work->args->targets[0],
+                                             KNOCKBACK_JOLT);
+            work->shakeFrames = 4;
+            Sound_PlaySongFar(SE_HEAVY_IMPACT);
+          }
         }
         for (j = 0; j != gBurstSequence_Styles[mode][BURST_SEQUENCE_MOTES]; j++)
           PARTICLES[i * 32 + j].variant = (Random16() & 7) + 15;
@@ -319,7 +338,8 @@ void BattleAnim_RunBurstSequence(struct BattleAnimArgs *args, s32 mode) {
       }
     }
     ANIM_RELEASE_BLITTERS();
-    BattleCamera_Shake(8, 8);
+    if (!healing)
+      BattleCamera_Shake(8, 8);
     ANIM_END_FRAME(work);
   }
   Task_Remove(BattleAnim_ProcessPendingGraphicsTransfer);

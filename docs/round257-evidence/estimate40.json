@@ -1,0 +1,7 @@
+{
+ "rounds_to_fell": 8.8,
+ "enemy_round_share_of_party_hp": 0.052,
+ "enemy_round_share_of_weakest": 0.325,
+ "members_faster": 4,
+ "note": "plain attacks only; confirm with the combat simulator and a native battle"
+}

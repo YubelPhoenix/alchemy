@@ -1,0 +1,30 @@
+{
+  "name": "R378_sheba_request",
+  "doc": "Existing scene excerpt; unchanged runtime choreography, flags and gates; not integrated replacement.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_SHEBA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_SHEBA",
+      "msg": "MsgWeyardShebaRequestOffer"
+    },
+    {
+      "ask": "ACTOR_SHEBA",
+      "msg": "MsgWeyardShebaRequestChoice",
+      "yes": [
+        {
+          "say": "ACTOR_SHEBA",
+          "msg": "MsgWeyardShebaRequestAccept"
+        }
+      ],
+      "no": [
+        {
+          "say": "ACTOR_SHEBA",
+          "msg": "MsgWeyardShebaRequestDecline"
+        }
+      ]
+    }
+  ]
+}

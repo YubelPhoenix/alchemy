@@ -1,0 +1,161 @@
+[
+  {
+    "case": "day",
+    "ok": true,
+    "error": null,
+    "observations": [
+      {
+        "label": "settled",
+        "phase": 30126,
+        "frame": 692,
+        "slot": "0x1cca",
+        "palette_sha256": "3b7097e6d497ba2e7e9bc748e1ca9ef859ba0368650d323085c433d87a98139c",
+        "x": 280.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      },
+      {
+        "label": "after-600",
+        "phase": 30726,
+        "frame": 1292,
+        "slot": "0x1cca",
+        "palette_sha256": "3b7097e6d497ba2e7e9bc748e1ca9ef859ba0368650d323085c433d87a98139c",
+        "x": 280.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      }
+    ],
+    "save_phase": null,
+    "performance_sample": {
+      "emulated_frames": 600,
+      "engine_frames": 600,
+      "clock_ticks": 600,
+      "threshold_pass": true
+    }
+  },
+  {
+    "case": "night",
+    "ok": true,
+    "error": null,
+    "observations": [
+      {
+        "label": "settled",
+        "phase": 90125,
+        "frame": 691,
+        "slot": "0x2f3f",
+        "palette_sha256": "975432129108dfa68677d129f17ee8a2c0602d29e4792c00821f03c3311a4ad3",
+        "x": 280.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      },
+      {
+        "label": "after-600",
+        "phase": 90725,
+        "frame": 1291,
+        "slot": "0x2f3f",
+        "palette_sha256": "975432129108dfa68677d129f17ee8a2c0602d29e4792c00821f03c3311a4ad3",
+        "x": 280.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      },
+      {
+        "label": "reloaded",
+        "phase": 90851,
+        "frame": 691,
+        "slot": "0x2f3f",
+        "palette_sha256": "975432129108dfa68677d129f17ee8a2c0602d29e4792c00821f03c3311a4ad3",
+        "x": 280.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      }
+    ],
+    "save_phase": 90726,
+    "performance_sample": {
+      "emulated_frames": 600,
+      "engine_frames": 600,
+      "clock_ticks": 600,
+      "threshold_pass": true
+    }
+  },
+  {
+    "case": "dusk",
+    "ok": false,
+    "error": "AssertionError('menu not opened')",
+    "observations": [
+      {
+        "label": "settled",
+        "phase": 69119,
+        "frame": 685,
+        "slot": "0x267c",
+        "palette_sha256": "304dd14c629c908c88abafcd4181b0434c233ba23b2bcbf4b7dc138910f4488a",
+        "x": 280.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      },
+      {
+        "label": "after-600",
+        "phase": 69693,
+        "frame": 1259,
+        "slot": "0x26bd",
+        "palette_sha256": "2dd370ae6a04cbd361538181010ceb6e809cad11f3f6b9b277078991e5cf164e",
+        "x": 280.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      },
+      {
+        "label": "menu",
+        "phase": 69784,
+        "frame": 1350,
+        "slot": "0x26be",
+        "palette_sha256": "acfd6d3c44993aaa2ed6446b29f6814c4c9d73e9e2b3c7710eac6a07e0865e25",
+        "x": 280.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      }
+    ],
+    "save_phase": null,
+    "performance_sample": {
+      "emulated_frames": 600,
+      "engine_frames": 574,
+      "clock_ticks": 574,
+      "threshold_pass": false
+    }
+  },
+  {
+    "case": "east-night",
+    "ok": true,
+    "error": null,
+    "observations": [
+      {
+        "label": "settled",
+        "phase": 90125,
+        "frame": 691,
+        "slot": "0x2f3f",
+        "palette_sha256": "975432129108dfa68677d129f17ee8a2c0602d29e4792c00821f03c3311a4ad3",
+        "x": 552.0,
+        "z": 328.0,
+        "menu": {
+          "0x106": 0
+        }
+      }
+    ],
+    "save_phase": null,
+    "performance_sample": null
+  }
+]

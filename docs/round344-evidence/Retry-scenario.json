@@ -1,0 +1,293 @@
+{
+  "name": "R344 full party refusal, native discard and reward retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF3",
+    "entrance": 1,
+    "xz": [
+      680,
+      480
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xbb6",
+      "0xbb7"
+    ],
+    "clear": [
+      "0xbb8"
+    ],
+    "shortcut_r": "0x8e",
+    "coins": 200,
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "remember_items": [
+        "0xb4",
+        "0xe3"
+      ]
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 0
+        },
+        "item_count": {
+          "0xe3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 0
+        },
+        "item_count": {
+          "0xe3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "shot": "full"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb6": 1,
+          "0xbb7": 1,
+          "0xbb8": 0
+        },
+        "item_count": {
+          "0xe3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "walk_to": [
+        648,
+        488
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right1"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": -1,
+          "0xe3": 0
+        },
+        "flags": {
+          "0xbb8": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        680,
+        480
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": -1,
+          "0xe3": 1
+        },
+        "flags": {
+          "0xbb8": 1
+        }
+      }
+    },
+    {
+      "shot": "retry-claimed"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbb8"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xe3": 1
+        },
+        "flags": {
+          "0xbb8": 1
+        }
+      }
+    }
+  ]
+}

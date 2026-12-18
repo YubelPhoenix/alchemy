@@ -1,0 +1,241 @@
+{
+  "scenario": "R490 infirmary",
+  "rom_sha256": "2124e8674aa0be274a69a9967e0e9a83b0b9524e78d0d53fa2da500c07b296e7",
+  "elf_sha256": "47adf73f523d7eba2fed8de7447af50de42839c371899d171a6dc28273e8f1f6",
+  "scenario_sha256": "4245ebc5b5363fd3b21cf74bcc72db6b2a607579a74c86f28cf52e9467263162",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 2,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "xz": [
+      280,
+      200
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "height": [
+            30,
+            34
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 247,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 280.0,
+        "y": 32.0,
+        "z": 200.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "exterior"
+      },
+      "file": "exterior.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.65,
+        "wait": 2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "scene": "SceneId_VeilrestInfirmary"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 248,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 767,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "interior"
+      },
+      "file": "interior.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "until": {
+          "scene": "SceneId_Veilrest"
+        },
+        "press": "DOWN",
+        "hold": 0.15,
+        "wait": 0.6,
+        "max": 14
+      },
+      "presses": 2
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Veilrest",
+          "near": [
+            280,
+            200,
+            16
+          ],
+          "height": [
+            30,
+            34
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 247,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 837,
+        "x": 280.0,
+        "y": 32.0,
+        "z": 200.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "return"
+      },
+      "file": "return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/round490/native/infirmary/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 247,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 280.0,
+    "y": 32.0,
+    "z": 200.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 247,
+      "entrance": 2,
+      "sequence_result": 0,
+      "frame": 837,
+      "x": 280.0,
+      "y": 32.0,
+      "z": 200.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "7c6529c4f5254e888fc21736efee1c812e44ef6253db59e246fb785eb7ef92f8",
+    "inputs": 38
+  }
+}

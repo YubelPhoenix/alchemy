@@ -141,6 +141,11 @@ enum ImilVillageActorId {
   ACTOR_WEYARD_TRAVELER
 };
 
+// Cured-town rows 4 and 5 replace the absent interlude-only thieves.
+enum { ACTOR_WEYARD_HEART_IMIL = ACTOR_HIRED_THIEF_WEST,
+       ACTOR_WEYARD_MYSTERY_IMIL = ACTOR_HIRED_THIEF_EAST,
+       ACTOR_WEYARD_KEGARE_IMIL = ACTOR_HIRED_THIEF_MIDDLE };
+
 /// The actors of the houses and the Sanctum (IceRooms), numbering
 /// gImil_InteriorActorTemplates' rows from ACTOR_FIRST_PLACED; the rows
 /// of Garet, Ivan and Mia take those characters' own slots.
@@ -344,6 +349,34 @@ static s32 Imil_SarahShelterAvailable(void) {
       !GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER);
 }
 
+static s32 Imil_PairLightAvailable(void) {
+  return GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
+      !GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) &&
+      !GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) &&
+      !GameFlag_Get(FLAG_MOGALL_FOREST_FIRST_APE_SEEN) &&
+      !GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_DARK_MIA_SOLO) &&
+      !GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) &&
+      !GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET);
+}
+
+static s32 Imil_KegareGlimpseAvailable(void) {
+  return GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
+      GameFlag_Get(FLAG_DARK_MIA_REUNITED) &&
+      GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      !GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
+      !GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) &&
+      !GameFlag_Get(FLAG_MOGALL_FOREST_FIRST_APE_SEEN) &&
+      !GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_DARK_MIA_SOLO) &&
+      !GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) &&
+      !GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE);
+}
+
 const struct ActorTemplate *Imil_GetActorTemplates(void) {
   struct ActorTemplate *script;
 
@@ -372,6 +405,11 @@ const struct ActorTemplate *Imil_GetActorTemplates(void) {
   }
 
   if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+    gImil_TownActorTemplatesCured[4].condition = Imil_PairLightAvailable() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET) ? FLAG_WEYARD_PAIR_IMIL_MET : IF_FLAG_SET(FLAG_WEYARD_PAIR_IMIL_MET));
+    gImil_TownActorTemplatesCured[5].condition = gImil_TownActorTemplatesCured[4].condition;
+    gImil_TownActorTemplatesCured[6].condition = Imil_KegareGlimpseAvailable() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE) ? FLAG_KEGARE_IMIL_GLIMPSE : IF_FLAG_SET(FLAG_KEGARE_IMIL_GLIMPSE));
     return gImil_TownActorTemplatesCured;
   }
   gImil_TownActorTemplates[10].condition = Imil_SarahShelterAvailable() ?
@@ -396,6 +434,138 @@ const struct Trigger *Imil_GetTriggers(void) {
 // Sarah has already secured a room for the stranded traveler. The scene
 // physically moves both actors through the inn door; the traveler later
 // occupies the upstairs room. The player never pays for Sarah's decision.
+static void Imil_PairLightInquiry(void) {
+  if (!GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ||
+      GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) ||
+      GameFlag_Get(FLAG_MOGALL_FOREST_FIRST_APE_SEEN) ||
+      GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) ||
+      GameFlag_Get(FLAG_KALAY_REACHED) ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_MIA_SOLO) ||
+      GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) ||
+      GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET) ||
+      !Actor_GetById(ACTOR_WEYARD_HEART_IMIL) ||
+      !Actor_GetById(ACTOR_WEYARD_MYSTERY_IMIL)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgWeyardImilMysteryQuestion);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_IMIL | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_MYSTERY_IMIL, 8);
+  Event_SetMessageId(MsgWeyardImilPairIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgWeyardImilHeartObjection);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_IMIL | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_IMIL, ACTOR_WEYARD_HEART_IMIL, 8);
+  Event_SetMessageId(MsgWeyardImilMysteryOrder);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_IMIL | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_MYSTERY_IMIL, 8);
+  Event_SetMessageId(MsgWeyardImilPairRefusal);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgWeyardImilMysteryExit);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_IMIL | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceDirection(ACTOR_WEYARD_MYSTERY_IMIL, FACING_EAST, 12);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_IMIL, ACTOR_WEYARD_MYSTERY_IMIL, 8);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  GameFlag_Set(FLAG_WEYARD_PAIR_IMIL_MET);
+  Actor_ReleaseById(ACTOR_WEYARD_HEART_IMIL);
+  Actor_ReleaseById(ACTOR_WEYARD_MYSTERY_IMIL);
+  gImil_TownActorTemplatesCured[4].condition = FLAG_WEYARD_PAIR_IMIL_MET;
+  gImil_TownActorTemplatesCured[5].condition = FLAG_WEYARD_PAIR_IMIL_MET;
+  Event_End();
+}
+
+static void Imil_KegareGlimpse(void) {
+  s32 approachedFromWest;
+  if (!GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ||
+      !GameFlag_Get(FLAG_DARK_MIA_REUNITED) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
+      GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) ||
+      GameFlag_Get(FLAG_MOGALL_FOREST_FIRST_APE_SEEN) ||
+      GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) ||
+      GameFlag_Get(FLAG_KALAY_REACHED) ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_MIA_SOLO) ||
+      GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) ||
+      GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE) ||
+      !Actor_GetById(ACTOR_WEYARD_KEGARE_IMIL)) return;
+  approachedFromWest = Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed < PIXELS(352);
+  Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(356), -1, PIXELS(448), 1);
+  FieldCamera_WaitForArrival();
+  if (approachedFromWest) {
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE_IMIL, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE_IMIL, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_IMIL, 376, 440);
+    Event_WaitFrames(6);
+  } else {
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE_IMIL, FACING_WEST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE_IMIL, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_IMIL, 328, 440);
+    Event_WaitFrames(6);
+  }
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgKegareImilWatch);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_IMIL | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE_IMIL, 8);
+  Event_SetMessageId(MsgKegareImilIsaac);
+  if (approachedFromWest) {
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+  } else {
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  }
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgKegareImilQuestion);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_IMIL | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE_IMIL, 8);
+  Event_SetMessageId(MsgKegareImilIsaacReply);
+  if (approachedFromWest) {
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+  } else {
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  }
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgKegareImilExit);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_IMIL | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  if (approachedFromWest) {
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE_IMIL, FACING_EAST, 12);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE_IMIL, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_IMIL, 384, 440);
+    Event_WaitFrames(12);
+  } else {
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE_IMIL, FACING_WEST, 12);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE_IMIL, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_IMIL, 312, 440);
+    Event_WaitFrames(12);
+  }
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  GameFlag_Set(FLAG_KEGARE_IMIL_GLIMPSE);
+  Actor_ReleaseById(ACTOR_WEYARD_KEGARE_IMIL);
+  gImil_TownActorTemplatesCured[6].condition = FLAG_KEGARE_IMIL_GLIMPSE;
+  Event_End();
+}
+
 static void Imil_SarahEscortTraveler(void) {
   if (!Imil_SarahShelterAvailable() ||
       !Actor_GetById(ACTOR_WEYARD_SARAH) ||
@@ -938,6 +1108,12 @@ s32 Imil_Initialize(void) {
     Task_AddFrame(Imil_SpawnAmbientEffects, TASK_PASS_FRAME);
     Task_AddFrame(Imil_UpdateFootprints, TASK_PASS_FRAME);
     Actor_SetSpritePriority(ACTOR_SNOWMAN, 1);
+    if (Imil_PairLightAvailable()) {
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_IMIL, SPRITE_COLOR_BLACK);
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_IMIL, SPRITE_COLOR_BLACK);
+    }
+    if (Imil_KegareGlimpseAvailable())
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_IMIL, SPRITE_COLOR_BLACK);
     if (GameFlag_Get(FLAG_IMIL_SNOWMAN_MOVED)) {
       Imil_PlaceMovedSnowman();
     }
@@ -1202,6 +1378,10 @@ static void Imil_MeetMiaAtOldCouplesHouse(void) {
   while (Actor_GetById(ACTOR_MIA)->timer == 0) {
     WaitFrames(1);
   }
+  // The old woman explains Alex before the party follows Mia.
+  Actor_FaceActor(ACTOR_OLD_WOMAN, ACTOR_PARTY_LEADER, 10);
+  Event_SetMessageId(MsgWeyardImilAlexHistory);
+  FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN, 0, 20);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_SOUTH, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_SOUTH, 10);
@@ -2161,6 +2341,12 @@ struct ActorTemplate gImil_TownActorTemplatesCured[] = {
         PIXELS(408), 0, PIXELS(248), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_KEEP, 0 },
     { SPRITE_SNOWMAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(262), 0, PIXELS(124), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_KEEP, 0 },
+    { SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_WEYARD_PAIR_IMIL_MET, MOVEMENT_TYPE_STAND,
+        PIXELS(392), 0, PIXELS(424), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_PAIR_IMIL_MET, MOVEMENT_TYPE_STAND,
+        PIXELS(424), 0, PIXELS(424), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, FLAG_KEGARE_IMIL_GLIMPSE, MOVEMENT_TYPE_STAND,
+        PIXELS(352), 0, PIXELS(440), FACING_EAST, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2205,6 +2391,9 @@ struct ActorTemplate gImil_InteriorActorTemplates[] = {
 };
 
 struct Trigger gImil_TownTriggers[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_KEGARE_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_KegareGlimpse) },
+    { TRIGGER_TALK, ACTOR_WEYARD_HEART_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_PairLightInquiry) },
+    { TRIGGER_TALK, ACTOR_WEYARD_MYSTERY_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_PairLightInquiry) },
     { TRIGGER_TALK, ACTOR_WEYARD_SARAH, FLAG_WEYARD_SARAH_IMIL_SHELTER, EVENT(Imil_SarahEscortTraveler) },
     { TRIGGER_TALK, ACTOR_WEYARD_TRAVELER, FLAG_WEYARD_SARAH_IMIL_SHELTER, EVENT(Imil_SarahEscortTraveler) },
     { TRIGGER_EXIT, 60, CONDITION_ALWAYS, IMIL_TO_WORLD_MAP_SOUTH },

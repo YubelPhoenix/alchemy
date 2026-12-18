@@ -7,6 +7,18 @@
 
 /// Actor.targetX and targetZ while the actor has no move target.
 #define NO_MOVE_TARGET 0x80000000
+#define SWORD_LEAP_GRAVITY 0xab85
+#define SWORD_RETREAT_GRAVITY 0x7000
+#define AJA_RETREAT_GRAVITY 0x4000
+#define SWORD_RETREAT_POSE 6
+#define SWORD_RETREAT_MIN_DISTANCE 8
+#define SWORD_PREPARE_POSE 7
+#define AJA_STRIKE_STANDOFF (36 * 65536)
+#define JENNA_PREPARE_FRAMES 4
+#define SWORD_LANDING_FRAMES 3
+#define AJA_LEAP_GRAVITY 0xf000
+#define JENNA_LEAP_GRAVITY 0xc000
+#define SWORD_SPEED_ROUNDUP 0x400
 
 // The motion values below are 16.16 fixed point, in pixels and frames:
 // acceleration and speedLimit per frame, velocityY the hop's upward speed,
@@ -25,6 +37,14 @@ void BattleMotion_ReturnToSpot(s32 unitId) {
 
   battleObject = BattleObject_Get(unitId);
   actor = battleObject->actor;
+  if (IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(unitId)->id)) {
+    struct Sprite *sprite = GetMotionRecord(actor, 0);
+    // A second return request must not restart an ongoing retreat.
+    if (sprite != NULL && sprite->lastNo == SWORD_RETREAT_POSE &&
+        actor->targetX == battleObject->anchorX &&
+        actor->targetZ == battleObject->anchorZ)
+      return;
+  }
   stopped = 0;
   actor->acceleration = 0x20000;
   actor->speedLimit = 0x80000;
@@ -41,12 +61,38 @@ void BattleMotion_ReturnToSpot(s32 unitId) {
   if (z < 0)
     z += 7;
   actor->facing = ArcTan2(z >> 3, battleObject->anchorX) - 0x8000;
-  // Aja's leap ends on the last frame of her airborne slash, which it holds;
-  // she walks back standing, in her idle, as Heart's grounded strike reads.
-  if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
+  // Sword users hop backward from a completed attack, then idle on landing.
+  if (IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(unitId)->id)) {
     struct Sprite *sprite = GetMotionRecord(actor, 0);
-    if (sprite != NULL && sprite->lastNo == POSE_LEAP)
-      Actor_SelectAnimationFar(actor, POSE_STANDING);
+    if (sprite != NULL && sprite->lastNo == POSE_LEAP) {
+      s32 dx = (battleObject->anchorX - actor->x.fixed) >> 8;
+      s32 dz = (battleObject->anchorZ - actor->z.fixed) >> 8;
+      s32 distance = Iwram_Sqrt(dx * dx + dz * dz);
+      if (actor->y.fixed == 0 && distance >= (SWORD_RETREAT_MIN_DISTANCE << 8)) {
+        s32 speed = (distance << 8) / ASHFALL_SWORD_LEAP_FRAMES;
+        s32 aja = IS_AJA_ENEMY(Unit_GetFar(unitId)->id);
+        s32 retreatGravity = aja ? AJA_RETREAT_GRAVITY : SWORD_RETREAT_GRAVITY;
+        actor->velocityX = 0;
+        actor->velocityZ = 0;
+        actor->acceleration = speed;
+        actor->speedLimit = speed;
+        actor->gravity = retreatGravity;
+        actor->velocityY = retreatGravity * (ASHFALL_SWORD_LEAP_FRAMES - 1) / 2;
+        Actor_SelectAnimationFar(actor, SWORD_RETREAT_POSE);
+        Actor_SetAnimationSpeedFar(actor, 16);
+        // DispatchAction resets all sprite motion after this action returns.
+        // Finish the local hop before that reset can truncate its trajectory.
+        if (aja) {
+          WaitFrames(ASHFALL_SWORD_LEAP_FRAMES);
+          Actor_SelectAnimationFar(actor, POSE_STANDING);
+          WaitFrames(SWORD_LANDING_FRAMES + 1);
+        } else {
+          WaitFrames(ASHFALL_SWORD_LEAP_FRAMES + SWORD_LANDING_FRAMES + 1);
+        }
+      } else {
+        Actor_SelectAnimationFar(actor, POSE_STANDING);
+      }
+    }
   }
   if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS) {
     struct Sprite *sprite = GetMotionRecord(actor, 0);
@@ -180,6 +226,8 @@ void BattleMotion_ApplyKnockback(s32 unitId, s32 variant) {
   s32 targetX;
   s32 anchorX;
 
+  if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE)
+    return;
   battleObject = BattleObject_Get(unitId);
   actor = battleObject->actor;
   if (Unit_GetFar(unitId)->id != ENEMY_FUSION_DRAGON) {
@@ -211,6 +259,8 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   struct BattleObject *targetSlot = BattleObject_Get(targetId);
   struct Actor *actor = actorSlot->actor;
   struct Actor *target = targetSlot->actor;
+  // Other units retain the stock three-quarter approach. Aja lands in the
+  // selected target's lane at a fixed sword-length distance.
   s32 percent = 75;
   s32 dx = target->x.fixed - actor->x.fixed;
   s32 startX = actor->x.fixed;
@@ -221,22 +271,64 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   s32 x = startX + stepX;
   s32 z = startZ + stepZ;
   // The distance is taken in 1/256 pixels, so its square fits 32 bits.
-  s32 cellX = stepX >> 8;
-  s32 cellZ = stepZ >> 8;
+  s32 cellX;
+  s32 cellZ;
   s32 speed;
+  s32 gravity = SWORD_LEAP_GRAVITY;
   s32 atropos = Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS;
-  // Aja uses the same three-quarter approach as Heart. A camera-relative
-  // offset could put the destination beyond the target and lengthen the dash.
-  // Keep the native snap-to-target and return choreography unchanged.
-  if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA)
-    initialVelocityY = 0;
+  s32 swordLeap = IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(unitId)->id);
+  if (IS_AJA_ENEMY(Unit_GetFar(unitId)->id)) {
+    if (dx > AJA_STRIKE_STANDOFF)
+      x = target->x.fixed - AJA_STRIKE_STANDOFF;
+    else if (dx < -AJA_STRIKE_STANDOFF)
+      x = target->x.fixed + AJA_STRIKE_STANDOFF;
+    else
+      x = startX;
+    z = target->z.fixed;
+  }
+  cellX = (x - startX) >> 8;
+  cellZ = (z - startZ) >> 8;
+  // Native Actor_UpdateBattle applies gravity after the first upward frame.
+  // v = g * (n - 1) / 2 lands at the end of the n-frame approach.
+  // The strike pose begins at contact, not during a horizontal slide.
+  if (swordLeap) {
+    s32 aja = IS_AJA_ENEMY(Unit_GetFar(unitId)->id);
+    gravity = aja ? AJA_LEAP_GRAVITY : JENNA_LEAP_GRAVITY;
+    initialVelocityY = gravity * (travelDivisor - 1) / 2;
+    actor->bounce = 0;
+    // Ash Jenna retains her grounded anticipation. Aja goes directly from
+    // standing to the single airborne pose, without the extra crouch.
+    if (!aja && actor->y.fixed == 0 && actor->x.fixed == actorSlot->anchorX &&
+        actor->z.fixed == actorSlot->anchorZ) {
+      actor->velocityX = 0;
+      actor->velocityZ = 0;
+      actor->velocityY = 0;
+      Actor_StartIdleFar(actor);
+      Actor_SetMoveTargetFar(actor, startX, 0, startZ);
+      actor->facing = ArcTan2(dz, dx);
+      Actor_SelectAnimationFar(actor, SWORD_PREPARE_POSE);
+      Actor_SetAnimationSpeedFar(actor, 16);
+      WaitFrames(JENNA_PREPARE_FRAMES);
+    }
+  }
   // Her normal 19-frame leap ends with a six-frame grounded strike.
   // Travel during the airborne 13-frame portion, not during the strike.
   if (atropos && travelDivisor == 19)
     travelDivisor = 13;
   speed = Iwram_Sqrt(cellX * cellX + cellZ * cellZ);
-  speed = (speed << 8) / travelDivisor;
-  actor->acceleration = speed;
+  if (swordLeap && travelDivisor >= 4) {
+    // Accelerate over three frames for Aja, two for Ash Jenna. Compensate
+    // for the ramp's lost distance so the strike still meets its target.
+    s32 ramp = IS_AJA_ENEMY(Unit_GetFar(unitId)->id) ? 3 : 2;
+    speed = (speed << 9) / (2 * travelDivisor - ramp + 1);
+    speed += SWORD_SPEED_ROUNDUP;
+    actor->velocityX = 0;
+    actor->velocityZ = 0;
+    actor->acceleration = (speed + ramp - 1) / ramp;
+  } else {
+    speed = (speed << 8) / travelDivisor;
+    actor->acceleration = speed;
+  }
   actor->speedLimit = speed;
   actor->snapToTarget = 1;
 
@@ -246,7 +338,7 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   if (actor->motionFlags & ACTOR_FLOATS)
     actor->velocityY = initialVelocityY;
   actor->velocityY = initialVelocityY;
-  actor->gravity = 0xab85;
+  actor->gravity = gravity;
   actor->steeringFlags = 1;
   Actor_StartIdleFar(actor);
   Actor_SetMoveTargetFar(actor, x, 0, z);

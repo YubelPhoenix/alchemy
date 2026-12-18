@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "name": "R642 native opening corrections",
+  "status": "static_pass",
+  "inputs": {
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/arrival-names-baseline.png": "b03cd987255e5a97955baa689857cf29629117d1ef54680a00d2b166b9d0520c",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/arrival-names-candidate.png": "b03cd987255e5a97955baa689857cf29629117d1ef54680a00d2b166b9d0520c",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/aftermath-names-baseline.png": "bb87f303f123bc858b3d29d52756abb2cb17155263a199999c6dd7bccb3a5795",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/aftermath-names-candidate.png": "bb87f303f123bc858b3d29d52756abb2cb17155263a199999c6dd7bccb3a5795",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/battle-baseline.png": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/battle-candidate.png": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/loneliness-baseline.png": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/loneliness-candidate.png": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/title-baseline.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/title-candidate.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/flight-baseline.png": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/flight-candidate.png": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/watch-window-baseline.png": "8c034d89e8474edb1c05d1e37f866e5e66a4bee3f47d1c52e10054cbfb29cc4d",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/watch-window-candidate.png": "ce6764e531f1bf4271bf2e9b641beeba38fd4bbb6a673467c1d1a2d9ad018c26",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/departure-stone-baseline.png": "c732e59ca54ec53481e7a16bfdb5c80cc08fef4beadae1342014f7a0e69119f5",
+    "/mnt/data/r639-work/source/docs/round642-evidence/frames/departure-stone-candidate.png": "f5a41d8c7ccc575bfa9a0782afdfe1516c85ff43fd2007c2fa562ac549188a97"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "arrival-names",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 2067; protected",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "4b282456e601d7c5e43c176122e58f5f18748361c933502fc654b438dcc2075d",
+      "candidate_pixels_sha256": "4b282456e601d7c5e43c176122e58f5f18748361c933502fc654b438dcc2075d",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "aftermath-names",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 8349; protected",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "cdb48ff05fed2018d220be02c252b7b65ea80585f9cfa666ae9d3edc7ce4e210",
+      "candidate_pixels_sha256": "cdb48ff05fed2018d220be02c252b7b65ea80585f9cfa666ae9d3edc7ce4e210",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "battle",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 5400; protected",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "218a8fab99db5736e974f0cbfa136001c374a0a08afc75740ba9bbe1b699fe4f",
+      "candidate_pixels_sha256": "218a8fab99db5736e974f0cbfa136001c374a0a08afc75740ba9bbe1b699fe4f",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "loneliness",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 9495; protected",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "5b6021a31970a48f471c830136eef96e356bdf968af7eeaeaeb2112479d3063a",
+      "candidate_pixels_sha256": "5b6021a31970a48f471c830136eef96e356bdf968af7eeaeaeb2112479d3063a",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "title",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 11400; protected",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "d8b518df8d5c2c7781aa084134e3a2a14430091c8e2f8fd7d48eb41fd527e5c9",
+      "candidate_pixels_sha256": "d8b518df8d5c2c7781aa084134e3a2a14430091c8e2f8fd7d48eb41fd527e5c9",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "flight",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 1500; protected",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "c8d677276061ecad833cfadc3e7c11fe3df6889241c5d60ef09cffd0720a474e",
+      "candidate_pixels_sha256": "c8d677276061ecad833cfadc3e7c11fe3df6889241c5d60ef09cffd0720a474e",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "watch-window",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 4446; intentional change",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "6326db9d508042a0f6f2f2979d0dec96060a33beff8d8eb404920b7387f491e1",
+      "candidate_pixels_sha256": "0ccdc8330518c34db2632c22dae2b3657ab0b76e2bf3005763044e8040a05247",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 11191,
+        "max_channel_delta": 255,
+        "changed_bbox": [
+          8,
+          88,
+          232,
+          160
+        ],
+        "limits": {
+          "max_changed_pixels": 38400,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "departure-stone",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 7500; intentional change",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "5a00ac706a6cd8c06e79526cfec864e99a425c03c338dcfcd0e6def7fadc852e",
+      "candidate_pixels_sha256": "c9c66b09a806dc80ca0a8549fd249cdc0a623f207a359967f100557fa230a4bc",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 888,
+        "max_channel_delta": 124,
+        "changed_bbox": [
+          79,
+          119,
+          114,
+          158
+        ],
+        "limits": {
+          "max_changed_pixels": 38400,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "3d662f3187a3adee30c779aa9a2d1824f431106ce4885453799e8b348cc9e53a"
+}

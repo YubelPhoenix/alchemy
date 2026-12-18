@@ -1,0 +1,4 @@
+f84919f27e3b95b27ea8c2d01851823d4d6e56973c298837c7d3bf9e4f14a980  /tmp/r328-kegare-candidate/out/tbs-en/tbs-en.gba
+1a2151be6ebe812c1743ee0a386a45015cde2a8300c3ba3bdf7ae8e7281e60b3  /tmp/r328-kegare-candidate/out/tbs-en/tbs-en.elf
+4f5b5ea8d5ecefcc1f95dd39080041d90bd8473f292fed4c3750451d37546e56  /tmp/r328-native-kit/mgba-headless/mgba_host
+47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd  /tmp/r331-fixture/native-save-13.sav

@@ -1,0 +1,2 @@
+expected 43 seen 43 missing set() extra set()
+Static display-site model coverage only; no full path composition or native reachability established.

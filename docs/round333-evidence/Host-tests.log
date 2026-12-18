@@ -1,0 +1,89 @@
+F..F.F.                                                                  [100%]
+=================================== FAILURES ===================================
+__________________________________ test_scope __________________________________
+
+    def test_scope():
+        files = set(subprocess.check_output(['git','diff','--name-only',BASE,'--','games/tbs'], cwd=ROOT, text=True).splitlines())
+>       assert files <= {Q,'games/tbs/include/flags.h','games/tbs/text/en.po','games/tbs/src/scene/northroad.c','games/tbs/src/scene/northroad_scene_tables.inc'}
+E       AssertionError: assert {'games/tbs/i...tte.png', ...} <= {'games/tbs/i...s/text/en.po'}
+E         
+E         Extra items in the left set:
+E         'games/tbs/src/scene/quest_sepulcher.inc'
+E         'games/tbs/src/map/fab_port_veylan/palette.png'
+E         'games/tbs/src/map/fab_caer_vareth/metatiles.tsv'
+E         'games/tbs/src/map/fab_port_veylan/map.txt'
+E         'games/tbs/src/scene/gaol_service_lower.inc'
+E         'games/tbs/src/scene/observatory_desert.inc'
+E         'games/tbs/src/map/fab_port_veylan/tiles_a.png'
+E         'games/tbs/src/scene/babi_palace.c'
+E         'games/tbs/src/scene/kalay.c'
+E         'games/tbs/src/map/fab_sepulcher_f2/map.txt'
+E         'games/tbs/src/scene/kalay_tolbi_docks.c'
+E         'games/tbs/src/map/fab_port_veylan/metatiles.tsv'
+E         'games/tbs/src/map/fab_caer_vareth/map.txt'
+E         'games/tbs/src/map/fab_port_veylan/tiles_b.png'
+E         'games/tbs/src/scene/quest_varethia_return.inc'
+E         'games/tbs/src/map/fab_sepulcher_f2/metatiles.tsv'
+
+tools/qa/test_round243_caer_refuge.py:15: AssertionError
+__________________________________ test_scope __________________________________
+
+    def test_scope():
+        p=SCENE+'northroad.c'
+        assert read(p).replace('#include "quest_varethia_return.inc"\n','',1)==old(p)
+        p=SCENE+'northroad_scene_tables.inc'
+        t=read(p); lines=[l for l in t.splitlines(True) if 'EVENT(QuestVarethiaReturn_' in l]
+        assert len(lines)==2
+        for l in lines: t=t.replace(l,'',1)
+        assert t==old(p)
+        p='games/tbs/text/en.po'
+>       assert read(p).startswith(old(p).rstrip('\n')+'\n')
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x88081f0>(('# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...erchantAfter"\nmsgid "13466"\nmsgstr "I warned the crew.\\nNone of them will claim\\nto have seen the girl.{end_wait}"' + '\n'))
+E        +    where <built-in method startswith of str object at 0x88081f0> = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...iss"\nmsgid "13477"\nmsgstr "The pillar will not slide.\\nStand directly south\\nand strike it northward.{end_wait}"\n'.startswith
+E        +      where '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...iss"\nmsgid "13477"\nmsgstr "The pillar will not slide.\\nStand directly south\\nand strike it northward.{end_wait}"\n' = read('games/tbs/text/en.po')
+E        +    and   '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...erchantAfter"\nmsgid "13466"\nmsgstr "I warned the crew.\\nNone of them will claim\\nto have seen the girl.{end_wait}"' = <built-in method rstrip of str object at 0x86820c0>('\n')
+E        +      where <built-in method rstrip of str object at 0x86820c0> = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...chantAfter"\nmsgid "13466"\nmsgstr "I warned the crew.\\nNone of them will claim\\nto have seen the girl.{end_wait}"\n'.rstrip
+E        +        where '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...chantAfter"\nmsgid "13466"\nmsgstr "I warned the crew.\\nNone of them will claim\\nto have seen the girl.{end_wait}"\n' = old('games/tbs/text/en.po')
+
+tools/qa/test_round261_varethia_return.py:21: AssertionError
+__________________________________ test_pages __________________________________
+
+    def test_pages():
+        t=read('games/tbs/text/en.po').split('msgctxt "MsgVarethiaReturnReport"',1)[1]
+        lines=re.findall(r'^msgstr "(.*)"$',t,re.M)
+>       assert len(lines)==9
+E       AssertionError: assert 11 == 9
+E        +  where 11 = len(['The captain heard the\\ndead king speak. The\\ntombs hold two burials.{end_wait}', 'The first kings guarded\\na pass...nesses now.{end_wait}', 'The families can speak\\nhere. We still do not know\\nwho opened the passage.{end_wait}', ...])
+
+tools/qa/test_round261_varethia_return.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round243_caer_refuge.py::test_scope - AssertionError: assert {'games/tbs/i...tte.png', ...} <= {'games/tbs/i...s/text/en.po'}
+  
+  Extra items in the left set:
+  'games/tbs/src/scene/quest_sepulcher.inc'
+  'games/tbs/src/map/fab_port_veylan/palette.png'
+  'games/tbs/src/map/fab_caer_vareth/metatiles.tsv'
+  'games/tbs/src/map/fab_port_veylan/map.txt'
+  'games/tbs/src/scene/gaol_service_lower.inc'
+  'games/tbs/src/scene/observatory_desert.inc'
+  'games/tbs/src/map/fab_port_veylan/tiles_a.png'
+  'games/tbs/src/scene/babi_palace.c'
+  'games/tbs/src/scene/kalay.c'
+  'games/tbs/src/map/fab_sepulcher_f2/map.txt'
+  'games/tbs/src/scene/kalay_tolbi_docks.c'
+  'games/tbs/src/map/fab_port_veylan/metatiles.tsv'
+  'games/tbs/src/map/fab_caer_vareth/map.txt'
+  'games/tbs/src/map/fab_port_veylan/tiles_b.png'
+  'games/tbs/src/scene/quest_varethia_return.inc'
+  'games/tbs/src/map/fab_sepulcher_f2/metatiles.tsv'
+FAILED tools/qa/test_round261_varethia_return.py::test_scope - assert False
+ +  where False = <built-in method startswith of str object at 0x88081f0>(('# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...erchantAfter"\nmsgid "13466"\nmsgstr "I warned the crew.\\nNone of them will claim\\nto have seen the girl.{end_wait}"' + '\n'))
+ +    where <built-in method startswith of str object at 0x88081f0> = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...iss"\nmsgid "13477"\nmsgstr "The pillar will not slide.\\nStand directly south\\nand strike it northward.{end_wait}"\n'.startswith
+ +      where '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...iss"\nmsgid "13477"\nmsgstr "The pillar will not slide.\\nStand directly south\\nand strike it northward.{end_wait}"\n' = read('games/tbs/text/en.po')
+ +    and   '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...erchantAfter"\nmsgid "13466"\nmsgstr "I warned the crew.\\nNone of them will claim\\nto have seen the girl.{end_wait}"' = <built-in method rstrip of str object at 0x86820c0>('\n')
+ +      where <built-in method rstrip of str object at 0x86820c0> = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...chantAfter"\nmsgid "13466"\nmsgstr "I warned the crew.\\nNone of them will claim\\nto have seen the girl.{end_wait}"\n'.rstrip
+ +        where '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...chantAfter"\nmsgid "13466"\nmsgstr "I warned the crew.\\nNone of them will claim\\nto have seen the girl.{end_wait}"\n' = old('games/tbs/text/en.po')
+FAILED tools/qa/test_round261_varethia_return.py::test_pages - AssertionError: assert 11 == 9
+ +  where 11 = len(['The captain heard the\\ndead king speak. The\\ntombs hold two burials.{end_wait}', 'The first kings guarded\\na pass...nesses now.{end_wait}', 'The families can speak\\nhere. We still do not know\\nwho opened the passage.{end_wait}', ...])
+3 failed, 4 passed in 0.36s

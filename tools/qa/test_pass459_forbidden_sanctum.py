@@ -14,15 +14,17 @@ def test_rite_order_and_reload():
 #include <string.h>
 typedef int s32;typedef short s16;
 enum{FLAG_FORBIDDEN_FROST,FLAG_FORBIDDEN_GROWTH,FLAG_FORBIDDEN_MOVE,FLAG_FORBIDDEN_OPEN};
-static int f[4],copied,visual[4];
+static int f[4],copied,visual[4],lamps[4];
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;}
 static void GameFlag_Clear(int x){f[x]=0;}
 static void MapGrid_CopyMetatileCellsRect(int x,int y,int w,int h,int dx,int dy){
-if(w==2){assert(h==1&&dx==23&&dy==12);assert(x==(f[3]?23:20)&&y==(f[3]?19:12));copied++;}
+if(w==2){assert(h==1&&dx==23&&dy==12);assert(x==(f[3]?122:120)&&y==100);copied++;}
+else if(w==1){int i=x-(x<100?96:100);int dst[4]={20,21,26,27};assert(h==1&&y==0&&dy==11&&i>=0&&i<4&&dx==dst[i]);lamps[i]=x<100;assert(lamps[i]==(f[3]||f[i]));}
 else{int i=(x-96)/6;assert(w==3&&h==3&&y==100&&i>=0&&i<4);assert(dx==(i%2?37:9)&&dy==(i<2?27:16));visual[i]=((x-96)%6)==3;assert(visual[i]==(f[3]||f[i]));}}
 '''+body+'''
-int main(void){for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int c=0;c<4;c++)for(int d=0;d<4;d++){
+int main(void){for(int m=0;m<16;m++){for(int i=0;i<4;i++)f[i]=(m>>i)&1;ForbiddenSanctum_ApplyCircles();for(int i=0;i<4;i++)assert(lamps[i]==(f[3]||f[i]));}
+for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int c=0;c<4;c++)for(int d=0;d<4;d++){
 memset(f,0,sizeof(f));copied=0;ForbiddenSanctum_ApplySeal();assert(copied==1);ForbiddenSanctum_Cast(a);ForbiddenSanctum_Cast(b);ForbiddenSanctum_Cast(c);ForbiddenSanctum_Cast(d);
 assert(f[3]==(a==0&&b==1&&c==2&&d==3));
 if(f[3]){assert(copied==2);ForbiddenSanctum_Cast(2);assert(f[3]&&copied==2);ForbiddenSanctum_ApplySeal();assert(copied==3);}

@@ -1,0 +1,193 @@
+{
+  "rom_sha256": "ccb6f7ca19a4152977d064f453a0781582b68fe782d223ca6e720dddc7206dbb",
+  "elf_sha256": "71dbb1f1c355fb2c02ce9a340736c995117dba1976fcec2d62dcba88f9b3e77a",
+  "samples": 192,
+  "rgb_checks": [
+    {
+      "frame": 814,
+      "shot": "entrance",
+      "rgb_match": true
+    },
+    {
+      "frame": 1122,
+      "shot": "guard",
+      "rgb_match": true
+    },
+    {
+      "frame": 1538,
+      "shot": "entry-east",
+      "rgb_match": true
+    },
+    {
+      "frame": 1645,
+      "shot": "annex-west",
+      "rgb_match": true
+    },
+    {
+      "frame": 1839,
+      "shot": "annex-north",
+      "rgb_match": true
+    },
+    {
+      "frame": 2027,
+      "shot": "annex-east",
+      "rgb_match": true
+    },
+    {
+      "frame": 2272,
+      "shot": "annex-south",
+      "rgb_match": true
+    },
+    {
+      "frame": 2348,
+      "shot": "southern-loop",
+      "rgb_match": true
+    },
+    {
+      "frame": 2494,
+      "shot": "east-corridor",
+      "rgb_match": true
+    },
+    {
+      "frame": 2646,
+      "shot": "east-turn",
+      "rgb_match": true
+    },
+    {
+      "frame": 2822,
+      "shot": "east-cell-south",
+      "rgb_match": true
+    },
+    {
+      "frame": 2937,
+      "shot": "east-cell-north",
+      "rgb_match": true
+    },
+    {
+      "frame": 3082,
+      "shot": "east-link",
+      "rgb_match": true
+    },
+    {
+      "frame": 3235,
+      "shot": "north-cell-east",
+      "rgb_match": true
+    },
+    {
+      "frame": 3440,
+      "shot": "north-cell-west",
+      "rgb_match": true
+    },
+    {
+      "frame": 3673,
+      "shot": "north-link",
+      "rgb_match": true
+    },
+    {
+      "frame": 3809,
+      "shot": "north-turn",
+      "rgb_match": true
+    },
+    {
+      "frame": 4001,
+      "shot": "north-hall",
+      "rgb_match": true
+    },
+    {
+      "frame": 4168,
+      "shot": "storage-east",
+      "rgb_match": true
+    },
+    {
+      "frame": 4377,
+      "shot": "storage-north",
+      "rgb_match": true
+    },
+    {
+      "frame": 4513,
+      "shot": "stair-approach",
+      "rgb_match": true
+    },
+    {
+      "frame": 4781,
+      "shot": "central-hall-north",
+      "rgb_match": true
+    },
+    {
+      "frame": 4934,
+      "shot": "central-hall-south",
+      "rgb_match": true
+    },
+    {
+      "frame": 5158,
+      "shot": "archive-east",
+      "rgb_match": true
+    },
+    {
+      "frame": 5334,
+      "shot": "archive-south",
+      "rgb_match": true
+    },
+    {
+      "frame": 5522,
+      "shot": "archive-north",
+      "rgb_match": true
+    },
+    {
+      "frame": 5725,
+      "shot": "west-hall",
+      "rgb_match": true
+    },
+    {
+      "frame": 5878,
+      "shot": "west-turn",
+      "rgb_match": true
+    },
+    {
+      "frame": 5984,
+      "shot": "west-storage",
+      "rgb_match": true
+    },
+    {
+      "frame": 6148,
+      "shot": "west-link",
+      "rgb_match": true
+    },
+    {
+      "frame": 6285,
+      "shot": "west-link-south",
+      "rgb_match": true
+    },
+    {
+      "frame": 6428,
+      "shot": "southwest-turn",
+      "rgb_match": true
+    },
+    {
+      "frame": 6595,
+      "shot": "southwest-hall",
+      "rgb_match": true
+    },
+    {
+      "frame": 6793,
+      "shot": "entry-west",
+      "rgb_match": true
+    },
+    {
+      "frame": 7037,
+      "shot": "west-archive-connector",
+      "rgb_match": true
+    },
+    {
+      "frame": 7174,
+      "shot": "west-entry-connector",
+      "rgb_match": true
+    },
+    {
+      "frame": 7475,
+      "shot": "entry-south",
+      "rgb_match": true
+    }
+  ],
+  "source": "Exact Campaignforge controller replay of seeded diagnostic; label outside viewport."
+}

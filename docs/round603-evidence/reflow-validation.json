@@ -1,0 +1,510 @@
+{
+  "scope": "Disposable text-only proposal; no production edit or mGBA claim",
+  "before": [
+    {
+      "ctx": "MsgNytheraStoryListener",
+      "id": 13733,
+      "pages": [
+        [
+          "Long ago, one woman tended",
+          "the light beneath the",
+          "falls. We call her the"
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            176,
+            130,
+            132
+          ],
+          "window_tiles": 24,
+          "extra_gap_256": [
+            0,
+            512,
+            512
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryListener2",
+      "id": 13734,
+      "pages": [
+        [
+          "Listener."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            55
+          ],
+          "window_tiles": 9,
+          "extra_gap_256": [
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryLast",
+      "id": 13741,
+      "pages": [
+        [
+          "Ah. Our last. She will be",
+          "among the flowers,",
+          "pretending not to wait for"
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            150,
+            119,
+            167
+          ],
+          "window_tiles": 23,
+          "extra_gap_256": [
+            512,
+            512,
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryLast2",
+      "id": 13742,
+      "pages": [
+        [
+          "us."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            17
+          ],
+          "window_tiles": 4,
+          "extra_gap_256": [
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryAge",
+      "id": 13749,
+      "pages": [
+        [
+          "Our last woke the night",
+          "your mountain burned. She",
+          "has been alive for one"
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            149,
+            165,
+            140
+          ],
+          "window_tiles": 23,
+          "extra_gap_256": [
+            512,
+            0,
+            512
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryAge2",
+      "id": 13750,
+      "pages": [
+        [
+          "season."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            45
+          ],
+          "window_tiles": 8,
+          "extra_gap_256": [
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryLegacyAnswer",
+      "id": 13752,
+      "pages": [
+        [
+          "You smelled of the",
+          "mountain. I thought you had",
+          "come to finish what it"
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            115,
+            170,
+            135
+          ],
+          "window_tiles": 23,
+          "extra_gap_256": [
+            512,
+            0,
+            512
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryLegacyAnswer2",
+      "id": 13753,
+      "pages": [
+        [
+          "started."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            52
+          ],
+          "window_tiles": 8,
+          "extra_gap_256": [
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryTrue",
+      "id": 13773,
+      "pages": [
+        [
+          "The Lampkeeper will tell",
+          "you something sentimental",
+          "about a song. It is also"
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            151,
+            161,
+            142
+          ],
+          "window_tiles": 22,
+          "extra_gap_256": [
+            426,
+            0,
+            512
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryTrue2",
+      "id": 13774,
+      "pages": [
+        [
+          "true."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            31
+          ],
+          "window_tiles": 6,
+          "extra_gap_256": [
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "ctx": "MsgNytheraStoryListener",
+      "id": 13733,
+      "pages": [
+        [
+          "Long ago, one woman tended",
+          "the light beneath the",
+          "falls."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            176,
+            130,
+            31
+          ],
+          "window_tiles": 24,
+          "extra_gap_256": [
+            0,
+            512,
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryListener2",
+      "id": 13734,
+      "pages": [
+        [
+          "We call her the Listener."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            156
+          ],
+          "window_tiles": 21,
+          "extra_gap_256": [
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryLast",
+      "id": 13741,
+      "pages": [
+        [
+          "Ah. Our last."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            79
+          ],
+          "window_tiles": 12,
+          "extra_gap_256": [
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryLast2",
+      "id": 13742,
+      "pages": [
+        [
+          "She will be among the",
+          "flowers, pretending not to",
+          "wait for us."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            133,
+            167,
+            74
+          ],
+          "window_tiles": 23,
+          "extra_gap_256": [
+            512,
+            0,
+            512
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryAge",
+      "id": 13749,
+      "pages": [
+        [
+          "Our last woke the night",
+          "your mountain burned."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            149,
+            139
+          ],
+          "window_tiles": 21,
+          "extra_gap_256": [
+            0,
+            512
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryAge2",
+      "id": 13750,
+      "pages": [
+        [
+          "She has been alive for",
+          "one season."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            140,
+            71
+          ],
+          "window_tiles": 19,
+          "extra_gap_256": [
+            0,
+            512
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryLegacyAnswer",
+      "id": 13752,
+      "pages": [
+        [
+          "You smelled of the",
+          "mountain."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            115,
+            56
+          ],
+          "window_tiles": 16,
+          "extra_gap_256": [
+            0,
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryLegacyAnswer2",
+      "id": 13753,
+      "pages": [
+        [
+          "I thought you had come",
+          "to finish what it started."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            144,
+            157
+          ],
+          "window_tiles": 22,
+          "extra_gap_256": [
+            512,
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryTrue",
+      "id": 13773,
+      "pages": [
+        [
+          "The Lampkeeper will tell",
+          "you something sentimental",
+          "about a song."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            151,
+            161,
+            82
+          ],
+          "window_tiles": 22,
+          "extra_gap_256": [
+            426,
+            0,
+            512
+          ],
+          "policy": "capped"
+        }
+      ]
+    },
+    {
+      "ctx": "MsgNytheraStoryTrue2",
+      "id": 13774,
+      "pages": [
+        [
+          "It is also true."
+        ]
+      ],
+      "findings": [],
+      "page_metrics": [
+        {
+          "widths_px": [
+            91
+          ],
+          "window_tiles": 13,
+          "extra_gap_256": [
+            0
+          ],
+          "policy": "capped"
+        }
+      ]
+    }
+  ],
+  "after_orphan_counts": {
+    "single_word_review": 92
+  }
+}

@@ -1,0 +1,134 @@
+{
+ "plan": "R491 Parish east-gate-corner",
+ "map": "Field_EditorParishExterior",
+ "probes": {
+  "east-gate-corner": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     326,
+     472
+    ],
+    "results": [
+     "blocked",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    20,
+    29
+   ],
+   "dir": "SW",
+   "start_obs": [
+    328.0,
+    472.0
+   ],
+   "samples": [
+    {
+     "x": 328.0,
+     "y": 0.0,
+     "z": 472.0,
+     "scene": 245,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 327.7689514160156,
+     "y": 0.0,
+     "z": 472.09568786621094,
+     "scene": 245,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 327.7689514160156,
+     "y": 0.0,
+     "z": 472.09568786621094,
+     "scene": 245,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 327.7689514160156,
+     "y": 0.0,
+     "z": 472.09568786621094,
+     "scene": 245,
+     "facing": 24576,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    327.7689514160156,
+    472.09568786621094
+   ],
+   "observed_cell": [
+    20,
+    29
+   ],
+   "enters": false,
+   "trace": [
+    [
+     327.7689514160156,
+     472.09568786621094
+    ],
+    [
+     327.7689514160156,
+     472.09568786621094
+    ],
+    [
+     327.7689514160156,
+     472.09568786621094
+    ]
+   ],
+   "screenshot": "east-gate-corner.png",
+   "screenshot_sha256": "a2d6f761102d8380e7021dad7c98fbd9a192f9c211053cb8548b049eb46bbd11",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "c2eba2daa3dac42899748ccc7e37d0c25c2481c37648b569bd35e6f63e53401c",
+  "map_sha256": "d66a6a5720a74390e4e9ddfaa172a12b0da3200d314d22753b846cf2d8f8a53b",
+  "mode": "diagnostic",
+  "rom_sha256": "d459c4ecdb0a05c6629b370a750dff5d76f58fdf83c58b1b12c096ff6bfa525d",
+  "elf_sha256": "01cb4b80b74f22703141d13154a5458b4ba5c5c9aae270965bc480310c965818",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "unverified": 0,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 1,
+  "untested": []
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 245,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 578,
+  "x": 328.0,
+  "y": 0.0,
+  "z": 472.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

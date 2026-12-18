@@ -1,0 +1,220 @@
+{
+  "scenario": "Round259 mother-talk",
+  "rom_sha256": "286f3c03872989c36dfbeb8e456982f2d9841e04cace8d4d03607f82081041a5",
+  "elf_sha256": "86bdb0da45bd178da97fcdc20f77829ab8adc9d8354169780db5f2665326a6c4",
+  "scenario_sha256": "ffedaaeffd0a565df0d19d0136183b15b3eac156db7305d2c235cfa2928b5675",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_StuccoRoomsA",
+    "entrance": 4,
+    "xz": [
+      120,
+      382
+    ],
+    "flags": [
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa5c",
+      "0x950",
+      "0x962"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_StuccoRoomsA",
+          "actor_xz": {
+            "15": [
+              120,
+              369
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 100,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 120.0,
+        "y": 32.0,
+        "z": 382.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "15": [
+          120.0,
+          369.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.35
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 15
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 100,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 761,
+        "x": 120.0,
+        "y": 32.0,
+        "z": 382.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 580,
+        "ppMax": 107,
+        "hp": 580,
+        "pp": 107,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": false,
+      "file": "FAIL-3.png",
+      "bad": [
+        "talk actor None != 15"
+      ]
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round259/mother-talk.json",
+  "status": "failed",
+  "current_step": {
+    "index": 3,
+    "step": {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 100,
+      "entrance": 4,
+      "sequence_result": 0,
+      "frame": 761,
+      "x": 120.0,
+      "y": 32.0,
+      "z": 382.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 580,
+      "ppMax": 107,
+      "hp": 580,
+      "pp": 107,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 100,
+    "entrance": 4,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 120.0,
+    "y": 32.0,
+    "z": 382.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 580,
+    "ppMax": 107,
+    "hp": 580,
+    "pp": 107,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 100,
+      "entrance": 4,
+      "sequence_result": 0,
+      "frame": 761,
+      "x": 120.0,
+      "y": 32.0,
+      "z": 382.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 580,
+      "ppMax": 107,
+      "hp": 580,
+      "pp": 107,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "expect: talk actor None != 15"
+}

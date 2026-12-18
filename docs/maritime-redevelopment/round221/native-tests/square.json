@@ -1,0 +1,52 @@
+{
+  "name": "Caer Vareth square exchange",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      200,
+      140
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "exchange-first"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "dialogue": "open"
+      }
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "exchange-second"
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "control-returned"
+    }
+  ]
+}

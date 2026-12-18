@@ -1,0 +1,180 @@
+{
+  "scenario": "goma-bridge-guard",
+  "rom_sha256": "0727e93b31f6271bdc5d1debb5083f4140d2c03fd4f344b9c6af3e26ad9b61ee",
+  "elf_sha256": "21fd8b62da1884e76e015e2f44eb89311dd92e7dbe33bee0d770210046d58c6a",
+  "scenario_sha256": "1c871f07647b57d94e004068abb6a4ba7c2f8a2add18c715f331e56ba1e1be84",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GomaCaveBridge",
+    "entrance": 2,
+    "xz": [
+      552,
+      312
+    ],
+    "flags": [
+      "0x865",
+      "0xaab"
+    ],
+    "clear": [
+      "0xaac",
+      "0xaad"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_GomaCaveBridge",
+          "flags": {
+            "0xaab": 1,
+            "0xaac": 0,
+            "0xaad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xaab": 1,
+          "0xaac": 0,
+          "0xaad": 0
+        },
+        "scene": 29,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 603,
+        "x": 552.0,
+        "y": -32.0,
+        "z": 312.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "bridge-before"
+      },
+      "file": "bridge-before.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.4,
+        "wait": 1.1
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "guard-trigger"
+      },
+      "file": "guard-trigger.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "hold": 0.35,
+        "wait": 1.5,
+        "times": 3
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "battle-entry"
+      },
+      "file": "battle-entry.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/repo/tools/ashfall_devkit/runner/scenarios/goma-bridge-guard.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 29,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 552.0,
+    "y": -32.0,
+    "z": 312.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 5,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 400,
+      "sequence_result": 0,
+      "frame": 1015,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "d7b6fc56e4ec24fea634d536063d5293aefd95be294049481678d43f42452470",
+    "inputs": 38
+  }
+}

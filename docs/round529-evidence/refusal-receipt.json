@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "rom_sha256": "b447b70c87a933406fdaef4de3bc30293b1b8842ef43af4b004a91571fa338f9",
+  "elf_sha256": "c581e2d91d20396a926c44bcf2a10adb27e52f23c87719bbfef5e688b1e9e8c7",
+  "steps": 16,
+  "last_steps": [
+    {
+      "i": 12,
+      "step": {
+        "shot": "refusal"
+      },
+      "file": "refusal.png"
+    },
+    {
+      "i": 13,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 6,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 14,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Xian",
+          "flags": {
+            "0xbd8": 0,
+            "0xbd9": 0,
+            "0xbda": 0,
+            "0xb91": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb91": 1,
+          "0xbd8": 0,
+          "0xbd9": 0,
+          "0xbda": 0
+        },
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1268,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 322.5144348144531,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 299,
+        "ppMax": 66,
+        "hp": 299,
+        "pp": 66,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "shot": "decline-return"
+      },
+      "file": "decline-return.png"
+    }
+  ]
+}

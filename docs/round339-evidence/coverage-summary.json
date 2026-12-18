@@ -1,0 +1,20 @@
+{
+  "scene_units": 99,
+  "display_rows": 4652,
+  "catalogue": 6529,
+  "vanilla": 3783,
+  "unique_contexts": 4413,
+  "modeled_contexts_by_type": {
+    "added": 1561,
+    "rewritten": 2738,
+    "unchanged": 114
+  },
+  "authored_terms": {
+    "\\bnames?\\b": 117,
+    "\\brecords?\\b": 35,
+    "\\bcop(?:y|ies)\\b": 20,
+    "\\b(?:ledgers?|dockets?)\\b": 7,
+    "i'll keep it here": 2,
+    "a face proves nothing": 0
+  }
+}

@@ -1,0 +1,1 @@
+{"scenario": "R491 full-bag-item-menu", "ok": false, "error": "expect: item 0xb4 changed by 0, wanted -1"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

@@ -1,0 +1,11 @@
+/tbs-en/obj/games/tbs/src/scene/import/mogall_forest.o tools/out/compiler-runtime/libgcc.a | awk 'NF == 3 { print $3 }' > out/tbs-en/overlays/resource_39f.own
+arm-none-eabi-objcopy --extract-symbol --strip-symbols=out/tbs-en/overlays/resource_39f.own out/tbs-en/symbols.elf out/tbs-en/overlays/resource_39f.symbols.elf
+arm-none-eabi-ld --no-warn-mismatch -n -L out/tbs-en/ld/39f -T games/tbs/src/system/overlay/overlay.ld -Map out/tbs-en/overlays/resource_39f.map -R out/tbs-en/overlays/resource_39f.symbols.elf -o out/tbs-en/overlays/resource_39f.elf out/tbs-en/overlays/resource_39f_overlay.o out/tbs-en/obj/games/tbs/src/scene/entry/mogall_forest.o out/tbs-en/obj/games/tbs/src/scene/mogall_forest.o out/tbs-en/obj/games/tbs/src/scene/import/mogall_forest.o tools/out/compiler-runtime/libgcc.a
+arm-none-eabi-ld: out/tbs-en/obj/games/tbs/src/scene/mogall_forest.o: in function `MogallForest_AshEscortExchange':
+mogall_forest.c:(.text+0x29ee): undefined reference to `Event_PlaySong'
+make[1]: *** [Makefile:277: out/tbs-en/overlays/resource_39f.elf] Error 1
+make[1]: *** Waiting for unfinished jobs....
+resource_3a5.elf: 16754/32768 bytes, 16014 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3a5.elf out/tbs-en/overlays/resource_3a5.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3a5.bin out/tbs-en/overlays/resource_3a5.lz
+make: *** [Makefile:47: tbs-en] Error 2

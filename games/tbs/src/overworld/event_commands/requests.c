@@ -19,11 +19,14 @@ void Field_RequestBattleFromEncounterTable(s32 zoneNo, s32 slotNo) {
   s32 slot = slotNo;
   struct FieldWork *work = gFieldWork;
 
-  // Aja has one valid scripted entry; reject unintended contexts before
-  // mutating the pending encounter, background, or music.
+  // Aja has three explicit scripted slots. Kalay's new slot is restricted
+  // to the ticket-gate scene; preserve the older map and link guards.
   if (zone == ENCOUNTER_ZONE_ALDERWATCH_AJA &&
-      (slot != 0 || work->mode != ACTOR_SYSTEM_MAP ||
-       GameFlag_GetFar(FLAG_LINK_BATTLE)))
+      ((u32)slot > 2 || (slot == 2 &&
+       (gSaveBlock.sceneId != (s32)&SceneId_KalayDocks ||
+        GameFlag_GetFar(FLAG_AJA_KALAY_DUEL_WON) ||
+        GameFlag_GetFar(FLAG_KALAY_DOCKS_TICKET_HANDED_OVER))) ||
+       work->mode != ACTOR_SYSTEM_MAP || GameFlag_GetFar(FLAG_LINK_BATTLE)))
     return;
   work->encounter = Encounter_GetFormationAtSlot(zone, slot);
   if (zone == ENCOUNTER_ZONE_SCRIPTED && slot == 0)

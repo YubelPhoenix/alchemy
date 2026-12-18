@@ -1,0 +1,113 @@
+{
+  "name": "R489 loading-hint south approach",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "xz": [
+      328,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "flags": {
+          "0xae0": 0,
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          328,
+          344,
+          3
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.3
+    },
+    {
+      "shot": "loading"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 18
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae0": 0,
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          328,
+          340,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "blocked"
+    },
+    {
+      "walk_to": [
+        328,
+        360
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        280,
+        360
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

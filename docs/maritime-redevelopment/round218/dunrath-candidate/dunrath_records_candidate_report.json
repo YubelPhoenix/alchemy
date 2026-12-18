@@ -1,0 +1,55 @@
+{
+ "floors": [
+  {
+   "floor": 1,
+   "rooms": 6,
+   "reachable_rooms": 6,
+   "roles": [
+    "entry",
+    "cells",
+    "storage",
+    "archive",
+    "cells",
+    "key"
+   ],
+   "links": 7,
+   "loops": 2,
+   "reachable_cells": 484,
+   "warnings": []
+  },
+  {
+   "floor": 2,
+   "rooms": 6,
+   "reachable_rooms": 6,
+   "roles": [
+    "entry",
+    "storage",
+    "archive",
+    "treasure",
+    "boss",
+    "archive"
+   ],
+   "links": 7,
+   "loops": 2,
+   "reachable_cells": 439,
+   "warnings": []
+  }
+ ],
+ "problems": [],
+ "puzzles": [
+  {
+   "floor": 1,
+   "kind": "pillar_plate",
+   "psynergy": "Move",
+   "pushes": 2,
+   "reachable_positions": 70,
+   "gate_blocks_way_down": true,
+   "way_down_after_solving": true,
+   "softlock_positions": 0,
+   "problems": [],
+   "reset": "leaving and re-entering puts an unsolved pillar back where it started (actor templates)"
+  }
+ ],
+ "status": "passed",
+ "evidence": "STATIC (collision model and room graph); native play is the runner scenario"
+}

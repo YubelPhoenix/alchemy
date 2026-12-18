@@ -1,0 +1,88 @@
+{
+  "name": "Lalivero_JezeraKegareExchange",
+  "doc": "After witnessed old man trust exchange; optional distinct dialogue, no battle or identity reveal.",
+  "actors": [
+    "ACTOR_BURGUNDY_AFTER_VENUS",
+    "ACTOR_KEGARE_AFTER_VENUS",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_JEZERA_KEGARE_LALIVERO_MET",
+  "beats": [
+    {
+      "camera": [
+        416,
+        376
+      ]
+    },
+    {
+      "face": "ACTOR_BURGUNDY_AFTER_VENUS",
+      "toward": "ACTOR_KEGARE_AFTER_VENUS",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_BURGUNDY_AFTER_VENUS",
+      "msg": "MsgJezeraKegareScorn"
+    },
+    {
+      "face": "ACTOR_KEGARE_AFTER_VENUS",
+      "toward": "ACTOR_BURGUNDY_AFTER_VENUS",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_KEGARE_AFTER_VENUS",
+      "msg": "MsgJezeraKegareRetort"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_KEGARE_AFTER_VENUS",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraKegareIsaac"
+    },
+    {
+      "face": "ACTOR_KEGARE_AFTER_VENUS",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_KEGARE_AFTER_VENUS",
+      "msg": "MsgJezeraKegareKegare"
+    },
+    {
+      "face": "ACTOR_BURGUNDY_AFTER_VENUS",
+      "toward": "ACTOR_KEGARE_AFTER_VENUS",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_BURGUNDY_AFTER_VENUS",
+      "msg": "MsgJezeraKegareJezera"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_BURGUNDY_AFTER_VENUS",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraKegareIsaacReply"
+    },
+    {
+      "face": "ACTOR_KEGARE_AFTER_VENUS",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_KEGARE_AFTER_VENUS",
+      "msg": "MsgJezeraKegareKegareReply"
+    },
+    {
+      "face": "ACTOR_KEGARE_AFTER_VENUS",
+      "dir": "SOUTH"
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

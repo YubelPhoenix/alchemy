@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "ash-kegare full dialogue path review",
+  "scene": "xian.c",
+  "function": "Xian_AshKegareExchange",
+  "event_plans": [
+    "tools/ashfall_devkit/scene/plans/round366-ash-kegare-east.json",
+    "tools/ashfall_devkit/scene/plans/round366-ash-kegare-north.json",
+    "tools/ashfall_devkit/scene/plans/round366-ash-kegare-south.json",
+    "tools/ashfall_devkit/scene/plans/round366-ash-kegare-west.json"
+  ],
+  "silent_returns": 1,
+  "silent_reason": "Opening availability guard before dialogue; verify actual model count."
+}

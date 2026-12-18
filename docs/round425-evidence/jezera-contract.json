@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "jezera full dialogue path review",
+  "scene": "xian.c",
+  "function": "Xian_JezeraEmpyrorExchange",
+  "event_plans": [
+    "tools/ashfall_devkit/scene/plans/round363-jezera-empyror-east.json",
+    "tools/ashfall_devkit/scene/plans/round363-jezera-empyror-north.json",
+    "tools/ashfall_devkit/scene/plans/round363-jezera-empyror-south.json",
+    "tools/ashfall_devkit/scene/plans/round363-jezera-empyror-west.json"
+  ],
+  "silent_returns": 1,
+  "silent_reason": "Opening availability guard before dialogue; verify actual model count."
+}

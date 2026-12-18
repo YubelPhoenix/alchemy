@@ -12,8 +12,8 @@ def test_reciprocal_and_label():
     # Exit 1 cells: behaviour 1 on a flat shape. (Was "shape index 1": the rebuilt gallery's shape table numbers
     # its flat shape 0; the requirement, a flat exit, is unchanged. Claude, Dec 8.)
     shapes=[tuple(map(int,l.split('\t'))) for l in (ROOT/'src/map/map_editor_aqueductgallery/shapes.tsv').read_text().splitlines()[1:] if l.strip()]
-    for x in (15,16):
-        cell=tuple(int(v,16) for v in lines[27].split()[x].split(':'))
+    for x in (17,18):                                            # the three-room layout's way in (December 15)
+        cell=tuple(int(v,16) for v in lines[30].split()[x].split(':'))
         assert cell[1]==1 and shapes[cell[2]]==(0,0,0,0) and cell[0]!=0, cell
 def test_icon_gate():
     body=section('world_map.c','#define AQUEDUCT_ICON_X','/* Hidden until a resident of Xian')

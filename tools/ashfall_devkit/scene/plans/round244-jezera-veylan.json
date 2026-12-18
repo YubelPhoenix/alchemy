@@ -1,0 +1,46 @@
+{
+  "name": "Northroad_VeylanBurgundyChoice",
+  "doc": "Existing aid, gated by Nythera meeting. Native reward logic remains in local wrapper.",
+  "map": "Field_FabPortVeylan",
+  "actors": [
+    "ACTOR_VEYLAN_BURGUNDY",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_VEYLAN_BURGUNDY"
+    },
+    {
+      "say": "ACTOR_VEYLAN_BURGUNDY",
+      "msg": "MsgMoonlightVeylanVisitor"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgMoonlightVeylanIsaac"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_VEYLAN_BURGUNDY",
+      "msg": "MsgMoonlightVeylanReply"
+    },
+    {
+      "ask": "ACTOR_VEYLAN_BURGUNDY",
+      "msg": "MsgMoonlightVeylanChoice",
+      "yes": [
+        {
+          "say": "ACTOR_VEYLAN_BURGUNDY",
+          "msg": "MsgMoonlightVeylanVisitorAfter"
+        }
+      ],
+      "no": [
+        {
+          "say": "ACTOR_VEYLAN_BURGUNDY",
+          "msg": "MsgMoonlightVeylanDecline"
+        }
+      ]
+    }
+  ]
+}

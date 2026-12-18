@@ -1,0 +1,16 @@
+{
+  "name": "Native path verge patch",
+  "status": "failed",
+  "base_sha256": "260d4b66a4db47bd788ff00b58bd672791a677f1ad970a957f3211c2a4979aa6",
+  "library_sha256": "20b8e0df7d79b2df33e1440e2faa9c3551031901738bd01721c9ec9b4ecef164",
+  "plan_sha256": "1a486f9893ef76a6081cc4cea497afbc02acc78fdb9fcf6c996c404601d01950",
+  "attempts": [
+    {
+      "seed": 320,
+      "status": "failed",
+      "reason": "ground patch seam increase 1.333 exceeds limit 1"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated"
+}

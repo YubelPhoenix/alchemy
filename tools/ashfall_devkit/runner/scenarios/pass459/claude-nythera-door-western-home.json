@@ -1,12 +1,12 @@
 {
- "name": "Nythera rebuilt exterior: western-home door, in and back (reciprocal entrance 4)",
+ "name": "Nythera cliffside exterior: western-home door, in and back (reciprocal entrance 4)",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_NorthroadMoonlightVillage",
   "entrance": 4,
   "xz": [
-   88,
-   424
+   104,
+   440
   ],
   "flags": [
    "0x855",
@@ -23,8 +23,8 @@
    "expect": {
     "scene": "SceneId_NorthroadMoonlightVillage",
     "near": [
-     88,
-     424,
+     104,
+     440,
      4
     ]
    }
@@ -54,8 +54,8 @@
    "expect": {
     "scene": "SceneId_NorthroadMoonlightVillage",
     "near": [
-     88,
-     424,
+     104,
+     440,
      12
     ]
    }

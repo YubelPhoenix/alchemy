@@ -1,0 +1,14 @@
+{
+  "name": "Observatory_ExamineMaintenanceLens",
+  "doc": "Examine the relay-powered lower maintenance collimator. No new quest state.",
+  "scene": "SceneId_ObservatoryAscent",
+  "map": "Field_FabObservatoryAscent",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "field_message": "MsgObservatoryMaintenanceLens"
+    }
+  ]
+}

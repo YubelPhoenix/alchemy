@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "name": "R641 scoped opening checks",
+  "static_status": "unverified",
+  "source_before": {
+    "head": "ec694bbd3394a26609c2b4a7a333607701bfd588",
+    "tracked_diff_sha256": "c9bf398ad5d476b68e1394cf5fab6ac0ffd4795642e4bb8e67b671b82c185232",
+    "dirty_paths": [
+      " M games/tbs/src/field/another_vale_film.c",
+      " M games/tbs/src/field/another_vale_film_data.inc",
+      " M games/tbs/src/graphics/another_vale_film.s",
+      " M games/tbs/src/graphics/another_vale_film/fgB_palA.gfx",
+      " M games/tbs/src/graphics/another_vale_film/fgB_palB.gfx",
+      " M games/tbs/src/graphics/another_vale_film/fgB_til.gfx",
+      " M tools/qa/test_another_vale_film.py",
+      "?? games/tbs/src/graphics/another_vale_film/flight_sky_map.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_sky_pal.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_sky_til.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_skyg_map.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_skyg_pal.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_skyg_til.gfx",
+      "?? tools/dark_story/another_vale_film/flight_sky.py",
+      "?? tools/dark_story/another_vale_film/wide_ridges.py"
+    ],
+    "untracked_hashes": {
+      "games/tbs/src/graphics/another_vale_film/flight_sky_map.gfx": "2b07d9436a42c8236960d7952e4b4324f2939b64e39c4fd2a3cac76a6525dfd3",
+      "games/tbs/src/graphics/another_vale_film/flight_sky_pal.gfx": "0b5ba50c6bf2d9c6ca89a927bd72f48d543fa05fa6dd1f1aad1c22d9f12bbdcc",
+      "games/tbs/src/graphics/another_vale_film/flight_sky_til.gfx": "7a4542915ae16864afee16e02d52d0648fea1b93f7e193ca1326b6a0cfe99a08",
+      "games/tbs/src/graphics/another_vale_film/flight_skyg_map.gfx": "1db0b3008d3f19d0c7aa67d5e283f6b595aedbc1342f6f3da77259acbbd5dc72",
+      "games/tbs/src/graphics/another_vale_film/flight_skyg_pal.gfx": "ffd5322d1611cd12f286559fb82ba63382f008dfc49ff2880ccf943d226364f7",
+      "games/tbs/src/graphics/another_vale_film/flight_skyg_til.gfx": "7e43046bf57b8568b91394601a2d89a72e4376a3003c07e14390ed13573c77ff",
+      "tools/dark_story/another_vale_film/flight_sky.py": "83da1e78d95c8199a642084b7b3c9d2f79b37a7eaec3918cc97646017dd4b4c3",
+      "tools/dark_story/another_vale_film/wide_ridges.py": "ea95bea180f760642dccba1874ca54e16bb5950ff40c6a9672e7cc23d9876446"
+    }
+  },
+  "source_after": {
+    "head": "ec694bbd3394a26609c2b4a7a333607701bfd588",
+    "tracked_diff_sha256": "c9bf398ad5d476b68e1394cf5fab6ac0ffd4795642e4bb8e67b671b82c185232",
+    "dirty_paths": [
+      " M games/tbs/src/field/another_vale_film.c",
+      " M games/tbs/src/field/another_vale_film_data.inc",
+      " M games/tbs/src/graphics/another_vale_film.s",
+      " M games/tbs/src/graphics/another_vale_film/fgB_palA.gfx",
+      " M games/tbs/src/graphics/another_vale_film/fgB_palB.gfx",
+      " M games/tbs/src/graphics/another_vale_film/fgB_til.gfx",
+      " M tools/qa/test_another_vale_film.py",
+      "?? games/tbs/src/graphics/another_vale_film/flight_sky_map.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_sky_pal.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_sky_til.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_skyg_map.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_skyg_pal.gfx",
+      "?? games/tbs/src/graphics/another_vale_film/flight_skyg_til.gfx",
+      "?? tools/dark_story/another_vale_film/flight_sky.py",
+      "?? tools/dark_story/another_vale_film/wide_ridges.py"
+    ],
+    "untracked_hashes": {
+      "games/tbs/src/graphics/another_vale_film/flight_sky_map.gfx": "2b07d9436a42c8236960d7952e4b4324f2939b64e39c4fd2a3cac76a6525dfd3",
+      "games/tbs/src/graphics/another_vale_film/flight_sky_pal.gfx": "0b5ba50c6bf2d9c6ca89a927bd72f48d543fa05fa6dd1f1aad1c22d9f12bbdcc",
+      "games/tbs/src/graphics/another_vale_film/flight_sky_til.gfx": "7a4542915ae16864afee16e02d52d0648fea1b93f7e193ca1326b6a0cfe99a08",
+      "games/tbs/src/graphics/another_vale_film/flight_skyg_map.gfx": "1db0b3008d3f19d0c7aa67d5e283f6b595aedbc1342f6f3da77259acbbd5dc72",
+      "games/tbs/src/graphics/another_vale_film/flight_skyg_pal.gfx": "ffd5322d1611cd12f286559fb82ba63382f008dfc49ff2880ccf943d226364f7",
+      "games/tbs/src/graphics/another_vale_film/flight_skyg_til.gfx": "7e43046bf57b8568b91394601a2d89a72e4376a3003c07e14390ed13573c77ff",
+      "tools/dark_story/another_vale_film/flight_sky.py": "83da1e78d95c8199a642084b7b3c9d2f79b37a7eaec3918cc97646017dd4b4c3",
+      "tools/dark_story/another_vale_film/wide_ridges.py": "ea95bea180f760642dccba1874ca54e16bb5950ff40c6a9672e7cc23d9876446"
+    }
+  },
+  "missing_check_kinds": [
+    "collision",
+    "map",
+    "quest",
+    "world"
+  ],
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "arrival",
+      "kind": "event",
+      "status": "static_pass",
+      "coverage": "Eventforge authored beat checks; native choreography and visibility outstanding.",
+      "inputs": {
+        "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/plans/another_vale_arrival.json": "ba44705d890974ec33bce7ab74b9ed3a2c5fb0a0a4017f109233f8ff9ab6f16f"
+      },
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/eventforge.py",
+            "check",
+            "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/plans/another_vale_arrival.json"
+          ],
+          "exit_code": 0,
+          "stdout": "   0.0s  wait 30 frames\n   0.5s  field message MsgAnotherValeArrival\n   3.0s  wait 30 frames\n   3.5s  face ACTOR_JENNA dir=WEST frames=12\n   3.5s  field message MsgAnotherValeArrivalNames\n   6.0s  wait 30 frames\n   6.5s  face ACTOR_JENNA dir=NORTH frames=12\n   6.5s  field message MsgAnotherValeArrivalCall\n   9.0s  wait 20 frames\nabout 9.3 s; ok\n",
+          "stderr": "",
+          "report": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "kind": "event",
+      "status": "static_pass",
+      "coverage": "Eventforge authored beat checks; native choreography and visibility outstanding.",
+      "inputs": {
+        "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/plans/another_vale_watch.json": "bc4b92e04203aa98a88bb3303869e2fe724334b8a031a91da2d447e7e3b58972"
+      },
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/eventforge.py",
+            "check",
+            "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/plans/another_vale_watch.json"
+          ],
+          "exit_code": 0,
+          "stdout": "   0.0s  field message MsgAnotherValeWatchQuestion\n   2.5s  field message MsgAnotherValeWatchReply\n   5.0s  field message MsgAnotherValeWatchDenial\n   7.5s  field message MsgAnotherValeWatchDemand\n  10.0s  field message MsgAnotherValeWatchAnswer\nabout 12.5 s; ok\n",
+          "stderr": "",
+          "report": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "aftermath",
+      "kind": "event",
+      "status": "static_pass",
+      "coverage": "Eventforge authored beat checks; native choreography and visibility outstanding.",
+      "inputs": {
+        "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/plans/another_vale_aftermath.json": "77284bcea290780a23d5016206c160ff06ef77a27ad2685850d1a59925370a58"
+      },
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/eventforge.py",
+            "check",
+            "/mnt/data/r639-work/source/tools/ashfall_devkit/scene/plans/another_vale_aftermath.json"
+          ],
+          "exit_code": 0,
+          "stdout": "   0.0s  wait 45 frames\n   0.8s  field message MsgAnotherValeLeavePlea\n   3.2s  wait 30 frames\n   3.8s  field message MsgAnotherValeLeaveAnger\n   6.2s  wait 55 frames\n   7.2s  face ACTOR_JENNA dir=WEST frames=35\n   7.2s  field message MsgAnotherValeNames\n   9.7s  wait 30 frames\n  10.2s  face ACTOR_JENNA dir=EAST frames=35\n  10.2s  field message MsgAnotherValeComeOut\n  12.7s  wait 65 frames\n  13.8s  face ACTOR_JENNA dir=SOUTH frames=25\n  13.8s  field message MsgAnotherValeComeOutAgain\n  16.2s  wait 70 frames\n  17.4s  field message MsgAnotherValeAbandoned\n  19.9s  wait 35 frames\n  20.5s  field message MsgAnotherValeDirection\n  23.0s  wait 40 frames\n  23.7s  anim ACTOR_JENNA name=NOD\n  23.7s  wait 74 frames\n  24.9s  field message MsgAnotherValeAlone\n  27.4s  wait 105 frames\n  29.1s  anim ACTOR_JENNA name=STAND\n  29.1s  wait 35 frames\n  29.7s  field message MsgAnotherValeResentment\n  32.2s  wait 75 frames\nabout 33.5 s; ok\n",
+          "stderr": "",
+          "report": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "battle-allocation",
+      "kind": "battle",
+      "status": "static_pass",
+      "coverage": "Enemy and formation allocation; optional source tactical contract; native AI and tactical balance outstanding.",
+      "inputs": {},
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/r639-work/source/tools/ashfall_devkit/battleforge/battleforge.py",
+            "allocate"
+          ],
+          "exit_code": 0,
+          "stdout": "{\n \"formations\": 430,\n \"next_formation\": 430,\n \"enemy_rows\": 192,\n \"next_enemy_row\": 192,\n \"next_free\": {\n  \"ayre\": {\n   \"enemy_row\": 192,\n   \"formation\": 430\n  },\n  \"claude\": {\n   \"enemy_row\": 224,\n   \"formation\": 470\n  }\n },\n \"ashfall_formations\": {\n  \"380\": \"Mia's first interlude near Imil: three hired thieves.\",\n  \"381\": \"Mia's first interlude near Imil: the Thief Chief and a hired thief.\",\n  \"382\": \"Mia alone against Menardi on the Mercury Lighthouse.\",\n  \"383\": \"Isaac alone against Mia on the Mercury Lighthouse.\",\n  \"384\": \"Kegare, the Mia-mimicking Water Adept, in Tolbi.\",\n  \"385\": \"Heart (Chalice), in Kolima.\",\n  \"386\": \"Ash Jenna, the optional super boss in Vale.\",\n  \"387\": \"Ash Jenna, at Suhalla Gate.\",\n  \"388\": \"\\\"???\\\", the Jupiter commander in Vale.\",\n  \"389\": \"Umbral Rift: \\\"???\\\" at full strength with Heart at her side.\",\n  \"390\": \"390, Umbral Rift: the Vengeful Wraith (Dark Dawn's Karis), alone.\",\n  \"391\": \"391: Menardi Atropos alone, independent of all existing encounters.\",\n  \"392\": \"392: Aja alone, diagnostic only; not assigned to a scene or zone.\",\n  \"393\": \"393: Suhalla campaign Heart; keep original formation 385 unchanged.\",\n  \"394\": \"394: Lalivero campaign Kegare, original formation 384 preserved.\",\n  \"395\": \"395: road to Babi campaign solo test; original formation 388 retained.\",\n  \"396\": \"396: Rift Golem, the Survey Cavern sanctuary guardian.\",\n  \"397\": \"397: Ash Jenna's barricade hirelings. Existing early-game records.\",\n  \"398\": \"398: a Living Statue and a Calamar, guarding the Lifting Gem.\",\n  \"399\": \"399: desert scavengers guarding the exposed trail (scripted only).\",\n  \"400\": \"400: three independent cargo looters at the eastern bridge. Early-game thieves: \",\n  \"401\": \"401: a Cave Troll and two Calamar in the Survey Cavern alcove.\",\n  \"402\": \"402: fixed Gnome pair and Mauler for Tret's weakened roots.\",\n  \"403\": \"403: third water beast with a Calamar in the flooded gallery.\",\n  \"404\": \"404: Dune Sentinel, preview-only solo encounter.\",\n  \"405\": \"405: Ossuary guardian, Lich with independent defensive/disruptive escorts.\",\n  \"406\": \"406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.\",\n  \"407\": \"407: HOLLOW_ROOTS_BLIGHT_B, explicit encounter only.\",\n  \"408\": \"408: HOLLOW_ROOTS_GUARDIAN, explicit encounter only.\",\n  \"409\": \"409: OBSERVATORY_GUARDIAN, explicit encounter only.\",\n  \"410\": \"410: FORBIDDEN_SANCTUM_GUARDIAN, explicit encounter only.\",\n  \"411\": \"411: Aja's hired relief-route thieves; employer unconfirmed to Isaac.\",\n  \"412\": \"412: Mercury: Cuttle and two Oozes; fixed low-floor group\",\n  \"413\": \"413: Mercury: Siren, Spirit, Lizard Man; mixed upper-floor group\",\n  \"414\": \"414: Venus: Skull Warrior, Ice Gargoyle, Willowisp; mixed ward group\",\n  \"415\": \"415: Venus: Grand Golem, Recluse, Boulder Beast; upper-floor group\",\n  \"416\": \"416: Tret's branches: a Gnome and two Wild Mushrooms.\",\n  \"417\": \"417: Fuchin's cave: Death Head and two Spirits.\",\n  \"418\": \"418: Nythera receiver defenses, scripted only. Existing enemy rows.\",\n  \"419\": \"419: Forgotten Gaol: Fiendish Ghoul and Ghost Mage, central lock defense.\",\n  \"420\": \"420: Xian Aja rematch (scripted only).\",\n  \"422\": \"421 remains empty and reserved for Claude's spectator duel. 422: mandatory Mogal\",\n  \"423\": \"\",\n  \"424\": \"424: mandatory pre-Karagol Aja.\",\n  \"425\": \"\",\n  \"426\": \"\",\n  \"427\": \"427: the Sunken Aqueduct's guardian (scripted only, once).\",\n  \"428\": \"428: the playable prologue (scripted only).\",\n  \"429\": \"429: Royal Sentinel, scripted Sepulcher trial only.\"\n },\n \"ashfall_enemy_rows\": {\n  \"164\": \"(no name message) ???, Heart's Dark Adept leader: Vale's last optional super bos\",\n  \"165\": \"Row 165: Heart at \\\"???\\\"'s side in the Umbral Rift (Golden Sun: Ashfall). Same ab\",\n  \"166\": \"Row 166 (ENEMY_ROW_VENGEFUL_WRAITH): the Vengeful Wraith, Golden Sun: Dark Dawn'\",\n  \"167\": \"Row 167: Menardi Atropos, optional Harmel superboss.\",\n  \"168\": \"Row 168: Aja, first encounter restrained balance trial. Not approved or release-\",\n  \"169\": \"Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.\",\n  \"170\": \"Row 170: Lalivero campaign Kegare; original superboss row 104 preserved.\",\n  \"171\": \"Row 171: campaign solo test, retain all eight scripted ability slots.\",\n  \"172\": \"Row 172: Rift Golem, Survey Cavern sanctuary guardian.\",\n  \"173\": \"Row 173: Dune Sentinel, experimental desert survey guardian.\",\n  \"174\": \"Row 174: Blightcap, dungeon combat candidate; no equipment drops.\",\n  \"175\": \"Row 175: Rot Creeper, dungeon combat candidate; no equipment drops.\",\n  \"176\": \"Row 176: Root Warden, dungeon combat candidate; no equipment drops.\",\n  \"177\": \"Row 177: Lens Sentinel, dungeon combat candidate; no equipment drops.\",\n  \"178\": \"Row 178: Rite Warden, dungeon combat candidate; no equipment drops.\",\n  \"179\": \"Row 179: Aja's Altin hired thief; no changes to Vault/Goma thieves.\",\n  \"180\": \"Row 180: paid crew leader; limited supplies, no rare equipment drop.\",\n  \"181\": \"Row 181: Ossuary Ghost, protects the guardian and pressures physical attackers. \",\n  \"182\": \"Row 182: Ossuary Ghost Mage, disrupts defenses while the Lich attacks.\",\n  \"183\": \"Row 183: Aja's Xian rematch, provisional midgame tuning; separate from Alderwatc\",\n  \"184\": \"Row 184: Kegare's first confrontation; separate from Lalivero. Provisional early\",\n  \"185\": \"Row 185: compulsory early Ash Jenna. Separate from Suhalla and Vale. Provisional\",\n  \"186\": \"Row 186: Aja intercepts the party before the Karagol crossing. Distinct from Ald\",\n  \"187\": \"Row 187: Kegare's midgame interception at the Altin western tunnel. Provisional \",\n  \"188\": \"Row 188: provisional Gondowan Heart. No superboss stats are reused.\",\n  \"189\": \"Row 189: the Cistern Beast, the Sunken Aqueduct's optional guardian. It keeps a \",\n  \"190\": \"Row 190: the prologue's Wise One. Restrained native Venus Psynergy, never a bodi\",\n  \"191\": \"Row 191: Royal Sentinel, optional Sepulcher trial. Provisional balance. Guard + \"\n },\n \"claims\": {\n  \"402\": \"Tret root defense\",\n  \"406\": \"Hollow Roots\",\n  \"407\": \"Hollow Roots\",\n  \"408\": \"Hollow Roots\",\n  \"409\": \"Buried Observatory\",\n  \"410\": \"Forbidden Sanctum\",\n  \"412\": \"Mercury Cuttle group\",\n  \"413\": \"Mercury Spirit group\",\n  \"414\": \"Venus ward group\",\n  \"415\": \"Venus golem group\",\n  \"416\": \"Tret branch infestation\",\n  \"417\": \"Fuchin spirit group\"\n },\n \"flag_ranges\": {\n  \"GPT\": [\n   \"0xb13\",\n   \"0xcff\"\n  ],\n  \"Claude\": [\n   \"0xd00\",\n   \"0xebf\"\n  ]\n },\n \"problems\": []\n}\n",
+          "stderr": "",
+          "report": {
+            "formations": 430,
+            "next_formation": 430,
+            "enemy_rows": 192,
+            "next_enemy_row": 192,
+            "next_free": {
+              "ayre": {
+                "enemy_row": 192,
+                "formation": 430
+              },
+              "claude": {
+                "enemy_row": 224,
+                "formation": 470
+              }
+            },
+            "ashfall_formations": {
+              "380": "Mia's first interlude near Imil: three hired thieves.",
+              "381": "Mia's first interlude near Imil: the Thief Chief and a hired thief.",
+              "382": "Mia alone against Menardi on the Mercury Lighthouse.",
+              "383": "Isaac alone against Mia on the Mercury Lighthouse.",
+              "384": "Kegare, the Mia-mimicking Water Adept, in Tolbi.",
+              "385": "Heart (Chalice), in Kolima.",
+              "386": "Ash Jenna, the optional super boss in Vale.",
+              "387": "Ash Jenna, at Suhalla Gate.",
+              "388": "\"???\", the Jupiter commander in Vale.",
+              "389": "Umbral Rift: \"???\" at full strength with Heart at her side.",
+              "390": "390, Umbral Rift: the Vengeful Wraith (Dark Dawn's Karis), alone.",
+              "391": "391: Menardi Atropos alone, independent of all existing encounters.",
+              "392": "392: Aja alone, diagnostic only; not assigned to a scene or zone.",
+              "393": "393: Suhalla campaign Heart; keep original formation 385 unchanged.",
+              "394": "394: Lalivero campaign Kegare, original formation 384 preserved.",
+              "395": "395: road to Babi campaign solo test; original formation 388 retained.",
+              "396": "396: Rift Golem, the Survey Cavern sanctuary guardian.",
+              "397": "397: Ash Jenna's barricade hirelings. Existing early-game records.",
+              "398": "398: a Living Statue and a Calamar, guarding the Lifting Gem.",
+              "399": "399: desert scavengers guarding the exposed trail (scripted only).",
+              "400": "400: three independent cargo looters at the eastern bridge. Early-game thieves: ",
+              "401": "401: a Cave Troll and two Calamar in the Survey Cavern alcove.",
+              "402": "402: fixed Gnome pair and Mauler for Tret's weakened roots.",
+              "403": "403: third water beast with a Calamar in the flooded gallery.",
+              "404": "404: Dune Sentinel, preview-only solo encounter.",
+              "405": "405: Ossuary guardian, Lich with independent defensive/disruptive escorts.",
+              "406": "406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.",
+              "407": "407: HOLLOW_ROOTS_BLIGHT_B, explicit encounter only.",
+              "408": "408: HOLLOW_ROOTS_GUARDIAN, explicit encounter only.",
+              "409": "409: OBSERVATORY_GUARDIAN, explicit encounter only.",
+              "410": "410: FORBIDDEN_SANCTUM_GUARDIAN, explicit encounter only.",
+              "411": "411: Aja's hired relief-route thieves; employer unconfirmed to Isaac.",
+              "412": "412: Mercury: Cuttle and two Oozes; fixed low-floor group",
+              "413": "413: Mercury: Siren, Spirit, Lizard Man; mixed upper-floor group",
+              "414": "414: Venus: Skull Warrior, Ice Gargoyle, Willowisp; mixed ward group",
+              "415": "415: Venus: Grand Golem, Recluse, Boulder Beast; upper-floor group",
+              "416": "416: Tret's branches: a Gnome and two Wild Mushrooms.",
+              "417": "417: Fuchin's cave: Death Head and two Spirits.",
+              "418": "418: Nythera receiver defenses, scripted only. Existing enemy rows.",
+              "419": "419: Forgotten Gaol: Fiendish Ghoul and Ghost Mage, central lock defense.",
+              "420": "420: Xian Aja rematch (scripted only).",
+              "422": "421 remains empty and reserved for Claude's spectator duel. 422: mandatory Mogal",
+              "423": "",
+              "424": "424: mandatory pre-Karagol Aja.",
+              "425": "",
+              "426": "",
+              "427": "427: the Sunken Aqueduct's guardian (scripted only, once).",
+              "428": "428: the playable prologue (scripted only).",
+              "429": "429: Royal Sentinel, scripted Sepulcher trial only."
+            },
+            "ashfall_enemy_rows": {
+              "164": "(no name message) ???, Heart's Dark Adept leader: Vale's last optional super bos",
+              "165": "Row 165: Heart at \"???\"'s side in the Umbral Rift (Golden Sun: Ashfall). Same ab",
+              "166": "Row 166 (ENEMY_ROW_VENGEFUL_WRAITH): the Vengeful Wraith, Golden Sun: Dark Dawn'",
+              "167": "Row 167: Menardi Atropos, optional Harmel superboss.",
+              "168": "Row 168: Aja, first encounter restrained balance trial. Not approved or release-",
+              "169": "Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.",
+              "170": "Row 170: Lalivero campaign Kegare; original superboss row 104 preserved.",
+              "171": "Row 171: campaign solo test, retain all eight scripted ability slots.",
+              "172": "Row 172: Rift Golem, Survey Cavern sanctuary guardian.",
+              "173": "Row 173: Dune Sentinel, experimental desert survey guardian.",
+              "174": "Row 174: Blightcap, dungeon combat candidate; no equipment drops.",
+              "175": "Row 175: Rot Creeper, dungeon combat candidate; no equipment drops.",
+              "176": "Row 176: Root Warden, dungeon combat candidate; no equipment drops.",
+              "177": "Row 177: Lens Sentinel, dungeon combat candidate; no equipment drops.",
+              "178": "Row 178: Rite Warden, dungeon combat candidate; no equipment drops.",
+              "179": "Row 179: Aja's Altin hired thief; no changes to Vault/Goma thieves.",
+              "180": "Row 180: paid crew leader; limited supplies, no rare equipment drop.",
+              "181": "Row 181: Ossuary Ghost, protects the guardian and pressures physical attackers. ",
+              "182": "Row 182: Ossuary Ghost Mage, disrupts defenses while the Lich attacks.",
+              "183": "Row 183: Aja's Xian rematch, provisional midgame tuning; separate from Alderwatc",
+              "184": "Row 184: Kegare's first confrontation; separate from Lalivero. Provisional early",
+              "185": "Row 185: compulsory early Ash Jenna. Separate from Suhalla and Vale. Provisional",
+              "186": "Row 186: Aja intercepts the party before the Karagol crossing. Distinct from Ald",
+              "187": "Row 187: Kegare's midgame interception at the Altin western tunnel. Provisional ",
+              "188": "Row 188: provisional Gondowan Heart. No superboss stats are reused.",
+              "189": "Row 189: the Cistern Beast, the Sunken Aqueduct's optional guardian. It keeps a ",
+              "190": "Row 190: the prologue's Wise One. Restrained native Venus Psynergy, never a bodi",
+              "191": "Row 191: Royal Sentinel, optional Sepulcher trial. Provisional balance. Guard + "
+            },
+            "claims": {
+              "402": "Tret root defense",
+              "406": "Hollow Roots",
+              "407": "Hollow Roots",
+              "408": "Hollow Roots",
+              "409": "Buried Observatory",
+              "410": "Forbidden Sanctum",
+              "412": "Mercury Cuttle group",
+              "413": "Mercury Spirit group",
+              "414": "Venus ward group",
+              "415": "Venus golem group",
+              "416": "Tret branch infestation",
+              "417": "Fuchin spirit group"
+            },
+            "flag_ranges": {
+              "GPT": [
+                "0xb13",
+                "0xcff"
+              ],
+              "Claude": [
+                "0xd00",
+                "0xebf"
+              ]
+            },
+            "problems": []
+          },
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "protected-cinematic-frames",
+      "kind": "visual_pixels",
+      "status": "static_pass",
+      "coverage": "Pinned pixel comparison, texture and reference-relative composition heuristics only; no native provenance or author approval.",
+      "inputs": {
+        "/tmp/r641/visual-contract.json": "4d7e46e78c05d02cf1af4b1265e17356b5918316ad5ce8afd8f7faedabcdccea",
+        "/tmp/r640/pace-final/sample-05400.png": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099",
+        "/tmp/r641/native/05400.png": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099",
+        "/tmp/r640/pace-final/page-09495.png": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462",
+        "/tmp/r641/native/09495.png": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462",
+        "/tmp/r640/pace-final/sample-11400.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+        "/tmp/r641/native/11400.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+        "/tmp/r640/pace-final/sample-01500.png": "c8bff74addaac6fabc78184ef5c4bc1cf90faae28a6d2c2e874eaebdb59daf4a",
+        "/tmp/r641/native/01500.png": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26",
+        "/tmp/r640/pace-final/sample-10800.png": "74b8181af462ab31687db1c0034b651fc3195cf6d3b14932eee9f782c556eddf",
+        "/tmp/r641/native/10800.png": "4a70b60db2756429d3a8357e80bfda6f107f88005fdc42aa80ee65808ca21a70"
+      },
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/mnt/data/r639-work/source/tools/ashfall_devkit/visualforge.py",
+            "/tmp/r641/visual-contract.json",
+            "--out",
+            "/tmp/forge-review-tzojstoc/4/pixels.json"
+          ],
+          "exit_code": 0,
+          "stdout": "static_pass\n",
+          "stderr": "",
+          "report": {
+            "schema": 1,
+            "name": "R641 sky candidate review",
+            "status": "static_pass",
+            "inputs": {
+              "/tmp/r640/pace-final/sample-05400.png": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099",
+              "/tmp/r641/native/05400.png": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099",
+              "/tmp/r640/pace-final/page-09495.png": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462",
+              "/tmp/r641/native/09495.png": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462",
+              "/tmp/r640/pace-final/sample-11400.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+              "/tmp/r641/native/11400.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+              "/tmp/r640/pace-final/sample-01500.png": "c8bff74addaac6fabc78184ef5c4bc1cf90faae28a6d2c2e874eaebdb59daf4a",
+              "/tmp/r641/native/01500.png": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26",
+              "/tmp/r640/pace-final/sample-10800.png": "74b8181af462ab31687db1c0034b651fc3195cf6d3b14932eee9f782c556eddf",
+              "/tmp/r641/native/10800.png": "4a70b60db2756429d3a8357e80bfda6f107f88005fdc42aa80ee65808ca21a70"
+            },
+            "changed_inputs": [],
+            "checks": [
+              {
+                "id": "vengeance",
+                "kind": "native_frame",
+                "context": "R640 and R641 exact controller replay frame 5400; protected, must be identical",
+                "size": [
+                  240,
+                  160
+                ],
+                "baseline_pixels_sha256": "218a8fab99db5736e974f0cbfa136001c374a0a08afc75740ba9bbe1b699fe4f",
+                "candidate_pixels_sha256": "218a8fab99db5736e974f0cbfa136001c374a0a08afc75740ba9bbe1b699fe4f",
+                "comparison": {
+                  "pixels": 38400,
+                  "changed_pixels": 0,
+                  "max_channel_delta": 0,
+                  "changed_bbox": null,
+                  "limits": {
+                    "max_changed_pixels": 0,
+                    "max_channel_delta": 0
+                  },
+                  "status": "static_pass"
+                },
+                "regions": [],
+                "status": "static_pass"
+              },
+              {
+                "id": "alone-dialogue",
+                "kind": "native_frame",
+                "context": "R640 and R641 exact controller replay frame 9495; protected, must be identical",
+                "size": [
+                  240,
+                  160
+                ],
+                "baseline_pixels_sha256": "5b6021a31970a48f471c830136eef96e356bdf968af7eeaeaeb2112479d3063a",
+                "candidate_pixels_sha256": "5b6021a31970a48f471c830136eef96e356bdf968af7eeaeaeb2112479d3063a",
+                "comparison": {
+                  "pixels": 38400,
+                  "changed_pixels": 0,
+                  "max_channel_delta": 0,
+                  "changed_bbox": null,
+                  "limits": {
+                    "max_changed_pixels": 0,
+                    "max_channel_delta": 0
+                  },
+                  "status": "static_pass"
+                },
+                "regions": [],
+                "status": "static_pass"
+              },
+              {
+                "id": "title",
+                "kind": "native_frame",
+                "context": "R640 and R641 exact controller replay frame 11400; protected, must be identical",
+                "size": [
+                  240,
+                  160
+                ],
+                "baseline_pixels_sha256": "d8b518df8d5c2c7781aa084134e3a2a14430091c8e2f8fd7d48eb41fd527e5c9",
+                "candidate_pixels_sha256": "d8b518df8d5c2c7781aa084134e3a2a14430091c8e2f8fd7d48eb41fd527e5c9",
+                "comparison": {
+                  "pixels": 38400,
+                  "changed_pixels": 0,
+                  "max_channel_delta": 0,
+                  "changed_bbox": null,
+                  "limits": {
+                    "max_changed_pixels": 0,
+                    "max_channel_delta": 0
+                  },
+                  "status": "static_pass"
+                },
+                "regions": [],
+                "status": "static_pass"
+              },
+              {
+                "id": "burning-flight",
+                "kind": "native_frame",
+                "context": "R640 and R641 exact controller replay frame 1500; intentional sky change, delta recorded for visual review",
+                "size": [
+                  240,
+                  160
+                ],
+                "baseline_pixels_sha256": "88fe1d160ebef6d9931d32d58078a499c1f75295870884fa4ecc06923df5c719",
+                "candidate_pixels_sha256": "c8d677276061ecad833cfadc3e7c11fe3df6889241c5d60ef09cffd0720a474e",
+                "comparison": {
+                  "pixels": 38400,
+                  "changed_pixels": 34639,
+                  "max_channel_delta": 83,
+                  "changed_bbox": [
+                    0,
+                    0,
+                    240,
+                    160
+                  ],
+                  "limits": {
+                    "max_changed_pixels": 38400,
+                    "max_channel_delta": 255
+                  },
+                  "status": "static_pass"
+                },
+                "regions": [],
+                "status": "static_pass"
+              },
+              {
+                "id": "ascent",
+                "kind": "native_frame",
+                "context": "R640 and R641 exact controller replay frame 10800; intentional sky change, delta recorded for visual review",
+                "size": [
+                  240,
+                  160
+                ],
+                "baseline_pixels_sha256": "1f86c5677247f05742c84330e7db32337cdc3cb80462208c826a0f7e4e503b31",
+                "candidate_pixels_sha256": "f3bf363945afe3fbd96c6d5bf9d59647c948e3eb06ca9df05159dc9a87030068",
+                "comparison": {
+                  "pixels": 38400,
+                  "changed_pixels": 34394,
+                  "max_channel_delta": 42,
+                  "changed_bbox": [
+                    0,
+                    0,
+                    240,
+                    160
+                  ],
+                  "limits": {
+                    "max_changed_pixels": 38400,
+                    "max_channel_delta": 255
+                  },
+                  "status": "static_pass"
+                },
+                "regions": [],
+                "status": "static_pass"
+              }
+            ],
+            "native_status": "unverified",
+            "visual_acceptance": "not_evaluated",
+            "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+            "manifest_sha256": "4d7e46e78c05d02cf1af4b1265e17356b5918316ad5ce8afd8f7faedabcdccea"
+          },
+          "status": "static_pass"
+        }
+      ]
+    }
+  ],
+  "native_status": "unverified",
+  "author_acceptance": "not_evaluated",
+  "release_status": "not_evaluated",
+  "note": "Independent regression samples, not proof of linked feature integration. No native, visual or natural acceptance.",
+  "manifest_sha256": "d3b6e0685c1d163fc15034d78c563c94caf4144b66a4ad31695bc60062a032ea"
+}

@@ -1,0 +1,4 @@
+786d6cd9970ca634f9186955653221d1f8190a84ab573b6a7740e922a9a8dfaa  out/tbs-en/tbs-en.gba
+bc9aeae155017fb85a5f33072ab5d5335020c92a5fce2aa125bf715c0718a4b4  out/tbs-en/tbs-en.elf
+085e1b9e1c7d6ce9824bc417b70d4d8bce957962dbbb5e2de59cf1ad8be5fbc2  /mnt/data/Ashfall-R515-native-contact-sheet.png
+b0cae6e05d61066900c04b25b658303dbd3de1c10f3564f725b3af803f49593c  /mnt/data/Ashfall-R515-native-rites.gif

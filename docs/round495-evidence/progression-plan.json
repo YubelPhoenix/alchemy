@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "R495 detention nominal rewards, not balance proof",
+  "budgets": [
+    {
+      "name": "one two-enemy scripted battle",
+      "party": {
+        "Isaac": 20000,
+        "Garet": 20000,
+        "Ivan": 20000,
+        "Mia": 20000
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 49,
+          "count": 1
+        },
+        {
+          "enemy": 15,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": []
+}

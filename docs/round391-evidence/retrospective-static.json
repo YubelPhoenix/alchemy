@@ -1,0 +1,314 @@
+[
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round354-jezera-kegare.json",
+    "returncode": 0,
+    "stdout": "   0.0s  camera pans to [416, 376]\n   0.0s  face ACTOR_BURGUNDY_AFTER_VENUS toward=ACTOR_KEGARE_AFTER_VENUS frames=8\n   0.0s  ACTOR_BURGUNDY_AFTER_VENUS says MsgJezeraKegareScorn\n   2.5s  face ACTOR_KEGARE_AFTER_VENUS toward=ACTOR_BURGUNDY_AFTER_VENUS frames=8\n   2.5s  ACTOR_KEGARE_AFTER_VENUS says MsgJezeraKegareRetort\n   5.0s  face ACTOR_PARTY_LEADER toward=ACTOR_KEGARE_AFTER_VENUS frames=8\n   5.0s  ACTOR_PARTY_LEADER says MsgJezeraKegareIsaac\n   7.5s  face ACTOR_KEGARE_AFTER_VENUS toward=ACTOR_PARTY_LEADER frames=8\n   7.5s  ACTOR_KEGARE_AFTER_VENUS says MsgJezeraKegareKegare\n  10.0s  face ACTOR_BURGUNDY_AFTER_VENUS toward=ACTOR_KEGARE_AFTER_VENUS frames=8\n  10.0s  ACTOR_BURGUNDY_AFTER_VENUS says MsgJezeraKegareJezera\n  12.5s  face ACTOR_PARTY_LEADER toward=ACTOR_BURGUNDY_AFTER_VENUS frames=8\n  12.5s  ACTOR_PARTY_LEADER says MsgJezeraKegareIsaacReply\n  15.0s  face ACTOR_KEGARE_AFTER_VENUS toward=ACTOR_PARTY_LEADER frames=8\n  15.0s  ACTOR_KEGARE_AFTER_VENUS says MsgJezeraKegareKegareReply\n  17.5s  face ACTOR_KEGARE_AFTER_VENUS dir=SOUTH\n  17.5s  camera back to the leader\nabout 17.5 s; ok\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round355-jezera-aja.json",
+    "returncode": 0,
+    "stdout": "   0.0s  camera pans to [224, 436]\n   0.0s  face ACTOR_WEYARD_AJA toward=ACTOR_BURGUNDY_BEFORE_VENUS frames=8\n   0.0s  ACTOR_WEYARD_AJA says MsgJezeraAjaOrder\n   2.5s  face ACTOR_BURGUNDY_BEFORE_VENUS toward=ACTOR_WEYARD_AJA frames=8\n   2.5s  ACTOR_BURGUNDY_BEFORE_VENUS says MsgJezeraAjaScorn\n   5.0s  face ACTOR_WEYARD_AJA toward=ACTOR_BURGUNDY_BEFORE_VENUS frames=8\n   5.0s  ACTOR_WEYARD_AJA says MsgJezeraAjaAja\n   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_CAPTAIN frames=8\n   7.5s  ACTOR_PARTY_LEADER says MsgJezeraAjaIsaac\n  10.0s  face ACTOR_WEYARD_CAPTAIN toward=ACTOR_PARTY_LEADER frames=8\n  10.0s  ACTOR_WEYARD_CAPTAIN says MsgJezeraAjaCaptain\n  12.5s  face ACTOR_BURGUNDY_BEFORE_VENUS toward=ACTOR_PARTY_LEADER frames=8\n  12.5s  ACTOR_BURGUNDY_BEFORE_VENUS says MsgJezeraAjaJezera\n  15.0s  face ACTOR_PARTY_LEADER toward=ACTOR_BURGUNDY_BEFORE_VENUS frames=8\n  15.0s  ACTOR_PARTY_LEADER says MsgJezeraAjaIsaacReply\n  17.5s  face ACTOR_WEYARD_AJA toward=ACTOR_PARTY_LEADER frames=8\n  17.5s  ACTOR_WEYARD_AJA says MsgJezeraAjaAjaReply\n  20.0s  face ACTOR_WEYARD_AJA toward=ACTOR_WEYARD_CAPTAIN\n  20.0s  face ACTOR_WEYARD_CAPTAIN toward=ACTOR_WEYARD_AJA\n  20.0s  camera back to the leader\nabout 20.0 s; ok\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round356-jezera-ash.json",
+    "returncode": 0,
+    "stdout": "   0.0s  camera pans to [248, 300]\n   0.0s  face ACTOR_TOLBI_BURGUNDY toward=ACTOR_TOLBI_ASH_JENNA frames=8\n   0.0s  ACTOR_TOLBI_BURGUNDY says MsgJezeraAshScorn\n   2.5s  face ACTOR_TOLBI_ASH_JENNA toward=ACTOR_TOLBI_BURGUNDY frames=8\n   2.5s  ACTOR_TOLBI_ASH_JENNA says MsgJezeraAshAsh\n   5.0s  ACTOR_TOLBI_BURGUNDY says MsgJezeraAshDismiss\n   7.5s  face ACTOR_TOLBI_BURGUNDY dir=EAST frames=12\n   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_TOLBI_ASH_JENNA frames=8\n   7.5s  ACTOR_PARTY_LEADER says MsgJezeraAshIsaac\n  10.0s  face ACTOR_PARTY_LEADER dir=SOUTH frames=12\n  10.0s  face ACTOR_TOLBI_ASH_JENNA toward=ACTOR_PARTY_LEADER frames=8\n  10.0s  camera back to the leader\nabout 10.0 s; ok\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round357-jezera-heart.json",
+    "returncode": 0,
+    "stdout": "   0.0s  camera pans to [440, 1200]\n   0.0s  face ACTOR_DESERT_HEART toward=ACTOR_PARTY_LEADER frames=8\n   0.0s  ACTOR_DESERT_HEART says MsgJezeraHeartHeart\n   2.5s  face ACTOR_DESERT_BURGUNDY toward=ACTOR_DESERT_HEART frames=8\n   2.5s  ACTOR_DESERT_BURGUNDY says MsgJezeraHeartJezera\n   5.0s  face ACTOR_DESERT_HEART toward=ACTOR_DESERT_BURGUNDY frames=8\n   5.0s  ACTOR_DESERT_HEART says MsgJezeraHeartRetort\n   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_DESERT_HEART frames=8\n   7.5s  ACTOR_PARTY_LEADER says MsgJezeraHeartIsaac\n  10.0s  face ACTOR_DESERT_HEART toward=ACTOR_PARTY_LEADER frames=8\n  10.0s  ACTOR_DESERT_HEART says MsgJezeraHeartHeartReply\n  12.5s  face ACTOR_DESERT_BURGUNDY toward=ACTOR_DESERT_HEART frames=8\n  12.5s  ACTOR_DESERT_BURGUNDY says MsgJezeraHeartJezeraReply\n  15.0s  face ACTOR_PARTY_LEADER toward=ACTOR_DESERT_BURGUNDY frames=8\n  15.0s  ACTOR_PARTY_LEADER says MsgJezeraHeartIsaacReply\n  17.5s  face ACTOR_DESERT_BURGUNDY dir=EAST frames=12\n  17.5s  camera back to the leader\nabout 17.5 s; ok\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round357-jezera-xian.json",
+    "returncode": 0,
+    "stdout": "   0.0s  camera pans to [296, 416]\n   0.0s  face ACTOR_WEYARD_BURGUNDY toward=ACTOR_WEYARD_KEGARE frames=8\n   0.0s  ACTOR_WEYARD_BURGUNDY says MsgJezeraXianJezera\n   2.5s  face ACTOR_WEYARD_KEGARE toward=ACTOR_WEYARD_BURGUNDY frames=8\n   2.5s  ACTOR_WEYARD_KEGARE says MsgJezeraXianKegare\n   5.0s  face ACTOR_WEYARD_BURGUNDY toward=ACTOR_WEYARD_KEGARE frames=8\n   5.0s  ACTOR_WEYARD_BURGUNDY says MsgJezeraXianScorn\n   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_BURGUNDY frames=8\n   7.5s  ACTOR_PARTY_LEADER says MsgJezeraXianIsaac\n  10.0s  face ACTOR_WEYARD_BURGUNDY toward=ACTOR_PARTY_LEADER frames=8\n  10.0s  ACTOR_WEYARD_BURGUNDY says MsgJezeraXianReply\n  12.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_BURGUNDY frames=8\n  12.5s  ACTOR_PARTY_LEADER says MsgJezeraXianIsaacReply\n  15.0s  face ACTOR_WEYARD_BURGUNDY dir=EAST frames=12\n  15.0s  camera back to the leader\nabout 15.0 s; ok\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round358-ash-mogall.json",
+    "returncode": 0,
+    "stdout": "   0.0s  face ACTOR_THIRD_AREA_ASH_JENNA toward=ACTOR_PARTY_LEADER frames=8\n   0.0s  ACTOR_THIRD_AREA_ASH_JENNA says MsgAshMogallOpening\n   2.5s  face ACTOR_PARTY_LEADER toward=ACTOR_THIRD_AREA_ASH_JENNA frames=8\n   2.5s  ACTOR_PARTY_LEADER says MsgAshMogallIsaac\n   5.0s  face ACTOR_THIRD_AREA_ASH_JENNA toward=ACTOR_PARTY_LEADER frames=8\n   5.0s  ACTOR_THIRD_AREA_ASH_JENNA says MsgAshMogallQuestion\n   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_THIRD_AREA_ASH_JENNA frames=8\n   7.5s  ACTOR_PARTY_LEADER says MsgAshMogallAnswer\n  10.0s  face ACTOR_THIRD_AREA_ASH_JENNA toward=ACTOR_PARTY_LEADER frames=8\n  10.0s  ACTOR_THIRD_AREA_ASH_JENNA says MsgAshMogallThreat\n  12.5s  face ACTOR_PARTY_LEADER toward=ACTOR_THIRD_AREA_ASH_JENNA frames=8\n  12.5s  ACTOR_PARTY_LEADER says MsgAshMogallRefusal\n  15.0s  face ACTOR_THIRD_AREA_ASH_JENNA dir=EAST frames=12\n  15.0s  camera back to the leader\nabout 15.0 s; ok\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round359-sarah-altin.json",
+    "returncode": 0,
+    "stdout": "   0.0s  face ACTOR_WEYARD_SARAH_ALTIN toward=ACTOR_PARTY_LEADER frames=8\n   0.0s  ACTOR_WEYARD_SARAH_ALTIN says MsgSarahAltinOpening\n   2.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_SARAH_ALTIN frames=8\n   2.5s  ACTOR_PARTY_LEADER says MsgSarahAltinIsaac\n   5.0s  face ACTOR_WEYARD_SARAH_ALTIN toward=ACTOR_PARTY_LEADER frames=8\n   5.0s  ACTOR_WEYARD_SARAH_ALTIN says MsgSarahAltinAnswer\n   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_SARAH_ALTIN frames=8\n   7.5s  ACTOR_PARTY_LEADER says MsgSarahAltinWarning\n  10.0s  face ACTOR_WEYARD_SARAH_ALTIN toward=ACTOR_PARTY_LEADER frames=8\n  10.0s  ACTOR_WEYARD_SARAH_ALTIN says MsgSarahAltinReply\n  12.5s  face ACTOR_WEYARD_SARAH_ALTIN dir=EAST frames=12\n  12.5s  camera back to the leader\nabout 12.5 s; ok\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round360-pair-imil.json",
+    "returncode": 0,
+    "stdout": "   0.0s  face ACTOR_WEYARD_MYSTERY_IMIL toward=ACTOR_PARTY_LEADER frames=8\n   0.0s  ACTOR_WEYARD_MYSTERY_IMIL says MsgWeyardImilMysteryQuestion\n   2.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_MYSTERY_IMIL frames=8\n   2.5s  ACTOR_PARTY_LEADER says MsgWeyardImilPairIsaac\n   5.0s  face ACTOR_WEYARD_HEART_IMIL toward=ACTOR_PARTY_LEADER frames=8\n   5.0s  ACTOR_WEYARD_HEART_IMIL says MsgWeyardImilHeartObjection\n   7.5s  face ACTOR_WEYARD_MYSTERY_IMIL toward=ACTOR_WEYARD_HEART_IMIL frames=8\n   7.5s  ACTOR_WEYARD_MYSTERY_IMIL says MsgWeyardImilMysteryOrder\n  10.0s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_MYSTERY_IMIL frames=8\n  10.0s  ACTOR_PARTY_LEADER says MsgWeyardImilPairRefusal\n  12.5s  face ACTOR_WEYARD_MYSTERY_IMIL toward=ACTOR_PARTY_LEADER frames=8\n  12.5s  ACTOR_WEYARD_MYSTERY_IMIL says MsgWeyardImilMysteryExit\n  15.0s  face ACTOR_WEYARD_MYSTERY_IMIL dir=EAST frames=12\n  15.0s  face ACTOR_WEYARD_HEART_IMIL toward=ACTOR_WEYARD_MYSTERY_IMIL frames=8\n  15.0s  camera back to the leader\nabout 15.0 s; ok\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round361-kegare-imil-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 118 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round361-kegare-imil-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 118 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round361-kegare-imil-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 110 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round361-kegare-imil.json",
+    "returncode": 0,
+    "stdout": "branch []: 118 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round362-kegare-suhalla-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 116 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round362-kegare-suhalla-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 116 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round362-kegare-suhalla-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 116 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round362-kegare-suhalla-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 108 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round363-jezera-empyror-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round363-jezera-empyror-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round363-jezera-empyror-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round363-jezera-empyror-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round364-aja-heart-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 190 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round364-aja-heart-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 206 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round364-aja-heart-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 206 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round364-aja-heart-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 206 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round365-ash-heart-altin-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 152 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '18: player dialogue time', '20: player dialogue time', '22: player dialogue time', '4: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round365-ash-heart-altin-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 152 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '18: player dialogue time', '20: player dialogue time', '22: player dialogue time', '4: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round365-ash-heart-altin-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 152 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '18: player dialogue time', '20: player dialogue time', '22: player dialogue time', '4: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round365-ash-heart-altin-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 136 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '18: player dialogue time', '20: player dialogue time', '22: player dialogue time', '4: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round366-ash-kegare-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round366-ash-kegare-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round366-ash-kegare-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round366-ash-kegare-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round367-ash-empyror-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 64 modeled frames; unmodeled: ['11: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round367-ash-empyror-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 64 modeled frames; unmodeled: ['11: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round367-ash-empyror-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 64 modeled frames; unmodeled: ['11: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round367-ash-empyror-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 64 modeled frames; unmodeled: ['11: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round368-heart-kegare-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 88 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '17: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round368-heart-kegare-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 88 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '17: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round368-heart-kegare-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 88 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '17: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round368-heart-kegare-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 88 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '17: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round369-kegare-empyrror-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round369-kegare-empyrror-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round369-kegare-empyrror-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round369-kegare-empyrror-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 180 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round370-sarah-kegare-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 88 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round370-sarah-kegare-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 112 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '17: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round370-sarah-kegare-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 101 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '17: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round370-sarah-kegare-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 72 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '3: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round371-sarah-empyror-east.json",
+    "returncode": 0,
+    "stdout": "branch []: 145 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '4: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round371-sarah-empyror-north.json",
+    "returncode": 0,
+    "stdout": "branch []: 164 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '17: player dialogue time', '19: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round371-sarah-empyror-south.json",
+    "returncode": 0,
+    "stdout": "branch []: 145 modeled frames; unmodeled: ['10: player dialogue time', '12: player dialogue time', '14: player dialogue time', '16: player dialogue time', '18: player dialogue time', '4: player dialogue time', '6: player dialogue time', '8: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  },
+  {
+    "plan": "tools/ashfall_devkit/scene/plans/round371-sarah-empyror-west.json",
+    "returncode": 0,
+    "stdout": "branch []: 163 modeled frames; unmodeled: ['11: player dialogue time', '13: player dialogue time', '15: player dialogue time', '17: player dialogue time', '19: player dialogue time', '5: player dialogue time', '7: player dialogue time', '9: player dialogue time', 'camera settling']\nauthored settled-shot geometry ok; native review required\n",
+    "stderr": ""
+  }
+]

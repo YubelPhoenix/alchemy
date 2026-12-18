@@ -15,6 +15,7 @@ Append-only: an existing composite on disk is loaded first and only grows, so se
 other cell's tile and palette numbers.
 """
 import sys
+import random
 from pathlib import Path
 
 from PIL import Image
@@ -46,7 +47,10 @@ class Composite:
     row contributes just the colours its used tiles draw, and rows are packed together (a composite row holds
     up to 15 colours plus transparency), so two maps' tilesets fit when the colours they actually use fit."""
 
-    def __init__(self, existing=None):
+    def __init__(self, existing=None, tile_exact=False):
+        if tile_exact and existing is not None:
+            raise LimitError("tile_exact requires fresh palette resources")
+        self.tile_exact = tile_exact
         self.tiles = [BLANK]; self.tile_index = {BLANK: 0}
         self.rows = []                                # real rows: [16 RGB colours], slot 0 transparent
         self.fixed = 0                                # rows loaded from disk keep their slots
@@ -137,7 +141,17 @@ class Composite:
             pix = tuple(viewer.tile_pixels(art, a, 0, overrides))
             if pix == BLANK:
                 out.append(0); continue
-            vk = (src.dir, e >> 12, palette_scale); v = self.vrows.get(vk)
+            used = {i for i in pix if i}
+            if animated:
+                for f in self._anim_info(src)['frames'].get(a - 512, []):
+                    used |= {i for i in f if i}
+            vk = (src.dir, e >> 12, palette_scale)
+            if self.tile_exact:
+                # Each 8x8 tile selects its own palette bank in GBA hardware.
+                # Split the donor row by actual per-tile colour requirements,
+                # retaining the union across every frame of an animated tile.
+                vk = (src.ref, e >> 12, palette_scale, tuple(sorted(used)))
+            v = self.vrows.get(vk)
             if v is None:
                 v = self.vrows[vk] = len(self.vrow_rgb)
                 row = [tuple(c) for c in src.d['palette'][(e >> 12) * 16:((e >> 12) + 1) * 16]]
@@ -149,10 +163,7 @@ class Composite:
                     row = [row[0]] + [tuple(min(248, ((c * n + 400) // 800) * 8)
                                            for c, n in zip(rgb, palette_scale)) for rgb in row[1:]]
                 self.vrow_rgb.append(row); self.vrow_used.append(set())
-            self.vrow_used[v] |= {i for i in pix if i}
-            if animated:
-                for f in self._anim_info(src)['frames'].get(a - 512, []):
-                    self.vrow_used[v] |= {i for i in f if i}
+            self.vrow_used[v] |= used
             tk = (v, pix) if not animated else (v, ('anim', src.ref, a - 512, pix)); ti = self.vtile_index.get(tk)
             if ti is None:
                 ti = self.vtile_index[tk] = len(self.vtiles); self.vtiles.append(tk)
@@ -161,6 +172,33 @@ class Composite:
             out.append(PLACEHOLDER | ti << 2 | (e >> 10) & 3)
         self.cache[key] = tuple(out)
         return self.cache[key]
+
+    def merge_words(self, front, back):
+        """One still tile word showing `front` over `back`, pixel by pixel; both are words translate() gave.
+
+        Use this to put two source layers on one plane. `front or back` picks whole 8-pixel tiles, so wherever an
+        overhang only partly fills a tile the wall behind it vanishes: that cut the eaves off Nythera's huts. An
+        animated tile cannot be baked into a still one: the front word is kept. More than 15 colours is an error."""
+        if not front or not back:
+            return front or back
+        pix = []
+        for w in (front, back):
+            row, art = self.vtiles[(w & (PLACEHOLDER - 1)) >> 2]
+            if len(art) == 4:
+                return front
+            at = [art[(7 - j if w & 2 else j) * 8 + (7 - i if w & 1 else i)] for j in range(8) for i in range(8)]
+            pix.append([self.vrow_rgb[row][v] if v else None for v in at])
+        rgb = [a if a is not None else b for a, b in zip(*pix)]; colours = sorted({c for c in rgb if c is not None})
+        if len(colours) > 15:
+            raise LimitError(f'a merged tile needs {len(colours)} colours; a palette row holds 15')
+        key = ('merged', tuple(colours))
+        if key not in self.vrows:
+            self.vrows[key] = len(self.vrow_rgb); self.vrow_rgb.append([(0, 0, 0)] + colours + [(0, 0, 0)] * (15 - len(colours)))
+            self.vrow_used.append(set(range(1, len(colours) + 1)))
+        tile = (self.vrows[key], tuple(colours.index(c) + 1 if c is not None else 0 for c in rgb))
+        if tile not in self.vtile_index:
+            self.vtile_index[tile] = len(self.vtiles); self.vtiles.append(tile)
+        return PLACEHOLDER | self.vtile_index[tile] << 2
 
     def _anim_info(self, src):
         """A source's tileset animation as channels of commands, and every frame's pixels per destination tile
@@ -281,6 +319,11 @@ class Composite:
 
     def _pack(self, tol):
         """Rows after packing every unplaced source row at colour tolerance tol, or None if they overflow."""
+        if self.tile_exact:
+            if tol != 0:
+                return None
+            if not self.rows and not self.vrow_home:
+                return self._pack_tile_exact()
         rows = [list(r) for r in self.rows]; home = dict(self.vrow_home); slots = {}
         todo = sorted((v for v in range(len(self.vrow_rgb)) if v not in home), key=lambda v: -len(self.vrow_used[v]))
         for v in todo:
@@ -301,17 +344,60 @@ class Composite:
             home[v] = best[0]
         return rows, home
 
+    def _pack_tile_exact(self):
+        """Bounded deterministic search over exact per-tile colour sets.
+
+        Only maximal requirements need packing: a subset can use any bank
+        containing it. The search is heuristic, not a proof of infeasibility.
+        Every tile (including all animation frames) retains its own exact set.
+        """
+        sets = [frozenset(self.vrow_rgb[v][i] for i in used)
+                for v, used in enumerate(self.vrow_used)]
+        unique = sorted(set(sets), key=lambda r: (-len(r), sorted(r)))
+        maximal = []
+        for r in unique:
+            if not any(r <= q for q in maximal):
+                maximal.append(r)
+        best = None
+        for seed in range(32):
+            rng = random.Random(seed)
+            order = list(maximal)
+            rng.shuffle(order)
+            if seed % 3 == 0:
+                order.sort(key=lambda r: -len(r))
+            elif seed % 3 == 1:
+                order.sort(key=lambda r: -(len(r) + rng.random()*4))
+            banks = []
+            for r in order:
+                choices = [(len(r-q), -len(q), i) for i, q in enumerate(banks)
+                           if len(r | q) <= 15]
+                if choices:
+                    banks[min(choices)[2]] |= r
+                else:
+                    banks.append(r)
+            if len(banks) <= PALETTE_ROWS and (best is None or
+                    (len(banks), sum(map(len,banks))) < (len(best), sum(map(len,best)))):
+                best = banks
+        if best is None:
+            return None
+        home = {v: next(i for i, q in enumerate(best) if r <= q)
+                for v, r in enumerate(sets)}
+        rows = [[(0,0,0)] + sorted(q) + [None]*(15-len(q)) for q in best]
+        return rows, home
+
     def finalize(self):
         """Pack every source row's used colours into composite rows, then place each tile (pixels re-indexed
         to its row's slots). Exact colours first; if the rows overflow, near colours (within one, two, three or
         four GBA steps a channel) share a slot, and report() says how far that went. Incremental: rows and
         tiles placed by an earlier call keep their numbers."""
         if any(v not in self.vrow_home for v in range(len(self.vrow_rgb))):
-            for tol in self.TOLERANCES:
+            for tol in ((0,) if self.tile_exact else self.TOLERANCES):
                 packed = self._pack(tol)
                 if packed:
                     self.rows, self.vrow_home = packed; self.tolerance = max(getattr(self, 'tolerance', 0), tol); break
             else:
+                if self.tile_exact:
+                    raise LimitError('tile_exact: bounded exact palette search did not fit 14 banks')
                 raise LimitError(f'composite palette full: the colours the map uses need more than {PALETTE_ROWS} rows '
                                  f'of 15 even merging colours {self.TOLERANCES[-1] // 8} GBA steps apart (sources '
                                  f'{sorted(self.sources)}); use fewer prefabs from one of them')
@@ -362,11 +448,54 @@ class Composite:
         self.finalize()
         return [c for row in self._filled() for c in row] + [(0, 0, 0)] * (16 * PALETTE_ROWS - 16 * len(self.rows))
 
+    def palette_capacity(self):
+        """Measure allocated colors, not the tolerance selected by the packer.
+
+        Fixed disk rows have no writable slots: padded black entries cannot be
+        distinguished from intentionally used black without an allocation receipt.
+        This conservative count is not a guarantee that a new donor can fit.
+        """
+        self.finalize()
+        tol = getattr(self, 'tolerance', 0)
+        assigned = [set() for _ in self.rows]
+        # Also inspect already encoded tiles, since a later incremental
+        # allocation may add a closer color without rewriting old tile indices.
+        encoded = {}
+        for ti,(v,pix) in enumerate(self.vtiles):
+            if len(pix)==4 and pix[0]=='anim': pix=pix[3]
+            r,t=self.vtile_final[ti]
+            for i,j in zip(pix,self.tiles[t]):
+                if i: encoded.setdefault((v,i),set()).add(j)
+        worst = changed = total = 0
+        for v, indices in enumerate(self.vrow_used):
+            r = self.vrow_home[v]
+            for i in sorted(indices):
+                c = self.vrow_rgb[v][i]
+                slot = self._near(self.rows[r], c, tol)
+                if slot is None:
+                    raise LimitError('composite source color has no mapped slot')
+                slots=encoded.get((v,i),set()) | {slot}
+                if 0 in slots or any(self.rows[r][j] is None for j in slots):
+                    raise LimitError('composite source color mapped to transparent or unassigned slot')
+                assigned[r].update(slots)
+                delta = max(abs(a-b) for j in slots for a,b in zip(c,self.rows[r][j]))
+                worst = max(worst,delta); changed += bool(delta); total += 1
+        rows = [dict(row=i,allocated_slots=sum(c is not None for c in r[1:]),
+                     writable_slots=0 if i < self.fixed else r[1:].count(None),
+                     source_referenced_slots=len(assigned[i]),fixed=i < self.fixed)
+                for i,r in enumerate(self.rows)]
+        return dict(free_rows=PALETTE_ROWS-len(rows),
+                    writable_slots_in_allocated_rows=sum(r['writable_slots'] for r in rows),
+                    source_color_references=total, changed_color_references=changed,
+                    max_channel_error=worst, rows=rows,
+                    note='Color references counted per source palette row; writable slots do not guarantee donor fit. Explicit authored palette scaling precedes this comparison.')
+
     def report(self):
         self.finalize()
         return dict(tiles=len(self.tiles), tile_limit=TILE_LIMIT, palette_rows=len(self.rows), palette_limit=PALETTE_ROWS,
                     source_rows=len(self.vrow_rgb), colour_merge_steps=getattr(self, 'tolerance', 0) // 8, sources=sorted(self.sources), animated_tiles=len(self.anim_use), animation_frames_in_sheet_d=len(self.d_tiles),
-                    unresolved_tile_words=self.unresolved, rows_beyond_map_palette=getattr(self, 'short_rows', 0))
+                    unresolved_tile_words=self.unresolved, rows_beyond_map_palette=getattr(self, 'short_rows', 0),
+                    palette_capacity=self.palette_capacity())
 
 
 if __name__ == '__main__':

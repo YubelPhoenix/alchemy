@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "name": "R643 protected cinematic frames",
+  "status": "static_pass",
+  "inputs": {
+    "/mnt/data/r639-work/source/docs/round643-evidence/frames/flight-baseline.png": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26",
+    "/mnt/data/r639-work/source/docs/round643-evidence/frames/flight-candidate.png": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26",
+    "/mnt/data/r639-work/source/docs/round643-evidence/frames/departure-stone-baseline.png": "f5a41d8c7ccc575bfa9a0782afdfe1516c85ff43fd2007c2fa562ac549188a97",
+    "/mnt/data/r639-work/source/docs/round643-evidence/frames/departure-stone-candidate.png": "f5a41d8c7ccc575bfa9a0782afdfe1516c85ff43fd2007c2fa562ac549188a97",
+    "/mnt/data/r639-work/source/docs/round643-evidence/frames/title-baseline.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd",
+    "/mnt/data/r639-work/source/docs/round643-evidence/frames/title-candidate.png": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "flight",
+      "kind": "native_frame",
+      "context": "Phase-aligned R642 candidate and R643 frame 1509",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "c8d677276061ecad833cfadc3e7c11fe3df6889241c5d60ef09cffd0720a474e",
+      "candidate_pixels_sha256": "c8d677276061ecad833cfadc3e7c11fe3df6889241c5d60ef09cffd0720a474e",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "departure-stone",
+      "kind": "native_frame",
+      "context": "Phase-aligned R642 candidate and R643 frame 7530",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "c9c66b09a806dc80ca0a8549fd249cdc0a623f207a359967f100557fa230a4bc",
+      "candidate_pixels_sha256": "c9c66b09a806dc80ca0a8549fd249cdc0a623f207a359967f100557fa230a4bc",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    },
+    {
+      "id": "title",
+      "kind": "native_frame",
+      "context": "Phase-aligned R642 candidate and R643 frame 11508",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "d8b518df8d5c2c7781aa084134e3a2a14430091c8e2f8fd7d48eb41fd527e5c9",
+      "candidate_pixels_sha256": "d8b518df8d5c2c7781aa084134e3a2a14430091c8e2f8fd7d48eb41fd527e5c9",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "changed_bbox": null,
+        "limits": {
+          "max_changed_pixels": 0,
+          "max_channel_delta": 0
+        },
+        "status": "static_pass"
+      },
+      "regions": [],
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "1762fb6a078501d82dfce28d981076204f3677df2734f67802e19ff2df387efa"
+}

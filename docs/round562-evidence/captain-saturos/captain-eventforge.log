@@ -1,0 +1,20 @@
+   0.0s  ACTOR_WEYARD_AJA says MsgWeyardCaptainSeal
+   2.5s  ACTOR_WEYARD_CAPTAIN says MsgWeyardCaptainVoice
+   5.0s  ACTOR_WEYARD_AJA says MsgWeyardCaptainDifficulty
+   7.5s  ACTOR_WEYARD_AJA walks to [208, 416] (start unknown: not timed)
+   7.5s  song SE_HEAVY_IMPACT 
+   7.5s  ACTOR_WEYARD_AJA walks to [216, 416]
+   7.6s  ACTOR_AJA_GUARD_WEST walks to [232, 408] (start unknown: not timed)
+   7.6s  ACTOR_AJA_GUARD_EAST walks to [232, 432] (start unknown: not timed)
+   7.6s  ACTOR_GARET says MsgWeyardCaptainGaret
+  10.1s  ACTOR_AJA_GUARD_WEST says MsgWeyardCaptainSoldier
+  12.6s  ACTOR_MIA walks to [208, 432] (start unknown: not timed)
+  12.6s  ACTOR_MIA says MsgWeyardCaptainMia
+  15.1s  ACTOR_PARTY_LEADER walks to [248, 440] (start unknown: not timed)
+  15.1s  ACTOR_PARTY_LEADER walks to [192, 440]
+  16.0s  ACTOR_PARTY_LEADER walks to [192, 432]
+  16.1s  ACTOR_WEYARD_CAPTAIN says MsgWeyardCaptainLast
+  18.6s  ACTOR_WEYARD_AJA says MsgWeyardCaptainChoice
+  21.1s  ACTOR_WEYARD_AJA walks to [216, 424]
+  21.3s  ACTOR_WEYARD_AJA walks to [104, 424]
+about 23.1 s; ok

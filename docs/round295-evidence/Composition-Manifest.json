@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "name": "R295 composition review",
+  "comparisons": [],
+  "composition_reviews": [
+    {
+      "id": "settlement",
+      "context": "Native-scale static source renders, exclude one-cell outer border in both maps; different interior dimensions compared by normalized rates. Diagnostic margins, not author-defined artistic standards.",
+      "reference": {
+        "image": {
+          "path": "fixtures/Alderwatch.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          16,
+          16,
+          544,
+          624
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "fixtures/R294-Candidate.png",
+          "sha256": "97026a80f54169b4f0daa2d14b115e0b61d8772956303479a3cf7b4cec2116ce"
+        },
+        "rect": [
+          16,
+          16,
+          544,
+          480
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 5,
+      "max_window_unique": 4,
+      "limits": {
+        "dominant_share": 0.1,
+        "low_variety_window_share": 0.1
+      }
+    },
+    {
+      "id": "reference_control",
+      "context": "Native-scale static source renders, exclude one-cell outer border in both maps; different interior dimensions compared by normalized rates. Diagnostic margins, not author-defined artistic standards.",
+      "reference": {
+        "image": {
+          "path": "fixtures/Alderwatch.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          16,
+          16,
+          544,
+          624
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "fixtures/Alderwatch.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          16,
+          16,
+          544,
+          624
+        ]
+      },
+      "tile_size": 16,
+      "window_size": 5,
+      "max_window_unique": 4,
+      "limits": {
+        "dominant_share": 0.1,
+        "low_variety_window_share": 0.1
+      }
+    }
+  ]
+}

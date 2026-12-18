@@ -1,0 +1,267 @@
+{
+  "name": "round242-sanctum-full-bag-retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3",
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3",
+      "0xce5"
+    ],
+    "clear": [
+      "0xce4",
+      "0xce6"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xba",
+        "0xb4"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.7,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 0
+        },
+        "item_delta": {
+          "0xba": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "full-bag"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.14,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 0
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xba": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "walk_to": [
+        376,
+        104
+      ],
+      "tol": 3,
+      "budget": 45
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.7,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "shot": "psy-crystal-awarded"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.7,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xce3",
+          "0xce5",
+          "0xce6"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "shot": "psy-crystal-continue"
+    }
+  ]
+}

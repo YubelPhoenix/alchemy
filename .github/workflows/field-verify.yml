@@ -53,6 +53,12 @@ jobs:
           cp "$RUNNER_TEMP"/fx/field359/*.sav "$RUNNER_TEMP/fx/field/"
       - name: Build the headless emulator host (libmgba 0.10.5)
         run: make -C tools/ashfall_devkit/runner/headless
+      - name: Fresh-cartridge native smoke
+        run: |
+          python3 tools/ashfall_devkit/runner/ashfall_runner.py \
+            tools/ashfall_devkit/runner/scenarios/natural-opening.json \
+            --backend headless --rom out/tbs-en/tbs-en.gba --elf out/tbs-en/tbs-en.elf \
+            --out evidence/smoke-opening
       - name: Field battles
         run: |
           set +e

@@ -1,0 +1,9 @@
+   0.0s  camera pans to [296, 504]
+   0.0s  wait 24 frames
+   0.4s  camera follows ACTOR_ELDERMERE_MILLER
+   0.4s  ACTOR_ELDERMERE_MILLER walks to [104, 504] (start unknown: not timed)
+   0.4s  face ACTOR_ELDERMERE_MILLER toward=ACTOR_ELDERMERE_PETITIONER frames=8
+   0.4s  face ACTOR_ELDERMERE_PETITIONER toward=ACTOR_ELDERMERE_MILLER frames=8
+   0.4s  ACTOR_ELDERMERE_MILLER says MsgEldermerePublicStand
+   2.9s  camera back to the leader
+about 2.9 s; ok

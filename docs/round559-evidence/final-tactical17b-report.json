@@ -1,0 +1,725 @@
+{
+  "scenario": "R559 Aja tactical victory and ticket persistence",
+  "rom_sha256": "49aab6cc9b5b436414a72cfdbf660fb3b58fb2fd72638c445ae279ffd6cf0f90",
+  "elf_sha256": "20501ae9f8bc460804192ebe8d52d929b14d991a9a71e158bbca1b28a087bf89",
+  "scenario_sha256": "6b96b44a198a77bc91111b1bb72519374e59c2ad54540eb59a98c40cb77eebf9",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KalayDocks",
+    "entrance": 1,
+    "flags": [
+      "0x911",
+      "0x89f",
+      "0x8e2",
+      "0x96f",
+      "0x8ac",
+      "0xa8d",
+      "0xa8e",
+      "0x8a5",
+      "0xb38",
+      "0x90a",
+      "0xa11"
+    ],
+    "clear": [
+      "0x8a7",
+      "0x8a9",
+      "0x93e",
+      "0x950",
+      "0xbdd",
+      "0x8e5",
+      "0x90b"
+    ],
+    "coins": 150,
+    "xz": [
+      104,
+      1304
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x8a5": 1,
+            "0x8a7": 0,
+            "0xb38": 1
+          },
+          "coins": 150,
+          "item_count": {
+            "0xeb": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8a5": 1,
+          "0x8a7": 0,
+          "0xb38": 1
+        },
+        "scene": 107,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 1304.0,
+        "facing": 49152,
+        "coins": 150,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 266,
+        "pp": 59,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.06,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "aja-opening"
+      },
+      "file": "aja-opening.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.6,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 7
+    },
+    {
+      "i": 5,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "flags": {
+            "0xbdd": 0,
+            "0x8a7": 0
+          },
+          "item_count": {
+            "0xeb": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8a7": 0,
+          "0xbdd": 0
+        },
+        "scene": 510,
+        "entrance": 424,
+        "sequence_result": 0,
+        "frame": 1130,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 150,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 266,
+        "pp": 59,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "battle_checkpoint": "aja-kalay-entry"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 424,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "2": 1,
+              "75": 1,
+              "119": 1,
+              "145": 1,
+              "180": 4,
+              "235": 1
+            },
+            "unit": 0,
+            "level": 17,
+            "hp": 266,
+            "hp_max": 266,
+            "pp": 59,
+            "pp_max": 59,
+            "attack": 146,
+            "defense": 92,
+            "agility": 78,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "2": 1,
+              "75": 1,
+              "119": 1,
+              "145": 1,
+              "180": 4
+            },
+            "unit": 1,
+            "level": 17,
+            "hp": 233,
+            "hp_max": 233,
+            "pp": 60,
+            "pp_max": 60,
+            "attack": 161,
+            "defense": 72,
+            "agility": 70,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "55": 1,
+              "92": 1,
+              "136": 1,
+              "166": 1,
+              "180": 4
+            },
+            "unit": 2,
+            "level": 17,
+            "hp": 139,
+            "hp_max": 139,
+            "pp": 168,
+            "pp_max": 168,
+            "attack": 56,
+            "defense": 50,
+            "agility": 155,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "57": 1,
+              "92": 1,
+              "136": 1,
+              "166": 1,
+              "180": 4
+            },
+            "unit": 3,
+            "level": 17,
+            "hp": 198,
+            "hp_max": 198,
+            "pp": 148,
+            "pp_max": 148,
+            "attack": 106,
+            "defense": 75,
+            "agility": 78,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 19,
+            "hp": 1450,
+            "hp_max": 1450,
+            "pp": 0,
+            "pp_max": 0,
+            "attack": 128,
+            "defense": 50,
+            "agility": 85,
+            "enemy_id": 194
+          }
+        ]
+      },
+      "file": "aja-kalay-entry.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "fight": {
+          "ending": "victory",
+          "max_seconds": 300,
+          "settle": 5,
+          "plan": [
+            "cure-or-attack",
+            "attack",
+            "psy:0",
+            "attack"
+          ]
+        }
+      },
+      "battle": {
+        "ending": "victory",
+        "sequence_result": 1,
+        "formation": 424,
+        "seconds": 26.803,
+        "game_seconds": 158.15,
+        "result_before": 0,
+        "return_scene": 107
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "until": {
+          "scene": "SceneId_KalayDocks",
+          "flags": {
+            "0xbdd": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 2
+    },
+    {
+      "i": 10,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbdd": 1,
+            "0x8a7": 0
+          },
+          "item_count": {
+            "0xeb": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8a7": 0,
+          "0xbdd": 1
+        },
+        "scene": 107,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 10056,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 1304.0,
+        "facing": 0,
+        "coins": 510,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 109,
+        "pp": 56,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "victory-return"
+      },
+      "file": "victory-return.png"
+    },
+    {
+      "i": 12,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "actor_near": {
+            "12": [
+              88,
+              1304,
+              0
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 107,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 10176,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 1304.0,
+        "facing": 0,
+        "coins": 510,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 109,
+        "pp": 56,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_near": {
+        "12": [
+          88.0,
+          1304.0
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.2,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 15,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1
+      }
+    },
+    {
+      "i": 16,
+      "step": {
+        "expect": {
+          "talk_actor": 12
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 107,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 10274,
+        "x": 102.51190185546875,
+        "y": 0.0,
+        "z": 1304.0,
+        "facing": 32768,
+        "coins": 510,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 109,
+        "pp": 56,
+        "talk_actor": 12,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "free": true,
+        "max": 22,
+        "wait": 1
+      },
+      "presses": 7
+    },
+    {
+      "i": 18,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbdd": 1,
+            "0x8a7": 1
+          },
+          "item_count": {
+            "0xeb": 0
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8a7": 1,
+          "0xbdd": 1
+        },
+        "scene": 107,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 10767,
+        "x": 72.23324584960938,
+        "y": 12.0,
+        "z": 1304.0,
+        "facing": 32768,
+        "coins": 510,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 109,
+        "pp": 56,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 19,
+      "step": {
+        "shot": "ticket-handed-over"
+      },
+      "file": "ticket-handed-over.png"
+    },
+    {
+      "i": 20,
+      "step": {
+        "wait": 3
+      }
+    },
+    {
+      "i": 21,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xbdd",
+            "0x8a7"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-21.png",
+      "file_saved": "save-done-21.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "5080844768e7dd0f6fe9463a2419a5647e1695748c471664b9e7a8ba48efb017",
+        "after_sha256": "11b47333f28c162ae3464b6b8d26c7481e8ad72e07c645bdf2b57410955dfb9e",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              5,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              13,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "5080844768e7dd0f6fe9463a2419a5647e1695748c471664b9e7a8ba48efb017"
+        },
+        "file": "native-save-21.sav"
+      },
+      "saved_file": {
+        "scene": 107,
+        "flags": {
+          "0xbdd": 1,
+          "0x8a7": 1
+        },
+        "coins": 510
+      }
+    },
+    {
+      "i": 22,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "11b47333f28c162ae3464b6b8d26c7481e8ad72e07c645bdf2b57410955dfb9e",
+      "state": {
+        "flags": {},
+        "scene": 107,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 631,
+        "x": 72.23324584960938,
+        "y": 12.0,
+        "z": 1304.0,
+        "facing": 32768,
+        "coins": 510,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 109,
+        "pp": 56,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 23,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbdd": 1,
+            "0x8a7": 1
+          },
+          "item_count": {
+            "0xeb": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8a7": 1,
+          "0xbdd": 1
+        },
+        "scene": 107,
+        "entrance": 5,
+        "sequence_result": 1,
+        "frame": 631,
+        "x": 72.23324584960938,
+        "y": 12.0,
+        "z": 1304.0,
+        "facing": 32768,
+        "coins": 510,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 109,
+        "pp": 56,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/r559/final-tactical17b.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 107,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 104.0,
+    "y": 0.0,
+    "z": 1304.0,
+    "facing": 49152,
+    "coins": 150,
+    "hpMax": 266,
+    "ppMax": 59,
+    "hp": 266,
+    "pp": 59,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 23,
+    "state": {
+      "flags": {
+        "0x8a7": 1,
+        "0xbdd": 1
+      },
+      "scene": 107,
+      "entrance": 5,
+      "sequence_result": 1,
+      "frame": 631,
+      "x": 72.23324584960938,
+      "y": 12.0,
+      "z": 1304.0,
+      "facing": 32768,
+      "coins": 510,
+      "hpMax": 266,
+      "ppMax": 59,
+      "hp": 109,
+      "pp": 56,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "582a11341d0b942fd34ab55936a6ba31899bb54ff539bf620e0359e3d5bcf685",
+    "inputs": 866
+  }
+}

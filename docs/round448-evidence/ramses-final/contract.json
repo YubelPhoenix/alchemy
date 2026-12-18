@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "mode": "ordinary_party_dispatch",
+  "summon": 4,
+  "formation": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "held": [
+    2,
+    0,
+    0,
+    0
+  ],
+  "recovery": [
+    {
+      "element": 0,
+      "index": 0,
+      "unit": 0,
+      "turns": -1
+    },
+    {
+      "element": 0,
+      "index": 1,
+      "unit": 0,
+      "turns": -1
+    }
+  ],
+  "target_ok": true,
+  "battle_continues": true,
+  "boost": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

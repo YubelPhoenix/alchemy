@@ -1,0 +1,354 @@
+{
+  "scenario": "R552 byte-exact old save east",
+  "rom_sha256": "b0364170b20a2796a267d67a3298f3b2629a7ac16dfcd5d88afd370e4870e400",
+  "elf_sha256": "dda45b4d82b9c03b98b056d748395b55b19fecfae84f9131005f77dd4086087f",
+  "scenario_sha256": "9de49d72b8bdf2daedb7f346f26e2f66a941238bfd16309181414e0dc6f52591",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_NorthroadEldermere",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadEldermere",
+          "height": [
+            30,
+            34
+          ],
+          "near": [
+            472,
+            280,
+            4
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 587,
+        "x": 472.0,
+        "y": 32.0,
+        "z": 280.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "recovered"
+      },
+      "file": "recovered.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          472,
+          296
+        ],
+        "tol": 4,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadEldermere"
+      },
+      "end": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 472.0,
+        "y": 32.0,
+        "z": 292.9770965576172,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          288,
+          472,
+          280
+        ],
+        [
+          288,
+          472,
+          291
+        ],
+        [
+          288,
+          472,
+          293
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "safe"
+      },
+      "file": "safe.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0x96f",
+            "0x89f"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-4.png",
+      "file_saved": "save-done-4.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "cdc21e569054e07932dce1b1e897cb64d027704697660dc6f4e2a9b39b275d95",
+        "after_sha256": "c0bd803f95d74ac453bc38965b6a6e2df50bd59e892cd451505200babc66a1f5",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              7,
+              2
+            ],
+            "after": [
+              10,
+              3
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              5,
+              2
+            ],
+            "after": [
+              6,
+              3
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "cdc21e569054e07932dce1b1e897cb64d027704697660dc6f4e2a9b39b275d95"
+        },
+        "file": "native-save-4.sav"
+      },
+      "saved_file": {
+        "scene": 288,
+        "flags": {
+          "0x96f": 1,
+          "0x89f": 1
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "c0bd803f95d74ac453bc38965b6a6e2df50bd59e892cd451505200babc66a1f5",
+      "state": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 631,
+        "x": 472.0,
+        "y": 32.0,
+        "z": 292.9770965576172,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadEldermere",
+          "height": [
+            30,
+            34
+          ],
+          "near": [
+            472,
+            296,
+            4
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 631,
+        "x": 472.0,
+        "y": 32.0,
+        "z": 292.9770965576172,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "persisted"
+      },
+      "file": "persisted.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/r552/native/legacy-east-candidate/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "source_save_sha256": "cdc21e569054e07932dce1b1e897cb64d027704697660dc6f4e2a9b39b275d95",
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 288,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 587,
+    "x": 472.0,
+    "y": 32.0,
+    "z": 280.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 288,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 631,
+      "x": 472.0,
+      "y": 32.0,
+      "z": 292.9770965576172,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "69d1ae51729743aca1aa480a51cb6babe8cd3b056ce9a4d2518f2d310db90f05",
+    "inputs": 68
+  }
+}

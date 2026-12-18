@@ -1,0 +1,66 @@
+{
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0xbe9"
+    ],
+    "xz": [
+      40,
+      296
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "near": [
+          40,
+          296,
+          4
+        ],
+        "height": [
+          0,
+          2
+        ],
+        "flags": {
+          "0xbe9": 1
+        }
+      }
+    },
+    {
+      "shot": "before-save"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbe9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_NorthroadEldermere",
+        "near": [
+          40,
+          296,
+          4
+        ],
+        "height": [
+          0,
+          2
+        ],
+        "flags": {
+          "0xbe9": 1
+        }
+      }
+    },
+    {
+      "shot": "persisted"
+    }
+  ],
+  "name": "R563 new-lower-save"
+}

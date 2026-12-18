@@ -1,0 +1,28 @@
+{
+  "rom_sha256": "3f6f086afe7dfa8e98943c2967a0964a9f1b9e8dac05998a86a549b504d35031",
+  "verified_frames": [
+    742,
+    964,
+    1144,
+    13275
+  ],
+  "total_frames": 247,
+  "segments": [
+    [
+      964,
+      2050,
+      12
+    ],
+    [
+      2300,
+      3350,
+      12
+    ],
+    [
+      12500,
+      13275,
+      12
+    ]
+  ],
+  "source": "exact native controller replay, sampled excerpts"
+}

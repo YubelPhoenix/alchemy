@@ -26,6 +26,7 @@ later build is recorded; an empty "failed tests" section never means "no failure
 unless native evidence was actually given.
 """
 import argparse
+import tracker_schema
 import json
 import sys
 import re
@@ -72,17 +73,18 @@ def audit(data):
     for row in rows:
         ident = row['id']; last = row['last_known_pass']
         if row['evidence_level'] not in LEVELS: errors.append(f'{ident}: invalid evidence level')
-        if not row['known'].strip() or not row['next'].strip(): errors.append(f'{ident}: missing evidence or next action')
-        if row['status'] not in {'open','accepted'}: errors.append(f'{ident}: invalid status')
-        if row['status']=='accepted' and (row['evidence_level']!='natural' or not row.get('acceptance_evidence')): errors.append(f'{ident}: unsupported acceptance')
+        conv = tracker_schema.converted(row)  # schema 2 entries: status and next live in development/release/requirements
+        if not row['known'].strip() or (not conv and not row['next'].strip()): errors.append(f'{ident}: missing evidence or next action')
+        if not conv and row['status'] not in {'open','accepted'}: errors.append(f'{ident}: invalid status')
+        if row.get('status')=='accepted' and (row['evidence_level']!='natural' or not row.get('acceptance_evidence')): errors.append(f'{ident}: unsupported acceptance')
         if row['group'] in {'Settlements','Dungeons'}:
             gate=row.get('quality_gate',{})
             if set(gate)!=LOCATION_GATE: errors.append(f'{ident}: missing location quality criteria')
             for criterion,item in gate.items():
                 if item.get('status') not in {'review_required','failed','accepted'} or not item.get('evidence','').strip(): errors.append(f'{ident}: unsupported {criterion} quality state')
-            if row['status']=='accepted' and any(item.get('status')!='accepted' for item in gate.values()): errors.append(f'{ident}: location quality acceptance incomplete')
+            if row.get('status')=='accepted' and any(item.get('status')!='accepted' for item in gate.values()): errors.append(f'{ident}: location quality acceptance incomplete')
         if last is not None and (not isinstance(last,int) or last>current or last<1): errors.append(f'{ident}: invalid pass')
-        elif row['status']=='open':
+        elif row.get('status','open')=='open' and not (conv and row['development'].get('state') != 'active'):
             if last is None: warnings.append(f'{ident}: last substantive pass unknown; inspect history')
             elif current-last>=data['policy']['stale_after_passes']: warnings.append(f'{ident}: {current-last} passes since last known work')
     return errors,warnings
@@ -303,7 +305,7 @@ def history_audit(data, rev):
         was = old.get(ident)
         if not was:
             continue
-        if was['status'] == 'accepted' and row['status'] != 'accepted' and not row.get('reopened'):
+        if was.get('status') == 'accepted' and row.get('status', 'accepted') != 'accepted' and not row.get('reopened'):
             errors.append(f'{ident}: accepted content regressed to {row["status"]} with no "reopened" reason')
         for gate, item in was.get('quality_gate', {}).items():
             if item.get('status') == 'accepted' and row.get('quality_gate', {}).get(gate, {}).get('status') != 'accepted' \
@@ -390,8 +392,10 @@ def finite_acceptance_audit(data):
     return errors
 
 
-def full_audit(data, rev=None, release=False):
+def full_audit(data, rev=None, release=False, strict=False):
     errors, warnings = audit(data)
+    old_text = at(rev, 'docs/ashfall-master-tracker.json') if rev else None
+    e, w = tracker_schema.audit(data, json.loads(old_text) if old_text else None, strict); errors += e; warnings += w
     errors += finite_acceptance_audit(data)
     e, w = manifest_audit(data); errors += e; warnings += w
     for e, w in (neglect_audit(data), rotation_audit(data), evidence_audit(data, release),
@@ -496,6 +500,7 @@ def main(argv=None):
     p.add_argument('--github', action='store_true', help='print GitHub annotations')
     p.add_argument('--evidence', nargs='*', default=[])
     p.add_argument('--out', type=Path, default=Path('checkpoint'))
+    p.add_argument('--strict', action='store_true', help='schema 2: every entry must be converted')
     args = p.parse_args(argv)
     data = json.loads(args.path.read_text())
     rev = args.against or default_rev()
@@ -512,7 +517,7 @@ def main(argv=None):
         errors = checkpoint(data, rev, args.evidence, args.out)
         print(f'wrote {args.out}/CHECKPOINT.md and checkpoint.json; {len(errors)} errors')
         return bool(errors)
-    errors, warnings = full_audit(data, rev, args.release)
+    errors, warnings = full_audit(data, rev, args.release, args.strict)
     print(f"Pass {data['checkpoint']}: {len(data['entries'])} tracked assignments; {len(warnings)} warnings; "
           f"{len(errors)} release-blocking errors (compared with {rev})")
     for item in warnings: print(('::warning::' if args.github else 'WARN: ') + item)

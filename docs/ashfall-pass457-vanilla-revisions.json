@@ -3750,25 +3750,25 @@
     {
       "id": "12966",
       "context": "MsgWeyardAshDockBait",
-      "text": "Tell him what you heard.\nGo on. The girl with\nred hair.{end_wait}",
+      "text": "Tell him about the girl.\nThe red-haired one.\nDon't keep him waiting.{end_wait}",
       "reason": "Ash Jenna pressures the nearby rumor source in front of Isaac, without claiming verified knowledge."
     },
     {
       "id": "12967",
       "context": "MsgWeyardAshDockIsaac",
-      "text": "You don't know where\nJenna is. You just want\nme to keep looking.{end_wait}",
+      "text": "So it was just a rumor.\nYou wanted him to lie\nabout seeing her.{end_wait}",
       "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
     },
     {
       "id": "12968",
       "context": "MsgWeyardAshDockThreat",
-      "text": "Go on. Ask everyone.\nEvery face you see might\nbe hers. Or none of them.{end_wait}",
+      "text": "Look at your face!\nOne mention of her name.{page_break}I wonder how many times\nyou'll run before you\nstop looking for her.{end_wait}",
       "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
     },
     {
       "id": "12969",
       "context": "MsgWeyardAshDockResolve",
-      "text": "We can ask the sailors.\nThey might know where\nthis rumor began.{end_wait}",
+      "text": "Come on. Let's ask the\nsailors where they heard\nthat story.{end_wait}",
       "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
     },
     {
@@ -4250,6 +4250,330 @@
       "context": "MsgAjaDockPrivateStatement",
       "text": "She has gone. Please,\nI need a word with you\nbefore you leave.{end_wait}",
       "reason": "Round102: the merchant approaches Isaac privately after Aja departs, only before the statement or independent orders are recorded."
+    },
+    {
+      "id": "13155",
+      "context": "MsgWeyardKegareTolbiWarning",
+      "text": "A driver from Kalay\nwarned me about a woman\nasking after wagons.{page_break}She had your healer's face.\nShe asked about the ship.\nI told her nothing.{end_wait}",
+      "reason": "Round 150: optional pre-Colosso Tolbi dock witness after delivered Kalay caravan warning; no secret name or route disclosure."
+    },
+    {
+      "id": "13156",
+      "context": "MsgVeylanNetmakerSupplies",
+      "text": "I keep spare provisions\nfor sailors. Need\nanything for the crossing?{end_now}",
+      "reason": "Round 163: optional native supply shop, original netmaker and Mind Read retained."
+    },
+    {
+      "id": "13157",
+      "context": "MsgWeyardHeartDesertReunion",
+      "text": "Isaac. I had hoped our\npaths would not cross\nagain.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13158",
+      "context": "MsgWeyardHeartDesertReunionIsaac",
+      "text": "You know who I am.\nI haven't come\nto hurt you.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13159",
+      "context": "MsgWeyardHeartDesertReunionFear",
+      "text": "I know your name.\nBut when I see you,\nI see Matthew again.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13160",
+      "context": "MsgWeyardHeartDesertReunionMirror",
+      "text": "He ruined my face.\nI thought time would\nmake it easier to bear.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13161",
+      "context": "MsgWeyardHeartDesertReunionResolve",
+      "text": "I cannot keep running\nfrom that face. Not\nwith her watching me.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13162",
+      "context": "MsgWeyardHeartDesertRoadAgain",
+      "text": "You were with those men.\nNow I can see your face.\nMatthew...?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13163",
+      "context": "MsgWeyardHeartDesertReunionSearch",
+      "text": "I have looked for a way\nhome. Every road takes\nme further from it.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13164",
+      "context": "MsgWeyardHeartDesertReunionReady",
+      "text": "I won't let you hurt us.\nBut I wish you could see\nwho you're fighting.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13165",
+      "context": "MsgWeyardHeartDesertReunionLost",
+      "text": "Even now... I couldn't\nlook you in the eye.\nNot after what he did.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13166",
+      "context": "MsgWeyardHeartDesertReunionMercy",
+      "text": "You don't owe him\nforgiveness. But I\nam not your enemy.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13167",
+      "context": "MsgWeyardHeartDesertReunionDread",
+      "text": "You think I can go\nback to her like this?\nYou have no idea.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13168",
+      "context": "MsgWeyardHeartDesertReunionLeave",
+      "text": "Don't follow me, Isaac.\nI have to face her\nsooner or later.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13169",
+      "context": "MsgWeyardMysteryVenusReunion",
+      "text": "We meet again.\nWhy are you waiting\nfor me here?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13170",
+      "context": "MsgWeyardMysteryVenusReunionReply",
+      "text": "I've seen enough of\nyour journey. Now I\nneed a closer look.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13171",
+      "context": "MsgWeyardMysteryVenusReunionIsaac",
+      "text": "Is that what you\nwanted all along?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13172",
+      "context": "MsgWeyardMysteryVenusHeartKnown",
+      "text": "Heart let a familiar\nface cloud her judgment.\nI expected more of her.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13173",
+      "context": "MsgWeyardMysteryVenusHeartQuestion",
+      "text": "Matthew. You knew\nshe would see him\nwhen she looked at me.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13174",
+      "context": "MsgWeyardMysteryVenusHeartAnswer",
+      "text": "Of course. He ruined\nher face. I wanted to\nsee if she could bear it.{page_break}He will be a nuisance\nto my commanders.\nShe must learn to cope.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13175",
+      "context": "MsgWeyardMysteryVenusHeartSeen",
+      "text": "You remember Heart.\nHer judgment has suffered\nsince she saw you.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13176",
+      "context": "MsgWeyardMysteryVenusHeartSeenIsaac",
+      "text": "Why does my face\ntrouble her so much?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13177",
+      "context": "MsgWeyardMysteryVenusHeartSeenReply",
+      "text": "Matthew, the man who\nruined her face, bears\na striking resemblance.{page_break}She prized her beauty\nabove all else. Now she\nfears her own reflection.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13178",
+      "context": "MsgWeyardMysteryVenusObjection",
+      "text": "You could have helped\nher instead.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13179",
+      "context": "MsgWeyardMysteryVenusAuthority",
+      "text": "She answers to me,\nIsaac. I will not\ncoddle my commanders.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13180",
+      "context": "MsgWeyardMysteryVenusPowerQuestion",
+      "text": "And what have you\nlearned about me?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13181",
+      "context": "MsgWeyardMysteryVenusPowerAnswer",
+      "text": "Your Psynergy reaches\nbeyond this world's\nlimits. I intend to{page_break}learn why. You may\nprove more useful than\nyour future likeness.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13182",
+      "context": "MsgWeyardMysteryVenusOthersSeen",
+      "text": "Ash Jenna, Sarah, Kegare.\nYou've seen their choices.\nI merely opened a door.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13183",
+      "context": "MsgWeyardMysteryVenusOthersSeenIsaac",
+      "text": "How many more lives\nwill you use to get\nwhat you want?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13184",
+      "context": "MsgWeyardMysteryVenusOthersUnseen",
+      "text": "Others have their own\nreasons for coming here.\nI need not command them.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13185",
+      "context": "MsgWeyardMysteryVenusOthersUnseenIsaac",
+      "text": "And what do you intend\nto do with me?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13186",
+      "context": "MsgWeyardMysteryVenusAfterQuestion",
+      "text": "You still haven't told\nme your name. Will\nyou ever answer me?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13187",
+      "context": "MsgWeyardMysteryVenusAfterReply",
+      "text": "A name would tell you\nvery little. Your friends\nfreed themselves.{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13188",
+      "context": "MsgWeyardMysteryVenusAfterOrders",
+      "text": "What are you planning?{end_wait}",
+      "reason": "Round 172: author-requested conditional late-game reunion; preserve protected unseen-route text and existing battle mechanics."
+    },
+    {
+      "id": "13189",
+      "context": "MsgWeyardKegareReunionOpening",
+      "text": "Still at his side, Mia.\nI've had plenty of time\nto learn why.{end_wait}",
+      "reason": "Round 173: conditional Lalivero Kegare reunion, retaining first name disclosure and unseen route."
+    },
+    {
+      "id": "13190",
+      "context": "MsgWeyardKegareReunionForest",
+      "text": "I remember the forest.\nYou copied even my voice.\nWhy are you still here?{end_wait}",
+      "reason": "Round 173: conditional Lalivero Kegare reunion, retaining first name disclosure and unseen route."
+    },
+    {
+      "id": "13191",
+      "context": "MsgWeyardKegareReunionName",
+      "text": "Kegare. That's my name.\nI am a demon.\nThis face is borrowed.{end_wait}",
+      "reason": "Round 173: conditional Lalivero Kegare reunion, retaining first name disclosure and unseen route."
+    },
+    {
+      "id": "13192",
+      "context": "MsgWeyardKegareReunionMia",
+      "text": "You can wear my face.\nYou still have to choose\nwhat you do with it.{end_wait}",
+      "reason": "Round 173: conditional Lalivero Kegare reunion, retaining first name disclosure and unseen route."
+    },
+    {
+      "id": "13193",
+      "context": "MsgWeyardKegareReunionThreat",
+      "text": "Then watch what happens\nwhen they need healing\nand you cannot help.{page_break}Will they call for me\ninstead, Mia?{end_wait}",
+      "reason": "Round 173: conditional Lalivero Kegare reunion, retaining first name disclosure and unseen route."
+    },
+    {
+      "id": "13194",
+      "context": "MsgObservatoryStarChart",
+      "text": "The bronze chart marks\nthe solstice and the\nfour distant beacons.{page_break}A note in the margin:\nWatch the light, not\nthe height of the tower.{end_wait}",
+      "reason": "Round174 optional observation chamber record."
+    },
+    {
+      "id": "13200",
+      "context": "MsgWeyardAshCodaDockRecall",
+      "text": "At Tolbi, a rumor was\nall it took to make you\nrun, Isaac.{page_break}And now? Not everyone\nmade it back, did they?{end_wait}",
+      "reason": "Round 176: earned Ash Jenna Lalivero coda reunion; preserve unwitnessed route and independent post-Colosso callbacks."
+    },
+    {
+      "id": "13201",
+      "context": "MsgWeyardAshCodaGateRecall",
+      "text": "Remember Suhalla?\nYou drew your sword,\nbut the medicine burned.{end_wait}",
+      "reason": "Round 176: earned Ash Jenna Lalivero coda reunion; preserve unwitnessed route and independent post-Colosso callbacks."
+    },
+    {
+      "id": "13202",
+      "context": "MsgWeyardAshCodaGateReply",
+      "text": "Those soldiers weren't\nthe ones who failed you.\nWhy punish them?{end_wait}",
+      "reason": "Round 176: earned Ash Jenna Lalivero coda reunion; preserve unwitnessed route and independent post-Colosso callbacks."
+    },
+    {
+      "id": "13203",
+      "context": "MsgWeyardSanctumConvergence",
+      "text": "Two paths meet here.\nThe marks on each stone\nare cut in reverse.{page_break}Even their shadows fall\nin different directions.\nWho joined them?{end_wait}",
+      "reason": "Round178 optional Sanctum gallery inscription."
+    },
+    {
+      "id": "13204",
+      "context": "MsgWeyardSanctumSeparation",
+      "text": "The engraving depicts\ntwo lands, joined by a\nbridge of broken stone.{page_break}The bridge is gone from\nthe final panel. Nothing\nis carved in its place.{end_wait}",
+      "reason": "Round178 optional Sanctum gallery inscription."
+    },
+    {
+      "id": "13205",
+      "context": "MsgWeyardExecutionPalaceIsaac",
+      "text": "At the palace, you wanted\nto know where every\nsoldier was stationed.{page_break}This was why, was it?{end_wait}",
+      "reason": "Round 179: Aja Lalivero execution acknowledges witnessed palace supply bargain. Preserve existing independent Suhalla and Kalay branches."
+    },
+    {
+      "id": "13206",
+      "context": "MsgWeyardExecutionPalaceAja",
+      "text": "He needed grain. I needed\nroads and men to hold them.\nWe both knew the price.{end_wait}",
+      "reason": "Round 179: Aja Lalivero execution acknowledges witnessed palace supply bargain. Preserve existing independent Suhalla and Kalay branches."
+    },
+    {
+      "id": "13207",
+      "context": "MsgWeyardExecutionPalaceAfter",
+      "text": "A hungry army does not\nask who owns the road.\nIt obeys whoever feeds it.{end_wait}",
+      "reason": "Round 179: Aja Lalivero execution acknowledges witnessed palace supply bargain. Preserve existing independent Suhalla and Kalay branches."
+    },
+    {
+      "id": "13208",
+      "context": "MsgRiftFracturedAncientMemory",
+      "text": "Sand fills the cracks\nin this stone. It feels\nwarm to the touch.{page_break}But the air is cold.\nSomewhere, this courtyard\nmay still lie in sunlight.{end_wait}",
+      "reason": "Round180 optional southern Rift sandstone fragment observation; no new world identity or progression flag."
+    },
+    {
+      "id": "13216",
+      "context": "MsgSarahXianWatchPayoff",
+      "text": "The watchers in Xian\nsent word. Two travelers\nfound shelter by that lamp.{end_wait}",
+      "reason": "Round 185: optional Sarah Xian watch follow-through after an earlier relay; no identity or fate claims."
+    },
+    {
+      "id": "13217",
+      "context": "MsgSarahXianWatchPayoffIsaac",
+      "text": "Did either know where\nthe missing people went?{end_wait}",
+      "reason": "Round 185: optional Sarah Xian watch follow-through after an earlier relay; no identity or fate claims."
+    },
+    {
+      "id": "13218",
+      "context": "MsgSarahXianWatchPayoffReply",
+      "text": "No. But two more people\nmade it safely off the\nroad. That matters.{end_wait}",
+      "reason": "Round 185: optional Sarah Xian watch follow-through after an earlier relay; no identity or fate claims."
+    },
+    {
+      "id": "13219",
+      "context": "MsgGaolWardReleaseMoved",
+      "text": "The linkage is broken.\nThe working lever is in\nthe east service room.{end_wait}",
+      "reason": "Round188 relocation guidance for preserved ward evidence and release mechanism."
+    },
+    {
+      "id": "13220",
+      "context": "MsgGaolWardMarksMoved",
+      "text": "The marks stop here.\nAn arrow points to the\nisolation wing.{end_wait}",
+      "reason": "Round188 relocation guidance for preserved ward evidence and release mechanism."
     }
   ],
   "item_slot_allocations": [
@@ -4890,6 +5214,111 @@
       "previous": "You look the same, Ivan.\\nAs if nothing happened.{end_wait}",
       "revised": "You look so young, Ivan.\\nAs if nothing happened.{end_wait}",
       "reason": "Round94 author correction: Karis knows Ivan from thirty years later; Ivan cannot remember her. Round102 reconciles the historical ledger only."
+    },
+    {
+      "id": "11577",
+      "context": "MsgWeyardAshLeadMan",
+      "previous": "That girl asked me to\\nfind you. She said your\\nfriend had escaped.{end_wait}",
+      "revised": "She sent me to find you.\\nShe said your friend\\nhad got away.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "11578",
+      "context": "MsgWeyardAshLeadBait",
+      "previous": "Jenna's waiting beyond\\nthe town, Isaac. She\\nasked you to come alone.{end_wait}",
+      "revised": "Jenna's just outside\\ntown, Isaac. Hurry!\\nShe wants you alone.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "11579",
+      "context": "MsgWeyardAshLeadGaret",
+      "previous": "Isaac, hold on. She\\nknows how badly we want\\nto find Jenna.{end_wait}",
+      "revised": "Isaac, wait! Since when\\ndo we take her word\\nfor anything?{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "11580",
+      "context": "MsgWeyardAshLeadDoubt",
+      "previous": "But you said you saw\\nthe other girl yourself.\\nWas that a lie?{end_wait}",
+      "revised": "But... You told me\\nyou'd seen her!\\nWas that a lie?{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "11581",
+      "context": "MsgWeyardAshLeadReveal",
+      "previous": "He was so eager to help.\\nOne word from me, and\\nhe sent you after a ghost.{page_break}Next time you hear news\\nof Jenna, will you\\nbelieve it?{end_wait}",
+      "revised": "You should've seen him.\\nHe couldn't wait to be\\nthe one to bring news.{page_break}Now when someone tells\\nyou Jenna's alive,\\nyou'll think of me.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "11582",
+      "context": "MsgWeyardAshLeadIsaac",
+      "previous": "He believed you because\\nhe wanted to help.\\nYou used that against him.{page_break}I won't blame him\\nfor what you did.{end_wait}",
+      "revised": "You believed her.\\nI don't blame you.\\nShe knew you'd help.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "11619",
+      "context": "MsgWeyardAshLeadConsequenceIsaac",
+      "previous": "That man in Tolbi said\\nhe was sorry for trying\\nto help us.{page_break}You made him doubt\\nhimself.{end_wait}",
+      "revised": "That man in Tolbi...\\nHe apologized to us.{page_break}All he wanted to do\\nwas help us find Jenna.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "11620",
+      "context": "MsgWeyardAshLeadConsequenceJenna",
+      "previous": "Good. Next time you\\nneed help finding her,\\nremember his face.{end_wait}",
+      "revised": "Next time a stranger\\ncalls out her name,\\nwill you even turn?{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "12966",
+      "context": "MsgWeyardAshDockBait",
+      "previous": "Tell him what you heard.\\nGo on. The girl with\\nred hair.{end_wait}",
+      "revised": "Tell him about the girl.\\nThe red-haired one.\\nDon't keep him waiting.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "12967",
+      "context": "MsgWeyardAshDockIsaac",
+      "previous": "You don't know where\\nJenna is. You just want\\nme to keep looking.{end_wait}",
+      "revised": "So it was just a rumor.\\nYou wanted him to lie\\nabout seeing her.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "12968",
+      "context": "MsgWeyardAshDockThreat",
+      "previous": "Go on. Ask everyone.\\nEvery face you see might\\nbe hers. Or none of them.{end_wait}",
+      "revised": "Look at your face!\\nOne mention of her name.{page_break}I wonder how many times\\nyou'll run before you\\nstop looking for her.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "12969",
+      "context": "MsgWeyardAshDockResolve",
+      "previous": "We can ask the sailors.\\nThey might know where\\nthis rumor began.{end_wait}",
+      "revised": "Come on. Let's ask the\\nsailors where they heard\\nthat story.{end_wait}",
+      "reason": "Round 148: existing Ash Jenna decoy and conditional witness payoff; no new reveal or flag change."
+    },
+    {
+      "id": "13024",
+      "context": "MsgWeyardKegareRouteOffer",
+      "previous": "She wanted to know where\\nthe wagons were headed.\\nWe should warn them.{end_wait}",
+      "revised": "She used my face to ask\\nwhere the wagons went.\\nWe need to warn them.{end_wait}",
+      "reason": "Round 150: Mia owns her warning; Kegare challenges trust rather than delivering a stock taunt."
+    },
+    {
+      "id": "13032",
+      "context": "MsgWeyardKegareRouteMia",
+      "previous": "They know what you did\\nin Kalay. You will not\\nget another route.{end_wait}",
+      "revised": "I warned the families.\\nThey know to ask their\\nown people, not my face.{end_wait}",
+      "reason": "Round 150: Mia owns her warning; Kegare challenges trust rather than delivering a stock taunt."
+    },
+    {
+      "id": "13033",
+      "context": "MsgWeyardKegareRouteAnswer",
+      "previous": "Oh, Mia.\\nYou spoil all my fun.{end_wait}",
+      "revised": "How touching.\\nAnd when they call for\\nyou, which of us comes?{end_wait}",
+      "reason": "Round 150: Mia owns her warning; Kegare challenges trust rather than delivering a stock taunt."
     }
   ]
 }

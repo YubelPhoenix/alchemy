@@ -39,6 +39,7 @@ def test_placement_and_unchanged_encounter_rates(tmp_path):
         assert hp(y)<=max(hp(v) for v in a['enemies'])
         assert all(es[r]['fields']['turns']==1 for r in fs[y]['fields']['memberIds'])
 
+@anchored('dd5b93589c')  # preserve historical stock-table scope before later port addition
 def test_xian_equipment_stock():
     path='games/tbs/src/shop/shop/artifacts.c'; current=(ROOT/path).read_text()
     def rows(t):

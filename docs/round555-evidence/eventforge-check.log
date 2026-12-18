@@ -1,0 +1,5 @@
+   0.0s  ACTOR_THIRD_AREA_STRANDED_TRAVELER says MsgWeyardMogallRescueInjury
+   2.5s  ACTOR_THIRD_AREA_STRANDED_TRAVELER asks MsgWeyardMogallRescueHerbChoice: yes -> 2 beats, no -> 1 beats (longer branch timed)
+  10.0s  ACTOR_THIRD_AREA_STRANDED_TRAVELER says MsgWeyardMogallFreightPriority
+  12.5s  ACTOR_THIRD_AREA_STRANDED_TRAVELER says MsgWeyardMogallEscortDepart
+about 15.0 s; ok

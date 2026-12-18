@@ -1,0 +1,7 @@
+# R535 — Dunrath Citadel inspection gallery
+- Clean R534 prerequisite; R533 ancestry verified. Actual Map Factory native Gaol nine-slice adds a furnished F2 connection from west archive corridor to central ward. 91 coordinates changed across layers, 40 walkable cells added; archive-to-ward shortest cardinal route 47→27 cells, archive-to-north stair 84→62. F1/F3, quest, exits and lighting untouched.
+- Locked full complement including pre-existing R335 manual furnishing corrections. Static Map Factory passes, 458 reachable cells including exits; Ashcol seven unchanged R335 footprint candidates, not zero findings. 34 focused host tests pass; English ROM rebuild passes.
+- Campaignforge exact final ROM: 115/115 seeded diagnostic steps, gallery and original quest, 120 coins once, Save/Continue and reciprocal return. 18 fixed F2 views; 453 behavior-zero cells excluding clerk covered by planned player-center proximity proxy, not exhaustive pixel coverage. 30 exact replay checks; frame-numbered native traversal.
+- No new shared allocations or reserved-area changes. No actual elevation or new puzzle: compatible stair and retaining-wall art still required; gallery is circulation improvement only. New gallery art, exhaustive directional collision, public world routing and natural progression remain open.
+- No remote CI or main merge. Next rotate mandatory campaign. Evidence: docs/round535-evidence/summary.json.
+- Corrected R534 tracker failure-record schema (not the Lunpa defect); strict tracker audit rerun, failure remains open.

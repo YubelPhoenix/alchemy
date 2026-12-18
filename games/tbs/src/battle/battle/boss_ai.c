@@ -13,6 +13,7 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "sarah_stage.h"
 
 /// Set a switch to 0 to give that boss back the stock AI.
 #define BOSS_AI_KEGARE 1
@@ -410,7 +411,7 @@ static void BossAI_AshNoteTurn(struct Unit *unit,
     memory &= ~(3u << ASH_ANNIHILATION_SHIFT);
     memory |= count << ASH_ANNIHILATION_SHIFT;
   }
-  if (slot == ASH_SEVERE_BLOW)
+  if (slot == ASH_SEVERE_BLOW || request->parameter == ABILITY_VENGEANCE)
     memory |= ASH_SEVERE_USED_BIT;
   if (slot == ASH_PSY_DRAIN)
     memory |= ASH_DRAIN_USED_BIT;
@@ -501,9 +502,10 @@ static s32 BossAI_AshGateChooseSlot(struct Unit *unit, s32 slot) {
   return slot;
 }
 
-/// She spreads Demon Fire's curse to another living, unguarded member;
-/// for plain attacks she follows an existing defense break. A guard or
-/// restored defense removes that preference. Never force a downed target.
+/// She spreads Demon Fire's curse to another living, unguarded member.
+/// Meltdown opens the strongest intact defense, then plain attacks exploit
+/// an existing break. Guarding removes the intentional preference; the
+/// stock fallback remains available when no suitable target exists.
 static s32 BossAI_AshGateChooseTarget(struct AbilityDefinition *action,
                                      const s32 *unitIds, s32 count) {
   s32 i;
@@ -516,6 +518,10 @@ static s32 BossAI_AshGateChooseTarget(struct AbilityDefinition *action,
     if (member->hp <= 0 || member->defendLevel) continue;
     if (action->effect == ABILITY_EFFECT_HAUNT && !member->haunt)
       return i;
+    if (action->effect == ABILITY_EFFECT_DEFENSE_DOWN_2 &&
+        member->defenseStage >= 0 &&
+        (best < 0 || member->def > Unit_GetFar(unitIds[best])->def))
+      best = i;
     if (action->effect == ABILITY_EFFECT_NONE && member->defenseStage < 0 &&
         (best < 0 || member->defenseStage < Unit_GetFar(unitIds[best])->defenseStage))
       best = i;
@@ -806,7 +812,7 @@ static s32 BossAI_RiftCommanderChooseSlot(struct Unit *unit, s32 slot, s32 first
 /// The Wraith fights the full party alone. Slots match enemy row 166.
 enum WraithSlot {
   WRAITH_THUNDERSTORM = 0, WRAITH_ASURA = 1, WRAITH_CYCLONE_SLASH = 2,
-  WRAITH_STORM_BLESSING = 3, WRAITH_ANNIHILATION = 4, WRAITH_DEATH_SIZE = 5,
+  WRAITH_HEALING_GUST = 3, WRAITH_ANNIHILATION = 4, WRAITH_DEATH_SIZE = 5,
   WRAITH_IMPACT = 6, WRAITH_BREAK = 7
 };
 #define WRAITH_DEATH_USED_BIT (1u << 6)
@@ -815,8 +821,17 @@ enum WraithSlot {
 #define WRAITH_NEXT_DEATH_SIZE_BIT (1u << 7)
 // A staged death strike reserves the following round for other attacks.
 #define WRAITH_DEATH_RECOVERY_BIT (1u << 8)
+// Limit recovery to one successful Healing Gust cast per round.
+#define WRAITH_HEAL_USED_BIT (1u << 9)
+// PP costs of the five Psynergy slots (abilities.c).
+#define WRAITH_THUNDERSTORM_PP 39
+#define WRAITH_HEALING_GUST_PP 14
+#define WRAITH_ANNIHILATION_PP 18
+#define WRAITH_IMPACT_PP 7
+#define WRAITH_BREAK_PP 5
 STATIC_ASSERT(((WRAITH_DEATH_USED_BIT | WRAITH_UTILITY_USED_BIT |
-                WRAITH_NEXT_DEATH_SIZE_BIT | WRAITH_DEATH_RECOVERY_BIT) &
+                WRAITH_NEXT_DEATH_SIZE_BIT | WRAITH_DEATH_RECOVERY_BIT |
+                WRAITH_HEAL_USED_BIT | WRAITH_AWAKENED_BIT) &
                (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
 
 static void BossAI_WraithBeginRound(void) {
@@ -824,7 +839,8 @@ static void BossAI_WraithBeginRound(void) {
   if (unit != 0) {
     u32 memory = unit->aiActionIndex;
     unit->aiActionIndex = memory & ~(WRAITH_DEATH_USED_BIT |
-        WRAITH_UTILITY_USED_BIT | WRAITH_DEATH_RECOVERY_BIT);
+        WRAITH_UTILITY_USED_BIT | WRAITH_DEATH_RECOVERY_BIT |
+        WRAITH_HEAL_USED_BIT);
     if (memory & WRAITH_DEATH_USED_BIT)
       unit->aiActionIndex |= WRAITH_DEATH_RECOVERY_BIT;
   }
@@ -833,6 +849,8 @@ static void BossAI_WraithBeginRound(void) {
 static void BossAI_WraithNoteTurn(struct Unit *unit,
                                  struct BattleAction *request) {
   s32 slot = BossAI_RequestSlot(unit, request);
+  if (slot == WRAITH_HEALING_GUST)
+    unit->aiActionIndex |= WRAITH_HEAL_USED_BIT;
   if (slot == WRAITH_IMPACT || slot == WRAITH_BREAK)
     unit->aiActionIndex |= WRAITH_UTILITY_USED_BIT;
   if (slot == WRAITH_ANNIHILATION || slot == WRAITH_DEATH_SIZE) {
@@ -852,7 +870,7 @@ static s32 BossAI_WraithChooseSlot(struct Unit *unit, s32 firstPick) {
   struct BossPartyView view;
   u32 memory = unit->aiActionIndex;
   s32 roll;
-  s32 late = unit->hp * 2 <= unit->hpMax;
+  s32 late = (memory & WRAITH_AWAKENED_BIT) != 0;
   if (!firstPick)
     return WRAITH_ASURA;
   BossAI_ViewParty(&view);
@@ -860,7 +878,7 @@ static s32 BossAI_WraithChooseSlot(struct Unit *unit, s32 firstPick) {
                                      WRAITH_DEATH_RECOVERY_BIT))) {
     // Death Size is an uncosted enemy strike; even when sealed she can
     // use her sword. Annihilation may be refused while Psynergy is sealed.
-    if (unit->psySeal != 0 || unit->pp < 18 ||
+    if (unit->psySeal != 0 || unit->pp < WRAITH_ANNIHILATION_PP ||
         (memory & WRAITH_NEXT_DEATH_SIZE_BIT))
       return WRAITH_DEATH_SIZE;
     return WRAITH_ANNIHILATION;
@@ -870,15 +888,19 @@ static s32 BossAI_WraithChooseSlot(struct Unit *unit, s32 firstPick) {
     return roll < 128 ? WRAITH_ASURA : WRAITH_CYCLONE_SLASH;
   if (view.alive > 1) {
     if (!(memory & WRAITH_UTILITY_USED_BIT)) {
-      if (view.buffed && roll < 64)
+      if (view.buffed && unit->pp >= WRAITH_BREAK_PP && roll < 64)
         return WRAITH_BREAK;
-      if (!late && unit->attackStage <= 0 && roll >= 64 && roll < 88)
+      if (!late && unit->attackStage <= 0 && unit->pp >= WRAITH_IMPACT_PP &&
+          roll >= 64 && roll < 88)
         return WRAITH_IMPACT;
     }
-    if (roll < (late ? 112 : 96))
+    if (roll < (late ? 152 : 96) && unit->pp >= WRAITH_THUNDERSTORM_PP)
       return WRAITH_THUNDERSTORM;
-    if (roll < 176)
-      return WRAITH_STORM_BLESSING;
+    if (late && unit->hp * 2 <= unit->hpMax && roll >= 152 && roll < 176 &&
+        unit->pp >= WRAITH_HEALING_GUST_PP &&
+        !(memory & WRAITH_HEAL_USED_BIT))
+      return WRAITH_HEALING_GUST;
+    // Keep an affordable sword alternative even after PP drain.
     if (roll < 224)
       return WRAITH_CYCLONE_SLASH;
     return WRAITH_ASURA;
@@ -965,6 +987,31 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
   if (unit->pp >= 31 && roll < 224)
     return ATROPOS_SUPERNOVA;
   return ATROPOS_DRAGON_DRIVER;
+}
+
+/// One-way phase transition, on the Wraith's next actual action selection.
+/// Keep the same HP pool and action count, and leave all other enemies alone.
+static void BossAI_WraithAwaken(struct Unit *unit, s32 unitId) {
+  u16 blend;
+  s32 frame;
+  if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH ||
+      unit->hp <= 0 || unit->hp * 2 > unit->hpMax ||
+      (unit->aiActionIndex & WRAITH_AWAKENED_BIT))
+    return;
+  unit->aiActionIndex |= WRAITH_AWAKENED_BIT;
+  unit->baseAttack += unit->baseAttack / 5;
+  unit->baseAgility += unit->baseAgility / 4;
+  Unit_CalculateFar(unitId);
+  blend = REG_BLDCNT;
+  Sound_PlaySongFar(SE_THUNDER);
+  REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN;
+  for (frame = 12; frame > 0; frame--) {
+    REG_BLDY = frame;
+    WaitFrames(1);
+  }
+  REG_BLDY = 0;
+  REG_BLDCNT = blend;
+  WaitFrames(12);
 }
 
 /// Starts a round for the bosses: their per-round memory is cleared and their
@@ -1094,6 +1141,61 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
   struct Unit *user = Unit_GetFar(userId);
   s32 i;
 
+  // Sarah's rematches: read the opening rather than changing the pike
+  // repertoire. Vault retains the announced introductory rhythm and aim.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH &&
+      userId > ALLY_MAX && action->targetMode == ABILITY_TARGET_FOES &&
+      action->range == 1 &&
+      (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK_MULTIPLIED &&
+      (GameFlag_GetFar(FLAG_DARK_SARAH_STAGE_BIT0) ||
+       GameFlag_GetFar(FLAG_DARK_SARAH_STAGE_BIT1))) {
+    s32 best = BOSS_AIM_STOCK;
+    s32 bestScore = -1;
+    for (i = 0; i < count; i++) {
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+      s32 score;
+      if (member->hp <= 0 || member->defendLevel != 0)
+        continue;
+      if (action->effect == ABILITY_EFFECT_ATTACK_DOWN && member->attackStage >= 0)
+        score = member->atk;
+      else if (action->effect == ABILITY_EFFECT_DEFENSE_DOWN && member->defenseStage >= 0)
+        score = member->def;
+      else if (action->effect == ABILITY_EFFECT_NONE && action->power == 18 &&
+               member->defenseStage < 0)
+        score = -member->defenseStage;
+      else
+        continue;
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    }
+    if (best >= 0)
+      return best;
+  }
+
+  // Xian Aja tests whether the convoy can protect a weakened companion.
+  // Cyclone Slash lowers resistance; Swift Strike seeks that opening.
+  // Defend still mitigates the blow: do not redirect away from a guard.
+  if ((user->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN ||
+       user->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_KALAY) &&
+      userId > ALLY_MAX && action->targetMode == ABILITY_TARGET_FOES &&
+      action->range == 1 && action->element == ELEMENT_JUPITER &&
+      (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK &&
+      action->effect == ABILITY_EFFECT_TRIPLE_BLOW_1_IN_4) {
+    s32 best = BOSS_AIM_STOCK;
+    for (i = 0; i < count; i++) {
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+      if (member->hp <= 0 || member->resistanceStage >= 0)
+        continue;
+      if (best < 0 || member->resistanceStage <
+          Unit_GetFar(unitIds[best])->resistanceStage)
+        best = i;
+    }
+    if (best >= 0)
+      return best;
+  }
+
   // The chief joins the crew's pressure with either a plain strike or his
   // existing Slice. When both accomplices are down or disabled, his stock
   // weighted choice returns. No ability, action count or damage is changed.
@@ -1115,14 +1217,47 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
       action->effect == ABILITY_EFFECT_NONE)
     return BossAI_AltinCrewTarget(unitIds, count);
 
-  // Suhalla's Heart uses a distinct ordered ability list. A direct strike
-  // or Heartrender seeks Isaac, not a random party member. Candidates were
-  // already filtered by the native effect/HP check; when Isaac is absent or
-  // cannot be affected, retain the stock valid-target selection.
+  // Suhalla Heart pursues Isaac with direct strikes, but Heartrender
+  // suppresses the most dangerous physical attacker. Native targeting has
+  // already filtered effect eligibility; use current attack, including
+  // buffs/debuffs, and prefer Isaac only on a tie. No extra RNG or actions.
   if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN &&
-      userId > ALLY_MAX && action->range == 1) {
+      userId > ALLY_MAX && action->range == 1 &&
+      action->targetMode == ABILITY_TARGET_FOES) {
+    if (action->effect == ABILITY_EFFECT_ATTACK_DOWN_2) {
+      s32 best = BOSS_AIM_STOCK;
+      for (i = 0; i < count; i++) {
+        struct Unit *member = Unit_GetFar(unitIds[i]);
+        if (member->hp <= 0)
+          continue;
+        if (best < 0 || member->atk > Unit_GetFar(unitIds[best])->atk ||
+            (member->atk == Unit_GetFar(unitIds[best])->atk &&
+             unitIds[i] == ISAAC))
+          best = i;
+      }
+      if (best >= 0)
+        return best;
+    } else {
+      for (i = 0; i < count; i++) {
+        if (unitIds[i] == ISAAC)
+          return i;
+      }
+    }
+  }
+
+  // Lalivero Kegare pressures a healer who can still cast. Keep the
+  // opening Hail Prism random; aim only the late Hail at active Mia.
+  // The stock ordered action index has advanced to 7 before targeting.
+  // Guard still mitigates damage, and all other moves retain their aim.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
+      userId > ALLY_MAX && action->targetMode == ABILITY_TARGET_FOES &&
+      action->range == 3 && action->element == ELEMENT_MERCURY &&
+      (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_DAMAGE &&
+      action->power == 90 && ((user->aiActionIndex >> 1) & 7) == 7) {
     for (i = 0; i < count; i++) {
-      if (unitIds[i] == ISAAC)
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+      if (unitIds[i] == MIA && member->hp > 0 && member->pp > 0 &&
+          !member->psySeal)
         return i;
     }
   }
@@ -1158,10 +1293,12 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
     }
   }
 
-  // Lalivero Kegare tries to silence the healer whose identity she stole.
+  // Kegare tries to silence the healer whose identity she stole.
   // Only prefer Mia for single-target Psynergy denial, never force a dead,
   // empty-PP or already sealed target. Other attacks retain stock aim.
-  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
+  if ((user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN ||
+       user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_MOGALL ||
+       user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_ALTIN) &&
       userId > ALLY_MAX && action->range == 1 &&
       (action->effect == ABILITY_EFFECT_DRAIN_PP ||
        action->effect == ABILITY_EFFECT_SEAL)) {

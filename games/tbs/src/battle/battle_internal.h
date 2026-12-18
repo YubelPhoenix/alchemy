@@ -1,6 +1,9 @@
 #ifndef ALCHEMY_BATTLE_INTERNAL_H
 #define ALCHEMY_BATTLE_INTERNAL_H
 
+#define WRAITH_AWAKENED_BIT (1u << 10)
+#define WRAITH_AURA_SPRITE 452
+
 /// @file
 /// What every part of the battle object shares: its includes, in their
 /// original order, and the names two or more parts use. battle.c includes it

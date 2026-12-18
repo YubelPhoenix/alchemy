@@ -1,0 +1,23 @@
+# Ashfall — Pass 459, Round 281: Worldforge regional contract
+
+Base `a3455e05f1` (R280); author-directed gameplay content freeze remains in force. Scope: Worldforge read-only review, Forge Review integration, tests, documentation/evidence only. No `games/` edits, no map installation, no change to Claude's reserved geography/coastlines or alignment/cinematic work. No main merge or remote operations.
+
+## Implementation
+- Opt-in schema-1 `regional_contract` in the existing Worldforge `sites` command; legacy plans retain the original behavior. Explicit modeled contact radius, 4px aligned coordinates, conservative terrain clearance, four-way shortest distances from each site return to first contact with each destination, avoiding all other modeled contact zones; detects overlapping zones, immediate retriggers and blocked routes. Radius 24px chosen as a diagnostic assumption, not measured engine reach. No new terrain generator or geographical mutation.
+- Icon review compares decoded visible RGBA pixel identities independently of PNG metadata and hidden RGB, checks indexed 32x32 art and binary transparency, warns on artwork touching canvas edges. Not semantic recognition or native palette allocation.
+- Limited source audit reads ordinary world actor templates under source-default naval switches, fixed contact range and Northroad scene/map row and entrance records; reports literal inbound/outbound/return matches. Not a general C parser or proof of preprocessed exit/trigger availability. Unsupported actor-table directives rejected. No allocation, reclamation or capacity expansion.
+- Regional status remains review-required (exit 2) unless rejected (exit 1). Existing legacy sites command retains static pass/exit 0. Forge Review retains unverified status and binds source resource/icon hashes.
+
+## Actual Varethia proposal review
+Unmodified R261 coordinates and icon files; 8px square terrain clearance and assumed 24px Manhattan contact zones. Six return positions (existing port plus five proposals), 30 directed inter-site routes and six return-to-own-contact routes all reachable. 69,893 conservative walkable samples outside modeled contact zones. No zone overlaps or modeled return retriggers. Existing port to Eldermere 284px; port to Caer Vareth 1280px; capital to Dunrath 280px; capital to Hollow Crown 1064px; capital to Sepulcher 2264px. These distances are static grid path lengths, not travel times or native travel proof.
+
+**Blocking source findings:** default ASHFALL_NAVAL_EASTERN=1 and ASHFALL_NAVAL_CAMPAIGN_DRAFT=1; ordinary actor templates 58, fixed contact IDs 8–65 inclusive (58 slots), zero append-only slots, shortfall five for five additional dedicated actors. Coordinate allocation strategy with Claude; do not extend fixed table or reuse occupied IDs without analysis. All five proposal map rows and local entrances exist; zero of five have literal reciprocal World Map entry/return records. Existing Port Veylan serves as a positive source-table control. Five distinct visible icon fingerprints, binary transparency; all five canvas-edge warnings need artist review. Actual icon registration, triggers, pause markers, visited flags, save migration and native movement not verified. No proposal acceptance.
+
+## Tests and reproduction
+- `python -m pytest -q tools/ashfall_devkit/worldforge/test_region_review.py tools/ashfall_devkit/worldforge/test_site_review.py tools/ashfall_devkit/map_factory/test_forge_review.py` — 29 passed; 12 new regional tests and one Forge Review regression.
+- `python tools/ashfall_devkit/worldforge/worldforge.py sites docs/round281-evidence/Varethia-Regional-Contract.json` — exit 2, review required; no modeled route problems, two source blockers.
+- `python tools/ashfall_devkit/worldforge/worldforge.py sites docs/round261-evidence/overworld-sites.json` — exit 0, legacy static pass.
+- `python tools/ashfall_devkit/forge_review.py docs/round281-evidence/Forge-Manifest.json --out /mnt/data/round281/Forge-Review.json --timeout 45` — exit 2; world unverified, 14 hashed inputs, no changed inputs. Other five review kinds intentionally absent in this single-adapter demonstration.
+- `python tools/qa/tracker_report.py --check` — exit 0. `git diff --check` — clean. `git diff --quiet HEAD -- games/` — exit 0 before commit. No full geography suite, full CI, native build or native verification performed. Known older stock-reference mountain-share issue remains unaddressed; no claims about geography synthesis.
+
+Next: Campaignforge and Ashcol advanced evidence/replay and collision upgrades, then broader cross-tool integration and native regression. Content freeze remains active; no automatic return to content development after advanced phase coverage.

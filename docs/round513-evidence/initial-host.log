@@ -1,0 +1,81 @@
+F...........                                                             [100%]
+=================================== FAILURES ===================================
+___________________ test_physical_gates_and_immutable_donors ___________________
+
+    def test_physical_gates_and_immutable_donors():
+        for n,gx,gy,ox,oy in ((1,11,4,11,2),(2,13,15,13,12)):
+            src=m.Source.get(f'fab_sepulcher_f{n}')
+            for dx in range(2):
+                for dy in range(2):
+                    assert src.cell(0,gx+dx,gy+dy)[1:]==(255,0)
+                    assert src.cell(0,ox+dx,oy+dy)[1:]==(0,0)
+            spec = ROOT / ('docs/round513-evidence/sepulcher_f1.json' if n == 1 else 'docs/round503-evidence/sepulcher_f2.json')
+            s=json.loads(spec.read_text());b=m.Builder(s);b.build()
+            for y in range(b.m.H):
+                for x in range(b.m.W):
+                    for li in range(3):
+                        a = src.cell(li,x,y)
+                        c = b.m.layers[li][y*b.m.W+x]
+>                       assert (tuple(src.d['mt'][a[0]&4095]), a[0]&0xf000, a[1], tuple(src.d['shapes'][a[2]])) == (tuple(b.tables.mt[c[0]&4095]), c[0]&0xf000, c[1], tuple(b.tables.shapes[c[2]]))
+E                       assert ((32835, 3283... (0, 0, 0, 0)) == ((49395, 4939... (0, 0, 0, 0))
+E                         
+E                         At index 0 diff: (32835, 32835, 32836, 32837) != (49395, 49396, 49397, 49398)
+E                         
+E                         Full diff:
+E                           (
+E                               (
+E                         -         49395,
+E                         ?         -- ^
+E                         +         32835,
+E                         ?          ^^^
+E                         -         49396,
+E                         -         49397,
+E                         -         49398,
+E                         ?         -- ^
+E                         +         32835,
+E                         ?          ^ ++
+E                         +         32836,
+E                         +         32837,
+E                               ),
+E                               0,
+E                               0,
+E                               (
+E                                   0,
+E                                   0,
+E                                   0,
+E                                   0,
+E                               ),
+E                           )
+
+tools/qa/test_round240_sepulcher.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round240_sepulcher.py::test_physical_gates_and_immutable_donors - assert ((32835, 3283... (0, 0, 0, 0)) == ((49395, 4939... (0, 0, 0, 0))
+  
+  At index 0 diff: (32835, 32835, 32836, 32837) != (49395, 49396, 49397, 49398)
+  
+  Full diff:
+    (
+        (
+  -         49395,
+  ?         -- ^
+  +         32835,
+  ?          ^^^
+  -         49396,
+  -         49397,
+  -         49398,
+  ?         -- ^
+  +         32835,
+  ?          ^ ++
+  +         32836,
+  +         32837,
+        ),
+        0,
+        0,
+        (
+            0,
+            0,
+            0,
+            0,
+        ),
+    )
+1 failed, 11 passed in 9.55s

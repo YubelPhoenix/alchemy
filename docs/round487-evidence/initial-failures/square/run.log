@@ -1,0 +1,1 @@
+{"scenario": "R487 elevated square exchange", "ok": false, "error": "expect: talk actor None != 16"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

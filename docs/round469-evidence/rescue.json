@@ -1,0 +1,69 @@
+{
+  "name": "GaolDetention_RescueScene",
+  "doc": "The isolated prisoner leaves through the opened north passage for the treatment room.",
+  "map": "Field_FabGaolDetention",
+  "actors": [
+    "DETENTION_PRISONER"
+  ],
+  "beats": [
+    {
+      "face": "DETENTION_PRISONER",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "DETENTION_PRISONER",
+      "msg": "MsgGaolDetentionPrisoner"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "DETENTION_PRISONER",
+      "msg": "MsgGaolDetentionPrisonerRoute"
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        152,
+        104
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        152,
+        56
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        552,
+        56
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        552,
+        120
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "DETENTION_PRISONER",
+      "to": [
+        584,
+        152
+      ],
+      "speed": 1
+    },
+    {
+      "face": "DETENTION_PRISONER",
+      "dir": "SOUTH"
+    }
+  ]
+}

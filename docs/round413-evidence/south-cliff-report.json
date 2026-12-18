@@ -1,0 +1,313 @@
+{
+  "scenario": "R413 south-cliff",
+  "rom_sha256": "26a98db4d139a6fd904b14d2ef14f04d69f8ec56c632846eab2f0f8bcf180d93",
+  "elf_sha256": "78d7c71c9cd91a5f5b8d6a350fa71cafc8a82a328fccd832bbb13ed9543acfe3",
+  "scenario_sha256": "0e868fe71850a6a78fa4c56f5679236ef08b447cbc29de55efb3da84d62d8e5e",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      312,
+      432
+    ],
+    "flags": [
+      "0xa22",
+      "0xcfa",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0x3",
+      "0x881",
+      "0xa20",
+      "0xa21",
+      "0xa3f",
+      "0xbc5",
+      "0xbc8",
+      "0xbcb"
+    ],
+    "clear": [
+      "0x909",
+      "0x895",
+      "0x87a",
+      "0x950",
+      "0xa0f",
+      "0xbbf",
+      "0x8fd",
+      "0x8b9",
+      "0xa24"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "actor_present": {
+            "34": false,
+            "35": false
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 2,
+        "frame": 689,
+        "x": 312.0,
+        "y": 0.0,
+        "z": 432.0,
+        "facing": 16384,
+        "coins": 903,
+        "hpMax": 110,
+        "ppMax": 27,
+        "hp": 84,
+        "pp": 7,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_present": {
+        "34": null,
+        "35": null
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "start"
+      },
+      "file": "start.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "walk_to": [
+          312,
+          408
+        ],
+        "tol": 5,
+        "budget": 8
+      },
+      "end": {
+        "flags": {},
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 2,
+        "frame": 871,
+        "x": 319.0888671875,
+        "y": 0.0,
+        "z": 410.0139923095703,
+        "facing": 32768,
+        "coins": 903,
+        "hpMax": 110,
+        "ppMax": 27,
+        "hp": 84,
+        "pp": 7,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          72,
+          312,
+          432
+        ],
+        [
+          72,
+          318,
+          417
+        ],
+        [
+          72,
+          318,
+          412
+        ],
+        [
+          72,
+          318,
+          412
+        ],
+        [
+          72,
+          318,
+          412
+        ],
+        [
+          72,
+          318,
+          412
+        ],
+        [
+          72,
+          331,
+          412
+        ],
+        [
+          72,
+          319,
+          410
+        ]
+      ],
+      "file": "FAIL-3.png",
+      "ok": false
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r413/south-cliff.json",
+  "status": "failed",
+  "current_step": {
+    "index": 3,
+    "step": {
+      "walk_to": [
+        312,
+        408
+      ],
+      "tol": 5,
+      "budget": 8
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 72,
+      "entrance": 1,
+      "sequence_result": 2,
+      "frame": 689,
+      "x": 312.0,
+      "y": 0.0,
+      "z": 432.0,
+      "facing": 16384,
+      "coins": 903,
+      "hpMax": 110,
+      "ppMax": 27,
+      "hp": 84,
+      "pp": 7,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 72,
+    "entrance": 1,
+    "sequence_result": 2,
+    "frame": 581,
+    "x": 312.0,
+    "y": 0.0,
+    "z": 432.0,
+    "facing": 16384,
+    "coins": 903,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 72,
+      "entrance": 1,
+      "sequence_result": 2,
+      "frame": 689,
+      "x": 312.0,
+      "y": 0.0,
+      "z": 432.0,
+      "facing": 16384,
+      "coins": 903,
+      "hpMax": 110,
+      "ppMax": 27,
+      "hp": 84,
+      "pp": 7,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "trace": [
+    [
+      72,
+      312,
+      432
+    ],
+    [
+      72,
+      318,
+      417
+    ],
+    [
+      72,
+      318,
+      412
+    ],
+    [
+      72,
+      318,
+      412
+    ],
+    [
+      72,
+      318,
+      412
+    ],
+    [
+      72,
+      318,
+      412
+    ],
+    [
+      72,
+      331,
+      412
+    ],
+    [
+      72,
+      319,
+      410
+    ]
+  ],
+  "error": "walk_to did not reach (312,408) within 5: (319.1,410.0)"
+}

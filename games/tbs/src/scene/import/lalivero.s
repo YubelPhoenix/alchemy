@@ -13,6 +13,7 @@
 	.set import.Event_Start, 1
 	.set import.Event_End, 1
 	.set import.PartyInventory_GiveItem, 1
+	.set import.PartyInventory_HasSpace, 1
 	.set import.Event_AskYesNoWithActorAnimation, 1
 	.set import.Actor_GetById, 1
 	.set import.Actor_SetSpeedParameters, 1

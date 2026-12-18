@@ -1,0 +1,190 @@
+{
+  "status": "unverified",
+  "native_status": "unverified",
+  "flow": {
+    "termination": "loop",
+    "commands": 16,
+    "wait_frames": 56,
+    "cycle_commands": 16,
+    "cycle_wait_frames": 56
+  },
+  "samples": [
+    {
+      "tick": 0,
+      "raw_changed_pixels": 2246,
+      "blended_changed_pixels": 2246,
+      "raw_region_delta": 267216,
+      "blended_region_delta": 267216,
+      "contrast_ratio": 1.0,
+      "blend_state": {
+        "ticks": 0,
+        "control": "0x0000",
+        "effect": "none",
+        "firstTargets": [],
+        "secondTargets": [],
+        "alpha": null,
+        "brightness": null,
+        "delayRemaining": 0,
+        "cursor": 0,
+        "active": true,
+        "stopped": false,
+        "registerWrites": 0
+      },
+      "missing_resources": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "tick": 1,
+      "raw_changed_pixels": 2246,
+      "blended_changed_pixels": 2246,
+      "raw_region_delta": 267216,
+      "blended_region_delta": 126951,
+      "contrast_ratio": 0.4751,
+      "blend_state": {
+        "ticks": 1,
+        "control": "0x3f42",
+        "effect": "alpha",
+        "firstTargets": [
+          "BG1"
+        ],
+        "secondTargets": [
+          "BG0",
+          "BG1",
+          "BG2",
+          "BG3",
+          "OBJ",
+          "backdrop"
+        ],
+        "alpha": 4101,
+        "brightness": null,
+        "delayRemaining": 3,
+        "cursor": 3,
+        "active": true,
+        "stopped": false,
+        "registerWrites": 2
+      },
+      "missing_resources": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "tick": 16,
+      "raw_changed_pixels": 2246,
+      "blended_changed_pixels": 2246,
+      "raw_region_delta": 267216,
+      "blended_region_delta": 236699,
+      "contrast_ratio": 0.8858,
+      "blend_state": {
+        "ticks": 16,
+        "control": "0x3f42",
+        "effect": "alpha",
+        "firstTargets": [
+          "BG1"
+        ],
+        "secondTargets": [
+          "BG0",
+          "BG1",
+          "BG2",
+          "BG3",
+          "OBJ",
+          "backdrop"
+        ],
+        "alpha": 4104,
+        "brightness": null,
+        "delayRemaining": 0,
+        "cursor": 9,
+        "active": true,
+        "stopped": false,
+        "registerWrites": 5
+      },
+      "missing_resources": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "tick": 28,
+      "raw_changed_pixels": 2246,
+      "blended_changed_pixels": 2246,
+      "raw_region_delta": 267216,
+      "blended_region_delta": 308901,
+      "contrast_ratio": 1.156,
+      "blend_state": {
+        "ticks": 28,
+        "control": "0x3f42",
+        "effect": "alpha",
+        "firstTargets": [
+          "BG1"
+        ],
+        "secondTargets": [
+          "BG0",
+          "BG1",
+          "BG2",
+          "BG3",
+          "OBJ",
+          "backdrop"
+        ],
+        "alpha": 4107,
+        "brightness": null,
+        "delayRemaining": 0,
+        "cursor": 15,
+        "active": true,
+        "stopped": false,
+        "registerWrites": 8
+      },
+      "missing_resources": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "tick": 52,
+      "raw_changed_pixels": 2246,
+      "blended_changed_pixels": 2246,
+      "raw_region_delta": 267216,
+      "blended_region_delta": 189620,
+      "contrast_ratio": 0.7096,
+      "blend_state": {
+        "ticks": 52,
+        "control": "0x3f42",
+        "effect": "alpha",
+        "firstTargets": [
+          "BG1"
+        ],
+        "secondTargets": [
+          "BG0",
+          "BG1",
+          "BG2",
+          "BG3",
+          "OBJ",
+          "backdrop"
+        ],
+        "alpha": 4103,
+        "brightness": null,
+        "delayRemaining": 0,
+        "cursor": 27,
+        "active": true,
+        "stopped": false,
+        "registerWrites": 14
+      },
+      "missing_resources": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    }
+  ],
+  "note": "Map-only timed contrast; no actor, scene, window or native rendering approval."
+}

@@ -168,7 +168,11 @@ enum AltinVillageActorId {
   ACTOR_THIRD_CRATE,
   ACTOR_WEYARD_HEART_ALTIN,
   ACTOR_WEYARD_MYSTERY_ALTIN,
-  ACTOR_WEYARD_KEGARE_ALTIN
+  ACTOR_WEYARD_KEGARE_ALTIN,
+  ACTOR_WEYARD_SARAH_ALTIN,
+  ACTOR_WEYARD_ASH_ROAD,
+  ACTOR_WEYARD_HEART_ROAD,
+  ACTOR_WEYARD_EMPYROR_ROAD
 };
 
 /// The houses' actors, numbering the rows of
@@ -335,7 +339,11 @@ static void Altin_MeetEarlyPair(void) {
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_ALTIN, 0);
   Actor_FaceActor(ACTOR_WEYARD_HEART_ALTIN, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_ALTIN, ACTOR_PARTY_LEADER, 0);
-  Event_SetMessageId(MsgWeyardEarlyHeart1);
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET)) {
+    Event_SetMessageId(MsgWeyardImilHeartRecall);
+  } else {
+    Event_SetMessageId(MsgWeyardEarlyHeart1);
+  }
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_ALTIN, 0, 20);
   Portrait_CloseWindow(0);
@@ -343,11 +351,19 @@ static void Altin_MeetEarlyPair(void) {
   GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
-  Event_SetMessageId(MsgWeyardEarlyMystery1);
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET)) {
+    Event_SetMessageId(MsgWeyardImilMysteryRecall);
+  } else {
+    Event_SetMessageId(MsgWeyardEarlyMystery1);
+  }
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
-  Event_SetMessageId(MsgWeyardEarlyPairIsaac);
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET)) {
+    Event_SetMessageId(MsgWeyardImilIsaacRecall);
+  } else {
+    Event_SetMessageId(MsgWeyardEarlyPairIsaac);
+  }
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyHeart2);
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
@@ -412,6 +428,39 @@ static s32 Altin_ShouldMeetKegare(void) {
       !GameFlag_Get(FLAG_DARK_KEGARE_MET) && !GameFlag_Get(FLAG_COLOSSO_OVER);
 }
 
+// Only on the first westbound leg, never a retrospective Kalay clue.
+static s32 Altin_ShouldMeetSarah(void) {
+  return GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_SECOND_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) &&
+      GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
+      GameFlag_Get(FLAG_WEYARD_SARAH_VAULT_MET) &&
+      !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_MET) &&
+      !GameFlag_Get(FLAG_DARK_SARAH_FOUGHT) &&
+      !GameFlag_Get(FLAG_SARAH_ALTIN_MET);
+}
+
+// Prior meetings actually witnessed; first westbound leg only.
+static s32 Altin_ShouldMeetAshHeart(void) {
+  return GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_SECOND_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) &&
+      GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
+      GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
+      GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) &&
+      !GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
+      !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
+      !GameFlag_Get(FLAG_DARK_HEART_BEATEN) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_BEATEN) &&
+      !GameFlag_Get(FLAG_ASH_HEART_ALTIN_MET);
+}
+
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   s32 sceneId = gSaveBlock.sceneId;
   if (sceneId == MAP_ALTIN_VILLAGE) {
@@ -427,6 +476,17 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
     gAltin_ActorTemplates[ACTOR_WEYARD_KEGARE_ALTIN - ACTOR_FIRST_PLACED].condition =
         Altin_ShouldMeetKegare() ? CONDITION_ALWAYS :
         (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) ? FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES : IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES));
+    gAltin_ActorTemplates[ACTOR_WEYARD_SARAH_ALTIN - ACTOR_FIRST_PLACED].condition =
+        Altin_ShouldMeetSarah() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_SARAH_ALTIN_MET) ? FLAG_SARAH_ALTIN_MET : IF_FLAG_SET(FLAG_SARAH_ALTIN_MET));
+    gAltin_ActorTemplates[ACTOR_WEYARD_ASH_ROAD - ACTOR_FIRST_PLACED].condition =
+        Altin_ShouldMeetAshHeart() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_ASH_HEART_ALTIN_MET) ? FLAG_ASH_HEART_ALTIN_MET : IF_FLAG_SET(FLAG_ASH_HEART_ALTIN_MET));
+    gAltin_ActorTemplates[ACTOR_WEYARD_HEART_ROAD - ACTOR_FIRST_PLACED].condition =
+        gAltin_ActorTemplates[ACTOR_WEYARD_ASH_ROAD - ACTOR_FIRST_PLACED].condition;
+    gAltin_ActorTemplates[ACTOR_WEYARD_EMPYROR_ROAD - ACTOR_FIRST_PLACED].condition =
+        (Altin_ShouldMeetAshHeart() && !GameFlag_Get(FLAG_ASH_EMPYROR_ALTIN_MET)) ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_ASH_EMPYROR_ALTIN_MET) ? FLAG_ASH_EMPYROR_ALTIN_MET : IF_FLAG_SET(FLAG_ASH_EMPYROR_ALTIN_MET));
     return gAltin_ActorTemplates;
   }
   if (sceneId == MAP_ALTIN_HOUSES) {
@@ -1009,6 +1069,15 @@ s32 Scene_Initialize(void) {
   if (sceneId == MAP_ALTIN_VILLAGE) {
     Altin_ApplyWaterLevel();
     Altin_MeetEarlyPair();
+    if (Altin_ShouldMeetAshHeart() && Actor_GetById(ACTOR_WEYARD_HEART_ROAD)) {
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_BLACK);
+      Actor_GetById(ACTOR_WEYARD_HEART_ROAD)->collisionFlags |= ACTOR_NOT_TARGETED;
+    }
+    if (Actor_GetById(ACTOR_WEYARD_EMPYROR_ROAD)) {
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_EMPYROR_ROAD, SPRITE_COLOR_HIDDEN);
+      Actor_GetById(ACTOR_WEYARD_EMPYROR_ROAD)->collisionFlags = ACTOR_NOT_TARGETED;
+      Actor_SetPosition(ACTOR_WEYARD_EMPYROR_ROAD, PIXELS(-64), PIXELS(-64));
+    }
   } else if (sceneId == MAP_ALTIN_HOUSES) {
     CottageRoomsD_PlaceSheltering();
   }
@@ -1410,6 +1479,14 @@ struct ActorTemplate gAltin_ActorTemplates[] = {
      PIXELS(472), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0},
     {SPRITE_KEGARE, IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES), MOVEMENT_TYPE_STAND,
      PIXELS(152), 0, PIXELS(296), FACING_EAST, TALK_FACING_KEEP, 0},
+    {SPRITE_SARAH, FLAG_SARAH_ALTIN_MET, MOVEMENT_TYPE_STAND,
+     PIXELS(200), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_ASH_JENNA, FLAG_ASH_HEART_ALTIN_MET, MOVEMENT_TYPE_STAND,
+     PIXELS(392), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0},
+    {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_ASH_HEART_ALTIN_MET, MOVEMENT_TYPE_STAND,
+     PIXELS(472), 0, PIXELS(184), FACING_WEST, TALK_FACING_KEEP, 0},
+    {SPRITE_MYSTERY_LEADER, FLAG_ASH_EMPYROR_ALTIN_MET, MOVEMENT_TYPE_STAND,
+     PIXELS(472), 0, PIXELS(184), FACING_WEST, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1513,6 +1590,555 @@ static void Altin_TalkToWomanAfterDrain(void) {
   Event_End();
 }
 
+// Optional pre-Kalay meeting. Explicit guards match the actor template.
+static void Altin_SarahRoadExchange(void) {
+  if (!GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) ||
+      !GameFlag_Get(FLAG_ALTIN_MINE_SECOND_DRAIN) ||
+      !GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) ||
+      !GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_VAULT_MET) ||
+      GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) ||
+      GameFlag_Get(FLAG_KALAY_REACHED) ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_MET) ||
+      GameFlag_Get(FLAG_DARK_SARAH_FOUGHT) ||
+      GameFlag_Get(FLAG_SARAH_ALTIN_MET) ||
+      !Actor_GetById(ACTOR_WEYARD_SARAH_ALTIN)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgSarahAltinOpening);
+  GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+  if (GameFlag_Get(FLAG_SARAH_KEGARE_ALTIN_MET)) {
+    Event_SetMessageId(MsgSarahKegareAltinRecall);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageThenWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
+      Event_SetMessageId(MsgSarahKegareAltinReplaced);
+      Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
+      Event_SetMessageId(MsgSarahKegareAltinRelief);
+      GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+      Event_ShowMessageThenWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+      GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    } else {
+      Event_SetMessageId(MsgSarahKegareAltinNotYet);
+      Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
+    }
+  }
+  Event_SetMessageId(MsgSarahAltinIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
+  Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgSarahAltinAnswer);
+  GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+  Event_SetMessageId(MsgSarahAltinWarning);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
+  Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgSarahAltinReply);
+  GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+  Actor_FaceDirection(ACTOR_WEYARD_SARAH_ALTIN, FACING_EAST, 12);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  GameFlag_Set(FLAG_SARAH_ALTIN_MET);
+  Actor_ReleaseById(ACTOR_WEYARD_SARAH_ALTIN);
+  gAltin_ActorTemplates[ACTOR_WEYARD_SARAH_ALTIN - ACTOR_FIRST_PLACED].condition = FLAG_SARAH_ALTIN_MET;
+  Event_End();
+}
+
+// Eventforge continuation: only after Heart has physically departed. The hidden
+// actor is non-solid and untargetable until the outer encounter reveals her.
+static void Altin_AshEmpyrorExchange(void) {
+  if (!Altin_ShouldMeetAshHeart() || !Actor_GetById(ACTOR_WEYARD_EMPYROR_ROAD) ||
+      GameFlag_Get(FLAG_ASH_EMPYROR_ALTIN_MET)) return;
+  Actor_SetPosition(ACTOR_WEYARD_EMPYROR_ROAD, PIXELS(472), PIXELS(184));
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_EMPYROR_ROAD, SPRITE_COLOR_BLACK);
+  if (Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed < PIXELS(384)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(408), -1, PIXELS(208), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_EMPYROR_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_EMPYROR_ROAD, 464, 184);
+    Actor_FaceActor(ACTOR_WEYARD_EMPYROR_ROAD, ACTOR_WEYARD_ASH_ROAD, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinForecast);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_EMPYROR_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_EMPYROR_ROAD, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinAsh);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_EMPYROR_ROAD, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_EMPYROR_ROAD, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinReply);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_EMPYROR_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_EMPYROR_ROAD, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinAshEnd);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_FaceDirection(ACTOR_WEYARD_EMPYROR_ROAD, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_EMPYROR_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_EMPYROR_ROAD, 472, 184);
+  } else {
+    FieldCamera_MoveWithinMapBounds(PIXELS(408), -1, PIXELS(208), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_EMPYROR_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_EMPYROR_ROAD, 464, 184);
+    Actor_FaceActor(ACTOR_WEYARD_EMPYROR_ROAD, ACTOR_WEYARD_ASH_ROAD, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinForecast);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_EMPYROR_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_EMPYROR_ROAD, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinAsh);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_EMPYROR_ROAD, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_EMPYROR_ROAD, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinReply);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_EMPYROR_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_EMPYROR_ROAD, 8);
+    Event_SetMessageId(MsgAshEmpyrorAltinAshEnd);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_FaceDirection(ACTOR_WEYARD_EMPYROR_ROAD, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_EMPYROR_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_EMPYROR_ROAD, 472, 184);
+  }
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_EMPYROR_ROAD, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(12);
+  Actor_ReleaseById(ACTOR_WEYARD_EMPYROR_ROAD);
+  GameFlag_Set(FLAG_ASH_EMPYROR_ALTIN_MET);
+  gAltin_ActorTemplates[ACTOR_WEYARD_EMPYROR_ROAD - ACTOR_FIRST_PLACED].condition = FLAG_ASH_EMPYROR_ALTIN_MET;
+}
+
+// Eventforge approach-aware dialogue staging; no duel or mandatory gate.
+static void Altin_AshHeartExchange(void) {
+  if (!Altin_ShouldMeetAshHeart() || !Actor_GetById(ACTOR_WEYARD_ASH_ROAD) ||
+      !Actor_GetById(ACTOR_WEYARD_HEART_ROAD)) return;
+  Event_Start();
+  if (Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed < PIXELS(384)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(408), -1, PIXELS(208), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_ASH_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_ROAD, 400, 184);
+    Actor_SetSpeed(ACTOR_WEYARD_HEART_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ROAD, 448, 184);
+    Actor_FaceActor(ACTOR_WEYARD_HEART_ROAD, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAshHeartAltinHeart);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_HEART_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinBait);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART_ROAD, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAshHeartAltinAnswer);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_HEART_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinAsh);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_HEART_ROAD, ACTOR_WEYARD_ASH_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinRefuse);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceDirection(ACTOR_WEYARD_HEART_ROAD, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_HEART_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ROAD, 472, 184);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_HEART_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinWait);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+    Event_WaitFrames(12);
+    Actor_ReleaseById(ACTOR_WEYARD_HEART_ROAD);
+    Altin_AshEmpyrorExchange();
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinIsaacEnd);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAshHeartAltinAshEnd);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  } else {
+    FieldCamera_MoveWithinMapBounds(PIXELS(408), -1, PIXELS(208), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_ASH_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_ROAD, 368, 184);
+    Actor_SetSpeed(ACTOR_WEYARD_HEART_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ROAD, 448, 184);
+    Actor_FaceActor(ACTOR_WEYARD_HEART_ROAD, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAshHeartAltinHeart);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_HEART_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinBait);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_HEART_ROAD, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAshHeartAltinAnswer);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_HEART_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinAsh);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_HEART_ROAD, ACTOR_WEYARD_ASH_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinRefuse);
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_HEART_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+    Actor_FaceDirection(ACTOR_WEYARD_HEART_ROAD, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_HEART_ROAD, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ROAD, 472, 184);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_WEYARD_HEART_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinWait);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+    Event_WaitFrames(12);
+    Actor_ReleaseById(ACTOR_WEYARD_HEART_ROAD);
+    Altin_AshEmpyrorExchange();
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_ROAD, 8);
+    Event_SetMessageId(MsgAshHeartAltinIsaacEnd);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_ASH_ROAD, ACTOR_PARTY_LEADER, 8);
+    Event_SetMessageId(MsgAshHeartAltinAshEnd);
+    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_ASH_ROAD | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  }
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_ASH_ROAD, SPRITE_COLOR_BLINK);
+  Event_WaitFrames(12);
+  Actor_ReleaseById(ACTOR_WEYARD_ASH_ROAD);
+  GameFlag_Set(FLAG_ASH_HEART_ALTIN_MET);
+  gAltin_ActorTemplates[ACTOR_WEYARD_ASH_ROAD - ACTOR_FIRST_PLACED].condition = FLAG_ASH_HEART_ALTIN_MET;
+  gAltin_ActorTemplates[ACTOR_WEYARD_HEART_ROAD - ACTOR_FIRST_PLACED].condition = FLAG_ASH_HEART_ALTIN_MET;
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  Event_End();
+}
+
+// R370 Eventforge continuation of the existing medicine incident. Sarah is
+// optional and returns to her original independent contact after questioning Kegare.
+static void Altin_SarahKegareExchange(void) {
+  if (!Altin_ShouldMeetSarah() || !Actor_GetById(ACTOR_WEYARD_SARAH_ALTIN) ||
+      GameFlag_Get(FLAG_SARAH_KEGARE_ALTIN_MET)) return;
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  if (Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed < PIXELS(144)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(320), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_SARAH_ALTIN, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_SARAH_ALTIN, 200, 280);
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(328), 1);
+    FieldCamera_WaitForArrival();
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_WEYARD_KEGARE_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinQuestion);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinEvasion);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_WEYARD_KEGARE_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinOffer);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinRefusal);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinIsaacEnd);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_MAN_WATERS_SUBSIDED, 8);
+    Event_SetMessageId(MsgSarahKegareAltinSarahEnd);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(320), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_SARAH_ALTIN, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_SARAH_ALTIN, 200, 272);
+    Actor_FaceDirection(ACTOR_WEYARD_SARAH_ALTIN, FACING_SOUTH, 0);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  } else if (Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed >= PIXELS(168)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(320), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 200, 296);
+    Actor_SetSpeed(ACTOR_WEYARD_SARAH_ALTIN, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_SARAH_ALTIN, 216, 280);
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(328), 1);
+    FieldCamera_WaitForArrival();
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_WEYARD_KEGARE_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinQuestion);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinEvasion);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_WEYARD_KEGARE_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinOffer);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinRefusal);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinIsaacEnd);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_MAN_WATERS_SUBSIDED, 8);
+    Event_SetMessageId(MsgSarahKegareAltinSarahEnd);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(320), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_SARAH_ALTIN, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_SARAH_ALTIN, 200, 272);
+    Actor_FaceDirection(ACTOR_WEYARD_SARAH_ALTIN, FACING_SOUTH, 0);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  } else if (Actor_GetById(ACTOR_PARTY_LEADER)->z.fixed < PIXELS(296)) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(320), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 128, 280);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 128, 296);
+    Actor_SetSpeed(ACTOR_WEYARD_SARAH_ALTIN, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_SARAH_ALTIN, 200, 280);
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(328), 1);
+    FieldCamera_WaitForArrival();
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_WEYARD_KEGARE_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinQuestion);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinEvasion);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_WEYARD_KEGARE_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinOffer);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinRefusal);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinIsaacEnd);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_MAN_WATERS_SUBSIDED, 8);
+    Event_SetMessageId(MsgSarahKegareAltinSarahEnd);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(320), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_SARAH_ALTIN, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_SARAH_ALTIN, 200, 272);
+    Actor_FaceDirection(ACTOR_WEYARD_SARAH_ALTIN, FACING_SOUTH, 0);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  } else {
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(320), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 128, 300);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 128, 296);
+    Actor_SetSpeed(ACTOR_WEYARD_SARAH_ALTIN, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_SARAH_ALTIN, 200, 280);
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(328), 1);
+    FieldCamera_WaitForArrival();
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_WEYARD_KEGARE_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinQuestion);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinEvasion);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_WEYARD_KEGARE_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinOffer);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinRefusal);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
+    Event_SetMessageId(MsgSarahKegareAltinIsaacEnd);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_MAN_WATERS_SUBSIDED, 8);
+    Event_SetMessageId(MsgSarahKegareAltinSarahEnd);
+    GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+    Portrait_CloseWindow(0);
+    Portrait_CloseWindow(1);
+    GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+    FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(320), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_WEYARD_SARAH_ALTIN, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_SARAH_ALTIN, 200, 272);
+    Actor_FaceDirection(ACTOR_WEYARD_SARAH_ALTIN, FACING_SOUTH, 0);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  }
+  GameFlag_Set(FLAG_SARAH_KEGARE_ALTIN_MET);
+}
+
 // Optional: Kegare takes the miner's spare supplies in Mia's name.
 // No party inventory, original puzzle, or mandatory progression is altered.
 static void Altin_KegareSupplies(void) {
@@ -1528,6 +2154,19 @@ static void Altin_KegareSupplies(void) {
   Event_SetMessageId(MsgWeyardAltinMiaStop);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_ASH_KEGARE_XIAN_MET)) {
+    Event_SetMessageId(MsgAshKegareAltinRecall);
+    Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_ALTIN, 0, 20);
+    Event_SetMessageId(MsgAshKegareAltinAnswer);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  }
+  if (GameFlag_Get(FLAG_KEGARE_EMPYROR_XIAN_MET)) {
+    Event_SetMessageId(MsgKegareEmpyrorAltinRecall);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgKegareEmpyrorAltinReply);
+    Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_ALTIN, 0, 20);
+  }
+  Altin_SarahKegareExchange();
   Event_SetMessageId(MsgWeyardAltinKegareLeave);
   Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_ALTIN, 0, 20);
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_ALTIN, SPRITE_COLOR_HIDDEN);
@@ -1546,7 +2185,7 @@ static void Altin_RemnantsSupplies(void) {
       GameFlag_Get(FLAG_WEYARD_ALTIN_ROUTE_SUPPLIES)) return;
   Event_SetMessageId(MsgWeyardAltinRouteSupplies);
   Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
-  if (PartyInventory_Add(ITEM_SMOKE_BOMB) == -1) {
+  if (PartyInventory_GiveItem(ITEM_SMOKE_BOMB, 0) == -1) {
     Event_SetMessageId(MsgWeyardAltinRouteFull);
   } else {
     GameFlag_Set(FLAG_WEYARD_ALTIN_ROUTE_SUPPLIES);
@@ -1680,6 +2319,8 @@ struct Trigger gAltin_Triggers[] = {
     // The mine reward is earned independently of meeting Kegare.
     {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, IF_FLAG_SET(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED), EVENT(Altin_TalkToRecoveredMiner)},
     {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, CONDITION_ALWAYS, MSGNO(MsgAltinTheVillageWentRightBackTo)},
+    {TRIGGER_TALK, ACTOR_WEYARD_SARAH_ALTIN, FLAG_SARAH_ALTIN_MET, EVENT(Altin_SarahRoadExchange)},
+    {TRIGGER_TALK, ACTOR_WEYARD_ASH_ROAD, FLAG_ASH_HEART_ALTIN_MET, EVENT(Altin_AshHeartExchange)},
     {TRIGGER_TALK, ACTOR_WEYARD_KEGARE_ALTIN, CONDITION_ALWAYS, EVENT(Altin_KegareSupplies)},
     {TRIGGER_TALK, ACTOR_STRONGMAN_GUARDIAN_STATUES, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinTheWaterBeastsLookedExactlyLike)},
     {TRIGGER_TALK, ACTOR_STRONGMAN_GUARDIAN_STATUES, CONDITION_ALWAYS, MSGNO(MsgAltinSoThoseHydrosCreaturesReallyWere)},

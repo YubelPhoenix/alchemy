@@ -1,0 +1,1 @@
+{"scenario": "Pass457 Truth Door post-introduction witness, south detour, Reveal and opening", "ok": false, "error": "until {'flags': {'0x989': 1}} not reached in 30 presses: ['flag 0x989 != 1']"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

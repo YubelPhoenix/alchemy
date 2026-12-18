@@ -1,0 +1,141 @@
+{
+  "name": "R371 contact-south",
+  "note": "Seeded diagnostic, not natural campaign; physical contact and native save.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      264,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0x950",
+      "0xcf9"
+    ],
+    "clear": [
+      "0x8ed",
+      "0xbba",
+      "0x8db",
+      "0x8dc",
+      "0xcfa",
+      "0xbcd",
+      "0x110",
+      "0x9a7"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0xbcd": 0
+        },
+        "actor_present": {
+          "34": true,
+          "37": true,
+          "35": false,
+          "36": false
+        },
+        "actor_xz": {
+          "34": [
+            232,
+            296
+          ],
+          "37": [
+            264,
+            296
+          ]
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 37
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbcd": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbcd": 1,
+          "0x8ed": 0
+        },
+        "actor_present": {
+          "37": false,
+          "34": true
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbcd",
+          "0xcf9",
+          "0x950"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0xbcd": 1,
+          "0xcf9": 1,
+          "0x950": 1,
+          "0x8ed": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "37": false,
+          "34": true
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

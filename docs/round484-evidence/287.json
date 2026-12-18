@@ -1,0 +1,82 @@
+{
+  "town": "Caer Vareth",
+  "row": 287,
+  "map": "fab_caer_vareth_in07",
+  "label": "Field_FabCaerVarethIn07",
+  "scenes": [
+    "NorthroadCaerVarethIn07"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    17,
+    16
+  ],
+  "edge_count": 62,
+  "edge_kinds": {
+    "blocked": 62
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 15,
+      "gz": 7,
+      "metatile": 153,
+      "similarity": 0.883,
+      "why": "blocked cell collinear with flagged cell (14,7); art 88% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 10,
+      "gz": 8,
+      "metatile": 164,
+      "similarity": 0.758,
+      "walkable_neighbours": 3,
+      "why": "blocked cell art matches an adjacent walkable cell (76%); 3 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 14,
+      "gz": 7,
+      "metatile": 152,
+      "similarity": 0.707,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (71%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 11,
+      "gz": 8,
+      "metatile": 166,
+      "similarity": 0.371,
+      "why": "blocked cell collinear with flagged cell (10,8); art 37% like an open neighbour"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 15,
+      "gz": 10,
+      "cells": 4,
+      "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 1,
+      "gz": 14,
+      "cells": 3,
+      "why": "3-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "heuristic": 6
+  },
+  "status": "static-only"
+}

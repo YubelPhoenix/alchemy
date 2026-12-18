@@ -1,0 +1,15 @@
+{
+  "rom_sha256": "b447b70c87a933406fdaef4de3bc30293b1b8842ef43af4b004a91571fa338f9",
+  "elf_sha256": "c581e2d91d20396a926c44bcf2a10adb27e52f23c87719bbfef5e688b1e9e8c7",
+  "rgb_checks": [
+    "final/offer.png",
+    "final/battle.png",
+    "final/victory-return.png",
+    "final/aftermath-first.png",
+    "final/continued.png",
+    "pressure-heal-attack/round-4-end.png",
+    "pressure-heal-guard/round-4-end.png"
+  ],
+  "gif_frames": 147,
+  "scope": "native input replay sampled; captures labeled outside native 240x160 view"
+}

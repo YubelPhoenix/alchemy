@@ -1,0 +1,49 @@
+{
+  "name": "admit-named",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn08",
+    "entrance": 1,
+    "xz": [
+      120,
+      108
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9a",
+      "0xb9b",
+      "0xb9c"
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "shot": "dialogue"
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn08",
+        "flags": {
+          "0xb9b": 1,
+          "0xb9c": 1,
+          "0xb9d": 1
+        }
+      }
+    },
+    {
+      "shot": "resolved"
+    }
+  ]
+}

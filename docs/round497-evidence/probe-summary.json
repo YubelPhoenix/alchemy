@@ -1,0 +1,332 @@
+[
+  {
+    "name": "desk-34-28-SE",
+    "dir": "SE",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      36,
+      31
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-6-28-NW",
+    "dir": "NW",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      3,
+      27
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-34-28-NW",
+    "dir": "NW",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      31,
+      27
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-34-28-S",
+    "dir": "S",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      34,
+      27
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-36-6-W",
+    "dir": "W",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      37,
+      6
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-6-28-N",
+    "dir": "N",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      6,
+      29
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-35-6-NE",
+    "dir": "NE",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      38,
+      5
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-35-6-N",
+    "dir": "N",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      35,
+      7
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-35-6-SW",
+    "dir": "SW",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      32,
+      8
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-35-28-W",
+    "dir": "W",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      36,
+      28
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-34-28-E",
+    "dir": "E",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      33,
+      28
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-7-28-N",
+    "dir": "N",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      7,
+      29
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-6-28-S",
+    "dir": "S",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      6,
+      27
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-34-28-N",
+    "dir": "N",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      34,
+      29
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-36-6-N",
+    "dir": "N",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      36,
+      7
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-34-28-NE",
+    "dir": "NE",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      37,
+      27
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-6-28-E",
+    "dir": "E",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      5,
+      28
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-7-28-W",
+    "dir": "W",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      8,
+      28
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-35-6-NW",
+    "dir": "NW",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      32,
+      4
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-36-6-S",
+    "dir": "S",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      36,
+      5
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-6-28-SE",
+    "dir": "SE",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      8,
+      31
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-35-6-SE",
+    "dir": "SE",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      36,
+      8
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-35-6-S",
+    "dir": "S",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      35,
+      5
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-7-28-S",
+    "dir": "S",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      7,
+      27
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-34-28-SW",
+    "dir": "SW",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      31,
+      30
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-35-28-S",
+    "dir": "S",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      35,
+      27
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-35-28-N",
+    "dir": "N",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      35,
+      29
+    ],
+    "model_agrees": true
+  },
+  {
+    "name": "desk-6-28-SW",
+    "dir": "SW",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      3,
+      30
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-6-28-NE",
+    "dir": "NE",
+    "status": "unverified",
+    "note": "inconclusive movement; not evidence of terrain collision",
+    "observed_cell": [
+      9,
+      27
+    ],
+    "model_agrees": null
+  },
+  {
+    "name": "desk-35-6-E",
+    "dir": "E",
+    "status": "passed",
+    "note": null,
+    "observed_cell": [
+      34,
+      6
+    ],
+    "model_agrees": true
+  }
+]

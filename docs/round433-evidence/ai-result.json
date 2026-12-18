@@ -1,0 +1,34 @@
+{
+  "status": "static_pass",
+  "row": 17,
+  "result": "attack",
+  "attempts": [
+    {
+      "index": 0,
+      "slot": 0,
+      "ability": 26,
+      "command": "psynergy",
+      "reason": "insufficient_pp",
+      "memory": 0
+    },
+    {
+      "index": 1,
+      "slot": 3,
+      "ability": 1,
+      "command": "attack",
+      "reason": null,
+      "memory": 0
+    }
+  ],
+  "memory": 0,
+  "scope": "explicit rolls and target eligibility; ordinary non-scripted no-item rows only; not native battle outcome",
+  "sources": {
+    "games/tbs/src/battle/battle/enemy_ai.c": "32ae05201e569468eae7da6bbc09210f9a0c73f38ba1f06d6ee06ffd26c506df",
+    "games/tbs/src/battle/battle/boss_ai.c": "47da919c981232aa705ba7be7973e43f592e4da297db4235152c64166368a088",
+    "games/tbs/src/battle/battle_data.s": "eb6ddef4dc6e404c0d3ec864606646ac50967760a5036bde9589572d6ffd6f94",
+    "games/tbs/src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+    "games/tbs/include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+    "games/tbs/src/game/enemies.c": "5432b56d42e0d8edd1f1870f01578dbc7ca41091655fc1e6d24e426f4021dd3d",
+    "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+  }
+}

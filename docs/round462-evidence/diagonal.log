@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "error": null,
+  "east_distance": 24.447280883789062,
+  "west_distance": 24.448379516601562,
+  "east_phases": [
+    2,
+    3
+  ],
+  "west_phases": [
+    0,
+    1,
+    2
+  ],
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "menu_clock_ticks": 0
+}

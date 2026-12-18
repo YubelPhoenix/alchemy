@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "name": "R312 scoped gameplay contracts (separate source chronology; negative binding control)",
+  "stages": [
+    {
+      "id": "patrol",
+      "depends_on": [],
+      "check": {
+        "kind": "quest_contract",
+        "plan": "docs/round279-evidence/Patrol-Contract.json",
+        "owner": "gpt"
+      }
+    },
+    {
+      "id": "event",
+      "depends_on": [],
+      "check": {
+        "kind": "event",
+        "plan": "docs/round312-evidence/Diagnostic-Event.json"
+      }
+    },
+    {
+      "id": "battle",
+      "depends_on": [],
+      "check": {
+        "kind": "battle"
+      }
+    },
+    {
+      "id": "chronology",
+      "depends_on": [],
+      "check": {
+        "kind": "narrative",
+        "plan": "docs/round298-evidence/Chronology-Manifest.json"
+      }
+    },
+    {
+      "id": "progression",
+      "depends_on": [
+        "patrol"
+      ],
+      "check": {
+        "kind": "progression",
+        "plan": "docs/round312-evidence/Progression-Contract.json"
+      }
+    },
+    {
+      "id": "invalid_binding",
+      "depends_on": [],
+      "check": {
+        "kind": "quest_contract",
+        "plan": "docs/round312-evidence/Negative-Binding.json",
+        "owner": "gpt"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "patrol",
+        "event",
+        "battle",
+        "chronology",
+        "progression",
+        "invalid_binding"
+      ],
+      "gate": "native"
+    }
+  ]
+}

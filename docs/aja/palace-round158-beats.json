@@ -1,0 +1,120 @@
+{
+  "name": "BabiPalace_WitnessAjaSupplyStaging",
+  "doc": "Round 158: existing optional courtyard negotiation; no walking from arbitrary talk positions, preserve native wrapper and witness flag.",
+  "map": "Field_Map122",
+  "actors": [
+    "ACTOR_COURTYARD_AJA",
+    "ACTOR_COURTYARD_QUARTERMASTER",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        240,
+        396
+      ]
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_COURTYARD_QUARTERMASTER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_QUARTERMASTER",
+      "msg": "MsgWeyardAjaPalaceQuartermaster01"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgWeyardAjaPalaceAja01"
+    },
+    {
+      "emote": "ACTOR_COURTYARD_QUARTERMASTER",
+      "kind": "QUESTION"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_COURTYARD_QUARTERMASTER",
+      "msg": "MsgWeyardAjaPalaceQuartermaster02"
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAjaPalaceIsaac01"
+    },
+    {
+      "wait": 15
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgWeyardAjaPalaceAja02"
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_COURTYARD_QUARTERMASTER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "emote": "ACTOR_COURTYARD_QUARTERMASTER",
+      "kind": "ELLIPSIS"
+    },
+    {
+      "wait": 24
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "dir": "EAST",
+      "frames": 8
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_QUARTERMASTER",
+      "msg": "MsgWeyardAjaPalaceQuartermaster03"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgWeyardAjaPalaceAja03"
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

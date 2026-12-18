@@ -1,0 +1,262 @@
+[
+  {
+    "id": 4527,
+    "context": "MsgValeWereASmallHotelAndWe",
+    "issues": "N1,N9",
+    "kind": "vanilla restoration",
+    "before": "We still keep rooms\\nready for travelers.{page_break}Even now.{end_wait}",
+    "after": "We're a small hotel, and\\nwe get few guests...{page_break}But we still keep this\\nplace clean, just in case!{end_wait}",
+    "before_block": "msgctxt \"MsgValeWereASmallHotelAndWe\"\nmsgid \"04527\"\nmsgstr \"\"\n\"We still keep rooms\\n\"\n\"ready for travelers.{page_break}Even now.{end_wait}\"",
+    "after_block": "msgctxt \"MsgValeWereASmallHotelAndWe\"\nmsgid \"04527\"\nmsgstr \"We're a small hotel, and\\nwe get few guests...{page_break}But we still keep this\\nplace clean, just in case!{end_wait}\""
+  },
+  {
+    "id": 4545,
+    "context": "MsgValeImSoJealousOfYouBeing",
+    "issues": "N1,N9",
+    "kind": "vanilla restoration",
+    "before": "Part of me envies you.\\nThen I remember\\nwhy you're leaving.{end_wait}",
+    "after": "I'm so jealous of you!\\nBeing able to leave town...\\nTch!{end_wait}",
+    "before_block": "msgctxt \"MsgValeImSoJealousOfYouBeing\"\nmsgid \"04545\"\nmsgstr \"\"\n\"Part of me envies you.\\n\"\n\"Then I remember\\n\"\n\"why you're leaving.{end_wait}\"",
+    "after_block": "msgctxt \"MsgValeImSoJealousOfYouBeing\"\nmsgid \"04545\"\nmsgstr \"I'm so jealous of you!\\nBeing able to leave town...\\nTch!{end_wait}\""
+  },
+  {
+    "id": 4519,
+    "context": "MsgValeComeBackAsAStrongWarrior",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Come back alive,\\n{actor_name:1}.{page_break}I'll have a proper\\nforge waiting.{end_wait}",
+    "after": "Come back as a strong\\nwarrior, {actor_name:1}.{page_break}By then, I'll surely be\\na fine smith.{end_wait}",
+    "before_block": "msgctxt \"MsgValeComeBackAsAStrongWarrior\"\nmsgid \"04519\"\nmsgstr \"\"\n\"Come back alive,\\n\"\n\"{actor_name:1}.{page_break}I'll have a proper\\n\"\n\"forge waiting.{end_wait}\"",
+    "after_block": "msgctxt \"MsgValeComeBackAsAStrongWarrior\"\nmsgid \"04519\"\nmsgstr \"Come back as a strong\\nwarrior, {actor_name:1}.{page_break}By then, I'll surely be\\na fine smith.{end_wait}\""
+  },
+  {
+    "id": 5069,
+    "context": "MsgBilibinIWantToSeeThatPretty",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I keep thinking\\nabout that red sky.{end_wait}",
+    "after": "I want to see\\nthat pretty sky again...{end_wait}",
+    "before_block": "msgctxt \"MsgBilibinIWantToSeeThatPretty\"\nmsgid \"05069\"\nmsgstr \"\"\n\"I keep thinking\\n\"\n\"about that red sky.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBilibinIWantToSeeThatPretty\"\nmsgid \"05069\"\nmsgstr \"I want to see\\nthat pretty sky again...{end_wait}\""
+  },
+  {
+    "id": 5275,
+    "context": "message",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Then let's find out.{end_wait}",
+    "after": "Yeah! Let's start\\ntrying to master\\nthis power!{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"05275\"\nmsgstr \"\"\n\"Then let's find out.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"05275\"\nmsgstr \"Yeah! Let's start\\ntrying to master\\nthis power!{end_wait}\""
+  },
+  {
+    "id": 6044,
+    "context": "MsgFuchinTempleICantImagineFastingItGets",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I tried fasting once.\\nBy evening I could\\nthink of nothing else.{end_wait}",
+    "after": "I can't imagine fasting...\\nIt gets me depressed just\\nthinking about it.{end_wait}",
+    "before_block": "msgctxt \"MsgFuchinTempleICantImagineFastingItGets\"\nmsgid \"06044\"\nmsgstr \"\"\n\"I tried fasting once.\\n\"\n\"By evening I could\\n\"\n\"think of nothing else.{end_wait}\"",
+    "after_block": "msgctxt \"MsgFuchinTempleICantImagineFastingItGets\"\nmsgid \"06044\"\nmsgstr \"I can't imagine fasting...\\nIt gets me depressed just\\nthinking about it.{end_wait}\""
+  },
+  {
+    "id": 6045,
+    "context": "MsgFuchinTempleIWillTrainToBecomeA",
+    "issues": "N2",
+    "kind": "editorial revision",
+    "before": "I want to become\\na worthy monk.{page_break}But I hope wisdom\\ndoesn't demand\\nmy death.{end_wait}",
+    "after": "I want to master Ki.\\nOne day I could teach\\nthe younger monks.{page_break}I wonder if they will\\nlisten to me.{end_wait}",
+    "before_block": "msgctxt \"MsgFuchinTempleIWillTrainToBecomeA\"\nmsgid \"06045\"\nmsgstr \"\"\n\"I want to become\\n\"\n\"a worthy monk.{page_break}But I hope wisdom\\n\"\n\"doesn't demand\\n\"\n\"my death.{end_wait}\"",
+    "after_block": "msgctxt \"MsgFuchinTempleIWillTrainToBecomeA\"\nmsgid \"06045\"\nmsgstr \"I want to master Ki.\\nOne day I could teach\\nthe younger monks.{page_break}I wonder if they will\\nlisten to me.{end_wait}\""
+  },
+  {
+    "id": 5721,
+    "context": "MsgImilTheyCameToOurVillageAnd",
+    "issues": "N1,N9",
+    "kind": "vanilla restoration",
+    "before": "They came to our village.\\nNow the fountain flows.{page_break}I hope someone helps\\nthem when they are\\nin need, as they did us.{end_wait}",
+    "after": "They came to our village\\nand now the fountain\\nis flowing.{page_break}They must truly be\\nour lucky charms.{end_wait}",
+    "before_block": "msgctxt \"MsgImilTheyCameToOurVillageAnd\"\nmsgid \"05721\"\nmsgstr \"They came to our village.\\nNow the fountain flows.{page_break}I hope someone helps\\nthem when they are\\nin need, as they did us.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilTheyCameToOurVillageAnd\"\nmsgid \"05721\"\nmsgstr \"They came to our village\\nand now the fountain\\nis flowing.{page_break}They must truly be\\nour lucky charms.{end_wait}\""
+  },
+  {
+    "id": 12863,
+    "context": "MsgWeyardAjaCargoWorkerOffer",
+    "issues": "N3,N4",
+    "kind": "editorial revision",
+    "before": "You saw the empty crates.\\nWe had food in those.\\nWill you tell Kalay?{page_break}Aja asked about our road.\\nThat's all I know.\\nI never saw the thief.{end_wait}",
+    "after": "You saw those crates.\\nThey should be full.\\nWill you tell Kalay?{page_break}Aja asked about our road.\\nBut I never saw who\\ntook the food.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAjaCargoWorkerOffer\"\nmsgid \"12863\"\nmsgstr \"You saw the empty crates.\\nWe had food in those.\\nWill you tell Kalay?{page_break}Aja asked about our road.\\nThat's all I know.\\nI never saw the thief.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaCargoWorkerOffer\"\nmsgid \"12863\"\nmsgstr \"You saw those crates.\\nThey should be full.\\nWill you tell Kalay?{page_break}Aja asked about our road.\\nBut I never saw who\\ntook the food.{end_wait}\""
+  },
+  {
+    "id": 12865,
+    "context": "MsgWeyardAjaCargoWorkerTaken",
+    "issues": "N3,N4",
+    "kind": "editorial revision",
+    "before": "Here. I counted every\\nmissing sack myself.\\nThey need to see this.{end_wait}",
+    "after": "Here. Every sack missing\\nis marked. Tell them\\nour children need food.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAjaCargoWorkerTaken\"\nmsgid \"12865\"\nmsgstr \"Here. I counted every\\nmissing sack myself.\\nThey need to see this.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaCargoWorkerTaken\"\nmsgid \"12865\"\nmsgstr \"Here. Every sack missing\\nis marked. Tell them\\nour children need food.{end_wait}\""
+  },
+  {
+    "id": 12868,
+    "context": "MsgWeyardAjaCargoWorkerFiled",
+    "issues": "N4",
+    "kind": "editorial revision",
+    "before": "They heard you?\\nGood. Perhaps now we'll\\nget something to eat.{end_wait}",
+    "after": "You reached the watch!\\nNow we can ask the next\\ncaravan for help.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAjaCargoWorkerFiled\"\nmsgid \"12868\"\nmsgstr \"They heard you?\\nGood. Perhaps now we'll\\nget something to eat.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaCargoWorkerFiled\"\nmsgid \"12868\"\nmsgstr \"You reached the watch!\\nNow we can ask the next\\ncaravan for help.{end_wait}\""
+  },
+  {
+    "id": 12870,
+    "context": "MsgWeyardAjaCargoGuardReply",
+    "issues": "N3,N4",
+    "kind": "editorial revision",
+    "before": "I'll alert the caravans.\\nWe'll keep this safe\\nin case it happens again.{end_wait}",
+    "after": "I will warn the drivers.\\nThey can travel together\\nif the road is unsafe.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAjaCargoGuardReply\"\nmsgid \"12870\"\nmsgstr \"I'll alert the caravans.\\nWe'll keep this safe\\nin case it happens again.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaCargoGuardReply\"\nmsgid \"12870\"\nmsgstr \"I will warn the drivers.\\nThey can travel together\\nif the road is unsafe.{end_wait}\""
+  },
+  {
+    "id": 12871,
+    "context": "MsgWeyardAjaCargoGuardAfter",
+    "issues": "N3,N4",
+    "kind": "editorial revision",
+    "before": "I have your account.\\nThe traders can check\\ntheir loads against it.{end_wait}",
+    "after": "I will warn each driver\\nbefore they set out.\\nWe cannot lose more food.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAjaCargoGuardAfter\"\nmsgid \"12871\"\nmsgstr \"I have your account.\\nThe traders can check\\ntheir loads against it.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaCargoGuardAfter\"\nmsgid \"12871\"\nmsgstr \"I will warn each driver\\nbefore they set out.\\nWe cannot lose more food.{end_wait}\""
+  },
+  {
+    "id": 12872,
+    "context": "MsgWeyardAjaCargoCaravanAfter",
+    "issues": "N4",
+    "kind": "editorial revision",
+    "before": "I'll help the drivers\\ncount their sacks before\\nthey leave the gate.{page_break}If one goes missing,\\nwe'll know it before\\nthe wagon gets far.{end_wait}",
+    "after": "I will help load the carts.\\nIf we count together,\\nno sack can go unnoticed.{page_break}The drivers can tell us\\nwhere a load went missing\\nwhen they come back.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAjaCargoCaravanAfter\"\nmsgid \"12872\"\nmsgstr \"I'll help the drivers\\ncount their sacks before\\nthey leave the gate.{page_break}If one goes missing,\\nwe'll know it before\\nthe wagon gets far.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaCargoCaravanAfter\"\nmsgid \"12872\"\nmsgstr \"I will help load the carts.\\nIf we count together,\\nno sack can go unnoticed.{page_break}The drivers can tell us\\nwhere a load went missing\\nwhen they come back.{end_wait}\""
+  },
+  {
+    "id": 11388,
+    "context": "MsgWeyardAjaPalaceAja02",
+    "issues": "N2,N3,N6",
+    "kind": "editorial revision",
+    "before": "My grain must reach\\nthe men who need it.{page_break}Would you have them\\nmarch hungry? The map\\ncosts him nothing.{end_wait}",
+    "after": "My men will feed yours.\\nThe price is a map,\\nnot a single coin.{page_break}Would you rather send\\nthem out hungry?{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAjaPalaceAja02\"\nmsgid \"11388\"\nmsgstr \"My grain must reach\\nthe men who need it.{page_break}Would you have them\\nmarch hungry? The map\\ncosts him nothing.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaPalaceAja02\"\nmsgid \"11388\"\nmsgstr \"My men will feed yours.\\nThe price is a map,\\nnot a single coin.{page_break}Would you rather send\\nthem out hungry?{end_wait}\""
+  },
+  {
+    "id": 12967,
+    "context": "MsgWeyardAshDockIsaac",
+    "issues": "N2,N6",
+    "kind": "editorial revision",
+    "before": "So it was just a rumor.\\nYou wanted him to lie\\nabout seeing her.{end_wait}",
+    "after": "Jenna was never there.\\nYou sent that man to\\nmake us run.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAshDockIsaac\"\nmsgid \"12967\"\nmsgstr \"So it was just a rumor.\\nYou wanted him to lie\\nabout seeing her.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAshDockIsaac\"\nmsgid \"12967\"\nmsgstr \"Jenna was never there.\\nYou sent that man to\\nmake us run.{end_wait}\""
+  },
+  {
+    "id": 12969,
+    "context": "MsgWeyardAshDockResolve",
+    "issues": "N2,N6,N8",
+    "kind": "editorial revision",
+    "before": "Come on. Let's ask the\\nsailors where they heard\\nthat story.{end_wait}",
+    "after": "Come on. The sailors\\nmight know where that\\nstory began.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAshDockResolve\"\nmsgid \"12969\"\nmsgstr \"Come on. Let's ask the\\nsailors where they heard\\nthat story.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAshDockResolve\"\nmsgid \"12969\"\nmsgstr \"Come on. The sailors\\nmight know where that\\nstory began.{end_wait}\""
+  },
+  {
+    "id": 12907,
+    "context": "MsgWeyardXianMiaNameClaim",
+    "issues": "N2,N6",
+    "kind": "editorial revision",
+    "before": "Helping them is good.\\nBut you have no right\\nto give them my name.{end_wait}",
+    "after": "I am glad they have food.\\nBut do not let them\\nthank me for your work.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardXianMiaNameClaim\"\nmsgid \"12907\"\nmsgstr \"Helping them is good.\\nBut you have no right\\nto give them my name.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardXianMiaNameClaim\"\nmsgid \"12907\"\nmsgstr \"I am glad they have food.\\nBut do not let them\\nthank me for your work.{end_wait}\""
+  },
+  {
+    "id": 12908,
+    "context": "MsgWeyardXianKegareNameClaim",
+    "issues": "N2,N6",
+    "kind": "editorial revision",
+    "before": "Then let them decide\\nwhich of us they want\\nto remember.{end_wait}",
+    "after": "How sweet of you, Mia.\\nShall I tell them which\\nof us brought the food?{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardXianKegareNameClaim\"\nmsgid \"12908\"\nmsgstr \"Then let them decide\\nwhich of us they want\\nto remember.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardXianKegareNameClaim\"\nmsgid \"12908\"\nmsgstr \"How sweet of you, Mia.\\nShall I tell them which\\nof us brought the food?{end_wait}\""
+  },
+  {
+    "id": 12530,
+    "context": "MsgWeyardSurveyRiftIsaac",
+    "issues": "N3,N7",
+    "kind": "editorial revision",
+    "before": "Those records in Kalay...\\nDid they lead you here?{end_wait}",
+    "after": "The tunnel in Kalay...\\nIs that how you found\\nthis place?{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSurveyRiftIsaac\"\nmsgid \"12530\"\nmsgstr \"Those records in Kalay...\\nDid they lead you here?{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSurveyRiftIsaac\"\nmsgid \"12530\"\nmsgstr \"The tunnel in Kalay...\\nIs that how you found\\nthis place?{end_wait}\""
+  },
+  {
+    "id": 12531,
+    "context": "MsgWeyardSurveyRiftReply",
+    "issues": "N3,N7",
+    "kind": "editorial revision",
+    "before": "They ruled out one lead.\\nThis place is a different\\nmatter.{end_wait}",
+    "after": "It ruled out one path.\\nWhat lies before you\\nis something else.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSurveyRiftReply\"\nmsgid \"12531\"\nmsgstr \"They ruled out one lead.\\nThis place is a different\\nmatter.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSurveyRiftReply\"\nmsgid \"12531\"\nmsgstr \"It ruled out one path.\\nWhat lies before you\\nis something else.{end_wait}\""
+  },
+  {
+    "id": 12850,
+    "context": "MsgRiftFracturedVale",
+    "issues": "N7",
+    "kind": "editorial revision",
+    "before": "A room just like those\\nin Vale... But no one\\nis left inside.{end_wait}",
+    "after": "This room looks like\\nVale, but there is no\\none inside.{end_wait}",
+    "before_block": "msgctxt \"MsgRiftFracturedVale\"\nmsgid \"12850\"\nmsgstr \"A room just like those\\nin Vale... But no one\\nis left inside.{end_wait}\"",
+    "after_block": "msgctxt \"MsgRiftFracturedVale\"\nmsgid \"12850\"\nmsgstr \"This room looks like\\nVale, but there is no\\none inside.{end_wait}\""
+  },
+  {
+    "id": 12851,
+    "context": "MsgRiftFracturedKalay",
+    "issues": "N7",
+    "kind": "editorial revision",
+    "before": "A room like one in Kalay,\\ntorn from its setting.\\nThe light grows still.{end_wait}",
+    "after": "This floor looks like\\nKalay. The stone stops\\nwhere the light begins.{end_wait}",
+    "before_block": "msgctxt \"MsgRiftFracturedKalay\"\nmsgid \"12851\"\nmsgstr \"A room like one in Kalay,\\ntorn from its setting.\\nThe light grows still.{end_wait}\"",
+    "after_block": "msgctxt \"MsgRiftFracturedKalay\"\nmsgid \"12851\"\nmsgstr \"This floor looks like\\nKalay. The stone stops\\nwhere the light begins.{end_wait}\""
+  },
+  {
+    "id": 12935,
+    "context": "MsgWeyardAjaReserveTakeChoice",
+    "issues": "N5",
+    "kind": "editorial revision",
+    "before": "Take the Vial?\\nChoose No to leave it\\nfor the wounded.{end_now}",
+    "after": "Take the Vial?\\nNo leaves it here\\nfor the wounded.{end_now}",
+    "before_block": "msgctxt \"MsgWeyardAjaReserveTakeChoice\"\nmsgid \"12935\"\nmsgstr \"Take the Vial?\\nChoose No to leave it\\nfor the wounded.{end_now}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaReserveTakeChoice\"\nmsgid \"12935\"\nmsgstr \"Take the Vial?\\nNo leaves it here\\nfor the wounded.{end_now}\""
+  },
+  {
+    "id": 13353,
+    "context": "MsgVarethiaHearingAdmitNamed",
+    "issues": "N4,N5,N7,N8",
+    "kind": "branch-linked editorial revision",
+    "before": "The miller spoke truly.{page_break}The roll proves it. I\\ngrant a writ for the\\nrecords at Dunrath.{end_wait}",
+    "after": "Their testimony suffices.\\nTake a writ for Dunrath.{page_break}The king named no heir.\\nThe second seal was made\\nafter his burial.{end_wait}",
+    "before_block": "msgctxt \"MsgVarethiaHearingAdmitNamed\"\nmsgid \"13353\"\nmsgstr \"The miller spoke truly.{page_break}The roll proves it. I\\ngrant a writ for the\\nrecords at Dunrath.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVarethiaHearingAdmitNamed\"\nmsgid \"13353\"\nmsgstr \"Their testimony suffices.\\nTake a writ for Dunrath.{page_break}The king named no heir.\\nThe second seal was made\\nafter his burial.{end_wait}\""
+  },
+  {
+    "id": 13355,
+    "context": "MsgVarethiaHearingAfter",
+    "issues": "N4,N5,N7,N8",
+    "kind": "branch-linked editorial revision",
+    "before": "The writ stands.{page_break}Find the old royal records\\nat Dunrath. Do not let\\nthe captain take the roll.{end_wait}",
+    "after": "The writ stands.\\nFind the royal records\\nat Dunrath.{page_break}Be careful what you\\ntell the captain.{end_wait}",
+    "before_block": "msgctxt \"MsgVarethiaHearingAfter\"\nmsgid \"13355\"\nmsgstr \"The writ stands.{page_break}Find the old royal records\\nat Dunrath. Do not let\\nthe captain take the roll.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVarethiaHearingAfter\"\nmsgid \"13355\"\nmsgstr \"The writ stands.\\nFind the royal records\\nat Dunrath.{page_break}Be careful what you\\ntell the captain.{end_wait}\""
+  }
+]

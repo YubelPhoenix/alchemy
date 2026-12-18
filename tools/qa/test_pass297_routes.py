@@ -16,6 +16,10 @@ enum{FLAG_DARK_ASH_GATE_PENDING,FLAG_DARK_ASH_GATE_FOUGHT,FLAG_LINK_BATTLE,FLAG_
 enum{ACTOR_PARTY_LEADER,ACTOR_ASH_JENNA,ACTOR_SYSTEM_MAP=8,ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI=105,BATTLE_TYPE_SCRIPTED=1};
 #define SCENE_TRANSITION(a,b) 17
 #define PIXELS(a) (a)
+#define SPEAKER_WINDOW_BOTTOM_BAND 0x100
+#define SPEAKER_PORTRAIT_LEFT 0x200
+static void FieldCamera_MoveWithinMapBounds(int x,int y,int z,int speed){assert((x==176&&z==428)||(x==168&&z==448));assert(y==-1&&speed==1);}
+static void FieldCamera_WaitForArrival(void){}
 static char SceneId_SuhallaGateCheckpoint;
 static int f[10],starts,ends,guard_calls,request_ok,requests,after,defeat,btype,warps,logbuf[20],count,msg;
 static struct{int mode,encounter,transition;}field,*gFieldWork=&field;

@@ -1,0 +1,79 @@
+{
+  "name": "R489 stair-1",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ],
+    "xz": [
+      104,
+      216
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "below"
+    },
+    {
+      "walk_to": [
+        104,
+        168
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "above"
+    },
+    {
+      "walk_to": [
+        104,
+        216
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

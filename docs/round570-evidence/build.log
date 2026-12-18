@@ -1,0 +1,4 @@
+arm-none-eabi-objcopy -O binary --pad-to 0x08800000 out/tbs-en/tbs-en.elf out/tbs-en/tbs-en.gba
+tools/out/ags-header out/tbs-en/tbs-en.gba --silent
+e5ab8d875cf0e8d1012a0cd2e2711b5931cf51013cdbe1a8d377ad75ebe9289a  out/tbs-en/tbs-en.gba
+96

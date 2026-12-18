@@ -22,39 +22,71 @@ MAPS=('map_editor_blackmere','map_editor_mournhollow','map_editor_veilrestexteri
 def compile_policy(path):
     p=Path(path); source=COLOR.read_text(); start=source.index('static unsigned AshfallTown_Policy'); end=source.index('\nvoid AshfallTown_ApplyAmbient',start)
     code='''#include "ashfall_day_night.h"
+#include "ashfall_atmosphere_palette_fast.h"
+#include <string.h>
 typedef unsigned short u16; typedef short s16; typedef int s32;
 #define COLOR_HALF 224
-struct PaletteFade {u16 palette[448], current[1344], target[1344]; int duration;};
-static struct PaletteFade work, *gPaletteFadeWork=&work;
+/* Same members, alignment and offsets as graphics/palbuf.h. */
+struct PaletteFade {u16 palette[448], current[1344], target[1344], delta[1344], packed[2][448]; unsigned char page; signed char duration,step; unsigned char padding;};
+static struct PaletteFade *gPaletteFadeWork;
 static struct {s16 sceneId; unsigned ashfallDayClock;} gSaveBlock;
-static unsigned count;
-void PaletteFade_StartInterpolation(s32 n){count++;work.duration=n;}
+static void Iwram_ClearWords(void *dst,unsigned size){memset(dst,0,size);}
 '''
     code+='\n'.join('#define SceneId_'+s+' (*(char*)'+str(i+100)+')' for i,s in enumerate(SCENES))+'\n'
-    code+=source[start:end]+'\nstatic char *scenes[]={'+','.join('&SceneId_'+s for s in SCENES)+'};'+'''
+    code+=source[start:end]+'\nstatic struct {struct PaletteFade fade; struct AshfallPalettePrep prep;} memory;\n#define work memory.fade\nstatic char *scenes[]={'+','.join('&SceneId_'+s for s in SCENES)+'};'+'''
 
 #define other (*(char*)999)
 unsigned color(unsigned c,unsigned n,unsigned e){return AshfallTown_Color(c,n,e);}
 unsigned outdoor(unsigned c,unsigned n){return AshfallOutdoor_Color(c,n);}
 unsigned policy(int s){gSaveBlock.sceneId=(s16)(s32)(s<sizeof(scenes)/sizeof(*scenes)?scenes[s]:&other);return AshfallTown_Policy();}
+unsigned prepbytes(int scene){policy(scene);return AshfallTown_PrepBytes();}
 unsigned refresh(int scene,int override,int busy,unsigned old,unsigned phase){
-  unsigned i;count=0;work.duration=busy;policy(scene);
+  unsigned i; memset(&memory,0,sizeof(memory));gPaletteFadeWork=&work;work.duration=busy;policy(scene);
   for(i=0;i<448;i++)work.palette[i]=(i*73+123)&32767;
   for(i=0;i<1344;i++)work.target[i]=0x1234;
   AshfallTown_BuildAmbient(&work,work.target,old,AshfallTown_Policy());
+  memcpy(work.current,work.target,sizeof(work.current));
   if(override)work.target[3]=0x2222;
   gSaveBlock.ashfallDayClock=ASHFALL_CLOCK_TAG|phase;
-  AshfallTown_RefreshPalette(&old);
-  return count;
+  for(i=0;i<8;i++)AshfallTown_RefreshPalette(&old);
+  return !busy && work.duration==16;
 }
 unsigned target(unsigned i){return work.target[i];}
 unsigned original(unsigned i){return work.palette[i];}
-unsigned live(unsigned c,unsigned grade,unsigned policy,unsigned index){work.palette[index]=c;return AshfallTown_PaletteEntry(&work,index,grade,policy);}
+unsigned live(unsigned c,unsigned grade,unsigned policy,unsigned index){work.palette[index]=c;return AshfallTown_PaletteEntry(&work,index,grade,policy,AfPaletteWeight(grade));}
+/* Exercise the exact runtime staging, including changes between final prep and commit.
+ * Bits represent independent invariant failures; zero means no failure. */
+unsigned staged(unsigned mutation){
+  unsigned i,old=128,errors=0;u16 target[1344],current[1344],delta[1344];
+  memset(&memory,0,sizeof(memory));gPaletteFadeWork=&work;policy(0);
+  for(i=0;i<448;i++)work.palette[i]=(i*73+123)&32767;
+  for(i=0;i<1344;i++)work.target[i]=0x1234;
+  AshfallTown_BuildAmbient(&work,work.target,old,AshfallTown_Policy());
+  memcpy(work.current,work.target,sizeof(work.current));memcpy(target,work.target,sizeof(target));
+  memcpy(current,work.current,sizeof(current));memcpy(delta,work.delta,sizeof(delta));
+  gSaveBlock.ashfallDayClock=ASHFALL_CLOCK_TAG|75600;
+  for(i=0;i<7;i++){
+    AshfallTown_RefreshPalette(&old);
+    if(work.duration||old!=128||memory.prep.cursor!=(i+1)*32||memcmp(target,work.target,sizeof(target))||memcmp(current,work.current,sizeof(current))||memcmp(delta,work.delta,sizeof(delta)))errors|=1;
+  }
+  if(mutation==1){work.palette[2]^=1;}
+  if(mutation==2){target[3]=work.target[3]=0x2222;}
+  if(mutation==3){work.duration=4;}
+  if(mutation==4){gSaveBlock.ashfallDayClock=ASHFALL_CLOCK_TAG|10800;}
+  AshfallTown_RefreshPalette(&old);
+  if(mutation){if(memcmp(target,work.target,sizeof(target))||memcmp(current,work.current,sizeof(current))||memcmp(delta,work.delta,sizeof(delta))||work.duration!=(mutation==3?4:0))errors|=2;}
+  else{
+    if(old!=256||work.duration!=16||work.step||memory.prep.cursor)errors|=4;
+    if(memcmp(current,work.current,sizeof(current)))errors|=8;
+    for(i=0;i<1344;i++)if(work.delta[i]!=(u16)AfPaletteStep16((s16)work.target[i]-(s16)current[i]))errors|=16;
+  }
+  return errors;
+}
 '''
     (p/'test.c').write_text(code)
     subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
     lib=ctypes.CDLL(str(p/'test.so'))
-    for name,n in [('color',3),('outdoor',2),('policy',1),('refresh',5),('target',1),('original',1),('live',4)]:
+    for name,n in [('color',3),('outdoor',2),('policy',1),('prepbytes',1),('refresh',5),('target',1),('original',1),('live',4),('staged',1)]:
         f=getattr(lib,name);f.argtypes=[ctypes.c_uint]*n;f.restype=ctypes.c_uint
     return lib
 
@@ -119,8 +151,15 @@ class TownLighting(unittest.TestCase):
         cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_policy(cls.tmp.name)
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
+    def test_separate_atomic_commit_and_ownership_changes(self):
+        for mutation in range(5):
+            self.assertEqual(self.lib.staged(mutation),0,mutation)
     def test_exact_scene_allowlist(self):
-        self.assertEqual([self.lib.policy(i) for i in range(len(SCENES)+1)],[2]+[1]*(len(TOWNS)-1)+[3]*len(OUTDOORS)+[0]*(len(PROTECTED)+1))
+        self.assertEqual([self.lib.policy(i) for i in range(len(SCENES)+1)],[2 if n=="Blackmere" else 4 if n=="NorthroadCaerVareth" else 1 for n in TOWNS]+[3]*len(OUTDOORS)+[0]*(len(PROTECTED)+1))
+    def test_scene_local_palette_scratch(self):
+        sizes=[self.lib.prepbytes(i) for i in range(len(SCENES)+1)]
+        self.assertEqual(sizes[:len(TOWNS)+len(OUTDOORS)], [1356]*(len(TOWNS)+len(OUTDOORS)))
+        self.assertEqual(sizes[len(TOWNS)+len(OUTDOORS):], [0]*(len(PROTECTED)+1))
     def test_all_day_colors_unchanged(self):
         for c in range(32768):self.assertEqual(self.lib.color(c,0,0),c);self.assertEqual(self.lib.color(c,0,1),c)
     def test_outdoor_palette_blue_readable_and_day_exact(self):
@@ -146,14 +185,24 @@ class TownLighting(unittest.TestCase):
             self.assertEqual(self.lib.outdoor(c,3),self.lib.color(c,3,0))
             self.assertLess(self.lib.outdoor(c,3),32768)
     def test_live_field_grades(self):
-        for policy in (1,2,3):
-            for i in (0,95):
+        for policy in (1,2,3,4):
+            for i in (0,95,191):
                 for c in (0,0x7fff,0x1234,0x3e0,0x1f,0x7c00,0x339d):
-                    endpoint=lambda n: self.lib.outdoor(c,n) if policy==3 else self.lib.color(c,n,int(policy==2 and i==95))
+                    endpoint=lambda n: self.lib.outdoor(c,n) if policy==3 else self.lib.color(c,n,int((policy==2 and i==95) or (policy==4 and i==191)))
                     vals=[self.lib.live(c,g,policy,i) for g in range(257)]
                     self.assertEqual([vals[g] for g in (0,128,256)],[endpoint(n) for n in (0,3,6)])
                     for a,b in zip(vals,vals[1:]):
                         self.assertLessEqual(max(abs(((a>>k)&31)-((b>>k)&31)) for k in (0,5,10)),1)
+    def test_capital_local_light_policy(self):
+        # Only the three explicitly authored spill slots may receive warm light.
+        sys.path.insert(0,str(ROOT/'tools/ashfall_devkit'))
+        from atmosphereforge import local_light_color
+        for i in (204,205,206,207,208):
+            for c in (0x6717,0x56b5,0x6f79):
+                for g in range(257):
+                    for policy in (1,2,3,4):
+                        want=local_light_color(c,g) if policy==4 and 205<=i<=207 else self.lib.live(c,g,policy,200)
+                        self.assertEqual(self.lib.live(c,g,policy,i),want)
     def test_tint_monotone_channels(self):
         for c in range(32768):
             v=self.lib.color(c,6,0)

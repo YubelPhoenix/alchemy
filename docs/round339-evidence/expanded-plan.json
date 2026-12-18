@@ -1,0 +1,348 @@
+{
+  "schema": 2,
+  "name": "R339 all scene sources \u2014 expanded witnessed relationships, chronology and voice audit",
+  "scenes": [
+    "alderwatch.c",
+    "alpine_crossing_lama_temple.c",
+    "altin.c",
+    "altin_peak.c",
+    "altmiller_cave.c",
+    "babi_lighthouse.c",
+    "babi_palace.c",
+    "bilibin.c",
+    "bilibin_cave.c",
+    "colosseum_azart_match.c",
+    "colosseum_entrance.c",
+    "colosseum_navampa_match.c",
+    "colosseum_satrage_match.c",
+    "cottage_rooms_a.c",
+    "cottage_rooms_b.c",
+    "cottage_rooms_c.c",
+    "crossbone_isle.c",
+    "crossbone_isle_keys.c",
+    "crossbone_isle_stepping_stones.c",
+    "fuchin_temple.c",
+    "gaol.c",
+    "goma_cave_entrance.c",
+    "goma_cave_pillar.c",
+    "goma_cave_pond.c",
+    "goma_cave_stream.c",
+    "gondowan_cave.c",
+    "hammet_palace.c",
+    "imil.c",
+    "imil_fuchin_falls.c",
+    "kalay.c",
+    "kalay_interiors.c",
+    "kalay_tolbi_docks.c",
+    "kolima.c",
+    "kolima_forest_cliff.c",
+    "kolima_forest_entrance.c",
+    "kolima_forest_floodgate.c",
+    "kolima_forest_glade.c",
+    "kolima_forest_tree.c",
+    "lacquer_rooms_b.c",
+    "lalivero.c",
+    "lalivero_interiors.c",
+    "lamakan_desert.c",
+    "lemurian_ship.c",
+    "log_rooms_a.c",
+    "log_rooms_b.c",
+    "log_rooms_c.c",
+    "lunpa.c",
+    "lunpa_fortress.c",
+    "lunpa_fortress_rom.c",
+    "mccoy_palace.c",
+    "mccoy_palace_grounds.c",
+    "mercury_lighthouse.c",
+    "mercury_lighthouse_aerie.c",
+    "mercury_lighthouse_entrance.c",
+    "mogall_forest.c",
+    "northroad.c",
+    "rock_rooms.c",
+    "sanctum.c",
+    "ship_rooms.c",
+    "ship_rooms_rom.c",
+    "sol_sanctum_corridor.c",
+    "sol_sanctum_elemental_star_room.c",
+    "sol_sanctum_entrance.c",
+    "sol_sanctum_eruption.c",
+    "sol_sanctum_luna_sol_rooms.c",
+    "sol_sanctum_maze.c",
+    "sol_sanctum_psynergy_stone.c",
+    "sol_sanctum_statue.c",
+    "stone_rooms.c",
+    "stucco_rooms_b.c",
+    "suhalla.c",
+    "suhalla_desert.c",
+    "suhalla_gate.c",
+    "survey_cavern.c",
+    "timber_rooms_a.c",
+    "tolbi.c",
+    "tolbi_games.c",
+    "tolbi_ship_deck.c",
+    "tolbi_ship_mast.c",
+    "tree_rooms.c",
+    "tret_tree_branch.c",
+    "tunnel_ruins.c",
+    "umbral_rift.c",
+    "vale.c",
+    "vale_cave.c",
+    "vale_eruption.c",
+    "vale_kradens_cottage.c",
+    "vale_plaza.c",
+    "vale_rom.c",
+    "vale_stormy_night.c",
+    "vault.c",
+    "vault_cave.c",
+    "vault_revisit.c",
+    "venus_lighthouse.c",
+    "venus_lighthouse_aerie.c",
+    "venus_lighthouse_rom.c",
+    "west_lunpa_cave.c",
+    "world_map.c",
+    "xian.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "sarah-ash-lalivero",
+      "witness_flag": "FLAG_SARAH_ASH_EXCHANGE_WITNESSED",
+      "callbacks": [
+        "MsgSarahAshFollowupIsaac",
+        "MsgSarahAshFollowupSarah"
+      ],
+      "speaker_bindings": {
+        "MsgSarahAshFollowupIsaac": [
+          "lalivero.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgSarahAshFollowupSarah": [
+          "lalivero.c:ACTOR_LALIVERO_SARAH"
+        ]
+      }
+    },
+    {
+      "encounter": "aja-ash-docks",
+      "witness_flag": "FLAG_WEYARD_AJA_ASH_DOCKS_MET",
+      "callbacks": [
+        "MsgAjaAshDockMerchantAfter"
+      ]
+    }
+  ],
+  "chronology": [
+    {
+      "id": "exchange",
+      "encounter": "sarah-ash-lalivero",
+      "flag": "FLAG_SARAH_ASH_EXCHANGE_WITNESSED",
+      "anchors": [
+        "lalivero.c:Lalivero_SarahAshExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_DARK_ASH_JENNA_TOLBI"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_SARAH_LALIVERO_FOUGHT"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "response",
+      "encounter": "sarah-ash-lalivero",
+      "flag": "FLAG_SARAH_ASH_FOLLOWUP_DONE",
+      "anchors": [
+        "lalivero.c:Lalivero_SarahAshFollowup"
+      ],
+      "requires": [
+        "exchange"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [],
+      "one_shot": true
+    },
+    {
+      "id": "first-pair",
+      "encounter": "heart-pair-first",
+      "flag": "FLAG_WEYARD_PAIR_EARLY",
+      "anchors": [
+        "fuchin_temple.c:FuchinTemple_EarlyPairScene",
+        "altin.c:Altin_MeetEarlyPair"
+      ],
+      "requires": [],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "kalay-pair",
+      "encounter": "heart-pair-kalay",
+      "flag": "FLAG_WEYARD_PAIR_KALAY",
+      "anchors": [
+        "kalay.c:Kalay_TalkToPair"
+      ],
+      "requires": [
+        "first-pair"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "tunnel-return",
+      "encounter": "heart-private-return",
+      "flag": "FLAG_WEYARD_HEART_RETURN",
+      "anchors": [
+        "kalay.c:Kalay_TalkToTunnelHeart"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_WEYARD_TUNNEL_SURVEY"
+      ],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "pair-break",
+      "encounter": "heart-pair-break",
+      "flag": "FLAG_WEYARD_PAIR_BREAK",
+      "anchors": [
+        "kalay.c:Kalay_PairBreak"
+      ],
+      "requires": [
+        "kalay-pair",
+        "tunnel-return"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "aja-docks",
+      "encounter": "aja-ash-docks",
+      "flag": "FLAG_WEYARD_AJA_ASH_DOCKS_MET",
+      "anchors": [
+        "kalay_tolbi_docks.c:KalayTolbiDocks_AjaAshExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_WEYARD_ASH_DOCKS_DECOY"
+      ],
+      "forbidden_flags": [],
+      "one_shot": true
+    },
+    {
+      "id": "aja-command",
+      "encounter": "aja-commander-courtyard",
+      "flag": "FLAG_WEYARD_AJA_COMMANDER_MET",
+      "anchors": [
+        "babi_palace.c:BabiPalace_AjaCommanderExchange"
+      ],
+      "requires": [
+        "first-pair"
+      ],
+      "required_flags": [
+        "FLAG_WEYARD_AJA_SUPPLY_WITNESSED"
+      ],
+      "forbidden_flags": [
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-first",
+      "encounter": "jezera-nythera-first",
+      "flag": "FLAG_MOONLIGHT_ATTACK_SEEN",
+      "anchors": [
+        "northroad.c:Northroad_MoonlightFirstArrival"
+      ],
+      "requires": [],
+      "required_flags": [],
+      "forbidden_flags": [],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "sarah-ash-lalivero",
+      "scene": "lalivero.c",
+      "function": "Lalivero_SarahAshFollowup",
+      "speakers": {
+        "ACTOR_PARTY_LEADER": "isaac",
+        "ACTOR_LALIVERO_SARAH": "sarah"
+      }
+    },
+    {
+      "encounter": "heart-pair-first",
+      "scene": "fuchin_temple.c",
+      "function": "FuchinTemple_EarlyPairScene",
+      "speakers": {
+        "ACTOR_WEYARD_HEART_EARLY": "heart",
+        "ACTOR_WEYARD_MYSTERY_EARLY": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "heart-pair-first",
+      "scene": "altin.c",
+      "function": "Altin_MeetEarlyPair",
+      "speakers": {
+        "ACTOR_WEYARD_HEART_ALTIN": "heart",
+        "ACTOR_WEYARD_MYSTERY_ALTIN": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "aja-ash-docks",
+      "scene": "kalay_tolbi_docks.c",
+      "function": "KalayTolbiDocks_AjaAshExchange",
+      "speakers": {
+        "ACTOR_DOCKS_AJA": "aja",
+        "ACTOR_DOCKS_ASH_DECOY": "ash-jenna",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "aja-commander-courtyard",
+      "scene": "babi_palace.c",
+      "function": "BabiPalace_AjaCommanderExchange",
+      "speakers": {
+        "ACTOR_COURTYARD_AJA": "aja",
+        "ACTOR_COURTYARD_COMMANDER": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "sarah-aja-tolbi",
+      "scene": "tolbi.c",
+      "function": "Tolbi_SarahAjaExchange",
+      "speakers": {
+        "ACTOR_TOLBI_AJA": "aja",
+        "ACTOR_TOLBI_SARAH": "sarah"
+      }
+    },
+    {
+      "encounter": "jezera-nythera-first",
+      "scene": "northroad.c",
+      "function": "Northroad_MoonlightFirstArrival",
+      "speakers": {
+        "ACTOR_MOONLIGHT_BURGUNDY": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-veylan-aid",
+      "scene": "northroad.c",
+      "function": "Northroad_TalkBurgundyAtVeylan",
+      "speakers": {
+        "ACTOR_VEYLAN_BURGUNDY": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

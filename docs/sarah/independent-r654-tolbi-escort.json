@@ -1,0 +1,24 @@
+{
+  "name": "Tolbi_SarahEscortLate",
+  "doc": "Independent earned escort callback inside existing Sarah talk; caller handles event and presentation.",
+  "scene": "SceneId_Tolbi",
+  "map": "Field_Map119",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_TOLBI_SARAH"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahEscortIsaac",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgSarahEscortLateReply",
+      "window": "bottom",
+      "portrait": "right"
+    }
+  ]
+}

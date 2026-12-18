@@ -1,0 +1,274 @@
+{
+  "schema": 2,
+  "name": "R344 Dunrath post-rescue Sleep Bomb supply",
+  "budgets": [],
+  "equipment": [],
+  "routes": [
+    {
+      "name": "Normal receipt and combat consumable use model",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 200,
+      "initial": {
+        "Isaac": {
+          "xp": 60893,
+          "bag": []
+        }
+      },
+      "stages": [
+        {
+          "id": "claim",
+          "requires": [],
+          "steps": [
+            {
+              "grant": {
+                "source": "src/scene/northroad.c",
+                "line": 80,
+                "item": 227
+              },
+              "expect": "received"
+            }
+          ],
+          "checkpoints": [
+            {
+              "character": "Isaac",
+              "item": 227,
+              "min_quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "consume",
+          "requires": [
+            "claim"
+          ],
+          "steps": [
+            {
+              "consume": "Isaac",
+              "item": 227,
+              "quantity": 1
+            }
+          ],
+          "checkpoints": []
+        }
+      ]
+    },
+    {
+      "name": "Full bag refusal then space and retry",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 200,
+      "initial": {
+        "Isaac": {
+          "xp": 60893,
+          "bag": [
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 180,
+              "quantity": 1,
+              "equipped": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "refuse",
+          "requires": [],
+          "steps": [
+            {
+              "grant": {
+                "source": "src/scene/northroad.c",
+                "line": 80,
+                "item": 227
+              },
+              "expect": "full"
+            }
+          ],
+          "checkpoints": []
+        },
+        {
+          "id": "free",
+          "requires": [
+            "refuse"
+          ],
+          "steps": [
+            {
+              "consume": "Isaac",
+              "item": 180,
+              "quantity": 1
+            }
+          ],
+          "checkpoints": []
+        },
+        {
+          "id": "retry",
+          "requires": [
+            "free"
+          ],
+          "steps": [
+            {
+              "grant": {
+                "source": "src/scene/northroad.c",
+                "line": 80,
+                "item": 227
+              },
+              "expect": "received"
+            }
+          ],
+          "checkpoints": [
+            {
+              "character": "Isaac",
+              "item": 227,
+              "min_quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stack cap refusal then retry",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 200,
+      "initial": {
+        "Isaac": {
+          "xp": 60893,
+          "bag": [
+            {
+              "item": 227,
+              "quantity": 30,
+              "equipped": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "refuse",
+          "requires": [],
+          "steps": [
+            {
+              "grant": {
+                "source": "src/scene/northroad.c",
+                "line": 80,
+                "item": 227
+              },
+              "expect": "full"
+            }
+          ],
+          "checkpoints": []
+        },
+        {
+          "id": "use",
+          "requires": [
+            "refuse"
+          ],
+          "steps": [
+            {
+              "consume": "Isaac",
+              "item": 227,
+              "quantity": 1
+            }
+          ],
+          "checkpoints": []
+        },
+        {
+          "id": "retry",
+          "requires": [
+            "use"
+          ],
+          "steps": [
+            {
+              "grant": {
+                "source": "src/scene/northroad.c",
+                "line": 80,
+                "item": 227
+              },
+              "expect": "received"
+            }
+          ],
+          "checkpoints": [
+            {
+              "character": "Isaac",
+              "item": 227,
+              "min_quantity": 30
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

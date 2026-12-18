@@ -180,5 +180,19 @@ enum EnemyId {
 #define ENEMY_ROW_VENGEFUL_WRAITH 166
 #define ENEMY_ROW_MENARDI_ATROPOS 167
 #define ENEMY_ROW_AJA 168
+#define ENEMY_ROW_AJA_XIAN 183
+#define ENEMY_ROW_AJA_KALAY 186
+#define IS_AJA_ENEMY(id) ((id) == ENEMY_ID_FIRST + ENEMY_ROW_AJA || \
+                          (id) == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN || \
+                          (id) == ENEMY_ID_FIRST + ENEMY_ROW_AJA_KALAY)
+
+/* Existing principal-character records only. Wraith and ordinary actors
+ * deliberately retain their own motion. These are not new allocations. */
+#define IS_ASH_JENNA_ENEMY(id) ((id) == ENEMY_ID_FIRST || \
+                                (id) == ENEMY_ID_FIRST + 92 || \
+                                (id) == ENEMY_ID_FIRST + 185)
+#define IS_ASHFALL_SWORD_LEAP_ENEMY(id) \
+    (IS_AJA_ENEMY(id) || IS_ASH_JENNA_ENEMY(id))
+#define ASHFALL_SWORD_LEAP_FRAMES 15
 
 #endif

@@ -1,0 +1,2022 @@
+...F.......F.FFF.....................                                    [100%]
+=================================== FAILURES ===================================
+__________ SurveyEvidence.test_disclosure_requires_affirmative_choice __________
+
+self = <test_pass384_survey_evidence.SurveyEvidence testMethod=test_disclosure_requires_affirmative_choice>
+
+    def test_disclosure_requires_affirmative_choice(self):
+     code=section('venus_lighthouse.c','  // Give the player agency over sharing','  Event_SetMessageId(MsgDarkMystery12);')
+>    heart=section('suhalla_desert.c','  // Isaac can offer the physical survey findings','  Event_SetMessageId(MsgDarkHeartIsaacReady);')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_pass384_survey_evidence.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = 'suhalla_desert.c'
+a = '  // Isaac can offer the physical survey findings'
+b = '  Event_SetMessageId(MsgDarkHeartIsaacReady);'
+
+    def section(file,a,b):
+>       text=(SC/file).read_text();i=text.index(a);return text[i:text.index(b,i)]
+                                                                 ^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+
+tools/qa/test_pass295_continuity.py:9: ValueError
+_______________________ test_original_independent_routes _______________________
+
+    def test_original_independent_routes():
+     p='games/tbs/src/scene/suhalla.c';old=at(BASE,p)
+     s=live_function('suhalla.c','Suhalla_AjaHeartExchange');assert s.replace('  Suhalla_HeartKegareExchange();\n','')==function(old,'Suhalla_AjaHeartExchange')
+     assert s.index('  Suhalla_HeartKegareExchange();')<s.index('  Actor_ReleaseById(ACTOR_WEYARD_HEART);')
+     assert s.rindex('Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 152, 248)')<s.index('  Suhalla_HeartKegareExchange();')
+     for name in ['Suhalla_KegareRoadExchange','Suhalla_KegareRoadAvailable','Suhalla_AjaHeartEligible']:
+>     assert live_function('suhalla.c',name)==function(old,name)
+E     AssertionError: assert 'static void ...t_End();\n}\n' == 'static void ...t_End();\n}\n'
+E       
+E       Skipping 4686 identical leading characters in diff, use -v to show
+E       - D_KEGARE, 184, 184);
+E       ?           ^^^
+E       + D_KEGARE, 72, 184);
+E       ?           ^^
+E             Event_WaitFrames(10);
+E       -     FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+E           }
+E           GameFlag_Set(FLAG_KEGARE_SUHALLA_MET);
+E           Actor_ReleaseById(ACTOR_WEYARD_KEGARE);
+E           gSuhallaActorTemplatesLater[ACTOR_WEYARD_KEGARE - ACTOR_FIRST_PLACED].condition = FLAG_KEGARE_SUHALLA_MET;
+E       +   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+E           Event_End();
+E         }
+
+tools/qa/test_round368_heart_kegare.py:25: AssertionError
+_______________________________ test_append_only _______________________________
+
+    def test_append_only():
+>    p='games/tbs/text/en.po';old=at(BASE,p);new=at('975cd858ff',p);assert new.startswith(old);assert before_round372((ROOT/p).read_text()).startswith(new)
+                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/qa/test_round368_heart_kegare.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:32: in before_round372
+    current = before_round373(current)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...After"\nmsgid "13690"\nmsgstr "He\'s out of this ward.\\nI just hope he makes it\\npast the lower guards.{end_wait}"\n'
+
+    def before_round373(current):
+        """Reverse only exact receipt blocks; never discard unreviewed drift."""
+        receipt = ROOT / 'docs/round373-evidence/dialogue-diff.json'
+        for row in json.loads(receipt.read_text()):
+>           assert current.count(row['after_block']) == 1, row['id']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 6045
+
+tools/qa/round_source_scope.py:26: AssertionError
+____________________ test_exact_append_and_flag_allocation _____________________
+
+    def test_exact_append_and_flag_allocation():
+        p=at("113658d41e",PO); old=at(BASE,PO)
+        assert p.startswith(old)
+        tail=p[len(old):]
+>       assert (ROOT/PO).read_text().endswith(tail)
+E       assert False
+E        +  where False = <built-in method endswith of str object at 0x1a327230>('\nmsgctxt "MsgHeartConfidenceKeptRecall"\nmsgid "13672"\nmsgstr "You kept our little\\nsecret. Very well.\\nThe lower...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n')
+E        +    where <built-in method endswith of str object at 0x1a327230> = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...After"\nmsgid "13690"\nmsgstr "He\'s out of this ward.\\nI just hope he makes it\\npast the lower guards.{end_wait}"\n'.endswith
+E        +      where '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...After"\nmsgid "13690"\nmsgstr "He\'s out of this ward.\\nI just hope he makes it\\npast the lower guards.{end_wait}"\n' = read_text()
+E        +        where read_text = (PosixPath('/mnt/data/recovery/ashfall') / 'games/tbs/text/en.po').read_text
+
+tools/qa/test_round374_heart_choice.py:12: AssertionError
+____________________ test_native_route_dispatch_exhaustive _____________________
+
+    def test_native_route_dispatch_exhaustive():
+        src=(ROOT/'games/tbs/src/scene/suhalla_desert.c').read_text()
+        start=src.index('  if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {\n    Event_SetMessageId(MsgWeyardHeartReturnRecall);')
+        end=src.index('  // The road duel',start)
+        block=src[start:end]
+        run_c('''#include <assert.h>
+    enum {FLAG_WEYARD_HEART_RETURN,FLAG_HEART_CONFIDENCE_KEPT,FLAG_HEART_CONFIDENCE_DECLINED};
+    enum {MsgWeyardHeartReturnRecall=1,MsgWeyardHeartReturnAnswer,MsgHeartConfidenceKeptRecall,MsgHeartConfidenceDeclinedRecall,MsgWeyardHeartIndependenceQuestion,MsgWeyardHeartIndependenceAnswer,ACTOR_PARTY_LEADER};
+    static int mask,n,m[8];
+    static int GameFlag_Get(int f){return !!(mask&(1<<f));}
+    static void Event_SetMessageId(int id){m[n++]=id;}
+    static void Event_ShowMessageThenWait(int a,int b,int c){}
+    static void SuhallaDesert_HeartSays(void){}
+    static void recall(void){
+    '''+block+'''}
+    int main(void){for(mask=0;mask<8;mask++){n=0;recall();if(!(mask&1)){assert(n==0);continue;}assert(n==4&&m[0]==MsgWeyardHeartReturnRecall&&m[2]==MsgWeyardHeartIndependenceQuestion&&m[3]==MsgWeyardHeartIndependenceAnswer);assert(m[1]==((mask&4)?MsgHeartConfidenceDeclinedRecall:((mask&2)?MsgHeartConfidenceKeptRecall:MsgWeyardHeartReturnAnswer)));}return 0;}
+    ''')
+        # The independent proof, encounter eligibility and battle/aftermath remain exact.
+        old=at(BASE,'games/tbs/src/scene/suhalla_desert.c')
+>       assert src[:start]==old[:old.index('  if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {\n    Event_SetMessageId(MsgWeyardHeartReturnRecall);')]
+E       assert '/// @file\n/...ays();\n  }\n' == '/// @file\n/...ays();\n  }\n'
+E         
+E         Skipping 4042 identical leading characters in diff, use -v to show
+E         + #include "map_grid_scroll.h"
+E         + #include "ashfall_day_night.h"
+E           #include "fixed_math.h"
+E           #include "unit/window/window.h"
+E           #include "event_inline.h"
+E           #include "heart_campaign.h"
+E           
+E           /// Storms doused in the first and second scenes, one flag per storm from the
+E           /// first; each storm stays away once doused.
+E           enum {
+E             /// The first scene's storms, five from this one.
+E             /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+E             FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED = FLAG_AREA_TEMP_01,
+E             /// The second scene's storms, five from this one.
+E             /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+E             FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED = FLAG_AREA_TEMP_11,
+E             /// A storm has risen: the sand haze stays faded in.
+E             /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+E             FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN = FLAG_AREA_TEMP_40,
+E             /// The Psynergy Stone has been found, an area flag.
+E             /// ★ Named from the game: "a Psynergy Stone" (MsgGotPsynergyStone)
+E             FLAG_SUHALLA_DESERT_PSYNERGY_STONE = FLAG_AREA_TEMP_51
+E           };
+E           
+E           /// The actors, numbering the actor template rows of the first two
+E           /// scenes from ACTOR_FIRST_PLACED; the third scene places none.
+E           enum {
+E             /// The storms, five in each scene.
+E             /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+E             ACTOR_FIRST_SANDSTORM = ACTOR_FIRST_PLACED,
+E             /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+E             ACTOR_FOURTH_SANDSTORM = ACTOR_FIRST_SANDSTORM + 3,
+E             /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+E             ACTOR_LAST_SANDSTORM = ACTOR_FIRST_SANDSTORM + 4,
+E             /// In the second scene the last storm gives chase.
+E             /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+E             ACTOR_CHASING_SANDSTORM = ACTOR_LAST_SANDSTORM,
+E             /// Iodem, who steps out of the party to talk and then rejoins it.
+E             /// ★ Named from the game: "Iodem..." (MsgSuhallaIodem)
+E             ACTOR_IODEM,
+E             /// In the second scene, seen only while Reveal lasts, drawn as Goma Cave's
+E             /// stone pillars.
+E             /// ★ Named from what the player sees: its sprite, SPRITE_STONE_PILLAR, a
+E             /// stone pillar (its render)
+E             ACTOR_REVEALED_PILLAR,
+E             /// In the second scene, the Mars Djinni.
+E             /// ★ Named from the game: "Flash" (MsgDjinnName)
+E             ACTOR_FLASH,
+E             ACTOR_DESERT_HEART,
+E             ACTOR_OBSERVATORY_MARKER,
+E             ACTOR_DESERT_BURGUNDY
+E           };
+E           
+E           enum { SUHALLA_FROM_HEART_BATTLE = 5, HEART_X = 424, HEART_Z = 1176,
+E                  HEART_RETURN_Z = 1192 };
+E           
+E           /// Frames a caught party spins before the storm carries it away.
+E           enum { SANDSTORM_CAPTURE_FRAMES = 180 };
+E           
+E           /// The treasure spot of SuhallaDesertSouth's hidden Psynergy Stone, whose
+E           /// search row finds the stone (FIND_PSYNERGY_STONE). Its actor stands in
+E           /// its cell only while Reveal lasts (SuhallaDesert_RevealStarts moves it to the
+E           /// cell's centre) and is moved off the map as Reveal ends.
+E           enum { TREASURE_SPOT_PSYNERGY_STONE = 100 };
+E           
+E           /// The events the storms raise: the spinning has run out, or the chasing storm
+E           /// has reached the moving leader.
+E           enum {
+E             RAISED_CHASING_SANDSTORM_CATCHES = 55,
+E             RAISED_SANDSTORM_CARRIES_PARTY_AWAY = 99
+E           };
+E           
+E           /// The sand haze: BG1 blended over every layer, its weight rising from 0 to
+E           /// 16 as the first storm rises.
+E           #define SUHALLA_DESERT_HAZE_BLEND                                              \
+E             (BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL)
+E           
+E           static void SuhallaDesert_SetUpFirstMapStorms(void);
+E           static void SuhallaDesert_SetUpSecondMapStorms(void);
+E           
+E           static u16 sSuhallaDesertSavedColor;
+E           
+E           #define SUHALLA_REVEAL_PALETTE_COLOR (*(volatile u16 *)0x0500019e)
+E           
+E           #include "common/effect_create.h"
+E           #include "common/effect_spawn.h"
+E           
+E           /// The first sandstorm (ACTOR_FIRST_SANDSTORM) has risen on this visit; the
+E           /// four flags after it are the next four sandstorms'.
+E           /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+E           /// gets caught in one and gets injured."
+E           /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+E           #define FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN FLAG_SCENE_TEMP_06
+E           /// The second sandstorm has risen on this visit.
+E           /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+E           /// gets caught in one and gets injured."
+E           /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+E           #define FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN FLAG_SCENE_TEMP_07
+E           /// The third sandstorm has risen on this visit.
+E           /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+E           /// gets caught in one and gets injured."
+E           /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+E           #define FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN FLAG_SCENE_TEMP_08
+E           /// The fourth sandstorm (ACTOR_FOURTH_SANDSTORM) has risen on this visit.
+E           /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+E           /// gets caught in one and gets injured."
+E           /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+E           #define FLAG_SUHALLA_DESERT_FOURTH_SANDSTORM_RISEN FLAG_SCENE_TEMP_09
+E           /// The fifth sandstorm (ACTOR_LAST_SANDSTORM) has risen on this visit.
+E           /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+E           /// gets caught in one and gets injured."
+E           /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+E           #define FLAG_SUHALLA_DESERT_FIFTH_SANDSTORM_RISEN FLAG_SCENE_TEMP_0A
+E           /// In SuhallaDesertSouth, the sandstorm that gives chase has set off after the
+E           /// leader.
+E           /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+E           /// gets caught in one and gets injured."
+E           /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+E           #define FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_SET_OFF FLAG_SCENE_TEMP_0E
+E           /// A sandstorm has caught the leader and lifts the party, and Douse can put it
+E           /// out.
+E           /// ★ Named from the game: "For some reason, anyone who gets caught in a
+E           /// sandstorm winds up here." (MsgSuhallaInteriorsForSomeReasonAnyoneWhoGets)
+E           #define FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM FLAG_SCENE_TEMP_0F
+E           /// A byte flag: the frames left before the sandstorm that caught the leader
+E           /// carries the party away.
+E           /// ★ Named from the game: "For some reason, anyone who gets caught in a
+E           /// sandstorm winds up here." (MsgSuhallaInteriorsForSomeReasonAnyoneWhoGets)
+E           #define FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT FLAG_SCENE_TEMP_10
+E           /// A byte flag: the actor id of the sandstorm that caught the leader.
+E           /// ★ Named from the game: "For some reason, anyone who gets caught in a
+E           /// sandstorm winds up here." (MsgSuhallaInteriorsForSomeReasonAnyoneWhoGets)
+E           #define FLAG_SUHALLA_DESERT_CATCHING_SANDSTORM FLAG_SCENE_TEMP_18
+E           
+E           void Scene_QueueMusic(s32 cue);
+E           
+E           /// In SuhallaDesertSouth, talking to Flash, a Mars Djinni, starts its battle.
+E           static void SuhallaDesert_FightFlash(void) {
+E             Field_RequestDjinnBattle(ACTOR_FLASH, DJINNI_FLASH);
+E           }
+E           
+E           /// A storm's actor template script: clears its sprite and collision
+E           /// flags.
+E           static s32
+E           SuhallaDesert_ClearActorSpriteAndCollisionFlags(struct Actor *interpreter) {
+E             struct Actor *actor = interpreter;
+E             Actor_SetSpriteFlags(actor, 0);
+E             actor->collisionFlags = 0;
+E             return 0;
+E           }
+E           
+E           /// A storm's actor template script: toggles its single-sprite storage.
+E           static s32 SuhallaDesert_ToggleActorActive(struct Actor *interpreter) {
+E             struct Actor *actor = interpreter;
+E             actor->spriteStorageKind ^= 1;
+E             return 1;
+E           }
+E           
+E           #include "observatory_desert.inc"
+E           
+E           const struct SceneEntrance *Scene_GetEntrances(void) {
+E             s16 selector = gSaveBlock.sceneId;
+E           
+E             if (selector == (s32)&SceneId_ObservatoryExterior) return sObservatoryExteriorEntrances;
+E             if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallEntrances;
+E             if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitEntrances;
+E             if (selector == (s32)&SceneId_ObservatoryAscent) return sObservatoryAscentEntrances;
+E             if (selector == (s32)&SceneId_SuhallaDesertNorth) {
+E               return gSuhallaDesertNorthEntrances;
+E             }
+E             if (selector == (s32)&SceneId_SuhallaDesertSouth) {
+E               return gSuhallaDesertSouthEntrances;
+E             }
+E             if (selector == (s32)&SceneId_SuhallaDesertCaves) {
+E               return gSuhallaDesertCavesEntrances;
+E             }
+E             return gSuhallaDesertEntrancesOther;
+E           }
+E           
+E           const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }
+E           
+E           /// Where each exit of the three scenes leads.
+E           const u32 *Scene_GetExits(void) { return gSuhallaDesertExits; }
+E           
+E           /// The storms, Iodem, and in the second scene Flash and what Reveal shows.
+E           const struct ActorTemplate *Scene_GetActorTemplates(void) {
+E             s16 selector = gSaveBlock.sceneId;
+E             if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallActors;
+E             if (selector == (s32)&SceneId_ObservatorySummit ||
+E                 selector == (s32)&SceneId_ObservatoryAscent ||
+E                 selector == (s32)&SceneId_ObservatoryExterior) return sObservatorySummitActors;
+E           
+E             if (selector == (s32)&SceneId_SuhallaDesertNorth) {
+E               return gSuhallaDesertNorthActorTemplates;
+E             }
+E             if (selector == (s32)&SceneId_SuhallaDesertSouth) {
+E               return gSuhallaDesertSouthActorTemplates;
+E             }
+E             if (selector == (s32)&SceneId_SuhallaDesertCaves) {
+E               return gSuhallaDesertCavesActorTemplates;
+E             }
+E             return gSuhallaDesertActorTemplatesOther;
+E           }
+E           
+E           /// Each frame while caught: spins the leader, and counts down to raising event
+E           /// 99, the storm carrying the party away.
+E           static void SuhallaDesert_UpdateCaptureTimer(void) {
+E             struct Actor *selectedActor;
+E             struct FieldWork *requests;
+E             s32 remainingFrames;
+E           
+E             selectedActor = Actor_GetById(gSaveBlock.leaderActorId);
+E             requests = gFieldWork;
+E             selectedActor->facing = (gFrameCount << 12);
+E           
+E             remainingFrames =
+E                 FieldGameFlag_GetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT);
+E             if (remainingFrames != 0) {
+E               if (remainingFrames == 1) {
+E                 requests->raisedTrigger = RAISED_SANDSTORM_CARRIES_PARTY_AWAY;
+E               } else if (GameFlag_Get(FLAG_MENU_OPEN) == 0) {
+E                 remainingFrames -= 1;
+E               }
+E             }
+E             FieldGameFlag_SetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT,
+E                                   remainingFrames);
+E           }
+E           
+E           /// The leader walks into a storm: drawn to its centre and lifted, the party
+E           /// spins until Douse stops the storm or it carries them away.
+E           static void SuhallaDesert_CatchInStorm(s32 stormId) {
+E             s32 stormIdCopy;
+E             s32 captureActive;
+E             struct Actor *selectedActor;
+E             struct Actor *storm;
+E             s32 leaderActorId;
+E           
+E             // The event-selected actor is pulled toward the storm before being
+E             // lifted.
+E             leaderActorId = gSaveBlock.leaderActorId;
+E             stormIdCopy = stormId;
+E             selectedActor = Actor_GetById(leaderActorId);
+E             Actor_Get(stormIdCopy);
+E             captureActive = Event_GetFlag(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM);
+E             if (captureActive == 0) {
+E               Event_Start();
+E               Actor_SetAttachedEffect(leaderActorId,
+E                                       ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ATTACH);
+E               Import_ActorSetAnimation(leaderActorId, ANIM_LEADER_LOOK_AROUND);
+E               storm = Actor_GetById(stormIdCopy);
+E               if (storm != 0) {
+E                 Actor_SetDestination(leaderActorId, storm->x.part.pixel,
+E                                      storm->z.part.pixel);
+E               }
+E               Actor_WaitForMoveById(leaderActorId);
+E               // Start the capture countdown once the approach finishes.
+E               Event_PlaySong(SE_SANDSTORM);
+E               Task_AddFrame(SuhallaDesert_UpdateCaptureTimer, TASK_PASS_FRAME);
+E               selectedActor->motionFlags = captureActive;
+E               FieldActor_SetMoveTarget(selectedActor, selectedActor->x.fixed,
+E                                        selectedActor->y.fixed + PIXELS(32),
+E                                        selectedActor->z.fixed);
+E               Actor_WaitForMoveById(leaderActorId);
+E               selectedActor->velocityY = captureActive;
+E               selectedActor->motionFlags = ACTOR_FLOATS;
+E               gSaveBlock.movementMode = LEADER_MOVEMENT_AIRBORNE;
+E               GameFlag_Set(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM);
+E               FieldGameFlag_SetByte(FLAG_SUHALLA_DESERT_CATCHING_SANDSTORM, stormIdCopy);
+E               FieldGameFlag_SetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT,
+E                                     SANDSTORM_CAPTURE_FRAMES);
+E               Event_End();
+E               gFieldWork->encounter = 0; // drop any battle this step rolled
+E             }
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), the leader walks into the scene's first storm
+E           /// (metatile behavior 41 or 51).
+E           static void SuhallaDesert_CaughtByFirstStorm(void) {
+E             SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM);
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), the leader walks into the second storm
+E           /// (metatile behavior 42 or 52).
+E           static void SuhallaDesert_CaughtBySecondStorm(void) {
+E             SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM + 1);
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), the leader walks into the third storm (metatile
+E           /// behavior 43 or 53).
+E           static void SuhallaDesert_CaughtByThirdStorm(void) {
+E             SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM + 2);
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), the leader walks into the fourth storm
+E           /// (metatile behavior 44 or 54).
+E           static void SuhallaDesert_CaughtByFourthStorm(void) {
+E             SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM + 3);
+E           }
+E           
+E           /// The fifth storm catches the leader. In SuhallaDesertNorth the leader walks
+E           /// into it (metatile behavior 45); in SuhallaDesertSouth it's the chasing
+E           /// storm, which reaches the moving leader (event 55).
+E           static void SuhallaDesert_CaughtByFifthStorm(void) {
+E             SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM + 4);
+E           }
+E           
+E           /// As the party nears a storm it rises, growing to full size with the sand
+E           /// haze fading in the first time. The first time a storm rises with Iodem in
+E           /// the party, he steps out and warns of the sandstorms: "If we don't get past
+E           /// here, we'll never make it to Babi Lighthouse."
+E           static void SuhallaDesert_RaiseStorm(s32 stormId) {
+E             s32 frame;
+E             s32 nextFrame;
+E             s32 stormIdCopy;
+E             s32 leaderX;
+E             s32 leaderZ;
+E             struct Actor *storm;
+E             s32 appearanceRestored;
+E             struct Actor *selectedActor;
+E             struct Actor *leader;
+E           
+E             stormIdCopy = stormId;
+E             selectedActor = Actor_GetById(gSaveBlock.leaderActorId);
+E             storm = Actor_GetById(stormIdCopy);
+E             appearanceRestored = GameFlag_Get(FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN);
+E             leaderX = selectedActor->x.part.pixel;
+E             leaderZ = selectedActor->z.part.pixel;
+E             Event_Start();
+E             Sound_PlaySong(SE_SANDSTORM);
+E             // Grow over 16 frames and, the first time, fade the haze in with it.
+E             frame = 0;
+E             do {
+E               storm->scaleX = ((frame << 11) + 0x800);
+E               storm->scaleY = ((frame << 12) + 0x1000);
+E               if (appearanceRestored == 0) {
+E                 nextFrame = frame + 1;
+E                 IO_WRITE_QUEUE_PUSH((u32)&REG_BLDALPHA,
+E                                     BLEND_ALPHA(nextFrame, 16 - nextFrame), IO_WRITE_16);
+E               } else {
+E                 nextFrame = frame + 1;
+E               }
+E               WaitFrames(1);
+E               frame = nextFrame;
+E             } while (frame <= 15);
+E             GameFlag_Set((FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN -
+E                           ACTOR_FIRST_SANDSTORM + stormIdCopy));
+E             GameFlag_Set(FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN);
+E             // XXX (no evidence): what flag 0x1b7 holds; nothing else in the game sets
+E             // or reads it, so the test always passes.
+E             if (GameFlag_Get(FLAG_IODEM_FOLLOWING_PARTY) != 0 &&
+E                 Event_GetFlag(FLAG_SUHALLA_DESERT_IODEM_WARNED) == 0) {
+E               GameFlag_Set(FLAG_SUHALLA_DESERT_IODEM_WARNED);
+E               Actor_SetSpeed(ACTOR_IODEM, PIXELS(1), PIXELS(1) / 2);
+E               Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(3) / 2, PIXELS(3) / 4);
+E               leader = Actor_GetById(ACTOR_PARTY_LEADER);
+E               if ((s32)leader != 0) {
+E                 Import_ActorSetPosition(ACTOR_IODEM, leader->x.fixed, leader->z.fixed);
+E               }
+E           #ifdef BUGFIX
+E               Actor_FaceDirection(ACTOR_IODEM, FACING_SOUTH, 0);
+E           #else
+E               // BUG: a heading where Actor_FaceActor takes an actor id.
+E               Actor_FaceActor(ACTOR_IODEM, FACING_SOUTH, 0);
+E           #endif
+E               Actor_GetById(ACTOR_IODEM)->steeringFlags &= ~ACTOR_FACES_MOTION;
+E               Actor_ResetAndSetPositionInMode2(ACTOR_IODEM, leaderX, (leaderZ - 16));
+E               Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags &= ~ACTOR_FACES_MOTION;
+E               Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, (leaderX + 8),
+E                                         (leaderZ - 40));
+E               Event_WaitFrames(1);
+E               Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags |= ACTOR_FACES_MOTION;
+E               Import_ActorSetAnimation(ACTOR_IODEM, ANIM_STAND);
+E               Actor_ArmCallback(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
+E               Event_SetMessageId(MsgSuhallaSandstorm);
+E               Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_LIGHT_BULB, 60);
+E               Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+E               Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_WINCE, 60);
+E               Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+E               Actor_FaceDirection(ACTOR_IODEM, FACING_SOUTHEAST, 0);
+E               Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
+E               Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+E               Event_WaitFrames(10);
+E               Actor_FaceDirection(ACTOR_IODEM, FACING_NORTH, 30);
+E               Actor_RunRepeatedMotion(ACTOR_IODEM, 2);
+E               Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+E               Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
+E               Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+E               Actor_SetSpeed(ACTOR_IODEM, PIXELS(1), PIXELS(1) / 2);
+E               Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
+E               leader = Actor_GetById(ACTOR_PARTY_LEADER);
+E               if ((s32)leader != 0) {
+E                 Actor_ResetAndSetPosition(ACTOR_IODEM, leader->x.part.pixel,
+E                                           leader->z.part.pixel);
+E               }
+E               Actor_WaitForMoveById(ACTOR_IODEM);
+E               Import_ActorSetPosition(ACTOR_IODEM, 0, 0);
+E             }
+E             Event_End();
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), the party nears the scene's first storm
+E           /// (metatile behavior 61 or 71).
+E           static void SuhallaDesert_FirstStormRises(void) {
+E             SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM);
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), the party nears the second storm (metatile
+E           /// behavior 62 or 72).
+E           static void SuhallaDesert_SecondStormRises(void) {
+E             SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM + 1);
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), the party nears the third storm (metatile
+E           /// behavior 63 or 73).
+E           static void SuhallaDesert_ThirdStormRises(void) {
+E             SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM + 2);
+E           }
+E           
+E           /// In SuhallaDesertNorth, the party nears the fourth storm (metatile behavior
+E           /// 64).
+E           static void SuhallaDesert_FourthStormRises(void) {
+E             SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM + 3);
+E           }
+E           
+E           /// In SuhallaDesertNorth, the party nears the fifth storm (metatile behavior
+E           /// 65).
+E           static void SuhallaDesert_FifthStormRises(void) {
+E             SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM + 4);
+E           }
+E           
+E           /// Iodem asks whether to search the desert for Sheba again or press on. It
+E           /// plays in SuhallaDesertSouth, near its way out to the World Map (metatile
+E           /// behavior 9), once Iodem has heard the wounded soldiers in Suhalla: he steps
+E           /// out of the party. "Sheba is nowhere to be found. Should we search the desert
+E           /// once more or press on to Lalivero?" Whatever the answer, Iodem decides to
+E           /// head first for the guard gate ahead, Suhalla Gate, and leave Sheba to the
+E           /// soldiers there, and rejoins the party. Sets
+E           /// FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA.
+E           static void SuhallaDesert_HeartSays(void);
+E           
+E           /* The original Sheba search remains the reason for crossing the desert.
+E            * Heart interrupts Iodem's report from her existing position, then lets the
+E            * party pass. The player can warn the soldiers without being forced to duel. */
+E           static void SuhallaDesert_HeartRoadContact(void) {
+E             if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+E                 !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+E                 GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+E                 GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ||
+E                 !Actor_GetById(ACTOR_DESERT_HEART))
+E               return;
+E             Actor_FaceActor(ACTOR_IODEM, ACTOR_DESERT_HEART, 0);
+E             Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 0);
+E             Event_SetMessageId(MsgWeyardHeartRoadContact);
+E             SuhallaDesert_HeartSays();
+E             Event_SetMessageId(MsgWeyardHeartRoadIodem);
+E             Event_ShowMessageThenWait(ACTOR_IODEM, 0, 20);
+E             Event_SetMessageId(MsgWeyardHeartRoadThreat);
+E             SuhallaDesert_HeartSays();
+E             Actor_FaceActor(ACTOR_IODEM, ACTOR_PARTY_LEADER, 0);
+E             Event_SetMessageId(MsgWeyardHeartRoadWarnChoice);
+E             FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
+E             if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+E               Event_SetMessageId(MsgWeyardHeartRoadWarnYes);
+E               Event_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+E               GameFlag_Set(FLAG_WEYARD_HEART_DESERT_WARN);
+E             } else {
+E               Event_SetMessageId(MsgWeyardHeartRoadWarnNo);
+E               Event_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+E             }
+E             GameFlag_Set(FLAG_WEYARD_HEART_DESERT_CONTACT);
+E           }
+E           
+E           static void SuhallaDesert_IodemAsksWhetherToPressOn(void) {
+E             struct Actor *leader;
+E           
+E             if (GameFlag_Get(FLAG_IODEM_FOLLOWING_PARTY) != 0 &&
+E                 GameFlag_Get(0x1b7) == 0 &&
+E                 GameFlag_Get(FLAG_IODEM_MET_WOUNDED_SOLDIERS) != 0) {
+E               GameFlag_Set(FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA);
+E               Event_Start();
+E               Event_SetMessageId(MsgSuhallaNowhereFound);
+E               leader = Actor_Get(ACTOR_PARTY_LEADER);
+E               if (leader != 0) {
+E                 Actor_SetPosition(ACTOR_IODEM, leader->x.fixed, leader->z.fixed);
+E               }
+E           #ifdef BUGFIX
+E               Actor_FaceDirection(ACTOR_IODEM, FACING_NORTH, 0);
+E           #else
+E               // BUG: a heading where Actor_FaceActor takes an actor id.
+E               Actor_FaceActor(ACTOR_IODEM, FACING_NORTH, 0);
+E           #endif
+E               Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 440, 1256);
+E               Actor_FaceDirection(ACTOR_IODEM, FACING_SOUTH, 0);
+E               Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 444, 1240);
+E               Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
+E               Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 30);
+E               Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_SHAKE_HEAD);
+E               Event_ShowMessage(ACTOR_IODEM, 0);
+E               Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+E               Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+E               Event_ShowMessage(ACTOR_IODEM, 0);
+E               Event_WaitFrames(30);
+E               Actor_RunRepeatedMotion(ACTOR_IODEM, 2);
+E               Event_ShowMessage(ACTOR_IODEM, 0);
+E               Actor_FaceDirection(ACTOR_IODEM, FACING_NORTH, 30);
+E               Event_AskYesNo(ACTOR_IODEM, 0);
+E               Event_WaitFrames(30);
+E               Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_LIGHT_BULB, 60);
+E               Event_ShowMessage(ACTOR_IODEM, 0);
+E               Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
+E               Event_ShowMessage(ACTOR_IODEM, 0);
+E               Actor_SetSpeed(ACTOR_IODEM, PIXELS(7) / 10, PIXELS(7) / 20);
+E               Actor_WalkToAndWait(ACTOR_IODEM, 440, 1256);
+E               Event_ShowMessage(ACTOR_IODEM, 0);
+E               Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
+E               SuhallaDesert_HeartRoadContact();
+E               Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
+E               leader = Actor_Get(ACTOR_PARTY_LEADER);
+E               if (leader != 0) {
+E                 Actor_SetDestination(ACTOR_IODEM, leader->x.part.pixel,
+E                                      leader->z.part.pixel);
+E               }
+E               Actor_WaitForMoveById(ACTOR_IODEM);
+E               Actor_SetPosition(ACTOR_IODEM, 0, 0);
+E               Event_End();
+E             }
+E           }
+E           
+E           /// The chasing storm's script: it follows the leader, throwing up sand every
+E           /// eight frames, and catches a moving leader it comes within 8 pixels of
+E           /// (event 55).
+E           static s32 SuhallaDesert_ChaseLeader(struct Actor *interpreter) {
+E             struct Actor *actor = interpreter;
+E             struct EffectOptions options;
+E             struct Actor *selectedActor;
+E             s32 dx;
+E             s32 dz;
+E             s32 sparkFrame;
+E           
+E             selectedActor = Actor_GetById(gSaveBlock.leaderActorId);
+E             actor->acceleration = PIXELS(1) / 4;
+E             actor->speedLimit = PIXELS(3) / 2;
+E             actor->motionFlags = 0;
+E             Actor_SetSpriteFlags(actor, 0);
+E             actor->spriteStorageKind ^= 1;
+E             if (GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS)) {
+E               actor->targetX = ACTOR_NO_TARGET;
+E               actor->targetY = ACTOR_NO_TARGET;
+E               actor->targetZ = ACTOR_NO_TARGET;
+E             } else {
+E               actor->targetX = selectedActor->x.fixed;
+E               actor->targetY = selectedActor->groundHeight;
+E               actor->targetZ = selectedActor->z.fixed;
+E               dx = actor->x.fixed - selectedActor->x.fixed;
+E               if (dx < 0) {
+E                 dx = selectedActor->x.fixed - actor->x.fixed;
+E               }
+E               dz = actor->z.fixed - selectedActor->z.fixed;
+E               if (dx + (dz >= 0 ? actor->z.fixed - selectedActor->z.fixed
+E                                 : selectedActor->z.fixed - actor->z.fixed) <
+E                   PIXELS(8)) {
+E                 struct FieldWork *work = gFieldWork;
+E           
+E                 if (selectedActor->motionFlags != 0) {
+E                   work->raisedTrigger = RAISED_CHASING_SANDSTORM_CATCHES;
+E                 }
+E                 actor->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+E                 actor->targetX = selectedActor->x.fixed;
+E                 actor->targetY = selectedActor->y.fixed;
+E                 actor->targetZ = selectedActor->z.fixed;
+E               }
+E             }
+E             // Sand every eight frames, with a random spin.
+E             sparkFrame = gFrameCount & 7;
+E             if (sparkFrame == 0) {
+E               options.startScaleX = 4 * Q16_ONE / 5;
+E               options.startScaleY = 4 * Q16_ONE / 5;
+E               options.spin = ((u32)(Import_RandomNext() << 12) >> 16) + 0xf800;
+E               FieldEffect_Spawn(actor->x.fixed, actor->y.fixed, actor->z.fixed, 0,
+E                                 sparkFrame, sparkFrame,
+E                                 EFFECT_USE_SPIN | EFFECT_USE_START_SCALE |
+E                                     EFFECT_SCRIPT_MEDIUM,
+E                                 &options);
+E             }
+E             return 1;
+E           }
+E           
+E           /// In SuhallaDesertSouth, until the chasing storm has been doused: it
+E           /// appears behind the party and gives chase.
+E           static void SuhallaDesert_StormGivesChase(void) {
+E             if (GameFlag_Get(FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_DOUSED) == 0) {
+E               GameFlag_Set(FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_SET_OFF);
+E               Actor_SetPosition(ACTOR_CHASING_SANDSTORM, PIXELS(120), PIXELS(824));
+E               Actor_SetScript(ACTOR_CHASING_SANDSTORM, gSuhallaDesertChaseScript);
+E             }
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), Douse cast at the storm that caught the leader:
+E           /// sets the Psynergy effect's child option, so that Douse's orb rises to 80
+E           /// pixels above the storm rather than 32 and rains on it from above
+E           /// (FieldPsynergy_Douse).
+E           static void SuhallaDesert_DouseCastAtStorm(void) {
+E             u8 *state = gFieldEffectWork;
+E             ((struct FieldEffectWork *)state)->childOption = 1;
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), Douse stops the storm that caught the leader:
+E           /// it is doused for good, and the monster in it attacks.
+E           /// SceneId_SuhallaDesertSouth's fourth and chasing storms hold other monsters.
+E           static void SuhallaDesert_DouseStorm(s32 unused, s32 stormId) {
+E             struct SaveBlock *state;
+E           
+E             // The storm no longer carries the party away.
+E             if (gFieldWork->raisedTrigger == RAISED_SANDSTORM_CARRIES_PARTY_AWAY) {
+E               gFieldWork->raisedTrigger = 0;
+E             }
+E             GameFlag_Clear(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM);
+E             if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertNorth) {
+E               GameFlag_Set((stormId + FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED -
+E                             ACTOR_FIRST_SANDSTORM));
+E             } else {
+E               if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+E                 GameFlag_Set((stormId + FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED -
+E                               ACTOR_FIRST_SANDSTORM));
+E               }
+E             }
+E             FieldGameFlag_SetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT, 0);
+E             Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED, 5);
+E             Battle_SetType(BATTLE_TYPE_SCRIPTED);
+E             state = &gSaveBlock;
+E             if (state->sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+E               if (stormId == ACTOR_FOURTH_SANDSTORM) {
+E                 Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED, 7);
+E               } else {
+E                 if (stormId == ACTOR_CHASING_SANDSTORM) {
+E                   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED, 6);
+E                   Actor_Stop(ACTOR_CHASING_SANDSTORM);
+E                   Import_ActorSetPosition(ACTOR_CHASING_SANDSTORM, 0, 0);
+E                 }
+E               }
+E             }
+E             Actor_GetById(gSaveBlock.leaderActorId)->motionFlags =
+E                 ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+E           }
+E           
+E           /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+E           /// SceneId_SuhallaDesertSouth), the spinning runs out (event 99): the storm
+E           /// rises into the sky with the party, the screen closes, and the party lands
+E           /// falling (FLAG_ARRIVE_FALLING) on the World Map outside Suhalla, or where the
+E           /// second scene's fourth storm drops it.
+E           static void SuhallaDesert_StormCarriesPartyAway(void) {
+E             s32 stormId;
+E             struct Actor *selectedActor;
+E             struct Actor *storm;
+E             s32 frame;
+E           
+E             stormId = FieldGameFlag_GetByte(FLAG_SUHALLA_DESERT_CATCHING_SANDSTORM);
+E             selectedActor = Actor_GetById(gSaveBlock.leaderActorId);
+E             storm = Actor_GetById(stormId);
+E             Event_Start();
+E             FieldCamera_MoveTo(-1, -1, -1, 0);
+E             Sound_PlaySong(SE_GUSH);
+E             // BUG: the native passes an actor id where the sprite helper needs a pointer.
+E           #ifdef BUGFIX
+E             Actor_SetSpriteFlags(selectedActor, 0);
+E           #else
+E             Actor_SetSpriteFlags((struct Actor *)gSaveBlock.leaderActorId, 0);
+E           #endif
+E             storm->motionFlags = 0;
+E             selectedActor->motionFlags = 0;
+E             selectedActor->velocityY = 0;
+E             selectedActor->frozen = 1;
+E             storm->frozen = 1;
+E             // Both rise faster and faster for a second.
+E             for (frame = 0; frame < 60; frame++) {
+E               selectedActor->velocityY += PIXELS(1) / 5;
+E               storm->velocityY += PIXELS(1) / 5;
+E               WaitFrames(1);
+E             }
+E             Event_FinishScreenTransition();
+E             Event_WaitTransitionFrames();
+E             Event_End();
+E             GameFlag_Set(FLAG_ARRIVE_FALLING);
+E             if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth &&
+E                 FieldGameFlag_GetByte(FLAG_SUHALLA_DESERT_CATCHING_SANDSTORM) ==
+E                     ACTOR_FOURTH_SANDSTORM) {
+E               Event_SetDestination((s32)&SceneId_WorldMap,
+E                                    WORLD_MAP_FROM_SUHALLA_DESERT_SANDSTORM);
+E             } else {
+E               Event_SetDestination((s32)&SceneId_WorldMap, WORLD_MAP_FROM_SUHALLA);
+E             }
+E           }
+E           
+E           /// While Reveal lasts: one palette color pulses, brightening and dimming over
+E           /// 64 frames.
+E           static void SuhallaDesert_PulseRevealPalette(void) {
+E             u16 brightnessFrame = gFrameCount & 63;
+E             s32 color;
+E           
+E             if (brightnessFrame > 31)
+E               brightnessFrame = 64 - brightnessFrame;
+E             color = (brightnessFrame >> 1) + 7;
+E             color |= (color << 10) | (color << 5);
+E             SUHALLA_REVEAL_PALETTE_COLOR = ((u32)color << 16) >> 16;
+E           }
+E           
+E           // Native event return forms: see MATCHING.md.
+E           #ifdef UBFIX
+E           /// Reveal wears off, and what it showed is hidden again. It runs as Reveal
+E           /// ends and whenever a scene is entered, and only in SuhallaDesertSouth does it
+E           /// hide what Reveal showed and put back the pulsing color.
+E           static void SuhallaDesert_RevealEnds(void) {
+E           #else
+E           /// Reveal wears off, and what it showed is hidden again. It runs as Reveal
+E           /// ends and whenever a scene is entered, and only in SuhallaDesertSouth does it
+E           /// hide what Reveal showed and put back the pulsing color.
+E           static s32 SuhallaDesert_RevealEnds(void) {
+E             s32 removalResult;
+E           #endif
+E             if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+E               Actor_GetById(ACTOR_REVEALED_PILLAR)->priorityFlags =
+E                   ACTOR_PRIORITY_UNDERFOOT;
+E               Actor_GetById(ACTOR_REVEALED_PILLAR)->motionFlags =
+E                   ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+E               Actor_SetPosition(ACTOR_REVEALED_PILLAR, 0, 0);
+E               MapGrid_CopyCellAttributes(16, 44, 1, 1, 15, 44);
+E               TreasureSpot_SetPosition(TREASURE_SPOT_PSYNERGY_STONE, 0, 0);
+E               MapGrid_CopyCellAttributes(12, 71, 1, 1, 127, 127);
+E               MapGrid_CopyCellAttributes(11, 71, 1, 1, 12, 71);
+E           #ifdef UBFIX
+E               Task_Remove(SuhallaDesert_PulseRevealPalette);
+E           #else
+E               removalResult = Task_Remove(SuhallaDesert_PulseRevealPalette);
+E           #endif
+E               Io_Write16(sSuhallaDesertSavedColor, &SUHALLA_REVEAL_PALETTE_COLOR);
+E           #ifndef UBFIX
+E               return removalResult;
+E           #endif
+E             }
+E           }
+E           
+E           #ifdef UBFIX
+E           /// Reveal shows a hidden stone pillar in the desert's south. In
+E           /// SuhallaDesertSouth the stone pillar appears at 248, 712, map cells and the
+E           /// Psynergy Stone's map object change, and a palette color pulses.
+E           static void SuhallaDesert_RevealStarts(void) {
+E           #else
+E           /// Reveal shows a hidden stone pillar in the desert's south. In
+E           /// SuhallaDesertSouth the stone pillar appears at 248, 712, map cells and the
+E           /// Psynergy Stone's map object change, and a palette color pulses.
+E           static s32 SuhallaDesert_RevealStarts(void) {
+E           #endif
+E             if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+E               Actor_GetById(ACTOR_REVEALED_PILLAR)->priorityFlags =
+E                   ACTOR_PRIORITY_UNDERFOOT;
+E               Actor_GetById(ACTOR_REVEALED_PILLAR)->motionFlags = 0;
+E               Actor_SetPosition(ACTOR_REVEALED_PILLAR, PIXELS(248), PIXELS(712));
+E               MapGrid_CopyCellAttributes(31, 95, 1, 1, 15, 44);
+E               TreasureSpot_SetPosition(TREASURE_SPOT_PSYNERGY_STONE, -1, -1);
+E               TreasureSpot_MoveLeaderAway();
+E               MapGrid_CopyCellAttributes(127, 127, 1, 1, 12, 71);
+E           #ifdef UBFIX
+E               Task_AddFrame(SuhallaDesert_PulseRevealPalette, TASK_PASS_FRAME);
+E           #else
+E               return Task_AddFrame(SuhallaDesert_PulseRevealPalette, TASK_PASS_FRAME);
+E           #endif
+E             }
+E           }
+E           
+E           /// The third scene's exits, or the storms, Iodem, treasure and Reveal of the
+E           /// first two.
+E           const struct Trigger *Scene_GetTriggers(void) {
+E             if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryExterior) return sObservatoryExteriorTriggers;
+E             if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall) return sObservatoryHallTriggers;
+E             if (gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) return sObservatorySummitTriggers;
+E             if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryAscent) return sObservatoryAscentTriggers;
+E             if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertCaves) {
+E               return gSuhallaDesertCavesTriggers;
+E             }
+E             return gSuhallaDesertTriggersOther;
+E           }
+E           
+E           /// Sets a scene up as the party enters: a capture goes on spinning, Reveal's
+E           /// color is saved, and the first two scenes set up their storms.
+E           /// Heart's next message, shown with her own mugshot.
+E           static void SuhallaDesert_HeartSays(void) {
+E             GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+E             Event_ShowMessageThenWait(ACTOR_DESERT_HEART, 0, 20);
+E             Portrait_CloseWindow(0);
+E             GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+E             // Whoever spoke before her must not leave a mugshot up.
+E             Portrait_CloseWindow(0);
+E             Portrait_CloseWindow(1);
+E           }
+E           
+E           // Optional contact near Heart's existing challenge, not part of the Iodem route.
+E           static void SuhallaDesert_JezeraHeartExchange(void) {
+E             if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+E                 !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+E                 !GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
+E                 GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+E                 GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) ||
+E                 !Actor_GetById(ACTOR_DESERT_HEART) || !Actor_GetById(ACTOR_DESERT_BURGUNDY))
+E               return;
+E             Event_Start();
+E             FieldCamera_MoveWithinMapBounds(PIXELS(440), -1, PIXELS(1200), 1);
+E             FieldCamera_WaitForArrival();
+E             Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+E             Event_SetMessageId(MsgJezeraHeartHeart);
+E             GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+E             Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E             Portrait_CloseWindow(0);
+E             Portrait_CloseWindow(1);
+E             GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+E             Actor_FaceActor(ACTOR_DESERT_BURGUNDY, ACTOR_DESERT_HEART, 8);
+E             Event_SetMessageId(MsgJezeraHeartJezera);
+E             Event_ShowMessageAndWait(ACTOR_DESERT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E             Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_DESERT_BURGUNDY, 8);
+E             Event_SetMessageId(MsgJezeraHeartRetort);
+E             GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+E             Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E             Portrait_CloseWindow(0);
+E             Portrait_CloseWindow(1);
+E             GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+E             Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 8);
+E             if (GameFlag_Get(FLAG_JEZERA_EMPYROR_XIAN_MET)) {
+E               Event_SetMessageId(MsgJezeraEmpyrorHeartRecall);
+E               Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E               Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+E               Event_SetMessageId(MsgJezeraEmpyrorHeartAnswer);
+E               GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+E               Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E               Portrait_CloseWindow(0);
+E               Portrait_CloseWindow(1);
+E               GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+E             }
+E             Event_SetMessageId(MsgJezeraHeartIsaac);
+E             Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E             Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+E             Event_SetMessageId(MsgJezeraHeartHeartReply);
+E             GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+E             Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E             Portrait_CloseWindow(0);
+E             Portrait_CloseWindow(1);
+E             GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+E             Actor_FaceActor(ACTOR_DESERT_BURGUNDY, ACTOR_DESERT_HEART, 8);
+E             Event_SetMessageId(MsgJezeraHeartJezeraReply);
+E             Event_ShowMessageAndWait(ACTOR_DESERT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E             Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_BURGUNDY, 8);
+E             Event_SetMessageId(MsgJezeraHeartIsaacReply);
+E             Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E             Actor_FaceDirection(ACTOR_DESERT_BURGUNDY, FACING_EAST, 12);
+E             FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+E             GameFlag_Set(FLAG_JEZERA_HEART_DESERT_MET);
+E             Actor_ConfigureSpriteColor(ACTOR_DESERT_BURGUNDY, SPRITE_COLOR_HIDDEN);
+E             Actor_SetPosition(ACTOR_DESERT_BURGUNDY, PIXELS(-64), PIXELS(-64));
+E             Event_End();
+E           }
+E           
+E           /// Heart recognizes Matthew in Isaac's face. Her defeat by Matthew taught her
+E           /// not to hold back her Dark Adept abilities; this encounter tests that resolve.
+E           static void SuhallaDesert_TalkToHeart(void) {
+E             s16 oldSpecial, oldMusic;
+E             s32 recognized;
+E             if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+E                 !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+E                 !Actor_GetById(ACTOR_DESERT_HEART) || gFieldWork->encounter != 0 ||
+E                 gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE))
+E               return;
+E             Event_Start();
+E             GameFlag_Set(FLAG_DARK_HEART_MET);
+E             Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);
+E             // Earlier introductions and the Rift establish a personal history.
+E             recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+E                 GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
+E             if (recognized) {
+E               Event_SetMessageId(MsgWeyardHeartDesertReunion);
+E               SuhallaDesert_HeartSays();
+E               Event_SetMessageId(MsgWeyardHeartDesertReunionIsaac);
+E               Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E               Event_SetMessageId(MsgWeyardHeartDesertReunionFear);
+E               SuhallaDesert_HeartSays();
+E               SuhallaDesert_HeartSays();
+E               SuhallaDesert_HeartSays();
+E             } else {
+E               // The brief road contact need not have included a personal introduction.
+E               Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ?
+E                   MsgWeyardHeartDesertRoadAgain : MsgDarkHeartShock);
+E               SuhallaDesert_HeartSays();
+E               Event_SetMessageId(MsgDarkHeartIsaacName);
+E               Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E               Event_SetMessageId(MsgDarkHeartSameFace);
+E               SuhallaDesert_HeartSays();
+E               SuhallaDesert_HeartSays();
+E               SuhallaDesert_HeartSays();
+E             }
+E             if (GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET)) {
+E               Event_SetMessageId(MsgJezeraHeartRecall);
+E               Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E               Event_SetMessageId(MsgJezeraHeartAnswer);
+E               GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+E               Event_ShowMessageThenWait(ACTOR_DESERT_HEART, 0, 20);
+E               Portrait_CloseWindow(0);
+E               Portrait_CloseWindow(1);
+E               GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+E             }
+E             if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
+E               Event_SetMessageId(MsgWeyardPairKalayDesertRecall);
+E               Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E               if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+E                 Event_SetMessageId(MsgWeyardHeartSurveyPressure);
+E                 SuhallaDesert_HeartSays();
+E               }
+E             } else if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+E               Event_SetMessageId(MsgWeyardHeartIsaacMap);
+E               Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E             }
+E             if (GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY)) {
+E               Event_SetMessageId(MsgWeyardTunnelDesertHeart);
+E               SuhallaDesert_HeartSays();
+E             } else if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+E               Event_SetMessageId(MsgWeyardSurveyDesertHeart);
+E               SuhallaDesert_HeartSays();
+E             }
+E             if (GameFlag_Get(FLAG_WEYARD_TUNNEL_DISTURBANCE)) {
+E               Event_SetMessageId(MsgWeyardDisturbanceIsaac);
+E               Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+E               Event_SetMessageId(MsgWeyardDisturbanceHeartAnswer);
+E               SuhallaDesert_HeartSays();
+E             }
+
+tools/qa/test_round374_heart_choice.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass384_survey_evidence.py::SurveyEvidence::test_disclosure_requires_affirmative_choice - ValueError: substring not found
+FAILED tools/qa/test_round368_heart_kegare.py::test_original_independent_routes - AssertionError: assert 'static void ...t_End();\n}\n' == 'static void ...t_End();\n}\n'
+  
+  Skipping 4686 identical leading characters in diff, use -v to show
+  - D_KEGARE, 184, 184);
+  ?           ^^^
+  + D_KEGARE, 72, 184);
+  ?           ^^
+        Event_WaitFrames(10);
+  -     FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+      }
+      GameFlag_Set(FLAG_KEGARE_SUHALLA_MET);
+      Actor_ReleaseById(ACTOR_WEYARD_KEGARE);
+      gSuhallaActorTemplatesLater[ACTOR_WEYARD_KEGARE - ACTOR_FIRST_PLACED].condition = FLAG_KEGARE_SUHALLA_MET;
+  +   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+      Event_End();
+    }
+FAILED tools/qa/test_round368_heart_kegare.py::test_append_only - AssertionError: 6045
+FAILED tools/qa/test_round374_heart_choice.py::test_exact_append_and_flag_allocation - assert False
+ +  where False = <built-in method endswith of str object at 0x1a327230>('\nmsgctxt "MsgHeartConfidenceKeptRecall"\nmsgid "13672"\nmsgstr "You kept our little\\nsecret. Very well.\\nThe lower...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n')
+ +    where <built-in method endswith of str object at 0x1a327230> = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...After"\nmsgid "13690"\nmsgstr "He\'s out of this ward.\\nI just hope he makes it\\npast the lower guards.{end_wait}"\n'.endswith
+ +      where '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...After"\nmsgid "13690"\nmsgstr "He\'s out of this ward.\\nI just hope he makes it\\npast the lower guards.{end_wait}"\n' = read_text()
+ +        where read_text = (PosixPath('/mnt/data/recovery/ashfall') / 'games/tbs/text/en.po').read_text
+FAILED tools/qa/test_round374_heart_choice.py::test_native_route_dispatch_exhaustive - assert '/// @file\n/...ays();\n  }\n' == '/// @file\n/...ays();\n  }\n'
+  
+  Skipping 4042 identical leading characters in diff, use -v to show
+  + #include "map_grid_scroll.h"
+  + #include "ashfall_day_night.h"
+    #include "fixed_math.h"
+    #include "unit/window/window.h"
+    #include "event_inline.h"
+    #include "heart_campaign.h"
+    
+    /// Storms doused in the first and second scenes, one flag per storm from the
+    /// first; each storm stays away once doused.
+    enum {
+      /// The first scene's storms, five from this one.
+      /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+      FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED = FLAG_AREA_TEMP_01,
+      /// The second scene's storms, five from this one.
+      /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+      FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED = FLAG_AREA_TEMP_11,
+      /// A storm has risen: the sand haze stays faded in.
+      /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+      FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN = FLAG_AREA_TEMP_40,
+      /// The Psynergy Stone has been found, an area flag.
+      /// ★ Named from the game: "a Psynergy Stone" (MsgGotPsynergyStone)
+      FLAG_SUHALLA_DESERT_PSYNERGY_STONE = FLAG_AREA_TEMP_51
+    };
+    
+    /// The actors, numbering the actor template rows of the first two
+    /// scenes from ACTOR_FIRST_PLACED; the third scene places none.
+    enum {
+      /// The storms, five in each scene.
+      /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+      ACTOR_FIRST_SANDSTORM = ACTOR_FIRST_PLACED,
+      /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+      ACTOR_FOURTH_SANDSTORM = ACTOR_FIRST_SANDSTORM + 3,
+      /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+      ACTOR_LAST_SANDSTORM = ACTOR_FIRST_SANDSTORM + 4,
+      /// In the second scene the last storm gives chase.
+      /// ★ Named from the game: "A sandstorm!" (MsgSuhallaSandstorm)
+      ACTOR_CHASING_SANDSTORM = ACTOR_LAST_SANDSTORM,
+      /// Iodem, who steps out of the party to talk and then rejoins it.
+      /// ★ Named from the game: "Iodem..." (MsgSuhallaIodem)
+      ACTOR_IODEM,
+      /// In the second scene, seen only while Reveal lasts, drawn as Goma Cave's
+      /// stone pillars.
+      /// ★ Named from what the player sees: its sprite, SPRITE_STONE_PILLAR, a
+      /// stone pillar (its render)
+      ACTOR_REVEALED_PILLAR,
+      /// In the second scene, the Mars Djinni.
+      /// ★ Named from the game: "Flash" (MsgDjinnName)
+      ACTOR_FLASH,
+      ACTOR_DESERT_HEART,
+      ACTOR_OBSERVATORY_MARKER,
+      ACTOR_DESERT_BURGUNDY
+    };
+    
+    enum { SUHALLA_FROM_HEART_BATTLE = 5, HEART_X = 424, HEART_Z = 1176,
+           HEART_RETURN_Z = 1192 };
+    
+    /// Frames a caught party spins before the storm carries it away.
+    enum { SANDSTORM_CAPTURE_FRAMES = 180 };
+    
+    /// The treasure spot of SuhallaDesertSouth's hidden Psynergy Stone, whose
+    /// search row finds the stone (FIND_PSYNERGY_STONE). Its actor stands in
+    /// its cell only while Reveal lasts (SuhallaDesert_RevealStarts moves it to the
+    /// cell's centre) and is moved off the map as Reveal ends.
+    enum { TREASURE_SPOT_PSYNERGY_STONE = 100 };
+    
+    /// The events the storms raise: the spinning has run out, or the chasing storm
+    /// has reached the moving leader.
+    enum {
+      RAISED_CHASING_SANDSTORM_CATCHES = 55,
+      RAISED_SANDSTORM_CARRIES_PARTY_AWAY = 99
+    };
+    
+    /// The sand haze: BG1 blended over every layer, its weight rising from 0 to
+    /// 16 as the first storm rises.
+    #define SUHALLA_DESERT_HAZE_BLEND                                              \
+      (BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL)
+    
+    static void SuhallaDesert_SetUpFirstMapStorms(void);
+    static void SuhallaDesert_SetUpSecondMapStorms(void);
+    
+    static u16 sSuhallaDesertSavedColor;
+    
+    #define SUHALLA_REVEAL_PALETTE_COLOR (*(volatile u16 *)0x0500019e)
+    
+    #include "common/effect_create.h"
+    #include "common/effect_spawn.h"
+    
+    /// The first sandstorm (ACTOR_FIRST_SANDSTORM) has risen on this visit; the
+    /// four flags after it are the next four sandstorms'.
+    /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+    /// gets caught in one and gets injured."
+    /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+    #define FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN FLAG_SCENE_TEMP_06
+    /// The second sandstorm has risen on this visit.
+    /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+    /// gets caught in one and gets injured."
+    /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+    #define FLAG_SUHALLA_DESERT_SECOND_SANDSTORM_RISEN FLAG_SCENE_TEMP_07
+    /// The third sandstorm has risen on this visit.
+    /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+    /// gets caught in one and gets injured."
+    /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+    #define FLAG_SUHALLA_DESERT_THIRD_SANDSTORM_RISEN FLAG_SCENE_TEMP_08
+    /// The fourth sandstorm (ACTOR_FOURTH_SANDSTORM) has risen on this visit.
+    /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+    /// gets caught in one and gets injured."
+    /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+    #define FLAG_SUHALLA_DESERT_FOURTH_SANDSTORM_RISEN FLAG_SCENE_TEMP_09
+    /// The fifth sandstorm (ACTOR_LAST_SANDSTORM) has risen on this visit.
+    /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+    /// gets caught in one and gets injured."
+    /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+    #define FLAG_SUHALLA_DESERT_FIFTH_SANDSTORM_RISEN FLAG_SCENE_TEMP_0A
+    /// In SuhallaDesertSouth, the sandstorm that gives chase has set off after the
+    /// leader.
+    /// ★ Named from the game: "The sandstorms suddenly increased... I hope no one
+    /// gets caught in one and gets injured."
+    /// (MsgSuhallaTheSandstormsSuddenlyIncreasedIHope)
+    #define FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_SET_OFF FLAG_SCENE_TEMP_0E
+    /// A sandstorm has caught the leader and lifts the party, and Douse can put it
+    /// out.
+    /// ★ Named from the game: "For some reason, anyone who gets caught in a
+    /// sandstorm winds up here." (MsgSuhallaInteriorsForSomeReasonAnyoneWhoGets)
+    #define FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM FLAG_SCENE_TEMP_0F
+    /// A byte flag: the frames left before the sandstorm that caught the leader
+    /// carries the party away.
+    /// ★ Named from the game: "For some reason, anyone who gets caught in a
+    /// sandstorm winds up here." (MsgSuhallaInteriorsForSomeReasonAnyoneWhoGets)
+    #define FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT FLAG_SCENE_TEMP_10
+    /// A byte flag: the actor id of the sandstorm that caught the leader.
+    /// ★ Named from the game: "For some reason, anyone who gets caught in a
+    /// sandstorm winds up here." (MsgSuhallaInteriorsForSomeReasonAnyoneWhoGets)
+    #define FLAG_SUHALLA_DESERT_CATCHING_SANDSTORM FLAG_SCENE_TEMP_18
+    
+    void Scene_QueueMusic(s32 cue);
+    
+    /// In SuhallaDesertSouth, talking to Flash, a Mars Djinni, starts its battle.
+    static void SuhallaDesert_FightFlash(void) {
+      Field_RequestDjinnBattle(ACTOR_FLASH, DJINNI_FLASH);
+    }
+    
+    /// A storm's actor template script: clears its sprite and collision
+    /// flags.
+    static s32
+    SuhallaDesert_ClearActorSpriteAndCollisionFlags(struct Actor *interpreter) {
+      struct Actor *actor = interpreter;
+      Actor_SetSpriteFlags(actor, 0);
+      actor->collisionFlags = 0;
+      return 0;
+    }
+    
+    /// A storm's actor template script: toggles its single-sprite storage.
+    static s32 SuhallaDesert_ToggleActorActive(struct Actor *interpreter) {
+      struct Actor *actor = interpreter;
+      actor->spriteStorageKind ^= 1;
+      return 1;
+    }
+    
+    #include "observatory_desert.inc"
+    
+    const struct SceneEntrance *Scene_GetEntrances(void) {
+      s16 selector = gSaveBlock.sceneId;
+    
+      if (selector == (s32)&SceneId_ObservatoryExterior) return sObservatoryExteriorEntrances;
+      if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallEntrances;
+      if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitEntrances;
+      if (selector == (s32)&SceneId_ObservatoryAscent) return sObservatoryAscentEntrances;
+      if (selector == (s32)&SceneId_SuhallaDesertNorth) {
+        return gSuhallaDesertNorthEntrances;
+      }
+      if (selector == (s32)&SceneId_SuhallaDesertSouth) {
+        return gSuhallaDesertSouthEntrances;
+      }
+      if (selector == (s32)&SceneId_SuhallaDesertCaves) {
+        return gSuhallaDesertCavesEntrances;
+      }
+      return gSuhallaDesertEntrancesOther;
+    }
+    
+    const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }
+    
+    /// Where each exit of the three scenes leads.
+    const u32 *Scene_GetExits(void) { return gSuhallaDesertExits; }
+    
+    /// The storms, Iodem, and in the second scene Flash and what Reveal shows.
+    const struct ActorTemplate *Scene_GetActorTemplates(void) {
+      s16 selector = gSaveBlock.sceneId;
+      if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallActors;
+      if (selector == (s32)&SceneId_ObservatorySummit ||
+          selector == (s32)&SceneId_ObservatoryAscent ||
+          selector == (s32)&SceneId_ObservatoryExterior) return sObservatorySummitActors;
+    
+      if (selector == (s32)&SceneId_SuhallaDesertNorth) {
+        return gSuhallaDesertNorthActorTemplates;
+      }
+      if (selector == (s32)&SceneId_SuhallaDesertSouth) {
+        return gSuhallaDesertSouthActorTemplates;
+      }
+      if (selector == (s32)&SceneId_SuhallaDesertCaves) {
+        return gSuhallaDesertCavesActorTemplates;
+      }
+      return gSuhallaDesertActorTemplatesOther;
+    }
+    
+    /// Each frame while caught: spins the leader, and counts down to raising event
+    /// 99, the storm carrying the party away.
+    static void SuhallaDesert_UpdateCaptureTimer(void) {
+      struct Actor *selectedActor;
+      struct FieldWork *requests;
+      s32 remainingFrames;
+    
+      selectedActor = Actor_GetById(gSaveBlock.leaderActorId);
+      requests = gFieldWork;
+      selectedActor->facing = (gFrameCount << 12);
+    
+      remainingFrames =
+          FieldGameFlag_GetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT);
+      if (remainingFrames != 0) {
+        if (remainingFrames == 1) {
+          requests->raisedTrigger = RAISED_SANDSTORM_CARRIES_PARTY_AWAY;
+        } else if (GameFlag_Get(FLAG_MENU_OPEN) == 0) {
+          remainingFrames -= 1;
+        }
+      }
+      FieldGameFlag_SetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT,
+                            remainingFrames);
+    }
+    
+    /// The leader walks into a storm: drawn to its centre and lifted, the party
+    /// spins until Douse stops the storm or it carries them away.
+    static void SuhallaDesert_CatchInStorm(s32 stormId) {
+      s32 stormIdCopy;
+      s32 captureActive;
+      struct Actor *selectedActor;
+      struct Actor *storm;
+      s32 leaderActorId;
+    
+      // The event-selected actor is pulled toward the storm before being
+      // lifted.
+      leaderActorId = gSaveBlock.leaderActorId;
+      stormIdCopy = stormId;
+      selectedActor = Actor_GetById(leaderActorId);
+      Actor_Get(stormIdCopy);
+      captureActive = Event_GetFlag(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM);
+      if (captureActive == 0) {
+        Event_Start();
+        Actor_SetAttachedEffect(leaderActorId,
+                                ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ATTACH);
+        Import_ActorSetAnimation(leaderActorId, ANIM_LEADER_LOOK_AROUND);
+        storm = Actor_GetById(stormIdCopy);
+        if (storm != 0) {
+          Actor_SetDestination(leaderActorId, storm->x.part.pixel,
+                               storm->z.part.pixel);
+        }
+        Actor_WaitForMoveById(leaderActorId);
+        // Start the capture countdown once the approach finishes.
+        Event_PlaySong(SE_SANDSTORM);
+        Task_AddFrame(SuhallaDesert_UpdateCaptureTimer, TASK_PASS_FRAME);
+        selectedActor->motionFlags = captureActive;
+        FieldActor_SetMoveTarget(selectedActor, selectedActor->x.fixed,
+                                 selectedActor->y.fixed + PIXELS(32),
+                                 selectedActor->z.fixed);
+        Actor_WaitForMoveById(leaderActorId);
+        selectedActor->velocityY = captureActive;
+        selectedActor->motionFlags = ACTOR_FLOATS;
+        gSaveBlock.movementMode = LEADER_MOVEMENT_AIRBORNE;
+        GameFlag_Set(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM);
+        FieldGameFlag_SetByte(FLAG_SUHALLA_DESERT_CATCHING_SANDSTORM, stormIdCopy);
+        FieldGameFlag_SetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT,
+                              SANDSTORM_CAPTURE_FRAMES);
+        Event_End();
+        gFieldWork->encounter = 0; // drop any battle this step rolled
+      }
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), the leader walks into the scene's first storm
+    /// (metatile behavior 41 or 51).
+    static void SuhallaDesert_CaughtByFirstStorm(void) {
+      SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM);
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), the leader walks into the second storm
+    /// (metatile behavior 42 or 52).
+    static void SuhallaDesert_CaughtBySecondStorm(void) {
+      SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM + 1);
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), the leader walks into the third storm (metatile
+    /// behavior 43 or 53).
+    static void SuhallaDesert_CaughtByThirdStorm(void) {
+      SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM + 2);
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), the leader walks into the fourth storm
+    /// (metatile behavior 44 or 54).
+    static void SuhallaDesert_CaughtByFourthStorm(void) {
+      SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM + 3);
+    }
+    
+    /// The fifth storm catches the leader. In SuhallaDesertNorth the leader walks
+    /// into it (metatile behavior 45); in SuhallaDesertSouth it's the chasing
+    /// storm, which reaches the moving leader (event 55).
+    static void SuhallaDesert_CaughtByFifthStorm(void) {
+      SuhallaDesert_CatchInStorm(ACTOR_FIRST_SANDSTORM + 4);
+    }
+    
+    /// As the party nears a storm it rises, growing to full size with the sand
+    /// haze fading in the first time. The first time a storm rises with Iodem in
+    /// the party, he steps out and warns of the sandstorms: "If we don't get past
+    /// here, we'll never make it to Babi Lighthouse."
+    static void SuhallaDesert_RaiseStorm(s32 stormId) {
+      s32 frame;
+      s32 nextFrame;
+      s32 stormIdCopy;
+      s32 leaderX;
+      s32 leaderZ;
+      struct Actor *storm;
+      s32 appearanceRestored;
+      struct Actor *selectedActor;
+      struct Actor *leader;
+    
+      stormIdCopy = stormId;
+      selectedActor = Actor_GetById(gSaveBlock.leaderActorId);
+      storm = Actor_GetById(stormIdCopy);
+      appearanceRestored = GameFlag_Get(FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN);
+      leaderX = selectedActor->x.part.pixel;
+      leaderZ = selectedActor->z.part.pixel;
+      Event_Start();
+      Sound_PlaySong(SE_SANDSTORM);
+      // Grow over 16 frames and, the first time, fade the haze in with it.
+      frame = 0;
+      do {
+        storm->scaleX = ((frame << 11) + 0x800);
+        storm->scaleY = ((frame << 12) + 0x1000);
+        if (appearanceRestored == 0) {
+          nextFrame = frame + 1;
+          IO_WRITE_QUEUE_PUSH((u32)&REG_BLDALPHA,
+                              BLEND_ALPHA(nextFrame, 16 - nextFrame), IO_WRITE_16);
+        } else {
+          nextFrame = frame + 1;
+        }
+        WaitFrames(1);
+        frame = nextFrame;
+      } while (frame <= 15);
+      GameFlag_Set((FLAG_SUHALLA_DESERT_FIRST_SANDSTORM_RISEN -
+                    ACTOR_FIRST_SANDSTORM + stormIdCopy));
+      GameFlag_Set(FLAG_SUHALLA_DESERT_SANDSTORMS_RISEN);
+      // XXX (no evidence): what flag 0x1b7 holds; nothing else in the game sets
+      // or reads it, so the test always passes.
+      if (GameFlag_Get(FLAG_IODEM_FOLLOWING_PARTY) != 0 &&
+          Event_GetFlag(FLAG_SUHALLA_DESERT_IODEM_WARNED) == 0) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_IODEM_WARNED);
+        Actor_SetSpeed(ACTOR_IODEM, PIXELS(1), PIXELS(1) / 2);
+        Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(3) / 2, PIXELS(3) / 4);
+        leader = Actor_GetById(ACTOR_PARTY_LEADER);
+        if ((s32)leader != 0) {
+          Import_ActorSetPosition(ACTOR_IODEM, leader->x.fixed, leader->z.fixed);
+        }
+    #ifdef BUGFIX
+        Actor_FaceDirection(ACTOR_IODEM, FACING_SOUTH, 0);
+    #else
+        // BUG: a heading where Actor_FaceActor takes an actor id.
+        Actor_FaceActor(ACTOR_IODEM, FACING_SOUTH, 0);
+    #endif
+        Actor_GetById(ACTOR_IODEM)->steeringFlags &= ~ACTOR_FACES_MOTION;
+        Actor_ResetAndSetPositionInMode2(ACTOR_IODEM, leaderX, (leaderZ - 16));
+        Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags &= ~ACTOR_FACES_MOTION;
+        Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, (leaderX + 8),
+                                  (leaderZ - 40));
+        Event_WaitFrames(1);
+        Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags |= ACTOR_FACES_MOTION;
+        Import_ActorSetAnimation(ACTOR_IODEM, ANIM_STAND);
+        Actor_ArmCallback(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
+        Event_SetMessageId(MsgSuhallaSandstorm);
+        Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_LIGHT_BULB, 60);
+        Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+        Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_WINCE, 60);
+        Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+        Actor_FaceDirection(ACTOR_IODEM, FACING_SOUTHEAST, 0);
+        Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
+        Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+        Event_WaitFrames(10);
+        Actor_FaceDirection(ACTOR_IODEM, FACING_NORTH, 30);
+        Actor_RunRepeatedMotion(ACTOR_IODEM, 2);
+        Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+        Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
+        Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+        Actor_SetSpeed(ACTOR_IODEM, PIXELS(1), PIXELS(1) / 2);
+        Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
+        leader = Actor_GetById(ACTOR_PARTY_LEADER);
+        if ((s32)leader != 0) {
+          Actor_ResetAndSetPosition(ACTOR_IODEM, leader->x.part.pixel,
+                                    leader->z.part.pixel);
+        }
+        Actor_WaitForMoveById(ACTOR_IODEM);
+        Import_ActorSetPosition(ACTOR_IODEM, 0, 0);
+      }
+      Event_End();
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), the party nears the scene's first storm
+    /// (metatile behavior 61 or 71).
+    static void SuhallaDesert_FirstStormRises(void) {
+      SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM);
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), the party nears the second storm (metatile
+    /// behavior 62 or 72).
+    static void SuhallaDesert_SecondStormRises(void) {
+      SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM + 1);
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), the party nears the third storm (metatile
+    /// behavior 63 or 73).
+    static void SuhallaDesert_ThirdStormRises(void) {
+      SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM + 2);
+    }
+    
+    /// In SuhallaDesertNorth, the party nears the fourth storm (metatile behavior
+    /// 64).
+    static void SuhallaDesert_FourthStormRises(void) {
+      SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM + 3);
+    }
+    
+    /// In SuhallaDesertNorth, the party nears the fifth storm (metatile behavior
+    /// 65).
+    static void SuhallaDesert_FifthStormRises(void) {
+      SuhallaDesert_RaiseStorm(ACTOR_FIRST_SANDSTORM + 4);
+    }
+    
+    /// Iodem asks whether to search the desert for Sheba again or press on. It
+    /// plays in SuhallaDesertSouth, near its way out to the World Map (metatile
+    /// behavior 9), once Iodem has heard the wounded soldiers in Suhalla: he steps
+    /// out of the party. "Sheba is nowhere to be found. Should we search the desert
+    /// once more or press on to Lalivero?" Whatever the answer, Iodem decides to
+    /// head first for the guard gate ahead, Suhalla Gate, and leave Sheba to the
+    /// soldiers there, and rejoins the party. Sets
+    /// FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA.
+    static void SuhallaDesert_HeartSays(void);
+    
+    /* The original Sheba search remains the reason for crossing the desert.
+     * Heart interrupts Iodem's report from her existing position, then lets the
+     * party pass. The player can warn the soldiers without being forced to duel. */
+    static void SuhallaDesert_HeartRoadContact(void) {
+      if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+          !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+          GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+          GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ||
+          !Actor_GetById(ACTOR_DESERT_HEART))
+        return;
+      Actor_FaceActor(ACTOR_IODEM, ACTOR_DESERT_HEART, 0);
+      Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 0);
+      Event_SetMessageId(MsgWeyardHeartRoadContact);
+      SuhallaDesert_HeartSays();
+      Event_SetMessageId(MsgWeyardHeartRoadIodem);
+      Event_ShowMessageThenWait(ACTOR_IODEM, 0, 20);
+      Event_SetMessageId(MsgWeyardHeartRoadThreat);
+      SuhallaDesert_HeartSays();
+      Actor_FaceActor(ACTOR_IODEM, ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardHeartRoadWarnChoice);
+      FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        Event_SetMessageId(MsgWeyardHeartRoadWarnYes);
+        Event_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+        GameFlag_Set(FLAG_WEYARD_HEART_DESERT_WARN);
+      } else {
+        Event_SetMessageId(MsgWeyardHeartRoadWarnNo);
+        Event_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+      }
+      GameFlag_Set(FLAG_WEYARD_HEART_DESERT_CONTACT);
+    }
+    
+    static void SuhallaDesert_IodemAsksWhetherToPressOn(void) {
+      struct Actor *leader;
+    
+      if (GameFlag_Get(FLAG_IODEM_FOLLOWING_PARTY) != 0 &&
+          GameFlag_Get(0x1b7) == 0 &&
+          GameFlag_Get(FLAG_IODEM_MET_WOUNDED_SOLDIERS) != 0) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA);
+        Event_Start();
+        Event_SetMessageId(MsgSuhallaNowhereFound);
+        leader = Actor_Get(ACTOR_PARTY_LEADER);
+        if (leader != 0) {
+          Actor_SetPosition(ACTOR_IODEM, leader->x.fixed, leader->z.fixed);
+        }
+    #ifdef BUGFIX
+        Actor_FaceDirection(ACTOR_IODEM, FACING_NORTH, 0);
+    #else
+        // BUG: a heading where Actor_FaceActor takes an actor id.
+        Actor_FaceActor(ACTOR_IODEM, FACING_NORTH, 0);
+    #endif
+        Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 440, 1256);
+        Actor_FaceDirection(ACTOR_IODEM, FACING_SOUTH, 0);
+        Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 444, 1240);
+        Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
+        Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 30);
+        Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_SHAKE_HEAD);
+        Event_ShowMessage(ACTOR_IODEM, 0);
+        Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+        Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+        Event_ShowMessage(ACTOR_IODEM, 0);
+        Event_WaitFrames(30);
+        Actor_RunRepeatedMotion(ACTOR_IODEM, 2);
+        Event_ShowMessage(ACTOR_IODEM, 0);
+        Actor_FaceDirection(ACTOR_IODEM, FACING_NORTH, 30);
+        Event_AskYesNo(ACTOR_IODEM, 0);
+        Event_WaitFrames(30);
+        Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_LIGHT_BULB, 60);
+        Event_ShowMessage(ACTOR_IODEM, 0);
+        Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
+        Event_ShowMessage(ACTOR_IODEM, 0);
+        Actor_SetSpeed(ACTOR_IODEM, PIXELS(7) / 10, PIXELS(7) / 20);
+        Actor_WalkToAndWait(ACTOR_IODEM, 440, 1256);
+        Event_ShowMessage(ACTOR_IODEM, 0);
+        Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
+        SuhallaDesert_HeartRoadContact();
+        Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
+        leader = Actor_Get(ACTOR_PARTY_LEADER);
+        if (leader != 0) {
+          Actor_SetDestination(ACTOR_IODEM, leader->x.part.pixel,
+                               leader->z.part.pixel);
+        }
+        Actor_WaitForMoveById(ACTOR_IODEM);
+        Actor_SetPosition(ACTOR_IODEM, 0, 0);
+        Event_End();
+      }
+    }
+    
+    /// The chasing storm's script: it follows the leader, throwing up sand every
+    /// eight frames, and catches a moving leader it comes within 8 pixels of
+    /// (event 55).
+    static s32 SuhallaDesert_ChaseLeader(struct Actor *interpreter) {
+      struct Actor *actor = interpreter;
+      struct EffectOptions options;
+      struct Actor *selectedActor;
+      s32 dx;
+      s32 dz;
+      s32 sparkFrame;
+    
+      selectedActor = Actor_GetById(gSaveBlock.leaderActorId);
+      actor->acceleration = PIXELS(1) / 4;
+      actor->speedLimit = PIXELS(3) / 2;
+      actor->motionFlags = 0;
+      Actor_SetSpriteFlags(actor, 0);
+      actor->spriteStorageKind ^= 1;
+      if (GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS)) {
+        actor->targetX = ACTOR_NO_TARGET;
+        actor->targetY = ACTOR_NO_TARGET;
+        actor->targetZ = ACTOR_NO_TARGET;
+      } else {
+        actor->targetX = selectedActor->x.fixed;
+        actor->targetY = selectedActor->groundHeight;
+        actor->targetZ = selectedActor->z.fixed;
+        dx = actor->x.fixed - selectedActor->x.fixed;
+        if (dx < 0) {
+          dx = selectedActor->x.fixed - actor->x.fixed;
+        }
+        dz = actor->z.fixed - selectedActor->z.fixed;
+        if (dx + (dz >= 0 ? actor->z.fixed - selectedActor->z.fixed
+                          : selectedActor->z.fixed - actor->z.fixed) <
+            PIXELS(8)) {
+          struct FieldWork *work = gFieldWork;
+    
+          if (selectedActor->motionFlags != 0) {
+            work->raisedTrigger = RAISED_CHASING_SANDSTORM_CATCHES;
+          }
+          actor->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+          actor->targetX = selectedActor->x.fixed;
+          actor->targetY = selectedActor->y.fixed;
+          actor->targetZ = selectedActor->z.fixed;
+        }
+      }
+      // Sand every eight frames, with a random spin.
+      sparkFrame = gFrameCount & 7;
+      if (sparkFrame == 0) {
+        options.startScaleX = 4 * Q16_ONE / 5;
+        options.startScaleY = 4 * Q16_ONE / 5;
+        options.spin = ((u32)(Import_RandomNext() << 12) >> 16) + 0xf800;
+        FieldEffect_Spawn(actor->x.fixed, actor->y.fixed, actor->z.fixed, 0,
+                          sparkFrame, sparkFrame,
+                          EFFECT_USE_SPIN | EFFECT_USE_START_SCALE |
+                              EFFECT_SCRIPT_MEDIUM,
+                          &options);
+      }
+      return 1;
+    }
+    
+    /// In SuhallaDesertSouth, until the chasing storm has been doused: it
+    /// appears behind the party and gives chase.
+    static void SuhallaDesert_StormGivesChase(void) {
+      if (GameFlag_Get(FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_DOUSED) == 0) {
+        GameFlag_Set(FLAG_SUHALLA_DESERT_CHASING_SANDSTORM_SET_OFF);
+        Actor_SetPosition(ACTOR_CHASING_SANDSTORM, PIXELS(120), PIXELS(824));
+        Actor_SetScript(ACTOR_CHASING_SANDSTORM, gSuhallaDesertChaseScript);
+      }
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), Douse cast at the storm that caught the leader:
+    /// sets the Psynergy effect's child option, so that Douse's orb rises to 80
+    /// pixels above the storm rather than 32 and rains on it from above
+    /// (FieldPsynergy_Douse).
+    static void SuhallaDesert_DouseCastAtStorm(void) {
+      u8 *state = gFieldEffectWork;
+      ((struct FieldEffectWork *)state)->childOption = 1;
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), Douse stops the storm that caught the leader:
+    /// it is doused for good, and the monster in it attacks.
+    /// SceneId_SuhallaDesertSouth's fourth and chasing storms hold other monsters.
+    static void SuhallaDesert_DouseStorm(s32 unused, s32 stormId) {
+      struct SaveBlock *state;
+    
+      // The storm no longer carries the party away.
+      if (gFieldWork->raisedTrigger == RAISED_SANDSTORM_CARRIES_PARTY_AWAY) {
+        gFieldWork->raisedTrigger = 0;
+      }
+      GameFlag_Clear(FLAG_SUHALLA_DESERT_CAUGHT_IN_SANDSTORM);
+      if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertNorth) {
+        GameFlag_Set((stormId + FLAG_SUHALLA_DESERT_FIRST_MAP_SANDSTORM_DOUSED -
+                      ACTOR_FIRST_SANDSTORM));
+      } else {
+        if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+          GameFlag_Set((stormId + FLAG_SUHALLA_DESERT_SECOND_MAP_SANDSTORM_DOUSED -
+                        ACTOR_FIRST_SANDSTORM));
+        }
+      }
+      FieldGameFlag_SetByte(FLAG_SUHALLA_DESERT_CAPTURE_FRAMES_LEFT, 0);
+      Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED, 5);
+      Battle_SetType(BATTLE_TYPE_SCRIPTED);
+      state = &gSaveBlock;
+      if (state->sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+        if (stormId == ACTOR_FOURTH_SANDSTORM) {
+          Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED, 7);
+        } else {
+          if (stormId == ACTOR_CHASING_SANDSTORM) {
+            Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED, 6);
+            Actor_Stop(ACTOR_CHASING_SANDSTORM);
+            Import_ActorSetPosition(ACTOR_CHASING_SANDSTORM, 0, 0);
+          }
+        }
+      }
+      Actor_GetById(gSaveBlock.leaderActorId)->motionFlags =
+          ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+    }
+    
+    /// In Suhalla Desert (SceneId_SuhallaDesertNorth and
+    /// SceneId_SuhallaDesertSouth), the spinning runs out (event 99): the storm
+    /// rises into the sky with the party, the screen closes, and the party lands
+    /// falling (FLAG_ARRIVE_FALLING) on the World Map outside Suhalla, or where the
+    /// second scene's fourth storm drops it.
+    static void SuhallaDesert_StormCarriesPartyAway(void) {
+      s32 stormId;
+      struct Actor *selectedActor;
+      struct Actor *storm;
+      s32 frame;
+    
+      stormId = FieldGameFlag_GetByte(FLAG_SUHALLA_DESERT_CATCHING_SANDSTORM);
+      selectedActor = Actor_GetById(gSaveBlock.leaderActorId);
+      storm = Actor_GetById(stormId);
+      Event_Start();
+      FieldCamera_MoveTo(-1, -1, -1, 0);
+      Sound_PlaySong(SE_GUSH);
+      // BUG: the native passes an actor id where the sprite helper needs a pointer.
+    #ifdef BUGFIX
+      Actor_SetSpriteFlags(selectedActor, 0);
+    #else
+      Actor_SetSpriteFlags((struct Actor *)gSaveBlock.leaderActorId, 0);
+    #endif
+      storm->motionFlags = 0;
+      selectedActor->motionFlags = 0;
+      selectedActor->velocityY = 0;
+      selectedActor->frozen = 1;
+      storm->frozen = 1;
+      // Both rise faster and faster for a second.
+      for (frame = 0; frame < 60; frame++) {
+        selectedActor->velocityY += PIXELS(1) / 5;
+        storm->velocityY += PIXELS(1) / 5;
+        WaitFrames(1);
+      }
+      Event_FinishScreenTransition();
+      Event_WaitTransitionFrames();
+      Event_End();
+      GameFlag_Set(FLAG_ARRIVE_FALLING);
+      if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth &&
+          FieldGameFlag_GetByte(FLAG_SUHALLA_DESERT_CATCHING_SANDSTORM) ==
+              ACTOR_FOURTH_SANDSTORM) {
+        Event_SetDestination((s32)&SceneId_WorldMap,
+                             WORLD_MAP_FROM_SUHALLA_DESERT_SANDSTORM);
+      } else {
+        Event_SetDestination((s32)&SceneId_WorldMap, WORLD_MAP_FROM_SUHALLA);
+      }
+    }
+    
+    /// While Reveal lasts: one palette color pulses, brightening and dimming over
+    /// 64 frames.
+    static void SuhallaDesert_PulseRevealPalette(void) {
+      u16 brightnessFrame = gFrameCount & 63;
+      s32 color;
+    
+      if (brightnessFrame > 31)
+        brightnessFrame = 64 - brightnessFrame;
+      color = (brightnessFrame >> 1) + 7;
+      color |= (color << 10) | (color << 5);
+      SUHALLA_REVEAL_PALETTE_COLOR = ((u32)color << 16) >> 16;
+    }
+    
+    // Native event return forms: see MATCHING.md.
+    #ifdef UBFIX
+    /// Reveal wears off, and what it showed is hidden again. It runs as Reveal
+    /// ends and whenever a scene is entered, and only in SuhallaDesertSouth does it
+    /// hide what Reveal showed and put back the pulsing color.
+    static void SuhallaDesert_RevealEnds(void) {
+    #else
+    /// Reveal wears off, and what it showed is hidden again. It runs as Reveal
+    /// ends and whenever a scene is entered, and only in SuhallaDesertSouth does it
+    /// hide what Reveal showed and put back the pulsing color.
+    static s32 SuhallaDesert_RevealEnds(void) {
+      s32 removalResult;
+    #endif
+      if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+        Actor_GetById(ACTOR_REVEALED_PILLAR)->priorityFlags =
+            ACTOR_PRIORITY_UNDERFOOT;
+        Actor_GetById(ACTOR_REVEALED_PILLAR)->motionFlags =
+            ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+        Actor_SetPosition(ACTOR_REVEALED_PILLAR, 0, 0);
+        MapGrid_CopyCellAttributes(16, 44, 1, 1, 15, 44);
+        TreasureSpot_SetPosition(TREASURE_SPOT_PSYNERGY_STONE, 0, 0);
+        MapGrid_CopyCellAttributes(12, 71, 1, 1, 127, 127);
+        MapGrid_CopyCellAttributes(11, 71, 1, 1, 12, 71);
+    #ifdef UBFIX
+        Task_Remove(SuhallaDesert_PulseRevealPalette);
+    #else
+        removalResult = Task_Remove(SuhallaDesert_PulseRevealPalette);
+    #endif
+        Io_Write16(sSuhallaDesertSavedColor, &SUHALLA_REVEAL_PALETTE_COLOR);
+    #ifndef UBFIX
+        return removalResult;
+    #endif
+      }
+    }
+    
+    #ifdef UBFIX
+    /// Reveal shows a hidden stone pillar in the desert's south. In
+    /// SuhallaDesertSouth the stone pillar appears at 248, 712, map cells and the
+    /// Psynergy Stone's map object change, and a palette color pulses.
+    static void SuhallaDesert_RevealStarts(void) {
+    #else
+    /// Reveal shows a hidden stone pillar in the desert's south. In
+    /// SuhallaDesertSouth the stone pillar appears at 248, 712, map cells and the
+    /// Psynergy Stone's map object change, and a palette color pulses.
+    static s32 SuhallaDesert_RevealStarts(void) {
+    #endif
+      if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
+        Actor_GetById(ACTOR_REVEALED_PILLAR)->priorityFlags =
+            ACTOR_PRIORITY_UNDERFOOT;
+        Actor_GetById(ACTOR_REVEALED_PILLAR)->motionFlags = 0;
+        Actor_SetPosition(ACTOR_REVEALED_PILLAR, PIXELS(248), PIXELS(712));
+        MapGrid_CopyCellAttributes(31, 95, 1, 1, 15, 44);
+        TreasureSpot_SetPosition(TREASURE_SPOT_PSYNERGY_STONE, -1, -1);
+        TreasureSpot_MoveLeaderAway();
+        MapGrid_CopyCellAttributes(127, 127, 1, 1, 12, 71);
+    #ifdef UBFIX
+        Task_AddFrame(SuhallaDesert_PulseRevealPalette, TASK_PASS_FRAME);
+    #else
+        return Task_AddFrame(SuhallaDesert_PulseRevealPalette, TASK_PASS_FRAME);
+    #endif
+      }
+    }
+    
+    /// The third scene's exits, or the storms, Iodem, treasure and Reveal of the
+    /// first two.
+    const struct Trigger *Scene_GetTriggers(void) {
+      if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryExterior) return sObservatoryExteriorTriggers;
+      if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall) return sObservatoryHallTriggers;
+      if (gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) return sObservatorySummitTriggers;
+      if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryAscent) return sObservatoryAscentTriggers;
+      if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertCaves) {
+        return gSuhallaDesertCavesTriggers;
+      }
+      return gSuhallaDesertTriggersOther;
+    }
+    
+    /// Sets a scene up as the party enters: a capture goes on spinning, Reveal's
+    /// color is saved, and the first two scenes set up their storms.
+    /// Heart's next message, shown with her own mugshot.
+    static void SuhallaDesert_HeartSays(void) {
+      GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+      Event_ShowMessageThenWait(ACTOR_DESERT_HEART, 0, 20);
+      Portrait_CloseWindow(0);
+      GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+      // Whoever spoke before her must not leave a mugshot up.
+      Portrait_CloseWindow(0);
+      Portrait_CloseWindow(1);
+    }
+    
+    // Optional contact near Heart's existing challenge, not part of the Iodem route.
+    static void SuhallaDesert_JezeraHeartExchange(void) {
+      if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+          !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+          !GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
+          GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+          GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) ||
+          !Actor_GetById(ACTOR_DESERT_HEART) || !Actor_GetById(ACTOR_DESERT_BURGUNDY))
+        return;
+      Event_Start();
+      FieldCamera_MoveWithinMapBounds(PIXELS(440), -1, PIXELS(1200), 1);
+      FieldCamera_WaitForArrival();
+      Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+      Event_SetMessageId(MsgJezeraHeartHeart);
+      GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+      Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      Portrait_CloseWindow(0);
+      Portrait_CloseWindow(1);
+      GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+      Actor_FaceActor(ACTOR_DESERT_BURGUNDY, ACTOR_DESERT_HEART, 8);
+      Event_SetMessageId(MsgJezeraHeartJezera);
+      Event_ShowMessageAndWait(ACTOR_DESERT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_DESERT_BURGUNDY, 8);
+      Event_SetMessageId(MsgJezeraHeartRetort);
+      GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+      Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      Portrait_CloseWindow(0);
+      Portrait_CloseWindow(1);
+      GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+      Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 8);
+      if (GameFlag_Get(FLAG_JEZERA_EMPYROR_XIAN_MET)) {
+        Event_SetMessageId(MsgJezeraEmpyrorHeartRecall);
+        Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+        Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+        Event_SetMessageId(MsgJezeraEmpyrorHeartAnswer);
+        GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+        Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+        Portrait_CloseWindow(0);
+        Portrait_CloseWindow(1);
+        GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+      }
+      Event_SetMessageId(MsgJezeraHeartIsaac);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
+      Event_SetMessageId(MsgJezeraHeartHeartReply);
+      GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+      Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      Portrait_CloseWindow(0);
+      Portrait_CloseWindow(1);
+      GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+      Actor_FaceActor(ACTOR_DESERT_BURGUNDY, ACTOR_DESERT_HEART, 8);
+      Event_SetMessageId(MsgJezeraHeartJezeraReply);
+      Event_ShowMessageAndWait(ACTOR_DESERT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_BURGUNDY, 8);
+      Event_SetMessageId(MsgJezeraHeartIsaacReply);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      Actor_FaceDirection(ACTOR_DESERT_BURGUNDY, FACING_EAST, 12);
+      FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+      GameFlag_Set(FLAG_JEZERA_HEART_DESERT_MET);
+      Actor_ConfigureSpriteColor(ACTOR_DESERT_BURGUNDY, SPRITE_COLOR_HIDDEN);
+      Actor_SetPosition(ACTOR_DESERT_BURGUNDY, PIXELS(-64), PIXELS(-64));
+      Event_End();
+    }
+    
+    /// Heart recognizes Matthew in Isaac's face. Her defeat by Matthew taught her
+    /// not to hold back her Dark Adept abilities; this encounter tests that resolve.
+    static void SuhallaDesert_TalkToHeart(void) {
+      s16 oldSpecial, oldMusic;
+      s32 recognized;
+      if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+          !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+          !Actor_GetById(ACTOR_DESERT_HEART) || gFieldWork->encounter != 0 ||
+          gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE))
+        return;
+      Event_Start();
+      GameFlag_Set(FLAG_DARK_HEART_MET);
+      Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);
+      // Earlier introductions and the Rift establish a personal history.
+      recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+          GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
+      if (recognized) {
+        Event_SetMessageId(MsgWeyardHeartDesertReunion);
+        SuhallaDesert_HeartSays();
+        Event_SetMessageId(MsgWeyardHeartDesertReunionIsaac);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardHeartDesertReunionFear);
+        SuhallaDesert_HeartSays();
+        SuhallaDesert_HeartSays();
+        SuhallaDesert_HeartSays();
+      } else {
+        // The brief road contact need not have included a personal introduction.
+        Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ?
+            MsgWeyardHeartDesertRoadAgain : MsgDarkHeartShock);
+        SuhallaDesert_HeartSays();
+        Event_SetMessageId(MsgDarkHeartIsaacName);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgDarkHeartSameFace);
+        SuhallaDesert_HeartSays();
+        SuhallaDesert_HeartSays();
+        SuhallaDesert_HeartSays();
+      }
+      if (GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET)) {
+        Event_SetMessageId(MsgJezeraHeartRecall);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgJezeraHeartAnswer);
+        GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+        Event_ShowMessageThenWait(ACTOR_DESERT_HEART, 0, 20);
+        Portrait_CloseWindow(0);
+        Portrait_CloseWindow(1);
+        GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+      }
+      if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
+        Event_SetMessageId(MsgWeyardPairKalayDesertRecall);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+          Event_SetMessageId(MsgWeyardHeartSurveyPressure);
+          SuhallaDesert_HeartSays();
+        }
+      } else if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+        Event_SetMessageId(MsgWeyardHeartIsaacMap);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+      }
+      if (GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY)) {
+        Event_SetMessageId(MsgWeyardTunnelDesertHeart);
+        SuhallaDesert_HeartSays();
+      } else if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+        Event_SetMessageId(MsgWeyardSurveyDesertHeart);
+        SuhallaDesert_HeartSays();
+      }
+      if (GameFlag_Get(FLAG_WEYARD_TUNNEL_DISTURBANCE)) {
+        Event_SetMessageId(MsgWeyardDisturbanceIsaac);
+        Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+        Event_SetMessageId(MsgWeyardDisturbanceHeartAnswer);
+        SuhallaDesert_HeartSays();
+      }
+5 failed, 32 passed in 4.07s

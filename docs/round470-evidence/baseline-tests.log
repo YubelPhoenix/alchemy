@@ -1,0 +1,113 @@
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_availability_exhaustive _________________________
+
+    def test_availability_exhaustive():
+        source=extract(live(X),'static s32 Xian_AjaAvailable(void) {','const struct ActorTemplate *Xian_GetActorTemplates')
+>       names=list(dict.fromkeys(re.findall(r'FLAG_\w+',source)));assert len(names)==5
+                                                                  ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 17 == 5
+E        +  where 17 = len(['FLAG_ALDERWATCH_AJA_INTRO_DONE', 'FLAG_KOLIMA_CURSE_LIFTED', 'FLAG_HYDROS_STATUES_DEFEATED', 'FLAG_XIAN_HEARD_HSU_TRAPPED', 'FLAG_COLOSSO_OVER', 'FLAG_MOONLIGHT_ATTACK_SEEN', ...])
+
+tools/qa/test_round195_aja_xian.py:44: AssertionError
+_____________________ test_generated_event_and_safe_stages _____________________
+
+    def test_generated_event_and_safe_stages():
+        source=extract(live(X),'static void Xian_AjaSilkBargain(void) {','struct Trigger gXian_Triggers[]')
+        plan=ROOT/'tools/ashfall_devkit/scene/plans/round195-aja-xian.json';j=json.loads(plan.read_text())
+        assert not ef.check(j,walkable=ef.map_walkable(j['map']))
+        # Each generated action is present in order (speaker framing is a local native adaptation).
+        generated=ef.to_c(j);seq=re.findall(r'Event_SetMessageId\(([^)]+)\)',generated)
+>       assert re.findall(r'Event_SetMessageId\(([^)]+)\)',source)==seq
+E       AssertionError: assert ['MsgAjaXianM...ulation', ...] == ['MsgAjaXianM...ulation', ...]
+E         
+E         Left contains 28 more items, first extra item: 'MsgAshKegareXianQuestion'
+E         
+E         Full diff:
+E           [
+E               'MsgAjaXianMerchantConcern',
+E               'MsgAjaXianOffer',
+E               'MsgAjaXianMerchantRoad',
+E               'MsgAjaXianGuarantee',
+E               'MsgAjaXianIsaac',
+E               'MsgAjaXianCalculation',
+E               'MsgAjaXianMerchantTerms',
+E               'MsgAjaXianAgreement',
+E         +     'MsgAshKegareXianQuestion',
+E         +     'MsgAshKegareXianWork',
+E         +     'MsgAshKegareXianBait',
+E         +     'MsgAshKegareXianIsaac',
+E         +     'MsgAshKegareXianRefusal',
+E         +     'MsgAshKegareXianAsh',
+E         +     'MsgAshKegareXianIsaacEnd',
+E         +     'MsgAshKegareXianQuestion',
+E         +     'MsgAshKegareXianWork',
+E         +     'MsgAshKegareXianBait',
+E         +     'MsgAshKegareXianIsaac',
+E         +     'MsgAshKegareXianRefusal',
+E         +     'MsgAshKegareXianAsh',
+E         +     'MsgAshKegareXianIsaacEnd',
+E         +     'MsgKegareEmpyrorXianForecast',
+E         +     'MsgKegareEmpyrorXianQuestion',
+E         +     'MsgKegareEmpyrorXianReply',
+E         +     'MsgKegareEmpyrorXianIsaac',
+E         +     'MsgKegareEmpyrorXianKegare',
+E         +     'MsgKegareEmpyrorXianEnd',
+E         +     'MsgKegareEmpyrorXianIsaacEnd',
+E         +     'MsgKegareEmpyrorXianForecast',
+E         +     'MsgKegareEmpyrorXianQuestion',
+E         +     'MsgKegareEmpyrorXianReply',
+E         +     'MsgKegareEmpyrorXianIsaac',
+E         +     'MsgKegareEmpyrorXianKegare',
+E         +     'MsgKegareEmpyrorXianEnd',
+E         +     'MsgKegareEmpyrorXianIsaacEnd',
+E           ]
+
+tools/qa/test_round195_aja_xian.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round195_aja_xian.py::test_availability_exhaustive - AssertionError: assert 17 == 5
+ +  where 17 = len(['FLAG_ALDERWATCH_AJA_INTRO_DONE', 'FLAG_KOLIMA_CURSE_LIFTED', 'FLAG_HYDROS_STATUES_DEFEATED', 'FLAG_XIAN_HEARD_HSU_TRAPPED', 'FLAG_COLOSSO_OVER', 'FLAG_MOONLIGHT_ATTACK_SEEN', ...])
+FAILED tools/qa/test_round195_aja_xian.py::test_generated_event_and_safe_stages - AssertionError: assert ['MsgAjaXianM...ulation', ...] == ['MsgAjaXianM...ulation', ...]
+  
+  Left contains 28 more items, first extra item: 'MsgAshKegareXianQuestion'
+  
+  Full diff:
+    [
+        'MsgAjaXianMerchantConcern',
+        'MsgAjaXianOffer',
+        'MsgAjaXianMerchantRoad',
+        'MsgAjaXianGuarantee',
+        'MsgAjaXianIsaac',
+        'MsgAjaXianCalculation',
+        'MsgAjaXianMerchantTerms',
+        'MsgAjaXianAgreement',
+  +     'MsgAshKegareXianQuestion',
+  +     'MsgAshKegareXianWork',
+  +     'MsgAshKegareXianBait',
+  +     'MsgAshKegareXianIsaac',
+  +     'MsgAshKegareXianRefusal',
+  +     'MsgAshKegareXianAsh',
+  +     'MsgAshKegareXianIsaacEnd',
+  +     'MsgAshKegareXianQuestion',
+  +     'MsgAshKegareXianWork',
+  +     'MsgAshKegareXianBait',
+  +     'MsgAshKegareXianIsaac',
+  +     'MsgAshKegareXianRefusal',
+  +     'MsgAshKegareXianAsh',
+  +     'MsgAshKegareXianIsaacEnd',
+  +     'MsgKegareEmpyrorXianForecast',
+  +     'MsgKegareEmpyrorXianQuestion',
+  +     'MsgKegareEmpyrorXianReply',
+  +     'MsgKegareEmpyrorXianIsaac',
+  +     'MsgKegareEmpyrorXianKegare',
+  +     'MsgKegareEmpyrorXianEnd',
+  +     'MsgKegareEmpyrorXianIsaacEnd',
+  +     'MsgKegareEmpyrorXianForecast',
+  +     'MsgKegareEmpyrorXianQuestion',
+  +     'MsgKegareEmpyrorXianReply',
+  +     'MsgKegareEmpyrorXianIsaac',
+  +     'MsgKegareEmpyrorXianKegare',
+  +     'MsgKegareEmpyrorXianEnd',
+  +     'MsgKegareEmpyrorXianIsaacEnd',
+    ]
+2 failed, 1 passed in 0.58s

@@ -1,0 +1,116 @@
+{
+  "name": "KalayTolbiDocks_AjaAshExchange",
+  "doc": "Optional extension of the existing Aja docks negotiation, only after the actual Ash decoy. Aja rejects a false testimony; merchant warns crew. Caller owns event and existing wage/rumor branches.",
+  "map": "Field_Map106",
+  "actors": [
+    "ACTOR_DOCKS_AJA",
+    "ACTOR_DOCKS_ASH_DECOY",
+    "ACTOR_DOCKS_MERCHANT",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        168,
+        296
+      ]
+    },
+    {
+      "face": "ACTOR_DOCKS_ASH_DECOY",
+      "toward": "ACTOR_DOCKS_MERCHANT",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_DOCKS_MERCHANT",
+      "toward": "ACTOR_DOCKS_ASH_DECOY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DOCKS_ASH_DECOY",
+      "msg": "MsgAjaAshDockBait"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "walk": "ACTOR_DOCKS_AJA",
+      "to": [
+        160,
+        264
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_DOCKS_AJA",
+      "toward": "ACTOR_DOCKS_ASH_DECOY",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_DOCKS_ASH_DECOY",
+      "toward": "ACTOR_DOCKS_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DOCKS_AJA",
+      "msg": "MsgAjaAshDockAjaRefusal"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_DOCKS_ASH_DECOY",
+      "msg": "MsgAjaAshDockAshThreat"
+    },
+    {
+      "say": "ACTOR_DOCKS_AJA",
+      "msg": "MsgAjaAshDockAjaAnswer"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_DOCKS_ASH_DECOY",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_DOCKS_ASH_DECOY",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAjaAshDockIsaac"
+    },
+    {
+      "say": "ACTOR_DOCKS_ASH_DECOY",
+      "msg": "MsgAjaAshDockAshExit"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_DOCKS_MERCHANT",
+      "toward": "ACTOR_DOCKS_AJA",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_DOCKS_AJA",
+      "toward": "ACTOR_DOCKS_MERCHANT",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_DOCKS_MERCHANT",
+      "msg": "MsgAjaAshDockMerchant"
+    },
+    {
+      "anim": "ACTOR_DOCKS_MERCHANT",
+      "name": "NOD"
+    },
+    {
+      "walk": "ACTOR_DOCKS_AJA",
+      "to": [
+        160,
+        248
+      ],
+      "speed": 2
+    }
+  ]
+}

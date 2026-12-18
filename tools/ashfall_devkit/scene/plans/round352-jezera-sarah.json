@@ -1,0 +1,78 @@
+{
+  "name": "Tolbi_JezeraSarahExchange",
+  "doc": "After Colosso only, met burgundy visitor and Sarah still present. Existing Aja anchor is vacant; no new geography or mandatory trigger.",
+  "actors": [
+    "ACTOR_TOLBI_SARAH",
+    "ACTOR_TOLBI_BURGUNDY",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_JEZERA_SARAH_TOLBI_MET",
+  "beats": [
+    {
+      "camera": [
+        248,
+        336
+      ]
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "toward": "ACTOR_TOLBI_BURGUNDY",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_TOLBI_BURGUNDY",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgJezeraSarahAsk"
+    },
+    {
+      "say": "ACTOR_TOLBI_BURGUNDY",
+      "msg": "MsgJezeraSarahScorn"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_BURGUNDY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraSarahIsaac"
+    },
+    {
+      "face": "ACTOR_TOLBI_BURGUNDY",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_TOLBI_BURGUNDY",
+      "msg": "MsgJezeraSarahReply"
+    },
+    {
+      "say": "ACTOR_TOLBI_SARAH",
+      "msg": "MsgJezeraSarahDismiss"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_TOLBI_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraSarahIsaacChoice"
+    },
+    {
+      "say": "ACTOR_TOLBI_BURGUNDY",
+      "msg": "MsgJezeraSarahLast"
+    },
+    {
+      "face": "ACTOR_TOLBI_SARAH",
+      "dir": "SOUTH"
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+ "plan": "R552 Eldermere ledge",
+ "map": "Field_FabEldermere",
+ "probes": {
+  "ledge": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     264,
+     326
+    ],
+    "results": [
+     "blocked",
+     "clear"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    16,
+    20
+   ],
+   "dir": "N",
+   "start_obs": [
+    264.0,
+    328.0
+   ],
+   "samples": [
+    {
+     "x": 264.0,
+     "y": 0.0,
+     "z": 328.0,
+     "scene": 288,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 265.1477355957031,
+     "y": 0.0,
+     "z": 327.27459716796875,
+     "scene": 288,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 265.1477355957031,
+     "y": 0.0,
+     "z": 327.27459716796875,
+     "scene": 288,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 265.1477355957031,
+     "y": 0.0,
+     "z": 327.27459716796875,
+     "scene": 288,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    265.1477355957031,
+    327.27459716796875
+   ],
+   "observed_cell": [
+    16,
+    20
+   ],
+   "enters": false,
+   "trace": [
+    [
+     265.1477355957031,
+     327.27459716796875
+    ],
+    [
+     265.1477355957031,
+     327.27459716796875
+    ],
+    [
+     265.1477355957031,
+     327.27459716796875
+    ]
+   ],
+   "screenshot": "ledge.png",
+   "screenshot_sha256": "2113f2a5f94ab4261eefc1f15fcce8907e3861e4ab1f487f47f2afa13dc4f97e",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "0513f6abfe0b66ff2f5f3051eb56ea08486ee991db90ebd6ab8f8f1ecf9ce83c",
+  "map_sha256": "ef053e6cd278a523a9653c8347a639e87427e65c76b5980975534fcdf7988593",
+  "mode": "diagnostic",
+  "rom_sha256": "b0364170b20a2796a267d67a3298f3b2629a7ac16dfcd5d88afd370e4870e400",
+  "elf_sha256": "dda45b4d82b9c03b98b056d748395b55b19fecfae84f9131005f77dd4086087f",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "unverified": 0,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 1,
+  "untested": []
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 288,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 583,
+  "x": 264.0,
+  "y": 0.0,
+  "z": 328.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

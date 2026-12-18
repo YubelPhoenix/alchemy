@@ -3,7 +3,7 @@
 	.balign 4
 	.global Field_EditorKalaySurveyRiftGolemSanctuary
 Field_EditorKalaySurveyRiftGolemSanctuary:
-	map_header 0, 0, 60, 52, 3, 1, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 60, 52, 3, 2, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 60, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 52, 16, 16, 0, 0, 255, 255
@@ -29,7 +29,7 @@ Field_EditorKalaySurveyRiftGolemSanctuary:
 	.incbin "games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary/blend.script.lz"
 	.balign 4, 0
 .LField_EditorKalaySurveyRiftGolemSanctuary_MARKERS:
-	treasure_spot 15, 6, 100
+	treasure_spot 15, 5, 100
 	treasure_spots_end
 	.balign 4, 0
 	.global Tileset_EditorKalaySurveyRiftGolemSanctuaryPalette

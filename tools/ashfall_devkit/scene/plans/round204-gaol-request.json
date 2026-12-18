@@ -1,0 +1,32 @@
+{
+  "name": "GaolService_InfirmaryRequest",
+  "doc": "An injured survivor explains the blocked shortcut and the stone ram. Round215: bottom-band dialogue keeps both characters above the box; renderer flag applied after generation.",
+  "map": "Field_FabGaolServiceLower",
+  "actors": [
+    "GAOL_SURVIVOR_ACTOR",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        104,
+        112
+      ]
+    },
+    {
+      "face": "GAOL_SURVIVOR_ACTOR",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "GAOL_SURVIVOR_ACTOR",
+      "msg": "MsgGaolInfirmaryPrisoner"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "GAOL_SURVIVOR_ACTOR",
+      "msg": "MsgGaolInfirmaryGuide"
+    }
+  ]
+}
