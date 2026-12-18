@@ -33,7 +33,7 @@
 03816	MsgValeRepairCaption	Three years later...{end_wait}
 03819	message	Hyah!{end_wait}
 03821	message	Hyaaaah!{end_wait}
-03831	message	What's it, {actor_name:2}?{end_wait}
+03831	message	What is it, {actor_name:2}?{end_wait}
 03834	message	Fine. Forget I said\nanything.{end_wait}
 03835	message	{actor_name:6},{pause_20_skippable} are you angry\nwith me?{end_wait}
 03836	message	Not now. I can't talk\nabout it.{end_wait}

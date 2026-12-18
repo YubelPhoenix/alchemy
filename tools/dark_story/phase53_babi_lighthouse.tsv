@@ -85,7 +85,7 @@
 10035	message	I cannot explain it.\nOur Psynergy answered\nwhere strength could not.{end_wait}
 10036	message	We found the way.\nThat is what matters!{end_wait}
 10037	message	There is no time\nfor explanations now.{end_wait}
-10038	message	We can answer your\nquestions later. Sheba\nis still in danger.{end_wait}
+10038	message	We can answer your\nquestions later. {actor_name:7}\nis still in danger.{end_wait}
 10039	message	Then go. Do not waste\nanother moment. Bring\n{actor_name:7} back to us.{end_wait}
 10040	message	Come, Faran. We must\nreach {actor_name:7} before\nit is too late.{end_wait}
 10043	message	Why would the door\nclose again?{end_wait}

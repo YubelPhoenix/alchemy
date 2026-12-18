@@ -12,7 +12,7 @@
 05017	message	I still have to find\nMaster Hammet. I haven't\nforgotten him.{end_wait}
 05018	message	But I've been thinking\nabout what I learned\nback in Vault.{end_wait}
 05019	message	When I read your mind,\nI saw what happened\nat Sol Sanctum.{end_wait}
-05020	message	Jenna and Kraden are\nstill out there.\nI can't ignore that.{end_wait}
+05020	message	{actor_name:6} and Kraden are\nstill out there.\nI can't ignore that.{end_wait}
 05021	message	The Elemental Stars\nhave to be recovered.\nI want to help.{end_wait}
 05022	message	If you'll have me,\nI'd like to come along.{end_wait}
 05023	message	You're going through\nGoma Cave to Bilibin,\naren't you?{end_wait}

@@ -12,7 +12,7 @@
 10330	message	Idejima broke away.\nThe ship was still there.{end_wait}
 10331	message	The whole peninsula\nwas swept out to sea?{end_now}
 10332	message	Then the lower passage\nmust be underwater.{end_wait}
-10333	message	Felix sent {actor_name:6}\ntoward the ship.{end_wait}
+10333	message	{actor_name:5} sent {actor_name:6}\ntoward the ship.{end_wait}
 10334	message	The current may have\ncarried them clear.{end_wait}
 10335	message	That's a lead.\nWe'll look for {actor_name:6}.{end_wait}
 10336	message	Isn't that right,\n{actor_name:1}?{end_now}
@@ -25,10 +25,10 @@
 10342	message	The sea rose to meet her.\nYou all saw it.{end_wait}
 10343	message	I want to believe\nit carried her safely.{end_wait}
 10344	message	A wave that high...\nIt might have saved her.{end_wait}
-10345	message	I won't call that chance.\nNot with Sheba.{end_wait}
+10345	message	I won't call that chance.\nNot with {actor_name:7}.{end_wait}
 10346	message	I've served Babi for\nyears. This still\nfrightens me.{end_wait}
 10347	message	I know {actor_name:7}.\nShe wouldn't give up.{end_wait}
-10348	message	Sheba may be an Adept,\nlike the rest of us.{end_wait}
+10348	message	{actor_name:7} may be an Adept,\nlike the rest of us.{end_wait}
 10349	message	An Adept?\nIs that what {actor_name:7} is?{end_wait}
 10350	message	I've read that word\nin Babi's old records.{end_wait}
 10351	message	Could that power\nhave saved her?{end_wait}
@@ -38,7 +38,7 @@
 10355	message	I followed {actor_name:7}.\nThe ruins stopped me.{end_wait}
 10356	message	You passed that barrier.\nCould {actor_name:7}\nhave crossed it?{end_wait}
 10357	message	They have Psynergy.\nWe don't, Faran.{end_wait}
-10358	message	{actor_name:2}, please.\nHe's worried for Sheba.{end_wait}
+10358	message	{actor_name:2}, please.\nHe's worried for {actor_name:7}.{end_wait}
 10359	message	We're losing time.\nWe have to keep moving.{end_wait}
 10360	message	You're right.\nI won't hold you here.{end_wait}
 10361	message	Forgive me. I forgot\nyou have someone\nto find, too.{end_wait}

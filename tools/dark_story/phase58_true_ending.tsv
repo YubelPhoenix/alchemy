@@ -3,8 +3,8 @@
 10516	message	Longer than I thought.\nBut I have no idea\nwhere we're drifting.{end_wait}
 10517	message	Some scholar you are,\nKraden!{end_wait}
 10519	message	You want to eat?\nAt a time like this?{end_wait}
-10520	message	If Felix were here,\nhe'd know what to do.\nWouldn't he?{end_wait}
-10521	message	I don't know where\nFelix is.{pause_20_skippable} I saw the\nVenus beacon burning.{end_wait}
+10520	message	If {actor_name:5} were here,\nhe'd know what to do.\nWouldn't he?{end_wait}
+10521	message	I don't know where\n{actor_name:5} is.{pause_20_skippable} I saw the\nVenus beacon burning.{end_wait}
 10522	message	The shore broke apart\nafter the beacon lit.\nWhat if he was there?{end_wait}
 10523	message	I know you're worried,\n{actor_name:6}. So am I.{end_wait}
 10524	message	We still don't know\nwhere {actor_name:5} is.{pause_20_skippable} But\nwe cannot give up.{end_wait}

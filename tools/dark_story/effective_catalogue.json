@@ -35,11 +35,6 @@
       "tsv": "This is the entrance to\\nSol Sanctum. This is your\\nfirst time here, right?{end_now}",
       "effective": "This is Sol Sanctum.\\nFew are allowed here.\\nIs this your first visit?{end_now}"
     },
-    "04291": {
-      "context": "MsgSolSanctumDontWantAnything",
-      "tsv": "You don't want anything\\nto happen to your\\nfriends, do you?{end_now}",
-      "effective": "You want Jenna and\\nKraden to live,\\ndon't you?{end_now}"
-    },
     "05768": {
       "context": "MsgKolimaMaybeIfIMeditateHarderIll",
       "tsv": "Maybe if I meditate\\nharder, I'll turn\\nback into a man...{page_break}Ngg{pause_20_skippable} Ung!!{pause_20_skippable} Ugagaga!!!{end_wait}",
@@ -402,11 +397,6 @@
       "context": "MsgGomaGotWowThatsPrettyImpressive",
       "tsv": "You found it? Impressive.{page_break}Keep looking. There may\\nbe more like it.{end_wait}",
       "effective": "You got it?\\nWow, that's pretty\\nimpressive!{page_break}Keep your eyes peeled\\nfor others like it.{end_wait}"
-    },
-    "05418": {
-      "context": "MsgImilHiNewInImil",
-      "tsv": "Hey! You're new here,\\naren't you?{end_now}",
-      "effective": "Hi! Are you new in Imil?{end_now}"
     },
     "05427": {
       "context": "MsgImilMiaRunningAroundTownCaring",

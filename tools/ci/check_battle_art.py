@@ -40,8 +40,8 @@ else:
 # rather than weakening the original duplicate-pose checks for other frames.
 REAR_PAIRS = {
     "monster/purple_beast.png": {0: "heart_idle", 5: "heart_idle"},
-    "monster/slime.png": {2: "ash_jenna_slash"},
-    "monster/kegare.png": {2: "kegare_slash"},
+    "monster/slime.png": {2: "ash_jenna_slash", 7: "ash_jenna_leap"},
+    "monster/kegare.png": {2: "kegare_slash_dark"},  # the black and violet the author approved in R504
     "monster/wraith.png": {3: "wraith_cast"},
     "monster/menardi_atropos.png": {5: "atropos_cast"},
 }

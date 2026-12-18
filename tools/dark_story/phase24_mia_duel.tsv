@@ -5,9 +5,9 @@ N61	MsgDarkDuelMiaPlace	Saturos is blocking\nthe main path.{end_wait}
 N62	MsgDarkDuelIsaacRefuse	Then what do you want\nus to do?{end_wait}
 N63	MsgDarkDuelMiaDraw	There's a way around.\nKeep Saturos here.{end_wait}
 N64	MsgDarkDuelSaturosAmused	You alone against Menardi?\nShe needs no help from me.{end_wait}
-N65	MsgDarkDuelMiaLost	The ledge is connected\nto the lower path.{end_wait}
-N66	MsgDarkDuelMiaStop	I'll follow Menardi.\nShe can't be far.{end_wait}
-N67	MsgDarkDuelIsaacNotEnemy	Don't let her\ncorner you, Mia.{end_wait}
-N68	MsgDarkDuelMiaTrust	I won't. Just keep\nSaturos here.{end_wait}
-N69	MsgDarkDuelMiaKeepUp	I'll meet you there.\nBe careful.{end_wait}
-N70	MsgDarkDuelSaturosResumes	That leaves three of you.\nCome. I'll make this quick.{end_wait}
+N65	MsgDarkDuelMiaLost	I can reach the lower\npath from here.{end_wait}
+N66	MsgDarkDuelMiaStop	If I stay here, we'll\nlose the captives.{end_wait}
+N67	MsgDarkDuelIsaacNotEnemy	And if you need us?{end_wait}
+N68	MsgDarkDuelMiaTrust	I'll call if I can.\nI can't wait for you.{end_wait}
+N69	MsgDarkDuelMiaKeepUp	I'll find you when I\ncan. Stay alive.{end_wait}
+N70	MsgDarkDuelSaturosResumes	Menardi knows her task.\nI intend to finish mine.{end_wait}

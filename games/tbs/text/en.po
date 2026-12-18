@@ -26762,7 +26762,7 @@ msgstr ""
 
 msgctxt "MsgImilHiNewInImil"
 msgid "05418"
-msgstr "Hi! Are you new in Imil?{end_now}"
+msgstr "Hey! You're new here,\naren't you?{end_now}"
 
 msgctxt "message"
 msgid "05419"

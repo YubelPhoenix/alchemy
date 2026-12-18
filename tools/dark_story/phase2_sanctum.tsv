@@ -217,9 +217,9 @@
 04266	message	All these years, I thought\nI'd lost you for good.{end_wait}
 04267	message	We don't have time\nfor this.{end_wait}
 04268	message	She's right. The Stars\nstill matter.{end_wait}
-04269	message	Is that acceptable?{page_break}{actor_name:5} won't let us\nhurt you, Jenna.\nHe made that clear.{end_wait}
+04269	message	Is that acceptable?{page_break}{actor_name:5} won't let us\nhurt you, {actor_name:6}.\nHe made that clear.{end_wait}
 04270	message	{actor_name:5} is our guarantee.\nNow give us the Elemental\nStars.{end_wait}
-04271	message	Should we give them\nthe Stars to save\nJenna and Kraden?{end_now}
+04271	message	Should we give them\nthe Stars to save\n{actor_name:6} and Kraden?{end_now}
 04272	MsgSolSanctumGuessTakeElemental	I suppose I should carry\nthe Elemental Stars to\nthem.{end_wait}
 04273	message	{actor_name:1} handed over the\nElemental Stars.{end_wait}
 04274	MsgSolSanctumDontHandOver	If you don't hand them\nover, they won't let\n{actor_name:6} go!{end_wait}
@@ -227,8 +227,8 @@
 04276	MsgSolSanctumRightTake	Fine. I'll take them.{end_wait}
 04277	MsgSolSanctumWontLetGo	They won't release\n{actor_name:6} unless we hand\nthem over!{end_wait}
 04278	MsgSolSanctumPermitRelieveElemental	Give them to me.{pause_20_skippable}\nI'll take responsibility.{end_wait}
-04279	message	Felix. Take them.{end_wait}
-04280	message	Give Felix the Stars.\nKeep your hands where\nI can see them.{end_wait}
+04279	message	{actor_name:5}. Take them.{end_wait}
+04280	message	Give {actor_name:5} the Stars.\nKeep your hands where\nI can see them.{end_wait}
 04281	message	After everything\nwe did to find them...{end_wait}
 04282	message	{actor_name:2} gave him the\nElemental Stars.{end_wait}
 04283	message	The Mars Star is missing.{end_wait}
@@ -239,13 +239,13 @@
 04288	message	You said you'd free\n{actor_name:6} once we hand over\nthe Elemental Stars.{page_break}You promised.{end_wait}
 04289	message	We said all four Stars.\nNothing less.{end_wait}
 04290	message	Bring us the last one.\nWill you do it?{end_now}
-04291	MsgSolSanctumDontWantAnything	You don't want anything\nto happen to your\nfriends, do you?{end_now}
+04291	MsgSolSanctumDontWantAnything	You want {actor_name:6} and\nKraden to live,\ndon't you?{end_now}
 04292	MsgSolSanctumThankCooperation	Thank you.{end_wait}
 04293	message	We'll wait here\nfor the last Star.{end_wait}
-04294	MsgSolSanctumDoubtHowFeel	Think of Jenna and Kraden.\nI'll ask you again.{page_break}You don't want anything\nto happen to them,\ndo you?{end_now}
+04294	MsgSolSanctumDoubtHowFeel	Think of {actor_name:6}\nand Kraden.\nI'll ask you again.{page_break}You don't want anything\nto happen to them,\ndo you?{end_now}
 04295	MsgSolSanctumMenardiBringTheFinalGem	What are you waiting for?\nBring us the final gem!{end_wait}
 04296	MsgSolSanctumFelixSilence	......{end_wait}
-04297	MsgSolSanctumJennaMyBrotherIsAlive	Felix is alive.\nWhy didn't he come home?{end_wait}
+04297	MsgSolSanctumJennaMyBrotherIsAlive	{actor_name:5} is alive.\nWhy didn't he come home?{end_wait}
 04298	MsgSolSanctumSaturosBringTheFinalStar	If you want to save them,\nbring us the final\nElemental Star.{end_wait}
 04299	MsgSolSanctumKradenIAmResponsible	I brought us here.\nI should never have\nput you in this position.{end_wait}
 04300	MsgSolSanctumAlexOnlyOneLeft	Only one remains. You're\nalmost finished.{end_wait}

@@ -28,7 +28,8 @@ DEST = ROOT / "games/tbs/src/graphics/monster/slime.png"
 SHARED_PALETTE = ROOT / "games/tbs/src/system/memory/basic.png"
 
 FRAME = 64
-FRAMES = 14
+POSES = 14
+FRAMES = 16  # and the native leap, front and back (R581), kept as drawn
 # Frame -> supplied pose; the other frame of each pair is a copy.
 # The supplied poses are drawn at full size (about 57 rows tall); the size on
 # screen comes from SPR_477's scale column in sprites.tsv (0xb6, which puts her
@@ -55,8 +56,8 @@ def to_lab(rgb):
 
 palette_lab = to_lab(colors)
 
-sheet = Image.new("RGBA", (FRAME, FRAME * FRAMES), (0, 0, 0, 0))
-for index in range(FRAMES):
+sheet = Image.new("RGBA", (FRAME, FRAME * POSES), (0, 0, 0, 0))
+for index in range(POSES):
     src = Image.open(SOURCE / f"{STEPS[index - index % 2]}.png").convert("RGBA")
     if src.size != (FRAME, FRAME):
         raise ValueError(f"{STEPS[index - index % 2]} must be {FRAME}x{FRAME}")
@@ -81,16 +82,24 @@ indices[visible] = distance.argmin(axis=1).astype(np.uint8) + 1
 indexed = Image.fromarray(indices, "P")
 indexed.putpalette(palette)
 
-assert indexed.size == (FRAME, FRAME * FRAMES), indexed.size
+assert indexed.size == (FRAME, FRAME * POSES), indexed.size
 assert indexed.getpalette()[:224 * 3] == palette
 assert indices.max() <= 223, "pixel outside the shared 224-colour palette"
 assert indices.max() > 15, "sheet only uses the first 16 colours"
 assert (indices[~visible] == 0).all() and (indices[visible] != 0).all()
-for n in range(FRAMES):
+for n in range(POSES):
     assert indices[n * FRAME:(n + 1) * FRAME].any(), f"frame {n} is empty"
 from rear_battle_frames import apply_rear_frames
 indexed = apply_rear_frames(indexed, "ash_jenna_slash", (5,))
-indexed.save(DEST, optimize=False)
+whole = Image.new("P", (FRAME, FRAME * FRAMES))
+whole.putpalette(palette)
+whole.paste(indexed, (0, 0))
+for n, name in enumerate(("ash_jenna_leap_front", "ash_jenna_leap")):
+    cell = Image.open(ROOT / "assets/rear_battle" / f"{name}.png")
+    assert cell.mode == "P" and cell.size == (FRAME, FRAME)
+    assert cell.getpalette()[:224 * 3] == palette
+    whole.paste(cell, (0, (POSES + n) * FRAME))
+whole.save(DEST, optimize=False)
 print(f"Rebuilt {DEST.relative_to(ROOT)}: {FRAMES} frames, "
       f"{len(set(indices[visible].tolist()))} colours from the shared palette")
 
