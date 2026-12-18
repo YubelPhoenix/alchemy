@@ -253,11 +253,6 @@
       "tsv": "You'd search the sea\\nwithout knowing\\nif they're alive?{end_wait}",
       "effective": "Go on, then. Search.\\nEvery empty shore will\\nremind you of this.{end_wait}"
     },
-    "N312": {
-      "context": "MsgDarkLaliveroAshStrangers",
-      "tsv": "What difference\\ndoes that make?\\nThey're strangers.{end_wait}",
-      "effective": "They aren't my people.\\nWhy should I care\\nwhat becomes of them?{end_wait}"
-    },
     "12787": {
       "context": "MsgWeyardSarahLaliveroReturn",
       "tsv": "The search goes on.\\nHave you learned anything\\nsince we last spoke?{end_wait}",
@@ -1429,14 +1424,6 @@
       "context": "MsgDarkFinaleGaretEnough",
       "tsv": "She's not going to tell us.\\nCome on, Isaac.{end_wait}",
       "effective": "She's not going to tell us.\\nCome on, {actor_name:1}.{end_wait}",
-      "added_runtime_tokens": [
-        "{actor_name:1}"
-      ]
-    },
-    "N317": {
-      "context": "MsgDarkLaliveroAshFarewell",
-      "tsv": "Keep saying that,\\nIsaac.{page_break}One day someone\\nwill walk away.\\nThen we'll see.{end_wait}",
-      "effective": "Keep saying that,\\n{actor_name:1}.{page_break}One day someone\\nwill walk away.\\nThen we'll see.{end_wait}",
       "added_runtime_tokens": [
         "{actor_name:1}"
       ]
