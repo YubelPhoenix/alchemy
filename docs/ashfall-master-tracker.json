@@ -15830,7 +15830,8 @@
           "status": "open",
           "evidence": [
             "docs/maritime-redevelopment/round221/claude-coordination.md",
-            "docs/round261-evidence/overworld-sites.json"
+            "docs/round261-evidence/overworld-sites.json",
+            "docs/ashfall-round656-caer-vareth-capital.md"
           ]
         },
         {
@@ -15883,7 +15884,8 @@
             "docs/ashfall-round333-capital-palms.md",
             "docs/ashfall-round342-capital-market.md",
             "docs/ashfall-round487-capital-terrace.md",
-            "docs/round550-evidence/summary.json"
+            "docs/round550-evidence/summary.json",
+            "docs/ashfall-round656-caer-vareth-capital.md"
           ]
         },
         {
@@ -15906,7 +15908,8 @@
             "docs/round485-evidence/reach.json",
             "docs/round485-evidence/native-perimeter.png",
             "docs/ashfall-round487-capital-terrace.md",
-            "docs/round550-evidence/summary.json"
+            "docs/round550-evidence/summary.json",
+            "docs/ashfall-round656-caer-vareth-capital.md"
           ]
         },
         {

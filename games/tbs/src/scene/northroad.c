@@ -324,7 +324,7 @@ static void Northroad_LeaveToLowerWorld(s32 place) {
  * walking on outward leaves. */
 static const struct { char *scene; s16 x0, x1, z0, z1; s16 place; u16 key; } sLowerWorldGates[] = {
     {&SceneId_NorthroadEldermere, -64, 28, 440, 540, LOWER_ELDERMERE, KEY_LEFT},
-    {&SceneId_NorthroadCaerVareth, 40, 136, 580, 720, LOWER_CAER_VARETH, KEY_DOWN},
+    {&SceneId_NorthroadCaerVareth, 380, 420, 588, 720, LOWER_CAER_VARETH, KEY_DOWN},
     {&SceneId_NorthroadDunrathCitadelF1, 340, 444, 660, 760, LOWER_DUNRATH, KEY_DOWN},
     {&SceneId_NorthroadHollowCrownF1, 552, 648, 608, 700, LOWER_HOLLOW_CROWN, KEY_DOWN},
     {&SceneId_NorthroadSepulcherF1, 552, 648, 608, 700, LOWER_SEPULCHER, KEY_DOWN},
