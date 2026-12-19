@@ -1761,11 +1761,11 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},
     },
-    // 418: Nythera receiver defenses, scripted only. Existing enemy rows.
+    // 418: Nythera receiver sentinel. Early-game optional guardian.
     {
-        .memberIds = {122, 93},
-        .minimumCounts = {1, 1},
-        .maximumCounts = {1, 1},
+        .memberIds = {ENEMY_ROW_NYTHERA_SENTINEL},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
     },
     // 419: Forgotten Gaol: Fiendish Ghoul and Ghost Mage, central lock defense.
     {

@@ -3795,6 +3795,27 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .itemChance = 1,
         .experience = 420,
     },
+    // Row 193 (ENEMY_ROW_NYTHERA_SENTINEL): Battleforge proposal, early facility guardian at level 6, scaled from row 122 (Living Statue). PROVISIONAL: needs the
+    // combat simulator and a native battle before acceptance.
+    {
+        .name = "              ",
+        .level = 6,
+        .hp = 180,
+        .pp = 8,
+        .atk = 54,
+        .def = 16,
+        .agi = 22,
+        .luck = 6,
+        .turns = 1,
+        .elementPreset = 25,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        .abilities = {ABILITY_ATTACK, ABILITY_QUAKE, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_QUAKE, ABILITY_ATTACK, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
+        .coins = 95,
+        .itemChance = 0,
+        .experience = 90,
+    },
     {
         .name = "\xff",
     },
