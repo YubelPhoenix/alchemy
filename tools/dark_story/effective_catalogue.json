@@ -2,6 +2,11 @@
   "mode": "materialized",
   "historical_null_id": 11347,
   "overrides": {
+    "13085": {
+      "context": "MsgMoonlightLocalInside6",
+      "tsv": "We sing for the missing.\\nDo not join in.{page_break}A door lies by the falls.\\nTake someone who can\\ncommand the cold.{end_wait}",
+      "effective": "We sing for the missing.\\nDo not join in.{page_break}A door lies by the falls.\\nAlign the stone and touch\\nthe control beyond it.{end_wait}"
+    },
     "04288": {
       "context": "message",
       "tsv": "You said you'd free\\n{actor_name:6} once we hand over\\nthe Elemental Stars.{page_break}You promised.{end_wait}",
