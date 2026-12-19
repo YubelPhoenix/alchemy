@@ -655,10 +655,17 @@ static void Northroad_EldermereSettleKeptPosition(void) {
 /* A save made in the earlier Waystation may stand where there is now a tree, a wall or a cliff: put the party at the south road. */
 static void Northroad_SettleWaystation(void) {
     struct Actor *leader;
+    s32 column, row;
     if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
         return;
     leader = Actor_Get(ACTOR_PARTY_LEADER);
-    if (leader == NULL || MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
+    if (leader == NULL)
+        return;
+    column = leader->x.part.pixel >> 4;
+    row = leader->z.part.pixel >> 4;
+    /* Three trunks are tall ground, not walls: (9, 11), (11, 12) and (20, 10). */
+    if (!(column == 9 && row == 11) && !(column == 11 && row == 12) && !(column == 20 && row == 10) &&
+        MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
         return;
     Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(280), PIXELS(456));
     Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
