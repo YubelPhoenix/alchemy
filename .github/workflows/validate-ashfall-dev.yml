@@ -60,6 +60,9 @@ jobs:
           echo "ASHFALL_WORLDFORGE_REFERENCE=$reference" >> "$GITHUB_ENV"
       - name: Install Python validation dependencies before checks
         run: python3 -m pip install --break-system-packages pytest numpy scipy scikit-image
+      - name: Collision toolkit regression tests (static; includes the deliberate Alderwatch ALD-001 reproduction)
+        run: |
+          python3 tools/qa/collision/tests/test_collision.py
       - name: Validate existing materialized content without generators
         run: |
           test -f tools/dark_story/effective_catalogue.json
@@ -100,9 +103,6 @@ jobs:
           python3 native_map_graphics.py "$GITHUB_WORKSPACE" --json "$RUNNER_TEMP/local-graphics.json"
       - name: Mechanism states (static, not natural acceptance)
         run: python3 tools/qa/collision/mechanism_states.py --out "$RUNNER_TEMP/mechanism-states"
-      - name: Collision toolkit regression tests (static; includes the deliberate Alderwatch ALD-001 reproduction)
-        run: |
-          python3 tools/qa/collision/tests/test_collision.py
       - name: Fetch GNU sources with mirror fallback
         run: bash tools/ci/fetch_gnu_sources.sh
       - name: Compile existing source and approved graphics
