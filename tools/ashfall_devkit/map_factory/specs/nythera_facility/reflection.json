@@ -8,7 +8,7 @@
     32
   ],
   "seed": 45943,
-  "note": "Nythera Jenei facility architecture. Diagnostic-only until mechanisms and return access are complete. Native TBS hall donor; TLA trim and light state art pending. Round 49 installed map has a hand-authored persistent gate at cells (16..19,12) and a native floor socket at (16,20). Do not regenerate over the installed map without reapplying these changes.",
+  "note": "Nythera facility redesign. Authored Dunforge geometry, native Map Factory composite and locked runtime mechanism art. Run nythera_facility_finish.py to regenerate the final inlaid floors.",
   "sections": [
     {
       "name": "reflection",
@@ -22,46 +22,64 @@
           "autotile": "hall",
           "rects": [
             [
-              15,
-              0,
-              6,
+              10,
+              24,
+              16,
+              4
+            ],
+            [
+              8,
+              16,
+              20,
               6
             ],
             [
-              9,
-              6,
+              4,
               18,
-              6
+              4,
+              3
+            ],
+            [
+              28,
+              17,
+              4,
+              3
+            ],
+            [
+              9,
+              7,
+              18,
+              5
+            ],
+            [
+              12,
+              5,
+              12,
+              2
+            ],
+            [
+              12,
+              22,
+              6,
+              2
             ],
             [
               16,
               12,
               4,
-              6
-            ],
-            [
-              4,
-              13,
-              9,
-              5
-            ],
-            [
-              23,
-              13,
-              9,
-              5
-            ],
-            [
-              4,
-              18,
-              28,
-              6
+              4
             ],
             [
               15,
-              24,
+              28,
               6,
-              8
+              4
+            ],
+            [
+              15,
+              0,
+              6,
+              5
             ]
           ],
           "strict_wall": true
@@ -70,8 +88,8 @@
           "op": "place",
           "prefab": "statue",
           "at": [
-            8,
-            19
+            5,
+            18
           ],
           "replace_upper": true
         },
@@ -79,8 +97,8 @@
           "op": "place",
           "prefab": "statue",
           "at": [
-            27,
-            19
+            30,
+            17
           ],
           "replace_upper": true
         },
@@ -139,13 +157,31 @@
   ],
   "targets": [
     {
-      "x": 18,
-      "y": 8
+      "x": 15,
+      "y": 26
     },
     {
-      "x": 18,
-      "y": 21
+      "x": 15,
+      "y": 20
+    },
+    {
+      "x": 15,
+      "y": 9
     }
   ],
-  "composite": true
+  "composite": true,
+  "locked": [
+    [
+      16,
+      12,
+      4,
+      1
+    ],
+    [
+      16,
+      20,
+      1,
+      1
+    ]
+  ]
 }

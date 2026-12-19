@@ -1173,5 +1173,13 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackHop = 6,
         .effectHeight = 42,
     },
+    // Enemy id 201: early Nythera receiver guardian, existing statue presentation.
+    {
+        .animation = 467,
+        .attackAnim = 5,
+        .palette = 2,
+        .defeatSound = 1,
+        .effectHeight = 48,
+    },
 };
 // clang-format on

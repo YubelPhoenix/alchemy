@@ -1,0 +1,554 @@
+{
+  "floors": [
+    {
+      "name": "access",
+      "size": [
+        32,
+        28
+      ],
+      "plan": {
+        "chambers": [
+          {
+            "id": "arrival",
+            "role": "entry",
+            "rects": [
+              [
+                10,
+                21,
+                12,
+                4
+              ]
+            ],
+            "anchor": [
+              13,
+              23
+            ],
+            "points": []
+          },
+          {
+            "id": "observation",
+            "role": "archive",
+            "rects": [
+              [
+                7,
+                12,
+                18,
+                5
+              ],
+              [
+                5,
+                13,
+                2,
+                3
+              ],
+              [
+                25,
+                13,
+                2,
+                3
+              ]
+            ],
+            "anchor": [
+              16,
+              14
+            ],
+            "points": []
+          },
+          {
+            "id": "threshold",
+            "role": "plain",
+            "rects": [
+              [
+                10,
+                4,
+                16,
+                4
+              ],
+              [
+                12,
+                3,
+                12,
+                1
+              ]
+            ],
+            "anchor": [
+              13,
+              5
+            ],
+            "points": []
+          }
+        ],
+        "links": [
+          {
+            "between": [
+              "arrival",
+              "observation"
+            ],
+            "rects": [
+              [
+                13,
+                17,
+                6,
+                4
+              ]
+            ]
+          },
+          {
+            "between": [
+              "observation",
+              "threshold"
+            ],
+            "rects": [
+              [
+                21,
+                8,
+                4,
+                4
+              ]
+            ]
+          }
+        ],
+        "down": "threshold"
+      },
+      "approaches": [
+        [
+          13,
+          25,
+          6,
+          3
+        ],
+        [
+          13,
+          0,
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "reflection",
+      "size": [
+        36,
+        32
+      ],
+      "plan": {
+        "chambers": [
+          {
+            "id": "arrival",
+            "role": "entry",
+            "rects": [
+              [
+                10,
+                24,
+                16,
+                4
+              ]
+            ],
+            "anchor": [
+              15,
+              26
+            ],
+            "points": []
+          },
+          {
+            "id": "reflector",
+            "role": "key",
+            "rects": [
+              [
+                8,
+                16,
+                20,
+                6
+              ],
+              [
+                4,
+                18,
+                4,
+                3
+              ],
+              [
+                28,
+                17,
+                4,
+                3
+              ]
+            ],
+            "anchor": [
+              15,
+              20
+            ],
+            "points": [
+              {
+                "kind": "clue",
+                "cell": [
+                  16,
+                  20
+                ]
+              }
+            ]
+          },
+          {
+            "id": "prism",
+            "role": "plain",
+            "rects": [
+              [
+                9,
+                7,
+                18,
+                5
+              ],
+              [
+                12,
+                5,
+                12,
+                2
+              ]
+            ],
+            "anchor": [
+              15,
+              9
+            ],
+            "points": []
+          }
+        ],
+        "links": [
+          {
+            "between": [
+              "arrival",
+              "reflector"
+            ],
+            "rects": [
+              [
+                12,
+                22,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "between": [
+              "reflector",
+              "prism"
+            ],
+            "rects": [
+              [
+                16,
+                12,
+                4,
+                4
+              ]
+            ]
+          }
+        ],
+        "down": "prism"
+      },
+      "approaches": [
+        [
+          15,
+          28,
+          6,
+          4
+        ],
+        [
+          15,
+          0,
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "spillway",
+      "size": [
+        36,
+        32
+      ],
+      "plan": {
+        "chambers": [
+          {
+            "id": "arrival",
+            "role": "entry",
+            "rects": [
+              [
+                11,
+                26,
+                14,
+                3
+              ]
+            ],
+            "anchor": [
+              15,
+              27
+            ],
+            "points": []
+          },
+          {
+            "id": "valve",
+            "role": "archive",
+            "rects": [
+              [
+                8,
+                20,
+                20,
+                4
+              ],
+              [
+                12,
+                19,
+                12,
+                1
+              ]
+            ],
+            "anchor": [
+              16,
+              22
+            ],
+            "points": [
+              {
+                "kind": "clue",
+                "cell": [
+                  16,
+                  22
+                ]
+              }
+            ]
+          },
+          {
+            "id": "coolant_turn",
+            "role": "storage",
+            "rects": [
+              [
+                7,
+                12,
+                6,
+                4
+              ]
+            ],
+            "anchor": [
+              10,
+              14
+            ],
+            "points": []
+          },
+          {
+            "id": "headworks",
+            "role": "plain",
+            "rects": [
+              [
+                8,
+                6,
+                20,
+                4
+              ]
+            ],
+            "anchor": [
+              15,
+              8
+            ],
+            "points": []
+          }
+        ],
+        "links": [
+          {
+            "between": [
+              "arrival",
+              "valve"
+            ],
+            "rects": [
+              [
+                15,
+                24,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "between": [
+              "valve",
+              "coolant_turn"
+            ],
+            "rects": [
+              [
+                8,
+                16,
+                4,
+                4
+              ]
+            ]
+          },
+          {
+            "between": [
+              "coolant_turn",
+              "headworks"
+            ],
+            "rects": [
+              [
+                8,
+                10,
+                4,
+                2
+              ]
+            ]
+          }
+        ],
+        "down": "headworks"
+      },
+      "approaches": [
+        [
+          15,
+          29,
+          6,
+          3
+        ],
+        [
+          15,
+          0,
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "receiver",
+      "size": [
+        36,
+        30
+      ],
+      "plan": {
+        "chambers": [
+          {
+            "id": "arrival",
+            "role": "entry",
+            "rects": [
+              [
+                11,
+                23,
+                14,
+                4
+              ]
+            ],
+            "anchor": [
+              15,
+              25
+            ],
+            "points": []
+          },
+          {
+            "id": "guardian",
+            "role": "boss",
+            "rects": [
+              [
+                9,
+                11,
+                18,
+                9
+              ],
+              [
+                6,
+                13,
+                3,
+                5
+              ],
+              [
+                27,
+                13,
+                3,
+                5
+              ]
+            ],
+            "anchor": [
+              16,
+              14
+            ],
+            "points": [
+              {
+                "kind": "encounter",
+                "cell": [
+                  16,
+                  11
+                ]
+              }
+            ]
+          },
+          {
+            "id": "receiver",
+            "role": "plain",
+            "rects": [
+              [
+                12,
+                5,
+                12,
+                5
+              ],
+              [
+                10,
+                7,
+                2,
+                3
+              ],
+              [
+                24,
+                7,
+                2,
+                3
+              ]
+            ],
+            "anchor": [
+              16,
+              8
+            ],
+            "points": [
+              {
+                "kind": "reward",
+                "cell": [
+                  16,
+                  9
+                ]
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "between": [
+              "arrival",
+              "guardian"
+            ],
+            "rects": [
+              [
+                15,
+                20,
+                6,
+                3
+              ]
+            ]
+          },
+          {
+            "between": [
+              "guardian",
+              "receiver"
+            ],
+            "rects": [
+              [
+                15,
+                10,
+                6,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "approaches": [
+        [
+          15,
+          27,
+          6,
+          3
+        ]
+      ]
+    }
+  ]
+}

@@ -143,7 +143,7 @@ static void Northroad_InitializeReceiver(void) {
         GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) &&
         GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN) &&
         !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
-        gSaveBlock.entrance == 2 && gSaveBlock.sequenceResult == 2) {
+        gSaveBlock.entrance == 2 && gSaveBlock.sequenceResult == 1) {
         GameFlag_Set(FLAG_NYTHERA_GUARD_WON);
         Import_ActorSetPosition(ACTOR_FIRST_PLACED, -64, -64);
     }
@@ -180,6 +180,32 @@ static void Northroad_NytheraSettleKeptPosition(void) {
         (sNytheraExteriorWalkable[cz][cx >> 3] & (1 << (cx & 7))))
         return;
     Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(176), PIXELS(840));
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+    MapGrid_CenterOnFollowedPoint();
+}
+
+#include "nythera_facility_walkable.inc"
+
+/* A Continue made in the old facility may restore the leader inside a new
+ * wall. Preserve valid coordinates; otherwise return to this floor's safe
+ * south entrance without changing progress, inventory or battle flags. */
+static void Northroad_NytheraSettleFacilityPosition(const u8 *walkable,
+    s32 width, s32 height, s32 stride, s32 safeX, s32 safeZ) {
+    struct Actor *leader;
+    s32 cx, cz;
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) return;
+    leader = Actor_Get(ACTOR_PARTY_LEADER);
+    if (!leader) return;
+    cx = leader->x.part.pixel >> 4;
+    cz = leader->z.part.pixel >> 4;
+    if (cx >= 0 && cx < width && cz >= 0 && cz < height) {
+        if (walkable[cz * stride + (cx >> 3)] & (1 << (cx & 7))) return;
+        if (gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReflection && cz == 12 &&
+            cx >= 16 && cx <= 19 && GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) return;
+        if (gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraSpillway && cz == 5 &&
+            cx >= 15 && cx <= 20 && GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) return;
+    }
+    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(safeX), PIXELS(safeZ));
     Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
     MapGrid_CenterOnFollowedPoint();
 }
@@ -280,17 +306,23 @@ s32 Nythera_Initialize(void) {
         Northroad_MoonlightFirstArrival();
         Nythera_AfterJezeraDuel();
     }
+    if (NYTHERA_SCENE_IS(NorthroadNytheraAccess)) {
+        Northroad_NytheraSettleFacilityPosition(&sNytheraAccessWalkable[0][0], 32, 28, 4, 232, 424);
+    }
     if (NYTHERA_SCENE_IS(NorthroadNytheraReflection)) {
         if (GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {
             Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(264), PIXELS(328));
             Northroad_OpenReflectionGate();
         }
+        Northroad_NytheraSettleFacilityPosition(&sNytheraReflectionWalkable[0][0], 36, 32, 5, 264, 488);
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraSpillway)) {
         if (GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) Northroad_OpenSpillwayGate();
+        Northroad_NytheraSettleFacilityPosition(&sNytheraSpillwayWalkable[0][0], 36, 32, 5, 264, 488);
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraReceiver)) {
         Northroad_InitializeReceiver();
+        Northroad_NytheraSettleFacilityPosition(&sNytheraReceiverWalkable[0][0], 36, 30, 5, 264, 456);
     }
     return 0;
 }
