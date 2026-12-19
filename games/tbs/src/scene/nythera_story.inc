@@ -42,6 +42,66 @@ static void Nythera_TalkLampkeeper(void) {
     }
     Event_End();
 }
+#define JEZERA_DUEL_RETURN 8
+/* R659: an optional duel, offered after her reveal until it is won once.
+ * Losing costs nothing but pride: the party wakes beside her. */
+static void Nythera_OfferJezeraDuel(void) {
+    s16 oldSpecial, oldMusic;
+    if (gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+        GameFlag_Get(FLAG_LINK_BATTLE)) return;
+    Event_SetMessageId(MsgJezeraDuelOffer);
+    Event_OpenMessage(ACTOR_FIRST_PLACED + 9, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+        Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgJezeraDuelDecline);
+        return;
+    }
+    Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgJezeraDuelAccept);
+    oldSpecial = gSaveBlock.special;
+    oldMusic = gSaveBlock.battleMusic;
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_JEZERA, 0);
+    if (gFieldWork->encounter == FORMATION_JEZERA) {
+        gSaveBlock.battleMusic = MUS_BOSS_BATTLE;
+        gSaveBlock.special = (u16)(s32)&ResourceId_MogallForestBackdrop;
+        gSaveBlock.sequenceResult = 0;
+        GameFlag_Set(FLAG_JEZERA_DUEL_PENDING);
+        Event_SetAfterBattleDestination((s32)&SceneId_NorthroadMoonlightVillage, JEZERA_DUEL_RETURN);
+        Event_SetDefeatDestination((s32)&SceneId_NorthroadMoonlightVillage, JEZERA_DUEL_RETURN);
+        Battle_SetType(BATTLE_TYPE_SCRIPTED);
+    } else {
+        gFieldWork->encounter = 0;
+        gSaveBlock.special = oldSpecial;
+        gSaveBlock.battleMusic = oldMusic;
+    }
+}
+static void Nythera_AfterJezeraDuel(void) {
+    s32 pending = GameFlag_Get(FLAG_JEZERA_DUEL_PENDING), i;
+    GameFlag_Clear(FLAG_JEZERA_DUEL_PENDING);
+    if (!pending || GameFlag_Get(FLAG_KEEP_PARTY_POSITION) ||
+        gSaveBlock.entrance != JEZERA_DUEL_RETURN) return;
+    if (gSaveBlock.sequenceResult != 1 && gSaveBlock.sequenceResult != -1) return;
+    Event_Start();
+    Actor_FaceActor(ACTOR_FIRST_PLACED + 9, ACTOR_PARTY_LEADER, 0);
+    if (gSaveBlock.sequenceResult == 1) {
+        GameFlag_Set(FLAG_JEZERA_DUEL_WON);
+    } else {
+        for (i = ISAAC; i <= MIA; i++) {
+            struct Unit *unit = Unit_Get(i);
+            unit->hp = unit->hpMax;
+            unit->pp = unit->ppMax;
+            Unit_UpdateGauges(unit);
+        }
+    }
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    if (gSaveBlock.sequenceResult == 1) {
+        Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgJezeraDuelWon);
+        Nythera_StorySay(ACTOR_PARTY_LEADER, MsgJezeraDuelWonIsaac);
+        Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgJezeraDuelWonEnd);
+    } else {
+        Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgJezeraDuelLost);
+    }
+    Event_End();
+}
 static void Nythera_TalkJezera(void) {
     Event_Start();
     if (GameFlag_Get(FLAG_NYTHERA_CONTAINED)) {
@@ -61,6 +121,8 @@ static void Nythera_TalkJezera(void) {
     Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStoryFollow);
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryWalking);
             GameFlag_Set(FLAG_NYTHERA_JEZERA_END);
+        } else if (!GameFlag_Get(FLAG_JEZERA_DUEL_WON)) {
+            Nythera_OfferJezeraDuel();
         } else {
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryAfter);
         }

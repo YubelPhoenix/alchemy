@@ -197,6 +197,9 @@ select_again:
       else if (failedChoices != 0 &&
                unit->id == ENEMY_ID_FIRST + ENEMY_ROW_ROYAL_SENTINEL)
         selection = 1; // Preserve the defensive cycle when a buff cannot be used.
+      else if (failedChoices != 0 &&
+               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA)
+        selection = 0; // Out of PP or sealed: she kicks and keeps her rhythm.
       else if (failedChoices != 0 && sarahVault)
         selection = 0; // Legal basic attack; keep the announced rhythm.
       else
@@ -239,6 +242,10 @@ select_again:
   useItem = (*itemActionMask >> selection) & 1;
   useItem &= itemsAllowed;
   abilityId = enemy->abilities[selection];
+  // Jezera stops holding back below 35 percent: Demon Night for the wings.
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA && abilityId == 443 &&
+      unit->hp * 100 < unit->hpMax * 35 && unit->pp >= 12)
+    abilityId = 161;
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH) {
     // Sarah's moves grow with her fights (gSarahStages).
     abilityId =

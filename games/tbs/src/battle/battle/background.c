@@ -319,6 +319,18 @@ void BattleBackground_Load(s32 mode, s32 resourceId, s32 level) {
 #if ASHFALL_DAY_NIGHT
   AshfallBattle_LoadAmbient(resourceId, (const u16 *)backgroundData, palette, view);
 #endif
+  // Nythera is permanently dark: Jezera's forest is seen by moonlight.
+  if (battle->formation == FORMATION_JEZERA) {
+    s32 i;
+    for (i = 0; i < 128; i++) {
+      u32 c = palette[i];
+      u32 grey = ((c & 31) * 2 + ((c >> 5) & 31) * 4 + ((c >> 10) & 31)) / 7;
+      u32 blue = (grey * 11 + ((c >> 10) & 31) * 2) / 16 + 3;
+      palette[i] = (grey * 5 + (c & 31)) / 16 |
+                   (grey * 6 + ((c >> 5) & 31)) / 16 << 5 |
+                   (blue > 31 ? 31 : blue) << 10;
+    }
+  }
   if (level >= 0)
     Graphics_ScaleRgb555Clamped(
         palette, BATTLE_BG_PALETTE,

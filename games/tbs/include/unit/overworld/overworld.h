@@ -133,7 +133,8 @@ enum EncounterZoneId {
   ENCOUNTER_ZONE_KEGARE_MOGALL = 126, ///< scripted only, slots 0 (Mogall), 1 (Altin)
   ENCOUNTER_ZONE_ASH_JENNA_BILIBIN = 127, ///< scripted only, slot 0 Ash Jenna, slot 1 Heart
   ENCOUNTER_ZONE_AQUEDUCT_GUARDIAN = 128, ///< scripted only, slot 0
-  ENCOUNTER_ZONE_SEPULCHER_GUARDIAN = 129 ///< scripted only, slot 0
+  ENCOUNTER_ZONE_SEPULCHER_GUARDIAN = 129, ///< scripted only, slot 0
+  ENCOUNTER_ZONE_JEZERA = 130 ///< scripted only, slot 0
 };
 
 void Scene_TakeExit(s32 exitId);

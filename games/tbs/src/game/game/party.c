@@ -145,6 +145,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_DUNE_SENTINEL ? MsgEnemyDuneSentinel
                            : index == ENEMY_ROW_CISTERN_BEAST ? MsgEnemyCisternBeast
                            : index == ENEMY_ROW_ROYAL_SENTINEL ? MsgEnemyRoyalSentinel
+                           : index == ENEMY_ROW_JEZERA ? MsgEnemyJezera
                            : index == ENEMY_ROW_WISE_ONE ? MsgEnemyWiseOnePrologue
                            : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName
                            : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName

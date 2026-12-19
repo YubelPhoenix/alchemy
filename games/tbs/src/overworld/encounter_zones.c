@@ -847,5 +847,10 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 32,
         .enemies = {FORMATION_ROYAL_SENTINEL},
     },
+    // 130: Jezera's duel at Nythera, no random weights.
+    {
+        .level = 21,
+        .enemies = {FORMATION_JEZERA},
+    },
 };
 // clang-format on

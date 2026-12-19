@@ -1167,5 +1167,11 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .palette = 0,
         .defeatSound = 1,
     },
+    // Enemy id 200: Jezera unveiled, the author-approved R594 battle art.
+    {
+        .animation = SPRITE_JEZERA_BATTLE,
+        .attackHop = 6,
+        .effectHeight = 42,
+    },
 };
 // clang-format on

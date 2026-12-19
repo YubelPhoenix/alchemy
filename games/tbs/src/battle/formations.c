@@ -1825,6 +1825,12 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
+    // 430: Jezera, scripted Nythera duel only.
+    [FORMATION_JEZERA] = {
+        .memberIds = {ENEMY_ROW_JEZERA},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

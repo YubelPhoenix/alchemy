@@ -245,3 +245,7 @@ Monster_AjaHdSprites2:
 	.global Monster_AjaHdSprites3
 Monster_AjaHdSprites3:
 	.incbin "games/tbs/src/graphics/monster/ajahd_3.frames.lz"
+	.balign 4, 0
+	.global Monster_JezeraSprites
+Monster_JezeraSprites:
+	.incbin "games/tbs/src/graphics/monster/jezera.frames.lz"

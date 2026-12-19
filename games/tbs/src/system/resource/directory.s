@@ -733,6 +733,7 @@ Resource_DirectoryTable:
 	resource PerspectiveDataLower, Field_PerspectiveDataLower
 	resource WorldMapPaletteLower, WorldMap_PaletteLower
 	resource WorldMapPictureLower, Field_WorldMapPictureLower
+	resource JezeraSprites, Monster_JezeraSprites
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

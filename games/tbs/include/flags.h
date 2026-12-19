@@ -3743,3 +3743,7 @@
 
 /* R648: verified Mogall victory, distinct from legacy meeting state. */
 #define FLAG_KEGARE_MOGALL_WON 0xbf2
+
+/* R659: Jezera's optional duel at Nythera. */
+#define FLAG_JEZERA_DUEL_PENDING 0xbf7
+#define FLAG_JEZERA_DUEL_WON 0xbf8

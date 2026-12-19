@@ -73807,3 +73807,35 @@ msgstr "The light runs east and\nfades. A mark on the dial\npoints up the ladder
 msgctxt "MsgObservatoryTrace"
 msgid "13961"
 msgstr "A line of light joins\ntwo distant points\non the chart.{page_break}Someone scratched it out\non the bronze. The glass\nstill holds its image.{end_wait}"
+
+msgctxt "MsgEnemyJezera"
+msgid "13962"
+msgstr "Jezera"
+
+msgctxt "MsgJezeraDuelOffer"
+msgid "13963"
+msgstr "You spend your strength on\nstrangers.{page_break}Spend some of it on me.\nI wish to see what is left."
+
+msgctxt "MsgJezeraDuelAccept"
+msgid "13964"
+msgstr "Good. Do not be gentle.\nI will know.{end_wait}"
+
+msgctxt "MsgJezeraDuelDecline"
+msgid "13965"
+msgstr "Then go and find someone\nto rescue.{end_wait}"
+
+msgctxt "MsgJezeraDuelLost"
+msgid "13966"
+msgstr "Get up. The floor does not\nsuit you.{page_break}You may ask again when\nyour legs agree.{end_wait}"
+
+msgctxt "MsgJezeraDuelWon"
+msgid "13967"
+msgstr "...So that is what is left.{page_break}Do not smile, human. It\nhappened once.{end_wait}"
+
+msgctxt "MsgJezeraDuelWonIsaac"
+msgid "13968"
+msgstr "Are you hurt?{end_wait}"
+
+msgctxt "MsgJezeraDuelWonEnd"
+msgid "13969"
+msgstr "You ask that now? You\nreally are impossible.{end_wait}"

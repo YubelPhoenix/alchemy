@@ -18,6 +18,7 @@
 #include "unit/shop/shop.h"
 #include "songs.h"
 #include "heart_campaign.h"
+#include "resource_ids.h"
 #include "frame.h"
 #include "engine_call.h"
 #include "field.h"
@@ -71,6 +72,7 @@ static void Northroad_FreezeSpillway(void) {
 /* The receiver's defenses react to the party examining the statue. A
  * distinct return entrance and a pending flag reject stale victory results.
  * Do not activate the final containment system here: that is a later action. */
+static void Nythera_AfterJezeraDuel(void);
 static void Northroad_ChallengeReceiver(void) {
     s16 oldSpecial, oldMusic;
     if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
@@ -270,6 +272,7 @@ s32 Nythera_Initialize(void) {
         Northroad_NytheraSettleKeptPosition();
         Nythera_StartFog();
         Northroad_MoonlightFirstArrival();
+        Nythera_AfterJezeraDuel();
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraReflection)) {
         if (GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {

@@ -10,6 +10,7 @@ static struct SceneEntrance sNorthroadMoonlightVillageEntrances[] = {
 { 5, CONDITION_ALWAYS, 488, 32, 568, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 6, CONDITION_ALWAYS, 104, 96, 264, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 7, CONDITION_ALWAYS, 424, 32, 280, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 8, CONDITION_ALWAYS, 456, 32, 656, FACING_NORTH, 0, -1, -1, -1, -1, 0 }, /* after the duel */
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadMoonlightVillageExits[] = {
