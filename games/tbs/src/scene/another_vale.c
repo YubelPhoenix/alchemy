@@ -640,7 +640,11 @@ static void Walk(s32 ask) {
   if (!sVale.leaving) {
     /* Music enters on the ruined village reveal, after the expensive flight. */
     Event_PlaySong(MUS_FELIX_LEAPS_AFTER_SHEBA | SONG_FLAG_FADE_IN);
-    Pause(30);
+    // She takes it in before she can speak.
+    Pause(50);
+    Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 45);
+    Actor_FaceDirection(ACTOR_JENNA, FACING_EAST, 45);
+    Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTH, 30);
     Say(MsgAnotherValeArrival, 30);
     if (!sVale.leaving)
       Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 12);
@@ -700,29 +704,34 @@ static void Silence(s32 ask) {
     return;
   }
   Pause(45);
-  Say(MsgAnotherValeLeavePlea, 30);
-  Say(MsgAnotherValeLeaveAnger, 55);
-  if (!sVale.leaving)
+  // Four lines, each with its own gesture: anger, the names, the long wait,
+  // and what is left. Player feedback: she used to say one thing nine times.
+  if (!sVale.leaving) {
+    Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
+    Actor_Jump(ACTOR_JENNA, 4, 0);
+    Pause(50);
+  }
+  Say(MsgAnotherValeLeaveAnger, 70);
+  if (!sVale.leaving) {
     Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 35);
-  Say(MsgAnotherValeNames, 30);
-  if (!sVale.leaving)
     Actor_FaceDirection(ACTOR_JENNA, FACING_EAST, 35);
-  Say(MsgAnotherValeComeOut, 65);
+  }
+  Say(MsgAnotherValeNames, 40);
   if (!sVale.leaving)
     Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTH, 25);
-  Say(MsgAnotherValeComeOutAgain, 70);
-  Say(MsgAnotherValeAbandoned, 35);
-  Say(MsgAnotherValeDirection, 40);
+  Say(MsgAnotherValeComeOut, 50);
+  if (!sVale.leaving)
+    Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 0);
+  Pause(110);
   // Hold her bowed head; do not invent a kneeling pose the native sprite lacks.
   Import_ActorSetAnimation(ACTOR_JENNA, ANIM_NOD);
   Pause(4);
   Actor_SetAnimationSpeedById(ACTOR_JENNA, 0);
   Pause(70);
+  if (!sVale.leaving)
+    Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_SWEAT_DROP, 0);
+  Pause(40);
   Say(MsgAnotherValeAlone, 105);
-  Actor_SetAnimationSpeedById(ACTOR_JENNA, 16);
-  Import_ActorSetAnimation(ACTOR_JENNA, ANIM_STAND);
-  Pause(35);
-  Say(MsgAnotherValeResentment, 75);
   // Rain, where there should be none. Then a voice that is not here.
   if (!sVale.leaving) {
     Weather_StartRain();
