@@ -10,16 +10,48 @@
   ashcol.py accept   --config accept.json [--json f]  (independent gate statuses)
   ashcol.py traverse --plan plan.json ...            (mGBA live-coordinate traversal; see traverse.py)
 MAP = row label or path-style alias, e.g. alderwatch/exterior, Field_Alderwatch_Exterior."""
-import argparse, json, sys, os
+import argparse, hashlib, json, sys, os
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core, sim, edit
 EVID = 'evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance'
 RANK = {'confirmed': 3, 'confirmed-static': 3, 'probable': 2, 'heuristic': 1}
 
+def defect_scope(m, cells):
+    """Hash the authored geometry/art around a defect, NOT its behavior byte.
+
+    A collision-only repair keeps the scope; a relocated or rebuilt map does
+    not turn historical evidence into a confirmed defect at unrelated cells.
+    """
+    h = hashlib.sha256()
+    for gx, gz in sorted({(x+dx,z+dz) for x,z in cells
+                         for dx in (-1,0,1) for dz in (-1,0,1)}):
+        if not m.in_bounds(gx,gz):
+            h.update(f"{gx},{gz}:outside;".encode())
+            continue
+        cell = m.cell(gx,gz)
+        h.update(json.dumps([gx,gz,cell['shape_def']],separators=(',',':')).encode())
+        h.update(core._tile(m,gx,gz).tobytes())
+    return h.hexdigest()
+
+
+def known_for_map(m, known):
+    active, stale = [], []
+    for record in known or []:
+        if record['map'].lower() not in m.label.lower():
+            continue
+        scope = record.get('scope_sha256')
+        if scope and defect_scope(m,record['cells']) != scope:
+            stale.append(record['id'])
+        else:
+            active.append(record)
+    return active, stale
+
+
 def audit(m, known=None):
     """Ranked, clustered findings. Classes: confirmed (listed in known_defects.json WITH emulator/user evidence) > probable > heuristic.
     Cells with <2 walkable 4-neighbours are dropped (not 'intrusions into open ground')."""
+    known, _ = known_for_map(m, known)
     walk = lambda x, z: m.in_bounds(x, z) and m.kind(m.cell(x, z)) in ('walkable', 'event', 'elevation')
     nbw = lambda x, z: [(x + dx, z + dz) for dx, dz in core.NB4 if walk(x + dx, z + dz)]
     byc = {}
@@ -163,13 +195,15 @@ def main(argv=None):
         im.save(a.out); print('wrote', a.out, EVID)
     elif a.cmd == 'audit':
         known = json.loads(Path(a.known).read_text()) if a.known else None
+        _, stale = known_for_map(m, known)
         f, miss = audit(m, known); f = [x for x in f if RANK[x['cls']] >= RANK[a.min_class]]
         print(f'{m.label}: {len(f)} finding(s) | {EVID}')
         for x in f: print(f"  [{x['cls']:9}] {x['kind']:44} cell=({x['gx']},{x['gz']}) {x.get('known_defect','')} {x['why']}")
         for x in miss: print('  [MISSED KNOWN DEFECT]', x)
-        if a.json: Path(a.json).write_text(json.dumps(dict(map=m.label, evidence=EVID, findings=f, missed_known=miss), indent=1))
+        for defect in stale: print('  [HISTORICAL DEFECT SCOPE CHANGED; REVIEW REQUIRED]',defect)
+        if a.json: Path(a.json).write_text(json.dumps(dict(map=m.label, evidence=EVID, findings=f, missed_known=miss, historical_scope_changed=stale), indent=1))
         if a.png: core.overlay(m, .35, 3, True, None, {(x['gx'], x['gz']): ((255, 140, 0) if x['cls'] in ('probable', 'confirmed') else (255, 255, 0)) for x in f}).save(a.png)
-        if a.strict_exit and (miss or any(RANK[x['cls']] >= 2 for x in f)): return 1
+        if a.strict_exit and (miss or stale or any(RANK[x['cls']] >= 2 for x in f)): return 1
     elif a.cmd == 'inspect':
         c = m.cell(a.gx, a.gz); c['kind'] = m.kind(c); c['neighbours'] = {d: m.kind(m.cell(a.gx + dx, a.gz + dz)) for d, (_, dx, dz) in sim.CARD.items()}
         c['edges'] = {d: sim.edge(m, a.gx, a.gz, d) for d in sim.CARD}

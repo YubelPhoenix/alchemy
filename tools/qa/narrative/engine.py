@@ -40,6 +40,39 @@ PARTY_SPEAKERS = {'ACTOR_PARTY_LEADER', 'ACTOR_GARET', 'ACTOR_IVAN', 'ACTOR_MIA'
                   '0', '1', '2', '3', '5', '6'}
 
 
+def external_clear_evidence(root, code, flag):
+    """Recognize a direct clear or the verified world-specific east-dock clear."""
+    code = re.sub(r'/\*.*?\*/|//[^\n]*', '', code, flags=re.S)
+    direct = r'\b(?:GameFlag_Clear(?:Far)?|Event_ClearFlag)\s*\(\s*'
+    if re.search(direct + re.escape(flag) + r'\s*\)', code):
+        return True
+
+    # The surface flag remains mutable after lower-world support wrapped the
+    # call. Accept only this exact mapper and flag, not arbitrary nested calls.
+    if flag != 'FLAG_ASHFALL_NAVAL_EAST_DOCK':
+        return False
+    wrapped = (r'\bGameFlag_ClearFar\s*\(\s*AshfallWorlds_NavalFlag\s*\(\s*'
+               + re.escape(flag) + r'\s*\)\s*\)')
+    if not re.search(wrapped, code):
+        return False
+    mapper = Path(root) / 'games/tbs/src/field/ashfall_worlds.c'
+    if not mapper.is_file():
+        return False
+    implementation = re.sub(r'/\*.*?\*/|//[^\n]*', '', mapper.read_text(), flags=re.S)
+    # Require the exact surface identity branch and the below-world dock case.
+    # If ownership or mapping changes, fail closed until the contract is reviewed.
+    function = re.search(
+        r'\bint\s+AshfallWorlds_NavalFlag\s*\(\s*int\s+flag\s*\)\s*\{'
+        r'\s*if\s*\(\s*!\s*AshfallWorlds_IsBelow\s*\(\s*\)\s*\)'
+        r'\s*return\s+flag\s*;\s*switch\s*\(\s*flag\s*\)\s*\{([^{}]*)\}',
+        implementation,
+    )
+    return bool(function and re.search(
+        r'\bcase\s+FLAG_ASHFALL_NAVAL_EAST_DOCK\s*:\s*return\s+FLAG_LOWER_WORLD_SHIP_EAST_DOCK\s*;',
+        function.group(1),
+    ))
+
+
 class Engine:
     def __init__(self, root=ROOT, scene_dir=None, po_text=None, canon=None, vanilla=VANILLA, files=None):
         self.root = Path(root)
@@ -60,8 +93,7 @@ class Engine:
             source = (self.root / path).resolve()
             if not source.is_relative_to(self.root.resolve()) or not source.is_file():
                 raise ValueError(f'invalid external clear source: {path}')
-            code = re.sub(r'/\*.*?\*/|//[^\n]*', '', source.read_text(), flags=re.S)
-            if not re.search(r'\b(?:GameFlag_Clear(?:Far)?|Event_ClearFlag)\s*\(\s*' + re.escape(flag) + r'\s*\)', code):
+            if not external_clear_evidence(self.root, source.read_text(), flag):
                 raise ValueError(f'no external clear evidence for {flag}: {path}')
             external_cleared.add(self.fl.key(flag))
         self.closure = self.model.implications(extra, external_cleared)

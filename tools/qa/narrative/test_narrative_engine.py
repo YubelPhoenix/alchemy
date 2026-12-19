@@ -131,4 +131,27 @@ def test_heart_kalay_name_and_external_dock_source():
     text = (ROOT / 'games/tbs/text/en.po').read_text()
     assert 'Heart.' in re.search(r'msgctxt "MsgWeyardPairKalayMystery"\nmsgid "11487"\nmsgstr "[^\n]*"', text)[0]
     path = canon['external_flag_clears']['FLAG_ASHFALL_NAVAL_EAST_DOCK']
-    assert 'else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);' in (ROOT/path).read_text()
+    import engine
+    assert engine.external_clear_evidence(ROOT, (ROOT/path).read_text(), 'FLAG_ASHFALL_NAVAL_EAST_DOCK')
+
+def test_wrapped_external_clear_requires_exact_mapper():
+    import engine
+    flag = 'FLAG_ASHFALL_NAVAL_EAST_DOCK'
+    wrapped = f'GameFlag_ClearFar(AshfallWorlds_NavalFlag({flag}));'
+    assert engine.external_clear_evidence(ROOT, f'GameFlag_ClearFar({flag});', flag)
+    assert engine.external_clear_evidence(ROOT, wrapped, flag)
+    assert not engine.external_clear_evidence(ROOT, '// ' + wrapped, flag)
+    assert not engine.external_clear_evidence(ROOT, wrapped.replace('AshfallWorlds_NavalFlag', 'OtherMapper'), flag)
+    assert not engine.external_clear_evidence(ROOT, wrapped, 'FLAG_ASHFALL_NAVAL_OWNED')
+    with tempfile.TemporaryDirectory() as path:
+        root = Path(path)
+        assert not engine.external_clear_evidence(root, wrapped, flag)
+        mapper = root / 'games/tbs/src/field/ashfall_worlds.c'
+        mapper.parent.mkdir(parents=True)
+        mapper.write_text('int AshfallWorlds_NavalFlag(int flag) { return 0; }')
+        assert not engine.external_clear_evidence(root, wrapped, flag)
+        original = (ROOT / 'games/tbs/src/field/ashfall_worlds.c').read_text()
+        mapper.write_text(original.replace('return flag;', 'return 0;', 1))
+        assert not engine.external_clear_evidence(root, wrapped, flag)
+        mapper.write_text(original.replace('case FLAG_ASHFALL_NAVAL_EAST_DOCK: return FLAG_LOWER_WORLD_SHIP_EAST_DOCK;', 'case FLAG_ASHFALL_NAVAL_EAST_DOCK: return 0;'))
+        assert not engine.external_clear_evidence(root, wrapped, flag)

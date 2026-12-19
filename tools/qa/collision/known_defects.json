@@ -17,7 +17,9 @@
       ]
     ],
     "description": "Blocked cells with plain grass artwork on the east side of the central well / west of the east house (GPT Pass 271 repaired three cells; user-observed invisible wall).",
-    "evidence": "user report + GPT Pass 271 repair; static art/behavior mismatch (H6) - NOT yet natural-traversal certified"
+    "evidence": "user report + GPT Pass 271 repair; static art/behavior mismatch (H6) - NOT yet natural-traversal certified",
+    "scope_sha256": "1b68f7a8358e1e3e7b7ef305399af622448542b9154a68692aaf7b906c37f073",
+    "scope_reference": "R654 pre-redesign authored exterior; historical reproduction fixture"
   },
   {
     "id": "ALD-002-central-house-path-barrier",
@@ -33,7 +35,9 @@
       ]
     ],
     "description": "Blocked path cells immediately east of the central house; art and elevation unchanged by repair.",
-    "evidence": "Pass 277 native baseline blocked; Pass 278 diagnostic mGBA 8/8 crossing and adjacent wall controls passed; not continuous natural traversal."
+    "evidence": "Pass 277 native baseline blocked; Pass 278 diagnostic mGBA 8/8 crossing and adjacent wall controls passed; not continuous natural traversal.",
+    "scope_sha256": "bae7afd126966fc31a837091b5198770573ff7fdd3b542e3afcfd675b401f6b7",
+    "scope_reference": "R654 pre-redesign authored exterior; historical reproduction fixture"
   },
   {
     "id": "HRM-001-chapel-stair-invisible-barrier",
