@@ -3,16 +3,16 @@
 enum { ACTOR_ALDERWATCH_AJA = ACTOR_FIRST_PLACED + 10 };
 struct AlderwatchTile { s32 x, z; };
 static const struct AlderwatchTile sAlderwatchApproach[] = {
-    { 21, 14 },
-    { 21, 15 },
-    { 21, 16 },
+    { 16, 21 },
+    { 16, 22 },
+    { 16, 23 },
 };
 /* Keep the visible southbound departure, but do not hold player control
- * for the full walk to the gate. Entrance 9 keeps Isaac at (344,280);
- * (328,424) is intended to be beyond the field viewport. */
+ * for the full walk to the gate. Entrance 9 keeps Isaac at (264,392);
+ * (248,488) is intended to be beyond the field viewport. */
 static const struct AlderwatchTile sAlderwatchDeparture[] = {
-    { 20, 16 },
-    { 20, 26 },
+    { 15, 23 },
+    { 15, 30 },
 };
 static s32 Alderwatch_Center(s32 tile) { return tile * 16 + 8; }
 static s32 Alderwatch_AtPixel(s32 id, s32 x, s32 z) {
@@ -87,18 +87,18 @@ static void Alderwatch_TestAjaIntro(s32 subject) {
     u8 paused[10];
     s32 i;
     struct Actor *leader=Actor_Lookup(ACTOR_PARTY_LEADER);
-    struct AlderwatchTile center={21,17};
+    struct AlderwatchTile center={16,24};
     (void)subject;
     if (GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE) || !leader ||
         !Actor_Lookup(ACTOR_ALDERWATCH_AJA)) return;
     Event_Start();
     Alderwatch_TestPauseNPCs(paused);
     Actor_SetSpeed(ACTOR_ALDERWATCH_AJA, PIXELS(1), PIXELS(1)/4);
-    if (leader->z.part.pixel/16 != 17) {
-        struct AlderwatchTile approach = {leader->x.part.pixel/16, 17};
+    if (leader->z.part.pixel/16 != 24) {
+        struct AlderwatchTile approach = {leader->x.part.pixel/16, 24};
         if (!Alderwatch_WalkTile(ACTOR_PARTY_LEADER,approach)) goto interrupted;
     }
-    if (!Alderwatch_AtPixel(ACTOR_PARTY_LEADER,344,280) &&
+    if (!Alderwatch_AtPixel(ACTOR_PARTY_LEADER,264,392) &&
         !Alderwatch_WalkTile(ACTOR_PARTY_LEADER,center)) goto interrupted;
     for (i=0;i<3;++i)
         if (!Alderwatch_WalkTile(ACTOR_ALDERWATCH_AJA,sAlderwatchApproach[i])) goto interrupted;
@@ -135,7 +135,7 @@ static void Alderwatch_TestAjaIntro(s32 subject) {
     goto cleanup;
 interrupted:
     Alderwatch_TestStopAja();
-    Actor_SetPosition(ACTOR_ALDERWATCH_AJA,PIXELS(344),PIXELS(216));
+    Actor_SetPosition(ACTOR_ALDERWATCH_AJA,PIXELS(264),PIXELS(296));
 cleanup:
     Alderwatch_TestResumeNPCs(paused);
     Event_End();
@@ -152,7 +152,7 @@ static void Alderwatch_TestAjaAftermath(void) {
     if (!Actor_Lookup(ACTOR_ALDERWATCH_AJA)) return;
     Event_Start();
     Alderwatch_TestPauseNPCs(paused);
-    Actor_SetPosition(ACTOR_ALDERWATCH_AJA,PIXELS(344),PIXELS(264));
+    Actor_SetPosition(ACTOR_ALDERWATCH_AJA,PIXELS(264),PIXELS(376));
     Actor_SetAngleToward(ACTOR_ALDERWATCH_AJA,ACTOR_PARTY_LEADER,0);
     Actor_SetAngleToward(ACTOR_PARTY_LEADER,ACTOR_ALDERWATCH_AJA,0);
     Actor_SetSpeed(ACTOR_ALDERWATCH_AJA,PIXELS(1),PIXELS(1)/4);

@@ -27,7 +27,7 @@
 #include "alderwatch_scene_tables.inc"
 #include "scene-dispatch.inc"
 
-/* The woodland redesign closed a formerly reachable cell at (9,28). */
+/* The Townforge village (R658) has other ground: a save from the older one may stand in a wall. */
 static void Alderwatch_SettleKeptPosition(void) {
     struct Actor *leader;
     if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
@@ -35,7 +35,7 @@ static void Alderwatch_SettleKeptPosition(void) {
     leader = Actor_Get(ACTOR_PARTY_LEADER);
     if (leader == NULL || MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
         return;
-    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(312), PIXELS(632));
+    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(184), PIXELS(648));
     Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
     MapGrid_CenterOnFollowedPoint();
 }

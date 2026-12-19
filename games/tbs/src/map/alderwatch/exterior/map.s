@@ -2,10 +2,10 @@
 	.section .rodata
 	.global Field_Alderwatch_Exterior
 Field_Alderwatch_Exterior:
-	map_header 0, 0, 72, 82, 3, 2, 1, 1, 2, 2, 0, 0
+	map_header 0, 0, 80, 84, 3, 2, 1, 1, 1, 1, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 0xff, 0xff
-	map_layer 128, 0, 16, 16, 0, 0, 0xff, 0xff
-	map_layer 0, 128, 16, 16, 0, 0, 0xff, 0xff
+	map_layer 80, 0, 16, 16, 0, 0, 0xff, 0xff
+	map_layer 0, 84, 16, 16, 0, 0, 0xff, 0xff
 	map_offset Field_Alderwatch_Exterior, .LField_Alderwatch_Exterior_METATILES
 	map_offset Field_Alderwatch_Exterior, .LField_Alderwatch_Exterior_SHAPES
 	map_offset Field_Alderwatch_Exterior, .LField_Alderwatch_Exterior_GRID
