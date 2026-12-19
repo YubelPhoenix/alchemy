@@ -1,0 +1,154 @@
+{
+  "name": "Gaol lower northern ram approach: retreat and east bypass",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      216,
+      88
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f"
+    ],
+    "clear": [
+      "0xb90",
+      "0xb92",
+      "0xb93"
+    ],
+    "shortcut_l": "0x8c",
+    "shortcut_r": "0x8e"
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "flags": {
+          "0xb8f": 1,
+          "0xb92": 0,
+          "0xb93": 0
+        },
+        "actor_xz": {
+          "13": [
+            216,
+            120
+          ]
+        }
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "walk_to": [
+        200,
+        88
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_GaolServiceLower"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 0.2
+    },
+    {
+      "shot": "west-approach"
+    },
+    {
+      "walk_to": [
+        208,
+        88
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_GaolServiceLower"
+    },
+    {
+      "walk_to": [
+        232,
+        88
+      ],
+      "tol": 2,
+      "budget": 150,
+      "expect_scene": "SceneId_GaolServiceLower"
+    },
+    {
+      "shot": "waypoint-0"
+    },
+    {
+      "walk_to": [
+        232,
+        104
+      ],
+      "tol": 2,
+      "budget": 150,
+      "expect_scene": "SceneId_GaolServiceLower"
+    },
+    {
+      "shot": "waypoint-1"
+    },
+    {
+      "walk_to": [
+        248,
+        104
+      ],
+      "tol": 2,
+      "budget": 150,
+      "expect_scene": "SceneId_GaolServiceLower"
+    },
+    {
+      "shot": "waypoint-2"
+    },
+    {
+      "walk_to": [
+        248,
+        136
+      ],
+      "tol": 2,
+      "budget": 150,
+      "expect_scene": "SceneId_GaolServiceLower"
+    },
+    {
+      "shot": "waypoint-3"
+    },
+    {
+      "walk_to": [
+        216,
+        152
+      ],
+      "tol": 2,
+      "budget": 150,
+      "expect_scene": "SceneId_GaolServiceLower"
+    },
+    {
+      "shot": "waypoint-4"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb8f": 1,
+          "0xb92": 0,
+          "0xb93": 0
+        },
+        "actor_xz": {
+          "13": [
+            216,
+            120
+          ]
+        }
+      }
+    }
+  ]
+}
