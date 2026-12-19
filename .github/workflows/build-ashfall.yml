@@ -22,6 +22,8 @@ on:
       - 'games/tbs/src/graphics/sprite/layout.tsv'
       - 'tools/dark_story_rewrite.py'
       - 'tools/dark_story/*.tsv'
+      - 'tools/dark_story/effective_catalogue.json'
+      - 'tools/dark_story/verify_effective_catalogue.py'
       - 'tools/dark_story/audit_live_dialogue.py'
       - 'tools/dark_story/build_heart_art.py'
       - 'tools/dark_story/build_ash_jenna_art.py'
