@@ -4,13 +4,13 @@ direction, and records where the actor really ends up; the host model's predicti
   ashcol.py traverse --plan plans/alderwatch_well_east.json --rom out/tbs-en/tbs-en.gba [--out DIR] [--resume] [--dry-run]
 Statuses per probe: passed | failed | unverified (could not reach the start cell / timeout / crash). A timeout is NEVER a pass.
 Plan keys: name,map,start{scene,entrance,xz,flags},probes[{name,from:[gx,gz],dir:E|S|W|N|NE|NW|SE|SW,expect:pass|blocked|predicted|observe (observe: record only, e.g. audit triage),note}],limits{total_s,probe_s,presses},
-           base_save (optional), coverage_png (optional)."""
+           base_save (optional), coverage_png (optional), entry_state (optional source-bound profile)."""
 import argparse, hashlib, json, math, os, sys, time
 from collections import deque
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import core, sim
+import core, sim, entry_state
 
 DIRECTIONS = dict(sim.CARD, SE=(2,1,1), SW=(6,-1,1), NW=(10,-1,-1), NE=(14,1,-1))
 KEYS = {"E":"RIGHT", "W":"LEFT", "N":"UP", "S":"DOWN"}
@@ -180,7 +180,10 @@ def main(argv=None):
     rom = a.rom or env('ASHFALL_ROM'); elf = a.elf or (next((str(c) for c in (Path(rom).with_suffix('.elf'), Path(rom).with_name('tbs-en.elf')) if c.is_file()), None) if rom else None); app = a.appimage or env('ASHFALL_MGBA')
     try: validate_plan(plan)
     except ValueError as e: raise SystemExit(str(e))
+    try: modeled_state = entry_state.apply(m, plan)
+    except (ValueError, OSError) as e: raise SystemExit(str(e))
     identity = dict(schema=2, plan_sha256=digest(a.plan), map_sha256=digest(m.grid_path), mode='static' if a.dry_run else 'diagnostic')
+    if modeled_state is not None: identity['entry_state'] = modeled_state
     if not a.dry_run:
         R = _runner(); base = plan.get('base_save') or env('ASHFALL_BASE_SAVE') or str(Path(R.__file__).with_name('original.sav'))
         if not (rom and elf and (app or a.backend=='headless')): raise SystemExit('need matched ROM, ELF and mGBA')
@@ -203,6 +206,8 @@ def main(argv=None):
         try:
             run.make_save(); run.s = None; run.start_session(run.save); run.boot(); rep['boot_state'] = run.rep.get('boot_state'); run.shot('start')
             for p in todo:
+                if not entry_state.verify_live(run, modeled_state):
+                    rep['error'] = 'live scene/flags no longer match modeled entry state'; break
                 if time.monotonic() - t0 > lim.get('total_s', 900): break                      # remaining probes stay 'unverified' (timeout != pass)
                 r = rep['probes'][p['name']]; t1 = time.monotonic(); gx, gz = p['from']; h, dx, dz = DIRECTIONS[p['dir']]; keys = [KEYS[d] for d in p['dir']]
                 axis='x' if p['dir'] in ('E','W') else 'z' if p['dir'] in ('N','S') else None
@@ -216,6 +221,8 @@ def main(argv=None):
                     r['note'] = 'positioning deadline or route not reached; not tested'; checkpoint(rep,rf); continue
                 if st['scene'] != run.scene_id(start['scene']) or sample_cell(m, r['start_obs']) != (gx, gz) or abs(st['x'] - (gx * 16 + 8)) > (9 if p['dir'] in ('E','W') else 5 if len(keys) == 2 else 7) or abs(st['z'] - (gz * 16 + 8)) > (7 if p['dir'] in ('E','W') else 5 if len(keys) == 2 else 9):
                     r['note'] = f'could not position at cell centre (at {r["start_obs"]}); not tested'; checkpoint(rep,rf); continue
+                if not entry_state.verify_live(run, modeled_state):
+                    r['note'] = 'live scene/flags changed during positioning'; checkpoint(rep,rf); continue
                 first_sample = movement_sample(run); samples = [first_sample]
                 if first_sample['scene'] != st['scene'] or sample_cell(m,(first_sample['x'],first_sample['z'])) != (gx,gz):
                     r['note'] = 'actor moved before probe'; checkpoint(rep,rf); continue
@@ -237,6 +244,8 @@ def main(argv=None):
                 r.update(samples=samples, monitored_actors=actors, actor_clearance_px=p.get('actor_clearance_px',16))
                 if not trace or 'timeout' in r.get('note', '') or r.get('note') == 'scene changed':
                     r['trace']=trace[:30]; checkpoint(rep,rf); continue
+                if not entry_state.verify_live(run, modeled_state):
+                    r['note'] = 'live scene/flags changed during probe'; checkpoint(rep,rf); continue
                 end = sample_cell(m, trace[-1]); enters, reason = guarded_outcome(m, (gx, gz), (gx + dx, gz + dz), samples, same >= 2, actors, p.get('actor_clearance_px',16))
                 r.update(observed_end=trace[-1], observed_cell=end, enters=enters, trace=trace[:30])
                 if enters is None or (enters is False and run.dialogue_open()):
