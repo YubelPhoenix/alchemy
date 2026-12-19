@@ -56,18 +56,24 @@ static void Northroad_MoveReflectionStone(void) {
         Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(248), PIXELS(328));
     }
 }
-/* Frost the exposed coolant pool to release the receiver passage. The
- * original dry floor is copied over the six closed cells on each load. */
+/* The coolant control is an ordinary interaction, available before Mia
+ * joins. Keep the historical FROZEN flag for compatibility with old saves. */
 static void Northroad_OpenSpillwayGate(void) {
     MapGrid_CopyCells(15, 4, 6, 1, 15, 5);
-    Import_ActorSetAnimation(ACTOR_FIRST_PLACED, PUDDLE_ANIMATION_PILLAR);
 }
-static void Northroad_FreezeSpillway(void) {
-    if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
-        GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) return;
-    GameFlag_Set(FLAG_NYTHERA_COOLANT_FROZEN);
-    Event_PlaySong(SE_STONE_GRIND);
-    Northroad_OpenSpillwayGate();
+static void Northroad_OperateSpillway(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {
+        FieldMessage_Show(MsgNytheraCoolantHint, FIELD_MESSAGE_ZOOM);
+    } else if (GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) {
+        FieldMessage_Show(MsgNytheraCoolantDone, FIELD_MESSAGE_ZOOM);
+    } else {
+        GameFlag_Set(FLAG_NYTHERA_COOLANT_FROZEN);
+        Event_PlaySong(SE_STONE_GRIND);
+        Northroad_OpenSpillwayGate();
+        FieldMessage_Show(MsgNytheraCoolantOpened, FIELD_MESSAGE_ZOOM);
+    }
+    Event_End();
 }
 /* The receiver's defenses react to the party examining the statue. A
  * distinct return entrance and a pending flag reject stale victory results.

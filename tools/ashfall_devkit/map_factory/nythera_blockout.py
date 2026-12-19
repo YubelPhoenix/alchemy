@@ -123,12 +123,18 @@ def doors():
     return {n: (dx + door, dy + src[3] - (n == 'meeting_house')) for n, (src, (dx, dy), door) in BUILDINGS.items()}
 
 
+def door_thresholds():
+    """Actor-grid threshold, one step inside the hut wall; keep the front path clear."""
+    return {n: (x, ground_row(x, y) - (n != 'meeting_house'))
+            for n, (x, y) in doors().items()}
+
+
 DOOR_IDS = {'keeper_home': 2, 'inn': 3, 'western_home': 4, 'eastern_home': 5, 'meeting_house': 6}
 FACILITY_EXIT = 7
 # Residents 8 to 15, each where her own line belongs (screen cells).
 RESIDENTS = {8: (14, 40),             # "Mind the steps": the head of the wide stair
              9: (17, 9),              # "the water beneath us": beside the river, above the great fall
-             10: (5, 23),             # "the moon below": the western terrace, straight above the Moon Pool
+             10: (4, 22),             # "the moon below": the western terrace, straight above the Moon Pool
              11: (17, 35),            # "careful near the bank": the square's river bank
              12: (8, 11),             # "the meeting house is open": at its door
              13: (8, 37),             # "you brought the daylight": first to meet a visitor in the square
@@ -393,7 +399,9 @@ def build():
                     cv.cells[2][y][x] = (0, 0, 0, 0)
                 if level(x, y)[1] == 'ground':
                     cv.solid(x, y)
-    sill = doors()['meeting_house']; cv.blocked.discard((sill[0], ground_row(*sill)))
+    # Open only the recessed door threshold, not the adjacent wall cells.
+    for threshold in door_thresholds().values():
+        cv.blocked.discard(threshold)
     px, py, pw, ph = POND
     for yy in range(ph):
         for xx in range(pw):
@@ -523,7 +531,7 @@ def as_map(cv, art):
     import core
     m = core.Map.__new__(core.Map); shapes = [(0, 0, 0, 0)]; cells = [(0, 255, 0)] * (128 * 128)
     event = {(x, ground_row(x, y)): 1 for x, y in EXIT}
-    event.update({(x, ground_row(x, y)): DOOR_IDS[n] for n, (x, y) in doors().items()})
+    event.update({cell: DOOR_IDS[n] for n, cell in door_thresholds().items()})
     event[(CAVE[0], CAVE[1] + 1 + C // 2)] = FACILITY_EXIT
     for (x, g), s in cv.shape.items():
         if s not in shapes:

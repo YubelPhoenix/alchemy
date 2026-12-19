@@ -19,6 +19,41 @@ def defective(m): return with_behavior(m, DEFECT, 255)
 def repaired(m): return with_behavior(m, DEFECT, 0)
 KNOWN = json.loads((HERE.parent / 'known_defects.json').read_text())
 
+class FacilityBoundary(unittest.TestCase):
+    def test_all_facility_boundary_lanes_tagged(self):
+        for floor, x, height in (('Access',13,28), ('Reflection',15,32),
+                                  ('Spillway',15,32), ('Receiver',15,30)):
+            m = load('FabNythera'+floor)
+            ends = [(height-1,1)] + ([(0,2)] if floor != 'Receiver' else [])
+            for z, event in ends:
+                for gx in range(x,x+6):
+                    self.assertEqual(m.cell(gx,z)['behavior'],event,(floor,gx,z))
+            f, _ = ashcol.audit(m)
+            self.assertFalse([v for v in f if v['kind'].startswith('H8')])
+            broken = with_behavior(m,[(x+5,height-1)],0)
+            f, _ = ashcol.audit(broken)
+            self.assertTrue(any(v['kind'].startswith('H8') and
+                                (v['gx'],v['gz']) == (x+5,height-1) for v in f))
+
+    def test_nythera_doorways_only_from_front(self):
+        m = load('FabMoonlightVillage')
+        for x,z,event in ((32,15,2),(31,24,3),(6,25,4),(30,33,5)):
+            self.assertEqual(m.cell(x,z)['behavior'],event)
+            self.assertEqual(m.cell(x,z+1)['behavior'],0)
+            self.assertTrue(sim.edge(m,x,z+1,'N',False))
+            self.assertFalse(sim.edge(m,x-1,z,'E',False))
+            self.assertFalse(sim.edge(m,x+1,z,'W',False))
+
+    def test_alderwatch_eastern_stair_exit_to_grass(self):
+        m = load()
+        seen,_ = sim.reach(m,[m.actor_cell(184,648)],strict=False)
+        for x in (34,35):
+            for z in (12,13,14):
+                self.assertEqual(m.cell(x,z)['behavior'],0)
+                self.assertIn((x,z),seen)
+        for cell in ((32,9),(21,13),(8,9)):
+            self.assertIn(cell,seen)
+
 class Detection(unittest.TestCase):
     def test_audit_flags_all_three_defect_cells(self):
         f, miss = ashcol.audit(defective(load()), KNOWN)
