@@ -59,7 +59,7 @@
       "last_known_pass": 492,
       "evidence_level": "diagnostic",
       "known": "Eight maps; quests/services; shortened Aja exit compiled; Pass397 exact-ROM blanket +30 and no duplicate, road +40, all 42 static terrain targets reachable across eight maps; no natural acceptance.; Pass431 diagnostic all seven reciprocal doors (57 steps) and road reward +40 once, native save/reload (17 steps) passed on exact candidate. Existing architecture, Aja and natural route still open.; Pass434: native diagnostic defeat return at gate and ordinary walk back to repeat formation 392; historical four-party fixture victory, full aftermath, movement restored and completion flag saved/reloaded. Stale pending and completed controls passed. Architecture and natural route remain open.; Pass435: elderly well keeper and east-home resident share sprite 0x54; fixed native voice 268 to 280, both diagnostic interaction readbacks passed. South resident and mender 276, girl 260 confirmed. Audible full catalogue/scene survey remains open.; Round68: both entrance guards relocated to road shoulders (296,552)/(344,552), face inward and restore post facing after talk. Aja-report relief reassignment preserved. Exact-ROM diagnostic verifies both NPC interactions and bidirectional passage; visual approval and natural arrival remain open.; Round69: author rejected diagonal facing; left guard faces EAST, right guard WEST. Final diagnostic screenshot and both talk/pass checks verified, including returned facing.; Round70: original Area 2 entry reproduced on visible grass, one fern replaced by grass to connect garden strip; final native outward/return route, tree/boulder/cliff controls and gate regression passed. All 21 exterior targets reachable; 9 remaining isolated-area findings.; Round81: after first Aja victory, gate watch offers one Leather Gloves with explicit refusal, full-bag retry, persistent claim and late report priority. Scout and guard Mind Read reflect departure. Native exact-ROM diagnostic actual Aja victory with overlevelled party followed by gate walk, reward, repeat and Save/Continue; seeded accept, refuse/retry, unearned, full bag, late report and scout scenarios passed. No Aja battle balance change or natural arrival acceptance.\nR484 static settlement audit: 8 related maps; 0 ordinary exterior edge cells, 0 reachable from primary anchor under strict terrain-only model; 86 exterior Ashcol candidates, 145 total. 10/10 exterior entrance anchors statically reachable. No fresh native or artistic acceptance, existing development/release disposition unchanged. docs/ashfall-round484-settlement-audit.md\nR492: raised western woodland by 32px using native rock, tree and stairs donors; strict flat reach 411 ground/0 raised to 418 ground/19 raised, all ten anchors retained, no ordinary open edge cells. Author correction: both gate guards face south, override updated, post-report reassignment preserved. Final-ROM 15 runner scenarios and 5 targeted collision probes pass, including native facing readbacks before/after talks and post-report control; 72 host tests, 8530 story contracts. 82 static Ashcol candidates remain; no full perimeter, lighting or artistic acceptance. docs/ashfall-round492-alderwatch-architecture.md\nR650 tracker-only review: 1 scoped record changes; see docs/round650-evidence/reconciliation.md. No new gameplay or natural acceptance.",
-      "next": "Natural quest orders, reward persistence from acceptance, exterior isolated-area diagnostic probes passed; interior and heuristic collision review, Aja departure timing, retry and save/reload; native visual and dynamic collision sweep.; Round81: representative first-encounter balance, natural arrival, native Mind Read and freed-slot retry still pending.; R486 static elevation audit: 0/411 reachable cells are raised flat ground, 0 varying-height cells. Preserve author approval; optional upper orchard only if authorized. docs/ashfall-round486-town-elevation.md; R492 review remaining Ashcol findings and artistic/lighting/native natural gates; preserve south-facing entrance guards.",
+      "next": "Verify defect candidate against complete main build, then author playthrough and visual collision/exit review.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -105,14 +105,14 @@
         "reconciliation_basis": "Reviewed existing tracker requirements, retained row evidence/history and R649 checkout; no blanket natural or release signoff. See R650 reconciliation matrix."
       },
       "owner": "GPT",
-      "scheduling_status": "regression_only",
-      "completion_disposition": "author_approved_development",
+      "scheduling_status": "active",
+      "completion_disposition": null,
       "scheduling_evidence": "Author explicitly reaffirmed approval after Round 143 on December 10, 2026; no new development absent documented regression or explicit request. Historical release evidence and quality gates unchanged.",
       "development": {
-        "state": "complete",
-        "since": "2026-12-10",
+        "state": "active",
+        "since": "2026-12-19",
         "round": 145,
-        "commit": "fc81ad46498658fc7d0aeb3bb6c458bd4a971f0b"
+        "commit": "fc89fe81fd52e2bb8c9cd70ae0184fdd79821fa2"
       },
       "release": {
         "state": "pending",
@@ -134,6 +134,16 @@
           "kind": "R",
           "status": "open",
           "evidence": []
+        },
+        {
+          "id": "alderwatch-collision-progression-regression",
+          "kind": "D",
+          "status": "open",
+          "text": "Verify all visual walkable surfaces, interiors/anchors and exits on exact current-main build; review remaining Ashcol candidates.",
+          "evidence": [
+            "docs/ashfall-alderwatch-nythera-collision-review.md",
+            "docs/alderwatch-nythera-collision-results.json"
+          ]
         }
       ],
       "history": [
@@ -170,9 +180,28 @@
           "round": 650,
           "who": "GPT",
           "change": "Tracker-only reconciliation; Historical dates (459, 459, 459) → (492, 492, 492): docs/ashfall-round492-alderwatch-architecture.md; docs/round650-evidence/reconciliation.md"
+        },
+        {
+          "date": "2026-12-19",
+          "who": "GPT",
+          "commit": "fc89fe81fd52e2bb8c9cd70ae0184fdd79821fa2",
+          "change": "Defect-specific candidate on latest-main preimages. Author playthrough: visible walkable exterior grass and stairs blocked; exit boundary regression. Targeted diagnostic fixes verified; full current-main build, early earned progression and visual acceptance remain open. docs/ashfall-alderwatch-nythera-collision-review.md"
         }
       ],
-      "regressions": []
+      "regressions": [
+        {
+          "date": "2026-12-19",
+          "commit": "fc89fe81fd52e2bb8c9cd70ae0184fdd79821fa2",
+          "symptom": "Author playthrough: visible walkable exterior grass and stairs blocked; exit boundary regression.",
+          "evidence": [
+            "docs/ashfall-alderwatch-nythera-collision-review.md",
+            "docs/alderwatch-nythera-collision-results.json"
+          ],
+          "reopens": [
+            "development"
+          ]
+        }
+      ]
     },
     {
       "id": "blackmere",
@@ -15191,7 +15220,7 @@
       "status": "open",
       "scheduling_status": "claude_owned",
       "known": "Previously untracked assignment recovered from postmerge tracker: Claude exterior, atmosphere and smooth fog; GPT Jezera; preserve inhabitants/lore.\nR484 static settlement audit: 10 related maps; 0 ordinary exterior edge cells, 0 reachable from primary anchor under strict terrain-only model; 143 exterior Ashcol candidates, 180 total. 7/7 exterior entrance anchors statically reachable. No fresh native or artistic acceptance, existing development/release disposition unchanged. Ordinary interior edge cells require individual review: fab_moonlightmeeting 2, fab_nythera_access 4, fab_nythera_reflection 4, fab_nythera_spillway 4, fab_nythera_receiver 2. Read-only findings for Claude coordination; no reserved edits. docs/ashfall-round484-settlement-audit.md; R552 preflight: candidate 3 timing test held at Claude request pending candidate 4 Jezera red flash, recoil and persistent nonlethal HP damage; no integration. docs/round552-evidence/claude-coordination.md.\nR557 author-authorized integration of Claude candidate 5 and dedicated resource 0x557, 10 stable scene IDs; full ROM and overlay checks pass. Northroad 9468 B free, Nythera 26416 B free. 49/51 candidate diagnostics pass; 2 ungated historical exits reproduce on R556. Isaac 45->36 HP, 1HP/0HP controls and damage Save/Continue pass. Display red flash follows HP update by 2 replay frames; native audio and matched prior candidate timing remain unverified. No natural complete facility run or final author visual acceptance. docs/ashfall-round557-nythera-overlay.md.\nR562 open candidate: uncommitted story preserved; Claude stair-fix applied. Intermediate candidate native seeded first-arrival replay passed. Full stair/bridge traversal, desktop loading reproduction and complete storyline remain open.\nR562 author confirms desktop ROM loading fixed. Retain prior diagnostic evidence, do not reopen without new reproduction. Complete approved storyline, stair/bridge checks and connected facility.\nR562 combined ROM: 18 native mGBA 0.10.5 seeded diagnostics passed: five stairs ascent/descent, five repeated midpoint captures, both bridges east/west, five building doors and facility reciprocal returns. Reviewed midpoint screenshots preserve Isaac over stairs and deck. Remaining tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio, connected facility and approved scenes remain open. No natural/release acceptance. docs/round562-evidence/nythera-traversal/results.json.\nR562 Claude cave entrance patch checksum verified and applied after stair fix. ROM links; seeded native entrance 7 in/out passes; Isaac visible in front of light. 22 focused tests pass, one actor-condition mismatch outside patch scope remains. Full story, arrival effects and author acceptance open. R562 returning visitor condition restored to FLAG_MOONLIGHT_ATTACK_SEEN; focused host suite passes. No new native first-visit replay in this slice.; R597 author approved R594 unveiled field/battle direction and original single portrait; installed saved-state routing (sprite 515/icon 73), original cloaked 499 retained. Seeded native first arrival, pre/post dialogue and Mind Read, and post-state Save/Continue pass. Actual reveal cinematic/name and battle integration open.\nR604: Claude verified corrected R600 reveal patch integrated onto R603, all 12 approved strings retained, five R603 word-preserving reflows applied. English ROM built; four seeded native receiver/village/Lalivero diagnostics pass including reveal cleanup and Save/Continue; native started reflow visible; 22 native-font static messages clean, zero detected cross-message orphan findings, 92 single-word reviews remain. Broad forge audit incomplete: missing historical Git baselines, lighting compiler failure, long suite timeouts; targeted checks documented. No natural acceptance, battle sprite or main merge. docs/ashfall-round604-jezera-integration.md\nR650 tracker-only review: 4 scoped record changes; see docs/round650-evidence/reconciliation.md. No new gameplay or natural acceptance.",
-      "next": "Complete approved Nythera storyline and connected facility guardian outcomes, tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio and author visual acceptance; all five stairs, both bridges and six doors diagnostic-passed. Loading issue author-confirmed resolved. Preserve Claude exterior ownership.",
+      "next": "Verify author-authorized collision/puzzle fixes on full main build; establish earliest earned route and balance, preserve Claude exterior/fog ownership.",
       "audit": {
         "audited_pass": 557,
         "classification": "experimentally_verified",
@@ -15318,11 +15347,13 @@
         {
           "id": "nythera-r650-claude-stairs",
           "kind": "D",
-          "status": "met",
+          "status": "open",
           "text": "Claude Nythera five stairs, both bridges, five building doors and facility reciprocal entrance tested in 18 R562 diagnostic routes; cave entrance patch installed and native checked.",
           "evidence": [
             "docs/round562-evidence/nythera-traversal/results.json",
-            "docs/round562-evidence/nythera-cave/facility.json"
+            "docs/round562-evidence/nythera-cave/facility.json",
+            "docs/ashfall-alderwatch-nythera-collision-review.md",
+            "docs/alderwatch-nythera-collision-results.json"
           ]
         },
         {
@@ -15332,6 +15363,16 @@
           "text": "Claude corrected cloak reveal and approved 12-string story patch integrated R604; seeded receiver/village/Lalivero, reveal cleanup and Continue diagnostics pass.",
           "evidence": [
             "docs/ashfall-round604-jezera-integration.md"
+          ]
+        },
+        {
+          "id": "nythera-collision-progression-regression",
+          "kind": "D",
+          "status": "open",
+          "text": "Verify earliest earned party/Psynergy availability, Move then ordinary coolant control, complete natural facility route and intended-level guardian balance; inspect remaining visually ambiguous collision.",
+          "evidence": [
+            "docs/ashfall-alderwatch-nythera-collision-review.md",
+            "docs/alderwatch-nythera-collision-results.json"
           ]
         }
       ],
@@ -15410,9 +15451,28 @@
           "round": 650,
           "who": "GPT",
           "change": "Tracker-only reconciliation; Credited installed/verified component: Claude Nythera five stairs, both bridges, five building doors and facility reciprocal entrance tested in 18 R562 diagnostic routes; cave entrance patch installed and native checked.; Credited installed/verified component: Claude corrected cloak reveal and approved 12-string story patch integrated R604; seeded receiver/village/Lalivero, reveal cleanup and Continue diagnostics pass.; Remaining scope of nythera-r145-01 narrowed; original requirement preserved in pre-R650 tracker: Claude: exterior architecture and smooth animated fog; preserve inhabitants/lore; GPT owns Jezera writing.; Remaining scope of nythera-r579-jezera-art narrowed; original requirement preserved in pre-R650 tracker: Ayre-owned Jezera: author-approved R594 unveiled directional field/battle design and one original 32x32 portrait. R597 state routing and portrait installed: preserve cloaked intro 499 and no portrait/name before reveal; permanent 515 and icon 73 after facility climax. Coordinate actual cloak-removal cinematic/name reveal with Claude, verify all encounters, battle poses and natural route; exterior/fog untouched.; docs/round650-evidence/reconciliation.md"
+        },
+        {
+          "date": "2026-12-19",
+          "who": "GPT",
+          "commit": "fc89fe81fd52e2bb8c9cd70ae0184fdd79821fa2",
+          "change": "Defect-specific candidate on latest-main preimages. Author playthrough: sideways house door triggers, facility walk-off, inadequate direction and Frost required before Mia joins. Targeted diagnostic fixes verified; full current-main build, early earned progression and visual acceptance remain open. docs/ashfall-alderwatch-nythera-collision-review.md"
         }
       ],
-      "regressions": [],
+      "regressions": [
+        {
+          "date": "2026-12-19",
+          "commit": "fc89fe81fd52e2bb8c9cd70ae0184fdd79821fa2",
+          "symptom": "Author playthrough: sideways house door triggers, facility walk-off, inadequate direction and Frost required before Mia joins.",
+          "evidence": [
+            "docs/ashfall-alderwatch-nythera-collision-review.md",
+            "docs/alderwatch-nythera-collision-results.json"
+          ],
+          "reopens": [
+            "nythera-r650-claude-stairs"
+          ]
+        }
+      ],
       "scheduling_next": "R604: complete full forge audit and historical dependency recovery; rerun all reveal approaches and remaining four reflow readbacks, other Jezera towns and audible verification. No battle integration or natural acceptance; respect Claude ownership."
     },
     {

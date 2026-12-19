@@ -1,0 +1,66 @@
+{
+  "name": "Unaligned reflector cannot operate coolant control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraSpillway",
+    "entrance": 1,
+    "xz": [
+      264,
+      376
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ],
+    "clear": [
+      "0xcfd",
+      "0xcfc"
+    ],
+    "shortcut_l": "0x0",
+    "shortcut_r": "0x0"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xcfc": 0,
+          "0xcfd": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.5
+    },
+    {
+      "shot": "coolant-before"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcfc": 0,
+          "0xcfd": 0
+        }
+      }
+    },
+    {
+      "shot": "control-dormant"
+    }
+  ]
+}

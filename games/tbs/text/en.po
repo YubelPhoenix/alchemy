@@ -70273,7 +70273,7 @@ msgstr "The seedlings turned\ntoward the pond again.\nThere is no sun there.{end
 
 msgctxt "MsgMoonlightLocalInside6"
 msgid "13085"
-msgstr "We sing for the missing.\nDo not join in.{page_break}A door lies by the falls.\nTake someone who can\ncommand the cold.{end_wait}"
+msgstr "We sing for the missing.\nDo not join in.{page_break}A door lies by the falls.\nAlign the stone and touch\nthe control beyond it.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside6Mind"
 msgid "13086"
@@ -73839,3 +73839,19 @@ msgstr "Are you hurt?{end_wait}"
 msgctxt "MsgJezeraDuelWonEnd"
 msgid "13969"
 msgstr "You ask that now? You\nreally are impossible.{end_wait}"
+
+msgctxt "MsgNytheraReflectorHint"
+msgid "13970"
+msgstr "A socket lies just east.\nMove the stone into it\nto open the passage.{end_wait}"
+
+msgctxt "MsgNytheraCoolantHint"
+msgid "13971"
+msgstr "The control is dormant.\nThe stone in the gallery\nmust be aligned first.{end_wait}"
+
+msgctxt "MsgNytheraCoolantOpened"
+msgid "13972"
+msgstr "The channel closes.\nThe north passage opens.{end_wait}"
+
+msgctxt "MsgNytheraCoolantDone"
+msgid "13973"
+msgstr "The channel is sealed.\nThe passage is open.{end_wait}"

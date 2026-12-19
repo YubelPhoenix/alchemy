@@ -1,0 +1,5953 @@
+{
+  "scope": "seeded diagnostic builds; not earned playthrough or full current main build",
+  "results": [
+    {
+      "scenario": "Access-232-24-UP-control-assert",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 282,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 440.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess",
+            "x": 232,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 440.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Access-232-424-DOWN-control-assert",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 7,
+          "sequence_result": 0,
+          "frame": 704,
+          "x": 424.0,
+          "y": 32.0,
+          "z": 323.6014862060547,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess",
+            "x": 232,
+            "z": 424
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 704,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 323.6014862060547,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Access-280-24-UP-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 282,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 440.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess",
+            "x": 280,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 280.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 440.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Access-280-424-DOWN-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 7,
+          "sequence_result": 0,
+          "frame": 704,
+          "x": 424.0,
+          "y": 32.0,
+          "z": 323.6014862060547,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess",
+            "x": 280,
+            "z": 424
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 280.0,
+            "y": 0.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 704,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 323.6014862060547,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Access-296-24-UP-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 282,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 440.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess",
+            "x": 296,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 296.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 440.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Access-296-424-DOWN-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 7,
+          "sequence_result": 0,
+          "frame": 704,
+          "x": 424.0,
+          "y": 32.0,
+          "z": 323.6014862060547,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess",
+            "x": 296,
+            "z": 424
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 296.0,
+            "y": 0.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 704,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 323.6014862060547,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Alderwatch-east-stairs-34",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 211,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 765,
+          "x": 552.0,
+          "y": 64.0,
+          "z": 151.06927490234375,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 552.0,
+            "y": 32.0,
+            "z": 248.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch",
+            "near": [
+              552,
+              152,
+              24
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 765,
+            "x": 552.0,
+            "y": 64.0,
+            "z": 151.06927490234375,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Alderwatch-east-stairs-35",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 211,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 765,
+          "x": 568.0,
+          "y": 64.0,
+          "z": 151.06927490234375,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 568.0,
+            "y": 32.0,
+            "z": 248.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch",
+            "near": [
+              568,
+              152,
+              24
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 765,
+            "x": 568.0,
+            "y": 64.0,
+            "z": 151.06927490234375,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Alderwatch-exit-lane-10-short",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 3,
+        "state": {
+          "flags": {},
+          "scene": 2,
+          "entrance": 100,
+          "sequence_result": 0,
+          "frame": 641,
+          "x": 5960.0,
+          "y": 0.0,
+          "z": 1720.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 168.0,
+            "y": 0.0,
+            "z": 648.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_WorldMap"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 2,
+            "entrance": 100,
+            "sequence_result": 0,
+            "frame": 641,
+            "x": 5960.0,
+            "y": 0.0,
+            "z": 1720.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Alderwatch-exit-lane-11-short",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 3,
+        "state": {
+          "flags": {},
+          "scene": 2,
+          "entrance": 100,
+          "sequence_result": 0,
+          "frame": 641,
+          "x": 5960.0,
+          "y": 0.0,
+          "z": 1720.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 184.0,
+            "y": 0.0,
+            "z": 648.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_WorldMap"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 2,
+            "entrance": 100,
+            "sequence_result": 0,
+            "frame": 641,
+            "x": 5960.0,
+            "y": 0.0,
+            "z": 1720.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Alderwatch-exit-lane-12-short",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 3,
+        "state": {
+          "flags": {},
+          "scene": 2,
+          "entrance": 100,
+          "sequence_result": 0,
+          "frame": 640,
+          "x": 5960.0,
+          "y": 0.0,
+          "z": 1720.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 200.0,
+            "y": 0.0,
+            "z": 648.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_WorldMap"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 2,
+            "entrance": 100,
+            "sequence_result": 0,
+            "frame": 640,
+            "x": 5960.0,
+            "y": 0.0,
+            "z": 1720.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Alderwatch-exit-lane-13-short",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 3,
+        "state": {
+          "flags": {},
+          "scene": 2,
+          "entrance": 100,
+          "sequence_result": 0,
+          "frame": 640,
+          "x": 5960.0,
+          "y": 0.0,
+          "z": 1720.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 216.0,
+            "y": 0.0,
+            "z": 648.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_WorldMap"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 2,
+            "entrance": 100,
+            "sequence_result": 0,
+            "frame": 640,
+            "x": 5960.0,
+            "y": 0.0,
+            "z": 1720.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Alderwatch-exit-lane-8-short",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 3,
+        "state": {
+          "flags": {},
+          "scene": 2,
+          "entrance": 100,
+          "sequence_result": 0,
+          "frame": 641,
+          "x": 5960.0,
+          "y": 0.0,
+          "z": 1720.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 648.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_WorldMap"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 2,
+            "entrance": 100,
+            "sequence_result": 0,
+            "frame": 641,
+            "x": 5960.0,
+            "y": 0.0,
+            "z": 1720.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Alderwatch-exit-lane-9-short",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 3,
+        "state": {
+          "flags": {},
+          "scene": 2,
+          "entrance": 100,
+          "sequence_result": 0,
+          "frame": 641,
+          "x": 5960.0,
+          "y": 0.0,
+          "z": 1720.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_Alderwatch"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 211,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 648.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_WorldMap"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 2,
+            "entrance": 100,
+            "sequence_result": 0,
+            "frame": 641,
+            "x": 5960.0,
+            "y": 0.0,
+            "z": 1720.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "EasternHome-front",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 279,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 683,
+          "x": 136.0,
+          "y": 0.0,
+          "z": 168.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 488.0,
+            "y": 32.0,
+            "z": 568.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightEasternHome"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 279,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 683,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "EasternHome-left",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 653,
+          "x": 484.5068817138672,
+          "y": 32.0,
+          "z": 552.0,
+          "facing": 0,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 472.0,
+            "y": 32.0,
+            "z": 552.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 653,
+            "x": 484.5068817138672,
+            "y": 32.0,
+            "z": 552.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "EasternHome-right",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 653,
+          "x": 491.4929656982422,
+          "y": 32.0,
+          "z": 552.0,
+          "facing": 32768,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 504.0,
+            "y": 32.0,
+            "z": 552.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 653,
+            "x": 491.4929656982422,
+            "y": 32.0,
+            "z": 552.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Inn-front",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 277,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 683,
+          "x": 120.0,
+          "y": 0.0,
+          "z": 168.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 504.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightInn"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 277,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 683,
+            "x": 120.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Inn-left",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 653,
+          "x": 500.5068817138672,
+          "y": 64.0,
+          "z": 408.0,
+          "facing": 0,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 488.0,
+            "y": 64.0,
+            "z": 408.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 653,
+            "x": 500.5068817138672,
+            "y": 64.0,
+            "z": 408.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Inn-right",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 653,
+          "x": 507.4929656982422,
+          "y": 64.0,
+          "z": 408.0,
+          "facing": 32768,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 520.0,
+            "y": 64.0,
+            "z": 408.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 653,
+            "x": 507.4929656982422,
+            "y": 64.0,
+            "z": 408.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "KeeperHome-front",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 276,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 683,
+          "x": 152.0,
+          "y": 0.0,
+          "z": 168.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 520.0,
+            "y": 96.0,
+            "z": 280.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightKeeperHome"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 276,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 683,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "KeeperHome-left",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 653,
+          "x": 516.5068817138672,
+          "y": 96.0,
+          "z": 264.0,
+          "facing": 0,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 504.0,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 653,
+            "x": 516.5068817138672,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "KeeperHome-right",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 653,
+          "x": 523.4929656982422,
+          "y": 96.0,
+          "z": 264.0,
+          "facing": 32768,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 536.0,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 653,
+            "x": 523.4929656982422,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Receiver-264-456-DOWN-control-assert",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver",
+            "x": 264,
+            "z": 456
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 456.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Receiver-312-456-DOWN-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver",
+            "x": 312,
+            "z": 456
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 312.0,
+            "y": 0.0,
+            "z": 456.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Receiver-328-456-DOWN-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver",
+            "x": 328,
+            "z": 456
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 328.0,
+            "y": 0.0,
+            "z": 456.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Reflection-264-24-UP-control-assert",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 440.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "x": 264,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 440.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Reflection-264-488-DOWN-control-assert",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 281,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 232.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "x": 264,
+            "z": 488
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Reflection-312-24-UP-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 440.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "x": 312,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 312.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 440.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Reflection-312-488-DOWN-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 281,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 232.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "x": 312,
+            "z": 488
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 312.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Reflection-328-24-UP-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 440.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "x": 328,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 328.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 440.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Reflection-328-488-DOWN-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 281,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 232.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "x": 328,
+            "z": 488
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 328.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Reflection-hint",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 282,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 666,
+          "x": 248.0,
+          "y": 0.0,
+          "z": 344.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": 8,
+          "voice_sound": 272,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 248.0,
+            "y": 0.0,
+            "z": 344.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "dialogue": "open"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 666,
+            "x": 248.0,
+            "y": 0.0,
+            "z": 344.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": 8,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Spillway-264-24-UP-control-assert",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 284,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 408.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "x": 264,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 408.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Spillway-264-488-DOWN-control-assert",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 282,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "x": 264,
+            "z": 488
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Spillway-312-24-UP-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 284,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 408.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "x": 312,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 312.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 408.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Spillway-312-488-DOWN-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 282,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "x": 312,
+            "z": 488
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 312.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Spillway-328-24-UP-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 284,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 408.3856201171875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "x": 328,
+            "z": 24
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 328.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 408.3856201171875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Spillway-328-488-DOWN-edge",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 282,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 71.61369323730469,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "x": 328,
+            "z": 488
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 328.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 71.61369323730469,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "Spillway-hint",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 666,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 376.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": 8,
+          "voice_sound": 272,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "dialogue": "open"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 666,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": 8,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "WesternHome-front",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 278,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 683,
+          "x": 136.0,
+          "y": 0.0,
+          "z": 152.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 104.0,
+            "y": 64.0,
+            "z": 440.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightWesternHome"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 278,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 683,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 152.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "WesternHome-left",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 653,
+          "x": 100.50688171386719,
+          "y": 64.0,
+          "z": 424.0,
+          "facing": 0,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 88.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 653,
+            "x": 100.50688171386719,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "WesternHome-right",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 653,
+          "x": 107.49296569824219,
+          "y": 64.0,
+          "z": 424.0,
+          "facing": 32768,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 120.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 653,
+            "x": 107.49296569824219,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "claude-nythera-door-eastern-home",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 5,
+          "sequence_result": 0,
+          "frame": 797,
+          "x": 488.0,
+          "y": 32.0,
+          "z": 568.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              488,
+              568,
+              4
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 5,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 488.0,
+            "y": 32.0,
+            "z": 568.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightEasternHome"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 279,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 701,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              488,
+              568,
+              12
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 5,
+            "sequence_result": 0,
+            "frame": 797,
+            "x": 488.0,
+            "y": 32.0,
+            "z": 568.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "claude-nythera-door-facility",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 7,
+          "sequence_result": 0,
+          "frame": 802,
+          "x": 424.0,
+          "y": 32.0,
+          "z": 280.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              424,
+              280,
+              4
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 280.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraAccess"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 705,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              424,
+              280,
+              12
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 802,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 280.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "claude-nythera-door-inn",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 3,
+          "sequence_result": 0,
+          "frame": 797,
+          "x": 504.0,
+          "y": 64.0,
+          "z": 424.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              504,
+              424,
+              4
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 3,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 504.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightInn"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 277,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 701,
+            "x": 120.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              504,
+              424,
+              12
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 3,
+            "sequence_result": 0,
+            "frame": 797,
+            "x": 504.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "claude-nythera-door-keeper",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 2,
+          "sequence_result": 0,
+          "frame": 797,
+          "x": 520.0,
+          "y": 96.0,
+          "z": 280.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              520,
+              280,
+              4
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 520.0,
+            "y": 96.0,
+            "z": 280.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightKeeperHome"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 276,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 701,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              520,
+              280,
+              12
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 797,
+            "x": 520.0,
+            "y": 96.0,
+            "z": 280.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "claude-nythera-door-meeting",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 6,
+          "sequence_result": 0,
+          "frame": 802,
+          "x": 104.0,
+          "y": 96.0,
+          "z": 264.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              104,
+              264,
+              4
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 6,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 104.0,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightMeetingHouse"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 280,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 705,
+            "x": 168.0,
+            "y": 0.0,
+            "z": 248.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              104,
+              264,
+              12
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 6,
+            "sequence_result": 0,
+            "frame": 802,
+            "x": 104.0,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "frost-escape",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": false,
+      "error": "expect: pos (264,372) not within 12 of (264,398)",
+      "last_completed": {
+        "index": 8,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 1031,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 372.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 107,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 0
+            },
+            "actor_xz": {
+              "8": [
+                264,
+                360
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 372.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 983,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 372.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 107,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "near": [
+              264,
+              398,
+              12
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1031,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 372.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 107,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": false
+        }
+      ]
+    },
+    {
+      "scenario": "round49-reflection-exit2-solved",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 4,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 488.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "round49-reflector",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 18,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 1361,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 488.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 110,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "flags": {
+              "0xcfc": 0
+            },
+            "actor_xz": {
+              "8": [
+                248,
+                328
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 208.0,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "facing": 0
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 662,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "flags": {
+              "0xcfc": 1
+            },
+            "actor_xz": {
+              "8": [
+                264,
+                328
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1035,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 110,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "flags": {
+              "0xcfc": 1
+            },
+            "actor_xz": {
+              "8": [
+                264,
+                328
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 110,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "flags": {
+              "0xcfc": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1361,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 110,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "round49-reflector-wrong",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 282,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 1035,
+          "x": 275.4929656982422,
+          "y": 0.0,
+          "z": 328.0,
+          "facing": 32768,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 110,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "flags": {
+              "0xcfc": 0
+            },
+            "actor_xz": {
+              "8": [
+                248,
+                328
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 288.0,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "facing": 32768
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 662,
+            "x": 275.4929656982422,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "flags": {
+              "0xcfc": 0
+            },
+            "actor_xz": {
+              "8": [
+                248,
+                328
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1035,
+            "x": 275.4929656982422,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 110,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "round50-spillway-closed",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 2,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 708,
+          "x": 264.9239044189453,
+          "y": 0.0,
+          "z": 103.09797668457031,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "z": {
+              "min": 96,
+              "max": 120
+            },
+            "flags": {
+              "0xcfd": 0
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.9239044189453,
+            "y": 0.0,
+            "z": 103.09797668457031,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "round50-spillway-frost",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": false,
+      "error": "walk_to did not reach (168,392) within 8: (264.0,372.0)",
+      "last_completed": {
+        "index": 10,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 606,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 372.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 107,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 0
+            },
+            "actor_xz": {
+              "8": [
+                264,
+                360
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 372.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 983,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 372.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 107,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 372.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 107,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "round52-receiver-entry",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 510,
+          "entrance": 418,
+          "sequence_result": 0,
+          "frame": 880,
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "facing": null,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver",
+            "flags": {
+              "0xcfe": 0,
+              "0xcff": 0
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfe": 0,
+              "0xcff": 0
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 216.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": 510,
+            "entrance": 418,
+            "flags": {
+              "0xcfe": 1,
+              "0xcff": 0
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfe": 1,
+              "0xcff": 0
+            },
+            "scene": 510,
+            "entrance": 418,
+            "sequence_result": 0,
+            "frame": 880,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "facing": null,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "round54-receiver-containment",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": false,
+      "error": "field menu opened instead of expected dialogue",
+      "last_completed": {
+        "index": 9,
+        "state": {
+          "flags": {},
+          "scene": 284,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 2495,
+          "x": 232.0,
+          "y": 0.0,
+          "z": 200.0,
+          "facing": 0,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": 0
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "flags": {
+              "0xcff": 1,
+              "0xb41": 0,
+              "0xb42": 0
+            },
+            "actor_xz": {
+              "9": [
+                264,
+                152
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xb41": 0,
+              "0xb42": 0,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 176.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "dialogue": "open",
+            "talk_actor": 9
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 713,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 174.51190185546875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": 9,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcff": 1,
+              "0xb41": 1,
+              "0xb42": 1
+            },
+            "item_count": {
+              "0xba": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xb41": 1,
+              "0xb42": 1,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2415,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 200.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "western-home-npc-fix",
+      "rom_sha256": "5d8dfdd3dc104fd659a5cbf8e930b75d75e5da6dacf357e6702fd4e5b901408a",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 7,
+        "state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 4,
+          "sequence_result": 0,
+          "frame": 819,
+          "x": 104.0,
+          "y": 64.0,
+          "z": 440.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              104,
+              440,
+              4
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 4,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 104.0,
+            "y": 64.0,
+            "z": 440.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightWesternHome"
+          },
+          "observed": {
+            "flags": {},
+            "scene": 278,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 722,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 152.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadMoonlightVillage",
+            "near": [
+              104,
+              440,
+              12
+            ]
+          },
+          "observed": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 4,
+            "sequence_result": 0,
+            "frame": 819,
+            "x": 104.0,
+            "y": 64.0,
+            "z": 440.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "control-dormant",
+      "rom_sha256": "042ca28bc4cdd717a646f8a5abeb1f9160f26fea1fed12c491cb0ffa5fbd6dfc",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 6,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 800,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 376.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 0,
+              "0xcfd": 0
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 0,
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 0,
+              "0xcfd": 0
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 0,
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 800,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "early-party-control",
+      "rom_sha256": "042ca28bc4cdd717a646f8a5abeb1f9160f26fea1fed12c491cb0ffa5fbd6dfc",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 18,
+        "state": {
+          "flags": {},
+          "scene": 284,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 1525,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 456.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 0,
+              "0x0": 1,
+              "0x1": 1,
+              "0x2": 0,
+              "0x3": 0,
+              "0x873": 0
+            },
+            "actor_xz": {
+              "8": [
+                264,
+                360
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0x0": 1,
+              "0x1": 1,
+              "0x2": 0,
+              "0x3": 0,
+              "0x873": 0,
+              "0xcfc": 1,
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 800,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 386.5007781982422,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver",
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1525,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 456.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "early-party-reflector",
+      "rom_sha256": "042ca28bc4cdd717a646f8a5abeb1f9160f26fea1fed12c491cb0ffa5fbd6dfc",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 18,
+        "state": {
+          "flags": {},
+          "scene": 283,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 1361,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 488.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 110,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "flags": {
+              "0xcfc": 0,
+              "0x0": 1,
+              "0x1": 1,
+              "0x2": 0,
+              "0x3": 0,
+              "0x873": 0
+            },
+            "actor_xz": {
+              "8": [
+                248,
+                328
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0x0": 1,
+              "0x1": 1,
+              "0x2": 0,
+              "0x3": 0,
+              "0x873": 0,
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 208.0,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "facing": 0
+          },
+          "observed": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 662,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "flags": {
+              "0xcfc": 1
+            },
+            "actor_xz": {
+              "8": [
+                264,
+                328
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1035,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 110,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReflection",
+            "flags": {
+              "0xcfc": 1
+            },
+            "actor_xz": {
+              "8": [
+                264,
+                328
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 110,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraSpillway",
+            "flags": {
+              "0xcfc": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1361,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 110,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "nythera-spillway-control",
+      "rom_sha256": "042ca28bc4cdd717a646f8a5abeb1f9160f26fea1fed12c491cb0ffa5fbd6dfc",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 18,
+        "state": {
+          "flags": {},
+          "scene": 284,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 1525,
+          "x": 264.0,
+          "y": 0.0,
+          "z": 456.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 0
+            },
+            "actor_xz": {
+              "8": [
+                264,
+                360
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 800,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 386.5007781982422,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "scene": "SceneId_NorthroadNytheraReceiver",
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1525,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 456.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scenario": "receiver-containment",
+      "rom_sha256": "042ca28bc4cdd717a646f8a5abeb1f9160f26fea1fed12c491cb0ffa5fbd6dfc",
+      "ok": true,
+      "error": null,
+      "last_completed": {
+        "index": 17,
+        "state": {
+          "flags": {},
+          "scene": 284,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 606,
+          "x": 261.5110168457031,
+          "y": 0.0,
+          "z": 176.52188110351562,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "assertions": [
+        {
+          "expect": {
+            "flags": {
+              "0xcff": 1,
+              "0xb41": 0,
+              "0xb42": 0
+            },
+            "actor_xz": {
+              "9": [
+                264,
+                152
+              ]
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xb41": 0,
+              "0xb42": 0,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 176.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "dialogue": "open",
+            "talk_actor": 9
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 713,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 174.51190185546875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": 9,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xcff": 1,
+              "0xb41": 1,
+              "0xb42": 1
+            },
+            "item_count": {
+              "0xba": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xb41": 1,
+              "0xb42": 1,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2415,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 200.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "flags": {
+              "0xb41": 1,
+              "0xb42": 1
+            },
+            "item_count": {
+              "0xba": 1
+            }
+          },
+          "observed": {
+            "flags": {
+              "0xb41": 1,
+              "0xb42": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2706,
+            "x": 261.5110168457031,
+            "y": 0.0,
+            "z": 176.52188110351562,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "expect": {
+            "item_count": {
+              "0xba": 1
+            }
+          },
+          "observed": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 261.5110168457031,
+            "y": 0.0,
+            "z": 176.52188110351562,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 599,
+            "ppMax": 112,
+            "hp": 599,
+            "pp": 112,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

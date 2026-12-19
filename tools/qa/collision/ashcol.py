@@ -45,6 +45,24 @@ def audit(m, known=None):
             h = core._hist(core._tile(m, *k)); best = max(core._inter(h, core._hist(core._tile(m, *q))) for q in nb)
             if best >= 0.3: byc[k] = dict(kind='H7_barrier_continuation', cls='heuristic', gx=k[0], gz=k[1], metatile=m.cell(*k)['metatile'], similarity=round(best, 3),
                                           why=f'blocked cell collinear with flagged cell ({gx},{gz}); art {best:.0%} like an open neighbour')
+    # An untagged walkable cell adjacent to an edge exit can let the native
+    # actor walk past map bounds; the bounded static reach model cannot see it.
+    for z in range(m.gz0, m.gz1):
+        for x in range(m.gx0, m.gx1):
+            if x not in (m.gx0, m.gx1 - 1) and z not in (m.gz0, m.gz1 - 1):
+                continue
+            cell = m.cell(x, z)
+            if m.kind(cell) not in ('walkable', 'elevation'):
+                continue
+            adjacent_exit = any(m.in_bounds(nx, nz) and
+                                m.kind(m.cell(nx, nz)) == 'event'
+                                for dx, dz in core.NB4
+                                for nx, nz in [(x + dx, z + dz)]
+                                if (nx in (m.gx0, m.gx1 - 1) or nz in (m.gz0, m.gz1 - 1)))
+            byc[(x,z)] = dict(kind='H8_untagged_walkable_boundary',
+                              cls='probable' if adjacent_exit else 'heuristic',
+                              gx=x, gz=z, metatile=cell['metatile'],
+                              why='ordinary walkable map-edge cell; verify intended transition or physical boundary in native play')
     out = sorted(byc.values(), key=lambda x: (-RANK[x['cls']], -x.get('similarity', 0), x['gz'], x['gx']))
     for x in out:
         for kn in (known or []):

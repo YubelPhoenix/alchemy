@@ -70,6 +70,7 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 | --- | --- |
 | `abilities` | abilities-r145-01 [D] Finish outstanding optional combat/Psynergy/summon tactics and representative balance; no scope expansion.; abilities-r145-02 [N] Verify … |
 | `aja` | aja-r145-01 [D] Address Claude N9 and midgame absence: deepen personal voice and political arc without premature identity revelation; preserve approved battle … |
+| `alderwatch` | alderwatch-r145-01 [N] Verify the remaining earned arrival/quest and persistence release checks; use accepted build and retained evidence.; alderwatch-r145-02 … |
 | `another-vale` (with Claude) | another-vale-battle-runtime [D] Regression-only remaining ordinary-battle verification and untested command/seed cases. Preserve approved player-driven shell r… |
 | `architecture` (with Claude) | architecture-r145-01 [D] Cross-cutting duty: per-location forge-based architectural and collision review only for active locations or documented regressions; n… |
 | `ash-jenna` | ash-jenna-r145-01 [D] Connect Lamakan and Tolbi motivations and address midgame absence with author-coordinated scenes; preserve optional Vale superboss.; ash-… |
@@ -108,7 +109,6 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 
 | Assignment | Owner | Release | Open release requirements |
 | --- | --- | --- | --- |
-| `alderwatch` | GPT | pending | alderwatch-r145-01, alderwatch-r145-02 |
 | `altmiller` | Author | pending | altmiller-r145-01, altmiller-r145-02 |
 | `babi` | Author | pending | babi-r145-01, babi-r145-02 |
 | `bilibin` | Author | pending | bilibin-r145-01, bilibin-r145-02 |
