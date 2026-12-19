@@ -103,6 +103,7 @@ void BattleCamera_Update(void) {
 /// MsgLastEnemyAppeared, whose text matches MsgEnemyAppeared's in every
 /// edition. Called by BattleTransition_Run. Rewrites the
 /// message argument tables.
+#define ANOTHER_VALE_OPENING_HOLD 90
 void BattleIntro_AnnounceEncounter(s32 enemyCount) {
   s16 enemies[8];
   struct BattleWork *battle;
@@ -110,9 +111,12 @@ void BattleIntro_AnnounceEncounter(s32 enemyCount) {
   s32 announced;
 
   battle = gBattleWork;
-  // The prologue announces no one.
-  if (AnotherVale_IsBattle())
+  // The prologue announces no one. Without a message to hold it, the command
+  // menu used to cut the opening camera short; let the pan finish.
+  if (AnotherVale_IsBattle()) {
+    WaitFrames(ANOTHER_VALE_OPENING_HOLD);
     return;
+  }
   MessageArgument_ClearAllFar();
   BattleEnemy_List(enemies);
 
