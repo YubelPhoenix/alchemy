@@ -1,0 +1,18 @@
+{
+  "name": "alderwatch_redesign_grass_34_26",
+  "map": "alderwatch/exterior",
+  "note": "Redesigned exterior: ordinary grass at (34,26) is at the same terrain height as adjacent floor and must be enterable from every cardinal side. Preserve all artwork and shape values.",
+  "start": {
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": ["0xa11"]
+  },
+  "navigation": "terrain-route",
+  "probes": [
+    {"name": "enter_from_west", "from": [33,26], "dir": "E", "expect": "pass"},
+    {"name": "enter_from_east", "from": [35,26], "dir": "W", "expect": "pass"},
+    {"name": "enter_from_north", "from": [34,25], "dir": "S", "expect": "pass"},
+    {"name": "enter_from_south", "from": [34,27], "dir": "N", "expect": "pass"}
+  ],
+  "limits": {"total_s": 90, "probe_s": 20, "presses": 8}
+}
