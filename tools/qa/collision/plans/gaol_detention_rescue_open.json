@@ -1,0 +1,71 @@
+{
+  "map": "Field_FabGaolDetention",
+  "entry_state": "gaol-detention-entry",
+  "navigation": "terrain-route",
+  "limits": {
+    "total_s": 90,
+    "probe_s": 25,
+    "presses": 8
+  },
+  "name": "gaol_detention_rescue_open",
+  "start": {
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "mode": "diagnostic",
+    "xz": [
+      584,
+      344
+    ],
+    "flags": [
+      "0xbb9",
+      "0xbd2",
+      "0x901",
+      "0xbd0",
+      "0xbd1",
+      "0xbd3"
+    ],
+    "clear": [
+      "0xbd4",
+      "0xbd6",
+      "0x21"
+    ]
+  },
+  "probes": [
+    {
+      "name": "south-west-to-gate",
+      "from": [
+        36,
+        23
+      ],
+      "dir": "N",
+      "expect": "pass"
+    },
+    {
+      "name": "north-east-to-gate",
+      "from": [
+        37,
+        21
+      ],
+      "dir": "S",
+      "expect": "pass"
+    },
+    {
+      "name": "south-east-to-gate",
+      "from": [
+        37,
+        23
+      ],
+      "dir": "N",
+      "expect": "pass"
+    },
+    {
+      "name": "north-west-to-gate",
+      "from": [
+        36,
+        21
+      ],
+      "dir": "S",
+      "expect": "pass"
+    }
+  ]
+}
