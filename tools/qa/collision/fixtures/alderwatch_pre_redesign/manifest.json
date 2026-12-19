@@ -1,0 +1,17 @@
+{
+  "source_commit": "0bcccb546fc3f466222405a5b86f04db686fc8d5",
+  "source_path": "games/tbs/src/map/alderwatch/exterior",
+  "purpose": "Exact original authored map source inputs for historical ALD-001 and ALD-002 regression. Not loaded into the game.",
+  "sha256": {
+    "map.s": "0068a450024ab2209a85f79e40b9dbb45a5ae55af63ed360a2f811cb1cd9e761",
+    "map.txt": "3b23f44991512106721815bf606e9ecd329cfb2004baf108bb228deb035d09aa",
+    "metatiles.tsv": "ead47fbf4bbaaa7d974bd7256859870914818cd07918c13e3e91cf55f50571af",
+    "palette.png": "07bcda681319e461e0996fec7a0ebfb46b80c9452f3b6feade35966be5c499ff",
+    "shapes.tsv": "1840f950a3d37381907088725af52a0f50141b35ee5d6454f76428deedaf95ee",
+    "tiles_a.png": "8273cb5bb8129c5454d522177916451a839521b9b7f9d8d0fa65a4d924016b43",
+    "tiles_b.png": "60d4a51468ff3f3d5e7da16b6639c90b035fe287f344c13ab539871a14627b5b",
+    "tiles_c.png": "8bc8d7123a4413da8f89d893b9fecfd5c28eea2bcdc4aaaaac8e33424ceac3b1",
+    "tiles_d.png": "7614a5c015317f576b031b874f184cde96022ef57b52434e30b8bf049a5aaa9a",
+    "tileset_anims.tsv": "a6408b67225ffe7a5e0c38f8212309c8ddbee64c4363e91b68ddc432c86ec7cb"
+  }
+}

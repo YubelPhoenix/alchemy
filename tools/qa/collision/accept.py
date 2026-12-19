@@ -17,10 +17,11 @@ def gate_static(m, cfg, base):
     import ashcol
     known = json.loads(Path(base, cfg['known']).read_text()) if cfg.get('known') else None
     waive = {tuple(c) for w in (json.loads(Path(base, cfg['waivers']).read_text()) if cfg.get('waivers') else []) if w['map'].lower() in m.label.lower() for c in w['cells']}
+    _, stale = ashcol.known_for_map(m, known)
     f, miss = ashcol.audit(m, known); f = [x for x in f if (x['gx'], x['gz']) not in waive]
     conf = [x for x in f if x['cls'] == 'confirmed'] + [dict(kind='missed_known', cls='confirmed', gx=x['cell'][0], gz=x['cell'][1], **x) for x in miss]; prob = [x for x in f if x['cls'] == 'probable']; heur = [x for x in f if x['cls'] == 'heuristic']
-    st = 'failed' if conf else 'unverified' if (prob or heur) else 'passed'   # only CONFIRMED defects fail; unreviewed probable/heuristic cells stay unverified until waived or traversal-tested
-    return dict(status=st, evidence='STATIC', confirmed=len(conf), probable=len(prob), heuristic=len(heur), waived=len(waive), cells=[(x['gx'], x['gz'], x['cls']) for x in (conf + prob)[:40]])
+    st = 'failed' if conf else 'unverified' if (prob or heur or stale) else 'passed'   # only CONFIRMED defects fail; unreviewed probable/heuristic cells stay unverified until waived or traversal-tested
+    return dict(status=st, evidence='STATIC', confirmed=len(conf), probable=len(prob), heuristic=len(heur), waived=len(waive), historical_scope_changed=stale, cells=[(x['gx'], x['gz'], x['cls']) for x in (conf + prob)[:40]])
 
 def gate_reach(m, cfg, base):
     r = sim.run(m, json.loads(Path(base, cfg['reach']).read_text()), str(m.root)); r.pop('_seen'); kinds = {x['kind'][:2] for x in r['findings']}

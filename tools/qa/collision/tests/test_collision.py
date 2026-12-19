@@ -1,6 +1,7 @@
 """Host-side regression tests for the collision toolkit. Run: python3 tools/qa/collision/tests/test_collision.py
-The Alderwatch defect (ALD-001) is re-created DELIBERATELY in memory (defective()) so the tests stay valid after the data repair lands."""
-import io, json, shutil, sys, tempfile, unittest, contextlib
+Historical Alderwatch defects are reproduced in a pinned pre-redesign source fixture.
+Current Alderwatch/Nythera are tested separately against live source."""
+import hashlib, io, json, shutil, sys, tempfile, unittest, contextlib
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
 import core, sim, edit, ashcol, accept, textbox, traverse, doorways, npc_inventory
@@ -10,6 +11,32 @@ _M = {}
 def load(label='alderwatch/exterior'):
     if label not in _M: _M[label] = core.Map(ROOT, label)
     return _M[label]
+def load_legacy():
+    """Test the exact pre-redesign map rather than reinterpret old coordinates."""
+    if 'legacy' not in _M:
+        from unittest.mock import patch
+        sys.path.insert(0, str(ROOT / 'tools/qa/map_graphics'))
+        import viewer
+        prefix = 'games/tbs/src/map/alderwatch/exterior/'
+        fixture = HERE.parent / 'fixtures/alderwatch_pre_redesign'
+        manifest = json.loads((fixture / 'manifest.json').read_text())
+        for name, digest in manifest['sha256'].items():
+            if hashlib.sha256((fixture / name).read_bytes()).hexdigest() != digest:
+                raise ValueError(f'historical map fixture changed: {name}')
+        original = viewer.Project.path
+
+        def fixture_path(project, rel):
+            if rel.startswith(prefix):
+                return fixture / rel.removeprefix(prefix)
+            return original(project, rel)
+
+        with patch.object(viewer.Project, 'path', fixture_path):
+            m = core.Map(ROOT, 'alderwatch/exterior')
+            # Render while the fixture path override is active.
+            m.artwork()
+        _M['legacy'] = m
+    return _M['legacy']
+
 def with_behavior(m, cells, b):
     """copy of the map with behavior b forced on cells (never mutates the cached project data)"""
     import copy; mm = copy.copy(m); mm.d = dict(m.d, cells=list(m.d['cells'])); mm.cells = mm.d['cells']
@@ -56,34 +83,53 @@ class FacilityBoundary(unittest.TestCase):
 
 class Detection(unittest.TestCase):
     def test_audit_flags_all_three_defect_cells(self):
-        f, miss = ashcol.audit(defective(load()), KNOWN)
+        f, miss = ashcol.audit(defective(load_legacy()), KNOWN)
         got = {(x['gx'], x['gz']): x for x in f}
         for c in DEFECT: self.assertIn(c, got, f'defect cell {c} not reported'); self.assertEqual(got[c]['known_defect'], 'ALD-001-well-east-invisible-barrier')
         self.assertEqual(miss, [])
     def test_defect_cells_are_confirmed_only_with_evidence(self):
-        f, _ = ashcol.audit(defective(load()), [dict(KNOWN[0], evidence=None)])
+        f, _ = ashcol.audit(defective(load_legacy()), [dict(KNOWN[0], evidence=None)])
         self.assertTrue(all(x['cls'] != 'confirmed' for x in f))              # heuristics must stay distinguishable from confirmed defects
     def test_repaired_map_has_no_defect_findings(self):
-        f, miss = ashcol.audit(repaired(load()), KNOWN)
+        f, miss = ashcol.audit(repaired(load_legacy()), KNOWN)
         self.assertFalse([x for x in f if (x['gx'], x['gz']) in DEFECT]); self.assertEqual(miss, [])
     def test_native_edge_model_matches_emulator_observation(self):          # observed in mGBA: cannot walk east from x=25 into x=26 before the repair, can after
         for z in (18, 20, 21):
-            self.assertFalse(sim.edge(defective(load()), 25, z, 'E'), z); self.assertTrue(sim.edge(repaired(load()), 25, z, 'E'), z)
+            self.assertFalse(sim.edge(defective(load_legacy()), 25, z, 'E'), z); self.assertTrue(sim.edge(repaired(load_legacy()), 25, z, 'E'), z)
     def test_control_cells(self):
-        m = defective(load()); self.assertTrue(sim.edge(m, 24, 18, 'E')); self.assertFalse(sim.edge(m, 26, 19, 'E'))   # grass passes, east-house wall stays solid
+        m = defective(load_legacy()); self.assertTrue(sim.edge(m, 24, 18, 'E')); self.assertFalse(sim.edge(m, 26, 19, 'E'))   # grass passes, east-house wall stays solid
     def test_gate_fails_on_defect_and_clears_after_repair(self):
         cfg = dict(known='known_defects.json')
-        self.assertEqual(accept.gate_static(defective(load()), cfg, HERE.parent)['status'], 'failed')
-        self.assertNotEqual(accept.gate_static(repaired(load()), cfg, HERE.parent)['status'], 'failed')
+        self.assertEqual(accept.gate_static(defective(load_legacy()), cfg, HERE.parent)['status'], 'failed')
+        self.assertNotEqual(accept.gate_static(repaired(load_legacy()), cfg, HERE.parent)['status'], 'failed')
 
     def test_central_house_crossings_and_wall_controls(self):
         plan = json.loads((HERE.parent / 'plans/alderwatch_central_house_regression.json').read_text())
-        m = load(); self.assertEqual(len(plan['probes']), 8)
+        m = load_legacy(); self.assertEqual(len(plan['probes']), 8)
         for p in plan['probes']:
             self.assertEqual(traverse.predict(m, p)['enters'], p['expect'] == 'pass', p['name'])
         old = with_behavior(m, [(19,21), (19,24)], 255)
         for z in (21,24): self.assertFalse(sim.edge(old,20,z,'W'))
         self.assertEqual(accept.gate_static(old, dict(known='known_defects.json'), HERE.parent)['status'], 'failed')
+
+    def test_historical_scope_does_not_confirm_unrelated_current_cells(self):
+        old, live = load_legacy(), load()
+        active, stale = ashcol.known_for_map(old, KNOWN)
+        self.assertEqual(len(active),2)
+        self.assertEqual(stale,[])
+        self.assertEqual(ashcol.known_for_map(defective(old),KNOWN),(active,[]))
+        active, stale = ashcol.known_for_map(live,KNOWN)
+        self.assertEqual(active,[])
+        self.assertEqual(set(stale),{record['id'] for record in KNOWN if record['id'].startswith('ALD-')})
+        findings, _ = ashcol.audit(live,KNOWN)
+        self.assertFalse([f for f in findings if f.get('known_defect','').startswith('ALD-')])
+        # Historical evidence losing its geometry binding must not turn a
+        # current acceptance gate green even if the heuristics find nothing.
+        from unittest.mock import patch
+        with patch.object(ashcol,'audit',return_value=([],[])):
+            gate = accept.gate_static(live,dict(known='known_defects.json'),HERE.parent)
+            self.assertEqual(gate['status'],'unverified')
+            self.assertEqual(set(gate['historical_scope_changed']),set(stale))
 
     def test_gate_reports_known_defect_missed_by_heuristics(self):
         # A known blocked cell missed by the visual heuristic must fail cleanly,
@@ -97,13 +143,13 @@ class Detection(unittest.TestCase):
 class Reach(unittest.TestCase):
     def cfg(self): return json.loads((HERE.parent / 'reach/exterior.json').read_text())
     def test_all_targets_reachable_after_repair(self):
-        r = sim.run(repaired(load()), self.cfg(), str(ROOT)); self.assertFalse([f for f in r['findings'] if f['kind'][:2] in ('R1', 'R2', 'R4')], r['findings'][:3])
+        r = sim.run(load(), self.cfg(), str(ROOT)); self.assertFalse([f for f in r['findings'] if f['kind'][:2] in ('R1', 'R2', 'R4')], r['findings'][:3])
     def test_detects_blocked_door_approach(self):
         m = load(); cfg = self.cfg(); door = next(t for t in sim.parse_entrances(ROOT, cfg['entrances']['file'], cfg['entrances']['array']) if t['name'] == 'ALDERWATCH_INN_RETURN')
         gx, gz = m.actor_cell(*door['pixel']); ring = [(gx + dx, gz + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1)]
         r = sim.run(with_behavior(m, ring, 255), cfg, str(ROOT)); self.assertTrue([f for f in r['findings'] if f['kind'] == 'R1_target_unreachable'])
     def test_detects_sealed_area(self):
-        m = load(); cfg = dict(self.cfg(), min_area_cells=1); c = (24, 18); self.assertEqual(m.kind(m.cell(*c)), 'walkable')
+        m = load(); cfg = dict(self.cfg(), min_area_cells=1); c = (4, 33); self.assertEqual(m.kind(m.cell(*c)), 'walkable')
         ring = [(c[0] + dx, c[1] + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1) if dx or dz]
         r = sim.run(with_behavior(m, ring, 255), cfg, str(ROOT)); areas = [f for f in r['findings'] if f['kind'] == 'R3_unreachable_open_area']
         self.assertTrue(any(f['bbox'][0] <= c[0] <= f['bbox'][2] and f['bbox'][1] <= c[1] <= f['bbox'][3] for f in areas), areas)
@@ -196,9 +242,16 @@ class Traverse(unittest.TestCase):
         self.assertEqual(traverse.verdict('pass', p, True), 'passed'); self.assertEqual(traverse.verdict('pass', p, False), 'failed')
         self.assertEqual(traverse.verdict('blocked', p, False), 'passed'); self.assertEqual(traverse.verdict('observe', p, False), 'observed')
     def test_diagonal_prediction(self):
-        m=load()
+        m=load_legacy()
         for pos,d in [([25,20],'SE'),([26,21],'NW'),([25,19],'NE'),([26,18],'SW')]:
             self.assertTrue(traverse.predict(m,{'from':pos,'dir':d})['enters'])
+    def test_redesigned_diagonal_prediction(self):
+        m = load()
+        for pos,d,expected in [([34,12],'SE',True),([35,13],'NW',True),
+                               ([35,12],'SW',True),([34,13],'NE',True),
+                               ([34,12],'NW',False)]:
+            self.assertEqual(traverse.predict(m,{'from':pos,'dir':d})['enters'],expected)
+
     def test_subpixel_crossing_and_inconclusive_stop(self):
         m = load()
         self.assertEqual(traverse.sample_cell(m, (415.98, 321.7)), (25,20))
@@ -266,14 +319,32 @@ class Doorways(unittest.TestCase):
             m=load(); x,z=p['start']['xz']; c=m.actor_cell(x,z); tx,tz=walks[2]['walk_to']; target=m.actor_cell(tx,tz)
             d=next(d for d,(_,dx,dz) in sim.CARD.items() if (c[0]+dx,c[1]+dz)==target)
             self.assertTrue(sim.edge(m,*c,d)); self.assertEqual(m.kind(m.cell(*target)),'walkable')
-            if p['name'] in ('alderwatch_door_inn','alderwatch_door_south_home'): self.assertNotEqual(d,'S')
+            # Departure may change with architecture. It must still select
+            # the first valid ordinary cell, never an event or wall.
+            viable = [direction for direction in ('S','E','W')
+                      if m.kind(m.cell(c[0]+sim.CARD[direction][1],
+                                       c[1]+sim.CARD[direction][2])) == 'walkable'
+                      and sim.edge(m,*c,direction)]
+            self.assertTrue(viable)
+            self.assertEqual(d,viable[0])
     def test_route_avoids_trigger_cells_and_unreachable_targets(self):
-        m=load(); path=traverse.route_cells(m,(33,11),(23,11))
+        m=load_legacy(); path=traverse.route_cells(m,(33,11),(23,11))
         self.assertIsNotNone(path)
         self.assertEqual(path[0],(33,11)); self.assertEqual(path[-1],(23,11))
         self.assertTrue(all(m.kind(m.cell(*c))!='event' for c in path[1:]))
         self.assertIsNone(traverse.route_cells(m,(25,18),(27,19)))
         self.assertIsNone(traverse.route_cells(m,(10,16),(10,15)))
+    def test_redesigned_route_avoids_triggers_and_walls(self):
+        m = load()
+        start, target = (11,40), (34,12)
+        path = traverse.route_cells(m,start,target)
+        self.assertIsNotNone(path)
+        self.assertEqual((path[0],path[-1]),(start,target))
+        self.assertTrue(all(m.kind(m.cell(*c))!='event' for c in path[1:]))
+        wall = (24,18)
+        self.assertEqual(m.kind(m.cell(*wall)),'blocked')
+        self.assertIsNone(traverse.route_cells(m,start,wall))
+
     def test_checkpoint_counts_incomplete_probes(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'report.json'; rep={'probes':{'a':{'status':'observed'},'b':{'status':'unverified'}}}
@@ -294,8 +365,26 @@ class Doorways(unittest.TestCase):
         self.assertEqual(len(actors),11)
         self.assertEqual(actors[0]['name'],'gate_watch')
         self.assertEqual(actors[1]['name'],'well_keeper')
+        self.assertEqual(actors[0]['pixel'],[216,632])
+        self.assertEqual(actors[2]['name'],'supply_worker')
+        self.assertEqual(actors[2]['waypoints'],[(328,616),(328,632)])
+        self.assertEqual(actors[3]['waypoints'],[(296,488),(296,472)])
         self.assertEqual(actors[-1]['condition'],'FLAG_ALDERWATCH_AJA_INTRO_DONE')
         self.assertEqual(actors[-1]['sprite'],'SPRITE_ALDERWATCH_AJA')
+    def test_actor_parser_fails_closed_on_unsupported_row_or_waypoint(self):
+        src = ROOT / 'games/tbs/src/scene/alderwatch_actor_tables.inc'
+        original = src.read_text()
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'actors.inc'
+            p.write_text(original.replace('PIXELS(216), PIXELS(0), PIXELS(632)',
+                                          'PIXELS(216), UNKNOWN_Y, PIXELS(632)',1))
+            with self.assertRaisesRegex(ValueError,'parsed .* actor rows'):
+                sim.parse_actors(d,p.name,'sAlderwatchActors')
+            p.write_text(original.replace('SC_MOVE(PIXELS(328), PIXELS(0), PIXELS(616))',
+                                          'SC_MOVE(PIXELS(328), UNKNOWN_Y, PIXELS(616))',1))
+            with self.assertRaisesRegex(ValueError,'unparsed movement waypoint'):
+                sim.parse_actors(d,p.name,'sAlderwatchActors')
+
     def test_route_turns_preserved(self):
         path=[(1,1),(2,1),(3,1),(3,2),(3,3),(4,3)]
         self.assertEqual(traverse.route_waypoints(path),[(3,1),(3,3),(4,3)])

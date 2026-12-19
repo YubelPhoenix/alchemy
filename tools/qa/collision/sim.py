@@ -70,12 +70,22 @@ def parse_actors(root, path, array):
     mm = re.search(r'struct\s+ActorTemplate\s+' + re.escape(array) + r'\[\]\s*=\s*\{(.*?)\n\};', t, re.S)
     if not mm: raise SystemExit(f'actor array {array} not found in {path}')
     out = []
-    for r in re.finditer(r'\{\s*(SPRITE_\w+),\s*(\w+),\s*(?:ALDERWATCH_SCRIPT\((\w+)\)|\w+),\s*PIXELS\((-?\d+)\),\s*\d+,\s*PIXELS\((-?\d+)\)[^}]*\}\s*,?\s*(?:/\*\s*([\w ]+?)\s*\*/)?', mm[1]):
+    # Elevation may be a raw integer or PIXELS(n); never drop a template row
+    # because its Y coordinate is expressed in fixed-point pixel units.
+    elevation = r'(?:-?\d+|PIXELS\(-?\d+\))'
+    for r in re.finditer(r'\{\s*(SPRITE_\w+),\s*(\w+),\s*(?:ALDERWATCH_SCRIPT\((\w+)\)|\w+),\s*PIXELS\((-?\d+)\),\s*' + elevation + r',\s*PIXELS\((-?\d+)\)[^}]*\}\s*,?\s*(?:/\*\s*([\w ]+?)\s*\*/)?', mm[1]):
         wp = []
         if r[3]:
             rt = re.search(r'static\s+s32\s+' + re.escape(r[3]) + r'\[\]\s*=\s*\{(.*?)\n\};', t, re.S)
-            wp = [(int(a), int(b)) for a, b in re.findall(r'SC_MOVE\(PIXELS\((-?\d+)\),\s*\d+,\s*PIXELS\((-?\d+)\)\)', rt[1])] if rt else []
+            if not rt:
+                raise ValueError(f'actor route {r[3]} not found in {path}')
+            wp = [(int(a), int(b)) for a, b in re.findall(r'SC_MOVE\(PIXELS\((-?\d+)\),\s*' + elevation + r',\s*PIXELS\((-?\d+)\)\)', rt[1])]
+            if len(wp) != len(re.findall(r'\bSC_MOVE\s*\(', rt[1])):
+                raise ValueError(f'unparsed movement waypoint in {r[3]}')
         out.append(dict(name=(r[6] or r[1]).strip(), sprite=r[1], condition=r[2], pixel=[int(r[4]), int(r[5])], route=r[3], waypoints=wp, kind='npc'))
+    expected = len(re.findall(r'\{\s*SPRITE_\w+,', mm[1]))
+    if len(out) != expected:
+        raise ValueError(f'{array}: parsed {len(out)} of {expected} actor rows in {path}')
     return out
 
 def run(m, cfg, root):
