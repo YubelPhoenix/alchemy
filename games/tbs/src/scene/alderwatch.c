@@ -11,6 +11,7 @@
 #include "ability_ids.h"
 #include "item_ids.h"
 #include "unit/game/game.h"
+#include "unit/field/field.h"
 #include "songs.h"
 #include "text/msg_ids.h"
 #include "unit/overworld/overworld.h"
@@ -26,10 +27,26 @@
 #include "alderwatch_scene_tables.inc"
 #include "scene-dispatch.inc"
 
+/* The woodland redesign closed a formerly reachable cell at (9,28). */
+static void Alderwatch_SettleKeptPosition(void) {
+    struct Actor *leader;
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+        return;
+    leader = Actor_Get(ACTOR_PARTY_LEADER);
+    if (leader == NULL || MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
+        return;
+    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(312), PIXELS(632));
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+    MapGrid_CenterOnFollowedPoint();
+}
+
 s32 Alderwatch_Initialize(void) {
     /* Area 0x48 music is selected by Scene_ChooseMusic before overlay entry.
      * Scene type TOWN handles encounters and Retreat. Preserve returnMusic. */
     /* Native scene return: no replayed door animation or extra fade. */
-    if (gSaveBlock.sceneId==(s32)&SceneId_Alderwatch) Alderwatch_ResolveAjaReturn();
+    if (gSaveBlock.sceneId == (s32)&SceneId_Alderwatch) {
+        Alderwatch_SettleKeptPosition();
+        Alderwatch_ResolveAjaReturn();
+    }
     return 0;
 }

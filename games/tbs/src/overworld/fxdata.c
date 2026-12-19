@@ -311,6 +311,10 @@ const struct SpeakerDefinition gSpeakerDefinitions[] = {
     {94, 12, 0x00}, // Ashfall: Ash Jenna, with Jenna's voice
     {95, 12, 0x00}, // Ashfall: Kegare (SPRITE_KEGARE), with Mia's voice
     {490, 20, 0x00}, // Ashfall: ???, with a woman's voice (Menardi's)
+    {SPRITE_MOONLIGHT_VILLAGER, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
+    // Jezera keeps the same voice when the Nythera reveal changes her sprite.
+    {SPRITE_MOONLIGHT_BURGUNDY, SE_VOICE_YOUNG_WOMAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_JEZERA_UNVEILED, SE_VOICE_YOUNG_WOMAN_1 - SE_VOICE_FIRST, 0},
     // Ashfall: explicit native voices for custom Alderwatch sprites.
     {SPRITE_ALDERWATCH_AJA, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
     {SPRITE_ALDERWATCH_NPC_058, SE_VOICE_MAN_1 - SE_VOICE_FIRST, 0},

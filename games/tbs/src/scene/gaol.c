@@ -1405,13 +1405,33 @@ static const u32 noExits[]={SCENE_EXITS_END};
 /* Sunken Aqueduct: optional side route; exact-world acceptance remains pending.
  * Drain-only transitions replay the visual and collision strips on scene entry. */
 #include "aqueduct_strips.inc"
-/* A save made inside the earlier two-room Aqueduct may stand where there is now water or stone: put the party at the way in. */
-static void Aqueduct_SettleKeptPosition(s32 x,s32 z) {
+/* R463 save cells that remain walkable but are cut off from the town.
+ * Match only the old footprint, not the surrounding occupied buildings. */
+static s32 Gaol_IsStrandedTownCell(s32 column, s32 row) {
+    if (GAOL_IS(Mournhollow))
+        return column == 1 && row == 13;
+    if (!GAOL_IS(Veilrest))
+        return 0;
+    switch (column) {
+    case 4:  return row == 12;
+    case 14: return row == 5;
+    case 27: return row >= 15 && row <= 21;
+    case 28: return row >= 15 && row <= 19;
+    case 29: return row == 15 || row == 18;
+    case 30: return row == 18;
+    case 32: return row == 6;
+    default: return 0;
+    }
+}
+
+static void Gaol_SettleKeptPosition(s32 x,s32 z) {
  struct Actor *leader;
  if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) return;
  leader=Actor_Get(ACTOR_PARTY_LEADER);
  if (leader==NULL) return;
- if (MapGrid_GetMetatileBehaviorAt(0,leader->x.fixed,leader->z.fixed)!=255) return;
+ if (MapGrid_GetMetatileBehaviorAt(0,leader->x.fixed,leader->z.fixed)!=255 &&
+     !Gaol_IsStrandedTownCell(leader->x.part.pixel >> 4, leader->z.part.pixel >> 4))
+     return;
  Actor_SetPosition(ACTOR_PARTY_LEADER,x,z);
  Actor_FaceDirection(ACTOR_PARTY_LEADER,FACING_NORTH,0);
  MapGrid_CenterOnFollowedPoint();
@@ -1614,12 +1634,16 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_EAST_SHORTCUT))GaolService_OpenEastShortcut();
  if(GAOL_IS(AqueductGallery)){if(GameFlag_Get(FLAG_AQUEDUCT_WEST))Apply(sAqueductWest);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET))Apply(sAqueductOutlet);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET)&&GameFlag_Get(FLAG_AQUEDUCT_EAST))Apply(sAqueductEast);}
  if(GAOL_IS(AqueductRegulator)&&GameFlag_Get(FLAG_AQUEDUCT_DRAINED))Apply(sAqueductRegulator);
- if(GAOL_IS(AqueductGallery))Aqueduct_SettleKeptPosition(PIXELS(288),PIXELS(472));
- if(GAOL_IS(AqueductRegulator)){Aqueduct_SettleKeptPosition(PIXELS(176),PIXELS(344));AqueductGuardianReturn();}
+ if(GAOL_IS(AqueductGallery))Gaol_SettleKeptPosition(PIXELS(288),PIXELS(472));
+ if(GAOL_IS(AqueductRegulator)){Gaol_SettleKeptPosition(PIXELS(176),PIXELS(344));AqueductGuardianReturn();}
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+ if(GAOL_IS(Mournhollow)) Gaol_SettleKeptPosition(PIXELS(232),PIXELS(344));
+ if(GAOL_IS(ForsakenParish)) Gaol_SettleKeptPosition(PIXELS(280),PIXELS(472));
+ if(GAOL_IS(Veilrest)) Gaol_SettleKeptPosition(PIXELS(264),PIXELS(456));
  if(GAOL_IS(Blackmere)){
   /* The depot authorizes release; show the collected stock on every exterior load. */
   if(GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED))Apply(sBlackmereRationsReleased);
+  Gaol_SettleKeptPosition(PIXELS(232),PIXELS(360));
   BlackmereTheftArrival();
  }
  if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();

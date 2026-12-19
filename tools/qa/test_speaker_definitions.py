@@ -9,10 +9,14 @@ from pathlib import Path
 # Sprite id -> first native voice sound, independently specified by character.
 EXPECTED = {
     72:276, 73:284, 74:276, 75:276, 76:272, 77:284, 78:276,
-    79:280, 80:276, 81:264, 82:260, 83:272, 84:268, 85:272,
+    79:280, 80:276, 81:264, 82:260, 83:272, 84:280, 85:272,
     86:276, 87:284, 88:284,
     # Jenna, Mia, Menardi, Heart, Ash Jenna, Kegare, Sarah, commander.
     3:268, 5:268, 33:276, 69:268, 94:268, 95:268, 129:268, 490:276,
+    # Nythera residents share one field sprite.
+    449:276,
+    # Jezera before and after the Nythera reveal.
+    499:268, 515:268,
     # Male and silent controls.
     0:272, 1:272, 2:272, 20:0, 0xffff:272,
 }

@@ -583,20 +583,42 @@ static void Northroad_UpdateCaerSound(void) {
 #include "capital_regional_profiles.inc"
 #include "eldermere_ambient.inc"
 
-/* R550: only kept positions inside the two new civic arcade supports need relocation.
- * Ordinary arrivals and all other saved positions retain their existing placement. */
+/* Former R463 paths behind the rampart, fountain and terrace walls.
+ * Exclude old door tiles that loaded directly into interiors. */
+static s32 Northroad_CaerStrandedCell(s32 column, s32 row) {
+    switch (row) {
+    case 3:  return column >= 1 && column <= 22;
+    case 6:
+    case 7:  return column >= 24 && column <= 27;
+    case 15: return column >= 14 && column <= 17;
+    case 19: return column == 30 || column == 32 || column == 37;
+    case 25:
+    case 31: return column >= 5 && column <= 7;
+    case 33: return column == 7 || column == 8;
+    default: return 0;
+    }
+}
+
 static void Northroad_CaerSettleArcadePosition(void) {
     struct Actor *leader;
-    s32 column;
+    s32 column, row;
     if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
         return;
     leader = Actor_Get(ACTOR_PARTY_LEADER);
-    if (leader == NULL || (leader->z.part.pixel >> 4) != 29)
+    if (leader == NULL)
         return;
     column = leader->x.part.pixel >> 4;
-    if (column != 23 && column != 26)
-        return;
-    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(column == 23 ? 392 : 408), PIXELS(472));
+    row = leader->z.part.pixel >> 4;
+    if (row != 29 || (column != 23 && column != 26)) {
+        if (!Northroad_CaerStrandedCell(column, row) &&
+            MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
+            return;
+        /* The main avenue above and below the central stairs. */
+        Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(408), PIXELS(row < 22 ? 200 : 520));
+    } else {
+        /* R550 arcade supports, one step toward the middle. */
+        Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(column == 23 ? 392 : 408), PIXELS(472));
+    }
     MapGrid_CenterOnFollowedPoint();
 }
 
