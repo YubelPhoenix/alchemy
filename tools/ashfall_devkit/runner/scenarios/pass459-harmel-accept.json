@@ -16,8 +16,8 @@
       "0x8df"
     ],
     "clear": [
-      "0x91b",
-      "0x91c"
+      "0xbfc",
+      "0xbfd"
     ]
   },
   "steps": [
@@ -53,8 +53,8 @@
       "expect": {
         "dialogue": "open",
         "flags": {
-          "0x91b": 0,
-          "0x91c": 0
+          "0xbfc": 0,
+          "0xbfd": 0
         }
       }
     },
@@ -83,8 +83,8 @@
         "entrance": 391,
         "sequence_result": 0,
         "flags": {
-          "0x91b": 1,
-          "0x91c": 0
+          "0xbfc": 1,
+          "0xbfd": 0
         }
       },
       "press": "A",

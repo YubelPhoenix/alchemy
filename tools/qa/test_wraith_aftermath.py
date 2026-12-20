@@ -67,7 +67,7 @@ int main(void){
 def test_wraith_connected_replay():
     data=json.loads((ROOT/'tools/ashfall_devkit/runner/scenarios/wraith-maze-to-blade.json').read_text())
     assert data['start']['scene']=='SceneId_UmbralMaze'
-    assert {'0xb44','0x918','0x919','0x8f8','0x8f9'} <= set(data['start']['clear'])
+    assert {'0xb44','0xbf9','0xbfa','0x8f8','0x8f9'} <= set(data['start']['clear'])
     steps=data['steps']
     baseline,=[i for i,s in enumerate(steps) if 'remember_items' in s]
     battle,=[i for i,s in enumerate(steps) if 'fight' in s]
@@ -77,7 +77,7 @@ def test_wraith_connected_replay():
     checks=[s['reload'] for s in steps[battle:] if 'reload' in s]
     assert len(checks)==2
     for n,check in enumerate(checks):
-        assert check['flags']=={'0xb44':1,'0x919':1,'0x8f8':1,'0x8f9':n}
+        assert check['flags']=={'0xb44':1,'0xbfa':1,'0x8f8':1,'0x8f9':n}
         assert check['item_delta']=={'0x18':0,'0x19':n}
     assert steps[-2]['expect']==checks[1]
 

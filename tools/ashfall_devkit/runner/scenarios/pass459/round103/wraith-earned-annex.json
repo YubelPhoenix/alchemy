@@ -9,13 +9,13 @@
       72
     ],
     "flags": [
-      "0x918",
+      "0xbf9",
       "0x96f",
       "0x89f",
       "0x8e2"
     ],
     "clear": [
-      "0x919",
+      "0xbfa",
       "0x8f8",
       "0x8f9"
     ]
@@ -25,8 +25,8 @@
       "expect": {
         "scene": "SceneId_UmbralRitual",
         "flags": {
-          "0x918": 0,
-          "0x919": 0,
+          "0xbf9": 0,
+          "0xbfa": 0,
           "0x8f8": 0,
           "0x8f9": 0
         },
@@ -56,8 +56,8 @@
         "entrance": 390,
         "sequence_result": 0,
         "flags": {
-          "0x918": 1,
-          "0x919": 0,
+          "0xbf9": 1,
+          "0xbfa": 0,
           "0x8f9": 0
         }
       }
@@ -81,8 +81,8 @@
       "expect": {
         "scene": "SceneId_UmbralRitual",
         "flags": {
-          "0x918": 1,
-          "0x919": 1,
+          "0xbf9": 1,
+          "0xbfa": 1,
           "0x8f8": 1,
           "0x8f9": 0
         },
@@ -116,7 +116,7 @@
     {
       "native_save": {
         "flags": [
-          "0x919",
+          "0xbfa",
           "0x8f8",
           "0x8f9"
         ]
@@ -129,7 +129,7 @@
       "expect": {
         "scene": "SceneId_UmbralRitual",
         "flags": {
-          "0x919": 1,
+          "0xbfa": 1,
           "0x8f8": 1,
           "0x8f9": 0
         }

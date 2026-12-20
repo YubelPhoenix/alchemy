@@ -265,27 +265,27 @@
    "owner": "Ashfall",
    "state": "registered"
   },
-  "0x918": {
+  "0xbf9": {
    "name": "FLAG_DARK_RIFT_KARIS_FOUGHT",
    "owner": "Ashfall",
    "state": "registered"
   },
-  "0x919": {
+  "0xbfa": {
    "name": "FLAG_DARK_RIFT_KARIS_BEATEN",
    "owner": "Ashfall",
    "state": "registered"
   },
-  "0x91a": {
+  "0xbfb": {
    "name": "FLAG_DARK_WRAITH_SPEAKING",
    "owner": "Ashfall",
    "state": "registered"
   },
-  "0x91b": {
+  "0xbfc": {
    "name": "FLAG_DARK_ATROPOS_PENDING",
    "owner": "Ashfall",
    "state": "registered"
   },
-  "0x91c": {
+  "0xbfd": {
    "name": "FLAG_DARK_ATROPOS_BEATEN",
    "owner": "Ashfall",
    "state": "registered"

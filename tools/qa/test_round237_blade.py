@@ -12,7 +12,7 @@ from round237_blade_readback import compare
 def fixture():
     off = dict(inventory=[0x19], level=1, class_id=200, attack=19,
                defense=8, agility=13, base_attack=18, base_defense=8,
-               base_agility=12, flags={'0x919':1,'0x8f8':1,'0x8f9':1})
+               base_agility=12, flags={'0xbfa':1,'0x8f8':1,'0x8f9':1})
     on = deepcopy(off)
     on.update(inventory=[0x219], attack=160)
     return on, off
@@ -43,7 +43,7 @@ def test_scenario_scope_and_retry_contract():
     for s in (retry,equip):
         assert s['start']['scene']=='SceneId_UmbralRitual'
         assert '0x8f9' in s['start']['clear']
-        assert '0x919' in s['start']['flags']
+        assert '0xbfa' in s['start']['flags']
     assert sum('native_save' in s for s in equip['steps'])==2
     assert sum('reload' in s for s in equip['steps'])==2
     assert any(s.get('expect',{}).get('item_delta')=={'0xb4':-1,'0x18':0,'0x19':1} for s in retry['steps'])

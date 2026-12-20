@@ -2848,14 +2848,14 @@
 // Retired Rift approach dialogue bit 0x8fa: keep unused.
 /// Golden Sun: Ashfall: the party has fought Karis in the Ritual Room's
 /// pentagram (set as the battle starts; a loss leaves the room unseen).
-#define FLAG_DARK_RIFT_KARIS_FOUGHT 0x918
+#define FLAG_DARK_RIFT_KARIS_FOUGHT 0xbf9 /* R661: was 0x918, owned by the Tolbi ship's third-seat rowers (0x917-0x91f) */
 /// Karis has been beaten and has faded from the pentagram.
-#define FLAG_DARK_RIFT_KARIS_BEATEN 0x919
+#define FLAG_DARK_RIFT_KARIS_BEATEN 0xbfa /* R661: was 0x919, owned by the Tolbi ship's third-seat rowers (0x917-0x91f) */
 /// The Vengeful Wraith is speaking: her lines show her own mugshot.
-#define FLAG_DARK_WRAITH_SPEAKING 0x91a
+#define FLAG_DARK_WRAITH_SPEAKING 0xbfb /* R661: was 0x91a, owned by the Tolbi ship's third-seat rowers (0x917-0x91f) */
 /// Harmel optional encounter: independent pending and victory flags.
-#define FLAG_DARK_ATROPOS_PENDING 0x91b
-#define FLAG_DARK_ATROPOS_BEATEN 0x91c
+#define FLAG_DARK_ATROPOS_PENDING 0xbfc /* R661: was 0x91b, owned by the Tolbi ship's third-seat rowers (0x917-0x91f) */
+#define FLAG_DARK_ATROPOS_BEATEN 0xbfd /* R661: was 0x91c, owned by the Tolbi ship's third-seat rowers (0x917-0x91f) */
 
 /* REVIEW ONLY: no permanent flag allocation yet. */
 /* 0xa10 reserved: not used for village visibility or entry. */

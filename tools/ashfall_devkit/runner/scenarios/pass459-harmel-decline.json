@@ -16,8 +16,8 @@
       "0x8df"
     ],
     "clear": [
-      "0x91b",
-      "0x91c"
+      "0xbfc",
+      "0xbfd"
     ]
   },
   "steps": [
@@ -140,8 +140,8 @@
         "scene": "SceneId_HarmelChapel",
         "dialogue": "open",
         "flags": {
-          "0x91b": 0,
-          "0x91c": 0
+          "0xbfc": 0,
+          "0xbfd": 0
         }
       }
     },
@@ -162,8 +162,8 @@
       "expect": {
         "scene": "SceneId_HarmelChapel",
         "flags": {
-          "0x91b": 0,
-          "0x91c": 0
+          "0xbfc": 0,
+          "0xbfd": 0
         },
         "dialogue": "closed"
       }
@@ -192,8 +192,8 @@
       "reload": {
         "scene": "SceneId_HarmelChapel",
         "flags": {
-          "0x91b": 0,
-          "0x91c": 0
+          "0xbfc": 0,
+          "0xbfd": 0
         }
       }
     },
@@ -218,8 +218,8 @@
       "expect": {
         "scene": "SceneId_EditorExportTrial",
         "flags": {
-          "0x91b": 0,
-          "0x91c": 0
+          "0xbfc": 0,
+          "0xbfd": 0
         }
       }
     },

@@ -25,14 +25,14 @@ def read(path):
                 level=u[15], class_id=u[0x129], attack=atk, defense=df,
                 agility=agi, base_attack=base_atk, base_defense=base_df,
                 base_agility=base_agi,
-                flags={hex(n): flag_get(b, n) for n in (0x919, 0x8f8, 0x8f9)})
+                flags={hex(n): flag_get(b, n) for n in (0xbfa, 0x8f8, 0x8f9)})
 
 
 def compare(on, off):
     assert on['inventory'] == [0x219], 'blade must be equipped, exactly once'
     assert off['inventory'] == [0x19], 'blade must be retained, unequipped'
     for r in (on, off):
-        assert r['flags'] == {'0x919': 1, '0x8f8': 1, '0x8f9': 1}
+        assert r['flags'] == {'0xbfa': 1, '0x8f8': 1, '0x8f9': 1}
         assert (r['level'], r['class_id']) == (1, 200)
         assert (r['base_attack'], r['base_defense'], r['base_agility']) == (18, 8, 12)
     # Native Unit_Calculate applies the weapon's +128 before this class's

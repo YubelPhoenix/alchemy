@@ -16,9 +16,9 @@
       "0x962",
       "0x873",
       "0x3",
-      "0x918",
+      "0xbf9",
       "0x8f8",
-      "0x919"
+      "0xbfa"
     ],
     "clear": [
       "0xce0",
@@ -96,7 +96,7 @@
           "0xbb": 0
         },
         "flags": {
-          "0x919": 1
+          "0xbfa": 1
         }
       }
     },
@@ -737,7 +737,7 @@
       "expect": {
         "scene": "SceneId_UmbralRitual",
         "flags": {
-          "0x919": 1,
+          "0xbfa": 1,
           "0xce3": 1,
           "0xce5": 1,
           "0xce6": 1

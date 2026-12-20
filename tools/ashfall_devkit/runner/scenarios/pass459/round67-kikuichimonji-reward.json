@@ -47,7 +47,7 @@
       "expect": {
         "scene": "SceneId_UmbralRitual",
         "flags": {
-          "0x919": 1,
+          "0xbfa": 1,
           "0x8f8": 1,
           "0x8f9": 0
         }
@@ -117,7 +117,7 @@
     {
       "native_save": {
         "flags": [
-          "0x919",
+          "0xbfa",
           "0x8f8",
           "0x8f9"
         ]
@@ -129,7 +129,7 @@
     {
       "expect": {
         "flags": {
-          "0x919": 1,
+          "0xbfa": 1,
           "0x8f8": 1,
           "0x8f9": 1
         },
