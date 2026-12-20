@@ -66,3 +66,15 @@ Run `python tools/qa/collision/detached.py GRID.json --entrance 'entrance object
 ### R282 movement guards
 
 `ashcol.py traverse --backend headless --plan PLAN --rom ROM --elf ELF --out DIR` uses the existing Campaignforge core backend (set `ASHFALL_BASE_SAVE` and, if needed, `ASHFALL_MGBA_HOST`). Qt remains the default. Traversal is layer-0, diagnostic only. Optional per-probe `monitor_actors: [8, 9]`, `actor_clearance_px: 16` and `target_y_range: [0, 0]` declare monitored native actor IDs, a conservative X/Z interference radius and the allowed destination height. These are authored diagnostic contracts, not derived hitbox geometry. Samples retain live X/Y/Z, scene, facing and dialogue/event state; interrupted or invalid actor movement and possible monitored actor interference remain inconclusive. A stable stop requires stable height too. An entered cell at the wrong declared height fails. Decisive new probes require a captured screenshot with file hash; the acceptance gate checks that hash if present. Historical reports are not rewritten. Dynamic actor coverage is not automatic and geometry, terrain, rendering and natural progression remain independent gates.
+
+## Source-bound entry-state traversal (Gaol detention)
+
+The optional plan field `"entry_state": "gaol-detention-entry"` models the actual GaolDetention entry restore. It parses the native copy rectangles from gaol_detention.inc and requires the exact restore order in gaol.c. The latch, rescue, and battle-pending flags must be explicitly set/cleared in the diagnostic start; pending must be cleared. It applies full packed cell copies to the in-memory model only, including behavior and shape. No game source or save is changed by this model. The native runner still handles controller motion; live scene/flags are checked before/after positioning and probes. A changed state is not a passing probe. Source hashes, flag state, and copy rectangles enter the report/resume identity. Other maps retain their previous behavior. This is not a general live event simulator or natural progression certificate.
+
+Regression plans: `plans/gaol_detention_rescue_open.json`, `plans/gaol_detention_rescue_closed_north.json`, `plans/gaol_detention_rescue_closed_south.json`. Run with a matched ROM and ELF, diagnostic base save and headless mGBA, for example:
+
+```sh
+python tools/qa/collision/ashcol.py traverse --plan tools/qa/collision/plans/gaol_detention_rescue_open.json --rom out/tbs-en/tbs-en.gba --elf out/tbs-en/tbs-en.elf --backend headless --out /tmp/gaol-open
+```
+
+Host tests: `python tools/qa/collision/tests/test_entry_state.py`. The profile fails closed on unknown restore code, unsupported map/scene, ambiguous flags, or invalid copy rectangles. It does not remove existing terrain barriers, account for dynamic actors, or authorize production content acceptance.
