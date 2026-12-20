@@ -5923,7 +5923,7 @@
       "status": "open",
       "audit": {
         "audited_pass": 456,
-        "classification": "complete",
+        "classification": "partial",
         "last_implementation_pass": 457,
         "last_evidence_pass": 459,
         "last_text_pass": 457,
@@ -5939,7 +5939,8 @@
           "Round12: 16 byte-exact linked native segments from first Small Jewel through both jewel doors, statue maze, Kraden heart event, both beams, center trap, SW→NE→NW→SE seals. Final native reload verifies 0x80b–0x80e and 0x818. sol-01 green. Menardi and departure still open. 12 failed route/harness attempts and 6 exploratory probes retained; no gameplay changes.",
           "Round13: verified 12 linked earned segments from four seals through natural Menardi victory, Elemental Stars, Wise One rescue, Vale eruption, departure to world map and adult Vale reentry. Both world and Vale saves reloaded with flags. sol-02 and sol-04 passed. sol-03 readbacks and author approval remain. 22 failed attempts retained and 16 other passed reports; no game source changes.",
           "Round14: four revised Sol lines 04051, 04112, 04114, 04291 visually confirmed on primary ROM; sol-03 passed; sol-05 author signoff only. Two failed trap staging/route probes retained and corrected through native trap branch diagnostic. No game source changes.",
-          "Round 15: author explicitly accepted Sol Sanctum after all four technical requirements passed; see docs/acceptance/sol-author-approval.md"
+          "Round 15: author explicitly accepted Sol Sanctum after all four technical requirements passed; see docs/acceptance/sol-author-approval.md",
+          "R662: author-approved regression reopening; historical acceptance retained, current checklist requires renewed native evidence and author sign-off."
         ],
         "open_native_failures": [],
         "next_step": "Verify existing seal puzzle and Kraden revised lines in native progression.; Round7: From earned Kraden preparation checkpoint reach northern Sol Entrance by normal travel; complete existing puzzles and natural route.; Round8: Resume directly from round8/sol-entry-west-stair{,-rescued}/native-save-14.sav; solve existing dungeon puzzles and verify story progression.",
@@ -5953,7 +5954,7 @@
       "acceptance_progress": {
         "passed": 2,
         "total": 6,
-        "author_signoff": "Author approval, Dec 8 2026: I approve Sol Sanctum for assignment closure. Mark it complete and continue.",
+        "author_signoff": null,
         "remaining": [
           "sol-02",
           "sol-03",
@@ -6112,7 +6113,7 @@
       "status": "open",
       "audit": {
         "audited_pass": 456,
-        "classification": "complete",
+        "classification": "partial",
         "last_implementation_pass": 457,
         "last_evidence_pass": 459,
         "last_text_pass": 457,
@@ -6135,7 +6136,8 @@
           "Round16: ten linked earned segments from Vault arrival through Ivan recruitment, inn suspect chase and Mind Read (0x853), roof ladder, Move crate (0x859), optional Smoke Bomb (0xb0d), formation 29 tactical victory (3 enemies defeated, +110 coins), jail (0x855), complete aftermath and native Continue. vault-03 passed. Tactical plans use existing controller command chooser, no gameplay edits. Attack-only and Djinn plan defeats retained; two other tactical victories reached aftermath but timed out and complete rerun passed. vault-01 dialogue readbacks and author signoff remain open.",
           "Round17: 56 remaining registered recent Vault dialogue readbacks matched to native screenshots on exact primary ROM; Ivan demonstration and farewell both responses, Hammet caravan, thieves confrontation/aftermath, first and revisit urn, Forge witness both hiding conditions, revisited residents, merchants, inn and trade book. Prior 04642 welcome credited from Pass443. 33 successful scenarios and 5 retained staging failures, no gameplay edits. vault-01 passed; vault-04 author approval only. Three auxiliary read-only actor-position probes retained outside test totals.",
           "Author explicitly accepted Vault after all three technical requirements passed; see docs/acceptance/vault-author-approval.md",
-          "Round23: Sarah first inquiry staged in both native actor tables; optional spar refusal preserves met flag without fight. Vault welcome revised for tonal contrast, registered 04642."
+          "Round23: Sarah first inquiry staged in both native actor tables; optional spar refusal preserves met flag without fight. Vault welcome revised for tonal contrast, registered 04642.",
+          "R662: author-approved regression reopening; historical acceptance retained, current checklist requires renewed native evidence and author sign-off."
         ],
         "open_native_failures": [],
         "next_step": "Native verification of revised lines and natural Vault progression.; Round7: Natural progression and existing Vault requirements remain open.",
@@ -6158,7 +6160,7 @@
       "acceptance_progress": {
         "passed": 2,
         "total": 5,
-        "author_signoff": "Author approval, Dec 8 2026: I approve Vault for assignment closure. Mark it complete and continue.",
+        "author_signoff": null,
         "remaining": [
           "vault-01",
           "vault-04",

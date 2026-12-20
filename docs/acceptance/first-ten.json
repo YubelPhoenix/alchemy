@@ -68,7 +68,8 @@
     },
     "sol": {
       "baseline_evidenced": [
-        "Pass393–394 diagnostic Menardi duel pattern/victory/return/Star Room; guarded Kraden responsibility and restricted-access text."
+        "Pass393–394 diagnostic Menardi duel pattern/victory/return/Star Room; guarded Kraden responsibility and restricted-access text.",
+        "Historical approval retained (superseded for current regression acceptance): Author approval, Dec 8 2026: I approve Sol Sanctum for assignment closure. Mark it complete and continue."
       ],
       "items": [
         {
@@ -103,7 +104,7 @@
           "id": "sol-02",
           "kind": "N",
           "requirement": "Win Menardi duel with earned party.",
-          "status": "passed",
+          "status": "open",
           "evidence": [
             1429
           ]
@@ -112,7 +113,7 @@
           "id": "sol-03",
           "kind": "D",
           "requirement": "Read back 04112/04114 and two Pass443 lines.",
-          "status": "passed",
+          "status": "open",
           "evidence": [
             1454,
             1456,
@@ -139,24 +140,32 @@
           "id": "sol-05",
           "kind": "R",
           "requirement": "Approve Sol Sanctum presentation and gameplay.",
-          "status": "passed",
+          "status": "awaiting_author",
           "evidence": [
             "docs/acceptance/sol-author-approval.md"
           ]
+        },
+        {
+          "id": "sol-act1-regression",
+          "kind": "D",
+          "requirement": "Reproduce and correct Menardi/Felix placement and chronological Star Room/eruption staging; verify no pursuit-gap leak.",
+          "status": "open",
+          "evidence": []
         }
       ],
-      "author_signoff": "Author approval, Dec 8 2026: I approve Sol Sanctum for assignment closure. Mark it complete and continue."
+      "author_signoff": null
     },
     "vault": {
       "baseline_evidenced": [
-        "Pass457 diagnostic Move, prepared/unprepared thieves victory, jail/110 coins; mayor wife/festival Mind Read; registered dialogue guards."
+        "Pass457 diagnostic Move, prepared/unprepared thieves victory, jail/110 coins; mayor wife/festival Mind Read; registered dialogue guards.",
+        "Historical approval retained (superseded for current regression acceptance): Author approval, Dec 8 2026: I approve Vault for assignment closure. Mark it complete and continue."
       ],
       "items": [
         {
           "id": "vault-01",
           "kind": "D",
           "requirement": "Native readback of remaining registered revised Vault lines.",
-          "status": "passed",
+          "status": "open",
           "evidence": [
             1506,
             1507,
@@ -232,13 +241,20 @@
           "id": "vault-04",
           "kind": "R",
           "requirement": "Approve Vault and fight.",
-          "status": "passed",
+          "status": "awaiting_author",
           "evidence": [
             "docs/acceptance/vault-author-approval.md"
           ]
+        },
+        {
+          "id": "vault-act1-regression",
+          "kind": "D",
+          "requirement": "Reproduce Sarah victory/defeat/retry return positions, no overlap and no railing/wall collision.",
+          "status": "open",
+          "evidence": []
         }
       ],
-      "author_signoff": "Author approval, Dec 8 2026: I approve Vault for assignment closure. Mark it complete and continue."
+      "author_signoff": null
     },
     "tret": {
       "baseline_evidenced": [
