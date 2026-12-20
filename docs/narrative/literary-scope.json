@@ -307,7 +307,137 @@
         "ACTOR_GONDOWAN_HEART": "heart",
         "ACTOR_PARTY_LEADER": "isaac"
       }
+    },
+    {
+      "encounter": "jezera-nythera-reveal",
+      "scene": "nythera.c",
+      "function": "Nythera_RevealJezera",
+      "speakers": {
+        "ACTOR_REVEAL_CLOAK": "jezera",
+        "ACTOR_REVEAL_JEZERA": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-nythera-reveal",
+      "scene": "nythera.c",
+      "function": "Nythera_TalkJezera",
+      "speakers": {
+        "ACTOR_FIRST_PLACED + 9": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-nythera-reveal",
+      "scene": "nythera.c",
+      "function": "Nythera_OfferJezeraDuel",
+      "speakers": {
+        "ACTOR_FIRST_PLACED + 9": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-nythera-reveal",
+      "scene": "nythera.c",
+      "function": "Nythera_AfterJezeraDuel",
+      "speakers": {
+        "ACTOR_FIRST_PLACED + 9": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
     }
   ],
-  "source": "R381 explicitly authored encounter voice bindings; unknown speakers remain unmapped"
+  "source": "R381 explicitly authored encounter voice bindings; unknown speakers remain unmapped",
+  "lifecycle": {
+    "retired_content": [
+      {
+        "id": "surface-relief-boat-acquisition",
+        "tracker_requirements": [
+          "maritime-e1-r145-01",
+          "maritime-e1-r145-02"
+        ],
+        "obsolete_symbols": [
+          "MsgWeyardCoastalReliefBoat",
+          "MsgWeyardCoastalReliefOffer",
+          "MsgWeyardCoastalReliefDirections",
+          "MsgWeyardCoastalReliefDecline"
+        ],
+        "review_symbols": [
+          "Lalivero_OfferCoastalReliefBoat",
+          "MsgWeyardCoastalReliefOwned",
+          "MsgVeylanDispatchMainland",
+          "FLAG_ASHFALL_NAVAL_TRIAL",
+          "FLAG_ASHFALL_NAVAL_OWNED"
+        ],
+        "note": "Surface acquisition is retired. Inspect historic ownership, saved trials, and Veylan deliveries separately; do not remove shared flags or lower-world ship support."
+      }
+    ],
+    "dialogue_constraints": [
+      {
+        "id": "nythera-before-mia",
+        "tracker_requirement": "nythera-collision-progression-regression",
+        "message": "MsgNytheraStoryDoor",
+        "forbidden_phrases": [
+          "bring the one with the cold hands"
+        ],
+        "note": "Nythera is available before Mia; the ordinary coolant control no longer requires Frost."
+      }
+    ],
+    "voice_cues": [
+      {
+        "id": "nythera-jezera-voice",
+        "character": "jezera",
+        "messages": [
+          "MsgMoonlightFirstAttackApology",
+          "MsgMoonlightFirstAttackFascination",
+          "MsgMoonlightVisitorReturnMind",
+          "MsgJezeraDuelOffer",
+          "MsgJezeraDuelDecline",
+          "MsgJezeraDuelAccept",
+          "MsgJezeraDuelWon",
+          "MsgJezeraDuelWonEnd",
+          "MsgJezeraDuelLost",
+          "MsgNytheraStoryLegacyAnswer",
+          "MsgNytheraStoryLegacyAnswer2",
+          "MsgNytheraStoryQuiet",
+          "MsgNytheraStorySilence",
+          "MsgNytheraStoryRisk",
+          "MsgNytheraStoryIrritating",
+          "MsgNytheraStoryWalking",
+          "MsgNytheraStoryAfter",
+          "MsgNytheraStoryWalk",
+          "MsgNytheraStoryRetort",
+          "MsgNytheraStoryMountain",
+          "MsgNytheraStoryFour",
+          "MsgNytheraStoryLie",
+          "MsgNytheraStoryWise",
+          "MsgNytheraStoryTrue",
+          "MsgNytheraStoryTrue2",
+          "MsgNytheraStoryPulse",
+          "MsgNytheraStoryHeart",
+          "MsgNytheraStoryVirtue",
+          "MsgNytheraStoryStrangers",
+          "MsgNytheraStoryDoor",
+          "MsgNytheraStoryOpinion",
+          "MsgNytheraStoryReminder",
+          "MsgNytheraRevealEnjoying",
+          "MsgNytheraRevealFail",
+          "MsgNytheraRevealPatience",
+          "MsgNytheraRevealHorns",
+          "MsgNytheraRevealName",
+          "MsgNytheraRevealDoors",
+          "MsgNytheraRevealNearby"
+        ],
+        "phrases": [
+          "human",
+          "do not",
+          "I have",
+          "I will",
+          "I shall",
+          "you have"
+        ],
+        "minimum_messages": 3,
+        "note": "Repeated cues are editorial prompts, not proof of bad prose; assess arrogance, menace and restrained curiosity in context."
+      }
+    ]
+  }
 }
