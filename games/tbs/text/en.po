@@ -25307,7 +25307,7 @@ msgstr "A key won't make\nthe forest safe.{page_break}Don't mistake my help for\
 
 msgctxt "message"
 msgid "05190"
-msgstr "He keeps calling us\nchildren. Are you going to\nlet that stop us,{page_break}{actor_name:1}?{end_now}"
+msgstr "He keeps calling\nus children.{page_break}Are you going to let that\nstop us, {actor_name:1}?{end_now}"
 
 msgctxt "MsgBilibinSeriousDoesntBother"
 msgid "05191"
@@ -25378,7 +25378,7 @@ msgstr "Willing? They're barely\ngrown! They don't know\nwhat they're offering.{
 
 msgctxt "message"
 msgid "05203"
-msgstr "Aye, we're desperate. But\nI won't send children to\ndie in a forest I helped{page_break}ruin.{end_wait}"
+msgstr "Aye, we're desperate.{page_break}But I won't send children\nto die in a forest I\nhelped ruin.{end_wait}"
 
 msgctxt "message"
 msgid "05204"
@@ -25416,7 +25416,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "05209"
-msgstr "You can travel when the\nroads are safe. Until\nthen, the barricade stays{page_break}shut.{end_wait}"
+msgstr "You can travel when the\nroads are safe.{page_break}Until then, the\nbarricade stays shut.{end_wait}"
 
 msgctxt "message"
 msgid "05210"
@@ -69803,7 +69803,7 @@ msgstr "Three strokes, then a\nwide sweep. Guard the\nfourth, if you can.{end_wa
 
 msgctxt "MsgMoonlightLocalOutside0"
 msgid "13061"
-msgstr "Watch your footing. Those\nsteps are steep, and your\neyes aren't used to our{page_break}streets.{end_wait}"
+msgstr "Watch your footing.{page_break}Those steps are steep, and\nyour eyes aren't used to\nour streets.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside0Mind"
 msgid "13062"
@@ -69811,7 +69811,7 @@ msgstr "Daylight creatures stumble\nhere. I should warn them.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside1"
 msgid "13063"
-msgstr "Please keep your voice\ndown. I'm listening for\nsomething beneath the{page_break}water.{end_wait}"
+msgstr "Please keep\nyour voice down.{page_break}I'm listening for\nsomething beneath\nthe water.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside1Mind"
 msgid "13064"
@@ -69819,7 +69819,7 @@ msgstr "It's been days since I\nheard her walking home.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside2"
 msgid "13065"
-msgstr "Have you noticed the moon\nin the water? The surface\nmoves, but the reflection{page_break}stays still.{end_wait}"
+msgstr "Have you noticed the moon\nin the water?{page_break}The surface moves, but the\nreflection stays still.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside2Mind"
 msgid "13066"
@@ -69835,7 +69835,7 @@ msgstr "That trembling again. It's\ngetting worse.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside4"
 msgid "13069"
-msgstr "The women at the meeting\nhouse are keeping vigil.\nSpeak softly if you go{page_break}inside.{end_wait}"
+msgstr "The women at the meeting\nhouse are keeping vigil.{page_break}Speak softly if\nyou go inside.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside4Mind"
 msgid "13070"
@@ -69867,7 +69867,7 @@ msgstr "She planted them herself.\nAt least I still have\nthis.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside2"
 msgid "13077"
-msgstr "I keep the lantern\nburning. If she comes\nhome, I want her to see{page_break}it.{end_wait}"
+msgstr "I keep the lantern\nburning.{page_break}If she comes home, I want\nher to see it.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside2Mind"
 msgid "13078"
@@ -69883,7 +69883,7 @@ msgstr "How strange to hear\nsomeone breathing all\nnight.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside4"
 msgid "13081"
-msgstr "There's something behind\nthe waterfall. Listen when\nit's quiet. You'll hear it{page_break}beat.{end_wait}"
+msgstr "There's something behind\nthe waterfall.{page_break}Listen when it's quiet.\nYou'll hear it beat.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside4Mind"
 msgid "13082"
@@ -69920,7 +69920,7 @@ msgstr "I thought... No. That\nsound in your chest. I've\nnever heard one like i
 
 msgctxt "MsgMoonlightFirstAttackAftermath"
 msgid "13090"
-msgstr "She held back at the last\nsecond. Why? I need to\nknow what is happening{page_break}in this place.{end_wait}"
+msgstr "She held back at the last\nsecond. Why?{page_break}I need to know what is\nhappening in this place.{end_wait}"
 
 
 msgctxt "MsgMoonlightAreaLabel"
@@ -70010,7 +70010,7 @@ msgstr "Why did I come so far?\nHe is merely human.{end_wait}"
 
 msgctxt "MsgNytheraReceiverBlocked"
 msgid "13112"
-msgstr "The receiver is still\nlocked. The guardian and\nthe controls must be dealt{page_break}with first.{end_wait}"
+msgstr "The receiver is\nstill locked.{page_break}The guardian and the\ncontrols must be\ndealt with first.{end_wait}"
 
 msgctxt "MsgNytheraReceiverOffer"
 msgid "13113"
@@ -72515,7 +72515,7 @@ msgstr "We came from the pond much\nlater. Her form was the\nonly one the light 
 
 msgctxt "MsgNytheraStoryPeople"
 msgid "13737"
-msgstr "We're not copies of her.\nWe have our own lives, but\none pulse runs through us{page_break}all.{end_wait}"
+msgstr "We're not copies of her.{page_break}We have our own lives, but\none pulse runs\nthrough us all.{end_wait}"
 
 msgctxt "MsgNytheraStoryNight"
 msgid "13738"
@@ -72559,7 +72559,7 @@ msgstr "Of course not.{end_wait}"
 
 msgctxt "MsgNytheraStoryRemember"
 msgid "13748"
-msgstr "Then we shall remember it\naccurately. You did not\nintend this. You came to{page_break}help us.{end_wait}"
+msgstr "Then we shall remember\nit accurately.{page_break}You did not intend this.\nYou came to help us.{end_wait}"
 
 msgctxt "MsgNytheraStoryAge"
 msgid "13749"
@@ -72595,7 +72595,7 @@ msgstr "Do not be. It is an\nexcellent silence.{end_wait}"
 
 msgctxt "MsgNytheraStoryRisk"
 msgid "13757"
-msgstr "You risked your only life\nfor thirteen strangers. I\nstill don't understand{page_break}that.{end_wait}"
+msgstr "You risked your only life\nfor thirteen strangers.{page_break}I still don't\nunderstand that.{end_wait}"
 
 msgctxt "MsgNytheraStoryHadTo"
 msgid "13758"
@@ -72635,7 +72635,7 @@ msgstr "Then why did you strike\nme?{end_wait}"
 
 msgctxt "MsgNytheraStoryMountain"
 msgid "13767"
-msgstr "You smell of a burning\nmountain. The night it\nburned, something beneath{page_break}the falls broke.{end_wait}"
+msgstr "You smell of a\nburning mountain.{page_break}The night it burned,\nsomething beneath the\nfalls broke.{end_wait}"
 
 msgctxt "MsgNytheraStoryFour"
 msgid "13768"
@@ -72671,7 +72671,7 @@ msgstr "If you thought I was a\nthreat, why did you stop?{end_wait}"
 
 msgctxt "MsgNytheraStoryPulse"
 msgid "13776"
-msgstr "We share one pulse in this\nplace. Until I struck you,\nI'd never heard one apart{page_break}from it.{end_wait}"
+msgstr "We share one pulse\nin this place.{page_break}Until I struck you, I'd\nnever heard one\napart from it.{end_wait}"
 
 msgctxt "MsgNytheraStoryHeart"
 msgid "13777"
@@ -72695,7 +72695,7 @@ msgstr "Because they're in danger.\nThat's enough.{end_wait}"
 
 msgctxt "MsgNytheraStoryDoor"
 msgid "13782"
-msgstr "There's a door behind the\nfalls. The first chamber\nhas a stone that must be{page_break}moved.{end_wait}"
+msgstr "There's a door\nbehind the falls.{page_break}The first chamber has a\nstone that must be moved.{end_wait}"
 
 msgctxt "MsgNytheraStoryOpinion"
 msgid "13783"

@@ -84,7 +84,7 @@
     },
     "MsgDarkMystery11": {
       "id": "10944",
-      "text": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}You've met a few others\\nalong the way. I know them\\nbetter than you think.{page_break}Ash Jenna lost everything.\\nShe's cruel, but she's\\nafraid of being left alone.{page_break}Sarah is searching for\\na lost family member.\\nShe followed one rumor{page_break}after another, hoping\\none would finally lead\\nher somewhere.{page_break}And Kegare. A demon\\nwho used Mia's face\\nto deceive people.{page_break}Yet she was lonely, too.\\nShe wanted friends\\nand companionship.{page_break}They all found you,\\ndidn't they?{end_wait}"
+      "text": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}You've met a few others\\nalong the way. I know them\\nbetter than you think.{page_break}The girl in ash lost\\neverything.{page_break}She's cruel, but she's\\nafraid of being\\nleft alone.{page_break}Sarah is searching for\\na lost family member.\\nShe followed one rumor{page_break}after another, hoping\\none would finally lead\\nher somewhere.{page_break}And Kegare. A demon\\nwho used Mia's face\\nto deceive people.{page_break}Yet she was lonely, too.\\nShe wanted friends\\nand companionship.{page_break}They all found you,\\ndidn't they?{end_wait}"
     },
     "MsgDarkMystery12": {
       "id": "10945",
@@ -132,7 +132,7 @@
     },
     "MsgDarkMystery23": {
       "id": "10956",
-      "text": "When the Grave Eclipse\\ncomes, remember\\nthis day.{end_wait}"
+      "text": "When the shadow falls\\nover Weyard, remember\\nthis day.{end_wait}"
     },
     "MsgDarkMystery24": {
       "id": "10957",
@@ -340,7 +340,7 @@
     },
     "MsgDarkRiftKaris020": {
       "id": "11033",
-      "text": "I don't know, Mia.\\nI don't understand.{end_wait}"
+      "text": "I don't know, {actor_name:4}.\\nI don't understand.{end_wait}"
     },
     "MsgDarkRiftCauseway002": {
       "id": "11034",
@@ -364,7 +364,7 @@
     },
     "MsgDarkRiftPre003": {
       "id": "11039",
-      "text": "Ash Jenna spoke of\\nanother world. Did she\\ncross through a Rift?{end_wait}"
+      "text": "That girl in ash spoke\\nof another world. Did\\nshe cross through here?{end_wait}"
     },
     "MsgDarkRiftPre004": {
       "id": "11040",
@@ -472,7 +472,7 @@
     },
     "MsgDarkRiftPre030": {
       "id": "11066",
-      "text": "Have you forgotten your\\nfailure at the Apollo Lens?{end_wait}"
+      "text": "Have you forgotten your\\nfailure at the solar\\nweapon?{end_wait}"
     },
     "MsgDarkRiftPre031": {
       "id": "11067",
@@ -504,15 +504,15 @@
     },
     "MsgDarkRiftPre038": {
       "id": "11074",
-      "text": "At the Apollo Lens,\\nMatthew was to live.\\nThat was my order.{end_wait}"
+      "text": "When that Lens fired,\\nMatthew was to live.\\nThat was my order.{end_wait}"
     },
     "MsgDarkRiftPre039": {
       "id": "11075",
-      "text": "Ace turned against us!{end_wait}"
+      "text": "He turned against us!{end_wait}"
     },
     "MsgDarkRiftPre040": {
       "id": "11076",
-      "text": "And that excuses you?{page_break}You and Spade had plans\\nof your own. Did you think\\nI didn't know?{end_wait}"
+      "text": "And that excuses you?{page_break}You two had plans of your\\nown. Did you think\\nI didn't know?{end_wait}"
     },
     "MsgDarkRiftPre041": {
       "id": "11077",
@@ -520,7 +520,7 @@
     },
     "MsgDarkRiftPre042": {
       "id": "11078",
-      "text": "Ace was Alex. I knew long\\nbefore Kraden revealed\\nhis name.{end_wait}"
+      "text": "He was Alex. I knew long\\nbefore Kraden spoke\\nhis name.{end_wait}"
     },
     "MsgDarkRiftPre043": {
       "id": "11079",
@@ -532,7 +532,7 @@
     },
     "MsgDarkRiftPre045": {
       "id": "11081",
-      "text": "Kraden spoke his name\\nat the Apollo Lens.\\nI knew long before.{end_wait}"
+      "text": "Kraden spoke his name\\nwhen the Lens fired.\\nI knew long before.{end_wait}"
     },
     "MsgDarkRiftPre046": {
       "id": "11082",
@@ -552,11 +552,11 @@
     },
     "MsgDarkRiftPre050": {
       "id": "11086",
-      "text": "Then you and Spade tried\\nto seize the Lens for\\nyourselves.{end_wait}"
+      "text": "Then you two tried to\\nseize that weapon for\\nyourselves.{end_wait}"
     },
     "MsgDarkRiftPre051": {
       "id": "11087",
-      "text": "We couldn't trust Ace!{end_wait}"
+      "text": "We couldn't trust him!{end_wait}"
     },
     "MsgDarkRiftPre052": {
       "id": "11088",
@@ -596,7 +596,7 @@
     },
     "MsgDarkRiftPre061": {
       "id": "11097",
-      "text": "When I learned what\\nyou and Spade had done,\\nI nearly killed you both.{end_wait}"
+      "text": "When I learned what\\nyou two had done,\\nI nearly killed you both.{end_wait}"
     },
     "MsgDarkRiftPre062": {
       "id": "11098",
@@ -640,7 +640,7 @@
     },
     "MsgDarkRiftPre072": {
       "id": "11108",
-      "text": "Alex helped light\\nMercury Lighthouse.\\nWhat is this Apollo Lens?{end_wait}"
+      "text": "Alex helped light\\nMercury Lighthouse.\\nWhat is this Lens?{end_wait}"
     },
     "MsgDarkRiftPre073": {
       "id": "11109",
@@ -648,7 +648,7 @@
     },
     "MsgDarkRiftPre074": {
       "id": "11110",
-      "text": "We know nothing\\nabout this Apollo Lens.{end_wait}"
+      "text": "We know nothing\\nabout any Lens.{end_wait}"
     },
     "MsgDarkRiftPre075": {
       "id": "11111",
@@ -700,7 +700,7 @@
     },
     "MsgDarkRiftPre087": {
       "id": "11123",
-      "text": "Mia, we'll have to\\nleave that for now.{end_wait}"
+      "text": "{actor_name:4}, we'll have to\\nleave that for now.{end_wait}"
     },
     "MsgDarkRiftPre088": {
       "id": "11124",
@@ -888,7 +888,7 @@
     },
     "MsgDarkRiftSeal012": {
       "id": "11170",
-      "text": "I know, Mia.{end_wait}"
+      "text": "I know, {actor_name:4}.{end_wait}"
     },
     "MsgDarkRiftSeal013": {
       "id": "11171",
@@ -916,7 +916,7 @@
     },
     "MsgDarkRiftKaris021": {
       "id": "11177",
-      "text": "Take your time, Ivan.\\nWe'll wait.{end_wait}"
+      "text": "Take your time,\\n{actor_name:3}. We'll wait.{end_wait}"
     },
     "MsgDarkRiftBeacon002": {
       "id": "11178",
@@ -952,7 +952,7 @@
     },
     "MsgDarkRiftKaris019": {
       "id": "11186",
-      "text": "Ivan... Are you all right?{end_wait}"
+      "text": "{actor_name:3}... Are you all\\nright?{end_wait}"
     },
     "MsgDarkRiftKaris015": {
       "id": "11187",
@@ -964,7 +964,7 @@
     },
     "MsgDarkRiftKaris017": {
       "id": "11189",
-      "text": "Ivan... Do you know her?{end_wait}"
+      "text": "{actor_name:3}... Do you know\\nher?{end_wait}"
     },
     "MsgDarkRiftApproachGaret": {
       "id": "11190",
@@ -984,7 +984,7 @@
     },
     "MsgDarkRiftKnownWarning": {
       "id": "11194",
-      "text": "You spoke of the Grave\\nEclipse. Does this have\\nto do with it?{end_wait}"
+      "text": "You warned me of a\\nshadow falling over\\nWeyard. Is this it?{end_wait}"
     },
     "MsgDarkRiftKnownAnswer": {
       "id": "11195",
@@ -1020,7 +1020,7 @@
     },
     "MsgDarkRiftKaris010": {
       "id": "11205",
-      "text": "Ivan hasn't done anything\\nto you!{end_wait}"
+      "text": "{actor_name:3} hasn't done\\nanything to you!{end_wait}"
     },
     "MsgDarkRiftKaris011": {
       "id": "11206",
@@ -1028,7 +1028,7 @@
     },
     "MsgDarkRiftKaris012": {
       "id": "11207",
-      "text": "What has Ivan done to\\nmake you hate him?{end_wait}"
+      "text": "What has {actor_name:3} done\\nto make you hate him?{end_wait}"
     },
     "MsgDarkRiftKaris013": {
       "id": "11208",
@@ -1036,7 +1036,7 @@
     },
     "MsgDarkRiftKaris014": {
       "id": "11209",
-      "text": "Whatever happened,\\nwe won't let you hurt Ivan.{end_wait}"
+      "text": "Whatever happened,\\nwe won't let you hurt\\n{actor_name:3}.{end_wait}"
     },
     "MsgDarkMysteryRiftRecognition": {
       "id": "11214",
@@ -1122,5 +1122,35 @@
       "id": "11477",
       "text": "We met before.\\nWhy are you here?{end_wait}"
     }
+  },
+  "approved_acts_4b_batch_5": {
+    "base": "a4c09619c4a445f63d9249c85b3ed39823aeb971",
+    "reason": "Conceal names and future events, respect renamed party members. Original source and hash above identify the Pass 14 baseline.",
+    "ids": [
+      10944,
+      10956,
+      11033,
+      11039,
+      11066,
+      11074,
+      11075,
+      11076,
+      11078,
+      11081,
+      11086,
+      11087,
+      11097,
+      11108,
+      11110,
+      11123,
+      11170,
+      11177,
+      11186,
+      11189,
+      11194,
+      11205,
+      11207,
+      11209
+    ]
   }
 }

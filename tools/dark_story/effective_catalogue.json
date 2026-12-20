@@ -1552,7 +1552,7 @@
     "05190": {
       "context": "message",
       "tsv": "He keeps calling us\\nchildren. Are you going to\\nlet that stop us, {actor_name:1}?{end_now}",
-      "effective": "He keeps calling us\\nchildren. Are you going to\\nlet that stop us,{page_break}{actor_name:1}?{end_now}"
+      "effective": "He keeps calling\\nus children.{page_break}Are you going to let that\\nstop us, {actor_name:1}?{end_now}"
     },
     "05201": {
       "context": "message",
@@ -1567,12 +1567,12 @@
     "05203": {
       "context": "message",
       "tsv": "Aye, we're desperate. But I\\nwon't send children to die\\nin a forest I helped ruin.{end_wait}",
-      "effective": "Aye, we're desperate. But\\nI won't send children to\\ndie in a forest I helped{page_break}ruin.{end_wait}"
+      "effective": "Aye, we're desperate.{page_break}But I won't send children\\nto die in a forest I\\nhelped ruin.{end_wait}"
     },
     "05209": {
       "context": "message",
       "tsv": "You can travel when the\\nroads are safe. Until then,\\nthe barricade stays shut.{end_wait}",
-      "effective": "You can travel when the\\nroads are safe. Until\\nthen, the barricade stays{page_break}shut.{end_wait}"
+      "effective": "You can travel when the\\nroads are safe.{page_break}Until then, the\\nbarricade stays shut.{end_wait}"
     },
     "05216": {
       "context": "message",
@@ -1923,7 +1923,7 @@
     "13112": {
       "context": "MsgNytheraReceiverBlocked",
       "tsv": "The stone hums.\\nThe guardian still bars\\nits controls.{end_wait}",
-      "effective": "The receiver is still\\nlocked. The guardian and\\nthe controls must be dealt{page_break}with first.{end_wait}"
+      "effective": "The receiver is\\nstill locked.{page_break}The guardian and the\\ncontrols must be\\ndealt with first.{end_wait}"
     },
     "13114": {
       "context": "MsgNytheraReceiverClosed",
