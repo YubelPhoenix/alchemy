@@ -207,3 +207,62 @@ def test_voice_missing_sample_retained():
     s = dict(encounter='later', scene='two.c', function='Later', speakers={'ACTOR_A': 'a'})
     model = SimpleNamespace(displays=lambda: [])
     assert nf.voice_review(model, None, [s], CHRON_LED)[0]['status'] == 'unverified'
+
+def test_lifecycle_retired_reference_and_progression_hint(tmp_path):
+    import json
+    root = tmp_path
+    for directory in ('docs/narrative', 'games/tbs/src/scene', 'games/tbs/text'):
+        (root / directory).mkdir(parents=True)
+    policy = {'lifecycle': {
+        'retired_content': [{
+            'id': 'old-quest', 'tracker_requirements': ['retired-1'],
+            'obsolete_symbols': ['MsgOldOffer'],
+            'review_symbols': ['FLAG_OLD_SAVE'],
+            'note': 'Preserve legacy saves.'}],
+        'dialogue_constraints': [{
+            'id': 'early', 'tracker_requirement': 'early-1',
+            'message': 'MsgHint', 'forbidden_phrases': ['need frost'],
+            'note': 'Before Frost is learned.'}],
+        'voice_cues': [{'id': 'voice', 'character': 'fixture',
+                        'messages': ['MsgOldOffer', 'MsgHint'],
+                        'phrases': ['you'], 'minimum_messages': 2,
+                        'note': 'Review repeated wording.'}]}}
+    tracker = {'entries': [{'requirements': [
+        {'id': 'retired-1', 'status': 'retired'},
+        {'id': 'early-1', 'status': 'open'}]}]}
+    (root / 'docs/narrative/literary-scope.json').write_text(json.dumps(policy))
+    tracker_path = root / 'docs/ashfall-master-tracker.json'
+    tracker_path.write_text(json.dumps(tracker))
+    po = root / 'games/tbs/text/en.po'
+    po.write_text('msgctxt "MsgOldOffer"\nmsgid "10001"\nmsgstr "You can take our boat.{end_wait}"\n\n'
+                  'msgctxt "MsgHint"\nmsgid "10002"\nmsgstr "You need Frost.{end_wait}"\n')
+    src = root / 'games/tbs/src/scene/demo.c'
+    src.write_text('/* MsgOldOffer is retired */\n'
+                   'say(MsgOldOffer);\n'
+                   'if (GameFlag_Get(FLAG_OLD_SAVE)) say(MsgHint);\n')
+    result = nf.lifecycle_review(root)
+    assert result['status'] == 'failed'
+    assert result['errors'] == []
+    assert {f['kind'] for f in result['findings']} == {
+        'retired_source_reference', 'obsolete_progression_hint'}
+    assert result['findings'][0]['locations'][0]['line'] == 2
+    assert result['review'][0]['symbol'] == 'FLAG_OLD_SAVE'
+    cue = next(f for f in result['review'] if f['kind'] == 'repeated_voice_cue')
+    assert len(cue['matches']) == 2
+    # Do not mistake comments, a longer token, or a save compatibility check for an offer.
+    src.write_text('// MsgOldOffer\nif (GameFlag_Get(FLAG_OLD_SAVE)) say(MsgOldOfferOther);\n')
+    result = nf.lifecycle_review(root)
+    assert result['status'] == 'static_inventory_pass'
+    assert not result['findings']
+    assert result['review']
+    # Missing mapping never silently passes.
+    tracker['entries'][0]['requirements'].append({'id': 'unmapped', 'status': 'retired'})
+    tracker_path.write_text(json.dumps(tracker))
+    result = nf.lifecycle_review(root)
+    assert result['status'] == 'failed'
+    assert result['unregistered_retired_requirements'] == ['unmapped']
+    # Invalid tracker status must not waive an obsolete-content policy.
+    tracker['entries'][0]['requirements'][0]['status'] = 'open'
+    tracker_path.write_text(json.dumps(tracker))
+    result = nf.lifecycle_review(root)
+    assert any('not retired' in e for e in result['errors'])

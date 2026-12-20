@@ -293,7 +293,132 @@ def review(plan, root=ROOT):
                 note='Selected scene C-flow only; no global setter exclusivity, inferred chronology beyond explicit modeled markers, semantic dialogue or complete encounter coverage claim.')
 
 
+def lifecycle_review(root=ROOT):
+    """Declared retired-content and progression references; no baseline needed.
+
+    This is a conservative source inventory, not a reachability proof. It
+    never removes symbols, reallocates flags, or accepts narrative quality.
+    """
+    root = Path(root)
+    plan = json.loads((root / 'docs/narrative/literary-scope.json').read_text())['lifecycle']
+    tracker = json.loads((root / 'docs/ashfall-master-tracker.json').read_text())
+    requirements = {}
+    for entry in tracker['entries']:
+        for requirement in entry['requirements']:
+            if requirement['id'] in requirements:
+                raise ValueError('duplicate tracker requirement: ' + requirement['id'])
+            requirements[requirement['id']] = requirement['status']
+    cat = Catalogue(root)
+    files = sorted(p for directory in ('src', 'include')
+                   for p in (root / 'games/tbs' / directory).rglob('*')
+                   if p.is_file() and p.suffix in ('.c', '.inc', '.h', '.s'))
+    if not any(p.suffix in ('.c', '.s') and 'src' in p.parts for p in files):
+        raise ValueError('no game source files found')
+    errors, findings, compatibility = [], [], []
+    contracts = plan['retired_content']
+    constraints = plan['dialogue_constraints']
+    voice_cues = plan.get('voice_cues', [])
+    if not contracts and not constraints and not voice_cues:
+        raise ValueError('empty lifecycle policy')
+    tracked = set()
+    symbols = set()
+    for contract in contracts:
+        keys = contract['tracker_requirements']
+        if not keys or not contract['obsolete_symbols']:
+            raise ValueError('incomplete retired-content contract: ' + contract['id'])
+        for key in keys:
+            tracked.add(key)
+            if requirements.get(key) != 'retired':
+                errors.append(f'{contract["id"]}: tracker requirement {key} is not retired')
+        symbols.update(contract['obsolete_symbols'] + contract['review_symbols'])
+    for check in constraints:
+        symbols.add(check['message'])
+        if check['tracker_requirement'] not in requirements:
+            errors.append(f'{check["id"]}: missing tracker requirement')
+    for check in voice_cues:
+        symbols.update(check['messages'])
+    if any(not re.fullmatch(r'[A-Za-z_]\w*', token) for token in symbols):
+        raise ValueError('invalid lifecycle source symbol')
+    pattern = re.compile(r'\b(?:' + '|'.join(map(re.escape, sorted(symbols))) + r')\b')
+    occurrences = defaultdict(list)
+    comments = re.compile(r'/\*.*?\*/|//[^\n]*', re.S)
+    for path in files:
+        raw = path.read_text(errors='replace')
+        code = comments.sub(lambda m: ''.join('\n' if c == '\n' else ' ' for c in m.group()), raw)
+        for line, body in enumerate(code.splitlines(), 1):
+            for token in set(pattern.findall(body)):
+                occurrences[token].append(dict(path=str(path.relative_to(root)), line=line,
+                                              source=body.strip()))
+    for contract in contracts:
+        for token in contract['obsolete_symbols'] + contract['review_symbols']:
+            entry = dict(contract=contract['id'], symbol=token,
+                         locations=occurrences[token], note=contract['note'])
+            if token.startswith('Msg'):
+                ctx = cat.resolve(token, 0)
+                entry['catalogue_text'] = plain(cat.text(ctx)) if ctx else None
+            if token in contract['obsolete_symbols'] and entry['locations']:
+                findings.append(dict(kind='retired_source_reference', **entry))
+            elif entry['locations'] or entry.get('catalogue_text'):
+                compatibility.append(dict(kind='manual_review', **entry))
+    for check in constraints:
+        ctx = cat.resolve(check['message'], 0)
+        if not ctx:
+            errors.append(f'{check["id"]}: unresolved message {check["message"]}')
+            continue
+        text = ' '.join(plain(cat.text(ctx)).casefold().split())
+        matches = [phrase for phrase in check['forbidden_phrases']
+                   if phrase.casefold() in text]
+        if matches and occurrences[check['message']]:
+            findings.append(dict(kind='obsolete_progression_hint', contract=check['id'],
+                                 symbol=check['message'], matches=matches,
+                                 catalogue_text=plain(cat.text(ctx)),
+                                 locations=occurrences[check['message']], note=check['note']))
+    for check in voice_cues:
+        texts = {}
+        for token in check['messages']:
+            ctx = cat.resolve(token, 0)
+            if not ctx:
+                errors.append(f'{check["id"]}: unresolved voice message {token}')
+            elif occurrences[token]:
+                texts[token] = ' '.join(plain(cat.text(ctx)).split())
+        for phrase in check['phrases']:
+            cue = re.compile(r'(?<!\w)' + re.escape(phrase) + r'(?!\w)', re.I)
+            matches = [dict(symbol=token, text=text, locations=occurrences[token])
+                       for token, text in texts.items() if cue.search(text)]
+            if len(matches) >= check['minimum_messages']:
+                compatibility.append(dict(kind='repeated_voice_cue', contract=check['id'],
+                                          character=check['character'], phrase=phrase,
+                                          matches=matches, note=check['note']))
+    uncovered = sorted(key for key, state in requirements.items()
+                       if state == 'retired' and key not in tracked)
+    if uncovered:
+        errors.append('retired requirements missing lifecycle policy: ' + ', '.join(uncovered))
+    return dict(status='failed' if errors or findings else 'static_inventory_pass',
+                errors=errors, findings=findings, review=compatibility,
+                unregistered_retired_requirements=uncovered,
+                source_files=len(files), native_status='unverified',
+                literary_acceptance='not_evaluated',
+                note='Only declared symbols and phrases; source references are not runtime reachability. '
+                     'Unregistered retirements and shared-save references require review.')
+
+
+def lifecycle_main(argv):
+    p = argparse.ArgumentParser(description=lifecycle_review.__doc__)
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--root', type=Path, default=ROOT)
+    a = p.parse_args(argv)
+    try:
+        result = lifecycle_review(a.root)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        result = dict(status='failed', errors=[str(error)], native_status='unverified')
+    a.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
+    print(result['status'])
+    return int(result['status'] == 'failed')
+
+
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='lifecycle':
+        return lifecycle_main(sys.argv[2:])
     # Preserve the schema-1/2 contract CLI and add explicit literary subcommands.
     if len(sys.argv)>1 and sys.argv[1]=='pagination':
         from literary.pagination import main as pagination_main
