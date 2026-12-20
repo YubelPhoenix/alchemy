@@ -143,6 +143,42 @@ icons = (GFX / "ui/icons/icons.tsv").read_text().splitlines()
 if len(icons) <= 69 or icons[69] != "ICON_69":
     fail("Wraith portrait is missing from icon table slot 69")
 
+# Jezera's approved R659 sheet has nine genuine front/rear pose pairs.
+# Check its uncompressed zero-run stream, not merely the compressed file size:
+# the large enemy is allocated two adjacent 16 KiB native cache slots.
+jezera = Image.open(GFX / "monster/jezera.png")
+jezera_anim = GFX / "sprite/spr_518.tsv"
+if jezera.mode != "P" or jezera.size != (64, 18 * 64):
+    fail("Jezera must retain 18 indexed 64x64 battle frames")
+else:
+    shared = Image.open(ROOT / "games/tbs/src/system/memory/basic.png").getpalette()[:672]
+    if jezera.getpalette()[:672] != shared or max(jezera.tobytes()) > 223:
+        fail("Jezera must use the native 224-entry shared battle palette")
+    frames = [jezera.crop((0, n * 64, 64, (n + 1) * 64)).tobytes()
+              for n in range(18)]
+    decoded_size = 4 * (len(frames) + 1)
+    for n, pixels in enumerate(frames):
+        if not any(pixels):
+            fail(f"Jezera frame {n} is empty")
+        if n % 2 and pixels == frames[n - 1]:
+            fail(f"Jezera rear frame {n} duplicates its front pose")
+        i = 0
+        decoded_size += 1  # zero-run frame terminator
+        while i < len(pixels):
+            run = 1
+            if not pixels[i]:
+                while run < 32 and i + run < len(pixels) and not pixels[i + run]:
+                    run += 1
+            i += run
+            decoded_size += 1
+    if (decoded_size + 3) & ~3 > 2 * 16384:
+        fail(f"Jezera cache bank exceeds two slots: {decoded_size} bytes")
+    for number in re.findall(r"frame (\d+)", jezera_anim.read_text()):
+        n = int(number)
+        if n >= len(frames) or n % 2:
+            fail(f"Jezera animation references invalid pose {n}")
+    print(f"Jezera native sprite cache: {decoded_size} / 32768 bytes")
+
 # Aja's native 64x64 bank uses two 16 KiB slots. The outer tagged-LZ
 # decoder expands to the offset directory and zero-run streams, not to
 # the PNG or to raw 64x64 pixels. Mirror tools/common/compress.c and
@@ -199,4 +235,4 @@ if problems:
     for line in problems:
         print(" -", line)
     sys.exit(1)
-print("Battle art check passed: backdrop palette, 6 boss sheets, approved rear poses and Wraith portrait are consistent.")
+print("Battle art check passed: backdrop palette, boss sheets, Jezera cache, approved rear poses and Wraith portrait are consistent.")
