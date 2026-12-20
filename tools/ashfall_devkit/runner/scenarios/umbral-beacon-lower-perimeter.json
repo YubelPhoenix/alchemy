@@ -1,0 +1,138 @@
+{
+  "name": "Beacon lower court perimeter regression",
+  "note": "Diagnostic fixture; ordinary movement, lower seal and upper gallery traversal; not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralBeacon",
+    "entrance": 0,
+    "xz": [
+      200,
+      360
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon"
+      }
+    },
+    {
+      "walk_to": [
+        200,
+        376
+      ],
+      "tol": 5,
+      "budget": 50,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.2,
+      "wait": 0.5
+    },
+    {
+      "shot": "south-boundary"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon",
+        "z": {
+          "min": 360,
+          "max": 400
+        }
+      }
+    },
+    {
+      "walk_to": [
+        200,
+        376
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "walk_to": [
+        88,
+        376
+      ],
+      "tol": 5,
+      "budget": 100,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.2,
+      "wait": 0.5
+    },
+    {
+      "shot": "west-boundary"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon",
+        "x": {
+          "min": 48,
+          "max": 88
+        }
+      }
+    },
+    {
+      "walk_to": [
+        88,
+        376
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "walk_to": [
+        200,
+        376
+      ],
+      "tol": 5,
+      "budget": 100,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 1.2,
+      "wait": 0.5
+    },
+    {
+      "shot": "east-boundary"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon",
+        "x": {
+          "min": 200,
+          "max": 224
+        }
+      }
+    },
+    {
+      "walk_to": [
+        200,
+        376
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "shot": "control-retained"
+    }
+  ]
+}

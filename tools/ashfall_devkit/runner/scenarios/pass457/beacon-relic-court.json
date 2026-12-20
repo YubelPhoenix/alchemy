@@ -123,13 +123,13 @@
       ],
       "tol": 5,
       "budget": 35,
-      "expect_scene": "SceneId_UmbralCauseway"
+      "expect_scene": "SceneId_UmbralNexus"
     },
     {
       "wait": 1.2
     },
     {
-      "shot": "causeway-return"
+      "shot": "nexus-return"
     }
   ]
 }
