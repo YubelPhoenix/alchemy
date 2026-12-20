@@ -18,7 +18,20 @@
       "0x919",
       "0x8f8",
       "0x8f9"
-    ]
+    ],
+    "sequence_result": 1,
+    "injure": {
+      "units": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "hp": 1,
+      "pp": 0,
+      "gauge_hp": 0,
+      "gauge_pp": 0
+    }
   },
   "steps": [
     {
@@ -66,19 +79,11 @@
       "battle_checkpoint": "wraith-battle-start"
     },
     {
-      "press": "A",
-      "hold": 0.25,
-      "wait": 0.3,
-      "times": 45
-    },
-    {
-      "press": "B",
-      "hold": 0.15,
-      "wait": 0.3,
-      "times": 2
-    },
-    {
-      "wait": 2
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 180,
+        "settle": 8
+      }
     },
     {
       "expect": {
