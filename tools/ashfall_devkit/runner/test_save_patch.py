@@ -50,5 +50,42 @@ class DiagnosticStampTest(unittest.TestCase):
             sp.stamp_diagnostic_buffer(bytearray(2 * sp.PAY), 0x10000)
 
 
+class DiagnosticBattleSeedTest(unittest.TestCase):
+    def test_explicit_units_and_stale_result(self):
+        buf = bytearray(2 * sp.PAY)
+        for u in range(4):
+            sp.flag_put(buf, u, 1)
+        previous = bytes(buf)
+        sp.diagnostic_battle_seed(buf, {
+            'sequence_result': 1,
+            'injure': {'units': [0, 1, 2, 3], 'hp': 1, 'pp': 0,
+                       'gauge_hp': 0, 'gauge_pp': 0}})
+        self.assertEqual(struct.unpack_from('<h', buf, sp.SAVEBLOCK_OFF + 0x236), (1,))
+        for u in range(8):
+            off = sp.SAVEBLOCK_OFF + 0x2c0 + u * 0x14c
+            self.assertEqual(struct.unpack_from('<hh', buf, off + 0x38),
+                             (1 if u < 4 else 0, 0))
+        self.assertEqual(buf[:sp.SAVEBLOCK_OFF], previous[:sp.SAVEBLOCK_OFF])
+
+    def test_legacy_injury_is_leader_only(self):
+        buf = bytearray(2 * sp.PAY)
+        sp.diagnostic_battle_seed(buf, {'injure': {'hp': 0, 'pp': 16}})
+        off = sp.SAVEBLOCK_OFF + 0x2c0
+        self.assertEqual(struct.unpack_from('<hh', buf, off + 0x38), (0, 16))
+        self.assertEqual(struct.unpack_from('<hh', buf, off + 0x14), (0x1800, 0x1000))
+        self.assertEqual(buf[off + 0x14c:], bytes(len(buf) - off - 0x14c))
+
+    def test_invalid_seed_does_not_mutate(self):
+        for start in ({'sequence_result': True}, {'sequence_result': 7},
+                      {'sequence_result': 1, 'injure': {'units': [8], 'hp': 1, 'pp': 0}},
+                      {'injure': {'units': [1], 'hp': 1, 'pp': 0}},
+                      {'injure': {'units': [0, 0], 'hp': 1, 'pp': 0}},
+                      {'injure': {'hp': -1, 'pp': 0}}):
+            buf = bytearray(2 * sp.PAY)
+            with self.assertRaises(ValueError):
+                sp.diagnostic_battle_seed(buf, start)
+            self.assertEqual(buf, bytes(len(buf)))
+
+
 if __name__ == '__main__':
     unittest.main()
