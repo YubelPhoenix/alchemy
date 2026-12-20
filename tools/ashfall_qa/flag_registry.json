@@ -1,5 +1,10 @@
 {
  "allocations": {
+  "0xbfe": {
+   "name": "FLAG_NYTHERA_LAMP_AGE_HEARD",
+   "owner": "GPT",
+   "state": "registered"
+  },
   "0xbf2": {
    "name": "FLAG_KEGARE_MOGALL_WON",
    "owner": "GPT",

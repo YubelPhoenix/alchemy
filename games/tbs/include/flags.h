@@ -3747,3 +3747,6 @@
 /* R659: Jezera's optional duel at Nythera. */
 #define FLAG_JEZERA_DUEL_PENDING 0xbf7
 #define FLAG_JEZERA_DUEL_WON 0xbf8
+
+/* Nythera: age disclosure can precede the eruption-link conversation. */
+#define FLAG_NYTHERA_LAMP_AGE_HEARD 0xbfe
