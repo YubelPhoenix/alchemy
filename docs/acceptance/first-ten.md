@@ -39,10 +39,10 @@ Previously evidenced:
 
 Remaining checklist (including newly resolved items):
 - [x] `sol-01` [N] Solve seal puzzle from earned Sol checkpoint. — passed; evidence: 1369, 1367, 1364, 1366, 1372, 1379, 1371, 1394, 1397, 1395, 1398, 1380, 1403, 1382, 1393, 1370, 1401, 1389, 1391, 1400
-- [x] `sol-02` [N] Win Menardi duel with earned party. — passed; evidence: 1429
-- [x] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — passed; evidence: 1454, 1456, 1457
+- [ ] `sol-02` [N] Win Menardi duel with earned party. — passed; evidence: 1429
+- [ ] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — passed; evidence: 1454, 1456, 1457
 - [x] `sol-04` [N] Leave Sol to adult Vale and keep native checkpoint. — passed; evidence: 1439, 1452, 1434, 1420, 1428, 1408, 1411, 1448
-- [x] `sol-05` [R] Approve Sol Sanctum presentation and gameplay. — passed; evidence: docs/acceptance/sol-author-approval.md
+- [ ] `sol-05` [R] Approve Sol Sanctum presentation and gameplay. — passed; evidence: docs/acceptance/sol-author-approval.md
 
 ## vault
 
@@ -50,10 +50,10 @@ Previously evidenced:
 - Pass457 diagnostic Move, prepared/unprepared thieves victory, jail/110 coins; mayor wife/festival Mind Read; registered dialogue guards.
 
 Remaining checklist (including newly resolved items):
-- [x] `vault-01` [D] Native readback of remaining registered revised Vault lines. — passed; evidence: 1506, 1507, 1508, 1510, 1511, 1512, 1513, 1514, 1515, 1516, 1517, 1518, 1519, 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1531, 1534, 1535, 1536, 1537, 1539, 1540, 1541, 1542, 1543, docs/acceptance/vault-dialogue-readbacks.json
+- [ ] `vault-01` [D] Native readback of remaining registered revised Vault lines. — passed; evidence: 1506, 1507, 1508, 1510, 1511, 1512, 1513, 1514, 1515, 1516, 1517, 1518, 1519, 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1531, 1534, 1535, 1536, 1537, 1539, 1540, 1541, 1542, 1543, docs/acceptance/vault-dialogue-readbacks.json
 - [x] `vault-02` [D] Resolve Smoke Bomb retry: full-bag refusal, discard and retry, exactly one bomb, persisted. — passed; evidence: 1337, 1339
 - [x] `vault-03` [N] Natural arrival and thieves sequence in campaign order. — passed; evidence: 1473, 1464, 1471, 1472, 1459, 1462, 1460, 1491, 1490, 1486, 1489, 1477, 1487, 1492, 1481, 1484, 1502
-- [x] `vault-04` [R] Approve Vault and fight. — passed; evidence: docs/acceptance/vault-author-approval.md
+- [ ] `vault-04` [R] Approve Vault and fight. — passed; evidence: docs/acceptance/vault-author-approval.md
 
 ## tret
 

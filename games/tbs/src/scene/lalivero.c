@@ -1282,7 +1282,7 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(20);
   // Iodem takes out the Black Orb.
   Actor_SetPosition(ACTOR_BLACK_ORB, PIXELS(88), PIXELS(332));
-  Event_ShowMessage(-1, 0);
+  Event_ShowMessage(ACTOR_PARTY_LEADER, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
   Actor_Jump(ACTOR_MIA, 4, 13);

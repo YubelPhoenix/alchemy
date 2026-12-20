@@ -142,14 +142,11 @@ static struct ActorTemplate sNorthroadPortVeylanActors[] = {
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadPortVeylanTriggers[] = {
+    /* One talk entry: rigging delegates to medical, dispatch, signal,
+     * register, then the ordinary dockhand greeting. */
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanRescueRigging_TalkDockhand) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanMedical_TalkDockhand) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanDispatch_TalkDockhand) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanSignal_TalkDockhand) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_MindReadDockhand) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_TalkDockhand) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstDockhand) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanResident) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, IF_FLAG_SET(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED), MSGNO(MsgVeylanFamilyNoticeThought) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },

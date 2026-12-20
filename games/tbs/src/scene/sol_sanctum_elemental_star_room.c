@@ -549,13 +549,6 @@ static void SolSanctumElementalStarRoom_RevealSaturosAndMenardi(void) {
 /// Saturos and Menardi demand the stars, and the masked man with them, Felix,
 /// appears beside them.
 static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
-  u8 *motionFlags;
-  u8 *spriteFlags;
-  struct Actor *felix;
-  struct Actor *shadow;
-  s32 i;
-  u8 zero;
-
   Sound_PlaySong(MUS_SATUROS_AND_MENARDI);
   Import_ActorSetAnimation(ACTOR_SATUROS, ANIM_SHAKE_HEAD);
   Event_SetMessageId(MsgSolSanctumLooksLikeTheyveSpottedUs);
@@ -580,11 +573,9 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   Actor_RunRepeatedMotion(ACTOR_KRADEN, 2);
   Import_ActorSetAnimation(ACTOR_KRADEN, ANIM_SHAKE_HEAD);
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_KRADEN, 10);
-  // Felix is no Adept of the air: he stands in the dark beyond the others and
-  // walks in, rather than dropping from above.
-  felix = Actor_GetById(ACTOR_FELIX_MASKED);
-  zero = 0;
-  Actor_SetPosition(ACTOR_FELIX_MASKED, PIXELS(471), PIXELS(270));
+  // The masked speaker stays in the northern dark until the guarantee.
+  // Keep his actor slot and voice; the message window handles offscreen speakers.
+  Actor_SetPosition(ACTOR_FELIX_MASKED, 0, 0);
   Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH, 0);
   Event_WaitFrames(1);
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_FELIX_MASKED, 10);
@@ -594,13 +585,8 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   Actor_FaceDirection(ACTOR_KRADEN, FACING_NORTHWEST + FACING_STEP, 10);
   Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 0);
   Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTHWEST + FACING_STEP, 0);
-  FieldCamera_SetSpeed(PIXELS(2), PIXELS(1) / 4);
-  FieldCamera_MoveTo(PIXELS(471), -1, PIXELS(309), 1);
-  FieldCamera_WaitForArrival();
-  Actor_SetSpeed(ACTOR_FELIX_MASKED, PIXELS(1) / 2, PIXELS(1) / 4);
-  Actor_WalkToAndWait(ACTOR_FELIX_MASKED, 471, 306);
+  // Let the second voice line play over the hostages, not a reveal shot.
   Event_WaitFrames(40);
-  Actor_RunRepeatedMotion(ACTOR_FELIX_MASKED, 2);
   SolSanctumElementalStarRoom_ShowMessageAndWait(
       SPEAKER_WINDOW_ABOVE | ACTOR_FELIX_MASKED, 20);
   Actor_LinkPair(ACTOR_JENNA, ACTOR_KRADEN, 0);
@@ -615,8 +601,6 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   Actor_FaceDirection(ACTOR_SATUROS, FACING_SOUTH + FACING_STEP, 0);
   Actor_FaceDirection(ACTOR_MENARDI, FACING_SOUTH + FACING_STEP, 10);
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_SATUROS, 30);
-  FieldEffect_SetAttached(ACTOR_FELIX_MASKED,
-                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
   Event_WaitFrames(60);
   Actor_RunRepeatedMotion(ACTOR_MENARDI, 1);
   Event_WaitFrames(10);
@@ -625,7 +609,6 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_NOD);
   Event_WaitFrames(20);
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_MENARDI, 30);
-  Actor_SetAnimationAndWait(ACTOR_FELIX_MASKED, ANIM_NOD);
   Event_WaitFrames(20);
   Actor_FaceDirection(ACTOR_MENARDI, FACING_SOUTH + FACING_STEP, 40);
   Actor_FaceDirection(ACTOR_KRADEN, FACING_SOUTH + FACING_STEP, 0);
@@ -679,10 +662,18 @@ static void SolSanctumElementalStarRoom_OfferHostageGuarantee(void) {
   Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTHWEST, 0);
   Actor_FaceDirection(ACTOR_KRADEN, FACING_SOUTH + FACING_STEP, 0);
   Actor_FaceDirection(ACTOR_SATUROS, FACING_WEST, 0);
-  Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH + FACING_STEP, 40);
   Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 40);
   Actor_RunRepeatedMotion(ACTOR_MENARDI, 2);
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_MENARDI, 20);
+  // Menardi has offered the guarantee. Now show the masked man walking in.
+  Actor_SetPosition(ACTOR_FELIX_MASKED, PIXELS(471), PIXELS(270));
+  Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH, 0);
+  FieldCamera_SetSpeed(PIXELS(2), PIXELS(1) / 4);
+  FieldCamera_MoveTo(PIXELS(471), -1, PIXELS(309), 1);
+  FieldCamera_WaitForArrival();
+  Actor_SetSpeed(ACTOR_FELIX_MASKED, PIXELS(1) / 2, PIXELS(1) / 4);
+  Actor_WalkToAndWait(ACTOR_FELIX_MASKED, 471, 306);
+  Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH + FACING_STEP, 40);
   Actor_RunRepeatedMotion(ACTOR_FELIX_MASKED, 2);
   Actor_SetAttachedEffect(ACTOR_FELIX_MASKED,
                           ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);

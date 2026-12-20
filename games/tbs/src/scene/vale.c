@@ -1679,7 +1679,9 @@ s32 Vale_Initialize(void) {
   }
   // In the after-Kalay actor set, hide the optional Vale superboss until Colosso ends.
   if (GameFlag_Get(FLAG_KALAY_REACHED) != 0) {
-    if (GameFlag_Get(FLAG_COLOSSO_OVER) == 0) {
+    if (GameFlag_Get(FLAG_COLOSSO_OVER) == 0 ||
+        (!GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) &&
+         !GameFlag_Get(FLAG_ASH_JENNA_BILIBIN_WON))) {
       Actor_SetPosition(ACTOR_ASH_JENNA_AFTER_KALAY, PIXELS(0), PIXELS(0));
     } else if (!GameFlag_Get(FLAG_DARK_ASH_VALE_FOUGHT)) {
       // Continue can restore the old superboss anchor behind the roof.
@@ -1724,7 +1726,9 @@ static void Vale_AshJennaSays(void) {
 /// here and she waits to be fought again.
 static void Vale_TalkToAshJenna(void) {
   s16 oldSpecial, oldMusic;
-  if (GameFlag_Get(FLAG_DARK_ASH_VALE_FOUGHT) ||
+  if ((!GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) &&
+       !GameFlag_Get(FLAG_ASH_JENNA_BILIBIN_WON)) ||
+      GameFlag_Get(FLAG_DARK_ASH_VALE_FOUGHT) ||
       GameFlag_Get(FLAG_DARK_ASH_VALE_PENDING) ||
       gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
       GameFlag_Get(FLAG_LINK_BATTLE)) return;

@@ -194,6 +194,12 @@ const struct SceneExitRegion *Tolbi_GetRegions(void) { return 0; }
 
 const u32 *Tolbi_GetExits(void) { return gTolbiExits; }
 
+static s32 Tolbi_AshAvailable(void) {
+  return GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      GameFlag_Get(FLAG_DARK_FINALE_DONE) &&
+      !GameFlag_Get(FLAG_DARK_ASH_JENNA_TOLBI);
+}
+
 static s32 Tolbi_SarahAjaAvailable(void) {
   return GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) &&
       GameFlag_Get(FLAG_WEYARD_SARAH_LIST_REQUEST) &&
@@ -234,6 +240,10 @@ static s32 Tolbi_SarahEmpyrorAvailable(void) {
 
 const struct ActorTemplate *Tolbi_GetActorTemplates(void) {
   // When unavailable, use a condition guaranteed false for the current flag value.
+  gTolbiActorTemplates[ACTOR_TOLBI_ASH_JENNA - ACTOR_FIRST_PLACED].condition =
+      Tolbi_AshAvailable() ? CONDITION_ALWAYS :
+      (GameFlag_Get(FLAG_DARK_FINALE_DONE) ? FLAG_DARK_FINALE_DONE :
+       IF_FLAG_SET(FLAG_DARK_FINALE_DONE));
   gTolbiActorTemplates[ACTOR_TOLBI_AJA - ACTOR_FIRST_PLACED].condition =
       Tolbi_SarahAjaAvailable() ? CONDITION_ALWAYS :
       (GameFlag_Get(FLAG_WEYARD_SARAH_LIST_VERIFIED) ? FLAG_WEYARD_SARAH_LIST_VERIFIED :
@@ -569,12 +579,13 @@ s32 Tolbi_ApplyEntryState(s32 unused) {
   }
   // Ash Jenna waits in the rain after Colosso and her Lamakan
   // confrontation, until she has spoken to the party in Tolbi.
-  if (GameFlag_Get(FLAG_COLOSSO_OVER) != 0 &&
-      GameFlag_Get(FLAG_DARK_FINALE_DONE) != 0 &&
-      GameFlag_Get(FLAG_DARK_ASH_JENNA_TOLBI) == 0) {
+  if (Tolbi_AshAvailable() && Actor_GetById(ACTOR_TOLBI_ASH_JENNA)) {
     Actor_SetPosition(ACTOR_TOLBI_ASH_JENNA, PIXELS(232), PIXELS(256));
     Actor_FaceDirection(ACTOR_TOLBI_ASH_JENNA, FACING_SOUTH, 0);
     Actor_ConfigureSpriteColor(ACTOR_TOLBI_ASH_JENNA, SPRITE_COLOR_NORMAL);
+  } else if (!Tolbi_AshAvailable() && Actor_GetById(ACTOR_TOLBI_ASH_JENNA)) {
+    // Also remove a parked actor restored from an older save.
+    Actor_ReleaseById(ACTOR_TOLBI_ASH_JENNA);
   }
   // Back from Sarah's battle. She stands on the terrace above a stair two
   // cells wide, Isaac on its west half: she steps a cell east and walks down
@@ -1274,9 +1285,10 @@ static void Tolbi_JezeraAshExchange(void) {
   GameFlag_Set(FLAG_JEZERA_ASH_TOLBI_MET);
 }
 
-/// Ash Jenna's unconditional post-Colosso confrontation. Her hostility
+/// Post-Colosso confrontation, only after Lamakan. Her hostility
 /// escalates when Isaac chooses to leave; no rejected story branches remain.
 static void Tolbi_MeetAshJenna(void) {
+  if (!Tolbi_AshAvailable() || !Actor_GetById(ACTOR_TOLBI_ASH_JENNA)) return;
   Event_Start();
   Event_SetMessageId(MsgDarkTolbiJennaFound);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
@@ -1649,7 +1661,7 @@ struct ActorTemplate gTolbiActorTemplates[] = {
         PIXELS(-9), 0, PIXELS(488), FACING_SOUTH + FACING_STEP, TALK_FACING_PARTY_AND_BACK, 0 },
     // Ash Jenna's field sprite uses Jenna's identity with a sinister tint.
     // Parked until Tolbi_ApplyEntryState brings her out.
-    { SPRITE_ASH_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    { SPRITE_ASH_JENNA, IF_FLAG_SET(FLAG_DARK_FINALE_DONE), MOVEMENT_TYPE_STAND,
         PIXELS(-9), 0, PIXELS(488), FACING_SOUTH + FACING_STEP, TALK_FACING_PARTY_AND_BACK, 0 },
     // Sarah, waiting in the street until she is beaten. She stands well clear of the Spring gate's visitor (302,296), whose
     // talk trigger was answering when Isaac spoke to her from the east.
@@ -1669,7 +1681,7 @@ struct Trigger gTolbiTriggersFestival[] = {
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiVisitor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
-    { TRIGGER_TALK, ACTOR_TOLBI_AJA, CONDITION_ALWAYS, EVENT(Tolbi_TalkToSarah) },
+    { TRIGGER_TALK, ACTOR_TOLBI_AJA, IF_FLAG_SET(FLAG_WEYARD_AJA_DOCKS_WITNESSED), EVENT(Tolbi_TalkToSarah) },
     { PSYNERGY_ON_ACTOR(ABILITY_GROWTH), ACTOR_TOLBI_SPROUT, FLAG_TOLBI_SPROUT_GROWN, EVENT(Tolbi_GrowSprout) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), TOLBI_TO_HOUSE_SOUTH, CONDITION_ALWAYS, EVENT(Tolbi_EnterDoor) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), TOLBI_TO_HOUSE_NORTHWEST, CONDITION_ALWAYS, EVENT(Tolbi_EnterDoor) },
@@ -1744,7 +1756,7 @@ struct Trigger gTolbiTriggersFinalsDay[] = {
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiFinalsVisitor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiFinalsVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
-    { TRIGGER_TALK, ACTOR_TOLBI_AJA, CONDITION_ALWAYS, EVENT(Tolbi_TalkToSarah) },
+    { TRIGGER_TALK, ACTOR_TOLBI_AJA, IF_FLAG_SET(FLAG_WEYARD_AJA_DOCKS_WITNESSED), EVENT(Tolbi_TalkToSarah) },
     { PSYNERGY_ON_ACTOR(ABILITY_GROWTH), ACTOR_TOLBI_SPROUT, FLAG_TOLBI_SPROUT_GROWN, EVENT(Tolbi_GrowSprout) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), TOLBI_TO_HOUSE_SOUTH, CONDITION_ALWAYS, EVENT(Tolbi_EnterDoor) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), TOLBI_TO_HOUSE_NORTHWEST, CONDITION_ALWAYS, EVENT(Tolbi_EnterDoor) },
@@ -1822,8 +1834,8 @@ struct Trigger gTolbiTriggersAfterColosso[] = {
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), EVENT(Tolbi_JezeraSarahExchange) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiAfterVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
-    { TRIGGER_TALK, ACTOR_TOLBI_AJA, CONDITION_ALWAYS, EVENT(Tolbi_TalkToSarah) },
-    { TRIGGER_TALK, ACTOR_TOLBI_ASH_JENNA, CONDITION_ALWAYS, EVENT(Tolbi_MeetAshJenna) },
+    { TRIGGER_TALK, ACTOR_TOLBI_AJA, IF_FLAG_SET(FLAG_WEYARD_AJA_DOCKS_WITNESSED), EVENT(Tolbi_TalkToSarah) },
+    { TRIGGER_TALK, ACTOR_TOLBI_ASH_JENNA, IF_FLAG_SET(FLAG_DARK_FINALE_DONE), EVENT(Tolbi_MeetAshJenna) },
     { PSYNERGY_ON_ACTOR(ABILITY_GROWTH), ACTOR_TOLBI_SPROUT, FLAG_TOLBI_SPROUT_GROWN, EVENT(Tolbi_GrowSprout) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), TOLBI_TO_HOUSE_SOUTH, CONDITION_ALWAYS, EVENT(Tolbi_EnterDoor) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), TOLBI_TO_HOUSE_NORTHWEST, CONDITION_ALWAYS, EVENT(Tolbi_EnterDoor) },

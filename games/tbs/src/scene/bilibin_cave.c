@@ -270,7 +270,9 @@ static void BilibinCave_MeetAshJenna(void) {
     Event_SetMessageId(MsgWeyardEarlyAshRefusal);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
   } else {
-    BilibinCave_AshSay(MsgAshBilibinRecall);
+    BilibinCave_AshSay(MsgWeyardEarlyAshRecall);
+    Event_SetMessageId(MsgWeyardEarlyAshRecallIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
   }
   BilibinCave_AshSay(MsgAshBilibinThreat);
   Event_SetMessageId(MsgAshBilibinIsaacBefore);

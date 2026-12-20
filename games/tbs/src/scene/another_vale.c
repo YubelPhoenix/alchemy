@@ -65,6 +65,9 @@ static s32 (*const sWalkRoute)(const struct EventforgeWalk *, s32, s32 (*)(void)
     Eventforge_WalkRoutesWithTick;
 
 #define POND_X 216
+/* Scene-local new entrance; film close destroys field VRAM. Reload the field
+ * before the first strike (the prologue cannot save at this entrance). */
+enum { ANOTHER_VALE_FIRST_STRIKE = ANOTHER_VALE_WATCH_FALLBACK + 1 };
 #define WISE_ONE_WATCH_X (POND_X - 36)
 #define WISE_ONE_WATCH_Z 714
 #define WISE_ONE_WATCH_HEIGHT 18
@@ -101,6 +104,7 @@ static const struct SceneEntrance sEntrances[] = {
     {ANOTHER_VALE_SILENCE, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {ANOTHER_VALE_SILENCE_ASK, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {ANOTHER_VALE_WATCH_FALLBACK, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {ANOTHER_VALE_FIRST_STRIKE, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 static const u32 sExits[] = {
@@ -484,7 +488,6 @@ static void TheWiseOneIsWatching(void) {
 }
 
 static void BeginBattle(void) {
-  Event_PlaySong(SE_FLAME_FLARE);
   gSaveBlock.special = (u16)(s32)&ResourceId_AnotherValeBackdrop;
   gSaveBlock.battleMusic = MUS_ANOTHER_VALE_DOOM;
   gSaveBlock.sequenceResult = 0;
@@ -649,9 +652,6 @@ static void Walk(s32 ask) {
     if (!sVale.leaving)
       Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 12);
     Say(MsgAnotherValeArrivalNames, 30);
-    if (!sVale.leaving)
-      Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 12);
-    Say(MsgAnotherValeArrivalCall, 20);
   }
   Event_End();
   if (sVale.leaving) {
@@ -671,11 +671,33 @@ static void Watch(s32 ask) {
     Event_End();
     return;
   }
-  if (Film(FILM_WATCH, FILM_WATCH, RGB(31, 31, 31))) {
+  if (Film(FILM_WATCH, FILM_WATCH, 0)) {
     Event_SetDestination((s32)&SceneId_AnotherVale, ANOTHER_VALE_WATCH_ASK);
     return;
   }
+  // Film_Close clears VRAM and leaves the display blank. A normal field
+  // entrance restores its backgrounds, sprites and palettes before animation.
+  Event_SetDestination((s32)&SceneId_AnotherVale, ANOTHER_VALE_FIRST_STRIKE);
+}
+
+/// Jenna initiates the confrontation, then the player gets the normal battle.
+static void FirstStrike(void) {
+  Event_Start();
+  sVale.dark = 0;
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 0);
+  Actor_SetSpeed(ACTOR_JENNA, PIXELS(2), PIXELS(1));
+  Actor_WalkToAndWait(ACTOR_JENNA, POND_X, 744);
+  Actor_Jump(ACTOR_JENNA, 4, 0);
+  Actor_RunRepeatedMotion(ACTOR_JENNA, 1);
+  Event_PlaySong(SE_FLAME_FLARE);
+  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(4);
+  Event_WaitFrames(4);
+  // The existing scripted encounter takes over on the strike flash.
   BeginBattle();
+  Event_End();
 }
 
 /// Native actor-bound window, portrait and original dialogue voice, without labels.
@@ -704,22 +726,17 @@ static void Silence(s32 ask) {
     return;
   }
   Pause(45);
-  // Four lines, each with its own gesture: anger, the names, the long wait,
-  // and what is left. Player feedback: she used to say one thing nine times.
-  if (!sVale.leaving) {
-    Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
-    Actor_Jump(ACTOR_JENNA, 4, 0);
-    Pause(50);
-  }
-  Say(MsgAnotherValeLeaveAnger, 70);
+  // The echoes interacted with before the fight stay gone.
+  Say(MsgAnotherValeComeOut, 50);
   if (!sVale.leaving) {
     Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 35);
     Actor_FaceDirection(ACTOR_JENNA, FACING_EAST, 35);
   }
-  Say(MsgAnotherValeNames, 40);
+  Say(MsgAnotherValeComeOutAgain, 40);
   if (!sVale.leaving)
-    Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTH, 25);
-  Say(MsgAnotherValeComeOut, 50);
+    Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
+  Say(MsgAnotherValeLeavePlea, 50);
+  Say(MsgAnotherValeAbandoned, 70);
   if (!sVale.leaving)
     Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 0);
   Pause(110);
@@ -750,6 +767,7 @@ static void Silence(s32 ask) {
   if (!sVale.leaving)
     Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 30);
   Say(MsgAnotherValeIsaac, 20);
+  Say(MsgAnotherValeResentment, 40);
   // Up and away from the empty village, through the rain, to the title.
   if (sVale.leaving) {
     Leave(30);
@@ -804,6 +822,9 @@ s32 AnotherVale_Initialize(void) {
   case ANOTHER_VALE_WATCH_FALLBACK:
   case ANOTHER_VALE_WATCH_ASK:
     Watch(gSaveBlock.entrance == ANOTHER_VALE_WATCH_ASK);
+    break;
+  case ANOTHER_VALE_FIRST_STRIKE:
+    FirstStrike();
     break;
   default:
     Opening();

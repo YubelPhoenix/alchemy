@@ -1059,17 +1059,17 @@ static void CottageRoomsB_VisitSickDora(void) {
   Actor_ShowEmote(ACTOR_DORA, EMOTE_IN_FRONT | EMOTE_SCOWL, 60);
   // Branch on Isaac's replies and whether Mind Read revealed her illness.
   firstMessage = MsgValeWhoToldIll;
-  Event_SetMessageId(firstMessage);
-  FieldMessage_ShowAtActor(ACTOR_DORA, 0);
-  if (Event_AskYesNoWithActorAnimation(0, 0) == 1) {
-    gFieldWork->message += 1;
-  }
-  if (GameFlag_Get(FLAG_READ_THOUGHTS_ABOUT_DORA) != 0) {
+  if (GameFlag_Get(FLAG_READ_THOUGHTS_ABOUT_DORA)) {
+    Event_SetMessageId(firstMessage);
+    FieldMessage_ShowAtActor(ACTOR_DORA, 0);
+    if (Event_AskYesNoWithActorAnimation(0, 0) == 1) {
+      gFieldWork->message += 1;
+    }
     Actor_ShowEmote(ACTOR_DORA, EMOTE_IN_FRONT | EMOTE_WINCE, 60);
+    Event_WaitFrames(20);
+    Event_ShowMessageAndWait(ACTOR_DORA, 0);
+    FieldEffect_SpawnAttached(ACTOR_DORA, EMOTE_IN_FRONT | EMOTE_SCOWL, 60);
   }
-  Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_DORA, 0);
-  FieldEffect_SpawnAttached(ACTOR_DORA, EMOTE_IN_FRONT | EMOTE_SCOWL, 60);
   // "You can't get out of your promises just because you're worried about
   // me." "I just caught a cold." "But I'm fine now. Look!"
   Event_SetMessageId(firstMessage + 3);

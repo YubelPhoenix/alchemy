@@ -519,6 +519,11 @@ static void MercuryLighthouseAerie_SettlePlatforms(void) {
 static void MercuryLighthouseAerie_ConfrontSaturos(void) {
   struct Actor *actor;
 
+  // This is the whole-party confrontation, never Mia's solo segment.
+  if (gSaveBlock.leaderActorId != ISAAC ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_DARK_MIA_SOLO))
+    return;
   Event_Start();
   Actor_Get(ACTOR_FIRST_LIFT_PLATFORM)->motionFlags &=
       ~(ACTOR_FOLLOWS_TERRAIN | ACTOR_FLOATS);
@@ -1039,8 +1044,8 @@ static void MercuryLighthouseAerie_SaturosFallsAndMiaRuns(void) {
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   FieldEvent_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  // Skips the message left over from before the duel.
-  gFieldWork->message++;
+  // Mia departed before the battle. Garet remains to operate the lift.
+  Event_SetMessageId(MsgDarkAerieGaretAfterHer);
   FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 20);
   // Mia alone is the party until she has dealt with Menardi. Battle_Run
   // owns the temporary level floor, not the persistent campaign unit.
@@ -1191,6 +1196,8 @@ static void MercuryLighthouseAerie_MiaYields(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_MIA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
   Event_WaitFrames(20);
+  Event_SetMessageId(MsgDarkAerieMiaFollow);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
   Event_SetMessageId(MsgDarkDuelMiaKeepUp);
   FieldEvent_ShowMessageThenWait(ACTOR_MIA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
   Actor_SetSpeed(ACTOR_MIA, PIXELS(4) / 5, PIXELS(2) / 5);

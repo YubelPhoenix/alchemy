@@ -34,7 +34,7 @@ def pages(plan_path=PLAN):
         assert message.endswith('{end_wait}')
         lines = message.removesuffix('{end_wait}').split('\n')
         assert not any(line.startswith(('The Wise One:', 'Ash Jenna:')) for line in lines), name
-        assert 1 <= len(lines) <= 3 and all(len(line) <= 27 for line in lines), name
+        assert 1 <= len(lines) <= 3 and all(len(line) <= 26 for line in lines), name
         yield name, lines
 
 

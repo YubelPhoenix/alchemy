@@ -45,9 +45,11 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 | `lamakan` | lamakan-r145-01 [N] Author: natural Lamakan route, exchange and guard battle.; lamakan-r145-02 [R] Author campaign feedback and release approval. |
 | `mercury` | mercury-r145-01 [N] Author: complete natural Mercury campaign and Mia departure/recovery consequences.; mercury-r145-02 [R] Author campaign feedback and releas… |
 | `mogall` | mogall-r145-01 [N] Author: earned battle-to-rescue, both medical alternatives, reopening and Save/Continue.; mogall-r145-02 [R] Author campaign feedback and re… |
+| `sol` | sol-02 [N] Win Menardi duel with earned party.; sol-03 [D] Read back 04112/04114 and two Pass443 lines.; sol-05 [R] Approve Sol Sanctum presentation and gamepl… |
 | `tolbi` | tolbi-r145-01 [N] Author: natural palace-to-Tolbi/Colosso progression and existing optional branches.; tolbi-r145-02 [R] Author campaign feedback and release a… |
 | `tret` | tret-01 [N] From earned chain both clues → root defense won → second Laurel confirmation → cure; no duplicate.; tret-03 [R] Approve representative party diffic… |
 | `vale` | vale-03 [R] Approve storm prologue and adult Vale presentation.; vale-04 [N] Preserve current tracker requirement: ordinary post-departure inn and late Kalay-r… |
+| `vault` | vault-01 [D] Native readback of remaining registered revised Vault lines.; vault-04 [R] Approve Vault and fight.; vault-act1-regression [D] Reproduce Sarah vic… |
 | `venus` | venus-r145-01 [N] Author: earned Venus route and Felix/Sheba finale readback.; venus-r145-02 [R] Author campaign feedback and release approval. |
 
 ### Claude
@@ -118,10 +120,7 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 
 ## Accepted
 
-| Assignment | Owner | Release | Open release requirements |
-| --- | --- | --- | --- |
-| `sol` | Author | accepted | - |
-| `vault` | Author | accepted | - |
+None.
 
 ## Deferred (not scheduled)
 

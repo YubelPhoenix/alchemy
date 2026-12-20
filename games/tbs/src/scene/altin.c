@@ -792,7 +792,52 @@ static s32 Altin_ShopHoldAvailable(void) {
       GameFlag_Get(FLAG_IN_PARTY(MIA));
 }
 
+// The overworld normally renders only the leader. Stage Mia on the
+// customer side of the counter before the merchant addresses her.
+// The template cannot respawn Mia once the first hold has been recorded.
+static struct ActorTemplate sAltinShopHoldMiaTemplates[] = {
+    { ACTOR_MIA, FLAG_WEYARD_ALTIN_SHOP_HOLD, MOVEMENT_TYPE_STAND,
+      0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+
+static s32 Altin_StageShopHoldMia(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  struct Actor *merchant = Actor_GetById(ACTOR_ITEM_MERCHANT);
+  struct Actor *mia;
+  s32 offset;
+  if (!leader || !merchant || leader->layer != 0) return 0;
+  mia = Actor_GetById(ACTOR_MIA);
+  if (mia) {
+    // Do not treat an off-screen or hidden actor as a staged participant.
+    if (!mia->sprite || !mia->sprite->entries[0] ||
+        mia->sprite->entries[0]->colorMode == SPRITE_COLOR_HIDDEN ||
+        mia->layer != leader->layer ||
+        mia->x.part.pixel < leader->x.part.pixel - 32 ||
+        mia->x.part.pixel > leader->x.part.pixel + 32 ||
+        mia->z.part.pixel < leader->z.part.pixel - 32 ||
+        mia->z.part.pixel > leader->z.part.pixel + 32) return 0;
+    return 1;
+  }
+  // Stand beside Isaac on the customer side, without crossing the counter.
+  offset = leader->x.part.pixel <= merchant->x.part.pixel ? PIXELS(16) : -PIXELS(16);
+  sAltinShopHoldMiaTemplates[0].x = leader->x.fixed + offset;
+  sAltinShopHoldMiaTemplates[0].z = leader->z.fixed;
+  sAltinShopHoldMiaTemplates[0].condition = FLAG_WEYARD_ALTIN_SHOP_HOLD;
+  Event_CallWithLastActiveActorId(sAltinShopHoldMiaTemplates);
+  mia = Actor_GetById(ACTOR_MIA);
+  if (!mia || !mia->sprite) {
+    if (mia) Actor_ReleaseById(ACTOR_MIA);
+    sAltinShopHoldMiaTemplates[0].condition = IF_FLAG_SET(FLAG_WEYARD_ALTIN_SHOP_HOLD);
+    return 0;
+  }
+  Actor_FaceActor(ACTOR_MIA, ACTOR_ITEM_MERCHANT, 0);
+  Event_WaitFrames(8);
+  return 2;
+}
+
 static s32 Altin_CheckShopHold(void) {
+  s32 stagedMia;
   if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
     if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_HOLD)) {
       Event_Start();
@@ -806,15 +851,23 @@ static s32 Altin_CheckShopHold(void) {
   if (!Altin_ShopHoldAvailable()) return 0;
   Event_Start();
   if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_HOLD)) {
+    stagedMia = Altin_StageShopHoldMia();
+    if (!stagedMia) {
+      // Optional event: defer rather than address a nonexistent actor or
+      // permanently lock the shop if staging cannot obtain a sprite.
+      Event_End();
+      return 0;
+    }
+    Actor_FaceActor(ACTOR_ITEM_MERCHANT, ACTOR_MIA, 0);
     Event_SetMessageId(MsgWeyardAltinHoldRefusal);
     Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
-    if (Actor_GetById(ACTOR_MIA)) {
-      Event_SetMessageId(MsgWeyardAltinHoldMia);
-      Event_ShowMessageAndWait(ACTOR_MIA, 0);
-    }
+    Event_SetMessageId(MsgWeyardAltinHoldMia);
+    Event_ShowMessageAndWait(ACTOR_MIA, 0);
     Event_SetMessageId(MsgWeyardAltinHoldWitness);
     Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
     GameFlag_Set(FLAG_WEYARD_ALTIN_SHOP_HOLD);
+    if (stagedMia == 2) Actor_ReleaseById(ACTOR_MIA);
+    Actor_FaceActor(ACTOR_ITEM_MERCHANT, ACTOR_PARTY_LEADER, 0);
   } else {
     Event_SetMessageId(MsgWeyardAltinHoldRepeat);
     Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);

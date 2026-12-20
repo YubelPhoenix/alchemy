@@ -416,6 +416,11 @@ const struct ActorTemplate *Xian_GetActorTemplates(void) {
   s32 condition = Xian_ReliefAvailable() ? CONDITION_ALWAYS :
       (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) ?
        FLAG_WEYARD_KEGARE_XIAN_RELIEF : IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF));
+  // Feizhi is in Feh's school before departure and at the crossing after.
+  // Keep the actor slot for table numbering, but never place a town duplicate.
+  gXian_ActorTemplates[ACTOR_FEIZHI - ACTOR_FIRST_PLACED].condition =
+      GameFlag_Get(FLAG_FEIZHI_WENT_TO_HSU) ? FLAG_FEIZHI_WENT_TO_HSU :
+      IF_FLAG_SET(FLAG_FEIZHI_WENT_TO_HSU);
   gXian_ActorTemplates[ACTOR_WEYARD_AJA - ACTOR_FIRST_PLACED].condition =
       Xian_AjaAvailable() ? CONDITION_ALWAYS :
       (GameFlag_Get(FLAG_WEYARD_AJA_XIAN_BARGAIN) ?
@@ -1176,6 +1181,7 @@ static void Xian_TalkForcePractice(void) {
 /// yes: she hopes they will go west; a no: very few warriors would call
 /// themselves weak.
 static void Xian_TalkToFeizhi(void) {
+  if (GameFlag_Get(FLAG_FEIZHI_WENT_TO_HSU)) return;
   Event_Start();
   Event_SetMessageId(MsgXianWarriorsFromSchoolStrongWarriors);
   Event_AskYesNoAndShowResponse(ACTOR_FEIZHI, 0);
@@ -1402,14 +1408,10 @@ s32 Xian_Initialize(void) {
     Actor_FaceDirection(ACTOR_BOY_ON_SILK_CLOTHES, FACING_WEST, 0);
     Actor_SetPosition(ACTOR_KUNG_FU_STUDENT, PIXELS(146), PIXELS(312));
     Actor_ArmCallback(ACTOR_KUNG_FU_STUDENT, FACING_EAST, 0);
-    if (GameFlag_Get(FLAG_FEIZHI_WENT_TO_HSU)) {
-      Import_ActorSetPosition(ACTOR_FEIZHI, 0, 0);
-    }
   }
-  // Gone once she has found the road blocked (Alpine Crossing's
-  // FLAG_FEIZHI_SAW_ROCKSLIDE).
-  if (GameFlag_Get(FLAG_FEIZHI_SAW_ROCKSLIDE)) {
-    Import_ActorSetPosition(ACTOR_FEIZHI, 0, 0);
+  // Older saved actor snapshots must not restore Feizhi after departure.
+  if (Actor_GetById(ACTOR_FEIZHI)) {
+    Actor_ReleaseById(ACTOR_FEIZHI);
   }
   // Set the three crates up as Actor_CreateConfigured sets up
   // its actors: still, not solid, never a target and hidden.
@@ -2139,7 +2141,7 @@ struct Trigger gXian_Triggers[] = {
     { TRIGGER_TALK, ACTOR_KUNG_FU_STUDENT, FLAG_XIAN_HEARD_HSU_TRAPPED, EVENT(Xian_TalkToKungFuStudent) },
     { TRIGGER_TALK, ACTOR_MUSCULAR_MAN_ON_DISASTERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianDisastersFromTheSkyManyMany) },
     { TRIGGER_TALK, ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianThisIsTheMulberryOrchardWhen) },
-    { TRIGGER_TALK, ACTOR_FEIZHI, FLAG_XIAN_HEARD_HSU_TRAPPED, EVENT(Xian_TalkToFeizhi) },
+    { TRIGGER_TALK, ACTOR_FEIZHI, FLAG_FEIZHI_WENT_TO_HSU, EVENT(Xian_TalkToFeizhi) },
     { TRIGGER_TALK, ACTOR_WOMAN_CARRYING_WATER, CONDITION_ALWAYS, EVENT(Xian_TalkToWaterCarrier) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, CONDITION_ALWAYS, MSGNO(MsgXianXianIsAPeacefulVillageBut) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_YOUNG_WARRIORS, CONDITION_ALWAYS, MSGNO(MsgXianThereWasARockslideOnSilk) },
@@ -2166,7 +2168,7 @@ struct Trigger gXian_Triggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MUSCULAR_MAN_ON_DISASTERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMasterFehSaidYahAndThen) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), MSGNO(MsgWeyardXianReliefOrchardThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianTheOrchardGivesTheVillageLife) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FEIZHI, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianGoingWestAloneIsVeryDangerous) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FEIZHI, FLAG_FEIZHI_WENT_TO_HSU, MSGNO(MsgXianGoingWestAloneIsVeryDangerous) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_CARRYING_WATER, CONDITION_ALWAYS, MSGNO(MsgXianIMustCarryWaterEveryDay) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, CONDITION_ALWAYS, MSGNO(MsgXianHsuWasCaughtUnderABoulder) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_YOUNG_WARRIORS, CONDITION_ALWAYS, MSGNO(MsgXianTheRocksThereWereVeryHard) },
@@ -2177,7 +2179,7 @@ struct Trigger gXian_Triggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_KUNG_FU_STUDENT, CONDITION_ALWAYS, MSGNO(MsgXianThisWarriorSavedAltinVillageNo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MUSCULAR_MAN_ON_DISASTERS, CONDITION_ALWAYS, MSGNO(MsgXianItIsBadForXianIf) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, CONDITION_ALWAYS, MSGNO(MsgXianIWasHappyToSeeGems) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FEIZHI, CONDITION_ALWAYS, MSGNO(MsgXianWhereAreTheMerchantsNoOne) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FEIZHI, FLAG_FEIZHI_WENT_TO_HSU, MSGNO(MsgXianWhereAreTheMerchantsNoOne) },
     { EXAMINE_TRIGGER(EXAMINE_JAR), 101, FLAG_XIAN_LUCKY_MEDAL_JAR, FIND_ITEM(ITEM_LUCKY_MEDAL) },
     { TRIGGER_TALK, ACTOR_MIST, CONDITION_ALWAYS, EVENT(Xian_MistJoins) },
     { TRIGGER_RAISED, RAISED_CARRIER_BLOCKED, CONDITION_ALWAYS, EVENT(Xian_MoveAsideForWaterCarrier) },
