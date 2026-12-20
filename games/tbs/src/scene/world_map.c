@@ -55,7 +55,7 @@
 ///   and MB_WORLD_MAP_TOLBI_SHIP back aboard;
 ///   WORLD_MAP_FROM_TOLBI_SHIP_DECK_REACH_TOLBI ends the crossing at Tolbi
 ///   (FLAG_TOLBI_SHIP_REACHED_TOLBI).
-/// - The Black Orb: out of Gateway Cave (WORLD_MAP_FROM_GATEWAY_CAVE) Iodem
+/// - Legacy Black Orb recovery (new grants are in Lalivero): Iodem formerly
 ///   sees Babi's ship scuttled off the coast and gives Isaac the orb to use on
 ///   it (FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER, FLAG_SAW_SHIP_AT_IDEJIMA), and
 ///   calls him back if he walks into the cave again. Used on the wreck
@@ -175,7 +175,6 @@ static void WorldMap_SailToKraken(void);
 static void WorldMap_SailUntilLandSighted(void);
 static void WorldMap_SailIntoTolbi(void);
 static void WorldMap_StepDownFromBunzasWagon(void);
-static void WorldMap_RunBlackOrbEvent(void);
 static void WorldMap_BlockGatewayCaveExit(s32 actorId);
 static void WorldMap_IodemCallsIsaacBack(void);
 static void WorldMap_ShowEndingEvent(void);
@@ -1052,6 +1051,14 @@ static void WorldMap_ReturnToTolbiShip(void) {
 /// left (FLAG_WORLD_MAP_STORM_FRAMES_LEFT). WORLD_MAP_FROM_DEBUG turns
 /// encounters off, and leaving Vale the first time sets FLAG_VALE_PARTY_LEFT
 /// and flag 0x85c, which nothing reads.
+static s32 WorldMap_LegacyBlackOrbPending(void) {
+  return GameFlag_Get(FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER) &&
+      !GameFlag_Get(FLAG_BLACK_ORB_RETURNED) &&
+      !GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_LIT) &&
+      !GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
+      !GameFlag_Get(FLAG_LALIVERO_WHARF_OPEN);
+}
+
 s32 WorldMap_Initialize(void) {
   struct SaveBlock *state = &gSaveBlock;
   s16 *entrance = &state->entrance;
@@ -1071,7 +1078,11 @@ s32 WorldMap_Initialize(void) {
                          VENUS_LIGHTHOUSE_AERIE_AFTER_BEACON_LIT);
   } else if (*entrance == WORLD_MAP_AFTER_BLACK_ORB_DEFEAT) {
     Event_Start();
-    PartyInventory_Discard(ITEM_BLACK_ORB);
+    // A stale legacy restart must not discard the post-Venus Orb.
+    if (!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_LIT) &&
+        !GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
+        !GameFlag_Get(FLAG_LALIVERO_WHARF_OPEN))
+      PartyInventory_Discard(ITEM_BLACK_ORB);
     Import_EventSetExitRequest(WORLD_MAP_TO_ROCK_ROOMS);
   } else {
     GameFlag_Set(FLAG_RETREAT_BLOCKED);
@@ -1100,18 +1111,15 @@ s32 WorldMap_Initialize(void) {
       }
       break;
     case WORLD_MAP_FROM_GATEWAY_CAVE:
-      if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION) != 0) {
-        if (GameFlag_Get(FLAG_BLACK_ORB_RETURNED) == 0 &&
-            GameFlag_Get(FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER) != 0) {
-          gWorldMapIodem = ACTOR_IODEM;
-          Actor_SetPosition(ACTOR_IODEM, PIXELS(6036), PIXELS(3400));
-          Actor_GetById(gWorldMapIodem)->facing =
-              FACING_SOUTHEAST + FACING_STEP;
-          WorldMap_BlockGatewayCaveExit(gWorldMapIodem);
-        }
-      } else if (GameFlag_Get(FLAG_BLACK_ORB_RETURNED) == 0 &&
-                 GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN) == 0) {
-        WorldMap_RunBlackOrbEvent();
+      // Iodem now gives the Orb in post-Venus Lalivero. Never start the
+      // old Idejima precursor. Only resume an already-started pre-Venus save.
+      if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION) != 0 &&
+          WorldMap_LegacyBlackOrbPending()) {
+        gWorldMapIodem = ACTOR_IODEM;
+        Actor_SetPosition(ACTOR_IODEM, PIXELS(6036), PIXELS(3400));
+        Actor_GetById(gWorldMapIodem)->facing =
+            FACING_SOUTHEAST + FACING_STEP;
+        WorldMap_BlockGatewayCaveExit(gWorldMapIodem);
       }
       break;
     case WORLD_MAP_FROM_WEST_LUNPA_CAVE:
@@ -2082,99 +2090,12 @@ static void WorldMap_StepDownFromBunzasWagon(void) {
   Event_End();
 }
 
-/// Out of Gateway Cave: Iodem sees Babi's ship scuttled off the coast, gives
-/// Isaac the Black Orb and prompts him to use it on the ship. Called by
-/// WorldMap_Initialize at WORLD_MAP_FROM_GATEWAY_CAVE until the Black Orb is
-/// handed back and before the wounded soldiers are seen in Lalivero
-/// (FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN). Sets
-/// FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER and FLAG_SAW_SHIP_AT_IDEJIMA, and turns
-/// Gateway Cave's exit into WorldMap_IodemCallsIsaacBack.
-static void WorldMap_RunBlackOrbEvent(void) {
-  struct Actor *leader;
-
-  Event_Start();
-  gWorldMapIodem = ACTOR_IODEM;
-  WorldMap_BlockGatewayCaveExit(ACTOR_IODEM);
-  Event_StartScreenTransition();
-  Event_WaitTransitionFrames();
-  WorldMap_Freeze();
-  leader = Actor_GetById(ACTOR_PARTY_LEADER);
-  if (leader != NULL) {
-    Import_ActorSetPosition(gWorldMapIodem, leader->x.fixed, leader->z.fixed);
-  }
-  Actor_SetSpeed(gWorldMapIodem, PIXELS(8) / 5, PIXELS(4) / 5);
-  Actor_WalkToAndWait(gWorldMapIodem, 5992, 3448);
-  Actor_ArmCallback(gWorldMapIodem, FACING_EAST, 20);
-  FieldEffect_SpawnAttached(gWorldMapIodem, EMOTE_IN_FRONT | EMOTE_EXCLAMATION,
-                            60);
-  Actor_StartRepeatedMotion(gWorldMapIodem, 2);
-  Event_SetMessageId(MsgWorldMapLook);
-  Event_ShowMessageThenWait(gWorldMapIodem | SPEAKER_PORTRAIT_LEFT, 0, 10);
-  Actor_ArmCallback(ACTOR_PARTY_LEADER, FACING_EAST, 0);
-  WorldMap_Unfreeze();
-  FieldEffect_ScheduleRatioTransition(7 * Q16_ONE / 5, 10);
-  FieldCamera_SetSpeedParameters(PIXELS(8), PIXELS(1));
-  FieldCamera_MoveWithinMapBounds(PIXELS(6024), -1, PIXELS(3432), 1);
-  FieldCamera_WaitForArrival();
-  Event_WaitFrames(40);
-  WorldMap_Freeze();
-  FieldEffect_SetAttached(gWorldMapIodem,
-                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
-  Event_WaitFrames(60);
-  Actor_RunRepeatedMotion(gWorldMapIodem, 1);
-  Event_ShowMessageThenWait(
-      gWorldMapIodem | SPEAKER_PORTRAIT_LEFT | SPEAKER_PORTRAIT_RIGHT, 0, 40);
-  Actor_WalkToAndWait(gWorldMapIodem, 5992, 3400);
-  Actor_SetPositionAndReset(gWorldMapIodem, 6036, 3400);
-  Actor_ArmCallback(gWorldMapIodem, FACING_SOUTHEAST + FACING_STEP, 20);
-  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(4) / 5, PIXELS(2) / 5);
-  Actor_SetScript(ACTOR_PARTY_LEADER, gBlackOrbLeaderScript);
-  Event_WaitFrames(20);
-  Actor_RunRepeatedMotion(gWorldMapIodem, 1);
-  Event_ShowMessageThenWait(gWorldMapIodem, 0, 10);
-  while (Actor_GetById(ACTOR_PARTY_LEADER)->timer == 0) {
-    WaitFrames(1);
-  }
-  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 20);
-  FieldEffect_SpawnAttached(gWorldMapIodem, EMOTE_IN_FRONT | EMOTE_LIGHT_BULB,
-                            0);
-  Actor_RunRepeatedMotion(gWorldMapIodem, 2);
-  Event_ShowMessageThenWait(gWorldMapIodem, 0, 10);
-  Actor_ArmCallback(gWorldMapIodem, FACING_WEST, 10);
-  Event_ShowMessageAndWait(gWorldMapIodem, 0);
-  Actor_ArmCallback(ACTOR_PARTY_LEADER, FACING_EAST, 20);
-  Actor_GetById(gWorldMapIodem)->steeringFlags &= ~ACTOR_FACES_MOTION;
-  Actor_WalkToAndWait(gWorldMapIodem, 6028, 3400);
-  Event_WaitFrames(1);
-  Actor_GetById(gWorldMapIodem)->steeringFlags |= ACTOR_FACES_MOTION;
-  Event_WaitFrames(20);
-  Actor_GetById(gWorldMapIodem)->steeringFlags &= ~ACTOR_FACES_MOTION;
-  Actor_SetPositionAndReset(gWorldMapIodem, 6036, 3400);
-  Event_WaitFrames(1);
-  Actor_GetById(gWorldMapIodem)->steeringFlags |= ACTOR_FACES_MOTION;
-  ItemDisplay_ShowItem(ITEM_BLACK_ORB, 3);
-  PartyInventory_GiveItem(ITEM_BLACK_ORB, 0);
-  Actor_RunRepeatedMotion(gWorldMapIodem, 1);
-  Event_SetMessageId(MsgWorldMapNowUseOnShip);
-  Event_ShowMessageThenWait(gWorldMapIodem, 0, 10);
-  Actor_ArmCallback(gWorldMapIodem, FACING_SOUTHEAST + FACING_STEP, 0);
-  WorldMap_Unfreeze();
-  FieldEffect_ScheduleRatioTransition(Q16_ONE, 10);
-  Event_WaitFrames(20);
-  GameFlag_Set(FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER);
-  GameFlag_Set(FLAG_SAW_SHIP_AT_IDEJIMA);
-  gSaveBlock.restartScene = (s32)&SceneId_WorldMap;
-  gSaveBlock.restartEntrance = WORLD_MAP_AFTER_BLACK_ORB_DEFEAT;
-  Event_End();
-}
-
 /// Turns Gateway Cave's exit (the subject of ACTOR_TO_GATEWAY_CAVE's
 /// STEP_TRIGGER_AREA) into a step trigger that runs
 /// WorldMap_IodemCallsIsaacBack, and stands Iodem (ACTOR_IODEM, whose
 /// actor template row it finds by his sprite) at pixel (6036, 3400); the
-/// actor given is not used. Called by WorldMap_RunBlackOrbEvent, and by
-/// WorldMap_Initialize when the party returns to WORLD_MAP_FROM_GATEWAY_CAVE
-/// with the orb still to use.
+/// actor given is not used. Called only by WorldMap_Initialize to recover
+/// an already-started legacy pre-Venus save.
 static void WorldMap_BlockGatewayCaveExit(s32 actorId) {
   s32 i;
 
@@ -2222,6 +2143,7 @@ static void WorldMap_RestoreGatewayCaveExit(void) {
 /// its use. "Now use it... on the ship."
 /// Reached by talking to ACTOR_IODEM, or by Mind Read on him.
 static void WorldMap_TalkAboutBlackOrb(void) {
+  if (!WorldMap_LegacyBlackOrbPending()) return;
   Event_Start();
   Actor_FaceActor(ACTOR_IODEM, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWorldMapNowUseOnShip);
@@ -2236,6 +2158,10 @@ static void WorldMap_TalkAboutBlackOrb(void) {
 /// Reached by touching Gateway Cave while WorldMap_BlockGatewayCaveExit has
 /// made it a step trigger.
 static void WorldMap_IodemCallsIsaacBack(void) {
+  if (!WorldMap_LegacyBlackOrbPending()) {
+    WorldMap_RestoreGatewayCaveExit();
+    return;
+  }
   Event_Start();
   WorldMap_Freeze();
   Event_SetMessageId(MsgWorldMapIsaacWhereGoingSaidUse);
@@ -2258,7 +2184,7 @@ static void WorldMap_SearchShipwreck(void) {
   WorldMap_Freeze();
 #endif
   FieldMessage_Show(MsgWorldMapWreckageShipScuttledOffCoast, 1);
-  if (GameFlag_Get(FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER) != 0) {
+  if (WorldMap_LegacyBlackOrbPending()) {
     gFieldWork->fieldMenu = 1;
   }
 #if !TBS_PATCH_3
@@ -2280,6 +2206,7 @@ static void WorldMap_UseBlackOrb(void) {
   struct Sprite *sprite;
   u8 *buffer;
 
+  if (!WorldMap_LegacyBlackOrbPending()) return;
   leader = Actor_Get(ACTOR_PARTY_LEADER);
   Event_Start();
   WorldMap_Unfreeze();
@@ -4303,10 +4230,10 @@ struct Trigger gWorldTriggers[] = {
     { TRIGGER_STEP, MB_WORLD_MAP_CORONA, FLAG_DJINNI(DJINNI_CORONA), EVENT(WorldMap_MeetCorona) },
     { TRIGGER_STEP, MB_WORLD_MAP_HAIL, FLAG_DJINNI(DJINNI_HAIL), EVENT(WorldMap_MeetHail) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_WORLD_MAP_SHIPWRECK, CONDITION_ALWAYS, EVENT(WorldMap_SearchShipwreck) },
-    { USE_ITEM(ITEM_BLACK_ORB), MB_WORLD_MAP_SHIPWRECK, FLAG_BLACK_ORB_RETURNED, EVENT(WorldMap_UseBlackOrb) },
+    { USE_ITEM(ITEM_BLACK_ORB), MB_WORLD_MAP_SHIPWRECK, IF_FLAG_SET(FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER), EVENT(WorldMap_UseBlackOrb) },
     { EXAMINE_TRIGGER(EXAMINE_GROUND), MB_WORLD_MAP_TURTLE_BOOTS, FLAG_WORLD_MAP_TURTLE_BOOTS, FIND_ITEM(ITEM_TURTLE_BOOTS) },
-    { TRIGGER_TALK, ACTOR_IODEM, CONDITION_ALWAYS, EVENT(WorldMap_TalkAboutBlackOrb) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 0x400 | ACTOR_IODEM, CONDITION_ALWAYS, EVENT(WorldMap_TalkAboutBlackOrb) },
+    { TRIGGER_TALK, ACTOR_IODEM, IF_FLAG_SET(FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER), EVENT(WorldMap_TalkAboutBlackOrb) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 0x400 | ACTOR_IODEM, IF_FLAG_SET(FLAG_WORLD_MAP_BLACK_ORB_HANDED_OVER), EVENT(WorldMap_TalkAboutBlackOrb) },
     { TRIGGER_EXIT, WORLD_MAP_TO_MOGALL_FOREST_SIGN, CONDITION_ALWAYS, WORLD_MAP_TO_MOGALL_FOREST_SIGN },
     { TRIGGER_EXIT, WORLD_MAP_TO_ALPINE_CROSSING_EAST, CONDITION_ALWAYS, WORLD_MAP_TO_ALPINE_CROSSING_EAST },
     { TRIGGER_EXIT, WORLD_MAP_TO_ALPINE_CROSSING_NORTH, CONDITION_ALWAYS, WORLD_MAP_TO_ALPINE_CROSSING_NORTH },

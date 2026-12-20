@@ -1231,13 +1231,15 @@ static void SolSanctumLunaSolRooms_MenardiDuelBegins(void) {
   Event_Start();
   leader = Actor_GetById(ACTOR_PARTY_LEADER);
   if (leader != 0) {
-    // Stand a full body's length north of wherever the leader searched, so the
-    // two sprites never overlap.
-    Import_ActorSetPosition(ACTOR_DUEL_MENARDI, leader->x.fixed - PIXELS(4),
-                            leader->z.fixed - PIXELS(32));
+    // If the search began on the symbol itself, stand on the documented
+    // south entrance tile before bringing Menardi onto the open floor.
+    if (leader->x.part.pixel >= 256 && leader->x.part.pixel <= 304 &&
+        leader->z.part.pixel >= 96 && leader->z.part.pixel <= 144)
+      Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 288, 157);
+    Import_ActorSetPosition(ACTOR_DUEL_MENARDI, PIXELS(280), PIXELS(120));
   }
-  Actor_FaceDirection(ACTOR_DUEL_MENARDI, FACING_SOUTH, 0);
-  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+  Actor_FaceActor(ACTOR_DUEL_MENARDI, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DUEL_MENARDI, 0);
   Import_ActorSetAnimation(ACTOR_DUEL_MENARDI, ANIM_STAND);
   Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
   Event_WaitFrames(40);

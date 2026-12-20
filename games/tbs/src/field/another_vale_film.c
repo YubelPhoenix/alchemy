@@ -1192,7 +1192,8 @@ static s32 Film_Sky(s32 out) {
     Film_WatchFire(f, motionFrame, scroll, out, !out && page >= 0 && page < WATCH_PAGE_COUNT);
     Film_RoofSparks(motionFrame, centre, scroll, out);
     k = out ? Film_Fade(f, frames, 40, 44) : Film_Fade(f, frames, 16, 18);
-    if (Film_Show((out ? f < 300 : f >= 300) ? WHITE : 0, k))
+    /* The Watch exits to a black field reload; only the aftermath opens white. */
+    if (Film_Show((out && f < 300) ? WHITE : 0, k))
       return 1;
     if (!out && f == WATCH_TEXT_FRAME && page >= 0 && page < WATCH_PAGE_COUNT) {
       /* Publish the text after VBlank; hold the camera, not the live sky.

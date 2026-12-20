@@ -7,8 +7,7 @@ Two extra grouped items preserve already required later Vale return and Ossuary 
 ## Verification is not acceptance
 A checked `[S]` or `[D]` item is **diagnostic verification**: the mechanic works from a declared start on a named ROM.
 **Formal acceptance** is per assignment: every item green, including its `[N]` natural run and `[R]` author review,
-and the author's signature. Accepted so far: Sol Sanctum and Vault (Dec 8, 2026); every other assignment is open,
-however many of its items are checked.
+and the author's signature. Sol Sanctum and Vault were accepted on Dec 8, 2026; R662 reopens both for regression verification and renewed author sign-off. Historical evidence remains intact.
 
 ## Shared rules
 - Finite agreed checklist; all items green and author signs before assignment accepted. New ideas backlog only; real regression reopens with documented reason.
@@ -36,24 +35,28 @@ Remaining checklist (including newly resolved items):
 
 Previously evidenced:
 - Pass393–394 diagnostic Menardi duel pattern/victory/return/Star Room; guarded Kraden responsibility and restricted-access text.
+- Historical approval retained (superseded for current regression acceptance): Author approval, Dec 8 2026: I approve Sol Sanctum for assignment closure. Mark it complete and continue.
 
 Remaining checklist (including newly resolved items):
 - [x] `sol-01` [N] Solve seal puzzle from earned Sol checkpoint. — passed; evidence: 1369, 1367, 1364, 1366, 1372, 1379, 1371, 1394, 1397, 1395, 1398, 1380, 1403, 1382, 1393, 1370, 1401, 1389, 1391, 1400
-- [x] `sol-02` [N] Win Menardi duel with earned party. — passed; evidence: 1429
-- [x] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — passed; evidence: 1454, 1456, 1457
+- [ ] `sol-02` [N] Win Menardi duel with earned party. — open; evidence: 1429
+- [ ] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — open; evidence: 1454, 1456, 1457
 - [x] `sol-04` [N] Leave Sol to adult Vale and keep native checkpoint. — passed; evidence: 1439, 1452, 1434, 1420, 1428, 1408, 1411, 1448
-- [x] `sol-05` [R] Approve Sol Sanctum presentation and gameplay. — passed; evidence: docs/acceptance/sol-author-approval.md
+- [ ] `sol-05` [R] Approve Sol Sanctum presentation and gameplay. — awaiting_author; evidence: docs/acceptance/sol-author-approval.md
+- [ ] `sol-act1-regression` [D] Reproduce and correct Menardi/Felix placement and chronological Star Room/eruption staging; verify no pursuit-gap leak. — open; evidence: pending
 
 ## vault
 
 Previously evidenced:
 - Pass457 diagnostic Move, prepared/unprepared thieves victory, jail/110 coins; mayor wife/festival Mind Read; registered dialogue guards.
+- Historical approval retained (superseded for current regression acceptance): Author approval, Dec 8 2026: I approve Vault for assignment closure. Mark it complete and continue.
 
 Remaining checklist (including newly resolved items):
-- [x] `vault-01` [D] Native readback of remaining registered revised Vault lines. — passed; evidence: 1506, 1507, 1508, 1510, 1511, 1512, 1513, 1514, 1515, 1516, 1517, 1518, 1519, 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1531, 1534, 1535, 1536, 1537, 1539, 1540, 1541, 1542, 1543, docs/acceptance/vault-dialogue-readbacks.json
+- [ ] `vault-01` [D] Native readback of remaining registered revised Vault lines. — open; evidence: 1506, 1507, 1508, 1510, 1511, 1512, 1513, 1514, 1515, 1516, 1517, 1518, 1519, 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1531, 1534, 1535, 1536, 1537, 1539, 1540, 1541, 1542, 1543, docs/acceptance/vault-dialogue-readbacks.json
 - [x] `vault-02` [D] Resolve Smoke Bomb retry: full-bag refusal, discard and retry, exactly one bomb, persisted. — passed; evidence: 1337, 1339
 - [x] `vault-03` [N] Natural arrival and thieves sequence in campaign order. — passed; evidence: 1473, 1464, 1471, 1472, 1459, 1462, 1460, 1491, 1490, 1486, 1489, 1477, 1487, 1492, 1481, 1484, 1502
-- [x] `vault-04` [R] Approve Vault and fight. — passed; evidence: docs/acceptance/vault-author-approval.md
+- [ ] `vault-04` [R] Approve Vault and fight. — awaiting_author; evidence: docs/acceptance/vault-author-approval.md
+- [ ] `vault-act1-regression` [D] Reproduce Sarah victory/defeat/retry return positions, no overlap and no railing/wall collision. — open; evidence: pending
 
 ## tret
 

@@ -850,10 +850,9 @@ static void SolSanctumEntrance_IntroduceSanctum(void) {
   Actor_FaceDirection(ACTOR_KRADEN, FACING_SOUTH + FACING_STEP, 40);
   Actor_FaceDirection(ACTOR_KRADEN, FACING_SOUTHEAST + FACING_STEP, 20);
   Actor_Jump(ACTOR_KRADEN, 4, 20);
-  // Kraden: "This is your first time here, right?" Yes: "Take a good look at
-  // it." No: "I doubt that..."
+  // Kraden already knows the group has not been permitted to enter.
   Event_SetMessageId(MsgSolSanctumKradenFirstTimeAtSol);
-  Event_AskYesNo(SPEAKER_WINDOW_ABOVE | ACTOR_KRADEN, 0);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | ACTOR_KRADEN, 0);
   Event_WaitFrames(20);
   FieldCamera_MoveTo(PIXELS(1224), -1, PIXELS(148), 1);
   Import_ActorSetAnimation(ACTOR_GARET, ANIM_WALK);

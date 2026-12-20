@@ -650,10 +650,10 @@ static void LamakanDesert_AshJennaFinale(void) {
 static void LamakanDesert_AshJennaWatches(void) {
   Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_ASH_JENNA, SPRITE_COLOR_NORMAL);
   if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
-  Event_SetMessageId(MsgWeyardEarlyAshRecall);
-  LamakanDesert_AshJennaSays();
-  Event_SetMessageId(MsgWeyardEarlyAshRecallIsaac);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgAshLamakanEarlyRecall);
+    LamakanDesert_AshJennaSays();
+    Event_SetMessageId(MsgAshLamakanEarlyRecallIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   } else {
     Event_SetMessageId(MsgDarkLamakanJennaWatch);
     LamakanDesert_AshJennaSays();
