@@ -1,5 +1,5 @@
 02418	message	The Psynergy Stone...\nit's simply gone.{end_wait}
-04051	MsgSolSanctumKradenFirstTimeAtSol	This is the entrance to\nSol Sanctum. This is your\nfirst time here, right?{end_now}
+04051	MsgSolSanctumKradenFirstTimeAtSol	So this is Sol Sanctum.\nEven I have never been\npermitted inside.{end_wait}
 04052	message	Look at the stonework.\nIt's older than Vale.{end_wait}
 04053	message	I doubt that. Few people\nhave ever been allowed\ninside.{end_wait}
 04054	MsgSolSanctumWrongKraden	Kraden? You've gone quiet.\nWhat is it?{end_wait}
@@ -148,7 +148,7 @@
 04197	message	Let us get them.\nThat ledge isn't safe.{end_wait}
 04198	message	Oh, I couldn't...{pause_20_skippable}\nWould you mind?{end_wait}
 04199	message	He'll do it. Right,\n{protagonist_name}?{end_now}
-04200	MsgSolSanctumJennaWontYouPlease	Don't make me ask twice.{pause_20_skippable}\nWill you do it or not?{end_now}
+04200	MsgSolSanctumJennaWontYouPlease	Please, {protagonist_name}?\nKraden can't reach them\nsafely on his own.{end_now}
 04201	MsgSolSanctumJennaThankYou	Good. Thank you.{end_wait}
 04202	message	Take this, {protagonist_name}.\nYou'll need it.{end_wait}
 04203	message	{argument_actor_name:1} took the\nMythril Bags.{end_wait}

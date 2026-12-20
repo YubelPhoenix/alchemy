@@ -125,7 +125,7 @@ N621	MsgDarkRiftPre083	I don't expect you to.{end_wait}
 N622	MsgDarkRiftPre084	Forgive me, my lady...{end_wait}
 N623	MsgDarkRiftPre085	Quiet, Heart.\nYou've done enough.{end_wait}
 N624	MsgDarkRiftPre086	...Yes.{end_wait}
-N625	MsgDarkRiftPre087	Mia, we'll have to\nleave that for now.{end_wait}
+N625	MsgDarkRiftPre087	{actor_name:4}, we'll have to\nleave that for now.{end_wait}
 N626	MsgDarkRiftPre088	Our families are in Vale.\nWe can't let this spread.{end_wait}
 N627	MsgDarkRiftPre089	I still have something\nto find. I need a way\nto reach it.{end_wait}
 N628	MsgDarkRiftPre090	Not at Vale's expense.{end_wait}
@@ -172,7 +172,7 @@ N668	MsgDarkRiftSeal008	The light isn't reacting.{end_wait}
 N669	MsgDarkRiftSeal009	The flow has stopped.\nThe room is still here.{end_wait}
 N670	MsgDarkRiftSeal010	Then the breach is closed.\nIt shouldn't spread.{end_wait}
 N671	MsgDarkRiftSeal011	I still can't stop\nthinking about Alex\nand Kraden.{end_wait}
-N672	MsgDarkRiftSeal012	I know, Mia.{end_wait}
+N672	MsgDarkRiftSeal012	I know, {actor_name:4}.{end_wait}
 N673	MsgDarkRiftSeal013	She spoke of him as if\nall that had happened.{end_wait}
 N674	MsgDarkRiftSeal014	It may have happened\nin her world.{end_wait}
 N675	MsgDarkRiftSeal015	We'll find Kraden.\nMaybe he can help us\nmake sense of all this.{end_wait}
