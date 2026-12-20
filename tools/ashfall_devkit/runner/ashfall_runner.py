@@ -185,8 +185,7 @@ class Run:
             # "party": all eight characters (struct Unit, 0x14c bytes each), so PartyInventory_HasSpace is 0 for any party.
             for u in range(8 if st['fill_inventory'] == 'party' else 1):
                 for k in range(15): struct.pack_into('<H', b, sb + 0x2c0 + 0x14c * u + 0xd8 + 2 * k, 0xb4)
-        if 'injure' in st:
-            i = st['injure']; u = sb + 0x2c0; struct.pack_into('<hh', b, u + 0x14, i.get('gauge_hp', 0x1800), i.get('gauge_pp', 0x1000)); struct.pack_into('<hh', b, u + 0x38, i['hp'], i['pp'])
+        sp.diagnostic_battle_seed(b, st)
         stamp = sp.rom_build_stamp(s.rom.read_bytes(), s.sym['Resource_BuildStamp'])
         old_stamp = sp.stamp_diagnostic_buffer(b, stamp)
         s.rep['diagnostic_build_stamp'] = dict(previous=hex(old_stamp), target=hex(stamp), scope='generated fixture only')
