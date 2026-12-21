@@ -164,6 +164,12 @@ class Canvas:
         if 0 <= x < W and 0 <= y < H:
             self.cells[2][y][x] = self.merge(words, self.cells[2][y][x])
 
+    def behind_actor(self, x, y):
+        """Keep the composed pixels but give the actor priority over low art."""
+        if 0 <= x < W and 0 <= y < H:
+            self.cells[1][y][x] = self.merge(self.cells[2][y][x], self.cells[1][y][x])
+            self.cells[2][y][x] = (0, 0, 0, 0)
+
     def solid(self, x, y):
         self.blocked.add((x, ground_row(x, y)))
 
@@ -386,6 +392,19 @@ def build():
     cave = (cx, cy + 1 + C // 2); cv.blocked.discard(cave); cv.shape[cave] = (0, C, 0, 0)
     dress_cave(cv, cx - 1, cy)
     footprints = {}
+    # The crop rectangle contains transparent roof margins and even neighbouring
+    # donor decorations. Those are not part of a house's collision footprint.
+    def house_cell_solid(name, sx, sy):
+        if name == 'meeting_house':
+            return True  # this building is carved into the solid cliff
+        if name == 'inn' and (sx, sy) in ((20, 20), (21, 20)):
+            return False  # isolated neighbour decoration at the western eave
+        for li in (1, 2):
+            for word in metatile(village, li, sx, sy):
+                if word and any(viewer.tile_pixels(
+                        village['art'], village['header'][7 + li] * 512 + (word & 1023), word)):
+                    return True
+        return False
     for name, ((sx, sy, w, h), (dx, dy), door) in BUILDINGS.items():
         footprints[name] = [dx, dy, w, h]
         for yy in range(h):
@@ -400,7 +419,7 @@ def build():
                     cv.cells[1][y][x] = (0, 0, 0, 0)
                 if cell == (9, 21) or cell == (10, 21):                # the weapon shop's sign: its roof is whole behind it
                     cv.cells[2][y][x] = (0, 0, 0, 0)
-                if level(x, y)[1] == 'ground':
+                if level(x, y)[1] == 'ground' and house_cell_solid(name, *cell):
                     cv.solid(x, y)
     # Open only the recessed door threshold, not the adjacent wall cells.
     for threshold in door_thresholds().values():
@@ -501,15 +520,20 @@ def build():
         for k in range(len(kinds)):
             if plant(n + k, tx, ty):
                 n += k + 1; break
-    # The collision threshold is in actor space, but the art is in screen
-    # space. Move threshold/approach art behind the player without deleting
-    # any pixels from the roof row above.
+    # An actor's head extends into the cell north of the projected feet.
+    # Clear the eave over the recessed threshold as well as the front approach.
     for x, gz in door_thresholds().values():
         for z in (gz, gz + 1):
             h = cv.shape[x, z][1]
             y = z - h // 2
-            cv.cells[1][y][x] = cv.merge(cv.cells[2][y][x], cv.cells[1][y][x])
-            cv.cells[2][y][x] = (0, 0, 0, 0)
+            for head_row in (y - 1, y):
+                cv.behind_actor(x, head_row)
+    # The top landing and lip are part of the same stair flight. The imported
+    # cliff edge must not obscure the head of a climber on the first tread.
+    for x, lip, _, _ in STAIRS:
+        for c in (0, 1):
+            for y in (lip - 1, lip):
+                cv.behind_actor(x + c, y)
     comp.finalize()
     reach = flood(cv.blocked)
     return cv, dict(size=[W, H], evidence='STATIC', status='blockout for author approval; live map unchanged', report=comp.report(), reachable_cells=len(reach),

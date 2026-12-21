@@ -1,0 +1,298 @@
+{
+  "base_commit": "e8629a53aa40bd19f3b2dbd1a7b4879a6498702a",
+  "scope": "Source and regenerated map; seeded diagnostics on recovered older source with current map and Northroad files. Not exact branch native verification or author acceptance.",
+  "static": {
+    "base_reachable": 968,
+    "candidate_reachable": 997,
+    "opened_actor_cells": [
+      [
+        31,
+        11
+      ],
+      [
+        32,
+        11
+      ],
+      [
+        35,
+        11
+      ],
+      [
+        35,
+        12
+      ],
+      [
+        35,
+        13
+      ],
+      [
+        35,
+        14
+      ],
+      [
+        35,
+        15
+      ],
+      [
+        30,
+        19
+      ],
+      [
+        31,
+        19
+      ],
+      [
+        32,
+        19
+      ],
+      [
+        35,
+        19
+      ],
+      [
+        29,
+        20
+      ],
+      [
+        30,
+        20
+      ],
+      [
+        35,
+        20
+      ],
+      [
+        35,
+        21
+      ],
+      [
+        8,
+        22
+      ],
+      [
+        35,
+        22
+      ],
+      [
+        34,
+        24
+      ],
+      [
+        35,
+        24
+      ],
+      [
+        4,
+        25
+      ],
+      [
+        5,
+        25
+      ],
+      [
+        8,
+        25
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        30,
+        29
+      ],
+      [
+        33,
+        29
+      ],
+      [
+        33,
+        30
+      ],
+      [
+        33,
+        31
+      ],
+      [
+        33,
+        32
+      ],
+      [
+        33,
+        33
+      ]
+    ],
+    "unreached": [],
+    "targets": 20,
+    "tree_count": 43,
+    "composited_image_identical": true,
+    "shapes_unchanged": true,
+    "bitmap_matches": true,
+    "unittest_pass": 4,
+    "ashcol_before": 270,
+    "ashcol_after": 267,
+    "probable_before": 124,
+    "probable_after": 125
+  },
+  "native": {
+    "candidate_rom_sha256": "5e4fbb4bd88c525ad24da54cee4a54547899cb6cf3f465623dafaf148f076a77",
+    "baseline_rom_sha256": "ce4e19f507df7b7c5cf0a6413dc5b5e0ae7e9bf817c8ce24959980e5ddf9887f",
+    "runs": [
+      {
+        "name": "eastern-home-east-margin",
+        "candidate": true,
+        "baseline": false,
+        "baseline_error": "walk_to did not reach (536,472) within 5: (564.8,470.9)",
+        "final_state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 643,
+          "x": 539.0227813720703,
+          "y": 32.0,
+          "z": 472.0,
+          "facing": 32768,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      {
+        "name": "eastern-home-east-strip",
+        "candidate": true,
+        "baseline": false,
+        "baseline_error": "expect: pos (176,840) not within 5 of (536,472)",
+        "final_state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 704,
+          "x": 536.0,
+          "y": 32.0,
+          "z": 532.5908355712891,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      {
+        "name": "inn-eave",
+        "candidate": true,
+        "baseline": true,
+        "baseline_error": null,
+        "final_state": {
+          "flags": {},
+          "scene": 277,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 691,
+          "x": 120.0,
+          "y": 0.0,
+          "z": 168.0,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      {
+        "name": "inn-west-margin",
+        "candidate": true,
+        "baseline": false,
+        "baseline_error": "walk_to did not reach (472,328) within 5: (460.5,320.2)",
+        "final_state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 643,
+          "x": 468.9770965576172,
+          "y": 64.0,
+          "z": 328.0,
+          "facing": 0,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      {
+        "name": "inn-west-return",
+        "candidate": true,
+        "baseline": null,
+        "baseline_error": null,
+        "final_state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 643,
+          "x": 459.0227813720703,
+          "y": 64.0,
+          "z": 328.0,
+          "facing": 32768,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      {
+        "name": "keeper-home-east-strip",
+        "candidate": true,
+        "baseline": false,
+        "baseline_error": "walk_to did not reach (568,200) within 5: (567.2,264.7)",
+        "final_state": {
+          "flags": {},
+          "scene": 275,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 704,
+          "x": 568.0,
+          "y": 96.0,
+          "z": 203.40835571289062,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 599,
+          "ppMax": 112,
+          "hp": 599,
+          "pp": 112,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      }
+    ],
+    "limitations": [
+      "Door and stair foreground cleared in source; inn approach screenshot shows head clear, but baseline approach shot is identical; complete animation visual proof remains open.",
+      "Four direct threshold diagnostic seeds failed on both candidates because entering the event cell changed scene; three stair seed probes were visually identical.",
+      "Full live checkout unavailable; exact source build deferred to official CI."
+    ]
+  }
+}

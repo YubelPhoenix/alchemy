@@ -4,11 +4,11 @@
 
 The single source of assignment status is `docs/ashfall-master-tracker.json`; this page is generated from it. Read this first in a new conversation, and never rebuild status from chats, round reports or old branches.
 
-- Integration checkpoint: `63bf8dde1078e551d0db49fbdfad4f5ffd326878` (2026-12-10)
+- Integration checkpoint: `86e984e79c255efbca4d077e02b9c66be3f76aec` (2026-12-21)
 - Pass: 654
 - Assignments: 72 (72 converted to schema 2, 0 legacy)
 
-## Ashfall staging recovery (not merged)
+## Ashfall staging recovery
 
 Branch: `ashfall-staging`; base: `85f0d081d9146cac6912f1bf104243468c7d0131`. See `docs/ashfall-staging-slices.json` for the precise verification and blockers.
 
@@ -19,10 +19,10 @@ Branch: `ashfall-staging`; base: `85f0d081d9146cac6912f1bf104243468c7d0131`. See
 | 3 | `4a0e6e1df4c2b1fe9ae9c1bd689f914ddc473d63` | committed; partial visual scope | Installed Nythera 967 reachable open cells, 0 asymmetric edges; five native building round trips pass. Incremental build zero warnings/errors. User portrait imported non-dithered; wing-tip idle triplet, battle scale and post-reveal conversation updated. Handcrafted arrays not recovered; all-facing art, other town roof/camera, interior scenery and residual 124 probable Ashcol candidates require review. |
 | 4 | `6f90732c1baa8a288682dc629995cf672ec06ea2` | QA scanner and status reconciliation; scoped checks only | 3 focused unittest tests passed; full pytest suite blocked (pytest not installed). 53 mapped routes, 51 static pass, two Port Veylan routes need review. 14 contraction and 49 headcount candidates; unresolved source speakers retained; no release acceptance. Reflowed 10983/10994 to the existing two-line battle-window contract, retained rename-safe tokens, and verified all 8528 source contracts plus 6991 catalogue rows. |
 
-Not merged to main; no natural or author visual acceptance inferred.
+Integrated into main; official build #84 passed at 86e984e7. No natural or author visual acceptance inferred.
 
-Pre-merge: independent review fixes staged; full visual acceptance remains open.
-Follow-up to 76d1be7f: corrected 1 verified dry-bank cell (16,23), 968 reachable cells, 16/16 strict targets, tree and shrine bases behind actors, doorway approach artwork moved behind without deleting eaves. Native seeded five house round trips, dry bank and waterfall flank both directions, reveal east-facing/voice 268, both duel branches pass. Overworld wing-tip phase edits use existing three-direction groups (side mirrored); battle and portrait untouched. Clean English build exit 0; 101 total warning lines, three requested custom warning sites absent. 4 dialogue records validated 26x3 and unchanged IDs. QA 5 focused tests pass, 10 contraction and 37 headcount candidates, 854 unresolved spine rows, 53 static doorway passes, one priority candidate (Parish Shelter). Elevation-aware Ashcol rerun 137 heuristic/probable findings, not wholesale fixed; remaining visual, boundary and natural route acceptance open. No merge. All perimeter cells source-verified; representative west/east/south mGBA boundary probes pass (not exhaustive); intentional registry record does not waive findings. Collision suite 47/48 pass, one existing Alderwatch approved-text style test reports T8 on two unchanged messages. No change to approved dialogue outside four requested IDs.
+Integration review: independent review fixes integrated; full visual acceptance remains open.
+Follow-up to 76d1be7f: corrected 1 verified dry-bank cell (16,23), 968 reachable cells, 16/16 strict targets, tree and shrine bases behind actors, doorway approach artwork moved behind without deleting eaves. Native seeded five house round trips, dry bank and waterfall flank both directions, reveal east-facing/voice 268, both duel branches pass. Overworld wing-tip phase edits use existing three-direction groups (side mirrored); battle and portrait untouched. Clean English build exit 0; 101 total warning lines, three requested custom warning sites absent. 4 dialogue records validated 26x3 and unchanged IDs. QA 5 focused tests pass, 10 contraction and 37 headcount candidates, 854 unresolved spine rows, 53 static doorway passes, one priority candidate (Parish Shelter). Elevation-aware Ashcol rerun 137 heuristic/probable findings, not wholesale fixed; remaining visual, boundary and natural route acceptance open. Historical pre-merge evidence. All perimeter cells source-verified; representative west/east/south mGBA boundary probes pass (not exhaustive); intentional registry record does not waive findings. Collision suite 47/48 pass, one existing Alderwatch approved-text style test reports T8 on two unchanged messages. No change to approved dialogue outside four requested IDs.
 
 ## Five-forge delivery status
 
