@@ -299,3 +299,14 @@ Open `Editor.html` beside `Map.png` for local placement editing; exported JSON m
 ### Active development regression sweep (R651)
 
 Use `python tools/ashfall_devkit/regression_sweep.py --checkpoint FULL_VERIFIED_HEAD --fixture-tree "$PWD" --out /tmp/ashfall-sdk-active --timeout 100` on a clean verified checkout. The explicit full hash must match HEAD exactly. Source/game and fixture identity must remain stable; selected shards do not certify the full suite. Without `--checkpoint` the original historical freeze gate remains. Recover pinned Worldforge/legacy references rather than substituting modified source. See `docs/ashfall-round651-forge-initiative.md`.
+
+### Staging QA scanner
+
+`python tools/ashfall_devkit/narrativeforge.py qa --by-character --out qa.json`
+scans the effective PO for custom dialogue contraction candidates and unverified
+headcounts, exports source-bound character spines using encounter-ledger order
+where available, and checks registered custom town exit pairs and bidirectional
+tile approaches. Unbound speaker/chronology and roof/camera review are explicit,
+not treated as successful native or author acceptance. The checker leaves
+dialogue and maps unchanged. The standalone focused suite is
+`PYTHONPATH=tools/ashfall_devkit python -m unittest test_ashfall_qa`.

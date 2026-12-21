@@ -17,12 +17,12 @@ N413	MsgPartyJoinGaretArrives3	Garet: I'm not starting\nnow!
 N409	MsgPartyJoinMysteryProphecyGaret	???: Your story ends at\nhome,
 N9901	MsgPartyJoinMysteryProphecyGaretContinuation	???: watching others go on.
 N414	MsgPartyJoinGaretCount	Garet: Then I'll make this\nfight count!
-N405	MsgPartyJoinIvanArrives	Ivan: I told you, Isaac.\nWe'd find a way.
-N411	MsgPartyJoinIvanArrives2	Ivan: I could hear you the\nwhole time.
+N405	MsgPartyJoinIvanArrives	{actor_name:3}: Told you.\nWe'd find a way, {actor_name:1}.
+N411	MsgPartyJoinIvanArrives2	{actor_name:3}: I could hear\nyou the whole time.
 N415	MsgPartyJoinMysteryProphecyIvan	???: Soon another will\nreplace you.
 N9902	MsgPartyJoinMysteryProphecyIvanContinuation	???: Can't you foresee it?
-N416	MsgPartyJoinIvanForesee	Ivan: I foresee it. I'll be\nproud of who it is.
-N417	MsgPartyJoinIvanNotToday	Ivan: But that day isn't\ntoday.
+N416	MsgPartyJoinIvanForesee	{actor_name:3}: I foresee it.\nI'll be proud of who it is.
+N417	MsgPartyJoinIvanNotToday	{actor_name:3}: But that day\nisn't today.
 N406	MsgPartyJoinMysteryNotAlone	???: I came to see the\noriginal. Alone.
 N412	MsgPartyJoinMysteryNotAlone2	???: Your healer was right.\nHe was never alone.
 # Isaac's memories in the dark, his friends' own words from earlier: Garet on

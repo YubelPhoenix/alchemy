@@ -60978,7 +60978,7 @@ msgstr "{actor_name:2}: Get away\nfrom him!"
 
 msgctxt "MsgPartyJoinIvanArrives"
 msgid "10983"
-msgstr "{actor_name:3}: I told you,\n{actor_name:1}. We'd find a\nway."
+msgstr "{actor_name:3}: Told you.\nWe'd find a way, {actor_name:1}."
 
 msgctxt "MsgPartyJoinMysteryNotAlone"
 msgid "10984"
@@ -61022,7 +61022,7 @@ msgstr "???: Soon another will\nreplace you."
 
 msgctxt "MsgPartyJoinIvanForesee"
 msgid "10994"
-msgstr "{actor_name:3}: I foresee it.\nI'll be proud of who it\nis."
+msgstr "{actor_name:3}: I foresee it.\nI'll be proud of who it is."
 
 msgctxt "MsgPartyJoinIvanNotToday"
 msgid "10995"

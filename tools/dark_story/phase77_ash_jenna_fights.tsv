@@ -8,5 +8,5 @@ N335	MsgDarkAshGateIsaac	They needed that medicine.\nMove. We need to help\nthos
 N336	MsgDarkAshGateChallenge	I can keep you here.\nEvery moment we fight\nis time they don't have.{page_break}Go on, Isaac.\nLet's see how much\nyour strength is worth.{end_wait}
 N337	MsgDarkAshGateBeaten	You won, Isaac.\nThose guards are\nstill waiting.{page_break}I hope you didn't\ntake too long.{end_wait}
 00655	MsgEnemyName	Ash Jenna
-N338	MsgDarkAshValePunish	Which friend will it be?
-N339	MsgDarkAshValePunished	Look at them, Isaac.\nThey trusted you.
+N338	MsgDarkAshValePunish	Which friend will it be?{end_now}
+N339	MsgDarkAshValePunished	Look at them, {actor_name:1}.\nThey trusted you.{end_wait}

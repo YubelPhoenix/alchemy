@@ -294,6 +294,9 @@ def review(plan, root=ROOT):
 
 
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='qa':
+        from ashfall_qa import main as qa_main
+        return qa_main(sys.argv[2:])
     # Preserve the schema-1/2 contract CLI and add explicit literary subcommands.
     if len(sys.argv)>1 and sys.argv[1]=='pagination':
         from literary.pagination import main as pagination_main

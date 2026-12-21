@@ -8,6 +8,19 @@ The single source of assignment status is `docs/ashfall-master-tracker.json`; th
 - Pass: 654
 - Assignments: 72 (72 converted to schema 2, 0 legacy)
 
+## Ashfall staging recovery (not merged)
+
+Branch: `ashfall-staging`; base: `85f0d081d9146cac6912f1bf104243468c7d0131`. See `docs/ashfall-staging-slices.json` for the precise verification and blockers.
+
+| Slice | Commit | Status | Verification |
+| --- | --- | --- | --- |
+| 1 | `948c356385d3a5959bb38c7db1d8a6d05b34a886` | author approved; catalogue reconciliation in Slice 4 | English compile, layout and story checks; 6991 effective rows verified after Slice 4 reconciliation. |
+| 2 | `0c156cd74ac719ded6177c0687230acba82213c2` | committed; scoped diagnostic pass | Existing Sol Sanctum/Another Vale C staging reviewed. Reveal route and facing fixed; south reveal and both duel branches pass native; all 8528 story contracts and incremental compile pass. Other reveal approaches and native Act 1 first strike not certified. |
+| 3 | `4a0e6e1df4c2b1fe9ae9c1bd689f914ddc473d63` | committed; partial visual scope | Installed Nythera 967 reachable open cells, 0 asymmetric edges; five native building round trips pass. Incremental build zero warnings/errors. User portrait imported non-dithered; wing-tip idle triplet, battle scale and post-reveal conversation updated. Handcrafted arrays not recovered; all-facing art, other town roof/camera, interior scenery and residual 124 probable Ashcol candidates require review. |
+| 4 | `this QA commit` | QA scanner and status reconciliation; scoped checks only | 3 focused unittest tests passed; full pytest suite blocked (pytest not installed). 53 mapped routes, 51 static pass, two Port Veylan routes need review. 14 contraction and 49 headcount candidates; unresolved source speakers retained; no release acceptance. Reflowed 10983/10994 to the existing two-line battle-window contract, retained rename-safe tokens, and verified all 8528 source contracts plus 6991 catalogue rows. |
+
+Not merged to main; no natural or author visual acceptance inferred.
+
 ## Five-forge delivery status
 
 Last contract review: R651. Scoped acceptance is technical only; open follow-ups remain required. See `docs/ashfall-five-forge-completion-register.json` for finite targets and evidence.

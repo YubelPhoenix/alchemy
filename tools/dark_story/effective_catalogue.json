@@ -5,7 +5,7 @@
     "13085": {
       "context": "MsgMoonlightLocalInside6",
       "tsv": "We sing for the missing.\\nDo not join in.{page_break}A door lies by the falls.\\nTake someone who can\\ncommand the cold.{end_wait}",
-      "effective": "We sing for the missing.\\nDo not join in.{page_break}A door lies by the falls.\\nAlign the stone and touch\\nthe control beyond it.{end_wait}"
+      "effective": "We sing for the missing.\\nDon't join in.{page_break}Behind the falls, the\\nwater used to keep a\\nsteady beat. Not lately.{end_wait}"
     },
     "04288": {
       "context": "message",
@@ -228,17 +228,17 @@
     "13108": {
       "context": "MsgMoonlightLaliveroVisitor",
       "tsv": "Another lighthouse?\\nVery well. Show me what\\nmakes you so exceptional.{end_wait}",
-      "effective": "Another lighthouse?\\nShow me something worthy\\nof my attention.{end_wait}"
+      "effective": "Another lighthouse. You\\nreally are determined\\nto get yourself killed.{end_wait}"
     },
     "13109": {
       "context": "MsgMoonlightLaliveroVisitorMind",
       "tsv": "I will not watch him fall.\\nNot from so near.{end_wait}",
-      "effective": "He invites disaster.\\nI refuse to be denied\\nmy answer.{end_wait}"
+      "effective": "If he dies at the top of\\nthat tower, I'll never get\\nmy answer.{end_wait}"
     },
     "13110": {
       "context": "MsgMoonlightLaliveroAfterVisitor",
       "tsv": "So you survived.\\nGood. I would have been\\nterribly disappointed.{end_wait}",
-      "effective": "So you survived.\\nAt last, something to\\njustify my interest.{end_wait}"
+      "effective": "Still alive, and those\\neyes are still burning.\\nGood.{end_wait}"
     },
     "N302": {
       "context": "MsgDarkLaliveroAshSurvival",
@@ -1449,14 +1449,6 @@
         "{actor_name:1}"
       ]
     },
-    "N339": {
-      "context": "MsgDarkAshValePunished",
-      "tsv": "Look at them, Isaac.\\nThey trusted you.",
-      "effective": "Look at them, {actor_name:1}.\\nThey trusted you.",
-      "added_runtime_tokens": [
-        "{actor_name:1}"
-      ]
-    },
     "N345": {
       "context": "MsgDarkSarahVaultBeaten",
       "tsv": "You got inside my reach.\\nNot many manage that.{page_break}I hope our roads cross\\nagain, Isaac. I owe you\\na better match.{end_wait}",
@@ -1519,14 +1511,6 @@
       "effective": "{actor_name:2}: Then I'll make\\nthis fight count!",
       "added_runtime_tokens": [
         "{actor_name:2}"
-      ]
-    },
-    "N405": {
-      "context": "MsgPartyJoinIvanArrives",
-      "tsv": "Ivan: I told you, Isaac.\\nWe'd find a way.",
-      "effective": "Ivan: I told you, {actor_name:1}.\\nWe'd find a way.",
-      "added_runtime_tokens": [
-        "{actor_name:1}"
       ]
     },
     "07057": {
@@ -1918,7 +1902,7 @@
     "13095": {
       "context": "MsgMoonlightVisitorReturnMind",
       "tsv": "Those footsteps again.\\nI knew it was him.{end_wait}",
-      "effective": "That pulse again. I still\\ndon't understand why it\\ncaught my attention.{end_wait}"
+      "effective": "Still staring straight\\nahead, even when he's\\noutmatched.{end_wait}"
     },
     "13112": {
       "context": "MsgNytheraReceiverBlocked",
@@ -2119,6 +2103,101 @@
       "context": "message",
       "tsv": "Don't blame yourself,\\n{actor_name:3}. You couldn't know\\nwhat would happen.{end_wait}",
       "effective": "Don't blame yourself,\\n{actor_name:3}. You couldn't\\nknow what would happen.{end_wait}"
+    },
+    "N228": {
+      "context": "MsgDarkKegareMiaResolves",
+      "tsv": "My Psynergy is mine.\\nSo are the choices I make.\\nYou cannot take those.{end_wait}",
+      "effective": "My Psynergy is mine.\\nSo are the choices I make.\\nYou can't take those.{end_wait}"
+    },
+    "13092": {
+      "context": "MsgMoonlightBilibinVisitor",
+      "tsv": "So this is your world.\\nA rather ordinary place,\\nfor such a curious human.{end_wait}",
+      "effective": "So this is your sunlit\\nworld. No wonder your eyes\\nlook like that.{end_wait}"
+    },
+    "13093": {
+      "context": "MsgMoonlightBilibinVisitorMind",
+      "tsv": "He could have struck back.\\nWhy did he not?{end_wait}",
+      "effective": "He had his sword ready.\\nWhy didn't he swing?{end_wait}"
+    },
+    "13094": {
+      "context": "MsgMoonlightVisitorReturn",
+      "tsv": "Back so soon?\\nI see you have better\\ntaste than your companions.{end_wait}",
+      "effective": "Back again? Either you're\\nbrave or nobody else\\nwill put up with you.{end_wait}"
+    },
+    "13096": {
+      "context": "MsgMoonlightVeylanVisitor",
+      "tsv": "You look dreadful.\\nTake this before you\\nembarrass yourself.{end_wait}",
+      "effective": "You look half-drowned.\\nTake this.{page_break}I'm not watching those\\neyes go dull yet.{end_wait}"
+    },
+    "13097": {
+      "context": "MsgMoonlightVeylanVisitorAfter",
+      "tsv": "Do not make a habit of\\nrequiring my assistance.{end_wait}",
+      "effective": "Don't read anything into\\nit. Dead things are\\nboring to look at.{end_wait}"
+    },
+    "13098": {
+      "context": "MsgMoonlightVeylanVisitorFull",
+      "tsv": "No room? How careless.\\nReturn when you have\\nmade space for it.{end_wait}",
+      "effective": "Your pack's full. Clear\\nsome junk out if you want\\nit.{end_wait}"
+    },
+    "13099": {
+      "context": "MsgMoonlightVeylanVisitorMind",
+      "tsv": "That pulse again.\\nWhy does it intrigue me?{end_wait}",
+      "effective": "He walks straight into\\nevery storm he sees.{end_wait}"
+    },
+    "13100": {
+      "context": "MsgMoonlightTolbiVisitor",
+      "tsv": "Such a din. Is this what\\nhumans call a festival?\\nAt least you are here.{end_wait}",
+      "effective": "All this noise and\\ncrowding just to watch\\nmen hit each other?{page_break}Fascinating.{end_wait}"
+    },
+    "13101": {
+      "context": "MsgMoonlightTolbiVisitorMind",
+      "tsv": "They jostle one another\\nlike insects.{end_wait}",
+      "effective": "Look at them roaring over\\na game.{end_wait}"
+    },
+    "13102": {
+      "context": "MsgMoonlightTolbiFinalsVisitor",
+      "tsv": "They cheer for blood?\\nSurely you can do better\\nthan amuse this rabble.{end_wait}",
+      "effective": "They're cheering for you\\nnow. Let's see how fast\\nthey turn if you lose.{end_wait}"
+    },
+    "13103": {
+      "context": "MsgMoonlightTolbiFinalsVisitorMind",
+      "tsv": "Let them cheer.\\nI want to see what he does.{end_wait}",
+      "effective": "Go on, human. Show me\\nwhat you're really made\\nof.{end_wait}"
+    },
+    "13104": {
+      "context": "MsgMoonlightTolbiAfterVisitor",
+      "tsv": "Not entirely unimpressive.\\nYou seem rather pleased\\nwith yourself.{end_wait}",
+      "effective": "You actually won. Try not\\nto let it go to your\\nhead.{end_wait}"
+    },
+    "13105": {
+      "context": "MsgMoonlightTolbiAfterVisitorMind",
+      "tsv": "How quickly they adore him.\\nDo they even know him?{end_wait}",
+      "effective": "He didn't even gloat.\\nStrange creature.{end_wait}"
+    },
+    "13106": {
+      "context": "MsgMoonlightGateVisitor",
+      "tsv": "You crossed that desert?\\nSuch remarkable persistence\\nfor such a foolish human.{end_wait}",
+      "effective": "You dragged yourself\\nacross that desert after\\nall. Stubborn, aren't you?{end_wait}"
+    },
+    "13107": {
+      "context": "MsgMoonlightGateVisitorMind",
+      "tsv": "He makes such poor choices.\\nYet here I am again.{end_wait}",
+      "effective": "Every bad choice leads him\\nfarther from home. Why\\ndoes he keep going?{end_wait}"
+    },
+    "13111": {
+      "context": "MsgMoonlightLaliveroAfterVisitorMind",
+      "tsv": "Why did I come so far?\\nHe is merely human.{end_wait}",
+      "effective": "He survived that too.\\nWhat are you, human?{end_wait}"
+    },
+    "13143": {
+      "context": "MsgWeyardKegareMiaDefer",
+      "tsv": "We are leaving because\\nwe choose to. I have\\nnothing to prove to you.{end_wait}",
+      "effective": "We're leaving because we\\nwant to. I have nothing\\nto prove to you.{end_wait}"
+    },
+    "10148": {
+      "context": "message",
+      "tsv": "...{pause_20_skippable}...{pause_20_skippable}...{pause_20_skippable}\\nPerhaps...{pause_20_skippable}...{pause_20_skippable}...{pause_20_skippable}{end_wait}",
+      "effective": "...{pause_20_skippable}...{pause_20_skippable}...\\nPerhaps...{pause_20_skippable}{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

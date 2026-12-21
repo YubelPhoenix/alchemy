@@ -1,0 +1,134 @@
+{
+  "branch": "ashfall-staging",
+  "base": "85f0d081d9146cac6912f1bf104243468c7d0131",
+  "slices": [
+    {
+      "id": 1,
+      "commit": "948c356385d3a5959bb38c7db1d8a6d05b34a886",
+      "status": "author approved; catalogue reconciliation in Slice 4",
+      "verification": "English compile, layout and story checks; 6991 effective rows verified after Slice 4 reconciliation."
+    },
+    {
+      "id": 2,
+      "commit": "0c156cd74ac719ded6177c0687230acba82213c2",
+      "status": "committed; scoped diagnostic pass",
+      "verification": "Existing Sol Sanctum/Another Vale C staging reviewed. Reveal route and facing fixed; south reveal and both duel branches pass native; all 8528 story contracts and incremental compile pass. Other reveal approaches and native Act 1 first strike not certified."
+    },
+    {
+      "id": 3,
+      "commit": "4a0e6e1df4c2b1fe9ae9c1bd689f914ddc473d63",
+      "status": "committed; partial visual scope",
+      "verification": "Installed Nythera 967 reachable open cells, 0 asymmetric edges; five native building round trips pass. Incremental build zero warnings/errors. User portrait imported non-dithered; wing-tip idle triplet, battle scale and post-reveal conversation updated. Handcrafted arrays not recovered; all-facing art, other town roof/camera, interior scenery and residual 124 probable Ashcol candidates require review."
+    },
+    {
+      "id": 4,
+      "status": "QA scanner and status reconciliation; scoped checks only",
+      "verification": "3 focused unittest tests passed; full pytest suite blocked (pytest not installed). 53 mapped routes, 51 static pass, two Port Veylan routes need review. 14 contraction and 49 headcount candidates; unresolved source speakers retained; no release acceptance. Reflowed 10983/10994 to the existing two-line battle-window contract, retained rename-safe tokens, and verified all 8528 source contracts plus 6991 catalogue rows."
+    }
+  ],
+  "qa": {
+    "doorway_statuses": {
+      "static_pass": 51,
+      "review": 2
+    },
+    "doorway_review": [
+      {
+        "town": "NorthroadPortVeylan",
+        "destination": "NorthroadVeylanStorehouse",
+        "exterior": {
+          "map": "Field_FabPortVeylan",
+          "cells": [
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "bidirectional_approaches": [
+            [
+              7,
+              11,
+              7,
+              12
+            ],
+            [
+              7,
+              11,
+              6,
+              11
+            ],
+            [
+              8,
+              11,
+              9,
+              11
+            ],
+            [
+              8,
+              11,
+              8,
+              12
+            ]
+          ]
+        },
+        "interior": [],
+        "return_events": []
+      },
+      {
+        "town": "NorthroadPortVeylan",
+        "destination": "NorthroadVeylanLodging",
+        "exterior": {
+          "map": "Field_FabPortVeylan",
+          "cells": [
+            [
+              19,
+              12
+            ]
+          ],
+          "bidirectional_approaches": [
+            [
+              19,
+              12,
+              20,
+              12
+            ],
+            [
+              19,
+              12,
+              19,
+              13
+            ],
+            [
+              19,
+              12,
+              18,
+              12
+            ]
+          ]
+        },
+        "interior": [],
+        "return_events": []
+      }
+    ],
+    "stiff_contractions": 14,
+    "headcounts": 49,
+    "spine_rows": {
+      "jezera": 24,
+      "isaac": 298,
+      "ash-jenna": 80,
+      "sarah": 89,
+      "aja": 41,
+      "kegare": 13,
+      "heart": 47,
+      "mystery": 67
+    },
+    "unresolved_spine_rows": 858,
+    "effective_catalogue_rows": 6991,
+    "native_door_roundtrips": 5,
+    "full_suite": "blocked: pytest module unavailable"
+  },
+  "release": "Not merged to main; no natural or author visual acceptance inferred."
+}
