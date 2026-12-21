@@ -12,3 +12,5 @@ shape:u8	height0:u8	height1:u8	height2:u8
 2	8	7	0
 2	7	5	0
 2	5	4	0
+1	4	6	0
+1	6	8	0
