@@ -66051,7 +66051,7 @@ msgstr "One man left before us.\nHis name was struck off\nthe passenger roll.{en
 
 msgctxt "MsgWeyardSarahMissingDecision"
 msgid "12140"
-msgstr "Then he stays on my list.\nNot aboard does not\nmean lost for good.{end_wait}"
+msgstr "Then he stays on my list.\nNot aboard doesn't\nmean lost for good.{end_wait}"
 
 msgctxt "MsgWeyardKolimaCureGaret"
 msgid "12141"
@@ -71453,7 +71453,7 @@ msgstr "The pillar will not slide.\nStand directly south\nand strike it northwar
 
 msgctxt "MsgMoonlightGateHealingHint"
 msgid "13478"
-msgstr "That soldier can scarcely\nbreathe. Try your healing\nart. Do not just stare.{end_wait}"
+msgstr "That soldier can scarcely\nbreathe. Try your healing\nart. Don't just stare.{end_wait}"
 
 msgctxt "MsgMoonlightGateHealed"
 msgid "13479"
@@ -71626,7 +71626,7 @@ msgstr "He was frightened. She\nstayed. That matters,\nwhether you like it or no
 
 msgctxt "MsgJezeraKegareKegareReply"
 msgid "13521"
-msgstr "You still see her when\nyou look at me, {actor_name:1}.\nI know what I am doing.{end_wait}"
+msgstr "You still see her when\nyou look at me, {actor_name:1}.\nI know what I'm doing.{end_wait}"
 
 msgctxt "MsgJezeraKegareChallengeMia"
 msgid "13522"
@@ -71934,7 +71934,7 @@ msgstr "Your leader asked me\nto prove myself in Xian.\nI refused.{end_wait}"
 
 msgctxt "MsgJezeraEmpyrorHeartAnswer"
 msgid "13598"
-msgstr "Then spare me the tale.\nI am not here for her.{end_wait}"
+msgstr "Then spare me the tale.\nI'm not here for her.{end_wait}"
 
 msgctxt "MsgAjaHeartOffer"
 msgid "13599"

@@ -6,7 +6,11 @@
 #include "observatory_admission.inc"
 static volatile u16 sObservatoryAdmissionAttempts[OBS_ADMIT_COUNT];
 static volatile u16 sObservatoryAdmissionDeferrals[OBS_ADMIT_COUNT];
-static __attribute__((noinline)) s32 Observatory_CanSpawn(unsigned effect, unsigned actors) {
+static
+#if defined(__GNUC__) && __GNUC__ >= 3
+__attribute__((noinline))
+#endif
+s32 Observatory_CanSpawn(unsigned effect, unsigned actors) {
     unsigned i, sprites=0, animations=0, entries=0, blocks=0, run=0, longest=0;
     struct SpriteAnim *anims=gSpriteAnims[0];
     s32 allowed=0;

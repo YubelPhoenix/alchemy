@@ -31,7 +31,10 @@ def defect_scope(m, cells):
             continue
         cell = m.cell(gx,gz)
         h.update(json.dumps([gx,gz,cell['shape_def']],separators=(',',':')).encode())
-        h.update(core._tile(m,gx,gz).tobytes())
+        # Preserve legacy scope hashes: these are historical fixture identities,
+        # not the elevation-aware visual comparison used by the audit.
+        x, z = gx * 16 - m.x0, gz * 16 - m.z0
+        h.update(m.artwork().crop((x, z, x + 16, z + 16)).tobytes())
     return h.hexdigest()
 
 
@@ -39,6 +42,10 @@ def known_for_map(m, known):
     active, stale = [], []
     for record in known or []:
         if record['map'].lower() not in m.label.lower():
+            continue
+        # Intentional barriers are registered evidence, not confirmed defects
+        # and not waivers for other heuristic findings.
+        if record.get('classification') == 'intentional_barrier':
             continue
         scope = record.get('scope_sha256')
         if scope and defect_scope(m,record['cells']) != scope:

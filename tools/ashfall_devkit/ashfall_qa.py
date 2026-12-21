@@ -19,8 +19,8 @@ CONVERSATIONAL = re.compile(r'^Msg(?:Moonlight|Nythera|Jezera|DarkAsh|WeyardAsh|
 CUSTOM = re.compile(r'^Msg(?:Moonlight|Nythera|Jezera|Dark|Weyard)')
 FORMAL = {'babi', 'iodem', 'hama', 'mystery', 'aja'}
 STIFF = re.compile(r'\b(?:cannot|(?:do|does|did|will) not|I am|it is)\b', re.I)
-COUNT = re.compile(r'\b(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|thousand)\b', re.I)
-PEOPLE = re.compile(r'\b(?:people|villagers|residents|survivors|dead|died|killed|lost|bodies|victims|children|women|men|of us|of them|families|settlers|inhabitants)\b', re.I)
+COUNT = re.compile(r'\b(?:\d+|zero|one(?=\s+(?:person|villager|resident|survivor|man|woman|child|of us|of them)\b)|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|thousand)\b', re.I)
+PEOPLE = re.compile(r'\b(?:person|villager|resident|survivor|man|woman|child|people|villagers|residents|survivors|dead|died|killed|lost|bodies|victims|children|women|men|of us|of them|families|settlers|inhabitants)\b', re.I)
 CHARACTERS = ('jezera', 'isaac', 'ash-jenna', 'sarah', 'aja', 'kegare', 'heart', 'mystery')
 TOWNS = ('NorthroadMoonlightVillage', 'Alderwatch', 'NorthroadPortVeylan', 'Blackmere',
          'Mournhollow', 'Veilrest', 'ForsakenParish', 'NorthroadEldermere', 'NorthroadCaerVareth')
@@ -42,6 +42,47 @@ def editorial(entries, speakers=None):
         if hits and (PEOPLE.search(line) or any(h.isalpha() and h.lower() not in ('one','two','three') for h in hits)):
             counts.append(dict(context=ctx, id=mid, text=line, matches=hits, speakers=sorted(chars)))
     return dict(stiff_contractions=contractions, unverified_headcounts=counts)
+
+def actor_identity(sprite):
+    """Identify only explicit named sprite constants; generic NPCs stay unknown."""
+    if sprite == 'SPRITE_MOONLIGHT_BURGUNDY':
+        return 'jezera'
+    for pattern, identity in ((r'ASH_JENNA|ASHJENNA', 'ash-jenna'),
+                              (r'JEZERA', 'jezera'), (r'SARAH', 'sarah'),
+                              (r'AJA', 'aja'), (r'KEGARE', 'kegare'),
+                              (r'HEART', 'heart'), (r'MYSTERY', 'mystery'),
+                              (r'BABI', 'babi'), (r'IODEM', 'iodem'), (r'HAMA', 'hama')):
+        if re.search(pattern, sprite):
+            return identity
+    return None
+
+
+def placed_actor_identity(unit, token):
+    """Resolve a constant slot only when every possible static table agrees.
+
+    Dynamic spawned actors and conflicting table rows remain unresolved.
+    Party sprite rows do not consume placed actor slots (actors.c).
+    """
+    if unit is None or token in unit.dynamic_actors:
+        return None
+    token = token.strip().strip('()').strip()
+    n = unit.actor_ids.get(token)
+    if n is None:
+        match = re.fullmatch(r'(ACTOR_FIRST_PLACED|8)\s*\+\s*(\d+)', token)
+        if match:
+            n = 8 + int(match[2])
+        elif token.isdecimal():
+            n = int(token)
+    if n is None or n < 8:
+        return None
+    identities = set()
+    for rows in unit.actor_tables.values():
+        placed = [r['sprite'] for r in rows if r['sprite'] != 'SCENE_TABLE_END'
+                  and not re.fullmatch(r'(?:[0-7]|SPRITE_(?:ISAAC|GARET|IVAN|MIA|FELIX|JENNA|SHEBA|PIERS))', r['sprite'])]
+        if n - 8 < len(placed):
+            identities.add(actor_identity(placed[n - 8]))
+    return next(iter(identities)) if len(identities) == 1 and None not in identities else None
+
 
 def source_spine(root, entries):
     from narrative.cflow import SceneModel
@@ -76,6 +117,8 @@ def source_spine(root, entries):
                 if re.search(pattern, token):
                     char = identity
                     break
+        if not char:
+            char = placed_actor_identity(model.units.get(display.file), token)
         mid, raw = entries[ctx]
         loc = (display.file, display.func)
         row = dict(context=ctx, id=mid, text=plain(raw), actor=token, scene=loc[0],
@@ -140,7 +183,17 @@ def doorways(root):
                 opp={'N':'S','S':'N','E':'W','W':'E'}[direction]
                 if sim.edge(m,x,z,direction) and sim.edge(m,nx,nz,opp):
                     approaches.append([x,z,nx,nz])
-        return dict(map=m.label, cells=cells, bidirectional_approaches=approaches)
+        # ActorCameraTile.priority is bits 14..15 of the packed word.
+        # A numerically larger priority draws behind the middle BG layer.
+        middle_priority = m.d['header'][5]
+        priority_review = []
+        for x, z in sorted({tuple(a[2:]) for a in approaches} | set(cells)):
+            priority = (m.cell(x, z)['flags'] >> 2) & 3
+            if priority and priority > middle_priority:
+                priority_review.append(dict(cell=[x, z], actor_priority=priority,
+                                            middle_priority=middle_priority))
+        return dict(map=m.label, cells=cells, bidirectional_approaches=approaches,
+                    priority_review=priority_review)
     reports=[]
     roof_pattern = re.compile(r'\b(?:\w*Roof\w*|\w*Cutaway\w*|\w*Overhang\w*)\s*\(', re.I)
     for town in TOWNS:

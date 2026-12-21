@@ -2456,7 +2456,7 @@ static void Kalay_PrepareTunnel(void) {
     // The original integer temporary carries an actor pointer too. The
     // typed branch adds a jump and a zero load in the native English trial.
     if (trackingValue != 0) {
-      trackingValue = Actor_GetById(ACTOR_PARTY_LEADER);
+      trackingValue = (s32)Actor_GetById(ACTOR_PARTY_LEADER);
     }
     effectWork->actor = (struct Actor *)trackingValue;
 #endif
@@ -2484,7 +2484,7 @@ static void Kalay_PrepareTunnel(void) {
 #else
     // As in the earlier-edition branch, the integer also carries a pointer.
     if (trackingValue != 0) {
-      trackingValue = Actor_GetById(ACTOR_PARTY_LEADER);
+      trackingValue = (s32)Actor_GetById(ACTOR_PARTY_LEADER);
     }
     effectWork->actor = (struct Actor *)trackingValue;
 #endif

@@ -109,15 +109,24 @@ def suspects(m):
     H4 straight invisible barrier: >=3 collinear H1 cells
     H5 isolated walkable island (walkable component not connected to the main walkable region)"""
     from collections import defaultdict, Counter
+    def art_key(gx, gz):
+        cell = m.cell(gx, gz)
+        # The rendered tile is above the actor-grid origin on elevated maps.
+        # Use the projected artwork for the reuse check, not the cell under
+        # the unprojected z coordinate. Retain the actual collision shape.
+        _, py = projected_origin(m, gx, gz)
+        visual = m.cell(gx, py // 16)
+        return (visual['metatile'] if visual else cell['metatile'],
+                cell['flags'], cell['shape_def'])
     stat = defaultdict(Counter)
     for gz in range(m.gz0, m.gz1):
         for gx in range(m.gx0, m.gx1):
-            c = m.cell(gx, gz); stat[(c['metatile'], c['flags'], c['shape_def'])][m.kind(c)] += 1
+            c = m.cell(gx, gz); stat[art_key(gx, gz)][m.kind(c)] += 1
     out = []
     h1 = set()
     for gz in range(m.gz0, m.gz1):
         for gx in range(m.gx0, m.gx1):
-            c = m.cell(gx, gz); k = m.kind(c); s = stat[(c['metatile'], c['flags'], c['shape_def'])]
+            c = m.cell(gx, gz); k = m.kind(c); s = stat[art_key(gx, gz)]
             tot = sum(s.values()); w = s['walkable']; b = s['blocked']
             if k == 'blocked' and w >= 2 and w / tot >= 0.5:
                 h1.add((gx, gz)); out.append(dict(kind='H1_blocked_but_same_art_walkable', cls='probable', gx=gx, gz=gz, metatile=c['metatile'],
@@ -158,8 +167,17 @@ def _hist(tile):
 def _inter(a, b):
     n = sum(a.values()) or 1
     return sum(min(v, b.get(k, 0)) for k, v in a.items()) / n
+def projected_origin(m, gx, gz):
+    """Visual origin of an actor-space cell, using native centre height."""
+    cell = m.cell(gx, gz)
+    height = m.terrain.height(cell['shape_def'], 8, 8, m.lookup) // 65536
+    return gx * 16, gz * 16 - height
+
+
 def _tile(m, gx, gz):
-    art = m.artwork(); x, z = gx * 16 - m.x0, gz * 16 - m.z0
+    art = m.artwork()
+    x, z = projected_origin(m, gx, gz)
+    x -= m.x0; z -= m.z0
     return art.crop((x, z, x + 16, z + 16))
 
 def looks_open(m, min_sim=0.7, min_walk_nbrs=2):

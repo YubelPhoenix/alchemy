@@ -1,6 +1,7 @@
 """Standalone unittest-compatible tests for the editorial and map QA entry point."""
 import unittest
-from ashfall_qa import editorial, doorways, ROOT, TOWNS
+from types import SimpleNamespace
+from ashfall_qa import editorial, doorways, ROOT, TOWNS, placed_actor_identity
 
 
 class AshfallQATests(unittest.TestCase):
@@ -21,6 +22,21 @@ class AshfallQATests(unittest.TestCase):
                        'MsgDarkA': (3, 'There are 11 villagers.'),
                        'MsgVanilla': (4, 'Eleven died.')})
         self.assertEqual([f['id'] for f in r['unverified_headcounts']], [1, 2, 3])
+
+    def test_one_pronoun_is_not_a_headcount(self):
+        report = editorial({'MsgNytheraA': (1, 'The one who helped us remembers the villagers.'),
+                            'MsgNytheraB': (2, 'One villager stayed.'),
+                            'MsgNytheraC': (3, 'One of us left.')})
+        self.assertEqual([f['id'] for f in report['unverified_headcounts']], [2, 3])
+
+    def test_placed_actor_slot_requires_unambiguous_template(self):
+        unit = SimpleNamespace(dynamic_actors=set(), actor_ids={'ACTOR_FIRST_PLACED': 8},
+                               actor_tables={'a': [{'sprite': 'SPRITE_JEZERA_UNVEILED'},
+                                                   {'sprite': 'SPRITE_KEGARE'}]})
+        self.assertEqual(placed_actor_identity(unit, '8 + 0'), 'jezera')
+        self.assertEqual(placed_actor_identity(unit, 'ACTOR_FIRST_PLACED + 1'), 'kegare')
+        unit.actor_tables['b'] = [{'sprite': 'SPRITE_SARAH'}]
+        self.assertIsNone(placed_actor_identity(unit, '8'))
 
     def test_actual_town_registry_and_nythera_returns(self):
         rows = doorways(ROOT)

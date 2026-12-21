@@ -64,12 +64,26 @@ class FacilityBoundary(unittest.TestCase):
 
     def test_nythera_doorways_only_from_front(self):
         m = load('FabMoonlightVillage')
-        for x,z,event in ((32,15,2),(31,24,3),(6,25,4),(30,33,5)):
+        for x,z,event in ((32,15,2),(30,24,3),(6,25,4),(30,33,5),(6,15,6)):
             self.assertEqual(m.cell(x,z)['behavior'],event)
             self.assertEqual(m.cell(x,z+1)['behavior'],0)
             self.assertTrue(sim.edge(m,x,z+1,'N',False))
             self.assertFalse(sim.edge(m,x-1,z,'E',False))
             self.assertFalse(sim.edge(m,x+1,z,'W',False))
+
+    def test_nythera_dry_bank_and_projected_tile(self):
+        m = load('FabMoonlightVillage')
+        self.assertEqual(core.projected_origin(m, 16, 23), (256, 336))
+        self.assertEqual(m.cell(16, 23)['behavior'], 0)
+        self.assertTrue(sim.edge(m, 15, 23, 'E'))
+        self.assertTrue(sim.edge(m, 16, 23, 'W'))
+        self.assertFalse(sim.edge(m, 16, 23, 'E'))
+        self.assertFalse(sim.edge(m, 16, 23, 'S'))
+        for z in range(54):
+            for x in (0, 1, 40, 41):
+                self.assertEqual(m.cell(x, z)['behavior'], 255)
+        for x in range(42):
+            self.assertEqual(m.cell(x, 53)['behavior'], 1 if x in (10, 11) else 255)
 
     def test_alderwatch_eastern_stair_exit_to_grass(self):
         m = load()
