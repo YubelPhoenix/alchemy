@@ -72523,19 +72523,19 @@ msgstr "She hasn't accepted a name\nfrom us.{end_wait}"
 
 msgctxt "MsgNytheraStoryGuilt"
 msgid "13745"
-msgstr "I was on Mt. Aleph\nwhen it erupted.{page_break}I had no idea it damaged\nanything down here.{end_wait}"
+msgstr "When did the light first\nbegin to fail?{end_wait}"
 
 msgctxt "MsgNytheraStoryIntent"
 msgid "13746"
-msgstr "Did you intend for this to\nhappen?{end_wait}"
+msgstr "The night Mt. Aleph\nerupted. The channel\ncracked beneath the falls.{end_wait}"
 
 msgctxt "MsgNytheraStoryNo"
 msgid "13747"
-msgstr "Of course not.{end_wait}"
+msgstr "I was on the mountain\nthat night. I had no idea\nit reached this far.{end_wait}"
 
 msgctxt "MsgNytheraStoryRemember"
 msgid "13748"
-msgstr "Then that's how we'll\nremember it.{page_break}You didn't mean for this\nto happen. You came here\nto help.{end_wait}"
+msgstr "You couldn't have known.\nBut you came here and\nhelped us.{page_break}That's what we'll\nremember.{end_wait}"
 
 msgctxt "MsgNytheraStoryAge"
 msgid "13749"
