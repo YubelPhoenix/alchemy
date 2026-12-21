@@ -69883,20 +69883,20 @@ msgstr "I know the verses by\nheart. Why can't I\nremember the last one?{end_wai
 
 msgctxt "MsgMoonlightFirstAttackApology"
 msgid "13087"
-msgstr "Hold still.{end_wait}"
+msgstr "Forgive me. Are you hurt?\nLet me see.{end_wait}"
 
 
 msgctxt "MsgMoonlightFirstAttackIsaac"
 msgid "13088"
-msgstr "You nearly took my head\noff! Who are you?{end_wait}"
+msgstr "I'm alright. But why did\nyou attack me?{end_wait}"
 
 msgctxt "MsgMoonlightFirstAttackFascination"
 msgid "13089"
-msgstr "...Your eyes. They're so\nbright.{page_break}I've never seen eyes like\nthat in the dark. Stay\nout of my way, human.{end_wait}"
+msgstr "Your heartbeat... I heard\nit from across the square.\nWhat a lovely sound.{page_break}And those eyes... No!\nI must go. Please don't\nfollow me.{end_wait}"
 
 msgctxt "MsgMoonlightFirstAttackAftermath"
 msgid "13090"
-msgstr "She swung to kill, then\nstopped an inch away...{page_break}Whatever she's doing\nhere, she knows what\nhappened to this place.{end_wait}"
+msgstr "She stopped herself.\nWhat came over her?{end_wait}"
 
 
 msgctxt "MsgMoonlightAreaLabel"
