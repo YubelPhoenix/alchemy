@@ -5,7 +5,7 @@
 static struct SceneEntrance sNorthroadMoonlightVillageEntrances[] = {
 { 1, CONDITION_ALWAYS, 176, 0, 840, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { 2, CONDITION_ALWAYS, 520, 96, 280, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 3, CONDITION_ALWAYS, 504, 64, 424, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 3, CONDITION_ALWAYS, 488, 64, 424, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 4, CONDITION_ALWAYS, 104, 64, 440, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 5, CONDITION_ALWAYS, 488, 32, 568, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 6, CONDITION_ALWAYS, 104, 96, 264, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },

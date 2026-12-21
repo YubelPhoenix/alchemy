@@ -114,14 +114,14 @@ static void Nythera_AfterJezeraDuel(void) {
 }
 static void Nythera_TalkJezera(void) {
     Event_Start();
+    Actor_FaceActor(ACTOR_FIRST_PLACED + 9, ACTOR_PARTY_LEADER, 8);
     if (GameFlag_Get(FLAG_NYTHERA_CONTAINED)) {
-        if (!GameFlag_Get(FLAG_NYTHERA_JEZERA_TALKED)) {
+        if (!GameFlag_Get(FLAG_NYTHERA_JEZERA_END)) {
     Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStoryLegacyAsk);
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryLegacyAnswer);
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryLegacyAnswer2);
             GameFlag_Set(FLAG_NYTHERA_JEZERA_TALKED);
-        }
-        if (!GameFlag_Get(FLAG_NYTHERA_JEZERA_END)) {
+            Actor_ShowEmote(ACTOR_FIRST_PLACED + 9, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 20);
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryQuiet);
     Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStorySorry);
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStorySilence);

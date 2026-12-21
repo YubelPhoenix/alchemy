@@ -41,8 +41,8 @@ RIVER = 25                            # the river crop is Vale's, mirrored: sour
 
 def _lips():
     """Last screen row of every level, column by column. Neighbours differ by at most one row, so a cliff bends."""
-    a = {3: 12, 4: 13, 5: 13, 6: 13, 7: 13, 8: 13, 9: 12, 10: 12, 11: 12, 12: 11, 28: 10, 29: 10, 30: 11, 31: 12, 32: 12, 33: 12, 34: 11, 35: 11, 36: 12, 37: 12, 38: 11}
-    b = {3: 22, 4: 23, 5: 24, 6: 24, 7: 24, 8: 24, 9: 24, 10: 23, 11: 23, 12: 22, 28: 21, 29: 22, 30: 23, 31: 24, 32: 24, 33: 24, 34: 23, 35: 23, 36: 22, 37: 21, 38: 20}
+    a = {3: 12, 4: 13, 5: 13, 6: 13, 7: 13, 8: 13, 9: 12, 10: 12, 11: 12, 12: 11, 28: 10, 29: 10, 30: 11, 31: 12, 32: 12, 33: 12, 34: 11, 35: 11, 36: 11, 37: 11, 38: 11}
+    b = {3: 22, 4: 23, 5: 24, 6: 24, 7: 24, 8: 24, 9: 24, 10: 23, 11: 23, 12: 22, 28: 21, 29: 22, 30: 23, 31: 24, 32: 24, 33: 24, 34: 23, 35: 23, 36: 22, 37: 21, 38: 21}
     c = {3: 40, 4: 40, 5: 41, 6: 42, 7: 42, 8: 41, 9: 41, 10: 41, 11: 41, 12: 41, 13: 41, 14: 42, 15: 43, 16: 43, 17: 42, 27: 42, 28: 43, 29: 43, 30: 42, 31: 41, 32: 41, 33: 42, 34: 43, 35: 43, 36: 42, 37: 41, 38: 40}
     out = {}
     for x in range(W):
@@ -51,11 +51,11 @@ def _lips():
 
 
 LIPS = _lips()
-STAIRS = [(10, 12, A, B), (10, 23, B, C), (28, 10, A, B), (34, 23, B, C), (9, 41, C, D), (11, 41, C, D)]
+STAIRS = [(10, 12, A, B), (10, 23, B, C), (28, 10, A, B), (34, 23, B, C), (37, 21, B, C), (28, 43, C, D), (9, 41, C, D), (11, 41, C, D)]
 BRIDGES = {'upper': 5, 'lower': 30}   # screen row of the far posts' top; the deck is two rows further down
 # name: (source rect in Garoh 054, screen place, door column). The crops hold every pixel of the hut, chimney included.
 BUILDINGS = {'meeting_house': ((11, 10, 8, 6), (3, 4), 3), 'keeper_home': ((13, 18, 5, 5), (31, 5), 1),
-             'western_home': ((8, 20, 5, 4), (4, 18), 2), 'inn': ((20, 19, 7, 6), (30, 15), 1),
+             'western_home': ((8, 20, 5, 4), (4, 18), 2), 'inn': ((20, 19, 7, 6), (29, 15), 1),
              'eastern_home': ((7, 7, 5, 5), (29, 27), 1)}
 POND, POND_SRC = (4, 28, 7, 6), (8, 7)
 CAVE = (26, 13)                       # the facility: a cave mouth at the foot of the great fall
@@ -324,7 +324,8 @@ def build():
                 cv.put(0, sx + c, lip + 1 + k, native(kalay, 0, sx0 + 1 + c, sy0 + k))
                 # Kalay's stones belong to its middle layer: under whoever stands on the step, never over them.
                 cv.cells[1][lip + 1 + k][sx + c] = native(kalay, 1, sx0 + 1 + c, sy0 + k)
-                cv.cells[2][lip + 1 + k][sx + c] = native(kalay, 2, sx0 + 1 + c, sy0 + k)
+                cv.cells[1][lip + 1 + k][sx + c] = cv.merge(native(kalay, 2, sx0 + 1 + c, sy0 + k), cv.cells[1][lip + 1 + k][sx + c])
+                cv.cells[2][lip + 1 + k][sx + c] = (0, 0, 0, 0)
                 a, b = ((4, 3), (3, 1), (1, 0))[k]; cell = (sx + c, lip + hi // 2 - 1 + k)
                 cv.shape[cell] = (2, lo + a, lo + b, 0); cv.blocked.discard(cell)
 
@@ -425,6 +426,10 @@ def build():
     for k, (x, y) in enumerate(FLOWERS):
         cv.put(0, x, y, native(bloom, 0, (18, 19, 20)[k % 3], 50)); cv.solid(x, y)
 
+    stair_clear = {(x + dx, y) for x, lip, _, _ in STAIRS
+                   for dx in (-1, 0, 1, 2) for y in range(lip - 1, lip + 5)}
+    paths.update(stair_clear)
+
     # Furnishing: whole Garoh rock groups, barrels and stone markers; then pines, never across a route.
     rocks = {'pile': (3, 12, 2, 2), 'crag': (10, 4, 2, 2), 'stone': (21, 6, 1, 1), 'slab': (23, 6, 1, 1), 'cobble': (25, 8, 1, 1), 'cask': (10, 12, 1, 1), 'lid': (12, 16, 1, 1)}
     for kind, x, y in [('pile', 0, 6), ('crag', 0, 15), ('pile', 0, 24), ('crag', 0, 33), ('pile', 0, 43), ('crag', 40, 9), ('pile', 40, 18), ('crag', 40, 27), ('pile', 40, 38), ('crag', 40, 48),
@@ -477,7 +482,7 @@ def build():
         if trunk & paths or (not rim and (len({level(x, y)[0] for x, y in art}) > 1 or any(not WEST < x < EAST for x, _ in art))):
             return False
         foot = {(x, ground_row(x, y)) for x, y in trunk}; near = {(x + dx, y + dy) for x, y in foot for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
-        if near & (set(targets.values()) | set(decks)) or not set(targets.values()) <= flood(cv.blocked | foot):
+        if near & (set(targets.values()) | set(decks)) or not (flood(cv.blocked) - foot) <= flood(cv.blocked | foot):
             return False
         for (x, y), words in art.items():
             cv.put(2, x, y, words)

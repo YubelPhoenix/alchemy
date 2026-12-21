@@ -119,3 +119,14 @@ def test_nothing_underfoot_or_behind_is_drawn_over_a_person(built):
     for name, (x, y) in nb.doors().items():                            # the wall behind whoever stands at a door
         row = y if name == 'meeting_house' else y - 1
         assert not any(cv.cells[2][row][x]), name
+
+
+def test_all_open_cells_connected_in_both_directions(built):
+    cv, plan, art, play = built
+    assert play == set(cv.shape) - cv.blocked
+    m = nb.as_map(cv, art)
+    for x, z in play:
+        for direction, (_, dx, dz) in sim.CARD.items():
+            if (x + dx, z + dz) in play:
+                opposite = {'N': 'S', 'S': 'N', 'E': 'W', 'W': 'E'}[direction]
+                assert sim.edge(m, x, z, direction) == sim.edge(m, x + dx, z + dz, opposite)
