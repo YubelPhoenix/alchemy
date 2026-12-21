@@ -9307,27 +9307,19 @@ msgstr ""
 
 msgctxt "message"
 msgid "02261"
-msgstr ""
-"You are stunned and cannot act.\n"
-"Cure with Elixer or Restore."
+msgstr "Stunned; unable to act.\nCure: Elixir or Restore."
 
 msgctxt "message"
 msgid "02262"
-msgstr ""
-"Your Psynergy is sealed.\n"
-"Cure with Elixer or Restore."
+msgstr "Your Psynergy is sealed.\nCure: Elixir or Restore."
 
 msgctxt "message"
 msgid "02263"
-msgstr ""
-"Sleep prevents you from acting.\n"
-"Wake with Elixer or Restore."
+msgstr "Asleep; unable to act.\nWake: Elixir or Restore."
 
 msgctxt "message"
 msgid "02264"
-msgstr ""
-"Delusions misdirect your attacks.\n"
-"Cure with Elixer or Restore."
+msgstr "Delusions misguide blows.\nCure: Elixir or Restore."
 
 msgctxt "message"
 msgid "02265"
@@ -9337,9 +9329,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "02266"
-msgstr ""
-"You will be downed in {argument_signed_number} turn{plural_suffix}.\n"
-"Cure with Elixer or Restore."
+msgstr "Down in {argument_signed_number} turn{plural_suffix}.\nCure: Elixir or Restore."
 
 msgctxt "message"
 msgid "02267"
@@ -14044,10 +14034,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "03314"
-msgstr ""
-"I'm sorry, but that's\n"
-"a litle out of your\n"
-"price range.{page_break}"
+msgstr "I'm sorry, but that's\na little out of your\nprice range.{page_break}"
 
 msgctxt "message"
 msgid "03315"
@@ -14906,9 +14893,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "03464"
-msgstr ""
-"{argument_item_name:2}? I do\n"
-"do not carry those.{page_break}"
+msgstr "{argument_item_name:2}? I do\nnot carry those.{page_break}"
 
 msgctxt "message"
 msgid "03465"
@@ -15030,9 +15015,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "03484"
-msgstr ""
-"I will fix it. let me\n"
-"see the {argument_item_name:1}.{page_break}"
+msgstr "I will fix it. Let me\nsee the {argument_item_name:1}.{page_break}"
 
 msgctxt "message"
 msgid "03485"
@@ -47341,10 +47324,7 @@ msgstr "I saved enough for\na ticket, but not\nfor a good seat.{page_break}Those
 
 msgctxt "message"
 msgid "08789"
-msgstr ""
-"It was hard for me to\n"
-"get seats too... Come on\n"
-"make up your mind!{end_wait}"
+msgstr "It was hard for me to\nget seats too... Come on,\nmake up your mind!{end_wait}"
 
 msgctxt "MsgColosseumHoldOnSecond"
 msgid "08790"
@@ -55911,9 +55891,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "10148"
-msgstr ""
-"...{pause_20_skippable}...{pause_20_skippable}...{pause_20_skippable}\n"
-"Perhaps...{pause_20_skippable}...{pause_20_skippable}...{pause_20_skippable}{end_wait}"
+msgstr "...{pause_20_skippable}...{pause_20_skippable}...\nPerhaps...{pause_20_skippable}{end_wait}"
 
 msgctxt "message"
 msgid "10149"
@@ -60438,7 +60416,7 @@ msgstr "When one of them is hurt,\nwho do they turn to, Mia?{page_break}I've wat
 
 msgctxt "MsgDarkKegareMiaResolves"
 msgid "10886"
-msgstr "My Psynergy is mine.\nSo are the choices I make.\nYou cannot take those.{end_wait}"
+msgstr "My Psynergy is mine.\nSo are the choices I make.\nYou can't take those.{end_wait}"
 
 msgctxt "MsgDarkTolbiJennaProtest"
 msgid "10887"
@@ -60608,11 +60586,11 @@ msgstr ""
 
 msgctxt "MsgDarkAshValePunish"
 msgid "10916"
-msgstr "Which friend will it be?"
+msgstr "Which friend will it be?{end_now}"
 
 msgctxt "MsgDarkAshValePunished"
 msgid "10917"
-msgstr "Look at them, {actor_name:1}.\nThey trusted you."
+msgstr "Look at them, {actor_name:1}.\nThey trusted you.{end_wait}"
 
 msgctxt "MsgDarkSarahGreet"
 msgid "10918"
@@ -61000,7 +60978,7 @@ msgstr "{actor_name:2}: Get away\nfrom him!"
 
 msgctxt "MsgPartyJoinIvanArrives"
 msgid "10983"
-msgstr "Ivan: I told you, {actor_name:1}.\nWe'd find a way."
+msgstr "{actor_name:3}: I told you,\n{actor_name:1}. We'd find a\nway."
 
 msgctxt "MsgPartyJoinMysteryNotAlone"
 msgid "10984"
@@ -61024,7 +61002,7 @@ msgstr "{actor_name:2}: I didn't let\nhim go alone that night."
 
 msgctxt "MsgPartyJoinIvanArrives2"
 msgid "10989"
-msgstr "Ivan: I could hear you the\nwhole time."
+msgstr "{actor_name:3}: I could hear\nyou the whole time."
 
 msgctxt "MsgPartyJoinMysteryNotAlone2"
 msgid "10990"
@@ -61044,11 +61022,11 @@ msgstr "???: Soon another will\nreplace you."
 
 msgctxt "MsgPartyJoinIvanForesee"
 msgid "10994"
-msgstr "Ivan: I foresee it. I'll be\nproud of who it is."
+msgstr "{actor_name:3}: I foresee it.\nI'll be proud of who it\nis."
 
 msgctxt "MsgPartyJoinIvanNotToday"
 msgid "10995"
-msgstr "Ivan: But that day isn't\ntoday."
+msgstr "{actor_name:3}: But that day\nisn't today."
 
 msgctxt "MsgFallingWindRemembered"
 msgid "10996"
@@ -62171,9 +62149,7 @@ msgstr ""
 
 msgctxt "MsgHeartScreamsMatthew"
 msgid "11197"
-msgstr ""
-"Heart: "MATTHEW!!"\n"
-""
+msgstr "MATTHEW!!{end_wait}"
 
 msgctxt "MsgEnemyVengefulWraith"
 msgid "11198"
@@ -62763,7 +62739,7 @@ msgstr "There was a path\nbeyond the gate to\nmy sister's house.{page_break}I wa
 
 msgctxt "MsgAlderwatchAjaApproved001"
 msgid "11316"
-msgstr "These people\nspeak endlessly of\nreturning home.{page_break}They cannot seem to\naccept that their lives\nthere may be over.{end_wait}"
+msgstr "These people talk\nendlessly about going\nhome.{page_break}They can't seem to accept\nthat their old lives are\nover.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved002"
 msgid "11317"
@@ -62815,11 +62791,11 @@ msgstr "AW South"
 
 msgctxt "MsgAlderwatchAjaApproved005"
 msgid "11329"
-msgstr "There is nothing there\nfor me.{page_break}I once sought to bring down\nthe government my clan had\nserved for generations.{page_break}Years of careful planning\nwere undone by a handful\nof people.{end_wait}"
+msgstr "There's nothing left for\nme there.{page_break}I tried to overthrow the\nrulers my clan served\nfor generations.{page_break}Years of planning, undone\nby a handful of people.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved006"
 msgid "11330"
-msgstr "I have had ample time to\nconsider where I went\nwrong.{page_break}I will not fail again.{end_wait}"
+msgstr "I've had plenty of time\nto see where I went\nwrong.{page_break}I won't fail again.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved007"
 msgid "11331"
@@ -62827,7 +62803,7 @@ msgstr "What are you planning\nto do here?{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved008"
 msgid "11332"
-msgstr "For now, I intend to learn\nas much as I can about\nthis world.{page_break}I have discovered that some\nof its inhabitants possess\nrather unusual abilities.{end_wait}"
+msgstr "For now, I'm learning\neverything I can about\nthis world.{page_break}Some of the people here\nhave very unusual\nabilities.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved009"
 msgid "11333"
@@ -69598,7 +69574,7 @@ msgstr "The duplicate list ends\non the same date.\nNo later entry remains.{end_
 
 msgctxt "MsgWeyardFarewellAshQuestion"
 msgid "13010"
-msgstr "That girl asked me what\nI'd do if I couldn't\nsave everyone.{end_wait}"
+msgstr "The girl in ash asked me\nwhat I'd do if I couldn't\nsave everyone.{end_wait}"
 
 msgctxt "MsgWeyardFarewellGaretAnswer"
 msgid "13011"
@@ -69843,7 +69819,7 @@ msgstr "I can't remember the sound\nof her voice anymore.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside5"
 msgid "13071"
-msgstr "You're from beyond the\nfalls, aren't you? There's\nwarmth about you. I've not{page_break}felt that in so long.{end_wait}"
+msgstr "You're from beyond\nthe falls, aren't you?{page_break}You feel warm. I haven't\nfelt that in years.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside5Mind"
 msgid "13072"
@@ -69899,7 +69875,7 @@ msgstr "They're turning toward the\npond again. What are they\nreaching for?{end
 
 msgctxt "MsgMoonlightLocalInside6"
 msgid "13085"
-msgstr "We sing for the missing.\nDo not join in.{page_break}A door lies by the falls.\nAlign the stone and touch\nthe control beyond it.{end_wait}"
+msgstr "We sing for the missing.\nDon't join in.{page_break}Behind the falls, the\nwater used to keep a\nsteady beat. Not lately.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside6Mind"
 msgid "13086"
@@ -69907,20 +69883,20 @@ msgstr "I know the verses by\nheart. Why can't I\nremember the last one?{end_wai
 
 msgctxt "MsgMoonlightFirstAttackApology"
 msgid "13087"
-msgstr "Wait. I was mistaken. Are\nyou hurt?{end_wait}"
+msgstr "Hold still.{end_wait}"
 
 
 msgctxt "MsgMoonlightFirstAttackIsaac"
 msgid "13088"
-msgstr "You came straight at me.\nWhat did you think I was?{end_wait}"
+msgstr "You nearly took my head\noff! Who are you?{end_wait}"
 
 msgctxt "MsgMoonlightFirstAttackFascination"
 msgid "13089"
-msgstr "I thought... No. That\nsound in your chest. I've\nnever heard one like it.{page_break}Do not follow me.{end_wait}"
+msgstr "...Your eyes. They're so\nbright.{page_break}I've never seen eyes like\nthat in the dark. Stay\nout of my way, human.{end_wait}"
 
 msgctxt "MsgMoonlightFirstAttackAftermath"
 msgid "13090"
-msgstr "She held back at the last\nsecond. Why?{page_break}I need to know what is\nhappening in this place.{end_wait}"
+msgstr "She swung to kill, then\nstopped an inch away...{page_break}Whatever she's doing\nhere, she knows what\nhappened to this place.{end_wait}"
 
 
 msgctxt "MsgMoonlightAreaLabel"
@@ -69929,84 +69905,84 @@ msgstr "Nythera"
 
 msgctxt "MsgMoonlightBilibinVisitor"
 msgid "13092"
-msgstr "So this is your world.\nA rather ordinary place,\nfor such a curious human.{end_wait}"
+msgstr "So this is your sunlit\nworld. No wonder your eyes\nlook like that.{end_wait}"
 
 msgctxt "MsgMoonlightBilibinVisitorMind"
 msgid "13093"
-msgstr "He could have struck back.\nWhy did he not?{end_wait}"
+msgstr "He had his sword ready.\nWhy didn't he swing?{end_wait}"
 
 msgctxt "MsgMoonlightVisitorReturn"
 msgid "13094"
-msgstr "Back so soon?\nI see you have better\ntaste than your companions.{end_wait}"
+msgstr "Back again? Either you're\nbrave or nobody else\nwill put up with you.{end_wait}"
 
 msgctxt "MsgMoonlightVisitorReturnMind"
 msgid "13095"
-msgstr "That pulse again. I still\ndon't understand why it\ncaught my attention.{end_wait}"
+msgstr "Still staring straight\nahead, even when he's\noutmatched.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanVisitor"
 msgid "13096"
-msgstr "You look dreadful.\nTake this before you\nembarrass yourself.{end_wait}"
+msgstr "You look half-drowned.\nTake this.{page_break}I'm not watching those\neyes go dull yet.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanVisitorAfter"
 msgid "13097"
-msgstr "Do not make a habit of\nrequiring my assistance.{end_wait}"
+msgstr "Don't read anything into\nit. Dead things are\nboring to look at.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanVisitorFull"
 msgid "13098"
-msgstr "No room? How careless.\nReturn when you have\nmade space for it.{end_wait}"
+msgstr "Your pack's full. Clear\nsome junk out if you want\nit.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanVisitorMind"
 msgid "13099"
-msgstr "That pulse again.\nWhy does it intrigue me?{end_wait}"
+msgstr "He walks straight into\nevery storm he sees.{end_wait}"
 
 
 msgctxt "MsgMoonlightTolbiVisitor"
 msgid "13100"
-msgstr "Such a din. Is this what\nhumans call a festival?\nAt least you are here.{end_wait}"
+msgstr "All this noise and\ncrowding just to watch\nmen hit each other?{page_break}Fascinating.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiVisitorMind"
 msgid "13101"
-msgstr "They jostle one another\nlike insects.{end_wait}"
+msgstr "Look at them roaring over\na game.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiFinalsVisitor"
 msgid "13102"
-msgstr "They cheer for blood?\nSurely you can do better\nthan amuse this rabble.{end_wait}"
+msgstr "They're cheering for you\nnow. Let's see how fast\nthey turn if you lose.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiFinalsVisitorMind"
 msgid "13103"
-msgstr "Let them cheer.\nI want to see what he does.{end_wait}"
+msgstr "Go on, human. Show me\nwhat you're really made\nof.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiAfterVisitor"
 msgid "13104"
-msgstr "Not entirely unimpressive.\nYou seem rather pleased\nwith yourself.{end_wait}"
+msgstr "You actually won. Try not\nto let it go to your\nhead.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiAfterVisitorMind"
 msgid "13105"
-msgstr "How quickly they adore him.\nDo they even know him?{end_wait}"
+msgstr "He didn't even gloat.\nStrange creature.{end_wait}"
 
 msgctxt "MsgMoonlightGateVisitor"
 msgid "13106"
-msgstr "You crossed that desert?\nSuch remarkable persistence\nfor such a foolish human.{end_wait}"
+msgstr "You dragged yourself\nacross that desert after\nall. Stubborn, aren't you?{end_wait}"
 
 msgctxt "MsgMoonlightGateVisitorMind"
 msgid "13107"
-msgstr "He makes such poor choices.\nYet here I am again.{end_wait}"
+msgstr "Every bad choice leads him\nfarther from home. Why\ndoes he keep going?{end_wait}"
 
 msgctxt "MsgMoonlightLaliveroVisitor"
 msgid "13108"
-msgstr "Another lighthouse?\nShow me something worthy\nof my attention.{end_wait}"
+msgstr "Another lighthouse. You\nreally are determined\nto get yourself killed.{end_wait}"
 
 msgctxt "MsgMoonlightLaliveroVisitorMind"
 msgid "13109"
-msgstr "He invites disaster.\nI refuse to be denied\nmy answer.{end_wait}"
+msgstr "If he dies at the top of\nthat tower, I'll never get\nmy answer.{end_wait}"
 
 msgctxt "MsgMoonlightLaliveroAfterVisitor"
 msgid "13110"
-msgstr "So you survived.\nAt last, something to\njustify my interest.{end_wait}"
+msgstr "Still alive, and those\neyes are still burning.\nGood.{end_wait}"
 
 msgctxt "MsgMoonlightLaliveroAfterVisitorMind"
 msgid "13111"
-msgstr "Why did I come so far?\nHe is merely human.{end_wait}"
+msgstr "He survived that too.\nWhat are you, human?{end_wait}"
 
 msgctxt "MsgNytheraReceiverBlocked"
 msgid "13112"
@@ -70135,7 +70111,7 @@ msgstr "I know every footfall\non this trail. I hope\nI never hear soldiers.{end
 
 msgctxt "MsgWeyardKegareMiaDefer"
 msgid "13143"
-msgstr "We are leaving because\nwe choose to. I have\nnothing to prove to you.{end_wait}"
+msgstr "We're leaving because we\nwant to. I have nothing\nto prove to you.{end_wait}"
 
 
 msgctxt "MsgSarahKalayRematch"
@@ -71340,11 +71316,11 @@ msgstr "I can finally sleep\nwithout listening for\nboots outside. Thank you.{en
 
 msgctxt "MsgMoonlightVeylanIsaac"
 msgid "13444"
-msgstr "Why help me now?\nYou tried to strike me.{end_wait}"
+msgstr "Why help me now? You\ntried to take my head off\nback in Nythera.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanReply"
 msgid "13445"
-msgstr "You had the good sense\nnot to strike back.\nDo not read more into it.{end_wait}"
+msgstr "You had the good sense\nnot to swing back. Don't\nread more into it.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanChoice"
 msgid "13446"
@@ -71352,7 +71328,7 @@ msgstr "Well? Will you take it?{end_now}"
 
 msgctxt "MsgMoonlightVeylanDecline"
 msgid "13447"
-msgstr "As you wish. I shall not\nbeg you to take it.{end_wait}"
+msgstr "Suit yourself. I won't\nbeg you to take it.{end_wait}"
 
 msgctxt "MsgAjaCommanderCommanderDemand"
 msgid "13448"
@@ -71602,7 +71578,7 @@ msgstr "You were by the street.\nDid you see anyone\nbeing led out of town?{end_
 
 msgctxt "MsgJezeraSarahScorn"
 msgid "13509"
-msgstr "I do not count the ants\nleaving their nest.{end_wait}"
+msgstr "I don't count the ants\nleaving their nest.{end_wait}"
 
 msgctxt "MsgJezeraSarahIsaac"
 msgid "13510"
@@ -71762,7 +71738,7 @@ msgstr "Those supplies are for\nAltin. Will you help?{end_wait}"
 
 msgctxt "MsgJezeraXianScorn"
 msgid "13549"
-msgstr "Carry boxes for humans?\nDo not insult me.{end_wait}"
+msgstr "Carry boxes for humans?\nDon't insult me.{end_wait}"
 
 msgctxt "MsgJezeraXianIsaac"
 msgid "13550"
@@ -71930,7 +71906,7 @@ msgstr "{actor_name:1}. Show me\nthe power you used at\nthe tower.{end_wait}"
 
 msgctxt "MsgJezeraEmpyrorXianScorn"
 msgid "13591"
-msgstr "Do you summon him like\na trained beast?{end_wait}"
+msgstr "You summon him like a\ntrained beast?{end_wait}"
 
 msgctxt "MsgJezeraEmpyrorXianRetort"
 msgid "13592"
@@ -72483,7 +72459,7 @@ msgstr "The darkness no longer\nreaches the road. The\nvillage is safe for now.{
 
 msgctxt "MsgNytheraStoryVerse"
 msgid "13729"
-msgstr "Ilse disappeared nine\nnights ago. Each night\nwe sing her verse so we{page_break}don't lose what we\nremember of her.{end_wait}"
+msgstr "Ilse vanished nine nights\nago. Every evening we sing\nher verse so we don't{page_break}forget the sound of her.{end_wait}"
 
 msgctxt "MsgNytheraStoryLamps"
 msgid "13730"
@@ -72491,7 +72467,7 @@ msgstr "And that's why the lamps\nare still burning?{end_wait}"
 
 msgctxt "MsgNytheraStoryWord"
 msgid "13731"
-msgstr "Yes. Nobody here wants to\nbe the first to let go.{end_wait}"
+msgstr "Yes. Nobody here wants to\nbe the first to stop.{end_wait}"
 
 msgctxt "MsgNytheraStoryQuestion"
 msgid "13732"
@@ -72507,7 +72483,7 @@ msgstr "We remember her as the\nListener.{end_wait}"
 
 msgctxt "MsgNytheraStorySong"
 msgid "13735"
-msgstr "She used to sing while she\nworked. When she died, the\nlight retained her song.{end_wait}"
+msgstr "She used to sing\nwhile she worked.{page_break}Even after she died, the\nlight held onto her song.{end_wait}"
 
 msgctxt "MsgNytheraStoryBorn"
 msgid "13736"
@@ -72547,7 +72523,7 @@ msgstr "She hasn't accepted a name\nfrom us.{end_wait}"
 
 msgctxt "MsgNytheraStoryGuilt"
 msgid "13745"
-msgstr "I was at Mt. Aleph when it\nerupted. I didn't know\nwhat it would do here.{end_wait}"
+msgstr "I was on Mt. Aleph\nwhen it erupted.{page_break}I had no idea it damaged\nanything down here.{end_wait}"
 
 msgctxt "MsgNytheraStoryIntent"
 msgid "13746"
@@ -72559,151 +72535,151 @@ msgstr "Of course not.{end_wait}"
 
 msgctxt "MsgNytheraStoryRemember"
 msgid "13748"
-msgstr "Then we shall remember\nit accurately.{page_break}You did not intend this.\nYou came to help us.{end_wait}"
+msgstr "Then that's how we'll\nremember it.{page_break}You didn't mean for this\nto happen. You came here\nto help.{end_wait}"
 
 msgctxt "MsgNytheraStoryAge"
 msgid "13749"
-msgstr "Our last woke the night\nthe mountain burned.{end_wait}"
+msgstr "The last of us woke the\nnight the mountain burned.{end_wait}"
 
 msgctxt "MsgNytheraStoryAge2"
 msgid "13750"
-msgstr "She has been alive for one\nseason.{end_wait}"
+msgstr "She's only been alive for\none season.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAsk"
 msgid "13751"
-msgstr "You struck me when I first\narrived. You still haven't\ntold me why.{end_wait}"
+msgstr "You still haven't told me\nwhy you attacked me when\nI first arrived.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAnswer"
 msgid "13752"
-msgstr "I recognized the trace of\nthe mountain's eruption on\nyou.{end_wait}"
+msgstr "You smelled like smoke\nand a burning mountain.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAnswer2"
 msgid "13753"
-msgstr "The night it erupted,\nsomething beneath the\nfalls broke. I thought you{page_break}had come to finish what it\nstarted.{end_wait}"
+msgstr "The night Mt. Aleph\nerupted, the channel\nbehind the falls cracked.{page_break}I thought you came to\nfinish what it started.{end_wait}"
 
 msgctxt "MsgNytheraStoryQuiet"
 msgid "13754"
-msgstr "They can hear each other\nagain. I still can't hear\nthem.{end_wait}"
+msgstr "Then why hold back?{end_wait}"
 
 msgctxt "MsgNytheraStorySorry"
 msgid "13755"
-msgstr "I'm sorry.{end_wait}"
+msgstr "Nothing down here has\neyes like yours. So full\nof daylight.{page_break}I wanted to see what\nlooked out through them\nbefore I put them out.{end_wait}"
 
 msgctxt "MsgNytheraStorySilence"
 msgid "13756"
-msgstr "Do not be. It is an\nexcellent silence.{end_wait}"
+msgstr "And now?{end_wait}"
 
 msgctxt "MsgNytheraStoryRisk"
 msgid "13757"
-msgstr "You risked your only life\nfor thirteen strangers.{page_break}I still don't\nunderstand that.{end_wait}"
+msgstr "You risked your only life\nfor strangers who don't\neven breathe.{page_break}I still don't get it.{end_wait}"
 
 msgctxt "MsgNytheraStoryHadTo"
 msgid "13758"
-msgstr "Someone had to.{end_wait}"
+msgstr "They needed help. That's\nall there is to it.{end_wait}"
 
 msgctxt "MsgNytheraStoryIrritating"
 msgid "13759"
-msgstr "No. No one had to. That is\nwhat I find so irritating.{end_wait}"
+msgstr "Nobody asked you to step\nin. That's what I find\nso irritating.{end_wait}"
 
 msgctxt "MsgNytheraStoryFollow"
 msgid "13760"
-msgstr "Are you following us?{end_wait}"
+msgstr "Are you following us\nout of here?{end_wait}"
 
 msgctxt "MsgNytheraStoryWalking"
 msgid "13761"
-msgstr "I am walking. You happen\nto be in front.{end_wait}"
+msgstr "I'm walking. You just\nhappen to be in front.{end_wait}"
 
 msgctxt "MsgNytheraStoryAfter"
 msgid "13762"
-msgstr "Do not look so pleased\nwith yourself, human.{end_wait}"
+msgstr "Don't look so pleased\nwith yourself, human.{end_wait}"
 
 msgctxt "MsgNytheraStoryWalk"
 msgid "13763"
-msgstr "You walk like a man\ncarrying furniture.{end_wait}"
+msgstr "Still wandering around? I\ntold you to stay out of\nmy way.{end_wait}"
 
 msgctxt "MsgNytheraStoryAttack"
 msgid "13764"
-msgstr "You attacked me when I\narrived.{end_wait}"
+msgstr "You tried to kill me the\nsecond I walked in. Why?{end_wait}"
 
 msgctxt "MsgNytheraStoryRetort"
 msgid "13765"
-msgstr "Had I tried, we would not\nbe speaking.{end_wait}"
+msgstr "If I'd actually tried, we\nwouldn't be talking.{end_wait}"
 
 msgctxt "MsgNytheraStoryDemand"
 msgid "13766"
-msgstr "Then why did you strike\nme?{end_wait}"
+msgstr "That's not an answer.{end_wait}"
 
 msgctxt "MsgNytheraStoryMountain"
 msgid "13767"
-msgstr "You smell of a\nburning mountain.{page_break}The night it burned,\nsomething beneath the\nfalls broke.{end_wait}"
+msgstr "You don't get one. Not\nwhile you're standing in\nmy village.{end_wait}"
 
 msgctxt "MsgNytheraStoryFour"
 msgid "13768"
-msgstr "Four of us have vanished\nsince. I assumed you had\ncome for the rest.{end_wait}"
+msgstr "Your village? Nobody here\neven breathes. What's\ngoing on?{end_wait}"
 
 msgctxt "MsgNytheraStoryAleph"
 msgid "13769"
-msgstr "Mt. Aleph? I was there. We\nhad to surrender the\nElemental Stars.{end_wait}"
+msgstr "Ask the Lampkeeper if\nyou want bedtime stories.{end_wait}"
 
 msgctxt "MsgNytheraStoryLie"
 msgid "13770"
-msgstr "You might have lied. I\nwould not have known.{end_wait}"
+msgstr "Something behind that\nwaterfall is failing. You\nknow what it is.{end_wait}"
 
 msgctxt "MsgNytheraStoryWomen"
 msgid "13771"
-msgstr "No one in this village is\nbreathing. What's going\non?{end_wait}"
+msgstr "Sharp eyes. Too bad\nthey won't open that door\non their own.{end_wait}"
 
 msgctxt "MsgNytheraStoryWise"
 msgid "13772"
-msgstr "Older than your villages.\nWiser than your kings.{end_wait}"
+msgstr "What's behind the falls?{end_wait}"
 
 msgctxt "MsgNytheraStoryTrue"
 msgid "13773"
-msgstr "The Lampkeeper will tell\nyou something sentimental\nabout a song.{end_wait}"
+msgstr "The only thing keeping\nthis place from going\ndark for good.{end_wait}"
 
 msgctxt "MsgNytheraStoryTrue2"
 msgid "13774"
-msgstr "It is also true.{end_wait}"
+msgstr "And you can't reach it.{end_wait}"
 
 msgctxt "MsgNytheraStoryStop"
 msgid "13775"
-msgstr "If you thought I was a\nthreat, why did you stop?{end_wait}"
+msgstr "Watch your tone, human.{page_break}The seal won't answer to\nus. It might answer to\nwhatever you're carrying.{end_wait}"
 
 msgctxt "MsgNytheraStoryPulse"
 msgid "13776"
-msgstr "We share one pulse\nin this place.{page_break}Until I struck you, I'd\nnever heard one\napart from it.{end_wait}"
+msgstr "Show me the door. If we\ncan fix it, we will.{end_wait}"
 
 msgctxt "MsgNytheraStoryHeart"
 msgid "13777"
-msgstr "Yours stood alone. Nothing\nwould go on beating once\nit stopped.{end_wait}"
+msgstr "Why bother? They mean\nnothing to you. You've\nbeen here an hour.{end_wait}"
 
 msgctxt "MsgNytheraStoryVirtue"
 msgid "13778"
-msgstr "I disliked the thought. Do\nnot make it a virtue.{end_wait}"
+msgstr "Because they're in\ndanger. That's enough.{end_wait}"
 
 msgctxt "MsgNytheraStoryHelp"
 msgid "13779"
-msgstr "Then show me where the\ndamage is. Maybe I can\nhelp.{end_wait}"
+msgstr "...Suit yourself. Just\ndon't get killed before\nthe channel is sealed.{end_wait}"
 
 msgctxt "MsgNytheraStoryStrangers"
 msgid "13780"
-msgstr "Why? They are nothing to\nyou. You have known them\nfor an hour.{end_wait}"
+msgstr "Where is the entrance?{end_wait}"
 
 msgctxt "MsgNytheraStoryMatter"
 msgid "13781"
-msgstr "Because they're in danger.\nThat's enough.{end_wait}"
+msgstr "Behind the waterfall.\nMove the stone in the\nfirst chamber.{end_wait}"
 
 msgctxt "MsgNytheraStoryDoor"
 msgid "13782"
-msgstr "There's a door\nbehind the falls.{page_break}The first chamber has a\nstone that must be moved.{end_wait}"
+msgstr "And keep your hands off\nanything else down\nthere.{end_wait}"
 
 msgctxt "MsgNytheraStoryOpinion"
 msgid "13783"
-msgstr "Try not to touch anything\ndown there that has an\nopinion.{end_wait}"
+msgstr "Lead the way.{end_wait}"
 
 msgctxt "MsgNytheraStoryReminder"
 msgid "13784"
-msgstr "The door by the falls,\nhuman. Do try to keep up.{end_wait}"
+msgstr "The door by the falls,\nhuman. Try to keep up.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryCounting"
 msgid "13785"
@@ -73103,19 +73079,19 @@ msgstr "I can't leave her\nblocking this pass.{end_wait}"
 
 msgctxt "MsgNytheraRevealEnjoying"
 msgid "13879"
-msgstr "Do not turn around. I am\nenjoying this.{end_wait}"
+msgstr "Quick reflexes, human.\nYou heard me coming.{end_wait}"
 
 msgctxt "MsgNytheraRevealFollowed"
 msgid "13880"
-msgstr "It's you. You followed us.{end_wait}"
+msgstr "You... You followed us\nout of the falls.{end_wait}"
 
 msgctxt "MsgNytheraRevealFail"
 msgid "13881"
-msgstr "I came to watch you fail.\nYou have been terribly\ninconsiderate.{end_wait}"
+msgstr "I came to watch you fail.\nYou've been terribly\ninconsiderate.{end_wait}"
 
 msgctxt "MsgNytheraRevealPatience"
 msgid "13882"
-msgstr "This cloak was for the\ncomfort of others. I have\nrun out of patience.{end_wait}"
+msgstr "That cloak was for your\ncomfort, not mine. I'm\ndone wearing it.{end_wait}"
 
 msgctxt "MsgNytheraRevealWings"
 msgid "13883"
@@ -73123,7 +73099,7 @@ msgstr "What... are you?{end_wait}"
 
 msgctxt "MsgNytheraRevealHorns"
 msgid "13884"
-msgstr "Close your mouth, human.{end_wait}"
+msgstr "Close your mouth, human.\nYou'll catch flies.{end_wait}"
 
 msgctxt "MsgNytheraRevealWho"
 msgid "13885"
@@ -73131,23 +73107,23 @@ msgstr "Who are you?{end_wait}"
 
 msgctxt "MsgNytheraRevealName"
 msgid "13886"
-msgstr "Jezera. I will not say it\ntwice.{end_wait}"
+msgstr "Jezera. I won't say it\ntwice.{end_wait}"
 
 msgctxt "MsgNytheraRevealWhy"
 msgid "13887"
-msgstr "Why tell us now?{end_wait}"
+msgstr "Why show yourself now?{end_wait}"
 
 msgctxt "MsgNytheraRevealDoors"
 msgid "13888"
-msgstr "Doors open for you. Locks\nbreak. Monsters die first.\nI intend to walk behind.{end_wait}"
+msgstr "Doors open for you. Locks\nbreak. Monsters die\nfirst. I'll walk behind.{end_wait}"
 
 msgctxt "MsgNytheraRevealHelp"
 msgid "13889"
-msgstr "So you'll help us?{end_wait}"
+msgstr "So you're traveling with\nus?{end_wait}"
 
 msgctxt "MsgNytheraRevealNearby"
 msgid "13890"
-msgstr "I will help myself. You\nmay stand nearby.{end_wait}"
+msgstr "I'm helping myself. You\ncan stand nearby.{end_wait}"
 
 msgctxt "MsgKegareRoadOpening"
 msgid "13891"
@@ -73440,31 +73416,31 @@ msgstr "Jezera"
 
 msgctxt "MsgJezeraDuelOffer"
 msgid "13963"
-msgstr "You spend your strength on\nstrangers.{page_break}Spend some of it on me. I\nwish to see what is left."
+msgstr "You waste your strength\non strangers.{page_break}Spend some on me. I want\nto see what's left.{end_now}"
 
 msgctxt "MsgJezeraDuelAccept"
 msgid "13964"
-msgstr "Good. Do not be gentle. I\nwill know.{end_wait}"
+msgstr "Good. Don't hold back.\nI'll know if you do.{end_wait}"
 
 msgctxt "MsgJezeraDuelDecline"
 msgid "13965"
-msgstr "Then go and find someone\nto rescue.{end_wait}"
+msgstr "Then run along and find\nsomeone else to rescue.{end_wait}"
 
 msgctxt "MsgJezeraDuelLost"
 msgid "13966"
-msgstr "Get up. The floor does not\nsuit you.{page_break}You may ask again when\nyour legs agree.{end_wait}"
+msgstr "Get up. The floor\ndoesn't suit you.{page_break}Ask again when your legs\nagree.{end_wait}"
 
 msgctxt "MsgJezeraDuelWon"
 msgid "13967"
-msgstr "...So that is what is\nleft.{page_break}Do not smile, human. It\nhappened once.{end_wait}"
+msgstr "...So that's what's\nleft.{page_break}Don't smile, human. It\nonly happened once.{end_wait}"
 
 msgctxt "MsgJezeraDuelWonIsaac"
 msgid "13968"
-msgstr "Are you hurt?{end_wait}"
+msgstr "You asked for a fight.\nHad enough?{end_wait}"
 
 msgctxt "MsgJezeraDuelWonEnd"
 msgid "13969"
-msgstr "You ask that now? You\nreally are impossible.{end_wait}"
+msgstr "For now. Try not to get\nkilled before I'm bored.{end_wait}"
 
 msgctxt "MsgNytheraReflectorHint"
 msgid "13970"
