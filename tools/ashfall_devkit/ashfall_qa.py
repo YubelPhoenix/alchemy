@@ -107,6 +107,18 @@ def doorways(root):
     exits = {}
     for m in re.finditer(r'SCENE_EXITS\(\s*(\w+)\s*\)(.*?)SCENE_EXITS_END', source, re.S):
         exits[m[1]] = [(num(a),b,num(c)) for a,b,c in re.findall(r'SCENE_EXIT\(\s*(\w+)\s*,\s*(\w+)\s*,\s*(\w+)\s*\)',m[2])]
+    entrance_tables = {}
+    for m in re.finditer(r'struct\s+SceneEntrance\s+(\w+)\[\]\s*=\s*\{(.*?)\};', source, re.S):
+        entries = {}
+        for tag,x,z in re.findall(r'\{\s*(\w+),\s*\w+,\s*(-?\d+),\s*-?\d+,\s*(-?\d+),',m[2]):
+            if num(tag) is not None:
+                entries[num(tag)]=(int(x),int(z))
+        entrance_tables[m[1].lower()] = entries
+    def entrance_spawn(scene, index):
+        for name in (('s'+scene+'Entrances').lower(),(scene+'Entrances').lower()):
+            if name in entrance_tables:
+                return entrance_tables[name].get(index)
+        return None
     cache = {}
     def map_for(scene):
         if scene not in maps or maps[scene] >= len(proj.rows):
@@ -141,7 +153,7 @@ def doorways(root):
                 continue
             if event is None:
                 reports.append(dict(town=town,destination=dest,status='unresolved',reason='symbolic event ID'));continue
-            ret = [e for e,d,a in exits.get(dest,[]) if d==town and a==event and e is not None]
+            ret = [(e,a) for e,d,a in exits.get(dest,[]) if d==town and e is not None and a is not None]
             candidates = []
             for file in sorted((root/'games/tbs/src/scene').glob('*')):
                 if file.suffix not in ('.c','.inc'):
@@ -152,13 +164,40 @@ def doorways(root):
                 for lineno,line in enumerate(content.splitlines(),1):
                     if roof_pattern.search(line):
                         candidates.append(dict(file=file.name,line=lineno,source=line.strip()))
-            row=dict(town=town,destination=dest,event=event,return_events=ret,roof_cutaway_candidates=candidates,
+            row=dict(town=town,destination=dest,event=event,return_events=[e for e,a in ret],return_entrances=[a for e,a in ret],roof_cutaway_candidates=candidates,
                      roof_overhang='native frame review required; static collision cannot certify layer cutaway',
                      camera_bounds='native review required')
             try:
                 row['exterior']=threshold(town,event)
-                row['interior']=[threshold(dest,e) for e in ret]
-                row['status']='static_pass' if row['exterior']['bidirectional_approaches'] and any(r['bidirectional_approaches'] for r in row['interior']) else 'review'
+                row['interior']=[threshold(dest,e) for e,a in ret]
+                approaches = {tuple(k[2:]) for k in row['exterior']['bidirectional_approaches']}
+                return_checks=[]
+                for e,a in ret:
+                    spawn = entrance_spawn(town,a)
+                    if spawn is not None:
+                        cell = map_for(town).actor_cell(*spawn)
+                        m = map_for(town)
+                        nearby = {cell}
+                        frontier = {cell}
+                        for _ in range(2):
+                            frontier = {(x+dx,z+dz) for x,z in frontier
+                                        for direction,(_,dx,dz) in sim.CARD.items()
+                                        if m.in_bounds(x+dx,z+dz)
+                                        and m.kind(m.cell(x+dx,z+dz)) in ('walkable','elevation')
+                                        and sim.edge(m,x,z,direction)} - nearby
+                            nearby |= frontier
+                        matched = bool(nearby & approaches)
+                        return_checks.append(dict(entrance=a,pixel=spawn,cell=cell,approach_match=matched))
+                    else:
+                        return_checks.append(dict(entrance=a,approach_match=None))
+                row['return_spawn_checks']=return_checks
+                # A different numeric entrance ID is valid when its authored spawn
+                # is at this door, rather than a similarly numbered door elsewhere.
+                reciprocal = any((c['approach_match'] is True or
+                                  (c['approach_match'] is None and a==event))
+                                 and interior['bidirectional_approaches']
+                                 for (e,a),c,interior in zip(ret,return_checks,row['interior']))
+                row['status']='static_pass' if approaches and reciprocal else 'review'
             except (ValueError,SystemExit,KeyError) as exc:
                 row.update(status='unresolved',reason=str(exc))
             reports.append(row)

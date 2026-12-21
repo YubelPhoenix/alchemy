@@ -21,7 +21,7 @@ N405	MsgPartyJoinIvanArrives	{actor_name:3}: Told you.\nWe'd find a way, {actor_
 N411	MsgPartyJoinIvanArrives2	{actor_name:3}: I could hear\nyou the whole time.
 N415	MsgPartyJoinMysteryProphecyIvan	???: Soon another will\nreplace you.
 N9902	MsgPartyJoinMysteryProphecyIvanContinuation	???: Can't you foresee it?
-N416	MsgPartyJoinIvanForesee	{actor_name:3}: I foresee it.\nI'll be proud of who it is.
+N416	MsgPartyJoinIvanForesee	{actor_name:3}: I foresee it.\nI'll be proud of them.
 N417	MsgPartyJoinIvanNotToday	{actor_name:3}: But that day\nisn't today.
 N406	MsgPartyJoinMysteryNotAlone	???: I came to see the\noriginal. Alone.
 N412	MsgPartyJoinMysteryNotAlone2	???: Your healer was right.\nHe was never alone.

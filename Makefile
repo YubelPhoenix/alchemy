@@ -64,7 +64,8 @@ endif
 
 clean:
 	rm -rf out
-	find games recon -type f \( $(foreach suffix,$(ASSET_SUFFIXES),-name '*.$(suffix)' -o -name '*.$(suffix).d' -o) -false \) -delete
+	# The authored Vengeance animation is tracked input, not generated output.
+	find games recon -type f ! -path games/tbs/src/graphics/battle_anims/vengeance.bin \( $(foreach suffix,$(ASSET_SUFFIXES),-name '*.$(suffix)' -o -name '*.$(suffix).d' -o) -false \) -delete
 
 # --- Tools ---------------------------------------------------------------
 

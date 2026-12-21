@@ -124,6 +124,8 @@ def status_md(data, register=None):
             commit = row.get('commit', 'this QA commit')
             out.append(f"| {row['id']} | `{commit}` | {_cell(row['status'],120)} | {_cell(row['verification'],600)} |")
         out.extend(['', staging['release'], ''])
+        if staging.get('premerge'):
+            out.extend(['Pre-merge: ' + staging['premerge']['status'] + '.', staging['premerge']['notes'], ''])
 
     if register is not None:
         out.extend(forge_status_md(register))

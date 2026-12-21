@@ -632,7 +632,7 @@ def check_mystery_rescue_encounter() -> None:
         short_lines = value.split(r"\n")
         require(len(short_lines) <= 2,
                 f"Mystery battle {key} exceeds the two-line battle window")
-        require(all(len(re.sub(r"\{actor_name:[1234]\}", "XXXXXXX", line)) <= 27 for line in short_lines),
+        require(all(len(re.sub(r"\{actor_name:[1234]\}", "XXXXXXXX", line)) <= 27 for line in short_lines),
                 f"Mystery battle {key} exceeds 27 characters per line")
     require("We couldn't do a thing" not in lines["N388"]
             and "I kept my word" not in lines["N371"],

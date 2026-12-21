@@ -23,96 +23,15 @@
     {
       "id": 4,
       "status": "QA scanner and status reconciliation; scoped checks only",
-      "verification": "3 focused unittest tests passed; full pytest suite blocked (pytest not installed). 53 mapped routes, 51 static pass, two Port Veylan routes need review. 14 contraction and 49 headcount candidates; unresolved source speakers retained; no release acceptance. Reflowed 10983/10994 to the existing two-line battle-window contract, retained rename-safe tokens, and verified all 8528 source contracts plus 6991 catalogue rows."
+      "verification": "3 focused unittest tests passed; full pytest suite blocked (pytest not installed). 53 mapped routes, 51 static pass, two Port Veylan routes need review. 14 contraction and 49 headcount candidates; unresolved source speakers retained; no release acceptance. Reflowed 10983/10994 to the existing two-line battle-window contract, retained rename-safe tokens, and verified all 8528 source contracts plus 6991 catalogue rows.",
+      "commit": "6f90732c1baa8a288682dc629995cf672ec06ea2"
     }
   ],
   "qa": {
     "doorway_statuses": {
-      "static_pass": 51,
-      "review": 2
+      "static_pass": 53
     },
-    "doorway_review": [
-      {
-        "town": "NorthroadPortVeylan",
-        "destination": "NorthroadVeylanStorehouse",
-        "exterior": {
-          "map": "Field_FabPortVeylan",
-          "cells": [
-            [
-              7,
-              11
-            ],
-            [
-              8,
-              11
-            ]
-          ],
-          "bidirectional_approaches": [
-            [
-              7,
-              11,
-              7,
-              12
-            ],
-            [
-              7,
-              11,
-              6,
-              11
-            ],
-            [
-              8,
-              11,
-              9,
-              11
-            ],
-            [
-              8,
-              11,
-              8,
-              12
-            ]
-          ]
-        },
-        "interior": [],
-        "return_events": []
-      },
-      {
-        "town": "NorthroadPortVeylan",
-        "destination": "NorthroadVeylanLodging",
-        "exterior": {
-          "map": "Field_FabPortVeylan",
-          "cells": [
-            [
-              19,
-              12
-            ]
-          ],
-          "bidirectional_approaches": [
-            [
-              19,
-              12,
-              20,
-              12
-            ],
-            [
-              19,
-              12,
-              19,
-              13
-            ],
-            [
-              19,
-              12,
-              18,
-              12
-            ]
-          ]
-        },
-        "interior": [],
-        "return_events": []
-      }
-    ],
+    "doorway_review": [],
     "stiff_contractions": 14,
     "headcounts": 49,
     "spine_rows": {
@@ -130,5 +49,10 @@
     "native_door_roundtrips": 5,
     "full_suite": "blocked: pytest module unavailable"
   },
-  "release": "Not merged to main; no natural or author visual acceptance inferred."
+  "release": "Not merged to main; no natural or author visual acceptance inferred.",
+  "premerge": {
+    "status": "blocked pending native visual and editorial review",
+    "notes": "Follow-up to author portrait directive: tight head/collar, nearest-neighbor, 16 palette colors, manual horn/eye/jaw pixel cleanup. Fixed make clean deleting tracked vengeance.bin. Full clean English build exit 0; 114 warnings, 0 errors; 96 overlay checks, narrowest margin 4948 B. 53/53 static door approaches and return route checks; eight native seeded checks pass. 114 modified dialogue entries, 0 line/page overflow with 8-char expansion, no ID shifts. 14 contraction and 49 headcount candidates remain. Full pytest unavailable; debug route reachability, all-facing visual and roof/camera validation remain open. No merge.",
+    "rom_sha256": "1f80acfa365c630c2449e9eba873f2ea5f396eb00d06c329c73465fafac43bcd"
+  }
 }
