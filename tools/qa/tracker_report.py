@@ -115,7 +115,7 @@ def status_md(data, register=None):
 
     if STAGING.exists():
         staging = json.loads(STAGING.read_text())
-        out.extend(['## Ashfall staging recovery (not merged)\n',
+        out.extend(['## Ashfall staging recovery\n',
                     f"Branch: `{staging['branch']}`; base: `{staging['base']}`. "
                     "See `docs/ashfall-staging-slices.json` for the precise verification and blockers.\n",
                     '| Slice | Commit | Status | Verification |',
@@ -125,7 +125,7 @@ def status_md(data, register=None):
             out.append(f"| {row['id']} | `{commit}` | {_cell(row['status'],120)} | {_cell(row['verification'],600)} |")
         out.extend(['', staging['release'], ''])
         if staging.get('premerge'):
-            out.extend(['Pre-merge: ' + staging['premerge']['status'] + '.', staging['premerge']['notes'], ''])
+            out.extend(['Integration review: ' + staging['premerge']['status'] + '.', staging['premerge']['notes'], ''])
 
     if register is not None:
         out.extend(forge_status_md(register))
