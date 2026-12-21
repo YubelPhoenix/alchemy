@@ -21032,10 +21032,10 @@
   },
   "schema": 2,
   "integration": {
-    "commit": "63bf8dde1078e551d0db49fbdfad4f5ffd326878",
-    "date": "2026-12-10",
+    "commit": "86e984e79c255efbca4d077e02b9c66be3f76aec",
+    "date": "2026-12-21",
     "local_source_checkpoint": "4179e5a9424fb37fb057e8f674a4701de73e8af5",
     "local_round": 653,
-    "note": "Round191 main reconciliation: original ten main commits imported from Claude checksum-verified bundle; actual two-parent merge 1e272d6e4b10907edaced51e88e33579896ef98c preserves the complete Round191 source tree. Sole add/add conflict was identical GNU script blob with mode 100755 vs 100644; preserved executable mode. Strict tracker, report freshness, beat ledger and 43 focused tests passed (one expected xfail). Remote push, fresh remote CI, release acceptance and all standing integration obligations remain open."
+    "note": "Round191 main reconciliation: original ten main commits imported from Claude checksum-verified bundle; actual two-parent merge 1e272d6e4b10907edaced51e88e33579896ef98c preserves the complete Round191 source tree. Sole add/add conflict was identical GNU script blob with mode 100755 vs 100644; preserved executable mode. Strict tracker, report freshness, beat ledger and 43 focused tests passed (one expected xfail). Remote push, fresh remote CI, release acceptance and all standing integration obligations remain open. Subsequent verified remote baseline: main 86e984e79c255efbca4d077e02b9c66be3f76aec, official build 84 (run 50809320294) succeeded after catalogue reconciliation. Historical local checkpoint retained; no new native or release acceptance inferred."
   }
 }
