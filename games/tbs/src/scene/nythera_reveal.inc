@@ -32,7 +32,7 @@ static struct ActorTemplate sRevealFlame[] = {
 
 static void Nythera_RevealSay(s32 actor, s32 message) {
     Event_SetMessageId(message);
-    Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_BOTTOM_BAND, 0, 8);
+    Event_ShowMessageThenWait(actor, 0, 8);   /* native placement: the bottom band made the box jump after typing */
 }
 
 /* Take the nearer side of the receiver before crossing on its south side.

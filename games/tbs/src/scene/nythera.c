@@ -268,11 +268,11 @@ static void Northroad_MoonlightFirstArrival(void) {
     /* Both stand in the upper half of the screen, where a window opens above its speaker and, three lines tall, would
      * be pushed down over her hood. Along the bottom edge it clears them both. */
     Event_SetMessageId(MsgMoonlightFirstAttackApology);
-    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0, 15);
+    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY, 0, 15);
     Event_SetMessageId(MsgMoonlightFirstAttackIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
     Event_SetMessageId(MsgMoonlightFirstAttackFascination);
-    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0, 15);
+    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY, 0, 15);
     Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
     /* She flees up the stair and across the square, round the well; the camera goes up with her, then comes back. */
     Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 176, 736);
