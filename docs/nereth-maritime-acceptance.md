@@ -1,0 +1,5 @@
+# Nereth maritime acceptance contract
+
+Author directive: every new land must have a usable beach for disembarkation. Audit all six installed landmasses (Hollow Lands, Varethia, Zealandia, Drowned Reach, Namaris, Obsidian Expanse) and any future islands/outer zones. Preserve Claude's terrain and existing boat access. A harbor supplements, but does not waive, the beach requirement.
+
+For each landmass verify at least one visually credible beach with navigable water approach, legal disembarkation, connected dry-land route to intended destinations, reciprocal reboarding, safe ship/party positioning, correct map markers, Save/Continue ashore and afloat, and defeat recovery without affecting surface ship state. Audit four-pixel collision and avoid cliffs, abyss, and false-solid shore cells. Preserve intentional story access restrictions and prevent bypasses. Use actual Worldforge and native mGBA travel tests; record coordinates and evidence per landmass. Existing beaches should be reused where valid; coordinate any necessary coastline corrections with geography owner. No acceptance inferred from this document.
