@@ -72547,123 +72547,123 @@ msgstr "She's only been alive for\none season.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAsk"
 msgid "13751"
-msgstr "You still haven't told me\nwhy you attacked me when\nI first arrived.{end_wait}"
+msgstr "The channel is sealed.\nWill your people be\nall right?{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAnswer"
 msgid "13752"
-msgstr "You smelled like smoke\nand a burning mountain.{end_wait}"
+msgstr "For now. The light\nis steady again.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAnswer2"
 msgid "13753"
-msgstr "The night Mt. Aleph\nerupted, the channel\nbehind the falls cracked.{page_break}I thought you came to\nfinish what it started.{end_wait}"
+msgstr "I thought I'd never\nhear their voices\nwithout fear again.{end_wait}"
 
 msgctxt "MsgNytheraStoryQuiet"
 msgid "13754"
-msgstr "Then why hold back?{end_wait}"
+msgstr "You sound relieved.{end_wait}"
 
 msgctxt "MsgNytheraStorySorry"
 msgid "13755"
-msgstr "Nothing down here has\neyes like yours. So full\nof daylight.{page_break}I wanted to see what\nlooked out through them\nbefore I put them out.{end_wait}"
+msgstr "Don't mistake that for\ngratitude. I still don't\nunderstand you.{end_wait}"
 
 msgctxt "MsgNytheraStorySilence"
 msgid "13756"
-msgstr "And now?{end_wait}"
+msgstr "What don't you\nunderstand?{end_wait}"
 
 msgctxt "MsgNytheraStoryRisk"
 msgid "13757"
-msgstr "You risked your only life\nfor strangers who don't\neven breathe.{page_break}I still don't get it.{end_wait}"
+msgstr "You could have walked\naway. No one here could\nhave stopped you.{end_wait}"
 
 msgctxt "MsgNytheraStoryHadTo"
 msgid "13758"
-msgstr "They needed help. That's\nall there is to it.{end_wait}"
+msgstr "I know what it's like\nto lose your home.{end_wait}"
 
 msgctxt "MsgNytheraStoryIrritating"
 msgid "13759"
-msgstr "Nobody asked you to step\nin. That's what I find\nso irritating.{end_wait}"
+msgstr "...I hadn't considered\nthat.{end_wait}"
 
 msgctxt "MsgNytheraStoryFollow"
 msgid "13760"
-msgstr "Are you following us\nout of here?{end_wait}"
+msgstr "What will you do now?{end_wait}"
 
 msgctxt "MsgNytheraStoryWalking"
 msgid "13761"
-msgstr "I'm walking. You just\nhappen to be in front.{end_wait}"
+msgstr "Stay awhile. There are\nthings I need to think\nabout.{end_wait}"
 
 msgctxt "MsgNytheraStoryAfter"
 msgid "13762"
-msgstr "Don't look so pleased\nwith yourself, human.{end_wait}"
+msgstr "The light is steady.\nFor once, I can think.{end_wait}"
 
 msgctxt "MsgNytheraStoryWalk"
 msgid "13763"
-msgstr "Still wandering around? I\ntold you to stay out of\nmy way.{end_wait}"
+msgstr "You again. I thought\nyou'd have left by now.{end_wait}"
 
 msgctxt "MsgNytheraStoryAttack"
 msgid "13764"
-msgstr "You tried to kill me the\nsecond I walked in. Why?{end_wait}"
+msgstr "Not until I know why\nyou came after me.{end_wait}"
 
 msgctxt "MsgNytheraStoryRetort"
 msgid "13765"
-msgstr "If I'd actually tried, we\nwouldn't be talking.{end_wait}"
+msgstr "I mistook you for a\nthreat. I was wrong.{end_wait}"
 
 msgctxt "MsgNytheraStoryDemand"
 msgid "13766"
-msgstr "That's not an answer.{end_wait}"
+msgstr "You could've killed me.{end_wait}"
 
 msgctxt "MsgNytheraStoryMountain"
 msgid "13767"
-msgstr "You don't get one. Not\nwhile you're standing in\nmy village.{end_wait}"
+msgstr "And yet I stopped.\nDoes that count for\nnothing?{end_wait}"
 
 msgctxt "MsgNytheraStoryFour"
 msgid "13768"
-msgstr "Your village? Nobody here\neven breathes. What's\ngoing on?{end_wait}"
+msgstr "It counts. But I won't\npretend it didn't happen.{end_wait}"
 
 msgctxt "MsgNytheraStoryAleph"
 msgid "13769"
-msgstr "Ask the Lampkeeper if\nyou want bedtime stories.{end_wait}"
+msgstr "Then keep your distance.\nI have enough to deal\nwith here.{end_wait}"
 
 msgctxt "MsgNytheraStoryLie"
 msgid "13770"
-msgstr "Something behind that\nwaterfall is failing. You\nknow what it is.{end_wait}"
+msgstr "Is that why everyone's\nso frightened?{end_wait}"
 
 msgctxt "MsgNytheraStoryWomen"
 msgid "13771"
-msgstr "Sharp eyes. Too bad\nthey won't open that door\non their own.{end_wait}"
+msgstr "They're disappearing.\nOne by one.{end_wait}"
 
 msgctxt "MsgNytheraStoryWise"
 msgid "13772"
-msgstr "What's behind the falls?{end_wait}"
+msgstr "Do you know why?{end_wait}"
 
 msgctxt "MsgNytheraStoryTrue"
 msgid "13773"
-msgstr "The only thing keeping\nthis place from going\ndark for good.{end_wait}"
+msgstr "Something beneath the\nfalls is failing.{end_wait}"
 
 msgctxt "MsgNytheraStoryTrue2"
 msgid "13774"
-msgstr "And you can't reach it.{end_wait}"
+msgstr "We can't reach it.{end_wait}"
 
 msgctxt "MsgNytheraStoryStop"
 msgid "13775"
-msgstr "Watch your tone, human.{page_break}The seal won't answer to\nus. It might answer to\nwhatever you're carrying.{end_wait}"
+msgstr "The seal rejects us.\nPerhaps it won't reject\nyou.{end_wait}"
 
 msgctxt "MsgNytheraStoryPulse"
 msgid "13776"
-msgstr "Show me the door. If we\ncan fix it, we will.{end_wait}"
+msgstr "I'll see what I can do.\nNo promises.{end_wait}"
 
 msgctxt "MsgNytheraStoryHeart"
 msgid "13777"
-msgstr "Why bother? They mean\nnothing to you. You've\nbeen here an hour.{end_wait}"
+msgstr "You'd trust me after\nwhat I did?{end_wait}"
 
 msgctxt "MsgNytheraStoryVirtue"
 msgid "13778"
-msgstr "Because they're in\ndanger. That's enough.{end_wait}"
+msgstr "No. But the others\ndidn't attack me.{end_wait}"
 
 msgctxt "MsgNytheraStoryHelp"
 msgid "13779"
-msgstr "...Suit yourself. Just\ndon't get killed before\nthe channel is sealed.{end_wait}"
+msgstr "...A fair distinction.{end_wait}"
 
 msgctxt "MsgNytheraStoryStrangers"
 msgid "13780"
-msgstr "Where is the entrance?{end_wait}"
+msgstr "Where do I start?{end_wait}"
 
 msgctxt "MsgNytheraStoryMatter"
 msgid "13781"
@@ -72671,15 +72671,15 @@ msgstr "Behind the waterfall.\nMove the stone in the\nfirst chamber.{end_wait}"
 
 msgctxt "MsgNytheraStoryDoor"
 msgid "13782"
-msgstr "And keep your hands off\nanything else down\nthere.{end_wait}"
+msgstr "If the light changes,\nget out of there.{end_wait}"
 
 msgctxt "MsgNytheraStoryOpinion"
 msgid "13783"
-msgstr "Lead the way.{end_wait}"
+msgstr "I'll keep that in mind.{end_wait}"
 
 msgctxt "MsgNytheraStoryReminder"
 msgid "13784"
-msgstr "The door by the falls,\nhuman. Try to keep up.{end_wait}"
+msgstr "The entrance is behind\nthe falls. Be careful.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryCounting"
 msgid "13785"
