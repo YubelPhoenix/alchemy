@@ -114,3 +114,17 @@ int AshfallWorlds_NavalFlag(int flag) {
   }
   return flag;
 }
+
+#if ASHFALL_NAVAL_EASTERN
+int NavalBeach_Component(int data, int component) {
+  int x = NAVAL_BEACH_X0, z = NAVAL_BEACH_Z0, dir = 0;
+  if (AshfallWorlds_IsBelow() && data >= NB_LEGACY) {
+    NerethBeach_Decode(data, &x, &z, &dir);
+  } else {
+    x += (data & 511) << 2;
+    z += ((data >> 9) & 511) << 2;
+    dir = (data >> 18) & 3;
+  }
+  return component == 0 ? x : component == 1 ? z : dir;
+}
+#endif

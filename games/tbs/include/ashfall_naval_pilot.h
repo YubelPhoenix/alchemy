@@ -72,17 +72,7 @@
 #define NAVAL_BEACH_SIZE 2048
 #define NAVAL_BEACH_ACTIVE GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH))
 #define NAVAL_BEACH_DATA (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA0)) | (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA1)) << 8) | (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA2)) << 16))
-static inline int NavalBeach_Component(int data, int component) {
-  int x = NAVAL_BEACH_X0, z = NAVAL_BEACH_Z0, dir = 0;
-  if (AshfallWorlds_IsBelow() && data >= NB_LEGACY) {
-    NerethBeach_Decode(data, &x, &z, &dir);
-  } else {
-    x += (data & 511) << 2;
-    z += ((data >> 9) & 511) << 2;
-    dir = (data >> 18) & 3;
-  }
-  return component == 0 ? x : component == 1 ? z : dir;
-}
+int NavalBeach_Component(int data, int component);
 #define NAVAL_BEACH_WX(data) NavalBeach_Component((data), 0)
 #define NAVAL_BEACH_WZ(data) NavalBeach_Component((data), 1)
 #define NAVAL_BEACH_DIR(data) NavalBeach_Component((data), 2)
