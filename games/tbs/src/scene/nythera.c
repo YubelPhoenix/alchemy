@@ -263,7 +263,8 @@ static void Northroad_MoonlightFirstArrival(void) {
     Northroad_MoonlightHitIsaac();
     Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 176, 752);
     Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
-    Actor_SetAnimationAndWait(ACTOR_MOONLIGHT_BURGUNDY, ANIM_SHAKE_HEAD);
+    Actor_SetAnimationAndWait(ACTOR_MOONLIGHT_BURGUNDY, ANIM_STAND);
+    Event_WaitFrames(10);
     /* Both stand in the upper half of the screen, where a window opens above its speaker and, three lines tall, would
      * be pushed down over her hood. Along the bottom edge it clears them both. */
     Event_SetMessageId(MsgMoonlightFirstAttackApology);

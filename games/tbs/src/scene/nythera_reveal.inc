@@ -114,7 +114,7 @@ static void Nythera_RevealJezera(void) {
     Nythera_RevealSeatIsaac();
     EVENTFORGE_WALK(enter);
     /* She comments on his reflexes only after he visibly turns to her. */
-    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_REVEAL_CLOAK, 8);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 8);
     Nythera_RevealSay(ACTOR_REVEAL_CLOAK, MsgNytheraRevealEnjoying);
     Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 24);
     Nythera_RevealSay(ACTOR_PARTY_LEADER, MsgNytheraRevealFollowed);
