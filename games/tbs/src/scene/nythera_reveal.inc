@@ -11,7 +11,8 @@
  * cloaked actor itself, emptied: one shadow and one solid body at any time. */
 enum { ACTOR_REVEAL_CLOAK = 10, ACTOR_REVEAL_JEZERA = 11, ACTOR_REVEAL_FLAME = 12 };
 enum { REVEAL_X = 296, REVEAL_Z = 200, REVEAL_ISAAC_X = 232, REVEAL_DOOR_Z = 328,
-       REVEAL_CLOAK_X = 328, REVEAL_FLIGHT = 32 };
+       REVEAL_CLOAK_X = 328, REVEAL_FLIGHT = 32,
+       REVEAL_RECEIVER_X = 264, REVEAL_WEST_LANE = 248, REVEAL_EAST_LANE = 280 };
 
 static struct ActorTemplate sRevealCloaked[] = {
     { SPRITE_MOONLIGHT_BURGUNDY, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
@@ -34,20 +35,24 @@ static void Nythera_RevealSay(s32 actor, s32 message) {
     Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_BOTTOM_BAND, 0, 8);
 }
 
-/* Isaac steps aside from wherever he touched the receiver, round it. */
+/* Take the nearer side of the receiver before crossing on its south side.
+ * The old 232/296 lanes crossed the raised masonry at the receiver. */
 static void Nythera_RevealSeatIsaac(void) {
     static s32 (*const walk)(const struct EventforgeWalk *, s32) = Eventforge_WalkRoutes;
     struct EventforgeWalk route[3];
     struct Actor *isaac = Actor_GetById(ACTOR_PARTY_LEADER);
     s32 z = isaac->z.part.pixel, i;
+    s32 lane = isaac->x.part.pixel > REVEAL_RECEIVER_X ? REVEAL_EAST_LANE : REVEAL_WEST_LANE;
     for (i = 0; i < 3; i++) {
         route[i].actor = ACTOR_PARTY_LEADER;
         route[i].speed = 1;
         route[i].then = i < 2;
+        route[i].unused = 0;
         route[i].x = REVEAL_ISAAC_X;
         route[i].z = REVEAL_Z;
     }
-    if (isaac->x.part.pixel > 272) { route[0].x = REVEAL_X; route[1].x = REVEAL_X; }
+    route[0].x = lane;
+    route[1].x = lane;
     route[0].z = z;
     walk(route, 3);
 }
@@ -106,11 +111,12 @@ static void Nythera_RevealJezera(void) {
     Event_PlaySong(SONG_FADE_OUT_BGM);
     FieldCamera_MoveWithinMapBounds(PIXELS(264), -1, PIXELS(216), 1);
     FieldCamera_WaitForArrival();
+    Nythera_RevealSeatIsaac();
     EVENTFORGE_WALK(enter);
+    /* She comments on his reflexes only after he visibly turns to her. */
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_REVEAL_CLOAK, 8);
     Nythera_RevealSay(ACTOR_REVEAL_CLOAK, MsgNytheraRevealEnjoying);
     Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 24);
-    Nythera_RevealSeatIsaac();
-    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_REVEAL_CLOAK, 8);
     Nythera_RevealSay(ACTOR_PARTY_LEADER, MsgNytheraRevealFollowed);
     EVENTFORGE_WALK(approach);
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_REVEAL_CLOAK, 0);

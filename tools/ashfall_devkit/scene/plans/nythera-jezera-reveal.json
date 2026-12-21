@@ -1,6 +1,6 @@
 {
   "name": "Nythera_RevealJezera",
-  "doc": "Staging record for scene/nythera_reveal.inc. The entrance from an unknown side, the thrown cloak, the flare and the music are hand-written there.",
+  "doc": "Staging record for scene/nythera_reveal.inc. The entrance from an unknown side, the thrown cloak, the flare and the music are hand-written there. Isaac uses the nearer 248/280 receiver lane and crosses at z=200; the plan records his common final mark.",
   "scene": "SceneId_NorthroadNytheraReceiver",
   "map": "Field_FabNytheraReceiver",
   "movement": "routed",
@@ -27,12 +27,25 @@
       ]
     },
     {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        232,
+        200
+      ],
+      "speed": 1
+    },
+    {
       "walk": "ACTOR_REVEAL_CLOAK",
       "to": [
         296,
         232
       ],
       "speed": 1
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_REVEAL_CLOAK",
+      "frames": 8
     },
     {
       "say": "ACTOR_REVEAL_CLOAK",
@@ -42,19 +55,6 @@
     {
       "emote": "ACTOR_PARTY_LEADER",
       "kind": "EXCLAMATION"
-    },
-    {
-      "walk": "ACTOR_PARTY_LEADER",
-      "to": [
-        232,
-        200
-      ],
-      "speed": 1
-    },
-    {
-      "face": "ACTOR_PARTY_LEADER",
-      "toward": "ACTOR_REVEAL_CLOAK",
-      "frames": 8
     },
     {
       "say": "ACTOR_PARTY_LEADER",
