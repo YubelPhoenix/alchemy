@@ -72547,51 +72547,51 @@ msgstr "She's only been alive for\none season.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAsk"
 msgid "13751"
-msgstr "The channel is sealed.\nWill your people be\nall right?{end_wait}"
+msgstr "You seem surprised to\nsee me again.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAnswer"
 msgid "13752"
-msgstr "For now. The light\nis steady again.{end_wait}"
+msgstr "Most creatures avoid\nsomething that nearly\nkilled them.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAnswer2"
 msgid "13753"
-msgstr "I thought I'd never\nhear their voices\nwithout fear again.{end_wait}"
+msgstr "Yet here you are.{end_wait}"
 
 msgctxt "MsgNytheraStoryQuiet"
 msgid "13754"
-msgstr "You sound relieved.{end_wait}"
+msgstr "Should I still consider\nyou dangerous?{end_wait}"
 
 msgctxt "MsgNytheraStorySorry"
 msgid "13755"
-msgstr "Don't mistake that for\ngratitude. I still don't\nunderstand you.{end_wait}"
+msgstr "I'd be disappointed\nif you didn't.{end_wait}"
 
 msgctxt "MsgNytheraStorySilence"
 msgid "13756"
-msgstr "What don't you\nunderstand?{end_wait}"
+msgstr "You never explained why\nyou attacked me.{end_wait}"
 
 msgctxt "MsgNytheraStoryRisk"
 msgid "13757"
-msgstr "You could have walked\naway. No one here could\nhave stopped you.{end_wait}"
+msgstr "Your presence stirred\nsomething within me.\nSomething unfamiliar.{end_wait}"
 
 msgctxt "MsgNytheraStoryHadTo"
 msgid "13758"
-msgstr "I know what it's like\nto lose your home.{end_wait}"
+msgstr "And you couldn't\ncontrol it?{end_wait}"
 
 msgctxt "MsgNytheraStoryIrritating"
 msgid "13759"
-msgstr "...I hadn't considered\nthat.{end_wait}"
+msgstr "I stopped, didn't I?{end_wait}"
 
 msgctxt "MsgNytheraStoryFollow"
 msgid "13760"
-msgstr "What will you do now?{end_wait}"
+msgstr "You did.{end_wait}"
 
 msgctxt "MsgNytheraStoryWalking"
 msgid "13761"
-msgstr "Stay awhile. There are\nthings I need to think\nabout.{end_wait}"
+msgstr "How curious you are.{end_wait}"
 
 msgctxt "MsgNytheraStoryAfter"
 msgid "13762"
-msgstr "The light is steady.\nFor once, I can think.{end_wait}"
+msgstr "You really are a\npeculiar creature.{end_wait}"
 
 msgctxt "MsgNytheraStoryWalk"
 msgid "13763"
@@ -73079,51 +73079,51 @@ msgstr "I can't leave her\nblocking this pass.{end_wait}"
 
 msgctxt "MsgNytheraRevealEnjoying"
 msgid "13879"
-msgstr "Quick reflexes, human.\nYou heard me coming.{end_wait}"
+msgstr "I can hear it again.\nThat heartbeat of yours.{end_wait}"
 
 msgctxt "MsgNytheraRevealFollowed"
 msgid "13880"
-msgstr "You... You followed us\nout of the falls.{end_wait}"
+msgstr "You followed me?{end_wait}"
 
 msgctxt "MsgNytheraRevealFail"
 msgid "13881"
-msgstr "I came to watch you fail.\nYou've been terribly\ninconsiderate.{end_wait}"
+msgstr "I wanted to see what\nyou were capable of.{end_wait}"
 
 msgctxt "MsgNytheraRevealPatience"
 msgid "13882"
-msgstr "That cloak was for your\ncomfort, not mine. I'm\ndone wearing it.{end_wait}"
+msgstr "I suppose there's little\npoint in hiding from\nyou now.{end_wait}"
 
 msgctxt "MsgNytheraRevealWings"
 msgid "13883"
-msgstr "What... are you?{end_wait}"
+msgstr "Those wings...{end_wait}"
 
 msgctxt "MsgNytheraRevealHorns"
 msgid "13884"
-msgstr "Close your mouth, human.\nYou'll catch flies.{end_wait}"
+msgstr "Do I frighten you?{end_wait}"
 
 msgctxt "MsgNytheraRevealWho"
 msgid "13885"
-msgstr "Who are you?{end_wait}"
+msgstr "Should I be frightened?{end_wait}"
 
 msgctxt "MsgNytheraRevealName"
 msgid "13886"
-msgstr "Jezera. I won't say it\ntwice.{end_wait}"
+msgstr "Jezera. That's my name.{end_wait}"
 
 msgctxt "MsgNytheraRevealWhy"
 msgid "13887"
-msgstr "Why show yourself now?{end_wait}"
+msgstr "Why are you telling me\nthis?{end_wait}"
 
 msgctxt "MsgNytheraRevealDoors"
 msgid "13888"
-msgstr "Doors open for you. Locks\nbreak. Monsters die\nfirst. I'll walk behind.{end_wait}"
+msgstr "Because I suspect we'll\nmeet again.{end_wait}"
 
 msgctxt "MsgNytheraRevealHelp"
 msgid "13889"
-msgstr "So you're traveling with\nus?{end_wait}"
+msgstr "Is that a warning?{end_wait}"
 
 msgctxt "MsgNytheraRevealNearby"
 msgid "13890"
-msgstr "I'm helping myself. You\ncan stand nearby.{end_wait}"
+msgstr "Would you prefer it\nto be?{end_wait}"
 
 msgctxt "MsgKegareRoadOpening"
 msgid "13891"
@@ -73416,31 +73416,31 @@ msgstr "Jezera"
 
 msgctxt "MsgJezeraDuelOffer"
 msgid "13963"
-msgstr "You waste your strength\non strangers.{page_break}Spend some on me. I want\nto see what's left.{end_now}"
+msgstr "This time, I'd like you\nto fight back.{page_break}Shall we?{end_now}"
 
 msgctxt "MsgJezeraDuelAccept"
 msgid "13964"
-msgstr "Good. Don't hold back.\nI'll know if you do.{end_wait}"
+msgstr "Wonderful. Don't\ndisappoint me.{end_wait}"
 
 msgctxt "MsgJezeraDuelDecline"
 msgid "13965"
-msgstr "Then run along and find\nsomeone else to rescue.{end_wait}"
+msgstr "Pity. Perhaps another\ntime.{end_wait}"
 
 msgctxt "MsgJezeraDuelLost"
 msgid "13966"
-msgstr "Get up. The floor\ndoesn't suit you.{page_break}Ask again when your legs\nagree.{end_wait}"
+msgstr "That's enough. I have no\ndesire to kill you.{page_break}Come back when you've\nrecovered.{end_wait}"
 
 msgctxt "MsgJezeraDuelWon"
 msgid "13967"
-msgstr "...So that's what's\nleft.{page_break}Don't smile, human. It\nonly happened once.{end_wait}"
+msgstr "...Magnificent.{end_wait}"
 
 msgctxt "MsgJezeraDuelWonIsaac"
 msgid "13968"
-msgstr "You asked for a fight.\nHad enough?{end_wait}"
+msgstr "Are you hurt?{end_wait}"
 
 msgctxt "MsgJezeraDuelWonEnd"
 msgid "13969"
-msgstr "For now. Try not to get\nkilled before I'm bored.{end_wait}"
+msgstr "You're asking me that?\nAfter everything?{page_break}You really are a\npeculiar creature.{end_wait}"
 
 msgctxt "MsgNytheraReflectorHint"
 msgid "13970"
