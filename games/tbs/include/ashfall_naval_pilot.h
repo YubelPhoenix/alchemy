@@ -33,6 +33,7 @@
 #if ASHFALL_NAVAL_EASTERN
 #include "ashfall_extended_world.h"
 #include "ashfall_lower_world.h"
+#include "nereth_beach_codec.h"
 #if !ASHFALL_NAVAL_PILOT || !ASHFALL_EXTENDED_WORLD || ASHFALL_NAVAL_TOLBI || ASHFALL_NAVAL_OPEN_OCEAN
 #error Eastern fixture requires only pilot and matching extended terrain
 #endif
@@ -71,9 +72,20 @@
 #define NAVAL_BEACH_SIZE 2048
 #define NAVAL_BEACH_ACTIVE GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH))
 #define NAVAL_BEACH_DATA (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA0)) | (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA1)) << 8) | (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA2)) << 16))
-#define NAVAL_BEACH_WX(data) (NAVAL_BEACH_X0 + (((data) & 511) << 2))
-#define NAVAL_BEACH_WZ(data) (NAVAL_BEACH_Z0 + ((((data) >> 9) & 511) << 2))
-#define NAVAL_BEACH_DIR(data) (((data) >> 18) & 3)
+static inline int NavalBeach_Component(int data, int component) {
+  int x = NAVAL_BEACH_X0, z = NAVAL_BEACH_Z0, dir = 0;
+  if (AshfallWorlds_IsBelow() && data >= NB_LEGACY) {
+    NerethBeach_Decode(data, &x, &z, &dir);
+  } else {
+    x += (data & 511) << 2;
+    z += ((data >> 9) & 511) << 2;
+    dir = (data >> 18) & 3;
+  }
+  return component == 0 ? x : component == 1 ? z : dir;
+}
+#define NAVAL_BEACH_WX(data) NavalBeach_Component((data), 0)
+#define NAVAL_BEACH_WZ(data) NavalBeach_Component((data), 1)
+#define NAVAL_BEACH_DIR(data) NavalBeach_Component((data), 2)
 #define NAVAL_BEACH_DX(dir) ((dir) == 0 ? 24 : (dir) == 2 ? -24 : 0)
 #define NAVAL_BEACH_DZ(dir) ((dir) == 1 ? 24 : (dir) == 3 ? -24 : 0)
 #define NAVAL_PILOT_LAND_X (NAVAL_BEACH_ACTIVE ? NAVAL_BEACH_WX(NAVAL_BEACH_DATA) + NAVAL_BEACH_DX(NAVAL_BEACH_DIR(NAVAL_BEACH_DATA)) : (NAVAL_EAST_DOCK ? 7912 : NAVAL_MAIN_LAND_X))

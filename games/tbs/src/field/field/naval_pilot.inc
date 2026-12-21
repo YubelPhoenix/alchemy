@@ -95,7 +95,10 @@ static s32 NavalPilot_BeachLane(s32 x, s32 z, s32 dir) {
   s32 dx = NAVAL_BEACH_DX(dir) / 24, dz = NAVAL_BEACH_DZ(dir) / 24;
   s32 i, side, value, sand;
   struct WorldPosition p;
-  if (x < NAVAL_BEACH_X0 + 40 || x >= NAVAL_BEACH_X0 + NAVAL_BEACH_SIZE - 40 ||
+  if (ASHFALL_IN_LOWER_WORLD) {
+    if (x < LOWER_MIN_X + 40 || x >= LOWER_MAX_X - 40 ||
+        z < 40 || z >= LOWER_MAX_Z - 40 || !AshfallWorlds_InBounds(x, z)) return 0;
+  } else if (x < NAVAL_BEACH_X0 + 40 || x >= NAVAL_BEACH_X0 + NAVAL_BEACH_SIZE - 40 ||
       z < NAVAL_BEACH_Z0 + 40 || z >= NAVAL_BEACH_Z0 + NAVAL_BEACH_SIZE - 40)
     return 0;
   /* Keep the established port's approach and departure rules authoritative. */
@@ -127,7 +130,8 @@ static s32 NavalPilot_FindBeach(struct Actor *actor) {
   for (n = 0; n < 4; n++) {
     dir = (first + n) & 3;
     if (NavalPilot_BeachLane(x, z, dir))
-      return ((x - NAVAL_BEACH_X0) >> 2) | (((z - NAVAL_BEACH_Z0) >> 2) << 9) | (dir << 18);
+      return ASHFALL_IN_LOWER_WORLD ? NerethBeach_Encode(x, z, dir) :
+          ((x - NAVAL_BEACH_X0) >> 2) | (((z - NAVAL_BEACH_Z0) >> 2) << 9) | (dir << 18);
   }
   return -1;
 }
