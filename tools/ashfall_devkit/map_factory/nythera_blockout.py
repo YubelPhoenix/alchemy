@@ -359,7 +359,9 @@ def build():
             bank = 72 <= sy <= 73 and sx > 14 or sy in (78, 79) and 14 < sx < 18
             if share > (.5 if falling else .03) or (bank and share >= 0 and sx < 20 and cv.cells[0][y][x]):
                 cv.put(0, x, y, mirror(tuple(comp.translate(vale, 0, ground)))); cv.cells[1][y][x] = (0, 0, 0, 0); cv.cells[2][y][x] = up
-                if share > .2 or bank:
+                # A decorative bank tile with no water is dry ground, not a
+                # river obstacle. Keep wet edges and the actual falls solid.
+                if share > .2 or (bank and share > .05):
                     water.add((x, y)); cv.solid(x, y)
             elif any(up):
                 cv.over(x, y, up)
@@ -419,7 +421,7 @@ def build():
         for xx in range(SHRINE[2]):
             x, y = SHRINE[0] + xx, SHRINE[1] + yy; words = cv.merge(native(kalay, 2, 2 + xx, 23 + yy), native(kalay, 1, 2 + xx, 23 + yy))
             if any(words):
-                cv.over(x, y, words); cv.solid(x, y)
+                cv.cells[1][y][x] = cv.merge(words, cv.cells[1][y][x]); cv.solid(x, y)
     bloom = tbs('map_002', tones); bloom.ref = 'blockout_bloom'; bloom.dir = 'tbs/map_002#bloom'      # petals keep their paleness at night
     bloom.d['palette'] = [(176, 184, 240) if min(o) > 168 else (152, 120, 208) if o[0] > o[1] + 24 and o[2] > o[1] else c
                           for o, c in zip(bloom.src.d['palette'], bloom.d['palette'])]
@@ -485,7 +487,7 @@ def build():
         if near & (set(targets.values()) | set(decks)) or not (flood(cv.blocked) - foot) <= flood(cv.blocked | foot):
             return False
         for (x, y), words in art.items():
-            cv.put(2, x, y, words)
+            cv.put(1 if (x, y) in trunk else 2, x, y, words)
         cv.blocked.update(foot); trees.append([n % len(kinds), tx, ty]); return True
     n = 0
     sites = [(x, y) for y in range(NORTH, H - 2) for x in (-1, 40)]
@@ -499,6 +501,15 @@ def build():
         for k in range(len(kinds)):
             if plant(n + k, tx, ty):
                 n += k + 1; break
+    # The collision threshold is in actor space, but the art is in screen
+    # space. Move threshold/approach art behind the player without deleting
+    # any pixels from the roof row above.
+    for x, gz in door_thresholds().values():
+        for z in (gz, gz + 1):
+            h = cv.shape[x, z][1]
+            y = z - h // 2
+            cv.cells[1][y][x] = cv.merge(cv.cells[2][y][x], cv.cells[1][y][x])
+            cv.cells[2][y][x] = (0, 0, 0, 0)
     comp.finalize()
     reach = flood(cv.blocked)
     return cv, dict(size=[W, H], evidence='STATIC', status='blockout for author approval; live map unchanged', report=comp.report(), reachable_cells=len(reach),
