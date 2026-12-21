@@ -35,9 +35,8 @@ static void Nythera_TalkLampkeeper(void) {
         /* Legacy LAMP_END means both exchanges were already shown. */
         s32 showAge = !GameFlag_Get(FLAG_NYTHERA_LAMP_END) &&
                       !GameFlag_Get(FLAG_NYTHERA_LAMP_AGE_HEARD);
-        /* Either completed Jezera conversation establishes the eruption link. */
-        if (GameFlag_Get(FLAG_NYTHERA_JEZERA_TALKED) &&
-            !GameFlag_Get(FLAG_NYTHERA_LAMP_END)) {
+        /* The optional Jezera exchanges no longer establish the eruption link. */
+        if (!GameFlag_Get(FLAG_NYTHERA_LAMP_END)) {
             Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStoryGuilt);
             Nythera_StorySay(ACTOR_FIRST_PLACED, MsgNytheraStoryIntent);
             Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStoryNo);
@@ -145,7 +144,7 @@ static void Nythera_TalkJezera(void) {
     Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStoryFour);
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryAleph);
     Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStoryLie);
-    Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStoryWomen);
+    Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryWomen);
     Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraStoryWise);
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryTrue);
     Nythera_StorySay(ACTOR_FIRST_PLACED + 9, MsgNytheraStoryTrue2);
