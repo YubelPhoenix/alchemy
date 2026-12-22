@@ -84,3 +84,9 @@ decision, 22 December); the original drifting island beside it, where the ending
 
 ## Fixed on the way
 13495 (Dunrath's freed prisoner) spoke of seeing the sky again; Nereth has none. It is the harbor lights now.
+
+**The Endless Stair (approved by the author, 22 December; after the Sepulcher).** A place between the Tunnel Ruins' door and the Hollow Lands, so that the way to Nereth goes
+down. Three parts, always walked down the screen: a dark landing in the ruins' stone; a long stair round a shaft where the stone turns to violet crystal, with what the
+three missing people of Lalivero left behind and a tremor from below; an overlook with the first sight of Nereth (crystal roof, purple sea, the ship at the shore) and a
+short scene, then the Hollow Lands. No puzzle, no boss. After the first trip a crystal on the landing goes straight down or back up. Opens as the door does now, after
+Venus Lighthouse; old saves stay safe.
