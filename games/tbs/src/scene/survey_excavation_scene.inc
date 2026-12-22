@@ -26,10 +26,10 @@ static const struct SurveyWinchConfig sSurveyWinch={
 enum { MINE_LEVER_UP=1, MINE_LEVER_THROWN, MINE_WINCH_STILL, MINE_WINCH_WOUND };
 static void SurveyExcavation_ShowControls(void){
  if (Actor_GetById(SURVEY_ACTOR_LEVER))
-  Actor_SetAnimation(SURVEY_ACTOR_LEVER, GameFlag_Get(SURVEY_WINCH_RELEASED_FLAG) || GameFlag_Get(SURVEY_WINCH_OPEN_FLAG) ?
+  Import_ActorSetAnimation(SURVEY_ACTOR_LEVER, GameFlag_Get(SURVEY_WINCH_RELEASED_FLAG) || GameFlag_Get(SURVEY_WINCH_OPEN_FLAG) ?
                      MINE_LEVER_THROWN : MINE_LEVER_UP);
  if (Actor_GetById(SURVEY_ACTOR_WINCH))
-  Actor_SetAnimation(SURVEY_ACTOR_WINCH, GameFlag_Get(SURVEY_WINCH_OPEN_FLAG) ? MINE_WINCH_WOUND : MINE_WINCH_STILL);
+  Import_ActorSetAnimation(SURVEY_ACTOR_WINCH, GameFlag_Get(SURVEY_WINCH_OPEN_FLAG) ? MINE_WINCH_WOUND : MINE_WINCH_STILL);
 }
 static void SurveyExcavation_Release(void){SurveyWinch_Release(&sSurveyWinch);SurveyExcavation_ShowControls();}
 static void SurveyExcavation_Operate(void){SurveyWinch_Operate(&sSurveyWinch);SurveyExcavation_ShowControls();}

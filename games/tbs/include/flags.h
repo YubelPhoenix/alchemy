@@ -3787,3 +3787,11 @@
 #define FLAG_HOLLOW_CROWN_KEEPER_GIFT 0xc0a
 /// Hollow Crown: the party has stopped before the empty throne.
 #define FLAG_HOLLOW_CROWN_THRONE_SEEN 0xc0b
+/// Venus Lighthouse: Sarah has been met beside the wounded scholar.
+#define FLAG_TOWER_SARAH_MET 0xc0c
+/// Venus Lighthouse: Isaac told Sarah to take the scholar down.
+#define FLAG_TOWER_SARAH_TOLD 0xc0d
+/// Venus Lighthouse: Ash Jenna has been met below the summit.
+#define FLAG_TOWER_ASH_MET 0xc0e
+/// Venus Lighthouse: Isaac answered that he would choose Jenna.
+#define FLAG_TOWER_ASH_JENNA_FIRST 0xc0f

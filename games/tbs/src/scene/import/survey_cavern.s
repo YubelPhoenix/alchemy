@@ -18,6 +18,7 @@
 	.set import.Party_AdjustCoins, 1
 	.set import.MessageArgument_Push, 1
 	.set import.Import_ActorSetPosition, 1
+	.set import.Import_ActorSetAnimation, 1
 	.set import.Actor_SetSpeedParameters, 1
 	.set import.Actor_WaitForMoveById, 1
 	.include "games/tbs/src/system/overlay.inc"

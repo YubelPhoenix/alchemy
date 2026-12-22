@@ -1130,6 +1130,7 @@ const struct SceneExitRegion *VenusLighthouse_GetRegions(void) { return 0; }
 /// Returns the packed exits shared by the six scenes.
 const u32 *VenusLighthouse_GetExits(void) { return gVenusLighthouseExits; }
 
+#include "venus_lighthouse_company.inc"
 /// Selects the scene's actor templates. Inside the lighthouse,
 /// Scene_AssignViewFlags first gives each row with condition 0 whether it
 /// lies inside the view bounds, so only the room entered is populated.
@@ -1143,6 +1144,8 @@ const struct ActorTemplate *VenusLighthouse_GetActorTemplates(void) {
   }
   if (sceneId == (s32)&SceneId_VenusLighthouseGroundFloor) {
     templates = gVenusLighthouseGroundFloorActorTemplates;
+    templates[TOWER_SARAH_ROW].condition =
+        Tower_Presence(Tower_SarahWaits(), FLAG_TOWER_SARAH_MET);
     Scene_AssignViewFlags(templates);
     return templates;
   }
@@ -1163,6 +1166,8 @@ const struct ActorTemplate *VenusLighthouse_GetActorTemplates(void) {
   }
   if (sceneId == (s32)&SceneId_VenusLighthouseFourthFloor) {
     templates = gVenusLighthouseFourthFloorActorTemplates;
+    templates[ACTOR_TOWER_ASH - ACTOR_FIRST_PLACED].condition =
+        Tower_Presence(Tower_AshWaits(), FLAG_TOWER_ASH_MET);
     Scene_AssignViewFlags(templates);
     return templates;
   }
@@ -3622,6 +3627,7 @@ s32 VenusLighthouse_Initialize(void) {
       break;
     }
   }
+  Tower_OnArrival();
   return 0;
 }
 
@@ -4814,6 +4820,9 @@ struct ActorTemplate gVenusLighthouseGroundFloorActorTemplates[] = {
         PIXELS(168), 0, PIXELS(344), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
     { SPRITE_LADY_STATUE, CONDITION_IN_VIEW, (s32)gVenusGreyStatueScript,
         PIXELS(200), 0, PIXELS(344), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+    /* Ashfall: Sarah, beside the wounded scholar (venus_lighthouse_company.inc). */
+    { SPRITE_SARAH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(136), 0, PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -4882,6 +4891,9 @@ struct ActorTemplate gVenusLighthouseFourthFloorActorTemplates[] = {
         PIXELS(8), 0, PIXELS(8), FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SPRITE_FLOATING_PLATFORM, CONDITION_IN_VIEW, MOVEMENT_TYPE_RESET_ACTION,
         PIXELS(664), 0, PIXELS(136), FACING_NORTH, TALK_FACING_KEEP, 0 },
+    /* Ashfall: Ash Jenna, before the carved tree (venus_lighthouse_company.inc). */
+    { SPRITE_ASH_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(536), 0, PIXELS(776), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -4909,6 +4921,7 @@ struct Trigger gVenusLighthouseEntryTriggers[] = {
 };
 
 struct Trigger gVenusLighthouseGroundFloorTriggers[] = {
+    { TRIGGER_TALK, ACTOR_TOWER_SARAH, CONDITION_ALWAYS, EVENT(Tower_TalkToSarah) },
     { TRIGGER_EXIT, VENUS_LIGHTHOUSE_GROUND_FLOOR_TO_VENUS_LIGHTHOUSE_ENTRY, CONDITION_ALWAYS, VENUS_LIGHTHOUSE_GROUND_FLOOR_TO_VENUS_LIGHTHOUSE_ENTRY },
     { TRIGGER_EXIT, VENUS_LIGHTHOUSE_GROUND_FLOOR_FRONT_ROOM_TO_RELIEFS, CONDITION_ALWAYS, VENUS_LIGHTHOUSE_GROUND_FLOOR_FRONT_ROOM_TO_RELIEFS },
     { TRIGGER_EXIT, VENUS_LIGHTHOUSE_GROUND_FLOOR_RELIEFS_TO_FRONT_ROOM, CONDITION_ALWAYS, VENUS_LIGHTHOUSE_GROUND_FLOOR_RELIEFS_TO_FRONT_ROOM },

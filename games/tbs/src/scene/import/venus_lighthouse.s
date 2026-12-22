@@ -93,4 +93,5 @@
 	.set import.Field_RequestBattleFromEncounterTable, 1
 	.set import.Party_RemoveMember, 1
 	.set import.Party_AddMember, 1
+	.set import.Event_AskYesNoWithActorAnimation, 1
 	.include "games/tbs/src/system/overlay.inc"

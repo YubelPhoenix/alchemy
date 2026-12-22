@@ -497,6 +497,12 @@ static void Lalivero_TalkToAshJenna(void) {
   Actor_FaceActor(ACTOR_LALIVERO_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_LALIVERO_ASH_JENNA, 0);
   Event_WaitFrames(12);
+  if (GameFlag_Get(FLAG_TOWER_ASH_MET)) {
+    Event_SetMessageId(MsgTowerAshWhichOne);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
+    Event_SetMessageId(MsgTowerIsaacNotYet);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  }
   // The dock decoy predates Colosso; the later false lead is independent.
   Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_ASH_DOCKS_DECOY) ?
       MsgWeyardAshCodaDockRecall : MsgDarkLaliveroAshWatch);
@@ -1642,6 +1648,11 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahVenusFallReply);
     SARAH_ISAAC_SAYS(MsgWeyardSarahFelixWitness);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahFelixReply);
+    if (GameFlag_Get(FLAG_TOWER_SARAH_MET)) {
+      SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgTowerSarahDoorAfter);
+      SARAH_SAYS(ACTOR_LALIVERO_SARAH, GameFlag_Get(FLAG_TOWER_SARAH_TOLD) ?
+                                       MsgTowerSarahToldAfter : MsgTowerSarahDecidedAfter);
+    }
     if (GameFlag_Get(FLAG_SARAH_EMPYROR_TOLBI_MET)) {
       SARAH_ISAAC_SAYS(MsgSarahEmpyrorRecallIsaac);
       SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgSarahEmpyrorRecallSarah);

@@ -1936,6 +1936,26 @@
    "name": "FLAG_HOLLOW_CROWN_THRONE_SEEN",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc0c": {
+   "name": "FLAG_TOWER_SARAH_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc0d": {
+   "name": "FLAG_TOWER_SARAH_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc0e": {
+   "name": "FLAG_TOWER_ASH_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc0f": {
+   "name": "FLAG_TOWER_ASH_JENNA_FIRST",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -73885,3 +73885,163 @@ msgstr "The Quiet King.{page_break}He heard singing beyond\nthe threshold. He to
 msgctxt "MsgCrownEpitaphWaiting"
 msgid "14080"
 msgstr "The Queen Who Waited.{page_break}Her husband crossed the\nthreshold. She kept his\nplace for forty years.{end_wait}"
+
+msgctxt "MsgTowerSarahHoldStill"
+msgid "14081"
+msgstr "Hold still. It's only\nyour shoulder.\nYou'll live.{end_wait}"
+
+msgctxt "MsgTowerGaretSarah"
+msgid "14082"
+msgstr "Sarah! How did you get\npast all those soldiers?{end_wait}"
+
+msgctxt "MsgTowerGaretStranger"
+msgid "14083"
+msgstr "Who are you? How did you\nget past the soldiers?{end_wait}"
+
+msgctxt "MsgTowerSarahLyingDown"
+msgid "14084"
+msgstr "I walked. They were all\nlying down.{end_wait}"
+
+msgctxt "MsgTowerSarahHeard"
+msgid "14085"
+msgstr "They took her up there.\nHe says she never\ncried out.{page_break}She told them the stairs\nwere steep, and to mind\nthe old man.{end_wait}"
+
+msgctxt "MsgTowerIsaacSheba"
+msgid "14086"
+msgstr "That sounds like Sheba.{end_wait}"
+
+msgctxt "MsgTowerSarahDoor"
+msgid "14087"
+msgstr "There is a door behind\nthat wall. No handle.\nNo keyhole.{page_break}I pushed until I couldn't\nfeel my hands.{end_wait}"
+
+msgctxt "MsgTowerIvanDoor"
+msgid "14088"
+msgstr "It only answers Psynergy.\nI'm sorry.{end_wait}"
+
+msgctxt "MsgTowerSarahTorn"
+msgid "14089"
+msgstr "Then I can't follow her.\nAnd he can't stay here.{end_wait}"
+
+msgctxt "MsgTowerSarahAsks"
+msgid "14090"
+msgstr "Tell me, {actor_name:1}.\nShould I take him down?{end_wait}"
+
+msgctxt "MsgTowerIsaacTakeHim"
+msgid "14091"
+msgstr "Take him down. We'll go\nup for her.{end_wait}"
+
+msgctxt "MsgTowerSarahTold"
+msgid "14092"
+msgstr "I knew the answer.\nI needed to hear someone\nelse say it.{end_wait}"
+
+msgctxt "MsgTowerIsaacYours"
+msgid "14093"
+msgstr "I can't choose that\nfor you.{end_wait}"
+
+msgctxt "MsgTowerSarahDecides"
+msgid "14094"
+msgstr "No. You can't.{page_break}...I'm taking him down.\nI want her to be proud\nof whoever finds her.{end_wait}"
+
+msgctxt "MsgTowerSarahFirstTime"
+msgid "14095"
+msgstr "I've looked so long.\nThis is the closest\nI have ever been.{end_wait}"
+
+msgctxt "MsgTowerSarahDontTell"
+msgid "14096"
+msgstr "If you reach her, don't\ntell her about me.\nJust don't let go.{end_wait}"
+
+msgctxt "MsgTowerMiaPromise"
+msgid "14097"
+msgstr "We won't, Sarah.\nLook after him.{end_wait}"
+
+msgctxt "MsgTowerSarahGo"
+msgid "14098"
+msgstr "Go. I'll carry him as\nsoon as he can bear it.{end_wait}"
+
+msgctxt "MsgTowerGaretNotHer"
+msgid "14099"
+msgstr "Jenna?!{page_break}No. It's you.{end_wait}"
+
+msgctxt "MsgTowerAshOneMore"
+msgid "14100"
+msgstr "One more stair. Then you\nsee her again.\nAre you happy?{end_wait}"
+
+msgctxt "MsgTowerIsaacMove"
+msgid "14101"
+msgstr "Get out of our way.{end_wait}"
+
+msgctxt "MsgTowerAshStairs"
+msgid "14102"
+msgstr "I ran up stairs like\nthese once. I was so\nsure I had time.{end_wait}"
+
+msgctxt "MsgTowerAshLate"
+msgid "14103"
+msgstr "It was quiet when I got\nto the top.{end_wait}"
+
+msgctxt "MsgTowerMiaWho"
+msgid "14104"
+msgstr "Who was up there?{end_wait}"
+
+msgctxt "MsgTowerAshEveryone"
+msgid "14105"
+msgstr "Everyone.{end_wait}"
+
+msgctxt "MsgTowerIsaacSorry"
+msgid "14106"
+msgstr "...I'm sorry.{end_wait}"
+
+msgctxt "MsgTowerAshChose"
+msgid "14107"
+msgstr "Don't be. I cried until\nI was sick of it.\nThen I decided to stop.{page_break}Nobody did this to me.\nI chose it. It's the best\nthing I ever did.{end_wait}"
+
+msgctxt "MsgTowerAshAsks"
+msgid "14108"
+msgstr "Say only one comes home.\nWould you choose Jenna?{end_wait}"
+
+msgctxt "MsgTowerAshHonest"
+msgid "14109"
+msgstr "There. You didn't even\nblink.{page_break}Now go up and say it to\nthe others.{end_wait}"
+
+msgctxt "MsgTowerAshLiar"
+msgid "14110"
+msgstr "Liar. I'd have let this\ntower fall on everyone\nto save one of mine.{end_wait}"
+
+msgctxt "MsgTowerIsaacNobody"
+msgid "14111"
+msgstr "I'm not leaving anyone\nup there.{end_wait}"
+
+msgctxt "MsgTowerAshSaidThat"
+msgid "14112"
+msgstr "That's what I said.{end_wait}"
+
+msgctxt "MsgTowerGaretNotAlone"
+msgid "14113"
+msgstr "You ran up alone.\nHe isn't alone.{end_wait}"
+
+msgctxt "MsgTowerAshClimb"
+msgid "14114"
+msgstr "...Climb, then.\nI want to see which one\nyou lose.{end_wait}"
+
+msgctxt "MsgTowerGaretCome"
+msgid "14115"
+msgstr "Don't listen to her.\nCome on. Together.{end_wait}"
+
+msgctxt "MsgTowerSarahDoorAfter"
+msgid "14116"
+msgstr "I was one door away\nfrom her. One door.{end_wait}"
+
+msgctxt "MsgTowerSarahToldAfter"
+msgid "14117"
+msgstr "You told me to take him\ndown. He walked home to\nhis wife.{page_break}I would have hated you\nif he hadn't.{end_wait}"
+
+msgctxt "MsgTowerSarahDecidedAfter"
+msgid "14118"
+msgstr "The scholar walked home\nto his wife. I'd carry\nhim down again.{end_wait}"
+
+msgctxt "MsgTowerAshWhichOne"
+msgid "14119"
+msgstr "So? Which one did\nyou lose?{end_wait}"
+
+msgctxt "MsgTowerIsaacNotYet"
+msgid "14120"
+msgstr "Nobody. Not until I've\nlooked for them.{end_wait}"

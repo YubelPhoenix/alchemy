@@ -75,3 +75,7 @@ No new land, town or dungeon until these are done, in this order. Tick them here
 - [ ] Fewer, clearer errands in Kalay, the docks and Suhalla; Sarah and Kegare sharpened
 - [ ] Hollow Roots, Port Veylan, Harbour Mercy, Sepulcher, Forbidden Sanctum, Northern Waystation, Forsaken Parish
 - [ ] Umbral Rift played through; bosses fought by a party of the right level
+
+## What a scene must do (22 December 2026)
+
+Somebody wants something; the player sees them do it; one of the four is changed by it; it is remembered later. A scene that cannot meet this is merged or cut.
