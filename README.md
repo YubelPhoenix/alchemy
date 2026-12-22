@@ -8,11 +8,11 @@
 
 **A darker, story-driven reimagining of Golden Sun for the Game Boy Advance.**
 
-[![Release status](https://img.shields.io/badge/status-release%20candidate-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
+[![Release status](https://img.shields.io/badge/status-in%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Features](#features) · [Installation](#installation) · [Credits](#credits)**
+**[Releases](#download) · [Features](#features) · [Gameplay](#gameplay-screenshots) · [Installation](#installation) · [Credits](#credits)**
 
 </div>
 
@@ -21,7 +21,7 @@
 ## Download
 
 > [!IMPORTANT]
-> Ashfall is undergoing final gameplay testing. Its first public release has not yet been published.
+> Ashfall is actively in development and gameplay testing. Its first public release has not yet been published.
 
 ### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
 
@@ -39,15 +39,27 @@ Ashfall preserves the foundations of the original adventure while exploring the 
 
 - **A reimagined campaign:** rewritten dialogue, expanded character interactions and new story events woven into the original adventure.
 - **New encounters:** optional superbosses with distinct attack patterns, custom battle artwork and animations.
+- **A wider Weyard:** new settlements, dungeons and maritime exploration are part of the expanding adventure.
+- **Original characters:** new rivals, allies and adversaries with their own motives and connections to the Adepts.
 - **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
 - **Expanded combat:** new abilities, battle mechanics and tactical challenges.
 - **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style.
 
 ## Gameplay screenshots
 
-A spoiler-free gallery of authentic in-game captures is planned for the first release. The banner above is promotional artwork, not a gameplay screenshot.
+Selected development previews from the repository. These show work in progress, not final release acceptance. The banner above is promotional artwork.
 
-<!-- Add verified in-game captures here using relative repository image paths. -->
+| Port Veylan | Maritime exploration |
+| :---: | :---: |
+| ![Port Veylan development capture](docs/round163-port-veylan.png) | ![Berth approach development capture](docs/round159-berth-approach.png) |
+| **Guardian encounter** | **Fractured Hall** |
+| ![Guardian encounter development capture](docs/round164-guardian-cadence.png) | ![Fractured Hall development capture](docs/round165-fractured-hall.png) |
+
+### Nythera — a village beneath perpetual darkness
+
+![Nythera fog development comparison](docs/ashfall-nythera-fog-compare.png)
+
+*Atmospheric development preview.*
 
 ## Installation
 
@@ -71,9 +83,9 @@ Keep a backup of your original ROM and save files. A fresh save is recommended f
 
 ## Development status
 
-Ashfall is in its release-candidate phase. Current work focuses on stability, narrative continuity, gameplay testing and release presentation. A successful automated build does not guarantee that every gameplay sequence has been tested.
+Ashfall is in active development. Current work focuses on expanding the adventure, narrative continuity, gameplay testing and stability. A successful automated build does not guarantee that every gameplay sequence has been tested.
 
-Current assignments, owners and outstanding requirements are in [STATUS.md](STATUS.md), generated from the master tracker.
+Technical development progress and outstanding requirements are recorded in [STATUS.md](STATUS.md).
 
 For technical information, see the [build instructions](INSTALL.md), the [official Ashfall workflow](.github/workflows/build-ashfall.yml), and the original [Alchemy documentation](https://alchemy.pascalpixel.com).
 
