@@ -28,7 +28,7 @@ def test_stairs():
     desks = {(21, 13), (27, 13), (28, 13)}                                                               # examined from in front, too high to step on
     assert floor(g, 32, 20)-desks == reach(g, (10, 18), 32, 20, {(16, 14), (16, 15)})-{(16, 14), (16, 15)} and g[8][26][1] == 102 and [g[13][x][1] for x in (21, 27, 28)] == [55, 56, 57]
 def test_summit():
-    g = grid(N.SUMMIT); f = floor(g, 32, 24); r = reach(g, (15, 12), 32, 24); assert f == r and N.TERRACE <= r and len(r) > 60 and g[11][15][1] == 1 and g[14][12][1] == 51 and g[14][18][1] == 101 and g[15][18][1] == 0
+    g = grid(N.SUMMIT); f = floor(g, 32, 24); r = reach(g, (15, 12), 32, 24); desk = {N.SCOPE, (11, 10)}; assert f-{N.SCOPE} == r and N.TERRACE-desk <= r and len(r) > 60 and g[11][15][1] == 1 and g[14][12][1] == 51 and g[14][18][1] == 101 and g[15][18][1] == 0
     old = [[tuple(c) for c in q] for q in N.Map(N.SUMMIT, 32, 24).g]; assert {(x, z) for x, z in floor(old, 32, 24)}-f <= {(13, 12), (17, 12)}
     assert all(any(g[z+l*24 if l else z][x+(32 if l == 1 else 0)][0] & 4095 for l in (0, 1)) for z in (22, 23) for x in range(6, 25))      # the tower stands on something
     for t in range(4): assert all(g[100+t*2+j][x][0] & 4095 for j in (0, 1) for x in range(32))
@@ -39,6 +39,19 @@ def test_its_own_night():
 def test_outside():
     g = grid('fab_observatory_exterior'); r = reach(g, (20, 34), 32, 36); assert (18, 15) in r and all(g[35][x][1] == 1 and (x, 35) in r for x in range(8, 23)) and g[30][12][1] == 0
     i = SRC.index('static const unsigned long floor[36]'); rows = [int(v, 16) for v in re.findall(r'0x([0-9a-f]+)ul', SRC[i:SRC.index('};', i)])]; assert rows == [sum(1 << x for x in range(32) if g[z][x][1] == 0) for z in range(36)]
+def test_telescope():
+    """what the scene lays over the sky is the picture, it covers one whole screen, nobody stands in it, and it is put back exactly"""
+    g = grid(N.SUMMIT); m = N.summit(); s = (SC/'observatory_telescope.inc').read_text(); c = [tuple(map(int, q.split(','))) for q in re.findall(r'CopyCells\(([\d, ]+)\)', s)]; assert c == [(0, 50, 15, 10, 40, 0), (32, 50, 9, 3, 43, 4), (3, 54, 9, 3, 43, 4), (16, 50, 15, 10, 40, 0)]
+    def pic(sx, sz, w, h):
+        o = N.np.zeros((h*16, w*16), int)
+        for z in range(h):
+            for x in range(w):
+                for k, e in enumerate(m.mt[g[sz+z][sx+x][0] & 4095]): t = m.tiles[e & 1023]; t = t[:, ::-1] if e & 0x400 else t; t = t[::-1] if e & 0x800 else t; o[z*16+k//2*8:z*16+k//2*8+8, x*16+k % 2*8:x*16+k % 2*8+8] = t; assert e >> 12 == N.SKYROW
+        return o
+    a, b = pic(0, 50, 15, 10), pic(32, 50, 9, 3); assert (a == N.view()).all() and a.min() > 0 and (b == N.view(1)[64:112, 48:192]).all()
+    q, p = (N.view() != N.view(1)).nonzero(); assert 64 <= q.min() and q.max() < 112 and 48 <= p.min() and p.max() < 192 and all([tuple(q) for q in g[50+z][16:31]] == [tuple(q) for q in g[z][40:55]] for z in range(10))
+    assert g[11][11][1:] == (58, 1) and (11, 12) in reach(g, (15, 12), 32, 24) and 12*16+8-32 >= 160                                  # the leader, two squares tall, is below the picture
+    assert s.index('SetHeatCue(1)') < s.index('CopyCells(0') < s.index('CopyCells(16') < s.index('SetHeatCue(0)')
 def test_dusk_outside():
     p = N.Image.open(MAPS/'fab_observatory_exterior/palette.png'); assert p.getpalette()[:672] == N.outside()
 def test_somebody_tells_you():

@@ -4,7 +4,7 @@ Plan, 2026-12-22. The author lifted the rule that keeps both of them inside the 
 battles, art and rewards stay. The Rift is optional, so every scene below needs a version for a party that never met them there.
 The Wraith's identity stays unspoken, as it is now.
 
-Atropos's backstory was approved by the author on 22 December; the Wraith is Dark Dawn's Karis and her "that day" is still open: see the author update in docs/ashfall-current-canon.md, section 2.
+Atropos's backstory was approved by the author on 22 December; the Wraith is Dark Dawn's Karis, saved alone by her father the day her world ended: see the author update in docs/ashfall-current-canon.md, section 2.
 
 ## Menardi Atropos: she counts sacrifices
 She left the Rift alive, still wanting this world's lives, and Mia said there might be others like her.

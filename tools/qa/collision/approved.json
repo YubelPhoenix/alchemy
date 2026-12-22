@@ -159,9 +159,10 @@
   "reviewed": []
  },
  "ObservatorySummit": {
-  "map_sha256": "4bb38942d0af1f30975fa1f8b77ad789cae7c796a4f7f15647320e7bb262a8b7",
-  "reason": "Squares under the tower's raised floors: grid rows 12-13 there are the upper floors, drawn two and four squares north; at ground height the art is the tower's own face. Read by eye 2026-12-22.",
+  "map_sha256": "8802c473e428717b1b577cb775fe2b2ffcff4fec2d513df248811f19cbdc26d7",
+  "reason": "Grid rows 12-13 under the tower are its upper floors, drawn two and four squares north; at ground height the art is the tower's own face. (11,10) is the telescope's barrel. Read by eye 2026-12-22.",
   "reviewed": [
+   "phantom 11,10",
    "phantom 13,12",
    "phantom 17,10",
    "phantom 17,12"

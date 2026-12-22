@@ -73717,3 +73717,11 @@ msgstr "...It has been so long\nsince anyone asked.{end_wait}"
 msgctxt "MsgTolbiObservatoryRumor"
 msgid "14038"
 msgstr "It's so quiet! The\nnoise of Colosso\nfeels like a dream!{page_break}You can see the stars\nagain. My father charted\nthem, years ago.{page_break}His observatory still\nstands past the desert, on\nthe road to Lalivero.{page_break}He drew a land no ship\nhas ever found. Nobody\nbelieved him.{end_wait}"
+
+msgctxt "MsgObservatoryTelescope"
+msgid "14039"
+msgstr "The telescope was left\naimed at something.\nLook through it?{end_now}"
+
+msgctxt "MsgObservatoryTelescopeFog"
+msgid "14040"
+msgstr "Fog lies far out on the\nsea. The wind blows, yet\nit stays where it is.{page_break}Could Lemuria be hidden\nsomewhere inside?{end_wait}"

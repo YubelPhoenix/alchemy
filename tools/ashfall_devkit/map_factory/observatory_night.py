@@ -16,6 +16,7 @@ class Map:
     def __init__(s, name, W, H):
         s.name, s.W, s.H = name, W, H; get = lambda f: subprocess.run(['git', 'show', f'{BASE}:{MAPS}{name}/{f}'], cwd=ROOT, capture_output=True, check=True).stdout
         s.g = [[[int(v, 16) for v in c.split(':')] for c in l.split()] for l in get('map.txt').decode().splitlines()[1:]]; s.mt = [tuple(int(v, 0) for v in l.split()) for l in get('metatiles.tsv').decode().splitlines()[1:]]; s.at = {q: i for i, q in reversed(list(enumerate(s.mt)))}
+        s.g = [r+[[0, 255, 0] for _ in range(128-len(r))] for r in s.g]+[[[0, 255, 0] for _ in range(128)] for _ in range(128-len(s.g))]
         sheets = [np.array(Image.open(io.BytesIO(get(f'tiles_{k}.png')))) for k in 'ab']; s.tiles = [a[i//32*8:i//32*8+8, i % 32*8:i % 32*8+8] & 15 for a in sheets for i in range(512)]; p = Image.open(io.BytesIO(get('palette.png'))); s.pal = np.array(p.getpalette()[:672]).reshape(14, 16, 3).astype(int); s.pal = s.pal//8*8
         s.o = ((0, 0), (W, 0), (0, H)); s.seen = {}; s.n = 0
     def cell(s, l, x, z): return s.g[z+s.o[l][1]][x+s.o[l][0]]
@@ -84,6 +85,7 @@ def stairs():
         for x in (*range(5+a, 9+a), *range(12+a, 16+a)): B(x, 6, 255); B(x, 7, 255)                      # behind the light of the windows
     for x in (23, 24, 25): B(x, 6, 255)                                                                  # shown on the wall under the chart
     m.pack(); return m
+SCOPE = (11, 11); VIEW = (8, 0, 15, 10); VIEW_AT, KEEP_AT, NEXT_AT = (0, 50), (16, 50), (32, 50); FOG = (3, 4, 9, 3)      # the telescope; what it shows: place on the screen, donors, and the squares where the fog drifts
 TERRACE = (box(10, 12, 10, 13) | box(18, 20, 10, 13) | {(11, 9), (12, 9), (12, 8), (13, 8), (13, 9), (17, 8), (17, 9), (18, 8), (18, 9), (19, 9)} | box(11, 19, 14, 15))
 SKY = 11; TWINKLE = (9, 10); STARS = dict(white=9, blue=10, gold=11, dim=12)
 def sky():
@@ -110,6 +112,19 @@ def sky():
             if k == 3: b[y, x] = STARS['blue']
         ph.append(b)
     return ph
+def view(drift=0):
+    """through the telescope: a long low bank of fog that never leaves its place on the sea; drift 1 is the same bank a breath later"""
+    r = random.Random(5); h, w = 160, 240; y, x = np.mgrid[0:h, 0:w]+.5; X, Y = x.astype(int), y.astype(int); cx, cy, R = 120, 74, 66; a = np.zeros((h, w), np.uint8); k = np.clip(2+(y-10)/20, 1, 7); a[:] = np.clip(np.floor(k)+((k % 1 > .75) & ((X+Y) % 2 == 0)), 1, 8).astype(np.uint8)
+    for n in range(44): a[r.randrange(12, 62), r.randrange(56, 184)] = r.choice((9, 10, 12, 12, 12))
+    a[y > 98] = 3; a[(y > 98) & (y < 99.5)] = 12                                                         # the sea, and glints on it
+    for n in range(40): q, p = r.randrange(110, 139), r.randrange(60, 176); a[q, p:p+r.randrange(2, 7)] = r.choice((12, 5, 5))
+    s = 3*drift; top = 82+1.6*np.sin((x+s)/19)+1.1*np.sin((x-2*s)/8.3+1); low = 101+1.6*np.sin((x-s)/9)
+    a[(y > top-7) & (y < low) & (X % 2 == 0) & (Y % 2 == 0)] = 12; a[(y > top-3) & (y < low+2) & ((X+Y) % 2 == 0)] = 12; a[(y > top) & (y < low)] = 12          # thin above, thick at the water
+    m = 90+1.2*np.sin((x+2*s)/13); a[(y > m) & (y < low-1) & ((X+Y) % 2 == 0)] = 13; a[(y > m+4) & (y < low-2)] = 13
+    for q, p, l in ((90, 84, 34), (94, 128, 40), (87, 116, 22), (97, 74, 30), (97, 122, 46)): a[q, p+s:p+s+l] = 12                                                   # folds in it
+    for q, p, l in ((104, 72, 26), (106, 112, 34), (103, 140, 24), (109, 88, 18), (108, 138, 14)): a[q, p-s:p-s+l] = 12                                            # shreds of it on the water
+    d = np.hypot(x-cx, y-cy); a[d > R] = 15; a[(d > R-1.5) & (d <= R)] = 12; a[(d > R) & (d < R+3)] = 13; a[(d > R+2) & (d < R+4)] = 12
+    a[(abs(x-cx) < .6) & ((abs(y-cy) > R-9) & (abs(y-cy) < R))] = 13; a[(abs(y-cy) < .6) & ((abs(x-cx) > R-9) & (abs(x-cx) < R))] = 13; return a
 def summit():
     m = Map(SUMMIT, 32, 24); m.pri = (2, 2, 3); p = m.pal; old = p.copy(); W, H = 32, 24
     for i in range(1, 16):
@@ -119,7 +134,7 @@ def summit():
         for k in range(3, 11):
             c = [int(v) for v in old[k][i]]; l = light(c)
             if any(c): p[k][i] = rgb(230, .235, .40) if c[2] > 225 else rgb(226, .02+(l-.60)*.46+.10, .34) if c[1] >= c[0] else rgb(234, .06+(l-.50)*.34, .26)
-    p[SKYROW][1:] = [rgb(236, .055+i*.0245, .52-i*.012) for i in range(8)]+[(248, 248, 240), (152, 184, 240), (248, 208, 128), (96, 104, 168), (176, 184, 216), (240, 240, 216), (0, 0, 0)]
+    p[SKYROW][1:] = [rgb(236, .055+i*.0245, .52-i*.012) for i in range(8)]+[(248, 248, 240), (152, 184, 240), (248, 208, 128), (96, 104, 168), (176, 184, 216), (240, 240, 216), (8, 8, 16)]
     import observatory_hall as O; p[INKROW] = O.INKS; p[INKROW] = p[INKROW]//8*8
     copy = lambda a, b, l=0: m.cell(l, *b).__setitem__(0, m.cell(l, *a)[0])
     clean = [(13, 14), (14, 14), (15, 14), (17, 14)]
@@ -141,7 +156,7 @@ def summit():
     S(13, 12, 255, 0); S(17, 12, 255, 0); S(14, 11, 0, 2); S(16, 11, 0, 2); S(13, 13, 0, 1)                  # the tower's two upper floors, shown four and two squares north
     back = [[list(m.cell(2, x, z)) for x in range(W)] for z in range(H)]
     for z in range(SKY, H):
-        for x in range(W): m.cell(2, x, z)[0] = back[z-SKY+2][x][0]
+        for x in range(W): m.cell(2, x, z)[0] = back[min(z, 20)-SKY+2][x if x < 28 else x-12][0]      # the slow far plane never shows more than 28 by 21 squares: the rest repeats
     for r in range(100, 108):
         for x in range(W): m.g[r][x] = [0, 0, 0]
     for z in range(SKY):
@@ -149,6 +164,7 @@ def summit():
     assert not any(e & 1023 and e >> 12 == FOOTROW for z in range(H) for x in range(W) for e in m.quad(m.cell(2, x, z)))
     for i in range(1, 16): l = light(old[1][i]); p[FOOTROW][i] = p[1][i] if l > .70 else rgb(230, .04+l*.27, .30) if any(old[1][i]) else (0, 0, 0)
     m.pack(); ph = sky()
+    for b in ph: b[:, 28*16:] = b[:, 16*16:20*16]
     for z in range(SKY):
         for x in range(W): m.cell(2, x, z)[0] = 0x8000 | m.draw(ph[0][z*16:z*16+16, x*16:x*16+16], SKYROW)
     for t in range(4):
@@ -169,9 +185,22 @@ def summit():
     h[1:14, 5] = h[1:14, 10] = O.BRONZE; h[1:14, 4] = h[1:14, 11] = O.GOLD
     for y in (4, 7, 10): h[y, 4:12] = O.GOLD; h[y+1, 5:11] = O.BRONZE
     h[12:14, 3:13] = O.DARK
+    X, Z = SCOPE[0]*16, SCOPE[1]*16                                                                       # the telescope on its tripod, left pointing east
+    for u, v, q, w in ((8, 2, 3, 15), (8, 2, 8, 15), (8, 2, 13, 15)):
+        for n in range(15): s_ = n/14; a[Z+int(v+(w-v)*s_), X+int(u+(q-u)*s_)] = O.GOLD; a[Z+int(v+(w-v)*s_), min(X+15, X+int(u+(q-u)*s_)+1)] = O.DARK
+    yy, xx = np.mgrid[0:H*16, 0:W*16]; c_, s_ = .866, -.5; u = (xx-X-8)*c_+(yy-Z)*s_; v = -(xx-X-8)*s_+(yy-Z)*c_; win = (abs(xx-X-7.5) < 8) & (yy > Z-14) & (yy < Z+7)
+    for lo, hi, r_ in ((-9, 0, 2.6), (0, 6, 3.4), (6, 10, 4.4)):
+        q = win & (u >= lo) & (u < hi); a[q & (abs(v) <= r_)] = O.DARK; a[q & (abs(v) <= r_-1)] = O.GOLD; a[q & (v > -r_+1) & (v < -r_+2.2)] = O.PALE; a[q & (v > r_-2) & (abs(v) <= r_-1)] = O.COPPER
     for x, z in TERRACE | {(15, 7)}:
         b = a[z*16:z*16+16, x*16:x*16+16]
         if b.any(): assert not m.cell(1, x, z)[0] & 4095, (x, z); m.cell(1, x, z)[0] = 0x8000 | m.draw(b, INKROW)
+    m.cell(0, SCOPE[0], SCOPE[1]-1)[1:] = [255, 0]; m.cell(0, *SCOPE)[1:] = [58, 1]                                                                       # examined from in front, too high to step on
+    vx, vz, vw, vh = VIEW; A, B = view(), view(1)                                                      # what the scripts lay over the sky, and put back
+    for z in range(vh):
+        for x in range(vw): m.g[VIEW_AT[1]+z][VIEW_AT[0]+x] = [0x8000 | m.draw(A[z*16:z*16+16, x*16:x*16+16], SKYROW), 0, 0]; m.g[KEEP_AT[1]+z][KEEP_AT[0]+x] = list(m.cell(1, vx+x, vz+z))
+    lx, lz, lw, lh = FOG
+    for z in range(lh):
+        for x in range(lw): m.g[NEXT_AT[1]+z][NEXT_AT[0]+x] = [0x8000 | m.draw(B[(lz+z)*16:(lz+z)*16+16, (lx+x)*16:(lx+x)*16+16], SKYROW), 0, 0]
     return m
 def floor_table(m):
     rows = [sum(1 << x for x in range(32) if m.cell(0, x, z)[1] != 255 and m.cell(0, x, z)[2] == 0 and z < 16) for z in range(24)]

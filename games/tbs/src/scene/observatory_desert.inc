@@ -484,8 +484,10 @@ static const struct Trigger sObservatoryAscentTriggers[]={
   {TRIGGERS_END},
 };
 #include "observatory_record_event.inc"
+#include "observatory_telescope.inc"
 static const struct Trigger sObservatorySummitTriggers[]={
   {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
+  {EXAMINE_TRIGGER(EXAMINE_SILENT),58,CONDITION_ALWAYS,EVENT(Observatory_LookThroughTelescope)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(Observatory_ReadSummitRecord)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),101,FLAG_OBSERVATORY_GUARD_WON,EVENT(Observatory_Guardian)},
   {EXAMINE_TRIGGER(EXAMINE_CHEST),101,FLAG_OBSERVATORY_REWARD,FIND_ITEM(ITEM_ASTRAL_CIRCLET)},
