@@ -71521,7 +71521,7 @@ msgstr "Come with me. My shift\nends at dusk. We can\nleave together.{end_wait}"
 
 msgctxt "MsgDunrathRescueAfter"
 msgid "13495"
-msgstr "I'll see the sky again.\nI had almost forgotten\nwhat that meant.{end_wait}"
+msgstr "I'll see the harbor\nlights again. I had almost\nforgotten what that meant.{end_wait}"
 
 msgctxt "MsgDunrathRescueGuardAfter"
 msgid "13496"

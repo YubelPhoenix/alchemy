@@ -26,6 +26,9 @@ question without changing a line; reveal it later, in Namaris or at the Broken P
 
 Atropos supplies the lives the drills run on. The Wraith has watched one world end and knows what breaking the seal does; she may warn, never explain.
 
+**What it does above.** His openings are the cause of the convergence (current canon, section 2). So Nereth is not a side story: it explains the Rift and the
+people who came through. Sarah comes down after a rumour of a missing girl. Signs above, still to be written: tremors, cold wells, missing people near Lalivero.
+
 ## 36 places
 Open ground on the design map, against Varethia: Namaris 109%, Hollow Lands, Obsidian Expanse and Drowned Reach about half each, Zealandia a fifth.
 About 14 are full towns and dungeons, 12 medium, 10 one or two screens. Not more: Nereth should feel dark and lonely between its lights. Roads that lead
@@ -64,5 +67,5 @@ Original Broken Seal Psynergy only. Each must show the Compact's damage or revea
 ## Order
 Varethia first, as the standard; then the Hollow Lands. The author plays both before the other four are begun. Each land is finished before the next.
 
-## To fix on the way
-13495 (Dunrath's freed prisoner) says "I'll see the sky again." Nereth has no sky. Ask the author before changing it.
+## Fixed on the way
+13495 (Dunrath's freed prisoner) spoke of seeing the sky again; Nereth has none. It is the harbor lights now.
