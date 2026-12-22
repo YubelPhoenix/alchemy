@@ -2,6 +2,8 @@
 
 # GOLDEN SUN: ASHFALL
 
+<img src="./ashfall_heart_lighting_refined.png" alt="Golden Sun: Ashfall promotional banner" width="100%" />
+
 *The world you remember. A journey that no longer feels the same.*
 
 **A darker reimagining of Golden Sun. An expanded Weyard. An entirely new world beneath it.**
