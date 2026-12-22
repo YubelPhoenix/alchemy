@@ -6,7 +6,7 @@
 
 *The world you remember. A journey that no longer feels the same.*
 
-**A darker, story-driven reimagining of Golden Sun for the Game Boy Advance.**
+**A darker reimagining of Golden Sun. An expanded Weyard. An entirely new world beneath it.**
 
 [![Release status](https://img.shields.io/badge/status-in%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
@@ -17,15 +17,6 @@
 </div>
 
 ---
-
-## Download
-
-> [!IMPORTANT]
-> Ashfall is actively in development and gameplay testing. Its first public release has not yet been published.
-
-### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
-
-Published versions will be available here as IPS patch packages with release notes. See the [release notes and readiness checklist](docs/ashfall-release-readiness.md) for the planned first release. Temporary development artifacts may be available through [GitHub Actions](https://github.com/YubelPhoenix/alchemy/actions). They are not a substitute for a tested public release and may expire.
 
 ## Return to Weyard
 
@@ -54,6 +45,12 @@ Sail between continents, discover new settlements and dungeons, and uncover the 
 
 *Nereth is in active development; its full campaign and gameplay are not yet release-certified.*
 
+## A new cast. A familiar world changed.
+
+Heart, Aja, Ash Jenna, Kegare, Sarah and the mysterious figure known only as ??? enter a story that extends beyond the original struggle for the Elemental Stars. Their encounters bring new rivalries, unsettling revelations and battles to Isaac's journey.
+
+Discover their intentions through the adventure itself.
+
 ## Features
 
 - **A reimagined campaign:** rewritten dialogue, expanded character interactions and new story events woven into the original adventure.
@@ -66,19 +63,26 @@ Sail between continents, discover new settlements and dungeons, and uncover the 
 
 ## Gameplay screenshots
 
-Selected development previews from the repository. These show work in progress, not final release acceptance. The banner above is promotional artwork.
+Explore new settlements, waterways and ruins alongside the familiar landscapes of Weyard.
 
 | Port Veylan | Maritime exploration |
 | :---: | :---: |
-| ![Port Veylan development capture](docs/round163-port-veylan.png) | ![Berth approach development capture](docs/round159-berth-approach.png) |
-| **Guardian encounter** | **Fractured Hall** |
-| ![Guardian encounter development capture](docs/round164-guardian-cadence.png) | ![Fractured Hall development capture](docs/round165-fractured-hall.png) |
+| ![Port Veylan](docs/round163-port-veylan.png) | ![Maritime exploration](docs/round159-berth-approach.png) |
 
 ### Nythera — a village beneath perpetual darkness
 
-![Nythera fog development comparison](docs/ashfall-nythera-fog-compare.png)
+![Nythera atmospheric preview](docs/ashfall-nythera-fog-preview.gif)
 
-*Atmospheric development preview.*
+*Development previews; visuals and gameplay may change before release.*
+
+## Download
+
+> [!IMPORTANT]
+> Ashfall is actively in development and gameplay testing. Its first public release has not yet been published.
+
+### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
+
+Published versions will be available here as IPS patch packages with release notes. See the [release notes and readiness checklist](docs/ashfall-release-readiness.md) for the planned first release. Temporary development artifacts may be available through [GitHub Actions](https://github.com/YubelPhoenix/alchemy/actions). They are not a substitute for a tested public release and may expire.
 
 ## Installation
 
