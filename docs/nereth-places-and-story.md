@@ -67,5 +67,20 @@ Original Broken Seal Psynergy only. Each must show the Compact's damage or revea
 ## Order
 Varethia first, as the standard; then the Hollow Lands. The author plays both before the other four are begun. Each land is finished before the next.
 
+## Narrative check, 22 December 2026
+Read against the shipped dialogue after today's decisions. Automatic checks: no findings.
+
+**Light and seasons.** Eldermere and Caer Vareth speak of spring, winter, harvest, fresh fruit, dusk and "the night the stars changed" (13294-13341), and Port Veylan
+of dawn and dusk, though Nereth has no sun. Rule: the crystal roof is their sky. It brightens and dims, which they call day and night; its cold part of the year is
+winter; its lights are their stars. The lower world is already drawn with a roof that breathes. One line in Port Veylan must tell the player so. Not written yet.
+
+**One town in two worlds (open).** The coastal relief boat offered in Lalivero before Venus sails the surface sea to Port Veylan, and Port Veylan is also in Nereth. The
+author has said the ship belongs to Nereth only. The surface offer, its Veylan icon and the dispatch and medicine errands that need it (lalivero.c, quest_veylan_*.inc)
+must be retired or moved below, with old saves kept safe. Until then the double king's land can be reached before the story allows.
+
+**The steward.** Varethia's court still means to hear the steward himself (13950). Keep his answer, and Vaelen's name, for later; do not close it in Varethia.
+
+**The Wraith.** Her Rift lines, the lake, the summit and "that day" agree. **Atropos** says she does not know how she arrived (11225): she must not learn it before the end.
+
 ## Fixed on the way
 13495 (Dunrath's freed prisoner) spoke of seeing the sky again; Nereth has none. It is the harbor lights now.
