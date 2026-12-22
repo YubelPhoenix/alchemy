@@ -31,11 +31,11 @@ static void Import_EventSetExitRequest(int e){assert(e==2);exits++;}
 '''+code+'''
 int main(void){for(flag=0;flag<2;flag++)for(choice=0;choice<2;choice++){start=end=asked=exits=songs=0;DepotGaolEscort();assert(start==flag&&end==flag&&asked==flag);assert(exits==(flag&&!choice)&&songs==exits);}return 0;}
 ''')
-  s=(SC/'gaol.c').read_text();self.assertIn('SCENE_EXIT(2,GaolIntake,1)',s);self.assertIn('SCENE_EXIT(1,BlackmereDepot,2)',s);self.assertNotIn('SCENE_EXIT(1,Bilibin,BILIBIN_FROM_WORLD_MAP)',s)
+  s=(SC/'gaol.c').read_text();self.assertIn('SCENE_EXIT(2,GaolIntake,1)',s);self.assertIn('SCENE_EXITS(GaolIntake),SCENE_EXIT(1,Blackmere,7)',s)  # R664: out of the gaol onto the lake road;self.assertNotIn('SCENE_EXIT(1,Bilibin,BILIBIN_FROM_WORLD_MAP)',s)
   self.assertLess(s.index('EVENT(DepotGaolEscort)'),s.index('EVENT(DepotClerk)'))
  def test_arrival_cells_and_sarah_callback(self):
   p=viewer.Project(ROOT)
-  for idx,x,y in [(214,13,21),(217,11,11),(216,14,22)]:
+  for idx,x,y in [(214,13,21),(217,8,12),(216,14,22)]:
    d=p.load(idx); self.assertEqual(d['cells'][128*y+x][1:],(0,0))
   s=(SC/'kalay.c').read_text()
   self.assertIn('GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&',s)

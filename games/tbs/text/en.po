@@ -66395,7 +66395,7 @@ msgstr "The food is still here.\nThe account was right.\nThey removed the names.
 
 msgctxt "MsgWeyardBlackmereDepotReply"
 msgid "12218"
-msgstr "Keep their names hidden.\nThe ledger is enough.\nSomeone changed the list.{page_break}The old gaol is nearby.\nI can show you the way\nwhen you are ready.{end_wait}"
+msgstr "Keep their names hidden.\nThe ledger is enough.\nSomeone changed the list.{page_break}The old gaol is past the\nlake road, to the east.\nI'll send the gate word.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereDepotRepeat"
 msgid "12219"
@@ -73529,3 +73529,119 @@ msgstr "Then we'll go and look. I\nwant to know who's using\nmy voice.{end_wait}
 msgctxt "MsgRiftLetterGuardAfter"
 msgid "13991"
 msgstr "No more ships to Kalay.\nTo reach Vale, take the\ncave east of the passage.{end_wait}"
+
+msgctxt "MsgBlackmereGuardShut"
+msgid "13992"
+msgstr "Road's closed. No one goes\nto the gaol without word\nfrom the depot.{end_wait}"
+
+msgctxt "MsgBlackmereGuardShutEast"
+msgid "13993"
+msgstr "Nothing to see down here.\nGo back to the square.{end_wait}"
+
+msgctxt "MsgBlackmereGuardOpen"
+msgid "13994"
+msgstr "The depot sent word. Go\nthrough, and don't speak\nto the prisoners.{end_wait}"
+
+msgctxt "MsgBlackmereGuardMind"
+msgid "13995"
+msgstr "My cousin's in there. I\nsigned him in myself.{end_wait}"
+
+msgctxt "MsgBlackmereGuardEastMind"
+msgid "13996"
+msgstr "They said it was only for\na week. That was before\nthe harvest.{end_wait}"
+
+msgctxt "MsgBlackmereInnShut"
+msgid "13997"
+msgstr "No rooms. We're full, as\nalways. The depot is very\ngood to us.{end_wait}"
+
+msgctxt "MsgBlackmereInnMind"
+msgid "13998"
+msgstr "The beds are for depot\nmen, and they don't pay.\nIf I complain, I'm next.{end_wait}"
+
+msgctxt "MsgBlackmereInnOpen"
+msgid "13999"
+msgstr "The depot men are gone!\nCome in. The sheets are\nclean and the fire's lit.{end_wait}"
+
+msgctxt "MsgBlackmereInnMindAfter"
+msgid "14000"
+msgstr "I'd forgotten what it's\nlike to choose my guests.{end_wait}"
+
+msgctxt "MsgBlackmereInnDoor"
+msgid "14001"
+msgstr "\"Closed by order of the\ndepot.\"{end_wait}"
+
+msgctxt "MsgBlackmereInnDoorOpen"
+msgid "14002"
+msgstr "It's warm inside. You can\nsmell bread.{end_wait}"
+
+msgctxt "MsgBlackmereEmptyHouse"
+msgid "14003"
+msgstr "The door is nailed shut.\nSomeone has scratched the\nname off the frame.{end_wait}"
+
+msgctxt "MsgBlackmereTrader"
+msgid "14004"
+msgstr "Quick, before the guards\nlook this way. You never\nsaw me.{end_wait}"
+
+msgctxt "MsgBlackmereTraderMind"
+msgid "14005"
+msgstr "Everything I sell came off\nthe depot's own carts.{end_wait}"
+
+msgctxt "MsgBlackmereTraderAfter"
+msgid "14006"
+msgstr "No more hiding! I sell\nout in the open now.{end_wait}"
+
+msgctxt "MsgBlackmereGirl"
+msgid "14007"
+msgstr "When a cart goes down the\nlake road, we have to turn\nand look at the water.{end_wait}"
+
+msgctxt "MsgBlackmereGirlMind"
+msgid "14008"
+msgstr "I looked once. There were\npeople under the cover.{end_wait}"
+
+msgctxt "MsgBlackmereGirlAfter"
+msgid "14009"
+msgstr "No carts today. I looked\nat the road, and nobody\nshouted at me!{end_wait}"
+
+msgctxt "MsgBlackmereGirlMindAfter"
+msgid "14010"
+msgstr "A lady stands out on the\nwater some nights. Nobody\nbelieves me.{end_wait}"
+
+msgctxt "MsgBlackmereBrother"
+msgid "14011"
+msgstr "We're well fed here. The\ndepot looks after us all.{end_wait}"
+
+msgctxt "MsgBlackmereBrotherMind"
+msgid "14012"
+msgstr "They took my brother's\nrations. Then they took\nmy brother.{end_wait}"
+
+msgctxt "MsgBlackmereBrotherAfter"
+msgid "14013"
+msgstr "They starved us and made\nus say thank you. There.\nI said it out loud.{end_wait}"
+
+msgctxt "MsgBlackmereBrotherMindAfter"
+msgid "14014"
+msgstr "I'll walk down to the gate\ntomorrow and ask for him.{end_wait}"
+
+msgctxt "MsgBlackmereElderAfter"
+msgid "14015"
+msgstr "I still come early, but\nnow my family knows why.\nWe don't hide it.{end_wait}"
+
+msgctxt "MsgBlackmereWraithIvan"
+msgid "14016"
+msgstr "There was someone out\nthere. She was standing on\nthe water.{end_wait}"
+
+msgctxt "MsgBlackmereWraithGaret"
+msgid "14017"
+msgstr "Where? I don't see anyone.\nIt's just the lake, Ivan.{end_wait}"
+
+msgctxt "MsgBlackmereWraithIvanSure"
+msgid "14018"
+msgstr "She was looking at me.{end_wait}"
+
+msgctxt "MsgBlackmereWraithStill"
+msgid "14019"
+msgstr "There's nothing there now.\nThe water is still.{end_wait}"
+
+msgctxt "MsgKalayBlackLakeRumor"
+msgid "14020"
+msgstr "A town called Blackmere\nlies north, on a black\nlake by the river.{page_break}Carts go in full and come\nback empty. Nobody there\nwill tell you why.{end_wait}"

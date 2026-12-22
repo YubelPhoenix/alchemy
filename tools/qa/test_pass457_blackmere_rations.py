@@ -5,7 +5,7 @@ from test_pass295_continuity import SC,section,run_c
 from test_pass457_xian_aftercare import entries,validate
 ROOT=Path(__file__).resolve().parents[2]
 def test_tally_reconciliation():
- code=section('gaol.c','static void BlackmereYardTally(void) {','static const struct Trigger blackmereTriggers[]')+section('gaol.c','static void DepotRationFollowup(void) {','static const struct Trigger depotTriggers[]')
+ code=section('gaol.c','static void BlackmereYardTally(void) {','/* The town beside the lake.')+section('gaol.c','static void DepotRationFollowup(void) {','static const struct Trigger depotTriggers[]')
  ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+|ACTOR_\w+)',code)))
  run_c('#include <assert.h>\n#include <string.h>\nenum{'+','.join(ids)+'''};
 static int f[64],started,ended,says,escorts,fallbacks,last;

@@ -9,11 +9,11 @@ BASE='0ee568f8d9';P='games/tbs/src/map/map_editor_blackmere/'
 def old(name):return subprocess.check_output(['git','show',BASE+':'+P+name],cwd=ROOT)
 def test_terrace_and_boundary():
  s=mapfab.Source.get('map_editor_blackmere');m=core.Map(ROOT,'Field_EditorBlackmere');seen,_=sim.reach(m,[(14,22)],strict=True)
- assert len(seen)==331
- assert collections.Counter(m.cell(x,y)['shape_def'][1]*8 for x,y in seen if m.cell(x,y)['shape_def'][0]&15==0)=={0:310,16:19}
+ assert len(seen)==551
+ assert collections.Counter(m.cell(x,y)['shape_def'][1]*8 for x,y in seen if m.cell(x,y)['shape_def'][0]&15==0)=={0:525,16:24}
  assert all(p in seen for p in [(14,22),(11,21),(5,9),(24,7),(5,21),(24,21),(7,12),(8,12),(7,14),(10,14)])
  assert townforge.connected_public_ground(seen,set(),{(14,22)})
- assert {(x,y) for x in range(s.W) for y in range(s.H) if (x in (0,s.W-1) or y in (0,s.H-1)) and s.cell(0,x,y)[1]!=255}=={(14,23),(15,23)}
+ assert {(x,y) for x in range(s.W) for y in range(s.H) if (x in (0,s.W-1) or y in (0,s.H-1)) and s.cell(0,x,y)[1]!=255}=={(14,23),(15,23),(35,23),(36,23)}  # the world gate and the gaol gate
  assert all(sim.edge(m,x,14,'N') for x in (7,8))
  assert all(not sim.edge(m,x,y,d) for x,y,d in [(3,12,'W'),(9,12,'E'),(6,10,'N'),(13,22,'S'),(16,22,'S')])
 def test_exact_protected_grid_and_art():

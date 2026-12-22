@@ -8,7 +8,7 @@ import viewer
 class Houses(unittest.TestCase):
  def test_native_rooms(self):
   p=viewer.Project(ROOT);ext=p.load(216);code=(ROOT/'games/tbs/src/scene/gaol.c').read_text();s=(ROOT/'games/tbs/src/field/scenes.s').read_text()
-  for i,name,slug,door,spawn,actor in [(222,'BlackmereClerkHome','clerkhome',(24,6),(104,200),(120,136)),(223,'BlackmereFamilyHome','familyhome',(5,20),(152,216),(152,136)),(224,'BlackmereWorkshop','workshop',(24,20),(152,248),(184,152))]:
+  for i,name,slug,door,spawn,actor in [(222,'BlackmereClerkHome','clerkhome',(24,6),(104,200),(120,136)),(223,'BlackmereFamilyHome','familyhome',(5,20),(208,248),(136,200)),(224,'BlackmereWorkshop','workshop',(24,20),(192,200),(152,168))]:
    flag=i-218;x,y=door;d=p.load(i);w,h=[v//2 for v in d['header'][2:4]]
    self.assertEqual(ext['cells'][y*128+x][1],flag);self.assertEqual(ext['cells'][(y+1)*128+x][1],0)
    self.assertIn(f'SCENE_EXIT({flag},{name},1)',code);self.assertIn(f'SCENE_EXITS({name}),SCENE_EXIT(1,Blackmere,{flag})',code)

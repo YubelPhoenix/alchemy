@@ -95,6 +95,7 @@ void Sanctum_RunMemberIconBurst(s32 member);
 #define INN_VEYLAN_LODGING 15
 #define INN_MOONLIGHT_VILLAGE 16
 #define INN_ELDERMERE 17
+#define INN_BLACKMERE 18
 s32 Inn_RoomPrice(s32 innId);
 s32 Inn_CheckIn(s32 innId, s32 actorId);
 void Inn_PlaySleep(s32 roomPrice);

@@ -33,11 +33,11 @@ def test_release_strips_and_gate():
     after=dict(b)
     for sx,sy,n,dx,dy in rows:
         assert n==1;after[dx,dy]=b[sx,sy]
-    assert set(k for k in b if b[k]!=after[k])==set(STOCK)|{(x+40,y) for x,y in STOCK}
+    assert set(k for k in b if b[k]!=after[k])==set(STOCK)|{(x+48,y) for x,y in STOCK}
     for x,y in STOCK:
-        assert after[x,y]==(b[x,y][0],0,b[x,y][2]);assert after[x+40,y]==(26,0,0)
+        assert after[x,y]==(b[x,y][0],0,b[x,y][2]);assert after[x+48,y]==(26,0,0)
     for x,y in ((13,3),(26,11)):
-        assert after[x,y]==b[x,y] and after[x,y][1]==255;assert after[x+40,y]==(840,0,0)
+        assert after[x,y]==b[x,y] and after[x,y][1]==255;assert after[x+48,y]==(840,0,0)
     src=(ROOT/'games/tbs/src/scene/gaol.c').read_text()
     assert src.count('Apply(sBlackmereRationsReleased)')==1
     assert 'if(GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED))Apply(sBlackmereRationsReleased);' in src

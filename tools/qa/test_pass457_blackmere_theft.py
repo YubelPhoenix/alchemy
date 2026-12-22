@@ -103,4 +103,4 @@ int main(void){for(int audit=0;audit<2;audit++)for(int mercy=0;mercy<2;mercy++)f
         t=[line for line in s.splitlines() if 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_FAMILY_'+child in line]
         assert len(t)==2 and 'FLAG_BLACKMERE_RATIONS_RECONCILED' in t[0] and 'CONDITION_ALWAYS' in t[1]
     h=[row.split() for row in (ROOT/'games/tbs/src/map/map_editor_blackmere_familyhome/map.txt').read_text().splitlines()[1:]]
-    for x,z in [(104,152),(232,152),(136,152),(200,160),(152,216)]: assert h[z//16][x//16].split(':')[1]=='0'
+    for x,z in [(136,200),(216,200),(120,184),(232,136),(208,248)]: assert h[z//16][x//16].split(':')[1]=='0'

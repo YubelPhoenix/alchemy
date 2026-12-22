@@ -3754,3 +3754,7 @@
 /* R664: the Mayor of Vale's letter about the tower outside the village has
  * reached the party. Never gates the Umbral Rift itself. */
 #define FLAG_RIFT_LETTER_READ 0xbff
+
+/* R664: the black figure on the water at Blackmere has been seen and is gone.
+ * Never gates anything; the Rift keeps its own sighting flags. */
+#define FLAG_BLACKMERE_WRAITH_SEEN 0xc00

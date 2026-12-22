@@ -27,6 +27,7 @@
 struct GaolStrip { s32 x,y,width,dx,dy; };
 #include "gaol_strips.inc"
 #include "blackmere_ration_strips.inc"
+#include "blackmere_light_strips.inc"
 static void Apply(const struct GaolStrip *s) { for (; s->x >= 0; ++s) MapGrid_CopyMetatileCellsRect(s->x,s->y,s->width,1,s->dx,s->dy); }
 static void Read(s32 flag,s32 msg) { Event_Start(); FieldMessage_Show(msg,1); GameFlag_Set(flag); Event_End(); }
 static void Witness(s32 flag,s32 msg) { Event_Start(); Event_SetMessageId(msg); Event_ShowMessageAndWait(ACTOR_FIRST_PLACED,0); GameFlag_Set(flag); Event_End(); }
@@ -117,7 +118,7 @@ static void WardMarksGuide(void) { Event_Start(); FieldMessage_Show(MsgGaolWardM
 static void WardEnd(void) { Event_Start(); FieldMessage_Show(MsgWeyardGaolEnd,1); Event_End(); }
 static const struct SceneEntrance intakeEntrances[]={{1,CONDITION_ALWAYS,216,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance wardEntrances[]={{1,CONDITION_ALWAYS,216,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,568,0,328,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const u32 intakeExits[]={SCENE_EXITS(GaolIntake),SCENE_EXIT(1,BlackmereDepot,2),SCENE_EXIT(2,GaolWard,1),SCENE_EXITS_END};
+static const u32 intakeExits[]={SCENE_EXITS(GaolIntake),SCENE_EXIT(1,Blackmere,7),SCENE_EXIT(2,GaolWard,1),SCENE_EXITS_END};
 static const u32 wardExits[]={SCENE_EXITS(GaolWard),SCENE_EXIT(1,GaolIntake,2),SCENE_EXIT(2,GaolArchive,1),SCENE_EXIT(3,GaolServiceLower,1),SCENE_EXITS_END};
 static const struct ActorTemplate intakeActors[]={{SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
 static const struct ActorTemplate wardActors[]={{SPRITE_BOY_WITH_FAIR_HAIR,FLAG_MOURNHOLLOW_TAM_ACCOUNT,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
@@ -232,9 +233,9 @@ static void BlackmereNotice(void) {
  }
  Event_End();
 }
-static const struct SceneEntrance blackmereEntrances[]={{1,CONDITION_ALWAYS,232,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,88,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,392,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,88,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,392,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance blackmereEntrances[]={{1,CONDITION_ALWAYS,232,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,88,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,392,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,88,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,392,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{7,CONDITION_ALWAYS,576,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance depotEntrances[]={{1,CONDITION_ALWAYS,96,0,232,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,136,0,200,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const u32 blackmereExits[]={SCENE_EXITS(Blackmere),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_BLACKMERE),SCENE_EXIT(2,BlackmereDepot,1),SCENE_EXIT(3,BlackmereHome,1),SCENE_EXIT(4,BlackmereClerkHome,1),SCENE_EXIT(5,BlackmereFamilyHome,1),SCENE_EXIT(6,BlackmereWorkshop,1),SCENE_EXITS_END};
+static const u32 blackmereExits[]={SCENE_EXITS(Blackmere),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_BLACKMERE),SCENE_EXIT(2,BlackmereDepot,1),SCENE_EXIT(3,BlackmereHome,1),SCENE_EXIT(4,BlackmereClerkHome,1),SCENE_EXIT(5,BlackmereFamilyHome,1),SCENE_EXIT(6,BlackmereWorkshop,1),SCENE_EXIT(7,GaolIntake,1),SCENE_EXITS_END};
 static const u32 depotExits[]={SCENE_EXITS(BlackmereDepot),SCENE_EXIT(1,Blackmere,2),SCENE_EXIT(2,GaolIntake,1),SCENE_EXITS_END};
 static const struct ActorTemplate blackmereActors[]={
  {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(200),FACING_EAST,TALK_FACING_KEEP,0},
@@ -243,6 +244,16 @@ static const struct ActorTemplate blackmereActors[]={
  {SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(264),0,PIXELS(88),FACING_WEST,TALK_FACING_PARTY,0},
  {SPRITE_WOMAN_WITH_PONYTAIL,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(376),0,PIXELS(168),FACING_SOUTH,TALK_FACING_PARTY,0},
  {SPRITE_BOY_WITH_FAIR_HAIR,FLAG_BLACKMERE_THEFT_SEEN,MOVEMENT_TYPE_STAND,PIXELS(232),0,PIXELS(312),FACING_SOUTH,TALK_FACING_KEEP,0},
+ /* The lake road. Two guards bar the gaol gate until the depot sends word, then stand beside it. */
+ {SPRITE_SOLDIER_IN_SPIKED_HELMET,FLAG_BLACKMERE_DEPOT_COMPARED,MOVEMENT_TYPE_STAND,PIXELS(568),0,PIXELS(360),FACING_NORTH,TALK_FACING_KEEP,0},
+ {SPRITE_SOLDIER_IN_SPIKED_HELMET,FLAG_BLACKMERE_DEPOT_COMPARED,MOVEMENT_TYPE_STAND,PIXELS(584),0,PIXELS(360),FACING_NORTH,TALK_FACING_KEEP,0},
+ {SPRITE_SOLDIER_IN_SPIKED_HELMET,IF_FLAG_SET(FLAG_BLACKMERE_DEPOT_COMPARED),MOVEMENT_TYPE_STAND,PIXELS(552),0,PIXELS(360),FACING_EAST,TALK_FACING_KEEP,0},
+ {SPRITE_SOLDIER_IN_SPIKED_HELMET,IF_FLAG_SET(FLAG_BLACKMERE_DEPOT_COMPARED),MOVEMENT_TYPE_STAND,PIXELS(600),0,PIXELS(360),FACING_WEST,TALK_FACING_KEEP,0},
+ {SPRITE_WOMAN_IN_GREEN_APRON,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(552),0,PIXELS(120),FACING_SOUTH,TALK_FACING_PARTY,0},
+ {SPRITE_MAN_CARRYING_A_PACK,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(616),0,PIXELS(232),FACING_WEST,TALK_FACING_PARTY,0},
+ {SPRITE_GIRL_IN_PINK,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(616),0,PIXELS(168),FACING_EAST,TALK_FACING_PARTY,0},
+ {SPRITE_YOUNG_MAN_WITH_BROWN_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(504),0,PIXELS(328),FACING_EAST,TALK_FACING_PARTY,0},
+ {SPRITE_YOUNG_WOMAN_IN_GREEN,FLAG_BLACKMERE_WRAITH_SEEN,MOVEMENT_TYPE_STAND,PIXELS(736),0,PIXELS(132),FACING_WEST,TALK_FACING_KEEP,0},
  {SCENE_TABLE_END}};
 /* Receipts are volunteered only after the anonymous archive report. Mind Read
  * remains private and cannot substitute for either physical tally. */
@@ -268,6 +279,63 @@ static void BlackmereDispatchTally(void) {
  }
  Event_End();
 }
+/* The town beside the lake. Everyone here tells the depot's version aloud and
+ * keeps the truth to themselves until the gaol archive has been read. */
+enum { BLACKMERE_GUARD_SHUT=ACTOR_FIRST_PLACED+6, BLACKMERE_GUARD_SHUT_EAST, BLACKMERE_GUARD_ASIDE, BLACKMERE_GUARD_ASIDE_EAST,
+       BLACKMERE_INNKEEPER, BLACKMERE_TRADER, BLACKMERE_GIRL, BLACKMERE_BROTHER, BLACKMERE_WRAITH };
+enum { BLACKMERE_TRADER_STOCK=24, BLACKMERE_DOCK_STEP=0x20 };
+static void BlackmereInnkeeper(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) {
+   BlackmereSay(BLACKMERE_INNKEEPER,MsgBlackmereInnOpen);
+   Inn_CheckIn(INN_BLACKMERE,BLACKMERE_INNKEEPER);
+ } else BlackmereSay(BLACKMERE_INNKEEPER,MsgBlackmereInnShut);
+ Event_End();
+}
+static void BlackmereTrader(void) {
+ Event_Start();
+ BlackmereSay(BLACKMERE_TRADER,GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)?MsgBlackmereTraderAfter:MsgBlackmereTrader);
+ Shop_Run(BLACKMERE_TRADER_STOCK,BLACKMERE_TRADER);
+ Event_End();
+}
+/* The first step onto the dock: a black figure is standing on the water, and
+ * is gone. Only Ivan is sure of it. No name, no battle, and no gate. */
+static void BlackmereWraith(void) {
+ s32 i;
+ if (GameFlag_Get(FLAG_BLACKMERE_WRAITH_SEEN) || !Actor_GetById(BLACKMERE_WRAITH)) return;
+ Event_Start();
+ Actor_FaceDirection(ACTOR_PARTY_LEADER,FACING_EAST,0);
+ Event_WaitFrames(60);
+ for (i=0;i<6;i++) {
+   Actor_ConfigureSpriteColor(BLACKMERE_WRAITH,SPRITE_COLOR_HIDDEN);
+   Event_WaitFrames(3+i);
+   Actor_ConfigureSpriteColor(BLACKMERE_WRAITH,SPRITE_COLOR_BLACK);
+   Event_WaitFrames(6-i);
+ }
+ Actor_ReleaseById(BLACKMERE_WRAITH);
+ GameFlag_Set(FLAG_BLACKMERE_WRAITH_SEEN);
+ Event_WaitFrames(30);
+ if (GameFlag_Get(FLAG_IN_PARTY(IVAN))) {
+   BlackmereSay(ACTOR_IVAN|SPEAKER_WINDOW_ABOVE,MsgBlackmereWraithIvan);
+   if (GameFlag_Get(FLAG_IN_PARTY(GARET))) {
+     BlackmereSay(ACTOR_GARET|SPEAKER_WINDOW_ABOVE,MsgBlackmereWraithGaret);
+     BlackmereSay(ACTOR_IVAN|SPEAKER_WINDOW_ABOVE,MsgBlackmereWraithIvanSure);
+   }
+ } else FieldMessage_Show(MsgBlackmereWraithStill,1);
+ Event_End();
+}
+/* The archive names what the depot did, so its guards leave the gate and the
+ * town lights its windows. */
+static void BlackmereLakeside(void) {
+ if (GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) {
+   Apply(sBlackmereLights);
+   if (Actor_GetById(BLACKMERE_GUARD_ASIDE)) Actor_ReleaseById(BLACKMERE_GUARD_ASIDE);
+   if (Actor_GetById(BLACKMERE_GUARD_ASIDE_EAST)) Actor_ReleaseById(BLACKMERE_GUARD_ASIDE_EAST);
+ }
+ if (!Actor_GetById(BLACKMERE_WRAITH)) return;
+ if (GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN)) Actor_ReleaseById(BLACKMERE_WRAITH);
+ else Actor_ConfigureSpriteColor(BLACKMERE_WRAITH,SPRITE_COLOR_BLACK);
+}
 static const struct Trigger blackmereTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGER_EXIT,6,CONDITION_ALWAYS,6},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(BlackmereWitness)},
@@ -278,6 +346,7 @@ static const struct Trigger blackmereTriggers[]={
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+2,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),EVENT(BlackmereYardTally)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereRationPorter)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+3,IF_FLAG_SET(FLAG_BLACKMERE_RATIONS_RECONCILED),MSGNO(MsgWeyardBlackmereElderRationReceived)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED+3,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),MSGNO(MsgBlackmereElderAfter)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+3,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereRationElder)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+2,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereRationReportThought)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereRationPorterThought)},
@@ -287,6 +356,32 @@ static const struct Trigger blackmereTriggers[]={
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+4,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereDispatchBefore)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+4,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereDispatchAfterMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+4,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereDispatchBeforeMind)},
+ {TRIGGER_EXIT,7,IF_FLAG_SET(FLAG_BLACKMERE_DEPOT_COMPARED),7},
+ {TRIGGER_STEP,BLACKMERE_DOCK_STEP,FLAG_BLACKMERE_WRAITH_SEEN,EVENT(BlackmereWraith)},
+ {TRIGGER_TALK,BLACKMERE_INNKEEPER,CONDITION_ALWAYS,EVENT(BlackmereInnkeeper)},
+ {TRIGGER_TALK,BLACKMERE_TRADER,CONDITION_ALWAYS,EVENT(BlackmereTrader)},
+ {TRIGGER_TALK,BLACKMERE_GUARD_SHUT,CONDITION_ALWAYS,MSGNO(MsgBlackmereGuardShut)},
+ {TRIGGER_TALK,BLACKMERE_GUARD_SHUT_EAST,CONDITION_ALWAYS,MSGNO(MsgBlackmereGuardShutEast)},
+ {TRIGGER_TALK,BLACKMERE_GUARD_ASIDE,CONDITION_ALWAYS,MSGNO(MsgBlackmereGuardOpen)},
+ {TRIGGER_TALK,BLACKMERE_GUARD_ASIDE_EAST,CONDITION_ALWAYS,MSGNO(MsgBlackmereGuardOpen)},
+ {TRIGGER_TALK,BLACKMERE_GIRL,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),MSGNO(MsgBlackmereGirlAfter)},
+ {TRIGGER_TALK,BLACKMERE_GIRL,CONDITION_ALWAYS,MSGNO(MsgBlackmereGirl)},
+ {TRIGGER_TALK,BLACKMERE_BROTHER,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),MSGNO(MsgBlackmereBrotherAfter)},
+ {TRIGGER_TALK,BLACKMERE_BROTHER,CONDITION_ALWAYS,MSGNO(MsgBlackmereBrother)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_GUARD_SHUT,CONDITION_ALWAYS,MSGNO(MsgBlackmereGuardMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_GUARD_ASIDE,CONDITION_ALWAYS,MSGNO(MsgBlackmereGuardMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_GUARD_SHUT_EAST,CONDITION_ALWAYS,MSGNO(MsgBlackmereGuardEastMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_GUARD_ASIDE_EAST,CONDITION_ALWAYS,MSGNO(MsgBlackmereGuardEastMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_INNKEEPER,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),MSGNO(MsgBlackmereInnMindAfter)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_INNKEEPER,CONDITION_ALWAYS,MSGNO(MsgBlackmereInnMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_TRADER,CONDITION_ALWAYS,MSGNO(MsgBlackmereTraderMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_GIRL,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),MSGNO(MsgBlackmereGirlMindAfter)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_GIRL,CONDITION_ALWAYS,MSGNO(MsgBlackmereGirlMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_BROTHER,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),MSGNO(MsgBlackmereBrotherMindAfter)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_BROTHER,CONDITION_ALWAYS,MSGNO(MsgBlackmereBrotherMind)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),54,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),MSGNO(MsgBlackmereInnDoorOpen)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,MSGNO(MsgBlackmereInnDoor)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),55,CONDITION_ALWAYS,MSGNO(MsgBlackmereEmptyHouse)},
  {TRIGGERS_END}};
 /* The clerk will not demand names; the ledger and anonymous account
  * establish only a discrepancy, not its author or a resolved town crisis. */
@@ -1644,6 +1739,7 @@ s32 Gaol_Initialize(void){
   /* The depot authorizes release; show the collected stock on every exterior load. */
   if(GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED))Apply(sBlackmereRationsReleased);
   Gaol_SettleKeptPosition(PIXELS(232),PIXELS(360));
+  BlackmereLakeside();
   BlackmereTheftArrival();
  }
  if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();

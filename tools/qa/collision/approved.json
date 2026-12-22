@@ -1,0 +1,96 @@
+{
+ "Blackmere": {
+  "map_sha256": "61f479f71d94d577432e05de2ec4725f6efde13fbe92ae25c080f0863e42c8e5",
+  "reason": "Overlay read by eye 2026-12-22. The two squares are the raised terrace's side rails: the street seen beyond them is 16 px below.",
+  "reviewed": [
+   "phantom 10,10",
+   "phantom 2,10"
+  ]
+ },
+ "BlackmereClerkHome": {
+  "map_sha256": "822f02fc14b1276a1e1e63114815d94bfb27cabca06d4afc363276cf701739a0",
+  "reason": "Overlay read by eye 2026-12-22. Whole stock rooms: room corners, furniture edges and steps as the original game has them; all open floor is walkable.",
+  "reviewed": [
+   "phantom 12,11",
+   "phantom 3,12",
+   "phantom 3,13",
+   "phantom 4,14",
+   "phantom 7,14",
+   "phantom 8,13",
+   "phantom 8,8"
+  ]
+ },
+ "BlackmereDepot": {
+  "map_sha256": "bf7f8105aea11b0d1b9f1410fb41eaee7a1c9cf51efe5f81176fbb04e6cbdec6",
+  "reason": "Overlay read by eye 2026-12-22. Whole stock rooms: room corners, furniture edges and steps as the original game has them; all open floor is walkable.",
+  "reviewed": [
+   "one_way 10,7,10,8",
+   "one_way 6,8,6,9",
+   "one_way 7,8,7,9"
+  ]
+ },
+ "BlackmereFamilyHome": {
+  "map_sha256": "f7ecc7a6ed2ea4bc60a9a383a6eb705abcb3b5ab2425c94d9a053ad8a480d2f7",
+  "reason": "Overlay read by eye 2026-12-22. Whole stock rooms: room corners, furniture edges and steps as the original game has them; all open floor is walkable.",
+  "reviewed": [
+   "one_way 15,8,15,9",
+   "one_way 4,11,4,12",
+   "one_way 6,9,7,9",
+   "one_way 7,13,8,13",
+   "one_way 8,11,8,12",
+   "one_way 9,11,10,11",
+   "one_way 9,11,9,12",
+   "phantom 14,11"
+  ]
+ },
+ "BlackmereHome": {
+  "map_sha256": "5eb58bea715087ec54236ebcf852708f7ede1f039a27ce8c752c9d3aa7970507",
+  "reason": "Overlay read by eye 2026-12-22. Whole stock rooms: room corners, furniture edges and steps as the original game has them; all open floor is walkable.",
+  "reviewed": [
+   "hidden_slope 7,11",
+   "hidden_slope 9,16",
+   "one_way 10,11,11,11",
+   "one_way 11,8,11,9",
+   "one_way 12,11,12,12",
+   "one_way 6,11,7,11",
+   "one_way 6,8,6,9",
+   "one_way 9,16,10,16",
+   "phantom 10,12"
+  ]
+ },
+ "BlackmereWorkshop": {
+  "map_sha256": "117754e16e528868de59c7348d98be6d77eaaf29e0b58c32ab359b28635bad39",
+  "reason": "Overlay read by eye 2026-12-22. Whole stock rooms: room corners, furniture edges and steps as the original game has them; all open floor is walkable.",
+  "reviewed": [
+   "one_way 4,9,5,9",
+   "one_way 5,9,5,10",
+   "one_way 6,12,7,12",
+   "phantom 5,8"
+  ]
+ },
+ "GaolArchive": {
+  "map_sha256": "5f4a35421a84dff763f35be834946f3dd9d88ddae0e106e681fdc29a44316fc6",
+  "reason": "Scan clean 2026-12-22.",
+  "reviewed": []
+ },
+ "GaolDetention": {
+  "map_sha256": "384562d2a029c7906670f58673b720634ccb7898a263d9f147780972bf166790",
+  "reason": "Scan clean 2026-12-22.",
+  "reviewed": []
+ },
+ "GaolIntake": {
+  "map_sha256": "98168b9b35add79c2e60c24ecb75134f4d4f98606ba4c5e65edcb925e79d9669",
+  "reason": "Scan clean 2026-12-22.",
+  "reviewed": []
+ },
+ "GaolServiceLower": {
+  "map_sha256": "489c5bc82a5b2dc283db6ed44cdae587857f1c2cc1184d04ebd23484e38ea6c7",
+  "reason": "Scan clean 2026-12-22.",
+  "reviewed": []
+ },
+ "GaolWard": {
+  "map_sha256": "a9e12f8ff9160dd85648264db5652448116cf4a1d6d0235982c711e927058a51",
+  "reason": "Scan clean 2026-12-22.",
+  "reviewed": []
+ }
+}
