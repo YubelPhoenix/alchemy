@@ -91,11 +91,13 @@ SECTIONS
            Another Vale START isolation reaches 0x080a19f8. Use
            0x20 of the remaining 0x374 menu padding (EN only).
            Jezera and Nythera speaker rows reach 0x080a1a04.
-           Use 0x20 of measured 0x2ec menu padding (EN only). */
+           Use 0x20 of measured 0x2ec menu padding (EN only).
+           R664 Captain Rusk's encounter zone reaches 0x080a1a38. Use
+           0x20 of the remaining 0x2cc menu padding (EN only). */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1a20 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1a40 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :
