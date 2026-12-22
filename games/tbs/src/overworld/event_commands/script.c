@@ -416,11 +416,17 @@ void Actor_WaitForAnimationEnd(s32 actorId, s32 animation) {
 /// it too.
 s32 Event_AskYesNoWithActorAnimation(s32 actorId, s32 forceBottom) {
   struct FieldWork *work = gFieldWork;
-  s32 sprite = Scene_FindActorTemplate(work->speaker)->sprite;
+  // The portrait was opened for the look the speaker wears now, which a scene
+  // can have changed since its template (Jezera unveiled): close that one.
+  s32 sprite = Actor_ReadActiveValue(work->speaker);
   struct Window *window = (struct Window *)work->messageWindow;
   struct Window *side = (struct Window *)work->sideWindow;
   s32 useBottom = 1;
   s32 answer;
+
+  // A party member the scene does not place spoke under its character id.
+  if (sprite == -1)
+    sprite = work->speaker;
 
   // Wait for every button to be released and the message to finish.
   while (gKeysPressed != 0)

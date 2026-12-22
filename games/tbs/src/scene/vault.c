@@ -891,8 +891,7 @@ enum {
 
 static void Vault_SarahVictoryFrame(void) {
   FieldCamera_MoveWithinMapBounds(PIXELS(VAULT_SARAH_VICTORY_LEADER_X), -1,
-                                  PIXELS(VAULT_SARAH_CAMERA_Z), 1);
-  FieldCamera_WaitForArrival();
+                                  PIXELS(VAULT_SARAH_CAMERA_Z), 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VAULT_SARAH, 0);
   Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_PARTY_LEADER, 0);
 }
@@ -1056,12 +1055,12 @@ s32 Scene_Initialize(void) {
 /// optional spar are separate; refusing or losing never repeats the inquiry.
 static void Vault_TalkToSarah(void) {
   Event_Start();
-  FieldCamera_MoveWithinMapBounds(PIXELS(376), -1, PIXELS(408), 1);
+  FieldCamera_MoveWithinMapBounds(PIXELS(400), -1, PIXELS(400), 1);
   FieldCamera_WaitForArrival();
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_VAULT_MET)) {
     if (Actor_GetById(ACTOR_WELCOMING_YOUNG_MAN)) {
-      /* She approaches the witness before addressing Isaac. */
-      Actor_WalkToAndWait(ACTOR_VAULT_SARAH, 392, 360);
+      /* She questions the witness from where she stands: walking up to him
+       * put her on the leader, who can be standing between the two. */
       Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_WELCOMING_YOUNG_MAN, 0);
       Actor_FaceActor(ACTOR_WELCOMING_YOUNG_MAN, ACTOR_VAULT_SARAH, 0);
       SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
@@ -1072,7 +1071,6 @@ static void Vault_TalkToSarah(void) {
       SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
                  MsgSarahVaultWitnessThanks);
       Actor_FaceDirection(ACTOR_WELCOMING_YOUNG_MAN, FACING_SOUTHEAST, 0);
-      Actor_WalkToAndWait(ACTOR_VAULT_SARAH, 392, 376);
     }
     Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_PARTY_LEADER, 0);
     SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
@@ -1471,7 +1469,7 @@ struct ActorTemplate gVault_ActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     // Sarah, waiting in the village until she is beaten.
     { SPRITE_SARAH, FLAG_DARK_SARAH_VAULT_FOUGHT, MOVEMENT_TYPE_STAND,
-        PIXELS(392), 0, PIXELS(376), FACING_NORTH, TALK_FACING_PARTY, 0 },
+        PIXELS(VAULT_SARAH_VICTORY_X), 0, PIXELS(VAULT_SARAH_VICTORY_Z), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1513,7 +1511,7 @@ struct ActorTemplate gVault_ActorTemplatesAfterThieves[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     // Sarah, waiting in the village until she is beaten.
     { SPRITE_SARAH, FLAG_DARK_SARAH_VAULT_FOUGHT, MOVEMENT_TYPE_STAND,
-        PIXELS(392), 0, PIXELS(376), FACING_NORTH, TALK_FACING_PARTY, 0 },
+        PIXELS(VAULT_SARAH_VICTORY_X), 0, PIXELS(VAULT_SARAH_VICTORY_Z), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 

@@ -112,9 +112,9 @@
       Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0); \
       MapGrid_CenterOnFollowedPoint(); \
       WaitFrames(1); \
+      SARAH_SCENE_FRAME(); /* framed before the screen opens: no slide */ \
       Event_StartScreenTransition(); \
       Event_WaitTransitionFrames(); \
-      SARAH_SCENE_FRAME(); \
       SARAH_SAYS((actorId), (beatenMessage)); \
       leave; \
       Actor_SetPosition((actorId), PIXELS(0), PIXELS(0)); \
