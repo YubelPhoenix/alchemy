@@ -14,11 +14,12 @@ def look(scene):
     black = lambda x, z: a[z*16:z*16+16, x*16:x*16+16].max() < 12; walk = lambda x, z: 0 <= x < W and 0 <= z < H and c[z*128+x][1] != 255 and not black(x, z)
     edge = [(x, z) for z in range(H) for x in range(W) if c[z*128+x][1] == 255 and black(x, z) and any(walk(x+i, z+j) for i in (-1, 0, 1) for j in (-1, 0, 1))]
     stack = lambda x, z: tuple(tuple(c[(z+oz)*128+x+ox]) for ox, oz in off)
-    wall = collections.Counter(stack(x, z) for z in range(H) for x in range(W) if c[z*128+x][1] == 255 and not black(x, z)).most_common(1)[0][0]
+    wall = collections.Counter(stack(x, z) for z in range(H) for x in range(W) if c[z*128+x][1] == 255 and not black(x, z)).most_common(1); wall = wall[0][0] if wall else None                  # a map walled by height alone has none to copy
     return os.path.dirname(src)+'/map.txt', off, edge, wall
 
 def fill(scene):
     f, off, edge, wall = look(scene); L = open(f).read().split('\n'); g = next(i for i, r in enumerate(L) if r.startswith('grid:'))+1; R = {}
+    if wall is None: return 0
     for x, z in edge:
         for (ox, oz), w in zip(off, wall): r = R.setdefault(z+oz, L[g+z+oz].split()); r[x+ox] = '%x:%x:%x' % w
     for z, r in R.items(): L[g+z] = ' '.join(r)
