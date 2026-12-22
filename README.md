@@ -41,7 +41,7 @@ Deep beneath Weyard stretches the Sunless Sea, a vast subterranean realm of isol
 | Namaris | A vast eastern realm of fractured terrain |
 | The Obsidian Expanse | Volcanic lands bordering the deeper abyss |
 
-Sail between continents, discover new settlements and dungeons, and uncover the secrets of a world hidden beneath the original adventure.
+Nereth introduces exclusive ship-based exploration. Sail between continents, discover new settlements and dungeons, and uncover the secrets of a world hidden beneath the original adventure.
 
 *Nereth is in active development; its full campaign and gameplay are not yet release-certified.*
 
@@ -55,7 +55,7 @@ Discover their intentions through the adventure itself.
 
 - **A reimagined campaign:** rewritten dialogue, expanded character interactions and new story events woven into the original adventure.
 - **New encounters:** optional superbosses with distinct attack patterns, custom battle artwork and animations.
-- **A wider Weyard:** new settlements, dungeons and maritime exploration are part of the expanding adventure.
+- **A wider Weyard:** new settlements and dungeons expand the adventure, with ship travel exclusive to Nereth.
 - **Original characters:** new rivals, allies and adversaries with their own motives and connections to the Adepts.
 - **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
 - **Expanded combat:** new abilities, battle mechanics and tactical challenges.
@@ -63,11 +63,11 @@ Discover their intentions through the adventure itself.
 
 ## Gameplay screenshots
 
-Explore new settlements, waterways and ruins alongside the familiar landscapes of Weyard.
+Explore new settlements and ruins alongside the familiar landscapes of Weyard.
 
-| Port Veylan | Maritime exploration |
-| :---: | :---: |
-| ![Port Veylan](docs/round163-port-veylan.png) | ![Maritime exploration](docs/round159-berth-approach.png) |
+### Port Veylan
+
+![Port Veylan](docs/round163-port-veylan.png)
 
 ### Nythera — a village beneath perpetual darkness
 
