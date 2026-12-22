@@ -3,6 +3,15 @@
 Decided 22 December 2026. The author asked Claude to decide the amounts and the antagonist. Adds to `nereth-master-architecture.md` and
 `nereth-islands.md`; where they differ on how many places there are, this file is newer. Nothing marked "new" is built.
 
+## The rule for every new place (the author, 22 December)
+"We need every new place to be rich with story and have a reason to go there." Nothing is built, or called finished, until it answers all five:
+1. **Why go?** Someone needs help, or something is wrong, and the player hears it before the place opens.
+2. **Who is here?** At least one person with a loss or a want of their own.
+3. **What is found?** One discovery that changes what the party thinks, shown in the room and not only told.
+4. **Who reacts?** Isaac, Garet, Ivan and Mia speak; people remember afterwards what the party did.
+5. **What does it leave?** A thread to the next place, or to the main story.
+Hollow Crown is the first built to it. The Sepulcher, Caer Vareth and Dunrath are to be checked against it too.
+
 ## The final enemy: Archon Vaelen
 "A dying house has no duty to its neighbors." Nereth is dying; he means to break the seal, take his chosen few up to Weyard and leave the rest.
 He belongs to this world and was meant to protect it, and he makes it Isaac's fight: he would arrive as an invader.

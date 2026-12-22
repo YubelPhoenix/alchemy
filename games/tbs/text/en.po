@@ -73781,3 +73781,107 @@ msgstr "Our well water went cold.\nIt hurts my teeth.{page_break}Mother says it 
 msgctxt "MsgLaliveroSignMissing"
 msgid "14054"
 msgstr "The east road is open,\nbut be careful.{page_break}Three people went that\nway for firewood. We\nfound only their cart.{end_wait}"
+
+msgctxt "MsgCrownTombFirst"
+msgid "14055"
+msgstr "The king of Varethia.\nThe letters are deep\nand even.{end_wait}"
+
+msgctxt "MsgCrownTombSecond"
+msgid "14056"
+msgstr "The king of Varethia.\nThe letters are crooked.\nAnother hand cut these.{end_wait}"
+
+msgctxt "MsgCrownTombLoose"
+msgid "14057"
+msgstr "The lid sits unevenly.\nPush it aside?{end_now}"
+
+msgctxt "MsgCrownCoffinGaret"
+msgid "14058"
+msgstr "No bones. No crown.\nJust a lump of crystal.{end_wait}"
+
+msgctxt "MsgCrownCoffinMia"
+msgid "14059"
+msgstr "It's cold. It shines\nlike the roof of this\nworld.{end_wait}"
+
+msgctxt "MsgCrownCoffinIvan"
+msgid "14060"
+msgstr "The clerk said it was\nburied before he died.{page_break}So it was never meant\nfor him.{end_wait}"
+
+msgctxt "MsgCrownCoffinIsaac"
+msgid "14061"
+msgstr "They hid this here and\ncalled it a funeral.{end_wait}"
+
+msgctxt "MsgCrownCoffinCarver"
+msgid "14062"
+msgstr "So that's why they wanted\nhis name on it.{page_break}I'm glad I put down\nmy chisel.{end_wait}"
+
+msgctxt "MsgCrownCoffinAfter"
+msgid "14063"
+msgstr "Violet crystal lies where\na king should be.{end_wait}"
+
+msgctxt "MsgCrownKeeperIsaac"
+msgid "14064"
+msgstr "There was nobody in the\nsecond coffin. Only\ncrystal.{end_wait}"
+
+msgctxt "MsgCrownKeeperSon"
+msgid "14065"
+msgstr "My eldest said it was too\nlight for a king.{page_break}He said it hummed. I told\nhim he was tired.{page_break}He went back to look.\nI never saw him again.{end_wait}"
+
+msgctxt "MsgCrownKeeperThanks"
+msgid "14066"
+msgstr "Then he was right, and\nI should have listened.{page_break}He carried this for luck.\nTake it with you.{end_wait}"
+
+msgctxt "MsgCrownKeeperReceived"
+msgid "14067"
+msgstr "The party received\na Lucky Pepper.{end_wait}"
+
+msgctxt "MsgCrownKeeperFull"
+msgid "14068"
+msgstr "Your packs are full.\nI'll keep it for you.{end_wait}"
+
+msgctxt "MsgCrownKeeperAfter"
+msgid "14069"
+msgstr "I sit with both tombs\nnow. One was the last\nthing my boy carried.{end_wait}"
+
+msgctxt "MsgCrownThroneGaret"
+msgid "14070"
+msgstr "A throne? Down here?\nThere's nobody left\nto sit in it.{end_wait}"
+
+msgctxt "MsgCrownThroneIvan"
+msgid "14071"
+msgstr "They buried the king's\nseat along with him.{end_wait}"
+
+msgctxt "MsgCrownThroneMia"
+msgid "14072"
+msgstr "Then who is wearing\nhis crown now?{end_wait}"
+
+msgctxt "MsgCrownThroneIsaac"
+msgid "14073"
+msgstr "That's what we came\nto find out.{end_wait}"
+
+msgctxt "MsgCrownThroneExamine"
+msgid "14074"
+msgstr "The arms are worn smooth\nby a long line of hands.{end_wait}"
+
+msgctxt "MsgCrownEpitaphCandles"
+msgid "14075"
+msgstr "The Queen of Candles.{page_break}When the river rose, she\nset a light on every\nstep of the city.{end_wait}"
+
+msgctxt "MsgCrownEpitaphGrain"
+msgid "14076"
+msgstr "The King of Grain.{page_break}He opened the stores\nhimself. No child went\nhungry in his winters.{end_wait}"
+
+msgctxt "MsgCrownEpitaphBoy"
+msgid "14077"
+msgstr "The Boy King.{page_break}He wore the crown for\none winter. It was\ntoo heavy for him.{end_wait}"
+
+msgctxt "MsgCrownEpitaphNext"
+msgid "14078"
+msgstr "No name. It was made\nready for the next king.{end_wait}"
+
+msgctxt "MsgCrownEpitaphQuiet"
+msgid "14079"
+msgstr "The Quiet King.{page_break}He heard singing beyond\nthe threshold. He told\nhis sons never to answer.{end_wait}"
+
+msgctxt "MsgCrownEpitaphWaiting"
+msgid "14080"
+msgstr "The Queen Who Waited.{page_break}Her husband crossed the\nthreshold. She kept his\nplace for forty years.{end_wait}"

@@ -7,6 +7,7 @@ static void QuestHollowCrown_Say(s32 actor, s32 message) {
     Event_ShowMessageAndWait(actor | SPEAKER_WINDOW_BOTTOM_BAND |
         (actor == ACTOR_PARTY_LEADER ? SPEAKER_PORTRAIT_LEFT : 0), 0);
 }
+#include "hollow_crown_story.inc"
 /* Puzzle burial_seal: Reveal near the south side of the arch uncovers the way behind the royal crest (hollow_crown.py). */
 static void QuestHollowCrown_RevealBurialSeal(void) {
     struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
@@ -25,6 +26,7 @@ static void QuestHollowCrown_OnEnter(void) {
     }
 }
 static void QuestHollowCrown_TalkCaretaker(s32 actor) {
+    if (HollowCrown_TellKeeper(actor)) return;
     if (GameFlag_Get(FLAG_HOLLOW_CROWN_LEARNED)) {
         Event_Start();
         QuestHollowCrown_Say(actor, MsgHollowCrownKeeperAgain);

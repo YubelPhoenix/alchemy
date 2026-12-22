@@ -3779,3 +3779,11 @@
 #define FLAG_OBSERVATORY_FIGURES_SEEN 0xc06
 /// Port Veylan: the old man has told the party about the crystal roof.
 #define FLAG_VEYLAN_ROOF_EXPLAINED 0xc07
+/// Hollow Crown: the second king's tomb has been opened.
+#define FLAG_HOLLOW_CROWN_COFFIN_OPENED 0xc08
+/// Hollow Crown: the keeper knows what his sons carried.
+#define FLAG_HOLLOW_CROWN_KEEPER_TOLD 0xc09
+/// Hollow Crown: his son's keepsake has been taken.
+#define FLAG_HOLLOW_CROWN_KEEPER_GIFT 0xc0a
+/// Hollow Crown: the party has stopped before the empty throne.
+#define FLAG_HOLLOW_CROWN_THRONE_SEEN 0xc0b

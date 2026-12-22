@@ -30,7 +30,7 @@ def test_floor(n):
     annex = {(x, z) for x in range(16, 23) for z in range(14, 20)} if n == 2 else set()                    # behind the statue, which Move shifts
     assert floor-set(who)-shut-annex <= r and all(d in r for d in D) and not shut & r
     for c in who: assert g[c[1]][c[0]][1] == 0 and (r & near(c) or c in shut)
-    if n == 2: assert annex & floor <= reach(g, D[0]) and [g[16][x][1] for x in (20, 21)] == [200, 200] and (20, 17) in reach(g, D[0])
+    if n == 2: assert annex & floor <= reach(g, D[0]) and [g[16][x][1:] for x in (20, 21)] == [[200, 1], [200, 1]] and (20, 17) in reach(g, D[0])
     if n < 3: X, Z = D[1]; assert [g[Z-1][X+i][1] for i in (0, 1)] == [2, 2] and (X, Z-1) in r
 def test_the_rescue():
     shut, cell, both = grid(3), grid(3, 'Cell'), grid(3, 'Cell', 'Passage'); d = doors(3)[0]; pris = (32, 30); assert pris not in reach(shut, d) and pris in reach(cell, d) and (32, 24) not in reach(cell, d) and (32, 24) in reach(both, d)

@@ -792,6 +792,13 @@ static struct ActorTemplate sNorthroadHollowCrownF1Actors[] = {
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadHollowCrownF1Triggers[] = {
+    /* The tombs: hollow_crown.py marks their squares. */
+    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 51, CONDITION_ALWAYS, EVENT(HollowCrown_ExamineSecondTomb) },
+    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 50, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownTombFirst)) },
+    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 52, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphCandles)) },
+    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 53, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphGrain)) },
+    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 54, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphBoy)) },
+    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 55, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphNext)) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestHollowCrown_TalkStonecarver) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestHollowCrown_TalkCaretaker) },
     { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, FLAG_HOLLOW_CROWN_SEAL_OPEN, EVENT(QuestHollowCrown_RevealBurialSeal) },
@@ -819,6 +826,10 @@ static struct ActorTemplate sNorthroadHollowCrownF2Actors[] = {
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadHollowCrownF2Triggers[] = {
+    { TRIGGER_STEP, 60, FLAG_HOLLOW_CROWN_THRONE_SEEN, EVENT(HollowCrown_SeeThrone) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 61, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownThroneExamine)) },
+    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 52, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphQuiet)) },
+    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 53, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphWaiting)) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestHollowCrown_TalkMemorial) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgHollowCrownHollowCrownBossIdle) },

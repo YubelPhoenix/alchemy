@@ -1916,6 +1916,26 @@
    "name": "FLAG_VEYLAN_ROOF_EXPLAINED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc08": {
+   "name": "FLAG_HOLLOW_CROWN_COFFIN_OPENED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc09": {
+   "name": "FLAG_HOLLOW_CROWN_KEEPER_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc0a": {
+   "name": "FLAG_HOLLOW_CROWN_KEEPER_GIFT",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc0b": {
+   "name": "FLAG_HOLLOW_CROWN_THRONE_SEEN",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
