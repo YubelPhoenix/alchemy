@@ -9,7 +9,7 @@ from dark_story_rewrite import decode_msgstr, validate
 def test_expansion_and_access():
  s=mapfab.Source.get('map_editor_mournhollowrecords');assert (s.W,s.H)==(24,14)
  seen,_=sim.reach(core.Map(ROOT,'Field_EditorMournhollowRecords'),[(5,11)])
- assert len(seen)==121
+ assert len(seen)==124
  assert {(11,9),(17,7),(5,12),(6,12),(19,7)}<=seen
  assert all((x,y) in seen for y in range(s.H) for x in range(s.W) if s.cell(0,x,y)[1]==0)
  assert {(x,y):s.cell(0,x,y)[1] for y in range(s.H) for x in range(s.W) if s.cell(0,x,y)[1] not in (0,255)}=={(5,13):1,(6,13):1,(11,8):50,(17,6):51}

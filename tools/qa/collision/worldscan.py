@@ -11,12 +11,13 @@ def tables(root):
     """scene -> (file, array) of its entrance table, matched by the longest scene name inside the array's name"""
     rows = [(n, int(i, 16)) for n, i in re.findall(r'^\s*scene (\w+),.*?(0x[0-9a-fA-F]+)\s*$', open(f'{root}/games/tbs/src/field/scenes.s').read(), re.M)]
     arrays = []
-    for f in glob.glob(f'{root}/games/tbs/src/scene/*.c') + glob.glob(f'{root}/games/tbs/src/scene/*.inc'):
+    for f in glob.glob(f'{root}/games/tbs/src/scene/*.c') + glob.glob(f'{root}/games/tbs/src/scene/*.inc') + glob.glob(f'{root}/games/tbs/src/scene/editor_*.h'):
         for a, body in re.findall(r'struct\s+SceneEntrance\s+(\w+)\[\]\s*=\s*\{(.*?)\}\s*;', open(f, errors='replace').read(), re.S): arrays.append((a, body))
     used = {}                                                 # scenes that pick their table in code: if(X_IS(Scene))return table;
     for f in glob.glob(f'{root}/games/tbs/src/scene/*.c') + glob.glob(f'{root}/games/tbs/src/scene/*.inc'):
         for sc, t in re.findall(r'\(\s*(\w+)\s*\)\s*\)?\s*\)?\s*return\s+(\w*[eE]ntrances)\b', open(f, errors='replace').read()): used.setdefault(sc, t)
-    named = {'ForsakenParish': 'parishEntrances', 'ForsakenParishHall': 'parishHallEntrances'}
+        for sc, t in re.findall(r'\w+_IS\((\w+)\)\s*\?\s*(\w*[eE]ntrances)\b', open(f, errors='replace').read()): used.setdefault(sc, t)
+    named = {'HarmelChapel': 'sHarmelChapelEntrances', 'GaolIntake': 'intakeEntrances', 'KalaySurveyCavern': 'sSurveyEntrances', 'ForsakenParish': 'parishEntrances', 'ForsakenParishHall': 'parishHallEntrances'}
     out = {}
     for n, i in rows:
         if i < FIRST_ADDED_MAP: continue

@@ -431,7 +431,6 @@
 /// A woman falling in battle, for defeat-sound kind 4 (Jezera): the same
 /// native voice sample as SE_ENEMY_CRY, eight semitones up and falling.
 #define SE_WOMAN_FALLS 150
-#define SE_UNUSED_DEFEAT_CRY 150
 /// Altmiller Cave's lights growing in, one by one, and a Venus Djinni caught.
 #define SE_LIGHT_APPEAR 151
 /// An actor jumps: Actor_Jump plays the high jump above 5

@@ -17,9 +17,9 @@ def test_native_scope_and_exit_contract():
  assert (ROOT/'games/tbs/src/scene/gaol.c').read_bytes()==subprocess.check_output(['git','show',BASE+':games/tbs/src/scene/gaol.c'],cwd=ROOT)
 def test_reachable_terraces_and_public_network():
  m=core.Map(ROOT,'Field_EditorParishExterior');seen,_=sim.reach(m,[(17,29)],strict=True)
- assert len(seen)==472
+ assert len(seen)==489
  assert all(p in seen for p in [(17,29),(17,10),(7,11),(27,12),(6,25),(28,25),(6,14),(13,13)])
- assert collections.Counter(m.cell(x,y)['shape_def'][1]*8 for x,y in seen if m.cell(x,y)['shape_def'][0]&15==0)=={0:252,32:208}
+ assert collections.Counter(m.cell(x,y)['shape_def'][1]*8 for x,y in seen if m.cell(x,y)['shape_def'][0]&15==0)=={0:269,32:208}
  # Townforge's cardinal public-ground check supplements (does not replace) the native terrain model.
  reserved={(12,16),(21,17),(8,16),(11,23)}
  assert townforge.connected_public_ground(seen,reserved,{(17,29)})

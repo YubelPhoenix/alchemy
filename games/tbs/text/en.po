@@ -73493,3 +73493,39 @@ msgstr "Still chasing Saturos\nthrough this heat?{end_wait}"
 msgctxt "MsgAshLamakanEarlyRecallIsaac"
 msgid "13982"
 msgstr "Stay out of our way.{end_wait}"
+
+msgctxt "MsgRiftLetterGuard"
+msgid "13983"
+msgstr "{actor_name:1} of Vale?\nThis came on the last ship\nfrom Kalay.{end_wait}"
+
+msgctxt "MsgRiftLetterGaret"
+msgid "13984"
+msgstr "That's my grandpa's\nwriting! Read it!{end_wait}"
+
+msgctxt "MsgRiftLetterText"
+msgid "13985"
+msgstr "\"A black tower stands in\nthe fields outside Vale.\nNo one saw it built.{page_break}It has the shape of a\nlighthouse, but there is\nno light at the top.{page_break}Two of our people went\nnear it. Both swear they\nheard {actor_name:1} inside.{page_break}I told them you were far\naway. Please write, so I\ncan tell them again.\"{end_wait}"
+
+msgctxt "MsgRiftLetterMia"
+msgid "13986"
+msgstr "They heard your voice?\nBut you were here with us.{end_wait}"
+
+msgctxt "MsgRiftLetterIvan"
+msgid "13987"
+msgstr "Then someone in there\nsounds just like him.{end_wait}"
+
+msgctxt "MsgRiftLetterGaretWorry"
+msgid "13988"
+msgstr "That thing's right outside\nour village! And the ships\nhave stopped running...{end_wait}"
+
+msgctxt "MsgRiftLetterRoad"
+msgid "13989"
+msgstr "The cave east of Gondowan\nPassage leads back toward\nKalay. We can walk home.{end_wait}"
+
+msgctxt "MsgRiftLetterIsaac"
+msgid "13990"
+msgstr "Then we'll go and look. I\nwant to know who's using\nmy voice.{end_wait}"
+
+msgctxt "MsgRiftLetterGuardAfter"
+msgid "13991"
+msgstr "No more ships to Kalay.\nTo reach Vale, take the\ncave east of the passage.{end_wait}"

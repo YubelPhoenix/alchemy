@@ -59,6 +59,7 @@
 #include "unit/field/field.h"
 #include "unit/game/game.h"
 #include "unit/shop/shop.h"
+#include "unit/window/window.h"
 #include "battle.h"
 #include "battle_unit.h"
 #include "debug.h"
@@ -2711,6 +2712,55 @@ static void BabiPalace_AjaCommanderExchange(void) {
   Event_End();      // control and the camera return to the leader
 }
 
+/// The way out of the palace after Babi has spoken: a guard hands over the
+/// Mayor of Vale's letter about the tower outside the village, the party's
+/// reason to visit the Umbral Rift. It never gates the Rift. Arriving from the
+/// palace plays it at once; a save already past that point gets it by talking
+/// to the same guard.
+static s32 BabiPalace_RiftLetterWaiting(void) {
+  return GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) &&
+      !GameFlag_Get(FLAG_RIFT_LETTER_READ) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
+}
+
+static void BabiPalace_RiftLetterSay(s32 actor, s32 message) {
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(actor, 0);
+}
+
+static void BabiPalace_ReadRiftLetter(void) {
+  Actor_FaceActor(ACTOR_FIRST_GUARD, ACTOR_PARTY_LEADER, 8);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_FIRST_GUARD, 8);
+  Event_WaitFrames(8);
+  BabiPalace_RiftLetterSay(ACTOR_FIRST_GUARD, MsgRiftLetterGuard);
+  Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
+  BabiPalace_RiftLetterSay(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, MsgRiftLetterGaret);
+  Event_WaitFrames(12);
+  FieldMessage_Show(MsgRiftLetterText, 1);
+  Event_WaitFrames(12);
+  BabiPalace_RiftLetterSay(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, MsgRiftLetterMia);
+  BabiPalace_RiftLetterSay(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE, MsgRiftLetterIvan);
+  BabiPalace_RiftLetterSay(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, MsgRiftLetterGaretWorry);
+  BabiPalace_RiftLetterSay(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE, MsgRiftLetterRoad);
+  BabiPalace_RiftLetterSay(ACTOR_PARTY_LEADER, MsgRiftLetterIsaac);
+  GameFlag_Set(FLAG_RIFT_LETTER_READ);
+}
+
+/// Talking to the first guard after Colosso: the letter if it still waits, the
+/// road home until the Rift is settled, and otherwise his own words.
+static void BabiPalace_TalkToFirstGuard(void) {
+  Event_Start();
+  if (BabiPalace_RiftLetterWaiting())
+    BabiPalace_ReadRiftLetter();
+  else if (GameFlag_Get(FLAG_RIFT_LETTER_READ) &&
+           !GameFlag_Get(FLAG_DARK_RIFT_BEATEN))
+    BabiPalace_RiftLetterSay(ACTOR_FIRST_GUARD, MsgRiftLetterGuardAfter);
+  else
+    BabiPalace_RiftLetterSay(ACTOR_FIRST_GUARD, MsgBabiPalaceIveLostAllMyEnthusiasmSince);
+  Event_End();
+}
+
 /// Returns the triggers for the scene and the story, as for the actor
 /// templates.
 const struct Trigger *Scene_GetTriggers(void) {
@@ -2750,6 +2800,20 @@ s32 BabiPalace_ApplyEntryState(void) {
       Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_HIDDEN);
       Actor_SetPosition(ACTOR_COURTYARD_COMMANDER, PIXELS(-64), PIXELS(-64));
     }
+  }
+  if (gSaveBlock.sceneId == (s32)&SceneId_BabiPalaceEntrance &&
+      gSaveBlock.entrance == BABI_PALACE_ENTRANCE_FROM_BABI_PALACE &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      BabiPalace_RiftLetterWaiting()) {
+    Event_Start();
+    MapGrid_CenterOnFollowedPoint();
+    WaitFrames(1);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 200, 264);
+    BabiPalace_ReadRiftLetter();
+    Event_End();
   }
   // XXX (no evidence): what BABI_PALACE_AFTER_BABI_SAVED and
   // BABI_PALACE_AFTER_COLOSSO were made for; only the debug scene selector
@@ -3344,7 +3408,7 @@ struct Trigger gBabiPalace_OutsideTriggersAfterColosso[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COURTYARD_QUARTERMASTER, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaPalaceQuartermasterThoughtAfter) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, BABI_PALACE_ENTRANCE_TO_TOLBI },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), BABI_PALACE_ENTRANCE_TO_BABI_PALACE, CONDITION_ALWAYS, EVENT(BabiPalace_LeaveThroughAnimatedDoor) },
-    { TRIGGER_TALK, ACTOR_FIRST_GUARD, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceIveLostAllMyEnthusiasmSince) },
+    { TRIGGER_TALK, ACTOR_FIRST_GUARD, CONDITION_ALWAYS, EVENT(BabiPalace_TalkToFirstGuard) },
     { TRIGGER_TALK, ACTOR_SECOND_GUARD, CONDITION_ALWAYS, EVENT(BabiPalace_AskAboutRemainingWarriors) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FIRST_GUARD, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceTheEndOfAFestivalIs) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SECOND_GUARD, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceAllTheHeroicWarriorsWhoTook) },

@@ -1,5 +1,10 @@
 {
  "allocations": {
+  "0xbff": {
+   "name": "FLAG_RIFT_LETTER_READ",
+   "owner": "Claude",
+   "state": "registered"
+  },
   "0xbfe": {
    "name": "FLAG_NYTHERA_LAMP_AGE_HEARD",
    "owner": "GPT",

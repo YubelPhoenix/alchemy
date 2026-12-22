@@ -3750,3 +3750,7 @@
 
 /* Nythera: age disclosure can precede the eruption-link conversation. */
 #define FLAG_NYTHERA_LAMP_AGE_HEARD 0xbfe
+
+/* R664: the Mayor of Vale's letter about the tower outside the village has
+ * reached the party. Never gates the Umbral Rift itself. */
+#define FLAG_RIFT_LETTER_READ 0xbff
