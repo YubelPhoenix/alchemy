@@ -701,7 +701,7 @@ static struct Trigger sNorthroadCaerVarethIn09Triggers[] = {
 /* NorthroadDunrathCitadelF1 (scene_gen dunrath_citadel: Map Factory map row 290) */
 static struct SceneEntrance sNorthroadDunrathCitadelF1Entrances[] = {
 { 1, CONDITION_ALWAYS, 392, 0, 664, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 424, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 424, 0, 72, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadDunrathCitadelF1Exits[] = {
@@ -722,7 +722,7 @@ static struct Trigger sNorthroadDunrathCitadelF1Triggers[] = {
 /* NorthroadDunrathCitadelF2 (scene_gen dunrath_citadel: Map Factory map row 291) */
 static struct SceneEntrance sNorthroadDunrathCitadelF2Entrances[] = {
 { 1, CONDITION_ALWAYS, 408, 0, 664, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 632, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 632, 0, 72, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadDunrathCitadelF2Exits[] = {

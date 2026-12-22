@@ -10,11 +10,11 @@ import core
 import sim
 import mapfab
 
-SOURCE = (ROOT/'games/tbs/src/scene/northroad.c').read_text()
+SOURCE = (ROOT/'games/tbs/src/scene/northroad.c').read_text() + (ROOT/'games/tbs/src/scene/dunrath_gates.inc').read_text()   # R664: the copies are generated with the map
 
 
 def apply(m, name):
-    body = function(SOURCE, 'Northroad_Dunrath'+name)
+    body = function(SOURCE, 'Northroad_Dunrath'+name.replace('Open', 'Copy')); assert 'Northroad_Dunrath'+name.replace('Open', 'Copy')+'();' in function(SOURCE, 'Northroad_Dunrath'+name)
     for args in re.findall(r'MapGrid_CopyCells\(([^)]+)\)', body):
         sx, sy, w, h, dx, dy = map(int, args.split(','))
         for y in range(h):
@@ -51,11 +51,11 @@ def test_physical_shortcut():
     new = distance(m,*endpoints)
     assert new < old
     print('Ward to north junction, cardinal steps:', old, new)
-    changed = {(i%128,i//128) for i,(a,b) in enumerate(zip(before,m.cells)) if a!=b}
-    assert {(x,y) for x,y in changed if y<44} == {(x,y) for x in (32,33) for y in range(22,27)}
+    opened_up = {(i%128,i//128) for i,(a,b) in enumerate(zip(before,m.cells)) if a[1]!=b[1]}
+    assert opened_up == {(x,y) for x in (32,33) for y in range(22,27)}
     for y in range(22,27):
         for x in (31,34):
-            assert m.cell(x,y)['behavior']==255 and m.cell(x,y+44)['metatile']==2
+            assert m.cell(x,y)['behavior']==255
         for x in (32,33):
             assert m.cell(x,y+44)['metatile']==0
     for x in (520,528,536):
@@ -68,7 +68,7 @@ def test_physical_shortcut():
 
 
 def test_restoration_all_states():
-    names = ('OpenCell','PassageReady','OpenPassage','Restore')
+    names = ('CopyCell','CopyPassage','OpenCell','PassageReady','OpenPassage','Restore')
     body = '\n'.join(function(SOURCE, 'Northroad_Dunrath'+n) for n in names)
     run_c('''#include <assert.h>
 typedef int s32;
@@ -90,7 +90,7 @@ int main(void){
         cell=passage=released=0;
         Northroad_DunrathRestore();
         assert(cell==2*(mask&1));
-        assert(passage==4*(mask==7));
+        assert(passage==2*(mask==7));
         assert(released==!!(mask&4));
     }
     return 0;
@@ -102,7 +102,7 @@ int main(void){
 
 def test_interrupted_departure_and_retry():
     body = '\n'.join(function(SOURCE, 'Northroad_Dunrath'+n)
-                     for n in ('PassageReady', 'OpenPassage', 'Departure'))
+                     for n in ('CopyPassage', 'PassageReady', 'OpenPassage', 'Departure'))
     run_c('''#include <assert.h>
 typedef int s32;
 enum {FLAG_DUNRATH_CELL_RELEASED,FLAG_DUNRATH_PRISONER_RESCUED,FLAG_DUNRATH_PRISONER_DEPARTED};
@@ -141,10 +141,10 @@ int main(void){
     }
     prisoner.z.part.pixel=680;
     Northroad_DunrathDeparture();
-    assert(mask==7 && copies==4 && releases==1 && sounds==1);
+    assert(mask==7 && copies==2 && releases==1 && sounds==1);
     Northroad_DunrathDeparture();
     assert(starts==4 && ends==4 && camera==ACTOR_PARTY_LEADER);
-    assert(copies==4 && releases==1 && sounds==1);
+    assert(copies==2 && releases==1 && sounds==1);
     return 0;
 }
 ''')

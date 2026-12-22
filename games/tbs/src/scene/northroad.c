@@ -54,15 +54,13 @@ static s32 Northroad_IsBelow(void);
 #define ACTOR_DUNRATH_PRISONER 10
 #define ACTOR_DUNRATH_WARDER 11
 /* Optional detention rescue; the original writ/record route stays independent. */
+#include "dunrath_gates.inc"
 static void Northroad_DunrathOpenCell(void) {
-    MapGrid_CopyCells(36, 30, 1, 2, 35, 30);
-    /* Clear the bars in the foreground window as well as the collision. */
-    MapGrid_CopyCells(36, 74, 1, 2, 35, 74);
+    Northroad_DunrathCopyCell();
     Actor_SetPositionAndReset(ACTOR_DUNRATH_POST, 584, 520);
 }
 /* The warder unbars the service passage once the prisoner is clear.
- * Reuse the parallel east corridor and the cell's west masonry.
- * F3 stores foreground cells 44 rows below the physical plane. */
+ * The open state is stored beside the map (dunrath_castle.py). */
 static s32 Northroad_DunrathPassageReady(void) {
     return GameFlag_Get(FLAG_DUNRATH_CELL_RELEASED) &&
            GameFlag_Get(FLAG_DUNRATH_PRISONER_RESCUED) &&
@@ -70,10 +68,26 @@ static s32 Northroad_DunrathPassageReady(void) {
 }
 
 static void Northroad_DunrathOpenPassage(void) {
-    MapGrid_CopyCells(40, 22, 2, 5, 32, 22);
-    MapGrid_CopyCells(40, 66, 2, 5, 32, 66);
-    MapGrid_CopyCells(29, 71, 1, 5, 31, 66);
-    MapGrid_CopyCells(29, 71, 1, 5, 34, 66);
+    Northroad_DunrathCopyPassage();
+}
+/* A save from the citadel's old flat floors may stand where a wall, a door or
+ * furniture is now: step to the nearest open square. */
+static void Northroad_DunrathSettle(void) {
+    struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+    s32 r, dx, dz, x, z;
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || !leader) return;
+    for (r = 0; r < 6; r++)
+        for (dz = r; dz >= -r; dz--)
+            for (dx = -r; dx <= r; dx++) {
+                x = leader->x.fixed + PIXELS(dx * 16);
+                z = leader->z.fixed + PIXELS(dz * 16);
+                if (x < 0 || z < 0 || MapGrid_GetMetatileBehaviorAt(0, x, z) != 0) continue;
+                if (r) {
+                    Actor_SetPosition(ACTOR_PARTY_LEADER, x, z);
+                    MapGrid_CenterOnFollowedPoint();
+                }
+                return;
+            }
 }
 
 static void Northroad_DunrathSay(s32 actor, s32 msg) {
@@ -700,5 +714,7 @@ s32 Northroad_Initialize(void) {
         ATMOSPHERE_REGISTER_NorthroadCaerVareth();
     }
     if (NORTHROAD_SCENE_IS(NorthroadDunrathCitadelF3)) { Northroad_DunrathRestore(); }
+    if (NORTHROAD_SCENE_IS(NorthroadDunrathCitadelF1) || NORTHROAD_SCENE_IS(NorthroadDunrathCitadelF2) ||
+        NORTHROAD_SCENE_IS(NorthroadDunrathCitadelF3)) Northroad_DunrathSettle();
     return 0;
 }
