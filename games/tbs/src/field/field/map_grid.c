@@ -588,6 +588,7 @@ void MapGrid_UpdateLayerScroll(void) {
 /// MapGrid_CenterOnFollowedPoint. Sets map->viewX and viewY, and advances each
 /// drifting layer's phase by one frame.
 void MapGrid_SetCameraCenter(s32 x, s32 y) {
+  s32 maxX, maxY;
   u32 layerIndex;
   u8 *screenMap;
   struct MapGridScrollWork *grid = gMapGridWork[0];
@@ -595,8 +596,17 @@ void MapGrid_SetCameraCenter(s32 x, s32 y) {
 
   x -= FIELD_VIEW_FOCUS_X;
   y -= FIELD_VIEW_FOCUS_Y;
-  CLAMP(x, grid->minX, grid->maxX - FIELD_VIEW_WIDTH);
-  CLAMP(y, grid->minY, grid->maxY - FIELD_VIEW_HEIGHT);
+  // As in MapGrid_UpdateLayerScroll, a map smaller than the screen keeps its
+  // top left in view. Otherwise this first draw starts left of the map and
+  // the next frame leaves a strip of the room's wall in the void beside it.
+  maxX = grid->maxX - FIELD_VIEW_WIDTH;
+  maxY = grid->maxY - FIELD_VIEW_HEIGHT;
+  if (maxX < grid->minX)
+    maxX = grid->minX;
+  if (maxY < grid->minY)
+    maxY = grid->minY;
+  CLAMP(x, grid->minX, maxX);
+  CLAMP(y, grid->minY, maxY);
   grid->viewX = x;
   grid->viewY = y;
 
