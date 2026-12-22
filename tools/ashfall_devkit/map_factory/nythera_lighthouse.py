@@ -10,7 +10,7 @@ import viewer
 HALL, POOLS, PIPES, FALLS = 0x38, 0x39, 0x3a, 0x3b; TONES = ((FALLS, 5, 20), (HALL, 31, 22), (POOLS, 3, 5)); MASK = 4095
 
 class Room:
-    def __init__(s, K, W, H): s.K, s.W, s.H = K, W, H; s.L = np.zeros((3, H, W), int); s.pri = np.zeros((H, W), int); s.B = np.full((H, W), 255); s.S = np.zeros((H, W), int); s.gates = {}; s.plain = set(); s.lit = set()
+    def __init__(s, K, W, H): s.K, s.W, s.H = K, W, H; s.L = np.zeros((3, H, W), int); s.pri = np.zeros((H, W), int); s.B = np.full((H, W), 255); s.S = np.zeros((H, W), int); s.gates = {}; s.plain = set(); s.lit = set(); s.slide = set(); s.starts = []; s.tracks = []; s.wet = set()
     def put(s, x, z, r, sx, sz, ls=(0, 1, 2)):
         if not (0 <= x < s.W and 0 <= z < s.H): return
         for l in ls: s.L[l, z, x] = s.K.word(r, l, sx, sz)
@@ -61,6 +61,23 @@ class Room:
             else: s.put(x, z, PIPES, *{frozenset((u, r)): (5, 30), frozenset((l, d)): (7, 30), frozenset((u, l)): (17, 32), frozenset((r, d)): (14, 32)}[frozenset(n)], (1,))
     def arch(s, x, z): s.take(x-1, z-2, PIPES, (6, 7, 8), (26, 27, 28)); s.B[z, x] = 0
     def solid(s, x0, z0, x1, z1): s.B[z0:z1+1, x0:x1+1] = 255
+    def track(s, cells):
+        """a dotted track one square wide, from quarters of the original's own; the last square is the socket. A pushed stone reads the overhead layer, which is wall everywhere but here"""
+        cs = set(cells)
+        for x, z in cells[:-1]:
+            q = []
+            for i in range(4):
+                a, b = (x+(1 if i & 1 else -1), z) in cs, (x, z+(1 if i & 2 else -1)) in cs; low, right = i >> 1, i & 1
+                src = ((13, 15) if right else (5, 15)) if low and not a and not b else (13, 11) if not a and not b else (5, 13) if not a else (7, 14+low) if not b else (7, 15-low)
+                q.append(s.K.quad(PIPES, 0, *src, i))
+            s.L[0, z, x] = s.K.add(tuple(q))
+        s.put(*cells[-1], PIPES, 5, 11, (0,)); s.slide |= cs; s.starts.append(cells[0]); s.tracks.append(list(cells))
+    def jet(s, name, x, z, w, right):
+        """a leaking nozzle at (x, z) and its water, w squares long: solid while it runs; the shut nozzle and dry floor are kept for the gate"""
+        cells = [(x+i, z) if right else (x-i, z) for i in range(w+1)]; lo = min(c[0] for c in cells)
+        s.put(x, z, PIPES, *((12, 61) if right else (14, 58)), (1,)); s.B[z, x] = 255; s.gate(name, lo, z, w+1, 1, (0, 1))
+        for i, (a, b) in enumerate(cells): s.put(a, b, PIPES, *(((12, 60) if i == 0 else (14, 60) if i == w else (13, 60)) if right else ((14, 59) if i == 0 else (12, 59) if i == w else (13, 59))), (1,)); s.B[b, a] = 255
+        s.wet |= set(cells[1:])
     def gate(s, name, x, z, w, h, ls):
         """keep these squares as they are now, to be copied in when the way opens"""
         s.gates[name] = [(x, z, w, h, l, s.L[l, z:z+h, x:x+w].copy(), s.pri[z:z+h, x:x+w].copy(), s.B[z:z+h, x:x+w].copy()) for l in ls]
@@ -74,6 +91,10 @@ class Kit:
         q = tuple(s.d[r]['mt'][w])
         if q not in s.ix: s.ix[q] = len(s.mt); s.mt.append(q)
         return s.ix[q]
+    def add(s, q):
+        if q not in s.ix: s.ix[q] = len(s.mt); s.mt.append(q)
+        return s.ix[q]
+    def quad(s, r, l, x, z, i): return s.d[r]['mt'][s.raw(r, l, x, z) & MASK][i]
     def pri(s, r, x, z): return s.raw(r, 0, x, z) >> 14 & 3
 
 def access(K):
@@ -91,8 +112,12 @@ def reflection(K):
     for x in (13, 14, 23): m.put(x, 25, PIPES, 15+x % 2, 51)
     m.arch(22, 2)
     m.grate(6, 7, 8, 9); m.grate(13, 6, 15, 8); m.grate(24, 13, 26, 17)
-    m.pipe([(13, 24), (13, 17), (7, 17)], tip=True); m.pipe([(10, 2), (10, 13), (18, 13), (18, 20), (17, 20)], wall=True, tip=True); m.pipe([(22, 24), (22, 8), (25, 8)], tip=True)
-    m.take(14, 2, PIPES, (11,), (28, 29, 30, 31), (1,)); m.solid(14, 3, 14, 5); m.put(16, 20, PIPES, 5, 11, (0,)); m.B[21, 25] = 100; m.chests = [(25, 21, 100)]; m.light(23, 20, 26, 22); m.light(15, 19, 17, 21); m.light(21, 2, 23, 2); m.B[25, 9] = 1; m.B[2, 22] = 2; m.done()
+    m.pipe([(13, 24), (13, 17), (8, 17)]); m.pipe([(10, 2), (10, 13), (18, 13), (18, 20)], wall=True); m.put(18, 20, PIPES, 17, 32, (1,)); m.pipe([(22, 24), (22, 8), (25, 8)], tip=True); m.pipe([(19, 2), (19, 4)], wall=True); m.put(19, 4, PIPES, 5, 30, (1,))
+    m.take(14, 2, PIPES, (11,), (28, 29, 30, 31), (1,)); m.solid(14, 3, 14, 5); m.B[21, 25] = 100; m.chests = [(25, 21, 100)]
+    for x, z in ((6, 19), (16, 18), (22, 5), (25, 21)): m.light(x-1, z-1, x+1, z+1)
+    m.light(21, 2, 23, 2); m.B[25, 9] = 1; m.B[2, 22] = 2; m.done()
+    m.track([(7, 20), (6, 20), (6, 19), (6, 18), (6, 17)]); m.track([(15, 17), (15, 18), (16, 18), (16, 19), (16, 20)]); m.track([(23, 6), (22, 6), (21, 6), (21, 5), (21, 4)])
+    m.jet('leak1', 7, 17, 3, False); m.jet('leak2', 17, 20, 3, False); m.jet('leak3', 20, 4, 7, True)
     m.gate('reflection', 21, 0, 3, 3, (0, 1)); m.take(21, 0, PIPES, (8, 9, 10), (6, 7, 8)); m.B[2, 22] = 255; return m
 def spillway(K):
     """three falls over a grating, two pools below them, and the control between"""
@@ -144,14 +169,14 @@ def write(K, rooms):
     for n, m in rooms.items():
         f = base/f'fab_nythera_{n}'; used = sorted({int(v) for v in m.L.ravel()} | {int(v) for g in m.gates.values() for q in g for v in q[5].ravel()} | {0}); ix = {v: i for i, v in enumerate(used)}; W, H = m.W, m.H; g = [[(0, 255, 0)]*128 for _ in range(128)]
         for z in range(H):
-            for x in range(W): g[z][x] = (int(m.pri[z, x]) << 14 | ix[int(m.L[0, z, x])], int(m.B[z, x]), 0); g[z][W+x] = (ix[int(m.L[1, z, x])], 0, 0); g[H+z][x] = (ix[int(m.L[2, z, x])], 0, 0)
+            for x in range(W): g[z][x] = (int(m.pri[z, x]) << 14 | ix[int(m.L[0, z, x])], int(m.B[z, x]), 0); g[z][W+x] = (ix[int(m.L[1, z, x])], 0, 0); g[H+z][x] = (ix[int(m.L[2, z, x])], 255 if m.slide and (x, z) not in m.slide else 0, 0)
         sx, sz = W+1, H+1; lines = {}
         for name, q in m.gates.items():
             for x, z, w, h, l, a, p, b in q:
                 for j in range(h):
                     for i in range(w): g[sz+j][sx+i] = (ix[int(a[j, i])] | (int(p[j, i]) << 14 if l == 0 else 0), int(b[j, i]) if l == 0 else 0, 0)
-                lines.setdefault(n, []).append('    MapGrid_CopyCells(%d, %d, %d, %d, %d, %d);\n' % (sx, sz, w, h, x+(W if l == 1 else 0), z)); sz += h+1
-        for k, v in lines.items(): code.append('static void Northroad_Open%sGate(void) {\n%s}\n' % (k.capitalize(), ''.join(v)))
+                lines.setdefault(name if name.startswith('leak') else n, []).append('    MapGrid_CopyCells(%d, %d, %d, %d, %d, %d);\n' % (sx, sz, w, h, x+(W if l == 1 else 0), z)); sz += h+1
+        for k, v in lines.items(): code.append('static void Northroad_%s(void) {\n%s}\n' % ('Seal'+k.capitalize() if k.startswith('leak') else 'Open%sGate' % k.capitalize(), ''.join(v)))
         N = re.search(r'\.global (Field_FabNythera\w+?)\n', (f/'map.s').read_text()).group(1); L = '.L'+N; q = f'games/tbs/src/map/fab_nythera_{n}'; blob = lambda tag, file: f'{L}_{tag}:\n\t.incbin "{q}/{file}"\n\t.balign 4, 0\n'
         old = (f/'map.s').read_text(); tail = old[old.index(f'\t.global {N}_Palette'):]
         (f/'map.s').write_text('\t.include "games/tbs/src/map/map.inc"\n\t.section .rodata\n\t.balign 4\n@ Generated by tools/ashfall_devkit/map_factory/nythera_lighthouse.py; tileset 43 (maps.c).\n'+f'\t.global {N}\n{N}:\n\tmap_header 0, 0, {W*2}, {H*2}, 3, 1, 1, 0, 2, 2, 0, 0\n'
@@ -159,7 +184,7 @@ def write(K, rooms):
             +blob('METATILES', 'metatiles.delta1.lz')+blob('SHAPES', 'shapes.table.lz')+blob('GRID', 'map.grid.lz')+blob('ANIMATION', 'tileset_anims.script.lz')+blob('BLEND', 'blend.script.lz')+f'{L}_MARKERS:\n'+''.join('\ttreasure_spot %d, %d, %d\n' % c for c in getattr(m, 'chests', ()))+'\ttreasure_spots_end\n\t.balign 4, 0\n'+tail)
         (f/'metatiles.tsv').write_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16\n'+''.join('\t'.join('0x%x' % v for v in K.mt[u])+'\n' for u in used)); (f/'shapes.tsv').write_text((f/'shapes.tsv').read_text().splitlines()[0]+'\n0\t0\t0\t0\n')
         (f/'map.txt').write_text('grid:128x128\tat:0,0\tfill:0:ff:0\n'+''.join(' '.join('%x:%x:%x' % c for c in r)+'\n' for r in g)); d = K.d[HALL]; (f/'tileset_anims.tsv').write_text(d['animText']); (f/'blend.tsv').write_text(d['blendText'])
-        s = (W+7)//8; bits.append('static const u8 sNythera%sWalkable[%d][%d] = {\n' % (n.capitalize(), H, s)+''.join('    {'+', '.join('0x%02x' % sum(int(m.B[z, x] == 0) << i for i, x in enumerate(range(k*8, min(k*8+8, W)))) for k in range(s))+'},\n' for z in range(H))+'};\n')
+        s = (W+7)//8; bits.append('static const u8 sNythera%sWalkable[%d][%d] = {\n' % (n.capitalize(), H, s)+''.join('    {'+', '.join('0x%02x' % sum(int((m.B[z, x] == 0 or (x, z) in m.wet) and (x, z) not in m.starts) << i for i, x in enumerate(range(k*8, min(k*8+8, W)))) for k in range(s))+'},\n' for z in range(H))+'};\n')
     S = ROOT/'games/tbs/src/scene'; (S/'nythera_facility_walkable.inc').write_text(''.join(bits)); (S/'nythera_gates.inc').write_text(''.join(code))
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); a = ap.parse_args(); K = Kit(viewer.Project(str(ROOT))); rooms = {n: f(K) for n, f in ROOMS.items()}

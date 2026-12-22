@@ -20,21 +20,54 @@ def reach(g, s, block=()):
             if c not in seen and c not in block and g[c[1]][c[0]][1] != 255: seen.add(c); q.append(c)
     return seen
 def at(g, n, b): W, H = SIZE[n]; return [(x, z) for z in range(H) for x in range(W) if g[z][x][1] == b]
+WET = {(x, 17) for x in (4, 5, 6)} | {(x, 20) for x in (14, 15, 16)} | {(x, 4) for x in range(21, 28)}                # where the leaks run: floor once they stop
 def table(n, kind): i = TAB.index(f'sNorthroadNythera{n.capitalize()}{kind}[]'); return TAB[i:TAB.index('};', i)]
 def door(n, e): m = re.search(r'\{ %d, CONDITION_ALWAYS, (\d+), 0, (\d+)' % e, table(n, 'Entrances')); return int(m[1])//16, int(m[2])//16
 def actors(n): return [(int(a)//16, int(b)//16) for a, b in re.findall(r'PIXELS\((\d+)\), 0, PIXELS\((\d+)\)', table(n, 'Actors'))]
+def body(name): return re.search(r'void Northroad_%s\(void\) \{(.*?)\n\}' % name, GATES, re.S).group(1)
+def apply(g, *names):
+    for n in names:
+        for a in re.findall(r'CopyCells\(([\d, ]+)\)', body(n)):
+            sx, sz, w, h, x, z = map(int, a.split(','))
+            for j in range(h):
+                for i in range(w): g[z+j][x+i] = list(g[sz+j][sx+i])
+    return g
+LEAKS = [(int(a)//16, int(b)//16) for a, b in re.findall(r'\{ FLAG_\w+, (\d+), (\d+) \}', (SC/'nythera.c').read_text().split('sNytheraLeaks[3] = {')[1].split('};')[0])]
+def slide(g): W, H = SIZE['reflection']; return {(x, z) for z in range(H) for x in range(W) if g[H+z][x][1] == 0}
 @pytest.mark.parametrize('n', NAMES)
 def test_floor(n):
-    g = grid(n); who = actors(n); s = door(n, 1); W, H = SIZE[n]; r = reach(g, s, who); south, north = at(g, n, 1), at(g, n, 2)
+    g = grid(n); who = actors(n) if n != 'reflection' else []; s = door(n, 1); W, H = SIZE[n]; r = reach(g, s, who); south, north = at(g, n, 1), at(g, n, 2)
     assert len(south) == 1 and (south[0][0], south[0][1]-1) == s and south[0] in r
+    if n == 'reflection': return
     assert {(x, z) for z in range(H) for x in range(W) if g[z][x][1] == 0}-set(who) <= r                      # no square a player can see but never reach
     for x, z in who: assert g[z][x][1] == 0 and r & {(x+1, z), (x-1, z), (x, z+1), (x, z-1)}
     if n == 'access': assert north[0] in r and door(n, 2) == (north[0][0], north[0][1]+1)
-    if n in ('reflection', 'spillway'):
-        assert not north; o = opened(n); north = at(o, n, 2); assert len(north) == 1 and north[0] in reach(o, s, [(16, 20)] if n == 'reflection' else who) and door(n, 2) == (north[0][0], north[0][1]+1)
+    if n == 'spillway':
+        assert not north; o = opened(n); north = at(o, n, 2); assert len(north) == 1 and north[0] in reach(o, s, who) and door(n, 2) == (north[0][0], north[0][1]+1)
         assert sum(c[1] == 0 for l in o[:H] for c in l[:W]) == sum(c[1] == 0 for l in g[:H] for c in l[:W])          # opening moves nothing underfoot
-def test_the_stone_can_be_pushed_east_into_its_socket():
-    g = grid('reflection'); assert actors('reflection') == [(15, 20)]; r = reach(g, door('reflection', 1), [(15, 20)]); assert {(14, 20), (16, 20)} <= r and g[20][17][1] == 255
+def near(c): x, z = c; return [(x+1, z), (x-1, z), (x, z+1), (x, z-1)]
+def test_the_leaks_in_order():
+    """from the door: only the first stone is in reach; each leak stopped brings the next; the third opens the arch"""
+    g = grid('reflection'); s = door('reflection', 1); stones = actors('reflection'); free = slide(g); W, H = SIZE['reflection']; assert len(stones) == len(LEAKS) == 3 and len(free) == 15
+    for k in range(3):
+        r = reach(g, s, stones); assert [bool(r & set(near(c))) for c in stones[k:]] == [True]+[False]*(2-k) and (22, 2) not in r and g[2][22][1] == 255 and not {(25, 20), (22, 3)} & r-({(25, 20)} if k == 2 else set())
+        at_, steps = stones[k], 0; seen = {at_}                                                           # walk the stone along its track, the player beside it at every push
+        while at_ != LEAKS[k]:
+            stones[k] = at_; r = reach(g, s, stones); go = [c for c in near(at_) if c in free and c not in seen]; assert len(go) == 1 and (r & set(near(at_)))-{go[0]}; at_ = go[0]; seen.add(at_); steps += 1
+        assert steps == 4; stones[k] = at_; apply(g, 'SealLeak%d' % (k+1))
+    apply(g, 'OpenReflectionGate'); r = reach(g, s, stones); assert g[2][22][1] == 2 and (22, 2) in r and door('reflection', 2) == (22, 3) and {(x, z) for z in range(H) for x in range(W) if g[z][x][1] == 0}-set(stones) <= r
+def test_a_stone_left_anywhere_never_bars_the_way():
+    """every stone at every square of its track, leaks as they would then be: the way back to the door and to the stone itself stays open"""
+    base = actors('reflection')
+    for k in range(3):
+        g = grid('reflection'); apply(g, *['SealLeak%d' % (i+1) for i in range(k)]); st = LEAKS[:k]+base[k:]; track = {base[k]}; q = [base[k]]
+        while q:
+            for c in near(q.pop()):
+                if c in slide(g) and c not in track: track.add(c); q.append(c)
+        for c in track-{LEAKS[k]}: st[k] = c; assert reach(g, door('reflection', 1), st) & set(near(c)), (k, c)
+def test_old_saves_and_flags():
+    c = (SC/'nythera.c').read_text(); b = c[c.index('static void Northroad_InitializeLeaks'):]; b = b[:b.index('\n}\n')]; assert 'if (done) GameFlag_Set(leak->flag);' in b and 'done = GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)' in b
+    assert 'Northroad_InitializeLeaks();' in c.split('NYTHERA_SCENE_IS(NorthroadNytheraReflection)')[-1].split('NYTHERA_SCENE_IS')[0]
 def test_jezeras_scene_stays_on_open_floor():
     v = {k: int(a) for k, a in re.findall(r'(REVEAL_\w+) = (\d+)', REV)}; g = grid('receiver'); ok = lambda x, z: g[z//16][x//16][1] == 0; X, Z = v['REVEAL_X'], v['REVEAL_Z']
     assert all(ok(X, z) for z in range(Z, v['REVEAL_DOOR_Z']+1)); assert all(ok(x, Z) for x in range(v['REVEAL_ISAAC_X'], v['REVEAL_CLOAK_X']+1)); assert v['REVEAL_DOOR_Z'] > 216+80+16         # she waits below the view
@@ -46,8 +79,8 @@ def test_jezeras_scene_stays_on_open_floor():
 @pytest.mark.parametrize('n', NAMES)
 def test_kept_positions(n):
     t = (SC/'nythera_facility_walkable.inc').read_text(); m = re.search(r'sNythera%sWalkable\[(\d+)\]\[(\d+)\] = \{\n(.*?)\n\};' % n.capitalize(), t, re.S); W, H = SIZE[n]; g = grid(n); rows = [[int(v, 16) for v in re.findall(r'0x\w\w', l)] for l in m[3].splitlines()]
-    assert (int(m[1]), int(m[2])) == (H, (W+7)//8) and all(bool(rows[z][x >> 3] >> (x & 7) & 1) == (g[z][x][1] == 0) for z in range(H) for x in range(W))
+    assert (int(m[1]), int(m[2])) == (H, (W+7)//8) and all(bool(rows[z][x >> 3] >> (x & 7) & 1) == ((g[z][x][1] == 0 or (n == 'reflection' and (x, z) in WET)) and not (n == 'reflection' and (x, z) in actors(n))) for z in range(H) for x in range(W))
     c = (SC/'nythera.c').read_text(); a = re.search(r'%sWalkable\[0\]\[0\], (\d+), (\d+), (\d+), (\d+), (\d+)\)' % n.capitalize(), c); assert tuple(map(int, a.groups()))[:3] == (W, H, (W+7)//8) and (int(a[4])//16, int(a[5])//16) == door(n, 1)
 def test_the_gallery_chest_is_optional_and_reachable():
-    g = grid('reflection'); r = reach(g, door('reflection', 1), [(15, 20), (25, 21)]); assert g[21][25][1] == 100 and {(24, 21), (26, 21), (25, 20), (25, 22)} <= r
+    g = grid('reflection'); apply(g, 'SealLeak1', 'SealLeak2'); r = reach(g, door('reflection', 1), [LEAKS[0], LEAKS[1], (23, 6), (25, 21)]); assert g[21][25][1] == 100 and {(24, 21), (26, 21), (25, 20), (25, 22)} <= r
     assert 'treasure_spot 25, 21, 100' in (ROOT/'games/tbs/src/map/fab_nythera_reflection/map.s').read_text() and '{ EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_NYTHERA_GALLERY_CHEST, FIND_ITEM(ITEM_WATER_OF_LIFE) }' in table('reflection', 'Triggers')

@@ -73444,11 +73444,11 @@ msgstr "You're asking me that?\nAfter everything?{page_break}You really are a\np
 
 msgctxt "MsgNytheraReflectorHint"
 msgid "13970"
-msgstr "Move the stone east into\nthe socket. That opens the\npassage.{end_wait}"
+msgstr "Water is leaking from the\npipes. Slide each stone\nalong its track to stop it.{end_wait}"
 
 msgctxt "MsgNytheraCoolantHint"
 msgid "13971"
-msgstr "The control won't respond\nuntil the stone in the\ngallery is aligned.{end_wait}"
+msgstr "The control won't respond\nuntil the leaks in the\ngallery are stopped.{end_wait}"
 
 msgctxt "MsgNytheraCoolantOpened"
 msgid "13972"

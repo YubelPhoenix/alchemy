@@ -95,22 +95,22 @@
  },
  "NorthroadNytheraAccess": {
   "map_sha256": "3028655f764bd1005aa7ca233df5801508a70dce8a1f78c8b8686b552a575400",
-  "reason": "R664 overlay read by eye; picture unchanged after renumbering",
+  "reason": "R664 gallery puzzle: floor open, pipes and running water solid, read by eye",
   "reviewed": []
  },
  "NorthroadNytheraReceiver": {
-  "map_sha256": "28a093722adc20148f8b8d19a5f890df676f848ba33ac35decdab777ec25678e",
-  "reason": "R664 overlay read by eye; picture unchanged after renumbering",
+  "map_sha256": "7dab70769f3957add5e47b4cc25ccd77d7e98aaf6e7b4d19bcae94c25f02e05e",
+  "reason": "R664 gallery puzzle: floor open, pipes and running water solid, read by eye",
   "reviewed": []
  },
  "NorthroadNytheraReflection": {
-  "map_sha256": "3efc12e483021940da437b794bd6f65837701da866250a15f616d37fc77d714e",
-  "reason": "R664: chest added at 25,21; overlay read by eye again",
+  "map_sha256": "9941df0b63d5ad67fdeac26667c8139e97f19dd931a6531017579db0beb6b6b9",
+  "reason": "R664 gallery puzzle: floor open, pipes and running water solid, read by eye",
   "reviewed": []
  },
  "NorthroadNytheraSpillway": {
-  "map_sha256": "82d2dcc7f612c64263efd024d9dfaa90568f867d9349b37b4b076c718bbaba3d",
-  "reason": "R664 overlay read by eye; picture unchanged after renumbering",
+  "map_sha256": "bf912163d72e6a3656adb050accb8155c175a1b128ccc27d7c0f5bf91fee6b1c",
+  "reason": "R664 gallery puzzle: floor open, pipes and running water solid, read by eye",
   "reviewed": []
  }
 }

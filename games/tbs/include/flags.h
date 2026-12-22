@@ -3766,3 +3766,8 @@
 
 /* R664: the chest behind the last pipe of Nythera's gallery. */
 #define FLAG_NYTHERA_GALLERY_CHEST 0xc03
+
+/* R664: the gallery's first two leaks are stopped. The third is
+ * FLAG_NYTHERA_REFLECTOR_ALIGNED, which old saves already hold. */
+#define FLAG_NYTHERA_LEAK_1 0xc04
+#define FLAG_NYTHERA_LEAK_2 0xc05

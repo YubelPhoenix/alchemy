@@ -1,5 +1,15 @@
 {
  "allocations": {
+  "0xc05": {
+   "name": "FLAG_NYTHERA_LEAK_2",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc04": {
+   "name": "FLAG_NYTHERA_LEAK_1",
+   "owner": "Claude",
+   "state": "registered"
+  },
   "0xc03": {
    "name": "FLAG_NYTHERA_GALLERY_CHEST",
    "owner": "Claude",

@@ -40,18 +40,38 @@ static void Northroad_TalkMoonlightInn(void) {
     Event_End();
 }
 #include "nythera_gates.inc"
-/* The gallery reflector must actually reach the inlaid socket. Move from
- * the wrong side returns the stone to its cradle; merely casting is not
- * enough. Opening copies the original floor cells, including collision. */
+/* Three leaks run across the gallery, each barring the way to the next stone.
+ * A stone slides only along its own dotted track (the map's overhead layer is
+ * wall everywhere else), so none can be lost; one left short of its socket is
+ * back at its start on the next visit. The last leak also opens the arch. */
+struct NytheraLeak { s16 flag, x, z; };
+static const struct NytheraLeak sNytheraLeaks[3] = {
+    { FLAG_NYTHERA_LEAK_1, 104, 280 }, { FLAG_NYTHERA_LEAK_2, 264, 328 }, { FLAG_NYTHERA_REFLECTOR_ALIGNED, 344, 72 },
+};
+static void Northroad_SealLeak(s32 i) {
+    if (i == 0) Northroad_SealLeak1();
+    else if (i == 1) Northroad_SealLeak2();
+    else { Northroad_SealLeak3(); Northroad_OpenReflectionGate(); }
+}
 static void Northroad_MoveReflectionStone(void) {
-    struct Actor *stone = Actor_Get(ACTOR_FIRST_PLACED);
-    if (!stone || GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) return;
-    if (stone->x.fixed == PIXELS(264) && stone->z.fixed == PIXELS(328)) {
-        GameFlag_Set(FLAG_NYTHERA_REFLECTOR_ALIGNED);
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        const struct NytheraLeak *leak = &sNytheraLeaks[i];
+        struct Actor *stone = Actor_Get(ACTOR_FIRST_PLACED + i);
+        if (!stone || GameFlag_Get(leak->flag) || stone->x.part.pixel != leak->x || stone->z.part.pixel != leak->z) continue;
+        GameFlag_Set(leak->flag);
         Event_PlaySong(SE_STONE_GRIND);
-        Northroad_OpenReflectionGate();
-    } else {
-        Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(248), PIXELS(328));
+        Northroad_SealLeak(i);
+    }
+}
+static void Northroad_InitializeLeaks(void) {
+    s32 i, done = GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED);   /* saves from before the leaks have the last flag alone */
+    for (i = 0; i < 3; i++) {
+        const struct NytheraLeak *leak = &sNytheraLeaks[i];
+        if (done) GameFlag_Set(leak->flag);
+        if (!GameFlag_Get(leak->flag)) continue;
+        Actor_SetPosition(ACTOR_FIRST_PLACED + i, PIXELS(leak->x), PIXELS(leak->z));
+        Northroad_SealLeak(i);
     }
 }
 /* The coolant control is an ordinary interaction, available before Mia
@@ -302,10 +322,7 @@ s32 Nythera_Initialize(void) {
         Northroad_NytheraSettleFacilityPosition(&sNytheraAccessWalkable[0][0], 29, 27, 4, 232, 376);
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraReflection)) {
-        if (GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {
-            Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(264), PIXELS(328));
-            Northroad_OpenReflectionGate();
-        }
+        Northroad_InitializeLeaks();
         Northroad_NytheraSettleFacilityPosition(&sNytheraReflectionWalkable[0][0], 32, 27, 4, 152, 392);
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraSpillway)) {
