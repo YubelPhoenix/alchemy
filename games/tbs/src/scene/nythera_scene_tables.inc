@@ -176,8 +176,8 @@ static struct Trigger sNorthroadMoonlightMeetingHouseTriggers[] = {
 
 /* NorthroadNytheraAccess (scene_gen nythera_facility: Map Factory map row 266) */
 static struct SceneEntrance sNorthroadNytheraAccessEntrances[] = {
-{ 1, CONDITION_ALWAYS, 232, 0, 424, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 232, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 232, 0, 376, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 232, 0, 104, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadNytheraAccessExits[] = {
@@ -197,8 +197,8 @@ static struct Trigger sNorthroadNytheraAccessTriggers[] = {
 
 /* NorthroadNytheraReflection (scene_gen nythera_facility: Map Factory map row 267) */
 static struct SceneEntrance sNorthroadNytheraReflectionEntrances[] = {
-{ 1, CONDITION_ALWAYS, 264, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 264, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 152, 0, 392, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 360, 0, 56, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadNytheraReflectionExits[] = {
@@ -222,8 +222,8 @@ static struct Trigger sNorthroadNytheraReflectionTriggers[] = {
 
 /* NorthroadNytheraSpillway (scene_gen nythera_facility: Map Factory map row 268) */
 static struct SceneEntrance sNorthroadNytheraSpillwayEntrances[] = {
-{ 1, CONDITION_ALWAYS, 264, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 264, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 232, 0, 312, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 344, 0, 104, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadNytheraSpillwayExits[] = {
@@ -234,7 +234,7 @@ SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadNytheraSpillwayActors[] = {
     { SPRITE_BLUE_ORB, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(264), 0, PIXELS(360), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+      PIXELS(232), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadNytheraSpillwayTriggers[] = {
@@ -246,7 +246,7 @@ static struct Trigger sNorthroadNytheraSpillwayTriggers[] = {
 
 /* NorthroadNytheraReceiver (scene_gen nythera_facility: Map Factory map row 269) */
 static struct SceneEntrance sNorthroadNytheraReceiverEntrances[] = {
-{ 1, CONDITION_ALWAYS, 264, 0, 456, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 264, 0, 344, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { 2, CONDITION_ALWAYS, 264, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };

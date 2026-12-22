@@ -9,7 +9,7 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - **Observatory Hall**: 31 false floor squares. One flat color, little about stars.
 - **Hollow Crown**: Tangled wall scraps, the same broken pillar everywhere.
 - **Sepulcher**: A tomb with no tombs. Same scraps as Hollow Crown.
-- **Nythera facility**: Four wide, empty rooms. Moved here by the author; to be built from the original lighthouse rooms.
+- **Nythera facility**: Four wide, empty rooms. Moved here by the author; rebuilt in R664 from Mercury Lighthouse (nythera_lighthouse.py).
 - **Caer Vareth**: Square patches, cut-off stalls, straw-hut interiors in a stone city.
 
 ## Improve

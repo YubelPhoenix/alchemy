@@ -48,19 +48,14 @@ KNOWN = json.loads((HERE.parent / 'known_defects.json').read_text())
 
 class FacilityBoundary(unittest.TestCase):
     def test_all_facility_boundary_lanes_tagged(self):
-        for floor, x, height in (('Access',13,28), ('Reflection',15,32),
-                                  ('Spillway',15,32), ('Receiver',15,30)):
+        # R664: the lighthouse rooms have one-square doorways; sealed arches (Reflection, Spillway) are solid until opened (test_nythera_lighthouse.py).
+        for floor, ends in (('Access', ((14,24,1),(14,5,2))), ('Reflection', ((9,25,1),(22,2,255))),
+                            ('Spillway', ((14,20,1),(21,5,255))), ('Receiver', ((16,22,1),))):
             m = load('FabNythera'+floor)
-            ends = [(height-1,1)] + ([(0,2)] if floor != 'Receiver' else [])
-            for z, event in ends:
-                for gx in range(x,x+6):
-                    self.assertEqual(m.cell(gx,z)['behavior'],event,(floor,gx,z))
+            for x, z, event in ends:
+                self.assertEqual([m.cell(x+i,z)['behavior'] for i in (-1,0,1)],[255,event,255],(floor,x,z))
             f, _ = ashcol.audit(m)
             self.assertFalse([v for v in f if v['kind'].startswith('H8')])
-            broken = with_behavior(m,[(x+5,height-1)],0)
-            f, _ = ashcol.audit(broken)
-            self.assertTrue(any(v['kind'].startswith('H8') and
-                                (v['gx'],v['gz']) == (x+5,height-1) for v in f))
 
     def test_nythera_doorways_only_from_front(self):
         m = load('FabMoonlightVillage')

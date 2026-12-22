@@ -39,12 +39,10 @@ static void Northroad_TalkMoonlightInn(void) {
     Inn_CheckIn(INN_MOONLIGHT_VILLAGE, ACTOR_FIRST_PLACED);
     Event_End();
 }
+#include "nythera_gates.inc"
 /* The gallery reflector must actually reach the inlaid socket. Move from
  * the wrong side returns the stone to its cradle; merely casting is not
  * enough. Opening copies the original floor cells, including collision. */
-static void Northroad_OpenReflectionGate(void) {
-    MapGrid_CopyCells(16, 11, 4, 1, 16, 12);
-}
 static void Northroad_MoveReflectionStone(void) {
     struct Actor *stone = Actor_Get(ACTOR_FIRST_PLACED);
     if (!stone || GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) return;
@@ -58,9 +56,6 @@ static void Northroad_MoveReflectionStone(void) {
 }
 /* The coolant control is an ordinary interaction, available before Mia
  * joins. Keep the historical FROZEN flag for compatibility with old saves. */
-static void Northroad_OpenSpillwayGate(void) {
-    MapGrid_CopyCells(15, 4, 6, 1, 15, 5);
-}
 static void Northroad_OperateSpillway(void) {
     Event_Start();
     if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {
@@ -200,10 +195,6 @@ static void Northroad_NytheraSettleFacilityPosition(const u8 *walkable,
     cz = leader->z.part.pixel >> 4;
     if (cx >= 0 && cx < width && cz >= 0 && cz < height) {
         if (walkable[cz * stride + (cx >> 3)] & (1 << (cx & 7))) return;
-        if (gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReflection && cz == 12 &&
-            cx >= 16 && cx <= 19 && GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) return;
-        if (gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraSpillway && cz == 5 &&
-            cx >= 15 && cx <= 20 && GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) return;
     }
     Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(safeX), PIXELS(safeZ));
     Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
@@ -308,22 +299,22 @@ s32 Nythera_Initialize(void) {
         Nythera_AfterJezeraDuel();
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraAccess)) {
-        Northroad_NytheraSettleFacilityPosition(&sNytheraAccessWalkable[0][0], 32, 28, 4, 232, 424);
+        Northroad_NytheraSettleFacilityPosition(&sNytheraAccessWalkable[0][0], 29, 27, 4, 232, 376);
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraReflection)) {
         if (GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {
             Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(264), PIXELS(328));
             Northroad_OpenReflectionGate();
         }
-        Northroad_NytheraSettleFacilityPosition(&sNytheraReflectionWalkable[0][0], 36, 32, 5, 264, 488);
+        Northroad_NytheraSettleFacilityPosition(&sNytheraReflectionWalkable[0][0], 32, 27, 4, 152, 392);
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraSpillway)) {
         if (GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) Northroad_OpenSpillwayGate();
-        Northroad_NytheraSettleFacilityPosition(&sNytheraSpillwayWalkable[0][0], 36, 32, 5, 264, 488);
+        Northroad_NytheraSettleFacilityPosition(&sNytheraSpillwayWalkable[0][0], 29, 24, 4, 232, 312);
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraReceiver)) {
         Northroad_InitializeReceiver();
-        Northroad_NytheraSettleFacilityPosition(&sNytheraReceiverWalkable[0][0], 36, 30, 5, 264, 456);
+        Northroad_NytheraSettleFacilityPosition(&sNytheraReceiverWalkable[0][0], 33, 24, 5, 264, 344);
     }
     return 0;
 }

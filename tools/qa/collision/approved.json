@@ -92,5 +92,25 @@
   "map_sha256": "411ae08d3e7002a969a74d7e315983b836ec3fb42bba227b6589836b00a24c5a",
   "reason": "Rebuilt in the original jail; every blocked square read by eye on the overlay 2026-12-22. Cell floors behind bars are closed on purpose; the near side of a room has no wall, as in the original.",
   "reviewed": []
+ },
+ "NorthroadNytheraAccess": {
+  "map_sha256": "3028655f764bd1005aa7ca233df5801508a70dce8a1f78c8b8686b552a575400",
+  "reason": "R664 overlay read by eye: floor, gratings and rims open; pipes, water, walls and sealed doors solid",
+  "reviewed": []
+ },
+ "NorthroadNytheraReceiver": {
+  "map_sha256": "ea216aba238126a9a1e603c0dc38612e0254ca490a70296dc6db0946116d154a",
+  "reason": "R664 overlay read by eye: floor, gratings and rims open; pipes, water, walls and sealed doors solid",
+  "reviewed": []
+ },
+ "NorthroadNytheraReflection": {
+  "map_sha256": "06065a61be57580d2a3441e851571818a56203c265009b3e903fad214e4d1d85",
+  "reason": "R664 overlay read by eye: floor, gratings and rims open; pipes, water, walls and sealed doors solid",
+  "reviewed": []
+ },
+ "NorthroadNytheraSpillway": {
+  "map_sha256": "baa28a3679564400c951df458c9e25ca409394f2736358ed7ad9a32c1d3b1d57",
+  "reason": "R664 overlay read by eye: floor, gratings and rims open; pipes, water, walls and sealed doors solid",
+  "reviewed": []
  }
 }
