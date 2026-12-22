@@ -8,8 +8,20 @@ Heights are in pixels."""
 import argparse, collections, hashlib, json
 import core, sim
 
+def reach(m, starts):
+    """sim.reach, except that nothing is entered from an event cell: a door takes the player away, so the black behind it
+    is not reachable (Hollow Roots' false 'walk off the map', 22 December 2026)."""
+    seen = set(starts); q = collections.deque(starts); first = set(starts)
+    while q:
+        c = q.popleft()
+        if c not in first and m.kind(m.cell(*c)) == 'event': continue
+        for d, (_, dx, dz) in sim.CARD.items():
+            n = (c[0]+dx, c[1]+dz)
+            if n not in seen and m.in_bounds(*n) and sim.edge(m, *c, d, False): seen.add(n); q.append(n)
+    return seen
+
 def scan(m, starts):
-    seen, _ = sim.reach(m, starts, strict=False)
+    seen = reach(m, starts)
     art = m.artwork().convert('RGB'); H = lambda c: sim.ground_at(m, c[0]*16+8, c[1]*16+8) >> 16
     ev = lambda c: m.kind(m.cell(*c)) == 'event'
     def dig(c, h=None):

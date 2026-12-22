@@ -19,3 +19,7 @@ def test_nythera_reported_defects():
         for y in (33, 8): assert m.cells[(54 + y) * 128 + x][0] & 0xfff == 0
     left = [q for q in r['phantom'] if q['open'] >= .84 and 2 < q['cell'][0] < 39 and q['cell'][1] < 53 and not (18 <= q['cell'][0] <= 26 and q['cell'][1] in (12, 14, 33, 35))]
     assert not left, left
+
+def test_save_safety_bitmap_matches_the_map():
+    import exterior_walkable
+    assert exterior_walkable.text() == exterior_walkable.INC.read_text()

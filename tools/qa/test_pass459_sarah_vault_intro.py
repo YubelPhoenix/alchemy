@@ -8,6 +8,7 @@ def test_first_inquiry_and_optional_spar():
     messages=sorted(set(re.findall(r'Msg\w+',body)))
     run_c('''#include <assert.h>
 enum {ACTOR_VAULT_SARAH=25, ACTOR_WELCOMING_YOUNG_MAN=8, ACTOR_PARTY_LEADER=1, FACING_SOUTHEAST, FLAG_WEYARD_SARAH_VAULT_MET};
+#define UNUSED_OK __attribute__((unused))
 '''+ 'enum{'+','.join(messages)+'};\n'+'''
 enum {SPEAKER_WINDOW_BOTTOM_BAND=0xC000, SPEAKER_WINDOW_ABOVE=0x4000, SPEAKER_PORTRAIT_RIGHT=0x2000, SPEAKER_PORTRAIT_LEFT=0x1000};
 #define PIXELS(x) (x)
@@ -18,7 +19,7 @@ static int messages[32],speakers[32];
 static int GameFlag_Get(int f){assert(f==FLAG_WEYARD_SARAH_VAULT_MET);return met;}
 static void GameFlag_Set(int f){assert(f==FLAG_WEYARD_SARAH_VAULT_MET);met=1;}
 static int Actor_GetById(int a){assert(a==ACTOR_WELCOMING_YOUNG_MAN);return witness;}
-static void Actor_WalkToAndWait(int a,int x,int z){(void)a;(void)x;(void)z;walks++;}
+UNUSED_OK static void Actor_WalkToAndWait(int a,int x,int z){(void)a;(void)x;(void)z;walks++;}
 static void Actor_FaceActor(int a,int b,int t){(void)a;(void)b;(void)t;}
 static void Actor_FaceDirection(int a,int b,int t){(void)a;(void)b;(void)t;}
 static void Event_Start(void){starts++;}
