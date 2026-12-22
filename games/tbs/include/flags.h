@@ -3763,3 +3763,6 @@
  * read the archive are given the second flag on arrival and never meet him. */
 #define FLAG_GAOL_CAPTAIN_PENDING 0xc01
 #define FLAG_GAOL_CAPTAIN_BEATEN 0xc02
+
+/* R664: the chest behind the last pipe of Nythera's gallery. */
+#define FLAG_NYTHERA_GALLERY_CHEST 0xc03

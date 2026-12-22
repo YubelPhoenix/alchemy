@@ -1,5 +1,10 @@
 {
  "allocations": {
+  "0xc03": {
+   "name": "FLAG_NYTHERA_GALLERY_CHEST",
+   "owner": "Claude",
+   "state": "registered"
+  },
   "0xc02": {
    "name": "FLAG_GAOL_CAPTAIN_BEATEN",
    "owner": "Claude",

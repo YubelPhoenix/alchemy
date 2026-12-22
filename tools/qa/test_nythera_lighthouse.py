@@ -48,3 +48,6 @@ def test_kept_positions(n):
     t = (SC/'nythera_facility_walkable.inc').read_text(); m = re.search(r'sNythera%sWalkable\[(\d+)\]\[(\d+)\] = \{\n(.*?)\n\};' % n.capitalize(), t, re.S); W, H = SIZE[n]; g = grid(n); rows = [[int(v, 16) for v in re.findall(r'0x\w\w', l)] for l in m[3].splitlines()]
     assert (int(m[1]), int(m[2])) == (H, (W+7)//8) and all(bool(rows[z][x >> 3] >> (x & 7) & 1) == (g[z][x][1] == 0) for z in range(H) for x in range(W))
     c = (SC/'nythera.c').read_text(); a = re.search(r'%sWalkable\[0\]\[0\], (\d+), (\d+), (\d+), (\d+), (\d+)\)' % n.capitalize(), c); assert tuple(map(int, a.groups()))[:3] == (W, H, (W+7)//8) and (int(a[4])//16, int(a[5])//16) == door(n, 1)
+def test_the_gallery_chest_is_optional_and_reachable():
+    g = grid('reflection'); r = reach(g, door('reflection', 1), [(15, 20), (25, 21)]); assert g[21][25][1] == 100 and {(24, 21), (26, 21), (25, 20), (25, 22)} <= r
+    assert 'treasure_spot 25, 21, 100' in (ROOT/'games/tbs/src/map/fab_nythera_reflection/map.s').read_text() and '{ EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_NYTHERA_GALLERY_CHEST, FIND_ITEM(ITEM_WATER_OF_LIFE) }' in table('reflection', 'Triggers')

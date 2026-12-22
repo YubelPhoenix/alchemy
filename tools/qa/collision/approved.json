@@ -95,22 +95,22 @@
  },
  "NorthroadNytheraAccess": {
   "map_sha256": "3028655f764bd1005aa7ca233df5801508a70dce8a1f78c8b8686b552a575400",
-  "reason": "R664 overlay read by eye: floor, gratings and rims open; pipes, water, walls and sealed doors solid",
+  "reason": "R664 overlay read by eye; picture unchanged after renumbering",
   "reviewed": []
  },
  "NorthroadNytheraReceiver": {
-  "map_sha256": "ea216aba238126a9a1e603c0dc38612e0254ca490a70296dc6db0946116d154a",
-  "reason": "R664 overlay read by eye: floor, gratings and rims open; pipes, water, walls and sealed doors solid",
+  "map_sha256": "28a093722adc20148f8b8d19a5f890df676f848ba33ac35decdab777ec25678e",
+  "reason": "R664 overlay read by eye; picture unchanged after renumbering",
   "reviewed": []
  },
  "NorthroadNytheraReflection": {
-  "map_sha256": "06065a61be57580d2a3441e851571818a56203c265009b3e903fad214e4d1d85",
-  "reason": "R664 overlay read by eye: floor, gratings and rims open; pipes, water, walls and sealed doors solid",
+  "map_sha256": "3efc12e483021940da437b794bd6f65837701da866250a15f616d37fc77d714e",
+  "reason": "R664: chest added at 25,21; overlay read by eye again",
   "reviewed": []
  },
  "NorthroadNytheraSpillway": {
-  "map_sha256": "baa28a3679564400c951df458c9e25ca409394f2736358ed7ad9a32c1d3b1d57",
-  "reason": "R664 overlay read by eye: floor, gratings and rims open; pipes, water, walls and sealed doors solid",
+  "map_sha256": "82d2dcc7f612c64263efd024d9dfaa90568f867d9349b37b4b076c718bbaba3d",
+  "reason": "R664 overlay read by eye; picture unchanged after renumbering",
   "reviewed": []
  }
 }

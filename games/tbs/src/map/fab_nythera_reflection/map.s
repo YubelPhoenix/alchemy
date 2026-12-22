@@ -30,6 +30,7 @@ Field_FabNytheraReflection:
 	.incbin "games/tbs/src/map/fab_nythera_reflection/blend.script.lz"
 	.balign 4, 0
 .LField_FabNytheraReflection_MARKERS:
+	treasure_spot 25, 21, 100
 	treasure_spots_end
 	.balign 4, 0
 	.global Field_FabNytheraReflection_Palette
