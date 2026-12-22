@@ -37,6 +37,26 @@ static u16 sColours[224];
 static u8 sSettled, sLight;
 
 /// Colours move one step of 31 toward the light here, every third frame.
+/// The Obsidian Expanse's place in sLights.
+#define LIGHT_OBSIDIAN 5
+
+/// The lava's five colours (tools/ashfall_devkit/worldforge/nereth_tiles.json),
+/// which breathe between their own shade and a brighter one, four seconds a turn.
+static void GlowLava(void) {
+  static const u8 sLava[5] = {159, 160, 165, 169, 174};
+  s32 turn = gFrameCount >> 4 & 15, glow = (turn < 8 ? turn : 15 - turn), i;
+
+  for (i = 0; i < 5; i++) {
+    s32 c = sColours[sLava[i]], r = (c & 31) + (glow >> 1);
+    s32 g = (c >> 5 & 31) + (glow >> 1);
+    if (r > 31)
+      r = 31;
+    if (g > 31)
+      g = 31;
+    ((volatile u16 *)BG_PLTT)[sLava[i]] = r | g << 5 | (c & 0x7c00);
+  }
+}
+
 static void LightTask(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
   const u16 *want;
@@ -55,6 +75,8 @@ static void LightTask(void) {
     sLight = light;
     sSettled = 0;
   }
+  if (sSettled && light == LIGHT_OBSIDIAN && gFrameCount % 16 == 0)
+    GlowLava();
   if (sSettled || gFrameCount % 3)
     return;
   want = sLights[light];
