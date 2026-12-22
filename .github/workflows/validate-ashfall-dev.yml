@@ -2,7 +2,9 @@ name: Ashfall — Private Development Validation
 
 on:
   push:
-    branches: ['dev/pass-*', 'dev/integration', 'claude/**', 'gpt/**', 'fix/**']
+    # claude/** is manual-only for now (owner's decision, 2026-12-22): old tests that need history this repository lacks
+    # fail every run. Put 'claude/**' back once those tests are retired or fixed.
+    branches: ['dev/pass-*', 'dev/integration', 'gpt/**', 'fix/**']
   pull_request:
     branches: ['dev/integration']
   workflow_dispatch:
