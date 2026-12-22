@@ -32,7 +32,7 @@ def f2(K):
     return m
 def f3(K, passage=False):
     m = plan(K, 3, fill=[(35, 30), (35, 31), (35, 32)]+([(x, z) for z in range(22, 27) for x in (32, 33)] if passage else []), cut=row(33, 30, 34)+row(33, 36, 39))
-    m.shelf(17, 18); m.shelf(11, 31); m.desk(19, 20); m.desk(9, 35); m.bed(34, 16); m.bed(31, 27); m.bed(37, 27); m.rug(4, 19, 10, 23); m.rug(21, 34, 28, 37)
+    m.shelf(17, 18); m.shelf(11, 31); m.desk(19, 20); m.desk(9, 35); m.bed(34, 16); m.bed(30, 27); m.bed(37, 27); m.rug(4, 19, 10, 23); m.rug(21, 34, 28, 37)
     for c in ((4, 17), (9, 17), (21, 17), (13, 21), (26, 19), (15, 35), (24, 32)): m.banner(*c)
     for c in ((6, 17), (29, 19), (17, 35), (26, 32), (36, 26)): m.lamp(*c)
     return m

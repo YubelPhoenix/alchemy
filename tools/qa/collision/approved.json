@@ -95,17 +95,17 @@
  },
  "NorthroadDunrathCitadelF1": {
   "map_sha256": "52b046f82482616ac93d90fd018c3f94789194e0cbc0256533bb367ac4d2d71c",
-  "reason": "R664 palace rebuild: overlay read by eye; floor and rugs open, walls and furniture solid",
+  "reason": "R664 palace rebuild: overlay read by eye; prisoner's bed moved clear of the passage",
   "reviewed": []
  },
  "NorthroadDunrathCitadelF2": {
   "map_sha256": "679e4486b86d8ac265812d626eee22f4c076466f86986ff2a23e8c55f6133154",
-  "reason": "R664 palace rebuild: overlay read by eye; floor and rugs open, walls and furniture solid",
+  "reason": "R664 palace rebuild: overlay read by eye; prisoner's bed moved clear of the passage",
   "reviewed": []
  },
  "NorthroadDunrathCitadelF3": {
-  "map_sha256": "51db3d2a6b65c1f5d93b28ff200ae20aace98ddf45b4a16906f7d27e1f0e40bb",
-  "reason": "R664 palace rebuild: overlay read by eye; floor and rugs open, walls and furniture solid",
+  "map_sha256": "e4f14d97f801af0786ef7f5737d1f8ef6815d4ae1cc714cd7f83bc35c425ac69",
+  "reason": "R664 palace rebuild: overlay read by eye; prisoner's bed moved clear of the passage",
   "reviewed": []
  },
  "NorthroadNytheraAccess": {
