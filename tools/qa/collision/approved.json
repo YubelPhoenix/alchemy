@@ -70,27 +70,27 @@
  },
  "GaolArchive": {
   "map_sha256": "5f4a35421a84dff763f35be834946f3dd9d88ddae0e106e681fdc29a44316fc6",
-  "reason": "Scan clean 2026-12-22.",
+  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
   "reviewed": []
  },
  "GaolDetention": {
-  "map_sha256": "384562d2a029c7906670f58673b720634ccb7898a263d9f147780972bf166790",
-  "reason": "Scan clean 2026-12-22.",
+  "map_sha256": "52af31f1d1d95c5c4ca61aa148b4b289795db354293449634f17cc0bcd870a37",
+  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
   "reviewed": []
  },
  "GaolIntake": {
   "map_sha256": "98168b9b35add79c2e60c24ecb75134f4d4f98606ba4c5e65edcb925e79d9669",
-  "reason": "Scan clean 2026-12-22.",
+  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
   "reviewed": []
  },
  "GaolServiceLower": {
-  "map_sha256": "489c5bc82a5b2dc283db6ed44cdae587857f1c2cc1184d04ebd23484e38ea6c7",
-  "reason": "Scan clean 2026-12-22.",
+  "map_sha256": "a7459e91c8a46eb91494012b432a7016f79a57dbb8471b710975f7ec33391800",
+  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
   "reviewed": []
  },
  "GaolWard": {
-  "map_sha256": "a9e12f8ff9160dd85648264db5652448116cf4a1d6d0235982c711e927058a51",
-  "reason": "Scan clean 2026-12-22.",
+  "map_sha256": "021065cf0908bf8036936d205032d8106d4d83f4191a8bcc0276ba64daac3392",
+  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
   "reviewed": []
  }
 }
