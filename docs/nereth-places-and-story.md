@@ -90,3 +90,9 @@ down. Three parts, always walked down the screen: a dark landing in the ruins' s
 three missing people of Lalivero left behind and a tremor from below; an overlook with the first sight of Nereth (crystal roof, purple sea, the ship at the shore) and a
 short scene, then the Hollow Lands. No puzzle, no boss. After the first trip a crystal on the landing goes straight down or back up. Opens as the door does now, after
 Venus Lighthouse; old saves stay safe.
+
+**Why the party goes there (the author's request, 22 December; built with the Endless Stair).** Nothing says "a new world"; the party follows people in trouble. After Iodem's
+farewell the ground shakes hard and a worker runs in from Babi Lighthouse: the ruins below it have cracked, violet light comes up, and three men who went down have not
+come back. On the world map, the first time out, a tremor and a violet glow over Babi Lighthouse. At the lighthouse the workers have fled the lower floor and point to the
+stone door. In the Tunnel Ruins cold violet light lies along the long passage, and the men's lantern stands before the wall that opens. The Lalivero lines (14052, 14054)
+must then name Babi Lighthouse instead of the east road.
