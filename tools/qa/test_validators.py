@@ -32,12 +32,6 @@ def test_macro_setters_in_headers_count():
     assert 'CAMPAIGN-NEVERSET-FLAG_DARK_SARAH_STAGE_BIT1' not in ids(CAMP, 'CAMPAIGN-NEVERSET')
 
 
-def test_recorded_experiments_are_not_defects():
-    # Pass 457: Lamakan's preview flags are intentionally disabled; the tracker records them as experiments.
-    assert 'CAMPAIGN-NEVERSET-FLAG_LAMAKAN_SENTINEL_PREVIEW' not in ids(CAMP, 'CAMPAIGN-NEVERSET')
-    assert 'CAMPAIGN-EXPERIMENTAL-FLAG_LAMAKAN_SENTINEL_PREVIEW' in ids(CAMP, 'CAMPAIGN-EXPERIMENTAL')
-
-
 def test_far_clears_are_seen():
     assert 'CAMPAIGN-PENDING-FLAG_WEYARD_VALE_FIRST_PENDING' not in ids(CAMP, 'CAMPAIGN-PENDING')
 

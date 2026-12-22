@@ -13,4 +13,3 @@
 #define CV_FLY_MIN_DARKNESS 4
 #define CV_FLY_CADENCE_DIM 128
 #define CV_FLY_CADENCE_DARK 64
-static const s16 sCaerFlyAnchors[]={552,568,600};

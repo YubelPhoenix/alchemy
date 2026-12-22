@@ -602,8 +602,7 @@ static s32 KalayTolbiDocks_ManifestReady(void) {
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
       return 0;
     }
-    if ((GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) ||
-         GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW)) &&
+    if (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
         !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED)) {
       Event_SetMessageId(GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) ?
           MsgWeyardLamakanUpperTraceInspect : MsgWeyardLamakanUpperTraceHint);

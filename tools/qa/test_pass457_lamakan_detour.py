@@ -34,10 +34,10 @@ for(int p=0;p<2;p++)for(int a=0;a<2;a++){
  choose();assert(asked==p&&opened==p&&shown==2*p);assert(f[FLAG_WEYARD_ASH_CAVE_DETOUR]==(p&&!a));
 }
 for(int bits=0;bits<128;bits++){
- memset(f,0,sizeof(f));int cave=bits&1, pending=(bits>>1)&1, chosen=(bits>>2)&1, preview=(bits>>3)&1, lower=(bits>>4)&1, upperDone=(bits>>5)&1, revealed=(bits>>6)&1;
+ memset(f,0,sizeof(f));int cave=bits&1, pending=(bits>>1)&1, chosen=(bits>>2)&1, lower=(bits>>4)&1, upperDone=(bits>>5)&1, revealed=(bits>>6)&1;
  gSaveBlock.sceneId=cave?(s32)&SceneId_LamakanDesertCave:0;
- f[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]=pending;f[FLAG_WEYARD_ASH_CAVE_DETOUR]=chosen;f[FLAG_LAMAKAN_SURVEY_PREVIEW]=preview;f[FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED]=lower;f[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]=upperDone;f[FLAG_LAMAKAN_UPPER_TRACE_FOUND]=revealed;
- walks=leaves=start=end=0;LamakanDesert_LeaveAfterSurvey();int block=cave&&pending&&(chosen||preview)&&lower&&!upperDone;
+ f[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]=pending;f[FLAG_WEYARD_ASH_CAVE_DETOUR]=chosen;f[FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED]=lower;f[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]=upperDone;f[FLAG_LAMAKAN_UPPER_TRACE_FOUND]=revealed;
+ walks=leaves=start=end=0;LamakanDesert_LeaveAfterSurvey();int block=cave&&pending&&chosen&&lower&&!upperDone;
  assert(walks==block&&leaves==!block&&start==block&&end==block);
  if(block)assert(m==(revealed?MsgWeyardLamakanUpperTraceInspect:MsgWeyardLamakanUpperTraceHint));
 }return 0;}

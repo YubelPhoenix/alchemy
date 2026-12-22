@@ -551,7 +551,7 @@ msgstr "Long Sword: Unleashes Demon Fire"
 
 msgctxt "message"
 msgid "00129"
-msgstr "?"
+msgstr "Long Sword: Unleashes Frost Bite"
 
 msgctxt "message"
 msgid "00130"
@@ -1628,7 +1628,7 @@ msgstr "{article_class:5}Muramasa"
 
 msgctxt "message"
 msgid "00398"
-msgstr "?"
+msgstr "{article_class:2}Frost Blade"
 
 msgctxt "message"
 msgid "00399"

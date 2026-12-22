@@ -82,15 +82,15 @@ for(int bits=0;bits<256;bits++){
 for(int bits=0;bits<1024;bits++){
  memset(flags,0,sizeof(flags));count=depth=0;
  int bought=bits&1,handed=(bits>>1)&1,over=(bits>>2)&1,pending=(bits>>3)&1;
- int found=(bits>>4)&1,recorded=(bits>>5)&1,chosen=(bits>>6)&1,preview=(bits>>7)&1;
+ int found=(bits>>4)&1,recorded=(bits>>5)&1,chosen=(bits>>6)&1;
  int upper=(bits>>8)&1,done=(bits>>9)&1;
  flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=bought;flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]=handed;flags[FLAG_COLOSSO_OVER]=over;
  flags[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]=pending;flags[FLAG_WEYARD_LAMAKAN_SURVEY_FOUND]=found;flags[FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED]=recorded;
- flags[FLAG_WEYARD_ASH_CAVE_DETOUR]=chosen;flags[FLAG_LAMAKAN_SURVEY_PREVIEW]=preview;
+ flags[FLAG_WEYARD_ASH_CAVE_DETOUR]=chosen;
  flags[FLAG_LAMAKAN_UPPER_TRACE_FOUND]=upper;flags[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]=done;
  int active=bought&&!handed&&!over&&pending;
  int lower_block=active&&!recorded;
- int upper_block=active&&recorded&&(chosen||preview)&&!done;
+ int upper_block=active&&recorded&&chosen&&!done;
  assert(!!KalayTolbiDocks_ManifestReady()==!(lower_block||upper_block));
  assert(count==(lower_block||upper_block));
  if(lower_block)assert(last==(found?MsgWeyardLamakanSurveyInspect:MsgWeyardLamakanSurveyHint));

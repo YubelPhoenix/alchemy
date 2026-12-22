@@ -424,15 +424,13 @@ static void LamakanDesert_LeaveForTheWorldMap(void) {
   Event_End();
 }
 
-/* The fresh Ash Jenna detour offers an optional guardian. The old
- * preview route stays isolated from the campaign. */
+/* The Ash Jenna detour offers an optional guardian. */
 static void LamakanDesert_RecordUpperTrace(void);
 static void LamakanDesert_ExamineUpperTrace(void) {
   s16 oldSpecial, oldMusic;
   s32 detour = GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
       GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING);
-  if ((!GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW) && !detour) ||
-      GameFlag_Get(FLAG_LAMAKAN_SENTINEL_CLEARED)) {
+  if (!detour || GameFlag_Get(FLAG_LAMAKAN_SENTINEL_CLEARED)) {
     LamakanDesert_RecordUpperTrace();
     return;
   }
@@ -460,7 +458,7 @@ static void LamakanDesert_ExamineUpperTrace(void) {
       gSaveBlock.special=oldSpecial;
       gSaveBlock.battleMusic=oldMusic;
     }
-  } else if (detour) {
+  } else {
     // Declining the fight still earns the actual trace, never a battle win.
     Event_End();
     LamakanDesert_RecordUpperTrace();
@@ -486,7 +484,6 @@ static void LamakanDesert_RecordUpperTrace(void) {
 /* Both the approach and the examine action must respect the detour choice.
  * Legacy visits still record the clue without a fight. */
 static void LamakanDesert_StepOnUpperTrace(void) {
-  if (GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW)) return;
   if (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
       GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING)) {
     LamakanDesert_ExamineUpperTrace();
@@ -497,8 +494,7 @@ static void LamakanDesert_StepOnUpperTrace(void) {
 
 static void LamakanDesert_LeaveAfterSurvey(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave &&
-      (GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) ||
-       GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR)) &&
+      GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
       GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
       LamakanDesert_UpperTracePending()) {
     Event_Start();
@@ -1464,12 +1460,10 @@ s32 LamakanDesert_Initialize(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave) {
     LamakanDesert_TrailBattleReturn();
     if (GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PENDING) &&
-        ((GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW) &&
-          GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW)) ||
-         (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
-          GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
-          LamakanDesert_UpperTracePending() &&
-          GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND))) &&
+        GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
+        GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
+        LamakanDesert_UpperTracePending() &&
+        GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) &&
         !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
         gSaveBlock.entrance == LAMAKAN_CAVE_AFTER_TRAIL_GUARD &&
         gSaveBlock.sequenceResult == 1)

@@ -3156,6 +3156,7 @@
 #define FLAG_WEYARD_TRUTH_DOOR_WITNESS 0xac7
 #define FLAG_WEYARD_GONDOWAN_BOOTS 0xac8
 #define FLAG_GAOL_ARCHIVE_VEST 0xac9
+// 0xaca and 0xacd were development switches. Nothing reads them since R664; keep reserved.
 #define FLAG_LAMAKAN_SURVEY_PREVIEW 0xaca
 #define FLAG_LAMAKAN_UPPER_TRACE_FOUND 0xacb
 #define FLAG_LAMAKAN_UPPER_TRACE_RECORDED 0xacc

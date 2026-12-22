@@ -135,7 +135,7 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = 226,
         .element = ELEMENT_NONE,
     },
-    // Tideglass Blade
+    // Frost Blade: Mia's sword for her duel with Menardi.
     {
         .price = 0,
         .type = ITEM_TYPE_WEAPON,

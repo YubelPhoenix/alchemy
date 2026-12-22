@@ -957,10 +957,10 @@ static void MercuryLighthouseAerie_ArmMia(void) {
   struct Unit *mia = Unit_Get(MIA);
   s32 slot;
 
-  if (Inventory_AddItem(MIA, ITEM_TIDEGLASS_BLADE) == -1)
+  if (Inventory_AddItem(MIA, ITEM_FROST_BLADE) == -1)
     return;
   for (slot = 0; slot < INVENTORY_SLOTS; slot++) {
-    if (mia->inventory[slot] == ITEM_TIDEGLASS_BLADE)
+    if (mia->inventory[slot] == ITEM_FROST_BLADE)
       Inventory_Equip(MIA, slot);
   }
 }
