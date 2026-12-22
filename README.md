@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Features](#features) · [Gameplay](#gameplay-screenshots) · [Installation](#installation) · [Credits](#credits)**
+**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Characters](#faces-of-ashfall) · [Features](#features) · [Gameplay](#gameplay-screenshots) · [Installation](#installation) · [Credits](#credits)**
 
 </div>
 
@@ -53,6 +53,20 @@ Deep beneath Weyard stretches the Sunless Sea, a vast subterranean realm of isol
 Sail between continents, discover new settlements and dungeons, and uncover the secrets of a world hidden beneath the original adventure.
 
 *Nereth is in active development; its full campaign and gameplay are not yet release-certified.*
+
+## Faces of Ashfall
+
+Familiar heroes are not the only forces shaping Weyard. New adversaries and enigmatic figures bring their own ambitions, secrets and conflicts to the journey.
+
+| Heart | ??? |
+| :---: | :---: |
+| <img src="assets/heart/aura.gif" alt="Heart — animated character artwork" width="160" /> | <img src="assets/mystery/idle0.png" alt="Mysterious figure — character sprite" width="160" /> |
+| **Aja** | **Ash Jenna** |
+| <img src="assets/aja/battle_source.png" alt="Aja — original battle artwork" width="160" /> | <img src="assets/ash_jenna/pose_64_1.png" alt="Ash Jenna — battle artwork" width="160" /> |
+| **Kegare** | **Sarah** |
+| <img src="assets/kegare/idle_breath.png" alt="Kegare — battle sprite artwork" width="160" /> | <img src="assets/sarah/idle_new.png" alt="Sarah — battle sprite artwork" width="160" /> |
+
+*Selected character artwork and animation assets from Ashfall's development. These are asset previews rather than gameplay captures.*
 
 ## Features
 
