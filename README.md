@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Features](#features) · [Installation](#installation) · [Credits](#credits)**
+**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Features](#features) · [Locations](#explore-new-locations) · [Installation](#installation) · [Credits](#credits)**
 
 </div>
 
@@ -60,6 +60,16 @@ Discover their intentions through the adventure itself.
 - **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
 - **Expanded combat:** custom combat abilities, battle mechanics and tactical challenges, while retaining the original game's field Psynergy.
 - **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style.
+
+## Explore new locations
+
+New settlements and dungeons extend the adventure beyond the original game's routes.
+
+| Alderwatch | Sepulcher of Kings |
+| :---: | :---: |
+| <img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village square" width="360" /> | <img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /> |
+
+*Authentic in-game development captures. Locations may receive further refinements before release.*
 
 ## Download
 
