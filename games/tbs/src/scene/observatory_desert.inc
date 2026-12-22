@@ -12,23 +12,21 @@ static void Observatory_DesertEnter(void) {
   Event_End();
   if (answer==0) Event_SetDestination((s32)&SceneId_ObservatoryExterior,1);
 }
-/* The open four-cell threshold is kept outside the rendered map, in the
- * unused fourth quadrant. Copy the original floor and both exit behaviors. */
-static void Observatory_OpenGate(void) {
-  MapGrid_CopyCells(48,32,4,1,16,3);
-}
+/* The hall's instruments lie on the middle layer, 48 cells east of the floor
+ * they are drawn on. What opens (summit arch, archive) is generated with it. */
+#include "observatory_hall_gates.inc"
 #include "observatory_shaft.inc"
 /* Generated via Dunforge statepack: individual, independent optical states. */
 static void Observatory_LightLens(s32 flag, s32 animate) {
   if (flag == FLAG_OBSERVATORY_MOVE) {
-    MapGrid_CopyCells(96,0,3,1,7,13);
-    MapGrid_CopyCells(99,0,3,1,7,14);
-    MapGrid_CopyCells(102,0,3,1,7,15);
+    MapGrid_CopyCells(96,0,3,1,55,13);
+    MapGrid_CopyCells(99,0,3,1,55,14);
+    MapGrid_CopyCells(102,0,3,1,55,15);
   }
   if (flag == FLAG_OBSERVATORY_FORCE) {
-    MapGrid_CopyCells(105,0,3,1,39,8);
-    MapGrid_CopyCells(108,0,3,1,39,9);
-    MapGrid_CopyCells(111,0,3,1,39,10);
+    MapGrid_CopyCells(105,0,3,1,87,8);
+    MapGrid_CopyCells(108,0,3,1,87,9);
+    MapGrid_CopyCells(111,0,3,1,87,10);
     if (animate) {
       FieldCamera_MoveWithinMapBounds(PIXELS(648), -1, PIXELS(144), 1);
       FieldCamera_WaitForArrival();
@@ -39,16 +37,16 @@ static void Observatory_LightLens(s32 flag, s32 animate) {
     } else Observatory_LightShaft();
   }
   if (flag == FLAG_OBSERVATORY_REVEAL) {
-    MapGrid_CopyCells(114,0,3,1,39,25);
-    MapGrid_CopyCells(117,0,3,1,39,26);
-    MapGrid_CopyCells(120,0,3,1,39,27);
+    MapGrid_CopyCells(114,0,3,1,87,25);
+    MapGrid_CopyCells(117,0,3,1,87,26);
+    MapGrid_CopyCells(120,0,3,1,87,27);
   }
 }
 /* Restore the optical transmission strip on entry; animate only newly earned alignment. */
 static void Observatory_TransmitLight(s32 animate) {
   s32 i;
   if (!animate) {
-    MapGrid_CopyCells(96,1,16,1,23,17);
+    MapGrid_CopyCells(96,1,16,1,71,17);
     return;
   }
   FieldCamera_MoveWithinMapBounds(PIXELS(552), -1, PIXELS(280), 1);
@@ -58,7 +56,7 @@ static void Observatory_TransmitLight(s32 animate) {
       FieldCamera_MoveWithinMapBounds(PIXELS(440), -1, PIXELS(280), 1);
       FieldCamera_WaitForArrival();
     }
-    MapGrid_CopyCells(96+i,1,1,1,23+i,17);
+    MapGrid_CopyCells(96+i,1,1,1,71+i,17);
     Event_WaitFrames(4);
   }
   Event_WaitFrames(16);
@@ -119,10 +117,8 @@ static void Observatory_Force(void) {
   Actor_SetPosition(ACTOR_FIRST_PLACED+1,PIXELS(648),PIXELS(152));
   Observatory_SetLens(FLAG_OBSERVATORY_FORCE);
 }
-/* Independent archive: the summit still requires only the original lenses. */
-static void Observatory_OpenArchive(void) {
-  MapGrid_CopyCells(52,32,2,1,29,21);
-}
+/* Independent archive: the summit still requires only the original lenses
+ * (Observatory_OpenArchive, observatory_hall_gates.inc). */
 static void Observatory_SetRelayCue(s32 enabled);
 #include "observatory_relay_event.inc"
 static void Observatory_RelayHint(void) {
@@ -281,7 +277,7 @@ static void Observatory_UpdateMotes(void) {
   p->priorityFlags=ACTOR_PRIORITY_UNDERFOOT;
   p->scaleX=OBS_MOTE_SCALE; p->scaleY=OBS_MOTE_SCALE;
   p->velocityX=4096; p->velocityY=4096;
-  p->sprite->flags=0; p->sprite->image.priority=3;
+  p->sprite->flags=0; p->sprite->image.priority=2;
   Actor_SelectAnimation(p,OBS_MOTE_ANIMATION);
   Actor_StartScript(p,sObservatoryMoteScript);
 }
@@ -374,8 +370,10 @@ static void Observatory_Initialize(void) {
       struct Actor *leader=Actor_GetById(ACTOR_PARTY_LEADER);
       if (leader) {
         s32 x=leader->x.part.pixel/16, z=leader->z.part.pixel/16;
-        if ((z==20 && x>=10 && x<=13) || (x==13 && (z==15 || z==16 || z==19)))
-          Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(232),PIXELS(280));
+        /* Saved inside today's stone (the hall has been rebuilt since): stand
+         * beside the way out, where every part of the hall can be reached. */
+        if (x<0 || x>=48 || z<0 || z>=32 || !(sObservatoryHallWalkable[z][x>>3]>>(x&7)&1))
+          Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(280),PIXELS(440));
       }
     }
     if (GameFlag_Get(FLAG_OBSERVATORY_MOVE))
@@ -392,8 +390,8 @@ static void Observatory_Initialize(void) {
     }
     else if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
       struct Actor *leader=Actor_GetById(ACTOR_PARTY_LEADER);
-      /* A pre-gate save may be standing on the now solid threshold. */
-      if (leader && leader->x.part.pixel>=256 && leader->x.part.pixel<320 &&
+      /* A pre-gate save may be standing in the still sealed arch. */
+      if (leader && leader->x.part.pixel>=272 && leader->x.part.pixel<288 &&
           leader->z.part.pixel>=48 && leader->z.part.pixel<64)
         Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(280),PIXELS(72));
     }

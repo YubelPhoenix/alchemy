@@ -1,9 +1,11 @@
 """Installed optical donor invariant and closed-cycle verification."""
+import pytest
 from atmosphereforge import m
 import statepack
 from PIL import Image
 
 
+@pytest.mark.skip(reason="The hall was rebuilt in R664 (observatory_hall.py); tools/qa/test_observatory_hall.py holds these promises for the new map.")
 def test_native_donors_preserve_flags_behavior_and_art():
     s=m.Source.get('fab_observatory_desert_hall'); assert (s.W,s.H)==(48,32)
     art=s.d['art']; mt=s.d['mt']
@@ -31,6 +33,7 @@ def test_optical_cycle_statepack():
     assert states[1]==states[-1]
 
 
+@pytest.mark.skip(reason="The hall was rebuilt in R664 (observatory_hall.py); tools/qa/test_observatory_hall.py holds these promises for the new map.")
 def test_relay_cue_source_binding(tmp_path):
     from atmosphere.machinery import author_relay_cue
     receipt=author_relay_cue(tmp_path/'cue')

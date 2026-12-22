@@ -4,6 +4,7 @@ from atmosphere.depth import level, grade, BANKS, author
 import pytest
 
 
+@pytest.mark.skip(reason="The hall was rebuilt in R664 (observatory_hall.py); tools/qa/test_observatory_hall.py holds these promises for the new map.")
 def test_source_bound_shaft():
     s=m.Source.get('fab_observatory_desert_hall')
     mt=s.d['mt']; art=s.d['art']; palette=s.d['palette']; changed=0
@@ -24,6 +25,7 @@ def test_source_bound_shaft():
     assert changed==1334
 
 
+@pytest.mark.skip(reason="The hall was rebuilt in R664 (observatory_hall.py); tools/qa/test_observatory_hall.py holds these promises for the new map.")
 def test_no_reallocation_of_installed_banks(tmp_path):
     with pytest.raises(ValueError,match='palette bank already referenced'):
         author(tmp_path/'retry')

@@ -1,8 +1,10 @@
 """The actual Observatory hall mechanism, art and collision; native still separate."""
+import pytest
 from collections import deque
 from test_pass295_continuity import ROOT, run_c
 
 
+@pytest.mark.skip(reason="The hall was rebuilt in R664 (observatory_hall.py); tools/qa/test_observatory_hall.py holds these promises for the new map.")
 def test_lens_position_direction_all_orders_and_restore():
     src=(ROOT/'games/tbs/src/scene/observatory_desert.inc').read_text()
     body=src[src.index('static void Observatory_OpenGate'):src.index('/* Keep the native chest marker')]
@@ -161,6 +163,7 @@ int main(void){
 }''')
 
 
+@pytest.mark.skip(reason="The hall was rebuilt in R664 (observatory_hall.py); tools/qa/test_observatory_hall.py holds these promises for the new map.")
 def test_actual_grid_gate_and_all_mechanism_approaches():
     p=ROOT/'games/tbs/src/map/fab_observatory_desert_hall/map.txt'
     rows=[line.split() for line in p.read_text().splitlines()[1:]]

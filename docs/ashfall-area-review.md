@@ -6,7 +6,7 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 ## Rebuild
 - **The Gaol**: Flat walls, big empty rooms, almost no real cells.
 - **Dunrath Citadel**: Same pieces as the Gaol. Empty, and missing 117 wall pieces. Rebuilt in R664 in the original palace's stone (dunrath_castle.py).
-- **Observatory Hall**: 31 false floor squares. One flat color, little about stars.
+- **Observatory Hall**: 31 false floor squares. One flat color, little about stars. Rebuilt in R664 in lighthouse stone with gold star instruments (observatory_hall.py).
 - **Hollow Crown**: Tangled wall scraps, the same broken pillar everywhere.
 - **Sepulcher**: A tomb with no tombs. Same scraps as Hollow Crown.
 - **Nythera facility**: Four wide, empty rooms. Moved here by the author; rebuilt in R664 from Mercury Lighthouse (nythera_lighthouse.py).

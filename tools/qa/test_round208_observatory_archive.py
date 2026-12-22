@@ -24,7 +24,7 @@ def test_original_collision_and_state_donors():
  assert solve.solve(plan,{'hall':after})['order'][-1]=='relay'
  assert ('hall',27,27) in solve.reach({'hall':after|a.GATE},plan)
 def test_source_restore_and_original_summit_gate():
- s=(ROOT/'games/tbs/src/scene/observatory_desert.inc').read_text();assert 'MapGrid_CopyCells(52,32,2,1,29,21)' in s
+ s=(ROOT/'games/tbs/src/scene/observatory_desert.inc').read_text();assert '#include "observatory_hall_gates.inc"' in s
  assert 'if (GameFlag_Get(FLAG_OBSERVATORY_ARCHIVE_OPEN)) Observatory_OpenArchive();' in s
  assert 'GameFlag_Get(FLAG_OBSERVATORY_ALIGNED) && !GameFlag_Get(FLAG_OBSERVATORY_ARCHIVE_OPEN)' in s
  assert '{TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_OBSERVATORY_ALIGNED),2}' in s

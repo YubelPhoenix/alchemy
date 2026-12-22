@@ -1,8 +1,10 @@
+import pytest
 import json
 from atmosphere.shaft_transition import author
 from atmosphereforge import m
 
 
+@pytest.mark.skip(reason="The hall was rebuilt in R664 (observatory_hall.py); tools/qa/test_observatory_hall.py holds these promises for the new map.")
 def test_installed_states(tmp_path):
     out=tmp_path/'authored';r=author(out)
     assert r['changed_pixels']==[527,838,1334]
