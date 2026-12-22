@@ -422,6 +422,9 @@ static void UmbralRift_AtroposAftermath(void) {
   UmbralRift_AtroposSay(MsgDarkAtroposVictory005, ACTOR_HARMEL_ATROPOS);
   UmbralRift_AtroposSay(MsgDarkAtroposVictory006, ACTOR_MIA);
   UmbralRift_AtroposSay(MsgDarkAtroposVictory007, ACTOR_HARMEL_ATROPOS);
+  // The one hint that her counting once had a reason.
+  UmbralRift_AtroposSay(MsgAtroposPurposeGaret, ACTOR_GARET);
+  UmbralRift_AtroposSay(MsgAtroposPurposeReply, ACTOR_HARMEL_ATROPOS);
   Event_WaitFrames(30);
   // Use the native per-actor tint and warp cue; leave the actor hidden.
   Event_PlaySong(SE_WARP);
@@ -1554,6 +1557,9 @@ static void UmbralRift_KarisAftermath(void) {
   // Only the spoken Maze encounter gives Ivan her exact words.
   if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED))
     UmbralRift_Say(MsgRiftWraithIvanAge, ACTOR_IVAN);
+  // He cannot say "never" of the woman he saw standing on the lake.
+  else if (GameFlag_Get(FLAG_BLACKMERE_WRAITH_SEEN))
+    UmbralRift_Say(MsgRiftWraithIvanLake, ACTOR_IVAN);
   else
     UmbralRift_Say(GameFlag_Get(FLAG_RIFT_WRAITH_GLIMPSED) ?
                    MsgRiftWraithIvanAfter : MsgDarkRiftKaris018, ACTOR_IVAN);

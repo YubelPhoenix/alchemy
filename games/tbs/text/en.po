@@ -73701,3 +73701,15 @@ msgstr "They say there's a sun, up\nthere. Is it warm?{end_wait}"
 msgctxt "MsgMercyDoor"
 msgid "14034"
 msgstr "The sick are sleeping.\nBest not to wake them.{end_wait}"
+
+msgctxt "MsgRiftWraithIvanLake"
+msgid "14035"
+msgstr "I saw her once, standing\non the lake at Blackmere.{page_break}But the way she\nlooked at me...{end_wait}"
+
+msgctxt "MsgAtroposPurposeGaret"
+msgid "14036"
+msgstr "What are they even for?!{end_wait}"
+
+msgctxt "MsgAtroposPurposeReply"
+msgid "14037"
+msgstr "...It has been so long\nsince anyone asked.{end_wait}"
