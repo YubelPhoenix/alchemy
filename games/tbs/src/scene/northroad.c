@@ -323,7 +323,8 @@ static void Northroad_TalkVeylanLodging(void) {
     Inn_CheckIn(INN_VEYLAN_LODGING, ACTOR_FIRST_PLACED);
     Event_End();
 }
-/* Varethia lies in the world below as well as, for now, on the surface. A town
+/* Varethia lies in the world below. Older saves may still hold a party that
+ * came by the surface, where its land once also stood. A town
  * entered from below leads back there (include/ashfall_lower_world.h). */
 static int (*const sNavalFlag)(int) = AshfallWorlds_NavalFlag;
 static int (*const sIsBelow)(void) = AshfallWorlds_IsBelow;

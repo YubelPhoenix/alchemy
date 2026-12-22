@@ -69,7 +69,7 @@ int main(void){
 
 def test_live_authored_dock_clearance():
     t=ExtendedTerrain(block_rows=656)
-    for x,z,wx,wz,inland in [(6192,3000,6216,3000,-1),(7912,3928,7888,3928,1)]:
+    for x,z,wx,wz,inland in [(6192,3000,6216,3000,-1)]:
         assert t.clearance(wx,wz,water,8)
         assert can_board(t,x,z,x,z)
         assert can_board(t,x+inland*8,z,x,z)

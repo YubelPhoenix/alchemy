@@ -69,7 +69,6 @@ Run the actual existing-continent bridge from the independent naval checkout:
 
 ```sh
 python tools/ashfall_devkit/worldforge/worldforge.py --reference /path/to/standard survey --out /tmp/ashfall-canon
-python tools/ashfall_devkit/worldforge/refit_existing.py --reference /path/to/standard --out /tmp/varethia-review
 # --apply only after preview review, with the exact base still present.
 ```
 

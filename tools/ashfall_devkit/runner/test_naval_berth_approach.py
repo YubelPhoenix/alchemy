@@ -64,7 +64,7 @@ int main(void){
         def safe(x,z):
             col,row=x//4,z//4
             return any(runs[i*2]<=col<runs[i*2+1] for i in range(rows[row],rows[row+1])) and t.clearance(x,z,water,8)
-        for (x,z),(lx,lz),dx in [((6216,3000),(6192,3000),10),((7888,3928),(7912,3928),-10)]:
+        for (x,z),(lx,lz),dx in [((6216,3000),(6192,3000),10)]:
             self.assertTrue(t.clearance(lx,lz,land,4))
             self.assertTrue(safe(x,z));self.assertTrue(safe(x+dx,z))
             for col in range(min(x,x+dx)//4,max(x,x+dx)//4+1):

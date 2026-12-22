@@ -75,7 +75,8 @@ of dawn and dusk, though Nereth has no sun. Rule: the crystal roof is their sky.
 winter; its lights are their stars. The lower world is already drawn with a roof that breathes. The old man on Port Veylan's quay tells the player so on first talk (14050-14051).
 
 **One town in two worlds (fixed, R664).** The relief boat once offered in Lalivero sailed the surface sea to Port Veylan, which is also in Nereth. The boat, its offer and the
-surface icon are gone. A save that held the boat is set down safely east of Lalivero. Port Veylan's dispatch and medicine errands now go to Harbour Mercy, below.
+surface icon are gone. A save that held the boat is set down safely east of Lalivero. The copy of Varethia's land in the surface sea is plain sea again (the author's
+decision, 22 December); the original drifting island beside it, where the ending is played, stays. Port Veylan's dispatch and medicine errands now go to Harbour Mercy, below.
 
 **The steward.** Varethia's court still means to hear the steward himself (13950). Keep his answer, and Vaelen's name, for later; do not close it in Varethia.
 

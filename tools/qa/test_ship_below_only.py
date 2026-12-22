@@ -45,3 +45,11 @@ def test_signs_and_the_sky():
     for sign, usual in (('Tremor', 'WhereCouldActorBeNowIm'), ('Well', 'IfYouDefeatedThatEvilBunch')): assert after.index(f'IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), MSGNO(MsgLaliveroSign{sign})') < after.index(f'MSGNO(MsgLalivero{usual})')
     b = fn(LAL, 'static void Lalivero_EastSoldierAfterVenus(void) {'); assert b.index('FLAG_IODEM_FAREWELL_SEEN') < b.index('MsgLaliveroSignMissing')
     w = fn(NR, 'static void Northroad_TalkVeylanWorker(void) {'); assert w.index('!GameFlag_Get(FLAG_VEYLAN_ROOF_EXPLAINED)') < w.index('MsgVeylanRoofSky') < w.index('GameFlag_Set(FLAG_VEYLAN_ROOF_EXPLAINED)') < w.index('} else if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED))')
+def test_the_surface_sea_is_plain_again():
+    rows = [r.split('\t') for r in (G/'src/map/world/blocks.tsv').read_text().rstrip('\n').split('\n')]
+    def cell(x, z, l):
+        q = (z//512*16+x//512 if x < 8192 and z < 8192 else 640+(z//512*8+x//512-16 if z < 8192 else 128+(z//512-16)*24+x//512))+l*320
+        return rows[q//32*16+z % 512//32][q % 32*16+x % 512//32]
+    land = {(x, z) for x in range(7168, 12288, 32) for z in range(2816, 12288, 32) if (x >= 8192 or z < 5344) and (cell(x, z, 0) not in ('0', '6', '9', '9a', '120') or cell(x, z, 1) != 'c80')}   # the original's five pictures of open sea
+    assert land and max(x for x, _ in land) < 7936 and max(z for _, z in land) < 3936                      # only the original drifting island is left
+    assert cell(7560, 3512, 0) != '0' and cell(7800, 3544, 0) != '0'                                        # where Jenna and Felix stand in the ending
