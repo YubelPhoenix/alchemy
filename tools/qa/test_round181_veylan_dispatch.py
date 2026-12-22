@@ -20,12 +20,10 @@ def test_quest_and_delivery_gates():
     q=json.loads((ROOT/'docs/quests/veylan_dispatch.json').read_text()); rules=q['npcs'][0]['when']
     assert rules[0]['if']=={'flag':'rewarded'}
     assert rules[1]['script'][0]=={'give_coins':60,'once_flag':'rewarded'}
-    assert {x['flag'] for x in rules[1]['if']['all']}=={'FLAG_ASHFALL_NAVAL_TRIAL','FLAG_ASHFALL_NAVAL_OWNED','FLAG_ASHFALL_NAVAL_EAST_DOCK','FLAG_VEYLAN_SIGNAL_SUPPLIED','accepted','FLAG_VEYLAN_DISPATCH_RECEIVED'}
+    assert {x['flag'] for x in rules[1]['if']['all']}=={'FLAG_VEYLAN_SIGNAL_SUPPLIED','accepted','FLAG_VEYLAN_DISPATCH_RECEIVED'}
     assert rules[3]['script'][0]['yes'][0]=={'set':'accepted'}
     assert rules[3]['script'][0]['no']==[{'say':'declined'}]
-    p=ROOT/'games/tbs/src/scene/lalivero.c'; s=p.read_text().split('/* A dispatch carried from Veylan',1)[1].split('} else if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL))',1)[0]
-    for gate in ('GameFlag_Get(FLAG_VEYLAN_DISPATCH_ACCEPTED)','!GameFlag_Get(FLAG_VEYLAN_DISPATCH_RECEIVED)','GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)','!GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)','!GameFlag_Get(FLAG_ASHFALL_NAVAL_BEACH)'):assert gate in s
-    assert s.index('MsgVeylanDispatchMainland')<s.index('GameFlag_Set(FLAG_VEYLAN_DISPATCH_RECEIVED)')
+    # Received at Harbour Mercy since R664: tools/qa/test_ship_below_only.py runs it.
     assert 'QuestVeylanSignal_TalkDockhand(actor)' in (ROOT/'games/tbs/src/scene/quest_veylan_dispatch.inc').read_text()
 
 def test_no_terrain_or_ship_engine_edits():

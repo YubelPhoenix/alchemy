@@ -74,9 +74,8 @@ Read against the shipped dialogue after today's decisions. Automatic checks: no 
 of dawn and dusk, though Nereth has no sun. Rule: the crystal roof is their sky. It brightens and dims, which they call day and night; its cold part of the year is
 winter; its lights are their stars. The lower world is already drawn with a roof that breathes. One line in Port Veylan must tell the player so. Not written yet.
 
-**One town in two worlds (open).** The coastal relief boat offered in Lalivero before Venus sails the surface sea to Port Veylan, and Port Veylan is also in Nereth. The
-author has said the ship belongs to Nereth only. The surface offer, its Veylan icon and the dispatch and medicine errands that need it (lalivero.c, quest_veylan_*.inc)
-must be retired or moved below, with old saves kept safe. Until then the double king's land can be reached before the story allows.
+**One town in two worlds (fixed, R664).** The relief boat once offered in Lalivero sailed the surface sea to Port Veylan, which is also in Nereth. The boat, its offer and the
+surface icon are gone. A save that held the boat is set down safely east of Lalivero. Port Veylan's dispatch and medicine errands now go to Harbour Mercy, below.
 
 **The steward.** Varethia's court still means to hear the steward himself (13950). Keep his answer, and Vaelen's name, for later; do not close it in Varethia.
 

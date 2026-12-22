@@ -9,7 +9,7 @@ static void QuestVeylanMedical_TalkDockhand(s32 actor) {
         Event_End();
         return;
     }
-    if ((GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)) && (GameFlag_Get(FLAG_VEYLAN_DISPATCH_REWARDED)) && (GameFlag_Get(FLAG_VEYLAN_MEDICAL_LOADED)) && (!GameFlag_Get(FLAG_ASHFALL_NAVAL_BEACH))) {
+    if ((GameFlag_Get(FLAG_VEYLAN_DISPATCH_REWARDED)) && (GameFlag_Get(FLAG_VEYLAN_MEDICAL_LOADED))) {
         Event_Start();
         if (PartyInventory_CountItem(ITEM_VIAL) >= 1) {
             if (QuestVeylanMedical_Ask(actor, MsgVeylanMedicalOffer)) {

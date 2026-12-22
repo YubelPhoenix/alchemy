@@ -47,6 +47,24 @@ int AshfallWorlds_ChartY(int z) {
   return Axis(z, 0, 8704, 3, 153);
 }
 
+/* The ship belongs to the world below alone. An older save may still hold the
+ * coastal boat that once sailed the surface: whoever is at sea, or across it,
+ * is set down at Lalivero's east road, and the boat is gone. */
+static void RetireSurfaceShip(void) {
+  if (NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode) ||
+      GameFlag_GetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK) ||
+      GameFlag_GetFar(FLAG_ASHFALL_NAVAL_BEACH)) {
+    gSaveBlock.movementMode = 0; /* walking */
+    gSaveBlock.leaderActorId = 0;
+    gSaveBlock.entrance = WORLD_MAP_FROM_LALIVERO_EAST;
+    GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
+  }
+  GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_TRIAL);
+  GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_OWNED);
+  GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+  GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
+}
+
 void AshfallWorlds_Enter(void) {
   if (ASHFALL_IN_LOWER_WORLD) {
     GameFlag_SetFar(FLAG_LOWER_WORLD_PARTY_BELOW);
@@ -54,6 +72,8 @@ void AshfallWorlds_Enter(void) {
     GameFlag_SetFar(FLAG_LOWER_WORLD_SHIP_OWNED);
   } else {
     GameFlag_ClearFar(FLAG_LOWER_WORLD_PARTY_BELOW);
+    if (GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL))
+      RetireSurfaceShip();
   }
 }
 
@@ -61,8 +81,8 @@ void AshfallWorlds_Enter(void) {
   (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
 static int IsBelowScene(s32 scene) {
   if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy) return 1;
-  /* Until the surface's Varethia is taken away the same towns stand in both
-   * worlds: the flag says which of the two the party walked in from. */
+  /* Older saves may stand in these towns by way of the surface, from before
+   * the ship was kept below: the flag says so, and they leave to Lalivero. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||
           SCENES(NorthroadEldermere, NorthroadSepulcherF2)) &&
          GameFlag_GetFar(FLAG_LOWER_WORLD_PARTY_BELOW);

@@ -42,18 +42,6 @@
                 "flag": "FLAG_VEYLAN_MEDICAL_DELIVERED"
               },
               {
-                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
-              },
-              {
-                "not_flag": "FLAG_ASHFALL_NAVAL_BEACH"
-              },
-              {
                 "not_flag": "funded"
               }
             ]

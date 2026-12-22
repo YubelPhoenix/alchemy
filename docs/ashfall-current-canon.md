@@ -9,7 +9,7 @@ Status: consolidation of the author's explicit decisions and the currently imple
 - Ordinary citizens, shops, children, travelers and original side stories remain recognizable. Do not invent universal ash contamination, mass death, possession or supernatural causes simply to darken a line.
 - Original base dialogue is the fallback when a rewrite is obsolete. Keep the original progression, names, choice logic, gameplay hints and the party's knowledge. Do not replace a removed storyline with another invented one.
 
-- Maritime progression (author-approved December 7): optional coastal relief vessel after Colosso and Lalivero’s wounded-soldier briefing, before Venus Lighthouse. Separate from Babi’s promised Lemurian ship; the original Iodem Black Orb handoff and ending departure remain intact. Do not equate the relief vessel with the ending ship or reveal post-Venus knowledge early. Existing post-Venus offer retained for compatibility.
+- Maritime progression (author's decision, R664; replaces the December 7 relief vessel): there is no Ashfall ship on the surface. The new ship belongs to Nereth alone and is waiting there on arrival. The original Tolbi crossing, Babi's Lemurian ship, Iodem's Black Orb handoff and the ending departure stay as they are. The road east of Lalivero, which leads to Nereth's entrance, opens after Iodem's farewell. Port Veylan is a town of Nereth and is never reached from the surface sea.
 
 ## 2. Established custom characters
 

@@ -124,7 +124,7 @@ SCENE_EXITS(NorthroadPortVeylan),
 SCENE_EXIT(1, NorthroadVeylanStorehouse, 1),
 SCENE_EXIT(2, NorthroadVeylanLodging, 1),
 #if ASHFALL_NAVAL_EASTERN
-SCENE_EXIT(3, WorldMap, WORLD_MAP_FROM_PORT_VEYLAN),
+SCENE_EXIT(3, WorldMap, WORLD_MAP_FROM_LALIVERO_EAST),
 #endif
 SCENE_EXIT(4, NorthroadVeylanNetmaker, 1),
 SCENE_EXIT(5, NorthroadVeylanQuayHome, 1),

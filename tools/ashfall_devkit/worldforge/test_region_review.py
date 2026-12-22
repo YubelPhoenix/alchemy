@@ -121,7 +121,7 @@ def test_real_source_inventory():
     assert budget['unused_append_slots']==budget['capacity']-budget['ordinary_templates']
     assert len(rep['sites'])==len(p['sites'])
     assert not rep['problems']
-    # Positive control: the currently authored port has literal reciprocal records.
+    # Port Veylan has no place on the surface since R664, so its old record must be gone.
     p['sites']=[dict(slug='port',scene='NorthroadPortVeylan',entrance=1,map_row=244,
                      candidate_return=p['existing_port']['return_position'])]
-    assert r.source_review(p,root)['sites'][0]['reciprocal_table_records']
+    assert not r.source_review(p,root)['sites'][0]['reciprocal_table_records']

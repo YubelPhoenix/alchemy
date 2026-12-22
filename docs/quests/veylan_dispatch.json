@@ -7,12 +7,12 @@
     "rewarded"
   ],
   "messages": {
-    "offer": "Will you carry a warning to Lalivero? The shoals here have shifted. Their relief boats need a safer approach.",
-    "accepted": "Tell the soldier who authorized your boat. Bring back his answer, if you can.",
+    "offer": "Will you carry a warning to Harbour Mercy? The shoals here have shifted. Their boats need a safer approach.",
+    "accepted": "Tell the old sailor on the pier there. Bring back his answer, if you can.",
     "declined": "Another skipper may take it. I hope someone does.",
-    "waiting": "The soldier in Lalivero should know which boats are still out.",
+    "waiting": "The sailor at Harbour Mercy should know which boats are still out.",
     "reward": "They will warn the next crew? Good. Take these sixty coins for your passage.",
-    "after": "The relief boats know the safer approach now. Thank you."
+    "after": "Harbour Mercy's boats know the safer approach now. Thank you."
   },
   "npcs": [
     {
@@ -33,15 +33,6 @@
         {
           "if": {
             "all": [
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
-              },
               {
                 "flag": "FLAG_VEYLAN_SIGNAL_SUPPLIED"
               },
@@ -77,15 +68,6 @@
           "if": {
             "all": [
               {
-                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
-              },
-              {
                 "flag": "FLAG_VEYLAN_SIGNAL_SUPPLIED"
               }
             ]
@@ -118,16 +100,10 @@
       "entrance": 1,
       "flags": [
         "0xb18",
-        "0xb13",
-        "0xb14",
-        "0xb15",
         "0xb46"
       ],
       "coins": 100,
       "external_flags": [
-        "FLAG_ASHFALL_NAVAL_TRIAL",
-        "FLAG_ASHFALL_NAVAL_OWNED",
-        "FLAG_ASHFALL_NAVAL_EAST_DOCK",
         "FLAG_VEYLAN_SIGNAL_SUPPLIED"
       ]
     },

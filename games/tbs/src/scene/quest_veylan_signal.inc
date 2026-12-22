@@ -8,7 +8,7 @@ static void QuestVeylanSignal_TalkDockhand(s32 actor) {
         Event_End();
         return;
     }
-    if ((GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK))) {
+    if (GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED)) {
         Event_Start();
         if (gSaveBlock.coins >= 20) {
             if (QuestVeylanSignal_Ask(actor, MsgVeylanSignalOffer)) {

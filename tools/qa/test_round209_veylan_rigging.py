@@ -12,7 +12,7 @@ def test_flag_unique_and_owned():
 
 def test_real_payment_optional_and_once():
  q=json.loads((R/'docs/quests/veylan_rescue_rigging.json').read_text());rules=q['npcs'][0]['when'];assert rules[0]['if']=={'all':[{'flag':'FLAG_VEYLAN_MEDICAL_DELIVERED'},{'flag':'funded'}]}
- g=rules[1]['if']['all'];assert {x['flag'] for x in g if 'flag' in x}=={'FLAG_VEYLAN_MEDICAL_DELIVERED','FLAG_ASHFALL_NAVAL_TRIAL','FLAG_ASHFALL_NAVAL_OWNED','FLAG_ASHFALL_NAVAL_EAST_DOCK'};assert {'not_flag':'FLAG_ASHFALL_NAVAL_BEACH'} in g and {'not_flag':'funded'} in g
+ g=rules[1]['if']['all'];assert {x['flag'] for x in g if 'flag' in x}=={'FLAG_VEYLAN_MEDICAL_DELIVERED'} and {'not_flag':'funded'} in g
  op=rules[1]['script'][0];assert op['if']=={'coins_at_least':40};assert op['then'][0]['yes'][:2]==[{'take_coins':40},{'set':'funded'}];assert op['then'][0]['no']==[{'say':'declined'}];assert op['else']==[{'say':'short'}]
  s=(R/P/'src/scene/quest_veylan_rescue_rigging.inc').read_text();assert 'QuestVeylanMedical_TalkDockhand(actor)' in s and s.index('gSaveBlock.coins >= 40')<s.index('Party_AdjustCoins(-40)')<s.index('GameFlag_Set(FLAG_VEYLAN_RESCUE_RIGGING_FUNDED)')
 

@@ -6,7 +6,7 @@
     "delivered"
   ],
   "messages": {
-    "offer": "The mainland sent a Vial? Our rescue crews need it. May I take it now?",
+    "offer": "Harbour Mercy sent a Vial? Our rescue crews need it. May I take it now?",
     "missing": "The medicine is missing. A replacement Vial will do.",
     "later": "Keep it safe until you can spare it.",
     "received": "This will go aboard the next rescue boat. Here is payment for the freight.",
@@ -32,22 +32,10 @@
           "if": {
             "all": [
               {
-                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
-              },
-              {
                 "flag": "FLAG_VEYLAN_DISPATCH_REWARDED"
               },
               {
                 "flag": "FLAG_VEYLAN_MEDICAL_LOADED"
-              },
-              {
-                "not_flag": "FLAG_ASHFALL_NAVAL_BEACH"
               }
             ]
           },

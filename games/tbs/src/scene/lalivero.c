@@ -46,7 +46,6 @@
 #include "scene_tables.h"
 #include "event_inline.h"
 #include "ash_warp.h"
-#include "ashfall_naval_pilot.h"
 #include "sarah_fight.h"
 #include "heart_campaign.h"
 #include "field_effect.h"
@@ -410,70 +409,6 @@ static void Lalivero_WestSoldierAfterVenus(void) {
   Event_End();
 }
 
-#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
-/* Optional relief boat proposal, separate from the ending vessel. Available once the wounded-soldier briefing is complete, before Venus.
- * Retain the post-Venus offer for older saves; the ending vessel is independent. */
-static void Lalivero_OfferCoastalReliefBoat(s32 actor) {
-  if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
-      !GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN)) return;
-  if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
-      !GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)) return;
-  if (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) {
-    Lalivero_OrderSay(actor | SPEAKER_WINDOW_BOTTOM_BAND, MsgWeyardCoastalReliefOwned);
-    /* A dispatch carried from Veylan reaches the mainland relief crew only
-     * after the owned hull is moored at the mainland registered berth. */
-    if (GameFlag_Get(FLAG_VEYLAN_DISPATCH_ACCEPTED) &&
-        !GameFlag_Get(FLAG_VEYLAN_DISPATCH_RECEIVED) &&
-        GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) &&
-        !GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK) &&
-        !GameFlag_Get(FLAG_ASHFALL_NAVAL_BEACH)) {
-      Lalivero_OrderSay(actor | SPEAKER_WINDOW_BOTTOM_BAND, MsgVeylanDispatchMainland);
-      GameFlag_Set(FLAG_VEYLAN_DISPATCH_RECEIVED);
-    } else if (GameFlag_Get(FLAG_VEYLAN_DISPATCH_ACCEPTED) &&
-               GameFlag_Get(FLAG_VEYLAN_DISPATCH_RECEIVED) &&
-               !GameFlag_Get(FLAG_VEYLAN_MEDICAL_LOADED) &&
-               GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) &&
-               !GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK) &&
-               !GameFlag_Get(FLAG_ASHFALL_NAVAL_BEACH)) {
-      Event_SetMessageId(MsgVeylanMedicalMainlandOffer);
-      FieldMessage_ShowAtActor(actor | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
-        Lalivero_OrderSay(actor | SPEAKER_WINDOW_BOTTOM_BAND, MsgVeylanMedicalMainlandDecline);
-      } else if (PartyInventory_HasSpace() &&
-                 PartyInventory_GiveItem(ITEM_VIAL, 0) != -1) {
-        GameFlag_Set(FLAG_VEYLAN_MEDICAL_LOADED);
-        Lalivero_OrderSay(actor | SPEAKER_WINDOW_BOTTOM_BAND, MsgVeylanMedicalMainlandLoaded);
-      } else {
-        Lalivero_OrderSay(actor | SPEAKER_WINDOW_BOTTOM_BAND, MsgVeylanMedicalMainlandFull);
-      }
-    }
-  } else if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) {
-    Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDirections);
-  } else {
-    Lalivero_OrderSay(actor, MsgWeyardCoastalReliefBoat);
-    Event_SetMessageId(MsgWeyardCoastalReliefOffer);
-    FieldMessage_ShowAtActor(actor, 0);
-    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
-      GameFlag_Set(FLAG_ASHFALL_NAVAL_TRIAL);
-      Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDirections);
-    } else {
-      Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDecline);
-    }
-  }
-}
-#endif
-
-/* The standing wharf guard authorizes the separate relief vessel; the
- * injured soldiers and the guarded Lemurian wharf remain untouched. */
-#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
-static void Lalivero_WharfGuardBeforeVenus(void) {
-  Event_Start();
-  Lalivero_OrderSay(ACTOR_WHARF_GUARD, MsgLaliveroBabisMostPreciousBelongingIsKept);
-  Lalivero_OfferCoastalReliefBoat(ACTOR_WHARF_GUARD);
-  Event_End();
-}
-#endif
-
 static void Lalivero_EastSoldierAfterVenus(void) {
   Event_Start();
   Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgLaliveroIWillNeverLetMyGuard);
@@ -488,9 +423,6 @@ static void Lalivero_EastSoldierAfterVenus(void) {
       Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardLaliveroOrderCopyRepeat);
     }
   }
-#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
-  Lalivero_OfferCoastalReliefBoat(ACTOR_EAST_SOLDIER);
-#endif
   Event_End();
 }
 
@@ -1471,11 +1403,9 @@ static void Lalivero_TalkAboutIdejimaShip(void) {
 /// Lalivero, step trigger 51 after Venus Lighthouse: Garet turns the leader
 /// back toward Babi's ship and the wharf the guard was keeping.
 static void Lalivero_TurnBackToTheShip(void) {
-#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
-  if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
-      GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN) &&
-      GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) return;
-#endif
+  /* Golden Sun: Ashfall: once Iodem has given them the orb the ship waits, and
+   * the east road is open: the way beneath the Tunnel Ruins has opened. */
+  if (GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)) return;
   Event_Start();
   Event_SetMessageId(MsgLaliveroWhereGoingArentWeTaking);
   Event_ShowMessage(ACTOR_GARET, 0);
@@ -2748,11 +2678,7 @@ struct Trigger gLaliveroTriggers[] = {
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroThereWasAnEarthquakeAtThe) },
     { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfIWereBiggerIWould) },
     { TRIGGER_TALK, ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroIBetActorCanUseHer) },
-#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
-    { TRIGGER_TALK, ACTOR_WHARF_GUARD, CONDITION_ALWAYS, EVENT(Lalivero_WharfGuardBeforeVenus) },
-#else
     { TRIGGER_TALK, ACTOR_WHARF_GUARD, CONDITION_ALWAYS, MSGNO(MsgLaliveroBabisMostPreciousBelongingIsKept) },
-#endif
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfOnlyTheyDidntHaveActor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheyUsedFireOnUsThats) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, MSGNO(MsgLaliveroCursesWeCouldntStopActorAnd) },
@@ -2777,9 +2703,7 @@ struct Trigger gLaliveroTriggers[] = {
 struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { TRIGGER_TALK, ACTOR_BURGUNDY_AFTER_VENUS, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), EVENT(Lalivero_JezeraKegareExchange) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BURGUNDY_AFTER_VENUS, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightLaliveroAfterVisitorMind) },
-#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
-    { TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), LALIVERO_TO_WORLD_MAP_EAST },
-#endif
+    { TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), LALIVERO_TO_WORLD_MAP_EAST },
     { TRIGGER_TALK, ACTOR_KEGARE_AFTER_VENUS, FLAG_DARK_KEGARE_BEATEN, EVENT(Lalivero_TalkToKegare) },
     { TRIGGER_STEP, 50, FLAG_IODEM_FAREWELL_SEEN, EVENT(Lalivero_IodemGivesBlackOrb) },
     { TRIGGER_STEP, 51, CONDITION_ALWAYS, EVENT(Lalivero_TurnBackToTheShip) },

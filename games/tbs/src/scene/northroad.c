@@ -364,17 +364,13 @@ static void Northroad_LeavePortVeylan(void) {
         Northroad_LeaveToLowerWorld(LOWER_PORT_VEYLAN);
         return;
     }
-    if (GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_TRIAL)) &&
-        GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_OWNED)) &&
-        GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK)))
-        Event_SetExitRequest(3);
+    Event_SetExitRequest(3); /* an older save, from the surface: back to Lalivero */
 }
 /* Explicit departure from the secondary berth: the world-map dock owns the actual hull.
  * Do not change flags, teleport a ship, or bypass the original boarding animation. */
 static void Northroad_TalkVeylanBerth(void) {
     Event_Start();
-    if (GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_TRIAL)) &&
-        GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_OWNED)) &&
+    if (!Northroad_IsBelow() ||
         GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK))) {
         if (QuestVeylanRegister_Ask(11, MsgVeylanBerthReturnOffer))
             {

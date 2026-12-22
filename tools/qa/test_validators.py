@@ -38,13 +38,6 @@ def test_recorded_experiments_are_not_defects():
     assert 'CAMPAIGN-EXPERIMENTAL-FLAG_LAMAKAN_SENTINEL_PREVIEW' in ids(CAMP, 'CAMPAIGN-EXPERIMENTAL')
 
 
-def test_naval_authorization_setter_counts():
-    # The current campaign draft sets this at the Lalivero wharf guard.
-    assert 'CAMPAIGN-NEVERSET-FLAG_ASHFALL_NAVAL_TRIAL' not in ids(CAMP, 'CAMPAIGN-NEVERSET')
-    source = (cv.SCENES / 'lalivero.c').read_text()
-    assert 'GameFlag_Set(FLAG_ASHFALL_NAVAL_TRIAL)' in source
-
-
 def test_far_clears_are_seen():
     assert 'CAMPAIGN-PENDING-FLAG_WEYARD_VALE_FIRST_PENDING' not in ids(CAMP, 'CAMPAIGN-PENDING')
 

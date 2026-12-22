@@ -33,15 +33,6 @@
             "all": [
               {
                 "flag": "FLAG_VEYLAN_REGISTER_REWARDED"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
-              },
-              {
-                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
               }
             ]
           },
@@ -87,17 +78,11 @@
       "scene": "SceneId_NorthroadPortVeylan",
       "entrance": 1,
       "flags": [
-        "0xb18",
-        "0xb13",
-        "0xb14",
-        "0xb15"
+        "0xb18"
       ],
       "coins": 100,
       "external_flags": [
-        "FLAG_VEYLAN_REGISTER_REWARDED",
-        "FLAG_ASHFALL_NAVAL_TRIAL",
-        "FLAG_ASHFALL_NAVAL_OWNED",
-        "FLAG_ASHFALL_NAVAL_EAST_DOCK"
+        "FLAG_VEYLAN_REGISTER_REWARDED"
       ]
     },
     "npcs": {

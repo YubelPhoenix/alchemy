@@ -9,7 +9,7 @@ static void QuestVeylanDispatch_TalkDockhand(s32 actor) {
         Event_End();
         return;
     }
-    if ((GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)) && (GameFlag_Get(FLAG_VEYLAN_SIGNAL_SUPPLIED)) && (GameFlag_Get(FLAG_VEYLAN_DISPATCH_ACCEPTED)) && (GameFlag_Get(FLAG_VEYLAN_DISPATCH_RECEIVED))) {
+    if ((GameFlag_Get(FLAG_VEYLAN_SIGNAL_SUPPLIED)) && (GameFlag_Get(FLAG_VEYLAN_DISPATCH_ACCEPTED)) && (GameFlag_Get(FLAG_VEYLAN_DISPATCH_RECEIVED))) {
         Event_Start();
         if (!GameFlag_Get(FLAG_VEYLAN_DISPATCH_REWARDED)) {
             GameFlag_Set(FLAG_VEYLAN_DISPATCH_REWARDED);
@@ -25,7 +25,7 @@ static void QuestVeylanDispatch_TalkDockhand(s32 actor) {
         Event_End();
         return;
     }
-    if ((GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)) && (GameFlag_Get(FLAG_VEYLAN_SIGNAL_SUPPLIED))) {
+    if (GameFlag_Get(FLAG_VEYLAN_SIGNAL_SUPPLIED)) {
         Event_Start();
         if (QuestVeylanDispatch_Ask(actor, MsgVeylanDispatchOffer)) {
             GameFlag_Set(FLAG_VEYLAN_DISPATCH_ACCEPTED);

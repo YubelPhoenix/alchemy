@@ -1,8 +1,8 @@
 #ifndef ASHFALL_NAVAL_PILOT_H
 #define ASHFALL_NAVAL_PILOT_H
 
-/* Experimental fixture only. Never enable in a public/campaign build.
- * Stable sailing permits experimental pause/save; one fixed dock, no acquisition flag. */
+/* The ship. Sailed only in Nereth: the surface boat was removed in R664, and
+ * ashfall_worlds.c maps the flags used here to the lower world's own. */
 #ifndef ASHFALL_NAVAL_PILOT
 #define ASHFALL_NAVAL_PILOT 1
 #endif

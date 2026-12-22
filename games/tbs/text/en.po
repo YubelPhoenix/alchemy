@@ -70376,11 +70376,11 @@ msgstr "Sand fills the cracks\nin this stone. It feels\nwarm to the touch.{page_
 
 msgctxt "MsgVeylanDispatchOffer"
 msgid "13209"
-msgstr "Will you carry a warning\nto Lalivero? The shoals\nhere have shifted.{page_break}Their relief boats\nneed a safer approach.{end_now}"
+msgstr "Will you carry a warning\nto Harbour Mercy? The\nshoals here have shifted.{page_break}Their boats need\na safer approach.{end_now}"
 
 msgctxt "MsgVeylanDispatchAccepted"
 msgid "13210"
-msgstr "Tell the soldier who\nauthorized your boat.{page_break}Bring back his\nanswer, if you can.{end_wait}"
+msgstr "Tell the old sailor\non the pier there.{page_break}Bring back his\nanswer, if you can.{end_wait}"
 
 msgctxt "MsgVeylanDispatchDeclined"
 msgid "13211"
@@ -70388,7 +70388,7 @@ msgstr "Another skipper may take\nit. I hope someone does.{end_wait}"
 
 msgctxt "MsgVeylanDispatchWaiting"
 msgid "13212"
-msgstr "The soldier in Lalivero\nshould know which\nboats are still out.{end_wait}"
+msgstr "The sailor at Harbour\nMercy should know which\nboats are still out.{end_wait}"
 
 msgctxt "MsgVeylanDispatchReward"
 msgid "13213"
@@ -70396,7 +70396,7 @@ msgstr "They will warn the\nnext crew? Good.{page_break}Take these sixty coins\n
 
 msgctxt "MsgVeylanDispatchAfter"
 msgid "13214"
-msgstr "The relief boats know\nthe safer approach\nnow. Thank you.{end_wait}"
+msgstr "Harbour Mercy's boats know\nthe safer approach now.\nThank you.{end_wait}"
 
 msgctxt "MsgVeylanDispatchMainland"
 msgid "13215"
@@ -70444,7 +70444,7 @@ msgstr "I won't report you.\nBut if she asks me,\nI won't lie.{end_wait}"
 
 msgctxt "MsgVeylanMedicalOffer"
 msgid "13226"
-msgstr "The mainland sent a Vial?\nOur rescue crews need\nit. May I take it now?{end_now}"
+msgstr "Harbour Mercy sent a Vial?\nOur rescue crews need it.\nMay I take it now?{end_now}"
 
 msgctxt "MsgVeylanMedicalMissing"
 msgid "13227"

@@ -17,15 +17,12 @@ def test_owned_flags_unique_and_not_reserved():
 def test_cargo_payment_requires_actual_item_and_both_harbors():
  q=json.loads((R/'docs/quests/veylan_medical.json').read_text());rules=q['npcs'][0]['when']
  assert rules[0]['if']=={'flag':'delivered'}
- g=rules[1]['if']['all'];assert {x.get('flag') for x in g if 'flag' in x}=={'FLAG_ASHFALL_NAVAL_TRIAL','FLAG_ASHFALL_NAVAL_OWNED','FLAG_ASHFALL_NAVAL_EAST_DOCK','FLAG_VEYLAN_DISPATCH_REWARDED','FLAG_VEYLAN_MEDICAL_LOADED'}
- assert {'not_flag':'FLAG_ASHFALL_NAVAL_BEACH'} in g
+ assert {x.get('flag') for x in rules[1]['if']['all'] if 'flag' in x}=={'FLAG_VEYLAN_DISPATCH_REWARDED','FLAG_VEYLAN_MEDICAL_LOADED'}
  o=rules[1]['script'][0];assert o['if']=={'has_item':'ITEM_VIAL'}
  assert o['then'][0]['yes'][:2]==[{'take_item':'ITEM_VIAL'},{'give_coins':100,'once_flag':'delivered'}]
  assert o['then'][0]['no']==[{'say':'later'}]
  s=(R/P/'src/scene/quest_veylan_medical.inc').read_text();assert 'QuestVeylanDispatch_TalkDockhand(actor)' in s
- l=(R/P/'src/scene/lalivero.c').read_text().split('} else if (GameFlag_Get(FLAG_VEYLAN_DISPATCH_ACCEPTED) &&',1)[1].split('} else if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL))',1)[0]
- for gate in ('GameFlag_Get(FLAG_VEYLAN_DISPATCH_RECEIVED)','!GameFlag_Get(FLAG_VEYLAN_MEDICAL_LOADED)','GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)','!GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)','!GameFlag_Get(FLAG_ASHFALL_NAVAL_BEACH)','PartyInventory_HasSpace()','PartyInventory_GiveItem(ITEM_VIAL, 0) != -1'):assert gate in l
- assert l.index('PartyInventory_GiveItem')<l.index('GameFlag_Set(FLAG_VEYLAN_MEDICAL_LOADED)')
+ # Loaded at Harbour Mercy since R664: tools/qa/test_ship_below_only.py runs it.
 
 def test_no_unowned_runtime_changes():
  # Scope against exact pre-round base. Historical older tests are not cumulative scope claims.

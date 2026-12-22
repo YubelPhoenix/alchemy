@@ -8,7 +8,7 @@ static void QuestVeylanRescueRigging_TalkDockhand(s32 actor) {
         Event_End();
         return;
     }
-    if ((GameFlag_Get(FLAG_VEYLAN_MEDICAL_DELIVERED)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) && (GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)) && (!GameFlag_Get(FLAG_ASHFALL_NAVAL_BEACH)) && (!GameFlag_Get(FLAG_VEYLAN_RESCUE_RIGGING_FUNDED))) {
+    if ((GameFlag_Get(FLAG_VEYLAN_MEDICAL_DELIVERED)) && (!GameFlag_Get(FLAG_VEYLAN_RESCUE_RIGGING_FUNDED))) {
         Event_Start();
         if (gSaveBlock.coins >= 40) {
             if (QuestVeylanRescueRigging_Ask(actor, MsgVeylanRescueRiggingOffer)) {
