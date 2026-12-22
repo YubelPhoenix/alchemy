@@ -21,6 +21,6 @@ heat, the Compact's price), in one screen or two, and leaves the player with som
 Left as scenery: (8992, 864), (13792, 4448), (12960, 6400). They are too small or too close to a shore to hold a place.
 
 ## Before any of them is built
-- Beaches: Harbour Mercy, Keel's End and Cinder Shoal have no sand yet and need a landing.
+- Beaches: done in R664. Harbour Mercy, Keel's End and Cinder Shoal are now whole islands of the original world with landings.
 - Flags, scenes and Djinni slots are not allocated. Allocate them with the main Nereth chapters, not before.
 - Order: Harbour Mercy first (useful to everyone), then Lampwright's Rest and the Tithe Stones with chapter M1.
