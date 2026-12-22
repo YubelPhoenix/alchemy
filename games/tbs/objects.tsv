@@ -1169,6 +1169,7 @@ main	rom_tail_02	games/tbs/src/map/fab_hollow_crown_f2/map
 main	rom_tail_02	games/tbs/src/map/fab_sepulcher_f1/map
 main	rom_tail_02	games/tbs/src/map/fab_sepulcher_f2/map
 main	rom_tail_02	games/tbs/src/map/fab_gaol_detention/map
+main	rom_tail_02	games/tbs/src/map/fab_harbour_mercy/map
 main	rom_tail_02	games/tbs/src/battle/formations
 main	rom_tail_02	games/tbs/src/battle/debug_presets
 main	rom_tail_02	games/tbs/src/scene/nythera_fog_bank

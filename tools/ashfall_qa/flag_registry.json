@@ -1,5 +1,10 @@
 {
  "allocations": {
+  "0xe9f": {
+   "name": "FLAG_LOWER_WORLD_FOUND_HARBOUR_MERCY",
+   "owner": "Claude",
+   "state": "registered"
+  },
   "0xc05": {
    "name": "FLAG_NYTHERA_LEAK_2",
    "owner": "Claude",

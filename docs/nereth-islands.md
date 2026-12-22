@@ -1,5 +1,7 @@
 # Nereth: the small islands
 
+Harbour Mercy is built (R664): healer, trader, pier. The rest below is still a plan.
+
 Plan only, 2026-12-22. Nothing here is built. The author gave Claude authority to decide what the islands are for;
 every name and story beat below is a proposal the author can change. They add to `nereth-master-architecture.md` and never
 gate the main story. All are optional, and none changes an existing event.

@@ -93,6 +93,36 @@
   "reason": "Rebuilt in the original jail; every blocked square read by eye on the overlay 2026-12-22. Cell floors behind bars are closed on purpose; the near side of a room has no wall, as in the original.",
   "reviewed": []
  },
+ "HarbourMercy": {
+  "map_sha256": "d2f2760ca7783a37fe33ceeee6d04171f0a24ef8efb396abd222591323ee7a2f",
+  "reason": "R664: read by eye; the four squares are the raised ledges beyond the edge line, solid in the original landing too",
+  "reviewed": [
+   "hidden_slope 2,14",
+   "one_way 13,8,14,8",
+   "one_way 14,5,15,5",
+   "one_way 14,7,14,8",
+   "one_way 14,7,15,7",
+   "one_way 15,5,15,6",
+   "one_way 15,6,15,7",
+   "one_way 16,20,17,20",
+   "one_way 17,19,17,20",
+   "one_way 17,19,18,19",
+   "one_way 18,18,18,19",
+   "one_way 19,18,20,18",
+   "one_way 2,14,3,14",
+   "one_way 2,15,3,15",
+   "one_way 2,4,3,4",
+   "one_way 2,5,3,5",
+   "one_way 20,17,20,18",
+   "phantom 14,9",
+   "phantom 15,8",
+   "phantom 16,5",
+   "phantom 16,6",
+   "phantom 16,7",
+   "phantom 18,20",
+   "phantom 19,19"
+  ]
+ },
  "NorthroadDunrathCitadelF1": {
   "map_sha256": "52b046f82482616ac93d90fd018c3f94789194e0cbc0256533bb367ac4d2d71c",
   "reason": "R664 palace rebuild: overlay read by eye; prisoner's bed moved clear of the passage",

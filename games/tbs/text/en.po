@@ -73677,3 +73677,27 @@ msgstr "We will. And then we'll\ntell the whole town.{end_wait}"
 msgctxt "MsgGaolCaptainFled"
 msgid "14028"
 msgstr "Captain Rusk threw down\nhis keys and fled.{end_wait}"
+
+msgctxt "MsgLowerWorldHarbourMercy"
+msgid "14029"
+msgstr "Harbour Mercy"
+
+msgctxt "MsgMercyHealer"
+msgid "14030"
+msgstr "This is Harbour Mercy.\nWhoever the sea brings us,\nwe take in.{page_break}You look worn out.\nRest here a while.{end_wait}"
+
+msgctxt "MsgMercyTrader"
+msgid "14031"
+msgstr "Herbs, rope and a few odd\nthings. Ships brought more\nonce.{page_break}Have a look.{end_wait}"
+
+msgctxt "MsgMercySailor"
+msgid "14032"
+msgstr "Keel's End lies south-west\nof here. A ship broke her\nback on it.{page_break}One man still sits by the\nwreck. He won't come away.{end_wait}"
+
+msgctxt "MsgMercyChild"
+msgid "14033"
+msgstr "They say there's a sun, up\nthere. Is it warm?{end_wait}"
+
+msgctxt "MsgMercyDoor"
+msgid "14034"
+msgstr "The sick are sleeping.\nBest not to wake them.{end_wait}"

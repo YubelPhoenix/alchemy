@@ -340,6 +340,8 @@ gScenes:
 	scene AnotherVale, 0x55a, 0x03, 2, 0x04
 @ PROTOTYPE: the world beneath Weyard.
 	scene LowerWorld, 0x55c, 0x02, 1, MapIndex_World
+@ Nereth's island stop; it shares LowerWorld's overlay.
+	scene HarbourMercy, 0x55c, 0x11, 2, 0x12a
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

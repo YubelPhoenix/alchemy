@@ -673,4 +673,5 @@ extern char SceneId_BlackmereDepot;
 extern char SceneId_BlackmereHome;
 extern char SceneId_AnotherVale;
 extern char SceneId_LowerWorld;
+extern char SceneId_HarbourMercy;
 #endif

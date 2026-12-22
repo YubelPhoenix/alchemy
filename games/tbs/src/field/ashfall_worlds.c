@@ -60,7 +60,7 @@ void AshfallWorlds_Enter(void) {
 #define SCENES(first, last) \
   (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
 static int IsBelowScene(s32 scene) {
-  if (scene == (s32)&SceneId_LowerWorld) return 1;
+  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy) return 1;
   /* Until the surface's Varethia is taken away the same towns stand in both
    * worlds: the flag says which of the two the party walked in from. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||

@@ -29,6 +29,10 @@
 #include "ashfall_naval_pilot.h"
 #include "world_map_render_work.h"
 #include "lower_world_light.inc"
+#include "unit/shop/shop.h"
+#include "item_ids.h"
+#include "text/msg_ids.h"
+#include "harbour_mercy.inc"
 
 #ifndef ABS
 #define ABS(v) ((v) < 0 ? -(v) : (v))
@@ -113,7 +117,7 @@ static const struct SceneEntrance sEntrances[] = {
     {WORLD_MAP_FROM_LALIVERO_EAST, CONDITION_ALWAYS, PASSAGE_X, 0, PASSAGE_Z + 28, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_PORT_VEYLAN, CONDITION_ALWAYS, 7912, 0, 3928, FACING_EAST, 0, -1, -1, -1, -1, 0},
 #define BACK(place, ...) BACK_AT(place, __VA_ARGS__)
-#define BACK_AT(place, x, z) {LOWER_WORLD_FROM_FIRST + place, CONDITION_ALWAYS, x, 0, z, FACING_SOUTH, 0, -1, -1, -1, -1, 0}
+#define BACK_AT(place, x, z) {LOWER_WORLD_FROM(place), CONDITION_ALWAYS, x, 0, z, FACING_SOUTH, 0, -1, -1, -1, -1, 0}
     BACK(LOWER_PASSAGE, PASSAGE_X, PASSAGE_Z + 28),
     BACK(LOWER_PORT_VEYLAN, 7912, 3928),
     BACK(LOWER_ELDERMERE, ELDERMERE_BACK),
@@ -121,6 +125,7 @@ static const struct SceneEntrance sEntrances[] = {
     BACK(LOWER_DUNRATH, DUNRATH_BACK),
     BACK(LOWER_HOLLOW_CROWN, HOLLOW_CROWN_BACK),
     BACK(LOWER_SEPULCHER, SEPULCHER_BACK),
+    BACK(LOWER_HARBOUR_MERCY, HARBOUR_MERCY_X, HARBOUR_MERCY_Z + 28),
     {LOWER_WORLD_RECOVERY_ENTRANCE, CONDITION_ALWAYS, NAVAL_MAIN_LAND_X, 0, NAVAL_MAIN_LAND_Z, FACING_EAST, 0, -1, -1, -1, -1, 0},
 #undef BACK
 #undef BACK_AT
@@ -135,6 +140,7 @@ static const u32 sExits[] = {
     SCENE_EXIT(LOWER_DUNRATH + 1, NorthroadDunrathCitadelF1, 1),
     SCENE_EXIT(LOWER_HOLLOW_CROWN + 1, NorthroadHollowCrownF1, 1),
     SCENE_EXIT(LOWER_SEPULCHER + 1, NorthroadSepulcherF1, 1),
+    SCENE_EXIT(LOWER_HARBOUR_MERCY + 1, HarbourMercy, 1),
     SCENE_EXITS_END,
 };
 #define PLACE(sprite, x, z, facing)                                            \
@@ -147,12 +153,14 @@ static const struct ActorTemplate sActors[] = {
     PLACE(SPRITE_WORLD_MAP_GATEHOUSE, DUNRATH_X, DUNRATH_Z, FACING_SOUTH),
     PLACE(SPRITE_WORLD_MAP_TEMPLE, HOLLOW_CROWN_X, HOLLOW_CROWN_Z, FACING_SOUTH),
     PLACE(SPRITE_WORLD_MAP_CAVE, SEPULCHER_X, SEPULCHER_Z, FACING_SOUTH),
+    PLACE(SPRITE_WORLD_MAP_DOCK, HARBOUR_MERCY_X, HARBOUR_MERCY_Z, FACING_EAST),
     {SCENE_TABLE_END},
 };
 #define DOOR(place) {TRIGGER_EXIT, STEP_TRIGGER_AREA(ACTOR_FIRST_PLACED + place), CONDITION_ALWAYS, place + 1}
 static const struct Trigger sTriggers[] = {
     DOOR(LOWER_PASSAGE), DOOR(LOWER_PORT_VEYLAN), DOOR(LOWER_ELDERMERE), DOOR(LOWER_CAER_VARETH),
     DOOR(LOWER_DUNRATH), DOOR(LOWER_HOLLOW_CROWN), DOOR(LOWER_SEPULCHER),
+    DOOR(LOWER_HARBOUR_MERCY),
     {TRIGGERS_END},
 };
 
@@ -182,6 +190,10 @@ static void ContactTask(void) {
 
 s32 LowerWorld_Initialize(void) {
   s32 i;
+  if (HARBOUR_MERCY_IS_HERE) {
+    GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+    return 0;
+  }
   sSettled = 0;
   sLight = 0xff;
   for (i = 0; i < 224; i++)
@@ -197,8 +209,8 @@ s32 LowerWorld_Initialize(void) {
   return 0;
 }
 
-const struct SceneEntrance *Scene_GetEntrances(void) { return sEntrances; }
-const u32 *Scene_GetExits(void) { return sExits; }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return sActors; }
-const struct Trigger *Scene_GetTriggers(void) { return sTriggers; }
+const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : sEntrances; }
+const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : sExits; }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : sActors; }
+const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : sTriggers; }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

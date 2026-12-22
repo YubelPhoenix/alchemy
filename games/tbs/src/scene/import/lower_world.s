@@ -15,4 +15,11 @@
 	.set import.__divsi3, 1
 	.set import.__modsi3, 1
 	.set import.__umodsi3, 1
+	.set import.Event_Start, 1
+	.set import.Event_End, 1
+	.set import.Event_SetMessageId, 1
+	.set import.Event_ShowMessageAndWait, 1
+	.set import.Inn_CheckIn, 1
+	.set import.Shop_Run, 1
+	.set import.Actor_FaceActor, 1
 	.include "games/tbs/src/system/overlay.inc"

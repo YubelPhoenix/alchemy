@@ -42,8 +42,12 @@ int AshfallWorlds_NavalFlag(int flag);
  * it (+1) and, from LOWER_WORLD_FROM_FIRST, the entrance back from it. */
 enum LowerWorldPlace {
   LOWER_PASSAGE, LOWER_PORT_VEYLAN, LOWER_ELDERMERE, LOWER_CAER_VARETH,
-  LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_PLACE_COUNT
+  LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_HARBOUR_MERCY,
+  LOWER_PLACE_COUNT
 };
 #define LOWER_WORLD_FROM_FIRST 200
-#define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + LOWER_PLACE_COUNT)
+/* Saves already hold 207 for the recovery entrance, so it stays there and the
+ * places after the first seven come back one number later. */
+#define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + 7)
+#define LOWER_WORLD_FROM(place) (LOWER_WORLD_FROM_FIRST + (place) + ((place) >= 7))
 #endif

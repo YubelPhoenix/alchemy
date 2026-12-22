@@ -734,6 +734,8 @@ Resource_DirectoryTable:
 	resource WorldMapPaletteLower, WorldMap_PaletteLower
 	resource WorldMapPictureLower, Field_WorldMapPictureLower
 	resource JezeraSprites, Monster_JezeraSprites
+	resource Field_FabHarbourMercy, Field_FabHarbourMercy
+	resource Field_FabHarbourMercy_Palette, Field_FabHarbourMercy_Palette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
