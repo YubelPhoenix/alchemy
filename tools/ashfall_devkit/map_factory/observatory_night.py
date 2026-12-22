@@ -85,7 +85,7 @@ def stairs():
         for x in (*range(5+a, 9+a), *range(12+a, 16+a)): B(x, 6, 255); B(x, 7, 255)                      # behind the light of the windows
     for x in (23, 24, 25): B(x, 6, 255)                                                                  # shown on the wall under the chart
     m.pack(); return m
-SCOPE = (11, 11); VIEW = (8, 0, 15, 10); VIEW_AT, KEEP_AT, NEXT_AT = (0, 50), (16, 50), (32, 50); FOG = (3, 4, 9, 3)      # the telescope; what it shows: place on the screen, donors, and the squares where the fog drifts
+STEPS = ((15, 14), (17, 14), (16, 15)); SCOPE = (11, 11); VIEW = (8, 0, 15, 10); VIEW_AT, KEEP_AT, NEXT_AT = (0, 50), (16, 50), (32, 50); FOG = (3, 4, 9, 3)      # the telescope; what it shows: place on the screen, donors, and the squares where the fog drifts
 TERRACE = (box(10, 12, 10, 13) | box(18, 20, 10, 13) | {(11, 9), (12, 9), (12, 8), (13, 8), (13, 9), (17, 8), (17, 9), (18, 8), (18, 9), (19, 9)} | box(11, 19, 14, 15))
 SKY = 11; TWINKLE = (9, 10); STARS = dict(white=9, blue=10, gold=11, dim=12)
 def sky():
@@ -194,6 +194,7 @@ def summit():
     for x, z in TERRACE | {(15, 7)}:
         b = a[z*16:z*16+16, x*16:x*16+16]
         if b.any(): assert not m.cell(1, x, z)[0] & 4095, (x, z); m.cell(1, x, z)[0] = 0x8000 | m.draw(b, INKROW)
+    for c in STEPS: m.cell(0, *c)[1] = 21                                                                 # wherever the ladder's foot is left, the scene of the two figures begins
     m.cell(0, SCOPE[0], SCOPE[1]-1)[1:] = [255, 0]; m.cell(0, *SCOPE)[1:] = [58, 1]                                                                       # examined from in front, too high to step on
     vx, vz, vw, vh = VIEW; A, B = view(), view(1)                                                      # what the scripts lay over the sky, and put back
     for z in range(vh):

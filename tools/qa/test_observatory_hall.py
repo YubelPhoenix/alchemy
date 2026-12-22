@@ -50,6 +50,7 @@ static void Sound_PlaySong(int i){(void)i;}
 static void Event_Start(void){starts++;}
 static void Event_End(void){ends++;}
 static void Observatory_OpenMaintenance(void){}
+static void Observatory_PrepareFigures(void){}
 static void MapGrid_CopyCells(int a,int b,int w,int h,int x,int y){printf("copy %d %d %d %d %d %d\\n",a,b,w,h,x,y);}
 '''
 def scene(main):
@@ -67,7 +68,8 @@ def test_floor_and_collision():
     for x, z in O.TALL+O.SHORT: assert all(g[z+j][x][1] == 255 for j in (-1, 0))
     assert all(g[H+z][x][1] == 0 for z in range(H) for x in range(W))                                    # nothing on the overhead layer holds a pushed stone back
     stones = {(7, 14), (40, 10)}; assert {(6, 14), (8, 14), (40, 11), (40, 12)} <= reach(g, block=stones)
-    assert floor(g)-archive-stones-{(16, 28)} <= reach(g, block=stones | {(16, 28)})                      # the stones and the sign shut nothing off
+    signs = {(16, 28), (10, 13), (38, 11), (38, 28)}; tab = SRC[SRC.index('sObservatoryHallActors[]'):]; assert {(int(a)//16, int(b)//16) for a, b in re.findall(r'SIGNPOST.*?PIXELS\((\d+)\),0,PIXELS\((\d+)\)', tab[:tab.index('\n};')])} == signs and signs <= floor(g)
+    assert floor(g)-archive-stones-signs <= reach(g, block=stones | signs)                      # the stones and the sign shut nothing off
 @pytest.mark.parametrize('order', list(itertools.permutations(range(3))))
 def test_every_order_opens_the_summit(order):
     out = scene(''.join(f'cast({i});' if n < 2 else f'puts("last");cast({i});' for n, i in enumerate(order))); k = out.index('last'); before, after = grid(copies(out[:k])), grid(copies(out))

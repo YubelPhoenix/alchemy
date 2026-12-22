@@ -52,6 +52,22 @@ def test_telescope():
     q, p = (N.view() != N.view(1)).nonzero(); assert 64 <= q.min() and q.max() < 112 and 48 <= p.min() and p.max() < 192 and all([tuple(q) for q in g[50+z][16:31]] == [tuple(q) for q in g[z][40:55]] for z in range(10))
     assert g[11][11][1:] == (58, 1) and (11, 12) in reach(g, (15, 12), 32, 24) and 12*16+8-32 >= 160                                  # the leader, two squares tall, is below the picture
     assert s.index('SetHeatCue(1)') < s.index('CopyCells(0') < s.index('CopyCells(16') < s.index('SetHeatCue(0)')
+@pytest.mark.parametrize('lake,ended', [(a, b) for a in (0, 1) for b in (0, 1)])
+def test_two_figures(lake, ended):
+    """the scene's own code: it cannot be walked past, plays once, names nobody, and leaves the black figure out once her story has ended"""
+    g = grid(N.SUMMIT); assert all(g[z][x][1] == 21 for x, z in N.STEPS); foot = (16, 14); assert {(17, 14), (15, 14), (16, 15)} == {c for c in ((15, 14), (17, 14), (16, 15), (16, 13)) if g[c[1]][c[0]][2] == 0 and g[c[1]][c[0]][1] != 255} and foot in reach(g, (15, 12), 32, 24)
+    t = (SC/'observatory_figures.inc').read_text(); ids = sorted(set(re.findall(r'\b(?:FLAG|Msg|SPRITE_COLOR|FACING|SPEAKER)_?\w+', t))-{'SPEAKER_WINDOW_BOTTOM_BAND'})
+    src = '#include <stdio.h>\ntypedef int s32;\n#define PIXELS(x) (x)\n#define SPEAKER_WINDOW_BOTTOM_BAND 0\nenum {ACTOR_GARET,ACTOR_IVAN,ACTOR_MIA,ACTOR_PARTY_LEADER,ACTOR_FIRST_PLACED};enum {%s};static const char*n[]={%s};static int f[64],gone[9],msg,in;' % (','.join(ids), ','.join(f'"{i}"' for i in ids))+'''
+static int GameFlag_Get(int i){return f[i];} static void GameFlag_Set(int i){f[i]=1;} static void*Actor_GetById(int i){return gone[i]?0:&f;}
+static void Actor_ConfigureSpriteColor(int a,int c){(void)a;(void)c;} static void Actor_ReleaseById(int a){gone[a]=1;printf("gone %d\\n",a-ACTOR_FIRST_PLACED);} static void Event_WaitFrames(int i){(void)i;}
+static void Event_SetMessageId(int m){msg=m;} static void Event_ShowMessageThenWait(int a,int b,int c){(void)b;(void)c;printf("%d %s\\n",a,n[msg]);} static void Actor_FaceDirection(int a,int b,int c){(void)a;(void)b;(void)c;}
+static void FieldCamera_MoveWithinMapBounds(int a,int b,int c,int d){(void)a;(void)b;(void)c;(void)d;} static void FieldCamera_WaitForArrival(void){} static void FieldCamera_FollowActor(int a,int b){(void)a;(void)b;}
+static void Actor_SetPosition(int a,int x,int z){printf("at %d %d %d\\n",a-ACTOR_FIRST_PLACED,x/16,z/16);} static void Event_Start(void){in++;} static void Event_End(void){in--;}
+'''+t+'int main(void){f[FLAG_BLACKMERE_WRAITH_SEEN]=%d;f[FLAG_DARK_RIFT_KARIS_BEATEN]=%d;Observatory_PrepareFigures();Observatory_SeeFigures();puts("again");Observatory_SeeFigures();return in;}' % (lake, ended)
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td)/'t.c'; f.write_text(src); subprocess.run(['cc', '-std=gnu99', '-w', '-Werror=implicit-function-declaration', str(f), '-o', td+'/t'], check=True); r = subprocess.run([td+'/t'], capture_output=True, text=True); assert r.returncode == 0
+    out = r.stdout.splitlines(); first = ['gone 0', '0 MsgObservatoryFigureGaret', '2 MsgObservatoryFigureMia']; her = ['1 MsgObservatoryFigureIvan'+('Lake' if lake else ''), 'at 1 12 13', 'gone 1', '0 MsgObservatoryFigureNobody', '1 MsgObservatoryFigureSad']; assert out == first+(['gone 1'] if ended else her)+['again']
+    po = (ROOT/'games/tbs/text/en.po').read_text(); i = po.index('"MsgObservatoryFigureGaret"'); assert not re.search('Menardi|Atropos|Karis|Wraith', po[i:]) and g[13][12][1] == 0 and g[10][18][1] == 0
 def test_dusk_outside():
     p = N.Image.open(MAPS/'fab_observatory_exterior/palette.png'); assert p.getpalette()[:672] == N.outside()
 def test_somebody_tells_you():

@@ -282,9 +282,9 @@ const u32 *Scene_GetExits(void) { return gSuhallaDesertExits; }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   s16 selector = gSaveBlock.sceneId;
   if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallActors;
-  if (selector == (s32)&SceneId_ObservatorySummit ||
-      selector == (s32)&SceneId_ObservatoryAscent ||
-      selector == (s32)&SceneId_ObservatoryExterior) return sObservatorySummitActors;
+  if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitActors;
+  if (selector == (s32)&SceneId_ObservatoryAscent ||
+      selector == (s32)&SceneId_ObservatoryExterior) return sObservatoryNoActors;
 
   if (selector == (s32)&SceneId_SuhallaDesertNorth) {
     return gSuhallaDesertNorthActorTemplates;

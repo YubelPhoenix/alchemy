@@ -3772,3 +3772,7 @@
  * FLAG_NYTHERA_REFLECTOR_ALIGNED, which old saves already hold. */
 #define FLAG_NYTHERA_LEAK_1 0xc04
 #define FLAG_NYTHERA_LEAK_2 0xc05
+
+/* R664: the two figures on the Observatory's summit have been seen and are
+ * gone. Never gates anything. */
+#define FLAG_OBSERVATORY_FIGURES_SEEN 0xc06

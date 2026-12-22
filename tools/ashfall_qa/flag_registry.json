@@ -5,6 +5,11 @@
    "owner": "Claude",
    "state": "registered"
   },
+  "0xc06": {
+   "name": "FLAG_OBSERVATORY_FIGURES_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
   "0xc05": {
    "name": "FLAG_NYTHERA_LEAK_2",
    "owner": "Claude",

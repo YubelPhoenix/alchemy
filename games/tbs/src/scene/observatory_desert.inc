@@ -332,6 +332,7 @@ static void Observatory_UpdatePulse(void) {
 #include "observatory_heat.inc"
 #include "observatory_regional_profiles.inc"
 #include "observatory_maintenance.inc"
+#include "observatory_figures.inc"
 static void Observatory_Initialize(void) {
   if (gSaveBlock.sceneId==(s32)&SceneId_ObservatoryAscent &&
       GameFlag_Get(FLAG_OBSERVATORY_ARCHIVE_OPEN)) Observatory_OpenMaintenance();
@@ -348,6 +349,7 @@ static void Observatory_Initialize(void) {
   }
   if (gSaveBlock.sceneId==(s32)&SceneId_ObservatorySummit) {
     sObservatoryHeatPhase=sObservatoryHeatCue=0;
+    Observatory_PrepareFigures();
     ATMOSPHERE_REGISTER_ObservatorySummit();
   }
   if (gSaveBlock.sceneId==(s32)&SceneId_ObservatoryExterior)
@@ -450,9 +452,17 @@ static const struct ActorTemplate sObservatoryHallActors[]={
   {SPRITE_STONE_PILLAR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(120),0,PIXELS(232),FACING_SOUTH,TALK_FACING_KEEP,0},
   {SPRITE_STONE_PILLAR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(648),0,PIXELS(168),FACING_SOUTH,TALK_FACING_KEEP,0},
   {SPRITE_SIGNPOST,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(264),0,PIXELS(456),FACING_SOUTH,TALK_FACING_KEEP,0},
+  {SPRITE_SIGNPOST,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(168),0,PIXELS(216),FACING_SOUTH,TALK_FACING_KEEP,0},
+  {SPRITE_SIGNPOST,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(616),0,PIXELS(184),FACING_SOUTH,TALK_FACING_KEEP,0},
+  {SPRITE_SIGNPOST,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(616),0,PIXELS(456),FACING_SOUTH,TALK_FACING_KEEP,0},
   {SCENE_TABLE_END},
 };
-static const struct ActorTemplate sObservatorySummitActors[]={{SCENE_TABLE_END}};
+static const struct ActorTemplate sObservatorySummitActors[]={
+  {SPRITE_TLA_GAROH_VILLAGER,FLAG_OBSERVATORY_FIGURES_SEEN,MOVEMENT_TYPE_STAND,PIXELS(296),0,PIXELS(168),FACING_NORTH,TALK_FACING_KEEP,0},
+  {SPRITE_YOUNG_WOMAN_IN_GREEN,FLAG_OBSERVATORY_FIGURES_SEEN,MOVEMENT_TYPE_STAND,PIXELS(-64),0,PIXELS(-64),FACING_SOUTH,TALK_FACING_KEEP,0},
+  {SCENE_TABLE_END},
+};
+static const struct ActorTemplate sObservatoryNoActors[]={{SCENE_TABLE_END}};
 static void Observatory_ReadStarChart(void) {
   Event_Start();
   FieldMessage_Show(MsgObservatoryStarChart,1);
@@ -462,6 +472,9 @@ static const struct Trigger sObservatoryHallTriggers[]={
   {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
   {TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_OBSERVATORY_ALIGNED),2},
   {TRIGGER_TALK,ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,MSGNO(MsgObservatoryLensHint)},
+  {TRIGGER_TALK,ACTOR_FIRST_PLACED+3,CONDITION_ALWAYS,MSGNO(MsgObservatoryClueWest)},
+  {TRIGGER_TALK,ACTOR_FIRST_PLACED+4,CONDITION_ALWAYS,MSGNO(MsgObservatoryClueEast)},
+  {TRIGGER_TALK,ACTOR_FIRST_PLACED+5,CONDITION_ALWAYS,MSGNO(MsgObservatoryClueSouth)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(Observatory_ReadStarChart)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(Observatory_RelayHint)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),52,IF_FLAG_SET(FLAG_OBSERVATORY_ARCHIVE_OPEN),EVENT(Observatory_ArchiveLight)},
@@ -488,6 +501,7 @@ static const struct Trigger sObservatoryAscentTriggers[]={
 static const struct Trigger sObservatorySummitTriggers[]={
   {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),58,CONDITION_ALWAYS,EVENT(Observatory_LookThroughTelescope)},
+  {TRIGGER_STEP,OBS_FIGURES_STEP,FLAG_OBSERVATORY_FIGURES_SEEN,EVENT(Observatory_SeeFigures)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(Observatory_ReadSummitRecord)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),101,FLAG_OBSERVATORY_GUARD_WON,EVENT(Observatory_Guardian)},
   {EXAMINE_TRIGGER(EXAMINE_CHEST),101,FLAG_OBSERVATORY_REWARD,FIND_ITEM(ITEM_ASTRAL_CIRCLET)},

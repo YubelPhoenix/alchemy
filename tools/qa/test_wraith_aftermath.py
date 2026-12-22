@@ -15,7 +15,7 @@ enum {'''+','.join(messages)+''',MSG_COUNT};
 enum {ACTOR_IVAN,ACTOR_GARET,ACTOR_MIA,ACTOR_PARTY_LEADER,ACTOR_RITUAL_KARIS};
 enum {FLAG_RIFT_WRAITH_GLIMPSED,FLAG_RIFT_WRAITH_APPROACHED,
       FLAG_DARK_RIFT_KARIS_BEATEN,FLAG_DARK_RIFT_RITUAL_SEEN,
-      FLAG_BLACKMERE_WRAITH_SEEN};
+      FLAG_BLACKMERE_WRAITH_SEEN,FLAG_OBSERVATORY_FIGURES_SEEN};
 enum {UMBRAL_RITUAL_CHEST=100};
 static int flags,stage,last,answers;
 static void Event_Start(void){assert(stage==0);stage=1;}
@@ -36,7 +36,7 @@ static void UmbralRift_FlickerOut(int a,int b){
 }
 static void UmbralRift_Say(int m,int a){
     int expected=(flags&2)?MsgRiftWraithIvanAge:
-                 (flags&16)?MsgRiftWraithIvanLake:
+                 (flags&48)?MsgRiftWraithIvanSeen:
                  (flags&1)?MsgRiftWraithIvanAfter:MsgDarkRiftKaris018;
     assert(stage==4 && GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN));
     if(m==MsgDarkRiftKaris017)assert(a==ACTOR_GARET);
@@ -56,7 +56,7 @@ static void UmbralRift_Say(int m,int a){
 '''+body+'''
 int main(void){
     int mask;
-    for(mask=0;mask<32;mask++){
+    for(mask=0;mask<64;mask++){
         if(mask&12)continue; /* set by the scene itself */
         flags=mask;stage=answers=0;last=-1;
         UmbralRift_KarisAftermath();

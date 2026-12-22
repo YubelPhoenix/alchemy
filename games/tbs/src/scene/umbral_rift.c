@@ -1557,9 +1557,10 @@ static void UmbralRift_KarisAftermath(void) {
   // Only the spoken Maze encounter gives Ivan her exact words.
   if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED))
     UmbralRift_Say(MsgRiftWraithIvanAge, ACTOR_IVAN);
-  // He cannot say "never" of the woman he saw standing on the lake.
-  else if (GameFlag_Get(FLAG_BLACKMERE_WRAITH_SEEN))
-    UmbralRift_Say(MsgRiftWraithIvanLake, ACTOR_IVAN);
+  // He cannot say "never" of the woman he saw on the lake or at the Observatory.
+  else if (GameFlag_Get(FLAG_BLACKMERE_WRAITH_SEEN) ||
+           GameFlag_Get(FLAG_OBSERVATORY_FIGURES_SEEN))
+    UmbralRift_Say(MsgRiftWraithIvanSeen, ACTOR_IVAN);
   else
     UmbralRift_Say(GameFlag_Get(FLAG_RIFT_WRAITH_GLIMPSED) ?
                    MsgRiftWraithIvanAfter : MsgDarkRiftKaris018, ACTOR_IVAN);

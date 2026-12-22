@@ -69614,7 +69614,7 @@ msgstr "A stair lies beneath\nthe broken stone.\nEnter the ruins?{end_now}"
 
 msgctxt "MsgObservatoryLensHint"
 msgid "13020"
-msgstr "Move the west counterweight\neast into the etched ring.{page_break}Stand south of the pillar\nin the northeast chamber.\nUse Force along its guide.{page_break}In the southeast chamber,\nstand at the lens ring\nand cast Reveal.{end_wait}"
+msgstr "Three lenses sleep in this\nhall. Wake them all, and\nthe way up will open.{end_wait}"
 
 msgctxt "MsgObservatoryLensSet"
 msgid "13021"
@@ -73702,9 +73702,9 @@ msgctxt "MsgMercyDoor"
 msgid "14034"
 msgstr "The sick are sleeping.\nBest not to wake them.{end_wait}"
 
-msgctxt "MsgRiftWraithIvanLake"
+msgctxt "MsgRiftWraithIvanSeen"
 msgid "14035"
-msgstr "I saw her once, standing\non the lake at Blackmere.{page_break}But the way she\nlooked at me...{end_wait}"
+msgstr "I've seen her before, but\nonly from far away, and\nonly for a moment.{page_break}But the way she\nlooked at me...{end_wait}"
 
 msgctxt "MsgAtroposPurposeGaret"
 msgid "14036"
@@ -73725,3 +73725,39 @@ msgstr "The telescope was left\naimed at something.\nLook through it?{end_now}"
 msgctxt "MsgObservatoryTelescopeFog"
 msgid "14040"
 msgstr "Fog lies far out on the\nsea. The wind blows, yet\nit stays where it is.{page_break}Could Lemuria be hidden\nsomewhere inside?{end_wait}"
+
+msgctxt "MsgObservatoryFigureGaret"
+msgid "14041"
+msgstr "Hey! Who was that?{end_wait}"
+
+msgctxt "MsgObservatoryFigureMia"
+msgid "14042"
+msgstr "She's gone... But there's\nno other way down.{end_wait}"
+
+msgctxt "MsgObservatoryFigureIvan"
+msgid "14043"
+msgstr "Wait. There's someone else.\nOver by the chart.{end_wait}"
+
+msgctxt "MsgObservatoryFigureIvanLake"
+msgid "14044"
+msgstr "Wait. It's her. The woman\nfrom the lake.{end_wait}"
+
+msgctxt "MsgObservatoryFigureNobody"
+msgid "14045"
+msgstr "{actor_name:3}? There's nobody\nthere.{end_wait}"
+
+msgctxt "MsgObservatoryFigureSad"
+msgid "14046"
+msgstr "...She looked so sad.{end_wait}"
+
+msgctxt "MsgObservatoryClueWest"
+msgid "14047"
+msgstr "The weight belongs in its\nring, one step toward\nthe sunrise.{end_wait}"
+
+msgctxt "MsgObservatoryClueEast"
+msgid "14048"
+msgstr "This lens will not be\npulled. Drive it north,\nas wind drives a sail.{end_wait}"
+
+msgctxt "MsgObservatoryClueSouth"
+msgid "14049"
+msgstr "Some light is hidden from\nthe eye. Stand within the\nring, and lay it bare.{end_wait}"

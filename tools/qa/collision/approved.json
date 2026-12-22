@@ -159,10 +159,9 @@
   "reviewed": []
  },
  "ObservatorySummit": {
-  "map_sha256": "8802c473e428717b1b577cb775fe2b2ffcff4fec2d513df248811f19cbdc26d7",
+  "map_sha256": "3e3b0865a73411fdacf06141c7b038ef46715063d2196cb2389a1cf2494eee07",
   "reason": "Grid rows 12-13 under the tower are its upper floors, drawn two and four squares north; at ground height the art is the tower's own face. (11,10) is the telescope's barrel. Read by eye 2026-12-22.",
   "reviewed": [
-   "phantom 11,10",
    "phantom 13,12",
    "phantom 17,10",
    "phantom 17,12"
