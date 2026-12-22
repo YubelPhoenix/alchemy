@@ -24,7 +24,7 @@
 #include "blackmere_theft.h"
 #include "eventforge_walk.h"
 #define GAOL_IS(n) (gSaveBlock.sceneId == (s32)&SceneId_##n)
-struct GaolStrip { s32 x,y,width,dx,dy; };
+struct GaolStrip { s16 x,y,width,dx,dy; }; /* cells; this overlay holds 176 of them */
 #include "gaol_strips.inc"
 #include "blackmere_ration_strips.inc"
 #include "blackmere_light_strips.inc"
