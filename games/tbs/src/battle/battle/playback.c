@@ -360,6 +360,8 @@ void BattlePlayback_Run(void) {
             kind--;
             if (kind < 0)
               kind = 0;
+            else if (kind == 3)
+              kind = 4; // no roar comes before the woman's cry
             Sound_PlaySongFar(SE_ENEMY_CRY + kind);
           }
           events->timer = FELLED_FLASH;

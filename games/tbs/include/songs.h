@@ -428,8 +428,9 @@
 /// An enemy falling, for defeat-sound kind 3, the Mimic's; also the Kraken
 /// rising as the party leaps into its battle on the Tolbi-bound ship.
 #define SE_MONSTER_ROAR 149
-/// Unused: the sound of defeat-sound kind 4, which no row of gBattleSprites
-/// gives.
+/// A woman falling in battle, for defeat-sound kind 4 (Jezera): the same
+/// native voice sample as SE_ENEMY_CRY, eight semitones up and falling.
+#define SE_WOMAN_FALLS 150
 #define SE_UNUSED_DEFEAT_CRY 150
 /// Altmiller Cave's lights growing in, one by one, and a Venus Djinni caught.
 #define SE_LIGHT_APPEAR 151

@@ -311,9 +311,12 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
       WaitFrames(JENNA_PREPARE_FRAMES);
     }
   }
-  // Her normal 19-frame leap ends with a six-frame grounded strike.
-  // Travel during the airborne 13-frame portion, not during the strike.
-  if (atropos && travelDivisor == 19)
+  // Her normal 19-frame leap ends with a six-frame grounded strike, and so
+  // does Jezera's. Travel during the airborne 13-frame portion, not during
+  // the strike, or the attacker slides through it.
+  if ((atropos ||
+       Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA) &&
+      travelDivisor == 19)
     travelDivisor = 13;
   speed = Iwram_Sqrt(cellX * cellX + cellZ * cellZ);
   if (swordLeap && travelDivisor >= 4) {

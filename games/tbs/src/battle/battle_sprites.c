@@ -1170,7 +1170,8 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
     // Enemy id 200: Jezera unveiled, the author-approved R594 battle art.
     {
         .animation = SPRITE_JEZERA_BATTLE,
-        .attackHop = 6,
+        .defeatSound = 4, // a woman's fall: SE_WOMAN_FALLS, not the men's
+        .attackHop = 4, // up and down in the 13 frames she travels
         .effectHeight = 42,
     },
     // Enemy id 201: early Nythera receiver guardian, existing statue presentation.

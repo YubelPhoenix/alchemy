@@ -69,7 +69,9 @@ class FacilityBoundary(unittest.TestCase):
             self.assertEqual(m.cell(x,z+1)['behavior'],0)
             self.assertTrue(sim.edge(m,x,z+1,'N',False))
             self.assertFalse(sim.edge(m,x-1,z,'E',False))
-            self.assertFalse(sim.edge(m,x+1,z,'W',False))
+            if event != 6: self.assertFalse(sim.edge(m,x+1,z,'W',False))
+        # The meeting house has a double door: both leaves are the same event, and neither is entered sideways from outside.
+        self.assertEqual(m.cell(7,15)['behavior'],6); self.assertFalse(sim.edge(m,8,15,'W',False))
 
     def test_nythera_dry_bank_and_projected_tile(self):
         m = load('FabMoonlightVillage')
