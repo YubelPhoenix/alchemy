@@ -28,3 +28,38 @@ Mournhollow, Veilrest, Blackmere, the Gaol, the Ossuary, Dunrath, Caer Vareth, N
 
 ## Not read again here
 The Umbral Rift's own rooms, Another Vale, and the scenes added to the original game's towns.
+
+# The main road: Vale to Venus Lighthouse, with the added characters
+
+Read the same day, in the order the player meets it (the author: "from Vale to Venus, include new story and characters"). About 1,500 added lines. The original
+plot itself is not judged here.
+
+**Where the added story sits (added lines).** Vale 11, Sol Sanctum 1, Vault about 22, Bilibin 92, Kolima and Tret 48, Imil 30, Mercury Lighthouse 9, Fuchin 24, Mogall 35,
+Xian 80, Altin 126, Lama Temple 0, Lamakan 30, Kalay 233, docks and ship 111, Altmiller 7 (puzzle hints only), Lunpa 8, Tolbi 156, Gondowan 18, Suhalla 195, Lalivero 258,
+Venus Lighthouse about 52, nearly all of it outside its door. Little until Bilibin, a flood from Kalay on, silence at the summit.
+
+## The characters
+| Who | Judgement |
+|---|---|
+| Aja | The best arc: a letter in Bilibin, a clerk's job in Kalay, a man's home at the docks, the route records in Tolbi, a captain's seal in Suhalla, his death in Lalivero, and the men who refuse her |
+| Ash Jenna | Strong. The letter, the cave, the false message in Tolbi, the burned medicine, "and hear nothing" |
+| Kegare | Strong end. Her middle repeats: Mogall, Xian, Altin and Lamakan all say "I can wear her face" |
+| Heart and `???` | Frightening together, but their search goes nowhere: the trace under Kalay's hill, the marked fragment and the sketch are never explained |
+| Sarah | Warm, but she stands still. From Kalay to Lalivero most of her scenes are reports for her list. After Venus she says both that she will go to sea (12790) and that she will go back to Xian (13954) |
+| The burgundy-cloaked woman | Works: short, odd, consistent |
+| Isaac, Garet, Ivan, Mia | Mia has the most (Kegare, Alex). Garet and Ivan have almost nothing of their own; nobody in the party ever disagrees for long |
+
+## The five weak points, worst first
+1. **The summit is empty.** Every added thread ends in Lalivero after Venus, or outside the lighthouse door. Inside, nothing we added is at stake.
+2. **Nothing prepares Nereth.** No sign of cracks between worlds on the main road, though the Kalay fragment is the ready-made clue.
+3. **Garet and Ivan.** No choice, fear or loss of their own in the added story.
+4. **Too many errands in the middle.** Kalay, the docks and Suhalla carry dozens of messages, copies and receipts that sound alike and hide the good scenes.
+5. **The quiet stretches.** Vale to Vault, Lama Temple, Altmiller and Lunpa.
+
+## Proposed
+1. On the way up Venus Lighthouse, one scene each for Ash Jenna and Sarah, before the original summit, which is not touched.
+2. The Kalay fragment is violet crystal from the seal: Heart's trace was a crack closing. Small signs at Imil, Altin and Tolbi (a hum, a cold well, a star out of
+   place), so the second coffin and the Endless Stair answer a question the player already has.
+3. Garet: the family he left in Vale and his fear of not being needed. Ivan: what he hears when he reads minds, with Hama at the Lama Temple.
+4. Merge or drop the weakest errands. Rewards stay; saves stay safe.
+5. One short scene each for Vale, Altmiller and Lunpa.
