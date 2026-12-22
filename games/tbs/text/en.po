@@ -73761,3 +73761,23 @@ msgstr "This lens will not be\npulled. Drive it north,\nas wind drives a sail.{e
 msgctxt "MsgObservatoryClueSouth"
 msgid "14049"
 msgstr "Some light is hidden from\nthe eye. Stand within the\nring, and lay it bare.{end_wait}"
+
+msgctxt "MsgVeylanRoofLook"
+msgid "14050"
+msgstr "You keep looking up.\nYou've never seen the\ncrystal roof before?{end_wait}"
+
+msgctxt "MsgVeylanRoofSky"
+msgid "14051"
+msgstr "It brightens and it dims.\nWe call that our day\nand our night.{page_break}Those far lights in it\nare our stars.{page_break}When the roof runs cold,\nwinter comes.{end_wait}"
+
+msgctxt "MsgLaliveroSignTremor"
+msgid "14052"
+msgstr "The ground shook again\nlast night.{page_break}It didn't come from the\nlighthouse. It came from\nunder the east road.{end_wait}"
+
+msgctxt "MsgLaliveroSignWell"
+msgid "14053"
+msgstr "Our well water went cold.\nIt hurts my teeth.{page_break}Mother says it has never\ndone that before.{end_wait}"
+
+msgctxt "MsgLaliveroSignMissing"
+msgid "14054"
+msgstr "The east road is open,\nbut be careful.{page_break}Three people went that\nway for firewood. We\nfound only their cart.{end_wait}"

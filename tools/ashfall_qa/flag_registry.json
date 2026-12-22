@@ -1911,6 +1911,11 @@
    "name": "FLAG_MOURNHOLLOW_REUNITED",
    "owner": "GPT",
    "state": "registered"
+  },
+  "0xc07": {
+   "name": "FLAG_VEYLAN_ROOF_EXPLAINED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

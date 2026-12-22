@@ -40,3 +40,8 @@ static void Mercy_Say(int a,int i){(void)a;puts(n[i]);}static int PartyInventory
     with tempfile.TemporaryDirectory() as td:
         p = Path(td)/'t.c'; p.write_text(src); subprocess.run(['cc', '-std=gnu99', '-Wall', '-Werror', str(p), '-o', td+'/t'], check=True); r = subprocess.run([td+'/t'], capture_output=True, text=True, check=True).stdout.split()
     offer = 'MsgVeylanMedicalMainlandOffer'; assert r == ['MsgMercySailor', 'MsgVeylanDispatchMainland', 'MsgMercySailor', offer]+(['MsgVeylanMedicalMainlandLoaded', '-', '1'] if ok else ['MsgVeylanMedicalMainlandFull', '-', offer, 'MsgVeylanMedicalMainlandFull', '0'])
+def test_signs_and_the_sky():
+    after = LAL[LAL.index('gLaliveroTriggersAfterLighthouse[]'):]
+    for sign, usual in (('Tremor', 'WhereCouldActorBeNowIm'), ('Well', 'IfYouDefeatedThatEvilBunch')): assert after.index(f'IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), MSGNO(MsgLaliveroSign{sign})') < after.index(f'MSGNO(MsgLalivero{usual})')
+    b = fn(LAL, 'static void Lalivero_EastSoldierAfterVenus(void) {'); assert b.index('FLAG_IODEM_FAREWELL_SEEN') < b.index('MsgLaliveroSignMissing')
+    w = fn(NR, 'static void Northroad_TalkVeylanWorker(void) {'); assert w.index('!GameFlag_Get(FLAG_VEYLAN_ROOF_EXPLAINED)') < w.index('MsgVeylanRoofSky') < w.index('GameFlag_Set(FLAG_VEYLAN_ROOF_EXPLAINED)') < w.index('} else if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED))')

@@ -3777,3 +3777,5 @@
 /* R664: the two figures on the Observatory's summit have been seen and are
  * gone. Never gates anything. */
 #define FLAG_OBSERVATORY_FIGURES_SEEN 0xc06
+/// Port Veylan: the old man has told the party about the crystal roof.
+#define FLAG_VEYLAN_ROOF_EXPLAINED 0xc07

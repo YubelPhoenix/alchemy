@@ -394,7 +394,12 @@ static void Northroad_TalkVeylanNetmaker(void) {
 /* Handwritten follow-through to the generated register quest. No reward or travel gate. */
 static void Northroad_TalkVeylanWorker(void) {
     Event_Start();
-    if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED)) {
+    /* The first talk explains Nereth's sky; his own business comes next time. */
+    if (!GameFlag_Get(FLAG_VEYLAN_ROOF_EXPLAINED)) {
+        QuestVeylanRegister_Say(10, MsgVeylanRoofLook);
+        QuestVeylanRegister_Say(10, MsgVeylanRoofSky);
+        GameFlag_Set(FLAG_VEYLAN_ROOF_EXPLAINED);
+    } else if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED)) {
         QuestVeylanRegister_Say(10, MsgVeylanLodgingWorker);
     } else if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
         QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeThanks);

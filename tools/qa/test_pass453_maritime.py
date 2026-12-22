@@ -13,9 +13,9 @@ class Pass453(unittest.TestCase):
   contexts=sorted(set(re.findall(r'Msg\w+',body)))
   run_c('''#include <assert.h>
 #include <string.h>
-enum {FLAG_VEYLAN_REGISTER_REWARDED=1, FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED, FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED};
+enum {FLAG_VEYLAN_REGISTER_REWARDED=1, FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED, FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED, FLAG_VEYLAN_ROOF_EXPLAINED};
 enum {'''+','.join(contexts)+'''};
-static int flags[4],answer,log[8],n,active;
+static int flags[5],answer,log[8],n,active;
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){assert(active);flags[f]=1;}
 static void Event_Start(void){assert(!active);active=1;n=0;}
@@ -24,6 +24,7 @@ static void QuestVeylanRegister_Say(int actor,int m){assert(active&&(actor==9||a
 static int QuestVeylanRegister_Ask(int actor,int m){assert(actor==10&&m==MsgVeylanFamilyNoticeOffer&&active);log[n++]=m;return answer;}
 '''+body+'''
 int main(void){
+ Northroad_TalkVeylanWorker();assert(n==2&&log[0]==MsgVeylanRoofLook&&log[1]==MsgVeylanRoofSky&&flags[4]&&!flags[2]);
  Northroad_TalkVeylanWorker();assert(n==1&&log[0]==MsgVeylanLodgingWorker&&!flags[2]&&!flags[3]);
  Northroad_TalkVeylanResident();assert(n==1&&log[0]==MsgVeylanFirstResident&&!flags[3]);
  flags[1]=1;Northroad_TalkVeylanResident();assert(log[0]==MsgVeylanFirstResident&&!flags[3]);

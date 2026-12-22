@@ -27,7 +27,7 @@ question without changing a line; reveal it later, in Namaris or at the Broken P
 Atropos supplies the lives the drills run on. The Wraith has watched one world end and knows what breaking the seal does; she may warn, never explain.
 
 **What it does above.** His openings are the cause of the convergence (current canon, section 2). So Nereth is not a side story: it explains the Rift and the
-people who came through. Sarah comes down after a rumour of a missing girl. Signs above, still to be written: tremors, cold wells, missing people near Lalivero.
+people who came through. Sarah comes down after a rumour of a missing girl. Signs above, in Lalivero after Iodem's farewell: tremors, a cold well, missing people (14052-14054).
 
 ## 36 places
 Open ground on the design map, against Varethia: Namaris 109%, Hollow Lands, Obsidian Expanse and Drowned Reach about half each, Zealandia a fifth.
@@ -72,7 +72,7 @@ Read against the shipped dialogue after today's decisions. Automatic checks: no 
 
 **Light and seasons.** Eldermere and Caer Vareth speak of spring, winter, harvest, fresh fruit, dusk and "the night the stars changed" (13294-13341), and Port Veylan
 of dawn and dusk, though Nereth has no sun. Rule: the crystal roof is their sky. It brightens and dims, which they call day and night; its cold part of the year is
-winter; its lights are their stars. The lower world is already drawn with a roof that breathes. One line in Port Veylan must tell the player so. Not written yet.
+winter; its lights are their stars. The lower world is already drawn with a roof that breathes. The old man on Port Veylan's quay tells the player so on first talk (14050-14051).
 
 **One town in two worlds (fixed, R664).** The relief boat once offered in Lalivero sailed the surface sea to Port Veylan, which is also in Nereth. The boat, its offer and the
 surface icon are gone. A save that held the boat is set down safely east of Lalivero. Port Veylan's dispatch and medicine errands now go to Harbour Mercy, below.

@@ -423,6 +423,9 @@ static void Lalivero_EastSoldierAfterVenus(void) {
       Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardLaliveroOrderCopyRepeat);
     }
   }
+  /* Signs of what is happening below, once the east road is open. */
+  if (GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN))
+    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgLaliveroSignMissing);
   Event_End();
 }
 
@@ -2727,12 +2730,14 @@ struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 0x400 | ACTOR_WHARF_GUARD, FLAG_LALIVERO_WHARF_OPEN, EVENT(Lalivero_WharfGuardLetsPartyThrough) },
     { TRIGGER_TALK, ACTOR_WEST_SOLDIER, CONDITION_ALWAYS, EVENT(Lalivero_WestSoldierAfterVenus) },
     { TRIGGER_TALK, ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, EVENT(Lalivero_EastSoldierAfterVenus) },
+    { TRIGGER_TALK, ACTOR_VILLAGER_THEY_TOOK_SHEBA, IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), MSGNO(MsgLaliveroSignTremor) },
     { TRIGGER_TALK, ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, MSGNO(MsgLaliveroWhereCouldActorBeNowIm) },
     { TRIGGER_TALK, ACTOR_WOMAN_OUR_ONLY_HOPE, CONDITION_ALWAYS, EVENT(Lalivero_WomanAsksIfLeaving) },
     { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, EVENT(Lalivero_ResidentAfterVenus) },
     { TRIGGER_TALK, ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, EVENT(Lalivero_WomanAfterVenus) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, EVENT(Lalivero_OldManAfterVenus) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, EVENT(Lalivero_SarahShoreReward) },
+    { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), MSGNO(MsgLaliveroSignWell) },
     { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfYouDefeatedThatEvilBunch) },
     { TRIGGER_TALK, ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroActorJumpedIntoTheOceanFrom) },
     { TRIGGER_TALK, ACTOR_NORTH_EXIT_SIGN, CONDITION_ALWAYS, MSGNO(MsgLaliveroNoTrespassingDangerBeyondThisPoint) },
