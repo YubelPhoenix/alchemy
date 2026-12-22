@@ -26,7 +26,7 @@ static s32 Tower_Presence(s32 here, s32 met) {
   return GameFlag_Get(met) ? met : IF_FLAG_SET(met);
 }
 /* A conversation is a short table of who says what: this overlay has little room left. */
-struct TowerLine { u8 who, wait; u16 message; };
+struct TowerLine { s16 who, wait; s32 message; };
 #define LINES_END {0, 0, 0}
 static void Tower_Speak(s32 who, s32 message, s32 question) {
   s32 speaker = who | SPEAKER_WINDOW_BOTTOM_BAND;
@@ -65,15 +65,15 @@ static void Tower_Open(s32 x, s32 z, s32 who) {
 #define G ACTOR_GARET
 #define V ACTOR_IVAN
 #define M ACTOR_MIA
-static const struct TowerLine sSarahKnown[] = {{S, 0, MsgTowerSarahHoldStill}, {G, 0, MsgTowerGaretSarah}, LINES_END};
-static const struct TowerLine sSarahStranger[] = {{S, 0, MsgTowerSarahHoldStill}, {G, 0, MsgTowerGaretStranger}, LINES_END};
-static const struct TowerLine sSarahHeard[] = {{S, 0, MsgTowerSarahLyingDown}, {S, 0, MsgTowerSarahHeard}, {I, 0, MsgTowerIsaacSheba}, LINES_END};
-static const struct TowerLine sSarahDoor[] = {{S, 24, MsgTowerSarahDoor}, {V, 0, MsgTowerIvanDoor}, LINES_END};
-static const struct TowerLine sSarahTold[] = {{I, 0, MsgTowerIsaacTakeHim}, {S, 0, MsgTowerSarahTold}, LINES_END};
-static const struct TowerLine sSarahDecides[] = {{I, 0, MsgTowerIsaacYours}, {S, 40, MsgTowerSarahDecides}, LINES_END};
-static const struct TowerLine sSarahLast[] = {{S, 0, MsgTowerSarahFirstTime}, {S, 0, MsgTowerSarahDontTell}, {M, 0, MsgTowerMiaPromise}, LINES_END};
-static const struct TowerLine sAshStairs[] = {{A, 30, MsgTowerAshStairs}, {A, 40, MsgTowerAshLate}, {M, 0, MsgTowerMiaWho}, {A, 0, MsgTowerAshEveryone}, {I, 0, MsgTowerIsaacSorry}, LINES_END};
-static const struct TowerLine sAshAnswer[] = {{I, 0, MsgTowerIsaacNobody}, {A, 0, MsgTowerAshSaidThat}, {G, 0, MsgTowerGaretNotAlone}, LINES_END};
+static const struct TowerLine sSarahKnown[] = {{S, 0, MSGNO(MsgTowerSarahHoldStill)}, {G, 0, MSGNO(MsgTowerGaretSarah)}, LINES_END};
+static const struct TowerLine sSarahStranger[] = {{S, 0, MSGNO(MsgTowerSarahHoldStill)}, {G, 0, MSGNO(MsgTowerGaretStranger)}, LINES_END};
+static const struct TowerLine sSarahHeard[] = {{S, 0, MSGNO(MsgTowerSarahLyingDown)}, {S, 0, MSGNO(MsgTowerSarahHeard)}, {I, 0, MSGNO(MsgTowerIsaacSheba)}, LINES_END};
+static const struct TowerLine sSarahDoor[] = {{S, 24, MSGNO(MsgTowerSarahDoor)}, {V, 0, MSGNO(MsgTowerIvanDoor)}, LINES_END};
+static const struct TowerLine sSarahTold[] = {{I, 0, MSGNO(MsgTowerIsaacTakeHim)}, {S, 0, MSGNO(MsgTowerSarahTold)}, LINES_END};
+static const struct TowerLine sSarahDecides[] = {{I, 0, MSGNO(MsgTowerIsaacYours)}, {S, 40, MSGNO(MsgTowerSarahDecides)}, LINES_END};
+static const struct TowerLine sSarahLast[] = {{S, 0, MSGNO(MsgTowerSarahFirstTime)}, {S, 0, MSGNO(MsgTowerSarahDontTell)}, {M, 0, MSGNO(MsgTowerMiaPromise)}, LINES_END};
+static const struct TowerLine sAshStairs[] = {{A, 30, MSGNO(MsgTowerAshStairs)}, {A, 40, MSGNO(MsgTowerAshLate)}, {M, 0, MSGNO(MsgTowerMiaWho)}, {A, 0, MSGNO(MsgTowerAshEveryone)}, {I, 0, MSGNO(MsgTowerIsaacSorry)}, LINES_END};
+static const struct TowerLine sAshAnswer[] = {{I, 0, MSGNO(MsgTowerIsaacNobody)}, {A, 0, MSGNO(MsgTowerAshSaidThat)}, {G, 0, MSGNO(MsgTowerGaretNotAlone)}, LINES_END};
 #undef S
 #undef A
 #undef I
