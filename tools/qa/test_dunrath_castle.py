@@ -46,4 +46,4 @@ def test_old_saves_find_open_floor():
         g = grid(n); W_, H_, f, _ = D.flat(n); r = reach(grid(n, *(('Cell',) if n == 3 else ())), doors(n)[0])
         for x, z in f:
             q = next(((x+a, z+b) for k in range(6) for b in range(k, -k-1, -1) for a in range(-k, k+1) if 0 <= z+b < H and x+a >= 0 and g[z+b][x+a][1] == 0), None); assert q in r, (n, x, z, q)
-    assert C.count('Northroad_DunrathSettle();') == 1
+    assert C.count('Northroad_SettleOldFloor();') == 2

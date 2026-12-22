@@ -778,7 +778,7 @@ static struct Trigger sNorthroadDunrathCitadelF3Triggers[] = {
 /* NorthroadHollowCrownF1 (scene_gen hollow_crown: Map Factory map row 293) */
 static struct SceneEntrance sNorthroadHollowCrownF1Entrances[] = {
 { 1, CONDITION_ALWAYS, 600, 0, 600, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 120, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 120, 0, 120, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadHollowCrownF1Exits[] = {
