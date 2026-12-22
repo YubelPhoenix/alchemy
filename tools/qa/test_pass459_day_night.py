@@ -208,7 +208,7 @@ class DayNight(unittest.TestCase):
               'static struct {s16 returnScene; unsigned battleType,ashfallDayClock;} gSaveBlock;']
         code+=['static char ResourceId_'+name+';' for name in names]
         code+=[fn,'static char *resources[] = {'+', '.join('&ResourceId_'+name for name in names)+'};',
-               'void apply(int id,int world,int type,unsigned clock,u16 *p) {gSaveBlock.returnScene=(s16)(s32)(world==1?&SceneId_WorldMap:world==2?&SceneId_ObservatorySummit:world==3?&SceneId_LowerWorld:&otherScene); gSaveBlock.battleType=type;gSaveBlock.ashfallDayClock=clock;AshfallBattle_ApplyNightPalette((s32)resources[id],p);}']
+               'void apply(int id,int world,int type,unsigned clock,u16 *p) {gSaveBlock.returnScene=(s16)(s32)(world==1?&SceneId_WorldMap:world==2?&SceneId_ObservatoryExterior:world==3?&SceneId_LowerWorld:&otherScene); gSaveBlock.battleType=type;gSaveBlock.ashfallDayClock=clock;AshfallBattle_ApplyNightPalette((s32)resources[id],p);}']
         (p/'selector.c').write_text('\n'.join(code))
         subprocess.run(['cc','-shared','-fPIC','-O2','-Wno-pointer-to-int-cast','-I',str(HEADER.parent),'-I',str(BATTLE.parent),str(p/'selector.c'),'-o',str(p/'selector.so')],check=True)
         lib=ctypes.CDLL(str(p/'selector.so'));lib.apply.argtypes=[ctypes.c_int]*3+[ctypes.c_uint,ctypes.POINTER(ctypes.c_ushort)]

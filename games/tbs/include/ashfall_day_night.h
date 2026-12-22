@@ -9,7 +9,8 @@
 
 /* Exposed dungeon pilot, shared by field and normal battle lighting.
  * SceneId_* are linker symbols; expand only after their declarations.
- * Enclosed caves, lighthouse story arenas and the Observatory hall are excluded.
+ * Enclosed caves, lighthouse story arenas and the Observatory's rooms are excluded;
+ * its summit has a night sky of its own at every hour.
  * Weather/Reveal/scripted palette targets retain ownership in the field. */
 #define ASHFALL_OUTDOOR_DUNGEON(scene) (\
     (scene) == (s16)(s32)&SceneId_KolimaForestEntrance || \
@@ -29,7 +30,6 @@
     (scene) == (s16)(s32)&SceneId_SuhallaGateCheckpoint || \
     (scene) == (s16)(s32)&SceneId_SuhallaGateDew || \
     (scene) == (s16)(s32)&SceneId_AlpineCrossing || \
-    (scene) == (s16)(s32)&SceneId_ObservatorySummit || \
     (scene) == (s16)(s32)&SceneId_ObservatoryExterior || \
     (scene) == (s16)(s32)&SceneId_GomaCaveBridge || \
     (scene) == (s16)(s32)&SceneId_BilibinBarricade || \

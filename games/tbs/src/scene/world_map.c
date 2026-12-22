@@ -934,9 +934,9 @@ static void WorldMap_EnterNorthroad(void) {
   Import_EventSetExitRequest(WORLD_MAP_TO_NORTHROAD);
 }
 
-/* Optional ruin opens after Heart; no change to world terrain or actor count. */
+/* The optional Observatory, past the desert's south way out: open to whoever
+ * has crossed it. No fight stands before it. */
 static void WorldMap_EnterObservatory(void) {
-  if (!GameFlag_Get(FLAG_DARK_HEART_BEATEN)) return;
   WorldMap_EnterOptionalIcon(ACTOR_TO_OBSERVATORY, OBSERVATORY_ICON_X, OBSERVATORY_ICON_Z, WORLD_MAP_TO_OBSERVATORY);
 }
 
@@ -4042,7 +4042,7 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(7856), 0, PIXELS(1736), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_CAVE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(5480), 0, PIXELS(2088), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_WORLD_MAP_OBSERVATORY, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), (s32)gWorldMapAlignToMapScript,
+    { SPRITE_WORLD_MAP_OBSERVATORY, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(OBSERVATORY_ICON_X), 0, PIXELS(OBSERVATORY_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_BLUE_ROOFED_TOWN, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(MOONLIGHT_ICON_X), 0, PIXELS(MOONLIGHT_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },

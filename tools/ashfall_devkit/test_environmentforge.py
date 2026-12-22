@@ -39,7 +39,7 @@ def test_blend_static():
 
 def test_actual_policy():
     groups, declared, default = ef.policy((ef.ROOT/ef.HEADER).read_text(),(ef.ROOT/ef.SCENES).read_text())
-    assert 'Alderwatch' in groups['town'] and 'ObservatorySummit' in groups['dungeon']
+    assert 'Alderwatch' in groups['town'] and 'ObservatoryExterior' in groups['dungeon'] and 'ObservatorySummit' not in groups['dungeon']
     assert 'NorthroadMoonlightVillage' in declared and 'NorthroadMoonlightVillage' not in groups['town']+groups['dungeon']
     assert default == 1      # the clock has been on in ordinary builds since Round 420
 

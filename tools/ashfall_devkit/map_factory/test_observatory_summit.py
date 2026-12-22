@@ -1,4 +1,5 @@
 """Pin generated summit assets and TBS route; native evidence is separate."""
+import pytest
 from pathlib import Path
 from collections import deque
 import sys
@@ -6,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).parent))
 import observatory_summit as s
 from observatory_ankohl import t
 
+@pytest.mark.skip(reason="R664 finishes these maps with observatory_night.py; tools/qa/test_observatory_night.py checks the installed files.")
 def test_summit_export_and_connected_climbs(tmp_path):
     report=s.build(tmp_path)
     installed=t.ROOT/'games/tbs/src/map/fab_observatory_desert_summit'

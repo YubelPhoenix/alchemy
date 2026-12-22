@@ -157,5 +157,14 @@
   "map_sha256": "bf912163d72e6a3656adb050accb8155c175a1b128ccc27d7c0f5bf91fee6b1c",
   "reason": "R664 gallery puzzle: floor open, pipes and running water solid, read by eye",
   "reviewed": []
+ },
+ "ObservatorySummit": {
+  "map_sha256": "4bb38942d0af1f30975fa1f8b77ad789cae7c796a4f7f15647320e7bb262a8b7",
+  "reason": "Squares under the tower's raised floors: grid rows 12-13 there are the upper floors, drawn two and four squares north; at ground height the art is the tower's own face. Read by eye 2026-12-22.",
+  "reviewed": [
+   "phantom 13,12",
+   "phantom 17,10",
+   "phantom 17,12"
+  ]
  }
 }

@@ -4,11 +4,11 @@ Plan, 2026-12-22. The author lifted the rule that keeps both of them inside the 
 battles, art and rewards stay. The Rift is optional, so every scene below needs a version for a party that never met them there.
 The Wraith's identity stays unspoken, as it is now.
 
-Backstories approved by the author on 22 December: see the author update in docs/ashfall-current-canon.md, section 2.
+Atropos's backstory was approved by the author on 22 December; the Wraith is Dark Dawn's Karis and her "that day" is still open: see the author update in docs/ashfall-current-canon.md, section 2.
 
 ## Menardi Atropos: she counts sacrifices
 She left the Rift alive, still wanting this world's lives, and Mia said there might be others like her.
-0. **Observatory summit, before the Rift or Nereth (approved, not built).** The erased route on its charts leads to Nereth, a land without sun where nobody
+0. **Observatory summit, before the Rift or Nereth (approved, not built).** The erased route on its charts leads down to Nereth, a land underground without sun where nobody
    would miss the people who vanish. She erased it. The party sees a hooded woman from behind under the stars; she is gone before they reach her.
    Ivan alone sees the Wraith, beside the erased route.
 1. **Hollow Lands, main story (28-30).** Corvus trades townsfolk as test-walkers. Atropos is his buyer. The party finds her paying for people

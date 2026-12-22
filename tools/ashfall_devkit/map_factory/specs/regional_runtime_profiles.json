@@ -53,7 +53,7 @@
     {
       "scene": "ObservatorySummit",
       "map": "Field_FabObservatoryDesertSummit",
-      "lighting": "cycle",
+      "lighting": "authored",
       "group": "observatory",
       "tasks": [
         "Observatory_UpdateHeat"

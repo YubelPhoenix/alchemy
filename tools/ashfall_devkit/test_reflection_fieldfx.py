@@ -29,9 +29,9 @@ def test_clip_flips_and_preserves_receiver_boundary():
     o=reflection.clip_reflection(s,m,(1,1));assert o.getpixel((1,2))==(255,0,0,255);assert o.getpixel((2,1))[3]==0
 
 def test_sand_mask_exact_installed_header(tmp_path):
-    p=plan('observatory_footprints.json');r=fieldfx.author(p,tmp_path/'sand');assert r['eligible_cells']==70
+    p=plan('observatory_footprints.json');r=fieldfx.author(p,tmp_path/'sand');assert r['eligible_cells']==71
     assert (tmp_path/'sand/observatory_footprint_sand.inc').read_bytes()==(base.m.ROOT/'games/tbs/src/scene/observatory_footprint_sand.inc').read_bytes()
-    s=base.m.Source.get(p['map']);assert r['rows'][32]&(1<<18);assert not r['rows'][18];assert not r['rows'][30]&(1<<12)
+    s=base.m.Source.get(p['map']);assert r['rows'][32]&(1<<18);assert not r['rows'][18];assert r['rows'][30]&(1<<12)
     for y,row in enumerate(r['rows']):
         for x in range(s.W):
             if row>>x&1:assert s.cell(0,x,y)[1:]==(0,0) and s.cell(0,x,y)[0]&4095 in p['sand_metatiles']
@@ -51,7 +51,7 @@ def test_stable_receiver_mask_is_conservative():
 
 
 def test_dust_authoring_exact_and_capacity_guard(tmp_path):
-    p=plan('observatory_dust.json');r=fieldfx.author(p,tmp_path/'dust');assert r['eligible_cells']==70
+    p=plan('observatory_dust.json');r=fieldfx.author(p,tmp_path/'dust');assert r['eligible_cells']==71
     assert r['dust']['maximum_live']==1 and r['dust']['minimum_free_actors']==8
     assert (tmp_path/'dust/observatory_dust.inc').read_bytes()==(base.m.ROOT/'games/tbs/src/scene/observatory_dust.inc').read_bytes()
     p['dust']['maximum_live']=2

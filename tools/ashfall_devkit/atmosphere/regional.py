@@ -16,7 +16,7 @@ BINDINGS = {
     'ObservatoryExterior': ('Field_FabObservatoryExterior','cycle','observatory',('Observatory_UpdateFootprints',)),
     'ObservatoryHall': ('Field_FabObservatoryDesertHall','authored','observatory',('Observatory_UpdateMotes','Observatory_UpdatePulse')),
     'ObservatoryAscent': ('Field_FabObservatoryAscent','authored','observatory',()),
-    'ObservatorySummit': ('Field_FabObservatoryDesertSummit','cycle','observatory',('Observatory_UpdateHeat',)),
+    'ObservatorySummit': ('Field_FabObservatoryDesertSummit','authored','observatory',('Observatory_UpdateHeat',)),
 }
 for i in (1,2,4,5,6,7,8,9):
     BINDINGS[f'NorthroadCaerVarethIn{i:02}']=(f'Field_FabCaerVarethIn{i:02}','authored','capital',())

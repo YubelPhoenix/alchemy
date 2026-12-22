@@ -21,7 +21,7 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - **Forbidden Sanctum**: Clear design, but flat and bare.
 - **Rift: Nexus, Crossbone**: Tiny pasted buildings look like mistakes.
 - **Kalay: first cavern**: A flat box, unlike the good caves after it.
-- **Observatory summit**: Harsh yellow, seam in the sky, tiny walkable ledge.
+- **Observatory summit**: Harsh yellow, seam in the sky, tiny walkable ledge. Rebuilt in R664 as a starry night, with the stairs and the approach (observatory_night.py).
 
 ## Repair
 - **Alderwatch**: Looks right. Collision only.

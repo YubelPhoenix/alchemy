@@ -4,11 +4,11 @@ from atmosphere.lighting_coverage import ROOT, HEADER, SCENES, policies, compile
 
 def test_source_bound_matrix():
     m=compile_matrix()
-    assert m['registered_count']==68 and m['targeted_count']==5
+    assert m['registered_count']==67 and m['targeted_count']==5
     assert set(m['source_registered'].values())=={'town','dungeon'}
     assert {r['id'] for r in m['routes']}=={'mournhollow','veilrest','forsaken-parish','eldermere','blackmere'}
     assert all(r['interior'] not in m['source_registered'] for r in m['routes'])
-    assert len(m['outside_this_matrix'])==63
+    assert len(m['outside_this_matrix'])==62
     assert m['native_status']=='not_run'
 
 

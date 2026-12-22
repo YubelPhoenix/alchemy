@@ -30,7 +30,7 @@ static const u32 sObservatoryFootprintSand[36] = {
   0x001f0000UL,
   0x001fe600UL,
   0x001fbf00UL,
-  0x001fee00UL,
+  0x001ffe00UL,
   0x001f7e00UL,
   0x001ffc00UL,
   0x0039ee00UL,

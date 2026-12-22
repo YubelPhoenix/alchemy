@@ -27,10 +27,10 @@ def test_original_icon_registered_in_every_bank():
     assert 'SPRITE_WORLD_MAP_OBSERVATORY = 0x62' in (ROOT / 'games/tbs/include/sprite_ids.h').read_text()
 
 
-def test_heart_gate_and_reciprocal_exit():
+def test_open_icon_and_reciprocal_exit():
     s = (ROOT / 'games/tbs/src/scene/world_map.c').read_text()
-    assert 'SPRITE_WORLD_MAP_OBSERVATORY, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN)' in s
-    assert 'if (!GameFlag_Get(FLAG_DARK_HEART_BEATEN)) return;' in s.split('static void WorldMap_EnterObservatory(void) {',1)[1].split('}',1)[0]
+    assert 'SPRITE_WORLD_MAP_OBSERVATORY, CONDITION_ALWAYS,' in s                          # the author, 2026-12-22: not locked to Heart
+    assert 'HEART' not in s.split('static void WorldMap_EnterObservatory(void) {',1)[1].split('}',1)[0]
     assert 'WORLD_MAP_FROM_OBSERVATORY, CONDITION_ALWAYS, OBSERVATORY_RETURN_X, 0, OBSERVATORY_RETURN_Z, FACING_WEST' in s
     assert 'SCENE_EXIT(WORLD_MAP_TO_OBSERVATORY, ObservatoryExterior, 1)' in s
     for macro, v in [('ICON_X',5528),('ICON_Z',3260),('RETURN_X',5480),('RETURN_Z',3288)]:

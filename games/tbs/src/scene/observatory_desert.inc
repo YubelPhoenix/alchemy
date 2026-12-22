@@ -175,6 +175,7 @@ static void Observatory_Guardian(void) {
 }
 /* Keep prior summit saves safe after replacing the flat deck. Retain the
  * scene ID, reward flags and any valid new terrace position. */
+#include "observatory_summit_floor.inc"
 static void Observatory_RestoreSummitPosition(void) {
   struct Actor *leader;
   s32 x,z,height;
@@ -184,9 +185,11 @@ static void Observatory_RestoreSummitPosition(void) {
   if (!leader) return;
   x=leader->x.part.pixel/16; z=leader->z.part.pixel/16;
   height=leader->y.part.pixel;
-  if ((z==12 && x>=13 && x<=17 && height==64) ||
-      (z==13 && x>=14 && x<=17 && height==32) ||
-      (z>=14 && z<=15 && x>=11 && x<=19 && height==0)) return;
+  if ((z==12 && x>=14 && x<=16 && height==64) ||
+      (z==11 && (x==14 || x==16) && height==64) ||
+      (z==13 && x>=13 && x<=17 && height==32) ||
+      (z>=0 && z<24 && x>=0 && x<32 && height==0 &&
+       (sObservatorySummitTerrace[z]>>x&1))) return;
   Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(248),PIXELS(200));
   leader->y.fixed=PIXELS(64);
   leader->groundHeight=PIXELS(64);
@@ -332,6 +335,17 @@ static void Observatory_UpdatePulse(void) {
 static void Observatory_Initialize(void) {
   if (gSaveBlock.sceneId==(s32)&SceneId_ObservatoryAscent &&
       GameFlag_Get(FLAG_OBSERVATORY_ARCHIVE_OPEN)) Observatory_OpenMaintenance();
+  if (gSaveBlock.sceneId==(s32)&SceneId_ObservatoryAscent &&
+      GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+    struct Actor *leader=Actor_GetById(ACTOR_PARTY_LEADER);
+    /* The raised floor's back rows are drawn on the wall and behind the
+     * window light, and are now closed: stand one row before them. */
+    if (leader && leader->y.part.pixel==32 && leader->z.part.pixel<128 &&
+        /* both rooms, 14 squares apart, are open only between the windows */
+        (leader->x.part.pixel/16%14<9 || leader->x.part.pixel/16%14>11 ||
+         (leader->z.part.pixel<112 && leader->x.part.pixel>=304)))
+      Actor_SetPosition(ACTOR_PARTY_LEADER,leader->x.fixed,PIXELS(136));
+  }
   if (gSaveBlock.sceneId==(s32)&SceneId_ObservatorySummit) {
     sObservatoryHeatPhase=sObservatoryHeatCue=0;
     ATMOSPHERE_REGISTER_ObservatorySummit();
@@ -349,13 +363,13 @@ static void Observatory_Initialize(void) {
        * a regression test checks every cell against the installed map. */
       static const unsigned long floor[36]={
         0x00000000ul, 0x00000000ul, 0x00000000ul, 0x00000000ul,
-        0x00000100ul, 0x000007f0ul, 0x000003f8ul, 0x00000008ul,
+        0x00000100ul, 0x000007f0ul, 0x000007f8ul, 0x00000008ul,
         0x00000008ul, 0x3800000cul, 0x7800031eul, 0x7c0007fcul,
-        0x3c0007e0ul, 0x1e000fc0ul, 0x1e000fc0ul, 0x0f001fc0ul,
-        0x03ffffc0ul, 0x03ffffe0ul, 0x03fffff0ul, 0x07ffffe0ul,
-        0x0fffc300ul, 0x061f8000ul, 0x000e0000ul, 0x000e0000ul,
+        0x7c0007f0ul, 0x1e000fc0ul, 0x1e000fc0ul, 0x1f001fc0ul,
+        0x03ffffc0ul, 0x03ffffe0ul, 0x03fffff0ul, 0x07fffff0ul,
+        0x0fffc780ul, 0x0f3fc000ul, 0x000e0000ul, 0x000e0000ul,
         0x000e0000ul, 0x000e0000ul, 0x000e0000ul, 0x001fc200ul,
-        0x003ff700ul, 0x003fbf80ul, 0x003fee00ul, 0x003f7f00ul,
+        0x003ff700ul, 0x003fbf80ul, 0x003ffe00ul, 0x003f7f00ul,
         0x003ffd00ul, 0x003fef00ul, 0x007fff00ul, 0x00000000ul,
       };
       if (x<0 || x>=32 || z<0 || z>=36 || !(floor[z]&(1ul<<x)))
@@ -413,7 +427,7 @@ static const struct SceneEntrance sObservatoryExteriorEntrances[]={
 };
 static const struct Trigger sObservatoryExteriorTriggers[]={
   {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
-  {TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_DARK_HEART_BEATEN),2},
+  {TRIGGER_EXIT,2,CONDITION_ALWAYS,2},
   {TRIGGERS_END},
 };
 static const struct SceneEntrance sObservatoryHallEntrances[]={
