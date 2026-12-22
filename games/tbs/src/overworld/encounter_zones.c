@@ -852,5 +852,10 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 21,
         .enemies = {FORMATION_JEZERA},
     },
+    // 131: Captain Rusk in the Gaol, no random weights.
+    {
+        .level = 18,
+        .enemies = {FORMATION_GAOL_CAPTAIN},
+    },
 };
 // clang-format on

@@ -3758,3 +3758,8 @@
 /* R664: the black figure on the water at Blackmere has been seen and is gone.
  * Never gates anything; the Rift keeps its own sighting flags. */
 #define FLAG_BLACKMERE_WRAITH_SEEN 0xc00
+
+/* R664: Captain Rusk bars the way to the Gaol's archive. Old saves which have
+ * read the archive are given the second flag on arrival and never meet him. */
+#define FLAG_GAOL_CAPTAIN_PENDING 0xc01
+#define FLAG_GAOL_CAPTAIN_BEATEN 0xc02

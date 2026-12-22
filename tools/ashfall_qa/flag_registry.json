@@ -1,5 +1,15 @@
 {
  "allocations": {
+  "0xc02": {
+   "name": "FLAG_GAOL_CAPTAIN_BEATEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc01": {
+   "name": "FLAG_GAOL_CAPTAIN_PENDING",
+   "owner": "Claude",
+   "state": "registered"
+  },
   "0xc00": {
    "name": "FLAG_BLACKMERE_WRAITH_SEEN",
    "owner": "Claude",

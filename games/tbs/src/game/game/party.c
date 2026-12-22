@@ -74,6 +74,45 @@ static void Sarah_MatchParty(struct Unit *unit, const struct SarahStage *stage) 
   }
 }
 
+/// Captain Rusk is matched to the party both ways, stronger or weaker, so the
+/// fight is the same length whenever the player comes: about eight rounds, a
+/// plain blow near a quarter of an average member's HP, and a little faster
+/// than the party's average. He stands two levels above it.
+static void Captain_MatchParty(struct Unit *unit) {
+  s32 count = Party_CountMembers();
+  s32 i, hp = 0, def = 0, atk = 0, agi = 0, level = 0, perHit;
+
+  if (count <= 0)
+    return;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_Get(gSaveBlock.party[i]);
+
+    hp += member->hpMax;
+    def += member->def;
+    atk += member->atk;
+    agi += member->agi;
+    level += member->level;
+  }
+  hp /= count;
+  def /= count;
+  atk /= count;
+  agi /= count;
+  level = level / count + 2;
+  unit->level = level > 99 ? 99 : level;
+  unit->baseAttack = def + hp / 2 > 999 ? 999 : def + hp / 2;
+  unit->baseDefense = atk / 3;
+  unit->baseAgility = agi + agi / 10;
+  perHit = (atk - unit->baseDefense) / 2;
+  if (perHit < 1)
+    perHit = 1;
+  hp = count * perHit * 10; // eight rounds of blows, and a quarter for Psynergy
+  if (hp > 9999)
+    hp = 9999;
+  unit->baseHp = hp;
+  unit->hp = hp;
+  unit->hpMax = hp;
+}
+
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   struct Unit *unit;
   const struct EnemyDefinition *enemy;
@@ -127,6 +166,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     if (stage != &gSarahStages[0])
       Sarah_MatchParty(unit, stage);
   }
+  if (index == ENEMY_ROW_GAOL_CAPTAIN)
+    Captain_MatchParty(unit);
   unit->baseHpRegen = enemy->hpRegen;
   unit->basePpRegen = enemy->ppRegen;
   // The "???" commander's name is its own message: row 0's is Ash Jenna's.
@@ -147,6 +188,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_ROYAL_SENTINEL ? MsgEnemyRoyalSentinel
                            : index == ENEMY_ROW_NYTHERA_SENTINEL ? 122 + MsgEnemyName
                            : index == ENEMY_ROW_JEZERA ? MsgEnemyJezera
+                           : index == ENEMY_ROW_GAOL_CAPTAIN ? MsgEnemyGaolCaptain
                            : index == ENEMY_ROW_WISE_ONE ? MsgEnemyWiseOnePrologue
                            : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName
                            : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName

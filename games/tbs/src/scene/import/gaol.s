@@ -19,6 +19,7 @@
 	.set import.Actor_SetSpeedParameters, 1
 	.set import.Actor_SetPositionAndReset, 1
 	.set import.Import_ActorSetPosition, 1
+	.set import.Import_ActorSetAnimation, 1
 	.set import.Actor_ReleaseById, 1
 	.set import.FieldEffect_SpawnAttached, 1
 	.set import.GameFlag_GetByte, 1

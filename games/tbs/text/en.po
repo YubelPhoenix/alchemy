@@ -73645,3 +73645,35 @@ msgstr "There's nothing there now.\nThe water is still.{end_wait}"
 msgctxt "MsgKalayBlackLakeRumor"
 msgid "14020"
 msgstr "A town called Blackmere\nlies north, on a black\nlake by the river.{page_break}Carts go in full and come\nback empty. Nobody there\nwill tell you why.{end_wait}"
+
+msgctxt "MsgEnemyGaolCaptain"
+msgid "14021"
+msgstr "Captain Rusk"
+
+msgctxt "MsgGaolCaptainHalt"
+msgid "14022"
+msgstr "That's far enough. My\nguards let you in to visit,\nnot to read my books.{end_wait}"
+
+msgctxt "MsgGaolCaptainGaret"
+msgid "14023"
+msgstr "Your books? So you're the\none who took those people!{end_wait}"
+
+msgctxt "MsgGaolCaptainName"
+msgid "14024"
+msgstr "I'm Captain Rusk. I feed\nBlackmere, so Blackmere\ndoes as I say.{page_break}They asked where the food\nwent. Now nobody asks.{end_wait}"
+
+msgctxt "MsgGaolCaptainFight"
+msgid "14025"
+msgstr "The archive stays shut.\nSo will your mouths.{end_wait}"
+
+msgctxt "MsgGaolCaptainBeaten"
+msgid "14026"
+msgstr "Enough! Take it. Read\nevery name in there.{end_wait}"
+
+msgctxt "MsgGaolCaptainGaretAfter"
+msgid "14027"
+msgstr "We will. And then we'll\ntell the whole town.{end_wait}"
+
+msgctxt "MsgGaolCaptainFled"
+msgid "14028"
+msgstr "Captain Rusk threw down\nhis keys and fled.{end_wait}"

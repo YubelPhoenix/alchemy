@@ -87,5 +87,9 @@
 #define FORMATION_JEZERA 430
 #define SPRITE_JEZERA_BATTLE 518
 #define ENEMY_ROW_NYTHERA_SENTINEL 193
-#define ENEMY_ROW_LAST ENEMY_ROW_NYTHERA_SENTINEL
+/* R664: Captain Rusk, who runs Blackmere's depot, before the Gaol's archive.
+ * His figures are matched to the party when the battle is set up. */
+#define ENEMY_ROW_GAOL_CAPTAIN 194
+#define FORMATION_GAOL_CAPTAIN 431
+#define ENEMY_ROW_LAST ENEMY_ROW_GAOL_CAPTAIN
 #endif

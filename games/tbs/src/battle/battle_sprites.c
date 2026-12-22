@@ -1181,6 +1181,12 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .palette = 2,
         .defeatSound = 1,
         .effectHeight = 48,
+    },    // Enemy id 202: Captain Rusk, the Colosso warrior in plain steel (the three finalists keep the coloured mails).
+    {
+        .animation = 485,
+        .palette = 6, // SPRITE_COLOR_GREY
+        .attackHop = 5,
+        .defeatSound = 1,
     },
 };
 // clang-format on

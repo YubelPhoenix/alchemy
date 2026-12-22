@@ -1831,6 +1831,12 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
+    // 431: Captain Rusk, scripted in the Forgotten Gaol only.
+    [FORMATION_GAOL_CAPTAIN] = {
+        .memberIds = {ENEMY_ROW_GAOL_CAPTAIN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

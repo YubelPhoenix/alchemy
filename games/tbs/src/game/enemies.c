@@ -3816,6 +3816,28 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .itemChance = 0,
         .experience = 90,
     },
+    // Row 194 (ENEMY_ROW_GAOL_CAPTAIN): Captain Rusk. Level, HP, Attack, Defense and Agility here are only a floor of last resort:
+    // Captain_MatchParty sets them from the party. Two actions a round, always in this order, so his rhythm can be learned: he disarms, sweeps
+    // three foes, cuts twice, then stands ready.
+    {
+        .name = "              ",
+        .level = 18,
+        .hp = 1500,
+        .atk = 170,
+        .def = 50,
+        .agi = 62,
+        .luck = 12,
+        .turns = 2,
+        .elementPreset = 2,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        .abilities = {ABILITY_ATTACK, ABILITY_DISARM, ABILITY_ATTACK, ABILITY_SWEEPING_ARC, ABILITY_ATTACK, 452, ABILITY_ATTACK, 507},
+        .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
+        .coins = 1200,
+        .item = ITEM_PSY_CRYSTAL,
+        .itemChance = 1,
+        .experience = 620,
+    },
     {
         .name = "\xff",
     },
