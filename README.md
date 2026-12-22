@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Features](#features) · [Gameplay](#gameplay-screenshots) · [Installation](#installation) · [Credits](#credits)**
+**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Features](#features) · [Gameplay](#gameplay-screenshots) · [Installation](#installation) · [Credits](#credits)**
 
 </div>
 
@@ -34,6 +34,25 @@ The storm over Vale sets Isaac and his friends on a journey they were never prep
 As their journey unfolds, new encounters test the bonds between the Adepts. Strangers carry grievances the party cannot understand, and a breach known as the Umbral Rift offers glimpses of a world that should not exist.
 
 Ashfall preserves the foundations of the original adventure while exploring the consequences of its events through a darker, more personal narrative. The familiar world of Golden Sun remains at its heart.
+
+## Nereth — The World Beneath Weyard
+
+**Beyond the familiar lands of Golden Sun lies an entirely new world.**
+
+Deep beneath Weyard stretches the Sunless Sea, a vast subterranean realm of isolated civilizations, ancient ruins and forgotten kingdoms. Nereth is a major expansion of Ashfall, with its own geography, cultures, conflicts and maritime exploration.
+
+| Region | Landscape |
+| --- | --- |
+| The Hollow Lands | Remote western shores |
+| Varethia | Verdant kingdoms and ancient citadels |
+| Zealandia | A partially submerged continent |
+| The Drowned Reach | Fragmented northern lands |
+| Namaris | A vast eastern realm of fractured terrain |
+| The Obsidian Expanse | Volcanic lands bordering the deeper abyss |
+
+Sail between continents, discover new settlements and dungeons, and uncover the secrets of a world hidden beneath the original adventure.
+
+*Nereth is in active development; its full campaign and gameplay are not yet release-certified.*
 
 ## Features
 
