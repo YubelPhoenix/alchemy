@@ -63,3 +63,15 @@ Venus Lighthouse about 52, nearly all of it outside its door. Little until Bilib
 3. Garet: the family he left in Vale and his fear of not being needed. Ivan: what he hears when he reads minds, with Hama at the Lama Temple.
 4. Merge or drop the weakest errands. Rewards stay; saves stay safe.
 5. One short scene each for Vale, Altmiller and Lunpa.
+
+# The order of work (the author, 22 December 2026: "this all needs fixing before further expansion")
+
+No new land, town or dungeon until these are done, in this order. Tick them here as each is built and played.
+
+- [ ] Survey Cavern winch (found in play), Hollow Crown and Dunrath torches, Hollow Crown icon and coffin line
+- [ ] Venus Lighthouse: scenes for Ash Jenna and Sarah on the way up; the original summit untouched
+- [ ] Nereth foreshadowed on the main road: the violet crystal thread
+- [ ] Garet and Ivan: a fear, a choice and a loss of their own; Vale to Vault, Lama Temple, Altmiller, Lunpa
+- [ ] Fewer, clearer errands in Kalay, the docks and Suhalla; Sarah and Kegare sharpened
+- [ ] Hollow Roots, Port Veylan, Harbour Mercy, Sepulcher, Forbidden Sanctum, Northern Waystation, Forsaken Parish
+- [ ] Umbral Rift played through; bosses fought by a party of the right level

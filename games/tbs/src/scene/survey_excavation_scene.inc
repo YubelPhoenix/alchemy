@@ -13,7 +13,7 @@
 #error Invalid winch flag inputs.
 #endif
 #include "survey_winch_event.inc"
-enum { SURVEY_ACTOR_CART=ACTOR_FIRST_PLACED, SURVEY_ACTOR_CRATES, SURVEY_ACTOR_SUPPLY, SURVEY_ACTOR_NOTICE, SURVEY_ACTOR_RETURNED_WORKER, SURVEY_ACTOR_SARAH, SURVEY_ACTOR_HEART };
+enum { SURVEY_ACTOR_CART=ACTOR_FIRST_PLACED, SURVEY_ACTOR_CRATES, SURVEY_ACTOR_SUPPLY, SURVEY_ACTOR_NOTICE, SURVEY_ACTOR_RETURNED_WORKER, SURVEY_ACTOR_SARAH, SURVEY_ACTOR_HEART, SURVEY_ACTOR_LEVER, SURVEY_ACTOR_WINCH };
 enum { SURVEY_EXAMINE_RELEASE=50, SURVEY_EXAMINE_WINCH=51, SURVEY_EXCAVATION_CACHE=101 };
 static const struct SurveyWinchConfig sSurveyWinch={
  (s32)&SceneId_SurveyCavernExcavation, SURVEY_WINCH_RELEASED_FLAG, SURVEY_WINCH_OPEN_FLAG,
@@ -21,8 +21,18 @@ static const struct SurveyWinchConfig sSurveyWinch={
  MsgSurveyWinchBlocked, MsgSurveyWinchOpened, MsgSurveyWinchAlreadyOpen,
  {{80,0,19,17,4},{84,0,57,17,4},{88,0,19,53,1}}
 };
-static void SurveyExcavation_Release(void){SurveyWinch_Release(&sSurveyWinch);}
-static void SurveyExcavation_Operate(void){SurveyWinch_Operate(&sSurveyWinch);}
+/* The lever and the winch stand on the marked squares (spr_100), so that
+ * nobody walks over them: each shows whether it has been thrown or wound. */
+enum { MINE_LEVER_UP=1, MINE_LEVER_THROWN, MINE_WINCH_STILL, MINE_WINCH_WOUND };
+static void SurveyExcavation_ShowControls(void){
+ if (Actor_GetById(SURVEY_ACTOR_LEVER))
+  Actor_SetAnimation(SURVEY_ACTOR_LEVER, GameFlag_Get(SURVEY_WINCH_RELEASED_FLAG) || GameFlag_Get(SURVEY_WINCH_OPEN_FLAG) ?
+                     MINE_LEVER_THROWN : MINE_LEVER_UP);
+ if (Actor_GetById(SURVEY_ACTOR_WINCH))
+  Actor_SetAnimation(SURVEY_ACTOR_WINCH, GameFlag_Get(SURVEY_WINCH_OPEN_FLAG) ? MINE_WINCH_WOUND : MINE_WINCH_STILL);
+}
+static void SurveyExcavation_Release(void){SurveyWinch_Release(&sSurveyWinch);SurveyExcavation_ShowControls();}
+static void SurveyExcavation_Operate(void){SurveyWinch_Operate(&sSurveyWinch);SurveyExcavation_ShowControls();}
 /* The dated survey sheets can be compared in either order. The fragment
  * itself is in the commander's possession, never in the party's inventory. */
 static void SurveyExcavation_CompareRecords(void) {
@@ -215,11 +225,15 @@ static struct ActorTemplate sSurveyExcavationActors[]={
  {SPRITE_MAN_WITH_PICKAXE, IF_FLAG_SET(FLAG_SURVEY_GUARDIAN_REPORTED), MOVEMENT_TYPE_STAND,PIXELS(408),0,PIXELS(360),FACING_SOUTH,TALK_FACING_PARTY,0},
  {SPRITE_SARAH, FLAG_SURVEY_SARAH_HEART_MET, MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(328),FACING_EAST,TALK_FACING_KEEP,0},
  {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_SURVEY_SARAH_HEART_MET, MOVEMENT_TYPE_STAND,PIXELS(376),0,PIXELS(328),FACING_WEST,TALK_FACING_KEEP,0},
+ {SPRITE_MINE_WINCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,PIXELS(120),0,PIXELS(376),FACING_SOUTH,TALK_FACING_KEEP,0},
+ {SPRITE_MINE_WINCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(296),FACING_SOUTH,TALK_FACING_KEEP,0},
  {SCENE_TABLE_END}
 };
 static const struct Trigger sSurveyExcavationTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {TRIGGER_EXIT,2,CONDITION_ALWAYS,2},
+ {TRIGGER_TALK,SURVEY_ACTOR_LEVER,CONDITION_ALWAYS,EVENT(SurveyExcavation_Release)},
+ {TRIGGER_TALK,SURVEY_ACTOR_WINCH,CONDITION_ALWAYS,EVENT(SurveyExcavation_Operate)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),SURVEY_EXAMINE_RELEASE,CONDITION_ALWAYS,EVENT(SurveyExcavation_Release)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),SURVEY_EXAMINE_WINCH,CONDITION_ALWAYS,EVENT(SurveyExcavation_Operate)},
  {TRIGGER_TALK,SURVEY_ACTOR_SUPPLY,CONDITION_ALWAYS,EVENT(SurveyExcavation_Supplies)},
@@ -246,6 +260,7 @@ const struct Trigger *SurveyExcavation_GetTriggers(s32 scene){
 }
 void SurveyExcavation_Init(void){
  SurveyWinch_Initialize(&sSurveyWinch);
+ SurveyExcavation_ShowControls();
  /* Heart is concealed from the first visible frame, not only on departure. */
  if (SurveyExcavation_SarahHeartAvailable() && Actor_GetById(SURVEY_ACTOR_HEART))
   Actor_ConfigureSpriteColor(SURVEY_ACTOR_HEART, SPRITE_COLOR_BLACK);

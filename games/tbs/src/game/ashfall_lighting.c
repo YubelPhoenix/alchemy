@@ -76,6 +76,9 @@ static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
                                          unsigned i, unsigned level,
                                          unsigned policy, unsigned weight) {
   unsigned emissive = (policy == 2 && i == 95) || (policy == 4 && i == 191);
+  /* The palace stone's torches (Dunrath, Hollow Crown): row 5 holds nothing
+   * else, and entries 9-14 of it are the flame. Fire keeps its own light. */
+  if (policy == BELOW_STONE && i >= 89 && i <= 94 && (work->palette[i] & 31) == 31) return work->palette[i];
   if (policy >= BELOW_OPEN) return AshfallBelow_Color(work->palette[i], policy, i, emissive);
   if (policy == 4 && i >= 205 && i <= 207)
     return AfLocalLightEntry(work->palette[i], level, weight);

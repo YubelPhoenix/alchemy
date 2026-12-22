@@ -91,7 +91,7 @@ class Castle:
     def bed(s, x, z): s.put(x-1, z, 8, 4, 3, 3, (2,)); s.B[z:z+3, x] = 255; s.B[z:z+3, x-1] = 255; s.B[z:z+3, x+1] = 255
     def barrel(s, x, z): s.put(x, z, 29, 9, 1, 1, (2,), (0,))
     def vase(s, x, z): s.put(x, z-1, 30, 19, 1, 2, (2,), (1,))
-    def lamp(s, x, z): s.put(x, z-1, 40, 19, 2, 1, (2,))
+    def lamp(s, x, z): s.put(x, z-1, 40, 19, 2, 2, (2,))                                             # the flame, and the bowl it burns in
     def draw(s):
         d = s.K.d; pal = np.array(d['palette']).reshape(-1, 16, 3).astype(np.uint8); im = Image.new('RGBA', (s.W*16, s.H*16), (0, 0, 0, 255))
         for l in range(3):

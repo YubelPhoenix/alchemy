@@ -14,6 +14,7 @@ def dusk(c, row, i):
     if row in (3, 6, 7, 8, 9): h, l, q = (.72, FLOOR[i-9]*{3: 1, 6: 1.06, 7: .9, 8: .8, 9: .7}[row], .14) if 9 <= i <= 14 else (.70, l*.74 if l > .4 else l*.80, min(.30, q*.6+.04))
     elif row in (2, 10) and 7 <= i <= 11: h, l, q = .965, l*.62, .72
     elif row in (4, 11): l *= .92
+    elif row == 5 and i < 9: h, l, q = .05, .26+l*.28, .34                                                  # stone lit by its torch; the fire itself (9-14) keeps its colours
     return [min(248, int(round(v*255/8))*8) for v in colorsys.hls_to_rgb(h, l, q)]
 def git(p): return subprocess.run(['git', 'show', f'{BASE}:games/tbs/src/map/{p}'], cwd=ROOT, capture_output=True, check=True, text=True).stdout
 def flat(n):

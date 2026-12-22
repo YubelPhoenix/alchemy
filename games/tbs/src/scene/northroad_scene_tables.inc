@@ -793,7 +793,7 @@ static struct ActorTemplate sNorthroadHollowCrownF1Actors[] = {
 };
 static struct Trigger sNorthroadHollowCrownF1Triggers[] = {
     /* The tombs: hollow_crown.py marks their squares. */
-    { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 51, CONDITION_ALWAYS, EVENT(HollowCrown_ExamineSecondTomb) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 51, CONDITION_ALWAYS, EVENT(HollowCrown_ExamineSecondTomb) },
     { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 50, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownTombFirst)) },
     { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 52, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphCandles)) },
     { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 53, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphGrain)) },
