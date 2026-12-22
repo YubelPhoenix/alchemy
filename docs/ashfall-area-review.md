@@ -9,6 +9,7 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - **Observatory Hall**: 31 false floor squares. One flat color, little about stars.
 - **Hollow Crown**: Tangled wall scraps, the same broken pillar everywhere.
 - **Sepulcher**: A tomb with no tombs. Same scraps as Hollow Crown.
+- **Nythera facility**: Four wide, empty rooms. Moved here by the author; to be built from the original lighthouse rooms.
 - **Caer Vareth**: Square patches, cut-off stalls, straw-hut interiors in a stone city.
 
 ## Improve
@@ -17,7 +18,6 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - **Forsaken Parish**: Too bright and tidy for a forsaken place.
 - **Veilrest**: Chopped cliff pieces at the edges, plants set out in rows.
 - **Hollow Roots**: Good cave shapes but empty. Cut-off water, stray wall scraps.
-- **Nythera facility**: Four wide, empty rooms.
 - **Forbidden Sanctum**: Clear design, but flat and bare.
 - **Rift: Nexus, Crossbone**: Tiny pasted buildings look like mistakes.
 - **Kalay: first cavern**: A flat box, unlike the good caves after it.

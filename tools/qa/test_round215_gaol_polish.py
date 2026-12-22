@@ -1,4 +1,5 @@
 """Round215 installed map-local furniture transfer and Eventforge staging."""
+import pytest
 from pathlib import Path
 import sys,json,subprocess
 ROOT=Path(__file__).resolve().parents[2]
@@ -26,6 +27,7 @@ def test_eventforge_camera_and_return():
         if n=='departure':generated=generated.replace('  Event_End();','  GameFlag_Set(FLAG_GAOL_INFIRMARY_ESCORTED);\n  Event_End();')
         assert generated.strip() in code
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_wrong_force_restores_target():
     code=(ROOT/'games/tbs/src/scene/gaol_service_lower.inc').read_text()
     reject=code.split('if (leader->x.part.pixel<208',1)[1].split('GameFlag_Set(FLAG_GAOL_INFIRMARY_OPEN)',1)[0]

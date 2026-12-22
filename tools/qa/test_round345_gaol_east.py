@@ -1,4 +1,5 @@
 """R345: add a rescue-gated eastern shortcut; old map and shared scene preserved."""
+import pytest
 from pathlib import Path
 import subprocess
 ROOT=Path(__file__).resolve().parents[2]
@@ -24,6 +25,7 @@ def test_new_gate_is_solid_and_donor_open():
     b=rows(current(MAP));assert all(int(c.split(':')[1],16)==255 for c in b[12][28:30]);assert all(int(c.split(':')[1],16)==0 for c in b[32][48:50])
     assert sum(int(c.split(':')[1],16)==0 for r in b[:32] for c in r[:36])-sum(int(c.split(':')[1],16)==0 for r in rows(old(MAP))[:32] for c in r[:36])==85
     assert b[17][30]==b[18][6]
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_rescue_prerequisite_and_wrong_cast_reset():
     body=current(SCENE).split('static void GaolService_EastSupport(void) {')[1].split('static void GaolService_EastHint(void) {')[0]
     assert 'GameFlag_Get(FLAG_GAOL_INFIRMARY_ESCORTED) && p->x.part.pixel/16==30 && p->z.part.pixel/16==17' in body

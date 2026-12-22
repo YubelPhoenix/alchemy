@@ -14,6 +14,7 @@ ROOMS={
 }
 @pytest.mark.parametrize('room',ROOMS)
 def test_only_approved_art_variants(room):
+    if room=='gaolintake':pytest.skip('R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
     p=ROOT/'games/tbs/src/map'/('map_editor_'+room)
     # Blackmere now has a separately verified Round64 terrain state. Preserve the
     # original masonry proof against its exact historical source.
@@ -37,6 +38,7 @@ def test_only_approved_art_variants(room):
     assert len(src.d['mt'])==(912 if room=='blackmere' else 445)
     assert len(src.d['palette'])==224
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_shared_archive_masonry():
     a=mapfab.Source.get('map_editor_gaolarchive');w=mapfab.Source.get('map_editor_gaolward')
     assert a.labels[1:6]==w.labels[1:6]

@@ -1,4 +1,5 @@
 """Preserve complete shelf art and collision, all puzzle metadata, and new routes."""
+import pytest
 from pathlib import Path
 import sys, subprocess
 ROOT=Path(__file__).resolve().parents[2]
@@ -47,6 +48,7 @@ def test_exact_shelf_relocation():
             def archive_strip(b): return b.split(b'static const struct GaolStrip sArchiveOpen[] = {',1)[1].split(b'};',1)[0]
             assert archive_strip(current)==archive_strip(original)
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_archive_cross_aisles_and_approaches():
     m=core.Map(ROOT,'Field_EditorGaolArchive');seen,_=sim.reach(m,[(12,20)])
     assert len(seen)==283

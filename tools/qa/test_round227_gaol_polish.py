@@ -1,4 +1,5 @@
 """Round227 exact geometry correction; do not reintroduce foreground floor art."""
+import pytest
 from pathlib import Path
 import sys, subprocess
 ROOT=Path(__file__).resolve().parents[2]
@@ -31,6 +32,7 @@ def test_exact_collision_and_layer_scope():
         expected[i]=(tile,*expected[i][1:])
     assert list(s.d['cells'])==expected
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_signpost_placement():
     s=mapfab.Source.get('fab_gaol_service_lower')
     assert s.cell(0,4,28)[1]==0

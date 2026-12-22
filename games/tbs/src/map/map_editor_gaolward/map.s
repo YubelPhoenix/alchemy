@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_EditorGaolWard
 Field_EditorGaolWard:
-	map_header 0, 0, 88, 48, 3, 2, 2, 0, 2, 2, 0, 0
+	map_header 0, 0, 94, 76, 3, 1, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 88, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 48, 16, 16, 0, 0, 255, 255
+	map_layer 94, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 76, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorGaolWard, .LField_EditorGaolWard_METATILES
 	map_offset Field_EditorGaolWard, .LField_EditorGaolWard_SHAPES
 	map_offset Field_EditorGaolWard, .LField_EditorGaolWard_GRID

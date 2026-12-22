@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_EditorGaolArchive
 Field_EditorGaolArchive:
-	map_header 0, 0, 52, 44, 3, 2, 2, 0, 2, 2, 0, 0
+	map_header 0, 0, 64, 54, 3, 1, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 52, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 46, 16, 16, 0, 0, 255, 255
+	map_layer 64, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 54, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorGaolArchive, .LField_EditorGaolArchive_METATILES
 	map_offset Field_EditorGaolArchive, .LField_EditorGaolArchive_SHAPES
 	map_offset Field_EditorGaolArchive, .LField_EditorGaolArchive_GRID

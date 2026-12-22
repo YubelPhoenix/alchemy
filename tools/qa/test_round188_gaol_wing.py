@@ -1,6 +1,7 @@
 """Ward architecture, gate-state donors and the relocated evidence/release.
 Static reachability uses native collision model plus Quest Factory's puzzle solver.
 """
+import pytest
 from pathlib import Path
 import subprocess,sys,re
 ROOT=Path(__file__).resolve().parents[2]
@@ -29,6 +30,7 @@ def test_original_layer_windows_and_templates():
     assert s.cell(0,39,19)[1]==53 and s.cell(0,37,5)[1]==55
     assert len([(x,y) for y in range(24) for x in range(26,44) if s.cell(0,x,y)[1]==0 and (x,y) not in {(35,21),(36,21),(35,22),(36,22)}])==157
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_eastern_wing_and_archive_not_bypassed():
     m=ward(); base=list(m.cells);apply(m,'sWardWest'); west,_=sim.reach(m,[(13,22)],dynamic_blocked=[(22,6)])
     assert (5,9) in west and (37,6) not in west and (39,20) not in west and (13,1) not in west
@@ -37,6 +39,7 @@ def test_eastern_wing_and_archive_not_bypassed():
     apply(m,'sWardRelease');apply(m,'sWardBoth'); final,_=sim.reach(m,[(13,22)],dynamic_blocked=[(22,6)])
     assert east|west<=final and (13,1) in final
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_puzzle_order_with_existing_flags():
     # Model actual gate transitions and earned evidence, not a generic new key quest.
     m=ward();apply(m,'sWardWest'); west,_=sim.reach(m,[(13,22)],dynamic_blocked=[(22,6)])

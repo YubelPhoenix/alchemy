@@ -1,24 +1,20 @@
 /* Optional detention depth: separate persistent locks and rescue. */
 #define DETENTION_PRISONER ACTOR_FIRST_PLACED
 static void GaolDetention_OpenGate(void) {
- MapGrid_CopyMetatileCellsRect(44,40,2,1,20,26);
- MapGrid_CopyMetatileCellsRect(46,40,2,1,64,26);
- MapGrid_CopyMetatileCellsRect(48,40,2,1,20,66);
+ MapGrid_CopyMetatileCellsRect(47,53,2,1,21,38);
+ MapGrid_CopyMetatileCellsRect(59,53,4,3,20,88);
 }
 static void GaolDetention_OpenRescue(void) {
- MapGrid_CopyMetatileCellsRect(50,40,2,1,31,18);
- MapGrid_CopyMetatileCellsRect(52,40,2,1,75,18);
- MapGrid_CopyMetatileCellsRect(54,40,2,1,31,58);
- MapGrid_CopyMetatileCellsRect(56,40,2,1,9,5);
- MapGrid_CopyMetatileCellsRect(58,40,2,1,53,5);
- MapGrid_CopyMetatileCellsRect(60,40,2,1,9,45);
+ MapGrid_CopyMetatileCellsRect(47,56,2,1,34,30);
+ MapGrid_CopyMetatileCellsRect(59,53,4,3,33,80);
+ MapGrid_CopyMetatileCellsRect(47,59,2,1,9,15);
+ MapGrid_CopyMetatileCellsRect(59,53,4,3,8,65);
 }
 /* The return passage is only available after the prisoner has reached treatment.
  * Restore the same packed cells on older completed-rescue saves. */
 static void GaolDetention_OpenReturn(void) {
- MapGrid_CopyMetatileCellsRect(62,40,2,1,36,22);
- MapGrid_CopyMetatileCellsRect(64,40,2,1,80,22);
- MapGrid_CopyMetatileCellsRect(66,40,2,1,36,62);
+ MapGrid_CopyMetatileCellsRect(47,62,2,1,39,34);
+ MapGrid_CopyMetatileCellsRect(59,53,4,3,38,84);
 }
 static void GaolDetention_Ledger(void) {Read(FLAG_GAOL_DETENTION_LEDGER,MsgGaolDetentionLedger);}
 static void GaolDetention_Roster(void) {Read(FLAG_GAOL_DETENTION_ROSTER,MsgGaolDetentionRoster);}
@@ -87,35 +83,35 @@ static void GaolDetention_RescueScene(void) {
   GaolDetention_OpenRescue();
   FieldCamera_FollowActor(DETENTION_PRISONER, 1);
   Actor_SetSpeed(DETENTION_PRISONER, PIXELS(1), PIXELS(1) / 2);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 152, 104);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 152, 264);
   Actor_SetSpeed(DETENTION_PRISONER, PIXELS(1), PIXELS(1) / 2);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 152, 56);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 152, 168);
   Actor_SetSpeed(DETENTION_PRISONER, PIXELS(2), PIXELS(2) / 2);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 184, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 216, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 248, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 280, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 312, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 344, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 376, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 408, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 440, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 472, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 504, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 536, 56);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 552, 56);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 184, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 216, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 264, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 296, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 328, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 360, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 392, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 424, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 456, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 488, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 552, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 584, 168);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 600, 168);
   Actor_SetSpeed(DETENTION_PRISONER, PIXELS(1), PIXELS(1) / 2);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 552, 120);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 600, 280);
   Actor_SetSpeed(DETENTION_PRISONER, PIXELS(1), PIXELS(1) / 2);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 552, 152);
-  Actor_WalkToAndWait(DETENTION_PRISONER, 584, 152);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 600, 312);
+  Actor_WalkToAndWait(DETENTION_PRISONER, 632, 312);
   Actor_FaceDirection(DETENTION_PRISONER, FACING_SOUTH, 0);
   prisoner->snapToTarget=snap;
-  if(prisoner->x.part.pixel==584 && prisoner->z.part.pixel==152) {
+  if(prisoner->x.part.pixel==632 && prisoner->z.part.pixel==312) {
     GameFlag_Set(FLAG_GAOL_DETENTION_RESCUE);
     GaolDetention_OpenReturn();
   }
-  else Actor_SetPosition(DETENTION_PRISONER,PIXELS(152),PIXELS(168));
+  else Actor_SetPosition(DETENTION_PRISONER,PIXELS(152),PIXELS(328));
   Event_End();      // control and the camera return to the leader
 }
 
@@ -131,10 +127,10 @@ static void GaolDetention_Talk(void) {
  }
  Event_End();
 }
-static const struct SceneEntrance detentionEntrances[]={{1,CONDITION_ALWAYS,328,0,600,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,312,0,504,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance detentionEntrances[]={{1,CONDITION_ALWAYS,344,0,792,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,328,0,696,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 detentionExits[]={SCENE_EXITS(GaolDetention),SCENE_EXIT(1,GaolServiceLower,2),SCENE_EXITS_END};
 static const struct ActorTemplate detentionActors[]={
- {SPRITE_MAN_IN_GREEN_SHIRT,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(168),FACING_SOUTH,TALK_FACING_KEEP,0},
+ {SPRITE_MAN_IN_GREEN_SHIRT,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(328),FACING_SOUTH,TALK_FACING_KEEP,0},
  {SCENE_TABLE_END}};
 static const struct Trigger detentionTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},

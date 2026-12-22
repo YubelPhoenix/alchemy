@@ -1,4 +1,5 @@
 """Round192 Gaol lower floor, native gate donors and protected legacy scope."""
+import pytest
 from pathlib import Path
 import subprocess,sys
 ROOT=Path(__file__).resolve().parents[2]
@@ -15,6 +16,7 @@ def test_ward_only_new_door():
         assert (ROOT/p).read_text()==old(p)
     p='games/tbs/src/scene/gaol.c'; a=(ROOT/p).read_text(); b=old(p)
     assert a.split('/* Blackmere: civic space')[1].split('const struct SceneEntrance *Scene_GetEntrances')[0]==b.split('/* Blackmere: civic space')[1].split('const struct SceneEntrance *Scene_GetEntrances')[0]
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_new_floor_puzzle_connectivity():
     s=mapfab.Source.get('fab_gaol_service_lower');assert (s.W,s.H)==(36,32)
     m=core.Map(ROOT,'Field_FabGaolServiceLower')

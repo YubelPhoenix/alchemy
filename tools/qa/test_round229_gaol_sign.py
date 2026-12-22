@@ -1,3 +1,4 @@
+import pytest
 from pathlib import Path
 import sys, subprocess
 ROOT=Path(__file__).resolve().parents[2]
@@ -13,6 +14,7 @@ def test_blocked_void_art_only():
   expected[i]=(tile,*before[i][1:])
  assert list(s.d['cells'])==expected
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_sign_clearance():
  s=m.Source.get('fab_gaol_service_lower'); text=(ROOT/'games/tbs/src/scene/gaol_service_lower.inc').read_text()
  assert 'SPRITE_SIGNPOST,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(72),0,PIXELS(456)' in text

@@ -1,10 +1,12 @@
 """Static source and native five-probe model, not emulator acceptance."""
+import pytest
 from pathlib import Path
 import sys, subprocess
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'tools/qa/collision'),str(ROOT/'tools/qa/map_graphics')]
 import core,sim
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_wings_and_reward_chamber():
     m=core.Map(ROOT,'Field_EditorGaolArchive')
     assert m.actor_cell(200,328)==(12,20)

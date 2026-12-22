@@ -116,12 +116,12 @@ static void WardRelease(void) {
 static void WardReleaseGuide(void) { Event_Start(); FieldMessage_Show(GameFlag_Get(FLAG_GAOL_WARD_RELEASED)?MsgWeyardGaolAlreadyOpen:MsgGaolWardReleaseMoved,1); Event_End(); }
 static void WardMarksGuide(void) { Event_Start(); FieldMessage_Show(MsgGaolWardMarksMoved,1); Event_End(); }
 static void WardEnd(void) { Event_Start(); FieldMessage_Show(MsgWeyardGaolEnd,1); Event_End(); }
-static const struct SceneEntrance intakeEntrances[]={{1,CONDITION_ALWAYS,216,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const struct SceneEntrance wardEntrances[]={{1,CONDITION_ALWAYS,216,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,568,0,328,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance intakeEntrances[]={{1,CONDITION_ALWAYS,248,0,440,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,248,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance wardEntrances[]={{1,CONDITION_ALWAYS,248,0,584,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,248,0,184,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,616,0,552,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 intakeExits[]={SCENE_EXITS(GaolIntake),SCENE_EXIT(1,Blackmere,7),SCENE_EXIT(2,GaolWard,1),SCENE_EXITS_END};
 static const u32 wardExits[]={SCENE_EXITS(GaolWard),SCENE_EXIT(1,GaolIntake,2),SCENE_EXIT(2,GaolArchive,1),SCENE_EXIT(3,GaolServiceLower,1),SCENE_EXITS_END};
-static const struct ActorTemplate intakeActors[]={{SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
-static const struct ActorTemplate wardActors[]={{SPRITE_BOY_WITH_FAIR_HAIR,FLAG_MOURNHOLLOW_TAM_ACCOUNT,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
+static const struct ActorTemplate intakeActors[]={{SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(392),0,PIXELS(200),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
+static const struct ActorTemplate wardActors[]={{SPRITE_BOY_WITH_FAIR_HAIR,FLAG_MOURNHOLLOW_TAM_ACCOUNT,MOVEMENT_TYPE_STAND,PIXELS(408),0,PIXELS(264),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
 static const struct Trigger intakeTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_GAOL_INTAKE_OPEN),2},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(IntakeLedger)},
@@ -558,7 +558,7 @@ static void ArchiveRegister(void) {
  }
  Event_End();
 }
-static const struct SceneEntrance archiveEntrances[]={{1,CONDITION_ALWAYS,200,0,328,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance archiveEntrances[]={{1,CONDITION_ALWAYS,248,0,408,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 archiveExits[]={SCENE_EXITS(GaolArchive),SCENE_EXIT(1,GaolWard,2),SCENE_EXITS_END};
 static const struct Trigger archiveTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
@@ -1720,11 +1720,11 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolDetention)) {
   GaolDetention_BattleReturn();
   if(GameFlag_Get(FLAG_GAOL_DETENTION_LATCH)) GaolDetention_OpenGate();
-  if(GameFlag_Get(FLAG_GAOL_DETENTION_RESCUE)) {GaolDetention_OpenRescue(); GaolDetention_OpenReturn(); Actor_SetPosition(DETENTION_PRISONER,PIXELS(584),PIXELS(152));}
+  if(GameFlag_Get(FLAG_GAOL_DETENTION_RESCUE)) {GaolDetention_OpenRescue(); GaolDetention_OpenReturn(); Actor_SetPosition(DETENTION_PRISONER,PIXELS(632),PIXELS(312));}
  }
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_SERVICE_WEIGHT))GaolService_OpenGate();
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_OPEN))GaolService_OpenInfirmary();
- if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_ESCORTED))Actor_SetPosition(GAOL_SURVIVOR_ACTOR,PIXELS(72),PIXELS(248));
+ if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_ESCORTED))Actor_SetPosition(GAOL_SURVIVOR_ACTOR,PIXELS(72),PIXELS(376));
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_ESCORTED))GaolService_OpenSupplyWing();
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_EAST_SHORTCUT))GaolService_OpenEastShortcut();
  if(GAOL_IS(AqueductGallery)){if(GameFlag_Get(FLAG_AQUEDUCT_WEST))Apply(sAqueductWest);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET))Apply(sAqueductOutlet);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET)&&GameFlag_Get(FLAG_AQUEDUCT_EAST))Apply(sAqueductEast);}
@@ -1746,7 +1746,7 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolArchive)) {
   /* Keep the complete actor sprite inside the viewport at the rear register.
    * The archive layout reserves an empty metatile row above each layer. */
-  MapGrid_SetCameraBounds(0, -PIXELS(16), PIXELS(416), PIXELS(352));
+  MapGrid_SetCameraBounds(0, -PIXELS(16), PIXELS(512), PIXELS(432));
   if(GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);
  }
  if(GAOL_IS(GaolIntake)&&GameFlag_Get(FLAG_GAOL_INTAKE_OPEN))Apply(sIntakeOpen);

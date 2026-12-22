@@ -69,28 +69,28 @@
   ]
  },
  "GaolArchive": {
-  "map_sha256": "5f4a35421a84dff763f35be834946f3dd9d88ddae0e106e681fdc29a44316fc6",
-  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
+  "map_sha256": "e0494abd4fb436717978ea3bc488cf470f38b7672614cf77af6c8b04da0b55c4",
+  "reason": "Rebuilt in the original jail; every blocked square read by eye on the overlay 2026-12-22. Cell floors behind bars are closed on purpose; the near side of a room has no wall, as in the original.",
   "reviewed": []
  },
  "GaolDetention": {
-  "map_sha256": "52af31f1d1d95c5c4ca61aa148b4b289795db354293449634f17cc0bcd870a37",
-  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
+  "map_sha256": "ca0b1bf319dd9985c275fe9e5026eea6ec90d5cb304c268a5f074b5398da5d3f",
+  "reason": "Rebuilt in the original jail; every blocked square read by eye on the overlay 2026-12-22. Cell floors behind bars are closed on purpose; the near side of a room has no wall, as in the original.",
   "reviewed": []
  },
  "GaolIntake": {
-  "map_sha256": "98168b9b35add79c2e60c24ecb75134f4d4f98606ba4c5e65edcb925e79d9669",
-  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
+  "map_sha256": "006846e59f274114098390ecb856fd6c4362cdfeece98903e6e765de21ff9ebd",
+  "reason": "Rebuilt in the original jail; every blocked square read by eye on the overlay 2026-12-22. Cell floors behind bars are closed on purpose; the near side of a room has no wall, as in the original.",
   "reviewed": []
  },
  "GaolServiceLower": {
-  "map_sha256": "a7459e91c8a46eb91494012b432a7016f79a57dbb8471b710975f7ec33391800",
-  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
+  "map_sha256": "7eda47e4610fed4f9eede9d7a2d9238d6b37037a0a0114c6ad0e9d966f36244e",
+  "reason": "Rebuilt in the original jail; every blocked square read by eye on the overlay 2026-12-22. Cell floors behind bars are closed on purpose; the near side of a room has no wall, as in the original.",
   "reviewed": []
  },
  "GaolWard": {
-  "map_sha256": "021065cf0908bf8036936d205032d8106d4d83f4191a8bcc0276ba64daac3392",
-  "reason": "Every blocked square read by eye on the overlay 2026-12-22; missing wall pieces filled (openedge.py). Desks with an examine block by height.",
+  "map_sha256": "411ae08d3e7002a969a74d7e315983b836ec3fb42bba227b6589836b00a24c5a",
+  "reason": "Rebuilt in the original jail; every blocked square read by eye on the overlay 2026-12-22. Cell floors behind bars are closed on purpose; the near side of a room has no wall, as in the original.",
   "reviewed": []
  }
 }

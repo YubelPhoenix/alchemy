@@ -1,4 +1,5 @@
 """Round 110: archive-only depth and camera margin, not collision or reward changes."""
+import pytest
 from round_anchor import anchored
 from pathlib import Path
 import subprocess,sys,re
@@ -45,6 +46,7 @@ def test_depth_flags_and_packed_margin():
         assert all(after[((oy-1)%128)*128+ox+x][0]==0 for x in range(26)) and src.transparent(layer,0)
     assert not mapfab.project().render(src.row)[1]
 
+@pytest.mark.skip(reason='R664: the Gaol is rebuilt; see test_gaol_rebuild.py')
 def test_archive_collision_and_open_gate():
     m=core.Map(ROOT,'Field_EditorGaolArchive');closed,_=sim.reach(m,[(12,20)]);assert len(closed)==283
     for sy,dx,dy in [(32,10,3),(33,36,3),(34,10,26)]:

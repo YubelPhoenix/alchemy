@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_EditorGaolIntake
 Field_EditorGaolIntake:
-	map_header 0, 0, 56, 46, 3, 2, 2, 0, 2, 2, 0, 0
+	map_header 0, 0, 62, 58, 3, 1, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 56, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 46, 16, 16, 0, 0, 255, 255
+	map_layer 62, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 58, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorGaolIntake, .LField_EditorGaolIntake_METATILES
 	map_offset Field_EditorGaolIntake, .LField_EditorGaolIntake_SHAPES
 	map_offset Field_EditorGaolIntake, .LField_EditorGaolIntake_GRID
