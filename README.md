@@ -2,8 +2,6 @@
 
 # GOLDEN SUN: ASHFALL
 
-<img src="./ashfall_heart_lighting_refined.png" alt="Golden Sun: Ashfall — the Wraith, the mysterious cloaked figure and Heart beneath an eclipse" width="100%" />
-
 *The world you remember. A journey that no longer feels the same.*
 
 **A darker reimagining of Golden Sun. An expanded Weyard. An entirely new world beneath it.**
@@ -12,7 +10,7 @@
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Features](#features) · [Gameplay](#gameplay-screenshots) · [Installation](#installation) · [Credits](#credits)**
+**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Features](#features) · [Installation](#installation) · [Credits](#credits)**
 
 </div>
 
@@ -58,22 +56,8 @@ Discover their intentions through the adventure itself.
 - **A wider Weyard:** new settlements and dungeons expand the adventure, with ship travel exclusive to Nereth.
 - **Original characters:** new rivals, allies and adversaries with their own motives and connections to the Adepts.
 - **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
-- **Expanded combat:** new abilities, battle mechanics and tactical challenges.
+- **Expanded combat:** custom combat abilities, battle mechanics and tactical challenges, while retaining the original game's field Psynergy.
 - **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style.
-
-## Gameplay screenshots
-
-Explore new settlements and ruins alongside the familiar landscapes of Weyard.
-
-### Port Veylan
-
-![Port Veylan](docs/round163-port-veylan.png)
-
-### Nythera — a village beneath perpetual darkness
-
-![Nythera atmospheric preview](docs/ashfall-nythera-fog-preview.gif)
-
-*Development previews; visuals and gameplay may change before release.*
 
 ## Download
 
