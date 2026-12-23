@@ -69290,7 +69290,7 @@ msgstr "A girl in Lamakan sent\nus searching a cave.\nWe found no one there.{end
 
 msgctxt "MsgVeylanQuayNoticeDelivered"
 msgid "12939"
-msgstr "Three nights...{page_break}I'll tell the others.\nWe still don't know\nwho was aboard.{end_wait}"
+msgstr "Three nights...{page_break}My son was on that boat.\nI'll tell the others.{end_wait}"
 
 msgctxt "MsgVeylanQuayNoticeRepeat"
 msgid "12940"
@@ -75228,7 +75228,7 @@ msgstr "I held the lamp up, so he\ncould see my face.{end_wait}"
 
 msgctxt "MsgLampHeardMe"
 msgid "14416"
-msgstr "You're the one who\nheard me.{end_wait}"
+msgstr "Someone was listening to\nme, that day. It was you,\nwasn't it?{end_wait}"
 
 msgctxt "MsgLampSorry"
 msgid "14417"
@@ -75236,7 +75236,7 @@ msgstr "I'm sorry. I should have\nasked you first.{end_wait}"
 
 msgctxt "MsgLampListening"
 msgid "14418"
-msgstr "Nobody else was listening.{end_wait}"
+msgstr "Don't be sorry. Nobody else\nwas listening.{end_wait}"
 
 msgctxt "MsgLampSister"
 msgid "14419"
@@ -75264,7 +75264,7 @@ msgstr "Wil. My name is Wil.{end_wait}"
 
 msgctxt "MsgLampOut"
 msgid "14425"
-msgstr "He sleeps through now. Last\nnight the lamp went out.{page_break}First time since he sailed.{end_wait}"
+msgstr "He sleeps through now.{page_break}Last night I blew out the\nlamp. The first time since\nhe sailed.{end_wait}"
 
 msgctxt "MsgLampKnotsHome"
 msgid "14426"
