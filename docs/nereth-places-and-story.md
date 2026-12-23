@@ -99,6 +99,12 @@ down. Three parts, always walked down the screen: a dark landing in the ruins' s
 three missing people of Lalivero left behind and a tremor from below; an overlook with the first sight of Nereth (crystal roof, purple sea, the ship at the shore) and a
 short scene, then the Hollow Lands. No puzzle, no boss. After the first trip a crystal on the landing goes straight down or back up. Opens from the crack in the
 Tunnel Ruins' first room; old saves stay safe.
+The light goes with the sun (the author, 23 December 2026): every flight is darker than the one above, from the ruins' own light down to the lamp the
+party carries, until the violet of the crystal is the only colour left. Coming back up it returns the same way.
+
+**`???` at the gate knows Dark Dawn (the author, 23 December 2026).** Her futures at the crack are to name things a player of that game can place, and that the party
+cannot: the broken wings and the one feather, the boy who travels with an old man who does not age, the cabin that watches the mountain, the moon that stands before the sun.
+Not a daughter for Ivan (the Wraith's last word) and not a son for Isaac by name (Matthew). Her lines go to the author before they are written in.
 
 **Why the party goes there (rewritten and built, 22 December 2026; the author: Nereth must come before the Fusion Dragon).** Only Lalivero, the ship and the ending follow
 the dragon, and Babi Lighthouse has fallen by then. So the way in is a crack in the first room of the Tunnel Ruins, which every player crosses. `???` waits there once her fight
