@@ -34,7 +34,7 @@ def test_cell_released_only_by_ward_release():
 def test_dialogue_registration_and_enemy_weaknesses():
     text=(ROOT/'games/tbs/text/en.po').read_text();j=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text())
     ids=list(map(int,re.findall(r'^msgid "(\d+)"$',text,re.M)));assert len(ids)==len(set(ids)) and sorted(ids)==list(range(min(ids),max(ids)+1))
-    for ctx in ['MsgWeyardGaolWardFreed','MsgWeyardGaolWardFreedMind','MsgWeyardTretRootsTactics']:
+    for ctx in ['MsgWeyardGaolWardFreed','MsgWeyardGaolWardFreedMind']:
         row=next(a for a in j['additions'] if a['context']==ctx);v=decode_msgstr(re.search(r'msgctxt "'+ctx+r'"\nmsgid "'+row['id']+r'"\n.*?(?=\n\n|\Z)',text,re.S)[0]);assert v==row['text'].replace('\n',r'\n');validate(row['id'],v,v)
     row=next(a for a in j['replacements'] if a['id']=='05887');base=subprocess.check_output(['git','show','09c1b067e4:games/tbs/text/en.po'],cwd=ROOT,text=True)
     pattern=r'msgctxt "'+row['context']+r'"\nmsgid "05887"\n.*?(?=\n\n|\Z)';assert decode_msgstr(re.search(pattern,base,re.S)[0])==row['original'];v=decode_msgstr(re.search(pattern,text,re.S)[0]);assert v==row['revised'].replace('\n',r'\n');validate(row['id'],row['original'],v)

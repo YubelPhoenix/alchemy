@@ -24,7 +24,7 @@ STEPS = (
     ('Goma Cave bridge guard', 'FLAG_WEYARD_GOMA_BRIDGE_CLEARED', 'FLAG_WEYARD_GOMA_BRIDGE_PENDING', ''),
     ('Bilibin Barricade ambush', 'FLAG_WEYARD_ASH_AMBUSH_DONE', 'FLAG_WEYARD_ASH_AMBUSH_PENDING', ''),
     ('Tret beaten', 'FLAG_TRET_DEFEATED', None, ''),
-    ('Tret root defense', 'FLAG_KOLIMA_CURSE_LIFTED', 'FLAG_WEYARD_TRET_ROOTS_PENDING', 'done = curse lifted'),
+    ('Tret healed', 'FLAG_KOLIMA_CURSE_LIFTED', None, 'curse lifted'),
     ('Mercury Lighthouse channels', 'FLAG_MERCURY_LIGHTHOUSE_CHANNELS_OPEN', None, ''),
     ('Mercury Lighthouse lit', 'FLAG_MERCURY_LIGHTHOUSE_LIT', None, ''),
     ('Altin Hydros statues', 'FLAG_HYDROS_STATUES_DEFEATED', None, ''),

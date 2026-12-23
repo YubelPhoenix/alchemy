@@ -46,10 +46,10 @@ class RouteStatus(unittest.TestCase):
 
     def test_pending_then_done(self):
         f = self.flags
-        _, st = self.states(image([f['FLAG_WEYARD_TRET_ROOTS_PENDING']]))
-        self.assertEqual(st['Tret root defense'], 'pending')
-        _, st = self.states(image([f['FLAG_WEYARD_TRET_ROOTS_PENDING'], f['FLAG_KOLIMA_CURSE_LIFTED']]))
-        self.assertEqual(st['Tret root defense'], 'done')
+        _, st = self.states(image([f['FLAG_WEYARD_ALTIN_REMNANTS_PENDING']]))
+        self.assertEqual(st['Altin Remnants'], 'pending')
+        _, st = self.states(image([f['FLAG_WEYARD_ALTIN_REMNANTS_PENDING'], f['FLAG_WEYARD_ALTIN_REMNANTS_CLEARED']]))
+        self.assertEqual(st['Altin Remnants'], 'done')
 
     def test_scene_and_retired_flag(self):
         sid = self.scenes.index('AltinPeakHydrosStatue')

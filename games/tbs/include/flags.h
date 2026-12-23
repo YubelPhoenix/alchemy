@@ -3141,10 +3141,10 @@
 #define FLAG_SURVEY_ALCOVE_CLEARED 0xaba
 #define FLAG_SURVEY_ALCOVE_REWARD 0xabb
 // Fresh Tret restoration only; old saves never inherit these gates.
-#define FLAG_WEYARD_TRET_ROOTS_PENDING 0xabc
-#define FLAG_WEYARD_TRET_LAUREL_HEARD 0xabd
-#define FLAG_WEYARD_TRET_ROOTS_HEARD 0xabe
-#define FLAG_WEYARD_TRET_ROOTS_FIGHT 0xabf
+#define FLAG_WEYARD_TRET_ROOTS_PENDING 0xabc // kept: old saves may hold it; nothing reads it
+#define FLAG_WEYARD_TRET_LAUREL_HEARD 0xabd // kept: old saves may hold it; nothing reads it
+#define FLAG_WEYARD_TRET_ROOTS_HEARD 0xabe // kept: old saves may hold it; nothing reads it
+#define FLAG_WEYARD_TRET_ROOTS_FIGHT 0xabf // kept: old saves may hold it; nothing reads it
 // Gondowan dispatch is armed by the fresh post-Colosso audience only.
 #define FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING 0xac0
 #define FLAG_WEYARD_GONDOWAN_TRACKS 0xac1
@@ -3491,7 +3491,7 @@
 #define FLAG_RIFT_ARCHIVE_CLAIMED 0xb74
 
 /* GPT: fresh root-defense confirmation and independent caravan loss account. */
-#define FLAG_WEYARD_TRET_ROOTS_CONFIRM 0xb75
+#define FLAG_WEYARD_TRET_ROOTS_CONFIRM 0xb75 // kept: old saves may hold it; nothing reads it
 #define FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN 0xb76
 #define FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED 0xb77
 

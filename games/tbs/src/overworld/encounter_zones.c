@@ -779,7 +779,7 @@ const struct EncounterZone gEncounterZones[] = {
     // 116: forest root defense, scripted only.
     {
         .level = 8,
-        .enemies = {FORMATION_TRET_ROOT_DEFENSE},
+        .enemies = {FORMATION_SPARE_VERMIN},
     },
     // 117: third Altin water beast, unfrozen gallery only.
     {
