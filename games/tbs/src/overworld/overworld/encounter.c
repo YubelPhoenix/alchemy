@@ -303,6 +303,7 @@ extern const struct MapMusicRule gScene_MusicRules[];
 /// matching the scene or its area and the entrance;
 /// SONG_KEEP_BGM when none does. Called by SequenceManager_Run on entering each
 /// scene, before Scene_PlayMusic plays it.
+extern int AshfallWorlds_Music(int scene);
 void Scene_ChooseMusic(void) {
   s16 music = SONG_KEEP_BGM;
   s16 sceneId = gSaveBlock.sceneId;
@@ -331,6 +332,12 @@ void Scene_ChooseMusic(void) {
     break;
   }
 
+  {
+    /* Nereth's places have music of their own, chosen in the main ROM's tail (field/ashfall_worlds.c). */
+    int (*const nereth)(int) = AshfallWorlds_Music;
+    int own = nereth(sceneId);
+    if (own) music = own;
+  }
   gSaveBlock.sceneMusic = music;
 }
 

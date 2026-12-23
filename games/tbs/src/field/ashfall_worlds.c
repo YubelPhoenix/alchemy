@@ -8,6 +8,7 @@
 #include "scene_tables.h"
 #include "flags.h"
 #include "scene_ids.h"
+#include "songs.h"
 #include "save_block.h"
 #include "farcall/game.h"
 #include "lower_world_abyss.inc"
@@ -87,6 +88,14 @@ static int IsBelowScene(s32 scene) {
           SCENES(NorthroadEldermere, NorthroadSepulcherF2) ||
           scene == (s32)&SceneId_NorthroadCaerVarethIn10) &&
          GameFlag_GetFar(FLAG_LOWER_WORLD_PARTY_BELOW);
+}
+/* The music of Nereth's places, by what is happening in them; 0 for every other scene. */
+int AshfallWorlds_Music(int scene) {
+  if (scene == (s32)&SceneId_LowerWorld) return MUS_NERETH_OVERWORLD;
+  if (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) || scene == (s32)&SceneId_HarbourMercy) return MUS_NERETH_LAMP;
+  if (SCENES(NorthroadEldermere, NorthroadEldermereIn06)) return GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY;
+  if (SCENES(NorthroadCaerVareth, NorthroadCaerVarethIn09) || scene == (s32)&SceneId_NorthroadCaerVarethIn10) return MUS_NERETH_SEALS;
+  return 0;
 }
 #undef SCENES
 

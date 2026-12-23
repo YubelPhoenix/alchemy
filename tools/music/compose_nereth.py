@@ -10,7 +10,8 @@ import re, sys
 from compose_umbral_rift import Track, BAR
 E8 = 12                                              # an eighth note; BAR is 96 ticks
 BELL, GUITAR, BASS, PIZZ, HARP, TIMPANI, STRINGS, CHOIR, HORN, BRASS, OBOE, PICCOLO, FLUTE, PAN = 8, 24, 33, 45, 46, 47, 48, 52, 56, 61, 68, 72, 73, 75
-OFFSET = {BELL: 24, HARP: 24, BASS: -24, TIMPANI: -24, CHOIR: 0}
+PULSE, PULSE2, PLUCK, DRUMS = 80, 81, 90, 127
+OFFSET = {PULSE: 0, PULSE2: 0, PLUCK: 0, DRUMS: 0, BELL: 24, HARP: 24, BASS: -24, TIMPANI: -24, CHOIR: 0}
 STEP = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
 def pitch(s): m = re.fullmatch(r'([A-G])([b#]?)(\d)', s); return STEP[m[1]]+{'b': -1, '#': 1, '': 0}[m[2]]+12*(int(m[3])+1)
 class Song:
@@ -176,9 +177,77 @@ def caer_vareth(slot=46):
     for p in ((BRASS, 96, 76, horns), (STRINGS, 108, 52, strings), (FLUTE, 90, 64, flute), (STRINGS, 62, 72, low+pad), (BASS, 94, 64, bass), (CHOIR, 60, 60, choir), (HARP, 64, 88, harp), (TIMPANI, 86, 56, timp), (BELL, 44, 92, bell)): s.part(*p)
     s.tune = [n for n in horns if n[0] < 8*BAR]+strings+flute
     return s
+# The kit: 36 kick, 38 snare, 42 hat, 41 45 48 toms low to high, 49 crash. One letter a sixteenth: K, S, h, capital for a hit that carries, . for nothing.
+KIT = {'K': (36, 122), 'k': (36, 96), 'S': (38, 118), 's': (38, 70), 'h': (42, 88), 'L': (41, 112), 'M': (45, 112), 'T': (48, 112), 'X': (49, 112)}
+def beat(bars, first=0):
+    out = []
+    for b, pat in enumerate(bars):
+        for lane in pat.split('+'):
+            assert len(lane) == 16, lane
+            out += [((first+b)*BAR+6*k, KIT[c][0], 6 if c != 'X' else 48, KIT[c][1]) for k, c in enumerate(lane) if c != '.']
+    return out
+def gallop(bar, root, steps, vel=118):
+    """a bass bar: root r, fifth f, octave o, flat seventh v, fourth q, flat second n, tritone x; . is a rest"""
+    w = {'r': 0, 'f': 7, 'o': 12, 'v': 10, 'q': 5, 'n': 1, 'x': 6, 't': 3, 'O': 24}
+    assert len(steps) == 16
+    return [(bar*BAR+6*k, root+w[c], 5, vel if k % 4 == 0 else vel-14) for k, c in enumerate(steps) if c != '.']
+def battle(slot=35):
+    """No Sun Behind Us: battles in Nereth. D minor at 128, forty bars; the tune at a run, with its wrong note on the strong beat."""
+    s = Song('No Sun Behind Us', 128, 40, slot)
+    H = ('Dm Dm Dm A  Dm Bb C Dm Dm Bb Eb A  Dm Bb C F Gm Dm Eb A  Bb C Dm Dm Bb C Fm C  Fm Db Eb Ab Fm Db Gb C  Dm Eb Dm A').split(); s.chords = H
+    A = line('A4:1 D5:1 E5:1 F5:3 E5:1 D5:1 | E5:3 Bb4:3 D5:2 | E5:1 F5:1 G5:3 E5:1 C5:2 | D5:6 r:2 | A4:1 D5:1 E5:1 F5:3 G5:1 A5:1 | Bb5:3 A5:3 F5:2 | G5:3 F5:1 Eb5:2 Bb4:2 | C#5:4 E5:2 A4:2', 4, 100)
+    A2 = line('D5:3 F5:1 A5:4 | A5:1 G5:1 F5:2 D5:4 | G5:3 E5:1 C5:4 | A5:3 G5:1 F5:4 | Bb5:3 A5:1 G5:2 D5:2 | F5:3 E5:1 D5:4 | G5:2 Bb5:2 A5:4 | E5:2 G5:2 C#5:4', 12, 108, .97)
+    B = line('D5:8 | E5:4 G5:4 | F5:6 E5:2 | A4:8 | D5:4 F5:4 | G5:4 E5:4 | Ab5:6 G5:2 | G5:4 E5:4', 20, 96, .97)
+    C = line('C5:1 F5:1 G5:1 Ab5:3 G5:1 F5:1 | G5:3 Db5:3 F5:2 | G5:1 Ab5:1 Bb5:3 G5:1 Eb5:2 | C6:6 r:2 | C6:3 Bb5:1 Ab5:2 F5:2 | Ab5:3 F5:1 Db5:4 | Bb5:3 Ab5:1 Gb5:2 Db5:2 | E5:2 G5:2 C6:4', 28, 104)
+    end = line('r:8 | r:4 A5:1 G5:1 Eb5:2 | r:8 | A4:1 C#5:1 E5:1 G5:1 A5:4', 36, 104)
+    lead = A+C+end+[(a, p, l, v-26) for a, p, l, v in A2]
+    strings = A2+[(a, p-12, l, v-4) for a, p, l, v in C]
+    bass, stab, choir, harp, bell, drums = [], [], [], [], [], []
+    for b, c in enumerate(H):
+        T = b*BAR; r, t, f = tones(c); R = near(r, 26); sec = 0 if b < 4 else 1 if b < 12 else 2 if b < 20 else 3 if b < 28 else 4 if b < 36 else 5
+        bass += gallop(b, R, {0: 'r.rrr.rorrr.rrvo', 1: 'r.ro.rforror.for', 2: 'r.rorrfor.rorvfo', 3: 'r...r..or...f...', 4: 'r.rorrforrorvfro', 5: 'r.rorrforrorvfro'}[sec])
+        if sec in (0, 1, 4, 5):
+            for k in ((0, 6, 12) if sec != 0 else (0, 3, 6)):
+                stab += [(T+6*k, near(t, 57), 14, 84), (T+6*k, near(f, 59), 14, 80)]
+        else: stab += [(T, near(t, 57), BAR-3, 70), (T, near(f, 59), BAR-3, 66)]
+        if sec == 3: harp += [(T+6*k, near((r, t, f, r, f, t)[k % 6], (62, 65, 68, 74, 68, 65)[k % 6]), 6, 80 if k % 4 == 0 else 64) for k in range(16)]
+        if sec in (3, 4): choir.append((T, near(t, 60), BAR-3, 78))
+        if b in (0, 2, 36, 38): bell += [(T, near(r, 86), 10, 84), (T+18, near(f, 81), 10, 70), (T+36, near((r+8) % 12, 81), 10, 76)]
+    drums = beat(['K..kK..k'+'K..kK..k', 'K..kK..kK..kK..k', 'K..kS..kK..kS..k', 'K.S.K.S.L.L.M.TT'])
+    run = ['KhShKKShKKSKhKSh', 'KhShKKShKhSKKhSs']; fill = 'KhShKKShLLMMTTSS'
+    for a, n in ((4, 8), (12, 8), (28, 8)): drums += beat([run[k % 2] if k != n-1 else fill for k in range(n)], a)+[(a*BAR, 49, 48, 118)]
+    drums += beat(['K..h..h.S..h..h.', 'K..h..h.S..h.kh.']*3+['K..h..h.S..h..h.', 'K.K.S.S.LLMMTTSS'], 20)+[(20*BAR, 49, 48, 112)]
+    drums += beat(['KhShKKShKKSKhKSh', 'K..KK..KS.S.S.SS', 'KhShKKShKKSKhKSh', 'S.S.S.S.LLMMTTSS'], 36)+[(36*BAR, 49, 48, 116)]
+    for p in ((PULSE, 66, 64, lead), (STRINGS, 104, 52, strings), (OBOE, 92, 72, B), (BASS, 104, 64, bass), (STRINGS, 66, 78, stab), (CHOIR, 66, 60, choir), (HARP, 66, 90, harp), (BELL, 56, 40, bell), (DRUMS, 88, 64, drums)): s.part(*p)
+    s.tune = [n for n in lead if n[3] > 80]+A2+B; return s
+def boss(slot=36):
+    """The Sea Goes Up: Nereth's bosses. E minor, 142, thirty-six bars. The bass never leaves its three-three-two and leans on the flat second; the horns have the tune, the choir answers a tritone off."""
+    s = Song('The Sea Goes Up', 142, 36, slot)
+    H = ('Em Em F Em  Em C D Em Em C F B  Am Em F C Am Em F B  Em Em F F Em Em F B  C D Em Em C D F B').split(); s.chords = H
+    horns = line('B3:2 E4:1 F#4:1 G4:4 | F#4:3 C4:3 E4:2 | F#4:2 G4:1 A4:3 F#4:2 | E4:6 r:2 | B3:2 E4:1 F#4:1 G4:2 B4:2 | C5:3 B4:3 G4:2 | A4:3 G4:1 F4:4 | D#4:4 F#4:2 B3:2', 4, 112)
+    strings = line('C5:3 E5:1 A5:4 | G5:3 F#5:1 E5:4 | F5:3 A5:1 C6:4 | B5:2 G5:2 E5:4 | A5:3 B5:1 C6:2 A5:2 | B5:3 A5:1 G5:4 | A5:2 F5:2 C5:4 | B4:2 D#5:2 F#5:4', 12, 110, .97)
+    strings += [(a, p+12, l, v-10) for a, p, l, v in horns]                     # the horns alone would drown
+    choir = line('r:8 | r:8 | r:4 C4:4 | Bb3:8', 0, 90)+line('E4:8 | Bb4:8 | A4:8 | F4:8 | G4:8 | Bb4:8 | A4:4 C5:4 | B4:8', 20, 100, .98)
+    lead = line('G5:3 F#5:1 E5:2 C5:2 | A5:3 G5:1 F#5:2 D5:2 | B5:3 A5:1 G5:2 F#5:2 | E5:6 r:2 | G5:1 A5:1 B5:1 C6:3 B5:1 G5:1 | A5:3 F#5:3 D5:2 | C6:3 A5:1 F5:4 | B5:2 A5:2 F#5:2 D#5:2', 28, 104)
+    lead += [(a, p, l, v-14) for a, p, l, v in strings if 12*BAR <= a < 20*BAR]    # and the strings need an edge over the drums
+    bass, stab, low, bell, arp = [], [], [], [], []
+    for b, c in enumerate(H):
+        T = b*BAR; r, t, f = tones(c); R = near(r, 28); sec = 0 if b < 4 else 1 if b < 12 else 2 if b < 20 else 3 if b < 28 else 4
+        bass += gallop(b, R, {0: 'rr.rr.rrr.rrr.no', 1: 'r.rorrnrr.rorrno', 2: 'r.rorrfor.rorvfo', 3: 'r..r..r.r..r..n.', 4: 'rorrorfororrorno'}[sec], 122)
+        for k in (0, 6, 12): stab += [(T+6*k, near(t, 55), 12, 80)]+([(T+6*k, near(f, 58), 12, 76)] if sec in (2, 4) else [])
+        if sec in (1, 3): low += [(T+12*k, near(r if k % 3 else f, 40), 7, 88 if k in (0, 3, 6) else 66) for k in range(8)]
+        if sec == 3: bell += [(T+36*k, near((r, f, r)[k], (88, 83, 80)[k]), 10, 84-6*k) for k in range(3)]
+        if sec in (0, 3): arp += [(T+6*k, near((r, f, r, t)[k % 4], (64, 67, 76, 67)[k % 4]), 5, 74 if k % 4 == 0 else 56) for k in range(16)]
+    drums = beat(['K.....K.....K...', 'K.....K.....K.K.', 'K..K..K.K..K..K.', 'K.K.S.S.LLMMTTSS'])
+    run = ['KhKSKhKSKhKSKhSs', 'KhKSKhKSKKSSKhSS']; fill = 'KKSSLLLLMMMMTTSS'
+    for a, n in ((4, 8), (12, 8), (28, 8)): drums += beat([run[k % 2] if k != n-1 else fill for k in range(n)], a)+[(a*BAR, 49, 48, 120)]+([(a*BAR+4*BAR, 49, 48, 100)])
+    drums += beat(['K.....L.....L...', 'K..L..L.K..L..T.']*3+['K.L.K.L.K.L.K.L.', fill], 20)+[(20*BAR, 49, 48, 116)]
+    for p in ((BRASS, 122, 64, horns), (STRINGS, 112, 52, strings), (PULSE, 66, 70, lead), (CHOIR, 92, 60, choir), (BASS, 104, 64, bass), (STRINGS, 68, 80, stab+low), (BELL, 58, 90, bell), (PLUCK, 40, 40, arp), (DRUMS, 92, 64, drums)): s.part(*p)
+    s.tune = strings+lead+[n for n in choir if n[0] >= 20*BAR]; return s
 PIECES = {'overworld': overworld, 'port_veylan': port_veylan, 'eldermere': eldermere, 'eldermere_helped': eldermere_helped, 'caer_vareth': caer_vareth}
+DRAFTS = {'battle': battle, 'boss': boss}
 def install():
     from compose_umbral_rift import ROOT
-    for n in ('overworld',):                         # only what the author has approved; each has its slot in song_table.s and songs.h
+    for n in PIECES:                         # only what the author has approved; each has its slot in song_table.s and songs.h
         (ROOT/f'games/tbs/sound/songs/mus_nereth_{n}.mid').write_bytes(PIECES[n]().bytes())
 if __name__ == '__main__': install()

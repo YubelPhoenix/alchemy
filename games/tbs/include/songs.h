@@ -118,6 +118,11 @@
 #define MUS_BABI 30
 /// Under the Pale Moon: Nereth's overworld (Golden Sun: Ashfall), tools/music/compose_nereth.py. 32 to 39 are kept for Nereth's other pieces.
 #define MUS_NERETH_OVERWORLD 31
+/// Nereth's towns, by what is happening in them: waiting, in trouble, helped, and the divided capital (AshfallWorlds_Music).
+#define MUS_NERETH_LAMP 32
+#define MUS_NERETH_LEVY 44
+#define MUS_NERETH_BREAD 45
+#define MUS_NERETH_SEALS 46
 /// Unused: nothing in ☀️ plays it; TRACKS_ALL names it among the songs of
 /// nine or more tracks.
 #define MUS_UNUSED 40
