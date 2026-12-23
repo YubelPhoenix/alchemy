@@ -349,3 +349,10 @@ Jezera took four tries: a strut (too slow, twice), a Spanish gallop ("too happy 
 ### No two themes may begin alike (23 December)
 
 The author: "every theme you made starts the same" and "it gets repetitive". All battle themes had come off one template: four bars of bass riff and drums, then the tune. Now each has its own opening (`Song.reopen`), its own drum pattern and its own order of sections, and loops to after the opening. Approved by the author the same day, with Aja (68) and `???` (69), whose first themes stay in slots 15 and 14 unused. Check a new theme's first ten seconds against all the others before showing it.
+
+### Whole things, joined things (the author, 23 December)
+
+- "No cut corners when building. I've noticed cut buildings. Collision is a priority." Every borrowed piece is lifted whole, pixel by pixel (`map_factory/whole_pieces.py`: `whole` fails if a thing goes past its box, `cuts` finds what an older builder cut). Collision is read off the finished picture, never taken over from the old map (`bleakwatch.py`, `blocked`), and every open square must be reachable.
+- Port Veylan's lamp house had lost its east wing; it is back.
+- "The Hollow Lands have bridges and rivers that go nowhere." "Lack of roads and empty spaces which can be filled." True of every land but Varethia. `worldforge/nereth_ways.py` lays rivers from the hills to the sea, roads from place to place, a bridge only where they cross, and woods and hills in the bare parts. Drawn for the Hollow Lands; to be installed there, then Zealandia, the Drowned Reach, Namaris and the Obsidian Expanse. The pits are still square and want the same smoothing.
+- Bleakwatch: map draft (`bleakwatch.py`), icon draft (`sprites/bleakwatch_icon.py`), place on the map (6160, 2736).

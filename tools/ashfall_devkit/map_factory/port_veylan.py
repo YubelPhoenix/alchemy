@@ -9,6 +9,7 @@ import colorsys
 import sys
 import numpy as np
 from tla_import import HERE, ROOT
+from whole_pieces import one_tile
 from tla_pieces import Canvas, Source, lay_ground, pack, pixels, MAPS
 
 W, H = 46, 42
@@ -79,12 +80,14 @@ def town():
     c = Canvas(W, H)
     p = plan()
     lay_ground(c, p, (a, b), ground_of, cache=HERE / 'port_veylan_ground.npy')
+    laid = c.tiles[0].copy()
     wet = (p == WATER).reshape(H, 16, W, 16).mean((1, 3)) > .3
     c.event[wet] = 255
     # A piece's corner and size where it was, its corner here, and the ground it stood on.
     for x, z, w, h, to_x, to_z, base, *more in (
         (17, 34, 6, 5, 15, 16, 4),                                  # the store
-        (12, 4, 7, 7, 27, 14, 12, (0, 5, 0, 4), (0, 1, 0, 5), (12, 14, 0, 10), (13, 14, 10, 11)),    # the house with the lamp
+        (12, 4, 8, 7, 27, 14, 12, (0, 6, 0, 2), (0, 5, 2, 4), (0, 1, 0, 5), (12, 16, 0, 2), (14, 16, 12, 14)),    # the house with the lamp,
+        (23, 41, 1, 5, 34, 15, 4, (0, 2, 9, 10)),                    # its east wing closed with the pilot's own end wall (a tower stood there)
         (17, 40, 7, 6, 35, 9, 4, (0, 1, 9, 12)),                                   # the pilot's house,
         (20, 2, 3, 9, 42, 6, 12),                                   # and his tower
         (37, 42, 6, 7, 31, 27, 4),                                  # the inn
@@ -97,6 +100,37 @@ def town():
         (23, 35, 1, 2, 21, 18, 4), (23, 35, 1, 2, 30, 32, 4), (23, 35, 1, 2, 15, 33, 4),
     ):
         c.lift(a, x, z, w, h, to_x, to_z, base, skip=more)
+    # That end wall stands on sand and behind a tree in the old map: the house's other end, turned round.
+    turned = lambda t: t and (pixels(t)[:, ::-1].tobytes(), t[1])
+    for z in (0, 1):                                                # and the west wing's shadow under it
+        for X, t in ((68, a.tile(0, 26, 20 + z)), (69, turned(a.tile(0, 24, 20 + z)))):
+            c.tiles[0][38 + z, X], c.tiles[1][38 + z, X] = t, None
+    for z in range(8):
+        for i in (0, 1):
+            for l in (0, 1):
+                t = a.tile(l, 35 - i, 82 + z)
+                c.tiles[l][30 + z, 68 + i] = laid[30 + z, 68 + i] if l == 0 and t and a.is_ground(t) else turned(t)
+    lawn = [a.colours[2][k] for k in range(9, 14)]                   # row 2's grass
+
+    def bare(t, whole):                                             # without the grass it was drawn on: all of it, or what lies beyond the wall
+        from scipy.ndimage import label
+        green = np.array([min(np.abs(np.array(v, int) - g).max() for g in lawn) < 20 for v in a.colours[t[1][1]]])[pixels(t)]
+        if not whole:
+            lab, _ = label(green, np.ones((3, 3)))
+            green &= np.isin(lab, [k for k in set(lab[:, 7]) if k])
+        return np.where(green, 0, pixels(t)).astype(np.uint8).tobytes(), t[1]
+    for z in range(30, 40):
+        for x in (68, 69):
+            t = c.tiles[0][z, x]
+            if t is not None and not a.is_ground(t) and c.tiles[1][z, x] is None and (x == 69 or z > 37):
+                look = lambda k: [nereth(k, i, v) for i, v in enumerate({88: a, 91: b}[k[0]].colours[k[1]])]
+                joined, e = one_tile(laid[z, x], bare(t, z > 37), look)                # behind whoever stands there, so on the ground's own layer
+                if e <= 40:                                         # else the wall's palette has no such ground, and it keeps its grass
+                    c.tiles[0][z, x] = joined
+    for z in range(34, 42):                                         # and the town's own ground all round it
+        for x in range(67, 70):
+            if a.is_ground(c.tiles[0][z, x]):
+                c.tiles[0][z, x] = laid[z, x]
     for l in (0, 1):
         for z in range(4, 6):                                       # a tree of the old map's stood here
             for x in range(38, 42):
@@ -119,7 +153,7 @@ def town():
         sx, sz = (4, 29) if k * 7 % 5 < 3 else (1, 33)
         c.lift(a, sx, sz, 3, 4, x, z, 12, layers=(1,))
         c.lift(a, sx, sz + 2, 3, 2, x, z + 2, 12, layers=(0,))
-    for k, (x, z) in enumerate(((26, 19), (33, 10), (26, 29), (38, 19), (14, 22), (9, 24), (37, 29), (27, 33), (18, 25), (25, 39), (8, 33), (34, 16), (12, 37))):
+    for k, (x, z) in enumerate(((26, 19), (33, 10), (26, 29), (38, 19), (14, 22), (9, 24), (37, 29), (27, 33), (18, 25), (25, 39), (8, 33), (30, 25), (12, 37))):
         c.lift(a, *((13, 21, 2, 1) if k % 3 else (7, 21, 1, 1)), x, z, 8)
     for x in (39, 42):
         for z in (30, 35):
@@ -128,6 +162,7 @@ def town():
         c.event[z, x], c.shape[z][x] = n, (0, 0, 0, 0)
     c.event[12:15, 42:45] = 255                                     # the tower stands on its whole foot
     c.event[27, 31] = 255
+    c.event[20, 34] = 0                                             # a mark that belonged to the tower
     c.event[25, 21] = MEMORIAL
     c.event[34, 11], c.event[35, 11] = 255, SMITHY
     for x in (22, 23, 24):
