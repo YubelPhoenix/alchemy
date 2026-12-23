@@ -1,6 +1,4 @@
 # Root recovery and earned cargo account additions
-12861	MsgWeyardTretConfirmHint	The roots are clear.\nRead Laurel before we\nuse the water.{end_wait}
-12862	MsgWeyardTretConfirmLaurel	I can feel him again.\nThe living roots are\nready to drink.{end_wait}
 12863	MsgWeyardAjaCargoWorkerOffer	You saw the empty crates.\nWe had food in those.\nWill you tell Kalay?{page_break}Aja asked about our road.\nThat's all I know.\nI never saw the thief.{end_wait}
 12864	MsgWeyardAjaCargoChoice	Take the worker's account\nto Kalay?{end_now}
 12865	MsgWeyardAjaCargoWorkerTaken	Here. I counted every\nmissing sack myself.\nThey need to see this.{end_wait}
