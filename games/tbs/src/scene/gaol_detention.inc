@@ -130,7 +130,7 @@ static void GaolDetention_Talk(void) {
 static const struct SceneEntrance detentionEntrances[]={{1,CONDITION_ALWAYS,344,0,792,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,328,0,696,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 detentionExits[]={SCENE_EXITS(GaolDetention),SCENE_EXIT(1,GaolServiceLower,2),SCENE_EXITS_END};
 static const struct ActorTemplate detentionActors[]={
- {SPRITE_MAN_IN_GREEN_SHIRT,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(328),FACING_SOUTH,TALK_FACING_KEEP,0},
+ {SPRITE_ALDERWATCH_NPC_193,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(328),FACING_SOUTH,TALK_FACING_KEEP,0},
  {SCENE_TABLE_END}};
 static const struct Trigger detentionTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},

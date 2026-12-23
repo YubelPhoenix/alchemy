@@ -38,7 +38,7 @@
         ],
         "actors": [
           {
-            "sprite": "SPRITE_WOMAN_IN_PINK_APRON",
+            "sprite": "SPRITE_NERETH_BRAIDED_WOMAN",
             "x": 152,
             "z": 136,
             "say": "keeper"

@@ -13,7 +13,7 @@ def test_every_line_is_used_and_fits():
             ls = re.sub(r'\{actor_name:[12]\}', 'Isaac', page).split('\\n'); assert len(ls) <= 3 and max(map(len, ls)) <= 27, m
 def test_the_people_are_who_the_code_says():
     assert 'ACTOR_VALE_GARETS_BROTHER = 19, ACTOR_LUNPA_BOY = 15, ACTOR_VEYLAN_WREN = 14' in H
-    assert rows('lunpa.c', 'gLunpaActorTemplates')[7] == 'SPRITE_BOY_WITH_FAIR_HAIR' and rows('northroad_scene_tables.inc', 'sNorthroadPortVeylanActors')[6] == 'SPRITE_GIRL_WITH_PIGTAILS'
+    assert rows('lunpa.c', 'gLunpaActorTemplates')[7] == 'SPRITE_BOY_WITH_FAIR_HAIR' and rows('northroad_scene_tables.inc', 'sNorthroadPortVeylanActors')[6] == 'SPRITE_NERETH_GIRL'
 def test_the_original_lines_come_first():
     for f, m in (('void Garet_TalkToAaron(void) {', 'MsgValePleaseTakeCareOfMyBrother'), ('void Garet_TalkToLunpaBoy(void) {', 'MsgLunpaVillageVillagerGReopened')): b = fn(f); assert b.index(m) < b.index('Story_Play')
     w = read('lalivero.c'); i = w.index('static void Lalivero_WharfGuardLetsPartyThrough(void) {'); b = w[i:w.index('\n}\n', i)]; assert b.index('Garet_WriteToAaron') < b.index('MsgLaliveroWasToldLetInIf')

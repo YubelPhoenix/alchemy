@@ -106,7 +106,7 @@ SECTIONS
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1c00 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1c60 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :
@@ -183,7 +183,7 @@ SECTIONS
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08317000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x0831fe00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x08321800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x08344000 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x08346000 :
                                                                           0x08320000);
         INCLUDE "rom_tail_02.ld"
         /* New sprites' frames that did not fit before 0x08320000 (layout.tsv

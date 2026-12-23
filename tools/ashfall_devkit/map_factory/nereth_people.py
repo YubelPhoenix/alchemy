@@ -1,0 +1,90 @@
+"""The people of Nereth: new townspeople, so nobody below has a face from Weyard.
+
+Each is a head from one Golden Sun or Lost Age townsperson on another's body. All townspeople share the
+same 33 frames (front, side and back; standing, talking, nodding, walking), so a head fits a body in every
+one. The body's cloth is dyed for a cold land without a sun; skin, hair, leather and outlines keep their
+colours, and every pixel stays in the game's one actor palette.
+
+Rule: no head may belong to somebody with a name (anyone with a portrait in either game).
+`python3 nereth_people.py` writes the sprites; `sheet PATH` draws them in eight poses each."""
+import sys, colorsys
+from pathlib import Path
+import numpy as np
+from PIL import Image
+ROOT = Path(__file__).resolve().parents[3]
+FIRST, FRAMES = 531, 33
+def s(n): return 'tbs', n
+def a(n): return 'tla', n
+# A dye: hue, saturation x, value x.
+SLATE, PLUM, WINE, MOSS, BLUE = (225, .8, .85), (275, .85, .85), (350, .95, .75), (160, .85, .7), (212, 1, .85)
+# The row each sprite's body starts at in its first frame; 17 for most.
+CHIN = {s(102): 19, s(103): 18, s(107): 19, s(168): 19, s(169): 19, a(106): 19, a(126): 19, a(127): 19, a(124): 19,
+        a(112): 18, s(111): 18, a(125): 18, a(114): 16, a(118): 16, a(122): 16, a(128): 16}
+# name, head, body, dye of warm cloth, dye of cool cloth, voice
+PEOPLE = [
+    ('PORTER', a(118), s(109), WINE, SLATE, 'MAN_1'), ('TRAVELER', a(114), s(134), SLATE, MOSS, 'YOUNG_MAN_1'),
+    ('MILLER', s(119), a(118), PLUM, SLATE, 'MAN_1'), ('CLERK', s(117), s(156), MOSS, PLUM, 'MAN_1'),
+    ('COOK', s(114), s(162), SLATE, PLUM, 'MAN_1'), ('GRANDFATHER', a(124), s(103), SLATE, PLUM, 'OLD_MAN_1'),
+    ('LADY', a(120), s(120), PLUM, PLUM, 'WOMAN_1'), ('BAKER', a(122), s(106), WINE, WINE, 'WOMAN_1'),
+    ('RED_HAIRED_WOMAN', s(162), a(120), SLATE, MOSS, 'WOMAN_1'), ('BRAIDED_WOMAN', a(128), s(115), MOSS, WINE, 'WOMAN_1'),
+    ('GRANDMOTHER', a(125), s(128), PLUM, SLATE, 'WOMAN_1'), ('SEAMSTRESS', a(116), s(148), WINE, BLUE, 'WOMAN_1'),
+    ('BOY', a(126), s(168), WINE, SLATE, 'BOY_1'), ('GIRL', a(127), s(169), PLUM, PLUM, 'GIRL_1'),
+    ('FARM_BOY', a(106), s(107), SLATE, MOSS, 'BOY_1'), ('WEAVER', a(217), s(118), PLUM, PLUM, 'WOMAN_1'),
+    ('BARD', a(210), s(108), None, PLUM, 'YOUNG_MAN_1'), ('WIDOW', a(117), s(125), WINE, WINE, 'WOMAN_1'),
+    ('SAILOR', a(115), s(144), SLATE, SLATE, 'MAN_1'), ('RIGGER', s(133), s(124), MOSS, MOSS, 'MAN_1'),
+    ('PILGRIM', a(113), s(166), PLUM, PLUM, 'OLD_MAN_1'), ('KEEPER', a(112), s(111), SLATE, SLATE, 'OLD_MAN_1'),
+    ('REGISTRAR', s(164), s(113), PLUM, PLUM, 'OLD_MAN_1'), ('MAIDEN', a(138), s(120), MOSS, MOSS, 'WOMAN_1'),
+    ('YOUNG_MAN', s(156), s(108), SLATE, SLATE, 'YOUNG_MAN_1'), ('GUARD', s(152), s(152), None, PLUM, 'MAN_1'),
+    ('CAPTAIN', s(150), s(150), None, WINE, 'MAN_1')]
+MOVES = ['frame 0 4, hold', 'frame 0 120, frame 3 5, frame 0 6, frame 3 5, frame 0 80, frame 12 120, frame 0 80, loop',
+         'frame 30 7, frame 15 7, frame 18 7, frame 21 7, frame 24 7, frame 27 7, loop', 'frame 6 16, play 1',
+         'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
+
+def picture(k): return Image.open(ROOT/f'games/{k[0]}/src/graphics/sprite/spr_{k[1]:03}.png')
+def frames(k): return np.asarray(picture(k))[:32*FRAMES].reshape(FRAMES, 32, 32)
+def top(f): return np.nonzero(f.any(1))[0][0]
+
+def dye(px, pal, warm, cool):
+    lut = np.arange(256)
+    for i in np.unique(px):
+        if i == 0: continue
+        h, sat, v = colorsys.rgb_to_hsv(*(pal[i]/255)); h *= 360
+        if sat < .28 or v < .22 or 8 <= h <= 47: continue          # outline, white, grey; skin, hair, leather
+        to = cool if 75 <= h <= 300 else warm
+        if to is None: continue
+        want = np.array(colorsys.hsv_to_rgb(to[0]/360, min(1, sat*to[1]), v*to[2]))*255
+        lut[i] = 1+int((((pal[1:224]-want)*[.55, .75, .45])**2).sum(1).argmin())
+    return lut[px].astype('uint8')
+
+def person(head, body, warm, cool, pal):
+    H, B = frames(head), dye(frames(body), pal, warm, cool)
+    if head == body: return B.reshape(-1, 32)
+    tall, drop = CHIN.get(head, 17)-top(H[0]), CHIN.get(body, 17)-top(B[0]); out = B.copy()
+    for f in range(FRAMES):
+        neck = top(B[f])+drop; o = out[f]; o[:neck] = 0
+        for y in range(tall):
+            Y = neck-tall+y
+            if 0 <= Y < 32: r = H[f][top(H[f])+y]; o[Y] = np.where(r > 0, r, o[Y])
+    return out.reshape(-1, 32)
+
+def made():
+    im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
+    for i, (name, head, body, warm, cool, voice) in enumerate(PEOPLE):
+        o = Image.fromarray(person(head, body, warm, cool, pal), 'P'); o.putpalette(flat); yield FIRST+i, name, voice, o
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['sheet']:
+        o = Image.new('RGB', (9*100, 6*100), (80, 80, 110))
+        for i, (n, name, voice, im) in enumerate(made()):
+            for j, f in enumerate((0, 16)):
+                c = im.crop((0, f*32, 32, f*32+32)); m = Image.fromarray(np.uint8(np.asarray(c) > 0)*255).resize((96, 96), 0)
+                o.paste(c.convert('RGB').resize((96, 96), 0), ((i % 9)*100, (i//9*2+j)*100), m)
+        o.save(sys.argv[2])
+    else:
+        d = ROOT/'games/tbs/src/graphics/sprite'
+        # Alderwatch's carpenter and record keeper, who had Iodem's face.
+        im = picture(a(120)); pal = np.array(im.getpalette()[:672]).reshape(-1, 3)
+        o = Image.fromarray(person(s(109), s(119), MOSS, MOSS, pal), 'P'); o.putpalette(im.getpalette()); o.save(d/'spr_073.png')
+        (d/'spr_073.tsv').write_text(''.join(f'anim\t{m}\n' for m in MOVES+[MOVES[0]]*6))
+        for n, name, voice, im in made():
+            im.save(d/f'spr_{n}.png'); (d/f'spr_{n}.tsv').write_text(''.join(f'anim\t{m}\n' for m in MOVES+[MOVES[0]]*6))

@@ -179,3 +179,9 @@ Defense, False Light blinds). **Reefback**: alone, two actions a turn, crystal r
 
 **What stands between Ashfall and 10/10 (agreed 23 December 2026: taken up with the author once Varethia's rooms and the Endless Stair are done).** 1) a full playthrough by the
 author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still look borrowed; 4) Veyra's story; 5) Nereth's own music. No new land before then.
+
+## The people of Nereth (the author, 23 December)
+- Nobody unimportant may wear the face of somebody important: no Lady McCoy, Garet's or Jenna's family, Iodem, Heart and so on for passers-by, here or in any place of ours.
+- Nereth's people are new: a head from one Golden Sun or Lost Age townsperson on another's body, in cold, plain cloth (`tools/ashfall_devkit/map_factory/nereth_people.py`). Add more there rather than using the same ones again.
+- Somebody who appears in two places keeps one look (Orrin, Nell, the pilot, the lamp's mother and son).
+- Heart on the map: straight pink hair, one curled horn on her right side, hair over the damaged left side of her face, blue jacket, black skirt and gloves. In progress, for the author to approve.
