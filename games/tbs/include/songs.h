@@ -64,10 +64,14 @@
 #define MUS_UMBRAL_RIFT 12
 /// Ashfall: Heart's optional Suhalla Desert battle (The Heart of Calamity).
 #define MUS_ASHFALL_HEART 13
-/// Ashfall: the optional "???" battle outside Venus Lighthouse (The Empyrean Requiem).
-#define MUS_ASHFALL_MYSTERY 14
-/// The Majesty of Ruin - Aja's battle theme (slot 15).
-#define MUS_AJA_BATTLE 15
+/// Ashfall: the first "???" battle theme (The Empyrean Requiem). Kept, not played: hers is 69 now.
+#define MUS_MYSTERY_REQUIEM 14
+/// Ashfall: "???" (It Has Already Happened), wherever she fights alone.
+#define MUS_ASHFALL_MYSTERY 69
+/// The Majesty of Ruin - Aja's first battle theme. Kept, not played: hers is 68 now.
+#define MUS_AJA_MAJESTY 15
+/// Patience - Aja's battle theme.
+#define MUS_AJA_BATTLE 68
 /// Alderwatch field theme: A Home Beyond Reach IV (moved from 14). 17-18 stay reserved.
 #define MUS_ALDERWATCH_V4 16
 /// a song with no tracks: silence

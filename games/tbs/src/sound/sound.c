@@ -114,7 +114,7 @@ void Sound_PlaySong(s32 id) {
     // existing mode API at BGM transitions, never during a note or an effect.
     // Restore the stock count on the next ordinary BGM, including victory.
     // A count change clears active PCM notes, so avoid redundant changes.
-    pcmCount = (id == MUS_ASHFALL_HEART || id == MUS_ASHFALL_MYSTERY)
+    pcmCount = (id == MUS_ASHFALL_HEART || id == MUS_MYSTERY_REQUIEM)
                    ? MAX_DIRECTSOUND_CHANNELS
                    : ((AUDIO_INITIAL_MODE >> 8) & 15);
     if (SOUND_INFO_PTR->pcmNoteCount != pcmCount)

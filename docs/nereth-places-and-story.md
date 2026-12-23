@@ -348,4 +348,4 @@ Jezera took four tries: a strut (too slow, twice), a Spanish gallop ("too happy 
 
 ### No two themes may begin alike (23 December)
 
-The author: "every theme you made starts the same" and "it gets repetitive". All battle themes had come off one template: four bars of bass riff and drums, then the tune. Now each has its own opening (`Song.reopen`), its own drum pattern and its own order of sections, and loops to after the opening. Check a new theme's first ten seconds against all the others before showing it.
+The author: "every theme you made starts the same" and "it gets repetitive". All battle themes had come off one template: four bars of bass riff and drums, then the tune. Now each has its own opening (`Song.reopen`), its own drum pattern and its own order of sections, and loops to after the opening. Approved by the author the same day, with Aja (68) and `???` (69), whose first themes stay in slots 15 and 14 unused. Check a new theme's first ten seconds against all the others before showing it.

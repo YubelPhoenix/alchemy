@@ -380,8 +380,8 @@ def jezera_battle(slot=66):
     run = line('D6:.5 C#6:.5 Bb5:.5 A5:.5 G5:.5 F5:.5 E5:.5 D5:.5 C#5:.5 Bb4:.5 A4:.5 G4:.5 A4:1 A4:1', 0, 116)      # she does not wait: one run straight down the scale, and she is there
     return s.reopen(1, 'Dm', [(STRINGS, run), (DRUMS, [(0, 49, 48, 122)]+beat(['K...........S.S.']))], [(4, 12), (20, 28), (12, 20), (8, 12), (28, 32)])
 def aja_battle(slot=68):
-    """Patience: Aja, for author approval. The head of an old clan, a very long way from it, who has already lost once and will not again. E, in a five-note scale of her own country (E F A B C):
-    flute, plucked strings and big drums. She never hurries; the drums do. Would replace The Majesty of Ruin (15)."""
+    """Patience: Aja. The head of an old clan, a very long way from it, who has already lost once and will not again. E, in a five-note scale of her own country (E F A B C):
+    flute, plucked strings and big drums. She never hurries; the drums do. Replaced The Majesty of Ruin (15)."""
     s = onslaught('Patience', 138, slot, 'Em Em F B  Em Am Em F F Am F B  Em Em Am F Am Am F B  Em Em Am Am F Am F B  Em F Em B',
         'E5:2 F5:1 E5:1 B4:4 | A4:1 B4:1 C5:2 E5:4 | E5:2 F5:1 A5:1 B5:4 | A5:1 B5:1 A5:2 F5:4 | C6:2 B5:1 A5:1 F5:4 | E5:3 F5:1 E5:2 C5:2 | A4:2 C5:2 F5:2 A5:2 | B5:6 r:2',
         'E4:3 F4:3 E4:2 | B4:4 E4:4 | C5:3 B4:3 A4:2 | F4:8 | E4:3 F4:3 A4:2 | C5:4 A4:4 | F5:3 E5:3 C5:2 | B4:8',
@@ -392,8 +392,8 @@ def aja_battle(slot=68):
     return s.reopen(4, 'Em Em Am Em', [(FLUTE, sol), (PLUCK, line('r:8 | r:4 E4:1 B4:1 F5:2 | r:8 | r:4 B4:1 C5:1 E5:2', 0, 96)), (DRUMS, beat(['L...............', 'L.......L.......', 'L...............', 'L...L...L.L.LLLL']))],
         [(4, 12), (28, 32), (12, 20), (20, 28), (8, 12)])
 def mystery_battle(slot=69):
-    """It Has Already Happened: ???, for author approval. F sharp minor, a march. The bells have every phrase of the tune a whole bar BEFORE the strings play it: she knows what is coming.
-    Would replace The Empyrean Requiem (14)."""
+    """It Has Already Happened: ???. F sharp minor, a march. The bells have every phrase of the tune a whole bar BEFORE the strings play it: she knows what is coming.
+    Replaced The Empyrean Requiem (14)."""
     s = onslaught('It Has Already Happened', 132, slot, 'F#m F#m G C#  F#m F#m G C# D F#m G C#  F#m Bm G C# D G G C#  F#m F#m Bm F#m Bm G G C#  F#m G F#m C#',
         'F#5:3 C#6:1 C#6:4 | A5:3 G#5:1 F#5:4 | G5:3 F#5:1 D5:4 | C#5:8 | F#5:3 A5:1 D6:4 | C#6:3 B5:1 A5:4 | G5:2 A5:2 B5:2 D6:2 | C#6:8',
         'F#4:2 F#4:1 F#4:1 C#5:4 | D5:3 C#5:1 B4:4 | G4:2 G4:1 G4:1 D5:4 | C#5:8 | F#4:2 F#4:1 A4:1 D5:4 | B4:3 D5:1 G5:4 | F#5:2 D5:2 B4:2 G4:2 | F4:4 C#5:4',
@@ -404,8 +404,8 @@ def mystery_battle(slot=69):
     far = [(a, k, l, max(20, int(v*(.4+.2*(a//BAR))))) for a, k, l, v in beat(['K...S...K...S...', 'K...S...K...S.SS', 'K...S.SSK...S.SS', 'K.SSK.SSKKSSSSSS'])]      # a drum coming nearer, and the bells already know the tune
     return s.reopen(4, 'F#m F#m C# F#m', [(BELL, line('F#6:8 | C#6:8 | r:4 C#6:4 | F#6:3 C#7:1 C#7:4', 0, 96)), (DRUMS, far)], [(4, 12), (20, 28), (12, 20), (28, 32)])
 PIECES = {'overworld': overworld, 'port_veylan': port_veylan, 'eldermere': eldermere, 'eldermere_helped': eldermere_helped, 'caer_vareth': caer_vareth,
-          'battle': battle, 'boss': boss, 'veyra': veyra, 'veyra_battle': veyra_battle, 'ash_jenna_battle': ash_jenna_battle, 'kegare_battle': kegare_battle, 'jezera_battle': jezera_battle}
-DRAFTS = {f.__name__: f for f in (vaelen, vaelen_battle, maelis, maelis_battle, aja_battle, mystery_battle)}      # approved; they go in with their first scenes
+          'battle': battle, 'boss': boss, 'veyra': veyra, 'veyra_battle': veyra_battle, 'ash_jenna_battle': ash_jenna_battle, 'kegare_battle': kegare_battle, 'jezera_battle': jezera_battle, 'aja_battle': aja_battle, 'mystery_battle': mystery_battle}
+DRAFTS = {f.__name__: f for f in (vaelen, vaelen_battle, maelis, maelis_battle)}      # approved; they go in with their first scenes
 def install():
     from compose_umbral_rift import ROOT
     for n in PIECES:                         # only what the author has approved; each has its slot in song_table.s and songs.h
