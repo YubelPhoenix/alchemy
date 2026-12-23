@@ -27,7 +27,7 @@ class OssuaryPreview(unittest.TestCase):
    x,y=(14,5) if name=='Gallery' else (6,18)
    self.assertEqual(d['cells'][128*y+x][1:],(0,0))
    _,missing,_=p.render_detailed(idx,scene_data=d);self.assertFalse(missing)
- def test_archive_gated_inbound_campaign_link(self):
+ def test_inbound_campaign_link(self):
   src=(S/'scene/gaol.c').read_text()
   self.assertIn('SCENE_EXITS(OssuaryGallery),SCENE_EXIT(1,OssuaryVault,1),SCENE_EXIT(2,WorldMap,WORLD_MAP_FROM_OSSUARY),SCENE_EXITS_END',src)
   self.assertIn('SCENE_EXITS(OssuaryVault),SCENE_EXIT(1,OssuaryGallery,2),SCENE_EXITS_END',src)
@@ -37,8 +37,7 @@ class OssuaryPreview(unittest.TestCase):
    self.assertEqual(len(matches),2 if f.name=='gaol.c' else 1 if f.name=='world_map.c' else 0,f.name)
   world=(S/'scene/world_map.c').read_text()
   self.assertIn('SCENE_EXIT(WORLD_MAP_TO_OSSUARY, OssuaryGallery, 1)',world)
-  self.assertIn('SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ)',world)
-  self.assertIn('!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) return;',world)
+  self.assertIn('SPRITE_WORLD_MAP_CAVE, CONDITION_ALWAYS',world)
   p=viewer.Project(ROOT);d=p.load(220)
   self.assertEqual({(x,y) for y in range(23) for x in range(30) if d['cells'][128*y+x][1]==2},{(x,22) for x in range(13,17)})
 if __name__=='__main__':unittest.main()
