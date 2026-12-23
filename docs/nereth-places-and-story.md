@@ -246,11 +246,28 @@ The observatory's exterior is its own valley now (`observatory_land.py`).
 Alderwatch's seven rooms are done (`alderwatch_rooms.py`).
 To do, worst first: Nythera's access hall (59%), the Umbral Beacon (56%).
 
-### The steward (draft, 23 December; waiting for the author, nothing of it is in the game but her pronouns)
-She ran Varethia while the old king was dying. Vaelen told her the threshold could bring him home. She believed him, signed the order (13947), and a stranger
-walked out with the king's face. She knew the moment he spoke. Saying so would have meant saying what she had done, so she kept the kingdom running round him.
-- She is not cruel and not a fool. She is tired, exact, and has been frightened for a long time (14626).
-- Varethia: she stays offstage. When the court sends for her she has already gone, with her sword of office.
-- Later, in Namaris, the party finds her under Vaelen's protection. She fights because going back means standing up and saying it. Veyra swore to the same king.
-- After: she goes home and answers, and gives the party Vaelen's name. That is what the reveal in Namaris was waiting for.
-Her fight takes battle slot 421. Art: battleforge/creatures/steward.py (18 frames, from the Siren). Name undecided.
+### The steward, Maelis (draft, 23 December; the author likes her; nothing of it is in the game but her pronouns)
+Shipped text she must fit: the king named no heir (13353), two claimants send orders under two seals (13297), the throne is empty (13327), one seal was made after the burial (13351).
+The king died with no heir and the lords were already quarrelling. Vaelen told her the threshold could bring him home. She signed the order (13947), and a stranger
+walked out with the king's face. She knew when he spoke. She backed him anyway, hoping it would hold the country together; half of Varethia would not have him, and it split
+into two seals. She kept choosing it: the miller watched, the man who refused the second levy sent to Dunrath.
+- Varethia: offstage. After the record is filed, her empty office (below).
+- Namaris, later: under Vaelen's protection; Veyra is there and asks, "Did he know my name?" Her no is what breaks her, and Vaelen's name follows. She goes home to the court; the verdict is never told.
+Battle slot 421. Art: battleforge/creatures/steward.py (20 frames, from the Siren, her own sword attack).
+
+#### Her office, first draft (waiting for the author; not in the game)
+A small room behind the hearing house. Opens on the next talk with the registrar after the Sepulcher record is filed.
+- Registrar: We sent for the steward this morning. Nobody can find her. / You found the order. You should see her office before we clear it.
+- Isaac: Where is it?
+- Registrar: The door behind me. I had the lock taken off.
+In the room, in any order:
+- The hook: There's an empty hook on the wall. Something long used to hang here. | Garet: She took a sword with her. That's not good.
+- The cup: Tea. It's cold, and nobody's touched it. | Mia: She left in a hurry.
+- The ledger: "Eldermere. The miller has a copy. Have him watched." / "Refused the second levy. Send him to Dunrath." | Isaac: She wrote these herself. | Garet: So she knew about all of it!
+- The letter, last: "Your Majesty. They started fighting over your chair before you were cold." / "I was told there was a way to bring you home." / "He has your face. I knew when he spoke. I should have" | Ivan: It stops there. | Mia: She's scared. | Isaac: I know. She still did it. | Garet: Who told her there was a way? | Isaac: It doesn't say.
+Back at the registrar:
+- Isaac: She's gone. There's a letter. It's to the king.
+- Registrar: ...I've had lunch with her every day for six years. / I'll keep it with the order. Thank you.
+- Registrar, again: We're still looking for her.
+- Registrar, Mind Read: She asked me once what happens to people who lie to the court. I thought she meant somebody else.
+- Veyra, once they have seen it: She left? / I never thought she'd do that.
