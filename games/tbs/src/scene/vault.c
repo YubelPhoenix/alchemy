@@ -55,6 +55,7 @@
 #include "types.h"
 #include "event_layer.h"
 #include "scene_tables.h"
+#include "story_scenes.h"
 #include "battle.h"
 #include "debug.h"
 #include "field.h"
@@ -613,6 +614,14 @@ static void Vault_ThankBeforeDeparture(void) {
 
 /// In Vault, Mind Read on a townsperson: stealing during an eruption is
 /// unforgivable, or how should the prisoners be punished?
+static void Vault_ReadWitness(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWitnessMind);
+  Vault_ShowThought(ACTOR_WELCOMING_YOUNG_MAN);
+  Event_End();
+  STORY_CALL(Sarah_WitnessRead, (void))() STORY_CALL_END;
+}
+
 static void Vault_ReadMindOnTheft(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_VAULT_THIEVES_JAILED) == 0)
@@ -1082,6 +1091,7 @@ static void Vault_TalkToSarah(void) {
                  MsgSarahVaultParting);
     GameFlag_Set(FLAG_WEYARD_SARAH_VAULT_MET);
   }
+  STORY_CALL(Sarah_AskInVault, (void))() STORY_CALL_END;
   SARAH_SAYS(ACTOR_VAULT_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
                  MsgSarahVaultSparOffer);
   Event_SetMessageId(MsgWeyardSarahSparChoice);
@@ -1545,6 +1555,7 @@ struct Trigger gVault_Triggers[] = {
     { TRIGGER_TALK, ACTOR_VAULT_DOG, CONDITION_ALWAYS, EVENT(Vault_TalkToDog) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_FIXING_THE_ROOF, CONDITION_ALWAYS, MSGNO(MsgVaultAFieryRockBurntAHole) },
     { TRIGGER_TALK, ACTOR_WOMAN_WANTING_THE_ROOF_FIXED, CONDITION_ALWAYS, EVENT(Vault_LookForRoofer) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_YOUNG_MAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_VAULT_MET), EVENT(Vault_ReadWitness) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgVaultISupposeTheseChildrenCantGo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ERUPTION_WITNESS, CONDITION_ALWAYS, MSGNO(MsgVaultMtAlephsEruptionWasBeyondDescription) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_ON_HAMMET, IF_FLAG_SET(FLAG_DARK_SARAH_VAULT_FOUGHT), MSGNO(MsgWeyardVaultSarahMerchantMind) },
@@ -1594,6 +1605,7 @@ struct Trigger gVault_TriggersAfterThieves[] = {
     { TRIGGER_TALK, ACTOR_STRANDED_TRAVELER, CONDITION_ALWAYS, EVENT(Vault_AskWhoCapturedThieves) },
     { TRIGGER_TALK, ACTOR_VAULT_DOG, CONDITION_ALWAYS, EVENT(Vault_TalkToDogAfterCapture) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_FIXING_THE_ROOF, CONDITION_ALWAYS, EVENT(Vault_ThankBeforeDeparture) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_YOUNG_MAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_VAULT_MET), EVENT(Vault_ReadWitness) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_YOUNG_MAN, IF_FLAG_SET(FLAG_DARK_SARAH_VAULT_FOUGHT), MSGNO(MsgWeyardVaultSarahWelcomeMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgVaultYouveMadeOurTownPeacefulAt) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ERUPTION_WITNESS, CONDITION_ALWAYS, MSGNO(MsgVaultNowMtAlephHasCalmedDown) },

@@ -1652,12 +1652,11 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
-    // 400: three independent cargo looters at the eastern bridge.
-    // Early-game thieves: herb/defend pressure and Threaten, no boss drops.
+    // 400: the three drivers of Bilibin's robbed cart, in Goma Cave.
     {
-        .memberIds = {22, 110, 112},
-        .minimumCounts = {1, 1, 1},
-        .maximumCounts = {1, 1, 1},
+        .memberIds = {ENEMY_ROW_CART_DRIVER, ENEMY_ROW_OLD_DRIVER},
+        .minimumCounts = {2, 1},
+        .maximumCounts = {2, 1},
     },
     // 401: a Cave Troll and two Calamar in the Survey Cavern alcove.
     {
@@ -1689,15 +1688,15 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1, 1},
         .maximumCounts = {1, 1, 1},
     },
-    // 406: SPARE_GLOOMCAPS, explicit encounter only.
+    // 406: SPARE_406, explicit encounter only.
     {
-        .memberIds = {ENEMY_ROW_GLOOMCAP, ENEMY_ROW_ROT_CREEPER},
+        .memberIds = {ENEMY_ROW_CART_DRIVER, ENEMY_ROW_OLD_DRIVER},
         .minimumCounts = {2, 1},
         .maximumCounts = {2, 1},
     },
-    // 407: SPARE_CREEPERS, explicit encounter only.
+    // 407: SPARE_407, explicit encounter only.
     {
-        .memberIds = {ENEMY_ROW_GLOOMCAP, ENEMY_ROW_ROT_CREEPER},
+        .memberIds = {ENEMY_ROW_CART_DRIVER, ENEMY_ROW_OLD_DRIVER},
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},
     },

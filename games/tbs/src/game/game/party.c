@@ -194,8 +194,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName
                            : index == ENEMY_ROW_OSSUARY_GHOST_GUARD ? MsgEnemyGraveKeeper
                            : index == ENEMY_ROW_OSSUARY_GHOST_MAGE ? MsgEnemyBoneScribe
-                           : index >= ENEMY_ROW_GLOOMCAP && index <= ENEMY_ROW_RITE_WARDEN
-                               ? MsgEnemyGloomcap + index - ENEMY_ROW_GLOOMCAP
+                           : index >= ENEMY_ROW_CART_DRIVER && index <= ENEMY_ROW_RITE_WARDEN
+                               ? MsgEnemyCartDriver + index - ENEMY_ROW_CART_DRIVER
                                           : index + MsgEnemyName,
                        name, 15);
   for (i = 0; i < 14 && name[i] != 0; i++)

@@ -50,6 +50,7 @@
 #include "system.h"
 #include "map_grid_copy.h"
 #include "scene_tables.h"
+#include "story_scenes.h"
 #include "scene_ids.h"
 #include "call.h"
 #include "fixed_math.h"
@@ -129,6 +130,7 @@ static void GomaCaveBridge_GuardReturn(void) {
       gSaveBlock.sequenceResult == 3) {
     GameFlag_Clear(FLAG_WEYARD_GOMA_BRIDGE_PENDING);
     GameFlag_Set(FLAG_WEYARD_GOMA_BRIDGE_CLEARED);
+    STORY_CALL(Goma_AfterTheFight, (void))() STORY_CALL_END;
   }
   GameFlag_Clear(FLAG_WEYARD_GOMA_BRIDGE_FIGHT);
 }
@@ -138,21 +140,11 @@ static void GomaCaveBridge_Guard(void) {
   if (!GameFlag_Get(FLAG_WEYARD_GOMA_BRIDGE_PENDING) ||
       gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
       GameFlag_Get(FLAG_LINK_BATTLE)) return;
-  Event_Start();
-  FieldCamera_MoveWithinMapBounds(PIXELS(480), -1, PIXELS(320), 1);
-  FieldCamera_WaitForArrival();
-  Event_SetMessageId(MsgWeyardGomaBridgeGuard);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
-  Event_SetMessageId(MsgWeyardGomaBridgeChoice);
-  Event_OpenMessage(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
-  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
-    Event_SetMessageId(MsgWeyardGomaBridgeRetreat);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
-    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
-    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 552, 312);
-    Event_End();
-    return;
+  {
+    s32 (*const meet)(void) = Goma_MeetDrivers;
+    if (!meet()) return;
   }
+  Event_Start();
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD, 0);
@@ -171,30 +163,12 @@ static void GomaCaveBridge_Guard(void) {
   Event_End();
 }
 
-/* Move the abandoned crate off the main trail. The connected walkable
- * route from the west entrance runs at z=200 (ground y=0); z=216 is
- * the disconnected cliff face and must not be used as a playtest start.
- * Template y is relative to terrain. Clear only after displacement. */
-static void GomaCaveBridge_CrateMoved(void) {
-  struct Actor *crate = Actor_GetById(ACTOR_FIRST_PLACED);
-  if (!GameFlag_Get(FLAG_WEYARD_GOMA_DEBRIS_PENDING) || !crate) return;
-  if (crate->x.fixed == PIXELS(392) && crate->z.fixed == PIXELS(200)) return;
-  GameFlag_Clear(FLAG_WEYARD_GOMA_DEBRIS_PENDING);
-  crate->collisionFlags = ACTOR_NOT_TARGETED;
-  Actor_ConfigureSpriteColor(ACTOR_FIRST_PLACED, SPRITE_COLOR_HIDDEN);
-  Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(-64), PIXELS(-64));
+/* What the robbers left of the cart: Bilibin's mark. */
+static void GomaCaveBridge_LookAtCrate(void) {
   Event_Start();
-  Event_SetMessageId(MsgWeyardGomaDebrisClear);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
   Event_SetMessageId(MsgWeyardGomaCargoMark);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
   GameFlag_Set(FLAG_WEYARD_GOMA_CARGO_SEEN);
-  Event_End();
-}
-static void GomaCaveBridge_DebrisHint(void) {
-  Event_Start();
-  Event_SetMessageId(MsgWeyardGomaDebrisHint);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
   Event_End();
 }
 const struct Trigger *Scene_GetTriggers(void) {
@@ -215,8 +189,6 @@ s32 Scene_Initialize(void) {
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_INTERLACED_WIPE);
   if (gSaveBlock.sceneId == (s32)&SceneId_GomaCaveBridge) {
     GomaCaveBridge_GuardReturn();
-    if (GameFlag_Get(FLAG_WEYARD_GOMA_DEBRIS_PENDING) && Actor_GetById(ACTOR_FIRST_PLACED))
-      Actor_GetById(ACTOR_FIRST_PLACED)->collisionFlags = ACTOR_SOLID | ACTOR_PUSHABLE | ACTOR_BLOCKED_BY_SOLID;
   } else if (gSaveBlock.sceneId == (s32)&SceneId_GomaCaveStream) {
     if (gSaveBlock.entrance == GOMA_CAVE_STREAM_FROM_VALE_PLAZA) {
       GameFlag_Clear(FLAG_SHOW_AREA_NAME);
@@ -387,8 +359,17 @@ struct ActorTemplate gGomaCaveStreamActorTemplates[] = {
 // clang-format on
 
 struct ActorTemplate gGomaCaveBridgeActorTemplates[] = {
+    {ACTOR_GARET, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING), MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {ACTOR_IVAN, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING), MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_CRATE, IF_FLAG_SET(FLAG_WEYARD_GOMA_DEBRIS_PENDING), MOVEMENT_TYPE_STAND,
-      PIXELS(392), 0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0},
+      PIXELS(360), 0, PIXELS(168), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    /* The drivers, across the way out: ACTOR_GOMA_OLD_DRIVER on. */
+    {SPRITE_MAN_WITH_WHITE_BEARD_IN_GREEN, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING), MOVEMENT_TYPE_STAND,
+      PIXELS(552), 0, PIXELS(316), FACING_NORTH, TALK_FACING_KEEP, 0},
+    {SPRITE_STOUT_MAN, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING), MOVEMENT_TYPE_STAND,
+      PIXELS(542), 0, PIXELS(298), FACING_NORTH, TALK_FACING_KEEP, 0},
+    {SPRITE_YOUNG_MAN_WITH_BROWN_HAIR, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING), MOVEMENT_TYPE_STAND,
+      PIXELS(562), 0, PIXELS(298), FACING_NORTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -406,22 +387,12 @@ struct Trigger gGomaCaveStreamTriggers[] = {
     {TRIGGERS_END},
 };
 
-/* If a player squeezes past the crate, still require clearing the trail
- * before the eastern exit or guard battle. The western route stays open. */
-static void GomaCaveBridge_DebrisGate(void) {
-  Event_Start();
-  Event_SetMessageId(MsgWeyardGomaDebrisExit);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
-  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 552, 312);
-  Event_End();
-}
 struct Trigger gGomaCaveBridgeTriggers[] = {
-    {TRIGGER_TALK, ACTOR_FIRST_PLACED, IF_FLAG_SET(FLAG_WEYARD_GOMA_DEBRIS_PENDING), EVENT(GomaCaveBridge_DebrisHint)},
-    {PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_FIRST_PLACED, IF_FLAG_SET(FLAG_WEYARD_GOMA_DEBRIS_PENDING), EVENT(GomaCaveBridge_CrateMoved)},
+    {TRIGGER_TALK, ACTOR_FIRST_PLACED, IF_FLAG_SET(FLAG_WEYARD_GOMA_DEBRIS_PENDING), EVENT(GomaCaveBridge_LookAtCrate)},
+    {TRIGGER_TALK, ACTOR_GOMA_OLD_DRIVER, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING), EVENT(GomaCaveBridge_Guard)},
+    {TRIGGER_TALK, ACTOR_GOMA_DRIVER, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING), EVENT(GomaCaveBridge_Guard)},
+    {TRIGGER_TALK, ACTOR_GOMA_YOUNG_DRIVER, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING), EVENT(GomaCaveBridge_Guard)},
     {TRIGGER_EXIT, 1, CONDITION_ALWAYS, GOMA_CAVE_BRIDGE_TO_GOMA_CAVE_STREAM},
-    {TRIGGER_STEP, 2, IF_FLAG_SET(FLAG_WEYARD_GOMA_DEBRIS_PENDING),
-     EVENT(GomaCaveBridge_DebrisGate)},
     {TRIGGER_STEP, 2, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING),
      EVENT(GomaCaveBridge_Guard)},
     {TRIGGER_EXIT, 2, CONDITION_ALWAYS, GOMA_CAVE_BRIDGE_TO_WORLD_MAP},

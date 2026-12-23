@@ -1052,17 +1052,18 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .palette = 0,
         .defeatSound = 1,
     },
-    // Enemy id 182: Gloomcap, provisional native donor row 9.
+    // Enemy id 182: a driver of Bilibin's cart, as id 29.
     {
-        .animation = 454,
-        .isSmall = 1,
-        .attackAnim = 4,
-        .palette = 1,
+        .animation = 486,
+        .attackAnim = 1,
+        .attackHop = 4,
+        .defeatSound = 1,
     },
-    // Enemy id 183: Rot Creeper, TLA Man Eater artwork (native test pending).
+    // Enemy id 183: the old driver, as id 31.
     {
-        .animation = 506,
-        .attackAnim = 2,
+        .animation = 486,
+        .attackAnim = 1,
+        .defeatSound = 1,
     },
     // Enemy id 184: Root Warden, TLA Treant artwork (native test pending).
     {

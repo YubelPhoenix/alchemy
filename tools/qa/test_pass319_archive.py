@@ -48,25 +48,6 @@ int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++){
  slots=1;ArchiveRegister();ArchiveRegister();assert(vests==1&&adds==1&&f[FLAG_GAOL_ARCHIVE_REWARD]);
  assert(starts==ends);return 0;}
 ''')
- def test_debris_requires_displacement(self):
-  code=section('goma_cave_stream.c','static void GomaCaveBridge_CrateMoved(void)','const struct Trigger *Scene_GetTriggers')
-  run_c('''#include <assert.h>
-#define PIXELS(x) ((x)*65536)
-enum{FLAG_WEYARD_GOMA_DEBRIS_PENDING,ACTOR_FIRST_PLACED,ACTOR_PARTY_LEADER,ACTOR_NOT_TARGETED,SPRITE_COLOR_HIDDEN,MsgWeyardGomaDebrisClear,MsgWeyardGomaDebrisHint,MsgWeyardGomaCargoMark,FLAG_WEYARD_GOMA_CARGO_SEEN};
-struct Actor {struct{int fixed;}x,z;int collisionFlags;};static struct Actor a,*p=&a;
-static int f,starts,ends,hidden,m,cargo;
-static struct Actor *Actor_GetById(int i){assert(i==ACTOR_FIRST_PLACED);return p;}
-static int GameFlag_Get(int i){assert(i==FLAG_WEYARD_GOMA_DEBRIS_PENDING);return f;}
-static void GameFlag_Clear(int i){assert(i==FLAG_WEYARD_GOMA_DEBRIS_PENDING);f=0;}
-static void GameFlag_Set(int i){assert(i==FLAG_WEYARD_GOMA_CARGO_SEEN);cargo++;}
-static void Actor_ConfigureSpriteColor(int i,int v){assert(i==ACTOR_FIRST_PLACED&&v==SPRITE_COLOR_HIDDEN);hidden++;}
-static void Actor_SetPosition(int i,int x,int z){assert(i==ACTOR_FIRST_PLACED);a.x.fixed=x;a.z.fixed=z;}
-static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
-static void Event_SetMessageId(int v){m=v;}static void Event_ShowMessageAndWait(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v);}
-'''+code+'''
-int main(void){a.x.fixed=PIXELS(392);a.z.fixed=PIXELS(200);f=1;GomaCaveBridge_DebrisHint();assert(f&&m==MsgWeyardGomaDebrisHint);
- GomaCaveBridge_CrateMoved();assert(f&&!hidden&&!cargo);p=0;GomaCaveBridge_CrateMoved();assert(f&&!hidden&&!cargo);p=&a;a.x.fixed+=PIXELS(16);GomaCaveBridge_CrateMoved();assert(!f&&hidden==1&&m==MsgWeyardGomaCargoMark&&cargo==1&&a.collisionFlags==ACTOR_NOT_TARGETED);GomaCaveBridge_CrateMoved();assert(hidden==1&&starts==ends&&cargo==1);return 0;}
-''')
  def test_sarah(self):
   code=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {\n    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatNotice);','  }')+'  }\n'
   run_c('''#include <assert.h>

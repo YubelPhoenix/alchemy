@@ -70,6 +70,6 @@ memset(f,0,sizeof(f));choice=1;SurveyAncient_Alcove();assert(!requests);choice=0
 ''')
  def test_goma_gate_order(self):
   arm=section('goma_cave_entrance.c','    // Arm only at the new rejoin','    Event_End();');self.assertIn('GameFlag_Set(FLAG_WEYARD_GOMA_DEBRIS_PENDING)',arm)
-  s=(SC/'goma_cave_stream.c').read_text();self.assertLess(s.index('TRIGGER_STEP, 2, IF_FLAG_SET(FLAG_WEYARD_GOMA_DEBRIS_PENDING)'),s.index('TRIGGER_STEP, 2, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_PENDING)'))
+  s=(SC/'goma_cave_stream.c').read_text();self.assertNotIn('GomaCaveBridge_DebrisGate',s)  # the crate no longer blocks the trail
   self.assertIn('TRIGGER_EXIT, 1, CONDITION_ALWAYS, GOMA_CAVE_BRIDGE_TO_GOMA_CAVE_STREAM',s)
 if __name__=='__main__':unittest.main()

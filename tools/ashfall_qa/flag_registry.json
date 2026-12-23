@@ -2051,6 +2051,46 @@
    "name": "FLAG_GARET_LETTER_WRITTEN",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc23": {
+   "name": "FLAG_ISAAC_BREAD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc24": {
+   "name": "FLAG_GOMA_DRIVERS_FED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc25": {
+   "name": "FLAG_GOMA_DRIVERS_FOUGHT",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc26": {
+   "name": "FLAG_GOMA_DRIVERS_OWNED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc27": {
+   "name": "FLAG_VAULT_WITNESS_READ",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc28": {
+   "name": "FLAG_VAULT_WITNESS_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc29": {
+   "name": "FLAG_VAULT_WITNESS_HID",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc2a": {
+   "name": "FLAG_VAULT_WITNESS_KALAY",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

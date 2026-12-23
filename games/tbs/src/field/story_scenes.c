@@ -13,6 +13,8 @@
 #include "fixed_math.h"
 #include "text/msg_ids.h"
 #include "ashfall_lower_world.h"
+#include "heap_slots.h"
+#include "field/fx_work.h"
 #include "farcall/game.h"
 #include "farcall/overworld.h"
 #include "farcall/field.h"
@@ -30,6 +32,8 @@ enum { ACTOR_TOWER_SARAH = ACTOR_FIRST_PLACED + 16, ACTOR_TOWER_ASH = ACTOR_FIRS
 /* The flag that brings up her own portrait, or 0. It must stay set until the window has closed, or the portrait is left behind. */
 static s32 Story_Voice(s32 who) {
   if (who == ACTOR_TOWER_SARAH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseGroundFloor) return FLAG_DARK_SARAH_SPEAKING;
+  if ((who == ACTOR_SARAH_IN_VAULT && gSaveBlock.sceneId == (s32)&SceneId_Vault) ||
+      (who == ACTOR_SARAH_IN_KALAY && gSaveBlock.sceneId == (s32)&SceneId_Kalay)) return FLAG_DARK_SARAH_SPEAKING;
   if (who == ACTOR_TOWER_ASH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseFourthFloor) return FLAG_DARK_ASH_JENNA_SPEAKING;
   return 0;
 }
@@ -560,4 +564,195 @@ void Garet_WriteToAaron(void) {
   Story_Play(sLetterListen);
   GameFlag_SetFar(FLAG_GARET_LETTER_WRITTEN);
   Event_EndFar();
+}
+
+/* ---- Goma Cave. Three men hold the way out: not looters, but the drivers of the robbed cart, starving beside flour that is not theirs.
+ * Ivan hears it before anyone chooses. Feed them or fight them; Bilibin knows them, and asks. ---- */
+#define O ACTOR_GOMA_OLD_DRIVER
+#define P ACTOR_GOMA_DRIVER
+#define Y ACTOR_GOMA_YOUNG_DRIVER
+#define K ACTOR_BILIBIN_WELCOME
+static const struct StoryLine sGomaMeet[] = {{O, 0, MSGNO(MsgGomaStop)}, {G, 0, MSGNO(MsgGomaGaretCart)}, {P, 0, MSGNO(MsgGomaSmiled)}, {V, 20, MSGNO(MsgGomaIvanHungry)}, {V, 0, MSGNO(MsgGomaIvanAfraid)}, LINES_END};
+static const struct StoryLine sGomaEat[] = {{O, 50, MSGNO(MsgGomaBread)}, {Y, 0, MSGNO(MsgGomaSeal)}, {P, 0, MSGNO(MsgGomaDark)}, {O, 0, MSGNO(MsgGomaFlour)}, {G, 20, MSGNO(MsgGomaGaretSat)}, {O, 30, MSGNO(MsgGomaNotOurs)}, {O, 20, MSGNO(MsgGomaTell)}, LINES_END};
+static const struct StoryLine sGomaBlows[] = {{I, 0, MSGNO(MsgGomaMove)}, {O, 0, MSGNO(MsgGomaThrough)}, LINES_END};
+static const struct StoryLine sGomaAfter[] = {{G, 0, MSGNO(MsgGomaGaretBandits)}, {V, 0, MSGNO(MsgGomaIvanSacks)}, {O, 20, MSGNO(MsgGomaTakeIt)}, {G, 30, MSGNO(MsgGomaGaretGuarding)}, {I, 0, MSGNO(MsgGomaDidntAsk)}, {V, 0, MSGNO(MsgGomaIvanTold)}, LINES_END};
+static const struct StoryLine sBread[] = {{G, 30, MSGNO(MsgBreadGaret)}, {I, 40, MSGNO(MsgBreadIsaac)}, LINES_END};
+static const struct StoryLine sTownFed[] = {{K, 0, MSGNO(MsgGomaTownFed)}, {I, 0, MSGNO(MsgGomaTownHow)}, LINES_END};
+static const struct StoryLine sTownOwn[] = {{I, 30, MSGNO(MsgGomaTownOwn)}, {K, 40, MSGNO(MsgGomaTownTold)}, LINES_END};
+static const struct StoryLine sTownNobody[] = {{I, 20, MSGNO(MsgGomaTownNobody)}, {K, 0, MSGNO(MsgGomaTownWatch)}, LINES_END};
+
+/* Vale, the door his mother will not open to him before his quest is done; the original scene has just ended. */
+void Goma_BreadOnTheStep(void) {
+  if (GameFlag_GetFar(FLAG_ISAAC_BREAD)) return;
+  Event_StartFar();
+  Event_WaitFramesFar(60);
+  Sound_PlaySongFar(SE_DOOR_OPEN);
+  FieldMessage_ShowFar(MsgBreadStep, 1);
+  Story_Play(sBread);
+  GameFlag_SetFar(FLAG_ISAAC_BREAD);
+  Event_EndFar();
+}
+/* The other two come out from behind Isaac, and go back. */
+static void Goma_Friends(s32 out) {
+  static const s16 at[2][2] = {{526, 264}, {578, 264}};
+  s32 i;
+  if (out) Story_Walk(I, 552, 274);
+  for (i = 0; i < 2; i++) {
+    struct Actor *leader = Actor_GetByIdFar(I);
+    if (out) Actor_SetHorizontalPositionWithTerrainFar(G + i, leader->x.fixed, leader->z.fixed);
+    Story_Walk(G + i, out ? at[i][0] : leader->x.part.pixel, out ? at[i][1] : leader->z.part.pixel);
+    if (out) Actor_ArmCallbackFar(G + i, FACING_SOUTH, 0);
+    else Story_Place(G + i, 0, 0);
+  }
+  if (out) Actor_ArmCallbackFar(I, FACING_SOUTH, 0);
+}
+static void Goma_Leave(void) {
+  s32 who;
+  for (who = O; who <= Y; who++) Actor_ResetAndSetPositionInMode2Far(who, 552, 340);
+  for (who = O; who <= Y; who++) {
+    Actor_WaitForMoveByIdFar(who);
+    Story_Place(who, -64, -64);
+  }
+}
+s32 Goma_MeetDrivers(void) {
+  s32 blows;
+  Event_StartFar();
+  Goma_Friends(1);
+  Story_Play(sGomaMeet);
+  blows = !Story_Ask(G, MsgGomaAsk);
+  if (blows) {
+    Story_Play(sGomaBlows);
+    GameFlag_SetFar(FLAG_GOMA_DRIVERS_FOUGHT);
+  } else {
+    Story_Speak(I, MsgGomaPutDown, 0);
+    Story_Walk(I, 552, 284);
+    Actor_SetAnimationAndWaitFar(I, ANIM_NOD);
+    if (GameFlag_GetFar(FLAG_ISAAC_BREAD)) Story_Speak(I, MsgGomaMother, 0);
+    else Story_Speak(G, MsgGomaSupper, 0);
+    Story_Play(sGomaEat);
+    GameFlag_SetFar(FLAG_GOMA_DRIVERS_FED);
+    GameFlag_ClearFar(FLAG_GOMA_DRIVERS_FOUGHT);
+    GameFlag_ClearFar(FLAG_WEYARD_GOMA_BRIDGE_PENDING);
+    GameFlag_SetFar(FLAG_WEYARD_GOMA_BRIDGE_CLEARED);
+    Goma_Leave();
+    Goma_Friends(0);
+  }
+  Event_EndFar();
+  return blows;
+}
+/* The room is entered again from the won fight; they sit clear of the way out. */
+void Goma_AfterTheFight(void) {
+  Event_StartFar();
+  Story_Place(O, 536, 296);
+  Story_Place(P, 578, 304);
+  Story_Place(Y, 598, 294);
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Event_WaitFramesFar(40);
+  Goma_Friends(1);
+  Story_Play(sGomaAfter);
+  Story_Walk(G, 534, 282);
+  Actor_SetAnimationAndWaitFar(G, ANIM_NOD);
+  Story_Speak(G, MsgGomaGetUp, 0);
+  Goma_Friends(0);
+  Event_EndFar();
+}
+static void Goma_Give(s32 item) {
+  if (PartyInventory_GiveItemFar(item, 0) == -1) Story_Speak(K, MsgGomaTownFull, 0);
+  else GameFlag_SetFar(FLAG_WEYARD_GOMA_BRIDGE_REWARDED);
+}
+void Goma_TalkInBilibin(void) {
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_WEYARD_GOMA_BRIDGE_REWARDED)) {
+    Story_Speak(K, MsgGomaTownAfter, 0);
+  } else if (GameFlag_GetFar(FLAG_GOMA_DRIVERS_FED)) {
+    Story_Play(sTownFed);
+    Story_Speak(K, MsgGomaTownAsleep, 0);
+    Goma_Give(ITEM_POWER_BREAD);
+  } else {
+    if (!GameFlag_GetFar(FLAG_GOMA_DRIVERS_OWNED)) {
+      Story_Speak(K, MsgGomaTownHurt, 0);
+      if (Story_Ask(K, MsgGomaTownAsk)) {
+        Story_Play(sTownOwn);
+        GameFlag_SetFar(FLAG_GOMA_DRIVERS_OWNED);
+      } else Story_Play(sTownNobody);
+    }
+    if (GameFlag_GetFar(FLAG_GOMA_DRIVERS_OWNED)) Goma_Give(ITEM_NUT);
+  }
+  if (!GameFlag_GetFar(FLAG_WEYARD_GOMA_CARGO_REPORTED)) {
+    Story_Speak(K, MsgGomaTownSeal, 0);
+    GameFlag_SetFar(FLAG_WEYARD_GOMA_CARGO_REPORTED);
+  }
+  if (GameFlag_GetFar(FLAG_WEYARD_ASH_TESTIMONY_REPORTED)) Story_Speak(K, MsgWeyardBilibinRoadWarningTalk, 0);
+  Event_EndFar();
+}
+
+/* ---- Sarah. The young man in Vault told her he could not help. He saw a girl led by at night and put out his light; it was Jenna.
+ * Ivan hears it, Isaac tells Sarah or does not, and she speaks of it in Kalay. ---- */
+#undef S
+#undef K
+#define S ACTOR_SARAH_IN_VAULT
+#define K ACTOR_SARAH_IN_KALAY
+static const struct StoryLine sWitness[] = {{V, 30, MSGNO(MsgWitnessIvan)}, {G, 0, MSGNO(MsgWitnessGaret)}, {V, 20, MSGNO(MsgWitnessDark)}, LINES_END};
+static const struct StoryLine sWitnessTold[] = {{I, 0, MSGNO(MsgWitnessYes)}, {S, 40, MSGNO(MsgWitnessCould)}, {G, 0, MSGNO(MsgWitnessFriend)}, {S, 40, MSGNO(MsgWitnessAnyway)}, {G, 0, MSGNO(MsgWitnessName)}, LINES_END};
+static const struct StoryLine sWitnessHid[] = {{I, 30, MSGNO(MsgWitnessNo)}, {S, 0, MSGNO(MsgWitnessThanks)}, LINES_END};
+static const struct StoryLine sWitnessAside[] = {{V, 0, MSGNO(MsgWitnessShould)}, {I, 20, MSGNO(MsgWitnessOurs)}, LINES_END};
+static const struct StoryLine sKalayTold[] = {{K, 0, MSGNO(MsgKalayFerry)}, {K, 0, MSGNO(MsgKalayArguing)}, {G, 30, MSGNO(MsgKalayHer)}, {I, 30, MSGNO(MsgKalayThanks)}, LINES_END};
+static const struct StoryLine sKalayHid[] = {{K, 0, MSGNO(MsgKalayBack)}, {I, 30, MSGNO(MsgKalayHope)}, {K, 40, MSGNO(MsgKalayMine)}, LINES_END};
+
+/* His thought has just been shown. */
+void Sarah_WitnessRead(void) {
+  extern void FieldPsynergy_FinishMindRead(void);
+  static void (*const finish)(void) = FieldPsynergy_FinishMindRead;
+  if (GameFlag_GetFar(FLAG_VAULT_WITNESS_READ)) return;
+  /* End the spell here, or the three of them would speak in thought bubbles. */
+  finish();
+  ((struct FieldEffectWork *)gFieldEffectWork)->fieldPsynergy = 0;
+  Event_StartFar();
+  Event_WaitFramesFar(30);
+  Story_Play(sWitness);
+  GameFlag_SetFar(FLAG_VAULT_WITNESS_READ);
+  Event_EndFar();
+}
+/* Inside her own conversation, before she offers to spar. */
+void Sarah_AskInVault(void) {
+  if (GameFlag_GetFar(FLAG_VAULT_WITNESS_TOLD) || GameFlag_GetFar(FLAG_VAULT_WITNESS_HID)) return;
+  if (!GameFlag_GetFar(FLAG_VAULT_WITNESS_READ)) {
+    Story_Speak(S, MsgWitnessRoad, 0);
+  } else if (Story_Ask(S, MsgWitnessAsks)) {
+    Story_Play(sWitnessTold);
+    GameFlag_SetFar(FLAG_VAULT_WITNESS_TOLD);
+  } else {
+    Story_Play(sWitnessHid);
+    /* She looks to the road; they speak behind her back. */
+    Actor_ArmCallbackFar(S, FACING_EAST, 0);
+    Event_WaitFramesFar(50);
+    Story_Play(sWitnessAside);
+    Actor_SetAngleTowardFar(S, I, 20);
+    GameFlag_SetFar(FLAG_VAULT_WITNESS_HID);
+  }
+}
+/* What Isaac brings her in Kalay: each once, when it is known. */
+struct SarahReport { s16 known, also, shared; s32 isaac, sarah; };
+static const struct SarahReport sSarahReports[] = {
+  {FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED, 0, FLAG_WEYARD_SARAH_TRACKS_SHARED, MSGNO(MsgWeyardSarahTracksIsaac), MSGNO(MsgWeyardSarahTracksAnswer)},
+  {FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED, FLAG_LAMAKAN_UPPER_TRACE_RECORDED, FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED, MSGNO(MsgWeyardSarahUpperTrace), MSGNO(MsgWeyardSarahUpperTraceReply)},
+  {FLAG_WEYARD_MOGALL_RECORD_READ, 0, FLAG_WEYARD_SARAH_MOGALL_SHARED, MSGNO(MsgWeyardMogallRecordSarahIsaac), MSGNO(MsgWeyardMogallRecordSarahReply)},
+  {FLAG_WEYARD_MOGALL_RECORD_READ, FLAG_WEYARD_MOGALL_RESCUE_DONE, FLAG_WEYARD_SARAH_RESCUE_SHARED, MSGNO(MsgWeyardMogallRescueSarahIsaac), MSGNO(MsgWeyardMogallRescueSarahReply)},
+  {FLAG_WEYARD_MOGALL_ESCORT_DONE, 0, FLAG_WEYARD_SARAH_ESCORT_SHARED, MSGNO(MsgSarahEscortIsaac), MSGNO(MsgSarahEscortReply)},
+  {FLAG_MOURNHOLLOW_CLERK_COMPARED, 0, FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED, MSGNO(MsgWeyardSarahMournhollowIsaac), MSGNO(MsgWeyardSarahMournhollowReply)},
+};
+void Sarah_ReportsInKalay(void) {
+  u32 i;
+  if (!GameFlag_GetFar(FLAG_VAULT_WITNESS_KALAY) && (GameFlag_GetFar(FLAG_VAULT_WITNESS_TOLD) || GameFlag_GetFar(FLAG_VAULT_WITNESS_HID))) {
+    Story_Play(GameFlag_GetFar(FLAG_VAULT_WITNESS_TOLD) ? sKalayTold : sKalayHid);
+    GameFlag_SetFar(FLAG_VAULT_WITNESS_KALAY);
+  }
+  for (i = 0; i < sizeof(sSarahReports) / sizeof(*sSarahReports); i++) {
+    const struct SarahReport *report = &sSarahReports[i];
+    if (!GameFlag_GetFar(report->known) || (report->also && !GameFlag_GetFar(report->also)) || GameFlag_GetFar(report->shared)) continue;
+    Story_Speak(I, report->isaac, 0);
+    Story_Speak(K, report->sarah, 0);
+    GameFlag_SetFar(report->shared);
+  }
 }

@@ -25,10 +25,7 @@ class RiftTraces(unittest.TestCase):
   self.assertIn('PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS)',t)
   self.assertIn('PIXELS(88), 0, PIXELS(280)' if mapfab.Source.get('map_191').W==22 else 'PIXELS(168), 0, PIXELS(136)',c)
  def test_sarah_report_independent(self):
-  c=(ROOT/'games/tbs/src/scene/kalay.c').read_text();s=c.split('if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&',1)[1].split('  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED)',1)[0]
-  self.assertIn('!GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)',s)
-  self.assertIn('GameFlag_Set(FLAG_WEYARD_SARAH_ESCORT_SHARED)',s)
-  self.assertNotIn('FLAG_WEYARD_SARAH_MOGALL_SHARED',s)
+  self.assertIn('{FLAG_WEYARD_MOGALL_ESCORT_DONE, 0, FLAG_WEYARD_SARAH_ESCORT_SHARED,',(ROOT/'games/tbs/src/field/story_scenes.c').read_text())
  def test_redevelopment_strict_walls_and_reciprocal_reach(self):
   import sim
   if mapfab.Source.get('map_191').W!=22: self.skipTest('Historical prefab source is preserved at Pass448; installed layout checked by Pass449 tests')

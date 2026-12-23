@@ -3833,3 +3833,19 @@
 #define FLAG_GARET_KNIGHT_GIVEN 0xc21
 /// Garet: Garet wrote to Aaron before the ship.
 #define FLAG_GARET_LETTER_WRITTEN 0xc22
+/// Isaac: his mother set a loaf on the step for him.
+#define FLAG_ISAAC_BREAD 0xc23
+/// Goma Cave: the party shared its food with the drivers.
+#define FLAG_GOMA_DRIVERS_FED 0xc24
+/// Goma Cave: the party fought them.
+#define FLAG_GOMA_DRIVERS_FOUGHT 0xc25
+/// Goma Cave: Isaac told Bilibin who beat the drivers.
+#define FLAG_GOMA_DRIVERS_OWNED 0xc26
+/// Vault: Ivan heard that the young man saw a girl taken by at night.
+#define FLAG_VAULT_WITNESS_READ 0xc27
+/// Isaac told Sarah; she asks after Jenna too.
+#define FLAG_VAULT_WITNESS_TOLD 0xc28
+/// Isaac kept it from her.
+#define FLAG_VAULT_WITNESS_HID 0xc29
+/// She has spoken of it in Kalay.
+#define FLAG_VAULT_WITNESS_KALAY 0xc2a

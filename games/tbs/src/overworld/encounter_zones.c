@@ -799,7 +799,7 @@ const struct EncounterZone gEncounterZones[] = {
     // 120: not used: its dungeon was removed.
     {
         .level = 11,
-        .enemies = {FORMATION_SPARE_GLOOMCAPS, FORMATION_SPARE_CREEPERS,
+        .enemies = {FORMATION_SPARE_406, FORMATION_SPARE_407,
                     FORMATION_SPARE_WARDEN},
     },
     // 121: Observatory automaton, explicit request only.

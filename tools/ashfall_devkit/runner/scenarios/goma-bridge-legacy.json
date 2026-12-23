@@ -2,7 +2,7 @@
   "name": "goma-bridge-legacy-exit",
   "note": "Diagnostic copied party, new rejoin pending; ordinary approach to world-map exit.",
   "requires_symbols": [
-    "MsgWeyardGomaBridgeGuard",
+    "MsgGomaStop",
     "SceneId_GomaCaveBridge"
   ],
   "start": {

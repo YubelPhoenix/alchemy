@@ -46,7 +46,7 @@ int main(void){
 ''')
  def test_prompt_terminators(self):
   source=(ROOT/'games/tbs/text/en.po').read_text()
-  for name in ('MsgWeyardGomaBridgeChoice','MsgWeyardVeilrestWaterChoice'):
+  for name in ('MsgGomaAsk','MsgWeyardVeilrestWaterChoice'):
    m=re.search(r'msgctxt "'+name+r'"\nmsgid "\d+"\nmsgstr "([^"\n]+)"',source)
    self.assertIsNotNone(m); self.assertTrue(m[1].endswith('{end_now}'))
  def test_inn_price(self):

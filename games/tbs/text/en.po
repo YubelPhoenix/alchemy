@@ -66420,9 +66420,9 @@ msgctxt "MsgWeyardDockManifestWorkerMind"
 msgid "12223"
 msgstr "That bag is still aboard.\nHis name was struck off\nthe passenger roll.{page_break}The woman on the east\nquay saw him leave.\nShe is still waiting.{end_wait}"
 
-msgctxt "MsgWeyardGomaBridgeGuard"
+msgctxt "MsgSpare12224"
 msgid "12224"
-msgstr "Three men on the bridge.\nThey won't let us pass.\nWe'd better be ready.{end_wait}"
+msgstr "...{end_wait}"
 
 msgctxt "MsgWeyardBlackmereHomeNeed"
 msgid "12225"
@@ -66512,13 +66512,13 @@ msgctxt "MsgWeyardGaolArchiveReward"
 msgid "12246"
 msgstr "A Vial was left beside\nthe register.\nWe took it.{end_wait}"
 
-msgctxt "MsgWeyardGomaDebrisClear"
+msgctxt "MsgSpare12247"
 msgid "12247"
-msgstr "The trail is clear now.{end_wait}"
+msgstr "...{end_wait}"
 
-msgctxt "MsgWeyardGomaDebrisHint"
+msgctxt "MsgSpare12248"
 msgid "12248"
-msgstr "A crate is in the way.\nMove should shift it.{end_wait}"
+msgstr "...{end_wait}"
 
 msgctxt "MsgWeyardSarahBoatNotice"
 msgid "12249"
@@ -66588,9 +66588,9 @@ msgctxt "MsgWeyardKegareMinerAnswer"
 msgid "12265"
 msgstr "He remembers you now.\nWill he still trust you\nwhen he sees me again?{end_wait}"
 
-msgctxt "MsgWeyardGomaDebrisExit"
+msgctxt "MsgSpare12266"
 msgid "12266"
-msgstr "We should clear the crate\nby the bridge before\nanyone else comes through.{end_wait}"
+msgstr "...{end_wait}"
 
 msgctxt "MsgWeyardAshLetterRecall"
 msgid "12267"
@@ -67500,13 +67500,13 @@ msgctxt "MsgWeyardKegareRestoredAfterMia"
 msgid "12493"
 msgstr "I hope so.\nThey needed medicine,\nnot proof of who I am.{end_wait}"
 
-msgctxt "MsgWeyardGomaBridgeChoice"
+msgctxt "MsgSpare12494"
 msgid "12494"
-msgstr "Fight the looters now?{end_now}"
+msgstr "...{end_wait}"
 
-msgctxt "MsgWeyardGomaBridgeRetreat"
+msgctxt "MsgSpare12495"
 msgid "12495"
-msgstr "Let's get ready first.\nWe can still turn back.{end_wait}"
+msgstr "...{end_wait}"
 
 msgctxt "MsgWeyardVeilrestKitchenNeed"
 msgid "12496"
@@ -68264,13 +68264,13 @@ msgctxt "MsgVeilrestXianRoute"
 msgid "12684"
 msgstr "There is a refuge in\nthe hills northwest of\nXian, called Veilrest.{page_break}Follow the eastern road\nnorth, then turn west.\nKeep their refuge safe.{end_wait}"
 
-msgctxt "MsgEnemyGloomcap"
+msgctxt "MsgEnemyCartDriver"
 msgid "12685"
-msgstr "Gloomcap"
+msgstr "Driver"
 
-msgctxt "MsgEnemyRotCreeper"
+msgctxt "MsgEnemyOldDriver"
 msgid "12686"
-msgstr "Rot Creeper"
+msgstr "Old Driver"
 
 msgctxt "MsgEnemyRootWarden"
 msgid "12687"
@@ -74681,3 +74681,251 @@ msgstr "{actor_name:1}... he's Aaron's\nnow. He'll want him back.{end_wait}"
 msgctxt "MsgGaretLetterGaveAway"
 msgid "14279"
 msgstr "\"I gave your knight away.\nI'm sorry.{page_break}A girl needed him. You'd\nhave given him to her\nfaster than I did.\"{end_wait}"
+
+msgctxt "MsgBreadStep"
+msgid "14280"
+msgstr "The door opens a crack.{page_break}A loaf wrapped in a cloth\nis set down on the step.\nIt's still warm.{end_wait}"
+
+msgctxt "MsgBreadGaret"
+msgid "14281"
+msgstr "I thought she didn't\nknow you.{end_wait}"
+
+msgctxt "MsgBreadIsaac"
+msgid "14282"
+msgstr "...She knows.{end_wait}"
+
+msgctxt "MsgGomaStop"
+msgid "14283"
+msgstr "That's far enough!{page_break}You've had our cart. You'll\nnot have the rest.{end_wait}"
+
+msgctxt "MsgGomaGaretCart"
+msgid "14284"
+msgstr "Your cart? We only just\ngot here.{end_wait}"
+
+msgctxt "MsgGomaSmiled"
+msgid "14285"
+msgstr "So had the last ones.\nThey smiled, too.{end_wait}"
+
+msgctxt "MsgGomaIvanHungry"
+msgid "14286"
+msgstr "{actor_name:1}... they aren't\nbandits. They haven't eaten\nin three days.{end_wait}"
+
+msgctxt "MsgGomaIvanAfraid"
+msgid "14287"
+msgstr "The old man's thinking of\nhis wife. He's more afraid\nof us than we are of him.{end_wait}"
+
+msgctxt "MsgGomaAsk"
+msgid "14288"
+msgstr "There's three of them,\n{actor_name:1}.{page_break}Do we give them our food?{end_now}"
+
+msgctxt "MsgGomaPutDown"
+msgid "14289"
+msgstr "Put the poles down.\nHere. It isn't much.{end_wait}"
+
+msgctxt "MsgGomaMother"
+msgid "14290"
+msgstr "My mother baked it.\nShe always makes too much.{end_wait}"
+
+msgctxt "MsgGomaSupper"
+msgid "14291"
+msgstr "That was our supper.{page_break}...Go on. Take mine, too.{end_wait}"
+
+msgctxt "MsgGomaBread"
+msgid "14292"
+msgstr "...Bread.{page_break}Lads. Put them down.{end_wait}"
+
+msgctxt "MsgGomaSeal"
+msgid "14293"
+msgstr "We took you for more of\nthem. A woman with a seal\nsent us this way.{end_wait}"
+
+msgctxt "MsgGomaDark"
+msgid "14294"
+msgstr "Then men came out of the\ndark. They left what\nthey couldn't carry.{end_wait}"
+
+msgctxt "MsgGomaFlour"
+msgid "14295"
+msgstr "Flour, for Bilibin. There's\nhomes there with nothing\nin the pot.{end_wait}"
+
+msgctxt "MsgGomaGaretSat"
+msgid "14296"
+msgstr "You sat on a pile of flour\nfor three days, starving?{end_wait}"
+
+msgctxt "MsgGomaNotOurs"
+msgid "14297"
+msgstr "It isn't ours to eat.{end_wait}"
+
+msgctxt "MsgGomaTell"
+msgid "14298"
+msgstr "We'll take it on from here.\nAnd we'll tell them who\nshared his supper.{end_wait}"
+
+msgctxt "MsgGomaMove"
+msgid "14299"
+msgstr "Move aside.\nWe have to get by.{end_wait}"
+
+msgctxt "MsgGomaThrough"
+msgid "14300"
+msgstr "Then you'll have to come\nthrough us, boy.{end_wait}"
+
+msgctxt "MsgGomaGaretBandits"
+msgid "14301"
+msgstr "Some bandits. The old one\ncould hardly stand.{end_wait}"
+
+msgctxt "MsgGomaIvanSacks"
+msgid "14302"
+msgstr "Look at the sacks, {actor_name:1}.{page_break}Bilibin's mark is on\nevery one.{end_wait}"
+
+msgctxt "MsgGomaTakeIt"
+msgid "14303"
+msgstr "Take it, then. Take it.\nThey'll go hungry, and\nit'll be your doing.{end_wait}"
+
+msgctxt "MsgGomaGaretGuarding"
+msgid "14304"
+msgstr "They weren't robbing the\ncart. They were guarding\nit.{end_wait}"
+
+msgctxt "MsgGomaDidntAsk"
+msgid "14305"
+msgstr "...We didn't ask.{end_wait}"
+
+msgctxt "MsgGomaIvanTold"
+msgid "14306"
+msgstr "I told you. I should have\nsaid it louder.{end_wait}"
+
+msgctxt "MsgGomaGetUp"
+msgid "14307"
+msgstr "Get up, old man. Here.\nEat something.{page_break}Nobody's taking your\nflour.{end_wait}"
+
+msgctxt "MsgGomaTownFed"
+msgid "14308"
+msgstr "Our drivers came home,\nflour and all!{page_break}They said some children\ngave them their supper.{end_wait}"
+
+msgctxt "MsgGomaTownHow"
+msgid "14309"
+msgstr "How is the old man?{end_wait}"
+
+msgctxt "MsgGomaTownAsleep"
+msgid "14310"
+msgstr "Asleep. His wife won't let\ngo of his hand.{page_break}Here. The baker says this\nis yours.{end_wait}"
+
+msgctxt "MsgGomaTownHurt"
+msgid "14311"
+msgstr "Our drivers came home with\nthe flour, and with\nbroken heads.{page_break}They won't say who\ndid it.{end_wait}"
+
+msgctxt "MsgGomaTownAsk"
+msgid "14312"
+msgstr "You came by the cave.\nDid you see anyone?{end_now}"
+
+msgctxt "MsgGomaTownOwn"
+msgid "14313"
+msgstr "It was us. We took them\nfor bandits.{end_wait}"
+
+msgctxt "MsgGomaTownTold"
+msgid "14314"
+msgstr "...You didn't have to tell\nme that.{page_break}The old man said somebody\nfed him, after. I thought\nhe'd dreamt it.{end_wait}"
+
+msgctxt "MsgGomaTownNobody"
+msgid "14315"
+msgstr "...No. Nobody.{end_wait}"
+
+msgctxt "MsgGomaTownWatch"
+msgid "14316"
+msgstr "Keep your eyes open, then.\nSomebody out there beats\nhungry men.{end_wait}"
+
+msgctxt "MsgGomaTownSeal"
+msgid "14317"
+msgstr "Most of that cart is still\ngone.{page_break}Somebody sent them into\nthat cave on purpose.{end_wait}"
+
+msgctxt "MsgGomaTownFull"
+msgid "14318"
+msgstr "You can't carry it now.\nI'll keep it here for you.{end_wait}"
+
+msgctxt "MsgGomaTownAfter"
+msgid "14319"
+msgstr "The old man's on his feet.\nHe asks after you.{end_wait}"
+
+msgctxt "MsgWitnessRoad"
+msgid "14320"
+msgstr "He watched the road when he\nanswered me. His hands\nwere shaking.{page_break}If he ever says more, I'd\nlike to hear it.{end_wait}"
+
+msgctxt "MsgWitnessMind"
+msgid "14321"
+msgstr "She came through at night,\nwalking between two men.{page_break}She saw the light in my\nwindow. I put it out.{page_break}Then that knight asked me,\nand I put it out again.{end_wait}"
+
+msgctxt "MsgWitnessIvan"
+msgid "14322"
+msgstr "{actor_name:1}... two men,\nand a girl who didn't want\nto go with them.{end_wait}"
+
+msgctxt "MsgWitnessGaret"
+msgid "14323"
+msgstr "That's {actor_name:6}.\nThat's got to be {actor_name:6}.{page_break}She was right here.{end_wait}"
+
+msgctxt "MsgWitnessDark"
+msgid "14324"
+msgstr "He never saw her hair. It\nwas too dark. Sarah will\nthink it was her girl.{end_wait}"
+
+msgctxt "MsgWitnessAsks"
+msgid "14325"
+msgstr "You spoke with him.{page_break}Did he see a girl?{end_now}"
+
+msgctxt "MsgWitnessYes"
+msgid "14326"
+msgstr "One. At night, between two\nmen. It was too dark to\nsee her hair.{end_wait}"
+
+msgctxt "MsgWitnessCould"
+msgid "14327"
+msgstr "...Then it could be her.{end_wait}"
+
+msgctxt "MsgWitnessFriend"
+msgid "14328"
+msgstr "We think it was our\nfriend. They took her\nfrom our village.{end_wait}"
+
+msgctxt "MsgWitnessAnyway"
+msgid "14329"
+msgstr "And you told me anyway.{page_break}What's her name? I'll ask\nafter her everywhere I ask\nafter mine.{end_wait}"
+
+msgctxt "MsgWitnessName"
+msgid "14330"
+msgstr "{actor_name:6}.{page_break}Her hair's red. She'll be\nthe one arguing.{end_wait}"
+
+msgctxt "MsgWitnessNo"
+msgid "14331"
+msgstr "No. He didn't say.{end_wait}"
+
+msgctxt "MsgWitnessThanks"
+msgid "14332"
+msgstr "I see. It was kind of you\nto try.{end_wait}"
+
+msgctxt "MsgWitnessShould"
+msgid "14333"
+msgstr "You could have told her.{end_wait}"
+
+msgctxt "MsgWitnessOurs"
+msgid "14334"
+msgstr "She'd have followed the\nwrong girl for weeks.{end_wait}"
+
+msgctxt "MsgKalayFerry"
+msgid "14335"
+msgstr "I've asked after {actor_name:6} in\nevery village since Vault.{page_break}A woman saw a girl with\nred hair on the north\nroad. On her feet.{end_wait}"
+
+msgctxt "MsgKalayArguing"
+msgid "14336"
+msgstr "She was telling a man\ntwice her size that\nhe'd be sorry.{end_wait}"
+
+msgctxt "MsgKalayHer"
+msgid "14337"
+msgstr "...That's her.\nThat's {actor_name:6}.{end_wait}"
+
+msgctxt "MsgKalayThanks"
+msgid "14338"
+msgstr "Thank you.{end_wait}"
+
+msgctxt "MsgKalayBack"
+msgid "14339"
+msgstr "I went back to the man in\nVault. He told me in the\nend.{page_break}A girl, at night. He said\nyour friend had looked at\nhim as if he knew.{end_wait}"
+
+msgctxt "MsgKalayHope"
+msgid "14340"
+msgstr "It was our friend, not\nyours. I didn't want you\nto hope for nothing.{end_wait}"
+
+msgctxt "MsgKalayMine"
+msgid "14341"
+msgstr "Leave the hoping to me,\n{actor_name:1}.{page_break}I've had more practice.{end_wait}"

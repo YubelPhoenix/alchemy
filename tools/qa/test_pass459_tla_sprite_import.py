@@ -65,7 +65,7 @@ class TlaSpriteImport(unittest.TestCase):
             self.assertEqual(cache.count(f'ResourceId_Tla{name}Sprites, {number}'), 1)
             self.assertIn(f'resource Tla{name}Sprites, Monster_Tla{name}Sprites', directory)
         battle = (ROOT / 'games/tbs/src/battle/battle_sprites.c').read_text()
-        for name, number in [('Rot Creeper',506), ('Root Warden',505)]:
+        for name, number in [('Root Warden',505)]:
             entry = battle.split(f': {name}, TLA ',1)[1].split('},',1)[0]
             self.assertIn(f'.animation = {number}', entry)
             self.assertNotIn('.isSmall = 1', entry)

@@ -113,6 +113,7 @@
 #include "task.h"
 #include "event_layer.h"
 #include "scene_tables.h"
+#include "story_scenes.h"
 #include "call.h"
 #include "text/msg_ids.h"
 #include "ability_ids.h"
@@ -612,59 +613,7 @@ static void Kalay_TalkToSarah(void) {
     Kalay_SarahSays();
   }
   GameFlag_Set(FLAG_WEYARD_SARAH_KALAY_MET);
-  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
-    Event_SetMessageId(MsgWeyardSarahTracksIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
-    Event_SetMessageId(MsgWeyardSarahTracksAnswer);
-    Kalay_SarahSays();
-    GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
-  }
-  /* The second discovery is independent: an earlier conversation must not
-   * suppress a clue found on a later trip. Legacy saves may hear it once. */
-  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
-      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) {
-    Event_SetMessageId(MsgWeyardSarahUpperTrace);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
-    Event_SetMessageId(MsgWeyardSarahUpperTraceReply);
-    Kalay_SarahSays();
-    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
-  }
-  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
-    Event_SetMessageId(MsgWeyardMogallRecordSarahIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
-    Event_SetMessageId(MsgWeyardMogallRecordSarahReply);
-    Kalay_SarahSays();
-    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
-  }
-  /* Rescue may be earned after the record was reported. */
-  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
-      GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
-    Event_SetMessageId(MsgWeyardMogallRescueSarahIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
-    Event_SetMessageId(MsgWeyardMogallRescueSarahReply);
-    Kalay_SarahSays();
-    GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
-  }
-  if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
-    Event_SetMessageId(MsgSarahEscortIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
-    Event_SetMessageId(MsgSarahEscortReply);
-    Kalay_SarahSays();
-    GameFlag_Set(FLAG_WEYARD_SARAH_ESCORT_SHARED);
-  }
-  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
-    Event_SetMessageId(MsgWeyardSarahMournhollowIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
-    Event_SetMessageId(MsgWeyardSarahMournhollowReply);
-    Kalay_SarahSays();
-    GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
-  }
+  STORY_CALL(Sarah_ReportsInKalay, (void))() STORY_CALL_END;
   // Relay the earned Xian road watch at the first available meeting.
   // Lalivero remains the fallback if this conversation is skipped.
   if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH) &&

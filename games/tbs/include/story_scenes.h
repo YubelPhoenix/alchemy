@@ -38,4 +38,17 @@ void Garet_TalkToLunpaBoy(void);
 void Garet_TellOfTheStorm(void);
 void Garet_TalkToWren(void);
 void Garet_WriteToAaron(void);
+
+/* Goma Cave: the three drivers of Bilibin's cart, and the loaf Isaac's mother set on the step. */
+enum { ACTOR_GOMA_OLD_DRIVER = 9, ACTOR_GOMA_DRIVER, ACTOR_GOMA_YOUNG_DRIVER, ACTOR_BILIBIN_WELCOME = 10 };
+void Goma_BreadOnTheStep(void);
+s32 Goma_MeetDrivers(void);     /* whether it comes to blows */
+void Goma_AfterTheFight(void);
+void Goma_TalkInBilibin(void);
+
+/* Sarah: the man in Vault who saw a girl led by at night, and what she makes of it in Kalay. */
+enum { ACTOR_VAULT_WITNESS = 8, ACTOR_SARAH_IN_VAULT = 25, ACTOR_SARAH_IN_KALAY = 27 };
+void Sarah_WitnessRead(void);
+void Sarah_AskInVault(void);
+void Sarah_ReportsInKalay(void);
 #endif

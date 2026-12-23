@@ -109,6 +109,7 @@
 #include "event_layer.h"
 #include "event_inline.h"
 #include "scene_tables.h"
+#include "story_scenes.h"
 #include "call.h"
 #include "text/msg_ids.h"
 #include "ash_warp.h"
@@ -1513,6 +1514,10 @@ static void Bilibin_TalkAfterAshTestimony(void) {
 // bag was full on the first attempt. Do not charge the party or replace the
 // later Ash Jenna witness route.
 static void Bilibin_GomaBridgeThanks(void) {
+  if (GameFlag_Get(FLAG_GOMA_DRIVERS_FED) || GameFlag_Get(FLAG_GOMA_DRIVERS_FOUGHT)) {
+    STORY_CALL(Goma_TalkInBilibin, (void))() STORY_CALL_END;
+    return;
+  }
   Event_Start();
   /* Separate evidence report: never consume or depend on the reward. */
   if (GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_SEEN) &&

@@ -678,6 +678,7 @@ static void Vale_EnterIsaacsHouse(void) {
       Event_ShowMessageAndWait(ACTOR_DORA, 0);
     }
     Event_End();
+    STORY_CALL(Goma_BreadOnTheStep, (void))() STORY_CALL_END;
   } else {
     Sound_PlaySong(SE_DOOR_OPEN);
     MapGrid_PlayMetatileCopySequence(gVale_IsaacsDoorOpens, 50, 44);
