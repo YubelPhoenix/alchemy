@@ -253,7 +253,7 @@ The observatory's exterior is its own valley now (`observatory_land.py`).
 Alderwatch's seven rooms are done (`alderwatch_rooms.py`).
 To do, worst first: Nythera's access hall (59%), the Umbral Beacon (56%).
 
-### The steward, Maelis (draft, 23 December; the author likes her; nothing of it is in the game but her pronouns)
+### The steward, Maelis (23 December; the author likes her; in the game: her office, not her)
 Shipped text she must fit: the king named no heir (13353), two claimants send orders under two seals (13297), the throne is empty (13327), one seal was made after the burial (13351).
 The king died with no heir and the lords were already quarrelling. Vaelen told her the threshold could bring him home. She signed the order (13947), and a stranger
 walked out with the king's face. She knew when he spoke. She backed him anyway, hoping it would hold the country together; half of Varethia would not have him, and it split
@@ -262,7 +262,8 @@ into two seals. She kept choosing it: the miller watched, the man who refused th
 - Namaris, later: under Vaelen's protection; Veyra is there and asks, "Did he know my name?" Her no is what breaks her, and Vaelen's name follows. She goes home to the court; the verdict is never told.
 Battle slot 421. Art: battleforge/creatures/steward.py (20 frames, from the Siren, her own sword attack).
 
-#### Her office, first draft (waiting for the author; not in the game)
+#### Her office (approved by the author and built, 23 December: `Office_*` in src/field/story_scenes.c, room NorthroadCaerVarethIn10)
+Opens once the order is on file and the party has left the hearing house and come back. Before that the door says it is the steward's and locked. Nobody is named.
 A small room behind the hearing house. Opens on the next talk with the registrar after the Sepulcher record is filed.
 - Registrar: We sent for the steward this morning. Nobody can find her. / You found the order. You should see her office before we clear it.
 - Isaac: Where is it?
@@ -278,3 +279,11 @@ Back at the registrar:
 - Registrar, again: We're still looking for her.
 - Registrar, Mind Read: She asked me once what happens to people who lie to the court. I thought she meant somebody else.
 - Veyra, once they have seen it: She left? / I never thought she'd do that.
+
+## Nereth's music (the author, 23 December)
+"You must use Golden Sun's native instruments. Overworld, towns, ship, battles, boss battles, etc. We have to try and mimic the feel of Golden Sun music as close as we can." "Even the villains need themes
+like Saturos and Menardi. Audio needs to let players know this isn't Weyard." The author hears each piece before it goes in.
+- **Rule:** only the voice groups already in the game; new tunes written the way those songs are written, never remixes or copies of them.
+- **Not Weyard:** lower, slower, emptier. Lone flute and harp, low strings, far bells, long rests, minor modes that do not settle. One short tune runs through every piece.
+- **Set:** overworld (first; it sets the feel), towns, ship, dungeons, battle, boss battle.
+- **Villains:** a scene theme and a battle theme each. Vaelen: calm, beautiful, slightly wrong. Maelis: a piece of Vaelen's tune hidden in hers. Veyra: her own.

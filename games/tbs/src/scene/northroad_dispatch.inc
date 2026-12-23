@@ -53,6 +53,7 @@ static const struct NorthroadScene sNorthroadScenes[] = {
     NORTHROAD_SCENE(NorthroadCaerVarethIn07),
     NORTHROAD_SCENE(NorthroadCaerVarethIn08),
     NORTHROAD_SCENE(NorthroadCaerVarethIn09),
+    NORTHROAD_SCENE(NorthroadCaerVarethIn10),
     NORTHROAD_SCENE(NorthroadDunrathCitadelF1),
     NORTHROAD_SCENE(NorthroadDunrathCitadelF2),
     NORTHROAD_SCENE(NorthroadDunrathCitadelF3),

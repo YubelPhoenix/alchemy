@@ -701,11 +701,13 @@ static struct Trigger sNorthroadCaerVarethIn07Triggers[] = {
 /* NorthroadCaerVarethIn08 (scene_gen caer_vareth: Map Factory map row 288) */
 static struct SceneEntrance sNorthroadCaerVarethIn08Entrances[] = {
 { 1, CONDITION_ALWAYS, 144, 0, 280, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 144, 0, 136, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadCaerVarethIn08Exits[] = {
 SCENE_EXITS(NorthroadCaerVarethIn08),
 SCENE_EXIT(1, NorthroadCaerVareth, 9),
+SCENE_EXIT(2, NorthroadCaerVarethIn10, 1),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadCaerVarethIn08Actors[] = {
@@ -715,6 +717,10 @@ static struct ActorTemplate sNorthroadCaerVarethIn08Actors[] = {
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadCaerVarethIn08Triggers[] = {
+    { TRIGGER_TALK, 8, IF_FLAG_SET(FLAG_OFFICE_READY), EVENT(Office_Registrar) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, IF_FLAG_SET(FLAG_OFFICE_REPORTED), MSGNO(MsgOfficeMind) },
+    { TRIGGER_EXIT, 2, IF_FLAG_SET(FLAG_OFFICE_OPEN), 2 },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 3, FLAG_OFFICE_OPEN, FIND_MESSAGE(MSGNO(MsgOfficeLocked)) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestSepulcherRecord_TalkRegistrar) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestCaerTestimony_TalkRegistrar) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestCaerTestimony_TalkWitness) },
@@ -745,6 +751,28 @@ static struct Trigger sNorthroadCaerVarethIn09Triggers[] = {
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaHearing_TalkRollkeeper) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn09) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethIn10: the steward's office, map row 300 (Office_* in src/field/story_scenes.c) */
+static struct SceneEntrance sNorthroadCaerVarethIn10Entrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethIn10Exits[] = {
+SCENE_EXITS(NorthroadCaerVarethIn10),
+SCENE_EXIT(1, NorthroadCaerVarethIn08, 2),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethIn10Actors[] = {
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethIn10Triggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 10, CONDITION_ALWAYS, EVENT(Office_Hook) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 11, CONDITION_ALWAYS, EVENT(Office_Cup) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 12, CONDITION_ALWAYS, EVENT(Office_Ledger) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 13, CONDITION_ALWAYS, EVENT(Office_Letter) },
     { TRIGGERS_END },
 };
 

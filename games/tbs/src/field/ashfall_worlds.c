@@ -84,7 +84,8 @@ static int IsBelowScene(s32 scene) {
   /* Older saves may stand in these towns by way of the surface, from before
    * the ship was kept below: the flag says so, and they leave to Lalivero. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||
-          SCENES(NorthroadEldermere, NorthroadSepulcherF2)) &&
+          SCENES(NorthroadEldermere, NorthroadSepulcherF2) ||
+          scene == (s32)&SceneId_NorthroadCaerVarethIn10) &&
          GameFlag_GetFar(FLAG_LOWER_WORLD_PARTY_BELOW);
 }
 #undef SCENES

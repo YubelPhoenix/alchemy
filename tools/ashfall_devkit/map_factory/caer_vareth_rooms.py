@@ -8,6 +8,7 @@ from port_veylan import tint
 CASE, TABLE, STOOL, FLOWERS = (10, 2, 2, 3), (4, 6, 2, 2), (3, 4, 1, 1), (57, 8, 2, 2)
 BED, QUILT, DRESSER = (17, 4, 2, 3), (52, 6, 3, 3), (21, 4, 2, 2)
 POT, STOVE, RACK, COUNTER, BASKET, PICTURE, KING = (20, 5, 1, 1), (28, 4, 1, 1), (29, 4, 1, 2), (31, 4, 1, 2), (32, 4, 1, 1), (41, 2, 2, 2), (50, 24, 1, 2)
+DOOR = (0, 54, 2, 2)
 ART = 'Field_FabCourtRooms'
 
 
@@ -38,6 +39,26 @@ def chamber():
     p = Room(191, 48, 1, 16, 13, colour)
     p.clear(52, 6, 3, 3); p.clear(57, 8, 2, 2); p.clear(58, 4, 2, 3)
     p.door(1, (54, 13))
+    return p
+
+
+def office():
+    """The palace's little anteroom without its picture and its stairs, and two squares deeper: Maelis's office, behind the hearing house."""
+    p = Room(191, 34, 1, 16, 11, colour)       # as wide as the screen, or the map's edge shows
+    row = 6 - p.z
+    for k in ('event', 'shape'):
+        setattr(p, k, np.insert(getattr(p, k), [row + 1] * 2, getattr(p, k)[row], axis=0))
+    p.art = [np.insert(a, [row + 1] * 2, a[row], axis=0) for a in p.art]
+    p.h += 2
+    wall, foot, near, floor = (int(p.art[0][z - p.z, x - p.x]) for x, z in ((38, 2), (37, 3), (41, 4), (41, 6)))
+    for x in (41, 42):                              # no picture: a bare place on the wall
+        p.art[0][2 - p.z, x - p.x], p.art[0][3 - p.z, x - p.x] = wall, foot
+    for x in range(37, 47):
+        for z in range(4, 9):
+            p.art[0][z - p.z, x - p.x] = near if z == 4 else floor
+            p.event[z - p.z, x - p.x], p.shape[z - p.z, x - p.x] = 0, p.level(0)
+    p.art[2][6 - p.z:9 - p.z, 1:-1] = p.blank
+    p.door(1, (42, 12))
     return p
 
 
@@ -77,7 +98,9 @@ def build():
     p.at, p.who = (5, 11), (6, 5)
     p = r[8] = Room(191, 45, 16, 18, 20, colour)  # the hearing house, before the first kings
     p.clear(52, 18, 4, 6, light=True)
-    p.put(*CASE, 52, 20); p.put(*CASE, 54, 20); p.put(*TABLE, 53, 24)
+    p.put(*TABLE, 55, 24)
+    hang(p, *DOOR, 53, 21)                      # the steward's office, where the throne stood
+    p.door(2, (53, 23), (54, 23)); p.read = {3: [(53, 22), (54, 22)]}
     for x, z in ((51, 27), (56, 27), (51, 29), (56, 29)):
         p.put(*STOOL, x, z)
     p.door(1, (52, 35), (53, 35), (54, 35), (55, 35))
@@ -89,12 +112,23 @@ def build():
     p.put(*STOOL, 3, 4); p.put(*STOOL, 6, 5)
     p.flip()
     p.at, p.who = (5, 11), (7, 8)
+    p = r[10] = office()                        # the steward's own
+    hang(p, 3, 6, 4, 3, 39, 6)
+    hang(p, 29, 2, 1, 2, 42, 2)                 # a long rail with nothing on it
+    for z in (2, 3):
+        m = p.metatiles[int(p.art[0][z - p.z, 42 - p.x])]
+        p.art[0][z - p.z, 41 - p.x] = p.metatile(tuple(e ^ 1024 for e in (m[1], m[0], m[3], m[2])))
+    p.put(*CASE, 37, 2); p.put(*CASE, 45, 2); p.put(*TABLE, 40, 6); p.put(*STOOL, 41, 5); p.put(*COUNTER, 46, 6); p.put(*STOOL, 45, 7)
+    p.read = {10: [(41, 3), (42, 3)], 11: [(46, 6), (46, 7)], 12: [(37, 4), (38, 4)], 13: [(40, 6), (41, 6), (40, 7), (41, 7)]}
+    p.at, p.who = (42, 10), (42, 5)
     for n, p in r.items():
         whole = Room(191, 0, 0, 64, 64).art[2]
         p.art[2][p.art[2] == p.blank] = int(np.bincount(whole.ravel()).argmax())
         if n != 8:
             p.solid()
         p.seal()
+        for k, squares in getattr(p, 'read', {}).items():
+            p.look(k, *squares)
         p.at, p.who = (p.spot(x * 16 + 8, z * 16 + 8) for x, z in (p.at, p.who))
         if hasattr(p, 'other'):
             p.other = p.spot(p.other[0] * 16 + 8, p.other[1] * 16 + 8)

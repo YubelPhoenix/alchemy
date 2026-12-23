@@ -230,6 +230,7 @@ gArea_NameRules:
 	scene_name GaolDetention, -1, 9876
 	scene_name HarbourMercy, -1, 14029
 	scene_name EndlessStair, -1, 14693
+	scene_name NorthroadCaerVarethIn10, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877
 	scene_name OssuaryVault, -1, 9877

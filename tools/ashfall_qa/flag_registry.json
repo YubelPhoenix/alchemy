@@ -2261,6 +2261,41 @@
    "name": "FLAG_VEYRA_RING",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc4d": {
+   "name": "FLAG_OFFICE_READY",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc4e": {
+   "name": "FLAG_OFFICE_OPEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc4f": {
+   "name": "FLAG_OFFICE_HOOK",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc50": {
+   "name": "FLAG_OFFICE_CUP",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc51": {
+   "name": "FLAG_OFFICE_LEDGER",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc52": {
+   "name": "FLAG_OFFICE_LETTER",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc53": {
+   "name": "FLAG_OFFICE_REPORTED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

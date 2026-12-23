@@ -1651,9 +1651,47 @@ void Veyra_Talk(void) {
     Story_Speak(Y, MsgVeyraRing, 0);
     if (PartyInventory_GiveItemFar(ITEM_KINGS_RING, 0) == -1) Story_Speak(Y, MsgVeyraFull, 0);
     else GameFlag_SetFar(FLAG_VEYRA_RING);
-  } else Story_Speak(Y, GameFlag_GetFar(FLAG_VEYRA_RING) ? MsgVeyraAfter : GameFlag_GetFar(FLAG_ELDERMERE_LEVY_NAMED) ? MsgVeyraNamed : MsgVeyraSealed, 0);
+  } else if (GameFlag_GetFar(FLAG_OFFICE_LETTER)) Story_Speak(Y, MsgOfficeVeyra, 0);
+  else Story_Speak(Y, GameFlag_GetFar(FLAG_VEYRA_RING) ? MsgVeyraAfter : GameFlag_GetFar(FLAG_ELDERMERE_LEVY_NAMED) ? MsgVeyraNamed : MsgVeyraSealed, 0);
   Event_EndFar();
 }
 #undef Y
 #undef C
 #undef U
+
+/* The steward's office (docs/nereth-places-and-story.md): she is gone, and what she left says why. */
+#define R ACTOR_FIRST_PLACED
+static const struct StoryLine sOfficeSent[] = {{R, 0, MSGNO(MsgOfficeSent)}, {I, 0, MSGNO(MsgOfficeWhere)}, {R, 0, MSGNO(MsgOfficeDoor)}, LINES_END};
+static const struct StoryLine sOfficeReport[] = {{I, 0, MSGNO(MsgOfficeReport)}, {R, 40, MSGNO(MsgOfficeLunch)}, LINES_END};
+static const struct StoryLine sOfficeHook[] = {{G, 10, MSGNO(MsgOfficeHookGaret)}, LINES_END};
+static const struct StoryLine sOfficeCup[] = {{M, 10, MSGNO(MsgOfficeCupMia)}, LINES_END};
+static const struct StoryLine sOfficeLedger[] = {{I, 10, MSGNO(MsgOfficeLedgerIsaac)}, {G, 0, MSGNO(MsgOfficeLedgerGaret)}, LINES_END};
+static const struct StoryLine sOfficeLetter[] = {{V, 20, MSGNO(MsgOfficeLetterIvan)}, {M, 20, MSGNO(MsgOfficeLetterMia)}, {I, 20, MSGNO(MsgOfficeLetterIsaac)},
+    {G, 10, MSGNO(MsgOfficeLetterGaret)}, {I, 10, MSGNO(MsgOfficeLetterEnd)}, LINES_END};
+void Office_Registrar(void) {
+  Event_StartFar();
+  Actor_SetAngleTowardFar(R, ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_GetFar(FLAG_OFFICE_REPORTED)) Story_Speak(R, MsgOfficeLooking, 0);
+  else if (GameFlag_GetFar(FLAG_OFFICE_LETTER)) {
+    Story_Play(sOfficeReport);
+    GameFlag_SetFar(FLAG_OFFICE_REPORTED);
+  } else if (GameFlag_GetFar(FLAG_OFFICE_OPEN)) Story_Speak(R, MsgOfficeDoor, 0);
+  else {
+    Story_Play(sOfficeSent);
+    GameFlag_SetFar(FLAG_OFFICE_OPEN);
+  }
+  Event_EndFar();
+}
+#undef R
+/* What is written or seen, then what the party makes of it, the first time. */
+static void Office_Look(s32 message, s32 flag, const struct StoryLine *lines) {
+  Event_StartFar();
+  FieldMessage_ShowFar(message, 1);
+  if (!GameFlag_GetFar(flag)) Story_Play(lines);
+  GameFlag_SetFar(flag);
+  Event_EndFar();
+}
+void Office_Hook(void) { Office_Look(MsgOfficeHook, FLAG_OFFICE_HOOK, sOfficeHook); }
+void Office_Cup(void) { Office_Look(MsgOfficeCup, FLAG_OFFICE_CUP, sOfficeCup); }
+void Office_Ledger(void) { Office_Look(MsgOfficeLedger, FLAG_OFFICE_LEDGER, sOfficeLedger); }
+void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOfficeLetter); }

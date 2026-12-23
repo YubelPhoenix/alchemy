@@ -758,6 +758,7 @@ Resource_DirectoryTable:
 	resource Field_FabEndlessStair_TilesB, Field_FabEndlessStair_TilesB
 	resource Field_FabEndlessStair_TilesC, Field_FabEndlessStair_TilesC
 	resource Field_FabEndlessStair_TilesD, Field_FabEndlessStair_TilesD
+	resource Field_FabCaerVarethIn10, Field_FabCaerVarethIn10
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

@@ -75283,3 +75283,91 @@ msgstr "The king gave me this. I\nwant it to go a long way\nfrom here.{end_wait}
 msgctxt "MsgVeyraFull"
 msgid "14743"
 msgstr "Your bags are full. Come\nback when you've made some\nroom.{end_wait}"
+
+msgctxt "MsgOfficeSent"
+msgid "14744"
+msgstr "We sent for the steward\nthis morning. Nobody can\nfind her.{page_break}You found the order. You\nshould see her office\nbefore we clear it.{end_wait}"
+
+msgctxt "MsgOfficeWhere"
+msgid "14745"
+msgstr "Where is it?{end_wait}"
+
+msgctxt "MsgOfficeDoor"
+msgid "14746"
+msgstr "The door behind me. I had\nthe lock taken off.{end_wait}"
+
+msgctxt "MsgOfficeLocked"
+msgid "14747"
+msgstr "The steward's office.\nIt's locked.{end_wait}"
+
+msgctxt "MsgOfficeHook"
+msgid "14748"
+msgstr "There's an empty hook on\nthe wall. Something long\nused to hang here.{end_wait}"
+
+msgctxt "MsgOfficeHookGaret"
+msgid "14749"
+msgstr "She took a sword with her.\nThat's not good.{end_wait}"
+
+msgctxt "MsgOfficeCup"
+msgid "14750"
+msgstr "Tea. It's cold, and\nnobody's touched it.{end_wait}"
+
+msgctxt "MsgOfficeCupMia"
+msgid "14751"
+msgstr "She left in a hurry.{end_wait}"
+
+msgctxt "MsgOfficeLedger"
+msgid "14752"
+msgstr "\"Eldermere. The miller\nhas a copy. Have him\nwatched.\"{page_break}\"Refused the second levy.\nSend him to Dunrath.\"{end_wait}"
+
+msgctxt "MsgOfficeLedgerIsaac"
+msgid "14753"
+msgstr "She wrote these herself.{end_wait}"
+
+msgctxt "MsgOfficeLedgerGaret"
+msgid "14754"
+msgstr "So she knew about all of\nit!{end_wait}"
+
+msgctxt "MsgOfficeLetter"
+msgid "14755"
+msgstr "\"Your Majesty. They\nstarted fighting over your\nchair before you were cold.{page_break}I was told there was a way\nto bring you home.{page_break}He has your face. I knew\nwhen he spoke. I should\nhave{end_wait}"
+
+msgctxt "MsgOfficeLetterIvan"
+msgid "14756"
+msgstr "It stops there.{end_wait}"
+
+msgctxt "MsgOfficeLetterMia"
+msgid "14757"
+msgstr "She's scared.{end_wait}"
+
+msgctxt "MsgOfficeLetterIsaac"
+msgid "14758"
+msgstr "I know. She still did it.{end_wait}"
+
+msgctxt "MsgOfficeLetterGaret"
+msgid "14759"
+msgstr "Who told her there was a\nway?{end_wait}"
+
+msgctxt "MsgOfficeLetterEnd"
+msgid "14760"
+msgstr "It doesn't say.{end_wait}"
+
+msgctxt "MsgOfficeReport"
+msgid "14761"
+msgstr "She's gone. There's a\nletter. It's to the king.{end_wait}"
+
+msgctxt "MsgOfficeLunch"
+msgid "14762"
+msgstr "...I've had lunch with her\nevery day for six years.{page_break}I'll keep it with the\norder. Thank you.{end_wait}"
+
+msgctxt "MsgOfficeLooking"
+msgid "14763"
+msgstr "We're still looking for\nher.{end_wait}"
+
+msgctxt "MsgOfficeMind"
+msgid "14764"
+msgstr "She asked me once what\nhappens to people who lie\nto the court.{page_break}I thought she meant\nsomebody else.{end_wait}"
+
+msgctxt "MsgOfficeVeyra"
+msgid "14765"
+msgstr "She left?{page_break}I never thought she'd do\nthat.{end_wait}"

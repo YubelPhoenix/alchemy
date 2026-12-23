@@ -3912,3 +3912,11 @@
 #define FLAG_VEYRA_PENDING 0xc4a
 #define FLAG_VEYRA_WON 0xc4b
 #define FLAG_VEYRA_RING 0xc4c
+/* The steward's office, behind the hearing house: the court has looked for her, the door is open, what was read, and the registrar told. */
+#define FLAG_OFFICE_READY 0xc4d
+#define FLAG_OFFICE_OPEN 0xc4e
+#define FLAG_OFFICE_HOOK 0xc4f
+#define FLAG_OFFICE_CUP 0xc50
+#define FLAG_OFFICE_LEDGER 0xc51
+#define FLAG_OFFICE_LETTER 0xc52
+#define FLAG_OFFICE_REPORTED 0xc53

@@ -712,6 +712,8 @@ s32 Northroad_Initialize(void) {
         GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     if (Northroad_IsBelow()) Task_AddFrame(Northroad_WatchLowerWorldGate, TASK_PASS_FRAME);
     QuestSepulcher_OnEnter();
+    /* The court sends for the steward once its order is on file and the party has been away. */
+    if (NORTHROAD_SCENE_IS(NorthroadCaerVarethIn08) && GameFlag_Get(FLAG_SEPULCHER_RECORD_FILED)) GameFlag_Set(FLAG_OFFICE_READY);
     QuestHollowCrown_OnEnter();
     if (NORTHROAD_SCENE_IS(NorthroadHollowCrownF1) || NORTHROAD_SCENE_IS(NorthroadHollowCrownF2) ||
         NORTHROAD_SCENE_IS(NorthroadSepulcherF1) || NORTHROAD_SCENE_IS(NorthroadSepulcherF2) ||

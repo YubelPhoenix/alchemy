@@ -62,7 +62,8 @@ static unsigned AshfallBelow_Color(unsigned c, unsigned policy, unsigned i, unsi
 static unsigned AshfallTown_Policy(void) {
   if (AshfallWorlds_IsBelow() && !ASHFALL_IN_LOWER_WORLD) {
     if (ASHFALL_OUTDOOR_TOWN(gSaveBlock.sceneId)) return BELOW_OPEN;
-    return gSaveBlock.sceneId >= (s32)&SceneId_NorthroadDunrathCitadelF1 ? BELOW_STONE : BELOW_ROOM;
+    return gSaveBlock.sceneId >= (s32)&SceneId_NorthroadDunrathCitadelF1 &&
+                   gSaveBlock.sceneId != (s32)&SceneId_NorthroadCaerVarethIn10 ? BELOW_STONE : BELOW_ROOM;
   }
   /* SceneId symbols are linker absolute values, not C case constants. */
   if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Blackmere) return 2;

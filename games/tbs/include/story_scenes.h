@@ -37,6 +37,12 @@ enum { ACTOR_CAER_SELLER = 19, ACTOR_CAER_NELL, ACTOR_CAER_VEYRA, ACTOR_CAER_GUA
 void Veyra_Enter(void);
 /* Leaves FLAG_VEYRA_PENDING set when her fight comes next; the room asks for it. */
 void Veyra_Talk(void);
+/* The steward's office behind the hearing house. */
+void Office_Registrar(void);
+void Office_Hook(void);
+void Office_Cup(void);
+void Office_Ledger(void);
+void Office_Letter(void);
 void Nell_Talk(void);
 
 /* The violet crystal in three graveyards. */
