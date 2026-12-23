@@ -72971,7 +72971,7 @@ msgstr "Sepulcher of Kings"
 
 msgctxt "MsgMournhollowDrawingGaret"
 msgid "13852"
-msgstr "Four people and a door.\nWhy cross out the door?{end_wait}"
+msgstr "It's a family. Why is the\ndoor crossed out?{end_wait}"
 
 msgctxt "MsgMournhollowDrawingIsaac"
 msgid "13853"
@@ -72979,7 +72979,7 @@ msgstr "I'll keep the drawing.{end_wait}"
 
 msgctxt "MsgMournhollowCupsMia"
 msgid "13854"
-msgstr "Two cups. They thought\nthey'd be home for supper.{end_wait}"
+msgstr "They left two cups out.\nThey must have thought\nthey'd be back.{end_wait}"
 
 msgctxt "MsgMournhollowClerkIvan"
 msgid "13855"
@@ -72987,7 +72987,7 @@ msgstr "Whose signatures?{end_wait}"
 
 msgctxt "MsgMournhollowClerkOfficers"
 msgid "13856"
-msgstr "...The officers'. All of\nthem. I copied that page\neleven times.{page_break}I never once read it.{end_wait}"
+msgstr "...The officers'. All of\nthem.{page_break}I copied that page eleven\ntimes, and I never read it.{end_wait}"
 
 msgctxt "MsgMournhollowClerkGaret"
 msgid "13857"
@@ -72995,7 +72995,7 @@ msgstr "So where'd the people go?{end_wait}"
 
 msgctxt "MsgMournhollowClerkGaol"
 msgid "13858"
-msgstr "The carts that brought no\nflour weren't empty when\nthey left.{page_break}Ask at the old gaol.\nPlease. I have a daughter.\nI can't be the one to ask.{end_wait}"
+msgstr "The carts that brought no\nflour still had something\nin them when they left.{page_break}Ask at the old gaol.\nPlease. I can't. I have a\ndaughter.{end_wait}"
 
 msgctxt "MsgMournhollowTamMorning"
 msgid "13859"
@@ -73035,7 +73035,7 @@ msgstr "And your father?{end_wait}"
 
 msgctxt "MsgMournhollowTamFather"
 msgid "13868"
-msgstr "He's the reason there\nwas time.{end_wait}"
+msgstr "He held them off so we\ncould get out.{end_wait}"
 
 msgctxt "MsgMournhollowTamTrail"
 msgid "13869"
@@ -73043,7 +73043,7 @@ msgstr "They took the old trail\nto Veilrest.\nI'll find them.{end_wait}"
 
 msgctxt "MsgAshGateMedicine"
 msgid "13870"
-msgstr "Nine bottles. I counted.\nThey won't help anyone\nnow. Are you coming?{end_wait}"
+msgstr "Nine bottles. I counted.\nIt's too late for them now.\nAre you coming?{end_wait}"
 
 msgctxt "MsgAshGateMiaBefore"
 msgid "13871"
@@ -73063,7 +73063,7 @@ msgstr "She got away. How is he?{end_wait}"
 
 msgctxt "MsgAshGateMiaAfter"
 msgid "13875"
-msgstr "Alive. Garet helped me.\nHe asked where you went.\nI had no answer.{end_wait}"
+msgstr "He's alive. Garet helped\nme.{page_break}He asked where you'd gone.\nI didn't know what to say.{end_wait}"
 
 msgctxt "MsgAshGateIsaacHelp"
 msgid "13876"
@@ -73139,15 +73139,15 @@ msgstr "You defeated me at Kalay.\nYet the grain is mine, and\nthe captain needs
 
 msgctxt "MsgAjaKalayRoadIsaac"
 msgid "13894"
-msgstr "You can't buy their lives\nwith their own food.{end_wait}"
+msgstr "You're selling them their\nown food!{end_wait}"
 
 msgctxt "MsgMournhollowReunionNessa"
 msgid "13895"
-msgstr "You said right behind us.{end_wait}"
+msgstr "You said you'd be right\nbehind us!{end_wait}"
 
 msgctxt "MsgMournhollowReunionTam"
 msgid "13896"
-msgstr "I was slow.{end_wait}"
+msgstr "I know. I'm sorry. I\ncouldn't get away.{end_wait}"
 
 msgctxt "MsgMournhollowReunionDrawing"
 msgid "13897"
@@ -73175,15 +73175,15 @@ msgstr "I didn't see him again.{end_wait}"
 
 msgctxt "MsgMournhollowReunionMotherDoor"
 msgid "13903"
-msgstr "He built that door. It\nalways stuck in the rain.{end_wait}"
+msgstr "He built that door. It\nalways got stuck when it\nrained.{end_wait}"
 
 msgctxt "MsgMournhollowReunionMotherEat"
 msgid "13904"
-msgstr "Come and eat. There's\nenough. Enough tonight.{end_wait}"
+msgstr "Come and eat, all of you.\nWe have enough tonight.{end_wait}"
 
 msgctxt "MsgMournhollowReunionNessaAfter"
 msgid "13905"
-msgstr "I drew another one.\nThis door opens.{end_wait}"
+msgstr "I drew another one. The\ndoor isn't crossed out this\ntime.{end_wait}"
 
 msgctxt "MsgMournhollowReunionTamAfter"
 msgid "13906"
@@ -73195,7 +73195,7 @@ msgstr "Nessa is at the infirmary.\nThe healer is with her.{end_wait}"
 
 msgctxt "MsgMournhollowReunionMotherAfter"
 msgid "13908"
-msgstr "There are three bowls\non the table tonight.{end_wait}"
+msgstr "I set out three bowls\ntonight. I still can't\nbelieve it.{end_wait}"
 
 msgctxt "MsgMournhollowReunionEmptyCell"
 msgid "13909"
@@ -73332,11 +73332,11 @@ msgstr "I'll meet you at the court.{end_wait}"
 
 msgctxt "MsgCaerTestimonyTestimony"
 msgid "13942"
-msgstr "He promised he'd be home\nfor supper. I kept his\nbowl warm until morning.{end_wait}"
+msgstr "He said he'd be home for\nsupper. I waited up for him\nall night.{end_wait}"
 
 msgctxt "MsgCaerTestimonyReply"
 msgid "13943"
-msgstr "They need to hear\nthat. He isn't just\nanother missing name.{end_wait}"
+msgstr "Thank you. They needed to\nhear that from you.{end_wait}"
 
 msgctxt "MsgCaerTestimonyHeard"
 msgid "13944"
@@ -73544,7 +73544,7 @@ msgstr "The depot sent word. Go\nthrough, and don't speak\nto the prisoners.{end
 
 msgctxt "MsgBlackmereGuardMind"
 msgid "13995"
-msgstr "My cousin's in there. I\nsigned him in myself.{end_wait}"
+msgstr "My cousin's in there. I'm\nthe one who signed him in.{end_wait}"
 
 msgctxt "MsgBlackmereGuardEastMind"
 msgid "13996"
@@ -73612,11 +73612,11 @@ msgstr "We're well fed here. The\ndepot looks after us all.{end_wait}"
 
 msgctxt "MsgBlackmereBrotherMind"
 msgid "14012"
-msgstr "They took my brother's\nrations. Then they took\nmy brother.{end_wait}"
+msgstr "They took my brother's\nrations. Then they took\nhim, too.{end_wait}"
 
 msgctxt "MsgBlackmereBrotherAfter"
 msgid "14013"
-msgstr "They starved us and made\nus say thank you. There.\nI said it out loud.{end_wait}"
+msgstr "They starved us and made us\nthank them for it! There. I\nsaid it out loud.{end_wait}"
 
 msgctxt "MsgBlackmereBrotherMindAfter"
 msgid "14014"
@@ -73660,11 +73660,11 @@ msgstr "Your books? So you're the\none who took those people!{end_wait}"
 
 msgctxt "MsgGaolCaptainName"
 msgid "14024"
-msgstr "I'm Captain Rusk. I feed\nBlackmere, so Blackmere\ndoes as I say.{page_break}They asked where the food\nwent. Now nobody asks.{end_wait}"
+msgstr "I'm Captain Rusk. I feed\nBlackmere, so Blackmere\ndoes what I say.{page_break}People used to ask where\nthe food went. They don't\nask anymore.{end_wait}"
 
 msgctxt "MsgGaolCaptainFight"
 msgid "14025"
-msgstr "The archive stays shut.\nSo will your mouths.{end_wait}"
+msgstr "Nobody's reading those\nbooks. And nobody's leaving\nto talk about them.{end_wait}"
 
 msgctxt "MsgGaolCaptainBeaten"
 msgid "14026"
@@ -73684,7 +73684,7 @@ msgstr "Harbour Mercy"
 
 msgctxt "MsgMercyHealer"
 msgid "14030"
-msgstr "This is Harbour Mercy.\nWhoever the sea brings us,\nwe take in.{page_break}You look worn out.\nRest here a while.{end_wait}"
+msgstr "This is Harbour Mercy. We\ntake in anyone who washes\nup here.{page_break}You look tired. Why don't\nyou rest for a while?{end_wait}"
 
 msgctxt "MsgMercyTrader"
 msgid "14031"
@@ -73808,11 +73808,11 @@ msgstr "The clerk said it was\nburied before he died.{page_break}So it was never
 
 msgctxt "MsgCrownCoffinIsaac"
 msgid "14061"
-msgstr "They hid this here and\ncalled it a funeral.{end_wait}"
+msgstr "They buried a crystal and\ntold everyone it was the\nking.{end_wait}"
 
 msgctxt "MsgCrownCoffinCarver"
 msgid "14062"
-msgstr "So that's why they wanted\nhis name on it.{page_break}I'm glad I put down\nmy chisel.{end_wait}"
+msgstr "So that's why they wanted\nhis name on it.{page_break}I'm glad I refused.{end_wait}"
 
 msgctxt "MsgCrownCoffinAfter"
 msgid "14063"
@@ -73824,11 +73824,11 @@ msgstr "There was nobody in the\nsecond coffin. Only\ncrystal.{end_wait}"
 
 msgctxt "MsgCrownKeeperSon"
 msgid "14065"
-msgstr "My eldest said it was too\nlight for a king.{page_break}He said it hummed. I told\nhim he was tired.{page_break}He went back to look.\nI never saw him again.{end_wait}"
+msgstr "My eldest said the coffin\nwas too light.{page_break}He said it hummed, too. I\ntold him he was tired.{page_break}He went back to look, and\nhe never came home.{end_wait}"
 
 msgctxt "MsgCrownKeeperThanks"
 msgid "14066"
-msgstr "Then he was right, and\nI should have listened.{page_break}He carried this for luck.\nTake it with you.{end_wait}"
+msgstr "Then he was right. I should\nhave listened to him.{page_break}He carried this for luck.\nPlease, take it with you.{end_wait}"
 
 msgctxt "MsgCrownKeeperReceived"
 msgid "14067"
@@ -73840,11 +73840,11 @@ msgstr "Your packs are full.\nI'll keep it for you.{end_wait}"
 
 msgctxt "MsgCrownKeeperAfter"
 msgid "14069"
-msgstr "I sit with both tombs\nnow. One was the last\nthing my boy carried.{end_wait}"
+msgstr "I look after both tombs\nnow.{page_break}My boy worked on the second\none, before he went\nmissing.{end_wait}"
 
 msgctxt "MsgCrownThroneGaret"
 msgid "14070"
-msgstr "A throne? Down here?\nThere's nobody left\nto sit in it.{end_wait}"
+msgstr "A throne? Down here? Who's\ngoing to sit on it?{end_wait}"
 
 msgctxt "MsgCrownThroneIvan"
 msgid "14071"
@@ -73900,11 +73900,11 @@ msgstr "Who are you? How did you\nget past the soldiers?{end_wait}"
 
 msgctxt "MsgTowerSarahLyingDown"
 msgid "14084"
-msgstr "I walked. They were all\nlying down.{end_wait}"
+msgstr "I just walked in. The\nsoldiers were already down.{end_wait}"
 
 msgctxt "MsgTowerSarahHeard"
 msgid "14085"
-msgstr "They took her up there.\nHe says she never\ncried out.{page_break}She told them the stairs\nwere steep, and to mind\nthe old man.{end_wait}"
+msgstr "They took her up there. He\nsays she didn't scream.{page_break}She told them to be careful\nof the old man on the\nstairs.{end_wait}"
 
 msgctxt "MsgTowerIsaacSheba"
 msgid "14086"
@@ -73912,19 +73912,19 @@ msgstr "That sounds like Sheba.{end_wait}"
 
 msgctxt "MsgTowerSarahDoor"
 msgid "14087"
-msgstr "There is a door behind\nthat wall. No handle.\nNo keyhole.{page_break}I pushed until I couldn't\nfeel my hands.{end_wait}"
+msgstr "There's a door behind that\nwall, but there's no handle\non it.{page_break}I pushed and pushed. It\nwon't open.{end_wait}"
 
 msgctxt "MsgTowerIvanDoor"
 msgid "14088"
-msgstr "It only answers Psynergy.\nI'm sorry.{end_wait}"
+msgstr "It only opens with\nPsynergy. I'm sorry.{end_wait}"
 
 msgctxt "MsgTowerSarahTorn"
 msgid "14089"
-msgstr "Then I can't follow her.\nAnd he can't stay here.{end_wait}"
+msgstr "Then I can't go after her.\nAnd this man needs help.{end_wait}"
 
 msgctxt "MsgTowerSarahAsks"
 msgid "14090"
-msgstr "Tell me, {actor_name:1}.\nShould I take him down?{end_wait}"
+msgstr "What do you think, {actor_name:1}?\nShould I take him down?{end_wait}"
 
 msgctxt "MsgTowerIsaacTakeHim"
 msgid "14091"
@@ -73932,23 +73932,23 @@ msgstr "Take him down. We'll go\nup for her.{end_wait}"
 
 msgctxt "MsgTowerSarahTold"
 msgid "14092"
-msgstr "I knew the answer.\nI needed to hear someone\nelse say it.{end_wait}"
+msgstr "You're right. I think I\njust needed someone to say\nit.{end_wait}"
 
 msgctxt "MsgTowerIsaacYours"
 msgid "14093"
-msgstr "I can't choose that\nfor you.{end_wait}"
+msgstr "I can't decide that for\nyou.{end_wait}"
 
 msgctxt "MsgTowerSarahDecides"
 msgid "14094"
-msgstr "No. You can't.{page_break}...I'm taking him down.\nI want her to be proud\nof whoever finds her.{end_wait}"
+msgstr "No. It's not fair to ask\nyou.{page_break}...I'm taking him down.\nHe'll die if I don't.{end_wait}"
 
 msgctxt "MsgTowerSarahFirstTime"
 msgid "14095"
-msgstr "I've looked so long.\nThis is the closest\nI have ever been.{end_wait}"
+msgstr "I've been looking for so\nlong. I've never been this\nclose.{end_wait}"
 
 msgctxt "MsgTowerSarahDontTell"
 msgid "14096"
-msgstr "If you reach her, don't\ntell her about me.\nJust don't let go.{end_wait}"
+msgstr "If you find her, please\ndon't tell her about me\nyet.{page_break}Just get her out of there.{end_wait}"
 
 msgctxt "MsgTowerMiaPromise"
 msgid "14097"
@@ -74016,7 +74016,7 @@ msgstr "That's what I said.{end_wait}"
 
 msgctxt "MsgTowerGaretNotAlone"
 msgid "14113"
-msgstr "You ran up alone.\nHe isn't alone.{end_wait}"
+msgstr "You were by yourself. He\nisn't.{end_wait}"
 
 msgctxt "MsgTowerAshClimb"
 msgid "14114"
@@ -74024,19 +74024,19 @@ msgstr "...Climb, then.\nI want to see which one\nyou lose.{end_wait}"
 
 msgctxt "MsgTowerGaretCome"
 msgid "14115"
-msgstr "Don't listen to her.\nCome on. Together.{end_wait}"
+msgstr "Don't listen to her. Come\non, let's go.{end_wait}"
 
 msgctxt "MsgTowerSarahDoorAfter"
 msgid "14116"
-msgstr "I was one door away\nfrom her. One door.{end_wait}"
+msgstr "She was right behind that\ndoor.{end_wait}"
 
 msgctxt "MsgTowerSarahToldAfter"
 msgid "14117"
-msgstr "You told me to take him\ndown. He walked home to\nhis wife.{page_break}I would have hated you\nif he hadn't.{end_wait}"
+msgstr "The man you told me to take\ndown is home with his wife\nnow.{page_break}I'm glad I listened to you.{end_wait}"
 
 msgctxt "MsgTowerSarahDecidedAfter"
 msgid "14118"
-msgstr "The scholar walked home\nto his wife. I'd carry\nhim down again.{end_wait}"
+msgstr "That scholar is home with\nhis wife. I'm glad I took\nhim down.{end_wait}"
 
 msgctxt "MsgTowerAshWhichOne"
 msgid "14119"
@@ -74044,7 +74044,7 @@ msgstr "So? Which one did\nyou lose?{end_wait}"
 
 msgctxt "MsgTowerIsaacNotYet"
 msgid "14120"
-msgstr "Nobody. Not until I've\nlooked for them.{end_wait}"
+msgstr "Nobody. I'm still looking\nfor them.{end_wait}"
 
 msgctxt "MsgNerethCrackHum"
 msgid "14121"
@@ -74092,7 +74092,7 @@ msgstr "A house near home. Old\nstories. Children who\nhave heard them before.{e
 
 msgctxt "MsgNerethDoorGaretReply"
 msgid "14132"
-msgstr "That's not so bad.\nI'd just like to be the\none who picks it.{end_wait}"
+msgstr "That doesn't sound so bad.\nI'd just like to decide it\nfor myself.{end_wait}"
 
 msgctxt "MsgNerethDoorIvanAsks"
 msgid "14133"
@@ -74108,7 +74108,7 @@ msgstr "You mend them all, healer.\nThen they are well, and\nthey stop knocking.
 
 msgctxt "MsgNerethDoorMiaReply"
 msgid "14136"
-msgstr "If they're well, then\nI did what I came to do.{end_wait}"
+msgstr "If they're well, that's all\nI want.{end_wait}"
 
 msgctxt "MsgNerethDoorIsaacAsks"
 msgid "14137"
@@ -74160,11 +74160,11 @@ msgstr "She wants us to go in.\nThat's a good reason\nnot to.{end_wait}"
 
 msgctxt "MsgNerethDoorMiaReason"
 msgid "14149"
-msgstr "She has her reason.\nWe'd need one of our own.{end_wait}"
+msgstr "She has her own reasons. We\nshould think about ours.{end_wait}"
 
 msgctxt "MsgNerethAldoLamps"
 msgid "14150"
-msgstr "Lamps! Oh, bless me.\nLamps!{end_wait}"
+msgstr "Lamps! Oh, thank goodness.\nLamps!{end_wait}"
 
 msgctxt "MsgNerethAldoGaret"
 msgid "14151"
@@ -74180,7 +74180,7 @@ msgstr "Then she told us the\ntruth.{end_wait}"
 
 msgctxt "MsgNerethAldoTobin"
 msgid "14154"
-msgstr "My brother Tobin came in\nafter me. We lost each\nother in the dark.{page_break}I got as far as the light\nand my legs quit.\nI can't go back in there.{end_wait}"
+msgstr "My brother Tobin came in\nafter me. We lost each\nother in the dark.{page_break}I made it as far as the\nlight, but I can't walk any\nfarther.{end_wait}"
 
 msgctxt "MsgNerethAldoAsks"
 msgid "14155"
@@ -74196,11 +74196,11 @@ msgstr "We can't promise that.{end_wait}"
 
 msgctxt "MsgNerethAldoNoReply"
 msgid "14158"
-msgstr "No. But you didn't look\naway when you said it.{end_wait}"
+msgstr "I understand. Thanks for\nbeing honest.{end_wait}"
 
 msgctxt "MsgNerethAldoHums"
 msgid "14159"
-msgstr "He hums when he's scared.\nYou'll hear him before\nyou see him.{end_wait}"
+msgstr "He hums when he's scared.\nYou'll probably hear him\nfirst.{end_wait}"
 
 msgctxt "MsgNerethAldoWaits"
 msgid "14160"
@@ -74216,7 +74216,7 @@ msgstr "Tobin? Your brother\nsent us.{end_wait}"
 
 msgctxt "MsgNerethTobinAlive"
 msgid "14163"
-msgstr "Aldo's alive?{page_break}I looked until my light\nwent out. The people here\nfollowed the humming.{end_wait}"
+msgstr "Aldo's alive?!{page_break}I looked for him until my\nlamp went out. The people\nhere heard me humming.{end_wait}"
 
 msgctxt "MsgNerethTobinHowLong"
 msgid "14164"
@@ -74228,7 +74228,7 @@ msgstr "His lamp is still burning.{end_wait}"
 
 msgctxt "MsgNerethTobinDay"
 msgid "14166"
-msgstr "Not even a day...{page_break}I've carried two men to\ntheir graves down here.\nI know their children.{end_wait}"
+msgstr "Not even a day...{page_break}I've been to two funerals\ndown here. I know those\nfamilies now.{end_wait}"
 
 msgctxt "MsgNerethTobinAsks"
 msgid "14167"
@@ -74244,19 +74244,19 @@ msgstr "I'll finish this wall\nfirst. Tell him to keep\nthe lamp lit.{end_wait}"
 
 msgctxt "MsgNerethTobinStay"
 msgid "14170"
-msgstr "Only if this isn't home.{end_wait}"
+msgstr "Do you want to go home?{end_wait}"
 
 msgctxt "MsgNerethTobinStayReply"
 msgid "14171"
-msgstr "...No one's asked me that.\nTell Aldo I'm needed.\nTell him I'm not scared.{end_wait}"
+msgstr "...No. I don't think I do.\nTell Aldo I'm all right.\nTell him I'm needed here.{end_wait}"
 
 msgctxt "MsgNerethTobinStayAfter"
 msgid "14172"
-msgstr "Mm-mm... I still hum.\nNow the children do, too.{end_wait}"
+msgstr "Mm-mm... I still hum. The\nchildren have picked it up,\ntoo.{end_wait}"
 
 msgctxt "MsgNerethTobinGoAfter"
 msgid "14173"
-msgstr "One more stone. Then up,\ntoward the light.{end_wait}"
+msgstr "I'll finish this wall. Then\nI'm going home.{end_wait}"
 
 msgctxt "MsgNerethAldoHome"
 msgid "14174"
@@ -74268,7 +74268,7 @@ msgstr "You grew a beard, Aldo.\nIt's terrible.{end_wait}"
 
 msgctxt "MsgNerethAldoStayed"
 msgid "14176"
-msgstr "He's staying? Tobin never\nstayed anywhere.{page_break}...He wasn't humming?\nThen it's a good place.{end_wait}"
+msgstr "He's staying? Tobin?{page_break}...And he wasn't humming?\nThen I guess he's happy\nthere.{end_wait}"
 
 msgctxt "MsgNerethAldoGift"
 msgid "14177"
@@ -74284,7 +74284,7 @@ msgstr "You've no room to carry\nit. I'll hold on to it.{end_wait}"
 
 msgctxt "MsgNerethAldoAfter"
 msgid "14180"
-msgstr "I'll go up soon. I just\nlike the sound of the\nlamp.{end_wait}"
+msgstr "I'll go up soon. I just\nneed to rest a bit longer.{end_wait}"
 
 msgctxt "MsgNerethAldoHomeAfter"
 msgid "14181"
@@ -74292,7 +74292,7 @@ msgstr "We'll go up when he's\ndone laughing at me.{end_wait}"
 
 msgctxt "MsgNerethTobinHomeAfter"
 msgid "14182"
-msgstr "A month down there, and\nhe still blames me for\nthe lunch.{end_wait}"
+msgstr "A month in the dark, and\nhe's still mad at me about\nlunch.{end_wait}"
 
 msgctxt "MsgNerethBackWent"
 msgid "14183"
@@ -74352,7 +74352,7 @@ msgstr "It's the same man. He's\nstill walking.{page_break}\"I'm not tired.\" He
 
 msgctxt "MsgNerethCrystalAltinMia"
 msgid "14197"
-msgstr "Who tells himself that?\nSomeone who was told he\nwas.{end_wait}"
+msgstr "Why would he keep saying\nthat?{end_wait}"
 
 msgctxt "MsgNerethCrystalTolbiGaret"
 msgid "14198"
@@ -74380,7 +74380,7 @@ msgstr "\"I'm not tired.\" That's\nwhat he says. I've heard\nhim. He's still wal
 
 msgctxt "MsgNerethCrownKeeperDoor"
 msgid "14204"
-msgstr "...Those were my words\nhe is answering.{page_break}Then the door stays open\ntonight. And tomorrow.{end_wait}"
+msgstr "...I told him he was tired.\nThat was the last thing I\nsaid to him.{page_break}I'll leave the door open\ntonight.{end_wait}"
 
 msgctxt "MsgGaretKnightTake"
 msgid "14205"
@@ -74392,7 +74392,7 @@ msgstr "You keep him. He's all I\ngot out of that storm.{end_wait}"
 
 msgctxt "MsgGaretKnightWent"
 msgid "14207"
-msgstr "That's why. You went back\nfor him.{end_wait}"
+msgstr "That's why I want you to\nhave him. You went back for\nhim.{end_wait}"
 
 msgctxt "MsgGaretKnightStupid"
 msgid "14208"
@@ -74400,11 +74400,11 @@ msgstr "...That was a stupid thing\nto do, Aaron. I nearly got\n{actor_name:1} k
 
 msgctxt "MsgGaretKnightBring"
 msgid "14209"
-msgstr "But you both came back.{page_break}So bring him back, too.\nAnd tell me everywhere\nhe's been.{end_wait}"
+msgstr "But you both came back.{page_break}So bring him back, too! And\ntell me everywhere he's\nbeen.{end_wait}"
 
 msgctxt "MsgGaretKnightPromise"
 msgid "14210"
-msgstr "Every bit of it.\nThat's a promise.{end_wait}"
+msgstr "Everywhere. I promise.{end_wait}"
 
 msgctxt "MsgGaretKnightAfter"
 msgid "14211"
@@ -74464,7 +74464,7 @@ msgstr "So you can be scared and\nstill go in?{end_wait}"
 
 msgctxt "MsgGaretLunpaOnlyWay"
 msgid "14225"
-msgstr "That's the only way I've\never done it.{end_wait}"
+msgstr "Sure. I'm scared all the\ntime.{end_wait}"
 
 msgctxt "MsgGaretLunpaTell"
 msgid "14226"
@@ -74476,7 +74476,7 @@ msgstr "What have you got there,\n{actor_name:2}?{end_wait}"
 
 msgctxt "MsgGaretStormLent"
 msgid "14228"
-msgstr "Aaron's knight. He's on\nloan. I thought he should\nsee a real cave.{end_wait}"
+msgstr "It's Aaron's knight. He\nlent it to me. I thought it\nshould see a real cave.{end_wait}"
 
 msgctxt "MsgGaretStormHid"
 msgid "14229"
@@ -74488,7 +74488,7 @@ msgstr "He has a sun on his\nshield. It's nearly\nworn away.{end_wait}"
 
 msgctxt "MsgGaretStormThumb"
 msgid "14231"
-msgstr "That's my thumb. I've had\nit on there since I was\nfour.{end_wait}"
+msgstr "I used to rub it with my\nthumb. I've had him since I\nwas four.{end_wait}"
 
 msgctxt "MsgGaretStormTold"
 msgid "14232"
@@ -74496,7 +74496,7 @@ msgstr "You know about the storm\nin Vale. The night we\nlost everyone.{page_bre
 
 msgctxt "MsgGaretStormChild"
 msgid "14233"
-msgstr "You were only a boy.{end_wait}"
+msgstr "You were just a kid, {actor_name:2}.{end_wait}"
 
 msgctxt "MsgGaretStormAsk"
 msgid "14234"
@@ -74508,7 +74508,7 @@ msgstr "For a while.{end_wait}"
 
 msgctxt "MsgGaretStormYesReply"
 msgid "14236"
-msgstr "...Yeah. Me too.{page_break}Thanks for not lying.{end_wait}"
+msgstr "...Yeah. I blamed me, too.{page_break}Thanks for telling me.{end_wait}"
 
 msgctxt "MsgGaretStormNo"
 msgid "14237"
@@ -74564,11 +74564,11 @@ msgstr "She needs him more than we\ndo. Do I give him to her?{end_wait}"
 
 msgctxt "MsgGaretWrenYes"
 msgid "14250"
-msgstr "You already know.{end_wait}"
+msgstr "I think you want to.{end_wait}"
 
 msgctxt "MsgGaretWrenYesGive"
 msgid "14251"
-msgstr "...Yeah. I do.{page_break}Here. He was never scared\nof the dark. That was me.{end_wait}"
+msgstr "...Yeah. I do.{page_break}Here, take him. I used to\nhold on to him when it got\ndark.{end_wait}"
 
 msgctxt "MsgGaretWrenName"
 msgid "14252"
@@ -74608,7 +74608,7 @@ msgstr "Shh. {actor_name:2}'s asleep.{end_wait}"
 
 msgctxt "MsgGaretWrenAfterDrawn"
 msgid "14261"
-msgstr "I say good night to it.\nIt never answers. Does\nyours?{end_wait}"
+msgstr "I say good night to it\nevery night. Do you say\ngood night to yours?{end_wait}"
 
 msgctxt "MsgGaretLetterWait"
 msgid "14262"
@@ -74628,7 +74628,7 @@ msgstr "\"The knight's fine. He's\nbeen to a land with no\nsun.{page_break}I dre
 
 msgctxt "MsgGaretLetterPocket"
 msgid "14266"
-msgstr "\"The knight's fine. He has\nseen more of the world\nthan Grandpa.\"{end_wait}"
+msgstr "\\"The knight's fine. He's\nbeen to more places than\nGrandpa.\\"{end_wait}"
 
 msgctxt "MsgGaretLetterForty"
 msgid "14267"
@@ -74648,7 +74648,7 @@ msgstr "That's all? You left out\neverything you did.{end_wait}"
 
 msgctxt "MsgGaretLetterHome"
 msgid "14271"
-msgstr "He doesn't need that part.\nHe needs to know we're\ncoming home.{end_wait}"
+msgstr "He'd only worry. I just\nwant him to know we're\ncoming home.{end_wait}"
 
 msgctxt "MsgGaretLetterStop"
 msgid "14272"
@@ -74656,15 +74656,15 @@ msgstr "{actor_name:1}. You said you blamed\nme for a while. When did\nyou stop?
 
 msgctxt "MsgGaretLetterDoor"
 msgid "14273"
-msgstr "The first time you went\nthrough a door ahead\nof me.{end_wait}"
+msgstr "I don't know. Somewhere\nalong the way. You kept\ngoing in first.{end_wait}"
 
 msgctxt "MsgGaretLetterHer"
 msgid "14274"
-msgstr "She said I'd end up at\nhome, telling old stories.{page_break}You know what? I'm going\nto be so good at it.{end_wait}"
+msgstr "She said I'd end up at\nhome, telling old stories.{page_break}I think I'd like that,\nactually.{end_wait}"
 
 msgctxt "MsgGaretLetterOld"
 msgid "14275"
-msgstr "When we're old, I'm going\nto tell this so well.{end_wait}"
+msgstr "When we're old, I'm going\nto tell everyone about\nthis.{end_wait}"
 
 msgctxt "MsgGaretLetterListen"
 msgid "14276"
@@ -74672,7 +74672,7 @@ msgstr "I'll come and listen.{end_wait}"
 
 msgctxt "MsgGaretLetterAllOfThem"
 msgid "14277"
-msgstr "You'd better. You're in\nall of them.{end_wait}"
+msgstr "You'd better. You're in\nmost of them.{end_wait}"
 
 msgctxt "MsgGaretWrenAarons"
 msgid "14278"
@@ -74704,7 +74704,7 @@ msgstr "Your cart? We only just\ngot here.{end_wait}"
 
 msgctxt "MsgGomaSmiled"
 msgid "14285"
-msgstr "So had the last ones.\nThey smiled, too.{end_wait}"
+msgstr "That's what the last ones\ntold us.{end_wait}"
 
 msgctxt "MsgGomaIvanHungry"
 msgid "14286"
@@ -74752,7 +74752,7 @@ msgstr "You sat on a pile of flour\nfor three days, starving?{end_wait}"
 
 msgctxt "MsgGomaNotOurs"
 msgid "14297"
-msgstr "It isn't ours to eat.{end_wait}"
+msgstr "It's not ours. It belongs\nto Bilibin.{end_wait}"
 
 msgctxt "MsgGomaTell"
 msgid "14298"
@@ -74776,7 +74776,7 @@ msgstr "Look at the sacks, {actor_name:1}.{page_break}Bilibin's mark is on\never
 
 msgctxt "MsgGomaTakeIt"
 msgid "14303"
-msgstr "Take it, then. Take it.\nThey'll go hungry, and\nit'll be your doing.{end_wait}"
+msgstr "Go on, then. Take it. The\nwhole village will go\nhungry because of you.{end_wait}"
 
 msgctxt "MsgGomaGaretGuarding"
 msgid "14304"
@@ -74784,11 +74784,11 @@ msgstr "They weren't robbing the\ncart. They were guarding\nit.{end_wait}"
 
 msgctxt "MsgGomaDidntAsk"
 msgid "14305"
-msgstr "...We didn't ask.{end_wait}"
+msgstr "We should have asked them.{end_wait}"
 
 msgctxt "MsgGomaIvanTold"
 msgid "14306"
-msgstr "I told you. I should have\nsaid it louder.{end_wait}"
+msgstr "I tried to tell you. I\nshould have spoken up more.{end_wait}"
 
 msgctxt "MsgGomaGetUp"
 msgid "14307"
@@ -74820,7 +74820,7 @@ msgstr "It was us. We took them\nfor bandits.{end_wait}"
 
 msgctxt "MsgGomaTownTold"
 msgid "14314"
-msgstr "...You didn't have to tell\nme that.{page_break}The old man said somebody\nfed him, after. I thought\nhe'd dreamt it.{end_wait}"
+msgstr "...Thank you for being\nhonest.{page_break}The old man said somebody\nfed him, after. I thought\nhe'd dreamt it.{end_wait}"
 
 msgctxt "MsgGomaTownNobody"
 msgid "14315"
@@ -74828,7 +74828,7 @@ msgstr "...No. Nobody.{end_wait}"
 
 msgctxt "MsgGomaTownWatch"
 msgid "14316"
-msgstr "Keep your eyes open, then.\nSomebody out there beats\nhungry men.{end_wait}"
+msgstr "Well, keep your eyes open.\nSomebody's out there\nattacking our drivers.{end_wait}"
 
 msgctxt "MsgGomaTownSeal"
 msgid "14317"
@@ -74848,11 +74848,11 @@ msgstr "He watched the road when he\nanswered me. His hands\nwere shaking.{page_
 
 msgctxt "MsgWitnessMind"
 msgid "14321"
-msgstr "She came through at night,\nwalking between two men.{page_break}She saw the light in my\nwindow. I put it out.{page_break}Then that knight asked me,\nand I put it out again.{end_wait}"
+msgstr "She came through at night,\nwith two men.{page_break}She saw the light in my\nwindow. I got scared and\nput it out.{page_break}That knight asked me about\nit, and I lied to her.{end_wait}"
 
 msgctxt "MsgWitnessIvan"
 msgid "14322"
-msgstr "{actor_name:1}... two men,\nand a girl who didn't want\nto go with them.{end_wait}"
+msgstr "{actor_name:1}... he saw two men,\nand a girl who didn't want\nto go with them.{end_wait}"
 
 msgctxt "MsgWitnessGaret"
 msgid "14323"
@@ -74880,11 +74880,11 @@ msgstr "We think it was our\nfriend. They took her\nfrom our village.{end_wait}"
 
 msgctxt "MsgWitnessAnyway"
 msgid "14329"
-msgstr "And you told me anyway.{page_break}What's her name? I'll ask\nafter her everywhere I ask\nafter mine.{end_wait}"
+msgstr "Thank you for telling me.{page_break}What's her name? I'll ask\nabout her, too.{end_wait}"
 
 msgctxt "MsgWitnessName"
 msgid "14330"
-msgstr "{actor_name:6}.{page_break}Her hair's red. She'll be\nthe one arguing.{end_wait}"
+msgstr "{actor_name:6}. She's got red hair.{page_break}She'll probably be yelling\nat somebody.{end_wait}"
 
 msgctxt "MsgWitnessNo"
 msgid "14331"
@@ -74900,7 +74900,7 @@ msgstr "You could have told her.{end_wait}"
 
 msgctxt "MsgWitnessOurs"
 msgid "14334"
-msgstr "She'd have followed the\nwrong girl for weeks.{end_wait}"
+msgstr "She would have gone after\nthe wrong girl.{end_wait}"
 
 msgctxt "MsgKalayFerry"
 msgid "14335"
@@ -74924,11 +74924,11 @@ msgstr "I went back to the man in\nVault. He told me in the\nend.{page_break}A g
 
 msgctxt "MsgKalayHope"
 msgid "14340"
-msgstr "It was our friend, not\nyours. I didn't want you\nto hope for nothing.{end_wait}"
+msgstr "It was probably our friend.\nI didn't want to get your\nhopes up.{end_wait}"
 
 msgctxt "MsgKalayMine"
 msgid "14341"
-msgstr "Leave the hoping to me,\n{actor_name:1}.{page_break}I've had more practice.{end_wait}"
+msgstr "I'd still rather know,\n{actor_name:1}.{page_break}Tell me next time. Please.{end_wait}"
 
 msgctxt "MsgTwinFeet"
 msgid "14342"
@@ -74964,7 +74964,7 @@ msgstr "To boil the water. To count\neach breath, and to fetch\nhelp if the feve
 
 msgctxt "MsgTwinForgot"
 msgid "14350"
-msgstr "...I don't remember.{page_break}I was trying not to cry in\nfront of them.{end_wait}"
+msgstr "...I don't remember. I was\ntrying not to cry.{end_wait}"
 
 msgctxt "MsgTwinPress"
 msgid "14351"
@@ -74988,27 +74988,27 @@ msgstr "How did you know?\nI had every word right.{end_wait}"
 
 msgctxt "MsgTwinHadThem"
 msgid "14356"
-msgstr "That's how. She didn't.{end_wait}"
+msgstr "{actor_name:4} forgot. You didn't even\nhave to think about it.{end_wait}"
 
 msgctxt "MsgTwinFoot"
 msgid "14357"
-msgstr "And {actor_name:4} saw my foot.\nYou never even looked.{end_wait}"
+msgstr "And {actor_name:4} noticed my foot.\nYou never did.{end_wait}"
 
 msgctxt "MsgTwinWatched"
 msgid "14358"
-msgstr "I watched her for so long.\nI thought I had all of her.{end_wait}"
+msgstr "I've watched her for so\nlong! I thought I knew\neverything about her.{end_wait}"
 
 msgctxt "MsgTwinUnsure"
 msgid "14359"
-msgstr "You weren't sure.\nWere you?{end_wait}"
+msgstr "You weren't sure, were you?{end_wait}"
 
 msgctxt "MsgTwinAtFirst"
 msgid "14360"
-msgstr "...Not at first.{end_wait}"
+msgstr "Not at first. I'm sorry.{end_wait}"
 
 msgctxt "MsgTwinHonest"
 msgid "14361"
-msgstr "Thank you for not lying.{end_wait}"
+msgstr "Thanks for telling me the\ntruth.{end_wait}"
 
 msgctxt "MsgTwinKnew"
 msgid "14362"
@@ -75016,7 +75016,7 @@ msgstr "Thank you, {actor_name:1}. I was so\nafraid you'd choose her.{end_wait}"
 
 msgctxt "MsgTwinBoot"
 msgid "14363"
-msgstr "...{actor_name:2}. Keep that foot\nout of the sand.{end_wait}"
+msgstr "...{actor_name:2}, keep that foot\nout of the sand.{end_wait}"
 
 msgctxt "MsgTwinWrong"
 msgid "14364"
@@ -75024,103 +75024,103 @@ msgstr "{actor_name:1}, that's {actor_name:4}!\nWe got it wrong.{end_wait}"
 
 msgctxt "MsgTwinChose"
 msgid "14365"
-msgstr "You looked at us both, and\nyou chose me.{page_break}Nobody has ever chosen me.{end_wait}"
+msgstr "You picked me over her.{page_break}Nobody's ever picked me\nbefore.{end_wait}"
 
 msgctxt "MsgTwinAllRight"
 msgid "14366"
-msgstr "It's all right.{end_wait}"
+msgstr "It's okay.{end_wait}"
 
 msgctxt "MsgTwinIsnt"
 msgid "14367"
-msgstr "No. It isn't.{end_wait}"
+msgstr "It's not okay. I'm sorry.{end_wait}"
 
 msgctxt "MsgTwinBag"
 msgid "14368"
-msgstr "No. It isn't.{page_break}You can carry my bag until\nwe're out of this sand.{end_wait}"
+msgstr "You can make it up to me.{page_break}Carry my bag until we're\nout of this sand.{end_wait}"
 
 msgctxt "MsgTwinLaterWord"
 msgid "14369"
-msgstr "I had every word right.\nIn the desert.{end_wait}"
+msgstr "I got every word right,\nback in the desert.{end_wait}"
 
 msgctxt "MsgTwinLaterKnew"
 msgid "14370"
-msgstr "And you never saw that\n{actor_name:2} was hurt.{end_wait}"
+msgstr "But you didn't notice that\n{actor_name:2} was hurt.{end_wait}"
 
 msgctxt "MsgTwinLaterChose"
 msgid "14371"
-msgstr "He chose me once, {actor_name:4}.\nDid he ever tell you he\nwas sorry?{end_wait}"
+msgstr "{actor_name:1} picked me once, {actor_name:4}.\nDid he ever say he was\nsorry?{end_wait}"
 
 msgctxt "MsgTwinLaterBag"
 msgid "14372"
-msgstr "He carried my bag out of\nthat desert.{page_break}I never had to ask twice.{end_wait}"
+msgstr "He did. And he carried my\nbag the rest of the way.{end_wait}"
 
 msgctxt "MsgFearCameBack"
 msgid "14373"
-msgstr "You came back, {actor_name:3}.\nBut not to ask me.{end_wait}"
+msgstr "{actor_name:3}. I thought you might\ncome back.{end_wait}"
 
 msgctxt "MsgFearWait"
 msgid "14374"
-msgstr "You said there was more you\nwished you could explain.{page_break}I can wait.{end_wait}"
+msgstr "You said there was more you\nwished you could explain.{page_break}You don't have to. I just\ndidn't want to leave like\nthat.{end_wait}"
 
 msgctxt "MsgFearWhat"
 msgid "14375"
-msgstr "Then let me ask you.{page_break}What are you afraid of?{end_wait}"
+msgstr "Thank you. May I ask you\nsomething, then?{page_break}When you read someone's\nmind, what scares you?{end_wait}"
 
 msgctxt "MsgFearHearing"
 msgid "14376"
-msgstr "...Hearing something I\ncan't stop hearing.{end_wait}"
+msgstr "Um... Finding out something\nbad, and not knowing what\nto do about it.{end_wait}"
 
 msgctxt "MsgFearGuest"
 msgid "14377"
-msgstr "There was a guest once, at\nMaster Hammet's table. He\nlaughed all evening.{page_break}He was going to burn a\nrival's shop that night. It\nwas all he thought about.{end_wait}"
+msgstr "A merchant came to dinner\nat Master Hammet's once.{page_break}He was going to set fire to\nanother man's shop. I heard\nhim thinking it.{end_wait}"
 
 msgctxt "MsgFearWine"
 msgid "14378"
-msgstr "I was seven. I poured his\nwine, and I said nothing.{page_break}By morning the whole street\nwas gone.{end_wait}"
+msgstr "I was seven. I got scared,\nand I didn't tell anybody.{page_break}The shop burned down that\nnight. So did the houses\nnext to it.{end_wait}"
 
 msgctxt "MsgFearNever"
 msgid "14379"
-msgstr "...You never told us.{end_wait}"
+msgstr "{actor_name:3}... You never said\nanything about that.{end_wait}"
 
 msgctxt "MsgFearNoOne"
 msgid "14380"
-msgstr "I've never told anyone.{end_wait}"
+msgstr "I know. I thought you'd be\nangry with me.{end_wait}"
 
 msgctxt "MsgFearChild"
 msgid "14381"
-msgstr "You were a child, {actor_name:3}.\nNo one had taught you what\nto do with it.{end_wait}"
+msgstr "You were seven, {actor_name:3}. You\nshouldn't have had to deal\nwith that on your own.{end_wait}"
 
 msgctxt "MsgFearAgain"
 msgid "14382"
-msgstr "You will hear something\nlike it again, before your\nroad is done.{page_break}When you do, don't carry it\nby yourself.{end_wait}"
+msgstr "I think you will hear\nsomething like that again.{page_break}Please tell your friends\nwhen it happens.{end_wait}"
 
 msgctxt "MsgFearAsk"
 msgid "14383"
-msgstr "He won't ask for help.\nWill you ask him?{end_now}"
+msgstr "{actor_name:1}, he may not say\nanything. Will you check on\nhim?{end_now}"
 
 msgctxt "MsgFearEvery"
 msgid "14384"
-msgstr "Every time.{end_wait}"
+msgstr "Yeah. I will.{end_wait}"
 
 msgctxt "MsgFearLot"
 msgid "14385"
-msgstr "...That's a lot of asking,\n{actor_name:1}.{end_wait}"
+msgstr "Thanks, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgFearWords"
 msgid "14386"
-msgstr "I wouldn't know what to\nsay.{end_wait}"
+msgstr "I'm not sure I'd know what\nto say.{end_wait}"
 
 msgctxt "MsgFearStay"
 msgid "14387"
-msgstr "You wouldn't have to say\nanything. Just stay there.{end_wait}"
+msgstr "That's okay. You don't have\nto say anything.{end_wait}"
 
 msgctxt "MsgFearGo"
 msgid "14388"
-msgstr "Good. Go on, then, all of\nyou. And watch over each\nother.{end_wait}"
+msgstr "Thank you. Be careful out\nthere, all of you.{end_wait}"
 
 msgctxt "MsgFearMonk"
 msgid "14389"
-msgstr "Master Hama hasn't gone\nback to her prayers.{page_break}I think she is waiting for\nsomeone.{end_wait}"
+msgstr "Master Hama still hasn't\ngone back to her prayers.{page_break}I think she's waiting for\nsomeone.{end_wait}"
 
 msgctxt "MsgLampKnots"
 msgid "14390"
@@ -75128,152 +75128,152 @@ msgstr "He ties a knot in a bit of\nrope. He unties it.\nHe ties it again.{end_w
 
 msgctxt "MsgLampMia"
 msgid "14391"
-msgstr "He isn't hurt. Not anywhere\nI can reach.{end_wait}"
+msgstr "I looked him over. He isn't\nhurt. I don't know what\nelse I can do.{end_wait}"
 
 msgctxt "MsgLampThought"
 msgid "14392"
-msgstr "Look for the lamp. She said\nshe'd leave it lit.{page_break}Joss had my hand. The water\nwas so cold.{page_break}I let go. I let go.\nI let go.{end_wait}"
+msgstr "Where's the lamp? She said\nshe'd leave it lit for me.{page_break}Joss had my hand. The water\nwas so cold.{page_break}I let go of him. I let go.{end_wait}"
 
 msgctxt "MsgLampAsk"
 msgid "14393"
-msgstr "{actor_name:3}. What did you hear?{end_wait}"
+msgstr "{actor_name:3}, what did you hear?{end_wait}"
 
 msgctxt "MsgLampAsked"
 msgid "14394"
-msgstr "...You asked.{end_wait}"
+msgstr "It's bad, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgLampWhite"
 msgid "14395"
-msgstr "{actor_name:3}? You've gone white.{end_wait}"
+msgstr "{actor_name:3}? Are you okay? You\nlook sick.{end_wait}"
 
 msgctxt "MsgLampStay"
 msgid "14396"
-msgstr "Don't say anything.\nJust stay there a minute.{end_wait}"
+msgstr "I'm all right. Just give me\na minute.{end_wait}"
 
 msgctxt "MsgLampWater"
 msgid "14397"
-msgstr "There was another man in\nthe water. He had him by\nthe hand.{page_break}He couldn't hold on.{end_wait}"
+msgstr "There was another man in\nthe water. He was holding\non to him.{page_break}He lost his grip. He thinks\nit was his fault.{end_wait}"
 
 msgctxt "MsgLampLook"
 msgid "14398"
-msgstr "He's looking for a lamp.\nSomeone promised to leave\nit lit for him.{end_wait}"
+msgstr "He keeps thinking about a\nlamp. Someone told him\nthey'd leave it lit.{end_wait}"
 
 msgctxt "MsgLampLighting"
 msgid "14399"
-msgstr "Then somebody's still\nlighting it.{end_wait}"
+msgstr "Maybe they still do. We\nshould look for it.{end_wait}"
 
 msgctxt "MsgLampWho"
 msgid "14400"
-msgstr "That lamp in your window.\nWho is it for?{end_wait}"
+msgstr "Excuse me. Who is the lamp\nin the window for?{end_wait}"
 
 msgctxt "MsgLampWil"
 msgid "14401"
-msgstr "My son. Wil. He went out on\nthe grain boat.{end_wait}"
+msgstr "My son, Wil. He was on the\ngrain boat.{end_wait}"
 
 msgctxt "MsgLampAlive"
 msgid "14402"
-msgstr "He's alive.{end_wait}"
+msgstr "I think he's alive.{end_wait}"
 
 msgctxt "MsgLampSayAgain"
 msgid "14403"
-msgstr "...Say it again.{end_wait}"
+msgstr "What? ...Where? Where is\nhe?{end_wait}"
 
 msgctxt "MsgLampWhere"
 msgid "14404"
-msgstr "He's at Harbour Mercy. He\ncan't say his name. But he\nremembers your lamp.{end_wait}"
+msgstr "At Harbour Mercy. He won't\ntell them his name, but he\nremembers your lamp.{end_wait}"
 
 msgctxt "MsgLampJoss"
 msgid "14405"
-msgstr "And Joss? They went out\ntogether.{page_break}They've been friends since\nthey could walk.{end_wait}"
+msgstr "What about Joss? They were\non the boat together.{page_break}They've been friends since\nthey were little.{end_wait}"
 
 msgctxt "MsgLampRest"
 msgid "14406"
-msgstr "{actor_name:1}... Do I tell her the\nrest?{end_now}"
+msgstr "{actor_name:1}... Should I tell her\nabout Joss?{end_now}"
 
 msgctxt "MsgLampHand"
 msgid "14407"
-msgstr "Wil had him by the hand, in\nthe water. He couldn't hold\non.{end_wait}"
+msgstr "Joss drowned. Wil was\nholding on to him, but he\nlost his grip.{end_wait}"
 
 msgctxt "MsgLampMyBoy"
 msgid "14408"
-msgstr "...Oh, my boy.{page_break}Then he won't have to tell\nme. I'll tell him I know.{end_wait}"
+msgstr "Oh, no. Oh, Wil...{page_break}I'll tell him I already\nknow. He shouldn't have to\nsay it.{end_wait}"
 
 msgctxt "MsgLampHis"
 msgid "14409"
-msgstr "That's for Wil to say, I\nthink. When he can.{end_wait}"
+msgstr "I think Wil should tell you\nabout that. I'm sorry.{end_wait}"
 
 msgctxt "MsgLampBad"
 msgid "14410"
-msgstr "...Then it's bad.{page_break}I won't ask him. I'll just\nbe there when he says it.{end_wait}"
+msgstr "It's bad, isn't it?{page_break}All right. I won't push\nhim. He can tell me when\nhe's ready.{end_wait}"
 
 msgctxt "MsgLampBread"
 msgid "14411"
-msgstr "There's a boat going over\ntonight. I'm packing bread.\nHe's always hungry.{end_wait}"
+msgstr "There's a boat tonight. I'm\nbringing him some bread. He\nforgets to eat.{end_wait}"
 
 msgctxt "MsgLampTold"
 msgid "14412"
-msgstr "I told him I knew, before\nhe had to open his mouth.{end_wait}"
+msgstr "I told him I already knew.\nHe cried for a long time.{end_wait}"
 
 msgctxt "MsgLampNod"
 msgid "14413"
-msgstr "She said it for me.\nAll I had to do was nod.{end_wait}"
+msgstr "I didn't know how to tell\nher. I'm glad I didn't have\nto.{end_wait}"
 
 msgctxt "MsgLampLastNight"
 msgid "14414"
-msgstr "I told her last night.\nAbout Joss.{end_wait}"
+msgstr "I told her about Joss last\nnight. It took me a while.{end_wait}"
 
 msgctxt "MsgLampFace"
 msgid "14415"
-msgstr "I held the lamp up, so he\ncould see my face.{end_wait}"
+msgstr "I'm just glad I've got him\nback.{end_wait}"
 
 msgctxt "MsgLampHeardMe"
 msgid "14416"
-msgstr "Someone was listening to\nme, that day. It was you,\nwasn't it?{end_wait}"
+msgstr "You're the one who found my\nmother, right?{end_wait}"
 
 msgctxt "MsgLampSorry"
 msgid "14417"
-msgstr "I'm sorry. I should have\nasked you first.{end_wait}"
+msgstr "Yes. I hope that was all\nright.{end_wait}"
 
 msgctxt "MsgLampListening"
 msgid "14418"
-msgstr "Don't be sorry. Nobody else\nwas listening.{end_wait}"
+msgstr "It was. Thank you.{end_wait}"
 
 msgctxt "MsgLampSister"
 msgid "14419"
-msgstr "Joss had a sister. We'll go\nto her first. Then home.{end_wait}"
+msgstr "We have to go and see\nJoss's sister. Then we're\ngoing home.{end_wait}"
 
 msgctxt "MsgLampFist"
 msgid "14420"
-msgstr "He had this in his fist\nwhen they pulled him out.\nHe wants you to have it.{end_wait}"
+msgstr "He was holding this when\nthey found him. He wants\nyou to have it.{end_wait}"
 
 msgctxt "MsgLampFull"
 msgid "14421"
-msgstr "Your hands are full. I'll\nkeep it at home for you.{end_wait}"
+msgstr "You can't carry it now.\nI'll keep it at home for\nyou.{end_wait}"
 
 msgctxt "MsgLampStill"
 msgid "14422"
-msgstr "Do you still hear it?{end_wait}"
+msgstr "Are you all right, {actor_name:3}?{end_wait}"
 
 msgctxt "MsgLampQuieter"
 msgid "14423"
-msgstr "...It's quieter now.{end_wait}"
+msgstr "I'm glad we looked for her.{end_wait}"
 
 msgctxt "MsgLampName"
 msgid "14424"
-msgstr "Wil. My name is Wil.{end_wait}"
+msgstr "My name's Wil. Sorry about\nbefore.{end_wait}"
 
 msgctxt "MsgLampOut"
 msgid "14425"
-msgstr "He sleeps through now.{page_break}Last night I blew out the\nlamp. The first time since\nhe sailed.{end_wait}"
+msgstr "He's sleeping better now.{page_break}I didn't light the lamp\nlast night. First time\nsince he left.{end_wait}"
 
 msgctxt "MsgLampKnotsHome"
 msgid "14426"
-msgstr "I still tie the knots. But\nI get to the end now.{end_wait}"
+msgstr "I still have bad nights. It\nhelps, being home.{end_wait}"
 
 msgctxt "MsgLampMotherMind"
 msgid "14427"
-msgstr "Wil. Wil. I can say it out\nloud again.{end_wait}"
+msgstr "He's really home. I keep\nchecking.{end_wait}"
 
 msgctxt "MsgLampSailorAfter"
 msgid "14428"
-msgstr "That lad's mother came over\nin a fishing boat. She\nstood up the whole way.{end_wait}"
+msgstr "That lad's mother came to\nget him. She couldn't stop\nthanking us.{end_wait}"
