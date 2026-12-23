@@ -18,6 +18,6 @@ class TownsAreOpen(unittest.TestCase):
     def test_every_town_shows_and_opens(self):
         w = (ROOT/'games/tbs/src/scene/world_map.c').read_text()
         for icon in ('BLACKMERE', 'STUMP_VILLAGE', 'TEMPLE', 'VILLAGE'): self.assertIn('SPRITE_WORLD_MAP_'+icon+', CONDITION_ALWAYS', w)
-        for town in ('Blackmere', 'Mournhollow', 'ForsakenParish', 'Veilrest'):
-            body = w.split('static void WorldMap_Enter'+town+'(void) {')[1].split('\n}')[0]; self.assertNotIn('GameFlag_Get', body)
+        for town in ('Blackmere', 'Mournhollow', 'ForsakenParish', 'Veilrest', 'Ossuary', 'Aqueduct'):
+            body = w.split('static void WorldMap_Enter'+town+'(void) {')[1].split('\n}')[0]; self.assertEqual(set(re.findall(r'GameFlag_Get\((\w+)', body))-{'FLAG_WORLD_MAP_ORDINARY_ACTORS'}, set())
 if __name__ == '__main__': unittest.main()

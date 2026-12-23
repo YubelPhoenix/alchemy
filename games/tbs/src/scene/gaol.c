@@ -687,7 +687,7 @@ static void OssuaryRegister(void) {
  Event_Start();
  if (!GameFlag_Get(FLAG_OSSUARY_REGISTER_READ)) {
    FieldMessage_Show(MsgWeyardOssuaryRegister,1);
-   FieldMessage_Show(MsgWeyardOssuaryRegisterIsaac,1);
+   if (GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) FieldMessage_Show(MsgWeyardOssuaryRegisterIsaac,1); /* he has met them */
    FieldMessage_Show(MsgWeyardOssuaryCounting, 1);
    if (GameFlag_Get(FLAG_IN_PARTY(GARET))) {
      Event_SetMessageId(MsgWeyardOssuaryGaretCounting);

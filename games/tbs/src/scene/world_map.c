@@ -931,11 +931,10 @@ static void WorldMap_EnterBlackmere(void) {
   WorldMap_EnterOptionalIcon(ACTOR_TO_BLACKMERE, 5530, 1854, WORLD_MAP_TO_BLACKMERE);
 }
 
-/* The old burial site is known only after reading the detention register. */
+/* The old burial site. Always open, as every place on the map is (author, 23 December). */
 static void WorldMap_EnterOssuary(void) {
   struct Actor *icon;
-  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
-      !GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) return;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS)) return;
   icon = Actor_Lookup(ACTOR_TO_OSSUARY);
   if (icon == NULL || icon->x.fixed != PIXELS(5578) ||
       icon->z.fixed != PIXELS(1902)) return;
@@ -957,8 +956,7 @@ static void WorldMap_EnterForsakenParish(void) {
 #define AQUEDUCT_ICON_Z 1732
 static void WorldMap_EnterAqueduct(void) {
   struct Actor *icon;
-  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
-      !GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED)) return;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS)) return;
   icon = Actor_Lookup(ACTOR_TO_AQUEDUCT);
   if (icon == NULL || icon->x.fixed != PIXELS(AQUEDUCT_ICON_X) ||
       icon->z.fixed != PIXELS(AQUEDUCT_ICON_Z)) return;
@@ -4027,14 +4025,14 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(5848), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_BLACKMERE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(5530), 0, PIXELS(1854), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ), (s32)gWorldMapAlignToMapScript,
+    { SPRITE_WORLD_MAP_CAVE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(5578), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_STUMP_VILLAGE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript, PIXELS(5482), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_TEMPLE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(7530), 0, PIXELS(1098), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_VILLAGE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(7478), 0, PIXELS(1750), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_HYDROS_STATUES_DEFEATED), (s32)gWorldMapAlignToMapScript,
+    { SPRITE_WORLD_MAP_CAVE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(AQUEDUCT_ICON_X), 0, PIXELS(AQUEDUCT_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
     { ACTOR_GARET, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
