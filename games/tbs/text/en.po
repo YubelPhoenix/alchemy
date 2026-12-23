@@ -26410,9 +26410,7 @@ msgstr ""
 
 msgctxt "MsgKolimaNowHaveSuchPowerAxe"
 msgid "05404"
-msgstr ""
-"I have strength again.{page_break}But strength alone\n"
-"won't keep us safe.{end_wait}"
+msgstr "I have my strength back.{page_break}But that won't be enough to\nkeep us safe.{end_wait}"
 
 msgctxt "MsgKolimaForestKolimaAlive"
 msgid "05405"
@@ -26537,10 +26535,7 @@ msgstr ""
 
 msgctxt "MsgImilPeopleGetSickBecauseTheyStay"
 msgid "05425"
-msgstr ""
-"The cold gets into\n"
-"everything here.{page_break}Keep moving.\n"
-"Don't lose your heat.{end_wait}"
+msgstr "It's so cold here.{page_break}Keep moving, or you'll\nfreeze.{end_wait}"
 
 msgctxt "MsgImilTheresBeenAnEpidemicGoingAround"
 msgid "05426"
@@ -26725,10 +26720,7 @@ msgstr ""
 
 msgctxt "MsgImilSoManyCustomersItJustGoes"
 msgid "05456"
-msgstr ""
-"We've had more guests\n"
-"than usual this week.{page_break}I wish they'd come\n"
-"under better skies.{end_wait}"
+msgstr "We've had more guests than\nusual this week.{page_break}I wish the weather were\nnicer for them.{end_wait}"
 
 msgctxt "MsgImilWintersAreToughHereSoIm"
 msgid "05457"
@@ -26904,10 +26896,7 @@ msgstr "{actor_name:4} looks after us.\nI wish I had a daughter\nlike her.{page_
 
 msgctxt "MsgImilMiaClanOnceLivedHere"
 msgid "05487"
-msgstr ""
-"{actor_name:4}'s family once\n"
-"guarded the lighthouse.{page_break}Now she carries\n"
-"that duty alone.{end_wait}"
+msgstr "{actor_name:4}'s family used to\nguard the lighthouse.{page_break}She's the only one left to\ndo it now.{end_wait}"
 
 msgctxt "MsgImilEvenIfMiaHealsUs"
 msgid "05488"
@@ -28163,7 +28152,7 @@ msgstr ""
 
 msgctxt "MsgImilTheMercuryLighthouseIsShiningMia"
 msgid "05690"
-msgstr "The beacon is shining.\nWe should be relieved.{page_break}But {actor_name:4} will leave\nus soon, won't she?{end_wait}"
+msgstr "The beacon is shining. I\nshould be happy about it.{page_break}But {actor_name:4}'s going to\nleave us soon, isn't she?{end_wait}"
 
 msgctxt "MsgImilImilWillBeFineDiseaseIs"
 msgid "05691"
@@ -28258,7 +28247,7 @@ msgstr "Now, {actor_name:4} can leave\nthe village without any\nworries.{end_wai
 
 msgctxt "MsgImilItsNiceThatTheFountainCan"
 msgid "05705"
-msgstr "The fountain can heal\nus again, but {actor_name:4}\nnever turned us away.{end_wait}"
+msgstr "The fountain can heal us\nnow.{page_break}But {actor_name:4} was here for\nus long before that.{end_wait}"
 
 msgctxt "MsgImilThatBlueLightFromHerHands"
 msgid "05706"
@@ -28341,7 +28330,7 @@ msgstr ""
 
 msgctxt "MsgImilThankGoodnessTheTownIsBack"
 msgid "05718"
-msgstr "Thank goodness the sick\nare recovering. Imil feels\nalive again.{end_wait}"
+msgstr "Thank goodness everyone's\ngetting better.{page_break}It's nice to hear people\noutside again.{end_wait}"
 
 msgctxt "MsgImilImGladTheBeaconHasBeen"
 msgid "05719"
@@ -28510,9 +28499,7 @@ msgstr "I will be a kind girl,\nlike {actor_name:4}.{page_break}Come back someti
 
 msgctxt "MsgImilMiasGoingToDefendTheHonor"
 msgid "05747"
-msgstr ""
-"{actor_name:4} carries the whole\n"
-"Mercury Clan on her back.{end_wait}"
+msgstr "{actor_name:4} has to look after\nthe whole Mercury Clan by\nherself.{end_wait}"
 
 msgctxt "MsgImilImSorryMiaButICant"
 msgid "05748"
@@ -28659,11 +28646,7 @@ msgstr ""
 
 msgctxt "MsgKolimaWeRelyOnTheForestsSo"
 msgid "05774"
-msgstr ""
-"We fed our families with\n"
-"lumber for years. Then we\n"
-"cut Tret himself.{page_break}Replanting won't undo it,\n"
-"but it's a place to start.{end_wait}"
+msgstr "We made our living off\nlumber for years. Then we\nwent and cut Tret.{page_break}Planting new trees won't\nfix it, but we have to\nstart somewhere.{end_wait}"
 
 msgctxt "MsgKolimaYouKnowBeingATreeGives"
 msgid "05775"
@@ -28679,10 +28662,7 @@ msgstr ""
 
 msgctxt "MsgKolimaDontBlameTheVillagersForBeing"
 msgid "05777"
-msgstr ""
-"McCoy offered more money\n"
-"than most of us had seen. I\n"
-"understand the temptation.{page_break}That doesn't make it right.{end_wait}"
+msgstr "McCoy offered more money\nthan most of us had ever\nseen.{page_break}I get why they did it. It\nstill wasn't right.{end_wait}"
 
 msgctxt "MsgKolimaWhoWouldTryToUseThe"
 msgid "05778"
@@ -28693,10 +28673,7 @@ msgstr ""
 
 msgctxt "MsgKolimaIDidntMindBeingATree"
 msgid "05779"
-msgstr ""
-"When I was a tree,\n"
-"I felt no pain.{page_break}I almost forgot\n"
-"what living meant.{end_wait}"
+msgstr "It didn't hurt, being a\ntree.{page_break}After a while I didn't feel\nmuch of anything.{end_wait}"
 
 msgctxt "MsgKolimaYawnTreesAreSoSleepy"
 msgid "05780"
@@ -28737,24 +28714,15 @@ msgstr "We called Tret holy and\nstill let the axes fall.{page_break}That's the 
 
 msgctxt "MsgKolimaIfWeWereAllTreesThered"
 msgid "05787"
-msgstr ""
-"Trees never go to war.\n"
-"They only suffer\n"
-"when we bring it here.{end_wait}"
+msgstr "Trees never hurt anybody.{page_break}We're the ones who came in\nhere with axes.{end_wait}"
 
 msgctxt "MsgKolimaNobodyYellsAtYouWhenYoure"
 msgid "05788"
-msgstr ""
-"No one shouted at me\n"
-"when I was a tree.{page_break}No one listened, either.{end_wait}"
+msgstr "Nobody yelled at me when I\nwas a tree.{page_break}Nobody listened to me,\neither.{end_wait}"
 
 msgctxt "MsgKolimaInteriorsIHeardThatTravelingWarriorsFrom"
 msgid "05789"
-msgstr ""
-"They say warriors from\n"
-"the Goma Range saved us.{page_break}The curse is gone, but\n"
-"we still have to decide\n"
-"how to live with the woods.{end_wait}"
+msgstr "They say warriors from the\nGoma Range saved us.{page_break}The curse is gone, but we\ncan't just go back to\ncutting trees like before.{end_wait}"
 
 msgctxt "MsgKolimaInteriorsBigStrongWarriorsWithGreatBeards"
 msgid "05790"
@@ -28837,10 +28805,7 @@ msgstr ""
 
 msgctxt "MsgKolimaInteriorsHowAmISupposedToGrow"
 msgid "05804"
-msgstr ""
-"How can I grow if I don't\n"
-"eat? Dad can't feed us by\n"
-"making promises.{end_wait}"
+msgstr "How am I supposed to grow\nif I don't eat?{page_break}Dad can't feed us with\npromises.{end_wait}"
 
 msgctxt "MsgKolimaFuchinTempleOnOtherSide"
 msgid "05805"
@@ -28917,7 +28882,7 @@ msgstr "The palace wages fed us.\nNow the work is gone.{page_break}Some families
 
 msgctxt "MsgKolimaInteriorsRemainingAQuietVillageMeansRemaining"
 msgid "05820"
-msgstr "Quiet means poor for\na town like this.{page_break}I wanted more work, not\nfor anyone to get hurt.{end_wait}"
+msgstr "There's no work, so nobody\nhas any money.{page_break}I wanted more work. I never\nwanted anyone to get hurt.{end_wait}"
 
 msgctxt "MsgKolimaInteriorsImALumberjackAndImOkay"
 msgid "05821"
@@ -58862,7 +58827,7 @@ msgstr "There's a book called \"All\nAbout Items.\"{page_break}It says there are
 
 msgctxt "MsgImilItLooksLikePorridgeItIs"
 msgid "10649"
-msgstr "Porridge.{page_break}When fever takes your\nappetite, even a little\nfood can help you recover.{end_wait}"
+msgstr "Porridge.{page_break}It's easy to eat when\nyou're sick.{end_wait}"
 
 msgctxt "MsgImilItsSomeHotStewItWarms"
 msgid "10650"

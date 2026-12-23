@@ -22,7 +22,7 @@
 05453	MsgImilDoWantSeeRestaurantMenu	Do you want to see\nthe restaurant menu?{end_now}
 05454	message	Here you go.{pause_20_skippable} We're small,\nso the selection isn't\ngreat.{end_wait}
 05455	message	Stew and rye bread.{page_break}It's not much,\nbut it'll warm you.{end_wait}
-05456	MsgImilSoManyCustomersItJustGoes	We've had more guests\nthan usual this week.{page_break}I wish they'd come\nunder better skies.{end_wait}
+05456	MsgImilSoManyCustomersItJustGoes	We've had more guests than\nusual this week.{page_break}I wish the weather were\nnicer for them.{end_wait}
 05457	MsgImilWintersAreToughHereSoIm	Winter keeps us inside.{page_break}It's good to hear\na new voice.{end_wait}
 05458	MsgImilWeDontGetToEatMany	A hot meal sounds\nlike a feast right now.{end_wait}
 05460	MsgImilLookingForMia	Looking for {actor_name:4}?{end_now}
