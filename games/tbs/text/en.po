@@ -75047,3 +75047,35 @@ msgstr "Royal Decree"
 msgctxt "MsgBelowMoveSentinelTombGate"
 msgid "14684"
 msgstr "Tomb Gate"
+
+msgctxt "MsgBelowMoveWreckerBoardingHook"
+msgid "14685"
+msgstr "Boarding Hook"
+
+msgctxt "MsgBelowMoveWreckerFalseLight"
+msgid "14686"
+msgstr "False Light"
+
+msgctxt "MsgBelowMoveReefbackHullBreaker"
+msgid "14687"
+msgstr "Hull Breaker"
+
+msgctxt "MsgBelowMoveReefbackBlackTide"
+msgid "14688"
+msgstr "Black Tide"
+
+msgctxt "MsgBelowMoveJellyLampSting"
+msgid "14689"
+msgstr "Lamp Sting"
+
+msgctxt "MsgEnemyBelowWrecker"
+msgid "14690"
+msgstr "Wrecker"
+
+msgctxt "MsgEnemyBelowReefback"
+msgid "14691"
+msgstr "Reefback"
+
+msgctxt "MsgEnemyBelowLampJelly"
+msgid "14692"
+msgstr "Lamp Jelly"

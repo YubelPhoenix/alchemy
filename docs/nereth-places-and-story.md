@@ -119,7 +119,7 @@ gone, Aldo the stonecutter falls out with a month's beard and a lamp lit that mo
 answer decides whether he goes home or stays. The crystal in the graveyards carries a man who says "I'm not tired": the crypt keeper's eldest son, who is told so in Hollow Crown.
 
 **Varethia played through (23 December 2026).** No dead end from Eldermere's petition to the court in Caer Vareth. Monsters added to the open ground, Hollow Crown's
-inner hall and the Sepulcher; towns, Dunrath and the keepers' hall stay quiet, and nothing attacks the ship. The registrar now points at the guardian, because the steward's
+inner hall and the Sepulcher; towns, Dunrath and the keepers' hall stay quiet. (The ship was left alone at first; see battles at sea, below.) The registrar now points at the guardian, because the steward's
 order, the best discovery in the land, lies behind it.
 
 **The class names are Ashfall's own (the author, 23 December 2026: "names that aren't edgy and make sense for the story now").** Isaac: Valeborn, Wayfarer, Stoneward,
@@ -169,3 +169,10 @@ Lost Age beastman, black-furred, with the crown's axe), Soul Army, Crown Armor; 
 attack animations. Veyra: Moon Cut, Silencing Cut (may seal Psynergy), Crescent Sweep, Last Light after a round of waiting. Headsman: Verdict lowers one person's Defense,
 Execution follows next turn, so the marked one should defend. Horn Raptor: Gore, Ember Rush. Dusk Wolf: Dusk Howl, Pack Bite. Wyvern: Roof Dive, Pale Breath. Little Death:
 Grave Whisper, Snuff Out. Soul Army: Shield Line, Long Spear. Crown Armor: defends, then Empty Blow. Royal Sentinel: Royal Decree, Tomb Gate. All seen working in battle.
+
+**Battles at sea (the author, 23 December 2026: "we should have shipping battles... check how tla does it").** The Lost Age counts the ship's distance as it counts steps, takes the
+monsters from the sea's own zones, and fights on the ship's deck. Nereth now does the same: zone 135, a little rarer than on land because voyages are long, on our deck by moonlight
+with a lamp in the cabin (`nereth_deck.png`). After a battle the ship is where it was. **Wrecker**: an angler that lures ships with its light and boards them (Boarding Hook lowers
+Defense, False Light blinds). **Reefback**: alone, two actions a turn, crystal reef on its shell (Hull Breaker, Black Tide). **Lamp Jelly** (Lamp Sting may stun).
+
+**Custom battle backgrounds are welcome (the author, same day: "don't be afraid to make custom battle backgrounds").** The tombs and the crown's halls still use Sol Sanctum's.

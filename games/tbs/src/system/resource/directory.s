@@ -748,6 +748,10 @@ Resource_DirectoryTable:
 	resource Field_FabCourtRooms_TilesB, Field_FabCourtRooms_TilesB
 	resource Field_FabCourtRooms_TilesC, Field_FabCourtRooms_TilesC
 	resource Field_FabCourtRooms_TilesD, Field_FabCourtRooms_TilesD
+	resource NerethDeckBackdrop, Battle_NerethDeckBackdrop
+	resource WreckerSprites, Monster_WreckerSprites
+	resource ReefbackSprites, Monster_ReefbackSprites
+	resource LampJellySprites, Monster_LampJellySprites
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

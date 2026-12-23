@@ -878,5 +878,12 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_NERETH_SOUL_ARMY, FORMATION_NERETH_ARMOR_ESCORT, FORMATION_NERETH_ARMOR_HAUNTED},
         .weights = {4, 4, 3},
     },
+    // 135: Nereth's sea, met while sailing.
+    {
+        .rate = 40,
+        .level = 29,
+        .enemies = {FORMATION_NERETH_WRECKERS, FORMATION_NERETH_LAMP_JELLIES, FORMATION_NERETH_WRECKER_LIGHTS, FORMATION_NERETH_REEFBACK},
+        .weights = {4, 3, 3, 2},
+    },
 };
 // clang-format on

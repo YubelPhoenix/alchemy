@@ -2,6 +2,7 @@
 /// Random encounters, and each scene's music, area name and battle background.
 // Part of overworld.c.
 
+#include "ashfall_naval_pilot.h"
 #include "../overworld_internal.h"
 
 /// A scene's encounter zones (gScene_EncounterRules, encounter_rules.s),
@@ -108,6 +109,11 @@ s32 Encounter_ResolveWorldMapZoneAndBackdrop(void *pos) {
 
   // Nereth is walked like the World Map but has its own sky and monsters.
   if (gSaveBlock.sceneId == (s16)(s32)&SceneId_LowerWorld) {
+    // At sea the fight is on the ship's own deck, as The Lost Age has it.
+    if (NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode)) {
+      gSaveBlock.special = (u16)(s32)&ResourceId_NerethDeckBackdrop;
+      return ENCOUNTER_ZONE_NERETH_SEA;
+    }
     gSaveBlock.special = (u16)(s32)&ResourceId_NerethGroundBackdrop;
     return ENCOUNTER_ZONE_NERETH_GROUND;
   }

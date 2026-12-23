@@ -108,7 +108,8 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_RAPTOR: // 1.2 there
     actor->scale = 0x14000;
     break;
-  case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_WYVERN: // it fights alone
+  case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_WYVERN: // these two fight alone
+  case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_REEFBACK:
   case ENEMY_ID_FIRST + ENEMY_ROW_ROYAL_SENTINEL:
     actor->scale = 0x14ccc;
     break;

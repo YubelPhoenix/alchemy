@@ -125,6 +125,9 @@ static const u16 sNerethShare[][4] = {
     {800, 112, 106, 125}, // Veyra
     {160, 112, 106, 95}, // Headsman
     {105, 102, 92, 125}, // Horn Raptor
+    {108, 104, 98, 98}, // Wrecker
+    {340, 106, 120, 84}, // Reefback
+    {60, 94, 74, 92}, // Lamp Jelly
     {1100, 98, 118, 94}, // the Sepulcher's Royal Sentinel
 };
 
@@ -220,10 +223,10 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   }
   if (index == ENEMY_ROW_GAOL_CAPTAIN)
     Captain_MatchParty(unit);
-  if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR)
+  if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_LAMP_JELLY)
     Nereth_MatchParty(unit, sNerethShare[index - ENEMY_ROW_NERETH_WOLF]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
-    Nereth_MatchParty(unit, sNerethShare[8]);
+    Nereth_MatchParty(unit, sNerethShare[11]);
   unit->baseHpRegen = enemy->hpRegen;
   unit->basePpRegen = enemy->ppRegen;
   // The "???" commander's name is its own message: row 0's is Ash Jenna's.
@@ -246,6 +249,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_JEZERA ? MsgEnemyJezera
                            : index == ENEMY_ROW_GAOL_CAPTAIN ? MsgEnemyGaolCaptain
                            : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF
+                           : index >= ENEMY_ROW_NERETH_WRECKER && index <= ENEMY_ROW_NERETH_LAMP_JELLY ? MsgEnemyBelowWrecker + index - ENEMY_ROW_NERETH_WRECKER
                            : index == ENEMY_ROW_WISE_ONE ? MsgEnemyWiseOnePrologue
                            : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName
                            : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName

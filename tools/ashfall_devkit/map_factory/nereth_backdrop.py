@@ -50,11 +50,54 @@ def picture():
     return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
 
 
-def main():
-    im = picture().quantize(128, method=Image.Quantize.MEDIANCUT, kmeans=4, dither=Image.Dither.NONE)
+def deck():
+    """The ship's deck on Nereth's sea: Lost Age's deck by that moon, a lamp lit in the cabin."""
+    ground = np.asarray(Image.open(TLA / 'ship_deck.png').convert('RGB')).astype(float)
+    sky = np.asarray(Image.open(TLA / 'dusk_clouds.png').convert('RGB')).astype(float)
+    red, green, blue = ground[..., 0], ground[..., 1], ground[..., 2]
+    rows, cols = np.mgrid[:120, :256]
+    open_air = (blue > red + 22) & (blue > 150) | (ground.min(2) > 205) & (abs(blue - red) < 26)
+    seen, todo = np.zeros((120, 256), bool), [(0, x) for x in range(256) if open_air[0, x]]
+    while todo:
+        y, x = todo.pop()
+        if 0 <= y < 78 and 0 <= x < 256 and open_air[y, x] and not seen[y, x]:
+            seen[y, x] = True
+            todo += [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
+    seen |= (rows < 72) & (blue > red + 40) & (blue > 170)      # the gaps between the ropes
+    grey = ground.mean(2, keepdims=True)
+    out = (ground * .55 + grey * .45) * (.46, .42, .66) + (4, 0, 14)
+    # The cabin's four windows, and what they throw on the planks.
+    panes = (rows > 44) & (rows < 61) & (cols > 30) & (cols < 71) & (grey[..., 0] < 95)
+    warm = np.clip(1 - np.hypot((cols - 50) / 62, (rows - 84) / 34), 0, 1)[..., None] ** 1.5
+    out += warm * (70, 42, 4) * (grey / 160)
+    out[panes] = (255, 208, 104)
+    clouds = sky * (.54, .43, .74) + (0, 0, 8)
+    centre, face = (182, 33), moon()
+    away = np.hypot(cols + .5 - centre[0], rows + .5 - centre[1])
+    clouds += np.clip(1 - (away - MOON / 2) / 34, 0, 1)[..., None] ** 2 * (52, 34, 62)
+    radius = MOON / 2 - .5
+    for y, x in zip(*np.where(away < radius + .5)):
+        cover = min(1, radius + .5 - away[y, x]) * .88
+        clouds[y, x] = face[y - centre[1] + MOON // 2, x - centre[0] + MOON // 2] * cover + clouds[y, x] * (1 - cover)
+    # The sea lies along the bottom of the sky, with the moon's road on it.
+    water = rows >= 60
+    ripple = 10 * np.sin(rows * 2.1 + cols * .35) + 26 * np.clip(1 - abs(cols - centre[0]) / 26, 0, 1) * (np.sin(rows * 2.4 + cols * .9) > 0)
+    sea = np.stack([70 + ripple, 34 + ripple, 132 + ripple], -1)
+    clouds[water] = sea[water]
+    out[seen] = clouds[seen]
+    return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+
+
+def store(im, path):
+    im = im.quantize(128, method=Image.Quantize.MEDIANCUT, kmeans=4, dither=Image.Dither.NONE)
     colours = (im.getpalette() + [0] * 384)[:384]
     im.putpalette([v // 8 * 8 for v in colours])
-    im.save(OUT)
+    im.save(path)
+
+
+def main():
+    store(picture(), OUT)
+    store(deck(), OUT.with_name('nereth_deck.png'))
 
 
 if __name__ == '__main__':

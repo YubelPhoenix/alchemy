@@ -427,5 +427,6 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     }
   }
   Actor_SelectAnimation(actor, move ? 2 : 1);
+  actor->speedLimit = move ? step[0][0] : 0; /* what Field_UpdateWalking counts towards a battle */
   return 1;
 }

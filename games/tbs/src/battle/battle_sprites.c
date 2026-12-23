@@ -1248,5 +1248,23 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackHop = 7,
         .defeatSound = 1,
     },
+    // Enemy ids 211 to 213: Nereth's sea, Lost Age creatures reworked (creatures/sea.py).
+    {
+        .animation = 528,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    {
+        .animation = 529,
+        .attackAnim = 8,
+        .attackHop = 7,
+        .defeatSound = 2,
+        .effectHeight = 60,
+    },
+    {
+        .animation = 530,
+        .isSmall = 1,
+        .attackAnim = 3,
+    },
 };
 // clang-format on

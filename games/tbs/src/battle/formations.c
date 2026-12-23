@@ -1889,6 +1889,27 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},
     },
+    // 442 to 445: Nereth's sea
+    [FORMATION_NERETH_WRECKERS] = {
+        .memberIds = {ENEMY_ROW_NERETH_WRECKER},
+        .minimumCounts = {2},
+        .maximumCounts = {3},
+    },
+    [FORMATION_NERETH_REEFBACK] = {
+        .memberIds = {ENEMY_ROW_NERETH_REEFBACK},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    [FORMATION_NERETH_LAMP_JELLIES] = {
+        .memberIds = {ENEMY_ROW_NERETH_LAMP_JELLY},
+        .minimumCounts = {3},
+        .maximumCounts = {4},
+    },
+    [FORMATION_NERETH_WRECKER_LIGHTS] = {
+        .memberIds = {ENEMY_ROW_NERETH_WRECKER, ENEMY_ROW_NERETH_LAMP_JELLY},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

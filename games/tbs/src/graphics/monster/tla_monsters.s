@@ -58,3 +58,18 @@ Monster_HeadsmanSprites:
 	.global Monster_HornRaptorSprites
 Monster_HornRaptorSprites:
 	.incbin "games/tbs/src/graphics/monster/horn_raptor.frames.lz"
+
+	.balign 4, 0
+	.global Monster_WreckerSprites
+Monster_WreckerSprites:
+	.incbin "games/tbs/src/graphics/monster/wrecker.frames.lz"
+
+	.balign 4, 0
+	.global Monster_ReefbackSprites
+Monster_ReefbackSprites:
+	.incbin "games/tbs/src/graphics/monster/reefback.frames.lz"
+
+	.balign 4, 0
+	.global Monster_LampJellySprites
+Monster_LampJellySprites:
+	.incbin "games/tbs/src/graphics/monster/lamp_jelly.frames.lz"

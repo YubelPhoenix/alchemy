@@ -136,7 +136,8 @@ enum EncounterZoneId {
   ENCOUNTER_ZONE_SEPULCHER_GUARDIAN = 129, ///< scripted only, slot 0
   ENCOUNTER_ZONE_JEZERA = 130, ///< scripted only, slot 0
   ENCOUNTER_ZONE_GAOL_CAPTAIN = 131, ///< scripted only, slot 0
-  ENCOUNTER_ZONE_NERETH_GROUND = 132 ///< random, wherever the lower world is walked
+  ENCOUNTER_ZONE_NERETH_GROUND = 132, ///< random, wherever the lower world is walked
+  ENCOUNTER_ZONE_NERETH_SEA = 135 ///< Nereth's sea, from the ship
 };
 
 void Scene_TakeExit(s32 exitId);

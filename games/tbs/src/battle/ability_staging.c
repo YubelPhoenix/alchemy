@@ -1090,5 +1090,10 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_BRUTE_FORCE, // Empty Blow, as Brute Force
     BATTLE_ANIM_WEAKEN | (1 << ANIM_VARIANT_SHIFT), // Royal Decree, as Enfeeble
     BATTLE_ANIM_QUAKE | (2 << ANIM_VARIANT_SHIFT), // Tomb Gate, as Quake Sphere
+    BATTLE_ANIM_QUICK_STRIKE, // Boarding Hook, as Piercing Thrust
+    BATTLE_ANIM_DELUDE, // False Light, as Delude
+    BATTLE_ANIM_ONSLAUGHT, // Hull Breaker, as Onslaught
+    BATTLE_ANIM_DOUSE | (2 << ANIM_VARIANT_SHIFT), // Black Tide, as Deluge
+    BATTLE_ANIM_NUMBING_STING, // Lamp Sting, as Numbing Sting
 };
 // clang-format on
