@@ -1170,7 +1170,7 @@ void Parish_OnArrival(void) {
 #undef K
 #define D ACTOR_LODGING_DARA
 static const struct StoryLine sDaraGo[] = {{D, 40, MSGNO(MsgParishDaraGo)}, LINES_END};
-static const s16 sInLodging[3][2] = {{88, 176}, {56, 184}, {104, 192}};
+static const s16 sInLodging[3][2] = {{168, 232}, {152, 216}, {184, 248}};
 void Parish_TalkToDara(void) {
   s32 told = GameFlag_GetFar(FLAG_PARISH_DARA_TOLD);
   Event_StartFar();

@@ -3,9 +3,9 @@
 	.balign 4
 	.global Field_VeilrestKitchen
 Field_VeilrestKitchen:
-	map_header 0, 0, 40, 36, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 40, 32, 3, 2, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 36, 16, 16, 0, 0, 255, 255
+	map_layer 0, 32, 16, 16, 0, 0, 255, 255
 	map_layer 40, 0, 16, 16, 0, 0, 255, 255
 	map_offset Field_VeilrestKitchen, .LField_VeilrestKitchen_METATILES
 	map_offset Field_VeilrestKitchen, .LField_VeilrestKitchen_SHAPES

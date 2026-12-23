@@ -239,3 +239,7 @@ The fight.
 - After the hearing: The steward hasn't sent for me. He knows where I am.
 - Mind Read: The king always asked about my mother. This one never has.
 - Once, with the old king's ring: He gave me this. I want it to go somewhere far away from here. (reward, to be chosen)
+
+### Places that still copy an original room (measured 23 December, `tools/qa/map_graphics/borrowed_maps.py`)
+Done: the ten houses of Blackmere, Veilrest and the Parish (`house_rooms.py`).
+To do, worst first: the four homes of Moonlight Village (81-98%), the observatory's exterior (78%), Alderwatch's rooms (48-65%), Nythera's access hall (59%), the Umbral Beacon (56%).

@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_ParishMenderHome
 Field_ParishMenderHome:
-	map_header 0, 0, 32, 32, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 40, 32, 3, 2, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 32, 16, 16, 0, 0, 255, 255
-	map_layer 32, 0, 16, 16, 0, 0, 255, 255
+	map_layer 40, 0, 16, 16, 0, 0, 255, 255
 	map_offset Field_ParishMenderHome, .LField_ParishMenderHome_METATILES
 	map_offset Field_ParishMenderHome, .LField_ParishMenderHome_SHAPES
 	map_offset Field_ParishMenderHome, .LField_ParishMenderHome_GRID

@@ -3,9 +3,9 @@
 	.balign 4
 	.global Field_EditorBlackmereHome
 Field_EditorBlackmereHome:
-	map_header 0, 0, 40, 42, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 40, 32, 3, 2, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 42, 16, 16, 0, 0, 255, 255
+	map_layer 0, 32, 16, 16, 0, 0, 255, 255
 	map_layer 40, 0, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorBlackmereHome, .LField_EditorBlackmereHome_METATILES
 	map_offset Field_EditorBlackmereHome, .LField_EditorBlackmereHome_SHAPES

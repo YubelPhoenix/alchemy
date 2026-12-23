@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_VeilrestLodging
 Field_VeilrestLodging:
-	map_header 0, 0, 30, 36, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 40, 36, 3, 2, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 36, 16, 16, 0, 0, 255, 255
-	map_layer 30, 0, 16, 16, 0, 0, 255, 255
+	map_layer 40, 0, 16, 16, 0, 0, 255, 255
 	map_offset Field_VeilrestLodging, .LField_VeilrestLodging_METATILES
 	map_offset Field_VeilrestLodging, .LField_VeilrestLodging_SHAPES
 	map_offset Field_VeilrestLodging, .LField_VeilrestLodging_GRID

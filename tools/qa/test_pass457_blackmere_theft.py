@@ -61,7 +61,7 @@ def test_native_route_and_examine_cell():
     g=grid('blackmere')
     for x,z in [(232,312),(232,344),(232,352),(216,352),(216,360),(88,360),(88,344)]+[(x,360) for x in range(88,217,16)]:
         assert g[z//16][x//16].split(':')[1]=='0',(x,z)
-    h=grid('blackmere_familyhome'); assert h[9][9].split(':')[1]=='0';assert h[10][10].split(':')[1]=='32';assert h[8][12].split(':')[1]=='0';assert h[8][9].split(':')[1]=='0'
+    h=grid('blackmere_familyhome'); assert h[12][9].split(':')[1]=='0';assert h[11][9].split(':')[1]=='32'
     old=subprocess.check_output(['git','show','e9ab36ac1b:games/tbs/src/map/map_editor_blackmere_familyhome/map.txt'],cwd=ROOT,text=True).splitlines()[1:]
     changed=[(x,y) for y,(a,b) in enumerate(zip(old,h)) for x,(a,b) in enumerate(zip(a.split(),b)) if a!=b];assert changed==[(10,10)]
 
@@ -103,4 +103,4 @@ int main(void){for(int audit=0;audit<2;audit++)for(int mercy=0;mercy<2;mercy++)f
         t=[line for line in s.splitlines() if 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_FAMILY_'+child in line]
         assert len(t)==2 and 'FLAG_BLACKMERE_RATIONS_RECONCILED' in t[0] and 'CONDITION_ALWAYS' in t[1]
     h=[row.split() for row in (ROOT/'games/tbs/src/map/map_editor_blackmere_familyhome/map.txt').read_text().splitlines()[1:]]
-    for x,z in [(136,200),(216,200),(120,184),(232,136),(208,248)]: assert h[z//16][x//16].split(':')[1]=='0'
+    for x,z in [(136,152),(200,136),(120,184),(184,152),(112,232)]: assert h[z//16][x//16].split(':')[1]=='0'
