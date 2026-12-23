@@ -145,3 +145,9 @@ Recorder, Pale Jackal, Roof Drake.
 Above that The Lost Age jumps, for a party of eight with up to nine Djinn each; ours is four with seven. So take its art and ideas, never its late stats. Party
 measured in play, HP/defense for Isaac and Ivan: level 30 515/228, 267/124; level 35 669/261, 339/148; level 40 759/270, 381/162. Start for an ordinary Nereth enemy:
 level 30 attack 327, defense 138, HP 400; level 35 406, 160, 460; level 40 452, 174, 505; enemies move along that line with the party's level. Test by fighting.
+
+**Size and place on screen (the author, 23 December 2026: "TLA enemies are scaled differently", "the x axis is different").** The art and its sprite rows match The Broken
+Seal's; the battle code does not. The Lost Age sizes monsters one by one (`recon/tla/en/main/0811a7ac.c`; its case number is the row in `enemies.tsv` plus 8): wolves 1.15,
+1.2, 1.25; sea dragons 1.25; scorpions 0.75; Minos and the demons 1.1; Dullahan and the Sentinel 1.3; all others 1.0 unless listed. It also stands nine big ones at x -50
+instead of -80 (`Summon_LayoutPositions`: Kraken, Fusion Dragon and the seven Serpents); ours does so only for the first two. An import therefore needs three things besides its
+art: its size in `placement.c`, its x in `BattlePlacement_LayoutEnemies`, and its foot line (`ashfall-enemy-battle-alignment.md`). Judge it in a real battle beside the party.
