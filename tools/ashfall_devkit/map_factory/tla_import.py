@@ -66,6 +66,20 @@ class Place:
         self.files = sheets(n)
         self.colours = np.array(Image.open(self.files[0]).convert('RGB').getdata())[:224].reshape(14, 16, 3)
 
+    def seal(self):
+        """Close every square that cannot be reached from a door, so that no old save can stand inside a wall."""
+        todo = [tuple(v) for v in np.argwhere((self.event > 0) & (self.event < 20))]
+        seen = set(todo)
+        while todo:
+            z, x = todo.pop()
+            for a, b in ((z + 1, x), (z - 1, x), (z, x + 1), (z, x - 1)):
+                if 0 <= a < self.event.shape[0] and 0 <= b < self.w and (a, b) not in seen and self.event[a, b] == 0:
+                    seen.add((a, b))
+                    todo.append((a, b))
+        for z, x in np.ndindex(self.event.shape):
+            if self.event[z, x] == 0 and (z, x) not in seen:
+                self.event[z, x] = 255
+
     def outside(self):
         """What shows beyond the map."""
         return self.metatiles[self.blank] if hasattr(self, 'blank') else (0, 0, 0, 0)

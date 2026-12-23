@@ -51,6 +51,7 @@ def build():
     p.at, p.who = p.spot(448, 260), p.spot(424, 152)
     for p in r.values():
         p.solid()
+        p.seal()
     # What is down the stairs.
     r[4].look(20, (5, 29), (6, 29), (7, 29)); r[5].look(20, (6, 49), (7, 49), (8, 49)); r[6].look(20, (27, 8), (28, 8), (29, 8))
     return r

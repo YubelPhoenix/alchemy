@@ -281,9 +281,14 @@
   "reason": "R664 palace rebuild: overlay read by eye; prisoner's bed moved clear of the passage",
   "reviewed": []
  },
+ "NorthroadEldermereIn01": {
+  "map_sha256": "a425958fe5b2b868581ec265cd557dfe528320f66909fbba8518d6d043e6c56c",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "reviewed": []
+ },
  "NorthroadEldermereIn02": {
-  "map_sha256": "b92364e1db57f1b601624a023919d9c9ef41422767c276062531600d9bad6c8e",
-  "reason": "Only black beyond the walls, and wall corners; furniture is solid on purpose. Every room was walked in the emulator.",
+  "map_sha256": "b544a35e33da684933122c5825d329c57c1c7a05bfec3b65d784d32df88388df",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": [
    "phantom 0,0",
    "phantom 1,0",
@@ -377,9 +382,14 @@
    "walk_off_edge 9,15"
   ]
  },
+ "NorthroadEldermereIn03": {
+  "map_sha256": "f0d4fe13e575c34dee3fe2113b211611f43b4117778ce059684e09a57b3ca1e7",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "reviewed": []
+ },
  "NorthroadEldermereIn04": {
-  "map_sha256": "aa2e877673a308f53fe969c9bb7130d53dcdf23feea630634cfe90d6eea66705",
-  "reason": "Only black beyond the walls, and wall corners; furniture is solid on purpose. Every room was walked in the emulator.",
+  "map_sha256": "b1fb1ecbad529c973841d4b61fb64571341680bb0883e9ce8e141df1b46e9174",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": [
    "phantom 0,10",
    "phantom 0,11",
@@ -477,15 +487,15 @@
   ]
  },
  "NorthroadEldermereIn05": {
-  "map_sha256": "6b87695ab0e30c177ee336f79b3dd41d90c89629750d5794041782b7bc76b1b6",
-  "reason": "Only black beyond the walls, and wall corners; furniture is solid on purpose. Every room was walked in the emulator.",
+  "map_sha256": "b2aa3071c4fcec6b1d757f77419d92ad84a3a7e089934ca2ec04e37b2d5d520d",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": [
    "phantom 13,6"
   ]
  },
  "NorthroadEldermereIn06": {
-  "map_sha256": "68a6aec97878b7df1f358c16cb73a66cef6bd3661c6999b937f004fda1832ed5",
-  "reason": "Only black beyond the walls, and wall corners; furniture is solid on purpose. Every room was walked in the emulator.",
+  "map_sha256": "e6c60047b7fa2814ff5fa9b31e711449e6071e7fe6a31bc588fa4586bed29321",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": []
  },
  "NorthroadNytheraAccess": {
@@ -596,18 +606,18 @@
   ]
  },
  "NorthroadVeylanLodging": {
-  "map_sha256": "2d38864aabd65c8435d008c979a11d21c03f2da653ac11dbb95c3cf0f182b851",
-  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "map_sha256": "1f7ec0a2ddd474e47a50b954914b093b039946343fd2f720c1969d36b0adb164",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": []
  },
  "NorthroadVeylanNetmaker": {
-  "map_sha256": "27af92e9bc5244f901fe4a071fb957bc171f7da8b6df7f332ccd4a9245769fd9",
-  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "map_sha256": "d201e5e91f572dc5618ef665345afce175c3ccf6fcc999954a48d927055d8b87",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": []
  },
  "NorthroadVeylanPilotHome": {
-  "map_sha256": "64ccfef5e7fb2dca14cd125839bb24d4e4ff017e99b9d007787bf30574e2bdba",
-  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "map_sha256": "8134808114dfa02b10c47c394ea2534e532d52839a5487f55e1284c932867426",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": [
    "hidden_slope 8,31",
    "one_way 12,9,13,9",
@@ -636,13 +646,13 @@
   ]
  },
  "NorthroadVeylanQuayHome": {
-  "map_sha256": "8015fe33f9692aa9ee72808a4b650177540c050fef7caa1904241d8d8aed605e",
-  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "map_sha256": "8a667a17f8a16a168c5dd2340db2d06a4c1ad212ce34894902f5040529bd4569",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": []
  },
  "NorthroadVeylanStorehouse": {
-  "map_sha256": "81af33217fbc47bb63399c2e18fd2095822bbc452b4852478c5c6b6ec9d15ae5",
-  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "map_sha256": "62fbd7955cb47fcf6c1820c7bd8830bbd5fc5e14d602d6f667ac5b930820b694",
+  "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": []
  },
  "ObservatorySummit": {

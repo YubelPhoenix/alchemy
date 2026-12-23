@@ -130,6 +130,7 @@ def build():
     mirror(store)
     out = {'storehouse': store, 'lodging': shop, 'netmaker': net, 'quay_home': home, 'pilot_home': pilot}
     for name, p in out.items():
+        p.seal()
         label = 'Field_FabVeylan' + name.title().replace('_', '')
         print(name, p.write(f'fab_veylan_{name}', label, NOTE, own_art=ART if name == 'storehouse' else False,
                             blend='games/tbs/src/map/fab_veylan_storehouse/blend.script.lz',
