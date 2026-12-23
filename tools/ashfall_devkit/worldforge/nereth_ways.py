@@ -5,7 +5,7 @@ grass and bridges stood where no road came. Here every river runs from the hills
 only where a road crosses a river. The ground under them is solved again from native stacks; the water and the road lie on the upper layer,
 drawn on an 8 pixel lattice (nereth_way_tiles.json), so they bend and always join.
 
-Not installed yet: plan(), fill(), ground() and cells_of() are drawn over the map for the author first."""
+The lines are curved and uneven (nereth_curves.py): Varethia's first roads were called too square and too neat. nereth_ways_draw.py draws a land, install() writes it."""
 import argparse, heapq, json, sys
 from pathlib import Path
 import numpy as np
@@ -48,7 +48,7 @@ def plan(name, cls):
     place = {n: tuple(int(v) for v in s) for s, (n, _) in zip(N_['sites'], N_['names'])}; place['way up'] = W['more']['way_up']
     big = lambda a: np.repeat(np.repeat(a, 2, 0), 2, 1); sea = np.isin(cls, (OCEAN, SHALLOWS)); land = ~sea; tall = land & (cls == MOUNTAIN); wood = land & (cls == FOREST)
     zz, xx = np.indices((h, w)); near = lambda p, r: np.hypot(zz-p[0], xx-p[1]) <= r
-    pits = np.zeros((h, w), bool); up = W['words'][1, z0:z1, x0:x1]; pits |= np.isin(up, W['pits'])
+    pits = np.zeros((h, w), bool); up = W['words'][1, z0:z1, x0:x1]; pits |= np.isin(up, W['pits']); pits |= W.get('avoid', False)
     coast = distance_transform_edt(land)
     at = lambda p: (p[0]*2+1, p[1]*2+1)
     # rivers
@@ -69,7 +69,7 @@ def plan(name, cls):
     line_only = wet.copy(); mouth = np.zeros_like(wet); land2 = big(land); coast2 = distance_transform_edt(land2)
     # roads
     base = np.where(tall, 60., np.where(wood, 2.6, 1.)); base[binary_dilation(tall)] += .8; base[binary_dilation(pits, np.ones((3, 3)))] = 999; base[sea] = 999; base[land & (coast < 1.5)] = 5; c0 = big(base).astype(float)
-    fence = binary_dilation(wet, np.ones((3, 3))); roads = []; have = np.zeros_like(wet); fords = {}
+    fence = binary_dilation(wet, np.ones((5, 5))); roads = []; have = np.zeros_like(wet); fords = {}
     rng = np.random.default_rng(8)
     for k, r in enumerate(rivers):                                                                # a spring, a pool here and there, and a wider mouth
         spots = [(r[0], 2)]+[(r[-1-i], 1) for i in range(3)]; last = 0
@@ -82,7 +82,7 @@ def plan(name, cls):
                     if (abs(a)+abs(b) < 3 or size == 1) and 0 < y+a < h*2-1 and 0 < x+b < w*2-1 and cls[(y+a)//2, (x+b)//2] != MOUNTAIN: wet[y+a, x+b] = True
         for y, x in r:
             if coast2[y, x] < 3.5: mouth[max(0, y-2):y+3, max(0, x-2):x+3] = True
-    wet &= ~(coast2 < .5) | line_only; fence = binary_dilation(wet, np.ones((3, 3)))
+    wet = line_only.copy(); fence = binary_dilation(wet, np.ones((5, 5)))
     W['mouth'] = mouth
     for r in rivers:                                                                              # a bridge may stand where the river runs straight through the middle of a cell
         for i in range(2, len(r)-2):
@@ -93,31 +93,13 @@ def plan(name, cls):
         for (y, x), v in fords.items():                                                           # straight over, two points of road on either side
             line = [(y+k*(v[0] == 0), x+k*(v[1] == 0)) for k in (-3, -2, -1, 0, 1, 2, 3)]
             if all(0 <= u < h*2 and 0 <= t < w*2 and c0[u, t] < 50 for u, t in line) and not any(wet[u, t] for u, t in line if (u, t) != (y, x)):
-                for u, t in line[2:5]: c[u, t] = 3
+                for u, t in line[1:6]: c[u, t] = 3
         goal = np.zeros_like(wet); goal[q] = True; r = lattice_route(p, goal, c, 1.8*(G.noise((h*2, w*2), 4, 57+k)+1)); assert r, (name, 'no road', a, b); roads.append(r)
         for v in r: have[v] = True
     bridges = {q: 'across' if fords[q][1] == 0 else 'down' for q in zip(*(int_ for int_ in map(lambda a: a.tolist(), np.nonzero(have & wet))))}
     return place, rivers, roads, wet, have, pits, bridges
 
-# --- the art: marching squares on the lattice, one 8 pixel tile between four points ---------------------------------------------------------
-def way_art(ts):
-    """river (15 shapes and a second open water), road (15), and a bridge each way; palette indices already in the world's art"""
-    yy, xx = (np.indices((8, 8))+.5)/8; rng = np.random.default_rng(12); T = {}
-    field = lambda m: sum(((m >> i) & 1)*wt for i, wt in enumerate(((1-yy)*(1-xx), (1-yy)*xx, yy*xx, yy*(1-xx))))        # corners NW NE SE SW
-    grain = lambda k: np.random.default_rng(k).random((8, 8))
-    deep, dark, glint, stone, shade, light, dirt, dirt2, dirt3 = COL['water'], COL['water2'], COL['glint'], COL['stone'], COL['stone2'], COL['stone3'], COL['road'], COL['road2'], COL['road3']
-    for m in range(1, 16):
-        for v in ((0, 1) if m == 15 else (0,)):
-            f = field(m); n = grain(100+m+40*v); t = np.zeros((8, 8), int); water = f > .40; bank = (f > .15) & ~water
-            t[water] = np.where(n[water] < .30, dark, deep); t[(f > .40) & (f < .52) & (yy < .9)] = dark
-            t[bank] = np.where(n[bank] < .25, shade, np.where(n[bank] < .75, stone, light)); t[(f > .34) & (f <= .40)] = shade
-            if m == 15: t[n > .965] = glint
-            T['river', m, v] = t; u = t.copy(); u[water & (grain(500+m) < .55)] = COL['sea']; u[water & (grain(700+m) < .16)] = COL['sea2']; T['mouth', m, v] = u
-        f = field(m); n = grain(300+m); t = np.zeros((8, 8), int); on = f+.22*(n-.5) > .44
-        t[on] = np.where(n[on] < .33, dirt2, np.where(n[on] < .9, dirt, dirt3)); T['road', m, 0] = t
-    return T
 COL = dict(water=6, water2=2, glint=14, stone=191, stone2=182, stone3=196, road=146, road2=149, road3=153, sea=0, sea2=0)      # indices of the world's own art
-BRIDGES = {}                                                                                    # filled from the map: the native bridge cell each way
 
 # --- the ground -----------------------------------------------------------------------------------------------------------------------------
 def fill(name, cls, wet, road, place, pits, seed=3):
@@ -138,9 +120,12 @@ def joins(st):
     """what each join costs: nothing where the game's own maps have it, little where the drawing runs on, much where it breaks"""
     d = lambda a, b: np.sqrt(np.maximum((a*a).sum(1)[:, None]+(b*b).sum(1)[None]-2*a@b.T, 0)/a.shape[1])
     rgb = st.art(B.TERRAIN); k = len(rgb); e = {q: rgb[sl].reshape(k, -1).astype(np.float32) for q, sl in (('l', np.s_[:, :, :1]), ('r', np.s_[:, :, -1:]), ('t', np.s_[:, :1]), ('b', np.s_[:, -1:]))}
-    out = []
-    for a, b, have in (('r', 'l', st.h), ('b', 't', st.v)):
-        c = np.minimum(70, 2+420*np.maximum(d(e[a], e[b])-.10, 0)).astype(np.float32); c[have] = 0; out.append(c)
+    from coast import NativeModel
+    own = NativeModel(B.TERRAIN, 1); n = len(own.lo); wood = {'l': (st.cat[:, :, 0] == B.F), 'r': (st.cat[:, :, -1] == B.F), 't': (st.cat[:, 0] == B.F), 'b': (st.cat[:, -1] == B.F)}; out = []
+    low = ~np.isin(st.cat, (B.F, B.M)).any((1, 2))
+    for a, b, have, ours in (('r', 'l', own.h, st.h), ('b', 't', own.v, st.v)):                                    # only the original map's own joins are free: ours had bad ones among them
+        f = d(e[a], e[b]); c = np.minimum(70, 2+420*np.maximum(f-.10, 0)).astype(np.float32); c[:n, :n][have] = 0; c[ours & low[:, None] & low[None]] = 0                  # (the beaches were joined with care: those stay)
+        p, q = wood[a].mean(1), wood[b].mean(1); cut = (np.abs(p[:, None]-q[None]) > .6) & (f > .12); c[cut] = np.maximum(c[cut], 45); out.append(c)      # and a wood never ends in a straight cut
     return out
 
 def W_sand(st):
@@ -150,10 +135,6 @@ def W_sand(st):
         st.sandy = ((r_ > .85) & (g_ > .8) & (b_ < .72)).mean((1, 2))
     return st.sandy
 
-def mouth_cells(cls, cells):
-    """river cells on the very shore: they keep the shore's own drawing, and the river is cut through it (their tiles are painted whole)"""
-    land = ~np.isin(cls, (OCEAN, SHALLOWS)); near = binary_dilation(~land, np.ones((3, 3))) & land; return {q for q in cells if near[q]}, {q for q in cells if not land[q]}
-
 def ground(name, w, st, joins, cls, want, way, frozen, seed=1):
     """solve the cells that change, and every cell whose art did not join its neighbour's, again from native stacks"""
     K = len(st.lo); sandy = W_sand(st); x0, z0, x1, z1 = N.BOX[name]; h, wd = want.shape; key = {(int(a), int(b)): i for i, (a, b) in enumerate(zip(st.lo, st.up))}
@@ -162,7 +143,8 @@ def ground(name, w, st, joins, cls, want, way, frozen, seed=1):
     far = distance_transform_edt(land) > 4; litter = (sandy[cur] > .03) & far & (want == GRASS)                              # scraps of old road
     dry = (st.up[cur] & 0xffff) == (EMPTY_UP & 0xffff); dry &= np.isin(st.cat[cur], (B.G, B.S)).all((2, 3)) & (want == cls)       # ground a road can simply lie on
     puddle = (st.cat[cur] == B.W).any((2, 3)) & (distance_transform_edt(land) > 2.5)
-    act = (litter | puddle | binary_dilation(want != cls, np.ones((3, 3))) | (bad & inner) | (way & ~dry)) & land & ~frozen; shore = np.zeros_like(act); act &= inner; way = way & inner; act[[0, -1]] = act[:, [0, -1]] = False
+    act = (litter | puddle | binary_dilation(want != cls, np.ones((3, 3))) | (bad & inner) | (way & ~dry)) & land & ~frozen; shore = np.zeros_like(act); act &= inner; sand = (st.cat[cur] == B.S).any((2, 3)) & (distance_transform_edt(land) <= 4.5); ids, _ = label(sand, np.ones((3, 3))); frozen = frozen | sand & (np.bincount(ids.ravel())[ids] >= 14) & ~binary_dilation(np.isin(cls, (RIVER, BRIDGE, PATH, LAKE)), np.ones((3, 3))); act &= ~frozen; way = way & inner;      # a beach stays as it was drawn
+    act[[0, -1]] = act[:, [0, -1]] = False
     kinds = {GRASS: B.G, SAND: B.S, BEACH: B.S, PATH: B.G, DIRT: B.G, FOREST: B.F, MOUNTAIN: B.M, SNOW: B.G, BRIDGE: B.G, OCEAN: B.W, SHALLOWS: B.W, RIVER: B.G, LAKE: B.G}
     cat = np.vectorize(kinds.get)(want); fine = np.repeat(np.repeat(cat, 8, 0), 8, 1); soft = np.stack([gaussian_filter((fine == k).astype(np.float32), 2.6) for k in range(5)], -1)+.02*np.random.default_rng(seed).random((h*8, wd*8, 5)); fine = soft.argmax(-1); P4 = fine.reshape(h, 8, wd, 8).transpose(0, 2, 1, 3).reshape(h, wd, 64)
     onehot = np.eye(5, dtype=np.float32)[st.cat.reshape(K, 64)]; bare = (st.up & 0xffff) == (EMPTY_UP & 0xffff); inland_ok = ~(st.cat == B.W).any((1, 2))
@@ -203,16 +185,30 @@ def ground(name, w, st, joins, cls, want, way, frozen, seed=1):
     left = int((nh[best[:, :-1], best[:, 1:]] > 24)[inner[:, 1:] & inner[:, :-1]].sum()+(nv[best[:-1], best[1:]] > 24)[inner[1:] & inner[:-1]].sum())
     print(name, 'cells solved', len(zs), 'joins that jar', left); return w
 
-def cells_of(wet, road, bridges, mouth):
-    """for every cell the four tiles that lie on it, or a bridge"""
-    H, W = wet.shape; pad = lambda a: np.pad(a, 1)[1:, 1:]; q = {}
-    for name, m in (('road', road & ~np.isin(np.arange(H*W).reshape(H, W), [a*W+b for a, b in bridges])), ('river', wet)):
-        p = pad(m)                                                                              # tile (r, c) lies between points (r, c) and (r+1, c+1)
-        code = p[:-1, :-1]*1+p[:-1, 1:]*2+p[1:, 1:]*4+p[1:, :-1]*8
-        for r, c in zip(*np.nonzero(code)):
-            cell = (r//2, c//2)
-            if (cell[0]*2+1, cell[1]*2+1) in bridges: continue
-            old = q.setdefault(cell, {}).get((r % 2, c % 2)); assert old is None or name == 'river', ('road under water', r, c)
-            q[cell][r % 2, c % 2] = ('mouth' if name == 'river' and mouth[r, c] else name, int(code[r, c]), int(code[r, c] == 15 and name == 'river' and (r*7+c*3) % 4 == 0))
-    return q
-
+def install(name, w, drawn):
+    """write a land's rivers, roads, bridges and pools into the game: tiles, metatile rows, collision and words. drawn: q (cell -> quarter ->
+    (kind, corner code)), br (bridges), A (tile art), inside (how far inside the water each pixel is). A quarter without a tile keeps the shore's own."""
+    import nereth_tiles as T
+    from PIL import Image
+    met, ts = T.tables(); old = B.load(); x0, z0 = N.BOX[name][:2]; rows, slots, _ = T.free(met, ts); lines = (T.MAP/'collision.txt').read_text().splitlines(); col = [r.split() for r in lines if r.split()]
+    zero = next(t for t in met[EMPTY_UP].tolist() if not ts[t+256].any()); have = {(ts[t+256].tobytes(), ''.join(col[(t+256)//16*4+r][(t+256) % 16] for r in range(4))): t for t in range(256)}; n = {}; new = 0
+    for k, im in drawn['A'].items():
+        f = drawn['inside'][k]; mask = ''.join(''.join('f' if k[0] == 'river' and (f[r*2:r*2+2, c*2:c*2+2] > .3).mean() >= .5 else '0' for c in range(4)) for r in range(4)); key = (im.astype(np.uint8).tobytes(), mask)
+        if key not in have:
+            assert slots, 'no tile slot left'; t = slots.pop(0); have[key] = t; ts[t+256] = im; new += 1
+            for r in range(4): col[(t+256)//16*4+r][(t+256) % 16] = mask[r*4:r*4+4]
+        n[k] = have[key]
+    look = {tuple(v): i for i, v in list(enumerate(met.tolist()))[::-1]}; met = met.tolist(); added = 0
+    for (a, b), tl in drawn['q'].items():
+        q = list(met[w[1, z0+a, x0+b] & 0xffff])
+        for (i, j), k in tl.items(): q[i*2+j] = n[k]
+        if tuple(q) not in look: look[tuple(q)] = len(met); met.append(q); added += 1
+        w[1, z0+a, x0+b] = look[tuple(q)]
+    for (a, b), d in drawn['br'].items(): w[0, z0+a//2, x0+b//2], w[1, z0+a//2, x0+b//2] = {'across': (0x497, 0xeca), 'down': (0x23d, 0x491)}[d]
+    assert len(met) <= 8192
+    for k, s in enumerate('abcd'):
+        f = ROOT/T.ART/f'tiles_{s}.png'; im = Image.open(f); a = ts[k*128:k*128+128].reshape(8, 16, 8, 8).transpose(0, 2, 1, 3).reshape(64, 128); o = Image.fromarray(a.astype(np.uint8), 'P'); o.putpalette(im.getpalette())
+        if not np.array_equal(np.array(im), a): o.save(f)
+    j = iter(col); (T.MAP/'collision.txt').write_text('\n'.join(' '.join(next(j)) if r.split() else r for r in lines)+'\n')
+    (T.MAP/'metatiles.tsv').write_text('top_left:u8\ttop_right:u8\tbottom_left:u8\tbottom_right:u8\n'+''.join('\t'.join('0x%02x' % v for v in r)+'\n' for r in met)); B.save(w, old)
+    print(name, 'tiles', new, 'rows', added, 'cells', int((w != old).any(0).sum()))

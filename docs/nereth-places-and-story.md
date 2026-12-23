@@ -356,3 +356,9 @@ The author: "every theme you made starts the same" and "it gets repetitive". All
 - Port Veylan's lamp house had lost its east wing; it is back.
 - "The Hollow Lands have bridges and rivers that go nowhere." "Lack of roads and empty spaces which can be filled." True of every land but Varethia. `worldforge/nereth_ways.py` lays rivers from the hills to the sea, roads from place to place, a bridge only where they cross, and woods and hills in the bare parts. Drawn for the Hollow Lands; to be installed there, then Zealandia, the Drowned Reach, Namaris and the Obsidian Expanse. The pits are still square and want the same smoothing.
 - Bleakwatch: map draft (`bleakwatch.py`), icon draft (`sprites/bleakwatch_icon.py`), place on the map (6160, 2736).
+
+## Roads and rivers
+
+People found Varethia's roads too square and too neat. A road in Nereth is a path people wore down: it bends, its width changes and its edges
+are rough. Never right angles or long straight lines. Every river runs unbroken from the hills to the sea, every road joins two places, and a
+bridge stands only where a road crosses water. Drawn with `nereth_curves.py` and `nereth_ways.py`; one set of tiles serves every land.
