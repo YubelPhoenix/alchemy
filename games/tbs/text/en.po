@@ -74927,3 +74927,15 @@ msgstr "Nets, all the way down.{end_wait}"
 msgctxt "MsgVeylanLookout"
 msgid "14654"
 msgstr "The tide is out.{page_break}A long way off, a mast\nleans over the rocks.\nNothing moves.{end_wait}"
+
+msgctxt "MsgEldermereGuests"
+msgid "14655"
+msgstr "Someone's asleep down\nthere.{end_wait}"
+
+msgctxt "MsgEldermereSeed"
+msgid "14656"
+msgstr "Sacks of seed, right up to\nthe ceiling.{end_wait}"
+
+msgctxt "MsgEldermereCellar"
+msgid "14657"
+msgstr "An old bell, wrapped in a\nblanket.{end_wait}"

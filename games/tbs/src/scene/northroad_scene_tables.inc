@@ -355,7 +355,7 @@ static struct Trigger sNorthroadEldermereTriggers[] = {
 
 /* NorthroadEldermereIn01 (scene_gen eldermere: Map Factory map row 274) */
 static struct SceneEntrance sNorthroadEldermereIn01Entrances[] = {
-{ 1, CONDITION_ALWAYS, 88, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 128, 0, 174, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadEldermereIn01Exits[] = {
@@ -364,7 +364,7 @@ SCENE_EXIT(1, NorthroadEldermere, 2),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadEldermereIn01Actors[] = {
-    { SPRITE_OLD_WOMAN_WITH_CANE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(104), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_WOMAN_WITH_CANE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(88), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadEldermereIn01Triggers[] = {
@@ -375,7 +375,7 @@ static struct Trigger sNorthroadEldermereIn01Triggers[] = {
 
 /* NorthroadEldermereIn02 (scene_gen eldermere: Map Factory map row 275) */
 static struct SceneEntrance sNorthroadEldermereIn02Entrances[] = {
-{ 1, CONDITION_ALWAYS, 88, 0, 264, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 80, 0, 212, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadEldermereIn02Exits[] = {
@@ -384,7 +384,7 @@ SCENE_EXIT(1, NorthroadEldermere, 3),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadEldermereIn02Actors[] = {
-    { SPRITE_WOMAN_IN_PINK_APRON, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(104), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_PINK_APRON, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(128), PIXELS(0), PIXELS(72), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadEldermereIn02Triggers[] = {
@@ -395,7 +395,7 @@ static struct Trigger sNorthroadEldermereIn02Triggers[] = {
 
 /* NorthroadEldermereIn03 (scene_gen eldermere: Map Factory map row 276) */
 static struct SceneEntrance sNorthroadEldermereIn03Entrances[] = {
-{ 1, CONDITION_ALWAYS, 200, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 128, 0, 164, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadEldermereIn03Exits[] = {
@@ -404,7 +404,7 @@ SCENE_EXIT(1, NorthroadEldermere, 4),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadEldermereIn03Actors[] = {
-    { SPRITE_YOUNG_WOMAN_IN_GREEN, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(184), PIXELS(0), PIXELS(88), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_YOUNG_WOMAN_IN_GREEN, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(104), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadEldermereIn03Triggers[] = {
@@ -415,7 +415,7 @@ static struct Trigger sNorthroadEldermereIn03Triggers[] = {
 
 /* NorthroadEldermereIn04 (scene_gen eldermere: Map Factory map row 277) */
 static struct SceneEntrance sNorthroadEldermereIn04Entrances[] = {
-{ 1, CONDITION_ALWAYS, 72, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 168, 0, 258, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadEldermereIn04Exits[] = {
@@ -424,18 +424,19 @@ SCENE_EXIT(1, NorthroadEldermere, 5),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadEldermereIn04Actors[] = {
-    { SPRITE_MAN_WITH_DARK_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(88), PIXELS(0), PIXELS(120), FACING_EAST, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_MAN_WITH_DARK_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(248), PIXELS(0), PIXELS(110), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadEldermereIn04Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 20, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgEldermereGuests)) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkEldermereInn) },
     { TRIGGERS_END },
 };
 
 /* NorthroadEldermereIn05 (scene_gen eldermere: Map Factory map row 278) */
 static struct SceneEntrance sNorthroadEldermereIn05Entrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 190, 0, 148, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadEldermereIn05Exits[] = {
@@ -444,18 +445,19 @@ SCENE_EXIT(1, NorthroadEldermere, 6),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadEldermereIn05Actors[] = {
-    { SPRITE_STOUT_MAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(120), FACING_EAST, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_STOUT_MAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(216), PIXELS(0), PIXELS(92), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadEldermereIn05Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 20, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgEldermereSeed)) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkEldermereShop) },
     { TRIGGERS_END },
 };
 
 /* NorthroadEldermereIn06 (scene_gen eldermere: Map Factory map row 279) */
 static struct SceneEntrance sNorthroadEldermereIn06Entrances[] = {
-{ 1, CONDITION_ALWAYS, 88, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 96, 0, 212, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadEldermereIn06Exits[] = {
@@ -464,11 +466,12 @@ SCENE_EXIT(1, NorthroadEldermere, 7),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadEldermereIn06Actors[] = {
-    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(184), PIXELS(0), PIXELS(104), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(120), PIXELS(0), PIXELS(104), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadEldermereIn06Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), 20, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgEldermereCellar)) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereIn06) },
     { TRIGGERS_END },
 };

@@ -66,6 +66,10 @@ class Place:
         self.files = sheets(n)
         self.colours = np.array(Image.open(self.files[0]).convert('RGB').getdata())[:224].reshape(14, 16, 3)
 
+    def outside(self):
+        """What shows beyond the map."""
+        return self.metatiles[self.blank] if hasattr(self, 'blank') else (0, 0, 0, 0)
+
     def metatile(self, quarters):
         quarters = tuple(int(v) for v in quarters)
         if quarters not in self.metatiles:
@@ -96,7 +100,7 @@ class Place:
                 g[z][x][1:] = [int(self.event[z, x]), kind[int(self.shape[z, x])]]
         assert rows <= 128 and cols <= 128, (rows, cols)
         (out / 'map.txt').write_text('grid:128x128\tat:0,0\tfill:0:ff:0\n' + ''.join(' '.join('%x:%x:%x' % tuple(c) for c in r) + '\n' for r in g))
-        (out / 'metatiles.tsv').write_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16\n0x0\t0x0\t0x0\t0x0\n' + ''.join('\t'.join('0x%x' % v for v in self.metatiles[m]) + '\n' for m in used))
+        (out / 'metatiles.tsv').write_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16\n' + '\t'.join('0x%x' % v for v in self.outside()) + '\n' + ''.join('\t'.join('0x%x' % v for v in self.metatiles[m]) + '\n' for m in used))
         (out / 'shapes.tsv').write_text('shape:u8\theight0:u8\theight1:u8\theight2:u8\n' + ''.join('\t'.join(map(str, self.shapes[k])) + '\n' for k in kinds))
         self.write_source(out, folder, label, note, own_art, blend, anims)
         if own_art:

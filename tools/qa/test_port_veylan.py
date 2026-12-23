@@ -61,3 +61,21 @@ def test_no_sunbeams_below():
 def test_the_tower_can_be_climbed():
     assert all(f'SCENE_EXIT({n}, NorthroadVeylanPilotHome, {n})' in TABLES for n in range(2, 8))
     assert set(entrances('NorthroadVeylanPilotHome')) == set(range(1, 8))
+
+
+def test_eldermere_has_six_different_homes():
+    shapes = []
+    for n in range(1, 7):
+        room, g = f'NorthroadEldermereIn{n:02d}', cells(f'fab_eldermere_in{n:02d}')
+        s = (MAPS / f'fab_eldermere_in{n:02d}/map.s').read_text()
+        w, h = (int(v) // 2 for v in re.search(r'map_header 0, 0, (\d+), (\d+)', s).groups())
+        x, z = entrances(room)[1]
+        seen = reach(g, (x // 16, z // 16), w, h)
+        assert 1 in {g[Z][X][1] for X, Z in seen}, room
+        body = TABLES.split(f's{room}Actors[] = {{')[1].split('};')[0]
+        a, b = map(int, re.search(r'PIXELS\((\d+)\), PIXELS\(0\), PIXELS\((\d+)\)', body).groups())
+        assert any((a // 16 + i, b // 16 + j) in seen for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, 2))), room
+        shapes.append(tuple(tuple(c[0] for c in r[:w]) for r in g[:h]))
+        rows = (MAPS / f'fab_eldermere_in{n:02d}/metatiles.tsv').read_text().split('\n')[1:]
+        assert not [r for r in rows for v in r.split() if int(v, 16) >> 12 == 12], room
+    assert len(set(shapes)) == 6

@@ -728,6 +728,11 @@ Resource_DirectoryTable:
 	resource Field_FabVeylanRooms_TilesB, Field_FabVeylanRooms_TilesB
 	resource Field_FabVeylanRooms_TilesC, Field_FabVeylanRooms_TilesC
 	resource Field_FabVeylanRooms_TilesD, Field_FabVeylanRooms_TilesD
+	resource Field_FabCabinRooms_Palette, Field_FabCabinRooms_Palette
+	resource Field_FabCabinRooms_TilesA, Field_FabCabinRooms_TilesA
+	resource Field_FabCabinRooms_TilesB, Field_FabCabinRooms_TilesB
+	resource Field_FabCabinRooms_TilesC, Field_FabCabinRooms_TilesC
+	resource Field_FabCabinRooms_TilesD, Field_FabCabinRooms_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
