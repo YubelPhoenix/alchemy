@@ -173,7 +173,7 @@
     "06127": {
       "context": "MsgXianMartialArtsAreVeryPopularIn",
       "tsv": "Martial arts are\\na part of life\\nin Xian.{end_wait}",
-      "effective": "Martial arts keep us\\nsafe in Xian. No one\\ncan patrol every road.{end_wait}"
+      "effective": "Knowing how to fight keeps\\nus safe. Nobody can watch\\nevery road.{end_wait}"
     },
     "06774": {
       "context": "MsgKalayLamakanTrouble",
@@ -291,7 +291,7 @@
     "06045": {
       "context": "MsgFuchinTempleIWillTrainToBecomeA",
       "tsv": "I want to become\\na worthy monk.{page_break}But I hope wisdom\\ndoesn't demand\\nmy death.{end_wait}",
-      "effective": "I want to master Ki.\\nOne day I could teach\\nthe younger monks.{page_break}I wonder if they'll\\nlisten to me.{end_wait}"
+      "effective": "I want to master Ki. Maybe\\none day I could teach the\\nyounger monks.{page_break}I wonder if they'd listen\\nto me.{end_wait}"
     },
     "05721": {
       "context": "MsgImilTheyCameToOurVillageAnd",

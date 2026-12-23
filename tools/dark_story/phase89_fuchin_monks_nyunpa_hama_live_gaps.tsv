@@ -4,16 +4,16 @@
 06078	MsgXianExcellentIsaac	Well done, {actor_name:1}.{end_wait}
 06088	MsgXianCanReadMindsKnowCurious	I can read minds, you\nknow. Still curious\nabout what I know?{end_now}
 06089	MsgXianMonstersWaitInHidingWould	If one leapt out,\nwould you try to\nfight it?{end_now}
-06095	MsgFuchinTempleNowThatIHavePassedMy	That is what I can\nteach you. The rest\nyou must learn yourself.{page_break}Travel safely,\n{actor_name:1}.{end_wait}
-06099	MsgFuchinTempleOhIsaacWhatTookYouSo	So you've come back,\n{actor_name:1}.{page_break}Master Nyunpa no longer\nanswers when we call.{end_wait}
+06095	MsgFuchinTempleNowThatIHavePassedMy	That's all I can teach you.\nYou'll have to learn the\nrest yourself.{page_break}Travel safely, {actor_name:1}.{end_wait}
+06099	MsgFuchinTempleOhIsaacWhatTookYouSo	So you've come back,\n{actor_name:1}.{page_break}Master Nyunpa doesn't\nanswer when we call him\nanymore.{end_wait}
 06102	MsgXianNowHeTrulyBeyondWorlds	He gave up so much\nfor his discipline.{page_break}Do you think he\nfound peace?{end_now}
 06111	MsgXianIsaacAmCountingOnBring	I... need you, {actor_name:1}...{page_break}Bring peace back,\nif you can...{end_wait}
 06112	MsgXianDontTryHard	You don't have to try\nso hard. Still curious?{end_now}
-06684	MsgXianImTravelingAroundWorldSpread	I visit one village\nafter another.{page_break}People are more willing\nto listen than you'd think.{end_wait}
+06684	MsgXianImTravelingAroundWorldSpread	I go from one village to\nthe next.{page_break}People listen more than\nyou'd think.{end_wait}
 06685	MsgFuchinTempleSinceImHereIdLikeTo	I wanted to learn\nwhat Fuchin teaches.{page_break}Seems I have a lot\nof hard work ahead.{end_wait}
-06665	MsgFuchinTempleMasterHamaIsMeditatingAskingFor	Master Hama is\nmeditating and praying\nfor your safety.{end_wait}
-06666	MsgFuchinTempleTheFutureHoldsManyHardshipsBut	You will face many\nhard days ahead.\nDo not lose heart.{end_wait}
+06665	MsgFuchinTempleMasterHamaIsMeditatingAskingFor	Master Hama's meditating.\nShe's praying for you.{end_wait}
+06666	MsgFuchinTempleTheFutureHoldsManyHardshipsBut	It's going to be hard for a\nwhile. Don't give up.{end_wait}
 06672	MsgFuchinTempleIDoNotThinkMasterHama	I don't think Master\nHama wants {actor_name:3}\nto leave...{end_wait}
-06673	MsgFuchinTempleICannotSeeYourFutureClearly	I cannot see your\nfuture clearly...{page_break}Perhaps because\nI care too much\nto look without fear.{end_wait}
-06250	MsgFuchinTempleFeizhiIKnowIKnowHow	Feizhi, I know\nyou're worried for Hsu.{page_break}But speak with Master Feh.\nHe needs to hear you.{end_wait}
-06262	MsgFuchinTempleFeizhiIKnowHowYouFeel	Feizhi, Master Feh\nis worried too.{page_break}Please don't shut him out.{end_wait}
+06673	MsgFuchinTempleICannotSeeYourFutureClearly	I can't see what happens to\nyou...{page_break}Maybe it's because I care\ntoo much. I get scared to\nlook.{end_wait}
+06250	MsgFuchinTempleFeizhiIKnowIKnowHow	Feizhi, I know you're\nworried about Hsu.{page_break}But talk to Master Feh. He\nneeds to hear it from you.{end_wait}
+06262	MsgFuchinTempleFeizhiIKnowHowYouFeel	Feizhi, Master Feh's\nworried, too.{page_break}Please talk to him.{end_wait}

@@ -18,7 +18,7 @@
 06501	MsgAlpineCrossingLamaTempleTheySayAPersonCanOvercome	Kung fu teaches the\nbody to endure.{page_break}The mind needs\ntraining of its own.{end_wait}
 06503	MsgAlpineCrossingLamaTempleISenseImpureThoughtsFromThe	He's thinking about\nfood again. Perhaps\nhe should eat first.{end_wait}
 06504	MsgAlpineCrossingLamaTempleChiIsButAFragmentOf	Chi is only one of\nMaster Hama's gifts.\nHer wisdom runs deeper.{end_wait}
-06505	MsgXianMasterHamaMeditatingPleaseExtremely	Master Hama is\nmeditating. Please\nspeak quietly.{end_wait}
+06505	MsgXianMasterHamaMeditatingPleaseExtremely	Master Hama's meditating.\nPlease keep your voice\ndown.{end_wait}
 06507	message	Do you believe she\nexpected us?{end_now}
 06508	message	But how did she know\nwe'd arrive today?{end_wait}
 06509	message	I don't believe her,\n{actor_name:1}. Why would\nshe say that?{end_wait}

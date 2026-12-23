@@ -1,7 +1,7 @@
 # Xian original dialogue and Ash Jenna testimony callback.
 06714	MsgXianSomethingWrongOnSilkRoad	Is Silk Road still unsafe?\nWhat about the Lamakan\nDesert?{end_now}
-06733	MsgXianInteriorsYouLoseStrengthInHeatUse	The desert takes your\nstrength. Keep enough\nsupplies for the return.{end_wait}
-06763	MsgXianInteriorsHsuWasTrappedUnderTheRocks	Hsu came back alive.\nWe feared the worst.{page_break}We owe Master Hama\na great deal.{end_wait}
+06733	MsgXianInteriorsYouLoseStrengthInHeatUse	The desert wears you out.\nKeep enough water for the\nway back.{end_wait}
+06763	MsgXianInteriorsHsuWasTrappedUnderTheRocks	Hsu came back alive. We\nthought we'd lost him.{page_break}We owe Master Hama a lot.{end_wait}
 06768	MsgXianInteriorsFeizhisAbilityToForeseeIsReal	Feizhi really did see it.\nI should have listened\nto her sooner.{end_wait}
 12731	MsgWeyardAshGateTestimonyIsaac	The man you hired spoke\nto the palace guards.\nThey know about the road.{end_wait}
 12732	MsgWeyardAshGateTestimonyReply	He was afraid of you. Now\nhe's afraid of them. That's\nall.{end_wait}
