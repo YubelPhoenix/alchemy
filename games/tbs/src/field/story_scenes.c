@@ -701,14 +701,17 @@ static const struct StoryLine sWitnessAside[] = {{V, 0, MSGNO(MsgWitnessShould)}
 static const struct StoryLine sKalayTold[] = {{K, 0, MSGNO(MsgKalayFerry)}, {K, 0, MSGNO(MsgKalayArguing)}, {G, 30, MSGNO(MsgKalayHer)}, {I, 30, MSGNO(MsgKalayThanks)}, LINES_END};
 static const struct StoryLine sKalayHid[] = {{K, 0, MSGNO(MsgKalayBack)}, {I, 30, MSGNO(MsgKalayHope)}, {K, 40, MSGNO(MsgKalayMine)}, LINES_END};
 
-/* His thought has just been shown. */
-void Sarah_WitnessRead(void) {
+/* End the spell inside its own event, or the friends would speak in thought bubbles. */
+static void Story_EndMindRead(void) {
   extern void FieldPsynergy_FinishMindRead(void);
   static void (*const finish)(void) = FieldPsynergy_FinishMindRead;
-  if (GameFlag_GetFar(FLAG_VAULT_WITNESS_READ)) return;
-  /* End the spell here, or the three of them would speak in thought bubbles. */
   finish();
   ((struct FieldEffectWork *)gFieldEffectWork)->fieldPsynergy = 0;
+}
+/* His thought has just been shown. */
+void Sarah_WitnessRead(void) {
+  if (GameFlag_GetFar(FLAG_VAULT_WITNESS_READ)) return;
+  Story_EndMindRead();
   Event_StartFar();
   Event_WaitFramesFar(30);
   Story_Play(sWitness);
@@ -907,4 +910,113 @@ void Ivan_TellHama(void) {
   }
   Actor_ArmCallbackFar(K, FACING_NORTH, 0);
   Event_EndFar();
+}
+
+/* ---- The lost boat. Port Veylan's grain boat broke up on Keel's End, and the one man pulled out is at Harbour Mercy, tying knots. Ivan hears
+ * what he hears; a lamp in a window at Port Veylan says whose son he is. What Ivan tells her is the player's to say. ---- */
+#undef K
+#define K ACTOR_QUAY_MOTHER
+#define W ACTOR_MERCY_WIL
+#define N ACTOR_MERCY_MOTHER
+static const struct StoryLine sLampAsked[] = {{I, 40, MSGNO(MsgLampAsk)}, {V, 50, MSGNO(MsgLampAsked)}, LINES_END};
+static const struct StoryLine sLampStayed[] = {{G, 40, MSGNO(MsgLampWhite)}, {V, 20, MSGNO(MsgLampStay)}, LINES_END};
+static const struct StoryLine sLampHeard[] = {{V, 0, MSGNO(MsgLampWater)}, {V, 40, MSGNO(MsgLampLook)}, {G, 20, MSGNO(MsgLampLighting)}, LINES_END};
+static const struct StoryLine sLampTell[] = {{V, 0, MSGNO(MsgLampWho)}, {K, 20, MSGNO(MsgLampWil)}, {V, 30, MSGNO(MsgLampAlive)}, {K, 80, MSGNO(MsgLampSayAgain)}, {V, 0, MSGNO(MsgLampWhere)}, {K, 30, MSGNO(MsgLampJoss)}, LINES_END};
+static const struct StoryLine sLampAll[] = {{V, 30, MSGNO(MsgLampHand)}, {K, 80, MSGNO(MsgLampMyBoy)}, LINES_END};
+static const struct StoryLine sLampNotAll[] = {{V, 30, MSGNO(MsgLampHis)}, {K, 60, MSGNO(MsgLampBad)}, LINES_END};
+static const struct StoryLine sLampTogetherAll[] = {{N, 0, MSGNO(MsgLampTold)}, {W, 20, MSGNO(MsgLampNod)}, LINES_END};
+static const struct StoryLine sLampTogetherNot[] = {{W, 0, MSGNO(MsgLampLastNight)}, {N, 20, MSGNO(MsgLampFace)}, LINES_END};
+static const struct StoryLine sLampThanks[] = {{W, 30, MSGNO(MsgLampHeardMe)}, {V, 20, MSGNO(MsgLampSorry)}, {W, 30, MSGNO(MsgLampListening)}, {N, 20, MSGNO(MsgLampSister)}, LINES_END};
+
+/* The other three step out beside Isaac, or go back to him. */
+static void Lamp_Friends(const s16 (*at)[2], s32 toward) {
+  s32 i;
+  for (i = 0; i < 3; i++) {
+    struct Actor *leader = Actor_GetByIdFar(I);
+    if (at) {
+      Actor_SetHorizontalPositionWithTerrainFar(G + i, leader->x.fixed, leader->z.fixed);
+      Story_Walk(G + i, at[i][0], at[i][1]);
+      Actor_SetAngleTowardFar(G + i, toward, 0);
+    } else {
+      Story_Walk(G + i, leader->x.part.pixel, leader->z.part.pixel);
+      Story_Place(G + i, 0, 0);
+    }
+  }
+}
+static const s16 sAtMercy[3][2] = {{224, 332}, {208, 300}, {232, 308}};
+static const s16 sAtTheQuay[3][2] = {{160, 124}, {120, 110}, {142, 136}};
+static void Lamp_Give(s32 who) {
+  if (GameFlag_GetFar(FLAG_LAMP_REWARDED)) return;
+  Story_Speak(who, MsgLampFist, 0);
+  if (PartyInventory_GiveItemFar(ITEM_PSY_CRYSTAL, 0) == -1) Story_Speak(who, MsgLampFull, 0);
+  else GameFlag_SetFar(FLAG_LAMP_REWARDED);
+}
+void Lamp_WilRead(void) {
+  if (GameFlag_GetFar(FLAG_LAMP_SON_HEARD)) return;
+  Story_EndMindRead();
+  Event_StartFar();
+  Lamp_Friends(sAtMercy, W);
+  Actor_SetAngleTowardFar(I, V, 20);
+  Story_Play(GameFlag_GetFar(FLAG_IVAN_FEAR_ASK) ? sLampAsked : sLampStayed);
+  Event_WaitFramesFar(GameFlag_GetFar(FLAG_IVAN_FEAR_ASK) ? 20 : 120);
+  Story_Play(sLampHeard);
+  GameFlag_SetFar(FLAG_LAMP_SON_HEARD);
+  Lamp_Friends(0, 0);
+  Event_EndFar();
+}
+/* Talking to either of them at Harbour Mercy. */
+void Lamp_TalkToWil(void) {
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_LAMP_SON_HOME)) {
+    Story_Speak(W, MsgLampName, 0);
+  } else if (GameFlag_GetFar(FLAG_LAMP_MOTHER_AWAY) && Actor_GetByIdFar(N)) {
+    Lamp_Friends(sAtMercy, W);
+    Actor_SetAngleTowardFar(W, N, 0);
+    Actor_SetAngleTowardFar(N, W, 20);
+    Story_Play(GameFlag_GetFar(FLAG_LAMP_MOTHER_ALL) ? sLampTogetherAll : sLampTogetherNot);
+    Actor_SetAngleTowardFar(W, V, 20);
+    Story_Play(sLampThanks);
+    Lamp_Give(N);
+    if (GameFlag_GetFar(FLAG_IVAN_FEAR_ASK)) Story_Speak(I, MsgLampStill, 0);
+    Event_WaitFramesFar(40);
+    Story_Speak(V, MsgLampQuieter, 0);
+    GameFlag_SetFar(FLAG_LAMP_SON_HOME);
+    GameFlag_ClearFar(FLAG_LAMP_MOTHER_AWAY);
+    Lamp_Friends(0, 0);
+  } else {
+    FieldMessage_ShowFar(MsgLampKnots, 1);
+    Story_Speak(M, MsgLampMia, 0);
+  }
+  Event_EndFar();
+}
+s32 Lamp_AtTheQuay(void) {
+  if (!GameFlag_GetFar(FLAG_LAMP_SON_HEARD)) return 0;
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_LAMP_SON_HOME)) {
+    Story_Speak(K, MsgLampOut, 0);
+    Lamp_Give(K);
+  } else if (GameFlag_GetFar(FLAG_LAMP_MOTHER_TOLD)) {
+    Story_Speak(K, MsgLampBread, 0);
+  } else {
+    Story_Walk(I, 142, 110);
+    Lamp_Friends(sAtTheQuay, K);
+    Actor_SetAngleTowardFar(I, K, 0);
+    Actor_SetAngleTowardFar(K, V, 20);
+    Story_Play(sLampTell);
+    Actor_SetAngleTowardFar(V, I, 20);
+    if (Story_Ask(V, MsgLampRest)) {
+      Actor_SetAngleTowardFar(V, K, 30);
+      Story_Play(sLampAll);
+      GameFlag_SetFar(FLAG_LAMP_MOTHER_ALL);
+    } else {
+      Actor_SetAngleTowardFar(V, K, 30);
+      Story_Play(sLampNotAll);
+    }
+    Story_Speak(K, MsgLampBread, 0);
+    GameFlag_SetFar(FLAG_LAMP_MOTHER_TOLD);
+    GameFlag_SetFar(FLAG_LAMP_MOTHER_AWAY);
+    Lamp_Friends(0, 0);
+  }
+  Event_EndFar();
+  return 1;
 }

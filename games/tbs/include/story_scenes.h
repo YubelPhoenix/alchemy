@@ -55,6 +55,12 @@ void Sarah_ReportsInKalay(void);
 /* Lama Temple, Hama's room, once Hsu is safe. */
 void Ivan_TellHama(void);
 
+/* The lost boat: the nameless man at Harbour Mercy, and the woman with the lamp in Port Veylan. */
+enum { ACTOR_MERCY_WIL = 12, ACTOR_MERCY_MOTHER, ACTOR_QUAY_MOTHER = 8, ACTOR_QUAY_WIL };
+void Lamp_TalkToWil(void);
+void Lamp_WilRead(void);
+s32 Lamp_AtTheQuay(void); /* whether she had something to say of him */
+
 /* Lamakan Desert: two Mias come out of the haze. */
 enum { ACTOR_TWIN_KEGARE = 14 };
 void Twin_Arrange(void); /* before the room's actors are made */

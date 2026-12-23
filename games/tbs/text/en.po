@@ -73692,7 +73692,7 @@ msgstr "Herbs, rope and a few odd\nthings. Ships brought more\nonce.{page_break}
 
 msgctxt "MsgMercySailor"
 msgid "14032"
-msgstr "Keel's End lies south-west\nof here. A ship broke her\nback on it.{page_break}One man still sits by the\nwreck. He won't come away.{end_wait}"
+msgstr "A ship broke her back on\nKeel's End, west of here.{page_break}We pulled one man out. He\nhasn't told us his name.{end_wait}"
 
 msgctxt "MsgMercyChild"
 msgid "14033"
@@ -75121,3 +75121,159 @@ msgstr "Good. Go on, then, all of\nyou. And watch over each\nother.{end_wait}"
 msgctxt "MsgFearMonk"
 msgid "14389"
 msgstr "Master Hama hasn't gone\nback to her prayers.{page_break}I think she is waiting for\nsomeone.{end_wait}"
+
+msgctxt "MsgLampKnots"
+msgid "14390"
+msgstr "He ties a knot in a bit of\nrope. He unties it.\nHe ties it again.{end_wait}"
+
+msgctxt "MsgLampMia"
+msgid "14391"
+msgstr "He isn't hurt. Not anywhere\nI can reach.{end_wait}"
+
+msgctxt "MsgLampThought"
+msgid "14392"
+msgstr "Look for the lamp. She said\nshe'd leave it lit.{page_break}Joss had my hand. The water\nwas so cold.{page_break}I let go. I let go.\nI let go.{end_wait}"
+
+msgctxt "MsgLampAsk"
+msgid "14393"
+msgstr "{actor_name:3}. What did you hear?{end_wait}"
+
+msgctxt "MsgLampAsked"
+msgid "14394"
+msgstr "...You asked.{end_wait}"
+
+msgctxt "MsgLampWhite"
+msgid "14395"
+msgstr "{actor_name:3}? You've gone white.{end_wait}"
+
+msgctxt "MsgLampStay"
+msgid "14396"
+msgstr "Don't say anything.\nJust stay there a minute.{end_wait}"
+
+msgctxt "MsgLampWater"
+msgid "14397"
+msgstr "There was another man in\nthe water. He had him by\nthe hand.{page_break}He couldn't hold on.{end_wait}"
+
+msgctxt "MsgLampLook"
+msgid "14398"
+msgstr "He's looking for a lamp.\nSomeone promised to leave\nit lit for him.{end_wait}"
+
+msgctxt "MsgLampLighting"
+msgid "14399"
+msgstr "Then somebody's still\nlighting it.{end_wait}"
+
+msgctxt "MsgLampWho"
+msgid "14400"
+msgstr "That lamp in your window.\nWho is it for?{end_wait}"
+
+msgctxt "MsgLampWil"
+msgid "14401"
+msgstr "My son. Wil. He went out on\nthe grain boat.{end_wait}"
+
+msgctxt "MsgLampAlive"
+msgid "14402"
+msgstr "He's alive.{end_wait}"
+
+msgctxt "MsgLampSayAgain"
+msgid "14403"
+msgstr "...Say it again.{end_wait}"
+
+msgctxt "MsgLampWhere"
+msgid "14404"
+msgstr "He's at Harbour Mercy. He\ncan't say his name. But he\nremembers your lamp.{end_wait}"
+
+msgctxt "MsgLampJoss"
+msgid "14405"
+msgstr "And Joss? They went out\ntogether.{page_break}They've been friends since\nthey could walk.{end_wait}"
+
+msgctxt "MsgLampRest"
+msgid "14406"
+msgstr "{actor_name:1}... Do I tell her the\nrest?{end_now}"
+
+msgctxt "MsgLampHand"
+msgid "14407"
+msgstr "Wil had him by the hand, in\nthe water. He couldn't hold\non.{end_wait}"
+
+msgctxt "MsgLampMyBoy"
+msgid "14408"
+msgstr "...Oh, my boy.{page_break}Then he won't have to tell\nme. I'll tell him I know.{end_wait}"
+
+msgctxt "MsgLampHis"
+msgid "14409"
+msgstr "That's for Wil to say, I\nthink. When he can.{end_wait}"
+
+msgctxt "MsgLampBad"
+msgid "14410"
+msgstr "...Then it's bad.{page_break}I won't ask him. I'll just\nbe there when he says it.{end_wait}"
+
+msgctxt "MsgLampBread"
+msgid "14411"
+msgstr "There's a boat going over\ntonight. I'm packing bread.\nHe's always hungry.{end_wait}"
+
+msgctxt "MsgLampTold"
+msgid "14412"
+msgstr "I told him I knew, before\nhe had to open his mouth.{end_wait}"
+
+msgctxt "MsgLampNod"
+msgid "14413"
+msgstr "She said it for me.\nAll I had to do was nod.{end_wait}"
+
+msgctxt "MsgLampLastNight"
+msgid "14414"
+msgstr "I told her last night.\nAbout Joss.{end_wait}"
+
+msgctxt "MsgLampFace"
+msgid "14415"
+msgstr "I held the lamp up, so he\ncould see my face.{end_wait}"
+
+msgctxt "MsgLampHeardMe"
+msgid "14416"
+msgstr "You're the one who\nheard me.{end_wait}"
+
+msgctxt "MsgLampSorry"
+msgid "14417"
+msgstr "I'm sorry. I should have\nasked you first.{end_wait}"
+
+msgctxt "MsgLampListening"
+msgid "14418"
+msgstr "Nobody else was listening.{end_wait}"
+
+msgctxt "MsgLampSister"
+msgid "14419"
+msgstr "Joss had a sister. We'll go\nto her first. Then home.{end_wait}"
+
+msgctxt "MsgLampFist"
+msgid "14420"
+msgstr "He had this in his fist\nwhen they pulled him out.\nHe wants you to have it.{end_wait}"
+
+msgctxt "MsgLampFull"
+msgid "14421"
+msgstr "Your hands are full. I'll\nkeep it at home for you.{end_wait}"
+
+msgctxt "MsgLampStill"
+msgid "14422"
+msgstr "Do you still hear it?{end_wait}"
+
+msgctxt "MsgLampQuieter"
+msgid "14423"
+msgstr "...It's quieter now.{end_wait}"
+
+msgctxt "MsgLampName"
+msgid "14424"
+msgstr "Wil. My name is Wil.{end_wait}"
+
+msgctxt "MsgLampOut"
+msgid "14425"
+msgstr "He sleeps through now. Last\nnight the lamp went out.{page_break}First time since he sailed.{end_wait}"
+
+msgctxt "MsgLampKnotsHome"
+msgid "14426"
+msgstr "I still tie the knots. But\nI get to the end now.{end_wait}"
+
+msgctxt "MsgLampMotherMind"
+msgid "14427"
+msgstr "Wil. Wil. I can say it out\nloud again.{end_wait}"
+
+msgctxt "MsgLampSailorAfter"
+msgid "14428"
+msgstr "That lad's mother came over\nin a fishing boat. She\nstood up the whole way.{end_wait}"

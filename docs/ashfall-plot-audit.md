@@ -73,7 +73,8 @@ No new land, town or dungeon until these are done, in this order. Tick them here
 - [ ] Garet and Ivan: a fear, a choice and a loss of their own; Vale to Vault, Lama Temple, Altmiller, Lunpa
 - [ ] Fewer, clearer errands in Kalay, the docks and Suhalla; Sarah and Kegare sharpened
 - [x] Hollow Roots: removed (author, 22 December 2026)
-- [ ] Port Veylan, Harbour Mercy, Sepulcher, Forbidden Sanctum, Northern Waystation, Forsaken Parish
+- [x] Port Veylan and Harbour Mercy: the lost boat (R664)
+- [ ] Sepulcher, Forbidden Sanctum, Northern Waystation, Forsaken Parish
 - [ ] Umbral Rift played through; bosses fought by a party of the right level
 
 ## What a scene must do (22 December 2026)

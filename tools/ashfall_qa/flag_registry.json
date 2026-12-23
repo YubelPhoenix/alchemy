@@ -2116,6 +2116,36 @@
    "name": "FLAG_IVAN_FEAR_ASK",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc30": {
+   "name": "FLAG_LAMP_SON_HEARD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc31": {
+   "name": "FLAG_LAMP_MOTHER_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc32": {
+   "name": "FLAG_LAMP_MOTHER_ALL",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc33": {
+   "name": "FLAG_LAMP_MOTHER_AWAY",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc34": {
+   "name": "FLAG_LAMP_SON_HOME",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc35": {
+   "name": "FLAG_LAMP_REWARDED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

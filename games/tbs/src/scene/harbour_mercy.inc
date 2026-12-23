@@ -19,8 +19,19 @@ static void Mercy_TalkSailor(void) {
       !GameFlag_Get(FLAG_VEYLAN_DISPATCH_RECEIVED)) {
     Mercy_Say(MERCY_SAILOR, MsgVeylanDispatchMainland);
     GameFlag_Set(FLAG_VEYLAN_DISPATCH_RECEIVED);
-  } else Mercy_Say(MERCY_SAILOR, MsgMercySailor);
+  } else Mercy_Say(MERCY_SAILOR, GameFlag_Get(FLAG_LAMP_MOTHER_TOLD) ? MsgLampSailorAfter : MsgMercySailor);
   Event_End();
+}
+/* The man from the wreck: he watches the water and ties his knots. */
+static void Mercy_TalkWil(void) {
+  STORY_CALL(Lamp_TalkToWil, (void))() STORY_CALL_END;
+}
+static void Mercy_ReadWil(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_LAMP_MOTHER_TOLD) ? MsgLampName : MsgLampThought);
+  Event_ShowMessageAndWait(ACTOR_MERCY_WIL, 0);
+  Event_End();
+  if (!GameFlag_Get(FLAG_LAMP_MOTHER_TOLD)) STORY_CALL(Lamp_WilRead, (void))() STORY_CALL_END;
 }
 static void Mercy_OfferMedicine(void) {
   if (!GameFlag_Get(FLAG_VEYLAN_DISPATCH_REWARDED) ||
@@ -64,6 +75,11 @@ static const struct ActorTemplate sHarbourMercyActors[] = {
     MERCY_PERSON(SPRITE_WOMAN_IN_GREEN_APRON, 104, 232, FACING_SOUTH),
     MERCY_PERSON(SPRITE_OLD_MAN_IN_BLUE_CAP, 56, 136, FACING_WEST),
     MERCY_PERSON(SPRITE_GIRL_WITH_PIGTAILS, 200, 168, FACING_SOUTH),
+    {SPRITE_YOUNG_MAN_WITH_BROWN_HAIR, FLAG_LAMP_SON_HOME, MOVEMENT_TYPE_STAND, PIXELS(184), 0, PIXELS(316), FACING_WEST, TALK_FACING_KEEP, 0},
+    {SPRITE_WOMAN_WITH_PONYTAIL, IF_FLAG_SET(FLAG_LAMP_MOTHER_AWAY), MOVEMENT_TYPE_STAND, PIXELS(184), 0, PIXELS(294), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
+    {ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
+    {ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 static const struct Trigger sHarbourMercyTriggers[] = {
@@ -71,6 +87,9 @@ static const struct Trigger sHarbourMercyTriggers[] = {
     {TRIGGER_TALK, MERCY_HEALER, CONDITION_ALWAYS, EVENT(Mercy_TalkHealer)},
     {TRIGGER_TALK, MERCY_TRADER, CONDITION_ALWAYS, EVENT(Mercy_TalkTrader)},
     {TRIGGER_TALK, MERCY_SAILOR, CONDITION_ALWAYS, EVENT(Mercy_TalkSailor)},
+    {TRIGGER_TALK, ACTOR_MERCY_WIL, CONDITION_ALWAYS, EVENT(Mercy_TalkWil)},
+    {TRIGGER_TALK, ACTOR_MERCY_MOTHER, CONDITION_ALWAYS, EVENT(Mercy_TalkWil)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MERCY_WIL, CONDITION_ALWAYS, EVENT(Mercy_ReadWil)},
     {TRIGGER_TALK, MERCY_CHILD, CONDITION_ALWAYS, MSGNO(MsgMercyChild)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 50, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgMercyDoor))},
     {TRIGGERS_END},

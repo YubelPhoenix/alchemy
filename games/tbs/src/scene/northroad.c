@@ -433,6 +433,10 @@ static void Northroad_TalkVeylanResident(void) {
 /* An alternate, private delivery to the quay household. Same notice, no additional
  * reward or claim about the missing crew. A later pier conversation is a repeat. */
 static void Northroad_TalkVeylanQuayHome(void) {
+    {
+        static s32 (*const lamp)(void) = Lamp_AtTheQuay;
+        if (lamp()) return;
+    }
     Event_Start();
     if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED) ||
         !GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED)) {

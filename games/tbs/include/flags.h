@@ -3859,3 +3859,15 @@
 #define FLAG_IVAN_FEAR_TOLD 0xc2e
 /// Isaac promised to ask him what he hears.
 #define FLAG_IVAN_FEAR_ASK 0xc2f
+/// Harbour Mercy: Ivan heard what the nameless man hears.
+#define FLAG_LAMP_SON_HEARD 0xc30
+/// Port Veylan: the woman with the lamp knows her son lives.
+#define FLAG_LAMP_MOTHER_TOLD 0xc31
+/// She was told about Joss as well.
+#define FLAG_LAMP_MOTHER_ALL 0xc32
+/// She has gone over to Harbour Mercy.
+#define FLAG_LAMP_MOTHER_AWAY 0xc33
+/// Wil and his mother are home.
+#define FLAG_LAMP_SON_HOME 0xc34
+/// Wil's Psy Crystal was given.
+#define FLAG_LAMP_REWARDED 0xc35
