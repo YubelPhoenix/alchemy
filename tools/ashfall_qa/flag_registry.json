@@ -2106,6 +2106,16 @@
    "name": "FLAG_KEGARE_TWIN_WRONG",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc2e": {
+   "name": "FLAG_IVAN_FEAR_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc2f": {
+   "name": "FLAG_IVAN_FEAR_ASK",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

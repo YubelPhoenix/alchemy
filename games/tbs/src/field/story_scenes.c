@@ -865,3 +865,46 @@ void Twin_Recall(s32 kegare, s32 mia) {
     told++;
   }
 }
+
+/* ---- Lama Temple. Ivan would not press Hama for what she knows; if they go back to her she asks him instead. He heard a crime at Hammet's
+ * table as a child and said nothing. She never says who she is to him. ---- */
+#undef K
+#define K ACTOR_FIRST_PLACED /* Hama */
+static const struct StoryLine sFearOpen[] = {{K, 0, MSGNO(MsgFearCameBack)}, {V, 0, MSGNO(MsgFearWait)}, {K, 30, MSGNO(MsgFearWhat)}, {V, 60, MSGNO(MsgFearHearing)}, {V, 20, MSGNO(MsgFearGuest)}, {V, 40, MSGNO(MsgFearWine)}, {G, 50, MSGNO(MsgFearNever)}, {V, 0, MSGNO(MsgFearNoOne)}, {K, 20, MSGNO(MsgFearChild)}, {K, 30, MSGNO(MsgFearAgain)}, LINES_END};
+static const struct StoryLine sFearYes[] = {{I, 0, MSGNO(MsgFearEvery)}, {V, 40, MSGNO(MsgFearLot)}, LINES_END};
+static const struct StoryLine sFearNo[] = {{I, 20, MSGNO(MsgFearWords)}, {V, 40, MSGNO(MsgFearStay)}, LINES_END};
+
+void Ivan_TellHama(void) {
+  static const s16 at[4][2] = {{446, 500}, {500, 498}, {472, 492}, {522, 506}}; /* Isaac, Garet, Ivan, Mia */
+  s32 who;
+  Event_StartFar();
+  if (!GameFlag_GetFar(FLAG_HSU_RESCUED) || !GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_IVAN)) || !GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_MIA))) {
+    Story_Speak(K, MsgFuchinTempleTheFutureHoldsManyHardshipsBut, 0);
+    Event_EndFar();
+    return;
+  }
+  Actor_ArmCallbackFar(K, FACING_SOUTH, 0);
+  for (who = I; who <= M; who++) {
+    struct Actor *leader = Actor_GetByIdFar(I);
+    if (who != I) Actor_SetHorizontalPositionWithTerrainFar(who, leader->x.fixed, leader->z.fixed);
+    Story_Walk(who, at[who][0], at[who][1]);
+    Actor_SetAngleTowardFar(who, K, 0);
+  }
+  Event_WaitFramesFar(20);
+  Story_Play(sFearOpen);
+  Actor_SetAngleTowardFar(K, I, 20);
+  if (Story_Ask(K, MsgFearAsk)) {
+    GameFlag_SetFar(FLAG_IVAN_FEAR_ASK);
+    Story_Play(sFearYes);
+  } else Story_Play(sFearNo);
+  Actor_SetAnimationAndWaitFar(K, ANIM_NOD);
+  Story_Speak(K, MsgFearGo, 0);
+  GameFlag_SetFar(FLAG_IVAN_FEAR_TOLD);
+  for (who = G; who <= M; who++) {
+    struct Actor *leader = Actor_GetByIdFar(I);
+    Story_Walk(who, leader->x.part.pixel, leader->z.part.pixel);
+    Story_Place(who, 0, 0);
+  }
+  Actor_ArmCallbackFar(K, FACING_NORTH, 0);
+  Event_EndFar();
+}

@@ -65,6 +65,7 @@
 #include "event_layer.h"
 #include "engine_call.h"
 #include "scene_tables.h"
+#include "story_scenes.h"
 #include "battle.h"
 #include "debug.h"
 #include "field.h"
@@ -2968,6 +2969,12 @@ struct ActorTemplate gFuchinTempleActorTemplates[] = {
     { SCENE_TABLE_END },
 };
 
+/// Hama, until Ivan has told her what he fears; before Hsu is safe she only
+/// wishes them well.
+static void HamasRoom_TalkToHama(void) {
+  STORY_CALL(Ivan_TellHama, (void))() STORY_CALL_END;
+}
+
 struct ActorTemplate gFuchinTempleActorTemplatesFromLamaTemple[] = {
     { ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
@@ -3129,6 +3136,7 @@ struct Trigger gFuchinTempleTriggers[] = {
 struct Trigger gFuchinTempleTriggersFromLamaTemple[] = {
     { TRIGGER_EXIT, 4, CONDITION_ALWAYS, LACQUER_ROOMS_A_HAMAS_ROOM_TO_LAMA_TEMPLE },
     { TRIGGER_TALK, ACTOR_HAMAS_BOY_MONK, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleMasterHamaIsMeditatingAskingFor) },
+    { TRIGGER_TALK, ACTOR_HAMA, FLAG_IVAN_FEAR_TOLD, EVENT(HamasRoom_TalkToHama) },
     { TRIGGER_TALK, ACTOR_HAMA, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleTheFutureHoldsManyHardshipsBut) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_HAMAS_BOY_MONK, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleIDoNotThinkMasterHama) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_HAMA, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleICannotSeeYourFutureClearly) },

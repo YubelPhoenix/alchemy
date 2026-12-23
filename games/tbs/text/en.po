@@ -75053,3 +75053,71 @@ msgstr "He chose me once, {actor_name:4}.\nDid he ever tell you he\nwas sorry?{e
 msgctxt "MsgTwinLaterBag"
 msgid "14372"
 msgstr "He carried my bag out of\nthat desert.{page_break}I never had to ask twice.{end_wait}"
+
+msgctxt "MsgFearCameBack"
+msgid "14373"
+msgstr "You came back, {actor_name:3}.\nBut not to ask me.{end_wait}"
+
+msgctxt "MsgFearWait"
+msgid "14374"
+msgstr "You said there was more you\nwished you could explain.{page_break}I can wait.{end_wait}"
+
+msgctxt "MsgFearWhat"
+msgid "14375"
+msgstr "Then let me ask you.{page_break}What are you afraid of?{end_wait}"
+
+msgctxt "MsgFearHearing"
+msgid "14376"
+msgstr "...Hearing something I\ncan't stop hearing.{end_wait}"
+
+msgctxt "MsgFearGuest"
+msgid "14377"
+msgstr "There was a guest once, at\nMaster Hammet's table. He\nlaughed all evening.{page_break}He was going to burn a\nrival's shop that night. It\nwas all he thought about.{end_wait}"
+
+msgctxt "MsgFearWine"
+msgid "14378"
+msgstr "I was seven. I poured his\nwine, and I said nothing.{page_break}By morning the whole street\nwas gone.{end_wait}"
+
+msgctxt "MsgFearNever"
+msgid "14379"
+msgstr "...You never told us.{end_wait}"
+
+msgctxt "MsgFearNoOne"
+msgid "14380"
+msgstr "I've never told anyone.{end_wait}"
+
+msgctxt "MsgFearChild"
+msgid "14381"
+msgstr "You were a child, {actor_name:3}.\nNo one had taught you what\nto do with it.{end_wait}"
+
+msgctxt "MsgFearAgain"
+msgid "14382"
+msgstr "You will hear something\nlike it again, before your\nroad is done.{page_break}When you do, don't carry it\nby yourself.{end_wait}"
+
+msgctxt "MsgFearAsk"
+msgid "14383"
+msgstr "He won't ask for help.\nWill you ask him?{end_now}"
+
+msgctxt "MsgFearEvery"
+msgid "14384"
+msgstr "Every time.{end_wait}"
+
+msgctxt "MsgFearLot"
+msgid "14385"
+msgstr "...That's a lot of asking,\n{actor_name:1}.{end_wait}"
+
+msgctxt "MsgFearWords"
+msgid "14386"
+msgstr "I wouldn't know what to\nsay.{end_wait}"
+
+msgctxt "MsgFearStay"
+msgid "14387"
+msgstr "You wouldn't have to say\nanything. Just stay there.{end_wait}"
+
+msgctxt "MsgFearGo"
+msgid "14388"
+msgstr "Good. Go on, then, all of\nyou. And watch over each\nother.{end_wait}"
+
+msgctxt "MsgFearMonk"
+msgid "14389"
+msgstr "Master Hama hasn't gone\nback to her prayers.{page_break}I think she is waiting for\nsomeone.{end_wait}"

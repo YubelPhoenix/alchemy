@@ -52,6 +52,9 @@ void Sarah_WitnessRead(void);
 void Sarah_AskInVault(void);
 void Sarah_ReportsInKalay(void);
 
+/* Lama Temple, Hama's room, once Hsu is safe. */
+void Ivan_TellHama(void);
+
 /* Lamakan Desert: two Mias come out of the haze. */
 enum { ACTOR_TWIN_KEGARE = 14 };
 void Twin_Arrange(void); /* before the room's actors are made */

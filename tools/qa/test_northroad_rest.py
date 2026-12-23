@@ -28,7 +28,7 @@ class NorthroadRest(unittest.TestCase):
     def test_price_and_sleep_host(self):
         source = (SRC / 'shop/shop/inn.c').read_text()
         header = (ROOT / 'games/tbs/include/unit/shop/shop.h').read_text()
-        inn_id = '\n'.join(re.search(r'^#define '+name+r' (\d+)', header, re.M).group(0) for name in ('INN_NORTHROAD_REFUGE','INN_VEILREST_REFUGE','INN_VEYLAN_LODGING'))
+        inn_id = '\n'.join(re.search(r'^#define '+name+r' (\d+)', header, re.M).group(0) for name in ('INN_NORTHROAD_REFUGE','INN_VEILREST_REFUGE','INN_VEYLAN_LODGING','INN_MOONLIGHT_VILLAGE','INN_ELDERMERE','INN_BLACKMERE'))
         prices = re.search(r'static const s8 sInnPricesPerGuest\[12\] = \{.*?\};', source, re.S).group(0)
         harness = r'''
 #include <assert.h>
@@ -161,7 +161,7 @@ int main(void) {
         self.assertIn('#define NORTHROAD_SHELTERED_GUEST (ACTOR_FIRST_PLACED + 1)',service)
         self.assertIn('if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeServiceActors;',overlay)
         actors = service.split('sNorthroadRefugeServiceActors[]')[1].split('};')[0]
-        self.assertLess(actors.index('SPRITE_WOMAN_IN_GREEN_DRESS'),actors.index('SPRITE_WOMAN_IN_GREEN_HEADSCARF'))
+        self.assertLess(actors.index('SPRITE_WOMAN_IN_GREEN_DRESS'),actors.index('SPRITE_WOMAN_IN_BLUE_DRESS'))
         self.assertIn('if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeServiceTriggers;',overlay)
         self.assertIn('return Northroad_GetGeneratedTriggers();',overlay)
         body=function(service,'static void Northroad_TalkHearthkeeper(')

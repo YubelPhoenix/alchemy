@@ -3855,3 +3855,7 @@
 #define FLAG_KEGARE_TWIN_SEEN 0xc2c
 /// He chose Kegare.
 #define FLAG_KEGARE_TWIN_WRONG 0xc2d
+/// Lama Temple: Ivan told Hama what he is afraid of.
+#define FLAG_IVAN_FEAR_TOLD 0xc2e
+/// Isaac promised to ask him what he hears.
+#define FLAG_IVAN_FEAR_ASK 0xc2f
