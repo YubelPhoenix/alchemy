@@ -72110,7 +72110,7 @@ msgstr "The western seal holds\nan order to open the\nthreshold.{end_wait}"
 
 msgctxt "MsgSepulcherRecordCourtFindings"
 msgid "13950"
-msgstr "This names the steward.\nThe captain's account\nand the tombs support it.{page_break}The second king was\nanother living man.\nNot the dead returned.{page_break}The court must hear\nthe steward himself.\nThis is not a verdict.{end_wait}"
+msgstr "This names the steward. The\ncaptain's account and the\ntombs support it.{page_break}The second king was another\nliving man. Not the dead\nreturned.{page_break}The court must hear the\nsteward herself. This is\nnot a verdict.{end_wait}"
 
 msgctxt "MsgSepulcherRecordCourtAgain"
 msgid "13951"
@@ -74786,7 +74786,7 @@ msgstr "Why did you open it?{end_wait}"
 
 msgctxt "MsgOrrinOrder"
 msgid "14619"
-msgstr "The steward sent an order.\nHe said the king was coming\nhome.{page_break}I'd just watched them bury\nhim.{end_wait}"
+msgstr "The steward sent an order.\nShe said the king was\ncoming home.{page_break}I'd just watched them\nbury him.{end_wait}"
 
 msgctxt "MsgOrrinStill"
 msgid "14620"
@@ -74814,7 +74814,7 @@ msgstr "Who told the steward to do\nit?{end_wait}"
 
 msgctxt "MsgOrrinWhite"
 msgid "14626"
-msgstr "I asked him once. He went\nwhite as a sheet.{page_break}He said never to ask him\nthat again.{end_wait}"
+msgstr "I asked her once. She went\nwhite as a sheet.{page_break}She said never to ask her\nthat again.{end_wait}"
 
 msgctxt "MsgOrrinAsk"
 msgid "14627"
@@ -75270,7 +75270,7 @@ msgstr "There's no name on your\npetition. Good.{page_break}They can come and as
 
 msgctxt "MsgVeyraAfter"
 msgid "14740"
-msgstr "The steward hasn't sent for\nme.{page_break}He knows where I am.{end_wait}"
+msgstr "The steward hasn't sent\nfor me.{page_break}She knows where I am.{end_wait}"
 
 msgctxt "MsgVeyraMind"
 msgid "14741"

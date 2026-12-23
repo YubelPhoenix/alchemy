@@ -87,7 +87,7 @@ winter; its lights are their stars. The lower world is already drawn with a roof
 surface icon are gone. A save that held the boat is set down safely east of Lalivero. The copy of Varethia's land in the surface sea is plain sea again (the author's
 decision, 22 December); the original drifting island beside it, where the ending is played, stays. Port Veylan's dispatch and medicine errands now go to Harbour Mercy, below.
 
-**The steward.** Varethia's court still means to hear the steward himself (13950). Keep his answer, and Vaelen's name, for later; do not close it in Varethia.
+**The steward.** Varethia's court still means to hear the steward herself (13950). She is a woman, human, and carries a sword (the author, 23 December). Keep her answer, and Vaelen's name, for later; do not close it in Varethia.
 
 **The Wraith.** Her Rift lines, the lake, the summit and "that day" agree. **Atropos** says she does not know how she arrived (11225): she must not learn it before the end.
 
@@ -193,7 +193,7 @@ author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still l
 - All four: `tools/ashfall_devkit/sprites/story_people/build.py`.
 
 ## Veyra (the author, 23 December)
-She is the crown's own sword in Varethia, sent after the party once they have found the steward's order. The author is glad to have new characters made where the story needs them. Her fight is finished (row 200); her scenes are still to be written and shown to the author. The steward himself stays offstage.
+She is the crown's own sword in Varethia, sent after the party once they have found the steward's order. The author is glad to have new characters made where the story needs them. Her fight is finished (row 200); her scenes are still to be written and shown to the author. The steward herself stays offstage.
 
 ### Veyra's scenes (shown to the author and built, 23 December; `Veyra_*` in src/field/story_scenes.c)
 She swore to the old king and carried his coffin. Then the king "came home", and she kept taking orders, because the alternative was to say it out loud. She is fair, tired and dangerous; not a villain. The impostor and the steward stay offstage. The author's rules hold: Isaac leads, plain voice.
@@ -236,7 +236,7 @@ The fight.
 **4. Afterwards, on guard at the hearing house.**
 - Miller named: The miller signed his own name. That's braver than anything I did.
 - Unsigned: There's no name on your petition. Good. They can come and ask me.
-- After the hearing: The steward hasn't sent for me. He knows where I am.
+- After the hearing: The steward hasn't sent for me. She knows where I am.
 - Mind Read: The king always asked about my mother. This one never has.
 - Once, with the old king's ring: He gave me this. I want it to go somewhere far away from here. (reward, to be chosen)
 
@@ -245,3 +245,12 @@ Done: the ten houses of Blackmere, Veilrest and the Parish (`house_rooms.py`); t
 The observatory's exterior is its own valley now (`observatory_land.py`).
 Alderwatch's seven rooms are done (`alderwatch_rooms.py`).
 To do, worst first: Nythera's access hall (59%), the Umbral Beacon (56%).
+
+### The steward (draft, 23 December; waiting for the author, nothing of it is in the game but her pronouns)
+She ran Varethia while the old king was dying. Vaelen told her the threshold could bring him home. She believed him, signed the order (13947), and a stranger
+walked out with the king's face. She knew the moment he spoke. Saying so would have meant saying what she had done, so she kept the kingdom running round him.
+- She is not cruel and not a fool. She is tired, exact, and has been frightened for a long time (14626).
+- Varethia: she stays offstage. When the court sends for her she has already gone, with her sword of office.
+- Later, in Namaris, the party finds her under Vaelen's protection. She fights because going back means standing up and saying it. Veyra swore to the same king.
+- After: she goes home and answers, and gives the party Vaelen's name. That is what the reveal in Namaris was waiting for.
+Her fight takes battle slot 421. Art: battleforge/creatures/steward.py (18 frames, from the Siren). Name undecided.
