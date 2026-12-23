@@ -345,3 +345,7 @@ Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working.
 
 All approved by the author. Veyra 39 and 49 (dark versions), Ash Jenna 57, Kegare 65, Jezera 66. They follow the fight, not the place (`AshfallWorlds_VillainMusic`). Vaelen (37, 47) and Maelis (38, 48) go in with their first scenes.
 Jezera took four tries: a strut (too slow, twice), a Spanish gallop ("too happy and cheerful for someone who looks down on others"), then the one that stayed: D minor, a stiff royal rhythm, a tune that only steps down. Arrogance is cold, not merry.
+
+### No two themes may begin alike (23 December)
+
+The author: "every theme you made starts the same" and "it gets repetitive". All battle themes had come off one template: four bars of bass riff and drums, then the tune. Now each has its own opening (`Song.reopen`), its own drum pattern and its own order of sections, and loops to after the opening. Check a new theme's first ten seconds against all the others before showing it.
