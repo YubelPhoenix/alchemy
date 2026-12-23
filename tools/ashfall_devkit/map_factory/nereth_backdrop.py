@@ -88,6 +88,32 @@ def deck():
     return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
 
 
+def view(h=112):
+    """Nereth from the foot of the Endless Stair: the moon that never sets, the sea with its road of light, and
+    Varethia's hills on the far side."""
+    sky = np.asarray(Image.open(TLA / 'dusk_clouds.png').convert('RGB')).astype(float)
+    rows, cols = np.mgrid[:h, :256]
+    out = np.resize(sky, (h, 256, 3))[:h] * (.54, .43, .74) + (0, 0, 8)
+    centre, face, shore = (150, 52), moon(), 85
+    away = np.hypot(cols + .5 - centre[0], rows + .5 - centre[1])
+    out += np.clip(1 - (away - MOON / 2) / 34, 0, 1)[..., None] ** 2 * (52, 34, 62)
+    radius = MOON / 2 - .5
+    for y, x in zip(*np.where(away < radius + .5)):
+        cover = min(1, radius + .5 - away[y, x]) * .88
+        out[y, x] = face[y - centre[1] + MOON // 2, x - centre[0] + MOON // 2] * cover + out[y, x] * (1 - cover)
+    hills = shore - 5 - 5 * np.sin(cols / 23.0 + 1) - 3 * np.sin(cols / 9.0) * (cols % 97 > 30)
+    out[(rows > hills) & (rows < shore)] = (38, 26, 66)
+    deep = np.clip((rows - shore) / (h - shore), 0, 1)
+    glint = np.random.default_rng(7).random((h, 256))
+    glint = np.repeat(glint[:, ::6], 6, 1)[:, :256]                # short level strokes, longer and rarer to the sides
+    glint = np.pad(glint, ((0, 0), (0, max(0, 256 - glint.shape[1]))), mode='edge')
+    road = np.clip(1.15 - abs(cols - centre[0]) / (9 + 30 * deep), 0, 1) * (rows % 2 == 0) * (glint > .3)
+    ripple = 9 * (np.sin(rows * 1.6 + np.sin(cols * .11) * 3) > .3)
+    sea = np.stack([62 + 14 * deep + ripple + 96 * road, 32 + 6 * deep + ripple + 74 * road, 124 - 18 * deep + ripple + 82 * road], -1)
+    out[rows >= shore] = sea[rows >= shore]
+    return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+
+
 def store(im, path):
     im = im.quantize(128, method=Image.Quantize.MEDIANCUT, kmeans=4, dither=Image.Dither.NONE)
     colours = (im.getpalette() + [0] * 384)[:384]

@@ -2226,6 +2226,21 @@
    "name": "FLAG_NELL_THANKED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc46": {
+   "name": "FLAG_STAIR_LAMP",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc47": {
+   "name": "FLAG_STAIR_TREMOR",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc48": {
+   "name": "FLAG_STAIR_WALKED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

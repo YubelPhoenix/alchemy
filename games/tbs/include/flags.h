@@ -3903,3 +3903,7 @@
 #define FLAG_NELL_ASKED 0xc44
 /// She has thanked them.
 #define FLAG_NELL_THANKED 0xc45
+/* The Endless Stair (scene/endless_stair.inc): the lamp, the tremor, and the whole way walked once. */
+#define FLAG_STAIR_LAMP 0xc46
+#define FLAG_STAIR_TREMOR 0xc47
+#define FLAG_STAIR_WALKED 0xc48

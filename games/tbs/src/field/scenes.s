@@ -343,6 +343,8 @@ gScenes:
 	scene LowerWorld, 0x55c, 0x02, 1, MapIndex_World
 @ Nereth's island stop; it shares LowerWorld's overlay.
 	scene HarbourMercy, 0x55c, 0x11, 2, 0x12a
+@ The way down from the Tunnel Ruins; it shares LowerWorld's overlay too.
+	scene EndlessStair, 0x55c, 0x35, 1, 0x12b
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

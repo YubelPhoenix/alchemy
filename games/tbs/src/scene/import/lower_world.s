@@ -22,4 +22,10 @@
 	.set import.Inn_CheckIn, 1
 	.set import.Shop_Run, 1
 	.set import.Actor_FaceActor, 1
+	.set import.Event_ShowMessageThenWait, 1
+	.set import.Portrait_CloseWindow, 1
+	.set import.Sound_PlaySong, 1
+	.set import.Event_WaitFrames, 1
+	.set import.Actor_WaitForMoveById, 1
+	.set import.Event_SetExitRequest, 1
 	.include "games/tbs/src/system/overlay.inc"

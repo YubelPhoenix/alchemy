@@ -752,6 +752,12 @@ Resource_DirectoryTable:
 	resource WreckerSprites, Monster_WreckerSprites
 	resource ReefbackSprites, Monster_ReefbackSprites
 	resource LampJellySprites, Monster_LampJellySprites
+	resource Field_FabEndlessStair, Field_FabEndlessStair
+	resource Field_FabEndlessStair_Palette, Field_FabEndlessStair_Palette
+	resource Field_FabEndlessStair_TilesA, Field_FabEndlessStair_TilesA
+	resource Field_FabEndlessStair_TilesB, Field_FabEndlessStair_TilesB
+	resource Field_FabEndlessStair_TilesC, Field_FabEndlessStair_TilesC
+	resource Field_FabEndlessStair_TilesD, Field_FabEndlessStair_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

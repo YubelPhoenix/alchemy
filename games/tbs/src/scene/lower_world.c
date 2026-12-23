@@ -34,7 +34,9 @@
 #include "unit/shop/shop.h"
 #include "item_ids.h"
 #include "text/msg_ids.h"
+#include "songs.h"
 #include "harbour_mercy.inc"
+#include "endless_stair.inc"
 
 #ifndef ABS
 #define ABS(v) ((v) < 0 ? -(v) : (v))
@@ -135,7 +137,7 @@ static const struct SceneEntrance sEntrances[] = {
 };
 static const u32 sExits[] = {
     SCENE_EXITS(LowerWorld),
-    SCENE_EXIT(LOWER_PASSAGE + 1, TunnelRuinsGreatStatue, TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD),
+    SCENE_EXIT(LOWER_PASSAGE + 1, EndlessStair, 2),
     SCENE_EXIT(LOWER_PORT_VEYLAN + 1, NorthroadPortVeylan, 1),
     SCENE_EXIT(LOWER_ELDERMERE + 1, NorthroadEldermere, 1),
     SCENE_EXIT(LOWER_CAER_VARETH + 1, NorthroadCaerVareth, 1),
@@ -197,6 +199,14 @@ s32 LowerWorld_Initialize(void) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     return 0;
   }
+  if (ENDLESS_STAIR_IS_HERE) {
+    GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+    Import_ActorSetAnimation(STAIR_CRACK, 3); /* open, as on the other side (SPRITE_VIOLET_CRACK) */
+    if (Actor_GetById(STAIR_CRACK)) Actor_GetById(STAIR_CRACK)->collisionFlags &= ~ACTOR_SOLID;
+    Stair_LightTask();
+    Task_Add(Stair_LightTask, TASK_PASS_FRAME);
+    return 0;
+  }
   sSettled = 0;
   sLight = 0xff;
   for (i = 0; i < 224; i++)
@@ -212,8 +222,8 @@ s32 LowerWorld_Initialize(void) {
   return 0;
 }
 
-const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : sEntrances; }
-const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : sExits; }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : sActors; }
-const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : sTriggers; }
+const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : sEntrances; }
+const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : sExits; }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : sActors; }
+const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : sTriggers; }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

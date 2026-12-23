@@ -75079,3 +75079,63 @@ msgstr "Reefback"
 msgctxt "MsgEnemyBelowLampJelly"
 msgid "14692"
 msgstr "Lamp Jelly"
+
+msgctxt "MsgStairName"
+msgid "14693"
+msgstr "The Endless Stair"
+
+msgctxt "MsgStairLamp"
+msgid "14694"
+msgstr "I can't see my own feet.\nGaret, light the lamp.{end_wait}"
+
+msgctxt "MsgStairLampGaret"
+msgid "14695"
+msgstr "Already lit. That's as\nbright as it gets.{end_wait}"
+
+msgctxt "MsgStairTally"
+msgid "14696"
+msgstr "Somebody scratched a line\nin the wall for every step.{page_break}They gave up at four\nhundred.{end_wait}"
+
+msgctxt "MsgStairOldLamp"
+msgid "14697"
+msgstr "A stonecutter's lamp.\nIt's burned dry.{end_wait}"
+
+msgctxt "MsgStairArrow"
+msgid "14698"
+msgstr "There's an arrow scratched\nin the crystal, and some\nwords under it.{page_break}\"Aldo, I can hear water.\nI'm going down. Tobin.\"{end_wait}"
+
+msgctxt "MsgStairShakeGaret"
+msgid "14699"
+msgstr "Whoa! Was that us?{end_wait}"
+
+msgctxt "MsgStairShakeIsaac"
+msgid "14700"
+msgstr "No. It came from below.{end_wait}"
+
+msgctxt "MsgStairShakeMia"
+msgid "14701"
+msgstr "Stay away from the edge.{end_wait}"
+
+msgctxt "MsgStairShakeIvan"
+msgid "14702"
+msgstr "I can feel wind, too.\nIt has to be open down\nthere.{end_wait}"
+
+msgctxt "MsgStairViewGaret"
+msgid "14703"
+msgstr "Is that... the moon?{end_wait}"
+
+msgctxt "MsgStairViewMia"
+msgid "14704"
+msgstr "It can't be. We've been\nwalking down for hours.{end_wait}"
+
+msgctxt "MsgStairViewIvan"
+msgid "14705"
+msgstr "A sea without a sun.\nShe told us the truth.{end_wait}"
+
+msgctxt "MsgStairViewIsaac"
+msgid "14706"
+msgstr "Then there are people here\ntoo. Come on.{end_wait}"
+
+msgctxt "MsgStairCrystal"
+msgid "14707"
+msgstr "The crystal hums. You can\nsee the other end of the\nstair in it.{page_break}Step through?{end_now}"
