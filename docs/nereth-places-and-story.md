@@ -117,3 +117,11 @@ the dragon, and Babi Lighthouse has fallen by then. So the way in is a crack in 
 at Venus Lighthouse is over (her door scene: `ashfall-current-canon.md`); until then it is a hairline that hums, and Ivan names the woman outside the lighthouse. When she has
 gone, Aldo the stonecutter falls out with a month's beard and a lamp lit that morning, and asks for his brother Tobin. Tobin is in Port Veylan, humming at his work; Isaac's
 answer decides whether he goes home or stays. The crystal in the graveyards carries a man who says "I'm not tired": the crypt keeper's eldest son, who is told so in Hollow Crown.
+
+**Varethia played through (23 December 2026).** No dead end from Eldermere's petition to the court in Caer Vareth. Monsters added to the open ground, Hollow Crown's
+inner hall and the Sepulcher; towns, Dunrath and the keepers' hall stay quiet, and nothing attacks the ship. The registrar now points at the guardian, because the steward's
+order, the best discovery in the land, lies behind it.
+
+**The class names are Ashfall's own (the author, 23 December 2026: "names that aren't edgy and make sense for the story now").** Isaac: Valeborn, Wayfarer, Stoneward,
+Sealkeeper, Pathfinder. Garet: Kindler, Emberhand, Torchward, Flamekeeper, Sunbringer. Ivan: Listener, Windreader, Mindseer, Stormcaller, Skyseer. Mia: Healer,
+Tidekeeper, Springward, Lightmender, Wellspring. The rest are trades and callings of people in this world (`classes.c`). New names keep to that: no night, shadow, blood or war.

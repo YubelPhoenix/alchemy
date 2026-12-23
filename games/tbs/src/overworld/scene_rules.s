@@ -497,6 +497,7 @@ gScene_BattleBackgroundRules:
 	@ Golden Sun: Ashfall: the Umbral Rift's own backdrops (graphics/battle_bg/umbral_rift.s).
 	backdrop UmbralRiftBackdrop, UmbralFountain, UmbralMaze, UmbralBeacon, UmbralCrossbone, UmbralNexus, UmbralFractured, UmbralArchive, ForbiddenSanctum
 	backdrop UmbralThroneBackdrop, UmbralThrone
+	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop
 	.4byte 0	@ end

@@ -174,6 +174,11 @@ static void ContactTask(void) {
 
   if (leader == NULL)
     return;
+  // Nothing attacks the ship.
+  if (NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode))
+    GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  else
+    GameFlag_Clear(FLAG_NO_ENCOUNTERS_IN_AREA);
   for (i = 0; i < LOWER_PLACE_COUNT; i++) {
     struct Actor *actor = Actor_GetById(ACTOR_FIRST_PLACED + i);
     s32 dx, dz;

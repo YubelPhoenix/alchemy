@@ -15,7 +15,7 @@ static const struct SceneEntrance sNorthroadFallbackEntrance[] = {
     { SCENE_TABLE_END },
 };
 static const u32 sNorthroadFallbackExits[] = { SCENE_EXITS_END };
-/* One row a scene: its id and its four tables, named after it. All of these scenes are free of random encounters
+/* One row a scene: its id and its four tables, named after it. All but the two tombs are free of random encounters
  * (Northroad_Initialize). scene_gen.py appends rows; a single table costs a third of the four if-chains it replaced. */
 struct NorthroadScene {
     s32 scene;

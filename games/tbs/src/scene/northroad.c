@@ -702,7 +702,9 @@ s32 Northroad_Initialize(void) {
         Northroad_SettleInWall(PIXELS(376), PIXELS(640), FACING_NORTH);
     /* Per-scene setup only; area music is chosen by Scene_ChooseMusic before entry. Scene flags such as
      * FLAG_NO_ENCOUNTERS_IN_AREA are cleared on every ordinary entry, so set them here, never by state alone. */
-    if (Northroad_FindScene()) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+    if (Northroad_FindScene() && !NORTHROAD_SCENE_IS(NorthroadHollowCrownF2) &&
+        !NORTHROAD_SCENE_IS(NorthroadSepulcherF1) && !NORTHROAD_SCENE_IS(NorthroadSepulcherF2))
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     if (Northroad_IsBelow()) Task_AddFrame(Northroad_WatchLowerWorldGate, TASK_PASS_FRAME);
     QuestSepulcher_OnEnter();
     QuestHollowCrown_OnEnter();
