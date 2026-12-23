@@ -13,7 +13,7 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - **Caer Vareth**: Square patches, cut-off stalls, straw-hut interiors in a stone city. Rebuilt in R664 from Tolbi's whole buildings and ground.
 
 ## Everywhere
-- **People** (the author, 23 December 2026): in our places they all stand still, look south and share two faces. Caer Vareth is done; Port Veylan, Eldermere, the Waystation, the Parish, Harbour Mercy, Mournhollow, Veilrest and Blackmere are to follow: a look of their own, a direction, and `MOVEMENT_TYPE_WANDER` for whoever has no reason to stand.
+- **People** (the author, 23 December 2026): in our places they all stand still, look south and share two faces. Done in Caer Vareth, Port Veylan, Eldermere, the Waystation, the Parish, Harbour Mercy, Veilrest, Blackmere and Alderwatch (Mournhollow is empty on purpose). The rule for every new place: a look of their own, a direction, and `MOVEMENT_TYPE_WANDER` for whoever has no reason to stand.
 
 ## Improve
 - **Mournhollow**: Good mood. Square path patches, four near-identical plain rooms.

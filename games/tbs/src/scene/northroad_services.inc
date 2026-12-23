@@ -12,10 +12,10 @@ static void Northroad_TalkHearthkeeper(void) {
  * Leave both bed approaches, the keeper and the south doorway clear. */
 #define NORTHROAD_SHELTERED_GUEST (ACTOR_FIRST_PLACED + 1)
 static const struct ActorTemplate sNorthroadRefugeServiceActors[] = {
-    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(120), 0, PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_WITH_FAIR_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR,
+      PIXELS(120), 0, PIXELS(88), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SPRITE_WOMAN_IN_BLUE_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(200), 0, PIXELS(136), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+      PIXELS(200), 0, PIXELS(136), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 static const struct Trigger sNorthroadRefugeServiceTriggers[] = {

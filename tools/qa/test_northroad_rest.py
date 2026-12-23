@@ -146,7 +146,7 @@ int main(void) {
         original = re.search(r'sNorthroadRefugeTriggers\[\] = \{(.*?)\n\};',generated,re.S).group(1)
         updated = re.search(r'sNorthroadRefugeServiceTriggers\[\] = \{(.*?)\n\};',service,re.S).group(1)
         self.assertRegex(header,r'ACTOR_FIRST_PLACED\s*=\s*8\b')
-        self.assertIn('SPRITE_WOMAN_IN_GREEN_DRESS',generated.split('sNorthroadRefugeActors[]')[1].split('};')[0])
+        self.assertIn('SPRITE_WOMAN_WITH_FAIR_HAIR',generated.split('sNorthroadRefugeActors[]')[1].split('};')[0])
         normalize=lambda s: re.sub(r'\s+','',s).replace('ACTOR_FIRST_PLACED','8')
         expected=normalize(original).replace('MSGNO(MsgNorthroadHearthKeeperTalk)','EVENT(Northroad_TalkHearthkeeper)')
         # Original service and exit rows stay byte-for-byte equivalent; the only
@@ -161,7 +161,7 @@ int main(void) {
         self.assertIn('#define NORTHROAD_SHELTERED_GUEST (ACTOR_FIRST_PLACED + 1)',service)
         self.assertIn('if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeServiceActors;',overlay)
         actors = service.split('sNorthroadRefugeServiceActors[]')[1].split('};')[0]
-        self.assertLess(actors.index('SPRITE_WOMAN_IN_GREEN_DRESS'),actors.index('SPRITE_WOMAN_IN_BLUE_DRESS'))
+        self.assertLess(actors.index('SPRITE_WOMAN_WITH_FAIR_HAIR'),actors.index('SPRITE_WOMAN_IN_BLUE_DRESS'))
         self.assertIn('if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeServiceTriggers;',overlay)
         self.assertIn('return Northroad_GetGeneratedTriggers();',overlay)
         body=function(service,'static void Northroad_TalkHearthkeeper(')
