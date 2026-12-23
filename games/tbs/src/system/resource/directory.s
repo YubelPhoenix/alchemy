@@ -759,6 +759,18 @@ Resource_DirectoryTable:
 	resource Field_FabEndlessStair_TilesC, Field_FabEndlessStair_TilesC
 	resource Field_FabEndlessStair_TilesD, Field_FabEndlessStair_TilesD
 	resource Field_FabCaerVarethIn10, Field_FabCaerVarethIn10
+	resource Field_FabBleakwatch, Field_FabBleakwatch
+	resource Field_FabBleakwatch_Palette, Field_FabBleakwatch_Palette
+	resource Field_FabBleakwatch_TilesA, Field_FabBleakwatch_TilesA
+	resource Field_FabBleakwatch_TilesB, Field_FabBleakwatch_TilesB
+	resource Field_FabBleakwatch_TilesC, Field_FabBleakwatch_TilesC
+	resource Field_FabBleakwatch_TilesD, Field_FabBleakwatch_TilesD
+	resource Field_FabBleakwatchRooms, Field_FabBleakwatchRooms
+	resource Field_FabBleakwatchRooms_Palette, Field_FabBleakwatchRooms_Palette
+	resource Field_FabBleakwatchRooms_TilesA, Field_FabBleakwatchRooms_TilesA
+	resource Field_FabBleakwatchRooms_TilesB, Field_FabBleakwatchRooms_TilesB
+	resource Field_FabBleakwatchRooms_TilesC, Field_FabBleakwatchRooms_TilesC
+	resource Field_FabBleakwatchRooms_TilesD, Field_FabBleakwatchRooms_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

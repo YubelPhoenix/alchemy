@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[3]
-FIRST, FRAMES = 531, 33
+FIRST, FRAMES, SECOND = 531, 33, 564
 def s(n): return 'tbs', n
 def a(n): return 'tla', n
 # A dye: hue, saturation x, value x.
@@ -36,6 +36,12 @@ PEOPLE = [
     ('REGISTRAR', s(164), s(113), PLUM, PLUM, 'OLD_MAN_1'), ('MAIDEN', a(138), s(120), MOSS, MOSS, 'WOMAN_1'),
     ('YOUNG_MAN', s(156), s(108), SLATE, SLATE, 'YOUNG_MAN_1'), ('GUARD', s(152), s(152), None, PLUM, 'MAN_1'),
     ('CAPTAIN', s(150), s(150), None, WINE, 'MAN_1')]
+# Bleakwatch: Corvus, Maud and Wen, and the salt town's own (dressed in grey, bone and old rust).
+SALT, RUST, BONE = (258, .35, 1.02), (14, .62, .72), (232, .22, 1.12)
+SALT_FOLK = [
+    ('CORVUS', s(117), s(113), SLATE, SLATE, 'MAN_1'), ('MAUD', a(116), a(120), RUST, SALT, 'WOMAN_1'), ('WEN', a(127), s(107), RUST, SALT, 'GIRL_1'),
+    ('RAKER', s(114), s(124), SALT, SALT, 'MAN_1'), ('RAKER_WOMAN', a(122), s(148), BONE, RUST, 'WOMAN_1'), ('SALT_WARDEN', s(150), s(152), SALT, SALT, 'MAN_1'),
+    ('SALT_SELLER', s(119), s(156), BONE, SLATE, 'MAN_1'), ('INNKEEPER', a(117), s(162), RUST, BONE, 'WOMAN_1'), ('OLD_RAKER', a(113), s(103), SALT, RUST, 'OLD_MAN_1')]
 MOVES = ['frame 0 4, hold', 'frame 0 120, frame 3 5, frame 0 6, frame 3 5, frame 0 80, frame 12 120, frame 0 80, loop',
          'frame 30 7, frame 15 7, frame 18 7, frame 21 7, frame 24 7, frame 27 7, loop', 'frame 6 16, play 1',
          'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
@@ -69,12 +75,12 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for i, (name, head, body, warm, cool, voice) in enumerate(PEOPLE):
-        o = Image.fromarray(person(head, body, warm, cool, pal), 'P'); o.putpalette(flat); yield FIRST+i, name, voice, o
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK, SECOND)]:
+        o = Image.fromarray(person(head, body, warm, cool, pal), 'P'); o.putpalette(flat); yield n, name, voice, o
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['sheet']:
-        o = Image.new('RGB', (9*100, 6*100), (80, 80, 110))
+        o = Image.new('RGB', (9*100, 8*100), (80, 80, 110))
         for i, (n, name, voice, im) in enumerate(made()):
             for j, f in enumerate((0, 16)):
                 c = im.crop((0, f*32, 32, f*32+32)); m = Image.fromarray(np.uint8(np.asarray(c) > 0)*255).resize((96, 96), 0)

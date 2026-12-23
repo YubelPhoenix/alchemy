@@ -2296,6 +2296,31 @@
    "name": "FLAG_OFFICE_REPORTED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc54": {
+   "name": "FLAG_LOWER_WORLD_FOUND_NINTH",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc58": {
+   "name": "FLAG_BLEAK_LETTERS",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc59": {
+   "name": "FLAG_BLEAK_SAME_HAND",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc5a": {
+   "name": "FLAG_BLEAK_ASKED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc5b": {
+   "name": "FLAG_BLEAK_KNOWN",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -60,16 +60,30 @@ def kind(t):
 
 
 def plan():
-    """The streets, the square and the pans, in pixels; the smooth ground is what feet and rakes have worn."""
-    g = np.full((H * 16, W * 16), ROUGH)
-    for x0, z0, x1, z1 in STREETS:
-        g[int(z0 * 16):int(z1 * 16), int(x0 * 16):int(x1 * 16)] = PAN
+    """The streets and the square, in pixels: smooth ground is what feet have worn, so nothing in it is straight. The pans were raked, and are nearly."""
+    from scipy.ndimage import gaussian_filter
+    Y, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32
+    n = np.random.default_rng(11)
+    slow, quick = (gaussian_filter(n.standard_normal((H * 16, W * 16)), q) for q in (34, 11))
+    ragged = slow / slow.std() * .42 + quick / quick.std() * .2
+    far = np.full((H * 16, W * 16), 99.)
+    for line in STREETS:                                            # points along the middle, and how wide it is trodden there
+        for (x0, z0, r0), (x1, z1, r1) in zip(line, line[1:]):
+            t = np.clip(((X - x0) * (x1 - x0) + (Y - z0) * (z1 - z0)) / max(1e-6, (x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1)
+            far = np.minimum(far, np.hypot(X - x0 - t * (x1 - x0), Y - z0 - t * (z1 - z0)) - r0 - t * (r1 - r0))
+    g = np.where(far + ragged < 0, PAN, ROUGH)
+    for x0, z0, x1, z1 in PANS:
+        d = np.maximum(np.maximum(x0 - X, X - x1), np.maximum(z0 - Y, Y - z1))
+        g[d + ragged * .25 < 0] = PAN
     return g
 
 
-STREETS = ((11, 25, 14.5, 42), (10, 21, 31, 25), (14.5, 19.5, 22, 21), (17, 7, 19.5, 20), (30, 21.5, 39, 23.5), (25.5, 15, 29, 21), (7, 17, 9.5, 21), (8, 21, 11, 26), (9.5, 18, 12, 21),
-           (32.5, 20.5, 35.5, 22), (24, 25, 27, 27), (22, 24.5, 24, 33), (17, 25, 19, 29), (17, 32, 23, 34),
-           (1, 28, 4.5, 30.5), (5.5, 28, 9, 30.5), (1, 31.5, 4.5, 34), (5.5, 31.5, 9, 34), (1, 35, 4.5, 38), (5.5, 35, 9, 38))
+# up from the road, over the square and out to the landing stage; then the ways to each door
+STREETS = (((12.6, 43, 1.7), (12.9, 36, 1.7), (12.2, 30, 1.9), (13.4, 25, 2.2), (17, 22.8, 2.6), (22, 22.6, 2.7), (27, 22.8, 2.3), (32, 22.2, 1.6), (37.5, 22.5, 1.1)),
+           ((18, 7, 1.2), (18.3, 11, 1.1), (17.6, 15, 1.2), (18.6, 20, 1.8)), ((26.6, 15.4, 1.1), (27.4, 18, 1.2), (25.4, 21.5, 1.8)), ((33.6, 21, 1.), (32.5, 22.4, 1.2)),
+           ((7.6, 17.4, 1.), (9.6, 19.2, 1.2), (12.6, 21.4, 1.6), (15, 23, 2)), ((7.7, 23.4, .9), (10.5, 24, 1.3), (14, 23.8, 1.6)),
+           ((21.4, 24, 1.3), (20.8, 28, 1.1), (20.6, 31, 1.), (22.6, 32.6, 1.), (25.6, 32.6, .9)), ((17.4, 32.6, .9), (20.6, 32, 1.)))
+PANS = ((1, 28, 4.5, 30.5), (5.5, 28, 9, 30.5), (1, 31.5, 4.5, 34), (5.5, 31.5, 9, 34), (1, 35, 4.5, 38), (5.5, 35, 9, 38))
 
 
 def put(c, s, l, X, Z, x, z):
@@ -235,7 +249,27 @@ def town():
             put(c, a, 1, GATE[0] * 2 + i, GATE[1] * 2 + j, 10 + i, 18 + j)
     c.lift(a, 22, 5, 6, 3, 37, 21, 0, layers=(1,), skip=((10, 12, 2, 6),))                  # the landing stage, over the wall
     blocked(c, sea)
+    sink(c, a)
     return a, b, c
+
+
+def sink(c, s):
+    """The foot of everything goes to the lowest layer, or it is drawn over whoever stands in front of it."""
+    look = lambda k: [salt(k, n, v) for n, v in enumerate(s.colours[k[1]])]
+    for x in range(W * 2):
+        for foot in range(12, H * 2 - 1):
+            if not c.tiles[1][foot, x] or c.tiles[1][foot + 1, x] or c.event[(foot + 1) // 2, x // 2] == 255 and c.event[min(H - 1, (foot + 2) // 2), x // 2] == 255:
+                continue
+            for z in (foot, foot - 1, foot - 2):
+                t, under = c.tiles[1][z, x], c.tiles[0][z, x]
+                if not t:
+                    break
+                if (pixels(t) > 0).all() or not under:
+                    c.tiles[0][z, x] = t
+                else:
+                    c.tiles[0][z, x], e = one_tile(under, t, look)
+                    WORST.append((e, (z, x)))
+                c.tiles[1][z, x] = None
 
 
 DECK = [(x, 22) for x in range(37, 42)]
@@ -253,6 +287,14 @@ def blocked(c, sea):
                 c.event[z, x] = 255
     for x, z in DECK:                                               # the landing stage is for walking on
         c.event[z, x] = 0
+    for n, squares in EVENTS.items():
+        for x, z in squares:
+            c.event[z, x] = n
+
+
+# 1 the road out; 2 to 5 the doors, as on the rooms' map (bleakwatch_rooms.py); from 50 on, things that are looked at.
+EVENTS = {1: [(x, 41) for x in range(10, 15)], 2: [(26, 14)], 3: [(7, 16)], 4: [(33, 20)], 5: [(7, 22)],
+          50: [(25, 31)], 51: [(17, 6), (18, 6)], 52: [(17, 31)], 53: [(2, 10), (4, 10), (2, 12), (4, 12), (2, 14)]}
 
 
 def picture(c, a, b, name, k=2):
@@ -286,8 +328,12 @@ def picture(c, a, b, name, k=2):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--png')
+    ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
     a, b, c = town()
     print('tiles painted as one', len(WORST), 'largest colour error', max(WORST)[0])
     if args.png:
         picture(c, a, b, args.png)
+    if args.write:
+        print(pack(c, 'fab_bleakwatch', 'Field_FabBleakwatch', 'Our own town, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/bleakwatch.py',
+                   (a, b), sea=(b, 2), recolour=salt, anims='games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz'))

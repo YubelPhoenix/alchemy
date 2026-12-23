@@ -73,7 +73,7 @@ STATIC_ASSERT(sizeof(union WorldPictureMarkerPart) ==
 
 /// The lower world's rows, in enum LowerWorldPlace order from its first actor:
 /// {tile << 16 | flag, the name's own message}.
-#define LOWER_ROW(place, name) 0x10000 | (FLAG_LOWER_WORLD_FOUND_FIRST + place), name
+#define LOWER_ROW(place, name) 0x10000 | LOWER_WORLD_FOUND_FLAG(place), name
 static const s32 sLowerWorldMarkers[] = {
     LOWER_ROW(LOWER_PASSAGE, MsgLowerWorldPassage),
     LOWER_ROW(LOWER_PORT_VEYLAN, MsgLowerWorldPortVeylan),
@@ -83,6 +83,7 @@ static const s32 sLowerWorldMarkers[] = {
     LOWER_ROW(LOWER_HOLLOW_CROWN, MsgLowerWorldHollowCrown),
     LOWER_ROW(LOWER_SEPULCHER, MsgLowerWorldSepulcher),
     LOWER_ROW(LOWER_HARBOUR_MERCY, MsgLowerWorldHarbourMercy),
+    LOWER_ROW(LOWER_BLEAKWATCH, MsgBleakName),
     -1, -1,
 };
 #undef LOWER_ROW

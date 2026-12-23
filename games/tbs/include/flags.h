@@ -3920,3 +3920,11 @@
 #define FLAG_OFFICE_LEDGER 0xc51
 #define FLAG_OFFICE_LETTER 0xc52
 #define FLAG_OFFICE_REPORTED 0xc53
+/// The places below past the eighth, in LowerWorldPlace order: 4.
+#define FLAG_LOWER_WORLD_FOUND_NINTH 0xc54
+/// Bleakwatch: Wen has shown her letters; the old raker's are in the same hand;
+/// Corvus has been asked where Cale is; his thoughts gave the letters away.
+#define FLAG_BLEAK_LETTERS 0xc58
+#define FLAG_BLEAK_SAME_HAND 0xc59
+#define FLAG_BLEAK_ASKED 0xc5a
+#define FLAG_BLEAK_KNOWN 0xc5b

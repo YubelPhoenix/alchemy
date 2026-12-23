@@ -67,5 +67,4 @@ if __name__ == '__main__':
         o.save(a.png)
     if a.write:
         for k, (n, *_) in ICONS.items():
-            if k == 'BLEAKWATCH': continue                                                         # until the town is in the game
             made[k].save(S/f'spr_{n:03d}.png', transparency=0); (S/f'spr_{n:03d}.tsv').write_bytes((S/'spr_267.tsv').read_bytes())

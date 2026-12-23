@@ -37,6 +37,7 @@
 #include "songs.h"
 #include "harbour_mercy.inc"
 #include "endless_stair.inc"
+#include "bleakwatch.inc"
 
 #ifndef ABS
 #define ABS(v) ((v) < 0 ? -(v) : (v))
@@ -130,6 +131,7 @@ static const struct SceneEntrance sEntrances[] = {
     BACK(LOWER_HOLLOW_CROWN, HOLLOW_CROWN_BACK),
     BACK(LOWER_SEPULCHER, SEPULCHER_BACK),
     BACK(LOWER_HARBOUR_MERCY, HARBOUR_MERCY_X, HARBOUR_MERCY_Z + 28),
+    BACK(LOWER_BLEAKWATCH, BLEAKWATCH_X, BLEAKWATCH_Z + 28),
     {LOWER_WORLD_RECOVERY_ENTRANCE, CONDITION_ALWAYS, NAVAL_MAIN_LAND_X, 0, NAVAL_MAIN_LAND_Z, FACING_EAST, 0, -1, -1, -1, -1, 0},
 #undef BACK
 #undef BACK_AT
@@ -145,6 +147,7 @@ static const u32 sExits[] = {
     SCENE_EXIT(LOWER_HOLLOW_CROWN + 1, NorthroadHollowCrownF1, 1),
     SCENE_EXIT(LOWER_SEPULCHER + 1, NorthroadSepulcherF1, 1),
     SCENE_EXIT(LOWER_HARBOUR_MERCY + 1, HarbourMercy, 1),
+    SCENE_EXIT(LOWER_BLEAKWATCH + 1, Bleakwatch, 1),
     SCENE_EXITS_END,
 };
 #define PLACE(sprite, x, z, facing)                                            \
@@ -158,13 +161,14 @@ static const struct ActorTemplate sActors[] = {
     PLACE(SPRITE_WORLD_MAP_HOLLOW_CROWN, HOLLOW_CROWN_X, HOLLOW_CROWN_Z, FACING_SOUTH),
     PLACE(SPRITE_NERETH_SEPULCHER, SEPULCHER_X, SEPULCHER_Z, FACING_SOUTH),
     PLACE(SPRITE_NERETH_HARBOUR_MERCY, HARBOUR_MERCY_X, HARBOUR_MERCY_Z, FACING_EAST),
+    PLACE(SPRITE_NERETH_BLEAKWATCH, BLEAKWATCH_X, BLEAKWATCH_Z, FACING_SOUTH),
     {SCENE_TABLE_END},
 };
 #define DOOR(place) {TRIGGER_EXIT, STEP_TRIGGER_AREA(ACTOR_FIRST_PLACED + place), CONDITION_ALWAYS, place + 1}
 static const struct Trigger sTriggers[] = {
     DOOR(LOWER_PASSAGE), DOOR(LOWER_PORT_VEYLAN), DOOR(LOWER_ELDERMERE), DOOR(LOWER_CAER_VARETH),
     DOOR(LOWER_DUNRATH), DOOR(LOWER_HOLLOW_CROWN), DOOR(LOWER_SEPULCHER),
-    DOOR(LOWER_HARBOUR_MERCY),
+    DOOR(LOWER_HARBOUR_MERCY), DOOR(LOWER_BLEAKWATCH),
     {TRIGGERS_END},
 };
 
@@ -187,7 +191,7 @@ static void ContactTask(void) {
     actor->spriteStorageKind = dx < 190 && dz < 330;
     if (dx + dz < 18 && !NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode) &&
         GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) == 0) {
-      GameFlag_Set(FLAG_LOWER_WORLD_FOUND_FIRST + i);
+      GameFlag_Set(LOWER_WORLD_FOUND_FLAG(i));
       gFieldWork->stepTrigger = STEP_TRIGGER_AREA(ACTOR_FIRST_PLACED + i);
     }
   }
@@ -195,7 +199,7 @@ static void ContactTask(void) {
 
 s32 LowerWorld_Initialize(void) {
   s32 i;
-  if (HARBOUR_MERCY_IS_HERE) {
+  if (HARBOUR_MERCY_IS_HERE || BLEAKWATCH_IS_HERE || BLEAK_ROOMS_ARE_HERE) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     return 0;
   }
@@ -222,8 +226,8 @@ s32 LowerWorld_Initialize(void) {
   return 0;
 }
 
-const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : sEntrances; }
-const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : sExits; }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : sActors; }
-const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : sTriggers; }
+const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : BLEAKWATCH_IS_HERE ? sBleakEntrances : BLEAK_ROOMS_ARE_HERE ? sBleakRoomEntrances : sEntrances; }
+const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : BLEAKWATCH_IS_HERE ? sBleakExits : BLEAK_ROOMS_ARE_HERE ? sBleakRoomExits : sExits; }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : BLEAKWATCH_IS_HERE ? sBleakActors : BLEAK_ROOMS_ARE_HERE ? sBleakRoomActors : sActors; }
+const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : BLEAKWATCH_IS_HERE ? sBleakTriggers : BLEAK_ROOMS_ARE_HERE ? sBleakRoomTriggers : sTriggers; }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

@@ -288,7 +288,8 @@ like Saturos and Menardi. Audio needs to let players know this isn't Weyard." Th
 - **Set:** overworld (first; it sets the feel), towns, ship, dungeons, battle, boss battle.
 - **Villains:** a scene theme and a battle theme each. Vaelen: calm, beautiful, slightly wrong. Maelis: a piece of Vaelen's tune hidden in hers. Veyra: her own.
 
-## The Hollow Lands: story (approved by the author, 23 December; nothing of it is built yet)
+## The Hollow Lands: story (approved by the author, 23 December)
+**Built so far:** part 1, Bleakwatch (`scene/bleakwatch.inc`, `map_factory/bleakwatch.py`, `bleakwatch_rooms.py`). Wen's letters, then the old raker's (Mia sees one hand wrote both), then Corvus, whom Ivan reads. It ends at the Weighhouse's barred gate, which is the next thing to build.
 **In one line:** a salt town sends away one of its own at a time, and everyone gets letters saying they are fine. One man writes all the letters.
 
 **Why go.** (1) The envelope of Maelis's letter carries a wax mark nobody at court knows: a sun with a line under it. The registrar has seen it once, on salt sacks from Bleakwatch. (2) Port Veylan's smith

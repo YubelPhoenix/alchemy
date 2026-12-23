@@ -75371,3 +75371,183 @@ msgstr "She asked me once what\nhappens to people who lie\nto the court.{page_br
 msgctxt "MsgOfficeVeyra"
 msgid "14765"
 msgstr "She left?{page_break}I never thought she'd do\nthat.{end_wait}"
+
+msgctxt "MsgBleakName"
+msgid "14766"
+msgstr "Bleakwatch"
+
+msgctxt "MsgBleakRaker"
+msgid "14767"
+msgstr "Watch your feet.\nThat's a week's salt\nyou're about to stand in.{end_wait}"
+
+msgctxt "MsgBleakRakerWoman"
+msgid "14768"
+msgstr "The sea was at the third\npost when I married.{page_break}It's at the ninth now.{end_wait}"
+
+msgctxt "MsgBleakOldRaker"
+msgid "14769"
+msgstr "Every house owes the\nwall its salt.{page_break}My knees gave out in\nspring. My son rakes for\nboth of us.{end_wait}"
+
+msgctxt "MsgBleakWarden"
+msgid "14770"
+msgstr "This is the Weighhouse.\nIt's shut.{page_break}It opens when the tide's\nright. Not before.{end_wait}"
+
+msgctxt "MsgBleakWardenAfter"
+msgid "14771"
+msgstr "You again. It's still\nshut.{page_break}Don't ask me who's in\nthere.{end_wait}"
+
+msgctxt "MsgBleakSeller"
+msgid "14772"
+msgstr "Picks, rope, lamp oil.{page_break}I take coin. I don't take\nsalt. That's the wall's.{end_wait}"
+
+msgctxt "MsgBleakInnkeeper"
+msgid "14773"
+msgstr "Nobody's slept here since\nthe grain boats stopped.{page_break}Stay, if you want.{end_wait}"
+
+msgctxt "MsgBleakLowHouse"
+msgid "14774"
+msgstr "Nobody answers.{page_break}There's salt across the\nstep. No footprints.{end_wait}"
+
+msgctxt "MsgBleakGate"
+msgid "14775"
+msgstr "It's barred on this side.{end_wait}"
+
+msgctxt "MsgBleakDome"
+msgid "14776"
+msgstr "Sacks, up to the roof.\nEach one has a house's\nname on it.{end_wait}"
+
+msgctxt "MsgBleakGraves"
+msgid "14777"
+msgstr "Five stones. The newest\nis twenty years old.{end_wait}"
+
+msgctxt "MsgBleakMaud"
+msgid "14778"
+msgstr "You can sit, if you're\ncold.{page_break}Don't mind the third bed.\nThat's Cale's. He's\nworking inland.{end_wait}"
+
+msgctxt "MsgBleakWenLetters"
+msgid "14779"
+msgstr "You came on the boat? Did\nyou see my brother?{page_break}Cale. He went inland in\nspring. He writes to me.\nLook.{end_wait}"
+
+msgctxt "MsgBleakIsaacNine"
+msgid "14780"
+msgstr "There's nine of them.{end_wait}"
+
+msgctxt "MsgBleakWenName"
+msgid "14781"
+msgstr "He wrote \"Wenn\".{page_break}He taught me to write it.\nHe wouldn't get it wrong.{end_wait}"
+
+msgctxt "MsgBleakMaudEnough"
+msgid "14782"
+msgstr "Wen. That's enough.{page_break}She's ten. Let her have\nthe letters.{end_wait}"
+
+msgctxt "MsgBleakOldLetter"
+msgid "14783"
+msgstr "Cale's letters? Mine come\nthe same day.{page_break}My girl went two years\nback. Here, look. She\nsays it's warm there.{end_wait}"
+
+msgctxt "MsgBleakMiaHand"
+msgid "14784"
+msgstr "It's the same handwriting.{page_break}This one and Cale's. One\nperson wrote both.{end_wait}"
+
+msgctxt "MsgBleakIsaacWho"
+msgid "14785"
+msgstr "Who gives you these?{end_wait}"
+
+msgctxt "MsgBleakOldCorvus"
+msgid "14786"
+msgstr "Corvus does. First of the\nmonth. He brings them to\nthe door himself.{end_wait}"
+
+msgctxt "MsgBleakGaretUp"
+msgid "14787"
+msgstr "So he just... makes it up?{end_wait}"
+
+msgctxt "MsgBleakOldAfter"
+msgid "14788"
+msgstr "I've got twenty-four of\nthem. I read one a night.{end_wait}"
+
+msgctxt "MsgBleakCorvus"
+msgid "14789"
+msgstr "You're from off the boat?\nGood. Mind the third\nstep, it's loose.{page_break}If anybody asks you for\nsalt, send them to me.\nYou're guests.{end_wait}"
+
+msgctxt "MsgBleakIsaacCale"
+msgid "14790"
+msgstr "Where's Cale?{end_wait}"
+
+msgctxt "MsgBleakCorvusWorking"
+msgid "14791"
+msgstr "Working.{end_wait}"
+
+msgctxt "MsgBleakIsaacWhere"
+msgid "14792"
+msgstr "Where?{end_wait}"
+
+msgctxt "MsgBleakCorvusOne"
+msgid "14793"
+msgstr "Inland.{page_break}One goes, and four\nhundred stay dry. His\nmother knows that.{end_wait}"
+
+msgctxt "MsgBleakIvanThinking"
+msgid "14794"
+msgstr "He's thinking hard about\nsomething. It isn't us.{end_wait}"
+
+msgctxt "MsgBleakCorvusBusy"
+msgid "14795"
+msgstr "I have letters to see to.\nShut the door on your way\nout. It lets the damp in.{end_wait}"
+
+msgctxt "MsgBleakMindSacks"
+msgid "14796"
+msgstr "Nine sacks short.{page_break}It'll have to be the\nHarrow house.{end_wait}"
+
+msgctxt "MsgBleakMindLetter"
+msgid "14797"
+msgstr "What would Cale say next?{page_break}He'd ask about the\nweather.{page_break}No. I've used the\nweather.{end_wait}"
+
+msgctxt "MsgBleakIvanCale"
+msgid "14798"
+msgstr "He's writing the next one\nnow. In his head.{page_break}Cale never wrote any of\nthem.{end_wait}"
+
+msgctxt "MsgBleakIsaacThen"
+msgid "14799"
+msgstr "Then where is he?{end_wait}"
+
+msgctxt "MsgBleakGaretGate"
+msgid "14800"
+msgstr "That gate with the bar on\nit. I'd start there.{end_wait}"
+
+msgctxt "MsgBleakDesk"
+msgid "14801"
+msgstr "A page of sums. Sacks\nowed, sacks paid.{page_break}The last column has no\nheading. It's just ones.{end_wait}"
+
+msgctxt "MsgBleakSacks"
+msgid "14802"
+msgstr "Salt, tied and numbered.{end_wait}"
+
+msgctxt "MsgBleakTable"
+msgid "14803"
+msgstr "Nine letters in a neat\npile. The edges are soft\nfrom being opened.{end_wait}"
+
+msgctxt "MsgBleakBed"
+msgid "14804"
+msgstr "The blanket's been folded\nback. Somebody does this\nevery night.{end_wait}"
+
+msgctxt "MsgBleakWenOrder"
+msgid "14805"
+msgstr "I put them in order. The\nfirst one's the longest.{end_wait}"
+
+msgctxt "MsgBleakWenAsks"
+msgid "14806"
+msgstr "You talked to him. Didn't\nyou?{page_break}Is Cale all right?{end_wait}"
+
+msgctxt "MsgBleakWenIsaac"
+msgid "14807"
+msgstr "We're going to find out.{end_wait}"
+
+msgctxt "MsgBleakMaudKnew"
+msgid "14808"
+msgstr "I saw it on the second\nletter.{page_break}What would you have told\nher?{end_wait}"
+
+msgctxt "MsgBleakMindWen"
+msgid "14809"
+msgstr "If I stop asking, they'll\nthink I've stopped\nwondering.{end_wait}"
+
+msgctxt "MsgBleakMindMaud"
+msgid "14810"
+msgstr "Cale pressed too hard. He\nalways tore the paper.{page_break}These are so neat.{end_wait}"

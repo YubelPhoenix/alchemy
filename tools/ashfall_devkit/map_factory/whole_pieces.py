@@ -49,7 +49,7 @@ def whole(s, box, seeds, erase=(), layers=(1, 2), other=()):
                 if t and t not in other:
                     m[n, Z * 8 - z0 + 8:Z * 8 - z0 + 16, X * 8 - x0 + 8:X * 8 - x0 + 16] = pixels(t) > 0
     for a, b, c, d in erase:
-        m[:, b - z0 + 8:d - z0 + 8, a - x0 + 8:c - x0 + 8] = False
+        m[:, max(0, b - z0 + 8):max(0, d - z0 + 8), max(0, a - x0 + 8):max(0, c - x0 + 8)] = False
     lab, _ = label(m.any(0), np.ones((3, 3)))
     ids = {int(lab[z - z0 + 8, x - x0 + 8]) for x, z in seeds}
     assert 0 not in ids, ('nothing drawn at a seed', [(x, z) for x, z in seeds if not lab[z - z0 + 8, x - x0 + 8]])

@@ -244,7 +244,7 @@ static s32 Door_SheReturns(void) {
   if (gSaveBlock.entrance != TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD || !GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN) ||
       GameFlag_GetFar(FLAG_NERETH_RETURN_SEEN)) return 0;
   for (i = 1; i < LOWER_PLACE_COUNT; i++)
-    if (GameFlag_GetFar(FLAG_LOWER_WORLD_FOUND_FIRST + i)) return 1;
+    if (GameFlag_GetFar(LOWER_WORLD_FOUND_FLAG(i))) return 1;
   return 0;
 }
 /* The old driver of Goma Cave follows them down, whichever way they met. */
