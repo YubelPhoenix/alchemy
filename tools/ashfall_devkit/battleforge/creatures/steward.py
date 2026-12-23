@@ -23,7 +23,7 @@ F={0:([P(0,0,24,0,24,16,26,19,23,20,16,16),P(38,0,63,0,63,20,37,20,37,12),P(0,54
  16:([P(20,0,28,0,28,12,31,20,22,20),P(43,0,63,0,63,17,44,18,42,12)],(28,10,43,23),(45,21),(60,3)),
  17:([P(0,0,20,0,21,11,22,18,14,16,6,16),P(35,13,40,13,40,20,35,20),P(35,39,50,44,50,54,40,54,34,46)],(20,9,38,22),(17,19),(3,2))}
 FAR={1,3,5}; FALL={6,7,8,9,16,17}
-def steward(k):
+def body(k):
     er,(x0,y0,x1,y1),g,t=F[k]; a=sp('siren',k)
     for q in er: a=SW.cut_(a,q)
     def f(x,y,h,s,v,l):
@@ -40,8 +40,58 @@ def steward(k):
         if s<60 and v>90 and (k==8 and x>44 or k==9 and x<20 or k==17 and y>38): return 'boot',l*.8
         if s<60 and v>90: return 'skin',l*.98+6
         return None
-    b=recol(a,f); n=np.hypot(t[0]-g[0],t[1]-g[1]); p=(g[0]-(t[0]-g[0])*4.5/n,g[1]-(t[1]-g[1])*4.5/n); w=SW.sword(g,t,p); return stack(w,b) if k in FAR else stack(b,w)
+    return recol(a,f)
+ROBE=None
+def part(a,keep):
+    o=a.copy()
+    for y,x in zip(*np.nonzero(a)):
+        if not keep(x,y,int(a[y,x])): o[y,x]=0
+    return o
+def move(a,dx,dy):
+    o=np.zeros_like(a); y,x=np.nonzero(a); y2,x2=y+dy,x+dx; m=(y2>=0)&(y2<64)&(x2>=0)&(x2<64); o[y2[m],x2[m]]=a[y[m],x[m]]; return o
+def trail(dx,dy):
+    """the robe, hung from her shoulders and dragged out behind her by the step (seen from the front, she goes to the right)"""
+    a=np.zeros((64,64),'uint8')
+    for y in range(22+dy,58):
+        t=(y-22-dy)/(35-dy); L=27+dx-19*t**1.25; R=36+dx-13*t**1.5; hem=54-4*abs(np.sin((L+y)*.6))
+        for x in range(int(round(L)),int(round(R))+1):
+            u=(x-L)/max(1,R-L)
+            if y>hem-6*u: continue
+            l=120+80*np.sin(u*9.5+t*2.6)-34*t; a[y,x]=rc('robe',l*.4 if x in(int(round(L)),int(round(R))) else l)
+    return a
+def lunge(front,k,dx,dy):
+    """feet apart and robe flying (frame 16, or 17 from behind) under the upper body of frame k, leaning into the blow"""
+    global ROBE
+    if ROBE is None: ROBE={rc('robe',l) for l in range(0,256,3)}
+    low,up=body(16 if front else 17),body(k)
+    legs=part(low,lambda x,y,c:y>=(38 if front else 39) and 18<=x<=48)
+    top=part(up,lambda x,y,c:y<=(41 if front else 42) and not (c in ROBE and y>=24 and (x<=30 if front else x>=35)))
+    if front: return stack(trail(dx,dy),legs,move(top,dx,dy))
+    grey={rc('silver',l) for l in range(0,256,3)}; hair=part(up,lambda x,y,c:c in grey and y<=31 and x>=22)
+    return stack(legs,move(top,dx,dy),trail(-dx,dy)[:,::-1],move(hair,dx,dy))
+def sweep(cx,cy,r,a0,a1,left=False,wide=7):
+    """the path of the blade: a bright crescent, thinner and fainter the longer ago it passed"""
+    a=np.zeros((64,64),'uint8')
+    for y in range(64):
+        for x in range(64):
+            q=np.degrees(np.arctan2(y-cy,(cx-x) if left else (x-cx))); d=np.hypot(x-cx,y-cy)
+            if not a0<=q<=a1: continue
+            t=(q-a0)/(a1-a0); w=wide*t**.8
+            if r-w<=d<=r and (t>.45 or (x+y)%2==0 or d>r-1.2): a[y,x]=rc('blade',255 if d>r-1.6 else 215 if d>r-w*.6 else 150)
+    return a
+def steel(g,t):
+    n=np.hypot(t[0]-g[0],t[1]-g[1]); return SW.sword(g,t,(g[0]-(t[0]-g[0])*4.5/n,g[1]-(t[1]-g[1])*4.5/n))
+def strike(k):
+    """6 drawn back over her head, 18 the blade coming through, 8 the end of the blow; odd ones from behind"""
+    f=k%2==0; m=lambda x:x if f else 62-x; n=k-(0 if f else 1)
+    if n==6: b=lunge(f,12 if f else 13,-2,1); return stack(steel((m(43),24),(m(20),2)),b)
+    if n==18: b=lunge(f,12 if f else 13,2,2); return stack(sweep(m(37),29,26,-128,-4,not f),b,steel((m(47),27),(m(63),29)))
+    b=lunge(f,10 if f else 11,4 if f else -4,2); return stack(sweep(m(38),32,26,-30,50,not f,6),b,steel((m(44),39),(m(57),56)))
+FRAMES=20
+def steward(k):
+    if k in(6,7,8,9,18,19): return strike(k)
+    g,t=F[k][2:]; b,w=body(k),steel(g,t); return stack(w,b) if k in FAR else stack(b,w)
 if __name__=='__main__':
-    z=5; o=Image.new('RGB',(6*325,3*330),(70,62,96)); d=ImageDraw.Draw(o)
-    for k in range(18): show(o,steward(k),k%6*325,k//6*330,z); d.text((k%6*325+4,k//6*330+4),str(k),fill='yellow')
+    z=5; o=Image.new('RGB',(6*325,4*330),(70,62,96)); d=ImageDraw.Draw(o)
+    for k in range(FRAMES): show(o,steward(k),k%6*325,k//6*330,z); d.text((k%6*325+4,k//6*330+4),str(k),fill='yellow')
     o.save(sys.argv[1])
