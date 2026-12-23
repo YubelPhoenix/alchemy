@@ -25,7 +25,7 @@ def face(o,f,nb,eye,covered,R):
         for q,ch in enumerate(r):
             if ch!='.': o[nb+y,12+q]=SKIN[int(ch)]
     o[nb-2,15]=o[nb-2,16]=SKIN[0]
-    if f not in (6,7,8):
+    if f not in (3,6):
         for x,w in ((14,13),(17,18)): o[nb-5,x]=o[nb-4,x]=eye; o[nb-5,w]=o[nb-4,w]=SKIN[3]
         for x in (13,14,17,18): o[nb-6,x]=SKIN[0]
     else:
@@ -68,15 +68,47 @@ def head(o,f,nb,R,eye,covered):
             for y in range(-8,0):
                 for x in range(19,22): o[nb+y,x]=SKIN[2] if x<21 else SKIN[1]
                 if y>-2: o[nb+y,21]=0
-            if f not in(7,): o[nb-5,20]=o[nb-4,20]=eye
+            if f not in(4,7): o[nb-5,20]=o[nb-4,20]=eye
             else: o[nb-4,20]=SKIN[0]
             for y in range(-8,-5): o[nb+y,21]=R[2]
             for y in range(-8,-6): o[nb+y,19]=o[nb+y,20]=R[3]
+BT=[near((14,14,20)),near((44,40,52)),near((120,120,136))]
+def boots(o,f,nb):
+    """the hem comes up two rows and her boots step under it: one down, one lifted, and a stride from the side"""
+    lo=min(31,np.nonzero(o.any(1))[0][-1]); d=f%3; keep=o[lo-1:lo+1].copy(); w=[x for x in range(32) if o[lo-1,x]]
+    mid=slice(10,22); o[lo-1:lo+1,mid]=0
+    p=((f//3)-9)%6 if 15<=f<=32 else None        # frames 30,15,18,21,24,27 are one round of the walk
+    p={10:0,5:1,6:2,7:3,8:4,9:5}.get(f//3) if p is not None else None
+    def boot(x,y,n=3,toe=0):
+        for r in range(2):
+            for q in range(n+(r and toe)):
+                if 0<=y+r<32: o[y+r,x+q]=BT[0] if r else BT[1]
+        if y-1>=0 and not o[y-1,x]: o[y-1,x:x+n]=BT[0]
+    if d in(0,2):
+        up=[0,0] if p is None else [0,1] if p<3 else [1,0]
+        for x,u in ((12,up[0]),(17,up[1])):
+            if u:
+                o[lo-1,x:x+3]=BT[0]
+            else: boot(x,lo-1)
+    else:
+        a_,b_=(15,14) if p is None else ((18,11),(17,13),(15,15),(18,11),(17,13),(15,15))[p]
+        boot(b_-1,lo-1,3,0)
+        boot(a_-1,lo-1,3,1)
+        if p in(2,5): o[lo,a_-1:a_+3]=0; o[lo-1,a_-1:a_+2]=BT[0]; o[lo,13:15]=BT[0]
+def turn(o,f,nb,x0,x1):
+    """shaking the head: frames 9 and 12 turn it one step each way; 6 bows it"""
+    g=f//3
+    if g in (3,4):
+        h=o[:nb].copy(); o[nb-7:nb-1,x0:x1]=0; k=-1 if g==3 else 1
+        o[nb-7:nb-1,x0:x1]=np.where(np.roll(h[nb-7:nb-1],k,1)[:,x0:x1]>0,np.roll(h[nb-7:nb-1],k,1)[:,x0:x1],h[nb-7:nb-1,x0:x1])
 def heart():
     out=np.zeros_like(GIRL)
     for f in range(FRAMES):
         o,nb=body_girl(f); d=f%3; head(o,f,nb,PK,EY,True)
-        stamp(o,HORN[d],HC,{0:5,1:11,2:19}[d],nb-12+{0:1,1:3,2:1}[d]); out[f]=o
+        if d==0: turn(o,f,nb,12,16)
+        stamp(o,HORN[d],HC,{0:5,1:11,2:19}[d],nb-12+{0:1,1:3,2:1}[d]); boots(o,f,nb)
+        if f//3==2: o[1:nb+1]=o[:nb].copy(); o[0]=0
+        out[f]=o
     return out
 def who():
     out=np.zeros_like(GIRL)
@@ -108,12 +140,15 @@ def who():
                 t=(y-nb)/(lo-nb); wd=6+int(round(3*t))+(sway if t>.6 else 0)
                 for x in range(16-wd,16+wd): o[y,x]=BK if x in(16-wd,15+wd) else FD[(0,1,2,1,0,1)[(x+wd)%6]] if y<lo else (RD if x%3 else DR)
         head(o,f,nb,SV,RED,False)
+        if d==0: turn(o,f,nb,12,20)
         t=nb-13
         for y,row in enumerate(CAP[d]):
             for x,ch in enumerate(row):
                 Y=t-1+y; X=10+x
                 if ch!='.' and 0<=Y<32: o[Y,X]=C[ch]
         for y in range(0,max(0,t-1)): o[y]=0
+        boots(o,f,nb)
+        if f//3==2: o[1:nb+1]=o[:nb].copy(); o[0]=0
         out[f]=o
     return out
 if __name__=='__main__':
