@@ -127,7 +127,7 @@ def fill(name, cls, wet, road, place, pits, seed=3):
         ids, _ = label(grow); size_ = np.bincount(ids.ravel()); grow &= size_[ids] >= (9 if kind == MOUNTAIN else 14); c[grow] = kind
     return c
 
-def joins(st):
+def joins(st, strict=False):
     """what each join costs: nothing where the game's own maps have it, little where the drawing runs on, much where it breaks"""
     d = lambda a, b: np.sqrt(np.maximum((a*a).sum(1)[:, None]+(b*b).sum(1)[None]-2*a@b.T, 0)/a.shape[1])
     rgb = st.art(B.TERRAIN); k = len(rgb); e = {q: rgb[sl].reshape(k, -1).astype(np.float32) for q, sl in (('l', np.s_[:, :, :1]), ('r', np.s_[:, :, -1:]), ('t', np.s_[:, :1]), ('b', np.s_[:, -1:]))}
@@ -135,7 +135,7 @@ def joins(st):
     own = NativeModel(B.TERRAIN, 1); n = len(own.lo); wood = {'l': (st.cat[:, :, 0] == B.F), 'r': (st.cat[:, :, -1] == B.F), 't': (st.cat[:, 0] == B.F), 'b': (st.cat[:, -1] == B.F)}; out = []
     low = ~np.isin(st.cat, (B.F, B.M)).any((1, 2))
     for a, b, have, ours in (('r', 'l', own.h, st.h), ('b', 't', own.v, st.v)):                                    # only the original map's own joins are free: ours had bad ones among them
-        f = d(e[a], e[b]); c = np.minimum(70, 2+420*np.maximum(f-.10, 0)).astype(np.float32); c[:n, :n][have] = 0; c[ours & low[:, None] & low[None]] = 0                  # (the beaches were joined with care: those stay)
+        f = d(e[a], e[b]); c = np.minimum(70, 2+420*np.maximum(f-.10, 0)).astype(np.float32); c[:n, :n][have] = 0; c[ours & low[:, None] & low[None]] = 0 if not strict else c[ours & low[:, None] & low[None]]                  # (the beaches were joined with care: those stay)
         p, q = wood[a].mean(1), wood[b].mean(1); cut = (np.abs(p[:, None]-q[None]) > .6) & (f > .12); c[cut] = np.maximum(c[cut], 45); out.append(c)      # and a wood never ends in a straight cut
     return out
 
