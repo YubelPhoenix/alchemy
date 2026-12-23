@@ -38,10 +38,25 @@ def look(a,hb,face=None):
         if red and s>=70: return 'black',l*.8+(20 if v>200 else 0)
         return None
     return recol(a,f)
+def whole(b,hb):
+    """no see-through gaps in the crown of her hair: Karst's own art has them, and on fair hair they looked like missing pixels"""
+    b=b.copy(); x0,y0,x1,_=hb; gold={rc('gold2',l) for l in range(256)}; is_=lambda y,x:0<=y<64 and 0<=x<64 and int(b[y,x]) in gold
+    ys=[y for y in range(y0-3,y0+16) if sum(is_(y,x) for x in range(x0,x1+1))>=2]; top=ys[0]
+    for y in range(top,top+7):
+        for x in range(x0,x1+1):
+            if b[y,x]: continue
+            up=any(is_(y-d,x) for d in(1,2,3)); dn=any(is_(y+d,x) for d in(1,2,3)); lf=any(is_(y,x-d) for d in range(1,6)); rt=any(is_(y,x+d) for d in range(1,6))
+            if (up and dn) or (lf and rt): b[y,x]=rc('gold2',150)
+    row=[x for x in range(x0-2,x1+3) if is_(top+5,x)]; L,R=min(row),max(row)       # and a round crown, not a square one
+    for i,d in enumerate((4,2,1)):
+        for x in range(x0-3,x1+4):
+            if (x<L+d or x>R-d) and is_(top+i,x): b[top+i,x]=0
+    return b
 def woman(k):
     a=sp('sword_maiden',k); er,g,t,p,hb=S[k]
     for poly in er: a=cut_(a,poly)
     w=sword(g,t,p); b=look(a,hb,FACE.get(k))
+    b=whole(b,hb)
     return stack(w,b) if k in(1,3,5) else stack(b,w)
 def cut_(a,poly):
     a=a.copy(); m=Image.new('L',(64,64)); ImageDraw.Draw(m).polygon(poly,fill=1); a[np.asarray(m)>0]=0; return a

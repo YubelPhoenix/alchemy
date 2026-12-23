@@ -1,0 +1,79 @@
+"""Maelis and Archon Vaelen on the map, made from The Lost Age's own walking figures (the author, 23 December) to match their battle art.
+Vaelen: the long fair hair of 190 over the full dress of 209, in white and gold, with her crown of rays.
+Maelis: the short hair of 129, in silver, over the coat and long cape of 153, in wine and dark blue."""
+from hm import *
+WHITE = ramp([(88, 88, 112), (152, 152, 152), (200, 200, 200), (224, 224, 224), (248, 248, 248)])
+WINE = ramp([(56, 0, 0), (112, 0, 56), (112, 56, 56), (176, 56, 56), (176, 112, 112)])
+NAVY = ramp([(24, 24, 24), (40, 40, 40), (56, 56, 112), (56, 56, 112)])
+SILVER = ramp([(80, 80, 80), (112, 112, 176), (152, 152, 152), (176, 176, 224), (224, 224, 248)])
+FAIR = ramp([(176, 112, 56), (224, 176, 56), (248, 224, 112), (248, 248, 176)])
+GOLDS = [near(c) for c in ((176, 112, 56), (248, 176, 56), (248, 248, 176))]
+DARK, PALE, SHADE = near((24, 24, 24)), near((248, 224, 176)), near((224, 176, 112))
+SKIN = near((248, 224, 176)); EYES = {190: 7, 129: 8}
+def lum(i): return float((pal[i]*[.35, .45, .2]).sum()/255)
+def face(f, x, dy):
+    """where a head shows skin: the front of it, or the leading edge of a side; dy counts from the top of the head"""
+    return f % 3 == 0 and 12 <= x <= 20 and 7 <= dy <= 14 or f % 3 == 1 and x >= 19 and 8 <= dy <= 14
+def head_of(n, hair):
+    """a head and its hanging hair in new colours, with the palette numbers that are hair"""
+    H = frames(a(n)); out = np.zeros_like(H); used = set()
+    for f in range(FRAMES):
+        t = top(H[f])
+        for y, x in np.argwhere(H[f] > 0):
+            i = H[f][y, x]; h, s_, v = hsv(i); warm = 18 < h < 70 and s_ > .55
+            if face(f, x, y-t) and (not warm or v > .8 and s_ < .62): out[f, y, x] = DARK if s_ >= .15 and v < .48 and f % 3 == 0 and x in (15, 19) else WHITE(.9) if 160 < h < 260 and s_ > .3 and y-t > 11 else SHADE if .3 <= v < .8 and s_ >= .15 and (24 < h < 300 or v < .5) else i
+            elif y-t <= 14 or warm and lum(i) > .5 and out[f, y-1, x] in used: c = hair(min(.99, max(0, lum(i)*1.12))); out[f, y, x] = c; used.add(c)
+        if f % 3 == 0:                                                                                   # her eyes, where the original has them: an upright line with white beside it, and the far one
+            e = t+EYES[n]; row = [lum(H[f][e+1, x]) if H[f][e+1, x] else 1 for x in range(13, 19)]; p = 13+int(np.argmin(row[:5])); shut = f == 3; p = 15 if min(row[:5]) > .3 else p              # 3 is the blink
+            for y in range(e, e+5):
+                for x in range(p-2, p+5):
+                    if H[f][y, x] and (y < e+4 or x < p+4): out[f, y, x] = SKIN if x < p+3 else SHADE
+            for y in range(e, e+3):
+                if not shut: out[f, y, p] = out[f, y, p+3] = DARK; out[f, y, p-1] = near((248, 248, 248))
+            ours = used | {SKIN, SHADE, near((248, 248, 248))}
+            for y in range(e-1, min(32, e+7)):                                                           # the old face's leftovers round the new one
+                for x in range(9, 24):
+                    if out[f, y, x] and int(out[f, y, x]) not in ours and not (e <= y < e+3 and x in (p, p+3)): out[f, y, x] = SHADE if p-3 <= x <= p+4 else hair(.05)
+            if shut: out[f, e+2, p-1] = out[f, e+2, p] = out[f, e+2, p+3] = DARK
+    return out, sorted(used)
+def crowned(o):
+    """a gold band across her brow and rays standing up out of it"""
+    t = top(o); xs = np.nonzero(o[t+3])[0]; l, r = xs[0]+1, xs[-1]-1; m = (l+r)//2
+    for x in range(l, r+1): o[t+3, x] = GOLDS[1 if x % 3 else 0]
+    for x in range(l, r+1):
+        k = abs(x-m)
+        for y in range(t+{0: -2, 3: -1, 5: 1}.get(k, 9), t+3):
+            if y >= 0: o[y, x] = GOLDS[2]
+def vaelen():
+    H, hs = head_of(190, FAIR); B = frames(a(209)); C = np.zeros_like(B)
+    for f in range(FRAMES):
+        for y, x in np.argwhere(B[f] > 0):
+            i = B[f][y, x]; h, s_, v = hsv(i); hand = 18 <= h <= 48 and .15 < s_ < .62 and v > .8 and y > 18 and (x < 13 or x > 18 or f % 3 == 1)
+            C[f, y, x] = PALE if hand else WHITE(min(.99, .12+lum(i)*(1.5 if s_ > .4 else 1)))
+    out = compose(H, C, hs, 17, 18, below=6)
+    for f in range(FRAMES):
+        o = out[f]
+        skirt = [x for x in range(32) if o[25, x] and o[25, x] != PALE]; mid = (skirt[0]+skirt[-1])//2
+        for y in range(21, 32):
+            for x in range(skirt[0]-1, skirt[-1]+2):
+                if not 0 <= x < 32 or not o[y, x] or o[y, x] == PALE or o[y, x] in hs: continue
+                if y == 21: o[y, x] = GOLDS[1] if abs(x-mid) < 5 else o[y, x]                             # belt
+                elif y > 21: o[y, x] = WHITE((.99, .99, .5, .8, .99, .3)[(x-mid+f//3 % 2+(y-21)*(1 if x > mid else -1)//5) % 6] if skirt[0] < x < skirt[-1] else .3)
+        for x in range(32):
+            ys = np.nonzero(o[:, x])[0]
+            if len(ys) and ys[-1] >= 27: o[ys[-1], x] = GOLDS[1 if x % 3 else 0]                          # the gold hem
+        crowned(o)
+    return out
+def maelis():
+    H, hs = head_of(129, SILVER); B = frames(a(153)); C = np.zeros_like(B)
+    for f in range(FRAMES):
+        lo = np.nonzero(B[f].any(1))[0][-1]
+        for y, x in np.argwhere(B[f] > 0):
+            i = B[f][y, x]; h, s_, v = hsv(i); l = lum(i); light = l > .62 and s_ < .35; warm = (h < 66 or h > 330) and s_ > .5
+            if y >= lo-3 and not light: c = DARK if v < .7 else near((56, 56, 56))                          # boots
+            elif f % 3 == 0: c = NAVY(.6) if x in (11, 20) and y > 18 else WINE(min(.99, .22+l*.75))
+            elif f % 3 == 2: c = NAVY(.99 if (x % 4 in (1, 2)) and light else .4) if light or warm or x < 19 else WINE(min(.8, .2+l*.6))
+            else: c = NAVY(.99 if light and x % 3 else .4) if light and x < 17 else WINE(min(.99, .22+l*.7))
+            C[f, y, x] = c
+    return compose(H, C, hs, 18, 16, below=2)
+if __name__ == '__main__': show([maelis(), vaelen()], sys.argv[1])

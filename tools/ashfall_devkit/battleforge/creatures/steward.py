@@ -1,6 +1,7 @@
 """The steward of Varethia, a human woman (the author, 23 December): the Siren's frames without horns, ears or tail, in a court robe, a dress and gloves, with a sword of office.
 Her sword is Veyra's kind (swordswoman.sword); nothing of Karst's figure is in her."""
-import sys; sys.path.insert(0,__import__('os').path.dirname(__file__)); from palettes import *; import swordswoman as SW
+import sys; sys.path.insert(0,__import__('os').path.dirname(__file__)); from palettes import *; import swordswoman as SW, heads as HD
+STYLE='swept'
 VV.R.update(silver=[(32,28,48),(80,80,112),(136,140,176),(216,220,240)],skin=[(96,56,56),(176,120,104),(232,184,152),(255,232,208)],robe=[(16,8,32),(48,24,80),(88,48,136),(144,104,192)],wine=[(32,4,16),(96,16,40),(160,40,64),(232,136,136)],hem=[(16,8,20),(56,16,36),(104,28,52),(160,72,88)],boot=[(8,8,16),(32,24,40),(68,52,76),(120,104,136)])
 P=lambda *v:list(zip(v[::2],v[1::2]))
 # what goes (horns, ears, tail), the hair on her head (a box), the sword's guard and tip; FAR: the blade is on the far side of her
@@ -26,12 +27,16 @@ FAR={1,3,5}; FALL={6,7,8,9,16,17}
 def body(k):
     er,(x0,y0,x1,y1),g,t=F[k]; a=sp('siren',k)
     for q in er: a=SW.cut_(a,q)
+    robe=set()
     def f(x,y,h,s,v,l):
         cx=(x0+x1)/2; head=y0<=y<=y1 and x0<=x<=x1 or y1<y<=y1+7 and abs(x-cx)<(y1+8-y)*.9
         if k%2==0 and y0+8<=y<=y1 and x0+4<=x<=x1-3 and h>=60 and s>60: return 'boot',60                 # her eyes
         if (h<34 and s>90) or (h<40 and v<70 and s>60):                 # her long hair: silver on the head, below it a robe
+            if not head: robe.add((x,y))
             return ('silver',l*1.15+10) if head else ('robe',l*.85+34)
-        if 34<=h<60 and s>90 and v>90: return ('silver',l*.8+40) if head else ('robe',l*.5+90)
+        if 34<=h<60 and s>90 and v>90:
+            if not head: robe.add((x,y))
+            return ('silver',l*.8+40) if head else ('robe',l*.5+90)
         if 60<=h<135 and s>22: return 'wine',l*.92
         if 130<=h<=215 and s>70: return 'boot',l*1.05+12
         if s<60 and v>120 and k not in FALL and 39<=y<=46: return 'hem',l*.62      # the dress reaches her knee
@@ -40,7 +45,7 @@ def body(k):
         if s<60 and v>90 and (k==8 and x>44 or k==9 and x<20 or k==17 and y>38): return 'boot',l*.8
         if s<60 and v>90: return 'skin',l*.98+6
         return None
-    return recol(a,f)
+    b=HD.head(recol(a,f),k,STYLE) if k in HD.AT else recol(a,f); return HD.tidy(HD.cloth(b,robe) if STYLE=='swept' else HD.clean(b,k))
 ROBE=None
 def part(a,keep):
     o=a.copy()
@@ -57,7 +62,7 @@ def trail(dx,dy):
         for x in range(int(round(L)),int(round(R))+1):
             u=(x-L)/max(1,R-L)
             if y>hem-6*u: continue
-            l=120+80*np.sin(u*9.5+t*2.6)-34*t; a[y,x]=rc('robe',l*.4 if x in(int(round(L)),int(round(R))) else l)
+            l=(112+42*np.sin(u*7+t*2.6)-22*t) if STYLE=='swept' else 120+80*np.sin(u*9.5+t*2.6)-34*t; a[y,x]=rc('robe',l*.4 if x in(int(round(L)),int(round(R))) else l)
     return a
 def lunge(front,k,dx,dy):
     """feet apart and robe flying (frame 16, or 17 from behind) under the upper body of frame k, leaning into the blow"""
@@ -95,6 +100,7 @@ def strike(k):
     b=lunge(f,10 if f else 11,4 if f else -4,2); return stack(sweep(m(38),32,26,-30,50,not f,6),b,steel((m(44),39),(m(57),56)))
 FRAMES=20
 def steward(k):
+    if k in(2,3,4,5): return HD.breathe(steward(k%2),k//2)
     if k in(6,7,8,9,18,19): return strike(k)
     g,t=F[k][2:]; b,w=hurt(k) if k in(16,17) else body(k),steel(g,t); return stack(w,b) if k in FAR else stack(b,w)
 if __name__=='__main__':
