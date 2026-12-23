@@ -15,6 +15,8 @@ Hollow Crown is the first built to it. The Sepulcher, Caer Vareth and Dunrath ar
 ## The final enemy: Archon Vaelen
 (A woman: the author, 23 December. "Golden Sun needs a female villain.")
 
+Her look (draft art, not in the game; `tools/ashfall_devkit/battleforge/creatures/vaelen.py`): built on the same figure as Maelis and with a sword, as the author asked. White gown to the ground, gold hair and a crown of rays, a blade of light.
+
 "A dying house has no duty to its neighbors." Nereth is dying; she means to break the seal, take her chosen few up to Weyard and leave the rest.
 She belongs to this world and was meant to protect it, and she makes it Isaac's fight: she would arrive as an invader.
 `???` is not the enemy here. She is present at the end, is not defeated, and withdraws with Heart (master architecture, M5).

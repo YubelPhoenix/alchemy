@@ -81,6 +81,12 @@ def sweep(cx,cy,r,a0,a1,left=False,wide=7):
     return a
 def steel(g,t):
     n=np.hypot(t[0]-g[0],t[1]-g[1]); return SW.sword(g,t,(g[0]-(t[0]-g[0])*4.5/n,g[1]-(t[1]-g[1])*4.5/n))
+def hurt(k):
+    """thrown back by a blow (16, 17): the Siren's hair stood out like wings here, and she is human"""
+    global ROBE
+    if ROBE is None: ROBE={rc('robe',l) for l in range(0,256,3)}
+    f=k==16; b=body(k); out=part(b,lambda x,y,c:not (y<40 and (x<=27 if f else x>=36))); 
+    return stack(trail(0,0),out) if f else stack(out,part(trail(0,0)[:,::-1],lambda x,y,c:x>=32 and y>=26))
 def strike(k):
     """6 drawn back over her head, 18 the blade coming through, 8 the end of the blow; odd ones from behind"""
     f=k%2==0; m=lambda x:x if f else 62-x; n=k-(0 if f else 1)
@@ -90,7 +96,7 @@ def strike(k):
 FRAMES=20
 def steward(k):
     if k in(6,7,8,9,18,19): return strike(k)
-    g,t=F[k][2:]; b,w=body(k),steel(g,t); return stack(w,b) if k in FAR else stack(b,w)
+    g,t=F[k][2:]; b,w=hurt(k) if k in(16,17) else body(k),steel(g,t); return stack(w,b) if k in FAR else stack(b,w)
 if __name__=='__main__':
     z=5; o=Image.new('RGB',(6*325,4*330),(70,62,96)); d=ImageDraw.Draw(o)
     for k in range(FRAMES): show(o,steward(k),k%6*325,k//6*330,z); d.text((k%6*325+4,k//6*330+4),str(k),fill='yellow')
