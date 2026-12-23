@@ -116,6 +116,8 @@
 /// Lighthouse's aerie once its first battle has begun
 /// (FLAG_AERIE_FIRST_BATTLE_BEGUN in venus_lighthouse_aerie.c).
 #define MUS_BABI 30
+/// Under the Pale Moon: Nereth's overworld (Golden Sun: Ashfall), tools/music/compose_nereth.py. 32 to 39 are kept for Nereth's other pieces.
+#define MUS_NERETH_OVERWORLD 31
 /// Unused: nothing in ☀️ plays it; TRACKS_ALL names it among the songs of
 /// nine or more tracks.
 #define MUS_UNUSED 40

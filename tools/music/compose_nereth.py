@@ -44,11 +44,11 @@ def line(text, first, vel, gate=.92, up=0):
             at += d
         assert at in (0, 8), (first+b, bar, at)
     return out
-CH = {'Dm': 'D F A', 'Dm9': 'D F E', 'C': 'C E G', 'Bb': 'Bb D F', 'Gm': 'G Bb D', 'F': 'F A C', 'Eb': 'Eb G Bb', 'A': 'A C# E', 'As': 'A D E', 'Fm': 'F Ab C', 'Db': 'Db F Ab', 'Ab': 'Ab C Eb', 'Gb': 'Gb Bb Db'}
+CH = {'Dm': 'D F A', 'Dm9': 'D F E', 'C': 'C E G', 'Bb': 'Bb D F', 'Gm': 'G Bb D', 'F': 'F A C', 'Eb': 'Eb G Bb', 'A': 'A C# E', 'As': 'A D E', 'Fm': 'F Ab C', 'Db': 'Db F Ab', 'Ab': 'Ab C Eb', 'Gb': 'Gb Bb Db', 'Am': 'A C E', 'G': 'G B D', 'E': 'E G# B'}
 def tones(c): return [pitch(x+'0') % 12 for x in CH[c].split()]
 def near(pc, low): return low+(pc-low) % 12
 
-def overworld(slot=42):
+def overworld(slot=31):
     """Under the Pale Moon: walking Nereth. Forty bars, about a minute and forty seconds. D minor, away to F minor, home but not at rest."""
     s = Song('Under the Pale Moon', 94, 40, slot)
     H = ('Dm Dm Bb Gm Dm F Eb A  Dm C Bb F Gm Bb Eb A  Fm Db Ab Eb Fm Db Gb C  Bb C Dm Dm Bb C F A  Dm9 Bb Gm Eb Dm Bb Eb As').split(); assert len(H) == 40
@@ -94,7 +94,34 @@ def overworld(slot=42):
     for p in ((FLUTE, 96, 60, flute), (STRINGS, 112, 64, lead), (STRINGS, 62, 76, hi+mid+low), (BASS, 100, 64, bass), (HARP, 66, 84, harp),
               (OBOE, 62, 36, oboe), (BRASS, 84, 78, brass), (CHOIR, 56, 64, choir)): s.part(*p)
     s.part(TIMPANI, 86, 56, timp); s.part(BELL, 40, 92, bell)
-    s.tune = flute+lead
+    s.tune, s.chords = flute+lead, H
     return s
-if __name__ == '__main__':
-    s = overworld(); open(sys.argv[1], 'wb').write(s.bytes()); print(s.title, s.bars, 'bars', len(s.tracks), 'parts', round(s.bars*s.us/1e6, 1), 's')
+def town(slot=32):
+    """A Lamp in the Window: Nereth's towns. Thirty-two bars. The same tune in A minor, slower; here, where people live, it does come home (bar 4, bar 32)."""
+    s = Song('A Lamp in the Window', 78, 32, slot)
+    H = ('Am F G C Am F Dm E  Am F G C F C Dm Am  F C Dm Am F G Bb E  Am F G C Dm Am E Am').split(); assert len(H) == 32; s.chords = H
+    flute = line('r:2 E4:2 A4:2 B4:2 | C5:5 B4:1 A4:2 | B4:4 F4:4 | E4:6 r:2 | r:2 C5:2 E5:2 D5:2 | C5:3 B4:1 A4:4 | F4:2 A4:2 D5:3 C5:1 | B4:6 r:2', 0, 88)
+    flute += line('r:2 E4:2 A4:2 B4:2 | C5:3 D5:1 E5:4 | D5:4 B4:4 | C5:3 B4:1 G4:4 | r:2 A4:2 C5:2 F5:2 | E5:5 D5:1 C5:2 | D5:3 C5:1 A4:2 B4:2 | A4:8', 8, 92)
+    flute += line('r:2 E5:2 A5:2 B5:2 | C6:5 B5:1 A5:2 | B5:4 F5:4 | E5:8 | r:2 F5:2 A5:2 G5:2 | E5:4 C5:4 | D5:2 C5:2 B4:4 | A4:8', 24, 90)
+    oboe = line('C5:3 A4:1 F4:2 A4:2 | G4:6 r:2 | D5:3 C5:1 A4:2 C5:2 | E4:6 r:2 | C5:2 F5:3 E5:1 C5:2 | D5:3 B4:1 G4:4 | D5:4 F5:4 | E5:4 G#4:4', 16, 92)
+    oboe += line('r:4 C4:2 E4:2 | F4:4 A4:4 | G4:4 D4:4 | r:4 C4:4 | A3:4 D4:4 | C4:4 A4:4 | G#4:4 E4:4 | E4:8', 24, 66)
+    oboe += line('r:4 C4:2 D4:2 | A4:4 F4:4 | G4:4 G4:4 | E4:4 G4:4 | A4:4 F4:4 | G4:4 E4:4 | F4:4 D4:4 | E4:8', 8, 60)
+    pad, guitar, bass, harp, choir, bell = [], [], [], [], [], []
+    for b, c in enumerate(H):
+        T = b*BAR; r, t, f = tones(c); sec = b//8; g = near(r, 52)
+        pick = [g, near(f, g+1), near(t, g+12), near(f, g+13)]; pick.append(near(r, pick[3]+1))
+        for k, o in enumerate((0, 1, 2, 3, 4, 3, 2, 1) if b % 4 != 3 else (0, 1, 2, 4, 3, None, 2, None)):
+            if o is not None: guitar.append((T+k*E8, pick[o], 14, (80 if k == 0 else 70 if k == 4 else 58)-(4 if sec == 0 else 0)))
+        bass += [(T, near(r, 38), 40, 86), (T+48, near(f if b % 2 else r, 38), 36, 72)]
+        if sec: pad += [(T, near(t, 55), BAR-3, 58), (T, near(f, 58), BAR-3, 54)]
+        if sec == 3 or b in (21, 22, 23): choir.append((T, near(t, 60), BAR-3, 60)); 
+        if sec == 3: harp += [(T+k*E8, near((r, f, t)[k % 3], 64+4*k), 10, 58) for k in range(6)]
+        if b % 8 in (3, 7): bell += [(T+48, near(r, 84), 8, 52), (T+60, near(f, 84), 8, 46), (T+72, near(t, 88), 8, 42)]
+    for p in ((FLUTE, 92, 60, flute), (OBOE, 76, 74, oboe), (GUITAR, 78, 48, guitar), (BASS, 78, 64, bass), (STRINGS, 66, 72, pad), (CHOIR, 54, 60, choir), (HARP, 56, 88, harp), (BELL, 40, 92, bell)): s.part(*p)
+    s.tune = flute+[n for n in oboe if 16*BAR <= n[0] < 24*BAR]
+    return s
+PIECES = {'overworld': overworld, 'town': town}      # the ones the author has approved; each has its slot in song_table.s and songs.h
+def install():
+    from compose_umbral_rift import ROOT
+    for n in ('overworld',): (ROOT/f'games/tbs/sound/songs/mus_nereth_{n}.mid').write_bytes(PIECES[n]().bytes())
+if __name__ == '__main__': install()

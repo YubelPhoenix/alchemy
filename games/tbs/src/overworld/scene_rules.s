@@ -64,6 +64,8 @@ gScene_MusicRules:
 	scene_music VeilrestInfirmary, -1, -1, 1
 	scene_music AqueductGallery, -1, -1, 18
 	scene_music AqueductRegulator, -1, -1, 18
+	@ Nereth: its own music (tools/music/compose_nereth.py), before the surface map's rules for area 2.
+	scene_music LowerWorld, -1, -1, 31
 	area_music 1, -1, -1, 74
 	area_music 2, 90, -1, 19
 	area_music 2, 91, -1, 19

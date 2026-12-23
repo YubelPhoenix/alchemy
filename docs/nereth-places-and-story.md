@@ -318,5 +318,7 @@ The Compact believes its tests failed. They did not, and nobody below knows. The
 Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working." / Isaac: "Where?"
 
 **Decided with it:** Sarah and the salt-fog ambush by the Woman in Ash (old plan, master architecture M1) are left out, so that the story stays with Bleakwatch's people and Vaelen. The boat is already the player's, so it is no longer a reward.
-- **Overworld, draft 1:** "Under the Pale Moon" (`tools/music/compose_nereth.py`, `overworld`), 40 bars, 1:42, recorded from the game's own sound engine. Not in the game: waiting for the author to hear it. THE TUNE is A D E F, E, down a tritone to B flat.
+- **Overworld, draft 1:** "Under the Pale Moon" (`tools/music/compose_nereth.py`, `overworld`), 40 bars, 1:42, recorded from the game's own sound engine. **Approved by the author ("I like it", 23 December) and in the game**: slot 31, played on Nereth's map and after its battles. THE TUNE is A D E F, E, down a tritone to B flat.
 - Found on the way: every place in Varethia plays Weyard's "town in trouble" (song 2) today. New songs go in through `gScene_MusicRules` (`scene_rules.s`); the world below shares area 2 with the surface map, so it needs `scene_music` rows of its own.
+- **Towns, draft 1:** "A Lamp in the Window" (`town`, slot 32), 32 bars, 1:38. The same tune, slower, on guitar, flute and oboe; here it does come home, because people live here. Waiting for the author.
+- Slots: 31 overworld, 32 towns, 33 ship, 34 dungeons, 35 battle, 36 boss battle, 37 Vaelen, 38 Maelis, 39 Veyra. (Villains' battle themes need slots of their own.)
