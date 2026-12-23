@@ -19,6 +19,13 @@ class Letters(unittest.TestCase):
         b = self.body("Garet_WriteToAaron")
         for flag in ("LETTERS_READ", "MIA_CUP_KIND", "GOMA_DRIVERS_OWNED"):
             self.assertIn("FLAG_" + flag, b)
+    def test_driver_at_the_seal(self):
+        b = self.story.split("static void Seal_DriverArrives(void) {")[1].split("\n}\n")[0]
+        for flag in ("GOMA_DRIVERS_FED", "GOMA_DRIVERS_OWNED", "SEAL_DRIVER"):
+            self.assertIn("FLAG_" + flag, b)
+        self.assertEqual((b.count("Event_StartFar"), b.count("Event_EndFar")), (1, 1))
+        down = self.story.split("void NerethDoor_GoDown(void) {")[1].split("\n}\n")[0]
+        self.assertLess(down.index("Seal_DriverArrives"), down.index("TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD"))
     def test_portrait_and_message_share_an_edge(self):
         self.assertIn("share an outer edge", read("games/tbs/src/overworld/event_commands/messages.c"))
         self.assertIn("Portrait_KeepMessageUnder(x, newWidth, window->x)", read("games/tbs/src/window/window/typing.c"))

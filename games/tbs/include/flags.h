@@ -3893,3 +3893,5 @@
 #define FLAG_MIA_CUP_KIND 0xc3f
 /// He read them the letter from his mother.
 #define FLAG_MOTHER_LETTER_ALOUD 0xc40
+/// The old driver of Goma Cave has come to the seal, and stays by the lamp.
+#define FLAG_SEAL_DRIVER 0xc41

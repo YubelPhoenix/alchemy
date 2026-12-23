@@ -75192,3 +75192,127 @@ msgstr "I told her we're coming\nhome.{page_break}I told her to bake for\nfive.{
 msgctxt "MsgLetShout"
 msgid "14573"
 msgstr "Somebody's shouting for\nthem to come back.{end_wait}"
+
+msgctxt "MsgSealHold"
+msgid "14574"
+msgstr "Hey! Hold on! Don't go in\nthere yet!{end_wait}"
+
+msgctxt "MsgSealGaretHere"
+msgid "14575"
+msgstr "You? What are you doing\ndown here?{end_wait}"
+
+msgctxt "MsgSealFlour"
+msgid "14576"
+msgstr "I brought flour over for\nthe soldiers. They said you\nkids were down here.{page_break}...Oof. That's a lot of\nstairs.{end_wait}"
+
+msgctxt "MsgSealFedSupper"
+msgid "14577"
+msgstr "You gave me your supper\nonce. So I brought you\nsome.{end_wait}"
+
+msgctxt "MsgSealFedCarried"
+msgid "14578"
+msgstr "You carried that all the\nway down here?{end_wait}"
+
+msgctxt "MsgSealFedStew"
+msgid "14579"
+msgstr "It's only stew.{end_wait}"
+
+msgctxt "MsgSealFedWife"
+msgid "14580"
+msgstr "How's your wife?{end_wait}"
+
+msgctxt "MsgSealFedLunch"
+msgid "14581"
+msgstr "She won't let me out the\ndoor without two lunches\nnow.{end_wait}"
+
+msgctxt "MsgSealOwnComing"
+msgid "14582"
+msgstr "I was going to come and see\nyou!{end_wait}"
+
+msgctxt "MsgSealOwnSlow"
+msgid "14583"
+msgstr "Well, you were taking too\nlong.{end_wait}"
+
+msgctxt "MsgSealOwnHead"
+msgid "14584"
+msgstr "How's your head?{end_wait}"
+
+msgctxt "MsgSealOwnRain"
+msgid "14585"
+msgstr "It hurts when it rains.{page_break}It's all right, son. Come\nand eat.{end_wait}"
+
+msgctxt "MsgSealHidLetter"
+msgid "14586"
+msgstr "Did you get my letter?{page_break}I still don't know who hit\nme.{end_wait}"
+
+msgctxt "MsgSealHidAsk"
+msgid "14587"
+msgstr "{actor_name:1}... I should tell\nhim. Right?{end_now}"
+
+msgctxt "MsgSealHidUs"
+msgid "14588"
+msgstr "It was us. We thought you\nwere bandits.{page_break}I'm sorry. I'm really\nsorry.{end_wait}"
+
+msgctxt "MsgSealHidKnew"
+msgid "14589"
+msgstr "...I know. I remember the\nhair.{end_wait}"
+
+msgctxt "MsgSealHidWhy"
+msgid "14590"
+msgstr "You knew? Then why did you\nbring us food?{end_wait}"
+
+msgctxt "MsgSealHidSure"
+msgid "14591"
+msgstr "I wasn't sure I was going\nto.{page_break}Somebody fed me, after.\nThat was you too, wasn't\nit?{end_wait}"
+
+msgctxt "MsgSealHidYeah"
+msgid "14592"
+msgstr "...Yeah.{end_wait}"
+
+msgctxt "MsgSealHidSit"
+msgid "14593"
+msgstr "Then come and eat.{end_wait}"
+
+msgctxt "MsgSealLieNo"
+msgid "14594"
+msgstr "...No. Sorry. We didn't see\nanybody.{end_wait}"
+
+msgctxt "MsgSealLieEat"
+msgid "14595"
+msgstr "All right.{page_break}Well. Eat it while it's\nhot.{end_wait}"
+
+msgctxt "MsgSealLieIvan"
+msgid "14596"
+msgstr "He remembers your hair,\n{actor_name:2}.{end_wait}"
+
+msgctxt "MsgSealLieKnow"
+msgid "14597"
+msgstr "...I know he does.{page_break}I just couldn't say it.{end_wait}"
+
+msgctxt "MsgSealAte"
+msgid "14598"
+msgstr "They sit down right there\nand eat. It's good stew.{end_wait}"
+
+msgctxt "MsgSealStay"
+msgid "14599"
+msgstr "My boat's not till next\nweek. I'll keep the pot on.{page_break}If it gets bad down there,\ncome back up and eat.{end_wait}"
+
+msgctxt "MsgSealMore"
+msgid "14600"
+msgstr "It's still hot. You want\nsome?{end_now}"
+
+msgctxt "MsgSealSlept"
+msgid "14601"
+msgstr "There. You look better\nalready.{end_wait}"
+
+msgctxt "MsgSealLater"
+msgid "14602"
+msgstr "It'll be here.{end_wait}"
+
+msgctxt "MsgSealMind"
+msgid "14603"
+msgstr "She's never going to\nbelieve I came down here.{end_wait}"
+
+msgctxt "MsgSealMindLie"
+msgid "14604"
+msgstr "It was him. I know it was\nhim.{page_break}Maybe he'll say it\ntomorrow.{end_wait}"

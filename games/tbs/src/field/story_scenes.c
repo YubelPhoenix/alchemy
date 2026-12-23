@@ -245,13 +245,19 @@ static s32 Door_SheReturns(void) {
     if (GameFlag_GetFar(FLAG_LOWER_WORLD_FOUND_FIRST + i)) return 1;
   return 0;
 }
+/* The old driver of Goma Cave follows them down, whichever way they met. */
+static s32 Seal_DriverIsComing(void) {
+  return !GameFlag_GetFar(FLAG_SEAL_DRIVER) && (GameFlag_GetFar(FLAG_GOMA_DRIVERS_FED) || GameFlag_GetFar(FLAG_GOMA_DRIVERS_FOUGHT));
+}
 static s32 Door_TobinIsHome(void) { return GameFlag_GetFar(FLAG_TOBIN_HOME); }
 void NerethDoor_Arrange(struct ActorTemplate *crack) {
-  s32 waits = Door_SheWaits(), aldo = waits || GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN);
+  s32 waits = Door_SheWaits(), aldo = waits || GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN), i;
   crack[ACTOR_NERETH_EMPYROR - ACTOR_NERETH_CRACK].condition = Story_Presence(waits || Door_SheReturns());
   crack[ACTOR_NERETH_ALDO - ACTOR_NERETH_CRACK].condition = Story_Presence(aldo);
   crack[ACTOR_NERETH_LAMP - ACTOR_NERETH_CRACK].condition = Story_Presence(aldo);
   crack[ACTOR_NERETH_TOBIN - ACTOR_NERETH_CRACK].condition = Story_Presence(aldo && Door_TobinIsHome());
+  crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK].condition = Story_Presence(aldo && (Seal_DriverIsComing() || GameFlag_GetFar(FLAG_SEAL_DRIVER)));
+  for (i = 1; i <= 3; i++) crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK + i].condition = Story_Presence(aldo && Seal_DriverIsComing());
 }
 static void Door_Animate(s32 who, s32 animation) {
   struct Actor *actor = Actor_GetByIdFar(who);
@@ -277,6 +283,7 @@ void NerethDoor_Enter(void) {
     Door_Behaviour(6, 16, MB_NERETH_CRACK);
   }
   Door_Animate(ACTOR_NERETH_LAMP, CRACK_LAMP);
+  if (Seal_DriverIsComing()) Story_Place(ACTOR_SEAL_DRIVER, 8, 8);
   Door_IsScenery(ACTOR_NERETH_CRACK);
   Door_IsScenery(ACTOR_NERETH_LAMP);
   if (Actor_GetByIdFar(ACTOR_NERETH_LAMP) != NULL) Actor_GetByIdFar(ACTOR_NERETH_LAMP)->collisionFlags |= ACTOR_NOT_TARGETED; /* A talks to Aldo */
@@ -326,6 +333,7 @@ static void Door_AldoFalls(void) {
   Story_Walk(ACTOR_NERETH_ALDO, 88, 166);
   Actor_ArmCallbackFar(ACTOR_NERETH_ALDO, FACING_SOUTH, 0);
 }
+static void Seal_DriverArrives(void); /* below, with the drivers */
 /* Walking down to the landing: she is there, facing the wall. */
 void NerethDoor_Approach(void) {
   s32 i;
@@ -366,6 +374,10 @@ void NerethDoor_Listen(void) {
   Event_EndFar();
 }
 void NerethDoor_GoDown(void) {
+  if (Seal_DriverIsComing() && Actor_GetByIdFar(ACTOR_SEAL_DRIVER) != NULL) {
+    Seal_DriverArrives();
+    return;
+  }
   Event_StartFar();
   Sound_PlaySongFar(SE_WARP);
   Event_SetExitRequestFar(TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD);
@@ -1401,3 +1413,63 @@ void Letters_Arrive(void) {
 }
 #undef R
 #undef HAS
+
+/* ---- At the seal, before the first step into Nereth. The old driver of Goma Cave brings supper down: to the one who shared his with him, or to the
+ * one who broke his head, and who has a letter from him in his pocket that he has not answered. He stays by the lamp, and there is always a meal. ---- */
+#define O ACTOR_SEAL_DRIVER
+static const struct StoryLine sSealCome[] = {{G, 0, MSGNO(MsgSealGaretHere)}, {O, 0, MSGNO(MsgSealFlour)}, LINES_END};
+static const struct StoryLine sSealFed[] = {{O, 20, MSGNO(MsgSealFedSupper)}, {G, 20, MSGNO(MsgSealFedCarried)}, {O, 0, MSGNO(MsgSealFedStew)}, {I, 0, MSGNO(MsgSealFedWife)}, {O, 0, MSGNO(MsgSealFedLunch)}, LINES_END};
+static const struct StoryLine sSealOwned[] = {{G, 0, MSGNO(MsgSealOwnComing)}, {O, 0, MSGNO(MsgSealOwnSlow)}, {G, 30, MSGNO(MsgSealOwnHead)}, {O, 0, MSGNO(MsgSealOwnRain)}, LINES_END};
+static const struct StoryLine sSealTold[] = {{G, 40, MSGNO(MsgSealHidUs)}, {O, 60, MSGNO(MsgSealHidKnew)}, {G, 20, MSGNO(MsgSealHidWhy)}, {O, 20, MSGNO(MsgSealHidSure)}, {G, 30, MSGNO(MsgSealHidYeah)}, {O, 0, MSGNO(MsgSealHidSit)}, LINES_END};
+static const struct StoryLine sSealLied[] = {{G, 40, MSGNO(MsgSealLieNo)}, {O, 60, MSGNO(MsgSealLieEat)}, LINES_END};
+static const struct StoryLine sSealAfter[] = {{V, 40, MSGNO(MsgSealLieIvan)}, {G, 30, MSGNO(MsgSealLieKnow)}, LINES_END};
+static const s16 sAtTheSeal[3][2] = {{136, 264}, {88, 272}, {108, 276}};
+static void Seal_DriverArrives(void) {
+  s32 lied = 0, i;
+  Event_StartFar();
+  Story_Speak(O, MsgSealHold, 0);
+  Story_Walk(I, 116, 260);
+  Lamp_Friends(sAtTheSeal, I);
+  Story_Place(O, 104, 140);
+  Story_Walk(O, 124, 164);
+  Story_Walk(O, 124, 236);
+  for (i = 0; i < 4; i++) Actor_SetAngleTowardFar(i ? G + i - 1 : I, O, 0);
+  Actor_SetAngleTowardFar(O, I, 20);
+  Story_Play(sSealCome);
+  if (GameFlag_GetFar(FLAG_GOMA_DRIVERS_FED)) Story_Play(sSealFed);
+  else if (GameFlag_GetFar(FLAG_GOMA_DRIVERS_OWNED)) Story_Play(sSealOwned);
+  else {
+    Story_Speak(O, MsgSealHidLetter, 0);
+    Actor_SetAngleTowardFar(G, I, 30);
+    lied = !Story_Ask(G, MsgSealHidAsk);
+    Actor_SetAngleTowardFar(G, O, 20);
+    if (!lied) GameFlag_SetFar(FLAG_GOMA_DRIVERS_OWNED);
+    Story_Play(lied ? sSealLied : sSealTold);
+  }
+  FieldMessage_ShowFar(MsgSealAte, 1);
+  Inn_PlaySleepFar(0);
+  Story_Speak(O, MsgSealStay, 0);
+  Story_Walk(O, 124, 164);
+  Story_Walk(O, 104, 152);
+  Story_Walk(O, 86, 148);
+  Actor_ArmCallbackFar(O, FACING_SOUTH, 0);
+  if (lied) Story_Play(sSealAfter);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_SEAL_DRIVER);
+  Event_EndFar();
+}
+void Seal_TalkToDriver(void) {
+  Event_StartFar();
+  if (Story_Ask(O, MsgSealMore)) {
+    Inn_PlaySleepFar(0);
+    Story_Speak(O, MsgSealSlept, 0);
+  } else Story_Speak(O, MsgSealLater, 0);
+  Event_EndFar();
+}
+void Seal_ReadDriver(void) {
+  Event_StartFar();
+  Event_SetMessageIdFar(GameFlag_GetFar(FLAG_GOMA_DRIVERS_FED) || GameFlag_GetFar(FLAG_GOMA_DRIVERS_OWNED) ? MsgSealMind : MsgSealMindLie);
+  Event_ShowMessageThenWaitFar(O, 0, 12);
+  Event_EndFar();
+}
+#undef O

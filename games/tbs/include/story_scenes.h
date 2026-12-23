@@ -13,8 +13,8 @@ void Tower_Arrange(struct ActorTemplate *sarah, struct ActorTemplate *ash);
 void Tower_OnArrival(void);
 void Tower_TalkToSarah(void);
 
-/* Tunnel Ruins: the first room. The five rows are the crack, ???, Aldo, his lamp and Tobin, from ACTOR_NERETH_CRACK. */
-enum { ACTOR_NERETH_CRACK = 23, ACTOR_NERETH_EMPYROR, ACTOR_NERETH_ALDO, ACTOR_NERETH_LAMP, ACTOR_NERETH_TOBIN,
+/* Tunnel Ruins: the first room. The rows are the crack, ???, Aldo, his lamp, Tobin and the old driver, then Garet, Ivan and Mia, from ACTOR_NERETH_CRACK. */
+enum { ACTOR_NERETH_CRACK = 23, ACTOR_NERETH_EMPYROR, ACTOR_NERETH_ALDO, ACTOR_NERETH_LAMP, ACTOR_NERETH_TOBIN, ACTOR_SEAL_DRIVER,
        MB_NERETH_CRACK = 19, MB_NERETH_APPROACH = 20 };
 void NerethDoor_Arrange(struct ActorTemplate *crack);
 void NerethDoor_Enter(void);
@@ -25,6 +25,8 @@ void NerethDoor_GoDown(void);
 void NerethDoor_TalkAldo(void);
 void NerethDoor_TalkTobin(void);
 void NerethDoor_TalkTobinBelow(void);
+void Seal_TalkToDriver(void);
+void Seal_ReadDriver(void);
 
 /* The violet crystal in three graveyards. */
 void Crystal_ListenImil(void);

@@ -86,7 +86,7 @@ Asked for by the author: 10 out of 10 in story and in play. In order of how much
 1. **Choices come back.** (Done, 23 December.) The night in Lalivero before Venus Lighthouse, a runner brings letters that have followed the party south: from the
    drivers of the cart, Sarah's witness, Wil and his mother, Dara and the Parish, the Waystation. What each says depends on what was chosen, and a
    choice that hurt someone brings no letter, or a hard one. Each of the four reads one. The biggest gap, and one scene.
-2. **The people one helped do something.** Between the lighthouse and Nereth, one of them is there in person and opens a way or gives a thing that helps
+2. **The people one helped do something.** (Done, 23 December: the old driver of Goma Cave at the seal.) Between the lighthouse and Nereth, one of them is there in person and opens a way or gives a thing that helps
    in the last stretch. Which one depends on the letters.
 3. **Each dungeon answers one question of the main story**, has one idea of its own to play with, and one living person in it: Sepulcher (who let the
    dead king through), Forbidden Sanctum (what the seal is for), Ossuary (who the three graves are), Aqueduct (who shut the water off).

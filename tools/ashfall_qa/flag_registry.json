@@ -2201,6 +2201,11 @@
    "name": "FLAG_MOTHER_LETTER_ALOUD",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc41": {
+   "name": "FLAG_SEAL_DRIVER",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
