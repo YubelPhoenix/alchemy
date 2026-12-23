@@ -69,7 +69,7 @@ static struct Trigger sNorthroadMoonlightVillageTriggers[] = {
 
 /* NorthroadMoonlightKeeperHome (scene_gen moonlight_local: Map Factory map row 260) */
 static struct SceneEntrance sNorthroadMoonlightKeeperHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 152, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 176, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadMoonlightKeeperHomeExits[] = {
@@ -78,7 +78,7 @@ SCENE_EXIT(1, NorthroadMoonlightVillage, 2),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadMoonlightKeeperHomeActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), PIXELS(0), PIXELS(104), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadMoonlightKeeperHomeTriggers[] = {
@@ -90,7 +90,7 @@ static struct Trigger sNorthroadMoonlightKeeperHomeTriggers[] = {
 
 /* NorthroadMoonlightInn (scene_gen moonlight_local: Map Factory map row 261) */
 static struct SceneEntrance sNorthroadMoonlightInnEntrances[] = {
-{ 1, CONDITION_ALWAYS, 120, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 112, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadMoonlightInnExits[] = {
@@ -99,7 +99,7 @@ SCENE_EXIT(1, NorthroadMoonlightVillage, 3),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadMoonlightInnActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(152), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadMoonlightInnTriggers[] = {
@@ -111,7 +111,7 @@ static struct Trigger sNorthroadMoonlightInnTriggers[] = {
 
 /* NorthroadMoonlightWesternHome (scene_gen moonlight_local: Map Factory map row 262) */
 static struct SceneEntrance sNorthroadMoonlightWesternHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 144, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadMoonlightWesternHomeExits[] = {
@@ -120,7 +120,7 @@ SCENE_EXIT(1, NorthroadMoonlightVillage, 4),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadMoonlightWesternHomeActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), PIXELS(0), PIXELS(136), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadMoonlightWesternHomeTriggers[] = {
@@ -132,7 +132,7 @@ static struct Trigger sNorthroadMoonlightWesternHomeTriggers[] = {
 
 /* NorthroadMoonlightEasternHome (scene_gen moonlight_local: Map Factory map row 263) */
 static struct SceneEntrance sNorthroadMoonlightEasternHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 144, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadMoonlightEasternHomeExits[] = {
@@ -141,7 +141,7 @@ SCENE_EXIT(1, NorthroadMoonlightVillage, 5),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadMoonlightEasternHomeActors[] = {
-    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), PIXELS(0), PIXELS(136), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadMoonlightEasternHomeTriggers[] = {

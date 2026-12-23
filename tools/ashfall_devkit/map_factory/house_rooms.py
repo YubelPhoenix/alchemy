@@ -15,15 +15,16 @@ EVEN, ODD = (0x4c, 0x4d, 0xa9), (0x2e, 0x2f, 0xcd)                 # the two row
 FLOOR = {t | f for t in EVEN+ODD for f in (0, 0x8000, 0x4000, 0xc000)} | set(EVEN+ODD)
 
 class Donor:
-    def __init__(s):
-        s.P = viewer.Project(str(ROOT)); d = s.d = s.P.load(ROW); s.mt = [tuple(m) for m in d['mt']]; s.shapes = [tuple(v) for v in d['shapes']]
+    def __init__(s, row=ROW, things=1, tiles=None):
+        """`things`: the layer the furniture is on (the glow has the other); `tiles`: a floor that repeats, by source square"""
+        s.row, s.things, s.shine, s.tiles = row, things, 3-things, tiles; s.P = viewer.Project(str(ROOT)); d = s.d = s.P.load(row); s.mt = [tuple(m) for m in d['mt']]; s.shapes = [tuple(v) for v in d['shapes']]
         g = np.array([[c[0] & 4095, c[1], c[2]] for c in d['cells']]).reshape(128, 128, 3); a = [(l[0]//2, l[1]//2) for l in d['layers']]
         s.lay = [g[z:z+60, x:x+60] for x, z in a]; s.blank = [int(Counter(l[:, :, 0].ravel().tolist()).most_common(1)[0][0]) for l in s.lay]
 
 class House:
     """art[layer][z, x] holds donor metatiles; bit 12 means mirrored. ground[z, x] = (behaviour, shape)."""
     def __init__(s, D, x, z, w, h):
-        s.D, s.w, s.h = D, w, h; s.art = [np.full((h, w), D.blank[l]) for l in range(3)]; s.art[0] = D.lay[0][z:z+h, x:x+w, 0].copy()
+        s.D, s.w, s.h, s.x0, s.z0 = D, w, h, x, z; s.art = [np.full((h, w), D.blank[l]) for l in range(3)]; s.art[0] = D.lay[0][z:z+h, x:x+w, 0].copy()
         s.ground = D.lay[0][z:z+h, x:x+w, 1:].copy(); b = s.ground[:, :, 0]; b[(b >= 1) & (b <= 9)] = 1; b[b >= 10] = WALL
         s.ground[s.ground[:, :, 0] != 0, 1] = 0; s.turn = False
         s.even = Counter()
@@ -35,7 +36,8 @@ class House:
         """bare floor, open to walk on"""
         for x, z, w, h in rects:
             for j in range(z, z+h):
-                for i in range(x, x+w): s.art[0][j, i] = (EVEN if j % 2 == s.even else ODD)[(i*5+j*3) % 3]; s.ground[j, i] = (0, 0)
+                for i in range(x, x+w):
+                    s.art[0][j, i] = s.D.tiles[(j+s.z0) % 2][(i+s.x0) % 4] if s.D.tiles else (EVEN if j % 2 == s.even else ODD)[(i*5+j*3) % 3]; s.ground[j, i] = (0, 0)
     def without(s, cols=(), rows=()):
         s.art = [np.delete(np.delete(a, list(rows), 0), list(cols), 1) for a in s.art]; s.ground = np.delete(np.delete(s.ground, list(rows), 0), list(cols), 1); s.h, s.w = s.art[0].shape; return s
     def wider(s, col, n):
@@ -49,23 +51,31 @@ class House:
         g = [f(v, 0, z) for v, z in ((s.ground, 0), (o.ground, drop))]
         for v, z, n in ((g[0], 0, s.h), (g[1], drop, o.h)): v[:z, :, 0] = WALL; v[z+n:, :, 0] = WALL
         s.ground = np.concatenate(g, 1); s.w += o.w; s.h = h; return s
-    def put(s, piece, x, z, block=True, light=None):
-        """a piece at (x, z), with its own edges; `light` moves the glow over it as well"""
+    def put(s, piece, x, z, block=True, trim=''):
+        """a piece at (x, z), with its own edges; `trim` drops the outer half of its left (L) or right (R) column"""
         px, pz, w, h = piece
-        for l in (1, 2) if light else (1,):
+        for l in (s.D.things,):
             for j in range(h):
                 for i in range(w):
                     m = int(s.D.lay[l][pz+j, px+i, 0])
-                    if m == s.D.blank[l] or not any(e & 1023 for e in s.D.mt[m]) and l == 1: continue
+                    if m == s.D.blank[l] or not any(e & 1023 for e in s.D.mt[m]) : continue
+                    if trim and i == (0 if trim == 'L' else w-1): t, o = s.D.mt[m], s.D.mt[s.D.blank[l]][0]; m = s.made((o, t[1], o, t[3]) if trim == 'L' else (t[0], o, t[2], o))
                     if 0 <= z+j < s.h and 0 <= x+i < s.w: s.art[l][z+j, x+i] = m
-                    if l == 1 and block and s.ground[z+j, x+i, 0] == 0:
+                    if block and s.ground[z+j, x+i, 0] == 0:
                         b, sh = (int(v) for v in s.D.lay[0][pz+j, px+i, 1:]); s.ground[z+j, x+i] = (b, sh) if b == 0 or b > 241 else (WALL, 0)
+    def made(s, t):
+        if t not in s.D.mt: s.D.mt.append(t)
+        return s.D.mt.index(t)
+    def close(s, *rects):
+        """only these are ground; everything else is wall, but for the way out"""
+        for (j, i), _ in np.ndenumerate(s.ground[:, :, 0]):
+            if s.ground[j, i, 0] != 1 and not any(x <= i < x+w and z <= j < z+k for x, z, w, k in rects): s.ground[j, i] = (WALL, 0)
     def glow(s, piece, x, z):
         px, pz, w, h = piece
         for j in range(h):
             for i in range(w):
-                m = int(s.D.lay[2][pz+j, px+i, 0])
-                if m != s.D.blank[2]: s.art[2][z+j, x+i] = m
+                m = int(s.D.lay[s.D.shine][pz+j, px+i, 0])
+                if m != s.D.blank[s.D.shine]: s.art[s.D.shine][z+j, x+i] = m
     def colours(s, l):
         hd = s.D.d['header']; return {(e >> 12)*16+v for m in np.unique(s.art[l] & 4095) for e in s.D.mt[int(m)] if e & 1023 for v in set(viewer.tile_pixels(s.D.d['art'], hd[7+l]*512+(e & 1023), e)) if v}
     def solid(s, *cells):
@@ -88,7 +98,7 @@ def finish(s, size=(20, 16)):
         t = s.D.shapes[k]; t = tuple(turned(t)) if s.turn else t
         if t not in shapes: shapes.append(t)
         return shapes.index(t)
-    for l, (a, b) in enumerate(((0, 0), (0, H), (W, 0))):
+    for l, (a, b) in enumerate(((0, 0),)+(((0, H), (W, 0)) if s.D.things == 1 else ((W, 0), (0, H)))):
         for j in range(H):
             for i in range(W):
                 inside = 0 <= j-oz < s.h and 0 <= i-ox < s.w; m = tile(int(s.art[l][j-oz, i-ox]) if inside else s.D.blank[l]); g = (WALL, 0)
@@ -117,16 +127,18 @@ def write(s, folder, colour):
         (base/n).write_text(source(s.D.P, DONOR, k).read_text())
     if colour:
         from port_veylan import tint
-        im = Image.open(s.D.P.path(s.D.P.source(s.D.P.labels['Tileset_Set24Palette'], 'PALETTE'))); light, solid = s.colours(2), s.colours(0) | s.colours(1)      # the glow keeps its own colours, frame by frame
+        im = Image.open(s.D.P.path(s.D.P.source(s.D.P.labels['Tileset_Set24Palette'], 'PALETTE'))); light, solid = s.colours(s.D.shine), s.colours(0) | s.colours(s.D.things)      # the glow keeps its own colours, frame by frame
         p = im.getpalette(); q = list(p)
         for i in range(len(p)//3):
             if i in solid-light: q[i*3:i*3+3] = tint(p[i*3:i*3+3], *colour)
         im.putpalette(q); im.save(base/'palette.png')
 
-def picture(s, colour=None):
-    d = dict(s.D.d); d['header'] = [0, 0, s.W*2, s.H*2, 3, 2, 1, 0, 2, 2, 0, 0]; d['layers'] = [[a, b, 16, 16, 0, 0, 255, 255] for a, b in ((0, 0), (0, s.H*2), (s.W*2, 0))]
+def picture(s, palette=None):
+    d = dict(s.D.d); k = s.D.things == 1; d['header'] = [0, 0, s.W*2, s.H*2, 3, 2 if k else 1, 1 if k else 2, 0, 2, 2, 0, 0]
+    d['layers'] = [[a, b, 16, 16, 0, 0, 255, 255] for a, b in ((0, 0),)+(((0, s.H*2), (s.W*2, 0)) if k else ((s.W*2, 0), (0, s.H*2)))]
     d['mt'] = s.mt; d['shapes'] = s.shapes; d['cells'] = [s.grid.get((i % 128, i//128), (0, 255, 0)) for i in range(16384)]
-    return s.D.P.render_detailed(ROW, scene_data=d)[0].convert('RGB')
+    if palette is not None: d['palette'] = palette
+    return s.D.P.render_detailed(s.D.row, scene_data=d)[0].convert('RGB')
 
 # Pieces: x, z, width, height on the source map.
 HEARTH, HEARTH_B, KITCHEN = (9, 3, 3, 5), (22, 1, 3, 5), (1, 43, 6, 5)

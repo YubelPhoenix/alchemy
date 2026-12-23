@@ -27,3 +27,14 @@ def test_house(name):
             if m not in (D.blank[l], D.blank[l] ^ 4096):
                 for a, c in where.get(int(m), ()): v[a-x, c-z] += 1
     total = sum(int((s.art[l] & 4095 != D.blank[l]).sum()) for l in (0, 1)); assert max(v.values(), default=0) < total*.7
+
+import moonlight_rooms as m
+MOON = m.donor(); T = (R/'games/tbs/src/scene/nythera_scene_tables.inc').read_text()
+@pytest.mark.parametrize('name', m.HOMES)
+def test_moonlight_home(name):
+    make, folder = m.HOMES[name]; s, at = make(MOON); h.finish(s); at = m.places(s, at)
+    rows = [l.split() for l in (R/f'games/tbs/src/map/fab_moonlight_{folder}/map.txt').read_text().splitlines()[1:]]
+    assert rows[:s.H] == [['%x:%x:%x' % s.grid[x, z] for x in range(s.W*2)] for z in range(s.H)]
+    e = tuple(int(v) for v in re.search('sNorthroadMoonlight'+name+r'Entrances\[\] = \{\n\{ 1, CONDITION_ALWAYS, (\d+), 0, (\d+)', T).groups())
+    w = tuple(int(v) for v in re.search('sNorthroadMoonlight'+name+r'Actors\[\] = \{\n[^\n]*?PIXELS\((\d+)\), PIXELS\(0\), PIXELS\((\d+)\)', T).groups())
+    assert e == at['door'] and [w] == at['who'] and all((x//16, z//16) in s.seen for x, z in (e, w))
