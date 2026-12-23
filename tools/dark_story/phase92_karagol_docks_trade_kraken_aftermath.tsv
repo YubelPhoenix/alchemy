@@ -6,7 +6,7 @@
 07428	MsgKalayLookingForTickets	Are you here to buy\ntickets?{end_now}
 07435	MsgKalayHandInTicketPlank	Give your ticket to the\nsailor at the plank. No\nticket, no boarding.{end_wait}
 07436	MsgKalayTolbiDocksHmmmThatsStrangeIsntTheReplacement	The other ship still hasn't\ncome? I thought we'd have\nsailed by now.{end_wait}
-07437	MsgKalayTolbiDocksOnceWeveCrossedTheKaragolWell	Once we cross the Karagol,\nwe'll finally see Tolbi.{page_break}I've looked forward\nto it for months.{end_wait}
+07437	MsgKalayTolbiDocksOnceWeveCrossedTheKaragolWell	Once we cross the Karagol,\nwe'll finally see Tolbi!{page_break}I've been looking forward\nto it for months.{end_wait}
 07439	MsgKalayTolbiDocksIfYouveAlreadyBoughtYourTicket	If you've got a ticket,\nboard now. Don't keep the\ncrew waiting.{end_wait}
 07440	MsgKalayTolbiDocksTheShipWontLeaveHereTill	We can't sail until\nthe other ship arrives.{page_break}That's the rule,\nhowever long we wait.{end_wait}
 07441	MsgKalayTolbiDocksLetsGetGoingImNotGetting	I'd like to get moving\nwhile my knees can still\nmanage the stairs.{end_wait}
@@ -29,7 +29,7 @@
 07951	MsgKalayTolbiDocksImSorryButWeJustCant	Ticket sales are closed.\nThe sea is too dangerous\nfor another crossing.{end_wait}
 07952	MsgKalayTolbiDocksWeRentedOutOurHouseFor	We rented our\nhouse for Colosso.{page_break}Now the ship won't sail\nand we have nowhere to go.{end_wait}
 07953	MsgKalayTolbiDocksWeRentedOutOurHouseIf	If we can't get home, we'll\nbe sleeping on the dock.{page_break}We already rented\nout our house.{end_wait}
-07954	MsgKalayTolbiDocksSighWeCouldHaveMadeLots	I thought we'd make a\nfortune selling tickets.\nNot this year.{end_wait}
+07954	MsgKalayTolbiDocksSighWeCouldHaveMadeLots	I thought we'd make a\nfortune on tickets. Not\nthis year.{end_wait}
 07955	MsgKalayTolbiDocksMaybeWellStayHereUntilThe	I'm not going anywhere\nuntil the captain gives us\nan answer.{end_wait}
 07956	MsgKalayTolbiDocksAreWeSupposedToSleepOn	They can't expect us to\nsleep on the floor. We paid\ngood money.{end_wait}
 07957	MsgKalayTouristsLookUpset	The tourists look a\nlittle upset. Did they\nget seasick?{end_now}
@@ -44,10 +44,10 @@
 08067	MsgKalayTolbiDocksTheShipWontBeLeavingHere	Too many creatures at sea.\nThe captain won't risk\nanother crossing.{end_wait}
 08068	MsgKalayTolbiDocksAhhhImBoredWhenAreWe	We've been waiting all day.\nNobody knows when we'll\nleave.{end_wait}
 08069	MsgKalayTolbiDocksTheShipHasntReturnedSoWe	The ship hasn't come back.\nEven with passengers, we\ncouldn't sail.{end_wait}
-08070	MsgKalayTolbiDocksOhHoHoWithoutAShip	No ships, no business. I\nnever thought the sea could\nshut us down like this.{end_wait}
-08071	MsgKalayTolbiDocksImGladIOnlyWorkOn	I work on the docks, not at\nsea. Even so, I worry about\nevery crew that leaves.{end_wait}
+08070	MsgKalayTolbiDocksOhHoHoWithoutAShip	No ships, no business. I\nnever thought the sea could\ndo this to us.{end_wait}
+08071	MsgKalayTolbiDocksImGladIOnlyWorkOn	I work on the docks, not\nthe ships.{page_break}I still worry about every\ncrew that goes out.{end_wait}
 08072	MsgKalayTolbiDocksIWonderIfMonstersGotEveryone	What if the missing ship\nnever comes back? I can't\nstop thinking about it.{end_wait}
-08073	MsgKalayIncredibleOcean	So this is the ocean Kraden\nspoke about? It's bigger\nthan I imagined.{end_wait}
+08073	MsgKalayIncredibleOcean	So this is the ocean Kraden\ntold us about? It's even\nbigger than I thought.{end_wait}
 09185	MsgKalayTolbiDocksThereAreManyHereWhoWant	Colosso is over and people\nwant to go home. But no\ncaptain will take them.{end_wait}
 09186	MsgKalayTolbiDocksHangingAroundHereLikeThisAnd	There's only so long you\ncan stare at water before\nyou lose your mind.{end_wait}
 09187	MsgKalayTolbiDocksIfBothTheCaptainAndKaja	If the captain and Kaja\nboth say no, the ship stays\nhere. Arguing won't help.{end_wait}
@@ -56,7 +56,7 @@
 09190	MsgKalayTolbiDocksYeahTheShipsNotGoingAnywhere	Someone offered the crew\na pile of money. They\nstill wouldn't leave.{page_break}I can't blame them.{end_wait}
 09191	MsgKalayTolbiDocksTheKaragolSeaLooksSoCalm	The Karagol looks calm from\nhere. That's what frightens\nme.{end_wait}
 09192	MsgKalayTolbiDocksWeveGotPassengersButNobodysSailing	Tickets in my hand, no boat\nleaving. Some business this\nis.{end_wait}
-09193	MsgKalayTolbiDocksTheCaptainMustBeAStubborn	You'd think a captain would\nsail for that much money.{page_break}He must know\nsomething we don't.{end_wait}
+09193	MsgKalayTolbiDocksTheCaptainMustBeAStubborn	You'd think a captain would\nsail for that much money.{page_break}He must know something we\ndon't.{end_wait}
 09213	MsgKalayTolbiDocksTourGroupsShouldTakeCareOf	Tours are supposed to\nget you there and back.{page_break}The ship won't sail. What\ndo you want us to do?{end_wait}
 09214	MsgKalayTolbiDocksToHeckWithYouImStaying	I'm not leaving this dock\nuntil my ship does.{end_wait}
 09215	MsgKalayTolbiDocksSighIWonderWhenWellBe	How am I supposed to get\nhome? I've asked the sailor\nthree times.{end_wait}
@@ -67,5 +67,5 @@
 09220	MsgKalayTolbiDocksIfImGoingToBeStuck	If we're stuck here, I\nshould find work before my\ncoins run out.{end_wait}
 09221	MsgKalayTolbiDocksGrrrWhyDontYouGetUp	Complaining won't get us\nhome. Get up and do\nsomething.{end_wait}
 09222	MsgKalayTolbiDocksAsLongAsYoureHereWe	As long as you're here,\nthey'll leave us alone.\nDon't go anywhere.{end_wait}
-09223	MsgKalayTolbiDocksThisTourWasntWellOrganizedThats	I promised to protect\nthis tour, not spend\nmy life on a dock.{page_break}I don't know what\nto think anymore.{end_wait}
+09223	MsgKalayTolbiDocksThisTourWasntWellOrganizedThats	I promised to protect this\ntour, not live on a dock.{page_break}I don't know what to do\nanymore.{end_wait}
 09224	MsgKalayTolbiDocksIWonderIfGrandmaIsDoing	I wonder if Grandma has\nenough firewood. I should\nbe home by now.{end_wait}

@@ -2,46 +2,46 @@
 # Automatic 27-column wrapping; original end controls preserved.
 06769	MsgKalayWelcomeInPeace	Welcome to Kalay.\nThe roads are open,\nbut not all are safe.{end_wait}
 06770	MsgKalaySoldiersProtectPeace	We guard the roads\nand the palace. Most\ndays that's enough.{page_break}Lately I'm not so sure.{end_wait}
-06771	MsgKalayHammetGenerousMerchant	Hammet made a fortune\ntrading. He could\nhave kept it all.{page_break}He built a town instead.{end_wait}
-06772	MsgKalayHammetOnJourney	Hammet is overdue.{page_break}The palace says nothing.\nWe wait for a caravan\nthat may never come.{end_wait}
-06773	MsgKalayNorthernBridgeRebuilt	Lava destroyed the\nnorthern bridge.{page_break}It's repaired now, but\npeople still hesitate\nbefore crossing.{end_wait}
+06771	MsgKalayHammetGenerousMerchant	Hammet made a fortune\ntrading. He could've kept\nit all.{page_break}He built a town instead.{end_wait}
+06772	MsgKalayHammetOnJourney	Hammet's late.{page_break}The palace won't say\nanything. We just keep\nwaiting for that caravan.{end_wait}
+06773	MsgKalayNorthernBridgeRebuilt	Lava took out the northern\nbridge.{page_break}It's fixed now, but people\nstill don't like crossing\nit.{end_wait}
 06774	MsgKalayLamakanTrouble	Caravans coming from\nLamakan have stopped. No\none can tell us why.{end_wait}
-06775	MsgKalayElderTownNews	Kalay lives by trade.{page_break}Xian lies east, Tolbi\nwest. Close either road,\nand everyone feels it.{end_wait}
+06775	MsgKalayElderTownNews	Everything here comes down\nto trade.{page_break}Xian's east, Tolbi's west.\nIf either road closes, we\nall feel it.{end_wait}
 06776	MsgKalayInnFestivalTourists	The inn is full of\nColosso tourists.{page_break}Good for business. I\nwish they were quieter.{end_wait}
 07067	MsgKalayFormerInnFestivalTourists	The tour group has gone to\nTolbi. The inn hasn't been\nthis quiet in weeks.{end_wait}
 06777	MsgKalayChildWantsFestival	I want to see Colosso one\nday. Mother says I should\nlearn to sit still first.{end_wait}
-06778	MsgKalayTraderTownNews	A mountain in the\nnorth erupted. Mt.{page_break}Aleph, they called it. Even\nhere, people talk about it.{end_wait}
+06778	MsgKalayTraderTownNews	A mountain up north\nerupted.{page_break}They called it Mt. Aleph.\nEven here, it's all anybody\ntalks about.{end_wait}
 06779	MsgKalayHammetBusinessSkill	Hammet built this town\non trade, not fear.{page_break}Now a name on a ledger\ncan decide who eats.{end_wait}
 06780	MsgKalayCameKalayBecauseDidntLike	I moved here from Tolbi.\nWant to know why I'd leave\na rich city like that?{end_now}
-06783	MsgKalayHammetCapturedRumor	Some say Hammet was\ntaken by thieves.{page_break}Lady Layana hears\nthose rumors every day.{end_wait}
+06783	MsgKalayHammetCapturedRumor	Some people say thieves\ntook Hammet.{page_break}Lady Layana has to hear\nthat every day.{end_wait}
 06784	MsgKalayHammetWentNorth	They say Hammet went\nnorth from Vault\nafter the eruption.{page_break}No one's heard\nfrom him since.{end_wait}
-06785	MsgKalayWarriorHonestEyes	That young warrior looks\ndecent enough. Still, I've\nmisjudged people before.{end_wait}
-06786	MsgKalayGuardsJudgeVisitors	You can learn a lot\nby watching travelers\napproach the gate.{page_break}But you can't tell what\nthey've lived through\njust by looking at them.{end_wait}
-06787	MsgKalayHammetPeaceAndLiberty	Hammet wanted people\nto trade without\nbeing bullied.{page_break}It's one reason\nI serve here.{end_wait}
-06788	MsgKalayHammetCanBeRash	People call Hammet wise.{page_break}He is. He also makes\ndecisions before his\nguards can object.{end_wait}
+06785	MsgKalayWarriorHonestEyes	That young warrior looks\nall right.{page_break}I've been wrong about\npeople before, though.{end_wait}
+06786	MsgKalayGuardsJudgeVisitors	You can learn a lot\nwatching people come up to\nthe gate.{page_break}But you can't tell what\nthey've been through.{end_wait}
+06787	MsgKalayHammetPeaceAndLiberty	Hammet wanted people to\ntrade without getting\npushed around.{page_break}That's why I work for him.{end_wait}
+06788	MsgKalayHammetCanBeRash	People say Hammet's wise.{page_break}He is. He also runs off\nbefore his guards can stop\nhim.{end_wait}
 06789	MsgKalaySoldiersWentToVault	Our soldiers went to Vault\nwhen the bridge reopened.{page_break}The palace feels\nempty without them.{end_wait}
-06790	MsgKalayStrangeEvents	First the eruption,\nthen the missing lord.{page_break}Every trader has a\nnew rumor by sundown.{end_wait}
-06791	MsgKalayElderThoughts	Hammet built where\nthree roads meet.{page_break}It was good for business,\nand then it became home.{end_wait}
-06792	MsgKalayWishSavedForFestival	I should have saved\nfor Colosso. Instead,\nI fixed the roof.{page_break}That's being an\nadult, I suppose.{end_wait}
+06790	MsgKalayStrangeEvents	First the eruption, and now\nHammet's missing.{page_break}Every trader's got a new\nrumor by sundown.{end_wait}
+06791	MsgKalayElderThoughts	Hammet built this where\nthree roads meet.{page_break}It was good for business.\nThen it was home.{end_wait}
+06792	MsgKalayWishSavedForFestival	I should've saved up for\nColosso. I fixed the roof\ninstead.{page_break}I guess that's what being\nan adult is.{end_wait}
 06793	MsgKalayChildFestivalDream	Someday I'll fight in\nColosso. First I have to\nbeat my brother.{end_wait}
-06794	MsgKalayTraderThoughts	I saw strange stones\nafter the eruption.{page_break}People picked them up\nlike coins. It worried me.{end_wait}
-06795	MsgKalayHammetValuesTrust	Hammet's customers return\nbecause he keeps his word.{page_break}I wonder what\nhappens without him.{end_wait}
-06796	MsgKalayTrustAgainstForce	In Kalay, a promise\nmeans something.{page_break}In Tolbi, money seems\nto settle every dispute.{end_wait}
-06797	MsgKalayLunpaNorthOfVault	Lunpa is north of Vault.{page_break}A town of merchants\nso close to thieves.\nI've avoided that road.{end_wait}
+06794	MsgKalayTraderThoughts	I saw strange stones after\nthe eruption.{page_break}People were picking them up\nlike coins. I didn't like\nit.{end_wait}
+06795	MsgKalayHammetValuesTrust	People come back to Hammet\nbecause he keeps his word.{page_break}I don't know what happens\nwithout him.{end_wait}
+06796	MsgKalayTrustAgainstForce	In Kalay, a promise means\nsomething.{page_break}In Tolbi, they just pay you\nto forget it.{end_wait}
+06797	MsgKalayLunpaNorthOfVault	Lunpa's north of Vault.{page_break}It's a whole town of\nthieves. I stay off that\nroad.{end_wait}
 06798	MsgKalayRumorsHideTruth	I've heard ten different\nstories about Hammet.{page_break}I wish someone would\nask the people who were\nactually there.{end_wait}
 06863	MsgKalayLordHammetSellsHisBest	Hammet sends the finest\nweapons elsewhere.{page_break}These are still good\nblades, mind you.{end_wait}
 06864	MsgKalayWishBetterWeapons	If the best blades\nstayed here, I'd\nearn twice as much.{page_break}Hammet has other plans.{end_wait}
 06865	MsgKalayDidFindNeededInWeapon	Did you find what you\nneeded?{end_now}
-06868	MsgKalayWeaponsHaveSoul	Those Tolbi swords\ncost a fortune.{page_break}Ours aren't famous,\nbut they do their job.{end_wait}
+06868	MsgKalayWeaponsHaveSoul	Those Tolbi swords cost a\nfortune.{page_break}Ours aren't famous, but\nthey work.{end_wait}
 06869	MsgKalayLadyLayanaSharedInLord	Layana worked beside Hammet\nwhen they built this town.{page_break}People forget how\nmuch she gave up.{end_wait}
-06870	MsgKalayPalaceWaterSupply	The palace aqueduct\nbrings us water.{page_break}Without it, this\nplace would be a\ndusty crossroads.{end_wait}
-06917	MsgKalayLordHammetsPalaceLordAway	Lord Hammet isn't here.\nLady Layana has ordered us\nto turn visitors away.{end_wait}
-07063	MsgKalaySoldiersHandleAffairs	Lady Layana has ordered\nus to look for Hammet.{page_break}If you learn anything\non the road, report it.\nWe need reliable accounts.{end_wait}
-07064	MsgKalaySoldiersRescueHammet	We won't ask strangers\nto risk their lives\nfor Lord Hammet.{page_break}But if you have news of\nhim, we need to hear it.{end_wait}
+06870	MsgKalayPalaceWaterSupply	The palace aqueduct brings\nour water.{page_break}Without it, there'd be\nnothing here but dust.{end_wait}
+06917	MsgKalayLordHammetsPalaceLordAway	Lord Hammet isn't here.\nLady Layana says no\nvisitors.{end_wait}
+07063	MsgKalaySoldiersHandleAffairs	Lady Layana wants us\nlooking for Hammet.{page_break}If you hear anything on the\nroad, tell us. Just make\nsure it's true.{end_wait}
+07064	MsgKalaySoldiersRescueHammet	We won't ask strangers to\nrisk their lives for Lord\nHammet.{page_break}But if you've heard\nanything, please tell us.{end_wait}
 07065	MsgKalayPrayForHammetSafety	I keep hoping for word\nfrom Lunpa. Lady Layana\ntells us to wait.{page_break}Waiting is the hard part.{end_wait}
-07066	MsgKalayWarriorsWillSaveHammet	We're trained to\nprotect Kalay.{page_break}If we can't save\nHammet, what are\nthese uniforms for?{end_wait}
-09607	MsgKalayPassageClosedByOrders	The passage is closed\nby Lord Hammet and\nLady Layana's orders.{page_break}I can't let you through.{end_wait}
+07066	MsgKalayWarriorsWillSaveHammet	They trained us to protect\nKalay.{page_break}If we can't even save\nHammet, what are we for?{end_wait}
+09607	MsgKalayPassageClosedByOrders	Lord Hammet and Lady Layana\nclosed this passage.{page_break}I can't let you through.{end_wait}
 09651	MsgKalayLayanaWasVeryHardOn	She was hard on you, wasn't\nshe? Layana sounds harsher\nwhen she's frightened.{end_now}
 09654	MsgKalayTreasureBeyondDoors	Lady Layana said what's\nbeyond these doors is\nyours. Take what you need.{end_wait}
 09604	MsgKalayDoWantGoCaveUp	There's a cave ahead. Are\nyou planning to go inside?{end_now}
-09583	MsgKalayWeveArrivedHammet	We're home, Hammet. Please,\nlet us get you somewhere\nsafe.{end_wait}
+09583	MsgKalayWeveArrivedHammet	We're home, Hammet. Come\non. Let's get you somewhere\nsafe.{end_wait}

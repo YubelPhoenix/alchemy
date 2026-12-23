@@ -3,8 +3,8 @@
 06502	MsgAlpineCrossingLamaTempleIAmHungry	.{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}\n.{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}\nI{pause_20_skippable}{pause_20_skippable}{pause_20_skippable} am hungry...{end_wait}
 06607	MsgMountainHsuOkay	Hsu! Are you hurt?{end_wait}
 06612	MsgAlpineCrossingLamaTempleWellIsaacAdeptsYouCameTo	{actor_name:1}! Thank goodness.\nWe cannot shift\nthe boulder.{page_break}Can any of you\nhelp us?{end_wait}
-06613	MsgAlpineCrossingLamaTempleBeStrongHsuWeWillHelp	Hold on, Hsu!\nWe'll get you free!{end_wait}
-06614	MsgAlpineCrossingLamaTempleIAmTrappedBetweenTheseTwo	I'm stuck between\ntwo boulders.{page_break}At least I wasn't\ncrushed. Please...\nhurry.{end_wait}
+06613	MsgAlpineCrossingLamaTempleBeStrongHsuWeWillHelp	Hold on, Hsu! We're going\nto get you out!{end_wait}
+06614	MsgAlpineCrossingLamaTempleIAmTrappedBetweenTheseTwo	I'm stuck between two\nboulders.{page_break}At least they didn't crush\nme. Please... hurry.{end_wait}
 06615	MsgAlpineCrossingLamaTempleHowShouldWeMoveTheBoulders	We need to lift\none of these rocks.\nBut how?{end_wait}
 06616	MsgAlpineCrossingLamaTempleHsuTiresHeLooksExhaustedI	Hsu is exhausted.\nWe have to hurry.{end_wait}
 06617	MsgAlpineCrossingLamaTempleIWantToScreamButFeizhi	I have to stay calm.\nFeizhi hates it\nwhen I panic.{end_wait}
@@ -36,21 +36,21 @@
 06657	message	I don't know how\nyou can leave it\nat that.{end_wait}
 06658	message	I trust her, Garet.\nPerhaps she'll explain\nwhen this is over.{end_wait}
 06659	message	For now, let's keep\nmoving.{end_wait}
-06660	MsgAlpineCrossingLamaTempleItIsVeryDangerousToCross	Lamakan is dangerous.\nKeep your wits about\nyou out there.{end_wait}
-06661	MsgAlpineCrossingLamaTempleTheEvilDesertIsHotterThan	The desert's heat\ncan kill. Look for\nthe oases!{end_wait}
-06662	MsgAlpineCrossingLamaTempleIBelieveItIsPossibleTo	Perhaps meditation\nwill teach me to see\nwhat lies ahead.{end_wait}
-06663	MsgAlpineCrossingLamaTempleIWillBeMostThankfulOnce	I hope Lamakan\nwill be safe to\ncross again someday.{end_wait}
-06664	MsgAlpineCrossingLamaTempleWhenYourTemperatureReachesItsMaximum	The longer you walk\nin Lamakan, the more\nyour heat will rise.{page_break}If it gets too high,\nyou will be hurt.{page_break}Find an oasis to\ncool down before\nyou go farther.{end_wait}
-06667	MsgAlpineCrossingLamaTempleICannotCrossTheDesertIt	I have seen Lamakan\nfrom a distance.\nThat's close enough.{end_wait}
-06668	MsgAlpineCrossingLamaTempleTheEvilInTheDesertDistorts	The desert's heat\ntwists even the light.\nIt isn't natural.{end_wait}
+06660	MsgAlpineCrossingLamaTempleItIsVeryDangerousToCross	Lamakan's dangerous. Be\ncareful out there.{end_wait}
+06661	MsgAlpineCrossingLamaTempleTheEvilDesertIsHotterThan	The heat out there can kill\nyou. Look for the oases!{end_wait}
+06662	MsgAlpineCrossingLamaTempleIBelieveItIsPossibleTo	Maybe if I meditate, I'll\nlearn to see what's coming.{end_wait}
+06663	MsgAlpineCrossingLamaTempleIWillBeMostThankfulOnce	I hope people can cross\nLamakan again someday.{end_wait}
+06664	MsgAlpineCrossingLamaTempleWhenYourTemperatureReachesItsMaximum	The longer you walk in\nLamakan, the hotter you'll\nget.{page_break}If you get too hot, it'll\nhurt you.{page_break}Find an oasis and cool off\nbefore you go on.{end_wait}
+06667	MsgAlpineCrossingLamaTempleICannotCrossTheDesertIt	I've seen Lamakan from far\naway. That's close enough.{end_wait}
+06668	MsgAlpineCrossingLamaTempleTheEvilInTheDesertDistorts	It's so hot the air bends.\nThat isn't normal.{end_wait}
 06669	MsgAlpineCrossingLamaTempleHowNiceItWouldBeIf	If I could see the\nfuture, perhaps I\nwouldn't fear it.{end_wait}
-06670	MsgAlpineCrossingLamaTempleMasterHamaWillBeVerySad	Master Hama worries\nabout your journey\nmore than she says.{end_wait}
+06670	MsgAlpineCrossingLamaTempleMasterHamaWillBeVerySad	Master Hama worries about\nyou more than she lets on.{end_wait}
 06671	MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases	Your eyes may fail\nyou out there.\nTrust Reveal.{end_wait}
 06674	MsgMountainNorthAltinMineWestLama	North: Altin Mine. West:\nLama Temple.{end_wait}
 06686	MsgMountainAmTravelingAroundWorldSpread	I've been traveling\nfrom village to village.{page_break}Most people are kinder than\nrumors make them sound.{end_wait}
-06687	MsgAlpineCrossingLamaTempleForSomeReasonThesePeopleGive	Those travelers have\nthe same strange\nfeeling as Master Hama.{page_break}It's as if someone is\nlooking into my thoughts.{end_wait}
+06687	MsgAlpineCrossingLamaTempleForSomeReasonThesePeopleGive	Those travelers feel the\nsame way Master Hama does.{page_break}Like somebody's looking at\nwhat I'm thinking.{end_wait}
 06688	MsgAlpineCrossingLamaTempleWeMovedTheRocksNowPeople	The rocks are finally\nout of the way.{page_break}At least travelers can\nuse the road again.{end_wait}
-06689	MsgAlpineCrossingLamaTempleManyPeopleFromXianHelpedMove	People came all the\nway from Xian to\nhelp clear the path.{page_break}They worked until\ntheir hands were raw.{end_wait}
-06690	MsgAlpineCrossingLamaTempleWeClearedTheWayButWhat	The path is open, but there\nare still boulders here.{page_break}Do we have to move\nevery last one?{end_wait}
+06689	MsgAlpineCrossingLamaTempleManyPeopleFromXianHelpedMove	People came all the way\nfrom Xian to help.{page_break}They worked until their\nhands bled.{end_wait}
+06690	MsgAlpineCrossingLamaTempleWeClearedTheWayButWhat	The path's open, but there\nare still boulders\neverywhere.{page_break}Do we have to move every\nsingle one?{end_wait}
 06691	MsgAlpineCrossingLamaTempleIAlmostHurtMyBackIt	I nearly threw my back out\nlifting those stones. Next\ntime, I'll train first.{end_wait}
 06606	message	Oh, I'm sorry...\nLet's go.{end_wait}

@@ -44,7 +44,7 @@
 06845	message	They didn't leave without\nme. They wouldn't... would\nthey?{end_wait}
 06846	message	Oh, they did! I'd better\ncatch up!{end_wait}
 06866	MsgKalayLikeOurArmor	Then have a look at our\narmor. We have good pieces\nhere too.{end_wait}
-06867	MsgKalayFinestEquipment	So you want the\nfinest equipment?{page_break}We stock good gear,\nbut Hammet sends\nhis best elsewhere.{end_wait}
+06867	MsgKalayFinestEquipment	You want the really good\nstuff?{page_break}Ours is fine, but Hammet\nsends his best to other\ntowns.{end_wait}
 06872	message	You're here for the Tolbi\ntour, aren't you? Colosso\nstarts soon.{end_wait}
 06873	message	A tour to Colosso. Clever\nidea, charging people\nto travel together.{page_break}They were meeting\nat the restaurant.{end_wait}
 06884	message	The guest next door looks\nas though he's traveled all\nthe way from Gondowan.{end_wait}

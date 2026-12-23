@@ -33,7 +33,7 @@
     "06869": {
       "context": "MsgKalayLadyLayanaSharedInLord",
       "tsv": "Layana worked beside Hammet\\nwhen they built this town.{page_break}People forget how\\nmuch she gave up.{end_wait}",
-      "effective": "Layana worked beside\\nHammet when they built\\nthis town.{page_break}People forget how\\nmuch she gave up.{end_wait}"
+      "effective": "Layana built this town\\nright beside Hammet.{page_break}People forget how much she\\ngave up.{end_wait}"
     },
     "05768": {
       "context": "MsgKolimaMaybeIfIMeditateHarderIll",
@@ -148,7 +148,7 @@
     "06340": {
       "context": "MsgAltinEvenTheMineIsSubmergedNo",
       "tsv": "The mine is flooded.\\nWithout it, we have\\nno wages or food.{end_wait}",
-      "effective": "The mine is flooded.\\nWithout it, we have\\nno wages or food.{page_break}The main supply wagons\\nwere sent another way.\\nWe are still waiting.{end_wait}"
+      "effective": "The mine's flooded. No\\nmine, no pay, no food.{page_break}They sent the supply wagons\\nsomewhere else. We're still\\nwaiting.{end_wait}"
     },
     "06543": {
       "context": "message",
@@ -178,7 +178,7 @@
     "06774": {
       "context": "MsgKalayLamakanTrouble",
       "tsv": "Caravans coming from\\nLamakan have stopped. No\\none can tell us why.{end_wait}",
-      "effective": "Caravans from Lamakan\\nhave stopped coming.{page_break}Families wait at the gate.\\nNo one brings them news.{end_wait}"
+      "effective": "The caravans from Lamakan\\nstopped coming.{page_break}The families wait at the\\ngate. Nobody can tell them\\nanything.{end_wait}"
     },
     "12900": {
       "context": "MsgWeyardAshCaveBait",
@@ -193,7 +193,7 @@
     "06777": {
       "context": "MsgKalayChildWantsFestival",
       "tsv": "I want to see Colosso one\\nday. Mother says I should\\nlearn to sit still first.{end_wait}",
-      "effective": "I wanted to see Colosso!\\nBut Mum says we need\\nthat money for dinner.{end_wait}"
+      "effective": "I wanted to see Colosso!\\nBut Mom says we need that\\nmoney for dinner.{end_wait}"
     },
     "09100": {
       "context": "MsgTolbiInteriorsEvenWithoutTheShipsICould",
@@ -203,7 +203,7 @@
     "06496": {
       "context": "MsgAlpineCrossingLamaTempleYouWhoSpeakToMeI",
       "tsv": "You who speak to me...\\nI sense great insecurity\\nand anxiety within you.{end_wait}",
-      "effective": "You who speak to me...\\nYour mind is troubled.\\nFear follows you here.{end_wait}"
+      "effective": "You're speaking to my\\nmind...{page_break}Something's troubling you.\\nI can feel it from here.{end_wait}"
     },
     "12735": {
       "context": "MsgWeyardMournhollowEastHomeTable",
@@ -516,7 +516,7 @@
     "06342": {
       "context": "MsgAltinAltinAlwaysUsedToRunShort",
       "tsv": "We used to pray for\\nwater. Now we pray\\nfor it to stop.{end_wait}",
-      "effective": "Altin always used to run\\nshort on water. Now\\nwe're all flooded in.{page_break}Either way, we just\\nhave bad luck when\\nit comes to water.{end_wait}"
+      "effective": "Altin never had enough\\nwater. Now look at it.{page_break}We just can't get it right.{end_wait}"
     },
     "06359": {
       "context": "MsgAltinItsGoingToTakeALot",
@@ -531,7 +531,7 @@
     "06779": {
       "context": "MsgKalayHammetBusinessSkill",
       "tsv": "Hammet built this town\\non trade, not fear.{page_break}Now a name on a ledger\\ncan decide who eats.{end_wait}",
-      "effective": "Hammet built this town\\non trade, not fear.{page_break}What good is a full cart\\nif hungry people can't\\nafford what's in it?{end_wait}"
+      "effective": "Hammet says a full cart's\\nno good if hungry people\\ncan't afford it.{end_wait}"
     },
     "12904": {
       "context": "MsgWeyardDockAltinDocketReport",
@@ -546,7 +546,7 @@
     "06487": {
       "context": "MsgAlpineCrossingLamaTempleThisIsLamaTempleWelcomeTravelers",
       "tsv": "Welcome to Lama Temple.\\nRest while you can.{page_break}Beyond us lies Lamakan\\nDesert. Its heat is\\nnot to be taken lightly.{end_wait}",
-      "effective": "This is Lama Temple.\\nWelcome, travelers.{page_break}The Lamakan Desert ahead\\nis a very hot land. Rest\\nwell before you go.{end_wait}"
+      "effective": "This is Lama Temple.\\nWelcome.{page_break}It gets very hot in Lamakan\\nDesert. Rest here before\\nyou go.{end_wait}"
     },
     "06669": {
       "context": "MsgAlpineCrossingLamaTempleHowNiceItWouldBeIf",
@@ -556,7 +556,7 @@
     "06671": {
       "context": "MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases",
       "tsv": "Your eyes may fail\\nyou out there.\\nTrust Reveal.{end_wait}",
-      "effective": "With Reveal, you will find\\noases with your mind,\\nnot with your eyes.{end_wait}"
+      "effective": "Use Reveal to find the\\noases. You won't see them\\nwith your eyes.{end_wait}"
     },
     "06688": {
       "context": "MsgAlpineCrossingLamaTempleWeMovedTheRocksNowPeople",
@@ -754,7 +754,7 @@
     "06392": {
       "context": "MsgAltinIdGiveAnythingForSomeoneTo",
       "tsv": "If you can fight,\\nplease help us.{page_break}Our people cannot\\nface those beasts\\non their own.{end_wait}",
-      "effective": "If you can fight,\\nplease help us.{page_break}Our people can't\\nface those beasts\\non their own.{end_wait}"
+      "effective": "If you can fight, please\\nhelp us.{page_break}We can't beat those things\\nby ourselves.{end_wait}"
     },
     "06598": {
       "context": "message",
@@ -764,7 +764,7 @@
     "06612": {
       "context": "MsgAlpineCrossingLamaTempleWellIsaacAdeptsYouCameTo",
       "tsv": "{actor_name:1}! Thank goodness.\\nWe cannot shift\\nthe boulder.{page_break}Can any of you\\nhelp us?{end_wait}",
-      "effective": "{actor_name:1}! Thank\\ngoodness. We can't shift\\nthe boulder.{page_break}Can any of you\\nhelp us?{end_wait}"
+      "effective": "{actor_name:1}! Thank goodness.\\nWe can't move the boulder.{page_break}Can any of you help us?{end_wait}"
     },
     "07464": {
       "context": "message",
@@ -2092,7 +2092,7 @@
     "06945": {
       "context": "MsgKalayWhenHeardWereBackIvan",
       "tsv": "When I heard you were back,\\n{actor_name:3}, I let myself hope\\nHammet had returned too.{end_wait}",
-      "effective": "When I heard you were\\nback, {actor_name:3}, I hoped\\nHammet had returned too.{end_wait}"
+      "effective": "When I heard you were back,\\n{actor_name:3}, I hoped Hammet\\nwas with you.{end_wait}"
     },
     "06975": {
       "context": "message",

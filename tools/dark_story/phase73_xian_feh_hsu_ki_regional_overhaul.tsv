@@ -112,4 +112,4 @@
 06328	message	I can't hear Hsu.\nNot even a whisper.{end_wait}
 06330	message	I won't turn back.\nHsu is still\nout there.{end_wait}
 06331	message	You're right.\nI have to find Hsu.{end_wait}
-06332	MsgAlpineCrossingLamaTempleHsuIsInDangerICan	Hsu is in danger.\nI can feel it.{page_break}I must find him\nbefore it's too late.{end_wait}
+06332	MsgAlpineCrossingLamaTempleHsuIsInDangerICan	Hsu's in danger. I can feel\nit.{page_break}I have to find him before\nit's too late.{end_wait}

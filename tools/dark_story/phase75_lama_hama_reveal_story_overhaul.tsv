@@ -1,5 +1,5 @@
 # Lama Temple and Hama: Xian to Altin continuity, Hsu rescue, Jupiter Reveal, desert warnings. Event endings preserved.
-06483	MsgAltinWatchFallingRocks	Mind the loose rock!{page_break}One wrong blow\ncould bring down\nthe ceiling.{end_wait}
+06483	MsgAltinWatchFallingRocks	Watch the loose rock!{page_break}Hit it wrong and the\nceiling comes down.{end_wait}
 06486	MsgMountainHeWhoHasPowerSee	Those who see\nwhat eyes conceal\nmay find the truth.{page_break}So the inscription\nreads.{end_wait}
 06487	MsgAlpineCrossingLamaTempleThisIsLamaTempleWelcomeTravelers	Welcome to Lama Temple.\nRest while you can.{page_break}Beyond us lies Lamakan\nDesert. Its heat is\nnot to be taken lightly.{end_wait}
 06488	MsgMountainYoungWarriorsDoComeFrom	Have you come here\nfrom the east?{end_now}
@@ -14,10 +14,10 @@
 06497	MsgMountainDidKnowMasterHamaGreatest	Have you heard of\nMaster Hama's skill\nwith Chi?{end_now}
 06498	message	Then perhaps you met\nMaster Feh in Xian.{page_break}Even he admits that\nHama's gifts go far\nbeyond martial arts.{end_wait}
 06499	message	Then you may be\nsurprised by what\nyou see here.{end_wait}
-06500	MsgAlpineCrossingLamaTempleTheySeemToBeAnxiousThey	They look weary.\nLamakan will test them\nmore than they know.{end_wait}
-06501	MsgAlpineCrossingLamaTempleTheySayAPersonCanOvercome	Kung fu teaches the\nbody to endure.{page_break}The mind needs\ntraining of its own.{end_wait}
+06500	MsgAlpineCrossingLamaTempleTheySeemToBeAnxiousThey	They look tired. Lamakan's\ngoing to be harder than\nthey think.{end_wait}
+06501	MsgAlpineCrossingLamaTempleTheySayAPersonCanOvercome	Kung fu trains your body.{page_break}Your mind needs training,\ntoo.{end_wait}
 06503	MsgAlpineCrossingLamaTempleISenseImpureThoughtsFromThe	He's thinking about\nfood again. Perhaps\nhe should eat first.{end_wait}
-06504	MsgAlpineCrossingLamaTempleChiIsButAFragmentOf	Chi is only one of\nMaster Hama's gifts.\nHer wisdom runs deeper.{end_wait}
+06504	MsgAlpineCrossingLamaTempleChiIsButAFragmentOf	Chi's only one of the\nthings Master Hama can do.\nShe knows so much more.{end_wait}
 06505	MsgXianMasterHamaMeditatingPleaseExtremely	Master Hama's meditating.\nPlease keep your voice\ndown.{end_wait}
 06507	message	Do you believe she\nexpected us?{end_now}
 06508	message	But how did she know\nwe'd arrive today?{end_wait}
