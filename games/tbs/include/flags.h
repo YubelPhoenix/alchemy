@@ -3883,3 +3883,13 @@
 #define FLAG_PARISH_DARA_TOLD 0xc3a
 /// The two sisters were seen together.
 #define FLAG_PARISH_DARA_HOME 0xc3b
+/// Xian: the party met Tomas, who left the Northern Waystation that winter.
+#define FLAG_WAY_MET 0xc3c
+/// He was told they would choose the same again.
+#define FLAG_WAY_SAME 0xc3d
+/// Lalivero: the runner caught up with the letters, before the ruins.
+#define FLAG_LETTERS_READ 0xc3e
+/// Isaac did not think Mia stupid for setting out the cup.
+#define FLAG_MIA_CUP_KIND 0xc3f
+/// He read them the letter from his mother.
+#define FLAG_MOTHER_LETTER_ALOUD 0xc40

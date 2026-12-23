@@ -95,11 +95,13 @@ SECTIONS
            R664 Captain Rusk's encounter zone reaches 0x080a1a38. Use
            0x20 of the remaining 0x2cc menu padding (EN only).
            Harbour Mercy's scene, name and map rows: 0x40 of the
-           remaining 0x2ac menu padding (EN only). */
+           remaining 0x2ac menu padding (EN only).
+           Speech windows that line up with their portrait reach
+           0x080a1ad4: 0x60 of the remaining 0x26c (EN only). */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1a80 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1ae0 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :

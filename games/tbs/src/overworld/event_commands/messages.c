@@ -217,6 +217,25 @@ struct Window *FieldMessage_ShowAtActor(s32 actorId, s32 unused) {
     else if (column + margin > 29)
       column = 29 - margin;
 
+    // Ashfall: the message and the portrait share an outer edge, whichever one
+    // moves the portrait less; between equals, the left edge when the portrait
+    // is left of the speaker and the right one when it is right.
+    if (Portrait_GetForSpeakerFar(sprite) != -1) {
+      s32 over = column + width - 30;
+      s32 under = width - (column + margin + 1);
+
+      if (over < 0) over = 0;
+      if (under < 0) under = 0;
+      if (over < under || (over == under && column < x)) {
+        column -= over;
+        if (column < 0) column = 0;
+        left = column;
+      } else {
+        column += under;
+        left = column + margin + 1 - width;
+      }
+    }
+
     // Open the message and the portrait, and wait until the text is typed
     // out.
     // Mind Read's thoughts (window mode set) open after 8 frames with no

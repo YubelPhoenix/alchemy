@@ -72,6 +72,7 @@
 #include "ability_ids.h"
 #include "item_ids.h"
 #include "actor_script.h"
+#include "story_scenes.h"
 #include "flags.h"
 #include "songs.h"
 #include "heart_campaign.h"
@@ -412,10 +413,31 @@ static s32 Xian_KegareEmpyrorAvailable(void) {
       !Xian_EmpyrorAvailable() && !Xian_AshKegareAvailable();
 }
 
+/* Tomas talks with all four: the other three are lent to his scene and taken away again. */
+static struct ActorTemplate sXianFriends[] = {
+    { ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+static void Xian_TalkToTomas(void) {
+  s32 i, met = GameFlag_Get(FLAG_WAY_MET);
+  if (!met) {
+    Event_SpawnActorTemplates(sXianFriends, ACTOR_XIAN_TOMAS + 1);
+    for (i = 1; i < 4; ++i)
+      if (gFieldWork->tables[i] == sXianFriends) { gFieldWork->tables[i] = 0; break; }
+  }
+  STORY_CALL(Way_TalkToTomas, (void))() STORY_CALL_END;
+  if (!met) for (i = ACTOR_GARET; i <= ACTOR_MIA; ++i) if (Actor_GetById(i)) Actor_ReleaseById(i);
+}
+
 const struct ActorTemplate *Xian_GetActorTemplates(void) {
+  static s32 (*const tomas)(void) = Way_TomasIsHere;
   s32 condition = Xian_ReliefAvailable() ? CONDITION_ALWAYS :
       (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) ?
        FLAG_WEYARD_KEGARE_XIAN_RELIEF : IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF));
+  gXian_ActorTemplates[ACTOR_XIAN_TOMAS - ACTOR_FIRST_PLACED].condition = tomas() ? CONDITION_ALWAYS :
+      GameFlag_Get(FLAG_LETTERS_READ) ? FLAG_LETTERS_READ : IF_FLAG_SET(FLAG_LETTERS_READ);
   // Feizhi is in Feh's school before departure and at the crossing after.
   // Keep the actor slot for table numbering, but never place a town duplicate.
   gXian_ActorTemplates[ACTOR_FEIZHI - ACTOR_FIRST_PLACED].condition =
@@ -1680,6 +1702,9 @@ struct ActorTemplate gXian_ActorTemplates[] = {
         PIXELS(304), 0, PIXELS(392), FACING_WEST, TALK_FACING_KEEP, 0 },
     { SPRITE_KEGARE, FLAG_KEGARE_EMPYROR_XIAN_MET, MOVEMENT_TYPE_STAND,
         PIXELS(248), 0, PIXELS(392), FACING_EAST, TALK_FACING_KEEP, 0 },
+    // Tomas, from the Northern Waystation (Way_TalkToTomas).
+    { SPRITE_YOUNG_MAN_IN_BLUE_JACKET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(280), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2108,6 +2133,8 @@ static void Xian_KegareEmpyrorExchange(void) {
 }
 
 struct Trigger gXian_Triggers[] = {
+    { TRIGGER_TALK, ACTOR_XIAN_TOMAS, CONDITION_ALWAYS, EVENT(Xian_TalkToTomas) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_XIAN_TOMAS, CONDITION_ALWAYS, EVENT(Way_ReadTomas) },
     { TRIGGER_TALK, ACTOR_WEYARD_EMPYROR_FORECAST, FLAG_KEGARE_EMPYROR_XIAN_MET, EVENT(Xian_KegareEmpyrorExchange) },
     { TRIGGER_TALK, ACTOR_WEYARD_ASH_XIAN, FLAG_ASH_KEGARE_XIAN_MET, EVENT(Xian_AshKegareExchange) },
     { TRIGGER_TALK, ACTOR_WEYARD_BURGUNDY_XIAN, FLAG_JEZERA_EMPYROR_XIAN_MET, EVENT(Xian_JezeraEmpyrorExchange) },

@@ -2176,6 +2176,31 @@
    "name": "FLAG_PARISH_DARA_HOME",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc3c": {
+   "name": "FLAG_WAY_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc3d": {
+   "name": "FLAG_WAY_SAME",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc3e": {
+   "name": "FLAG_LETTERS_READ",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc3f": {
+   "name": "FLAG_MIA_CUP_KIND",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc40": {
+   "name": "FLAG_MOTHER_LETTER_ALOUD",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -73963,7 +73963,7 @@ msgstr "\"The knight's fine. He's\nbeen to a land with no\nsun.{page_break}I dre
 
 msgctxt "MsgGaretLetterPocket"
 msgid "14266"
-msgstr "\\"The knight's fine. He's\nbeen to more places than\nGrandpa.\\"{end_wait}"
+msgstr "\"The knight's fine. He's\nbeen to more places than\nGrandpa.\"{end_wait}"
 
 msgctxt "MsgGaretLetterForty"
 msgid "14267"
@@ -74852,3 +74852,343 @@ msgstr "My children slept all\nnight. I watched them for\nhours.{end_wait}"
 msgctxt "MsgParishDaraPacking"
 msgid "14488"
 msgstr "I'm packing. I only have\nthe one bag.{end_wait}"
+
+msgctxt "MsgWayKnow"
+msgid "14489"
+msgstr "Hey, I know you! You were\nat the waystation, up\nnorth.{end_wait}"
+
+msgctxt "MsgWayPacks"
+msgid "14490"
+msgstr "I got one of those packs.\nSo did five other people.{page_break}All six of us made it over.{end_wait}"
+
+msgctxt "MsgWayGreat"
+msgid "14491"
+msgstr "That's great! See,\n{actor_name:1}?{end_wait}"
+
+msgctxt "MsgWayRenn"
+msgid "14492"
+msgstr "...Did anyone tell you\nabout Renn? The old man by\nthe fire?{page_break}There wasn't enough wool\nleft for him. He died two\nnights after we went.{end_wait}"
+
+msgctxt "MsgWayStayed"
+msgid "14493"
+msgstr "I'm a healer. I could've\nstayed.{page_break}It was only two nights.{end_wait}"
+
+msgctxt "MsgWayDidntKnow"
+msgid "14494"
+msgstr "You didn't know, {actor_name:4}.{end_wait}"
+
+msgctxt "MsgWayWool"
+msgid "14495"
+msgstr "They kept the wool for the\npeople who couldn't walk.{page_break}That's how Renn's still\nalive. The old man by the\nfire.{end_wait}"
+
+msgctxt "MsgWayBrother"
+msgid "14496"
+msgstr "I walked out of there with\nmy brother. He didn't have\na coat.{page_break}He kept saying he was fine.{page_break}He wasn't fine.{end_wait}"
+
+msgctxt "MsgWaySorry"
+msgid "14497"
+msgstr "I'm so sorry.{page_break}I could've looked at him\nbefore you left.{end_wait}"
+
+msgctxt "MsgWayAsk"
+msgid "14498"
+msgstr "I think about it the whole\ntime I'm walking.{page_break}If you had to pick again,\nwould you do the same\nthing?{end_now}"
+
+msgctxt "MsgWaySame"
+msgid "14499"
+msgstr "Okay. I just wanted to hear\nsomebody say it.{end_wait}"
+
+msgctxt "MsgWayNot"
+msgid "14500"
+msgstr "Yeah. Me neither.{page_break}There has to be some other\nway to do it.{end_wait}"
+
+msgctxt "MsgWayNotMad"
+msgid "14501"
+msgstr "I'm not mad at you. There\njust wasn't enough.{end_wait}"
+
+msgctxt "MsgWayWhere"
+msgid "14502"
+msgstr "Where are you going now?{end_wait}"
+
+msgctxt "MsgWayBack"
+msgid "14503"
+msgstr "Back up there. With as much\nwool as I can carry.{end_wait}"
+
+msgctxt "MsgWayMedicine"
+msgid "14504"
+msgstr "Take this, too. It's for\nfever.{page_break}Boil the water first.{end_wait}"
+
+msgctxt "MsgWayName"
+msgid "14505"
+msgstr "Thanks. What's your name?{page_break}I'll write to you. I'll\ntell you how they're doing.{end_wait}"
+
+msgctxt "MsgWayMia"
+msgid "14506"
+msgstr "{actor_name:4}.{end_wait}"
+
+msgctxt "MsgWayTomas"
+msgid "14507"
+msgstr "I'm Tomas. Bye, {actor_name:4}.{end_wait}"
+
+msgctxt "MsgWayAgain"
+msgid "14508"
+msgstr "I'm just waiting on the\nwool merchant. Then I'm\ngoing back up.{end_wait}"
+
+msgctxt "MsgWayMind"
+msgid "14509"
+msgstr "He says he's cold when I'm\nasleep.{page_break}I wake up, and I look for\nhis coat.{end_wait}"
+
+msgctxt "MsgWayMindPacks"
+msgid "14510"
+msgstr "I took a pack, and I didn't\nask who'd go without.{end_wait}"
+
+msgctxt "MsgLetWait"
+msgid "14511"
+msgstr "Wait! Wait. Which one of\nyou is {actor_name:1}?{page_break}I've been chasing you since\nKalay!{end_wait}"
+
+msgctxt "MsgLetHurry"
+msgid "14512"
+msgstr "We're kind of in a hurry\nhere.{end_wait}"
+
+msgctxt "MsgLetPaid"
+msgid "14513"
+msgstr "So am I! I don't get paid\nunless you're alive.{page_break}Here. These are for you.{end_wait}"
+
+msgctxt "MsgLetBag"
+msgid "14514"
+msgstr "He holds out a bag of\nletters.{end_wait}"
+
+msgctxt "MsgLetMine"
+msgid "14515"
+msgstr "Hey, this one's mine!{end_wait}"
+
+msgctxt "MsgLetFed"
+msgid "14516"
+msgstr "\"To the big one with the\nred hair.{page_break}We take a second lunch with\nus now, in case we meet\nsomebody.{page_break}Thanks for your supper.\"{end_wait}"
+
+msgctxt "MsgLetFedGaret"
+msgid "14517"
+msgstr "I was so hungry that night.{end_wait}"
+
+msgctxt "MsgLetFedIvan"
+msgid "14518"
+msgstr "You complained about it all\nthe way to Bilibin.{end_wait}"
+
+msgctxt "MsgLetOwned"
+msgid "14519"
+msgstr "\"My head's better. You\ndidn't have to tell them it\nwas you.{page_break}But I'm glad you did. We're\nall right, you and me.\"{end_wait}"
+
+msgctxt "MsgLetOwnedGaret"
+msgid "14520"
+msgstr "...I'm going to go see him,\nafter this.{end_wait}"
+
+msgctxt "MsgLetHid"
+msgid "14521"
+msgstr "\"Somebody broke my head in\nGoma Cave. My wife heard\nyou came by there.{page_break}If you saw who did it,\nwould you write to me?\"{end_wait}"
+
+msgctxt "MsgLetHidGaret"
+msgid "14522"
+msgstr "{actor_name:1}... he's asking us.{end_wait}"
+
+msgctxt "MsgLetHidMia"
+msgid "14523"
+msgstr "You could still tell him.{end_wait}"
+
+msgctxt "MsgLetHidWill"
+msgid "14524"
+msgstr "Yeah. I'm going to write\nback.{end_wait}"
+
+msgctxt "MsgLetAaron"
+msgid "14525"
+msgstr "\"{actor_name:2}!! Have you fought\na dragon yet?? Write\nback!!! Aaron\"{end_wait}"
+
+msgctxt "MsgLetAaronGaret"
+msgid "14526"
+msgstr "He used up a whole page on\nthat.{end_wait}"
+
+msgctxt "MsgLetIvan"
+msgid "14527"
+msgstr "Mine's from Master Hama.{end_wait}"
+
+msgctxt "MsgLetHama"
+msgid "14528"
+msgstr "\"{actor_name:3}. Did you hear\nsomething bad again? Did\nyou tell them?{page_break}I think about that every\nday.\"{end_wait}"
+
+msgctxt "MsgLetHamaIvan"
+msgid "14529"
+msgstr "She wants to know if I've\nbeen telling you things.{end_wait}"
+
+msgctxt "MsgLetHamaGaret"
+msgid "14530"
+msgstr "You told me my feet stink.{end_wait}"
+
+msgctxt "MsgLetHamaFeet"
+msgid "14531"
+msgstr "I didn't have to read your\nmind for that.{end_wait}"
+
+msgctxt "MsgLetHamaOther"
+msgid "14532"
+msgstr "\"{actor_name:3}. You left before\nI could ask how you were.{page_break}How are you?\"{end_wait}"
+
+msgctxt "MsgLetHamaBye"
+msgid "14533"
+msgstr "I never really said goodbye\nto her.{end_wait}"
+
+msgctxt "MsgLetMiaOne"
+msgid "14534"
+msgstr "This one says {actor_name:4}.{end_wait}"
+
+msgctxt "MsgLetMiaRenn"
+msgid "14535"
+msgstr "\"{actor_name:4}. I got here with\nthe wool. Nobody's died\nsince.{page_break}I put up a stone for Renn.\nI told him about you.\nTomas\"{end_wait}"
+
+msgctxt "MsgLetMiaWalks"
+msgid "14536"
+msgstr "\"{actor_name:4}. I got here with\nthe wool. Renn's walking\nagain!{page_break}I told him about my\nbrother. He wants to come\nand see where he is. Tomas\"{end_wait}"
+
+msgctxt "MsgLetMiaWrote"
+msgid "14537"
+msgstr "He really wrote.{end_wait}"
+
+msgctxt "MsgLetMiaDara"
+msgid "14538"
+msgstr "\"My sister says I should\nthank the one in blue.{page_break}So thank you. I sleep in my\nown bed now. Dara\"{end_wait}"
+
+msgctxt "MsgLetMiaHall"
+msgid "14539"
+msgstr "\"The hall's still open.\nThey haven't come back.{page_break}Come and see us if you're\never nearby.\"{end_wait}"
+
+msgctxt "MsgLetMiaGood"
+msgid "14540"
+msgstr "They're all right. That's\ngood.{end_wait}"
+
+msgctxt "MsgLetMiaNone"
+msgid "14541"
+msgstr "Sorry, miss. There's\nnothing with your name on\nit.{end_wait}"
+
+msgctxt "MsgLetMiaAll"
+msgid "14542"
+msgstr "Is that all of them?{end_wait}"
+
+msgctxt "MsgLetMiaThatsAll"
+msgid "14543"
+msgstr "That's everything.{end_wait}"
+
+msgctxt "MsgLetMiaWho"
+msgid "14544"
+msgstr "Who were you hoping for,\n{actor_name:4}?{end_wait}"
+
+msgctxt "MsgLetMiaAlex"
+msgid "14545"
+msgstr "Nobody.{page_break}...Alex. I know he\nwouldn't.{end_wait}"
+
+msgctxt "MsgLetMiaCup"
+msgid "14546"
+msgstr "I kept putting his cup out,\nback home. Every morning.{page_break}Then I'd remember, and put\nit away again.{end_wait}"
+
+msgctxt "MsgLetMiaStupid"
+msgid "14547"
+msgstr "Is that stupid, {actor_name:1}?{end_now}"
+
+msgctxt "MsgLetMiaKind"
+msgid "14548"
+msgstr "Thanks.{page_break}I'm still really angry at\nhim, though.{end_wait}"
+
+msgctxt "MsgLetMiaYes"
+msgid "14549"
+msgstr "Yeah. I thought so, too.{end_wait}"
+
+msgctxt "MsgLetMiaGaret"
+msgid "14550"
+msgstr "{actor_name:1}!{end_wait}"
+
+msgctxt "MsgLetMiaAsked"
+msgid "14551"
+msgstr "It's okay. I did ask.{end_wait}"
+
+msgctxt "MsgLetFlour"
+msgid "14552"
+msgstr "Oh, there's one more. It's\ngot flour all over it.{end_wait}"
+
+msgctxt "MsgLetMom"
+msgid "14553"
+msgstr "It's from his mother. The\nwriting's shakier than he\nremembers.{end_wait}"
+
+msgctxt "MsgLetMomAsk"
+msgid "14554"
+msgstr "Is that from your mom?{page_break}You don't have to read it\nto us. Do you want to?{end_now}"
+
+msgctxt "MsgLetMomRoof"
+msgid "14555"
+msgstr "\"{actor_name:1}. The roof's\nleaking again.{page_break}{actor_name:2}'s grandfather says\nhe'll fix it. He won't.\"{end_wait}"
+
+msgctxt "MsgLetMomBread"
+msgid "14556"
+msgstr "\"I've been baking too much.\nI still make enough for\nthree.{page_break}I still set a place for\nyour father, too.{page_break}I don't know why I'm\ntelling you that.\"{end_wait}"
+
+msgctxt "MsgLetMomEat"
+msgid "14557"
+msgstr "\"You don't need to write\nback. Just eat something.{page_break}Mom\"{end_wait}"
+
+msgctxt "MsgLetMomDad"
+msgid "14558"
+msgstr "He used to bring us candy\nfrom Vault. Your dad.{page_break}Every single time.{end_wait}"
+
+msgctxt "MsgLetMomForgot"
+msgid "14559"
+msgstr "I'd forgotten about that.{end_wait}"
+
+msgctxt "MsgLetMomNews"
+msgid "14560"
+msgstr "Good news?{end_wait}"
+
+msgctxt "MsgLetMomLeak"
+msgid "14561"
+msgstr "The roof's leaking.{end_wait}"
+
+msgctxt "MsgLetMomFix"
+msgid "14562"
+msgstr "Tell her I'll fix it when\nwe get back.{end_wait}"
+
+msgctxt "MsgLetMomLoaf"
+msgid "14563"
+msgstr "There's a loaf of bread in\nwith the letter. It's a\nlittle hard by now.{end_wait}"
+
+msgctxt "MsgLetMomFull"
+msgid "14564"
+msgstr "Your bag's too full for it.\nYou all eat it right there.{end_wait}"
+
+msgctxt "MsgLetAnswer"
+msgid "14565"
+msgstr "Do you want me to take\nanything back?{end_wait}"
+
+msgctxt "MsgLetAfter"
+msgid "14566"
+msgstr "After. We'll write back\nafter.{end_wait}"
+
+msgctxt "MsgLetLuck"
+msgid "14567"
+msgstr "Then good luck. Whatever it\nis you're doing in there.{end_wait}"
+
+msgctxt "MsgLetWharfDriver"
+msgid "14568"
+msgstr "I'm writing to that driver,\ntoo.{page_break}I'm telling him it was us.{end_wait}"
+
+msgctxt "MsgLetWharfAlex"
+msgid "14569"
+msgstr "I wrote one to Alex.{page_break}I just don't know where to\nsend it.{end_wait}"
+
+msgctxt "MsgLetWharfCup"
+msgid "14570"
+msgstr "I'm going to stop putting\nthat cup out.{end_wait}"
+
+msgctxt "MsgLetWharfMom"
+msgid "14571"
+msgstr "Did you write to your mom?{end_wait}"
+
+msgctxt "MsgLetWharfFive"
+msgid "14572"
+msgstr "I told her we're coming\nhome.{page_break}I told her to bake for\nfive.{end_wait}"
+
+msgctxt "MsgLetShout"
+msgid "14573"
+msgstr "Somebody's shouting for\nthem to come back.{end_wait}"

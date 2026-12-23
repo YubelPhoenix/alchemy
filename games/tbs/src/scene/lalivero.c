@@ -1421,6 +1421,27 @@ static void Lalivero_TurnBackToTheShip(void) {
   Event_End();
 }
 
+/* Leaving by either gate, before the lighthouse: the runner with the letters. The rows that leave the town wait until they are read. */
+static struct ActorTemplate sLaliveroFriends[] = {
+    { ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+static void Lalivero_AtTheGate(void) {
+  static s32 (*const waiting)(void) = Letters_Waiting;
+  s32 i;
+  if (!waiting()) {
+    Import_EventSetExitRequest(Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel > 224 ? LALIVERO_TO_WORLD_MAP_EAST : LALIVERO_TO_WORLD_MAP_WEST);
+    return;
+  }
+  Event_SpawnActorTemplates(sLaliveroFriends, ACTOR_LALIVERO_RUNNER + 1);
+  for (i = 1; i < 4; ++i)
+    if (gFieldWork->tables[i] == sLaliveroFriends) { gFieldWork->tables[i] = 0; break; }
+  STORY_CALL(Letters_Arrive, (void))() STORY_CALL_END;
+  for (i = ACTOR_GARET; i <= ACTOR_MIA; ++i) if (Actor_GetById(i)) Actor_ReleaseById(i);
+}
+
 /// What the party can talk to, touch and search, which changes once they are
 /// back from Venus Lighthouse.
 const struct Trigger *Lalivero_GetTriggers(void) {
@@ -2528,6 +2549,9 @@ struct ActorTemplate gLaliveroActorTemplates[] = {
         PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_KEEP, 0 },
     { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
         PIXELS(376), 0, PIXELS(184), FACING_WEST, TALK_FACING_PARTY, 0 },
+    // The runner with the letters (Letters_Arrive).
+    { SPRITE_MAN_CARRYING_A_PACK, FLAG_LETTERS_READ, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2617,8 +2641,10 @@ struct Trigger gLaliveroTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardExecutionAjaThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_CAPTAIN, FLAG_WEYARD_AJA_EXECUTION_WITNESSED, MSGNO(MsgWeyardExecutionCaptainThought) },
     { TRIGGER_TALK, ACTOR_KEGARE_BEFORE_VENUS, FLAG_DARK_KEGARE_BEATEN, EVENT(Lalivero_TalkToKegare) },
-    { TRIGGER_EXIT, 20, CONDITION_ALWAYS, LALIVERO_TO_WORLD_MAP_EAST },
-    { TRIGGER_EXIT, 21, CONDITION_ALWAYS, LALIVERO_TO_WORLD_MAP_WEST },
+    { TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_LETTERS_READ), LALIVERO_TO_WORLD_MAP_EAST },
+    { TRIGGER_EXIT, 21, IF_FLAG_SET(FLAG_LETTERS_READ), LALIVERO_TO_WORLD_MAP_WEST },
+    { TRIGGER_STEP, 20, FLAG_LETTERS_READ, EVENT(Lalivero_AtTheGate) },
+    { TRIGGER_STEP, 21, FLAG_LETTERS_READ, EVENT(Lalivero_AtTheGate) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 1, CONDITION_ALWAYS, EVENT(Lalivero_EnterDoor) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 2, CONDITION_ALWAYS, EVENT(Lalivero_EnterDoor) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 3, CONDITION_ALWAYS, EVENT(Lalivero_EnterDoor) },

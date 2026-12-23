@@ -565,6 +565,16 @@ void Garet_WriteToAaron(void) {
   if (GameFlag_GetFar(FLAG_GARET_STORM_BLAMED)) Story_Play(sLetterStop);
   Story_Speak(G, GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN) ? MsgGaretLetterHer : MsgGaretLetterOld, 0);
   Story_Play(sLetterListen);
+  /* What the runner's letters left them to answer. */
+  if (GameFlag_GetFar(FLAG_LETTERS_READ)) {
+    if (GameFlag_GetFar(FLAG_GOMA_DRIVERS_FOUGHT) && !GameFlag_GetFar(FLAG_GOMA_DRIVERS_OWNED)) {
+      Story_Speak(G, MsgLetWharfDriver, 0);
+      GameFlag_SetFar(FLAG_GOMA_DRIVERS_OWNED);
+    }
+    Story_Speak(M, GameFlag_GetFar(FLAG_MIA_CUP_KIND) ? MsgLetWharfAlex : MsgLetWharfCup, 0);
+    Story_Speak(G, MsgLetWharfMom, 0);
+    Story_Speak(I, MsgLetWharfFive, 0);
+  }
   GameFlag_SetFar(FLAG_GARET_LETTER_WRITTEN);
   Event_EndFar();
 }
@@ -1250,3 +1260,144 @@ void Parish_Keeper(void) {
   if (message) Story_Speak(ACTOR_FIRST_PLACED, message, 0);
   Event_EndFar();
 }
+
+/* ---- The Northern Waystation, afterwards. One load of dry wool: whichever way it went, it saved some and not others. Tomas walked out of there
+ * that winter and is in Xian, buying wool to carry back. He is there while Mia is, since it is she he talks to. ---- */
+#define T ACTOR_XIAN_TOMAS
+static const struct StoryLine sWayPacks[] = {{T, 0, MSGNO(MsgWayPacks)}, {G, 0, MSGNO(MsgWayGreat)}, {T, 40, MSGNO(MsgWayRenn)}, {M, 60, MSGNO(MsgWayStayed)}, {V, 20, MSGNO(MsgWayDidntKnow)}, LINES_END};
+static const struct StoryLine sWayWool[] = {{T, 0, MSGNO(MsgWayWool)}, {G, 0, MSGNO(MsgWayGreat)}, {T, 40, MSGNO(MsgWayBrother)}, {M, 60, MSGNO(MsgWaySorry)}, LINES_END};
+static const struct StoryLine sWayEnd[] = {{T, 20, MSGNO(MsgWayNotMad)}, {M, 20, MSGNO(MsgWayWhere)}, {T, 0, MSGNO(MsgWayBack)}, {M, 20, MSGNO(MsgWayMedicine)}, {T, 20, MSGNO(MsgWayName)}, {M, 0, MSGNO(MsgWayMia)}, {T, 0, MSGNO(MsgWayTomas)}, LINES_END};
+static const s16 sInXian[3][2] = {{256, 340}, {304, 344}, {250, 318}};
+s32 Way_TomasIsHere(void) {
+  return GameFlag_GetFar(FLAG_WEYARD_NORTHROAD_DECIDED) && GameFlag_GetFar(FLAG_IN_PARTY(MIA)) && !GameFlag_GetFar(FLAG_LETTERS_READ);
+}
+void Way_TalkToTomas(void) {
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_WAY_MET)) Story_Speak(T, MsgWayAgain, 0);
+  else {
+    Story_Speak(T, MsgWayKnow, 0);
+    Lamp_Friends(sInXian, T);
+    Story_Play(GameFlag_GetFar(FLAG_WEYARD_NORTHROAD_ROAD_PACKS) ? sWayPacks : sWayWool);
+    Event_WaitFramesFar(40);
+    if (Story_Ask(T, MsgWayAsk)) {
+      GameFlag_SetFar(FLAG_WAY_SAME);
+      Story_Speak(T, MsgWaySame, 0);
+    } else Story_Speak(T, MsgWayNot, 0);
+    Story_Play(sWayEnd);
+    Lamp_Friends(0, 0);
+    GameFlag_SetFar(FLAG_WAY_MET);
+  }
+  Event_EndFar();
+}
+void Way_ReadTomas(void) {
+  Event_StartFar();
+  Event_SetMessageIdFar(GameFlag_GetFar(FLAG_WEYARD_NORTHROAD_ROAD_PACKS) ? MsgWayMindPacks : MsgWayMind);
+  Event_ShowMessageThenWaitFar(T, 0, 12);
+  Event_EndFar();
+}
+#undef T
+
+/* ---- The letters. A runner from Kalay catches the party at Lalivero's gate, on their way to the ruins. What each of them gets is what was done
+ * on the road; Mia hopes for one that is not in the bag, and Isaac's is from his mother (who is ill, and has told Vale not to say so). ---- */
+#define R ACTOR_LALIVERO_RUNNER
+#define HAS(flag) GameFlag_GetFar(FLAG_##flag)
+static const struct StoryLine sLetCome[] = {{R, 0, MSGNO(MsgLetWait)}, {G, 0, MSGNO(MsgLetHurry)}, {R, 0, MSGNO(MsgLetPaid)}, LINES_END};
+static const struct StoryLine sLetFed[] = {{G, 30, MSGNO(MsgLetFedGaret)}, {V, 0, MSGNO(MsgLetFedIvan)}, LINES_END};
+static const struct StoryLine sLetHid[] = {{G, 40, MSGNO(MsgLetHidGaret)}, {M, 20, MSGNO(MsgLetHidMia)}, {G, 30, MSGNO(MsgLetHidWill)}, LINES_END};
+static const struct StoryLine sLetHama[] = {{V, 30, MSGNO(MsgLetHamaIvan)}, {G, 0, MSGNO(MsgLetHamaGaret)}, {V, 0, MSGNO(MsgLetHamaFeet)}, LINES_END};
+static const struct StoryLine sLetAlex[] = {{M, 40, MSGNO(MsgLetMiaAll)}, {R, 20, MSGNO(MsgLetMiaThatsAll)}, {V, 40, MSGNO(MsgLetMiaWho)}, {M, 20, MSGNO(MsgLetMiaAlex)}, {M, 30, MSGNO(MsgLetMiaCup)}, LINES_END};
+static const struct StoryLine sLetYes[] = {{M, 30, MSGNO(MsgLetMiaYes)}, {G, 0, MSGNO(MsgLetMiaGaret)}, {M, 0, MSGNO(MsgLetMiaAsked)}, LINES_END};
+static const struct StoryLine sLetAloud[] = {{G, 60, MSGNO(MsgLetMomDad)}, {I, 40, MSGNO(MsgLetMomForgot)}, LINES_END};
+static const struct StoryLine sLetKept[] = {{G, 40, MSGNO(MsgLetMomNews)}, {I, 20, MSGNO(MsgLetMomLeak)}, {G, 0, MSGNO(MsgLetMomFix)}, LINES_END};
+static const struct StoryLine sLetGo[] = {{R, 20, MSGNO(MsgLetAnswer)}, {G, 0, MSGNO(MsgLetAfter)}, {R, 0, MSGNO(MsgLetLuck)}, LINES_END};
+static void Letters_Read(s32 message) { FieldMessage_ShowFar(message, 1); }
+s32 Letters_Waiting(void) {
+  return !HAS(LETTERS_READ) && !HAS(VENUS_LIGHTHOUSE_PARTY_RETURNED) && HAS(LALIVERO_WOUNDED_SOLDIERS_SEEN) && Actor_GetByIdFar(R) != 0;
+}
+void Letters_Arrive(void) {
+  struct Actor *leader = Actor_GetByIdFar(I);
+  s32 south = leader->z.part.pixel > 224; /* which gate they are leaving by */
+  s32 x = south ? 248 : 208, z = south ? 404 : 316, i;
+  s16 at[3][2];
+  Event_StartFar();
+  if (!south) { /* no room in the north lane, where a man stands crying: he calls them back into the square */
+    Letters_Read(MsgLetShout);
+    gFieldWork->transition = 0x209; /* the closing circle, as at an inn */
+    gFieldWork->transitionFrames = 24;
+    Event_FinishScreenTransitionFar();
+    Event_WaitTransitionFramesFar();
+    Story_Place(I, x, z);
+    Event_WaitFramesFar(10);
+    Event_StartScreenTransitionFar();
+    Event_WaitTransitionFramesFar();
+  } else Story_Walk(I, x, z);
+  at[0][0] = x - 26; at[0][1] = z + 2;
+  at[1][0] = x + 26; at[1][1] = z + 2;
+  at[2][0] = x + 44; at[2][1] = z - 14;
+  Lamp_Friends(at, R);
+  Story_Place(R, south ? x : x + 90, south ? z - 88 : z - 32);
+  Story_Walk(R, x, z - 32);
+  for (i = 0; i < 4; i++) Actor_SetAngleTowardFar(i ? G + i - 1 : I, R, 0);
+  Actor_SetAngleTowardFar(R, I, 20);
+  Story_Play(sLetCome);
+  Letters_Read(MsgLetBag);
+  /* Garet: the drivers of Bilibin's cart. */
+  Story_Speak(G, MsgLetMine, 0);
+  if (HAS(GOMA_DRIVERS_FED)) {
+    Letters_Read(MsgLetFed);
+    Story_Play(sLetFed);
+  } else if (HAS(GOMA_DRIVERS_FOUGHT) && HAS(GOMA_DRIVERS_OWNED)) {
+    Letters_Read(MsgLetOwned);
+    Event_WaitFramesFar(40);
+    Story_Speak(G, MsgLetOwnedGaret, 0);
+  } else if (HAS(GOMA_DRIVERS_FOUGHT)) {
+    Letters_Read(MsgLetHid);
+    Story_Play(sLetHid);
+  } else {
+    Letters_Read(MsgLetAaron);
+    Story_Speak(G, MsgLetAaronGaret, 0);
+  }
+  /* Ivan: Hama. */
+  Story_Speak(V, MsgLetIvan, 0);
+  if (HAS(IVAN_FEAR_TOLD)) {
+    Letters_Read(MsgLetHama);
+    Story_Play(sLetHama);
+  } else {
+    Letters_Read(MsgLetHamaOther);
+    Event_WaitFramesFar(30);
+    Story_Speak(V, MsgLetHamaBye, 0);
+  }
+  /* Mia: whoever wrote, and the one who did not. */
+  if (HAS(WAY_MET) || HAS(PARISH_DOORWAY)) {
+    Story_Speak(R, MsgLetMiaOne, 0);
+    Letters_Read(HAS(WAY_MET) ? (HAS(WEYARD_NORTHROAD_ROAD_PACKS) ? MsgLetMiaRenn : MsgLetMiaWalks) : HAS(PARISH_DARA_TOLD) ? MsgLetMiaDara : MsgLetMiaHall);
+    Story_Speak(M, HAS(WAY_MET) ? MsgLetMiaWrote : MsgLetMiaGood, 0);
+  } else Story_Speak(R, MsgLetMiaNone, 0);
+  Story_Play(sLetAlex);
+  Actor_SetAngleTowardFar(M, I, 20);
+  if (Story_Ask(M, MsgLetMiaStupid)) Story_Play(sLetYes);
+  else {
+    GameFlag_SetFar(FLAG_MIA_CUP_KIND);
+    Story_Speak(M, MsgLetMiaKind, 0);
+  }
+  /* Isaac: his mother. */
+  Event_WaitFramesFar(30);
+  Story_Speak(R, MsgLetFlour, 0);
+  Letters_Read(MsgLetMom);
+  i = Story_Ask(G, MsgLetMomAsk);
+  if (i) GameFlag_SetFar(FLAG_MOTHER_LETTER_ALOUD);
+  Letters_Read(MsgLetMomRoof);
+  Letters_Read(MsgLetMomBread);
+  Letters_Read(MsgLetMomEat);
+  Story_Play(i ? sLetAloud : sLetKept);
+  Letters_Read(MsgLetMomLoaf);
+  if (PartyInventory_GiveItemFar(ITEM_POWER_BREAD, 0) == -1) Letters_Read(MsgLetMomFull);
+  Story_Play(sLetGo);
+  Story_Walk(R, south ? x : x + 90, south ? z - 88 : z - 32);
+  Story_Place(R, -64, -64);
+  GameFlag_SetFar(FLAG_LETTERS_READ);
+  Lamp_Friends(0, 0);
+  Event_EndFar();
+}
+#undef R
+#undef HAS

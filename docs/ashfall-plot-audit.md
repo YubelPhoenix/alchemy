@@ -10,7 +10,7 @@ proposals until the author approves them.
 | Forbidden Sanctum (Umbral Rift) | A puzzle and three old inscriptions; the party never speaks | The four react to "the voices that answered were not our own"; the record ends on a door like Varethia's threshold, so it becomes the first clue to the seal |
 | Port Veylan | Six errands around a boat lost three nights ago, and nobody ever learns what happened | The boat is the wreck at Keel's End. Its last sailor has the crew's letters. The mother with the lamp gets hers |
 | Harbour Mercy | Six lines; a place to rest, no story of its own | One of the sick is the third sailor, who cannot say his name. Port Veylan is where he is known |
-| Northern Waystation | A real choice (packs or hearth) that changes only two lines | Later the party meets someone who lived, or did not have to walk, because of it |
+| Northern Waystation | Done (23 December): Tomas, who walked over or who stayed by the fire, meets the party in Xian and tells them about Renn; he writes to Mia | - |
 | Forsaken Parish | Done (22 December): the officers come once and the town, or the keeper, turns them away; Dara goes home from Veilrest | - |
 | Sepulcher | A strong secret, told only by stones | Someone who remembers the night the vault opened. To be done with its rebuild |
 
@@ -74,7 +74,7 @@ No new land, town or dungeon until these are done, in this order. Tick them here
 - [ ] Fewer, clearer errands in Kalay, the docks and Suhalla; Sarah and Kegare sharpened
 - [x] Hollow Roots: removed (author, 22 December 2026)
 - [x] Port Veylan and Harbour Mercy: the lost boat (R664)
-- [ ] Sepulcher, Forbidden Sanctum, Northern Waystation, Forsaken Parish
+- [ ] Sepulcher, Forbidden Sanctum (Northern Waystation and Forsaken Parish are done)
 - [ ] Umbral Rift played through; bosses fought by a party of the right level
 
 ## What a scene must do (22 December 2026)
@@ -83,7 +83,7 @@ Somebody wants something; the player sees them do it; one of the four is changed
 
 ## What still holds the story back, and what to do about it (23 December 2026)
 Asked for by the author: 10 out of 10 in story and in play. In order of how much each would change.
-1. **Choices come back.** The night in Lalivero before Venus Lighthouse, a runner brings letters that have followed the party south: from the
+1. **Choices come back.** (Done, 23 December.) The night in Lalivero before Venus Lighthouse, a runner brings letters that have followed the party south: from the
    drivers of the cart, Sarah's witness, Wil and his mother, Dara and the Parish, the Waystation. What each says depends on what was chosen, and a
    choice that hurt someone brings no letter, or a hard one. Each of the four reads one. The biggest gap, and one scene.
 2. **The people one helped do something.** Between the lighthouse and Nereth, one of them is there in person and opens a way or gives a thing that helps

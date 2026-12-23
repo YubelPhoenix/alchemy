@@ -233,7 +233,7 @@ s32 TextPrinter_Step(struct TextPrinter *printer) {
               x += (s32)(oldWidth - newWidth) / 4;
               Window_FitOnScreen(entryIndex, &x, &y, &newWidth, &newHeight,
                                  printer->spacing, 2);
-              x = Portrait_KeepMessageUnder(x, newWidth);
+              x = Portrait_KeepMessageUnder(x, newWidth, window->x);
             }
             window->x = x;
             window->y = y;

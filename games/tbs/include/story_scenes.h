@@ -87,4 +87,12 @@ void Parish_SisterMind(void);
 void Parish_Cellar(void);
 void Parish_TalkToDara(void);
 void Parish_TalkToSister(void);
+
+/* Xian: Tomas, who left the Northern Waystation with a pack or without. Lalivero: the letters. The room lends the companions. */
+enum { ACTOR_XIAN_TOMAS = 36, ACTOR_LALIVERO_RUNNER = 29 };
+s32 Way_TomasIsHere(void);
+void Way_TalkToTomas(void);
+void Way_ReadTomas(void);
+s32 Letters_Waiting(void);
+void Letters_Arrive(void);
 #endif

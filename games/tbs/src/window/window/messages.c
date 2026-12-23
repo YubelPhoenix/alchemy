@@ -688,11 +688,11 @@ static void Portrait_CloseResource(s32 resourceId) {
   }
 }
 
-/// Ashfall: the portrait is placed once, for a message's first page, and a
-/// narrower page after it used to leave the portrait hanging past the end of
-/// the window. Returns x, or the nearest x at which a window of this width
-/// still reaches the whole portrait. With no portrait or two, x is returned.
-s32 Portrait_KeepMessageUnder(s32 x, s32 width) {
+/// Ashfall: the portrait is placed once, for a message's first page. Returns
+/// the x at which the next page's window, this many tiles wide, keeps the outer
+/// edge it shares with the portrait (the left one if the page before began
+/// where the portrait does, at oldX). With no portrait or two, x is returned.
+s32 Portrait_KeepMessageUnder(s32 x, s32 width, s32 oldX) {
   struct WindowWork *state = WINDOW_WORK;
   struct Window *window = state->windows;
   struct Window *found = NULL;
@@ -705,9 +705,11 @@ s32 Portrait_KeepMessageUnder(s32 x, s32 width) {
     if (found != NULL) return x;
     found = window;
   }
-  if (found == NULL || width < found->width) return x;
-  if (x > found->x) return found->x;
-  if (x + width < found->x + found->width) return found->x + found->width - width;
+  if (found == NULL) return x;
+  x = found->x;
+  if (oldX != found->x) x += found->width - width;
+  if (x + width > 30) x = 30 - width;
+  if (x < 0) x = 0;
   return x;
 }
 
