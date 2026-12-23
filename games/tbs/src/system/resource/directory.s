@@ -722,7 +722,7 @@ Resource_DirectoryTable:
 	resource Field_FabHollowCrown_Palette, Field_FabHollowCrown_Palette
 	resource Field_FabSepulcherF1_Palette, Field_FabSepulcherF1_Palette
 	resource Field_FabSepulcherF2_Palette, Field_FabSepulcherF2_Palette
-	resource Field_FabCaerVarethRooms_Palette, Field_FabCaerVarethRooms_Palette
+	resource Field_FabCaerVarethRooms_Palette, Field_FabCourtRooms_Palette @ no room uses it now; it keeps its number
 	resource Field_FabVeylanRooms_Palette, Field_FabVeylanRooms_Palette
 	resource Field_FabVeylanRooms_TilesA, Field_FabVeylanRooms_TilesA
 	resource Field_FabVeylanRooms_TilesB, Field_FabVeylanRooms_TilesB

@@ -699,7 +699,14 @@ s32 Northroad_Initialize(void) {
         NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome) || NORTHROAD_SCENE_IS(NorthroadEldermereIn01) ||
         NORTHROAD_SCENE_IS(NorthroadEldermereIn02) || NORTHROAD_SCENE_IS(NorthroadEldermereIn03) ||
         NORTHROAD_SCENE_IS(NorthroadEldermereIn04) || NORTHROAD_SCENE_IS(NorthroadEldermereIn05) ||
-        NORTHROAD_SCENE_IS(NorthroadEldermereIn06) || NORTHROAD_SCENE_IS(NorthroadCaerVarethIn09))
+        NORTHROAD_SCENE_IS(NorthroadEldermereIn06) || NORTHROAD_SCENE_IS(NorthroadCaerVarethIn09) ||
+        NORTHROAD_SCENE_IS(NorthroadCaerVarethIn01) ||
+        NORTHROAD_SCENE_IS(NorthroadCaerVarethIn02) ||
+        NORTHROAD_SCENE_IS(NorthroadCaerVarethIn03) ||
+        NORTHROAD_SCENE_IS(NorthroadCaerVarethIn04) ||
+        NORTHROAD_SCENE_IS(NorthroadCaerVarethIn05) ||
+        NORTHROAD_SCENE_IS(NorthroadCaerVarethIn06) ||
+        NORTHROAD_SCENE_IS(NorthroadCaerVarethIn07))
         Northroad_SettleOldFloor();
     if (NORTHROAD_SCENE_IS(NorthroadEldermere)) {
         /* Only saves predating this layout use either historical relocation mask.
