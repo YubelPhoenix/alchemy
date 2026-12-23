@@ -1,0 +1,71 @@
+"""The pictures of Nereth's places on its map: Golden Sun's own world map icons (The Lost Age's, games/tla), altered for a world without a sun
+(the author, 23 December 2026: use the originals and alter them). Moonlight on the walls, dusk on the green, purple water, lamps in the
+windows, and what each place needs besides. Held to the icons' own colours (spr_267). Usage: nereth_icons.py [--png F] [--write]"""
+import argparse, colorsys
+from pathlib import Path
+import numpy as np
+from PIL import Image
+ROOT = Path(__file__).resolve().parents[3]; S = ROOT/'games/tbs/src/graphics/sprite'; T = ROOT/'games/tla/src/graphics/sprite'
+LAMP, GLOW = (248, 224, 96), (248, 152, 40)
+def ramp(l, *stops): return np.array([np.interp(l, [k for k, _ in stops], [c[i] for _, c in stops]) for i in range(3)])
+GREEN = ((0, (10, 22, 32)), (90, (26, 62, 66)), (170, (56, 104, 96)), (255, (104, 156, 140))); WATER = ((0, (30, 18, 62)), (120, (74, 48, 128)), (255, (142, 112, 200)))
+VIOLET = ((0, (16, 10, 32)), (110, (70, 44, 116)), (190, (116, 82, 172)), (255, (184, 150, 226))); STONE = ((0, (14, 12, 28)), (110, (70, 66, 98)), (190, (116, 112, 148)), (255, (172, 168, 204)))
+def moon(c, keep=.5, dim=.8, blue=WATER, all_=None):
+    """one colour by moonlight: how much of its own hue it keeps, how bright it stays"""
+    c = np.asarray(c, float); l = c @ [.3, .59, .11]; h, s, v = colorsys.rgb_to_hsv(*(c/255)); h *= 360
+    if all_: return ramp(l, *all_)
+    if s > .3 and 66 <= h <= 172: return ramp(l, *GREEN)
+    if s > .45 and 172 < h < 235 and blue: return ramp(l, *blue)
+    cold = np.array([.93, .92, 1.12])*l; return (cold*(1-keep)+c*keep)*dim
+def eldermere(p): p.lamps((10, 12), (10, 13), (22, 24), (22, 25), (21, 24))
+def port_veylan(p): p.lamps((9, 10), (8, 10), (10, 10), (9, 11), (21, 13), (24, 13)); p.put([(9, 9)], LAMP)
+def caer_vareth(p):
+    for y, x in np.argwhere(p.on):                                                                # its domes are blue
+        r, g, b = p.src[y, x]
+        if r > 150 and b < 40 and g < 190 and y < 20: p.out[y, x] = ramp(.3*r+.59*g+.11*b, (70, (30, 30, 82)), (140, (62, 66, 140)), (200, (118, 122, 190)))
+    p.lamps((16, 12), (15, 12), (9, 20), (13, 20), (25, 19))
+def dunrath(p):
+    for y, x in np.argwhere(p.on):                                                                # the citadel's red cloth where the ivy hung
+        r, g, b = p.src[y, x]
+        if 11 <= x <= 18 and 7 <= y <= 14: p.out[y, x] = ramp(.3*r+.59*g if x not in (11, 18) else 60, (60, (52, 8, 26)), (200, (126, 20, 46)))
+    p.lamps((9, 13), (20, 13), (9, 14), (20, 14))
+def sepulcher(p):
+    for x in (9, 10, 22, 23): p.put([(x, y) for y in range(16, 29)], (196, 192, 224) if x in (9, 22) else (108, 104, 140))
+    p.put([(x, 14) for x in range(8, 25)], (216, 212, 240)); p.put([(x, 15) for x in range(8, 25)], (124, 120, 156)); p.put([(x, 13) for x in range(11, 22)], (176, 172, 206)); p.put([(x, 12) for x in range(14, 19)], (150, 146, 180)); p.lamps((6, 21), (26, 21))
+def harbour_mercy(p):
+    white = (240, 238, 250); p.put([(19, y) for y in range(10, 16)]+[(20, y) for y in range(10, 16)]+[(x, y) for x in range(17, 23) for y in (12, 13)], white); p.lamps((14, 20), (20, 21), (20, 22))
+def way_up(p):
+    for cx, top, h in ((5, 11, 8), (9, 4, 7), (16, 0, 6), (23, 4, 7), (27, 11, 8)):
+        for k in range(h):
+            w = 0 if k < 2 else 1; p.put([(cx, top+k)], (232, 204, 255)); p.put([(cx+w, top+k)], (112, 60, 184)) if w else None; p.put([(cx-w, top+k)], (176, 124, 244)) if w else None
+    p.put([(x, 27) for x in range(12, 22)], (150, 104, 216)); p.put([(x, 25) for x in range(13, 21)], (104, 68, 168)); p.put([(x, 23) for x in range(14, 20)], (66, 42, 116))
+def hollow_crown(p): p.lamps((5, 14), (25, 14)); p.put([(15, 14), (16, 14), (15, 15), (16, 15)], (150, 24, 52))
+def bleakwatch(p): p.lamps((12, 13), (13, 13), (19, 12), (19, 13))
+#            sprite number, the original (Lost Age), its light, what is done to it
+ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': (0x130, 480, dict(keep=.6), eldermere), 'CAER_VARETH': (0x132, 481, dict(keep=.3), caer_vareth), 'DUNRATH': (0x133, 455, dict(keep=.35, dim=.74), dunrath),
+         'SEPULCHER': (0x134, 444, dict(all_=STONE), sepulcher), 'HARBOUR_MERCY': (0x135, 458, dict(keep=.55), harbour_mercy), 'WAY_UP': (0x136, 444, dict(all_=VIOLET), way_up), 'HOLLOW_CROWN': (0x63, 456, dict(all_=STONE), hollow_crown), 'BLEAKWATCH': (0x137, 486, dict(keep=.1, dim=.86), bleakwatch)}
+class Icon:
+    def __init__(s, n, light):
+        im = Image.open(T/f'spr_{n:03d}.png'); a = np.array(im); s.on = a > 0; s.src = np.array(im.convert('RGB')).astype(int); s.out = np.zeros((32, 32, 3))
+        for y, x in np.argwhere(s.on): s.out[y, x] = moon(s.src[y, x], **light)
+        s.exact = {}
+    def put(s, pts, c):
+        for x, y in pts: s.out[y, x] = c; s.on[y, x] = True
+    def lamps(s, *pts):
+        for i, (x, y) in enumerate(pts): s.exact[y, x] = LAMP if i % 2 == 0 else GLOW; s.on[y, x] = True
+    def done(s, pal):
+        P = np.array(pal[:672]).reshape(-1, 3).astype(float); split = lambda c: (c @ np.array([.3, .59, .11]), c-(c @ np.array([.3, .59, .11]))[..., None]); PL, PC = split(P); out = np.zeros((32, 32), np.uint8)
+        def near(c, boost): l, k = split(np.asarray(c, float)); return 1+int((((PL[1:]-l)**2)*1.2+((PC[1:]-k*boost)**2).sum(1)).argmin())
+        for y, x in np.argwhere(s.on): out[y, x] = near(s.exact[y, x], 1) if (y, x) in s.exact else near(s.out[y, x], 1.35)
+        im = Image.new('P', (32, 32)); im.putpalette(pal); im.putdata(out.ravel().tolist()); return im
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); a = ap.parse_args(); pal = Image.open(S/'spr_267.png').getpalette(); made = {}
+    for k, (_, n, light, alter) in ICONS.items(): i = Icon(n, light); alter(i); made[k] = i.done(pal)
+    if a.png:
+        o = Image.new('RGB', (5*330, 2*380), (58, 80, 78))
+        for i, im in enumerate(made.values()): m = Image.fromarray(((np.array(im) > 0)*255).astype(np.uint8)); x, y = i % 5*330, i//5*380; o.paste(im.convert('RGB').resize((320, 320), 0), (x+5, y+5), m.resize((320, 320), 0)); o.paste(im.convert('RGB'), (x+150, y+338), m)
+        o.save(a.png)
+    if a.write:
+        for k, (n, *_) in ICONS.items():
+            if k == 'BLEAKWATCH': continue                                                         # until the town is in the game
+            made[k].save(S/f'spr_{n:03d}.png', transparency=0); (S/f'spr_{n:03d}.tsv').write_bytes((S/'spr_267.tsv').read_bytes())

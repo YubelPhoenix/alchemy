@@ -934,6 +934,14 @@ enum {
   SPRITE_CRYSTAL_SMALL = 0x8a,
   SPRITE_CRYSTAL_MEDIUM = 0x8b,
   SPRITE_CRYSTAL_LARGE = 0x8c,
+  /// Ashfall: Varethia's places on Nereth's map, by moonlight (sprites/nereth_icons.py, altered from The Lost Age's icons).
+  SPRITE_NERETH_PORT_VEYLAN = 0x11a,
+  SPRITE_NERETH_ELDERMERE = 0x130,
+  SPRITE_NERETH_CAER_VARETH = 0x132,
+  SPRITE_NERETH_DUNRATH = 0x133,
+  SPRITE_NERETH_SEPULCHER = 0x134,
+  SPRITE_NERETH_HARBOUR_MERCY = 0x135,
+  SPRITE_NERETH_WAY_UP = 0x136,
 };
 
 #endif

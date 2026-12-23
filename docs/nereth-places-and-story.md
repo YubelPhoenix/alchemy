@@ -355,7 +355,7 @@ The author: "every theme you made starts the same" and "it gets repetitive". All
 - "No cut corners when building. I've noticed cut buildings. Collision is a priority." Every borrowed piece is lifted whole, pixel by pixel (`map_factory/whole_pieces.py`: `whole` fails if a thing goes past its box, `cuts` finds what an older builder cut). Collision is read off the finished picture, never taken over from the old map (`bleakwatch.py`, `blocked`), and every open square must be reachable.
 - Port Veylan's lamp house had lost its east wing; it is back.
 - "The Hollow Lands have bridges and rivers that go nowhere." "Lack of roads and empty spaces which can be filled." True of every land but Varethia. `worldforge/nereth_ways.py` lays rivers from the hills to the sea, roads from place to place, a bridge only where they cross, and woods and hills in the bare parts. Drawn for the Hollow Lands; to be installed there, then Zealandia, the Drowned Reach, Namaris and the Obsidian Expanse. The pits are still square and want the same smoothing.
-- Bleakwatch: map draft (`bleakwatch.py`), icon draft (`sprites/bleakwatch_icon.py`), place on the map (6160, 2736).
+- Bleakwatch: map draft (`bleakwatch.py`), icon draft (`sprites/nereth_icons.py`), place on the map (6160, 2736).
 
 ## Roads and rivers
 
@@ -369,3 +369,9 @@ Weyard is a thick slab of rock; Nereth is a hollow inside it. The hollow's roof 
 Nereth is a little smaller than Weyard and has rock on every side (the mountains round its map). The Endless Stair starts in the Tunnel Ruins and winds a long way west
 as it goes down, to the Hollow Lands. Weyard's sea falls off the world's edge outside the rock, so it does not flood Nereth.
 Suggested and still open: water seeping through at the far shore, and the edges of the world wearing away, seen below as tremors and cracks. Never explained by anyone.
+
+## Pictures on the map (the author, 23 December 2026)
+
+Every new place has its own icon, and it is one of Golden Sun's own world map icons, altered: `sprites/nereth_icons.py` takes The Lost Age's, puts them in moonlight, lights
+the windows and adds what the place needs. Not drawn from nothing. Port Veylan 453, Eldermere 480, Caer Vareth 481, Dunrath 455, the Sepulcher and the way up 444, Hollow
+Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
