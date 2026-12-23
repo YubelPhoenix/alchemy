@@ -3,14 +3,14 @@
 07382	message	The thieves you caught\nbroke out of jail.\nNo one saw how.{end_wait}
 07383	message	We feared they'd hunt\nyou down. Have you seen\nthem?{end_now}
 07386	MsgVaultThoseGuysReallyWantedRevenge	Those men wanted you\ndead. Keep your eyes open.{end_wait}
-07388	MsgVaultThoseThievesYouGoToAll	You catch the thieves,\nand we let them walk\nright out the door.{page_break}We're a joke, and we\nknow it.{end_wait}
+07388	MsgVaultThoseThievesYouGoToAll	You catch the thieves, and\nwe let them walk right out\nthe door.{page_break}We must look like fools.{end_wait}
 07390	MsgVaultAsLongAsWeStayAlert	If we stay alert, they\nwon't surprise us.\n...I keep telling myself.{end_wait}
 07392	MsgVaultItsJustEmbarrassingThatWeLet	It's humiliating that the\nthieves slipped away.\nWe can't even guard a cell.{end_wait}
 07406	MsgVaultDidSomeCookingNowIve	I made soup, so now I\nhave all these bones.{page_break}...You want some?{end_now}
 07407	message	You do? Really?\nTake as many as you like.\nThere's plenty left.{end_wait}
 07408	message	Right. Nobody can live\non bones alone, can they?{end_wait}
 07414	MsgVaultPrisonerRegretsFight	I hit a man in a rage\nand they locked me up.\nIt was stupid of me.{end_wait}
-07415	MsgVaultPrisonerThoughts	I need to master my\ntemper. It's the only\nthing I can still control.{end_wait}
+07415	MsgVaultPrisonerThoughts	I need to learn to control\nmy temper. I'm working on\nit.{end_wait}
 07417	message	The Silk Road's closed.\nNothing gets through.{page_break}If you're going to Tolbi,\nyou'll have to cross\nthe Karagol Sea.{end_wait}
 07419	MsgKalayTolbiDocksWeCantTakeSilkRoadSo	Silk Road is closed.\nThe ship is our only\nway across for now.{page_break}Not everyone can afford\nthe fare.{end_wait}
 07420	MsgKalayTolbiDocksYouCantTakeSilkRoadMuch	People walk up Silk Road\nand come back again.\nNo one's made it through.{end_wait}

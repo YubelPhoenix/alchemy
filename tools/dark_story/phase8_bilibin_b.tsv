@@ -1,8 +1,8 @@
 05839	MsgBilibinTheEruptionOnTheOtherSide	Mt. Aleph has gone quiet.\nI'd like to go back into\nthe woods without a sword.{end_wait}
 05840	MsgBilibinNowThatTheCurseIsBroken	The curse is lifted.\nWill they start\nthe palace again?{end_wait}
 05841	MsgBilibinItsOverOverMilordDecidedNot	No. Lord McCoy has\nstopped the work. We\nneed timber for homes.{end_wait}
-05842	MsgBilibinHmphMyPalaceIsNotFinished	He promised me a palace.\nNow he bows to fear.{page_break}Those people have their\nhomes. Where is mine?{end_wait}
-05843	MsgBilibinINeverWantToBeTurned	I heard people pass by.\nI could not call to them.\nI won't forget that.{end_wait}
+05842	MsgBilibinHmphMyPalaceIsNotFinished	He promised me a palace,\nand now he's scared.{page_break}Those people got their\nhomes back. What about\nmine?{end_wait}
+05843	MsgBilibinINeverWantToBeTurned	I could hear people walking\nby, but I couldn't call out\nto them.{page_break}I still have dreams about\nit.{end_wait}
 05844	MsgBilibinNotManyLumberjacksAreWillingTo	No one wants to cut\nthe trees near Kolima.\nI can't blame them.{end_wait}
 05845	MsgBilibinOneOfTheTwoPeopleThat	Two travelers passed.\nOne seemed injured.{end_wait}
 05846	MsgBilibinThatGuyMightTurnIntoA	He was a tree once.\nI still can't forget it.{end_wait}
@@ -14,18 +14,18 @@
 05852	MsgBilibinIWantToShareWithYou	I'm so relieved.\nI could cry.{end_wait}
 05853	MsgBilibinAsLongAsImOkayI	I'm just glad\nmy family is safe.{end_wait}
 05854	MsgBilibinWedStillBeWorkingIfWe	We warned them.\nThe forest was sacred.\nNo one listened.{end_wait}
-05855	MsgBilibinThatWasCloseBuildingACursed	The work has stopped.\nI have men to pay\nand no timber to sell.{end_wait}
-05856	MsgBilibinHeSaidHeStoppedConstructionSo	McCoy says the curse\nchanged his mind.{page_break}Maybe fear taught him\nwhat reason couldn't.{end_wait}
+05855	MsgBilibinThatWasCloseBuildingACursed	The work has stopped. I\nhave men to pay, and\nnothing to pay them with.{end_wait}
+05856	MsgBilibinHeSaidHeStoppedConstructionSo	McCoy says the curse\nchanged his mind.{page_break}We told him the same thing\nbefore, and he wouldn't\nlisten.{end_wait}
 05857	MsgBilibinDoKnowIfHolyTree	Did the holy tree\nsurvive? Do you know?{end_now}
 05860	MsgBilibinThankGoodnessTheyStoppedConstructionOf	Milady won't forgive\nhim for ending the work.\nNot anytime soon.{end_wait}
 05861	MsgBilibinItTakesManyYearsForA	It took centuries\nfor that tree to grow.\nWe nearly lost it.{end_wait}
-05862	MsgBilibinSometimesIWishICouldSee	I wonder what that\npalace would have been.{page_break}Perhaps it's best\nwe'll never know.{end_wait}
+05862	MsgBilibinSometimesIWishICouldSee	I wonder what that palace\nwould've looked like.{page_break}I guess we'll never know.{end_wait}
 05863	MsgBilibinIAlwaysMissAltinInThe	I miss Altin in winter.{page_break}The mines were warm\neven in the cold.{end_wait}
 05864	MsgBilibinMyFatherSaysThatItsWarm	Father says it's warmer\nsouth of the river.{end_wait}
 05865	MsgBilibinIWonderIfThereAreStill	Are there still gems\nin Altin Mine?{end_wait}
 05866	MsgBilibinMyFatherHasTraveledAllOver	My father has traveled\nfarther than I have.{end_wait}
 05867	MsgBilibinTheRoadToKolimaIsOpen	The road to Kolima\nis open again.{end_wait}
-05871	MsgBilibinTravelingMakesYoungWarriorsStronger	You seem steadier now.\nLooks like the road\nhas taught you something.{end_wait}
+05871	MsgBilibinTravelingMakesYoungWarriorsStronger	You look better than last\ntime. The road's been good\nfor you.{end_wait}
 05873	MsgBilibinIThoughtISawLightsIn	I saw light above Imil.{page_break}Was it the lighthouse?{end_wait}
 05874	MsgBilibinHisEyesAreRedBecauseHe	He stayed up all night.\nLook at his eyes.{end_wait}
 05875	MsgBilibinTheresNoDoubtAboutItIts	That light came\nfrom the lighthouse.{end_wait}

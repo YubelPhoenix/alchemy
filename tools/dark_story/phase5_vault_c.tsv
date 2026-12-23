@@ -43,7 +43,7 @@
 04955	MsgVaultFatherLooksSadWorryingLike	Father hasn't slept\nmuch lately.{end_wait}
 04956	MsgVaultThievesHidStolenTreasureIn	They hid the loot\nin the inn's loft.{page_break}Some was buried\nnear the graves.{end_wait}
 04957	MsgVaultJustAsIThoughtNothingWas	Nothing was taken\nfrom our house.{end_wait}
-04958	MsgVaultGuessNothingInOurHouse	We had nothing\nworth taking.{page_break}I suppose that's\none kind of luck.{end_wait}
+04958	MsgVaultGuessNothingInOurHouse	We had nothing worth\ntaking.{page_break}I guess we got lucky.{end_wait}
 04959	MsgVaultIWishIHadSomethingWorth	I'd like to own\nsomething valuable.{end_wait}
 04960	MsgVaultYouWereSuchGreatHelp	You helped us,\n{actor_name:1}.{end_wait}
 04961	message	We promised a reward.\nPlease accept it.{end_wait}
@@ -56,7 +56,7 @@
 04968	MsgVaultHeardDefeatedThoseThieves	You caught those thieves?{end_now}
 04969	message	I judged you too quickly.\nI'm sorry.{end_wait}
 04970	message	My father said\nyou caught them.{end_wait}
-04971	MsgVaultIvanLearnedALotByTalking	{actor_name:3} can understand\nanimals.{page_break}They notice things\nwe overlook.{end_wait}
+04971	MsgVaultIvanLearnedALotByTalking	{actor_name:3} can understand\nanimals.{page_break}They notice things we\ndon't.{end_wait}
 04972	MsgVaultCaveInGomaRangeDangerous	The Goma cave is rough.\nTake care in there.{end_wait}
 04973	MsgVaultImSoRelievedNowThatWe	Our family's urn\nis back where it belongs.{end_wait}
 04974	MsgVaultWhenIGrowUpIWant	I want to be strong\nwhen I grow up.{page_break}Strong enough\nto help someone.{end_wait}

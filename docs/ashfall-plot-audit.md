@@ -80,3 +80,17 @@ No new land, town or dungeon until these are done, in this order. Tick them here
 ## What a scene must do (22 December 2026)
 
 Somebody wants something; the player sees them do it; one of the four is changed by it; it is remembered later. A scene that cannot meet this is merged or cut.
+
+## What still holds the story back, and what to do about it (23 December 2026)
+Asked for by the author: 10 out of 10 in story and in play. In order of how much each would change.
+1. **Choices come back.** The night in Lalivero before Venus Lighthouse, a runner brings letters that have followed the party south: from the
+   drivers of the cart, Sarah's witness, Wil and his mother, Dara and the Parish, the Waystation. What each says depends on what was chosen, and a
+   choice that hurt someone brings no letter, or a hard one. Each of the four reads one. The biggest gap, and one scene.
+2. **The people one helped do something.** Between the lighthouse and Nereth, one of them is there in person and opens a way or gives a thing that helps
+   in the last stretch. Which one depends on the letters.
+3. **Each dungeon answers one question of the main story**, has one idea of its own to play with, and one living person in it: Sepulcher (who let the
+   dead king through), Forbidden Sanctum (what the seal is for), Ossuary (who the three graves are), Aqueduct (who shut the water off).
+4. **Each of the four has a turn** where the others need him or her: Garet and Ivan have theirs; Mia's is Alex, and ends unfinished; Isaac's is his
+   father, and has no scene of its own after Vale.
+5. **Nereth in one sitting**, in story order, by someone looking for dead ends and for things people could not know.
+6. **Fights.** Every added boss fought by a party of the level a player will really have: none that ends in two turns, none that is a wall.

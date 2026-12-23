@@ -5,7 +5,7 @@
 04675	MsgVaultIfOnlyTheseRocksWere	If these rocks were gems,\nwe could afford to leave.{end_wait}
 04676	MsgVaultTheOtherSparklingRocksAllCrumbled	The others fell apart.{page_break}This one didn't.\nIt's mine.{end_wait}
 04677	MsgVaultOkMisterLetMeSee	Fine, mister. Let me\nsee that rock. Don't\ndrop it.{end_wait}
-04678	MsgVaultMyNeighborCreepsMeOutHe	My neighbor smiles\nwhen we talk about thefts.{end_wait}
+04678	MsgVaultMyNeighborCreepsMeOutHe	My neighbor always smiles\nwhen we talk about the\nthefts. It's weird.{end_wait}
 04679	MsgVaultMisterFunSeeStrangeNew	Mister, is the world\noutside worth seeing?{end_now}
 04680	message	Then I'll leave someday.\nI won't stay here forever.{end_wait}
 04681	message	Then why do people\nleave home at all?{end_wait}
@@ -43,12 +43,12 @@
 04728	MsgVaultPleaseLookAfterIvan	Look after {actor_name:3}.\nHe needs someone.{end_wait}
 04729	MsgVaultReallyYoureGoingToHelpIvan	You're helping {actor_name:3}?{page_break}That's a relief.{end_wait}
 04730	MsgVaultYoureHelpingIvanYouDontLook	You'll help {actor_name:3}?{page_break}Good. He needs friends.{end_wait}
-04731	MsgVaultSinceYoureHelpingIvanIllTell	{actor_name:3} understands\nanimals.{page_break}They trust {actor_name:3}\nmore than people do.{end_wait}
+04731	MsgVaultSinceYoureHelpingIvanIllTell	{actor_name:3} understands\nanimals.{page_break}I think they like him more\nthan most people do.{end_wait}
 04732	MsgVaultTicklesBeingTickledByBoy	Something touched\nmy thoughts. Stop it.{end_wait}
 04734	MsgVaultTheseGuysLookReliableIGuess	They seem capable.\n{actor_name:3} is in good hands.{end_wait}
 04735	MsgVaultIWonderWhatSortOfThing	I wonder what the\nanimals have seen.{end_wait}
 04736	MsgVaultMasterHammetIsntOnlyOne	Hammet wasn't\nthe only victim.{page_break}We lost what little\nwe could sell.{end_wait}
 04737	MsgVaultAllOurBestWeaponsWereStolen	They took our best\nweapons during the fire.{page_break}I have nothing\nworth selling now.{end_wait}
-04738	MsgVaultThievesDidntHitOurHouse	Our house was spared.{page_break}That doesn't make\nwhat they did right.{end_wait}
+04738	MsgVaultThievesDidntHitOurHouse	Our house was all right.{page_break}I'm still angry about what\nthey did.{end_wait}
 04739	MsgVaultIWonderIfTheyLeftUs	Maybe we had nothing\nworth taking.{end_wait}
 04740	MsgVaultDidJustArriveInTown	You arrived today?\nTell me the truth.{end_now}

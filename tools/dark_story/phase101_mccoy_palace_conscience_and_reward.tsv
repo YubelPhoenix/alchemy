@@ -28,7 +28,7 @@
 05969	MsgBilibinDoThinkCanBecomeAs	Could I ever be as brave as\nyou were?{end_now}
 05972	MsgBilibinICouldNeverHaveGoneTo	I was afraid to go near\nKolima. You went anyway.\nI'll remember that.{end_wait}
 05973	MsgBilibinButICannaeFiggerOutHow	There's one thing I\ndinnae understand.{page_break}How did yeh get past the\nbarricade without the key?{end_wait}
-05974	MsgBilibinSometimesWeNeedChildrenRemind	Yeh shouldn't have\nneeded to do our work.{page_break}Sometimes it's the young\nwho shame us into acting.{end_wait}
+05974	MsgBilibinSometimesWeNeedChildrenRemind	Yeh shouldn't have had to\ndo our work.{page_break}We should've gone\nourselves.{end_wait}
 05975	MsgBilibinIWillBeAReliableWarrior	I'll train until I can help\nsomeone the way {actor_name:1}\ndid.{end_wait}
 05977	MsgBilibinThePeopleOfBilibinWillNever	People here will remember\nwhat yeh did for Kolima\nlong after you're gone.{end_wait}
 05988	MsgBilibinAaaah	Aaaah!{end_wait}

@@ -3,10 +3,10 @@
 05041	MsgBilibinWelcomeToBilibinPleaseJustIgnore	Welcome to Bilibin.\nCareful by the gate.{page_break}Some men went to Kolima.\nTheir families are still\nwaiting for them.{end_wait}
 05042	MsgBilibinIHearALargeGroupCrossed	Travelers crossed Goma\non their way to Imil.{end_wait}
 05043	MsgBilibinDidSeeTreeAtEntrance	You saw the tree at the\nentrance, didn't you?{end_now}
-05046	MsgBilibinLordMccoyHasBeenQuiteFrightened	Lord McCoy hasn't been\nout in days.{page_break}I set two places at supper.\nMy husband went to Kolima.\nI keep his bowl warm.{end_wait}
+05046	MsgBilibinLordMccoyHasBeenQuiteFrightened	Lord McCoy hasn't been out\nin days.{page_break}My husband went to Kolima.\nI still make him supper\nevery night.{end_wait}
 05047	MsgBilibinHaveTriedHeadingSoutheastFrom	Ever tried heading\nsoutheast from here?{end_now}
 05050	MsgBilibinTheRoadToKolimaIsBlocked	Lord McCoy closed the\nroad to Kolima. Who\nwill bring food now?{end_wait}
-05051	MsgBilibinEverSinceThatManTurnedInto	That man by the gate\nused to wave at me.{page_break}I saw his eyes move.\nNobody would help him.{end_wait}
+05051	MsgBilibinEverSinceThatManTurnedInto	That man by the gate used\nto wave at me.{page_break}I saw his eyes move. Nobody\nwould help him.{end_wait}
 05052	MsgBilibinIsItTrueThatAMountain	Did Mt. Aleph really erupt?\nThe sky here was red\nthat night.{end_wait}
 05053	MsgBilibinTheresATowerAtTheTip	There's a lighthouse\nnear Imil.{page_break}No one I know\nhas been inside.{end_wait}
 05054	MsgBilibinSomethingChangedInTheEruptionNow	I used to walk into the\nwoods before dawn.{page_break}Now I take two men with\nme. We've seen some awful\nthings since the eruption.{end_wait}
@@ -16,7 +16,7 @@
 05062	MsgBilibinYouGuysAreSoUnluckyArriving	Bad time to visit.\nBilibin's on edge.{end_wait}
 05063	MsgBilibinYouMustBeMadItsAlmost	Imil? In this weather?\nYou'll freeze.{end_wait}
 05064	MsgBilibinWeEndedUpLikeThisBecause	Lady McCoy wanted\na new palace.{page_break}We cut the forest\nto build it for her.{end_wait}
-05065	MsgBilibinEveryoneGetsWorriedWhenTownLeaders	Lord McCoy stays inside.{page_break}People notice when\ntheir lord is afraid.{end_wait}
+05065	MsgBilibinEveryoneGetsWorriedWhenTownLeaders	Lord McCoy never leaves his\npalace now.{page_break}Everybody can tell he's\nscared.{end_wait}
 05066	MsgBilibinWhereDidTheseKidsComeFrom	Who let those children\ninto the palace?{end_wait}
 05067	MsgBilibinNoOneWouldDareGoAfter	No one will go back\ninto that forest.{end_wait}
 05068	MsgBilibinHeBeggedForHelpAsHe	He begged for help\nwhile he changed.{page_break}We stood there.\nNone of us moved.{end_wait}
@@ -29,7 +29,7 @@
 05075	MsgBilibinThatTreeAtTheEntranceIs	That tree was a man.{page_break}They say Kolima's\nsacred tree cursed him.{end_wait}
 05076	MsgBilibinMccoyHadTheTreesCutDown	McCoy ordered timber\ncut for the palace.{end_wait}
 05077	MsgBilibinThisIsAllLordMccoysFault	People blame McCoy.{page_break}They won't say so\nwhile he's listening.{end_wait}
-05078	MsgBilibinAhLadyMccoyIWouldJust	Lady McCoy has\neverything she wants.{page_break}I wonder what\nthat feels like.{end_wait}
+05078	MsgBilibinAhLadyMccoyIWouldJust	Lady McCoy has everything\nshe wants.{page_break}It must be nice.{end_wait}
 05079	MsgBilibinTheSnowIsAlreadyPilingUp	Imil's buried in snow.{page_break}Don't go without\nwarm clothes.{end_wait}
 05080	MsgBilibinWeRarelySeeAnySnowAround	We rarely see snow\nin Bilibin.{end_wait}
 05081	MsgBilibinWhenSpringComesWantGo	When spring comes, I'm\ngoing to see that angel\n{actor_name:4} again.{end_wait}
@@ -75,7 +75,7 @@
 05133	MsgBilibinLordOnlyMeet	The lord only sees brave,\nmighty warriors.{page_break}You don't look the part.\nDo you think you can do\nthe job?{end_now}
 05139	MsgBilibinLordMccoyDifficult	Lord McCoy is a hard\nman. Watch what you say\naround him.{end_wait}
 05142	MsgBilibinMasterQuiteCranky	The master's temper is\nshort. Don't keep him\nwaiting.{end_wait}
-05143	MsgBilibinNoOneBelievedTheyWouldTurn	Nobody believed it could\nhappen. Then they all\nturned to wood.{end_wait}
+05143	MsgBilibinNoOneBelievedTheyWouldTurn	Nobody believed it could\nhappen. Then they all\nturned into trees.{end_wait}
 05144	MsgBilibinIsThereNoOneWhoCan	Is there no one who can\nhelp us?{end_wait}
 05145	MsgBilibinLordMccoyWouldNeverHireAnyone	Lord McCoy won't hire\nsome scrawny kids.{end_wait}
 05150	MsgBilibinIfYouWantToSeeLord	To see Lord McCoy,\nfollow the red carpet.{end_wait}
@@ -98,14 +98,14 @@
 05169	MsgBilibinKolimaForestUsedToBeSo	Kolima Forest used\nto be so green.{page_break}After they cut the\nholy tree, everything\nturned brown.{page_break}Is the forest dying...?{end_wait}
 05170	MsgBilibinDoThinkTheseBilibinsGreat	Well? These are Bilibin's\ngreat treasures.{page_break}Whoever ends the curse\nmay claim them as his\nown.{end_wait}
 05172	MsgBilibinWeReallyGivingOurTreasure	We're giving our\ntreasure to these\nweaklings?{end_wait}
-05174	MsgBilibinGoodTreasureIfGetTurned	What use is treasure to\na man who's turned to\nwood?{end_wait}
+05174	MsgBilibinGoodTreasureIfGetTurned	What good is treasure if I\nturn into a tree?{end_wait}
 05184	MsgBilibinTooYoungForTheJob	Bah! Yeh're too young.\nYeh cannae handle this.{end_wait}
 05191	MsgBilibinSeriousDoesntBother	Are you serious,\n{actor_name:1}? That didn't\nbother you at all?{end_now}
 05192	MsgBilibinWellDontLet	Don't let him get to you.{page_break}We'll prove we can\nhandle this job, whatever\nit is.{end_wait}
 05223	MsgBilibinHeyIfYouCantDoThe	Hey! No job done,\nno reward!{end_wait}
 05224	MsgBilibinICantTellYouAnythingElse	That's all I know.\nDon't ask again.{end_wait}
 05225	MsgBilibinWhatAShameHuhIGuess	Shame. Come back when\nyou've grown a bit.{end_wait}
-05226	MsgBilibinThereIsNothingMoreToTalk	There's nothing more to\ndiscuss!{page_break}Send them away. I don't\ncare how many times they\ncome back!{end_wait}
+05226	MsgBilibinThereIsNothingMoreToTalk	There's nothing more to\ntalk about!{page_break}Send them away. I don't\ncare how many times they\ncome back!{end_wait}
 05227	MsgBilibinItsAToughThingBeingSo	It's hard, being that\nyoung.{page_break}They dinnae ken what\nit means to be afraid.{end_wait}
 05228	MsgBilibinThatBarricadeIsPrettyShabbyIt	That barricade's shoddy.\nWe built it in a rush.{page_break}The hinges are noisy\nand weak. A good push\nmight break them.{end_wait}
 05229	MsgBilibinIDidntThinkTheydLetYou	I can't believe they let\nyou go. You're too young!{end_wait}

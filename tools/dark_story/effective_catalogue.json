@@ -2067,7 +2067,7 @@
     "05227": {
       "context": "MsgBilibinItsAToughThingBeingSo",
       "tsv": "It's hard, being that\\nyoung.{page_break}They dinnae ken what\\nit means to be afraid.{end_wait}",
-      "effective": "It's hard, being that\\nyoung.{page_break}They don't know what it\\nmeans to be afraid.{end_wait}"
+      "effective": "They're so young.{page_break}They don't know enough to\\nbe scared.{end_wait}"
     },
     "05311": {
       "context": "MsgKolimaThatsReliefIsaacThoughtYoud",

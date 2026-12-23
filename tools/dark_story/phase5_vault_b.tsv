@@ -2,7 +2,7 @@
 04742	message	Something isn't right...{pause_20_skippable}\nYou{pause_20_skippable} took it, didn't you?{end_wait}
 04743	MsgVaultHahhWereSureToSeeA	The roads are empty.\nHow will we stay open?{end_wait}
 04748	MsgVaultTheGuestsUpstairsWerentInTheir	Our guests were gone\nwhen the mountain shook.{page_break}They came back later.\nI didn't ask where.{end_wait}
-04749	MsgVaultEveryoneThinksOurGuestsThieves	People blame our guests.{page_break}But suspicion isn't\nproof.{page_break}They've been polite\nand paid for their rooms.{end_wait}
+04749	MsgVaultEveryoneThinksOurGuestsThieves	People blame our guests,\nbut nobody's seen them\nsteal anything.{page_break}They've been polite, and\nthey paid for their rooms.{end_wait}
 04750	MsgVaultThoseThreeStrangersSureHave	The innkeeper trusts\nthose three.{page_break}I don't. I've seen\nhow they watch the door.{end_wait}
 04752	MsgVaultThatKidIvanHeCreepsMe	That boy, {actor_name:3},\nstared right through me.{page_break}I felt exposed.\nI didn't like it.{end_wait}
 04753	MsgVaultWeHaventDoneAnythingYoureA	We've done nothing!{page_break}You can't accuse us\nwithout proof.{end_wait}
