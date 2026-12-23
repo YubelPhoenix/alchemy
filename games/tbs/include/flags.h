@@ -3815,3 +3815,5 @@
 #define FLAG_TOBIN_HOME 0xc18
 /// Aldo knows what became of Tobin.
 #define FLAG_STONECUTTER_DONE 0xc19
+/// Tobin is in Port Veylan; cleared by the first climb after he chose to go home.
+#define FLAG_TOBIN_IN_VEYLAN 0xc1a

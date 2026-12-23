@@ -140,7 +140,7 @@ static struct ActorTemplate sNorthroadPortVeylanActors[] = {
 #endif
     { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND, PIXELS(376), PIXELS(0), PIXELS(216), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     /* Tobin, who came through the crack after his brother and stayed long enough to be needed; actor 13 (src/field/story_scenes.c). */
-    { SPRITE_MAN_WITH_PICKAXE, IF_FLAG_SET(FLAG_NERETH_DOOR_SEEN), MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(408), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_MAN_WITH_PICKAXE, IF_FLAG_SET(FLAG_TOBIN_IN_VEYLAN), MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(408), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadPortVeylanTriggers[] = {

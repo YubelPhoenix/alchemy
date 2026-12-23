@@ -5,7 +5,7 @@ R = Path(__file__).resolve().parents[2]/'games/tbs'; SC = R/'src/scene'
 I = (R/'src/field/story_scenes.c').read_text(); H = (R/'include/story_scenes.h').read_text(); T = (SC/'tunnel_ruins.c').read_text(); N = (SC/'northroad_scene_tables.inc').read_text(); HC = (SC/'hollow_crown_story.inc').read_text()
 PO = dict(re.findall(r'msgctxt "(MsgNereth\w+)"\nmsgid "\d+"\nmsgstr "(.*)"', (R/'text/en.po').read_text()))
 def fn(t, head): i = t.index(head); return t[i:t.index('\n}\n', i)]
-def rows(f, t): return re.findall(r'\{\s*((?:SPRITE|ACTOR)_\w+)', re.search(t+r'\[\] = \{(.*?)SCENE_TABLE_END', (SC/f).read_text(), re.S)[1])
+def rows(f, t): return re.findall(r'\{\s*(\w+),(?=[^{}]*TALK_FACING)', re.search(t+r'\[\] = \{(.*?)SCENE_TABLE_END', (SC/f).read_text(), re.S)[1])
 def test_actor_numbers():
     r = rows('tunnel_ruins.c', 'gTunnelRuinsGreatStatueActorTemplates'); assert 'ACTOR_NERETH_CRACK = 23' in H and len(r) == 20
     assert r[15:] == ['SPRITE_VIOLET_CRACK', 'SPRITE_MYSTERY_LEADER', 'SPRITE_MAN_WITH_PICKAXE', 'SPRITE_VIOLET_CRACK', 'SPRITE_MAN_WITH_PICKAXE']
@@ -33,3 +33,9 @@ def test_the_way_through():
     assert 'Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, 808, 448)' in fn(T, 'static void TunnelRuins_LeaveOldDoor(void) {')
 def test_she_is_as_tall_as_menardi():
     p = (R/'src/battle/battle/placement.c').read_text(); k = int(re.search(r'case ENEMY_RIFT_MYSTERY_LEADER:\n    actor->scale = (0x\w+);', p)[1], 16)/65536; assert abs(50*k-54*0xe666/65536) < .5
+def test_tobin_is_in_one_place():
+    assert 'if (Door_TobinIsHome()) GameFlag_ClearFar(FLAG_TOBIN_IN_VEYLAN);' in I and 'IF_FLAG_SET(FLAG_TOBIN_IN_VEYLAN), MOVEMENT_TYPE_STAND, PIXELS(184)' in N
+def test_a_portrait_leaves_with_its_line():
+    a = fn(I, 'static s32 Story_Ask('); assert a.index('Event_AskYesNoWithActorAnimationFar') < a.index('GameFlag_ClearFar(voice)')
+def test_the_crack_is_a_size_the_hardware_draws():
+    for t in ('sprites', 'spriteit', 'spriteja'): assert '\nSPR_137\t32\t64\t' in (R/f'src/graphics/sprite/{t}.tsv').read_text()

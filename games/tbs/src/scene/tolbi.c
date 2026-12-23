@@ -1682,7 +1682,7 @@ struct ActorTemplate gTolbiActorTemplates[] = {
 
 /// During the festival, before the finals.
 struct Trigger gTolbiTriggersFestival[] = {
-    { TRIGGER_TALK, 37, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
+    { TRIGGER_TALK, 38, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiVisitor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
@@ -1758,7 +1758,7 @@ struct Trigger gTolbiTriggersFestival[] = {
 
 /// On finals day.
 struct Trigger gTolbiTriggersFinalsDay[] = {
-    { TRIGGER_TALK, 37, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
+    { TRIGGER_TALK, 38, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiFinalsVisitor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiFinalsVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
@@ -1836,7 +1836,7 @@ struct Trigger gTolbiTriggersFinalsDay[] = {
 
 /// After Colosso has ended.
 struct Trigger gTolbiTriggersAfterColosso[] = {
-    { TRIGGER_TALK, 37, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
+    { TRIGGER_TALK, 38, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
     { TRIGGER_TALK, ACTOR_TOLBI_EMPYROR, FLAG_SARAH_EMPYROR_TOLBI_MET, EVENT(Tolbi_SarahEmpyrorExchange) },
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), EVENT(Tolbi_JezeraSarahExchange) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiAfterVisitorMind) },

@@ -45,7 +45,9 @@ def lamp():
         for i, c in enumerate(r):
             if c != '.': f[37+j][12+i] = C[c]
     return f
-save(137, [crack(0, 0), crack(.45, 1), crack(1, 0), crack(1, 1), crack(1, 2), lamp()], (32, 48),
+# The hardware draws 32x64 and not 32x48: the drawing stands at the foot of the taller frame.
+TALL = lambda f: [[0]*32 for _ in range(16)]+f
+save(137, [TALL(f) for f in (crack(0, 0), crack(.45, 1), crack(1, 0), crack(1, 1), crack(1, 2), lamp())], (32, 64),
      ['frame 0 6, hold', 'frame 0 6, hold', 'frame 0 6, frame 1 10, frame 4 6, frame 2 6, hold', 'frame 2 22, frame 3 16, frame 4 10, frame 3 16, loop', 'frame 5 6, hold'])
 def shard(spikes, glow):
     f = [[0]*32 for _ in range(32)]

@@ -27,16 +27,25 @@ struct StoryLine { s16 who, wait; s32 message; };
 
 /* Garet's row stands before Venus Lighthouse's own actors: Sarah's row is one further on than her number. */
 enum { ACTOR_TOWER_SARAH = ACTOR_FIRST_PLACED + 16, ACTOR_TOWER_ASH = ACTOR_FIRST_PLACED + 13 };
+/* The flag that brings up her own portrait, or 0. It must stay set until the window has closed, or the portrait is left behind. */
+static s32 Story_Voice(s32 who) {
+  if (who == ACTOR_TOWER_SARAH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseGroundFloor) return FLAG_DARK_SARAH_SPEAKING;
+  if (who == ACTOR_TOWER_ASH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseFourthFloor) return FLAG_DARK_ASH_JENNA_SPEAKING;
+  return 0;
+}
 static void Story_Speak(s32 who, s32 message, s32 question) {
   s32 speaker = who | SPEAKER_WINDOW_BOTTOM_BAND;
-  s32 sarah = who == ACTOR_TOWER_SARAH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseGroundFloor;
+  s32 voice = Story_Voice(who);
   if (who == ACTOR_PARTY_LEADER) speaker |= SPEAKER_PORTRAIT_LEFT;
-  if (sarah || (who == ACTOR_NERETH_EMPYROR && gSaveBlock.sceneId == (s32)&SceneId_TunnelRuinsGreatStatue)) speaker |= SPEAKER_PORTRAIT_RIGHT;
-  if (sarah) GameFlag_SetFar(FLAG_DARK_SARAH_SPEAKING);
+  if (voice || (who == ACTOR_NERETH_EMPYROR && gSaveBlock.sceneId == (s32)&SceneId_TunnelRuinsGreatStatue)) speaker |= SPEAKER_PORTRAIT_RIGHT;
+  if (voice) GameFlag_SetFar(voice);
   Event_SetMessageIdFar(message);
-  if (question) FieldMessage_ShowAtActorFar(speaker, 0);
-  else Event_ShowMessageThenWaitFar(speaker, 0, 12);
-  if (sarah) GameFlag_ClearFar(FLAG_DARK_SARAH_SPEAKING);
+  if (question) {
+    FieldMessage_ShowAtActorFar(speaker, 0);
+    return; /* Story_Ask ends it */
+  }
+  Event_ShowMessageThenWaitFar(speaker, 0, 12);
+  if (voice) GameFlag_ClearFar(voice);
 }
 static void Story_Play(const struct StoryLine *line) {
   for (; line->message; line++) {
@@ -46,8 +55,11 @@ static void Story_Play(const struct StoryLine *line) {
 }
 /* Whether the answer is yes. */
 static s32 Story_Ask(s32 who, s32 message) {
+  s32 yes, voice = Story_Voice(who);
   Story_Speak(who, message, 1);
-  return Event_AskYesNoWithActorAnimationFar(ACTOR_PARTY_LEADER, 0) == 0;
+  yes = Event_AskYesNoWithActorAnimationFar(ACTOR_PARTY_LEADER, 0) == 0;
+  if (voice) GameFlag_ClearFar(voice);
+  return yes;
 }
 static void Story_Walk(s32 who, s32 x, s32 z) {
   Actor_ResetAndSetPositionInMode2Far(who, x, z);
@@ -68,15 +80,14 @@ static s32 Story_Presence(s32 here) {
   if (here) return CONDITION_ALWAYS;
   return GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN) ? FLAG_NERETH_DOOR_SEEN : IF_FLAG_SET(FLAG_NERETH_DOOR_SEEN);
 }
-#define SPRITE_COLOR_ASH SPRITE_COLOR_BRG
-/* Her warp, as ash_warp.h. */
+/* Her warp, as ash_warp.h; SPRITE_ASH_JENNA carries her colours already. */
 static void Story_AshLeaves(s32 who) {
   s32 beat;
   Sound_PlaySongFar(SE_WARP);
   for (beat = 0; beat < 4; beat++) {
     Actor_ConfigureSpriteColorFar(who, SPRITE_COLOR_WHITE);
     Event_WaitFramesFar(3);
-    Actor_ConfigureSpriteColorFar(who, SPRITE_COLOR_ASH);
+    Actor_ConfigureSpriteColorFar(who, SPRITE_COLOR_NORMAL);
     Event_WaitFramesFar(3);
   }
   Actor_ConfigureSpriteColorFar(who, SPRITE_COLOR_HIDDEN);
@@ -150,7 +161,6 @@ void Tower_TalkToSarah(void) {
 }
 static void Tower_MeetAsh(void) {
   Event_StartFar();
-  Actor_ConfigureSpriteColorFar(ACTOR_TOWER_ASH, SPRITE_COLOR_ASH);
   Story_Open(584, 776, ACTOR_TOWER_ASH);
   Story_Speak(ACTOR_GARET, MsgTowerGaretNotHer, 0);
   Actor_SetAngleTowardFar(ACTOR_TOWER_ASH, ACTOR_PARTY_LEADER, 0);
@@ -240,6 +250,13 @@ static void Door_Animate(s32 who, s32 animation) {
   struct Actor *actor = Actor_GetByIdFar(who);
   if (actor != NULL) Actor_SelectAnimationFar(actor, animation);
 }
+/* A thing and not a person: no shadow, and nobody is stopped by it (the stair goes past the crack; the wall behind it is solid). */
+static void Door_IsScenery(s32 who) {
+  struct Actor *actor = Actor_GetByIdFar(who);
+  if (actor == NULL) return;
+  Actor_SetSpriteFlagsFar(actor, 0);
+  actor->collisionFlags &= ~ACTOR_SOLID;
+}
 static void Door_Behaviour(s32 column, s32 row, s32 behaviour) {
   MapGrid_SetMetatileBehaviorAtFar(0, PIXELS(column * 16 + 8), PIXELS(row * 16 + 8), behaviour);
 }
@@ -247,11 +264,15 @@ void NerethDoor_Enter(void) {
   s32 i;
   /* Coming back up is leaving the world below. */
   GameFlag_ClearFar(FLAG_LOWER_WORLD_PARTY_BELOW);
+  if (Door_TobinIsHome()) GameFlag_ClearFar(FLAG_TOBIN_IN_VEYLAN);
   if (Door_Open()) {
     Door_Animate(ACTOR_NERETH_CRACK, CRACK_OPEN);
     Door_Behaviour(6, 16, MB_NERETH_CRACK);
   }
   Door_Animate(ACTOR_NERETH_LAMP, CRACK_LAMP);
+  Door_IsScenery(ACTOR_NERETH_CRACK);
+  Door_IsScenery(ACTOR_NERETH_LAMP);
+  if (Actor_GetByIdFar(ACTOR_NERETH_LAMP) != NULL) Actor_GetByIdFar(ACTOR_NERETH_LAMP)->collisionFlags |= ACTOR_NOT_TARGETED; /* A talks to Aldo */
   if (Actor_GetByIdFar(ACTOR_NERETH_EMPYROR) != NULL) Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_BLACK);
   if (Door_SheWaits()) {
     Story_Place(ACTOR_NERETH_ALDO, 8, 8);
@@ -294,8 +315,8 @@ static void Door_AldoFalls(void) {
   Story_Speak(ACTOR_NERETH_ALDO, MsgNerethAldoHums, 0);
   /* Up to his lamp, out of the way of the stair. */
   Story_Walk(ACTOR_NERETH_ALDO, 136, 262);
-  Story_Walk(ACTOR_NERETH_ALDO, 136, 196);
-  Story_Walk(ACTOR_NERETH_ALDO, 76, 180);
+  Story_Walk(ACTOR_NERETH_ALDO, 136, 180);
+  Story_Walk(ACTOR_NERETH_ALDO, 88, 166);
   Actor_ArmCallbackFar(ACTOR_NERETH_ALDO, FACING_SOUTH, 0);
 }
 /* Walking down to the landing: she is there, facing the wall. */
@@ -321,6 +342,7 @@ void NerethDoor_Approach(void) {
   Story_Play(sDoorAfter);
   Door_AldoFalls();
   GameFlag_SetFar(FLAG_NERETH_DOOR_SEEN);
+  GameFlag_SetFar(FLAG_TOBIN_IN_VEYLAN);
   GameFlag_SetFar(FLAG_LOWER_WORLD_DOOR_OPEN);
   Door_Behaviour(6, 16, MB_NERETH_CRACK);
   for (i = 7; i <= 8; i++) Door_Behaviour(i, 14, 0);
