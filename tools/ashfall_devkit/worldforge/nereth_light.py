@@ -26,12 +26,13 @@ def kinds(pal):
     return out
 #            hue taken from the map        dim: how much of the map's brightness survives without a sun
 WANT = {
+ 'Varethia': dict(grass=(82, 108, 104), wood=(38, 58, 76), rock=(98, 92, 126), sand=(150, 142, 156), snow=(160, 160, 190), dim=.8),      # farmland by moonlight
  'Namaris': dict(grass=(100, 108, 158), wood=(86, 52, 150), rock=(140, 126, 178), sand=(196, 188, 214), snow=(176, 244, 252), dim=.88),
- 'Drowned Reach': dict(grass=(104, 160, 138), wood=(34, 100, 86), rock=(138, 148, 152), sand=(204, 194, 150), dim=.92),
+ 'Drowned Reach': dict(grass=(104, 160, 138), wood=(34, 100, 86), rock=(138, 148, 152), sand=(204, 194, 150), dim=.7),
  'Hollow Lands': dict(grass=(132, 138, 82), wood=(62, 84, 46), rock=(120, 108, 98), sand=(196, 178, 126), dim=.66),
  'Obsidian Expanse': dict(grass=(68, 60, 70), wood=(44, 38, 46), rock=(58, 53, 64), sand=(112, 101, 108), snow=(120, 110, 118), dim=.95),
- 'Zealandia': dict(grass=(104, 156, 104), wood=(36, 96, 66), rock=(132, 128, 118), sand=(206, 194, 146), dim=.8)}
-SEA = {'Sunless Sea': (1, 1, 1), 'Varethia': (.94, 1.06, 1.06), 'Namaris': (1.08, .94, 1.1), 'Drowned Reach': (.9, 1.25, 1.12), 'Hollow Lands': (.95, .95, .82), 'Obsidian Expanse': (1.15, .85, .85), 'Zealandia': (.92, 1.2, 1.1)}
+ 'Zealandia': dict(grass=(104, 156, 104), wood=(36, 96, 66), rock=(132, 128, 118), sand=(206, 194, 146), dim=.64)}
+SEA = {'Sunless Sea': (1, 1, 1), 'Varethia': (1.02, .98, 1.02), 'Namaris': (1.08, .94, 1.1), 'Drowned Reach': (.98, 1.08, 1.06), 'Hollow Lands': (.95, .95, .82), 'Obsidian Expanse': (1.15, .85, .85), 'Zealandia': (1, 1.02, 1.03)}
 GLOW = {('Namaris', 'snow')}                                        # crystal lights itself
 
 def read():
@@ -58,7 +59,7 @@ def make():
             if K[j] == 'sea': new[i][j] = pack(np.array([np.interp(lum[j], at, ramp[:, q]) for q in range(3)])*tint)
             elif K[j] == 'deep' and n == 'Obsidian Expanse': new[i][j] = pack({1: (150, 34, 10), 2: (196, 60, 14), 3: (226, 88, 20), 6: (250, 132, 36)}[j])      # its rivers run with lava
             elif K[j] == 'deep': new[i][j] = pack(np.array([34, 23, 64])*(.8+.4*(lum[j]-45)/25)*tint)                        # rivers and lakes inland
-    new[0] = [pack(rgb(c)*(.66, .62, .74)) if K[j] not in ('sea', 'deep') else c for j, c in enumerate(new[0])]                          # the border cliffs stand far from any light
+    new[0] = [c if K[j] not in ('sea', 'deep') else new[0][j] for j, c in enumerate(L[0])]                          # the border cliffs stand far from any light: dimmed once (.66, .62, .74), and kept
     import json; C = json.loads(Path(__file__).with_name('nereth_tiles.json').read_text())['colours']
     void = lambda a, b: [a, a, tuple(v*1.12 for v in a), tuple(v*1.25 for v in a), tuple(v*1.4 for v in a)]+b
     own = {'Hollow Lands': void((13, 9, 17), [(38, 32, 30), (62, 54, 47), (88, 78, 67), (118, 108, 84)]), 'Namaris': void((17, 10, 27), [(48, 38, 70), (78, 64, 110), (112, 96, 150), (158, 146, 196)]),

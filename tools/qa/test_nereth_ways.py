@@ -34,5 +34,5 @@ def test_water_stops_you_and_bridges_do_not(ground, land):
 @pytest.mark.parametrize('land', WAYS)
 def test_every_bridge_crosses_a_river(ground, land):
     import nereth_lands as N
-    x0, z0, x1, z1 = N.BOX[land]; w = ground[0]; found = {(int(x)*32+x0*32+5136, int(z)*32+z0*32+16) for lo, up in ((0x23d, 0x491), (0x497, 0xeca)) for z, x in np.argwhere((w[0, z0:z1, x0:x1] == lo) & (w[1, z0:z1, x0:x1] == up))}
+    x0, z0, x1, z1 = {**N.BOX, 'Varethia': (79, 103, 143, 166)}[land]; w = ground[0]; found = {(int(x)*32+x0*32+5136, int(z)*32+z0*32+16) for lo, up in ((0x23d, 0x491), (0x497, 0xeca), (0x1f8, 0xeca), (0x8a2, 0x491)) for z, x in np.argwhere((w[0, z0:z1, x0:x1] == lo) & (w[1, z0:z1, x0:x1] == up))}
     assert found == {tuple(b) for b in WAYS[land]['bridges']}

@@ -101,6 +101,17 @@ def plan(name, cls):
 
 COL = dict(water=6, water2=2, glint=14, stone=191, stone2=182, stone3=196, road=146, road2=149, road3=153, sea=0, sea2=0)      # indices of the world's own art
 
+def draw(nm, cd):
+    """one tile of road or river; where it is thin the ground shows through"""
+    import nereth_curves as C
+    f=C.inside(cd); g=np.random.default_rng(cd*2+(nm=='road')); z=g.random((8,8)); z2=g.random((8,8)); im=np.zeros((8,8),int); K=COL
+    if nm=='river':
+        bank=(f>-1.5)&(f<=.3); im[bank]=np.where(z<.3,K['stone2'],np.where(z<.8,K['stone'],K['stone3']))[bank]; im[bank&(f<-.6)&(z2<.5)]=0
+        im[f>.3]=np.where(z<.3,K['water2'],K['water'])[f>.3]; im[(f>.3)&(f<1.3)]=K['water2']; im[(f>3)&(z2>.96)]=K['glint']
+    else:
+        on=f+2.6*(z-.5)>.2; im[on]=np.where(z2<.3,K['road2'],np.where(z2<.9,K['road'],K['road3']))[on]; im[on&(f<1)&(z2<.45)]=K['road2']; im[(f>.2)&(f<2.2)&(z<.07)]=0
+    return im
+
 # --- the ground -----------------------------------------------------------------------------------------------------------------------------
 def fill(name, cls, wet, road, place, pits, seed=3):
     """what should stand where there was nothing: woods and low hills wherever open grass runs more than two cells from anything"""
@@ -135,6 +146,12 @@ def W_sand(st):
         st.sandy = ((r_ > .85) & (g_ > .8) & (b_ < .72)).mean((1, 2))
     return st.sandy
 
+def grassy(st):
+    """how much of each stack is plain grass, and how much of it bare red or grey earth"""
+    rgb = st.art(B.TERRAIN); flat = (rgb.reshape(len(rgb), -1, 3)*255+.5).astype(int); k = flat[..., 0] << 16 | flat[..., 1] << 8 | flat[..., 2]; bare = (st.up & 0xffff) == (EMPTY_UP & 0xffff)
+    r_, g_, b_ = flat[..., 0], flat[..., 1], flat[..., 2]; earth = ((r_ > g_+12) & (g_ < 175)).mean(1)
+    plain = np.nonzero(bare & (st.cat == B.G).all((1, 2)) & (g_.mean(1) > r_.mean(1)+60))[0]; std = flat[plain].std(1).sum(1); calm = plain[std <= np.percentile(std, 25)]; own = np.unique(k[calm]); return np.isin(k, own).mean(1), earth
+
 def ground(name, w, st, joins, cls, want, way, frozen, seed=1):
     """solve the cells that change, and every cell whose art did not join its neighbour's, again from native stacks"""
     K = len(st.lo); sandy = W_sand(st); x0, z0, x1, z1 = N.BOX[name]; h, wd = want.shape; key = {(int(a), int(b)): i for i, (a, b) in enumerate(zip(st.lo, st.up))}
@@ -142,6 +159,7 @@ def ground(name, w, st, joins, cls, want, way, frozen, seed=1):
     bad = np.zeros((h, wd), bool); a = nh[cur[:, :-1], cur[:, 1:]] > 24; bad[:, :-1] |= a; bad[:, 1:] |= a; a = nv[cur[:-1], cur[1:]] > 24; bad[:-1] |= a; bad[1:] |= a
     far = distance_transform_edt(land) > 4; litter = (sandy[cur] > .03) & far & (want == GRASS)                              # scraps of old road
     dry = (st.up[cur] & 0xffff) == (EMPTY_UP & 0xffff); dry &= np.isin(st.cat[cur], (B.G, B.S)).all((2, 3)) & (want == cls)       # ground a road can simply lie on
+    leaf, earth = grassy(st); dry &= leaf[cur] > .97
     puddle = (st.cat[cur] == B.W).any((2, 3)) & (distance_transform_edt(land) > 2.5)
     act = (litter | puddle | binary_dilation(want != cls, np.ones((3, 3))) | (bad & inner) | (way & ~dry)) & land & ~frozen; shore = np.zeros_like(act); act &= inner; sand = (st.cat[cur] == B.S).any((2, 3)) & (distance_transform_edt(land) <= 4.5); ids, _ = label(sand, np.ones((3, 3))); frozen = frozen | sand & (np.bincount(ids.ravel())[ids] >= 14) & ~binary_dilation(np.isin(cls, (RIVER, BRIDGE, PATH, LAKE)), np.ones((3, 3))); act &= ~frozen; way = way & inner;      # a beach stays as it was drawn
     act[[0, -1]] = act[:, [0, -1]] = False
@@ -157,7 +175,8 @@ def ground(name, w, st, joins, cls, want, way, frozen, seed=1):
             if m.any(): e += onehot[:, m].sum(1) @ B.COST[k]
         e = e/64*7*ease; e[~inland_ok & bool(inner[z, x] and not shore[z, x])] += 400; e += 900*np.isin(st.up & 0xffff, WAYS[name]['pits'])
         if far[z, x]: e += 90*(sandy > .02)
-        if way[z, x]: e[~bare] += 900; e[(st.cat != B.G).any((1, 2)) & (st.cat != B.S).any((1, 2))] += 300
+        e += 26*(earth > .06)*(want[z, x] == GRASS)                                             # the same patch of earth again and again looks stamped
+        if way[z, x]: e += 120*(1-leaf); e[~bare] += 900; e[(st.cat != B.G).any((1, 2)) & (st.cat != B.S).any((1, 2))] += 300
         return e
     U = {(z, x): unary(z, x) for z, x in zip(zs, xs)}; best = cur.copy()
     def jars(a):

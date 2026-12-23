@@ -362,3 +362,10 @@ The author: "every theme you made starts the same" and "it gets repetitive". All
 People found Varethia's roads too square and too neat. A road in Nereth is a path people wore down: it bends, its width changes and its edges
 are rough. Never right angles or long straight lines. Every river runs unbroken from the hills to the sea, every road joins two places, and a
 bridge stands only where a road crosses water. Drawn with `nereth_curves.py` and `nereth_ways.py`; one set of tiles serves every land.
+
+## Where Nereth lies (23 December 2026)
+
+Weyard is a thick slab of rock; Nereth is a hollow inside it. The hollow's roof is the violet crystal on the underside of that rock, and the pale moon is set into it.
+Nereth is a little smaller than Weyard and has rock on every side (the mountains round its map). The Endless Stair starts in the Tunnel Ruins and winds a long way west
+as it goes down, to the Hollow Lands. Weyard's sea falls off the world's edge outside the rock, so it does not flood Nereth.
+Suggested and still open: water seeping through at the far shore, and the edges of the world wearing away, seen below as tremors and cracks. Never explained by anyone.
