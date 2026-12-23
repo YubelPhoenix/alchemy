@@ -12,3 +12,10 @@ Battle_UmbralRiftBackdrop:
 Battle_UmbralThroneBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/umbral_throne.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/umbral_throne.bitmap.d7"
+	.balign 4, 0
+@ Nereth's open ground (tools/ashfall_devkit/map_factory/nereth_backdrop.py).
+	.global Battle_NerethGroundBackdrop
+Battle_NerethGroundBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_ground.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_ground.bitmap.d7"
+	.balign 4, 0

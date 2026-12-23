@@ -32,3 +32,8 @@ def test_class_names_are_all_different_and_fit():
     names = re.findall(r'\n    // ([^\n?]+)\n    \{', (SRC / 'game/classes.c').read_text())[1:89]
     assert len(names) == len(set(names)) == 88 and max(map(len, names)) <= 11
     assert names[:5] == ['Valeborn', 'Wayfarer', 'Stoneward', 'Sealkeeper', 'Pathfinder']
+
+
+def test_the_open_ground_has_nereths_own_sky():
+    assert 'ResourceId_NerethGroundBackdrop' in (SRC / 'overworld/overworld/encounter.c').read_text()
+    assert (SRC / 'graphics/battle_bg/nereth_ground.png').exists()

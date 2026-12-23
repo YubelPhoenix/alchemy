@@ -108,7 +108,7 @@ s32 Encounter_ResolveWorldMapZoneAndBackdrop(void *pos) {
 
   // Nereth is walked like the World Map but has its own sky and monsters.
   if (gSaveBlock.sceneId == (s16)(s32)&SceneId_LowerWorld) {
-    gSaveBlock.special = (u16)(s32)&ResourceId_VioletSkyBackdrop;
+    gSaveBlock.special = (u16)(s32)&ResourceId_NerethGroundBackdrop;
     return ENCOUNTER_ZONE_NERETH_GROUND;
   }
   while (rule->kind != -1) {

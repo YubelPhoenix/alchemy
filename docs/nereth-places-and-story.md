@@ -125,3 +125,9 @@ order, the best discovery in the land, lies behind it.
 **The class names are Ashfall's own (the author, 23 December 2026: "names that aren't edgy and make sense for the story now").** Isaac: Valeborn, Wayfarer, Stoneward,
 Sealkeeper, Pathfinder. Garet: Kindler, Emberhand, Torchward, Flamekeeper, Sunbringer. Ivan: Listener, Windreader, Mindseer, Stormcaller, Skyseer. Mia: Healer,
 Tidekeeper, Springward, Lightmender, Wellspring. The rest are trades and callings of people in this world (`classes.c`). New names keep to that: no night, shadow, blood or war.
+
+**The moon that never sets (the author's idea, 23 December 2026).** Nereth has no sun, but one great pale moon stands in its crystal roof. It never sets and never moves; the
+roof around it brightens and dims. It is the light people see by. Shown in the open ground's battle picture (`nereth_backdrop.py`), told by the old man in Port Veylan (14051).
+What it really is stays unsaid in Varethia. OPEN, for the author: its secret, and where it is told.
+
+**To fix in Varethia:** the court's archive in Caer Vareth (In09) is a mountain hut with a stove. It needs shelves, rolls and a desk.

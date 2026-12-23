@@ -733,6 +733,7 @@ Resource_DirectoryTable:
 	resource Field_FabCabinRooms_TilesB, Field_FabCabinRooms_TilesB
 	resource Field_FabCabinRooms_TilesC, Field_FabCabinRooms_TilesC
 	resource Field_FabCabinRooms_TilesD, Field_FabCabinRooms_TilesD
+	resource NerethGroundBackdrop, Battle_NerethGroundBackdrop
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

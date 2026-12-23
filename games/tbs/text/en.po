@@ -72514,7 +72514,7 @@ msgstr "You keep looking up.\nYou've never seen the\ncrystal roof before?{end_wa
 
 msgctxt "MsgVeylanRoofSky"
 msgid "14051"
-msgstr "It brightens and it dims.\nWe call that our day\nand our night.{page_break}Those far lights in it\nare our stars.{page_break}When the roof runs cold,\nwinter comes.{end_wait}"
+msgstr "It brightens and it dims.\nWe call that our day\nand our night.{page_break}Those far lights in it\nare our stars.{page_break}The big one is our moon.\nIt never sets. It's never\nmoved at all.{page_break}When the roof runs cold,\nwinter comes.{end_wait}"
 
 msgctxt "MsgLaliveroSignTremor"
 msgid "14052"
