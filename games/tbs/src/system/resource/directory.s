@@ -567,7 +567,7 @@ Resource_DirectoryTable:
 	resource UmbralCrossCompositeB, Tileset_UmbralCrossCompositeB
 	resource UmbralCrossCompositeC, Tileset_UmbralCrossCompositeC
 	resource UmbralCrossCompositeD, Tileset_UmbralCrossCompositeD
-	resource Tileset_EditorParishExteriorTilesA, Tileset_EditorParishExteriorTilesA
+	resource Tileset_EditorParishExteriorTilesA, Tileset_Set21TilesA
 	resource Field_FabPortVeylan_Palette, Field_FabPortVeylan_Palette
 	resource Field_FabPortVeylan_TilesA, Field_FabPortVeylan_TilesA
 	resource Field_FabPortVeylan_TilesB, Field_FabPortVeylan_TilesB

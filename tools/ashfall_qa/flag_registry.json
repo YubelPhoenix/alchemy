@@ -2146,6 +2146,36 @@
    "name": "FLAG_LAMP_REWARDED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc36": {
+   "name": "FLAG_PARISH_DOORWAY",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc37": {
+   "name": "FLAG_PARISH_STOOD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc38": {
+   "name": "FLAG_PARISH_CELLAR",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc39": {
+   "name": "FLAG_PARISH_SISTER_ASKED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc3a": {
+   "name": "FLAG_PARISH_DARA_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc3b": {
+   "name": "FLAG_PARISH_DARA_HOME",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

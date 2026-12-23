@@ -11,7 +11,7 @@ proposals until the author approves them.
 | Port Veylan | Six errands around a boat lost three nights ago, and nobody ever learns what happened | The boat is the wreck at Keel's End. Its last sailor has the crew's letters. The mother with the lamp gets hers |
 | Harbour Mercy | Six lines; a place to rest, no story of its own | One of the sick is the third sailor, who cannot say his name. Port Veylan is where he is known |
 | Northern Waystation | A real choice (packs or hearth) that changes only two lines | Later the party meets someone who lived, or did not have to walk, because of it |
-| Forsaken Parish | The officers everyone fears never come; the missing sister is never found | They come once, after the hall opens. The people stand in the door. The sister is in Veilrest |
+| Forsaken Parish | Done (22 December): the officers come once and the town, or the keeper, turns them away; Dara goes home from Veilrest | - |
 | Sepulcher | A strong secret, told only by stones | Someone who remembers the night the vault opened. To be done with its rebuild |
 
 ## Good, with one loose end

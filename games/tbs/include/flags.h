@@ -3871,3 +3871,15 @@
 #define FLAG_LAMP_SON_HOME 0xc34
 /// Wil's Psy Crystal was given.
 #define FLAG_LAMP_REWARDED 0xc35
+/// Forsaken Parish: the officers came to shut the hall and went away again.
+#define FLAG_PARISH_DOORWAY 0xc36
+/// The party stood in the doorway with the townspeople; otherwise the keeper answered alone.
+#define FLAG_PARISH_STOOD 0xc37
+/// The keeper told of the cellar and gave the Psy Crystal.
+#define FLAG_PARISH_CELLAR 0xc38
+/// The woman in the shelter spoke of her sister Dara.
+#define FLAG_PARISH_SISTER_ASKED 0xc39
+/// Veilrest: Dara was told the hall is open and set out.
+#define FLAG_PARISH_DARA_TOLD 0xc3a
+/// The two sisters were seen together.
+#define FLAG_PARISH_DARA_HOME 0xc3b

@@ -20,6 +20,7 @@
 #include "farcall/field.h"
 #include "farcall/sound.h"
 #include "farcall/window.h"
+#include "farcall/shop.h"
 #include "farcall/runtime.h"
 #include "story_scenes.h"
 
@@ -1019,4 +1020,221 @@ s32 Lamp_AtTheQuay(void) {
   }
   Event_EndFar();
   return 1;
+}
+
+/* ---- Forsaken Parish. The officers everyone is afraid of come once, as the party steps out of the open hall. Either the town stands in the
+ * doorway with them, or the keeper, who turned a family away, answers for himself. No fight: they were beaten in the Gaol, not here. ---- */
+#undef K
+#undef W
+#undef N
+#define O ACTOR_PARISH_OFFICER
+#define K ACTOR_PARISH_KEEPER
+static const struct StoryLine sParishShut[] = {{O, 20, MSGNO(MsgParishShut)}, LINES_END};
+static const struct StoryLine sParishRule[] = {{K, 0, MSGNO(MsgParishCold)}, {O, 0, MSGNO(MsgParishRule)}, {K, 40, MSGNO(MsgParishMaybe)},
+  {G, 0, MSGNO(MsgParishKids)}, {M, 20, MSGNO(MsgParishShaking)}, LINES_END};
+static const struct StoryLine sParishAfterStood[] = {{K, 30, MSGNO(MsgParishWould)}, {G, 20, MSGNO(MsgParishDidnt)}, LINES_END};
+static const struct StoryLine sParishAfterSpoke[] = {{K, 30, MSGNO(MsgParishHands)}, {M, 10, MSGNO(MsgParishStillSaid)}, {G, 30, MSGNO(MsgParishHit)}, LINES_END};
+/* One of the townspeople comes out of the door behind them and stands in front. */
+static void Parish_ComesOut(s32 who, s32 x, s32 z, s32 message) {
+  Story_Place(who, 136, 236);
+  Story_Walk(who, 136, 246);
+  Story_Walk(who, x, z);
+  Actor_SetAngleTowardFar(who, O, 0);
+  if (message) Story_Speak(who, message, 0);
+}
+void Parish_OnArrival(void) {
+  static const s16 off[] = {ACTOR_PARISH_WITNESS, ACTOR_PARISH_ORCHARD, ACTOR_PARISH_COURT, ACTOR_PARISH_PORTER, K, ACTOR_PARISH_WIDOW};
+  static const s16 beside[3][2] = {{158, 262}, {200, 262}, {179, 262}};
+  static const s16 before[3][2] = {{122, 250}, {186, 258}, {151, 250}};
+  s32 i, stood;
+  if (!GameFlag_GetFar(FLAG_PARISH_HEARING) || GameFlag_GetFar(FLAG_PARISH_DOORWAY) || GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) || !Actor_GetByIdFar(O)) return;
+  Event_StartFar();
+  for (i = 0; i < 6; i++) Story_Place(off[i], -64, -64);
+  Story_Place(O, 88, 256);
+  Story_Place(O + 1, 66, 246);
+  Story_Place(O + 2, 64, 264);
+  for (i = 0; i < 3; i++) Actor_SetAngleTowardFar(O + i, I, 0);
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Story_Walk(I, 136, 258);
+  Lamp_Friends(beside, O);
+  Actor_SetAngleTowardFar(I, O, 10);
+  Story_Play(sParishShut);
+  Story_Place(K, 136, 236);
+  Story_Walk(K, 118, 246);
+  Actor_SetAngleTowardFar(K, O, 20);
+  Story_Play(sParishRule);
+  stood = Story_Ask(G, MsgParishAsk);
+  if (stood) {
+    GameFlag_SetFar(FLAG_PARISH_STOOD);
+    Story_Walk(I, 136, 250);
+    for (i = 0; i < 3; i++) {
+      Story_Walk(G + i, before[i][0], before[i][1]);
+      Actor_SetAngleTowardFar(G + i, O, 0);
+    }
+    Actor_SetAngleTowardFar(I, O, 10);
+    Story_Speak(G, MsgParishMove, 0);
+    Story_Speak(O, MsgParishNotYours, 0);
+    Parish_ComesOut(ACTOR_PARISH_WITNESS, 112, 266, MsgParishMine);
+    Parish_ComesOut(ACTOR_PARISH_WIDOW, 130, 268, MsgParishMineToo);
+    Parish_ComesOut(ACTOR_PARISH_ORCHARD, 148, 268, MsgParishOld);
+    Parish_ComesOut(ACTOR_PARISH_PORTER, 166, 268, 0);
+    Story_Speak(G, MsgParishStill, 0);
+  } else {
+    Story_Walk(I, 150, 252);
+    Actor_SetAngleTowardFar(I, K, 10);
+    Story_Speak(G, MsgParishWait, 0);
+    Story_Speak(M, MsgParishSecond, 0);
+    Event_WaitFramesFar(100);
+    Story_Speak(K, MsgParishNo, 0);
+    Story_Speak(O, MsgParishWhat, 0);
+    Story_Walk(K, 114, 256);
+    Actor_SetAngleTowardFar(K, O, 20);
+    Story_Speak(K, MsgParishSaidNo, 0);
+    Event_WaitFramesFar(30);
+    Story_Speak(K, MsgParishStop, 0);
+    Parish_ComesOut(ACTOR_PARISH_WITNESS, 116, 240, MsgParishRight);
+    Parish_ComesOut(ACTOR_PARISH_WIDOW, 132, 264, MsgParishRightToo);
+    Parish_ComesOut(ACTOR_PARISH_ORCHARD, 134, 248, 0);
+  }
+  Event_WaitFramesFar(50);
+  Actor_SetAngleTowardFar(O + 1, O, 20);
+  Story_Speak(O + 1, MsgParishMany, 0);
+  Event_WaitFramesFar(50);
+  Story_Speak(O, MsgParishReport, 0);
+  /* Down the steps and away. */
+  for (i = 2; i >= 0; i--) {
+    Story_Walk(O + i, 88, 264);
+    Story_Walk(O + i, 112, 290);
+    Story_Place(O + i, -64, -64);
+  }
+  GameFlag_SetFar(FLAG_PARISH_DOORWAY);
+  Actor_SetAngleTowardFar(K, I, 0);
+  Actor_SetAngleTowardFar(I, K, 20);
+  Story_Play(stood ? sParishAfterStood : sParishAfterSpoke);
+  Story_Speak(K, MsgParishInside, 0);
+  /* They go back in to the warm. */
+  for (i = 0; i < 6; i++) {
+    struct Actor *a = Actor_GetByIdFar(off[i]);
+    if (a == 0 || a->x.part.pixel < 0) continue;
+    Story_Walk(off[i], 136, 246);
+    Story_Walk(off[i], 136, 236);
+    Story_Place(off[i], -64, -64);
+  }
+  Lamp_Friends(0, 0);
+  Event_EndFar();
+}
+
+/* Veilrest's guesthouse, and the bed that was kept for her in the Parish. */
+#undef K
+#define D ACTOR_LODGING_DARA
+static const struct StoryLine sDaraOpen[] = {{M, 0, MSGNO(MsgParishDaraOpen)}, {D, 30, MSGNO(MsgParishDaraDoubt)}, LINES_END};
+static const struct StoryLine sDaraGo[] = {{D, 40, MSGNO(MsgParishDaraGo)}, LINES_END};
+static const s16 sInLodging[3][2] = {{88, 176}, {56, 184}, {104, 192}};
+void Parish_TalkToDara(void) {
+  s32 told = GameFlag_GetFar(FLAG_PARISH_DARA_TOLD);
+  Event_StartFar();
+  Story_Speak(D, told ? MsgParishDaraPacking : MsgParishDaraAlone, 0);
+  if (!told && GameFlag_GetFar(FLAG_PARISH_DOORWAY)) {
+    Lamp_Friends(sInLodging, D);
+    Story_Play(sDaraOpen);
+    Story_Speak(G, GameFlag_GetFar(FLAG_PARISH_STOOD) ? MsgParishDaraStood : MsgParishDaraSpoke, 0);
+    Event_WaitFramesFar(30);
+    Story_Speak(D, MsgParishDaraAsk, 0);
+    Story_Speak(M, GameFlag_GetFar(FLAG_PARISH_SISTER_ASKED) ? MsgParishDaraBed : MsgParishDaraUnsure, 0);
+    Story_Play(sDaraGo);
+    Lamp_Friends(0, 0);
+    GameFlag_SetFar(FLAG_PARISH_DARA_TOLD);
+  }
+  Event_EndFar();
+}
+#undef D
+#define D ACTOR_SHELTER_DARA
+#define S ACTOR_SHELTER_SISTER
+static const struct StoryLine sSisters[] = {{S, 0, MSGNO(MsgParishSisterHome)}, {D, 10, MSGNO(MsgParishSisterBed)}, {S, 30, MSGNO(MsgParishSisterDaily)}, LINES_END};
+void Parish_TalkToSister(void) {
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_PARISH_DARA_HOME)) {
+    Story_Speak(S, MsgParishSisterAfter, 0);
+  } else if (GameFlag_GetFar(FLAG_PARISH_DARA_TOLD) && Actor_GetByIdFar(D)) {
+    Story_Play(sSisters);
+    Actor_SetAngleTowardFar(D, I, 20);
+    Story_Speak(D, MsgParishSisterThanks, 0);
+    GameFlag_SetFar(FLAG_PARISH_DARA_HOME);
+  } else {
+    Story_Speak(S, MsgWeyardParishShelterTalk, 0);
+    GameFlag_SetFar(FLAG_PARISH_SISTER_ASKED);
+  }
+  Event_EndFar();
+}
+#undef O
+#undef D
+#undef S
+
+/* What people say in the Parish: before and after a thing has happened. */
+static void Parish_Says(s32 who, s32 flag, s32 before, s32 after) {
+  Event_StartFar();
+  Story_Speak(who, GameFlag_GetFar(flag) ? after : before, 0);
+  Event_EndFar();
+}
+static void Parish_Thinks(s32 flag, s32 before, s32 after) {
+  Event_StartFar();
+  Event_SetMessageIdFar(GameFlag_GetFar(flag) ? after : before);
+  Event_ShowMessageThenWaitFar(ACTOR_FIRST_PLACED, 0, 12);
+  Event_EndFar();
+}
+void Parish_Witness(void) {
+  Parish_Says(ACTOR_PARISH_WITNESS, FLAG_PARISH_HEARING, MsgWeyardParishWitness, MsgWeyardParishWitnessAfter);
+  GameFlag_SetFar(FLAG_PARISH_WITNESS);
+}
+void Parish_Widow(void) {
+  Parish_Says(ACTOR_FIRST_PLACED + 1, FLAG_PARISH_HEARING, MsgWeyardParishPetitioner, MsgParishWidowAfter);
+  GameFlag_SetFar(FLAG_PARISH_PETITION);
+}
+void Parish_Orchard(void) { Parish_Says(ACTOR_PARISH_ORCHARD, FLAG_PARISH_HEARING, MsgWeyardParishOrchardKeeper, MsgWeyardParishOrchardAfter); }
+void Parish_Court(void) { Parish_Says(ACTOR_PARISH_COURT, FLAG_PARISH_HEARING, MsgWeyardParishCourtBefore, MsgWeyardParishCourtAfter); }
+void Parish_Porter(void) { Parish_Says(ACTOR_PARISH_PORTER, FLAG_PARISH_HEARING, MsgWeyardParishAssemblyBefore, MsgWeyardParishAssemblyAfter); }
+void Parish_Reader(void) { Parish_Says(ACTOR_FIRST_PLACED, FLAG_PARISH_HEARING, MsgWeyardParishReaderHomeTalk, MsgParishReaderAfter); }
+void Parish_Mender(void) { Parish_Says(ACTOR_FIRST_PLACED, FLAG_PARISH_HEARING, MsgWeyardParishMenderHomeBefore, MsgWeyardParishMenderHomeAfter); }
+void Parish_Pantry(void) { Parish_Says(ACTOR_FIRST_PLACED, FLAG_PARISH_HEARING, MsgWeyardParishPantryBefore, MsgWeyardParishPantryAfter); }
+void Parish_KeeperMind(void) { Parish_Thinks(FLAG_PARISH_DOORWAY, MsgWeyardParishKeeperMind, MsgParishKeeperBold); }
+void Parish_ReaderMind(void) { Parish_Thinks(FLAG_PARISH_DOORWAY, MsgWeyardParishReaderHomeMind, MsgParishReaderCalm); }
+void Parish_SisterMind(void) { Parish_Thinks(FLAG_PARISH_DARA_TOLD, MsgWeyardParishShelterMind, MsgParishSisterMind); }
+void Parish_Cellar(void) {
+  Event_StartFar();
+  FieldMessage_ShowFar(GameFlag_GetFar(FLAG_PARISH_CELLAR) ? MsgParishCellarOpen : MsgParishCellarShut, 1);
+  Event_EndFar();
+}
+/* The keeper: the hearing, then what the cellar was, then a bed for the night that costs nothing. */
+void Parish_Keeper(void) {
+  static const struct StoryLine cellar[] = {{ACTOR_FIRST_PLACED, 0, MSGNO(MsgParishHid)}, {ACTOR_FIRST_PLACED, 0, MSGNO(MsgParishHidOwn)}, {ACTOR_FIRST_PLACED, 0, MSGNO(MsgParishOpenNow)}, LINES_END};
+  static const struct StoryLine heard[] = {{ACTOR_PARTY_LEADER, 0, MSGNO(MsgWeyardParishIsaac)}, {ACTOR_FIRST_PLACED, 0, MSGNO(MsgWeyardParishKeeperChoiceIntro)}, LINES_END};
+  s32 message;
+  Event_StartFar();
+  if (!GameFlag_GetFar(FLAG_PARISH_HEARING)) {
+    if (!GameFlag_GetFar(FLAG_PARISH_WITNESS) || !GameFlag_GetFar(FLAG_PARISH_PETITION)) message = MsgWeyardParishNeedBoth;
+    else {
+      Story_Play(heard);
+      message = MsgWeyardParishDecline;
+      if (Story_Ask(ACTOR_FIRST_PLACED, MsgWeyardParishChoice)) {
+        GameFlag_SetFar(FLAG_PARISH_HEARING);
+        message = MsgWeyardParishDecision;
+      }
+    }
+  } else if (!GameFlag_GetFar(FLAG_PARISH_DOORWAY)) {
+    message = MsgWeyardParishRepeat; /* the officers are on their way */
+  } else if (!GameFlag_GetFar(FLAG_PARISH_CELLAR)) {
+    Story_Play(cellar);
+    message = MsgParishBagFull;
+    if (PartyInventory_AddFar(ITEM_PSY_CRYSTAL) != -1) {
+      GameFlag_SetFar(FLAG_PARISH_CELLAR);
+      FieldMessage_ShowFar(MsgWeyardParishReward, 1);
+      message = 0;
+    }
+  } else if (Story_Ask(ACTOR_FIRST_PLACED, MsgParishBed)) {
+    Inn_PlaySleepFar(0);
+    message = MsgParishRested;
+  } else message = MsgParishBedLater;
+  if (message) Story_Speak(ACTOR_FIRST_PLACED, message, 0);
+  Event_EndFar();
 }

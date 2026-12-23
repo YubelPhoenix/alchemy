@@ -66789,7 +66789,7 @@ msgstr "I saw the children too.\nWhy did I say nothing?{end_wait}"
 
 msgctxt "MsgWeyardParishPetitioner"
 msgid "12415"
-msgstr "My sister had the seal.\nShe died on the road.\nMust we starve for that?{end_wait}"
+msgstr "My husband had the seal. He\ndied on the road.{page_break}Must we starve for that?{end_wait}"
 
 msgctxt "MsgWeyardParishPetitionerMind"
 msgid "12416"
@@ -66833,7 +66833,7 @@ msgstr "I have a spare Vial. Your\nbag is full, so I'll keep\nit here.{end_wait}
 
 msgctxt "MsgWeyardParishReward"
 msgid "12426"
-msgstr "{actor_name:1} received a Vial!{end_wait}"
+msgstr "{actor_name:1} received a Psy\nCrystal!{end_wait}"
 
 msgctxt "MsgWeyardVeilrestRefugee"
 msgid "12427"
@@ -66901,11 +66901,11 @@ msgstr "The keeper's scared of the\nofficers. I'm scared\nsomeone will starve.{e
 
 msgctxt "MsgWeyardParishShelterTalk"
 msgid "12443"
-msgstr "We keep the spare bed\nready. A stranger may\nneed it tonight.{end_wait}"
+msgstr "I keep this bed ready for\nmy sister.{page_break}She left to find help last\nwinter. The hall had turned\nher away.{end_wait}"
 
 msgctxt "MsgWeyardParishShelterMind"
 msgid "12444"
-msgstr "My sister still hasn't\nreturned from the road.{end_wait}"
+msgstr "Dara, where are you?{end_wait}"
 
 msgctxt "MsgWeyardDockRumorAsk"
 msgid "12445"
@@ -74872,3 +74872,243 @@ msgstr "He's really home. I keep\nchecking.{end_wait}"
 msgctxt "MsgLampSailorAfter"
 msgid "14428"
 msgstr "That lad's mother came to\nget him. She couldn't stop\nthanking us.{end_wait}"
+
+msgctxt "MsgParishShut"
+msgid "14429"
+msgstr "This hall's supposed to be\nshut.{page_break}Who let these people in?{end_wait}"
+
+msgctxt "MsgParishCold"
+msgid "14430"
+msgstr "I did. They were cold, and\nI...{end_wait}"
+
+msgctxt "MsgParishRule"
+msgid "14431"
+msgstr "No seal, no shelter. You\nknow the rule.{page_break}Shut it, or we stop your\ngrain.{end_wait}"
+
+msgctxt "MsgParishMaybe"
+msgid "14432"
+msgstr "...Maybe we should do what\nthey say.{end_wait}"
+
+msgctxt "MsgParishKids"
+msgid "14433"
+msgstr "You can't! There are kids\nin there!{end_wait}"
+
+msgctxt "MsgParishShaking"
+msgid "14434"
+msgstr "{actor_name:2}, look at him. He's\nshaking.{end_wait}"
+
+msgctxt "MsgParishAsk"
+msgid "14435"
+msgstr "Well, I'm not moving.{page_break}We stand in the door.\nRight, {actor_name:1}?{end_now}"
+
+msgctxt "MsgParishMove"
+msgid "14436"
+msgstr "You want it shut? You'll\nhave to move us first.{end_wait}"
+
+msgctxt "MsgParishNotYours"
+msgid "14437"
+msgstr "This isn't your town, boy.{end_wait}"
+
+msgctxt "MsgParishMine"
+msgid "14438"
+msgstr "It's mine, though.{page_break}I kept quiet last time. I'm\nnot doing that again.{end_wait}"
+
+msgctxt "MsgParishMineToo"
+msgid "14439"
+msgstr "It's mine too. My children\nare asleep in there.{end_wait}"
+
+msgctxt "MsgParishOld"
+msgid "14440"
+msgstr "I've lived here sixty\nyears. You can stop my\ngrain. I'll eat fruit.{end_wait}"
+
+msgctxt "MsgParishStill"
+msgid "14441"
+msgstr "Go on, then. Which one of\nus are you moving first?{end_wait}"
+
+msgctxt "MsgParishWait"
+msgid "14442"
+msgstr "What? We're just going to\nlet them...{end_wait}"
+
+msgctxt "MsgParishSecond"
+msgid "14443"
+msgstr "Give him a second.{end_wait}"
+
+msgctxt "MsgParishNo"
+msgid "14444"
+msgstr "...No.{end_wait}"
+
+msgctxt "MsgParishWhat"
+msgid "14445"
+msgstr "What did you say?{end_wait}"
+
+msgctxt "MsgParishSaidNo"
+msgid "14446"
+msgstr "I said no.{page_break}I turned a family away\nbecause of you. They had\nchildren.{page_break}I think about them every\nnight.{end_wait}"
+
+msgctxt "MsgParishStop"
+msgid "14447"
+msgstr "Stop the grain if you want.\nThe door stays open.{end_wait}"
+
+msgctxt "MsgParishRight"
+msgid "14448"
+msgstr "He's right.{end_wait}"
+
+msgctxt "MsgParishRightToo"
+msgid "14449"
+msgstr "My children are in there.\nI'm staying too.{end_wait}"
+
+msgctxt "MsgParishMany"
+msgid "14450"
+msgstr "Sir... there's too many of\nthem.{end_wait}"
+
+msgctxt "MsgParishReport"
+msgid "14451"
+msgstr "...We'll write down that it\nwas shut.{page_break}Don't make us come back\nhere.{end_wait}"
+
+msgctxt "MsgParishWould"
+msgid "14452"
+msgstr "I would've shut it.{page_break}If you hadn't stood there,\nI would've.{end_wait}"
+
+msgctxt "MsgParishDidnt"
+msgid "14453"
+msgstr "But you didn't.{end_wait}"
+
+msgctxt "MsgParishHands"
+msgid "14454"
+msgstr "My hands won't stop\nshaking.{end_wait}"
+
+msgctxt "MsgParishStillSaid"
+msgid "14455"
+msgstr "That's all right. You still\nsaid it.{end_wait}"
+
+msgctxt "MsgParishHit"
+msgid "14456"
+msgstr "I would've just hit them.{end_wait}"
+
+msgctxt "MsgParishInside"
+msgid "14457"
+msgstr "Come and see me inside when\nyou can.{page_break}There's something I should\ntell you.{end_wait}"
+
+msgctxt "MsgParishHid"
+msgid "14458"
+msgstr "We told the officers we had\nno more food.{page_break}That wasn't true. There's a\ncellar under the pantry.{end_wait}"
+
+msgctxt "MsgParishHidOwn"
+msgid "14459"
+msgstr "We hid it from them. Then\nwe hid it from our own\npeople too.{page_break}I'm not proud of that.{end_wait}"
+
+msgctxt "MsgParishOpenNow"
+msgid "14460"
+msgstr "It's open now. Anyone can\ngo down and take what they\nneed.{page_break}This was down there with\nit. I want you to have it.{end_wait}"
+
+msgctxt "MsgParishBagFull"
+msgid "14461"
+msgstr "Your bag's full. I'll hold\non to it for you.{end_wait}"
+
+msgctxt "MsgParishBed"
+msgid "14462"
+msgstr "You don't need a seal here,\nand you don't need money.{page_break}Do you want to rest a\nwhile?{end_now}"
+
+msgctxt "MsgParishRested"
+msgid "14463"
+msgstr "You slept through the whole\nmorning. I didn't want to\nwake you.{end_wait}"
+
+msgctxt "MsgParishBedLater"
+msgid "14464"
+msgstr "All right. There's always\nroom.{end_wait}"
+
+msgctxt "MsgParishKeeperBold"
+msgid "14465"
+msgstr "They haven't stopped the\ngrain yet. Maybe they\nwon't.{end_wait}"
+
+msgctxt "MsgParishReaderAfter"
+msgid "14466"
+msgstr "I don't write down who has\na seal anymore. Just who's\neaten.{end_wait}"
+
+msgctxt "MsgParishReaderCalm"
+msgid "14467"
+msgstr "They really left. I keep\nlooking down the road.{end_wait}"
+
+msgctxt "MsgParishCellarShut"
+msgid "14468"
+msgstr "The cellar door is barred\nfrom the inside.{end_wait}"
+
+msgctxt "MsgParishCellarOpen"
+msgid "14469"
+msgstr "The bar is gone. There are\nfresh footprints on the\nsteps.{end_wait}"
+
+msgctxt "MsgParishDaraAlone"
+msgid "14470"
+msgstr "I came here from the\nParish. They wouldn't let\nme in without a seal.{page_break}My sister must think I'm\ndead by now.{end_wait}"
+
+msgctxt "MsgParishDaraMind"
+msgid "14471"
+msgstr "I miss her. But I can't go\nback and sleep outside\nagain.{end_wait}"
+
+msgctxt "MsgParishDaraOpen"
+msgid "14472"
+msgstr "The hall's open now. You\ndon't need a seal anymore.{end_wait}"
+
+msgctxt "MsgParishDaraDoubt"
+msgid "14473"
+msgstr "Open? The keeper wouldn't\neven look at me.{end_wait}"
+
+msgctxt "MsgParishDaraStood"
+msgid "14474"
+msgstr "The whole town stood in the\ndoorway. The officers just\nleft.{end_wait}"
+
+msgctxt "MsgParishDaraSpoke"
+msgid "14475"
+msgstr "He told the officers no.\nRight to their faces.{page_break}He was really scared, too.{end_wait}"
+
+msgctxt "MsgParishDaraAsk"
+msgid "14476"
+msgstr "What about my sister? Is\nshe still there?{end_wait}"
+
+msgctxt "MsgParishDaraBed"
+msgid "14477"
+msgstr "She keeps a bed ready for\nyou.{end_wait}"
+
+msgctxt "MsgParishDaraUnsure"
+msgid "14478"
+msgstr "I don't know. But you can\ngo and see now.{end_wait}"
+
+msgctxt "MsgParishDaraGo"
+msgid "14479"
+msgstr "...Then I'm going home.{page_break}I'm going right now.{end_wait}"
+
+msgctxt "MsgParishSisterHome"
+msgid "14480"
+msgstr "She just walked in like\nshe'd been to the well!{end_wait}"
+
+msgctxt "MsgParishSisterBed"
+msgid "14481"
+msgstr "I was gone all winter, and\nshe'd made my bed.{end_wait}"
+
+msgctxt "MsgParishSisterDaily"
+msgid "14482"
+msgstr "I made it every day.{end_wait}"
+
+msgctxt "MsgParishSisterThanks"
+msgid "14483"
+msgstr "Thank you for finding me. I\nwouldn't have come back on\nmy own.{end_wait}"
+
+msgctxt "MsgParishSisterAfter"
+msgid "14484"
+msgstr "She talks in her sleep. I'd\nforgotten.{page_break}I don't mind.{end_wait}"
+
+msgctxt "MsgParishSisterMind"
+msgid "14485"
+msgstr "She's thinner. I'll cook\nsomething.{end_wait}"
+
+msgctxt "MsgParishDaraHomeMind"
+msgid "14486"
+msgstr "I'm really home.{end_wait}"
+
+msgctxt "MsgParishWidowAfter"
+msgid "14487"
+msgstr "My children slept all\nnight. I watched them for\nhours.{end_wait}"
+
+msgctxt "MsgParishDaraPacking"
+msgid "14488"
+msgstr "I'm packing. I only have\nthe one bag.{end_wait}"

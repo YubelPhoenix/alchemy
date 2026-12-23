@@ -66,4 +66,25 @@ enum { ACTOR_TWIN_KEGARE = 14 };
 void Twin_Arrange(void); /* before the room's actors are made */
 void Twin_OnArrival(void);
 void Twin_Recall(s32 kegare, s32 mia); /* what is thrown up between them at Lalivero */
+
+/* Forsaken Parish: the officers come once, when the hall has opened. And two sisters, one of them in Veilrest. */
+enum { ACTOR_PARISH_WITNESS = 8, ACTOR_PARISH_ORCHARD, ACTOR_PARISH_COURT, ACTOR_PARISH_PORTER,
+       ACTOR_PARISH_OFFICER, ACTOR_PARISH_OFFICER2, ACTOR_PARISH_OFFICER3, ACTOR_PARISH_KEEPER, ACTOR_PARISH_WIDOW,
+       ACTOR_SHELTER_SISTER = 8, ACTOR_SHELTER_DARA, ACTOR_LODGING_DARA = 9 };
+void Parish_OnArrival(void);
+void Parish_Witness(void);
+void Parish_Orchard(void);
+void Parish_Court(void);
+void Parish_Porter(void);
+void Parish_Widow(void);
+void Parish_Keeper(void);
+void Parish_KeeperMind(void);
+void Parish_Reader(void);
+void Parish_ReaderMind(void);
+void Parish_Mender(void);
+void Parish_Pantry(void);
+void Parish_SisterMind(void);
+void Parish_Cellar(void);
+void Parish_TalkToDara(void);
+void Parish_TalkToSister(void);
 #endif
