@@ -211,10 +211,10 @@ void Tower_OnArrival(void) {
 #define V ACTOR_IVAN
 #define M ACTOR_MIA
 enum { CRACK_SHUT = 1, CRACK_SPLITS, CRACK_OPEN, CRACK_LAMP, CRACK_X = 102, CRACK_Z = 256, ACTOR_VEYLAN_TOBIN = 13 };
-static const struct StoryLine sDoorMeet[] = {{G, 0, MSGNO(MsgNerethDoorGaret)}, {E, 20, MSGNO(MsgNerethDoorThirty)}, {I, 0, MSGNO(MsgNerethDoorIsaacBehind)}, LINES_END};
+static const struct StoryLine sDoorMeet[] = {{I, 0, MSGNO(MsgNerethDoorGaret)}, {E, 20, MSGNO(MsgNerethDoorThirty)}, {I, 0, MSGNO(MsgNerethDoorIsaacBehind)}, LINES_END};
 static const struct StoryLine sDoorFutures[] = {
     {E, 0, MSGNO(MsgNerethDoorNereth)}, {E, 0, MSGNO(MsgNerethDoorHours)}, {M, 0, MSGNO(MsgNerethDoorMiaWhy)}, {E, 20, MSGNO(MsgNerethDoorFutures)},
-    {G, 0, MSGNO(MsgNerethDoorGaretAsks)}, {E, 0, MSGNO(MsgNerethDoorGaretFate)}, {G, 0, MSGNO(MsgNerethDoorGaretReply)},
+    {I, 0, MSGNO(MsgNerethDoorGaretAsks)}, {E, 0, MSGNO(MsgNerethDoorGaretFate)}, {G, 0, MSGNO(MsgNerethDoorGaretReply)},
     {V, 0, MSGNO(MsgNerethDoorIvanAsks)}, {E, 0, MSGNO(MsgNerethDoorIvanFate)}, {E, 0, MSGNO(MsgNerethDoorMiaFate)}, {M, 0, MSGNO(MsgNerethDoorMiaReply)},
     {I, 20, MSGNO(MsgNerethDoorIsaacAsks)}, LINES_END};
 static const struct StoryLine sDoorGift[] = {{E, 30, MSGNO(MsgNerethDoorNever)}, {E, 0, MSGNO(MsgNerethDoorGift)}, LINES_END};

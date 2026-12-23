@@ -73149,7 +73149,7 @@ msgstr "It's the same cold I felt\nfrom the woman outside\nVenus Lighthouse.{end
 
 msgctxt "MsgNerethDoorGaret"
 msgid "14123"
-msgstr "You! You said thirty\nyears!{end_wait}"
+msgstr "You said thirty years.{end_wait}"
 
 msgctxt "MsgNerethDoorThirty"
 msgid "14124"
@@ -73177,7 +73177,7 @@ msgstr "I know your futures.\nAll four of them.{page_break}In none of them do yo
 
 msgctxt "MsgNerethDoorGaretAsks"
 msgid "14130"
-msgstr "Go on, then. What do\nI get?{end_wait}"
+msgstr "Then tell us. What happens\nto {actor_name:2}?{end_wait}"
 
 msgctxt "MsgNerethDoorGaretFate"
 msgid "14131"
