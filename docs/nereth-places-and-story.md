@@ -189,3 +189,6 @@ author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still l
 - The Vengeful Wraith (approved): black torn cloak, red jewel, purple eyes shining in an empty hood; Karis's short white dress, dark stockings and white boots under it. Still a black shape where she is only glimpsed.
 - Menardi Atropos (approved): Menardi's own sprite in her battle colours, nothing redrawn.
 - All four: `tools/ashfall_devkit/sprites/story_people/build.py`.
+
+## Veyra (the author, 23 December)
+She is the crown's own sword in Varethia, sent after the party once they have found the steward's order. The author is glad to have new characters made where the story needs them. Her fight is finished (row 200); her scenes are still to be written and shown to the author. The steward himself stays offstage.
