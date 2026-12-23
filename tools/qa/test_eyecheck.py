@@ -13,3 +13,7 @@ def test_nobody_vanishes_and_every_door_shows_him_whole(n):
 @pytest.mark.parametrize('n', ['Field_FabRiftArchive', 'Field_FabRiftFractured', 'Field_FabHarbourMercy', 'Field_FabNytheraAccess', 'Field_FabNytheraReflection', 'Field_FabNytheraSpillway', 'Field_FabNytheraReceiver'])
 def test_what_stands_behind_him_never_covers_him(n):
     d = P.load(ROW[n]); assert e.covered(d, S, e.reached(d, n), least=40) == []
+def test_the_paths_drawn_along_the_cliffs_are_open():
+    """Caer Vareth's whole promenade and Veilrest's cliff paths were blocked, square after square"""
+    for n, L in (('Field_FabCaerVareth', [(x, 23) for x in range(1, 51)]), ('Field_EditorVeilrestExterior', [(16, 13), (17, 13), (18, 13), *((x, 14) for x in range(21, 28)), (7, 16), (8, 16), (9, 16), (12, 16)]), ('Field_FabEldermere', [(7, 19), (16, 19), (18, 19), (22, 19)])):
+        d = P.load(ROW[n]); ok = e.reached(d, n); assert all(c in ok for c in L), n
