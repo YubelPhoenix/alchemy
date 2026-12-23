@@ -123,6 +123,11 @@
 #define MUS_NERETH_LEVY 44
 #define MUS_NERETH_BREAD 45
 #define MUS_NERETH_SEALS 46
+/// Nereth's battles and bosses (AshfallWorlds_BattleMusic), and Veyra's scenes and battle.
+#define MUS_NERETH_BATTLE 35
+#define MUS_NERETH_BOSS 36
+#define MUS_NERETH_VEYRA 39
+#define MUS_NERETH_VEYRA_BATTLE 49
 /// Unused: nothing in ☀️ plays it; TRACKS_ALL names it among the songs of
 /// nine or more tracks.
 #define MUS_UNUSED 40

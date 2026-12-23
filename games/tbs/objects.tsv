@@ -175,6 +175,10 @@ main	rom_tail_02	games/tbs/sound/songs/mus_nereth_port_veylan	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_eldermere	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_eldermere_helped	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_caer_vareth	.rodata
+main	rom_tail_02	games/tbs/sound/songs/mus_nereth_battle	.rodata
+main	rom_tail_02	games/tbs/sound/songs/mus_nereth_boss	.rodata
+main	rom_tail_02	games/tbs/sound/songs/mus_nereth_veyra	.rodata
+main	rom_tail_02	games/tbs/sound/songs/mus_nereth_veyra_battle	.rodata
 main	rom_tail_00	games/tbs/sound/songs/mus_silence	.rodata
 main	rom_tail_00	games/tbs/sound/songs/mus_sol_sanctum	.rodata
 main	rom_tail_00	games/tbs/sound/songs/mus_forest	.rodata

@@ -3,7 +3,7 @@ import sys, re
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(R/'tools/music')); G = R/'games/tbs'
 import compose_nereth as C
-SLOT = dict(overworld=31, port_veylan=32, eldermere=44, eldermere_helped=45, caer_vareth=46)
+SLOT = dict(overworld=31, port_veylan=32, eldermere=44, eldermere_helped=45, caer_vareth=46, battle=35, boss=36, veyra=39, veyra_battle=49)
 def test_the_songs_in_the_game_are_the_ones_in_the_score():
     for n, f in C.PIECES.items(): assert (G/f'sound/songs/mus_nereth_{n}.mid').read_bytes() == f().bytes(), n
 def test_slots():
@@ -14,5 +14,5 @@ def test_each_place_plays_what_is_happening_in_it():
     for a, b in (('LowerWorld', 'OVERWORLD'), ('HarbourMercy', 'LAMP'), ('NorthroadCaerVarethIn10', 'SEALS')): assert re.search(a+r'[^\n]*MUS_NERETH_'+b, w)
     assert 'GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY' in w and 'AshfallWorlds_Music' in (G/'src/overworld/overworld/encounter.c').read_text()
 def test_every_piece_fits_the_player():
-    for f in (*C.PIECES.values(), *C.DRAFTS.values()):
+    for f in (*C.PIECES.values(), *C.READY.values()):
         s = f(); assert 1 <= len(s.tracks) <= 10 and len(s.chords) == s.bars

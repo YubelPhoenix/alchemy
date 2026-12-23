@@ -104,11 +104,13 @@ SECTIONS
            Battles at sea (a zone, a backdrop, the ship's step count)
            reach 0x080a1be4: 0x80 of the remaining 0x16c (EN only).
            Nereth's own music and the steward's office reach 0x080a1c84:
-           0x40 of the remaining 0xcc (EN only). */
+           0x40 of the remaining 0xcc (EN only).
+           Its battle music reaches 0x080a1cc8: 0x20 of the remaining
+           0x8c (EN only). */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1cc0 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1ce0 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :

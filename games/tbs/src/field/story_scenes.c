@@ -1586,6 +1586,7 @@ static void Veyra_InTheStreet(void) {
   Event_WaitTransitionFramesFar();
   Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, U, 20);
   Story_Play(sVeyraFine);
+  Sound_PlaySongFar(MUS_NERETH_VEYRA);
   Story_Walk(Y, 500, 574);
   Story_Walk(Y, 500, 556);
   Actor_SetAngleTowardFar(U, Y, 0);
@@ -1601,6 +1602,7 @@ static void Veyra_InTheStreet(void) {
   Story_Place(Y, 8, 8);
   Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, C, 20);
   Story_Play(sVeyraWho);
+  Scene_PlayMusicFar();
   Event_EndFar();
   Story_Place(ACTOR_CAER_CART, 8, 8);
   Story_Place(C, x, z); Story_Place(12, 568, 568); Story_Place(13, 456, 584);
@@ -1611,12 +1613,14 @@ static void Veyra_Aftermath(void) {
   Event_StartFar();
   Event_StartScreenTransitionFar();
   Event_WaitTransitionFramesFar();
+  Sound_PlaySongFar(MUS_NERETH_VEYRA);
   Actor_SetAngleTowardFar(Y, ACTOR_PARTY_LEADER, 0);
   Story_Play(sVeyraAfter);
   Story_Speak(Y, GameFlag_GetFar(FLAG_SEPULCHER_RECORD_FILED) ? MsgVeyraInsideLate : MsgVeyraInside, 0);
   Story_Walk(Y, VEYRA_GUARDS_X, VEYRA_STOPS_Z);
   Actor_ArmCallbackFar(Y, FACING_SOUTH, 10);
   Story_Play(sVeyraDoor);
+  Scene_PlayMusicFar();
   Event_EndFar();
 }
 void Veyra_Enter(void) {
@@ -1642,6 +1646,7 @@ void Veyra_Talk(void) {
       Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, Y, 0);
     }
     Actor_SetAngleTowardFar(Y, ACTOR_PARTY_LEADER, 10);
+    Sound_PlaySongFar(MUS_NERETH_VEYRA);
     Story_Speak(Y, MsgVeyraStop, 0);
     Story_Speak(I, MsgVeyraFollowed, 0);
     Story_Speak(Y, GameFlag_GetFar(FLAG_SEPULCHER_RECORD_FILED) ? MsgVeyraToldLate : MsgVeyraTold, 0);

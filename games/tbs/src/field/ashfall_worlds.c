@@ -9,6 +9,7 @@
 #include "flags.h"
 #include "scene_ids.h"
 #include "songs.h"
+#include "unit/overworld/overworld.h"
 #include "save_block.h"
 #include "farcall/game.h"
 #include "lower_world_abyss.inc"
@@ -101,6 +102,13 @@ int AshfallWorlds_Music(int scene) {
 
 int AshfallWorlds_IsBelow(void) {
   return IsBelowScene(gSaveBlock.sceneId);
+}
+
+/* Nereth's battles have their own music too: the guardian of the kings and whatever asks for boss music get the boss's. */
+int AshfallWorlds_BattleMusic(int music, int zone) {
+  if (!AshfallWorlds_IsBelow()) return music;
+  if (music == MUS_BOSS_BATTLE || zone == ENCOUNTER_ZONE_SEPULCHER_GUARDIAN) return MUS_NERETH_BOSS;
+  return music == MUS_BATTLE ? MUS_NERETH_BATTLE : music;
 }
 
 /* Choose a recovery entrance using the origin, not the current battle or

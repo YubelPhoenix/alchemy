@@ -327,8 +327,9 @@ def veyra_battle(slot=49):
     """You Will Have to Go Through Me: Veyra fights, G minor, the fastest of them. Her trumpet leads; Nereth's own tune is under it in the middle."""
     return duel('You Will Have to Go Through Me', 146, slot, 'Gm Gm Eb D  Gm Eb F Gm Gm Cm Ab D  Bb F Gm D Eb F Ab D  Gm Eb Cm D Gm Bb Ab D  Gm Ab Gm D', VEYRA_A, VEYRA_B,
         'D5:2 G5:3 A5:3 | Bb5:6 A5:2 | A5:4 Eb5:4 | D5:8 | G5:2 Bb5:3 D6:3 | D6:5 Bb5:3 | C6:4 Ab5:4 | A5:4 F#5:4', 'r:8 | r:4 Ab5:1 G5:1 Eb5:2 | r:8 | D5:1 F#5:1 A5:1 C6:1 D6:4', lead=HORN)
-PIECES = {'overworld': overworld, 'port_veylan': port_veylan, 'eldermere': eldermere, 'eldermere_helped': eldermere_helped, 'caer_vareth': caer_vareth}
-DRAFTS = {f.__name__: f for f in (battle, boss, vaelen, vaelen_battle, maelis, maelis_battle, veyra, veyra_battle)}
+PIECES = {'overworld': overworld, 'port_veylan': port_veylan, 'eldermere': eldermere, 'eldermere_helped': eldermere_helped, 'caer_vareth': caer_vareth,
+          'battle': battle, 'boss': boss, 'veyra': veyra, 'veyra_battle': veyra_battle}
+READY = {f.__name__: f for f in (vaelen, vaelen_battle, maelis, maelis_battle)}      # approved by the author; each goes in with its first scene
 def install():
     from compose_umbral_rift import ROOT
     for n in PIECES:                         # only what the author has approved; each has its slot in song_table.s and songs.h

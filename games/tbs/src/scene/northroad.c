@@ -562,7 +562,7 @@ static void Northroad_VeyraTalk(void) {
     if (gFieldWork->encounter) {
         gFieldWork->encounter = FORMATION_SWORDSWOMAN; /* a room's own fight: the table only opens the way */
         gSaveBlock.special = (u16)(s32)&ResourceId_NerethGroundBackdrop;
-        gSaveBlock.battleMusic = MUS_BOSS_BATTLE;
+        gSaveBlock.battleMusic = MUS_NERETH_VEYRA_BATTLE;
         gSaveBlock.sequenceResult = 0;
         Event_SetAfterBattleDestination((s32)&SceneId_NorthroadCaerVareth, CAER_FROM_VEYRA);
         Event_SetDefeatDestination(-1, -1);

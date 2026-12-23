@@ -304,6 +304,7 @@ extern const struct MapMusicRule gScene_MusicRules[];
 /// SONG_KEEP_BGM when none does. Called by SequenceManager_Run on entering each
 /// scene, before Scene_PlayMusic plays it.
 extern int AshfallWorlds_Music(int scene);
+extern int AshfallWorlds_BattleMusic(int music, int zone);
 void Scene_ChooseMusic(void) {
   s16 music = SONG_KEEP_BGM;
   s16 sceneId = gSaveBlock.sceneId;
@@ -498,5 +499,8 @@ void Encounter_SelectBattleMusic(s32 zone, s32 slot) {
         music = value & 0xfff;
     }
   }
-  gSaveBlock.battleMusic = music;
+  {
+    int (*const nereth)(int, int) = AshfallWorlds_BattleMusic;
+    gSaveBlock.battleMusic = nereth((s16)music, zone);
+  }
 }

@@ -332,3 +332,5 @@ Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working.
 - **Villains, drafts, waiting for the author** (scene; battle): **Vaelen** "Somebody Has to Choose" (`vaelen`, 37), a major-key lullaby on Nereth's tune whose drop is still wrong; "Everyone I Could Carry" (`vaelen_battle`, 47), the lullaby
   unhurried in the middle of the fight. **Maelis** "Six Years of Lunches" (`maelis`, 38), with Vaelen's lullaby on far bells in bars 9 to 12; "I Knew When He Spoke" (`maelis_battle`, 48). **Veyra** "The Crown's Own Sword" (`veyra`, 39),
   a plain trumpet march; "You Will Have to Go Through Me" (`veyra_battle`, 49). Veyra's scene and battle are in the game already, so hers can go in first.
+- **All eight approved ("This is really good", 23 December).** In the game: battle (35) and boss battle (36) for every fight below (`AshfallWorlds_BattleMusic`; the guardian of the kings gets the boss's), Veyra's scenes (39) and her fight (49).
+  Ready, each goes in with its first scene: Vaelen (37, 47), Maelis (38, 48). Still to write: the ship (33) and the dungeons (34).
