@@ -329,3 +329,6 @@ Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working.
 - Slots: 31 overworld; 32, 44, 45, 46 towns in that order; 33 ship, 34 dungeons, 35 battle, 36 boss battle, 37 Vaelen, 38 Maelis, 39 Veyra; 47 to 49 free for the villains' battles.
 - **Battle, draft:** "No Sun Behind Us" (`battle`), D minor, 1:15. **Boss battle, draft:** "The Sea Goes Up" (`boss`), E minor, 1:01. Bass, drums and synth lead work as the original battle songs do. Waiting for the author.
 - The player sounds eight sampled notes at once (`sound.c`; two songs of ours raise it to twelve). Keep a piece to about that; these run from 8 to 11.
+- **Villains, drafts, waiting for the author** (scene; battle): **Vaelen** "Somebody Has to Choose" (`vaelen`, 37), a major-key lullaby on Nereth's tune whose drop is still wrong; "Everyone I Could Carry" (`vaelen_battle`, 47), the lullaby
+  unhurried in the middle of the fight. **Maelis** "Six Years of Lunches" (`maelis`, 38), with Vaelen's lullaby on far bells in bars 9 to 12; "I Knew When He Spoke" (`maelis_battle`, 48). **Veyra** "The Crown's Own Sword" (`veyra`, 39),
+  a plain trumpet march; "You Will Have to Go Through Me" (`veyra_battle`, 49). Veyra's scene and battle are in the game already, so hers can go in first.
