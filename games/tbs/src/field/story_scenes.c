@@ -10,6 +10,7 @@
 #include "scene_exits.h"
 #include "songs.h"
 #include "item_ids.h"
+#include "game/character_ids.h"
 #include "fixed_math.h"
 #include "text/msg_ids.h"
 #include "ashfall_lower_world.h"
@@ -1029,11 +1030,12 @@ s32 Lamp_AtTheQuay(void) {
 #undef N
 #define O ACTOR_PARISH_OFFICER
 #define K ACTOR_PARISH_KEEPER
+/* Mia, or Ivan for her while she has not joined. */
+static s32 Parish_Mia(void) { return GameFlag_GetFar(FLAG_IN_PARTY(MIA)) ? M : V; }
 static const struct StoryLine sParishShut[] = {{O, 20, MSGNO(MsgParishShut)}, LINES_END};
 static const struct StoryLine sParishRule[] = {{K, 0, MSGNO(MsgParishCold)}, {O, 0, MSGNO(MsgParishRule)}, {K, 40, MSGNO(MsgParishMaybe)},
-  {G, 0, MSGNO(MsgParishKids)}, {M, 20, MSGNO(MsgParishShaking)}, LINES_END};
+  {G, 0, MSGNO(MsgParishKids)}, LINES_END};
 static const struct StoryLine sParishAfterStood[] = {{K, 30, MSGNO(MsgParishWould)}, {G, 20, MSGNO(MsgParishDidnt)}, LINES_END};
-static const struct StoryLine sParishAfterSpoke[] = {{K, 30, MSGNO(MsgParishHands)}, {M, 10, MSGNO(MsgParishStillSaid)}, {G, 30, MSGNO(MsgParishHit)}, LINES_END};
 /* One of the townspeople comes out of the door behind them and stands in front. */
 static void Parish_ComesOut(s32 who, s32 x, s32 z, s32 message) {
   Story_Place(who, 136, 236);
@@ -1064,6 +1066,8 @@ void Parish_OnArrival(void) {
   Story_Walk(K, 118, 246);
   Actor_SetAngleTowardFar(K, O, 20);
   Story_Play(sParishRule);
+  Event_WaitFramesFar(20);
+  Story_Speak(Parish_Mia(), MsgParishShaking, 0);
   stood = Story_Ask(G, MsgParishAsk);
   if (stood) {
     GameFlag_SetFar(FLAG_PARISH_STOOD);
@@ -1084,7 +1088,7 @@ void Parish_OnArrival(void) {
     Story_Walk(I, 150, 252);
     Actor_SetAngleTowardFar(I, K, 10);
     Story_Speak(G, MsgParishWait, 0);
-    Story_Speak(M, MsgParishSecond, 0);
+    Story_Speak(Parish_Mia(), MsgParishSecond, 0);
     Event_WaitFramesFar(100);
     Story_Speak(K, MsgParishNo, 0);
     Story_Speak(O, MsgParishWhat, 0);
@@ -1111,7 +1115,14 @@ void Parish_OnArrival(void) {
   GameFlag_SetFar(FLAG_PARISH_DOORWAY);
   Actor_SetAngleTowardFar(K, I, 0);
   Actor_SetAngleTowardFar(I, K, 20);
-  Story_Play(stood ? sParishAfterStood : sParishAfterSpoke);
+  if (stood) Story_Play(sParishAfterStood);
+  else {
+    Event_WaitFramesFar(30);
+    Story_Speak(K, MsgParishHands, 0);
+    Story_Speak(Parish_Mia(), MsgParishStillSaid, 0);
+    Event_WaitFramesFar(30);
+    Story_Speak(G, MsgParishHit, 0);
+  }
   Story_Speak(K, MsgParishInside, 0);
   /* They go back in to the warm. */
   for (i = 0; i < 6; i++) {
@@ -1128,7 +1139,6 @@ void Parish_OnArrival(void) {
 /* Veilrest's guesthouse, and the bed that was kept for her in the Parish. */
 #undef K
 #define D ACTOR_LODGING_DARA
-static const struct StoryLine sDaraOpen[] = {{M, 0, MSGNO(MsgParishDaraOpen)}, {D, 30, MSGNO(MsgParishDaraDoubt)}, LINES_END};
 static const struct StoryLine sDaraGo[] = {{D, 40, MSGNO(MsgParishDaraGo)}, LINES_END};
 static const s16 sInLodging[3][2] = {{88, 176}, {56, 184}, {104, 192}};
 void Parish_TalkToDara(void) {
@@ -1137,11 +1147,13 @@ void Parish_TalkToDara(void) {
   Story_Speak(D, told ? MsgParishDaraPacking : MsgParishDaraAlone, 0);
   if (!told && GameFlag_GetFar(FLAG_PARISH_DOORWAY)) {
     Lamp_Friends(sInLodging, D);
-    Story_Play(sDaraOpen);
+    Story_Speak(Parish_Mia(), MsgParishDaraOpen, 0);
+    Event_WaitFramesFar(30);
+    Story_Speak(D, MsgParishDaraDoubt, 0);
     Story_Speak(G, GameFlag_GetFar(FLAG_PARISH_STOOD) ? MsgParishDaraStood : MsgParishDaraSpoke, 0);
     Event_WaitFramesFar(30);
     Story_Speak(D, MsgParishDaraAsk, 0);
-    Story_Speak(M, GameFlag_GetFar(FLAG_PARISH_SISTER_ASKED) ? MsgParishDaraBed : MsgParishDaraUnsure, 0);
+    Story_Speak(Parish_Mia(), GameFlag_GetFar(FLAG_PARISH_SISTER_ASKED) ? MsgParishDaraBed : MsgParishDaraUnsure, 0);
     Story_Play(sDaraGo);
     Lamp_Friends(0, 0);
     GameFlag_SetFar(FLAG_PARISH_DARA_TOLD);

@@ -729,7 +729,7 @@ const struct ActorTemplate *WorldMap_GetActorTemplates(void) {
   }
 
   GameFlag_Set(FLAG_WORLD_MAP_ORDINARY_ACTORS);
-  // Blackmere opens after the northern campaign, including for old saves.
+  // After the northern campaign, Kalay has heard of Blackmere's lake (FLAG_BLACKMERE_PREVIEW); the town itself is always open.
   // Never unlock it in the special world-map actor tables (solo Mia, ships).
   if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
       GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
@@ -928,7 +928,6 @@ static void WorldMap_EnterObservatory(void) {
 }
 
 static void WorldMap_EnterBlackmere(void) {
-  if (!GameFlag_Get(FLAG_BLACKMERE_PREVIEW)) return;
   WorldMap_EnterOptionalIcon(ACTOR_TO_BLACKMERE, 5530, 1854, WORLD_MAP_TO_BLACKMERE);
 }
 
@@ -945,14 +944,11 @@ static void WorldMap_EnterOssuary(void) {
 }
 
 static void WorldMap_EnterMournhollow(void) {
-  if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) return;
   WorldMap_EnterOptionalIcon(ACTOR_TO_MOURNHOLLOW, 5482, 1902, WORLD_MAP_TO_MOURNHOLLOW);
 }
 
-/* Isolated Pass457 placement candidate: use the recovered Pass302 site.
- * Temporary native temple icon; no new flag, keep the northern story gate. */
+/* A town is always on the map and always open (author, 23 December). */
 static void WorldMap_EnterForsakenParish(void) {
-  if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) return;
   WorldMap_EnterOptionalIcon(ACTOR_TO_FORSAKEN_PARISH, 7530, 1098, WORLD_MAP_TO_FORSAKEN_PARISH);
 }
 
@@ -970,9 +966,8 @@ static void WorldMap_EnterAqueduct(void) {
   Import_EventSetExitRequest(WORLD_MAP_TO_AQUEDUCT);
 }
 
-/* Hidden until a resident of Xian supplies the route. */
+/* Always there; a resident of Xian still tells of the route. */
 static void WorldMap_EnterVeilrest(void) {
-  if (!GameFlag_Get(FLAG_VEILREST_ROUTE_KNOWN)) return;
   WorldMap_EnterOptionalIcon(ACTOR_TO_VEILREST, 7478, 1750, WORLD_MAP_TO_VEILREST);
 }
 
@@ -4030,14 +4025,14 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(5960), 0, PIXELS(1672), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_NORTHROAD, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(5848), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_WORLD_MAP_BLACKMERE, IF_FLAG_SET(FLAG_BLACKMERE_PREVIEW), (s32)gWorldMapAlignToMapScript,
+    { SPRITE_WORLD_MAP_BLACKMERE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(5530), 0, PIXELS(1854), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ), (s32)gWorldMapAlignToMapScript,
         PIXELS(5578), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_WORLD_MAP_STUMP_VILLAGE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ), (s32)gWorldMapAlignToMapScript, PIXELS(5482), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_WORLD_MAP_TEMPLE, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), (s32)gWorldMapAlignToMapScript,
+    { SPRITE_WORLD_MAP_STUMP_VILLAGE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript, PIXELS(5482), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_TEMPLE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(7530), 0, PIXELS(1098), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_WORLD_MAP_VILLAGE, IF_FLAG_SET(FLAG_VEILREST_ROUTE_KNOWN), (s32)gWorldMapAlignToMapScript,
+    { SPRITE_WORLD_MAP_VILLAGE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(7478), 0, PIXELS(1750), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_HYDROS_STATUES_DEFEATED), (s32)gWorldMapAlignToMapScript,
         PIXELS(AQUEDUCT_ICON_X), 0, PIXELS(AQUEDUCT_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
