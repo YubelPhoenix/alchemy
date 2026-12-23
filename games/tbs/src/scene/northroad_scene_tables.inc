@@ -722,7 +722,7 @@ static struct Trigger sNorthroadCaerVarethIn08Triggers[] = {
 
 /* NorthroadCaerVarethIn09 (scene_gen caer_vareth: Map Factory map row 289) */
 static struct SceneEntrance sNorthroadCaerVarethIn09Entrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 168, 0, 180, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadCaerVarethIn09Exits[] = {
@@ -731,7 +731,7 @@ SCENE_EXIT(1, NorthroadCaerVareth, 10),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadCaerVarethIn09Actors[] = {
-    { SPRITE_BALD_MAN_IN_RED, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(104), PIXELS(0), PIXELS(104), FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_BALD_MAN_IN_RED, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(136), PIXELS(0), PIXELS(132), FACING_NORTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadCaerVarethIn09Triggers[] = {

@@ -130,7 +130,8 @@ Tidekeeper, Springward, Lightmender, Wellspring. The rest are trades and calling
 roof around it brightens and dims. It is the light people see by. Shown in the open ground's battle picture (`nereth_backdrop.py`), told by the old man in Port Veylan (14051).
 What it really is stays unsaid in Varethia. OPEN, for the author: its secret, and where it is told.
 
-**To fix in Varethia:** the court's archive in Caer Vareth (In09) is a mountain hut with a stove. It needs shelves, rolls and a desk.
+**The court's archive in Caer Vareth (In09)** has its own room since 23 December: cases of rolls, a table on a red carpet, pale stone (`caer_vareth_rooms.py`, pieces of Lost Age map
+191). Still huts, and some of them copies of each other: the capital's houses (In01 to In07) and the hearing house (In08, whose scenes place people exactly).
 
 **Day and night in Nereth (checked in play, 23 December 2026).** The day clock keeps running below, but nothing there follows it: towns, streets and battles are the same pixel for
 pixel at noon and at midnight; on the surface the same test goes dark. The clock may move people (their day is the roof brightening), never light or shade. Caer Vareth's old

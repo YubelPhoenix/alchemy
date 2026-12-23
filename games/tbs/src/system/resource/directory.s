@@ -743,6 +743,11 @@ Resource_DirectoryTable:
 	resource SwordswomanSprites, Monster_SwordswomanSprites
 	resource HeadsmanSprites, Monster_HeadsmanSprites
 	resource HornRaptorSprites, Monster_HornRaptorSprites
+	resource Field_FabCourtRooms_Palette, Field_FabCourtRooms_Palette
+	resource Field_FabCourtRooms_TilesA, Field_FabCourtRooms_TilesA
+	resource Field_FabCourtRooms_TilesB, Field_FabCourtRooms_TilesB
+	resource Field_FabCourtRooms_TilesC, Field_FabCourtRooms_TilesC
+	resource Field_FabCourtRooms_TilesD, Field_FabCourtRooms_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
