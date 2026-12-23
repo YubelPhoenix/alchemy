@@ -334,3 +334,9 @@ Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working.
   a plain trumpet march; "You Will Have to Go Through Me" (`veyra_battle`, 49). Veyra's scene and battle are in the game already, so hers can go in first.
 - **All eight approved ("This is really good", 23 December).** In the game: battle (35) and boss battle (36) for every fight below (`AshfallWorlds_BattleMusic`; the guardian of the kings gets the boss's), Veyra's scenes (39) and her fight (49).
   Ready, each goes in with its first scene: Vaelen (37, 47), Maelis (38, 48). Still to write: the ship (33) and the dungeons (34).
+- **Turned down by the author, 23 December: the first villain themes.** "Vaelen, Maelis and the other one are evil but their themes and fight themes don't reflect that." Rule from now on: a villain's music makes the PLAYER uneasy; it does
+  not plead their case. How (measured from the original villains' songs): one low figure that never stops, drums locked to it, almost no change of chord, tunes that creep by half steps. Second drafts (`stalk`, `onslaught`), waiting for the author:
+  Vaelen "Chosen" and "No Room for You"; Maelis "What I Signed" and "Nobody Else Can Know" (Vaelen's tune comes up behind her in both); Veyra "The Crown's Own Sword" and "You Will Have to Go Through Me", dark versions (`veyra_dark`,
+  `veyra_battle_dark`), which replace the two now in the game once heard.
+- **Weyard's own villains (the author, same day):** Ash Jenna "an evil sounding version of Jenna's theme" (`ash_jenna_battle`, "What the Fire Left"; a new tune in that spirit, never a copy of the original games' melody), Kegare (`kegare_battle`,
+  "Still Water"), Jezera "reflecting her arrogance" (`jezera_battle`, "Bow First"). Slots 50 to 56 are taken: use other empty ones when they go in.

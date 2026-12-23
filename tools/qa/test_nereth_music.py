@@ -14,5 +14,5 @@ def test_each_place_plays_what_is_happening_in_it():
     for a, b in (('LowerWorld', 'OVERWORLD'), ('HarbourMercy', 'LAMP'), ('NorthroadCaerVarethIn10', 'SEALS')): assert re.search(a+r'[^\n]*MUS_NERETH_'+b, w)
     assert 'GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY' in w and 'AshfallWorlds_Music' in (G/'src/overworld/overworld/encounter.c').read_text()
 def test_every_piece_fits_the_player():
-    for f in (*C.PIECES.values(), *C.READY.values()):
+    for f in (*C.PIECES.values(), *C.DRAFTS.values()):
         s = f(); assert 1 <= len(s.tracks) <= 10 and len(s.chords) == s.bars

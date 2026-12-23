@@ -45,7 +45,7 @@ def line(text, first, vel, gate=.92, up=0, unit=E8):
             at += d
         assert at in (0, BAR/unit), (first+b, bar, at)
     return out
-CH = {'Dm': 'D F A', 'Dm9': 'D F E', 'C': 'C E G', 'Bb': 'Bb D F', 'Gm': 'G Bb D', 'F': 'F A C', 'Eb': 'Eb G Bb', 'A': 'A C# E', 'As': 'A D E', 'Fm': 'F Ab C', 'Db': 'Db F Ab', 'Ab': 'Ab C Eb', 'Gb': 'Gb Bb Db', 'Am': 'A C E', 'G': 'G B D', 'E': 'E G# B', 'Em': 'E G B', 'B': 'B D# F#', 'D': 'D F# A', 'C#m': 'C# E G#', 'Cm': 'C Eb G', 'Bbm': 'Bb Db F', 'Ebm': 'Eb Gb Bb', 'F#m': 'F# A C#', 'Bm': 'B D F#', 'C#': 'C# F G#'}
+CH = {'Dm': 'D F A', 'Dm9': 'D F E', 'C': 'C E G', 'Bb': 'Bb D F', 'Gm': 'G Bb D', 'F': 'F A C', 'Eb': 'Eb G Bb', 'A': 'A C# E', 'As': 'A D E', 'Fm': 'F Ab C', 'Db': 'Db F Ab', 'Ab': 'Ab C Eb', 'Gb': 'Gb Bb Db', 'Am': 'A C E', 'G': 'G B D', 'E': 'E G# B', 'Em': 'E G B', 'B': 'B D# F#', 'D': 'D F# A', 'C#m': 'C# E G#', 'Cm': 'C Eb G', 'Bbm': 'Bb Db F', 'Ebm': 'Eb Gb Bb', 'F#m': 'F# A C#', 'Bm': 'B D F#', 'C#': 'C# F G#', 'Bo': 'B D F', 'Go': 'G Bb Db', 'Do': 'D F Ab', 'F#o': 'F# A C'}
 def tones(c): return [pitch(x+'0') % 12 for x in CH[c].split()]
 def near(pc, low): return low+(pc-low) % 12
 
@@ -244,37 +244,6 @@ def boss(slot=36):
     drums += beat(['K.....L.....L...', 'K..L..L.K..L..T.']*3+['K.L.K.L.K.L.K.L.', fill], 20)+[(20*BAR, 49, 48, 116)]
     for p in ((BRASS, 122, 64, horns), (STRINGS, 112, 52, strings), (PULSE, 66, 70, lead), (CHOIR, 92, 60, choir), (BASS, 104, 64, bass), (STRINGS, 68, 80, stab+low), (BELL, 58, 90, bell), (PLUCK, 40, 40, arp), (DRUMS, 92, 64, drums)): s.part(*p)
     s.tune = strings+lead+[n for n in choir if n[0] >= 20*BAR]; return s
-# Vaelen's tune is Nereth's tune in the major, as a lullaby; its drop (E flat to A) is still the wrong note, and she does not seem to notice.
-LULLABY = 'Ab4:2 Db5:3 Eb5:3 | F5:6 Eb5:2 | Eb5:4 A4:4 | Ab4:8'
-def vaelen(slot=37):
-    """Somebody Has to Choose: Archon Vaelen. D flat major, three-four, very gentle: choir, harp, bells."""
-    s = Song('Somebody Has to Choose', 80*4/3, 24, slot); S = 16
-    H = 'Db Db A Db Gb Bbm Ebm Ab  Db Gb A Db Gb F Bbm A  Db Db A Db Gb Ebm A Db'.split(); s.chords = H
-    a = 'Ab4:2 Db5:2 Eb5:2 | F5:4 Eb5:2 | Eb5:3 A4:3 | Ab4:6'
-    flute = line(a+' | Bb4:2 Db5:2 F5:2 | F5:4 Db5:2 | Gb5:3 F5:3 | Eb5:6', 0, 88, unit=S)+line(a+' | Db5:2 Bb4:2 Db5:2 | Gb5:4 Eb5:2 | E5:3 A4:3 | Ab4:6', 16, 88, unit=S)
-    strings = line('Ab5:4 F5:2 | Gb5:3 Db5:3 | E5:3 C#5:3 | F5:6 | Bb5:4 Gb5:2 | A5:4 C5:2 | Db5:3 Bb4:3 | E5:6', 8, 96, .97, unit=S)
-    bell = [(x, k+12, 10, v-24) for x, k, l, v in flute if x >= 16*BAR]; harp, bass, choir = [], [], []
-    for b, c in enumerate(H):
-        T = b*BAR; r, t, f = tones(c)
-        harp += [(T+k*S, near((r, f, t, f, r, f)[k], (54, 58, 62, 66, 68, 63)[k]), 12, 70 if k == 0 else 56) for k in range(6)]
-        bass.append((T, near(r, 38), BAR-6, 72)); choir += [(T, near(t, 58), BAR-3, 68), (T, near(f, 61), BAR-3, 62)]
-        if b % 4 == 3: bell.append((T+64, near(r, 85), 10, 54))
-    for p in ((FLUTE, 90, 60, flute), (STRINGS, 114, 56, strings), (CHOIR, 80, 68, choir), (HARP, 78, 84, harp), (BASS, 66, 64, bass), (BELL, 58, 44, bell)): s.part(*p)
-    s.tune = flute+strings; return s
-def maelis(slot=38):
-    """Six Years of Lunches: Maelis. C minor, a guitar and an oboe. Bars 9 to 12 are Vaelen's lullaby, far off, on bells: the promise."""
-    s = Song('Six Years of Lunches', 70, 16, slot)
-    H = 'Cm Ab Fm G Cm Bb Ab G  Db Db A Db Fm Cm G Cm'.split(); s.chords = H
-    oboe = line('G4:4 Eb5:3 D5:1 | C5:6 r:2 | Ab4:4 F5:3 Eb5:1 | D5:6 r:2 | G5:3 F5:1 Eb5:2 C5:2 | D5:4 Bb4:4 | C5:3 Bb4:1 Ab4:4 | B4:6 r:2', 0, 92)+line('r:2 Ab4:2 C5:2 F5:2 | Eb5:4 G4:4 | D5:3 C5:1 B4:4 | C5:8', 12, 90)
-    far = line(LULLABY, 8, 80); bell = [(a, k+12, 12, v-6) for a, k, l, v in far]; guitar, bass, pad, choir = [], [], [], []
-    for b, c in enumerate(H):
-        T = b*BAR; r, t, f = tones(c); q = 8 <= b < 12; g = near(r, 50)
-        guitar += [(T+k*E8, x, 16, (76 if k == 0 else 58)-(14 if q else 0)) for k, x in enumerate((g, near(f, g+1), near(r, g+8), near(t, g+12), near(f, g+14), near(t, g+12), near(r, g+8), near(f, g+1))) if not (q and k % 2)]
-        if not q: bass.append((T, near(r, 38), BAR-8, 74))
-        if b >= 4: pad += [(T, near(t, 55), BAR-3, 54), (T, near(f, 58), BAR-3, 50)]
-        if q: choir.append((T, near(f, 60), BAR-3, 60))
-    for p in ((OBOE, 94, 60, oboe), (FLUTE, 62, 70, far), (GUITAR, 86, 52, guitar), (BASS, 76, 64, bass), (STRINGS, 62, 76, pad), (CHOIR, 62, 60, choir), (BELL, 66, 88, bell)): s.part(*p)
-    s.tune = oboe+far; return s
 VEYRA_A = 'G4:2 D5:3 C5:1 D5:2 | Eb5:3 D5:1 Bb4:4 | C5:2 F5:3 Eb5:1 C5:2 | D5:6 r:2 | G4:2 D5:3 C5:1 D5:2 | Eb5:3 F5:1 G5:4 | Ab5:3 G5:1 Eb5:2 C5:2 | D5:4 F#5:4'
 VEYRA_B = 'F5:3 D5:1 Bb4:4 | C5:3 F5:1 A5:4 | Bb5:3 A5:1 G5:4 | F#5:4 A5:4 | G5:3 Bb5:1 Eb5:4 | A5:3 G5:1 F5:4 | Ab5:2 Eb5:2 D5:4 | D5:4 A5:4'
 VEYRA_H = 'Gm Eb F Gm Gm Cm Ab D  Bb F Gm D Eb F Ab D'
@@ -311,25 +280,106 @@ def duel(title, bpm, slot, H, a, b_, c_, tail, lead=PULSE, mid=(CHOIR, FLUTE), s
     drums += beat(['K..h..h.S..h..h.', 'K..h..h.S..h.kh.']*3+['K..h..h.S..h..h.', 'K.K.S.S.LLMMTTSS'], 20)+[(20*BAR, 49, 48, 110)]+beat([run[0], run[1], run[0], fill], 28)+[(28*BAR, 49, 48, 116)]
     for p in ((lead, 66 if lead == PULSE else 104, 64, leads), (STRINGS, 110, 52, Bn), (mid[1], 92, 68, C), (BASS, 104, 64, bass), (STRINGS, 66, 78, stab), (CHOIR, 66, 60, choir), (HARP, 62, 90, harp), (BELL, 58, 40, bell), (DRUMS, 88, 64, drums)): s.part(*p)
     s.tune = [n for n in leads if n[3] > 85]+Bn+C; return s
-def vaelen_battle(slot=47):
-    """Everyone I Could Carry: Vaelen fights. F sharp minor, and in the middle the lullaby again, unhurried, while the drums go on."""
-    return duel('Everyone I Could Carry', 138, slot, 'F#m F#m D C#  F#m D E F#m F#m D Bm C#  F#m E D A Bm F#m G C#  Db Db A Db Gb Bbm Ebm Ab  F#m G F#m C#',
-        'C#5:1 F#5:1 G#5:1 A5:3 G#5:2 | G#5:4 D5:4 | E5:1 G#5:1 B5:3 A5:1 G#5:2 | F#5:6 r:2 | C#5:1 F#5:1 G#5:1 A5:3 B5:2 | C#6:3 B5:1 A5:4 | B5:3 A5:1 F#5:2 D5:2 | F5:4 G#5:4',
-        'F#5:3 A5:1 C#6:4 | B5:3 G#5:1 E5:4 | A5:3 F#5:1 D5:4 | C#5:2 E5:2 A5:4 | B5:4 D6:4 | C#6:3 A5:1 F#5:4 | B5:2 G5:2 C#6:4 | G#5:4 F5:4',
-        LULLABY+' | Bb4:2 Db5:3 F5:3 | F5:5 Db5:3 | Gb5:4 F5:4 | Eb5:8', 'r:8 | r:4 C#5:1 D5:1 G5:2 | r:8 | C#5:1 F5:1 G#5:1 B5:1 C#6:4')
-def maelis_battle(slot=48):
-    """I Knew When He Spoke: Maelis fights, in C minor, tired and very quick. Vaelen's promise goes past in the middle."""
-    return duel('I Knew When He Spoke', 132, slot, 'Cm Cm Ab G  Cm Ab Fm G Cm Bb Ab G  Fm Cm Db Ab Fm Eb G G  Db Db A Db Gb Db Ab G  Cm Db Cm G',
-        'G4:2 Eb5:3 D5:1 C5:2 | C5:3 Eb5:1 Ab5:4 | Ab4:2 F5:3 Eb5:1 C5:2 | D5:6 r:2 | G5:3 F5:1 Eb5:2 C5:2 | D5:3 F5:1 Bb5:4 | C6:3 Bb5:1 Ab5:2 Eb5:2 | B4:2 D5:2 G5:4',
-        'C5:3 F5:1 Ab5:4 | G5:3 Eb5:1 C5:4 | F5:3 Ab5:1 Db6:4 | C6:3 Ab5:1 Eb5:4 | F5:2 G5:2 Ab5:4 | Bb5:3 G5:1 Eb5:4 | D5:2 F5:2 Ab5:4 | G5:4 B4:4',
-        LULLABY+' | Bb4:4 Db5:4 | F5:6 Db5:2 | C5:4 Eb5:4 | D5:4 B4:4', 'r:8 | r:4 G5:1 F5:1 Db5:2 | r:8 | G4:1 B4:1 D5:1 F5:1 G5:4', lead=OBOE)
 def veyra_battle(slot=49):
     """You Will Have to Go Through Me: Veyra fights, G minor, the fastest of them. Her trumpet leads; Nereth's own tune is under it in the middle."""
     return duel('You Will Have to Go Through Me', 146, slot, 'Gm Gm Eb D  Gm Eb F Gm Gm Cm Ab D  Bb F Gm D Eb F Ab D  Gm Eb Cm D Gm Bb Ab D  Gm Ab Gm D', VEYRA_A, VEYRA_B,
         'D5:2 G5:3 A5:3 | Bb5:6 A5:2 | A5:4 Eb5:4 | D5:8 | G5:2 Bb5:3 D6:3 | D6:5 Bb5:3 | C6:4 Ab5:4 | A5:4 F#5:4', 'r:8 | r:4 Ab5:1 G5:1 Eb5:2 | r:8 | D5:1 F#5:1 A5:1 C6:1 D6:4', lead=HORN)
+# THE VILLAINS (the author, 23 December: "Vaelen, Maelis and the other one are evil but their themes and fight themes don't reflect that"). What makes the original villains' music dangerous,
+# measured: one low figure that never lets go, drums locked to it, hardly any change of chord, and tunes that creep by half steps. So do these.
+def stalk(title, bpm, slot, H, riff, hits, lines, tolls, bell=None):
+    """A villain walks in: `riff` (a gallop pattern) on bass, low strings and pluck together with `hits` on the drums; `lines` are (program, volume, pan, notes); tolls: bars where the bell sounds root and tritone."""
+    H = H.split(); s = Song(title, bpm, len(H), slot); s.chords = H; bass, low, pluck, choir, bells, drums = [], [], [], [], list(bell or []), []
+    for b, c in enumerate(H):
+        T = b*BAR; r, t, f = tones(c); R = near(r, 27); g = gallop(b, R, riff[b % len(riff)], 116)
+        bass += g; low += [(a, near(k % 12, 45), 9, v-22) for a, k, l, v in g]; pluck += [(a, near(k % 12, 39), 7, v-30) for a, k, l, v in g]
+        if b >= 2: choir += [(T, near(t, 53), BAR-3, 66+2*(b % 4)), (T, near(f, 57), BAR-3, 60+2*(b % 4))]
+        if b in tolls: bells += [(T, near(r, 77), 12, 92), (T+48, near(r+6, 77), 12, 78)]
+    drums = beat([hits[b % len(hits)] for b in range(len(H))])
+    for q in lines: s.part(*q)
+    for q in ((BASS, 108, 64, bass), (STRINGS, 74, 52, low), (PLUCK, 40, 80, pluck), (CHOIR, 84, 64, choir), (BELL, 62, 88, bells), (DRUMS, 86, 64, drums)): s.part(*q)
+    s.tune = [n for q in lines for n in q[3]]; return s
+def vaelen(slot=37):
+    """Chosen: Archon Vaelen. F minor, ninety: a procession. Nereth's own tune, frozen, on high strings over the riff; a music box plays it first, a little too sweetly."""
+    H = 'Fm Fm Fm Fm  Fm Fm Gb C  Fm Fm Fm Fm Bbm Fm Gb C  Db Bbm Bo C Fm Bo C Fm'
+    box = line('C6:2 F6:2 G6:2 Ab6:2 | G6:4 Db6:4 | C6:2 F6:2 G6:2 Ab6:2 | B6:4 C7:4', 0, 74, .5)
+    hi = line('C5:2 F5:2 G5:2 Ab5:2 | G5:6 Db5:2 | Db5:4 C5:2 B4:2 | C5:8', 4, 104, .98)+line('Ab5:4 G5:2 Gb5:2 | F5:4 Db5:4 | D5:4 Eb5:2 D5:2 | C5:8 | C5:2 F5:2 G5:2 Ab5:2 | B5:6 Bb5:2 | Ab5:2 G5:2 Gb5:2 E5:2 | F5:8', 16, 112, .98)
+    lo = line('F4:3 Gb4:3 F4:2 | E4:4 F4:4 | Ab4:3 G4:3 Gb4:2 | F4:8 | Bb4:3 B4:3 Bb4:2 | Ab4:4 F4:4 | Gb4:3 F4:1 E4:4 | C4:8', 8, 112)
+    return stalk('Chosen', 92, slot, H, ('r..r..n.r..r....', 'r..r..n.r..r.xn.'), ('K..K..K.S..K....', 'K..K..K.S..K.LK.'), [(STRINGS, 114, 56, hi), (BRASS, 118, 72, lo)], (0, 4, 8, 12, 16, 20), box)
+def maelis(slot=38):
+    """What I Signed: Maelis. C minor: a clock, somebody creeping, and Vaelen's tune coming up behind her in bars 9 to 12."""
+    H = 'Cm Fm Cm G Cm G Cm G  Cm Cm Db G Cm Cm Fm G'
+    ob = line('G4:3 Ab4:1 G4:2 Gb4:2 | F4:4 Eb4:2 D4:2 | Eb4:3 F4:1 Gb4:2 F4:2 | D4:8 | G4:2 C5:2 Db5:2 C5:2 | B4:4 Ab4:4 | G4:2 Gb4:2 F4:2 Eb4:2 | D4:4 B3:4', 0, 106)+line('Eb5:3 D5:1 Db5:4 | C5:3 B4:1 Bb4:4 | Ab4:2 G4:2 F#4:2 F4:2 | G4:4 B4:4', 12, 106)
+    st = line('G4:2 C5:2 D5:2 Eb5:2 | D5:6 Ab4:2 | Ab4:4 G4:2 F#4:2 | G4:8', 8, 112, .98)
+    tick = [(b*BAR+k*E8, pitch('G5')+(1 if k in (3, 7) else 0), 5, 62 if k % 2 else 78) for b in range(16) for k in range(8)]
+    return stalk('What I Signed', 84, slot, H, ('r.....r.n...r...', 'r.....r.....n.x.'), ('K.....k.S...k.h.', 'K.....k.S.....LM'), [(OBOE, 104, 58, ob), (STRINGS, 114, 70, st), (PIZZ, 62, 36, tick)], (3, 8, 11))
+def veyra_dark(slot=39):
+    """The Crown's Own Sword: Veyra. G minor, heavy boots: horns in half steps over a stamp."""
+    H = 'Gm Gm Gm Cm Gm Go Ab Gm  Gm Db Cm Gm Eb Cm Ab D'
+    h = line('G3:3 G3:1 Ab3:2 G3:2 | Bb3:3 A3:1 Ab3:4 | G3:3 G3:1 Ab3:2 B3:2 | C4:3 B3:1 G3:4 | D4:3 D4:1 Eb4:2 D4:2 | Db4:4 C4:2 B3:2 | C4:2 Ab3:2 G3:2 F#3:2 | G3:8', 0, 120)
+    h = h+[(a, k+12, l, v-10) for a, k, l, v in h if a >= 4*BAR]
+    st = line('D5:4 Eb5:3 D5:1 | Db5:4 Ab4:4 | C5:3 Db5:1 C5:2 B4:2 | G4:8 | G5:4 Ab5:3 G5:1 | F#5:4 Eb5:4 | D5:2 Eb5:2 C5:2 C#5:2 | D5:8', 8, 112, .98)
+    return stalk("The Crown's Own Sword", 88, slot, H, ('r...r...r.rrn...', 'r...r...r.r.n.x.'), ('K...S...K.KKS...', 'K...S...K.KKS.LL'), [(BRASS, 124, 60, h), (STRINGS, 114, 56, st)], (0, 7, 8, 15))
+def onslaught(title, bpm, slot, H, a, b_, c_, tail, lead=PULSE, second=BRASS, third=STRINGS, steps=None, down=True):
+    """A villain's battle: the figure and the drums by themselves (4 bars), the tune, a heavier answer in the horns, dread at half speed, and out."""
+    H = H.split(); assert len(H) == 32, len(H); s = Song(title, bpm, 32, slot); s.chords = H
+    A, Bn, C, Z = line(a, 4, 108), line(b_, 12, 120), line(c_, 20, 110, .98), line(tail, 28, 108)
+    leads = A+Z; under = [(x, k-12, l, v-6) for x, k, l, v in A] if down else [(x, k, l, v-10) for x, k, l, v in A]; bass, stab, harp, bell, choir = [], [], [], [], []
+    G = steps or ('rr.rr.nnrr.rr.xn', 'r.ror.nor.ror.xn', 'rr.rnr.rrr.rnrx.', 'r..r..n.r..r.x.n', 'rrorrnorrrorrxon')
+    for b, c in enumerate(H):
+        T = b*BAR; r, t, f = tones(c); sec = 0 if b < 4 else (b-4)//8+1
+        bass += gallop(b, near(r, 26), G[sec], 122)
+        if sec in (1, 4): stab += [(T+6*k, near(t, 55), 9, 88) for k in (0, 3, 6, 10, 13)]
+        elif sec == 2: stab += [(T+6*k, near(r+(1 if k == 12 else 0), 50), 7, 84) for k in range(0, 16, 2)]
+        else: stab.append((T, near(t, 53), BAR-3, 74))
+        if sec in (0, 3): choir += [(T, near(f, 57), BAR-3, 84), (T, near(t, 52), BAR-3, 78)]
+        if sec == 3: harp += [(T+6*k, near((r, t, f, r+6)[k % 4], (62, 65, 68, 71)[k % 4]), 5, 74 if k % 4 == 0 else 54) for k in range(16)]
+        if b in (0, 2, 20, 22, 24, 26, 28): bell += [(T, near(r, 80), 12, 92), (T+48, near(r+6, 80), 12, 78)]
+    drums = beat(['KK.KK.K.KK.KK.K.']*3+['K.K.S.S.LLMMTTSS'])
+    run, fill = ['KhSKKhSKKhSKKhSS', 'KKShKKShKKShKSKS'], 'KKSSLLLLMMMMTTSS'
+    for x in (4, 12): drums += beat([run[(k+(x == 12)) % 2] if k != 7 else fill for k in range(8)], x)+[(x*BAR, 49, 48, 120)]
+    drums += beat(['K..K..K.S..K....', 'K..K..K.S..K.LK.']*3+['K..K..K.S..K....', fill], 20)+[(20*BAR, 49, 48, 118)]+beat([run[0], run[1], run[0], fill], 28)+[(28*BAR, 49, 48, 118)]
+    for q in ((lead, 70 if lead == PULSE else 108, 64, leads), (STRINGS, 104, 52, under), (second, 122, 66, Bn), (third, 114, 60, C), (BASS, 106, 64, bass), (STRINGS, 68, 78, stab), (CHOIR, 82, 60, choir), (HARP, 56, 90, harp), (BELL, 62, 40, bell), (DRUMS, 92, 64, drums)): s.part(*q)
+    s.tune = leads+Bn+C; return s
+def vaelen_battle(slot=47):
+    """No Room for You: Vaelen fights, F minor."""
+    return onslaught('No Room for You', 146, slot, 'Fm Fm Gb C  Fm Db Gb Fm Fm Bo Gb C  Fm Fm Fm Bo Fm Fm Gb C  Fm Fm Gb C Fm Bo Bbm C  Fm Gb Fm C',
+        'C5:1 F5:1 G5:1 Ab5:2 G5:1 Gb5:1 F5:1 | E5:3 F5:1 Db5:4 | C5:1 Db5:1 C5:1 B4:3 C5:2 | Ab5:2 G5:1 Gb5:1 F5:4 | F5:1 Gb5:1 F5:1 Ab5:3 Bb5:2 | B5:3 Bb5:1 Ab5:2 F5:2 | Gb5:2 F5:2 E5:2 Db5:2 | C5:4 E5:4',
+        'F4:2 F4:1 Gb4:3 F4:2 | Ab4:3 G4:3 Gb4:2 | F4:2 F4:1 Gb4:3 Ab4:2 | B4:4 Bb4:4 | C5:2 C5:1 Db5:3 C5:2 | Eb5:3 D5:3 Db5:2 | C5:2 B4:2 Bb4:2 Ab4:2 | G4:4 C5:4',
+        'C5:2 F5:2 G5:2 Ab5:2 | G5:6 Db5:2 | Db5:4 C5:2 B4:2 | C5:8 | Ab5:4 G5:2 Gb5:2 | F5:4 D5:4 | Bb5:4 Ab5:2 G5:2 | E5:8', 'r:8 | r:4 B4:1 C5:1 Gb5:2 | r:8 | C5:1 Db5:1 E5:1 F5:1 G5:4')
+def maelis_battle(slot=48):
+    """Nobody Else Can Know: Maelis fights, C minor, quick and close, like a knife; Vaelen's tune is behind her in the middle."""
+    return onslaught('Nobody Else Can Know', 152, slot, 'Cm Cm Db G  Cm Fm Cm G Cm Cm Fm G  Cm Cm G G Db Cm G G  Cm Cm Db G Cm F#o Db G  Cm Db Cm G',
+        'C5:1 Db5:1 C5:1 G5:3 F#5:1 G5:1 | Ab5:2 G5:1 F#5:1 F5:2 D5:2 | Eb5:1 F5:1 F#5:3 F5:1 Eb5:2 | D5:4 B4:4 | C5:1 Db5:1 C5:1 G5:3 Ab5:2 | Bb5:2 B5:1 C6:3 B5:2 | Ab5:2 G5:2 F#5:2 F5:2 | D5:4 G5:4',
+        'G4:3 Ab4:3 G4:2 | Gb4:3 F4:3 Eb4:2 | D4:3 Eb4:3 F#4:2 | G4:8 | C5:3 Db5:3 C5:2 | B4:3 Bb4:3 Ab4:2 | G4:2 Ab4:2 B4:2 D5:2 | G4:8',
+        'G4:2 C5:2 D5:2 Eb5:2 | D5:6 Ab4:2 | Ab4:4 G4:2 F#4:2 | G4:8 | C5:4 Eb5:4 | F#5:6 F5:2 | Eb5:4 Db5:4 | B4:8', 'r:8 | r:4 F#5:1 G5:1 Db5:2 | r:8 | G4:1 Ab4:1 B4:1 D5:1 G5:4', lead=OBOE, steps=('r.rn..r.r.rn..x.', 'r.on.orr.on.orxn', 'rnrrnrrrrnrrnrrx', 'r.....r.n...r.x.', 'r.on.orr.on.orxn'))
+def veyra_battle_dark(slot=49):
+    """You Will Have to Go Through Me: Veyra fights, G minor, heavy: horns first."""
+    return onslaught('You Will Have to Go Through Me', 140, slot, 'Gm Gm Ab D  Gm Go Gm Cm Gm Cm Ab Gm  Gm Ab Eb D Gm Gm Cm D  Gm Db Cm Gm Eb Cm Ab D  Gm Ab Gm D',
+        'G4:2 G4:1 Ab4:1 G4:2 D5:2 | Db5:3 C5:1 B4:2 G4:2 | G4:2 G4:1 Ab4:1 B4:2 D5:2 | Eb5:3 D5:1 C5:4 | D5:2 D5:1 Eb5:1 D5:2 G5:2 | F#5:3 F5:1 Eb5:2 Db5:2 | C5:2 B4:2 Ab4:2 F#4:2 | G4:8',
+        'D5:3 Eb5:3 D5:2 | Ab5:3 G5:3 F5:2 | Eb5:3 D5:3 Db5:2 | C5:4 F#5:4 | G5:3 Ab5:3 G5:2 | Bb5:3 A5:3 Ab5:2 | G5:2 F#5:2 Eb5:2 C5:2 | D5:8',
+        'D5:4 Eb5:3 D5:1 | Db5:4 Ab4:4 | C5:3 Db5:1 C5:2 B4:2 | G4:8 | G5:4 Ab5:3 G5:1 | F#5:4 Eb5:4 | D5:4 C#5:4 | D5:8', 'r:8 | r:4 Ab5:1 G5:1 Db5:2 | r:8 | D5:1 Eb5:1 F#5:1 A5:1 D6:4', lead=BRASS, second=HORN, down=False)
+def ash_jenna_battle(slot=50):
+    """What the Fire Left: Ash Jenna. E minor. The bars at half speed begin as a hopeful tune in the major and go bad by the fourth. Her own tune, not a copy of Jenna's from the original games."""
+    return onslaught('What the Fire Left', 150, slot, 'Em Em F B  Em F Em Em Em F Em B  Em Em F B Em Em F B  E E A Em E Em F B  Em F Em B',
+        'E5:1 G5:1 B5:2 A#5:1 B5:1 G5:2 | F5:3 E5:1 C5:4 | E5:1 G5:1 B5:2 C6:1 B5:1 A#5:2 | B5:6 r:2 | D6:2 C6:1 B5:1 A#5:2 G5:2 | F5:2 G5:1 F5:1 E5:4 | G5:2 F#5:2 F5:2 D#5:2 | B4:4 F#5:4',
+        'B4:3 C5:3 B4:2 | E5:3 D#5:3 B4:2 | F5:3 E5:3 C5:2 | B4:8 | G5:3 A5:3 A#5:2 | B5:3 A#5:3 G5:2 | F5:2 E5:2 C5:2 A#4:2 | B4:8',
+        'B4:2 E5:3 F#5:3 | G#5:4 E5:4 | A5:3 G#5:1 F#5:4 | G5:8 | B4:2 E5:3 F#5:3 | G5:4 D#5:4 | F5:4 E5:4 | D#5:8', 'r:8 | r:4 F5:1 E5:1 C5:2 | r:8 | B4:1 C5:1 D#5:1 F#5:1 B5:4', third=FLUTE)
+def kegare_battle(slot=51):
+    """Still Water: Kegare. A minor, cold and exact: flute and bells where the others have horns."""
+    return onslaught('Still Water', 136, slot, 'Am Am Bb E  Am Am B Am F Am Bb E  Am Am Bb E F E Dm E  Am Am B E Am Bb F E  Am Bb Am E',
+        'A4:2 E5:2 F5:1 E5:3 | D#5:2 E5:2 C5:4 | B4:1 C5:1 D#5:3 C5:1 B4:2 | A4:6 r:2 | A5:2 G#5:2 F5:4 | E5:2 D#5:2 C5:4 | Bb4:2 C5:2 D5:2 F5:2 | E5:4 G#5:4',
+        'E5:4 F5:4 | D#5:4 E5:4 | C5:3 Bb4:3 A4:2 | G#4:8 | A5:4 Bb5:4 | G#5:4 A5:4 | F5:3 E5:3 D5:2 | E5:8',
+        'E5:6 F5:2 | E5:8 | D#5:6 E5:2 | B4:8 | C5:4 E5:4 | F5:4 Bb5:4 | A5:4 G#5:4 | E5:8', 'r:8 | r:4 Bb5:1 A5:1 F5:2 | r:8 | E5:1 F5:1 G#5:1 B5:1 E6:4', lead=FLUTE, second=STRINGS, third=PAN, steps=('r...r.n.r...r.x.', 'r.ro.rnor.ro.rxo', 'r.r.n.r.r.r.n.x.', 'r.....n.r.....x.', 'r.ro.rnor.ro.rxo'), down=False)
+def jezera_battle(slot=52):
+    """Bow First: Jezera. D minor, a strut: a fanfare for herself, and in the middle she laughs at you."""
+    return onslaught('Bow First', 124, slot, 'Dm Dm Eb A  Dm Eb Dm Dm Bb Dm Gm A  Dm Dm Gm A F Bb Eb Dm  Dm Dm Eb A Gm Gm A A  Dm Eb Dm A',
+        'D5:3 D5:1 F5:2 E5:2 | Eb5:3 D5:1 C#5:4 | D5:3 D5:1 A5:2 G#5:2 | A5:6 r:2 | Bb5:3 A5:1 G#5:2 A5:2 | F5:3 E5:1 Eb5:2 D5:2 | G5:2 F5:2 E5:2 Eb5:2 | D5:4 C#5:4',
+        'A4:1 D5:1 F5:1 A5:3 G#5:2 | A5:3 F5:1 D5:4 | Bb4:1 D5:1 G5:1 Bb5:3 A5:2 | G#5:4 A5:4 | C6:3 Bb5:1 A5:4 | Bb5:3 A5:1 G5:4 | F5:2 E5:2 Eb5:2 C#5:2 | D5:8',
+        'A5:2 r:1 G#5:1 A5:2 r:2 | F5:2 r:1 E5:1 F5:2 r:2 | D5:2 Eb5:2 F5:2 G#5:2 | A5:8 | Bb5:2 r:1 A5:1 Bb5:2 r:2 | G5:2 r:1 F#5:1 G5:2 r:2 | E5:2 F5:2 G5:2 C#6:2 | D6:4 C#6:4', 'r:8 | r:4 G#5:1 A5:1 Eb5:2 | r:8 | A4:1 C#5:1 E5:1 G5:1 A5:4',
+        lead=HORN, second=PULSE2, third=OBOE, steps=('r..r..o.r..r.no.', 'r..r.oo.r..rnoo.', 'r..ro.o.r.nro.o.', 'r..r..n.r..r..x.', 'r..r.oo.r..rnoo.'))
 PIECES = {'overworld': overworld, 'port_veylan': port_veylan, 'eldermere': eldermere, 'eldermere_helped': eldermere_helped, 'caer_vareth': caer_vareth,
           'battle': battle, 'boss': boss, 'veyra': veyra, 'veyra_battle': veyra_battle}
-READY = {f.__name__: f for f in (vaelen, vaelen_battle, maelis, maelis_battle)}      # approved by the author; each goes in with its first scene
+DRAFTS = {f.__name__: f for f in (vaelen, vaelen_battle, maelis, maelis_battle, veyra_dark, veyra_battle_dark, ash_jenna_battle, kegare_battle, jezera_battle)}      # waiting for the author
 def install():
     from compose_umbral_rift import ROOT
     for n in PIECES:                         # only what the author has approved; each has its slot in song_table.s and songs.h
