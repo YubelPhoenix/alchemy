@@ -17,7 +17,7 @@
 07752	MsgTolbiShipWhereGoingSlay	{actor_name:1}, where are you\ngoing?{page_break}The creatures are\nattacking my men!\nHelp them!{end_wait}
 07754	MsgTolbiShipInteriorsMonstersFromTheDeepAreAttacking	The captain was right.{page_break}There are monsters\nin the water, and\nthey're coming aboard!{end_wait}
 07755	MsgTolbiShipInteriorsCurseThoseBeastsTheyGotOne	One of our rowers is down!\nWe can't lose any more men!{end_wait}
-07756	MsgTolbiShipInteriorsWeOarsmenMayBeStrongBut	I can pull an oar all day.{page_break}That doesn't mean\nI know how to fight\na thing like that!{end_wait}
+07756	MsgTolbiShipInteriorsWeOarsmenMayBeStrongBut	I can row all day.{page_break}That doesn't mean I know\nhow to fight one of those\nthings!{end_wait}
 07757	MsgTolbiShipInteriorsFightingOffTheMonstersIsYour	You're the fighters! Get\nthat monster off the ship\nbefore it reaches us!{end_wait}
 07758	MsgTolbiShipInteriorsFoulBeastIMayBeTrembling	{text_effect:4}My hands are shaking.\nI want to see it fall.{page_break}{text_effect:4}Go on, {actor_name:1}!{end_wait}
 07759	MsgTolbiShipInteriorsIfIWerentSoTiredId	After a full day rowing,\nI can barely lift my arms.{page_break}Otherwise I'd\nfight it myself.{end_wait}
@@ -38,7 +38,7 @@
 07774	MsgTolbiShipInteriorsWhaHeyYouThisIsNo	{text_effect:4}What are you doing talking\nto me? There's a monster\nbelowdecks!{end_wait}
 07775	MsgTolbiShipInteriorsAahIHaveToRowThis	{text_effect:4}I only agreed to row\nbecause you asked.{page_break}Now a sea monster is\ntrying to eat me!{end_wait}
 07776	MsgTolbiShipInteriorsHHeyIsaacShouldntYouBe	{text_effect:4}{actor_name:1}, could you hurry?\nIt's getting closer!{end_wait}
-07777	MsgTolbiShipInteriorsYaaahhhIImNotAfraidOf	{text_effect:4}I'm not afraid.{page_break}I'm just not a fighter\nright now.{page_break}I'm an oarsman.\nThere's a difference!{end_wait}
+07777	MsgTolbiShipInteriorsYaaahhhIImNotAfraidOf	{text_effect:4}I'm not scared!{page_break}I'm just not a fighter.{page_break}I'm an oarsman, all right?{end_wait}
 07778	MsgTolbiShipInteriorsTheOarsmenAreInDireStraights	{text_effect:4}The rowers are in trouble!\nHit that thing before it\ndrags someone away!{end_wait}
 07779	MsgTolbiShipInteriorsIICantDoThisFighting	{text_effect:4}I can't fight that. I was\nhired to row, not die\ntrying to protect a ship!{end_wait}
 07780	MsgTolbiShipInteriorsIDontCareWhatHappensNow	{text_effect:4}When we reach land, I'm\nnever touching an oar\nagain.{end_wait}
@@ -49,6 +49,6 @@
 07785	MsgTolbiShipInteriorsImSoOutOfMyWits	I'm so frightened I can't\neven feel my hands. They're\nstill gripping the oar.{end_wait}
 07786	MsgTolbiShipInteriorsTheseSeaMonstersLookAwfullyStrong	I'd rather spend the rest\nof the day rowing than face\none of those creatures.{end_wait}
 07787	MsgTolbiShipInteriorsPleaseOhPleaseLetMeMake	Just let us reach the\nshore. I'll never ask for\nanother voyage.{end_wait}
-07788	MsgTolbiShipInteriorsWhyDidSeaMonstersHaveTo	I waited years to\ntake this trip.{page_break}Why did the monsters\nhave to come on\nmy first crossing?{end_wait}
+07788	MsgTolbiShipInteriorsWhyDidSeaMonstersHaveTo	I waited years to take\nthis trip.{page_break}Why did the monsters have\nto show up now?{end_wait}
 07789	MsgTolbiShipInteriorsIdRatherBeEatenByA	I said rowing\nwould kill me.{page_break}Now I think the monsters\nwill get there first.{end_wait}
 07790	MsgTolbiShipHeyAreYouOk	Hey! Are you hurt? Can you\nstand?{end_wait}

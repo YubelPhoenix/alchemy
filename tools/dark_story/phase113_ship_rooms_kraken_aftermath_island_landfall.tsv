@@ -1,7 +1,7 @@
 # Karagol ship cabins 079xx-080xx: Kraken aftermath, crew injuries, lost course, island landing, passenger disputes and Tolbi arrival.
 07900	MsgTolbiShipIfThoseMonstersComeBack	If those creatures come\nback, give them another\nfight they won't forget!{end_wait}
-07901	MsgTolbiShipBoatsRockingMuchImCertain	The ship won't\nstop rocking.{page_break}I can't tell if the\nmonsters are gone or\nwaiting beneath us.{end_wait}
-07902	MsgTolbiShipHadIdeaThereWereMany	I had no idea there\nwere so many creatures\nin the Karagol.{page_break}Who could have warned us?{end_wait}
+07901	MsgTolbiShipBoatsRockingMuchImCertain	The ship won't stop\nrocking.{page_break}Are the monsters gone, or\nare they right under us?{end_wait}
+07902	MsgTolbiShipHadIdeaThereWereMany	I had no idea there were so\nmany monsters in the\nKaragol.{page_break}Somebody should have\ntold us!{end_wait}
 07903	MsgTolbiShipWereSurroundedByMonstersStill	No land in sight, and more\nmonsters in the water. How\nmuch farther can we go?{end_wait}
 07904	MsgTolbiShipInteriorsIWonderIfTheyllMakeUs	Will they put us\nback on the oars once\nthe fighting stops?{page_break}I can barely move my hands.{end_wait}
 07923	MsgTolbiShipInteriorsIDontThinkAnyoneWillBe	After what happened,{page_break}I doubt any rower will\nagree to cross the\nKaragol again soon.{end_wait}
@@ -22,11 +22,11 @@
 07981	MsgTolbiShipShipWentOff	We've drifted off course.\nThe captain brought us here\nto check our position.{end_wait}
 07987	MsgTolbiShipInteriorsIveBeenSailingForManyYears	I've sailed these waters\nfor years. I don't remember\nan island like this.{end_wait}
 07988	MsgTolbiShipInteriorsWowIHaveABlisterOn	I hit that drum until\nmy hand blistered.{page_break}I hope nobody asks\nfor another song.{end_wait}
-07989	MsgTolbiShipInteriorsIWonderIfItsOkayTo	Are we safe leaving\nthe ship in this cove?{page_break}The water is still\nmoving strangely.{end_wait}
+07989	MsgTolbiShipInteriorsIWonderIfItsOkayTo	Is it safe to leave the\nship here?{page_break}The water still looks\nstrange to me.{end_wait}
 07990	MsgTolbiShipInteriorsStoppingAgainAndAgainLikeThis	Stopping every few hours is\nworse than rowing all day.\nI can't get a rhythm going.{end_wait}
-07991	MsgTolbiShipInteriorsLetsSeeIslandsInTheKaragol	There are islands\nin the Karagol,{page_break}but I can't place this\none on any map I've seen.{end_wait}
+07991	MsgTolbiShipInteriorsLetsSeeIslandsInTheKaragol	I know most of the islands\nin the Karagol.{page_break}I've never seen this one on\na map.{end_wait}
 07992	MsgTolbiShipInteriorsWhenWereRowingWeCanJust	I ought to be glad we're\nresting. Instead, sitting\nstill makes me nervous.{end_wait}
-07993	MsgTolbiShipInteriorsItsCrazyToHaveInexperiencedPassengers	We put people who've never\nheld an oar at the benches.{page_break}We were lucky\nto get this far.{end_wait}
+07993	MsgTolbiShipInteriorsItsCrazyToHaveInexperiencedPassengers	Half the people rowing had\nnever held an oar before.{page_break}We're lucky we got\nthis far.{end_wait}
 07994	MsgTolbiShipInteriorsItWasHardForMeAll	I worked the whole crossing\nwithout a break. Now I can\nbarely straighten my back.{end_wait}
 07995	MsgTolbiShipInteriorsISureHopeAnotherMonsterDoesnt	What if those creatures\nfollowed us here? I'd\nrather stay near the crew.{end_wait}
 07996	MsgTolbiShipInteriorsLooksLikeImGoingToHave	My arms will be sore for\ndays. I haven't worked that\nhard since I was young.{end_wait}
@@ -45,7 +45,7 @@
 08009	MsgTolbiShipInteriorsWhatToDoImWorriedAbout	I don't want the passengers\nhurt, but we can't keep\nthem locked below forever.{end_wait}
 08010	MsgTolbiShipInteriorsButWhyShouldWeStayOnboard	There's land a few steps\naway. Why shouldn't we be\nallowed to go there?{end_wait}
 08011	MsgTolbiShipInteriorsImSickOfThisShipIm	I've had enough of this\nship. I'll take my chances\non the shore.{end_wait}
-08012	MsgTolbiShipInteriorsLandMonstersICanHandleSea	I can fight things\nthat walk on land.{page_break}The creatures in that\nwater were another matter.{end_wait}
+08012	MsgTolbiShipInteriorsLandMonstersICanHandleSea	I can fight anything that\nwalks.{page_break}Things that come out of the\nwater are different.{end_wait}
 08013	MsgTolbiShipInteriorsIveBeenWobblingOnThisBoat	I've been at sea so long I\nkeep swaying even when I\nstand still.{end_wait}
 08014	MsgTolbiShipInteriorsGoAheadTryAndStopMe	Try and stop me! I'm going\nashore whether the captain\nlikes it or not!{end_wait}
 08015	MsgTolbiShipInteriorsJustDontMakeMeFaceThat	I don't care what lives on\nthat island. I don't want\nto see another Kraken.{end_wait}
@@ -56,11 +56,11 @@
 08038	MsgTolbiShipInteriorsWereLookingIntoTheShipsPosition	The crew is checking\nthe ship's position.{page_break}We'll have an answer\nas soon as we can.{end_wait}
 08039	MsgTolbiShipInteriorsImReallySurprisedThatThereIs	I've crossed the Karagol\nmany times and never knew\nthis island existed.{end_wait}
 08040	MsgTolbiShipInteriorsTheWindsDirectionAndTheHigh	Look at the wind and the\nsea. We must be getting\nclose to Tolbi.{end_wait}
-08056	MsgTolbiShipSorryEveryoneButWeNeed	We need to switch the left\nand right rowing teams.{page_break}The uneven strokes\npulled us off course.{end_wait}
-08059	MsgTolbiShipImSpreadingGoodwillWhereverTravel	I try to spread\ngoodwill wherever I go.{page_break}It doesn't always\nmake the road easier.{end_wait}
+08056	MsgTolbiShipSorryEveryoneButWeNeed	We need to switch the\nrowers on the left and the\nright.{page_break}One side's pulling harder.\nThat's why we're off\ncourse.{end_wait}
+08059	MsgTolbiShipImSpreadingGoodwillWhereverTravel	I try to be nice to\neveryone I meet.{page_break}Not everyone's nice back.{end_wait}
 08060	MsgTolbiShipInteriorsEvenThoughImOpposedToViolence	I dislike fighting, yet I'm\neager to see Colosso. I\nknow that sounds strange.{end_wait}
 08061	MsgTolbiShipShipsCrewReadyForAnything	The crew can handle\nwhatever comes. I'll be\nhere cheering them on.{page_break}Someone else can row.{end_wait}
-08062	MsgTolbiShipInteriorsICantRowButIAm	I can't help at an oar,{page_break}but I can at least\nhope this ship gets\neveryone safely home.{end_wait}
+08062	MsgTolbiShipInteriorsICantRowButIAm	I'm no good on an oar.{page_break}I just hope this ship gets\neverybody home.{end_wait}
 08063	MsgTolbiShipShipsCrewReadyAnything	The sailors know their\nwork. I'll stand with them.{page_break}Just don't ask me\nto take an oar.{end_wait}
 08064	MsgTolbiShipInteriorsIsThisCruelOrdealPartOf	Was this terrible voyage\nsome test meant for me? I\nhope I've passed it.{end_wait}
 08065	MsgTolbiShipGoodShipHasArrivedSafely	We reached the shore alive.\nAfter everything, that is\nworth celebrating.{end_wait}

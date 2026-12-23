@@ -83,7 +83,7 @@
 08704	MsgTolbiTodayIsABigDayFor	Today is a big day for\nus scalpers. Right,\nbuddy?{end_wait}
 09053	MsgTolbiWellThisYearsColossoHasEnded	Colosso's over\nfor this year.{page_break}Come back next year!\nWe'll be ready.{end_wait}
 09054	MsgTolbiItsBackToOurNormalQuiet	The streets are quiet\nwith Colosso over.{page_break}Funny. I already\nmiss the noise.{end_wait}
-09055	MsgTolbiFinalsWerent	The crowd was ruthless.\nYou fought in the finals,\ndidn't you?{end_now}
+09055	MsgTolbiFinalsWerent	That crowd was mean. You\nfought in the finals,\ndidn't you?{end_now}
 09056	message	I was moved by how\ndetermined you were, for\nsuch a small fighter.{end_wait}
 09057	message	You weren't? You look\njust like that warrior.{end_wait}
 09058	MsgTolbiWithAllThoseRevelersGoneThe	The crowds are gone.\nNow the streets\nfeel enormous.{page_break}I liked the festival.\nBut I like the quiet,\ntoo.{end_wait}
@@ -101,6 +101,6 @@
 09071	MsgTolbiHmmSinceColossoEndedSoDramatically	Since Colosso ended so\ndramatically, the Lucky\nGuess goes to...{page_break}Dang. A little more luck\nand I'd be rich.{end_wait}
 09072	MsgTolbiTheCalmAfterTheStormIs	The quiet after\nColosso is nice.\nI miss the crowds.{end_wait}
 09073	MsgTolbiMainStreetTolbi	Tolbi's main street\nis so wide open!{end_wait}
-09074	MsgTolbiBrotherMeanDuring	My brother lost his temper\nwith me at the festival.\nI hardly knew him then.{end_wait}
+09074	MsgTolbiBrotherMeanDuring	My brother yelled at me at\nthe festival. He's never\nlike that.{end_wait}
 09075	MsgTolbiEveryYearITryToSell	Every year I try to sell\neverything and fail.{page_break}How do I carry all this\nhome in the rain?{end_wait}
 09076	MsgTolbiHowCanWeGetHomeIf	How can we get home if\nsea monsters block the\ncrossing?{end_wait}

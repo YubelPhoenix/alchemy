@@ -1,7 +1,7 @@
 # Tolbi interiors, pre-festival: inns, households, staff, Colosso visitors, missing Babi rumors, optional conversations and inn sign.
 08122	MsgTolbiInteriorsTolbiIsPackedWithTouristsDuring	During Colosso, every\nbed in Tolbi is taken.{page_break}I put spare mattresses\non the floor and started\ncharging for them.{end_wait}
 08123	MsgTolbiWantStay	Would you like to stay\nhere?{end_now}
-08126	MsgTolbiInteriorsICouldntSleepAtAllLast	The fellow beside\nme snored all night.{page_break}I came to see Colosso,\nnot spend it half asleep.{end_wait}
+08126	MsgTolbiInteriorsICouldntSleepAtAllLast	The man next to me snored\nall night.{page_break}I'm going to fall asleep at\nColosso!{end_wait}
 08127	MsgTolbiInteriorsTheCrowdsAtTheColosseumMade	The colosseum was\nso crowded I could\nhardly breathe.{page_break}I came back before\nthe trials ended.{end_wait}
 08128	MsgTolbiInteriorsOnceColossoStartsWereGoingTo	Once Colosso starts,\nwe'll barely have time\nto count our money.{page_break}I love this time of year.{end_wait}
 08129	MsgTolbiInteriorsItsTooLateToStartLooking	You won't find a room now.\nThe finalists stay at\nBabi's Palace, and the rest{page_break}of us fill every bed in\ntown.{end_wait}
@@ -12,7 +12,7 @@
 08134	MsgTolbiInteriorsIReallyWantToSeeColosso	I'd love to see\nColosso, but the\ncrowds are too much.{page_break}I'll try to make\nit to the finals.{end_wait}
 08135	MsgTolbiInteriorsWahhhIWantToSeeColosso	I want to go to Colosso!\nEveryone else gets to go!{end_wait}
 08136	MsgTolbiInteriorsIWasStubbornISaidIm	I told everyone I wouldn't\nbother with the trials. Now\nI wish I'd gone.{end_wait}
-08137	MsgTolbiInteriorsIKeepOnCryingButDaddy	I keep asking Dad to\ntake me to Colosso. He\nkeeps saying tomorrow.{page_break}Tomorrow never comes!{end_wait}
+08137	MsgTolbiInteriorsIKeepOnCryingButDaddy	I keep asking Dad to take\nme to Colosso. He always\nsays tomorrow.{page_break}He said that\nyesterday, too!{end_wait}
 08138	MsgTolbiInteriorsIWonderIfTheyReallyCant	If Babi is really missing,\nwill Colosso even go on?\nNobody seems to know.{end_wait}
 08139	MsgTolbiInteriorsBabiWasntAtColossoAccordingTo	People at the arena say\nBabi never showed up.{page_break}He never misses\nhis own festival.{end_wait}
 08140	MsgTolbiInteriorsItsStrangeThatBabisSoldiersAre	There are soldiers all over\nTolbi looking for someone.{page_break}I think they're\nsearching for Babi.{end_wait}
@@ -32,14 +32,14 @@
 08157	MsgTolbiInteriorsWereSoBusyRunningTheInn	We run the inn\nwhile everyone else\ngoes to Colosso.{page_break}I wish I could\nsee one match.{end_wait}
 08158	MsgTolbiInteriorsATourGroupCameFromKalay	A group from Kalay\nbooked two rooms.{page_break}There are so many\nof them I don't know\nwhere they all sleep.{end_wait}
 08159	MsgTolbiInteriorsWeArentGoingToGetTo	We start cooking\nbefore sunrise and\nfinish after dark.{page_break}Not much chance\nof seeing Colosso.{end_wait}
-08160	MsgTolbiInteriorsImNotVeryInterestedInColosso	I know people love Colosso,{page_break}but I don't care\nto watch anyone get\nhurt for applause.{end_wait}
-08161	MsgTolbiInteriorsOhNoWeBarelyMadeIt	We crossed the Karagol only\nto find the arena full.{page_break}What did we come\nall this way for?{end_wait}
+08160	MsgTolbiInteriorsImNotVeryInterestedInColosso	I know everyone loves\nColosso.{page_break}I don't like watching\npeople get hurt.{end_wait}
+08161	MsgTolbiInteriorsOhNoWeBarelyMadeIt	We came all the way across\nthe Karagol, and the\narena's full.{page_break}Now what do we do?{end_wait}
 08162	MsgTolbiInteriorsIfWedGottenHereJustA	If we'd arrived\nyesterday, we might\nhave made the trials.{page_break}Now all we can do is watch.{end_wait}
-08163	MsgTolbiInteriorsTheTourGroupIsFeelingCramped	The Kalay group is\ncrowded together like\nfish in a barrel.{page_break}We need more\nrooms next year.{end_wait}
+08163	MsgTolbiInteriorsTheTourGroupIsFeelingCramped	There are so many people\nfrom Kalay in one room.{page_break}We need more rooms\nnext year.{end_wait}
 08164	MsgTolbiInteriorsWeCantHandleTooManyMore	Another tour group? We\nhaven't got room for the\nguests we already have.{end_wait}
 08165	MsgTolbiInteriorsImGoingToGoToThe	I'm seeing the finals, even\nif I have to stand outside\nand listen!{end_wait}
 08166	MsgTolbiInteriorsThereArentEnoughBedsForThe	The Kalay visitors haven't\nenough beds. I hope they\nbrought blankets.{end_wait}
-08167	MsgTolbiInteriorsTheInnkeeperToldMeToCook	They want a feast\nfor every tourist.{page_break}I'm having trouble cooking\nenough stew for supper.{end_wait}
+08167	MsgTolbiInteriorsTheInnkeeperToldMeToCook	They want a feast for every\ntourist.{page_break}I can barely make enough\nstew for supper.{end_wait}
 08168	MsgTolbiInteriorsIHaveAHeadacheJustThinking	Just looking at the guest\nlist gives me a headache.\nWhere will everyone sleep?{end_wait}
 08169	MsgTolbiInteriorsEvenThoughICantEnterColosso	I didn't make the trials,\nbut I didn't come all this\nway to sit in my room.{page_break}I'll watch what I can.{end_wait}
 08170	MsgTolbiInteriorsIfWeCouldHaveEnteredColosso	We'd have won Colosso if\nthey'd let us compete.{page_break}That's what I tell\nmyself, anyway.{end_wait}

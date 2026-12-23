@@ -15588,7 +15588,7 @@ msgstr ""
 
 msgctxt "MsgTolbiSpringReadTheSignIfYaDont"
 msgid "03601"
-msgstr "Read the rules first.\nDon't wager coins you\nneed for the road.{end_wait}"
+msgstr "Read the rules first. And\ndon't bet coins you need\nfor the road.{end_wait}"
 
 msgctxt "MsgTolbiYaDontEnough"
 msgid "03602"
@@ -15695,7 +15695,7 @@ msgstr ""
 
 msgctxt "MsgTolbiSpringSometimesPeopleWhoHaveNeverPlayed"
 msgid "03616"
-msgstr "New players sometimes win\nthe most. That does not\nmean their luck will last.{end_wait}"
+msgstr "Beginners win a lot, for\nsome reason. It never\nlasts, though.{end_wait}"
 
 msgctxt "MsgTolbiSpringThinkingWontHelpYouWinThis"
 msgid "03617"
@@ -15970,15 +15970,15 @@ msgstr "With my back turned,\nI can't see where the\ncoin will land.{end_wait}"
 
 msgctxt "MsgTolbiSpringWhyWontAnyoneGiveMeA"
 msgid "03663"
-msgstr "I keep asking for a\nLucky Medal. No one\nwill part with theirs.{end_wait}"
+msgstr "I keep asking people for a\nLucky Medal. Nobody wants\nto give me one.{end_wait}"
 
 msgctxt "MsgTolbiSpringThisIsALuckyMedalSo"
 msgid "03664"
-msgstr "A Lucky Medal should\nforgive a poor throw.\nThat's what I hope.{page_break}I could use a little\nluck for once.{end_wait}"
+msgstr "It's a Lucky Medal, so even\na bad throw should win,\nright?{page_break}I could really use\nsome luck.{end_wait}"
 
 msgctxt "MsgTolbiSpringHmmIWonderIfTheseKids"
 msgid "03665"
-msgstr "I hope those children\ndon't take the best prizes.{page_break}I shouldn't envy\nthem, but I do.{end_wait}"
+msgstr "I hope those kids don't get\nall the good prizes.{page_break}I know. I shouldn't be\njealous of kids.{end_wait}"
 
 msgctxt "MsgValeWake"
 msgid "03666"
@@ -38419,7 +38419,7 @@ msgstr "There are so\nmany passengers.{page_break}Can the crew even get all\nof 
 
 msgctxt "MsgTolbiShipDeckTheReplacementShipFromTolbiShould"
 msgid "07461"
-msgstr "The replacement ship\nfrom Tolbi should\nbe here by now.{page_break}I keep watching\nthe horizon.{end_wait}"
+msgstr "The other ship from Tolbi\nshould be here by now.{page_break}I keep looking for it.{end_wait}"
 
 msgctxt "MsgTolbiShipWonderCouldHaveHappened"
 msgid "07462"
@@ -38484,11 +38484,11 @@ msgstr "Surely there are fighters\namong the passengers.{page_break}We only need
 
 msgctxt "MsgTolbiShipInteriorsThisIsAChanceToMake"
 msgid "07475"
-msgstr "They're paying\nwell for guards.{page_break}A man could earn a decent\npurse on one crossing.{end_wait}"
+msgstr "They're paying well for\nguards.{page_break}That's a lot of money for\none crossing.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsSendingOutAShipWhenIts"
 msgid "07476"
-msgstr "There are things\nin that water.{page_break}Sending this ship\nout now feels like\nasking for trouble.{end_wait}"
+msgstr "There are monsters in that\nwater.{page_break}If we sail now, we're\nasking for trouble.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsIfWeDontSetSailNow"
 msgid "07477"
@@ -38620,7 +38620,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipDeckThereIsNothingToFearAs"
 msgid "07500"
-msgstr "As long as the anchor\ncharm is aboard, this\nship will be safe.{page_break}Or so the crew says.{end_wait}"
+msgstr "The captain has a lucky\nanchor charm. It keeps the\nship safe.{page_break}That's what the crew says,\nanyway.{end_wait}"
 
 msgctxt "message"
 msgid "07501"
@@ -38640,7 +38640,7 @@ msgstr "Look at the men belowdecks!{page_break}They pull the oars,\ndon't they? 
 
 msgctxt "MsgTolbiShipInteriorsYoureGoingToTolbiToSee"
 msgid "07505"
-msgstr "You're going\nto Colosso too?{page_break}I've seen festivals\nbefore, but they say\nnothing compares to Tolbi.{end_wait}"
+msgstr "You're going to\nColosso too?{page_break}I've been to other\nfestivals, but everyone\nsays this one's the best.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsMaybeIShouldJustForgetAbout"
 msgid "07506"
@@ -38846,7 +38846,7 @@ msgstr "We were finally\ngetting ready to\nleave, and now this.{page_break}I sho
 
 msgctxt "MsgTolbiShipDeckThoseThugsAreTooImpatientTrying"
 msgid "07542"
-msgstr "Those two are\nlosing patience.{page_break}It's one thing to\ncomplain and another\nto threaten sailors.{end_wait}"
+msgstr "Those two are getting mad.{page_break}Complaining is fine, but\nyou can't go around\nthreatening sailors.{end_wait}"
 
 msgctxt "MsgTolbiShipDeckHeeHeeIfWeCanGet"
 msgid "07543"
@@ -38871,7 +38871,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsEveryoneRowsInTimeWithThis"
 msgid "07546"
-msgstr "Hear the drum? Every\nstroke follows its beat.{page_break}Lose the rhythm and the\nwhole bench suffers.{end_wait}"
+msgstr "Hear the drum? You pull\nwhen it beats.{page_break}If you miss one, you mess\nup the whole bench.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsRowingIsAMansJob"
 msgid "07547"
@@ -38914,7 +38914,7 @@ msgstr "They say there's an\nisland in the Karagol.{page_break}I've never seen i
 
 msgctxt "MsgTolbiShipInteriorsFromTheSeaItLooksLike"
 msgid "07554"
-msgstr "From the water,\nthe coast near Silk\nRoad looks drowned.{page_break}I wouldn't try\nthat route now.{end_wait}"
+msgstr "You can see the coast near\nSilk Road from the ship.\nIt's all flooded.{page_break}I wouldn't go that way now.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsEnoughIsEnoughLetsSetOff"
 msgid "07555"
@@ -38943,11 +38943,11 @@ msgstr "We do our best to keep\nthe crossing smooth.{page_break}The passengers r
 
 msgctxt "MsgTolbiShipInteriorsYouveGotToSaveUpLots"
 msgid "07560"
-msgstr "Save part of your pay\nwhile you're young.{page_break}You won't be pulling\noars when you're old.{end_wait}"
+msgstr "Save some of your pay while\nyou're young.{page_break}You can't pull an oar when\nyou're old.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsIDontFeelLikeRowingAll"
 msgid "07561"
-msgstr "I don't like the feeling I\nhave about this crossing.{page_break}The water seems\nwrong today.{end_wait}"
+msgstr "I've got a bad feeling\nabout this trip.{page_break}The water looks strange\ntoday.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsSpendYourMoneyWhileYoureYoung"
 msgid "07562"
@@ -39324,7 +39324,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsIHadNoIdeaHeWas"
 msgid "07632"
-msgstr "I knew the captain\nwas careful.{page_break}I didn't know he\nbelieved that charm\ncould keep us safe.{end_wait}"
+msgstr "I knew the captain was\ncareful.{page_break}I didn't know he really\nbelieved in that charm.{end_wait}"
 
 msgctxt "MsgTolbiShipYouCameAskCaptainSet"
 msgid "07633"
@@ -39639,11 +39639,11 @@ msgstr ""
 
 msgctxt "MsgTolbiShipWeDontKnowMightHappen"
 msgid "07686"
-msgstr "We still have a\nlong crossing ahead.{page_break}Keep your eyes open. I\ndon't want any surprises.{end_wait}"
+msgstr "It's still a long way\nacross.{page_break}Keep your eyes open. I\ndon't want any surprises.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsAsLongAsWeHaveThe"
 msgid "07687"
-msgstr "The anchor charm is back.{page_break}Now even the captain\nhas stopped worrying.\nI wish I could.{end_wait}"
+msgstr "The anchor charm's back, so\nthe captain isn't worried\nanymore.{page_break}I wish I wasn't.{end_wait}"
 
 msgctxt "MsgTolbiShipNowWeHaveProtectShip"
 msgid "07688"
@@ -39682,7 +39682,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipDeckAreYouSeriousAboutSettingSail"
 msgid "07693"
-msgstr "You're really setting sail?{page_break}I heard a sailor say\nhe saw shapes moving\nbeneath the water.{end_wait}"
+msgstr "You're really setting sail?{page_break}A sailor told me he saw\nsomething big moving under\nthe water.{end_wait}"
 
 msgctxt "MsgTolbiShipDeckItProbablyWontMakeAnyDifference"
 msgid "07694"
@@ -39714,11 +39714,11 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsYouAllAgreedToHelpOf"
 msgid "07698"
-msgstr "You agreed to\nhelp the crew.{page_break}When they need more hands\non the oars, I expect\nyou to keep your word.{end_wait}"
+msgstr "You agreed to help\nthe crew.{page_break}If they need more people on\nthe oars, I expect you\nto help.{end_wait}"
 
 msgctxt "MsgTolbiShipTheseProudWarriorsNotGoing"
 msgid "07699"
-msgstr "Those fighters look\nproud of themselves.{page_break}Let's see how they\nlike pulling an oar.{end_wait}"
+msgstr "Those fighters look so\nproud of themselves.{page_break}Let's see how they like\nrowing.{end_wait}"
 
 msgctxt "message"
 msgid "07700"
@@ -39816,7 +39816,7 @@ msgstr "I'll keep watch here.\nHelp Kaja and the crew\nif the monsters return.{e
 
 msgctxt "MsgTolbiShipHiddenAnchorDiscovered"
 msgid "07716"
-msgstr "They keep looking at me.\nDo they know I hid\nthe anchor?{page_break}I never thought the sea\nwould turn against us.{end_wait}"
+msgstr "They keep looking at me. Do\nthey know I hid the anchor?{page_break}I didn't think there'd\nreally be monsters!{end_wait}"
 
 msgctxt "MsgTolbiShipLookoutCannotRow"
 msgid "07717"
@@ -39824,7 +39824,7 @@ msgstr "Some of the rowers\nare injured?{page_break}I can't leave my post.\nFind
 
 msgctxt "MsgTolbiShipSeaTooVast"
 msgid "07718"
-msgstr "I'm meant to watch\nthis entire sea.{page_break}How could I see every\ndanger in that water?{end_wait}"
+msgstr "I'm supposed to watch this\nwhole sea by myself.{page_break}How was I going to see that\ncoming?{end_wait}"
 
 msgctxt "MsgTolbiShipOurReplacementNeverArrivedBut"
 msgid "07719"
@@ -40035,7 +40035,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsWeOarsmenMayBeStrongBut"
 msgid "07756"
-msgstr "I can pull an oar all day.{page_break}That doesn't mean\nI know how to fight\na thing like that!{end_wait}"
+msgstr "I can row all day.{page_break}That doesn't mean I know\nhow to fight one of those\nthings!{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsFightingOffTheMonstersIsYour"
 msgid "07757"
@@ -40162,7 +40162,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsYaaahhhIImNotAfraidOf"
 msgid "07777"
-msgstr "{text_effect:4}I'm not afraid.{page_break}I'm just not a fighter\nright now.{page_break}I'm an oarsman.\nThere's a difference!{end_wait}"
+msgstr "{text_effect:4}I'm not scared!{page_break}I'm just not a fighter.{page_break}I'm an oarsman, all right?{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsTheOarsmenAreInDireStraights"
 msgid "07778"
@@ -40233,7 +40233,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsWhyDidSeaMonstersHaveTo"
 msgid "07788"
-msgstr "I waited years to\ntake this trip.{page_break}Why did the monsters\nhave to come on\nmy first crossing?{end_wait}"
+msgstr "I waited years to take\nthis trip.{page_break}Why did the monsters have\nto show up now?{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsIdRatherBeEatenByA"
 msgid "07789"
@@ -40464,7 +40464,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipPeopleAskingFrail"
 msgid "07825"
-msgstr "You looked past all\nthese strong young\nmen and chose me?{page_break}I can barely\nclimb the stairs!{end_now}"
+msgstr "You've got all these strong\nyoung men, and you\npicked me?{page_break}I can barely climb the\nstairs!{end_now}"
 
 msgctxt "message"
 msgid "07826"
@@ -40518,7 +40518,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsPleasePleaseImBeggingJustDont"
 msgid "07834"
-msgstr "Please pick someone\nelse. I'm begging you.{page_break}I'm not strong enough\nfor that bench!{end_wait}"
+msgstr "Please pick someone else.\nI'm begging you.{page_break}I'm not strong enough\nto row!{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsWhatsWithYouGoBotherThe"
 msgid "07835"
@@ -40536,7 +40536,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsWeHadEnoughTroubleJustGetting"
 msgid "07837"
-msgstr "We're already\nshort of rowers.{page_break}If one more man\nfalls, we'll have to\nfind someone aboard.{end_wait}"
+msgstr "We're already short of\nrowers.{page_break}If we lose one more, we'll\nhave to use a passenger.{end_wait}"
 
 msgctxt "MsgTolbiShipLooksLikeYouveBeenChosen"
 msgid "07838"
@@ -40582,7 +40582,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipIfYouveChosenOarsmanLets"
 msgid "07844"
-msgstr "You've chosen someone?{page_break}Good. Get him to the\nbenches before we\nlose any more time.{end_wait}"
+msgstr "You picked someone?{page_break}Good. Get him on an oar,\nquick, before we lose\nanyone else.{end_wait}"
 
 msgctxt "MsgTolbiShipYouveBeenChosenAsOarsman"
 msgid "07845"
@@ -40698,7 +40698,7 @@ msgstr "I keep watching the\nwater and feeling sick.{page_break}I don't know how
 
 msgctxt "MsgTolbiShipInteriorsWeKnewTheRisksWhenWe"
 msgid "07862"
-msgstr "We knew this could\nbe dangerous.{page_break}That doesn't make it\nany easier seeing a\ncrewman carried away.{end_wait}"
+msgstr "We knew this could be\ndangerous.{page_break}But I just watched them\ncarry one of the crew away.\nIt's awful.{end_wait}"
 
 msgctxt "MsgTolbiShipBack"
 msgid "07863"
@@ -40947,11 +40947,11 @@ msgstr ""
 
 msgctxt "MsgTolbiShipBoatsRockingMuchImCertain"
 msgid "07901"
-msgstr "The ship won't\nstop rocking.{page_break}I can't tell if the\nmonsters are gone or\nwaiting beneath us.{end_wait}"
+msgstr "The ship won't stop\nrocking.{page_break}Are the monsters gone, or\nare they right under us?{end_wait}"
 
 msgctxt "MsgTolbiShipHadIdeaThereWereMany"
 msgid "07902"
-msgstr "I had no idea there\nwere so many creatures\nin the Karagol.{page_break}Who could have warned us?{end_wait}"
+msgstr "I had no idea there were so\nmany monsters in the\nKaragol.{page_break}Somebody should have\ntold us!{end_wait}"
 
 msgctxt "MsgTolbiShipWereSurroundedByMonstersStill"
 msgid "07903"
@@ -41121,7 +41121,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsIsaacAndHisPalsWereSo"
 msgid "07932"
-msgstr "{actor_name:1} and his\nfriends faced that thing\nwithout turning back.{page_break}I'll remember that.{end_wait}"
+msgstr "{actor_name:1} and his friends\nfought that thing, and they\ndidn't run.{page_break}I won't forget that.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsIFeelBetterNowIWas"
 msgid "07933"
@@ -41164,7 +41164,7 @@ msgstr "You came all this way,\nand you're not going\nto Colosso?{page_break}Tha
 
 msgctxt "MsgTolbiShipDeckThisGroupThatCameOnOur"
 msgid "07939"
-msgstr "That last group of\npassengers made trouble{page_break}from the moment\nthey boarded.{end_wait}"
+msgstr "Those passengers were\ntrouble from the minute\nthey came aboard.{end_wait}"
 
 msgctxt "MsgTolbiShipDeckIWantSeanAndOuranosTo"
 msgid "07940"
@@ -41475,7 +41475,7 @@ msgstr "I hit that drum until\nmy hand blistered.{page_break}I hope nobody asks\
 
 msgctxt "MsgTolbiShipInteriorsIWonderIfItsOkayTo"
 msgid "07989"
-msgstr "Are we safe leaving\nthe ship in this cove?{page_break}The water is still\nmoving strangely.{end_wait}"
+msgstr "Is it safe to leave the\nship here?{page_break}The water still looks\nstrange to me.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsStoppingAgainAndAgainLikeThis"
 msgid "07990"
@@ -41486,7 +41486,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsLetsSeeIslandsInTheKaragol"
 msgid "07991"
-msgstr "There are islands\nin the Karagol,{page_break}but I can't place this\none on any map I've seen.{end_wait}"
+msgstr "I know most of the islands\nin the Karagol.{page_break}I've never seen this one on\na map.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsWhenWereRowingWeCanJust"
 msgid "07992"
@@ -41497,7 +41497,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsItsCrazyToHaveInexperiencedPassengers"
 msgid "07993"
-msgstr "We put people who've never\nheld an oar at the benches.{page_break}We were lucky\nto get this far.{end_wait}"
+msgstr "Half the people rowing had\nnever held an oar before.{page_break}We're lucky we got\nthis far.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsItWasHardForMeAll"
 msgid "07994"
@@ -41617,7 +41617,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsLandMonstersICanHandleSea"
 msgid "08012"
-msgstr "I can fight things\nthat walk on land.{page_break}The creatures in that\nwater were another matter.{end_wait}"
+msgstr "I can fight anything that\nwalks.{page_break}Things that come out of the\nwater are different.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsIveBeenWobblingOnThisBoat"
 msgid "08013"
@@ -41740,7 +41740,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipDeckIWantToBeASailor"
 msgid "08030"
-msgstr "Someday I'll read the\nwind and waves like Kaja.{page_break}Right now I can\nbarely stand on deck.{end_wait}"
+msgstr "Someday I'll know the wind\nand the waves like\nKaja does.{page_break}Right now I can barely\nstand up on deck.{end_wait}"
 
 msgctxt "MsgTolbiShipDeckIGiveUpWhatAreWe"
 msgid "08031"
@@ -41771,7 +41771,7 @@ msgstr "Stay alert. Monsters\ncould be hiding anywhere\naround here.{end_wait}"
 
 msgctxt "MsgTolbiShipIslandTreasures"
 msgid "08036"
-msgstr "Islands like this can\nhide all sorts of\ntreasures.{page_break}I wonder how many ships\nnever came back for them.{end_wait}"
+msgstr "Islands like this always\nhave treasure on them.{page_break}I wonder how many ships\ncame for it and never\ngot home.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsWeMayHaveTakenTheWrong"
 msgid "08037"
@@ -41903,7 +41903,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipSorryEveryoneButWeNeed"
 msgid "08056"
-msgstr "We need to switch the left\nand right rowing teams.{page_break}The uneven strokes\npulled us off course.{end_wait}"
+msgstr "We need to switch the\nrowers on the left and the\nright.{page_break}One side's pulling harder.\nThat's why we're off\ncourse.{end_wait}"
 
 msgctxt "message"
 msgid "08057"
@@ -41921,7 +41921,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipImSpreadingGoodwillWhereverTravel"
 msgid "08059"
-msgstr "I try to spread\ngoodwill wherever I go.{page_break}It doesn't always\nmake the road easier.{end_wait}"
+msgstr "I try to be nice to\neveryone I meet.{page_break}Not everyone's nice back.{end_wait}"
 
 msgctxt "MsgTolbiShipInteriorsEvenThoughImOpposedToViolence"
 msgid "08060"
@@ -41939,7 +41939,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipInteriorsICantRowButIAm"
 msgid "08062"
-msgstr "I can't help at an oar,{page_break}but I can at least\nhope this ship gets\neveryone safely home.{end_wait}"
+msgstr "I'm no good on an oar.{page_break}I just hope this ship gets\neverybody home.{end_wait}"
 
 msgctxt "MsgTolbiShipShipsCrewReadyAnything"
 msgid "08063"
@@ -42281,7 +42281,7 @@ msgstr ""
 
 msgctxt "MsgTolbiSpringILikePlayingLuckyDiceBut"
 msgid "08113"
-msgstr "Lucky Dice is fun, but\nmy pay won't stretch to\nanother round.{end_wait}"
+msgstr "Lucky Dice is fun, but I\ndon't get paid enough to\nplay again.{end_wait}"
 
 msgctxt "MsgTolbiTheStuffTheyreSellingAtThe"
 msgid "08114"
@@ -42358,7 +42358,7 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsICouldntSleepAtAllLast"
 msgid "08126"
-msgstr "The fellow beside\nme snored all night.{page_break}I came to see Colosso,\nnot spend it half asleep.{end_wait}"
+msgstr "The man next to me snored\nall night.{page_break}I'm going to fall asleep at\nColosso!{end_wait}"
 
 msgctxt "MsgTolbiInteriorsTheCrowdsAtTheColosseumMade"
 msgid "08127"
@@ -42423,7 +42423,7 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsIKeepOnCryingButDaddy"
 msgid "08137"
-msgstr "I keep asking Dad to\ntake me to Colosso. He\nkeeps saying tomorrow.{page_break}Tomorrow never comes!{end_wait}"
+msgstr "I keep asking Dad to take\nme to Colosso. He always\nsays tomorrow.{page_break}He said that\nyesterday, too!{end_wait}"
 
 msgctxt "MsgTolbiInteriorsIWonderIfTheyReallyCant"
 msgid "08138"
@@ -42554,11 +42554,11 @@ msgstr "We start cooking\nbefore sunrise and\nfinish after dark.{page_break}Not 
 
 msgctxt "MsgTolbiInteriorsImNotVeryInterestedInColosso"
 msgid "08160"
-msgstr "I know people love Colosso,{page_break}but I don't care\nto watch anyone get\nhurt for applause.{end_wait}"
+msgstr "I know everyone loves\nColosso.{page_break}I don't like watching\npeople get hurt.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsOhNoWeBarelyMadeIt"
 msgid "08161"
-msgstr "We crossed the Karagol only\nto find the arena full.{page_break}What did we come\nall this way for?{end_wait}"
+msgstr "We came all the way across\nthe Karagol, and the\narena's full.{page_break}Now what do we do?{end_wait}"
 
 msgctxt "MsgTolbiInteriorsIfWedGottenHereJustA"
 msgid "08162"
@@ -42566,7 +42566,7 @@ msgstr "If we'd arrived\nyesterday, we might\nhave made the trials.{page_break}N
 
 msgctxt "MsgTolbiInteriorsTheTourGroupIsFeelingCramped"
 msgid "08163"
-msgstr "The Kalay group is\ncrowded together like\nfish in a barrel.{page_break}We need more\nrooms next year.{end_wait}"
+msgstr "There are so many people\nfrom Kalay in one room.{page_break}We need more rooms\nnext year.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsWeCantHandleTooManyMore"
 msgid "08164"
@@ -42591,7 +42591,7 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsTheInnkeeperToldMeToCook"
 msgid "08167"
-msgstr "They want a feast\nfor every tourist.{page_break}I'm having trouble cooking\nenough stew for supper.{end_wait}"
+msgstr "They want a feast for every\ntourist.{page_break}I can barely make enough\nstew for supper.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsIHaveAHeadacheJustThinking"
 msgid "08168"
@@ -42955,7 +42955,7 @@ msgstr ""
 
 msgctxt "MsgBabiKradensJourneyWasMeantToRevive"
 msgid "08222"
-msgstr "Kraden was sent to\nrecover the lost art\nof Alchemy.{page_break}But why was it sealed?\nWe must learn that\nbefore it returns.{end_wait}"
+msgstr "Kraden was sent to learn\nabout Alchemy, so we could\nhave it back.{page_break}But why was it sealed in\nthe first place? We should\nfind that out first.{end_wait}"
 
 msgctxt "MsgBabiTheVenusRuinsAreTheRemnants"
 msgid "08223"
@@ -43260,7 +43260,7 @@ msgstr ""
 
 msgctxt "MsgBabiPalaceActorHasBeenStayingAsLord"
 msgid "08269"
-msgstr "{actor_name:7} came from\nLalivero, far south\nof here.{page_break}Babi calls her a guest.\nBut guards decide when\nshe may leave.{end_wait}"
+msgstr "{actor_name:7} is from Lalivero,\na long way south.{page_break}Babi calls her a guest, but\nshe can't leave unless the\nguards say so.{end_wait}"
 
 msgctxt "MsgBabiPalaceActorWasReveredAsAChild"
 msgid "08270"
@@ -43364,7 +43364,7 @@ msgstr "Lucky Guess makes the\nmatches more exciting.{page_break}People cheer fo
 
 msgctxt "MsgColosseumWantWinBigPutOn"
 msgid "08285"
-msgstr "I backed the fighter\nno one else wanted.{page_break}If he wins, I won't have\nto work for a month.{end_wait}"
+msgstr "I bet on the fighter nobody\nelse wanted.{page_break}If he wins, I won't have to\nwork for a month.{end_wait}"
 
 msgctxt "MsgColosseumDoKnowLuckyGuess"
 msgid "08286"
@@ -43426,7 +43426,7 @@ msgstr ""
 
 msgctxt "MsgColosseumEntranceEveryoneKeepsRiskingMoreAndMore"
 msgid "08294"
-msgstr "Everyone keeps\nraising the stakes.{page_break}If an unpopular\nfighter wins, someone\nwill make a fortune.{end_wait}"
+msgstr "Everyone keeps\nbetting more.{page_break}If somebody nobody likes\nwins, someone's going to\nbe rich.{end_wait}"
 
 msgctxt "MsgColosseumEntranceEveryYearIGoAfterA"
 msgid "08295"
@@ -43447,7 +43447,7 @@ msgstr ""
 
 msgctxt "MsgColosseumEntranceWatchingTheTrialsMakesMeReally"
 msgid "08298"
-msgstr "The trials are better\nthan I expected.{page_break}Those fighters make every\nobstacle look dangerous.{end_wait}"
+msgstr "The trials are better than\nI expected.{page_break}They make it look really\ndangerous.{end_wait}"
 
 msgctxt "MsgColosseumEntranceWatchingSuchProudSkilledWarriorsIn"
 msgid "08299"
@@ -43477,7 +43477,7 @@ msgstr ""
 
 msgctxt "MsgColosseumHavePerfectTechniquesLikeThose"
 msgid "08303"
-msgstr "That fighter\ncleared the trial.{page_break}It takes skill to get\nthis far, but the finals\nare another matter.{end_wait}"
+msgstr "He made it through!{page_break}You have to be good to get\nthis far, but the finals\nare a lot harder.{end_wait}"
 
 msgctxt "MsgColosseumEntranceEvenTheSmallerWarriorsCanWin"
 msgid "08304"
@@ -43485,7 +43485,7 @@ msgstr "Don't count the\nsmaller fighters out.{page_break}A big man can still\nt
 
 msgctxt "MsgColosseumEntranceTheseTrialsAreBasedOnPersonal"
 msgid "08305"
-msgstr "Those trials test\nmore than muscle.{page_break}You can tell which fighters\nthink before they move.{end_wait}"
+msgstr "You need more than muscle\nin there.{page_break}You can tell which ones\nstop and think first.{end_wait}"
 
 msgctxt "MsgColosseumEntranceWhatFantasticPhysiquesWhyIfI"
 msgid "08306"
@@ -43638,7 +43638,7 @@ msgstr "Nope"
 
 msgctxt "MsgColossoObjectiveStageClear"
 msgid "08331"
-msgstr "Clear a path as quickly\nas you can. Hesitate,\nand you lose time.{end_wait}"
+msgstr "Clear a path as fast as you\ncan. If you stop to think,\nyou lose time.{end_wait}"
 
 msgctxt "MsgColossoCallRockChallenge"
 msgid "08332"
@@ -43759,7 +43759,7 @@ msgstr ""
 
 msgctxt "MsgColossoMainThingStage"
 msgid "08349"
-msgstr "Keep your head as you\nmake your way through\nthe maze.{page_break}Panic, and you may lose\nyour way.{end_wait}"
+msgstr "Stay calm in the maze.{page_break}If you panic, you'll\nget lost.{end_wait}"
 
 msgctxt "MsgColossoStageDubbedMini"
 msgid "08350"
@@ -43925,7 +43925,7 @@ msgstr ""
 
 msgctxt "MsgColossoYourGoalInStageSimple"
 msgid "08374"
-msgstr "Every moment counts.\nFind the shortest path\nthrough this stage.{end_wait}"
+msgstr "Hurry. Find the shortest\nway through this stage.{end_wait}"
 
 msgctxt "MsgColossoSteppingStoneStage"
 msgid "08375"
@@ -44523,7 +44523,7 @@ msgstr ""
 
 msgctxt "MsgColosseumImRatedAsSecondBest"
 msgid "08468"
-msgstr "They ranked me second.{page_break}Second! I'm Azart,\nand I'm going to prove\nthey got it wrong.{page_break}So you're Babi's\nchosen fighter?{end_wait}"
+msgstr "They ranked me second.{page_break}Second! I'm Azart, and I'm\ngoing to show them they're\nwrong.{page_break}So you're the one Babi\npicked?{end_wait}"
 
 msgctxt "message"
 msgid "08469"
@@ -44794,7 +44794,7 @@ msgstr "There's only one final, and\nthis is it. We're so\nlucky to be here for 
 
 msgctxt "MsgColossoRiverDidYouSeeHisMovesOut"
 msgid "08511"
-msgstr "The crowd cheered when\nhe crossed that bridge.\nI watched his footing.{end_wait}"
+msgstr "The crowd cheered when he\ncrossed that bridge. I was\ntoo scared to look!{end_wait}"
 
 msgctxt "MsgColossoRiverHowManyWarriorsHaveSwallowedTheir"
 msgid "08512"
@@ -44823,7 +44823,7 @@ msgstr ""
 
 msgctxt "MsgColossoWallIHeardBabiGotTheLog"
 msgid "08517"
-msgstr "They say Babi saw the\nlogs in Kolima Forest.\nNow we roll them here.{end_wait}"
+msgstr "They say Babi got the idea\nfor the logs from Kolima\nForest.{end_wait}"
 
 msgctxt "MsgColossoLogTheStreetVendorsCornOnThe"
 msgid "08518"
@@ -44838,7 +44838,7 @@ msgstr "I can't see anything\nwhen I'm facing\nbackward!{page_break}I only took 
 
 msgctxt "MsgColossoLogItsNotVeryExcitingWorkBut"
 msgid "08520"
-msgstr "It's not very exciting\nwork, but in my own\nway, I do my best.{page_break}Isn't there anyone\nto cheer for me?{end_wait}"
+msgstr "It's not a very exciting\njob, but I try my best.{page_break}Isn't anyone going to cheer\nfor me?{end_wait}"
 
 msgctxt "MsgColossoLogStandingForLongPeriodsOfTime"
 msgid "08521"
@@ -46025,7 +46025,7 @@ msgstr "Are we making more\nmoney because the\nfestival went on longer?{page_bre
 
 msgctxt "MsgTolbiInteriorsSoTheyDidExtendTheFestival"
 msgid "08710"
-msgstr "They extended Colosso?{page_break}No one told me! I've\nbeen planning for\nthe old schedule.{end_wait}"
+msgstr "They made Colosso longer?{page_break}Nobody told me! I planned\neverything for the\nold days.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsICantAffordToStayHere"
 msgid "08711"
@@ -46090,11 +46090,11 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsHuhThenTheyFoundHimIn"
 msgid "08721"
-msgstr "They were searching\nfor Babi yesterday.{page_break}Now he's at the\nfinals? Someone ought\nto explain that.{end_wait}"
+msgstr "Yesterday they were all\nlooking for Babi.{page_break}Now he's at the finals?\nWhat's going on?{end_wait}"
 
 msgctxt "MsgTolbiInteriorsBabiDecidedShowUpForFinals"
 msgid "08722"
-msgstr "Babi's finally at Colosso?{page_break}Good. I was beginning\nto wonder if he'd\nleft Tolbi for good.{end_wait}"
+msgstr "Babi's finally at Colosso?{page_break}Good. I was starting to\nthink he'd left Tolbi.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsSoWhatWereBabisSoldiersDoing"
 msgid "08723"
@@ -46120,11 +46120,11 @@ msgstr "I heard Babi has been\nsending men far out to sea.{page_break}What could
 
 msgctxt "MsgTolbiInteriorsBeforeHeStartedTheLighthouseBabi"
 msgid "08727"
-msgstr "Babi sent ships\nsearching before he\nbegan the lighthouse.{page_break}I don't think that's\na coincidence.{end_wait}"
+msgstr "Babi was already sending\nships out before he started\nthe lighthouse.{page_break}They've got to be\nconnected.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsBabiHasBeenMakingStrangeReferences"
 msgid "08728"
-msgstr "Babi keeps talking\nas though he doesn't\nhave much time left.{page_break}No one seems to\nknow what he means.{end_wait}"
+msgstr "Babi keeps saying he\ndoesn't have much\ntime left.{page_break}Nobody knows what he means.{end_wait}"
 
 msgctxt "MsgTolbiColossoFinalsFinally"
 msgid "08729"
@@ -46172,7 +46172,7 @@ msgstr "Nobody is leaving\nwork early for\nColosso this year.{page_break}At leas
 
 msgctxt "MsgTolbiInteriorsTheWifeHasACloseEye"
 msgid "08737"
-msgstr "My wife knows when I'm\nthinking of sneaking\noff to the finals.{page_break}I haven't found a\nway past her yet.{end_wait}"
+msgstr "My wife always knows when\nI'm about to sneak off to\nthe finals.{page_break}I haven't gotten past\nher yet.{end_wait}"
 
 msgctxt "message"
 msgid "08738"
@@ -46190,7 +46190,7 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsHmmIThoughtAllMenLoved"
 msgid "08740"
-msgstr "I thought everyone\nwanted to see the finals.{page_break}Maybe some people just\nprefer a quiet day.{end_wait}"
+msgstr "I thought everyone wanted\nto see the finals.{page_break}I guess some people just\nwant a quiet day.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsTheMomentIHearTheFinals"
 msgid "08741"
@@ -46211,7 +46211,7 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsMaybeIllDoSomeResearchOn"
 msgid "08744"
-msgstr "Next year I'll choose\nmy fighter after\nwatching the trials.{page_break}I won't guess\nblindly again.{end_wait}"
+msgstr "Next year I'll watch the\ntrials before I bet on\nanyone.{page_break}I'm not guessing again.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsImTheOneWhoReallyWants"
 msgid "08745"
@@ -46260,7 +46260,7 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsIfYoureNotInterestedInThe"
 msgid "08754"
-msgstr "You're not interested\nin the finals?{page_break}Want to trade places\nwith me? I'll gladly\ngo in your stead.{end_wait}"
+msgstr "You're not going to the\nfinals?{page_break}Do you want to trade\nplaces? I'll go for you.{end_wait}"
 
 msgctxt "MsgTolbiArent"
 msgid "08755"
@@ -46330,11 +46330,11 @@ msgstr ""
 
 msgctxt "MsgBabiPalaceBabiIsADeliberateManHe"
 msgid "08764"
-msgstr "Babi is a careful man{em_dash}\nhe owes these warriors\nhis life.{page_break}But he never gives a gift\nwithout expecting\nsomething in return.{end_wait}"
+msgstr "Babi's careful. These\nwarriors saved his life,\nand he knows it.{page_break}But he never gives you\nanything unless he wants\nsomething back.{end_wait}"
 
 msgctxt "MsgBabiPalaceBabisSoldiersHaveGoneToSee"
 msgid "08765"
-msgstr "Babi's soldiers watch\nColosso like everyone else.{page_break}But they are counting\nprovisions for the march\neven as the crowd cheers.{end_wait}"
+msgstr "Babi's soldiers are\nwatching Colosso, too.{page_break}But they're also packing\nfood for a long march.\nDidn't you notice?{end_wait}"
 
 msgctxt "MsgBabiPalaceWhatAreYouDoingHurryOver"
 msgid "08766"
@@ -46461,7 +46461,7 @@ msgstr "The finals at last!{page_break}I've been waiting\nfor the best fighters\
 
 msgctxt "MsgColosseumEntranceIHeardBabiHasPickedSome"
 msgid "08784"
-msgstr "Babi picked a fighter\nfor the finals himself.{page_break}I'd like to see what\nmakes that one special.{end_wait}"
+msgstr "Babi picked one of the\nfinalists himself.{page_break}I want to see what's so\nspecial about him.{end_wait}"
 
 msgctxt "MsgColosseumColosseumAlreadyFullIfReally"
 msgid "08785"
@@ -46476,7 +46476,7 @@ msgstr ""
 
 msgctxt "MsgColosseumEntranceHavingAWarriorWhoWasntIn"
 msgid "08787"
-msgstr "A fighter who skipped\nthe trials gets a\nplace in the finals?{page_break}Tell me that's fair.{end_wait}"
+msgstr "He didn't do the trials,\nand he's still in the\nfinals?{page_break}How is that fair?{end_wait}"
 
 msgctxt "MsgColosseumWantWatchFinalsFromGood"
 msgid "08788"
@@ -46561,7 +46561,7 @@ msgstr ""
 
 msgctxt "MsgColosseumEntranceThereCanBeUpsetsInThe"
 msgid "08802"
-msgstr "Babi's favorite might lose.{page_break}That's the thing about\na real fight. Nobody\nknows until it's over.{end_wait}"
+msgstr "Babi's favorite might lose.{page_break}It's a real fight. Nobody\nknows who's going to win.{end_wait}"
 
 msgctxt "MsgColosseumEntranceWhatKindOfWarriorIsThat"
 msgid "08803"
@@ -46971,7 +46971,7 @@ msgstr ""
 
 msgctxt "MsgBabiPalaceIveLostAllMyEnthusiasmSince"
 msgid "08866"
-msgstr "I've lost all my enthusiasm\nsince Colosso ended.{page_break}I can't wait until\nnext year's festival!{end_wait}"
+msgstr "I've been so bored since\nColosso ended.{page_break}I can't wait for next year!{end_wait}"
 
 msgctxt "MsgTolbiWarriorsWhoStayed"
 msgid "08867"
@@ -48130,11 +48130,11 @@ msgstr ""
 
 msgctxt "MsgBabiPalaceIWishIHadMetYou"
 msgid "09040"
-msgstr "Had you come a year\nsooner, {actor_name:1},\nI might have sailed too.{end_wait}"
+msgstr "If you'd come a year\nearlier, {actor_name:1}, I might\nhave gone with them.{end_wait}"
 
 msgctxt "MsgBabiPalaceIfSomethingHappensToBabiWhat"
 msgid "09041"
-msgstr "If something happens to\nBabi, what will become of\nTolbi?{page_break}Just thinking about\nit frightens me.{end_wait}"
+msgstr "If something happens to\nBabi, what's Tolbi going\nto do?{page_break}I get scared just thinking\nabout it.{end_wait}"
 
 msgctxt "MsgTolbiFoundCloakBall"
 msgid "09042"
@@ -48236,7 +48236,7 @@ msgstr ""
 
 msgctxt "MsgTolbiFinalsWerent"
 msgid "09055"
-msgstr "The crowd was ruthless.\nYou fought in the finals,\ndidn't you?{end_now}"
+msgstr "That crowd was mean. You\nfought in the finals,\ndidn't you?{end_now}"
 
 msgctxt "message"
 msgid "09056"
@@ -48365,7 +48365,7 @@ msgstr ""
 
 msgctxt "MsgTolbiBrotherMeanDuring"
 msgid "09074"
-msgstr "My brother lost his temper\nwith me at the festival.\nI hardly knew him then.{end_wait}"
+msgstr "My brother yelled at me at\nthe festival. He's never\nlike that.{end_wait}"
 
 msgctxt "MsgTolbiEveryYearITryToSell"
 msgid "09075"
@@ -48383,15 +48383,15 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsNowThatColossoIsOverWeve"
 msgid "09077"
-msgstr "We closed our makeshift\ninn when Colosso ended.{page_break}The mattresses are\nfinally put away.{end_wait}"
+msgstr "We closed our inn when\nColosso ended.{page_break}I finally got to put all\nthose mattresses away.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsWeHadALotOfGuests"
 msgid "09078"
-msgstr "We had a busy festival.{page_break}Perhaps we'll use\nthe earnings for\na little holiday.{end_wait}"
+msgstr "We made good money at the\nfestival.{page_break}Maybe we'll take a little\nvacation.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsSighMakingTheBedsHasWorn"
 msgid "09079"
-msgstr "I've made enough\nbeds for a lifetime.{page_break}Now I want someone else to\ncook my meals for a change.{end_wait}"
+msgstr "I've made so many beds.{page_break}I want somebody else to\ncook for me for once.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsIdLoveAVacationButWhere"
 msgid "09080"
@@ -48422,11 +48422,11 @@ msgstr ""
 
 msgctxt "MsgTolbiInteriorsThatLittleGuyJumpedStraightInto"
 msgid "09086"
-msgstr "Did you see that\nsmall fighter charge\nthose huge men?{page_break}I didn't think\nhe'd last a minute.{end_wait}"
+msgstr "Did you see that little\nfighter take on those\nhuge men?{page_break}I didn't think he'd last a\nminute.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsTheWarriorsWhoFoughtInThe"
 msgid "09087"
-msgstr "The finalists were\nsomething to see.{page_break}I don't know how they\nkept fighting after\nall those trials.{end_wait}"
+msgstr "The finalists were amazing.{page_break}I don't know how they still\nhad the strength after all\nthose trials.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsDaringAndBraveryAreNiceAnd"
 msgid "09088"
@@ -48434,19 +48434,19 @@ msgstr "Watching Colosso was fun,{page_break}but I'd rather not\nfind out how it
 
 msgctxt "MsgTolbiInteriorsDidYouKnowMtAlephErupted"
 msgid "09089"
-msgstr "Mt. Aleph erupted and\nroads were ruined.{page_break}No wonder the crowds\nwere smaller than usual.{end_wait}"
+msgstr "Mt. Aleph erupted, and the\nroads are ruined.{page_break}That's why there weren't as\nmany people this year.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsMaybeAlephsEruptionCausedThoseSea"
 msgid "09090"
-msgstr "What if the eruption\ndrove those creatures\ninto the Karagol?{page_break}Nobody knows where\nthey came from.{end_wait}"
+msgstr "What if the eruption scared\nthose monsters into the\nKaragol?{page_break}Nobody knows where they\ncame from.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsTheSparklingStonesThatRainedFrom"
 msgid "09091"
-msgstr "Those sparkling stones\nthat fell after\nthe eruption{page_break}didn't look like ordinary\nrock to me.{end_wait}"
+msgstr "Those shiny stones that\nfell after the eruption...{page_break}I don't think they were\njust rocks.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsIllBetTheMonstersWereFrightened"
 msgid "09092"
-msgstr "Maybe the sea monsters were\nfrightened by the eruption.{page_break}Frightened animals\ncan be dangerous.{end_wait}"
+msgstr "Maybe the eruption scared\nthe sea monsters.{page_break}Animals get dangerous when\nthey're scared.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsTheWarriorsSaidTheyWouldRush"
 msgid "09093"
@@ -48487,7 +48487,7 @@ msgstr "If Silk Road reopened,\nI could earn a living.{page_break}Until then, my
 
 msgctxt "MsgTolbiRightOneWell"
 msgid "09101"
-msgstr "You're {actor_name:1},\naren't you? I saw you in\nthe finals.{page_break}I never expected someone\nyour size to do so well.{end_wait}"
+msgstr "You're {actor_name:1}, aren't\nyou? I saw you in the\nfinals.{page_break}You're so small! I didn't\nthink you'd do that well.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsDidAllTheWarriorsWhoFought"
 msgid "09102"
@@ -48495,7 +48495,7 @@ msgstr "Did all the finalists\nbecome Babi's guards?{page_break}I thought only t
 
 msgctxt "MsgTolbiWasntAbleWatch"
 msgid "09103"
-msgstr "I missed the finals.{page_break}Mother says a warrior\nnamed {actor_name:1} did\nsomething remarkable.{end_wait}"
+msgstr "I missed the finals.{page_break}Mother says somebody named\n{actor_name:1} was really good.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsImGonnaWatchTheFinalsNext"
 msgid "09104"
@@ -48600,19 +48600,19 @@ msgstr ""
 
 msgctxt "MsgTolbiGrrrChefInBadMood"
 msgid "09121"
-msgstr "The chef missed Colosso,{page_break}and now he takes his\nanger out on everyone\nin the kitchen.{end_wait}"
+msgstr "The chef missed Colosso,\nand now he's yelling at\neveryone in the kitchen.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsIWentToThePortBut"
 msgid "09122"
-msgstr "I tried to go home, but the\nport has stopped sailing.{page_break}After the crossing here,\nI almost can't blame them.{end_wait}"
+msgstr "I tried to go home, but the\nships aren't sailing.{page_break}After what happened on the\nway here, I don't really\nblame them.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsColossoHasEndedButWeStill"
 msgid "09123"
-msgstr "Colosso's over, but we're\nstill trapped on this\nside of the Karagol.{page_break}Would they sail if\nwe offered to row?{end_wait}"
+msgstr "Colosso's over, but we're\nstill stuck on this side of\nthe Karagol.{page_break}What if we offered to row?{end_wait}"
 
 msgctxt "MsgTolbiHeWontSailShipEven"
 msgid "09124"
-msgstr "We offered to help\nrow, and the captain\nstill won't sail?{page_break}What more can he want?{end_wait}"
+msgstr "We said we'd help row, and\nthe captain still\nwon't sail?{page_break}What else does he want?{end_wait}"
 
 msgctxt "message"
 msgid "09125"
@@ -48641,7 +48641,7 @@ msgstr "We paid to cross the\nKaragol, and now they\nwon't take us back.{page_br
 
 msgctxt "MsgTolbiInteriorsOnceThisGuyGetsMadTheres"
 msgid "09129"
-msgstr "When that man gets angry,{page_break}it's better to leave\nhim alone until he\nruns out of words.{end_wait}"
+msgstr "When he gets mad, just\nleave him alone.{page_break}He'll stop yelling when he\ngets tired.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsIWonderIfThisReallyIs"
 msgid "09130"
@@ -48707,7 +48707,7 @@ msgstr "Everyone's building\nBabi Lighthouse instead\nof fixing the road.{page_b
 
 msgctxt "MsgTolbiHehHehSheJustHid"
 msgid "09139"
-msgstr "She hid whatever she\nfound behind that\npile of rubbish.{page_break}I don't think she\nsaw me watching.{end_wait}"
+msgstr "She found something and hid\nit behind that pile of\ntrash.{page_break}I don't think she saw me.{end_wait}"
 
 msgctxt "MsgTolbiThingFoundDefinitelySameAs"
 msgid "09140"
@@ -48715,7 +48715,7 @@ msgstr "The thing I found\nlooks just like the\none that man showed me.{page_bre
 
 msgctxt "MsgTolbiInteriorsGrrrIDidntGetToSee"
 msgid "09141"
-msgstr "I missed every match.{page_break}The others won't stop\ntalking about the finals,{page_break}and I can't bear\nhearing it.{end_wait}"
+msgstr "I missed every match, and\neverybody keeps talking\nabout the finals.{page_break}I don't want to hear it.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsHeyChefSoWhatIfYou"
 msgid "09142"
@@ -48723,7 +48723,7 @@ msgstr "Hey, Chef! So what if\nyou missed it again?\nGrow up, you big baby!{end_
 
 msgctxt "MsgTolbiInteriorsITriedGoingToTheEastern"
 msgid "09143"
-msgstr "I tried the eastern\ncave. It's blocked, just\nas the guards warned.{page_break}I had to turn back.{end_wait}"
+msgstr "I tried the cave out east.\nThe guards were right. It's\nblocked.{page_break}I had to come back.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsYoudThinkYouCouldGetThrough"
 msgid "09144"
@@ -48739,7 +48739,7 @@ msgstr "The crew says we might\nsail if everyone helps row.{page_break}My husban
 
 msgctxt "MsgTolbiInteriorsImSickOfStayingAtThis"
 msgid "09147"
-msgstr "I can't stand another\nnight at this inn.{page_break}I'd pay for a palace\nroom if they'd let me.{end_wait}"
+msgstr "I can't stand another night\nat this inn.{page_break}I'd pay to sleep in the\npalace if they let me.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsIfMomHadJustBoughtMe"
 msgid "09148"
@@ -48762,11 +48762,11 @@ msgstr "If the ships\naren't sailing,{page_break}you might as well enjoy\nTolbi 
 
 msgctxt "MsgTolbiInteriorsYouAllGotToSeeColosso"
 msgid "09152"
-msgstr "You all saw Colosso.{page_break}Stop complaining! I\nmissed the entire festival\nand still had to work.{end_wait}"
+msgstr "You all got to see Colosso,\nso stop complaining!{page_break}I had to work the\nwhole time.{end_wait}"
 
 msgctxt "MsgColosseumEntranceColossoIsOverAndTheColosseum"
 msgid "09153"
-msgstr "Colosso is over.\nThe arena's closed\nuntil next year.{page_break}You can still admire\nthe gates, I suppose.{end_wait}"
+msgstr "Colosso's over. The arena's\nclosed until next year.{page_break}You can look at the gates,\nI guess.{end_wait}"
 
 msgctxt "message"
 msgid "09154"
@@ -48836,7 +48836,7 @@ msgstr ""
 
 msgctxt "MsgColosseumEntranceTheFightingAtThisYearsColosso"
 msgid "09163"
-msgstr "After a week of shouting\nand cheering, these\ngates look lonely.{page_break}Same thing every year.{end_wait}"
+msgstr "They were shouting and\ncheering here for a week.\nNow it's so quiet.{page_break}It's like this every year.{end_wait}"
 
 msgctxt "MsgKaragolDoYouWishCrossInto"
 msgid "09164"
@@ -72462,7 +72462,7 @@ msgstr "...It has been so long\nsince anyone asked.{end_wait}"
 
 msgctxt "MsgTolbiObservatoryRumor"
 msgid "14038"
-msgstr "It's so quiet! The\nnoise of Colosso\nfeels like a dream!{page_break}You can see the stars\nagain. My father charted\nthem, years ago.{page_break}His observatory still\nstands past the desert, on\nthe road to Lalivero.{page_break}He drew a land no ship\nhas ever found. Nobody\nbelieved him.{end_wait}"
+msgstr "It's so quiet now that\nColosso's over!{page_break}You can see the stars\nagain. My father used to\ndraw maps of them.{page_break}His observatory is still\nthere, past the desert, on\nthe road to Lalivero.{page_break}He drew a land no ship has\never found. Nobody\nbelieved him.{end_wait}"
 
 msgctxt "MsgObservatoryTelescope"
 msgid "14039"

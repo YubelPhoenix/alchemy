@@ -2,20 +2,20 @@
 07472	MsgTolbiShipItsTooLateHireMercenaries	We should've hired guards\ndays ago. Now there's no\ntime to find anyone.{end_wait}
 07473	MsgTolbiShipButWeCantSendShip	The captain won't leave\nwithout warriors aboard.{page_break}He says the Karagol\nis too dangerous.{end_wait}
 07474	MsgTolbiShipInteriorsIWonderIfThereAreAny	Surely there are fighters\namong the passengers.{page_break}We only need a few\nwilling to help.{end_wait}
-07475	MsgTolbiShipInteriorsThisIsAChanceToMake	They're paying\nwell for guards.{page_break}A man could earn a decent\npurse on one crossing.{end_wait}
-07476	MsgTolbiShipInteriorsSendingOutAShipWhenIts	There are things\nin that water.{page_break}Sending this ship\nout now feels like\nasking for trouble.{end_wait}
+07475	MsgTolbiShipInteriorsThisIsAChanceToMake	They're paying well for\nguards.{page_break}That's a lot of money for\none crossing.{end_wait}
+07476	MsgTolbiShipInteriorsSendingOutAShipWhenIts	There are monsters in that\nwater.{page_break}If we sail now, we're\nasking for trouble.{end_wait}
 07477	MsgTolbiShipInteriorsIfWeDontSetSailNow	If we turn back now,\neveryone will say\nKaja was afraid.{page_break}I won't let that happen.{end_wait}
 07502	MsgTolbiShipLongerWeSitHereMore	The longer we wait,\nthe more I worry\nwe'll miss Colosso.{page_break}We bought these\ntickets for a reason.{end_wait}
 07503	MsgTolbiShipInteriorsApparentlyWeCantTakeSilkRoad	Silk Road is closed, so\nwe had to buy passage.{page_break}I feel sorry for those\nwho couldn't afford it.{end_wait}
 07504	MsgTolbiShipTheresWholeBunchReallyMuscular	Look at the men belowdecks!{page_break}They pull the oars,\ndon't they? No wonder\nthey're built like that.{end_wait}
-07505	MsgTolbiShipInteriorsYoureGoingToTolbiToSee	You're going\nto Colosso too?{page_break}I've seen festivals\nbefore, but they say\nnothing compares to Tolbi.{end_wait}
+07505	MsgTolbiShipInteriorsYoureGoingToTolbiToSee	You're going to\nColosso too?{page_break}I've been to other\nfestivals, but everyone\nsays this one's the best.{end_wait}
 07506	MsgTolbiShipInteriorsMaybeIShouldJustForgetAbout	Perhaps we should go back.\nThis whole trip is turning\ninto a mess.{end_wait}
 07507	MsgTolbiShipInteriorsTheyreJustTakingAdvantageOfUs	They know Silk Road\nis closed, so they\ncharge what they like.{page_break}What choice did we have?{end_wait}
 07508	MsgTolbiShipInteriorsMusclesRipplingEverywhereLooksGreatIf	All those strong\nmen rowing below!{page_break}If the Colosso\nfighters look like\nthat, I can't wait.{end_wait}
 07509	MsgTolbiShipInteriorsWeLeftTheOldLadyBack	We left Grandmother\nat home.{page_break}She'd make us spend\nthe whole festival\nlooking after her.{end_wait}
 07510	MsgTolbiShipIfWeArentGoingSet	If we're not leaving soon,\nI'm getting off this ship.{page_break}I'm tired of being\ntold to wait.{end_wait}
 07545	MsgTolbiShipInteriorsWeCanLeaveAsSoonAs	We're ready to row. Give\nthe order and we'll get\nthis ship moving.{end_wait}
-07546	MsgTolbiShipInteriorsEveryoneRowsInTimeWithThis	Hear the drum? Every\nstroke follows its beat.{page_break}Lose the rhythm and the\nwhole bench suffers.{end_wait}
+07546	MsgTolbiShipInteriorsEveryoneRowsInTimeWithThis	Hear the drum? You pull\nwhen it beats.{page_break}If you miss one, you mess\nup the whole bench.{end_wait}
 07547	MsgTolbiShipInteriorsRowingIsAMansJob	Rowing's hard work! That's\nwhat makes a strong sailor.{end_wait}
 07548	MsgTolbiShipInteriorsWereTheOnesWhoMakeThe	We pull the oars. Without\nus, this ship doesn't move\nan inch.{end_wait}
 07549	MsgTolbiShipInteriorsOnceWeCastOffYouJust	Once we're away from shore,\nleave the rowing to us. We\nknow our work.{end_wait}
@@ -23,14 +23,14 @@
 07551	MsgTolbiShipInteriorsHmmmIWonderWhenWereGoing	I wish the captain would\nmake up his mind. We've\nbeen ready for hours.{end_wait}
 07552	MsgTolbiShipInteriorsICantWaitUntilWeGet	When we reach Tolbi,\nI'm going straight\nto the market.{page_break}I've had enough\nof this hold.{end_wait}
 07553	MsgTolbiShipInteriorsIHearTheresAnIsleIn	They say there's an\nisland in the Karagol.{page_break}I've never seen it\nmyself, and I've\ncrossed many times.{end_wait}
-07554	MsgTolbiShipInteriorsFromTheSeaItLooksLike	From the water,\nthe coast near Silk\nRoad looks drowned.{page_break}I wouldn't try\nthat route now.{end_wait}
+07554	MsgTolbiShipInteriorsFromTheSeaItLooksLike	You can see the coast near\nSilk Road from the ship.\nIt's all flooded.{page_break}I wouldn't go that way now.{end_wait}
 07555	MsgTolbiShipInteriorsEnoughIsEnoughLetsSetOff	Enough waiting. If we're\ngoing, let's go!{end_wait}
 07556	MsgTolbiShipInteriorsILoveItWhenTheOars	When the oars hit together,\nit feels like the drum is\nmoving the whole ship.{end_wait}
 07557	MsgTolbiShipInteriorsEveryoneDownHereGetsSoCompetitive	The rowers try to outdo\neach other every voyage.{page_break}Someone always ends\nup with sore arms.{end_wait}
 07558	MsgTolbiShipInteriorsTheseBigMusclesAreASign	See these arms? Years\non an oar will do that.{page_break}Not much use in a\nsword fight, though.{end_wait}
 07559	MsgTolbiShipInteriorsWellSeeToItThatThey	We do our best to keep\nthe crossing smooth.{page_break}The passengers rarely\nnotice how hard that is.{end_wait}
-07560	MsgTolbiShipInteriorsYouveGotToSaveUpLots	Save part of your pay\nwhile you're young.{page_break}You won't be pulling\noars when you're old.{end_wait}
-07561	MsgTolbiShipInteriorsIDontFeelLikeRowingAll	I don't like the feeling I\nhave about this crossing.{page_break}The water seems\nwrong today.{end_wait}
+07560	MsgTolbiShipInteriorsYouveGotToSaveUpLots	Save some of your pay while\nyou're young.{page_break}You can't pull an oar when\nyou're old.{end_wait}
+07561	MsgTolbiShipInteriorsIDontFeelLikeRowingAll	I've got a bad feeling\nabout this trip.{page_break}The water looks strange\ntoday.{end_wait}
 07562	MsgTolbiShipInteriorsSpendYourMoneyWhileYoureYoung	Earn your money, then enjoy\nit while you're young.\nThat's what I say.{end_wait}
 07563	MsgTolbiShipInteriorsItSeemsLikeThereWouldBe	An island out there?{page_break}I bet there's something\nburied on it. There\nalways is in stories.{end_wait}
 07564	MsgTolbiShipInteriorsHaHahIfYouWantTo	Want to see Tolbi? Then get\naboard. We can't sail with\nyou standing on the dock!{end_wait}
@@ -39,7 +39,7 @@
 07629	MsgTolbiShipBadLuckLosingMyLucky	My anchor charm is gone!{page_break}I've taken it on every\nvoyage. I won't sail\nuntil it's found.{end_wait}
 07630	MsgTolbiShipInteriorsRightWhenWeFoundSomeWarriors	We finally found guards,\nand now the captain won't\nleave without his charm.{page_break}Wonderful.{end_wait}
 07631	MsgTolbiShipInteriorsICantBelieveHimRefusingTo	One missing trinket has\nstopped an entire ship. I\ncan hardly believe it.{end_wait}
-07632	MsgTolbiShipInteriorsIHadNoIdeaHeWas	I knew the captain\nwas careful.{page_break}I didn't know he\nbelieved that charm\ncould keep us safe.{end_wait}
+07632	MsgTolbiShipInteriorsIHadNoIdeaHeWas	I knew the captain was\ncareful.{page_break}I didn't know he really\nbelieved in that charm.{end_wait}
 07633	MsgTolbiShipYouCameAskCaptainSet	You came to ask the captain\nto sail, didn't you? He's\nin a terrible mood.{end_now}
 07636	MsgTolbiShipIfShipFromTolbiHad	If the ship from\nTolbi had arrived,\nperhaps I'd risk it.{page_break}Without my anchor\ncharm? Never.{end_wait}
 07637	MsgTolbiShipInteriorsTheShipWontLeaveDockUntil	The captain says no charm,\nno voyage. We may as well\ncarry our bags ashore.{end_wait}
@@ -49,7 +49,7 @@
 07641	MsgTolbiShipInteriorsIfTheShipDoesntLeaveSoon	If we don't sail soon, the\nfinals will start without\nus.{end_wait}
 07642	MsgTolbiShipInteriorsIWaitedTooLongIllGet	I hid the charm on\ntop of the mast.{page_break}It was only a joke. Now I\ndon't know how to admit it.{end_wait}
 07643	MsgTolbiShipItsMyLuckyAnchor	My anchor charm! Where did\nyou find it?{end_wait}
-07686	MsgTolbiShipWeDontKnowMightHappen	We still have a\nlong crossing ahead.{page_break}Keep your eyes open. I\ndon't want any surprises.{end_wait}
-07687	MsgTolbiShipInteriorsAsLongAsWeHaveThe	The anchor charm is back.{page_break}Now even the captain\nhas stopped worrying.\nI wish I could.{end_wait}
-07698	MsgTolbiShipInteriorsYouAllAgreedToHelpOf	You agreed to\nhelp the crew.{page_break}When they need more hands\non the oars, I expect\nyou to keep your word.{end_wait}
-07699	MsgTolbiShipTheseProudWarriorsNotGoing	Those fighters look\nproud of themselves.{page_break}Let's see how they\nlike pulling an oar.{end_wait}
+07686	MsgTolbiShipWeDontKnowMightHappen	It's still a long way\nacross.{page_break}Keep your eyes open. I\ndon't want any surprises.{end_wait}
+07687	MsgTolbiShipInteriorsAsLongAsWeHaveThe	The anchor charm's back, so\nthe captain isn't worried\nanymore.{page_break}I wish I wasn't.{end_wait}
+07698	MsgTolbiShipInteriorsYouAllAgreedToHelpOf	You agreed to help\nthe crew.{page_break}If they need more people on\nthe oars, I expect you\nto help.{end_wait}
+07699	MsgTolbiShipTheseProudWarriorsNotGoing	Those fighters look so\nproud of themselves.{page_break}Let's see how they like\nrowing.{end_wait}

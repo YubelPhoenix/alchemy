@@ -649,7 +649,7 @@
     "08520": {
       "context": "MsgColossoLogItsNotVeryExcitingWorkBut",
       "tsv": "I do my best, but no one\\nnotices the work that\\nkeeps these trials going.{page_break}Does anyone ever\\ncheer for us?{end_wait}",
-      "effective": "It's not very exciting\\nwork, but in my own\\nway, I do my best.{page_break}Isn't there anyone\\nto cheer for me?{end_wait}"
+      "effective": "It's not a very exciting\\njob, but I try my best.{page_break}Isn't anyone going to cheer\\nfor me?{end_wait}"
     },
     "08522": {
       "context": "MsgColossoLogIWasUpAllNightTrying",
@@ -659,12 +659,12 @@
     "08866": {
       "context": "MsgBabiPalaceIveLostAllMyEnthusiasmSince",
       "tsv": "Since Colosso ended, the\\ncity has gone quiet.\\nI miss the crowds.{page_break}I never thought I would\\nmiss the sound of people\\ncheering for blood.{end_wait}",
-      "effective": "I've lost all my enthusiasm\\nsince Colosso ended.{page_break}I can't wait until\\nnext year's festival!{end_wait}"
+      "effective": "I've been so bored since\\nColosso ended.{page_break}I can't wait for next year!{end_wait}"
     },
     "09041": {
       "context": "MsgBabiPalaceIfSomethingHappensToBabiWhat",
       "tsv": "If Babi dies, what becomes\\nof Tolbi? No one speaks\\nof what follows him.{page_break}I fear the answer is\\nthat nothing here will\\nchange for the better.{end_wait}",
-      "effective": "If something happens to\\nBabi, what will become of\\nTolbi?{page_break}Just thinking about\\nit frightens me.{end_wait}"
+      "effective": "If something happens to\\nBabi, what's Tolbi going\\nto do?{page_break}I get scared just thinking\\nabout it.{end_wait}"
     },
     "10673": {
       "context": "MsgBabiPalaceTheresNothingInThereItsCompletely",
@@ -704,7 +704,7 @@
     "09040": {
       "context": "MsgBabiPalaceIWishIHadMetYou",
       "tsv": "I wish we had met sooner,\\n{actor_name:1}. Perhaps\\nthings might differ.{page_break}But some roads close\\nlong before we see\\nwhere they lead.{end_wait}",
-      "effective": "Had you come a year\\nsooner, {actor_name:1},\\nI might have sailed too.{end_wait}"
+      "effective": "If you'd come a year\\nearlier, {actor_name:1}, I might\\nhave gone with them.{end_wait}"
     },
     "12874": {
       "context": "MsgWeyardShebaRequestOffer",
@@ -1641,7 +1641,7 @@
     "09101": {
       "context": "MsgTolbiRightOneWell",
       "tsv": "You're {actor_name:1}, aren't\\nyou? I saw you in the\\nfinals. I never expected{page_break}someone your size to do so\\nwell.{end_wait}",
-      "effective": "You're {actor_name:1},\\naren't you? I saw you in\\nthe finals.{page_break}I never expected someone\\nyour size to do so well.{end_wait}"
+      "effective": "You're {actor_name:1}, aren't\\nyou? I saw you in the\\nfinals.{page_break}You're so small! I didn't\\nthink you'd do that well.{end_wait}"
     },
     "07868": {
       "context": "MsgTolbiShipBackBroughtOarsman",
@@ -1651,7 +1651,7 @@
     "07932": {
       "context": "MsgTolbiShipInteriorsIsaacAndHisPalsWereSo",
       "tsv": "{actor_name:1} and his friends\\nfaced that thing without\\nturning back.{page_break}I'll remember that.{end_wait}",
-      "effective": "{actor_name:1} and his\\nfriends faced that thing\\nwithout turning back.{page_break}I'll remember that.{end_wait}"
+      "effective": "{actor_name:1} and his friends\\nfought that thing, and they\\ndidn't run.{page_break}I won't forget that.{end_wait}"
     },
     "N366": {
       "context": "MsgDarkMystery11",

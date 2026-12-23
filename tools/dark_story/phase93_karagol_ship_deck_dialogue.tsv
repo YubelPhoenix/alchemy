@@ -1,6 +1,6 @@
 # Ship deck: delay, passengers, mercenaries, rowing, attacks, island and landing.
 # Original runtime tokens and style controls preserved; mismatches excluded for scene-level review.
-07461	MsgTolbiShipDeckTheReplacementShipFromTolbiShould	The replacement ship\nfrom Tolbi should\nbe here by now.{page_break}I keep watching\nthe horizon.{end_wait}
+07461	MsgTolbiShipDeckTheReplacementShipFromTolbiShould	The other ship from Tolbi\nshould be here by now.{page_break}I keep looking for it.{end_wait}
 07462	MsgTolbiShipWonderCouldHaveHappened	A ship doesn't just vanish.\nSomething must have\nhappened out there.{end_wait}
 07478	MsgTolbiShipToldWereLeavingSoonSet	I've told you already. We\nsail when the replacement\nship arrives.{end_wait}
 07479	MsgTolbiShipIfWeDontLeaveSoon	If we wait much longer,\nwe'll miss Colosso. Who's\ngoing to answer for that?{end_wait}
@@ -13,7 +13,7 @@
 07486	MsgTolbiShipDeckMostOfThePeopleGoingTo	Most of the Colosso crowd\nleft days ago. We're\nfalling behind.{end_wait}
 07487	MsgTolbiShipDeckTheKaragolSeaIsPrettyFoggy	There's fog over the water\nagain. I can't even see the\nfar shore.{end_wait}
 07498	MsgTolbiShipDeckWeApologizeForAnyTroubleThat	We're sorry\nabout the delay.{page_break}The crew is doing\nwhat it can to get\neveryone safely across.{end_wait}
-07500	MsgTolbiShipDeckThereIsNothingToFearAs	As long as the anchor\ncharm is aboard, this\nship will be safe.{page_break}Or so the crew says.{end_wait}
+07500	MsgTolbiShipDeckThereIsNothingToFearAs	The captain has a lucky\nanchor charm. It keeps the\nship safe.{page_break}That's what the crew says,\nanyway.{end_wait}
 07535	MsgTolbiShipSomebodyStopThem	Someone has to stop them\nbefore somebody gets hurt!{end_wait}
 07536	MsgTolbiShipTheyCantPlanningMutiny	They're threatening the\ncrew. Is this a mutiny?{end_wait}
 07537	MsgTolbiShipDeckThoseWarriorsGotTiredOfWaiting	Those two warriors\nhave gone to\nconfront the captain.{page_break}This won't end well.{end_wait}
@@ -21,7 +21,7 @@
 07539	MsgTolbiShipDeckHaHahThoseMercenariesAreGoing	Ha! Those mercenaries are\nspeaking to the captain for\nus. Maybe he'll listen.{end_wait}
 07540	MsgTolbiShipDeckUsingForceToLaunchTheShip	Forcing the ship to sail\ncould get us all killed.\nHow can they not see that?{end_wait}
 07541	MsgTolbiShipDeckTheyWereJustAboutToLaunch	We were finally\ngetting ready to\nleave, and now this.{page_break}I should've stayed home.{end_wait}
-07542	MsgTolbiShipDeckThoseThugsAreTooImpatientTrying	Those two are\nlosing patience.{page_break}It's one thing to\ncomplain and another\nto threaten sailors.{end_wait}
+07542	MsgTolbiShipDeckThoseThugsAreTooImpatientTrying	Those two are getting mad.{page_break}Complaining is fine, but\nyou can't go around\nthreatening sailors.{end_wait}
 07543	MsgTolbiShipDeckHeeHeeIfWeCanGet	If arguing gets us moving,\nfine. I just want to reach\nTolbi.{end_wait}
 07544	MsgTolbiShipDeckThoseGuysSeemPrettySureOf	They look sure they can\nfight. That doesn't mean\nthey know how to sail.{end_wait}
 07565	MsgTolbiShipDidntDoAnything	I didn't do anything. Why\nis everyone looking at me?{end_wait}
@@ -32,7 +32,7 @@
 07690	MsgTolbiShipDeckIfWeJustPromiseToHelp	They only want our promise\nto row. That sounds easy\nenough.{end_wait}
 07691	MsgTolbiShipDeckIllAgreeToAnythingEvenRowing	I'll row all day if that's\nwhat it takes to get off\nthis dock.{end_wait}
 07692	MsgTolbiShipDeckThatSeaDogKajaIsA	Kaja doesn't look like a\nman you argue with. I said\nI'd help row.{end_wait}
-07693	MsgTolbiShipDeckAreYouSeriousAboutSettingSail	You're really setting sail?{page_break}I heard a sailor say\nhe saw shapes moving\nbeneath the water.{end_wait}
+07693	MsgTolbiShipDeckAreYouSeriousAboutSettingSail	You're really setting sail?{page_break}A sailor told me he saw\nsomething big moving under\nthe water.{end_wait}
 07694	MsgTolbiShipDeckItProbablyWontMakeAnyDifference	Making promises won't stop\nsea monsters. I hope the\ncaptain has a better plan.{end_wait}
 07695	MsgTolbiShipDeckUltimatelyTheyreJustBeingThreatenedInto	They're frightening us into\nhelping. If danger comes, I\ndon't know what we'll do.{end_wait}
 07696	MsgTolbiShipDeckBesidesRowingIsAMansJob	I didn't pay for a ticket\nto pull an oar. Let the\nsailors do it.{end_wait}
@@ -53,11 +53,11 @@
 07918	MsgTolbiShipThanksHardWork	You kept us alive. Thank\nyou for everything you did.{end_wait}
 07935	MsgTolbiShipDeckYouLookinForSeanAndOuranos	Looking for Sean and\nOuranos? They went ahead to\nTolbi with the tour.{end_wait}
 07936	MsgTolbiShipHeadedColosso	You're headed to Colosso\ntoo?{end_now}
-07939	MsgTolbiShipDeckThisGroupThatCameOnOur	That last group of\npassengers made trouble{page_break}from the moment\nthey boarded.{end_wait}
+07939	MsgTolbiShipDeckThisGroupThatCameOnOur	Those passengers were\ntrouble from the minute\nthey came aboard.{end_wait}
 07941	MsgTolbiShipDeckImJustGoingToHangOut	I'm staying in Tolbi a\nwhile. I need a few days\naway from the water.{end_wait}
 07942	MsgTolbiShipDeckIWonderWhatHappenedToThat	I wonder what became of\nthose strange passengers\nwho went on to Tolbi.{end_wait}
 07971	MsgTolbiShipFinallyReachedTolbi	So this is Tolbi. After\nthat crossing, I never\nthought I'd see it.{end_wait}
 08020	MsgTolbiShipDeckKajaAndTheCaptainAreProfessionals	Kaja and the captain know\nthese waters. We should\nlisten to them.{end_wait}
 08028	MsgTolbiShipDeckTheresNoTellingWhatKindOf	There may be creatures on\nthat island. Don't wander\ntoo far from the shore.{end_wait}
-08030	MsgTolbiShipDeckIWantToBeASailor	Someday I'll read the\nwind and waves like Kaja.{page_break}Right now I can\nbarely stand on deck.{end_wait}
+08030	MsgTolbiShipDeckIWantToBeASailor	Someday I'll know the wind\nand the waves like\nKaja does.{page_break}Right now I can barely\nstand up on deck.{end_wait}
 08031	MsgTolbiShipDeckIGiveUpWhatAreWe	I don't know what\nelse we can do.{page_break}We're stranded until\nsomeone finds a way out.{end_wait}

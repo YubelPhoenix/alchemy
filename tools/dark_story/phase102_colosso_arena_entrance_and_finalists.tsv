@@ -5,11 +5,11 @@
 08788	MsgColosseumWantWatchFinalsFromGood	I saved enough for\na ticket, but not\nfor a good seat.{page_break}Those prices are absurd.{end_wait}
 08284	MsgColosseumColossosLuckyGuessMakesBattles	Lucky Guess makes the\nmatches more exciting.{page_break}People cheer for\nwhoever they've picked.{end_wait}
 08790	MsgColosseumHoldOnSecond	Hold it! Where do you think\nyou're going?{end_wait}
-08285	MsgColosseumWantWinBigPutOn	I backed the fighter\nno one else wanted.{page_break}If he wins, I won't have\nto work for a month.{end_wait}
+08285	MsgColosseumWantWinBigPutOn	I bet on the fighter nobody\nelse wanted.{page_break}If he wins, I won't have to\nwork for a month.{end_wait}
 08798	MsgColosseumLookImSorryButWe	Sorry.{page_break}We can't let the finalists\nor their teammates take\npart in Lucky Guess.{page_break}Those are the rules.{end_wait}
 08794	MsgColosseumWantTryOutLuckyGuess	Want to try Lucky Guess?{end_now}
 08286	MsgColosseumDoKnowLuckyGuess	Do you know how Lucky Guess\nworks?{end_now}
-08468	MsgColosseumImRatedAsSecondBest	They ranked me second.{page_break}Second! I'm Azart,\nand I'm going to prove\nthey got it wrong.{page_break}So you're Babi's\nchosen fighter?{end_wait}
+08468	MsgColosseumImRatedAsSecondBest	They ranked me second.{page_break}Second! I'm Azart, and I'm\ngoing to show them they're\nwrong.{page_break}So you're the one Babi\npicked?{end_wait}
 08470	MsgColosseumWaahDontFrightenMe	{text_effect:4}Waaah!{reset_text_style} You nearly scared me\nout of my skin!{end_wait}
 08472	MsgColosseumWhoHaveComeQuestionMe	You came to speak with me?\nThen you must be {actor_name:1}.{end_wait}
 08475	MsgColosseumDekkaMustWinFinalsDekka	Dekka will win. Dekka must\nwin. Don't forget that\nname.{end_wait}
@@ -18,7 +18,7 @@
 08485	MsgColosseumYouReadyForFinals	Ready for the finals?{end_now}
 08807	MsgColosseumHeyYouRe	Wait. You're {actor_name:1},\naren't you?{end_wait}
 08491	MsgColosseumDayTiredWaiting	We've been standing here\nforever. Start the finals\nalready!{end_wait}
-08303	MsgColosseumHavePerfectTechniquesLikeThose	That fighter\ncleared the trial.{page_break}It takes skill to get\nthis far, but the finals\nare another matter.{end_wait}
+08303	MsgColosseumHavePerfectTechniquesLikeThose	He made it through!{page_break}You have to be good to get\nthis far, but the finals\nare a lot harder.{end_wait}
 08301	MsgColosseumSilence	What?!{end_wait}
 08302	MsgColosseumHaveMakeThroughCountlessMatches	That warrior failed the\ntrial. There's no place for\nhim in the finals now.{end_wait}
 08440	MsgColosseumIsaacOnlyOneEnteringFinals	Only {actor_name:1} is entering?\nWhat happened to everyone\nelse?{end_wait}
@@ -26,37 +26,37 @@
 08500	MsgColosseumSeeYouveMadeThroughYour	So, you won your first\nmatch. Don't let it go to\nyour head.{end_wait}
 08504	MsgColosseumWonBothMatches	Two wins. One more and this\nwhole crowd will know your\nname.{end_wait}
 08297	MsgColosseumEntranceGoForItThatsItIm	That's it! Keep going! I'm\ncheering for you!{end_wait}
-08298	MsgColosseumEntranceWatchingTheTrialsMakesMeReally	The trials are better\nthan I expected.{page_break}Those fighters make every\nobstacle look dangerous.{end_wait}
+08298	MsgColosseumEntranceWatchingTheTrialsMakesMeReally	The trials are better than\nI expected.{page_break}They make it look really\ndangerous.{end_wait}
 08299	MsgColosseumEntranceWatchingSuchProudSkilledWarriorsIn	I came for swordplay.\nWatching the trials has\nbeen just as good.{end_wait}
 08300	MsgColosseumEntranceIveWaitedAWholeYearTo	I've waited all year for\nColosso. I won't miss a\nsingle match.{end_wait}
 08304	MsgColosseumEntranceEvenTheSmallerWarriorsCanWin	Don't count the\nsmaller fighters out.{page_break}A big man can still\ntrip over his own feet.{end_wait}
-08305	MsgColosseumEntranceTheseTrialsAreBasedOnPersonal	Those trials test\nmore than muscle.{page_break}You can tell which fighters\nthink before they move.{end_wait}
+08305	MsgColosseumEntranceTheseTrialsAreBasedOnPersonal	You need more than muscle\nin there.{page_break}You can tell which ones\nstop and think first.{end_wait}
 08306	MsgColosseumEntranceWhatFantasticPhysiquesWhyIfI	Look at the size of them! I\nused to be built like that.\nMore or less.{end_wait}
 08307	MsgColossoDidntThinkBattles	The trial matches were\nrough enough. The finals\nmust be something else.{end_wait}
 08308	MsgColosseumEntranceNoMatterHowGoodAWarrior	No matter how good you are,\nsomeone better might be\nwaiting in the next match.{end_wait}
 08277	MsgColosseumEntranceTheyreHoldingThePreliminaryColossoHeats	The preliminary\ntrials are underway.{page_break}Only those who clear them\ncan reach the finals.{end_wait}
 08783	MsgColosseumEntranceTheFinalsAreFinallyHereI	The finals at last!{page_break}I've been waiting\nfor the best fighters\nto face each other.{end_wait}
-09153	MsgColosseumEntranceColossoIsOverAndTheColosseum	Colosso is over.\nThe arena's closed\nuntil next year.{page_break}You can still admire\nthe gates, I suppose.{end_wait}
+09153	MsgColosseumEntranceColossoIsOverAndTheColosseum	Colosso's over. The arena's\nclosed until next year.{page_break}You can look at the gates,\nI guess.{end_wait}
 08278	MsgColosseumEntranceSighTheColosseumIsPackedWith	Not a seat left in the\narena. I should've come\nearlier.{end_wait}
-08784	MsgColosseumEntranceIHeardBabiHasPickedSome	Babi picked a fighter\nfor the finals himself.{page_break}I'd like to see what\nmakes that one special.{end_wait}
+08784	MsgColosseumEntranceIHeardBabiHasPickedSome	Babi picked one of the\nfinalists himself.{page_break}I want to see what's so\nspecial about him.{end_wait}
 09160	MsgColosseumEntranceTheColosseumIsClosedUntilNext	No entry. The arena is shut\nuntil next year's Colosso.{end_wait}
 08282	MsgColosseumEntranceIfYouHitItBigIn	People win big\nat Lucky Guess,{page_break}but you need to watch\nthe trials before\nchoosing a fighter.{end_wait}
 08786	MsgColosseumEntranceAWarriorNamedIsaacWasSelected	A warrior named {actor_name:1}\nwas picked by Babi. That\nsounds like a safe bet.{page_break}Maybe too safe.{end_wait}
 08283	MsgColosseumEntranceIveBeenBettingOnTheLucky	I've played Lucky Guess for\nyears without winning once.\nMaybe today's my day.{end_wait}
-08787	MsgColosseumEntranceHavingAWarriorWhoWasntIn	A fighter who skipped\nthe trials gets a\nplace in the finals?{page_break}Tell me that's fair.{end_wait}
+08787	MsgColosseumEntranceHavingAWarriorWhoWasntIn	He didn't do the trials,\nand he's still in the\nfinals?{page_break}How is that fair?{end_wait}
 08289	MsgColosseumEntranceIWonderWhichWarriorWillBe	I wonder who'll make the\nfinals. I've got my eye on\na few of them.{end_wait}
 08799	MsgColosseumEntranceTheRealBattlesAreAboutTo	No more trials. Now we find\nout who can actually fight.{end_wait}
 09161	MsgColosseumEntranceWhenTheColosseumGatesFinallyShut	When those gates close,\nColosso really is over.\nI'll miss the noise.{end_wait}
 08290	MsgColosseumEntranceHavingToArriveSoEarlyJust	If you don't arrive before\ndawn, you end up standing\noutside. I hate it.{end_wait}
 08800	MsgColosseumEntranceTheWarriorNamedIsaacIsSure	I picked {actor_name:1} in Lucky\nGuess.{page_break}Everyone says\n{actor_name:1} can fight.\nI hope they're right.{end_wait}
-09163	MsgColosseumEntranceTheFightingAtThisYearsColosso	After a week of shouting\nand cheering, these\ngates look lonely.{page_break}Same thing every year.{end_wait}
+09163	MsgColosseumEntranceTheFightingAtThisYearsColosso	They were shouting and\ncheering here for a week.\nNow it's so quiet.{page_break}It's like this every year.{end_wait}
 08291	MsgColosseumEntranceThereAreSoManyPeopleWho	Look how many people came\nlate. Tomorrow they'll all\nbe here before sunrise.{end_wait}
 08801	MsgColosseumEntranceOfCourseItsTheRichWho	The rich buy the good seats\nand never have to queue.\nSome things never change.{end_wait}
 08292	MsgColosseumEntranceImGoingToPickTheBiggest	I'm picking the biggest\nfighter. Bigger means\nstronger, doesn't it?{end_wait}
-08802	MsgColosseumEntranceThereCanBeUpsetsInThe	Babi's favorite might lose.{page_break}That's the thing about\na real fight. Nobody\nknows until it's over.{end_wait}
+08802	MsgColosseumEntranceThereCanBeUpsetsInThe	Babi's favorite might lose.{page_break}It's a real fight. Nobody\nknows who's going to win.{end_wait}
 08293	MsgColosseumEntranceImFeelingConfidentThisTimeIm	This time I've got a\nwinner. I can feel it.{end_wait}
 08803	MsgColosseumEntranceWhatKindOfWarriorIsThat	What's this {actor_name:1} like?\nBabi must see something in\nhim.{end_wait}
-08294	MsgColosseumEntranceEveryoneKeepsRiskingMoreAndMore	Everyone keeps\nraising the stakes.{page_break}If an unpopular\nfighter wins, someone\nwill make a fortune.{end_wait}
+08294	MsgColosseumEntranceEveryoneKeepsRiskingMoreAndMore	Everyone keeps\nbetting more.{page_break}If somebody nobody likes\nwins, someone's going to\nbe rich.{end_wait}
 08804	MsgColosseumEntranceMaybeIWillBuyASeat	Maybe I should buy a seat.\nBut I could eat for a week\nwith that money.{end_wait}
 08295	MsgColosseumEntranceEveryYearIGoAfterA	Every year I say I'll quit\nguessing. Then Colosso\ncomes around and here I am.{end_wait}
 08805	MsgColosseumEntranceImGoingToBeInTrouble	If I don't sell these\nseats, I'm the one\nwho'll lose money.{page_break}Anyone want a ticket?{end_wait}
