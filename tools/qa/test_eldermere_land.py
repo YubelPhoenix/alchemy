@@ -81,6 +81,8 @@ def test_every_old_saved_place_is_still_good_or_is_moved_to_a_good_one(town):
     level = {'^': 32, '.': 0}
     for c, k in OLD.items():
         if c in moved: continue
+        if m.cell(*c)['behavior'] == 255:          # a wall or a tree by now (R664)
+            assert 'Northroad_SettleInWall(PIXELS(328), PIXELS(488), FACING_NORTH);' in NORTHROAD; continue
         assert c in seen, c
         if k in level: assert height(m, c[0] * 16 + 8, c[1] * 16 + 8) == level[k], c
     for x, z, y in ((184, 280, 32), (472, 280, 32), (328, 488, 0)):

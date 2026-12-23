@@ -669,8 +669,8 @@ static void Northroad_EldermereSettleKeptPosition(void) {
 
 #include "eldermere_land_settle.inc"
 
-/* A save made in the earlier Waystation may stand where there is now a tree, a wall or a cliff: put the party at the south road. */
-static void Northroad_SettleWaystation(void) {
+/* A save made before a town's ground changed may stand where there is now a tree or a wall: put the party on open ground, at (x, z). */
+static void Northroad_SettleInWall(s32 x, s32 z, s32 facing) {
     struct Actor *leader;
     s32 column, row;
     if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
@@ -680,18 +680,21 @@ static void Northroad_SettleWaystation(void) {
         return;
     column = leader->x.part.pixel >> 4;
     row = leader->z.part.pixel >> 4;
-    /* Three trunks are tall ground, not walls: (9, 11), (11, 12) and (20, 10). */
-    if (!(column == 9 && row == 11) && !(column == 11 && row == 12) && !(column == 20 && row == 10) &&
+    /* Three trunks at the Waystation are tall ground, not walls: (9, 11), (11, 12) and (20, 10). */
+    if (!(NORTHROAD_SCENE_IS(NorthroadWaystation) &&
+          ((column == 9 && row == 11) || (column == 11 && row == 12) || (column == 20 && row == 10))) &&
         MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
         return;
-    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(280), PIXELS(456));
-    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+    Actor_SetPosition(ACTOR_PARTY_LEADER, x, z);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, facing, 0);
     MapGrid_CenterOnFollowedPoint();
 }
 
 s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadWaystation))
-        Northroad_SettleWaystation();
+        Northroad_SettleInWall(PIXELS(280), PIXELS(456), FACING_NORTH);
+    if (NORTHROAD_SCENE_IS(NorthroadPortVeylan))
+        Northroad_SettleInWall(PIXELS(152), PIXELS(424), FACING_NORTH);
     /* Per-scene setup only; area music is chosen by Scene_ChooseMusic before entry. Scene flags such as
      * FLAG_NO_ENCOUNTERS_IN_AREA are cleared on every ordinary entry, so set them here, never by state alone. */
     if (Northroad_FindScene()) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
@@ -708,11 +711,13 @@ s32 Northroad_Initialize(void) {
             Northroad_EldermereSettleLandPosition();
             GameFlag_Set(FLAG_ELDERMERE_LAND_V2);
         }
+        Northroad_SettleInWall(PIXELS(328), PIXELS(488), FACING_NORTH);
         Northroad_EldermereRestoreConsequence();
         Task_AddFrame(Eldermere_UpdateAmbient, TASK_PASS_FRAME);
     }
     if (NORTHROAD_SCENE_IS(NorthroadCaerVareth)) {
         Northroad_CaerSettleArcadePosition();
+        Northroad_SettleInWall(PIXELS(400), PIXELS(544), FACING_NORTH);
         sCaerCanopyPhase = 0;
         sCaerVegetationPhase = 2;
         Northroad_ResetCaerShrubs();
