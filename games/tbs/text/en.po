@@ -72667,7 +72667,7 @@ msgstr "Where do I start?{end_wait}"
 
 msgctxt "MsgNytheraStoryMatter"
 msgid "13781"
-msgstr "Behind the waterfall.\nMove the stone in the\nfirst chamber.{end_wait}"
+msgstr "Behind the waterfall.\nCross the causeway to\nthe pipe gallery.{page_break}Three pipes are leaking.\nPush the stone pillars\nonto them.{page_break}Then use the control to\nstop the fall beside the\nfar door.{end_wait}"
 
 msgctxt "MsgNytheraStoryDoor"
 msgid "13782"
@@ -73444,7 +73444,7 @@ msgstr "You're asking me that?\nAfter everything?{page_break}You really are a\np
 
 msgctxt "MsgNytheraReflectorHint"
 msgid "13970"
-msgstr "Water is leaking from the\npipes. Slide each stone\nalong its track to stop it.{end_wait}"
+msgstr "Water is leaking from the\npipes. Push each pillar\nalong its track to stop it.{end_wait}"
 
 msgctxt "MsgNytheraCoolantHint"
 msgid "13971"
@@ -73452,11 +73452,11 @@ msgstr "The control won't respond\nuntil the leaks in the\ngallery are stopped.{
 
 msgctxt "MsgNytheraCoolantOpened"
 msgid "13972"
-msgstr "The channel seals. The\nnorthern passage opens.{end_wait}"
+msgstr "The fall beside the door\nruns dry. The northern\npassage opens.{end_wait}"
 
 msgctxt "MsgNytheraCoolantDone"
 msgid "13973"
-msgstr "The channel is already\nsealed. The passage\nremains open.{end_wait}"
+msgstr "The fall is already\nstopped. The passage\nremains open.{end_wait}"
 
 msgctxt "MsgImilBeforeFarewellFreezingTalk"
 msgid "13974"

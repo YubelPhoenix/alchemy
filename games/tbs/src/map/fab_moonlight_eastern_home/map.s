@@ -6,7 +6,7 @@
 Field_FabMoonlightEastHome:
 	map_header 0, 0, 28, 26, 3, 1, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 28, 0, 16, 16, 0, 0, 255, 255
+	map_layer 32, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 26, 16, 16, 0, 0, 255, 255
 	map_offset Field_FabMoonlightEastHome, .LField_FabMoonlightEastHome_METATILES
 	map_offset Field_FabMoonlightEastHome, .LField_FabMoonlightEastHome_SHAPES

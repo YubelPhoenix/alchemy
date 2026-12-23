@@ -10,13 +10,13 @@
 /* The two slots after the guardian (8) and the receiver (9). The cloak is the
  * cloaked actor itself, emptied: one shadow and one solid body at any time. */
 enum { ACTOR_REVEAL_CLOAK = 10, ACTOR_REVEAL_JEZERA = 11, ACTOR_REVEAL_FLAME = 12 };
-enum { REVEAL_X = 296, REVEAL_Z = 200, REVEAL_ISAAC_X = 232, REVEAL_DOOR_Z = 328,
-       REVEAL_CLOAK_X = 328, REVEAL_FLIGHT = 32,
+enum { REVEAL_DOOR_X = 296, REVEAL_X = 312, REVEAL_Z = 200, REVEAL_ISAAC_X = 264, REVEAL_DOOR_Z = 328,
+       REVEAL_NEAR_SIDE = 160, REVEAL_CLOAK_X = 344, REVEAL_FLIGHT = 32,
        REVEAL_RECEIVER_X = 264, REVEAL_WEST_LANE = 248, REVEAL_EAST_LANE = 280 };
 
 static struct ActorTemplate sRevealCloaked[] = {
     { SPRITE_MOONLIGHT_BURGUNDY, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(REVEAL_X), 0, PIXELS(REVEAL_DOOR_Z), FACING_NORTH, TALK_FACING_KEEP, 0 },
+      PIXELS(REVEAL_DOOR_X), 0, PIXELS(REVEAL_DOOR_Z), FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct ActorTemplate sRevealUnveiled[] = {
@@ -35,26 +35,33 @@ static void Nythera_RevealSay(s32 actor, s32 message) {
     Event_ShowMessageThenWait(actor, 0, 8);   /* native placement: the bottom band made the box jump after typing */
 }
 
-/* Take the nearer side of the receiver before crossing on its south side.
- * The old 232/296 lanes crossed the raised masonry at the receiver. */
+/* From the receiver's near side he simply walks down, and turns to the way in
+ * before anyone comes through it (the author). From its other sides he first
+ * rounds it: a straight line would cross its raised masonry. */
 static void Nythera_RevealSeatIsaac(void) {
     static s32 (*const walk)(const struct EventforgeWalk *, s32) = Eventforge_WalkRoutes;
     struct EventforgeWalk route[3];
     struct Actor *isaac = Actor_GetById(ACTOR_PARTY_LEADER);
-    s32 z = isaac->z.part.pixel, i;
-    s32 lane = isaac->x.part.pixel > REVEAL_RECEIVER_X ? REVEAL_EAST_LANE : REVEAL_WEST_LANE;
-    for (i = 0; i < 3; i++) {
+    s32 x = isaac->x.part.pixel, z = isaac->z.part.pixel, count = 0, i;
+    if (x < REVEAL_WEST_LANE || x > REVEAL_EAST_LANE || z < REVEAL_NEAR_SIDE) {
+        x = x > REVEAL_RECEIVER_X ? REVEAL_EAST_LANE : REVEAL_WEST_LANE;
+        route[count].x = x;
+        route[count++].z = z;
+    }
+    route[count].x = x;
+    route[count++].z = REVEAL_Z;
+    if (x > REVEAL_ISAAC_X + 4) {
+        route[count].x = REVEAL_ISAAC_X;
+        route[count++].z = REVEAL_Z;
+    }
+    for (i = 0; i < count; i++) {
         route[i].actor = ACTOR_PARTY_LEADER;
         route[i].speed = 1;
-        route[i].then = i < 2;
+        route[i].then = i < count - 1;
         route[i].unused = 0;
-        route[i].x = REVEAL_ISAAC_X;
-        route[i].z = REVEAL_Z;
     }
-    route[0].x = lane;
-    route[1].x = lane;
-    route[0].z = z;
-    walk(route, 3);
+    walk(route, count);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 30);
 }
 
 /* The cloak leaves her shoulders, turns over in the air and lands in a heap. */
@@ -101,9 +108,9 @@ static void Nythera_RevealBurnCloak(void) {
 }
 
 static void Nythera_RevealJezera(void) {
-    static const struct EventforgeWalk enter[] = {{ ACTOR_REVEAL_CLOAK, 1, 0, 0, REVEAL_X, 232 }};
+    static const struct EventforgeWalk enter[] = {{ ACTOR_REVEAL_CLOAK, 1, 0, 0, REVEAL_DOOR_X, 232 }};
     static const struct EventforgeWalk approach[] = {{ ACTOR_REVEAL_CLOAK, 1, 0, 0, REVEAL_X, REVEAL_Z }};
-    static const struct EventforgeWalk leave[] = {{ ACTOR_REVEAL_JEZERA, 1, 0, 0, REVEAL_X, REVEAL_DOOR_Z }};
+    static const struct EventforgeWalk leave[] = {{ ACTOR_REVEAL_JEZERA, 1, 1, 0, REVEAL_DOOR_X, 232 }, { ACTOR_REVEAL_JEZERA, 1, 0, 0, REVEAL_DOOR_X, REVEAL_DOOR_Z }};
     /* This room may only keep the music it is entered with, so the song itself
      * is remembered: Scene_PlayMusic would leave it silent. */
     s32 music = gCurrentBgm;
@@ -113,8 +120,8 @@ static void Nythera_RevealJezera(void) {
     FieldCamera_WaitForArrival();
     Nythera_RevealSeatIsaac();
     EVENTFORGE_WALK(enter);
-    /* She comments on his reflexes only after he visibly turns to her. */
-    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 8);
+    /* He watches her come in and turns to where she stops. */
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_REVEAL_CLOAK, 8);
     Nythera_RevealSay(ACTOR_REVEAL_CLOAK, MsgNytheraRevealEnjoying);
     Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 24);
     Nythera_RevealSay(ACTOR_PARTY_LEADER, MsgNytheraRevealFollowed);

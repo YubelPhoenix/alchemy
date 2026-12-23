@@ -24,6 +24,7 @@
 #include "field.h"
 #include "graphics.h"
 #include "script_operands.h"
+#include "pushed_stone.h"
 
 static s32 Nythera_Ask(s32 actor, s32 message) {
     Event_SetMessageId(message);
@@ -63,6 +64,17 @@ static void Northroad_MoveReflectionStone(void) {
         Event_PlaySong(SE_STONE_GRIND);
         Northroad_SealLeak(i);
     }
+}
+/* The stones also go by hand, a square for each push. */
+enum { TRIGGER_NYTHERA_PUSH = 1 };
+static const s16 sNytheraStoneDone[3] = { FLAG_NYTHERA_LEAK_1, FLAG_NYTHERA_LEAK_2, FLAG_NYTHERA_REFLECTOR_ALIGNED };
+static void Nythera_WatchStones(void) {
+    void (*const watch)(s32, s32, const s16 *, s32) = PushedStone_Watch;
+    watch(ACTOR_FIRST_PLACED, 3, sNytheraStoneDone, TRIGGER_NYTHERA_PUSH);
+}
+static void Nythera_PushStone(void) {
+    s32 (*const push)(s32, s32, const s16 *) = PushedStone_Push;
+    if (push(ACTOR_FIRST_PLACED, 3, sNytheraStoneDone) >= 0) Northroad_MoveReflectionStone();
 }
 static void Northroad_InitializeLeaks(void) {
     s32 i, done = GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED);   /* saves from before the leaks have the last flag alone */
@@ -323,6 +335,7 @@ s32 Nythera_Initialize(void) {
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraReflection)) {
         Northroad_InitializeLeaks();
+        Task_AddFrame(Nythera_WatchStones, TASK_PASS_FRAME - 10);
         Northroad_NytheraSettleFacilityPosition(&sNytheraReflectionWalkable[0][0], 32, 27, 4, 152, 392);
     }
     if (NYTHERA_SCENE_IS(NorthroadNytheraSpillway)) {

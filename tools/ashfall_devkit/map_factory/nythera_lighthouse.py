@@ -60,6 +60,11 @@ class Room:
             elif n <= {l, r}: s.put(x, z, PIPES, 15+x % 2, 39, (0,))
             else: s.put(x, z, PIPES, *{frozenset((u, r)): (5, 30), frozenset((l, d)): (7, 30), frozenset((u, l)): (17, 32), frozenset((r, d)): (14, 32)}[frozenset(n)], (1,))
     def arch(s, x, z): s.take(x-1, z-2, PIPES, (6, 7, 8), (26, 27, 28)); s.B[z, x] = 0
+    def nearside(s):
+        """nothing in these rooms hangs over the floor, so whoever stands on it is in front (pipes and jets were drawn over Isaac and the stones, a pool's edge over the orb)"""
+        s.pri[:] = 1
+        for g in s.gates.values():
+            for q in g: q[6][:] = 1
     def solid(s, x0, z0, x1, z1): s.B[z0:z1+1, x0:x1+1] = 255
     def track(s, cells):
         """a dotted track one square wide, from quarters of the original's own; the last square is the socket. A pushed stone reads the overhead layer, which is wall everywhere but here"""
@@ -101,7 +106,7 @@ def access(K):
     """the causeway between two pools, under three carved faces"""
     m = Room(K, 29, 27); rows = [1, 2, 3, 4, 5, 6, 7]+[8, 9, 10, 11]*4+[17, 18, 19]; m.take(8, 0, HALL, range(2, 15), rows); m.open(13, 6, 15, 23)
     for x in (10, 11, 12, 16, 17, 18): m.put(x, 23, HALL, x-6, 15)
-    m.B[24, 14] = 1; m.B[5, 14] = 2; return m.done()
+    m.B[24, 14] = 1; m.B[5, 14] = 2; m.done(); m.nearside(); return m
 def reflection(K):
     """pipe gallery: the way winds between the pipes, past the stone's socket, to a sealed arch"""
     m = Room(K, 32, 27); m.take(3, 0, PIPES, range(3, 30), range(26, 53)); m.take(0, 0, PIPES, (29,)*3, range(26, 53))
@@ -118,9 +123,10 @@ def reflection(K):
     m.light(21, 2, 23, 2); m.B[25, 9] = 1; m.B[2, 22] = 2; m.done()
     m.track([(7, 20), (6, 20), (6, 19), (6, 18), (6, 17)]); m.track([(15, 17), (15, 18), (16, 18), (16, 19), (16, 20)]); m.track([(23, 6), (22, 6), (21, 6), (21, 5), (21, 4)])
     m.jet('leak1', 7, 17, 3, False); m.jet('leak2', 17, 20, 3, False); m.jet('leak3', 20, 4, 7, True)
-    m.gate('reflection', 21, 0, 3, 3, (0, 1)); m.take(21, 0, PIPES, (8, 9, 10), (6, 7, 8)); m.B[2, 22] = 255; return m
+    m.gate('reflection', 21, 0, 3, 3, (0, 1)); m.take(21, 0, PIPES, (8, 9, 10), (6, 7, 8)); m.B[2, 22] = 255
+    m.nearside(); return m
 def spillway(K):
-    """three falls over a grating, two pools below them, and the control between"""
+    """three falls over a grating, two pools below them, and the control between; it stops the fall beside the door, the others run on"""
     m = Room(K, 29, 24); rows = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57]; m.take(4, 0, HALL, range(4, 25), rows); m.light(6, 9, 22, 9); m.floor(6, 10, 22, 11); m.open(6, 6, 22, 9)
     for z in range(10, 12): m.put(5, z, HALL, 5, 56, (0, 1)); m.put(23, z, HALL, 23, 56, (0, 1))
     left, right = (3, 4, 4, 5, 5, 6), (10, 11, 11, 12, 12, 13)
@@ -132,11 +138,13 @@ def spillway(K):
     for x in range(6, 23):
         if x < 11 or x > 17: m.put(x, 11, POOLS, 15, 21, (0,)); 
     m.open(11, 12, 17, 19); m.light(6, 11, 22, 11); m.B[20, 14] = 1; m.B[5, 21] = 2; m.done()
-    m.gate('door', 20, 3, 3, 3, (0, 1)); m.shut(21, 5); m.B[5, 21] = 255; keep = m.L[:, 1:7, 9:20].copy(), m.pri[1:7, 9:20].copy()
-    for x in (9, 13, 17): m.take(x, 1, HALL, (6, 7, 8), (49, 50, 51, 52, 53))                        # the channel shut: carved faces where the water fell
-    for x in (12, 16): m.put(x, 5, HALL, 9, 32)
-    for x in range(9, 20): m.put(x, 6, HALL, x, 55)
-    m.gate('falls', 9, 1, 11, 6, (0, 1)); m.L[:, 1:7, 9:20], m.pri[1:7, 9:20] = keep; return m
+    m.L[0, 2:4, 5] = m.L[0, 2:4, 23] = 0; m.L[1, 2:4, 5], m.L[1, 2:4, 23] = m.L[1, 5:7, 5], m.L[1, 5:7, 23]; m.L[:, 1, [4, 5, 23, 24]] = m.L[:, 0, :1]                             # stubs of the next room's brick
+    m.L[1, 5, 20] = 0; m.gate('door', 20, 3, 3, 3, (0, 1)); m.shut(21, 5); m.B[5, 21] = 255; keep = m.L[:, 1:7, 16:21].copy(), m.pri[1:7, 16:21].copy()
+    m.take(17, 1, HALL, (6, 7, 8), (49, 50, 51, 52, 53)); m.put(16, 5, HALL, 9, 32, (0,))                        # the fall beside the door shut: the carved face it ran down, and none of its spray left behind
+    for x in range(16, 21): m.put(x, 6, HALL, x, 55, (0,))
+    for z in (5, 6):
+        m.L[1, z, 17:21] = 0; q = K.mt[m.L[1, z, 16]]; m.L[1, z, 16] = K.add((q[0], 0, q[2], 0))
+    m.gate('falls', 16, 1, 4, 6, (0, 1)); m.gate('spray', 20, 6, 1, 1, (0, 1)); m.L[:, 1:7, 16:21], m.pri[1:7, 16:21] = keep; m.nearside(); return m
 def receiver(K):
     """the listener over her pool; the orb and guardian before it; open floor for all that follows"""
     m = Room(K, 33, 24); rows = [27, 28, 29, 30, 31, 32, 33, 36, 38]+[38]*11+[39, 40, 41, 42]; m.take(8, 0, HALL, range(4, 21), rows); m.light(10, 8, 22, 8); m.light(14, 20, 18, 20)
@@ -144,7 +152,7 @@ def receiver(K):
     for z in range(9, 20): m.put(9, z, HALL, 5, 35, (0, 1)); m.put(23, z, HALL, 19, 35, (0, 1))
     m.L[0, 9:20, 10:23] = 0; m.floor(10, 9, 22, 19); m.open(10, 5, 10, 8); m.open(22, 5, 22, 8); m.open(10, 8, 22, 8); m.open(11, 5, 12, 5); m.open(20, 5, 21, 5); m.open(14, 20, 18, 21)
     for x in (11, 21): m.shut(x, 4)
-    m.grate(11, 13, 12, 17); m.grate(20, 13, 21, 17); m.B[22, 16] = 1; return m.done()
+    m.grate(11, 13, 12, 17); m.grate(20, 13, 21, 17); m.B[22, 16] = 1; m.done(); m.nearside(); return m
 ROOMS = dict(access=access, reflection=reflection, spillway=spillway, receiver=receiver)
 
 def opened(K, m):
@@ -186,9 +194,23 @@ def write(K, rooms):
         (f/'map.txt').write_text('grid:128x128\tat:0,0\tfill:0:ff:0\n'+''.join(' '.join('%x:%x:%x' % c for c in r)+'\n' for r in g)); d = K.d[HALL]; (f/'tileset_anims.tsv').write_text(d['animText']); (f/'blend.tsv').write_text(d['blendText'])
         s = (W+7)//8; bits.append('static const u8 sNythera%sWalkable[%d][%d] = {\n' % (n.capitalize(), H, s)+''.join('    {'+', '.join('0x%02x' % sum(int((m.B[z, x] == 0 or (x, z) in m.wet) and (x, z) not in m.starts) << i for i, x in enumerate(range(k*8, min(k*8+8, W)))) for k in range(s))+'},\n' for z in range(H))+'};\n')
     S = ROOT/'games/tbs/src/scene'; (S/'nythera_facility_walkable.inc').write_text(''.join(bits)); (S/'nythera_gates.inc').write_text(''.join(code))
+def moonstone(c):
+    """Nythera's own stone (the author: it still wore Mercury Lighthouse's green). Greens and teals become moon-silver with indigo shadows, just as bright; the olive patches a dusky violet. Water, white and pipe stay."""
+    import colorsys
+    night = {(64, 0, 48): (16, 8, 40), (88, 40, 88): (40, 32, 80)}                             # the dark beyond the walls was maroon
+    if tuple(c) in night: return night[tuple(c)]
+    r, g, b = (v/255 for v in c); h, sat, v = colorsys.rgb_to_hsv(r, g, b); h *= 360
+    if sat < .18 or not 70 < h < 188 or c == (0, 160, 0): return tuple(c)
+    lum = .3*r+.59*g+.11*b; lum = lum*.94; hue = 262 if h < 128 and v < .8 else 236-14*lum; k = .16+.42*(1-lum); lo = colorsys.hsv_to_rgb(hue/360, k, 1); f = lum/(.3*lo[0]+.59*lo[1]+.11*lo[2])
+    return tuple(min(248, int(round(q*f*255/8))*8) for q in lo)
+def recolour(K):
+    pal = [tuple(c) for c in K.d[HALL]['palette']]; new = [moonstone(c) if i//16 not in (6, 9, 10, 11, 12, 13) else c for i, c in enumerate(pal)]
+    im = Image.new('P', (16, 14)); im.putpalette([v for c in new for v in c]+[0]*96); im.putdata(list(range(224)))
+    for n in ROOMS: im.save(ROOT/f'games/tbs/src/map/fab_nythera_{n}/palette.png')
+    return new
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); a = ap.parse_args(); K = Kit(viewer.Project(str(ROOT))); rooms = {n: f(K) for n, f in ROOMS.items()}
     for n, m in rooms.items():
         if a.png: draw(K, m).save(f'{a.png}/{n}.png'); m.gates and draw(K, opened(K, m)).save(f'{a.png}/{n}_open.png')
         print(n, m.W, m.H, 'open squares', int((m.B == 0).sum()))
-    if a.write: write(K, rooms)
+    if a.write: write(K, rooms); recolour(K)

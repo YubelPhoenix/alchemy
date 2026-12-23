@@ -70,9 +70,10 @@ def test_old_saves_and_flags():
     assert 'Northroad_InitializeLeaks();' in c.split('NYTHERA_SCENE_IS(NorthroadNytheraReflection)')[-1].split('NYTHERA_SCENE_IS')[0]
 def test_jezeras_scene_stays_on_open_floor():
     v = {k: int(a) for k, a in re.findall(r'(REVEAL_\w+) = (\d+)', REV)}; g = grid('receiver'); ok = lambda x, z: g[z//16][x//16][1] == 0; X, Z = v['REVEAL_X'], v['REVEAL_Z']
-    assert all(ok(X, z) for z in range(Z, v['REVEAL_DOOR_Z']+1)); assert all(ok(x, Z) for x in range(v['REVEAL_ISAAC_X'], v['REVEAL_CLOAK_X']+1)); assert v['REVEAL_DOOR_Z'] > 216+80+16         # she waits below the view
+    D = v['REVEAL_DOOR_X']; assert all(ok(D, z) for z in range(232, v['REVEAL_DOOR_Z']+1)) and all(ok(D+(X-D)*t//32, 232+(Z-232)*t//32) for t in range(33)); assert all(ok(x, Z) for x in range(v['REVEAL_WEST_LANE'], v['REVEAL_CLOAK_X']+1)) and X-v['REVEAL_EAST_LANE'] >= 32; assert v['REVEAL_DOOR_Z'] > 216+80+16         # she waits below the view
     orb = actors('receiver')[1]; stand = reach(g, door('receiver', 1), [orb]) & {(orb[0]+a, orb[1]+b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))}; assert len(stand) == 4
     for x, z in stand:
+        if (x, z) == (orb[0], orb[1]+1): assert z*16+8 >= v['REVEAL_NEAR_SIDE'] and all(ok(x*16+8, q) for q in range(z*16+8, Z+1)); continue       # below it: straight down
         lane = v['REVEAL_EAST_LANE'] if x*16+8 > v['REVEAL_RECEIVER_X'] else v['REVEAL_WEST_LANE']; path = [(q, z*16+8) for q in range(min(x*16+8, lane), max(x*16+8, lane)+1)]+[(lane, q) for q in range(z*16+8, Z+1)]
         assert all(ok(*p) and (p[0]//16, p[1]//16) != orb for p in path)
     assert door('receiver', 2) == (264//16, 216//16) and ok(264, 216)
@@ -84,3 +85,16 @@ def test_kept_positions(n):
 def test_the_gallery_chest_is_optional_and_reachable():
     g = grid('reflection'); apply(g, 'SealLeak1', 'SealLeak2'); r = reach(g, door('reflection', 1), [LEAKS[0], LEAKS[1], (23, 6), (25, 21)]); assert g[21][25][1] == 100 and {(24, 21), (26, 21), (25, 20), (25, 22)} <= r
     assert 'treasure_spot 25, 21, 100' in (ROOT/'games/tbs/src/map/fab_nythera_reflection/map.s').read_text() and '{ EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_NYTHERA_GALLERY_CHEST, FIND_ITEM(ITEM_WATER_OF_LIFE) }' in table('reflection', 'Triggers')
+def test_whoever_stands_in_these_rooms_is_in_front():
+    """the author saw pipes over Isaac, jets over a stone and a pool's edge over the orb: every square asks for the front"""
+    for n in NAMES: W, H = SIZE[n]; assert all(c[0] >> 14 == 1 for l in grid(n)[:H] for c in l[:W]), n
+def test_the_stones_also_go_by_hand():
+    c = (SC/'nythera.c').read_text(); assert '{ TRIGGER_RAISED, TRIGGER_NYTHERA_PUSH, CONDITION_ALWAYS, EVENT(Nythera_PushStone) }' in table('reflection', 'Triggers') and 'Task_AddFrame(Nythera_WatchStones' in c
+def test_the_rooms_wear_their_own_colours():
+    from PIL import Image
+    rows = [l for l in (ROOT/'games/tbs/src/field/maps.c').read_text().splitlines() if l.strip().startswith('{{')][266:270]
+    for l in rows: v = list(map(int, re.findall(r'\d+', l))); assert v[1] == v[0]+1
+    for n in NAMES:
+        p = Image.open(ROOT/f'games/tbs/src/map/fab_nythera_{n}/palette.png').getpalette(); assert not any(g > r+40 and g > b+40 for i in (*range(6), 7, 8) for r, g, b in [p[(i*16+j)*3:(i*16+j)*3+3] for j in range(1, 16)]), n
+def test_one_fall_stops_and_leaves_no_spray():
+    o = opened('spillway'); H = 24; assert all(o[H*0+z][29+x][0] & 4095 == 0 for z in (5, 6) for x in range(17, 20)), 'spray without a fall'

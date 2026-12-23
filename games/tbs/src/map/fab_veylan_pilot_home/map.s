@@ -6,7 +6,7 @@
 Field_FabVeylanPilotHome:
 	map_header 0, 0, 26, 24, 3, 1, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 26, 0, 16, 16, 0, 0, 255, 255
+	map_layer 30, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 24, 16, 16, 0, 0, 255, 255
 	map_offset Field_FabVeylanPilotHome, .LField_FabVeylanPilotHome_METATILES
 	map_offset Field_FabVeylanPilotHome, .LField_FabVeylanPilotHome_SHAPES

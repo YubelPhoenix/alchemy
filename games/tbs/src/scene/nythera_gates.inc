@@ -18,6 +18,8 @@ static void Northroad_OpenReflectionGate(void) {
 static void Northroad_OpenSpillwayGate(void) {
     MapGrid_CopyCells(30, 25, 3, 3, 20, 3);
     MapGrid_CopyCells(30, 29, 3, 3, 49, 3);
-    MapGrid_CopyCells(30, 33, 11, 6, 9, 1);
-    MapGrid_CopyCells(30, 40, 11, 6, 38, 1);
+    MapGrid_CopyCells(30, 33, 4, 6, 16, 1);
+    MapGrid_CopyCells(30, 40, 4, 6, 45, 1);
+    MapGrid_CopyCells(30, 47, 1, 1, 20, 6);
+    MapGrid_CopyCells(30, 49, 1, 1, 49, 6);
 }
