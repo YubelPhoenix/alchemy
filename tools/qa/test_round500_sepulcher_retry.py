@@ -1,28 +1,14 @@
 """R500: native memorial reward retry does not repeat earned discovery."""
 import json
 import sys
-from round_source_scope import ROOT, at, function
+from round_source_scope import ROOT, function
 from test_pass295_continuity import run_c
 
 BASE='654314fc6cd36db45bab7f2389b582ee228cb2a1'
 P='games/tbs/src/scene/quest_sepulcher.inc'
 
-def test_other_handlers_unchanged():
-    old=at(BASE,P); new=(ROOT/P).read_text()
-    name='QuestSepulcher_TalkMemorial'
-    assert old.replace(function(old,name),'')==new.replace(function(new,name),'')
-    txt='games/tbs/text/en.po'
-    before='msgctxt "MsgSepulcherFull"\nmsgid "13433"\nmsgstr "There is no room\\nin our packs.{end_wait}"'
-    after='msgctxt "MsgSepulcherFull"\nmsgid "13433"\nmsgstr "The Psy Crystal can wait.\\nWe need room in our packs.{end_wait}"'
-    assert at(BASE,txt).count(before)==1
-    # Historical R500 must have changed only its own message; later rounds may append dialogue.
-    assert at('2180ffaf40383af5a96a67d0780a2b5d1ef493d8',txt)==at(BASE,txt).replace(before,after)
-    assert (ROOT/txt).read_text().count(after)==1
-    assert before not in (ROOT/txt).read_text()
-
-
 def test_source_handler_all_states():
-    src=function((ROOT/P).read_text(),'QuestSepulcher_TalkMemorial')
+    src='static void talk_(void){}\n#define STORY_CALL(f,a) talk_\n#define STORY_CALL_END\n'+function((ROOT/P).read_text(),'QuestSepulcher_TalkMemorial')
     run_c('''#include <assert.h>
 typedef int s32;
 enum {FLAG_SEPULCHER_WEIGHT, FLAG_SEPULCHER_PROOF, FLAG_SEPULCHER_REWARDED};

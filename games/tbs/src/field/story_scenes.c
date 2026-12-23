@@ -1473,3 +1473,73 @@ void Seal_ReadDriver(void) {
   Event_EndFar();
 }
 #undef O
+
+/* ---- The Sepulcher of Kings. The stones say that no culprit is known. The man who opened the wall lives beside it, and lets the weight down every
+ * night. He never learns here who gave the steward his orders. Whether he tells the court himself is Isaac's answer. ---- */
+#define O ACTOR_ORRIN
+static const struct StoryLine sOrrin[] = {
+    {O, 40, MSGNO(MsgOrrinMe)}, {I, 20, MSGNO(MsgOrrinWho)}, {O, 0, MSGNO(MsgOrrinName)}, LINES_END};
+static const struct StoryLine sOrrinNell[] = {{I, 20, MSGNO(MsgOrrinNell)}, {O, 40, MSGNO(MsgOrrinHome)}, LINES_END};
+static const struct StoryLine sOrrinWhy[] = {
+    {I, 0, MSGNO(MsgOrrinWhy)}, {O, 20, MSGNO(MsgOrrinOrder)},
+    {M, 20, MSGNO(MsgOrrinStill)}, {O, 0, MSGNO(MsgOrrinKids)}, {O, 50, MSGNO(MsgOrrinWall)}, {V, 40, MSGNO(MsgOrrinKnown)}, {O, 40, MSGNO(MsgOrrinBowed)},
+    {I, 40, MSGNO(MsgOrrinSteward)}, {O, 0, MSGNO(MsgOrrinWhite)}, LINES_END};
+static const struct StoryLine sOrrinTell[] = {{I, 0, MSGNO(MsgOrrinYes)}, {O, 30, MSGNO(MsgOrrinGood)}, LINES_END};
+static const struct StoryLine sOrrinGo[] = {{I, 0, MSGNO(MsgOrrinNo)}, {O, 50, MSGNO(MsgOrrinHang)}, {I, 30, MSGNO(MsgOrrinListen)}, {O, 50, MSGNO(MsgOrrinCoat)}, LINES_END};
+static const s16 sAtTheFirstKing[3][2] = {{240, 192}, {192, 192}, {244, 172}};
+void Orrin_Enter(void) {
+  Door_Animate(ACTOR_ORRIN_CRACK, CRACK_SHUT);
+  Door_IsScenery(ACTOR_ORRIN_CRACK);
+}
+void Orrin_Speaks(void) {
+  s32 i;
+  if (GameFlag_GetFar(FLAG_ORRIN_MET) || !GameFlag_GetFar(FLAG_SEPULCHER_PROOF) || Actor_GetByIdFar(O) == NULL) return;
+  Event_StartFar();
+  Story_Walk(I, 218, 182);
+  Lamp_Friends(sAtTheFirstKing, O);
+  for (i = 0; i < 4; i++) Actor_SetAngleTowardFar(i ? G + i - 1 : I, O, 0);
+  Actor_SetAngleTowardFar(O, I, 20);
+  Story_Play(sOrrin);
+  if (GameFlag_GetFar(FLAG_NELL_ASKED)) Story_Play(sOrrinNell);
+  Story_Play(sOrrinWhy);
+  if (Story_Ask(O, MsgOrrinAsk)) Story_Play(sOrrinTell);
+  else {
+    Story_Play(sOrrinGo);
+    Story_Walk(O, 176, 188);
+    Story_Walk(O, 200, 200);
+    Story_Walk(O, 224, 280);
+    Story_Place(O, 8, 8);
+    GameFlag_SetFar(FLAG_ORRIN_AT_COURT);
+  }
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_ORRIN_MET);
+  Event_EndFar();
+}
+void Orrin_Talk(void) {
+  if (GameFlag_GetFar(FLAG_SEPULCHER_PROOF) && !GameFlag_GetFar(FLAG_ORRIN_MET)) {
+    Orrin_Speaks();
+    return;
+  }
+  Event_StartFar();
+  Story_Speak(O, !GameFlag_GetFar(FLAG_ORRIN_MET) ? MsgOrrinWait : GameFlag_GetFar(FLAG_SEPULCHER_RECORD_FILED) ? MsgOrrinFiled : MsgOrrinStays, 0);
+  Event_EndFar();
+}
+#undef O
+/* His daughter, in Caer Vareth: why anyone would go down there. */
+#define N ACTOR_CAER_NELL
+static const struct StoryLine sNellAsks[] = {{N, 0, MSGNO(MsgNellDad)}, {I, 20, MSGNO(MsgNellLook)}, {N, 0, MSGNO(MsgNellName)}, LINES_END};
+static const struct StoryLine sNellFound[] = {{N, 0, MSGNO(MsgNellFound)}, {I, 0, MSGNO(MsgNellTold)}, {N, 20, MSGNO(MsgNellCookie)}, LINES_END};
+void Nell_Talk(void) {
+  Event_StartFar();
+  if (!GameFlag_GetFar(FLAG_ORRIN_MET)) {
+    if (GameFlag_GetFar(FLAG_NELL_ASKED)) Story_Speak(N, MsgNellDoor, 0);
+    else Story_Play(sNellAsks);
+    GameFlag_SetFar(FLAG_NELL_ASKED);
+  } else if (!GameFlag_GetFar(FLAG_NELL_THANKED)) {
+    Story_Play(sNellFound);
+    if (PartyInventory_GiveItemFar(ITEM_COOKIE, 0) == -1) Story_Speak(N, MsgNellFull, 0);
+    else GameFlag_SetFar(FLAG_NELL_THANKED);
+  } else Story_Speak(N, GameFlag_GetFar(FLAG_ORRIN_AT_COURT) ? MsgNellCourt : MsgNellSoup, 0);
+  Event_EndFar();
+}
+#undef N

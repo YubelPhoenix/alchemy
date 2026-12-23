@@ -104,6 +104,9 @@ party carries, until the violet of the crystal is the only colour left. Coming b
 
 **`???` at the gate stays as written (the author, 23 December 2026).** More hints at Dark Dawn were tried and dropped: her scene (14123-14149) is established. Do not add to it.
 
+**Nereth has music of its own (the author, 23 December 2026; after the places are built).** New pieces for the original game's own instruments; nothing from Weyard's soundtrack
+plays below. First a list of what each place plays now, then themes for the sea, the towns, the tombs and the battles, heard by the author before they go in.
+
 **Why the party goes there (rewritten and built, 22 December 2026; the author: Nereth must come before the Fusion Dragon).** Only Lalivero, the ship and the ending follow
 the dragon, and Babi Lighthouse has fallen by then. So the way in is a crack in the first room of the Tunnel Ruins, which every player crosses. `???` waits there once her fight
 at Venus Lighthouse is over (her door scene: `ashfall-current-canon.md`); until then it is a hairline that hums, and Ivan names the woman outside the lighthouse. When she has

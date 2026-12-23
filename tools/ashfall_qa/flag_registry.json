@@ -2206,6 +2206,26 @@
    "name": "FLAG_SEAL_DRIVER",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc42": {
+   "name": "FLAG_ORRIN_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc43": {
+   "name": "FLAG_ORRIN_AT_COURT",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc44": {
+   "name": "FLAG_NELL_ASKED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc45": {
+   "name": "FLAG_NELL_THANKED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

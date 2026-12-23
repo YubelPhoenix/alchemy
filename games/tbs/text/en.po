@@ -74727,3 +74727,187 @@ msgstr "She's never going to\nbelieve I came down here.{end_wait}"
 msgctxt "MsgSealMindLie"
 msgid "14604"
 msgstr "It was him. I know it was\nhim.{page_break}Maybe he'll say it\ntomorrow.{end_wait}"
+
+msgctxt "MsgSepTombHarbor"
+msgid "14605"
+msgstr "The Harbor King.{page_break}He built the harbor at Port\nVeylan. He never learned to\nswim.{end_wait}"
+
+msgctxt "MsgSepTombWinter"
+msgid "14606"
+msgstr "The Winter Queen.{page_break}She sold her crown for\ngrain. This one's made of\nwood.{end_wait}"
+
+msgctxt "MsgSepTombBrothers"
+msgid "14607"
+msgstr "Two names on one lid.{page_break}They fought over the throne\nfor nine years. It doesn't\nsay who won.{end_wait}"
+
+msgctxt "MsgSepTombKind"
+msgid "14608"
+msgstr "The lid's covered in small\nhands, pressed into the\nclay.{page_break}The children of Eldermere\nmade this one.{end_wait}"
+
+msgctxt "MsgSepTombBlank"
+msgid "14609"
+msgstr "Somebody scratched out the\nname.{page_break}Somebody else wrote it back\nin.{end_wait}"
+
+msgctxt "MsgSepTombWorn"
+msgid "14610"
+msgstr "The letters are too worn to\nread.{page_break}There's a fresh candle on\nthe lid.{end_wait}"
+
+msgctxt "MsgSepTombDoor"
+msgid "14611"
+msgstr "The King Who Shut the Door.{page_break}He never told anyone what\nhe saw.{end_wait}"
+
+msgctxt "MsgSepTombHand"
+msgid "14612"
+msgstr "There's no name. Just a\nhand, held up flat.{page_break}Stop.{end_wait}"
+
+msgctxt "MsgSepTombSmall"
+msgid "14613"
+msgstr "It's a very small coffin.{page_break}There's a toy boat carved\non the side.{end_wait}"
+
+msgctxt "MsgOrrinWait"
+msgid "14614"
+msgstr "Read the stone first. Then\nyou can ask me.{end_wait}"
+
+msgctxt "MsgOrrinMe"
+msgid "14615"
+msgstr "It doesn't say who did it,\ndoes it?{page_break}It was me. I opened it.{end_wait}"
+
+msgctxt "MsgOrrinWho"
+msgid "14616"
+msgstr "Who are you?{end_wait}"
+
+msgctxt "MsgOrrinName"
+msgid "14617"
+msgstr "Orrin. I was on guard the\nnight it happened.{page_break}That weight's mine. I drop\nit every night, so nobody\nelse gets in here.{end_wait}"
+
+msgctxt "MsgOrrinWhy"
+msgid "14618"
+msgstr "Why did you open it?{end_wait}"
+
+msgctxt "MsgOrrinOrder"
+msgid "14619"
+msgstr "The steward sent an order.\nHe said the king was coming\nhome.{page_break}I'd just watched them bury\nhim.{end_wait}"
+
+msgctxt "MsgOrrinStill"
+msgid "14620"
+msgstr "And you still opened it?{end_wait}"
+
+msgctxt "MsgOrrinKids"
+msgid "14621"
+msgstr "I had two kids. You didn't\nsay no to the steward.{end_wait}"
+
+msgctxt "MsgOrrinWall"
+msgid "14622"
+msgstr "A man walked out of that\nwall. He had the king's\nface.{page_break}I guarded the king for\ntwenty years.{page_break}He looked right at me, and\nhe asked me my name.{end_wait}"
+
+msgctxt "MsgOrrinKnown"
+msgid "14623"
+msgstr "The real king would've\nknown it.{end_wait}"
+
+msgctxt "MsgOrrinBowed"
+msgid "14624"
+msgstr "Yeah.{page_break}I bowed anyway.{end_wait}"
+
+msgctxt "MsgOrrinSteward"
+msgid "14625"
+msgstr "Who told the steward to do\nit?{end_wait}"
+
+msgctxt "MsgOrrinWhite"
+msgid "14626"
+msgstr "I asked him once. He went\nwhite as a sheet.{page_break}He said never to ask him\nthat again.{end_wait}"
+
+msgctxt "MsgOrrinAsk"
+msgid "14627"
+msgstr "You're going to tell the\ncourt what I did, aren't\nyou?{end_now}"
+
+msgctxt "MsgOrrinYes"
+msgid "14628"
+msgstr "Yes. They need to know.{end_wait}"
+
+msgctxt "MsgOrrinGood"
+msgid "14629"
+msgstr "Good. I've been wanting\nsomebody to.{page_break}Tell them my name. Don't\nleave it out.{end_wait}"
+
+msgctxt "MsgOrrinNo"
+msgid "14630"
+msgstr "No. I think you should.{end_wait}"
+
+msgctxt "MsgOrrinHang"
+msgid "14631"
+msgstr "...They could hang me.{end_wait}"
+
+msgctxt "MsgOrrinListen"
+msgid "14632"
+msgstr "I know. We'll be there,\ntoo.{end_wait}"
+
+msgctxt "MsgOrrinCoat"
+msgid "14633"
+msgstr "...{page_break}I'll get my coat.{end_wait}"
+
+msgctxt "MsgOrrinStays"
+msgid "14634"
+msgstr "Go on. I'm not going\nanywhere.{end_wait}"
+
+msgctxt "MsgOrrinFiled"
+msgid "14635"
+msgstr "So they know.{page_break}I slept all night. I hadn't\ndone that since it\nhappened.{end_wait}"
+
+msgctxt "MsgOrrinMind"
+msgid "14636"
+msgstr "He asked me my name.{page_break}Twenty years, and he asked\nme my name.{end_wait}"
+
+msgctxt "MsgOrrinCourt"
+msgid "14637"
+msgstr "I told them. It took me\nthree tries to get it out.{page_break}They wrote my name down,\nand they gave me a chair.{end_wait}"
+
+msgctxt "MsgOrrinCourtMind"
+msgid "14638"
+msgstr "My kids were in the back.\nThey stayed for the whole\nthing.{end_wait}"
+
+msgctxt "MsgNellDad"
+msgid "14639"
+msgstr "My dad's a guard at the old\ntombs. He went to work one\nnight. He never came home.{page_break}He's not dead. He still\nsends us money. There's\njust never a letter.{end_wait}"
+
+msgctxt "MsgNellLook"
+msgid "14640"
+msgstr "We'll look for him.{end_wait}"
+
+msgctxt "MsgNellName"
+msgid "14641"
+msgstr "Really? Nobody else would.{page_break}His name's Orrin. He always\nwears this silly blue hat.{page_break}I'm Nell.{end_wait}"
+
+msgctxt "MsgNellDoor"
+msgid "14642"
+msgstr "Nobody can get in there\nwithout the words from\nHollow Crown.{page_break}Look for a silly blue hat.{end_wait}"
+
+msgctxt "MsgNellFound"
+msgid "14643"
+msgstr "You found him?! Is he all\nright?{end_wait}"
+
+msgctxt "MsgNellTold"
+msgid "14644"
+msgstr "He's all right. He'll tell\nyou the rest himself.{end_wait}"
+
+msgctxt "MsgNellSoup"
+msgid "14645"
+msgstr "I've been down there twice\nnow. I bring him soup.{page_break}He finally told me what\nhappened. I yelled at him,\nand then I hugged him.{end_wait}"
+
+msgctxt "MsgNellCourt"
+msgid "14646"
+msgstr "He's in there right now,\ntelling them himself.{page_break}I'm going to wait here and\nwalk him home.{end_wait}"
+
+msgctxt "MsgNellCookie"
+msgid "14647"
+msgstr "I made these for him. Take\none. Please.{end_wait}"
+
+msgctxt "MsgNellFull"
+msgid "14648"
+msgstr "You can't carry any more.\nI'll save one for you.{end_wait}"
+
+msgctxt "MsgOrrinNell"
+msgid "14649"
+msgstr "Your daughter's looking for\nyou.{end_wait}"
+
+msgctxt "MsgOrrinHome"
+msgid "14650"
+msgstr "...Nell?{page_break}I can't go home. I wouldn't\nknow what to say to her.{end_wait}"

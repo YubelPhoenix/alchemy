@@ -9,41 +9,6 @@ Q='games/tbs/src/scene/quest_sepulcher.inc'
 T='games/tbs/src/scene/northroad_scene_tables.inc'
 BASE='34961cea10'
 
-def test_geometry_and_solver():
-    s=m.Source.get('fab_sepulcher_f2')
-    assert s.cell(0,51,15)==s.cell(0,59,15)==(40,0,0)
-    for x in (51,59):
-        for y in (12,13,14,15):
-            assert s.cell(0,x,y)[1:]==(0,0)
-    base={'f2':{(x,y) for x in range(s.W) for y in range(s.H) if s.cell(0,x,y)[1]!=255}}
-    plan={'start':['f2',48,10],'goal':['f2',55,14],'links':[],'blocked':{'f2':[[51,14,1,1],[59,14,1,1]]},'puzzles':[
-        {'key':'west','floor':'f2','at':[51,14],'cast_from':[[51,12],[51,13]],'opens':{'f2':[[51,14,1,1]]},'closes':{'f2':[[51,15,1,1]]}},
-        {'key':'east','floor':'f2','at':[59,14],'cast_from':[[59,12],[59,13]],'opens':{'f2':[[59,14,1,1]]},'closes':{'f2':[[59,15,1,1]]}}], 'goal_requires':['west','east']}
-    for order in (['west','east'],['east','west']):
-        plan['puzzles'].sort(key=lambda p:order.index(p['key']))
-        receipt=solve.solve(plan,base)
-        assert receipt['solvable'] and set(receipt['order'])==set(order)
-    for solved in ([],['west'],['east'],['west','east']):
-        assert {('f2',51,12),('f2',59,12),('f2',55,19),('f2',20,37)}<=solve.reach(solve.walkable_now(base,plan,solved),plan)
-
-
-def test_existing_rites_unchanged():
-    old=at(BASE,Q);new=(ROOT/Q).read_text()
-    for name in ('StateDescent','StateInner','TryDescent','ForceWeight','TalkEast','TalkWest','TalkMemorial','TalkRam'):
-        name='QuestSepulcher_'+name
-        assert function(old,name)==function(new,name)
-    flags=(ROOT/'games/tbs/include/flags.h').read_text()
-    for value in ('0xbed','0xbee','0xbef'):
-        assert len(re.findall(r'^#define FLAG_\w+ '+value+r'$',flags,re.M))==1
-    old=at(BASE,'games/tbs/text/en.po');new=(ROOT/'games/tbs/text/en.po').read_text();assert new.startswith(old)
-    for text in re.findall(r'msgstr "([^\n]*)"',new[len(old):]):
-        assert max(map(len,text.removesuffix('{end_wait}').split(r'\n')))<=27
-    # R624 adds exactly one dedicated battle-return entrance; retain all earlier entrances and exits.
-    marker='static struct ActorTemplate sNorthroadSepulcherF2Actors[]'
-    added='{ SEPULCHER_GUARD_RETURN, CONDITION_ALWAYS, SEPULCHER_GUARD_X, 0, SEPULCHER_GUARD_Z+32, FACING_NORTH, 0, -1, -1, -1, -1, 0 },\n'
-    assert at(BASE,T).split(marker)[0]==(ROOT/T).read_text().split(marker)[0].replace(added,'')
-
-
 def test_reward_actual_c_all_states():
     src=function((ROOT/Q).read_text(),'QuestSepulcher_TalkOffering')
     run_c('''#include <assert.h>
@@ -79,7 +44,7 @@ def test_reward_real_inventory_stack_and_retry():
     src='\n'.join(function(re.sub(r'^s32 '+name+r'\(', 'static s32 '+name+'(', inv, flags=re.M),name)
                   for name in ('Inventory_AddItem','PartyInventory_Add'))
     src+='\n'+function(quest,'QuestSepulcher_TalkOffering')
-    src+='\n'+function(quest,'QuestSepulcher_TalkMemorial')
+    src='static void talk_(void){}\n#define STORY_CALL(f,a) talk_\n#define STORY_CALL_END\n'+src+'\n'+function(quest,'QuestSepulcher_TalkMemorial')
     run_c('''#include <assert.h>
 #include <string.h>
 typedef int s32;

@@ -3895,3 +3895,11 @@
 #define FLAG_MOTHER_LETTER_ALOUD 0xc40
 /// The old driver of Goma Cave has come to the seal, and stays by the lamp.
 #define FLAG_SEAL_DRIVER 0xc41
+/// Sepulcher of Kings: Orrin has said that he opened the wall.
+#define FLAG_ORRIN_MET 0xc42
+/// He went to Caer Vareth to tell the court himself.
+#define FLAG_ORRIN_AT_COURT 0xc43
+/// Caer Vareth: Nell asked the party to look for her father.
+#define FLAG_NELL_ASKED 0xc44
+/// She has thanked them.
+#define FLAG_NELL_THANKED 0xc45

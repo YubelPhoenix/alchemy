@@ -28,6 +28,14 @@ void NerethDoor_TalkTobinBelow(void);
 void Seal_TalkToDriver(void);
 void Seal_ReadDriver(void);
 
+/* The Sepulcher of Kings, below: the threshold, and Orrin, who opened it. The room lends the companions. */
+enum { ACTOR_ORRIN_CRACK = 13, ACTOR_ORRIN };
+void Orrin_Enter(void);
+void Orrin_Speaks(void);
+void Orrin_Talk(void);
+enum { ACTOR_CAER_NELL = 20 };
+void Nell_Talk(void);
+
 /* The violet crystal in three graveyards. */
 void Crystal_ListenImil(void);
 void Crystal_ListenAltin(void);

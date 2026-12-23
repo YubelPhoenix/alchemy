@@ -71,7 +71,7 @@ static s32 Northroad_DunrathPassageReady(void) {
 static void Northroad_DunrathOpenPassage(void) {
     Northroad_DunrathCopyPassage();
 }
-/* A save from the old flat floors of the citadel or Hollow Crown may stand where a wall, a door or
+/* A save from the old flat floors of the citadel, Hollow Crown or the Sepulcher may stand where a wall, a door or
  * furniture is now: step to the nearest open square. */
 static void Northroad_SettleOldFloor(void) {
     struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
@@ -705,7 +705,8 @@ s32 Northroad_Initialize(void) {
     if (Northroad_IsBelow()) Task_AddFrame(Northroad_WatchLowerWorldGate, TASK_PASS_FRAME);
     QuestSepulcher_OnEnter();
     QuestHollowCrown_OnEnter();
-    if (NORTHROAD_SCENE_IS(NorthroadHollowCrownF1) || NORTHROAD_SCENE_IS(NorthroadHollowCrownF2))
+    if (NORTHROAD_SCENE_IS(NorthroadHollowCrownF1) || NORTHROAD_SCENE_IS(NorthroadHollowCrownF2) ||
+        NORTHROAD_SCENE_IS(NorthroadSepulcherF1) || NORTHROAD_SCENE_IS(NorthroadSepulcherF2))
         Northroad_SettleOldFloor();
     if (NORTHROAD_SCENE_IS(NorthroadEldermere)) {
         /* Only saves predating this layout use either historical relocation mask.

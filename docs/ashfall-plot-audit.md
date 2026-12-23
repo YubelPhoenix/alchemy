@@ -12,7 +12,7 @@ proposals until the author approves them.
 | Harbour Mercy | Six lines; a place to rest, no story of its own | One of the sick is the third sailor, who cannot say his name. Port Veylan is where he is known |
 | Northern Waystation | Done (23 December): Tomas, who walked over or who stayed by the fire, meets the party in Xian and tells them about Renn; he writes to Mia | - |
 | Forsaken Parish | Done (22 December): the officers come once and the town, or the keeper, turns them away; Dara goes home from Veilrest | - |
-| Sepulcher | A strong secret, told only by stones | Someone who remembers the night the vault opened. To be done with its rebuild |
+| Sepulcher | Done (23 December): Orrin, who opened the wall on the steward's order, and his daughter Nell, who is looking for him | - |
 
 ## Good, with one loose end
 | Place | Loose end |
@@ -74,7 +74,7 @@ No new land, town or dungeon until these are done, in this order. Tick them here
 - [ ] Fewer, clearer errands in Kalay, the docks and Suhalla; Sarah and Kegare sharpened
 - [x] Hollow Roots: removed (author, 22 December 2026)
 - [x] Port Veylan and Harbour Mercy: the lost boat (R664)
-- [ ] Sepulcher, Forbidden Sanctum (Northern Waystation and Forsaken Parish are done)
+- [ ] Forbidden Sanctum (Sepulcher, Northern Waystation and Forsaken Parish are done)
 - [ ] Umbral Rift played through; bosses fought by a party of the right level
 
 ## What a scene must do (22 December 2026)
