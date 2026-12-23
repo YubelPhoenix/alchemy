@@ -340,3 +340,8 @@ Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working.
   `veyra_battle_dark`), which replace the two now in the game once heard.
 - **Weyard's own villains (the author, same day):** Ash Jenna "an evil sounding version of Jenna's theme" (`ash_jenna_battle`, "What the Fire Left"; a new tune in that spirit, never a copy of the original games' melody), Kegare (`kegare_battle`,
   "Still Water"), Jezera "reflecting her arrogance" (`jezera_battle`, "Bow First"). Slots 50 to 56 are taken: use other empty ones when they go in.
+
+### Villain themes, final (23 December)
+
+All approved by the author. Veyra 39 and 49 (dark versions), Ash Jenna 57, Kegare 65, Jezera 66. They follow the fight, not the place (`AshfallWorlds_VillainMusic`). Vaelen (37, 47) and Maelis (38, 48) go in with their first scenes.
+Jezera took four tries: a strut (too slow, twice), a Spanish gallop ("too happy and cheerful for someone who looks down on others"), then the one that stayed: D minor, a stiff royal rhythm, a tune that only steps down. Arrogance is cold, not merry.

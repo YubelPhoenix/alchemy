@@ -3,7 +3,7 @@ import sys, re
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(R/'tools/music')); G = R/'games/tbs'
 import compose_nereth as C
-SLOT = dict(overworld=31, port_veylan=32, eldermere=44, eldermere_helped=45, caer_vareth=46, battle=35, boss=36, veyra=39, veyra_battle=49)
+SLOT = dict(overworld=31, port_veylan=32, eldermere=44, eldermere_helped=45, caer_vareth=46, battle=35, boss=36, veyra=39, veyra_battle=49, ash_jenna_battle=57, kegare_battle=65, jezera_battle=66)
 def test_the_songs_in_the_game_are_the_ones_in_the_score():
     for n, f in C.PIECES.items(): assert (G/f'sound/songs/mus_nereth_{n}.mid').read_bytes() == f().bytes(), n
 def test_slots():

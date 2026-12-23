@@ -55,10 +55,10 @@ static s32 AshfallAjaUseRear(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
          (frame == 0 || frame == 6 || frame == 8 ||
           (frame >= 10 && frame <= 26));
 }
-/* Her standing backs are drawn the native way round, like Saturos's; the
- * older slash back is drawn the other way. */
-static u32 AshfallAjaRearMirror(s32 rearFrame, u32 nativeFacing) {
-  return (rearFrame == 5 ? nativeFacing ^ 0x80 : nativeFacing) & 0x80;
+/* Her backs are stored facing right, the way her other poses stand, so that no
+ * pose has to be turned over when the next begins. */
+static u32 AshfallAjaRearMirror(u32 nativeFacing) {
+  return (nativeFacing ^ 0x80) & 0x80;
 }
 static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
   if (AshfallAjaUseRear(id, frame, nativeFacing, pose))
@@ -77,16 +77,6 @@ static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {
   }
   return 0;
 }
-/* Aja's run-up (frame 2), strike (frame 4) and spin (28 to 32) are drawn facing left, the
- * opposite of Heart's dash and strike, which share this unmirrored battle
- * path; mirror them so she faces the way she runs. Her rear frame 5 stands
- * for frame 4 and is mirrored with it. Idle, cast and damage stay as drawn. */
-static s32 AshfallAjaMirrorsLeap(u32 animationId, s32 frameBase) {
-  return (animationId & 0xfff) == 493 &&
-         (frameBase == 2 || frameBase == 4 || frameBase == 28 ||
-          frameBase == 30 || frameBase == 32 || frameBase == 34);
-}
-
 /* Legacy unused preparation/spin cells retain their old offsets. The active
  * leap and strike pixels share a ground pivot baked by refine_aja_battle.py. */
 static s32 AshfallAjaGroundOffsetY(u32 animationId, s32 frame) {
@@ -117,32 +107,41 @@ static s32 AshfallSwordPoseOffsetX(u32 animationId, s32 frame) {
   case 493:
     // Active leap/strike cells use the same baked pivot.
     if (frame == 2 || frame == 3)
-      return 14;
+      return -14;
     if (frame == 28)
-      return -15;
+      return 15;
     if (frame == 30 || frame == 32)
-      return -10;
+      return 10;
     break;
   case 477:
     if (frame == 2 || frame == 3)
       return 8;
     if (frame == 14 || frame == 15)
-      return 4;
+      return -4;
     if (frame == 4)
       return 2;
     break;
   }
   return 0;
 }
-/* T-007: the upright rear slash is 48 pixels high versus 60 for idle.
- * Use one uniform 5/4 multiplier, only on that pose and within the native
- * affine limit. Other poses, actors and the original shadow stay unchanged. */
-static s32 AshfallJennaRearCanScale(u32 id, s32 frame, s32 sx, s32 sy,
-                                  s32 rotation, u32 matrices) {
-  return (id & 0xfff) == 477 && frame == 5 && rotation == 0 &&
-         sx > 0 && sy > 0 && sx <= 0x19333 && sy <= 0x19333 && matrices < 24;
+/* Poses shown an eighth smaller, from the feet up, so that nobody grows as she
+ * attacks: Ash Jenna's leap (cells 14 and 15), drawn at full stretch, and Aja's
+ * strike (4 and 5), where she stands upright right in front of the party. */
+static s32 AshfallShowSmaller(u32 id, s32 frame) {
+  id &= 0xfff;
+  return (id == 477 && (frame == 14 || frame == 15)) ||
+         (id == 493 && (frame == 4 || frame == 5));
 }
-static s32 AshfallJennaRearScale(s32 scale) {
-  return scale + scale / 4;
+/* "???" stands 12 pixels left of the middle of her cell as she fires (15): the
+ * shadow goes under her boots. */
+static s32 AshfallShadowOffsetX(u32 id, s32 frame) {
+  return (id & 0xfff) == 489 && frame == 15 ? -12 : 0;
+}
+/* These characters' shadows lie on the ground by themselves
+ * (objects.c), so no pose can slide them. The ground shadow is half as wide as
+ * the one they had, so it is drawn twice as wide. */
+static s32 AshfallWideGroundShadow(u32 id, u32 matrices) {
+  id &= 0xfff;
+  return (id == 477 || id == 487 || id == 489 || id == 493) && matrices < 24;
 }
 #endif

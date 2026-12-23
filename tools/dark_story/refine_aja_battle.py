@@ -28,6 +28,7 @@ def cell(k):
 
 HAIR_ROWS, HAIR_LEFT, HAIR_RIGHT = 23, 34, 56
 IDLE = [0, 12, 16, 18, 22, 26]
+TURNED = [k + 1 for k in IDLE + [6, 8]] + [2, 3, 4, 5, 28, 29, 30, 31, 32, 33, 34, 35]
 SPARE = [10, 14, 20, 24]         # left out of the loop so that fronts and backs fit her two 16 KB slots
 
 
@@ -111,6 +112,11 @@ def build():
         out[k + 1] = out[k]
     for k in (28, 30, 32):
         out[k + 1] = out[k]
+    # The run, strike and spin were drawn facing left and turned over by the battle. A pose that has to turn over
+    # shows one frame the wrong way round when it starts and when the next one does, which looked like Aja
+    # turning her back after every attack. They are stored facing right, like her other poses.
+    for k in TURNED:
+        out[k] = out[k][:, ::-1]
     return out
 
 

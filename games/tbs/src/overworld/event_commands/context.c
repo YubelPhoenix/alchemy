@@ -58,6 +58,7 @@ UNUSED void Exit_NoOp(void) {}
 /// fading it to black over 16 frames. Called by SceneManager_Run when it
 /// handles work->encounter; clears work->transitionActive once the screen is
 /// closed.
+extern int AshfallWorlds_VillainMusic(int formation, int music);
 #ifdef UBFIX
 void Field_StartEncounterTransition(s32 unused) {
 #else
@@ -67,6 +68,11 @@ s32 Field_StartEncounterTransition(s32 unused) {
   s32 i;
   s32 level;
 
+  {
+    /* Some enemies bring their own music, whatever place asked for the fight. */
+    int (*const villain)(int, int) = AshfallWorlds_VillainMusic;
+    gSaveBlock.battleMusic = villain(work->encounter, gSaveBlock.battleMusic);
+  }
   Sound_PlaySongFar(gSaveBlock.battleMusic);
   Sound_PlaySongFar(SE_STOP_ACTION_SE);
   Sound_PlaySongFar(SE_BEAST_CRY);

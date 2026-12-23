@@ -201,12 +201,17 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
           // The imported TLA Jenna leap uses kind 22, not the legacy
           // enemy camera flip. Select its original front/back pair.
           if (AshfallJennaUsesNativeLeap(layer->animationId, frame)) {
-            facing = gAnimationFacing_FrontBackSwapped[dir >> 13];
+            // Front or back comes from the angle; left or right from the
+            // camera's side, as for her crouch and slash. The cells face the
+            // same way as those: a pose that has to turn over shows for one
+            // frame the wrong way round, since the new picture reaches the
+            // screen a frame before the mirroring does.
+            facing |= gAnimationFacing_FrontBackSwapped[dir >> 13] & 7;
           } else if (AshfallAjaUseRear(layer->animationId, frame, nativeFacing,
                                  animation->lastNo)) {
             frame = AshfallAjaRearFrame(layer->animationId, frame, nativeFacing,
                                         animation->lastNo);
-            facing = AshfallAjaRearMirror(frame, nativeFacing);
+            facing = AshfallAjaRearMirror(nativeFacing);
           } else {
             facing = AshfallRearFacing(layer->animationId, frame, nativeFacing,
                                        facing);
@@ -215,9 +220,6 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
       }
       break;
     }
-    if (layer->kind == 44 && gBattleCamera != 0 && i == 0 &&
-        AshfallAjaMirrorsLeap(layer->animationId, layer->frameBase))
-      facing ^= 0x80;
     // Heart's two sides differ (one horn, on her right; hair over the left of
     // her face): her front and back are never mirrored, and facing left she
     // has frames of her own after the ordinary 33.
@@ -574,6 +576,13 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
       roundedScale = (z + 0x400) & -0x800;
       scaleX = Iwram_MulQ16(roundedScale, *scale++);
       scaleY = Iwram_MulQ16(roundedScale, *scale);
+      if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
+          sprite->entries[0]->kind == 44 &&
+          AshfallShowSmaller(sprite->entries[0]->animationId,
+                            sprite->entries[0]->frame)) {
+        scaleX -= scaleX >> 3;
+        scaleY -= scaleY >> 3;
+      }
       // Hold each scale below 2 (0x1f800 is 2 less 1/32): a scaled sprite is
       // drawn in a double-size box, which the picture exactly fills at 2 and
       // would overflow, cut off at its edges, beyond it.
@@ -630,39 +639,6 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
         image->y = screen[1] - halfHeight + offsetY;
         image->affine = affine;
         image->affineIndex = z;
-        // T-007: enlarge only Ash Jenna's upright rear slash image.
-        // Preserve the original matrix and position for the shadow below.
-        if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
-            sprite->entries[0]->kind == 44 &&
-            AshfallJennaRearCanScale(sprite->entries[0]->animationId,
-                sprite->entries[0]->frame, scaleX, scaleY,
-                sprite->rotation, gOamMatrixCount)) {
-          s32 enlargedX = AshfallJennaRearScale(scaleX);
-          s32 enlargedY = AshfallJennaRearScale(scaleY);
-          s32 imageHalfWidth = sprite->width >> 1;
-          s32 imageHalfHeight = sprite->height >> 1;
-          s32 imageAffine = 1;
-          s32 deltaX = Iwram_MulQ16(sprite->offsetX + 18,
-                                    enlargedX - scaleX);
-          if (enlargedX > Q16_ONE || enlargedY > Q16_ONE) {
-            imageAffine = 3;
-            imageHalfWidth <<= 1;
-            imageHalfHeight <<= 1;
-          }
-          effect.angle = 0;
-          effect.scaleX = enlargedX >> 8;
-          if (flip != 0) {
-            effect.scaleX = -effect.scaleX;
-            deltaX = -deltaX;
-          }
-          effect.scaleY = enlargedY >> 8;
-          image->x = screen[0] - imageHalfWidth + offsetX + deltaX;
-          // Preserve the original projected bottom (source row 63).
-          image->y = screen[1] - imageHalfHeight + offsetY -
-              Iwram_MulQ16((sprite->height >> 1) - 1, enlargedY - scaleY);
-          image->affine = imageAffine;
-          image->affineIndex = OamMatrix_AllocFromTransform(&effect);
-        }
       }
       // The slot falls as the projected depth screen[2] rises, and stays at
       // 1 or above: slot 0 is the shadows'.
@@ -682,6 +658,27 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
         SET_VECTOR(ground, point[0], 0, point[2]);
         Transform_ProjectPoint(ground, screen);
         shadow = &sprite->shadow;
+        if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
+            sprite->entries[0]->kind == 44 &&
+            AshfallWideGroundShadow(sprite->entries[0]->animationId,
+                                    gOamMatrixCount)) {
+          // A double-size box holds a picture of up to twice its size.
+          s32 wide = scaleX * 2;
+
+          if (wide > 0x1f7ff)
+            wide = 0x1f800;
+          effect.angle = 0;
+          effect.scaleX = wide >> 8;
+          effect.scaleY = scaleY >> 8;
+          z = OamMatrix_AllocFromTransform(&effect);
+          affine = 3;
+          size = 16;
+          wide = Iwram_MulQ16(
+              AshfallShadowOffsetX(sprite->entries[0]->animationId,
+                                   sprite->entries[0]->frame),
+              scaleX);
+          screen[0] += flip != 0 ? -wide : wide;
+        }
         shadow->x = screen[0] - size;
         shadow->y = screen[1] - (size >> 1) + 2;
         shadow->affine = affine;

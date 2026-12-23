@@ -128,6 +128,10 @@
 #define MUS_NERETH_BOSS 36
 #define MUS_NERETH_VEYRA 39
 #define MUS_NERETH_VEYRA_BATTLE 49
+/// Weyard's own villains, in every fight they have (AshfallWorlds_VillainMusic).
+#define MUS_ASH_JENNA_BATTLE 57
+#define MUS_KEGARE_BATTLE 65
+#define MUS_JEZERA_BATTLE 66
 /// Unused: nothing in ☀️ plays it; TRACKS_ALL names it among the songs of
 /// nine or more tracks.
 #define MUS_UNUSED 40

@@ -39,7 +39,8 @@ def candidate(sheet, native, sword):
         assert np.array_equal(pose != 0, body != 0)
         assert np.array_equal(pose[blade], body[blade])
         assert int(pose.max()) <= 223
-        pixels[dest*64:(dest+1)*64] = pose
+        # Stored facing the way her crouch and slash do, so the leap never has to be turned over (sprite_draw.c).
+        pixels[dest*64:(dest+1)*64] = pose[:, ::-1]
     result = Image.fromarray(pixels, 'P')
     result.putpalette(sheet.getpalette())
     return result

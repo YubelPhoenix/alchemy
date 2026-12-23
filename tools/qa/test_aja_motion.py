@@ -79,19 +79,16 @@ int main(void) { int n; for (n = 0; n < 36; n++) printf("%d\\n", (int)AshfallAja
     assert all(offsets[n] == 0 for n in [0, 6, 8] + list(range(10, 27, 2)))
 
 
-def test_run_and_strike_face_like_heart():
-    """Heart's dash and strike face right; Aja's are drawn facing left, so the
-    battle mirrors exactly those two frames (and the rear frame standing for 4)."""
-    head = (SRC / 'field/field/ashfall_rear_facing.h').read_text()
-    body = head.split('static s32 AshfallAjaMirrorsLeap(', 1)[1].split('}', 1)[0]
-    assert '493' in body and all(f'frameBase == {n}' in body for n in (2, 4, 28, 30, 32, 34))
-    draw = (SRC / 'field/field/sprite_draw.c').read_text()
-    assert 'AshfallAjaMirrorsLeap(layer->animationId, layer->frameBase))\n      facing ^= 0x80;' in draw
+def test_no_attack_pose_has_to_be_turned_over():
+    """A pose turned over at draw time shows one frame the wrong way round. Aja's attack poses are stored facing right, as her others are."""
+    head = (SRC / 'field/field/ashfall_rear_facing.h').read_text(); draw = (SRC / 'field/field/sprite_draw.c').read_text()
+    assert 'AshfallAjaMirrorsLeap' not in head + draw
+    assert 'TURNED = [k + 1 for k in IDLE + [6, 8]] + [2, 3, 4, 5, 28, 29, 30, 31, 32, 33, 34, 35]' in (SRC.parents[2] / 'tools/dark_story/refine_aja_battle.py').read_text()
 
 
 def test_aja_ground_shadow_is_independent_of_pose_offsets():
     objects = (SRC / 'battle/battle/objects.c').read_text()
-    scope = objects.split('if (IS_AJA_ENEMY(Unit_GetFar(unitId)->id) &&', 1)[1]
+    scope = objects.split('if ((IS_AJA_ENEMY(Unit_GetFar(unitId)->id) &&', 1)[1]
     branch = scope.split('} else if ((spriteId = battleObject->shadow) != 0)', 1)[0]
     assert '(battleObject->resource & SPRITE_ID_MASK) == 493' in branch
     assert 'record->flags |= SPRITE_FLAG_SHADOW;' in branch

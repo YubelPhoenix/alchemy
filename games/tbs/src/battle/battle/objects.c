@@ -402,6 +402,10 @@ void ReleaseBattleObjectRecords(s32 unitId) {
 /// The shadow a body 32 pixels wide takes instead of
 /// BattleObject.shadow's (see BATTLE_SHADOW_SPRITE, placement.c).
 #define NARROW_SHADOW_SPRITE 0x1ff
+/// The battle sprites of Ash Jenna, Kegare and "???".
+#define SPRITE_BATTLE_ASH_JENNA 477
+#define SPRITE_BATTLE_KEGARE 487
+#define SPRITE_BATTLE_MYSTERY 489
 
 /// Readies the sprites of the units in list: releases those of every place
 /// list lacks, then creates each listed unit's sprites (body, weapon, status
@@ -533,10 +537,16 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
           SpriteAnim_StartFar((struct SpriteAnim *)entry, 0);
           entry->priority = 3;
         }
-        if (IS_AJA_ENEMY(Unit_GetFar(unitId)->id) &&
-            (battleObject->resource & SPRITE_ID_MASK) == 493) {
+        if ((IS_AJA_ENEMY(Unit_GetFar(unitId)->id) &&
+             (battleObject->resource & SPRITE_ID_MASK) == 493) ||
+            (battleObject->resource & SPRITE_ID_MASK) == SPRITE_BATTLE_ASH_JENNA ||
+            (battleObject->resource & SPRITE_ID_MASK) == SPRITE_BATTLE_KEGARE ||
+            (battleObject->resource & SPRITE_ID_MASK) == SPRITE_BATTLE_MYSTERY) {
           // Body pose offsets must never move the ground shadow. Use the
           // existing independent projected shadow (also visible mid-leap).
+          // Ash Jenna's and Kegare's rear slashes slide the body 18 and 8
+          // pixels to keep the feet in place (AshfallRearOffsetX); a shadow
+          // drawn into the body's own picture slid away with it.
           record->flags |= SPRITE_FLAG_SHADOW;
           battleObject->shadowEntry = 0;
         } else if ((spriteId = battleObject->shadow) != 0) {

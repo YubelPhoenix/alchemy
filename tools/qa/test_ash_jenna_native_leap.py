@@ -20,12 +20,12 @@ def test_leap_scope_and_native_palette():
         assert candidate(sheet, native, weapon).tobytes() == sheet.tobytes()
         pixels = np.array(sheet)
         for dst, src in ((14, 6), (15, 7)):
-            pose = pixels[dst*64:(dst+1)*64]
+            pose = pixels[dst*64:(dst+1)*64][:, ::-1]      # stored facing the way her crouch and slash do
             source = np.array(native)[src*64:(src+1)*64]
             blade = np.array(weapon)[src*64:(src+1)*64] != 0
             assert np.array_equal(pose != 0, source != 0)
             assert np.array_equal(pose[blade], source[blade])
-        assert pixels[14*64+16,31] == 44
+        assert pixels[14*64+16,63-31] == 44
         assert not np.array_equal(pixels[14*64:15*64], pixels[15*64:16*64])
 
 
@@ -36,7 +36,7 @@ def test_leap_retains_grounded_strike_and_anticipation():
     assert rows[6] == 'anim\tframe 2 3, frame 14 9, frame 2 3, frame 14 3, play 1'
 
 
-def test_leap_uses_native_kind22_direction_for_all_eight_sectors():
+def test_leap_front_or_back_by_angle_and_side_by_camera():
     import subprocess
     import tempfile
     field = ROOT / 'games/tbs/src/field/field'
@@ -58,7 +58,7 @@ int main(void) {
         subprocess.run(['cc', '-std=gnu89', '-I', str(field), str(src), '-o', str(exe)], check=True)
         subprocess.run([str(exe)], check=True)
     draw = (field / 'sprite_draw.c').read_text()
-    assert 'if (AshfallJennaUsesNativeLeap(layer->animationId, frame)) {\n            facing = gAnimationFacing_FrontBackSwapped[dir >> 13];' in draw
+    assert 'if (AshfallJennaUsesNativeLeap(layer->animationId, frame)) {\n            ' in draw and 'facing |= gAnimationFacing_FrontBackSwapped[dir >> 13] & 7;' in draw
     import re
     table = (field.parent / 'facing.c').read_text().split('gAnimationFacing_FrontBackSwapped[8] = {')[1].split('}')[0]
     actual = [int(x, 16) for x in re.findall(r'0x[0-9a-f]+', table)]

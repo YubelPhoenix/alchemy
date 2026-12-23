@@ -9,6 +9,7 @@
 #include "flags.h"
 #include "scene_ids.h"
 #include "songs.h"
+#include "heart_campaign.h"
 #include "unit/overworld/overworld.h"
 #include "save_block.h"
 #include "farcall/game.h"
@@ -90,6 +91,16 @@ static int IsBelowScene(s32 scene) {
           scene == (s32)&SceneId_NorthroadCaerVarethIn10) &&
          GameFlag_GetFar(FLAG_LOWER_WORLD_PARTY_BELOW);
 }
+enum { FORMATION_KEGARE_TOLBI = 384, FORMATION_ASH_JENNA_VALE = 386, FORMATION_ASH_JENNA_SUHALLA = 387 };
+int AshfallWorlds_VillainMusic(int formation, int music) {
+  switch (formation) {
+  case FORMATION_ASH_JENNA_VALE: case FORMATION_ASH_JENNA_SUHALLA: case FORMATION_ASH_JENNA_BILIBIN: return MUS_ASH_JENNA_BATTLE;
+  case FORMATION_KEGARE_TOLBI: case FORMATION_KEGARE_CAMPAIGN: case FORMATION_KEGARE_MOGALL: case FORMATION_KEGARE_ALTIN: return MUS_KEGARE_BATTLE;
+  case FORMATION_JEZERA: return MUS_JEZERA_BATTLE;
+  }
+  return music;
+}
+
 /* The music of Nereth's places, by what is happening in them; 0 for every other scene. */
 int AshfallWorlds_Music(int scene) {
   if (scene == (s32)&SceneId_LowerWorld) return MUS_NERETH_OVERWORLD;
