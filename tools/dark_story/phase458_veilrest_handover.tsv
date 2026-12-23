@@ -1,5 +1,5 @@
 # Veilrest optional water relay; stock rescue child aftermath.
 05033	message	I was afraid we would\nnever get out of there.\nNo more boulders, please!{end_wait}
-12952	MsgVeilrestWaterHandoverChoice	I am going to the kitchen.\nShall I take that water\nwith me?{end_now}
-12953	MsgVeilrestWaterHandoverThanks	I will see it to the cook.\nThe host can prepare\nyour beds now.{end_wait}
-12954	MsgVeilrestWaterHandoverDecline	Of course. Take it to\nthe cook yourself.\nShe is waiting for it.{end_wait}
+12952	MsgVeilrestWaterHandoverChoice	I'm going to the kitchen.\nShall I take that water\nwith me?{end_now}
+12953	MsgVeilrestWaterHandoverThanks	I'll see it to the cook.\nThe host can prepare your\nbeds now.{end_wait}
+12954	MsgVeilrestWaterHandoverDecline	Of course. Take it to the\ncook yourself. She's\nwaiting for it.{end_wait}

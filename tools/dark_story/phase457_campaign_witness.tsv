@@ -7,4 +7,4 @@ N9929	MsgWeyardBlackmereDispatchBeforeMind	I counted two fewer sacks\nthan the b
 N9930	MsgWeyardBlackmereDispatchAfter	The clerk wants a second\ncount at the yard.\nI can keep that record.{end_wait}
 N9931	MsgWeyardBlackmereDispatchAfterMind	No names on this tally.\nJust sacks and what is\nmissing. That I can do.{end_wait}
 N9932	MsgWeyardAjaKalayRelayIsaac	In Suhalla the families\nwill keep their own\naccount of the stores.{end_wait}
-N9933	MsgWeyardAjaKalayRelayWorker	Then our copy must\nsurvive too. I will keep\nit apart from her lists.{end_wait}
+N9933	MsgWeyardAjaKalayRelayWorker	Then our copy must survive\ntoo. I'll keep it apart\nfrom her lists.{end_wait}

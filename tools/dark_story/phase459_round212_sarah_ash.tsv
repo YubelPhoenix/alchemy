@@ -2,5 +2,5 @@
 13284	MsgSarahAshQuestion	You were at the docks.\nDid you see anyone\ncome ashore?{end_wait}
 13285	MsgAshSarahReply	Still searching?\nYou could spend your\nwhole life on that shore.{end_wait}
 13286	MsgSarahAshResolve	Then I will ask every\nboat that comes in.\nDid you see them or not?{end_wait}
-13287	MsgAshSarahTaunt	No. But I wonder how\nlong you will keep\nasking.{end_wait}
+13287	MsgAshSarahTaunt	No. But I wonder how long\nyou'll keep asking.{end_wait}
 13288	MsgSarahAshEnd	As long as it takes.{end_wait}

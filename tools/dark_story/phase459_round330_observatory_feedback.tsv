@@ -1,3 +1,3 @@
 # Round330 directional cast feedback
 13476	MsgObservatoryMoveMiss	The weight slips back.\nIts socket lies one step\nto the east.{end_wait}
-13477	MsgObservatoryForceMiss	The pillar will not slide.\nStand directly south\nand strike it northward.{end_wait}
+13477	MsgObservatoryForceMiss	The pillar won't slide.\nStand directly south and\nstrike it northward.{end_wait}

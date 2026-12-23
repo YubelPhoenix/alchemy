@@ -10,7 +10,7 @@
 11385	MsgWeyardAjaPalaceAja01	I have enough grain\nfor your expedition.{page_break}In exchange, I want\na copy of the records\nof your routes.{end_wait}
 11388	MsgWeyardAjaPalaceAja02	My grain must reach\nthe men who need it.{page_break}Would you have them\nmarch hungry? The map\ncosts him nothing.{end_wait}
 11390	MsgWeyardAjaPalaceAja03	It stays with me.\nThe grain will be here\nby morning.{end_wait}
-11391	MsgWeyardAjaPalaceAjaAfter	A fine palace. But it\nis the roads that hold\na country together.{end_wait}
+11391	MsgWeyardAjaPalaceAjaAfter	It's a fine palace. But I'm\nmore interested in the\nroads.{end_wait}
 11393	MsgWeyardAjaPalaceAjaThought	So these are the posts\nI could cut off.\nGood.{end_wait}
 11396	MsgWeyardAjaPalaceAjaThoughtBefore	I need not take a fort\nif I can cut the road\nthat feeds it.{end_wait}
 11685	MsgWeyardAjaDockFinalOrder	Have the grain loaded.\nNo sack leaves without\nmy permission.{end_wait}

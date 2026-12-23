@@ -8,7 +8,7 @@ N227	MsgDarkKegareThreatens	When one of them is hurt,\nwho do they turn to, Mia?
 N228	MsgDarkKegareMiaResolves	My Psynergy is mine.\nSo are the choices I make.\nYou cannot take those.{end_wait}
 N354	MsgDarkKegareBeaten	I learned your voice.\nI knew what to say.\nAnd still...{page_break}They stood beside you.\nEven when I threatened\nto take your power.{end_wait}
 N355	MsgDarkKegareMiaAfter	They came for me, not\njust for my healing.{page_break}You could have asked us\nfor help, Kegare.\nYou chose to hurt us.{end_wait}
-N991	MsgDarkKegareSelf	Would you have stopped\nfor a demon?{page_break}I know how people look\nat something they fear.{end_wait}
+N991	MsgDarkKegareSelf	Would you've stopped for a\ndemon?{page_break}I know how people look\nat something they fear.{end_wait}
 N992	MsgDarkKegareMiaChance	You never gave me\nthe chance to find out.{page_break}I wish you had.{end_wait}
 N993	MsgDarkKegareSmile	For a while, I almost\nbelieved I was you.{page_break}I even caught myself\nsmiling when someone called\nme Mia.{page_break}How foolish of me...{end_wait}
 N994	MsgDarkKegareMiaName	Kegare...{end_wait}

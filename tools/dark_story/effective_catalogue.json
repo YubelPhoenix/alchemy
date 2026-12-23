@@ -183,7 +183,7 @@
     "12900": {
       "context": "MsgWeyardAshCaveBait",
       "tsv": "Look in the upper passage.\\nYou might find the one\\nyou are looking for.{page_break}Or will you leave without\\neven looking?{end_wait}",
-      "effective": "Perhaps she is waiting\\nin the upper passage.\\nPerhaps not.{page_break}Go on. Leave her there.\\nYou can always tell her\\nyou did your best.{end_wait}"
+      "effective": "Perhaps she's waiting in\\nthe upper passage. Perhaps\\nnot.{page_break}Go on. Leave her there.\\nYou can always tell her\\nyou did your best.{end_wait}"
     },
     "12902": {
       "context": "MsgWeyardAshCaveDisproof",
@@ -326,7 +326,7 @@
     "12872": {
       "context": "MsgWeyardAjaCargoCaravanAfter",
       "tsv": "I'll help the drivers\\ncount their sacks before\\nthey leave the gate.{page_break}If one goes missing,\\nwe'll know it before\\nthe wagon gets far.{end_wait}",
-      "effective": "I'll help load the carts.\\nIf we count together,\\nno sack can go unnoticed.{page_break}The drivers can tell us\\nwhere a load went missing\\nwhen they come back.{end_wait}"
+      "effective": "I'll help load the carts.\\nIf we count together, we\\nwon't miss anything.{page_break}The drivers can tell us if\\nsomething's gone when they\\nget back.{end_wait}"
     },
     "11388": {
       "context": "MsgWeyardAjaPalaceAja02",
@@ -1109,7 +1109,7 @@
     "13286": {
       "context": "MsgSarahAshResolve",
       "tsv": "Then I will ask every\\nboat that comes in.\\nDid you see them or not?{end_wait}",
-      "effective": "Then I'll ask every\\nboat that comes in.\\nDid you see them or not?{end_wait}"
+      "effective": "Then I'll ask every boat\\nthat comes in. Did you see\\nanyone or not?{end_wait}"
     },
     "13250": {
       "context": "MsgAjaXianOffer",
@@ -1179,7 +1179,7 @@
     "13059": {
       "context": "MsgSarahVaultParting",
       "tsv": "Then I hope you find\\nwhoever you seek.\\nSafe travels.{end_wait}",
-      "effective": "Then I hope your search\\nends better than mine\\nhas so far.{end_wait}"
+      "effective": "Then I hope you have better\\nluck than I've had.{end_wait}"
     },
     "13060": {
       "context": "MsgSarahVaultSparOffer",
@@ -1932,7 +1932,7 @@
     "13039": {
       "context": "MsgVeylanPilotSupplyOffer",
       "tsv": "The families have heard.\\nYou did what I could not.\\nI have a spare Smoke Bomb.{end_wait}",
-      "effective": "The families have heard.\\nYou did what I could not.\\nI have a spare Smoke Bomb.{page_break}If you leave it, another\\ncrew can use it.{end_wait}"
+      "effective": "The families have heard.\\nYou did what I couldn't. I\\nhave a spare Smoke Bomb.{page_break}If you leave it, another\\ncrew can use it.{end_wait}"
     },
     "13040": {
       "context": "MsgVeylanPilotSupplyChoice",
@@ -1942,7 +1942,7 @@
     "N197": {
       "context": "MsgDarkFinaleJenna2",
       "tsv": "My name is Jenna, too.\\nCall me Ash Jenna.{end_wait}",
-      "effective": "A face is easily worn.\\nDo not mistake me for\\nthe girl you lost.{end_wait}"
+      "effective": "A face is easily worn.\\nDon't mistake me for the\\ngirl you lost.{end_wait}"
     },
     "N198": {
       "context": "MsgDarkFinaleGaret",
@@ -1967,7 +1967,7 @@
     "N208": {
       "context": "MsgDarkFinaleJennaThreat",
       "tsv": "The beacons were lit.\\nMy world was destroyed.{page_break}I watched it happen.\\nI had nowhere left to go.{end_wait}",
-      "effective": "Somewhere that burned to\\nthe ground. Now there is\\nnothing left to save.{end_wait}"
+      "effective": "Somewhere that burned to\\nthe ground. Now there's\\nnothing left to save.{end_wait}"
     },
     "10679": {
       "context": "MsgValeTheresABookEntitledEncyclopediaOf",
@@ -2107,7 +2107,7 @@
     "N228": {
       "context": "MsgDarkKegareMiaResolves",
       "tsv": "My Psynergy is mine.\\nSo are the choices I make.\\nYou cannot take those.{end_wait}",
-      "effective": "My Psynergy is mine.\\nSo are the choices I make.\\nYou can't take those.{end_wait}"
+      "effective": "It's my Psynergy, and I\\ndecide how to use it. You\\ncan't take that.{end_wait}"
     },
     "13092": {
       "context": "MsgMoonlightBilibinVisitor",

@@ -2,8 +2,8 @@
 N340	MsgDarkSarahGreet	A traveler here in Kalay\nclaims he saw a girl\nI'm looking for.{page_break}Short golden hair.\nGreen eyes. She's family.{page_break}But when I asked where,\nhe couldn't tell me.\nIt's always the same.{end_wait}
 N341	MsgDarkSarahIsaac	Then why follow\nanother rumor?{end_wait}
 N342	MsgDarkSarahChallenge	Because one of them\nmight be true.{page_break}I have time before the\ncaravan leaves. Shall we\ntry a friendly match?{end_wait}
-N343	MsgDarkSarahBeaten	You saw the opening\nbefore I did. Well played.{page_break}I will check the rumor\nmyself before I leave.{end_wait}
-N344	MsgDarkSarahVaultGreet	Forgive me. My name is\nSarah, a knight from the\nWestern Continent.{page_break}I seek a girl.\nShort golden hair,\ngreen eyes.{page_break}She is family. I'd rather\nnot give her name\nto strangers.{end_wait}
+N343	MsgDarkSarahBeaten	You saw the opening\nbefore I did. Well played.{page_break}I'll check the rumor myself\nbefore I leave.{end_wait}
+N344	MsgDarkSarahVaultGreet	Forgive me. My name is\nSarah, a knight from the\nWestern Continent.{page_break}I seek a girl.\nShort golden hair,\ngreen eyes.{page_break}She's family. I'd rather\nnot give her name to\nstrangers.{end_wait}
 N345	MsgDarkSarahVaultBeaten	You got inside my reach.\nNot many manage that.{page_break}I hope our roads cross\nagain, Isaac. I owe you\na better match.{end_wait}
 N346	MsgDarkSarahTolbiGreet	A girl I'm looking for\nmay have passed through\nTolbi.{page_break}Short golden hair.\nGreen eyes. She's family.{page_break}No one can tell me\nwhere she went next.{end_wait}
 N347	MsgDarkSarahTolbiIsaac	And if you find her?\nWhat happens then?{end_wait}
