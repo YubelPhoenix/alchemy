@@ -95,14 +95,13 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   actor->scale = Q16_ONE;
   switch (unit->id) {
   // "???" (the author, 22 December 2026): alone outside Venus Lighthouse 1.15 was
-  // too large and Menardi's height (0.97) too small; in the Rift she stands
-  // nearly level with Heart.
+  // too large and 1.06 a tad too small; in the Rift she stands level with Heart.
   case ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER:
   case ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_CAMPAIGN:
-    actor->scale = 0x10f5c;
+    actor->scale = 0x11eb8;
     break;
   case ENEMY_RIFT_MYSTERY_LEADER:
-    actor->scale = 0x12666;
+    actor->scale = 0x13851;
     break;
   case ENEMY_KILLER_APE:
     actor->scale = 0x19999;

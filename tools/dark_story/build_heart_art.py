@@ -7,7 +7,7 @@ mirrored).
 Golden Sun's battle engine draws monster frames as 64x64, 8 bits per pixel.
 Every pixel is a raw index into the shared 224-colour sprite palette
 (games/tbs/src/system/memory/basic.png), index 0 is transparent, and the
-frames are packed one under another (64x768 = 12 frames) with no palette of
+frames are packed one under another (64x896 = 14 frames) with no palette of
 their own.  So the sheet must use that exact palette and nothing else; a
 private 16-colour palette makes every index land on the wrong colour.
 
@@ -15,6 +15,7 @@ Frame layout (games/tbs/src/graphics/sprite/spr_484.tsv steps by two, each
 frame is stored twice):
   0-1   idle            2-3   dash / leap (rise)     4-5  lunge (landing)
   6-7   cast            8-9   damage       10-11 idle, breathing in
+  12-13 idle, breathing out: her skirt swings one way on 10 and the other on 12
 """
 from pathlib import Path
 
@@ -28,7 +29,7 @@ DEST = ROOT / "games/tbs/src/graphics/monster/purple_beast.png"
 SHARED_PALETTE = ROOT / "games/tbs/src/system/memory/basic.png"
 
 FRAME = 64
-FRAMES = 12
+FRAMES = 14
 # The supplied poses are drawn at 64x64, the frame's own size, so they are not
 # resampled: the size on screen comes from SPR_484's scale column in
 # sprites.tsv (0xb8, which puts her idle pose, 56 rows, at Menardi's 40 or so).
@@ -40,6 +41,7 @@ LAYOUT = [
     ("cast", False, 0), ("cast", False, 0),
     ("damage", True, 0), ("damage", True, 0),
     ("idle2", True, 0), ("idle2", True, 0),   # breathing in: id 10
+    ("idle1", True, 0), ("idle1", True, 0),   # breathing out: id 12
 ]
 
 palette_image = Image.open(SHARED_PALETTE)
@@ -122,7 +124,40 @@ for n in range(FRAMES):
     ys, xs = np.nonzero(f)
     assert ys.max() <= FRAME - 1 and xs.min() >= 0 and xs.max() < FRAME
 from rear_battle_frames import apply_rear_frames
-indexed = apply_rear_frames(indexed, "heart_idle", (1, 11))
+
+
+def swing(frame, reach, last, skirt):
+    """The skirt from row 40 down leans by up to `reach` pixels at its hem (row `last`). Feet, legs, hands and hair stay where they are."""
+    out = frame.copy()
+    for y in range(40, last + 1):
+        dx = int(round(reach * ((y - 39) / (last - 39)) ** 1.2))
+        xs = [x for x in range(FRAME) if frame[y, x] and skirt(x, y)]
+        if not dx or not xs:
+            continue
+        for x in xs:
+            out[y, x] = 0
+        for x in xs:
+            if 0 <= x + dx < FRAME:
+                out[y, x + dx] = frame[y, x]
+    return out
+
+
+FRONT = (54, lambda x, y: y <= 50 or x <= 37)            # below row 50 only the middle is cloth; the far leg starts there
+REAR = (52, lambda x, y: y >= 45 or x <= 39)             # her hand hangs beside the skirt down to row 44
+pixels = np.array(indexed)
+rear = Image.open(ROOT / "assets/rear_battle/heart_idle.png")
+for index, reach, name in ((10, -2, "heart_idle_in"), (12, 2, "heart_idle_out")):
+    front = swing(pixels[index * FRAME:(index + 1) * FRAME], reach, *FRONT)
+    pixels[index * FRAME:(index + 1) * FRAME] = front
+    pixels[(index + 1) * FRAME:(index + 2) * FRAME] = front
+    back = Image.fromarray(swing(np.array(rear), -reach, *REAR), "P")
+    back.putpalette(rear.getpalette())
+    back.save(ROOT / f"assets/rear_battle/{name}.png")
+swung = Image.fromarray(pixels, "P")
+swung.putpalette(indexed.getpalette())
+indexed = apply_rear_frames(swung, "heart_idle", (1,))
+indexed = apply_rear_frames(indexed, "heart_idle_in", (11,))
+indexed = apply_rear_frames(indexed, "heart_idle_out", (13,))
 # Author R567 correction: reduce only the strike silhouette. Keep the original
 # dash, strike drawing, native vertical scale, ground row and frame duration.
 # Compress around the cell centre, not the artwork's moving centroid.
