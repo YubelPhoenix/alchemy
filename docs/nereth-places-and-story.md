@@ -13,14 +13,16 @@ Decided 22 December 2026. The author asked Claude to decide the amounts and the 
 Hollow Crown is the first built to it. The Sepulcher, Caer Vareth and Dunrath are to be checked against it too.
 
 ## The final enemy: Archon Vaelen
-"A dying house has no duty to its neighbors." Nereth is dying; he means to break the seal, take his chosen few up to Weyard and leave the rest.
-He belongs to this world and was meant to protect it, and he makes it Isaac's fight: he would arrive as an invader.
+(A woman: the author, 23 December. "Golden Sun needs a female villain.")
+
+"A dying house has no duty to its neighbors." Nereth is dying; she means to break the seal, take her chosen few up to Weyard and leave the rest.
+She belongs to this world and was meant to protect it, and she makes it Isaac's fight: she would arrive as an invader.
 `???` is not the enemy here. She is present at the end, is not defeated, and withdraws with Heart (master architecture, M5).
 
-**He is felt from the start:** his seal on Corvus's papers (Hollow Lands), his voice at the Lockworks (Zealandia), and one calm meeting in Namaris
-where he offers Isaac a place among the saved. No fight before the Broken Pillar.
+**She is felt from the start:** her seal on Corvus's papers (Hollow Lands), her voice at the Lockworks (Zealandia), and one calm meeting in Namaris
+where she offers Isaac a place among the saved. No fight before the Broken Pillar.
 
-**Varethia already holds his first crime.** In the shipped text a steward ordered the threshold opened, and another living man crossed wearing the dead
+**Varethia already holds her first crime.** In the shipped text a steward ordered the threshold opened, and another living man crossed wearing the dead
 king's face (13947-13950). The culprit is unnamed (13431). It was the Compact's first trial: the steward acted for Vaelen. This answers an open
 question without changing a line; reveal it later, in Namaris or at the Broken Pillar, never in Varethia.
 
@@ -35,7 +37,7 @@ question without changing a line; reveal it later, in Namaris or at the Broken P
 
 Atropos supplies the lives the drills run on. The Wraith has watched one world end and knows what breaking the seal does; she may warn, never explain.
 
-**What it does above.** His openings are the cause of the convergence (current canon, section 2). So Nereth is not a side story: it explains the Rift and the
+**What it does above.** Her openings are the cause of the convergence (current canon, section 2). So Nereth is not a side story: it explains the Rift and the
 people who came through. Sarah comes down after a rumour of a missing girl. Signs above: a humming violet crystal in the graveyards of Imil, Altin and Tolbi, larger each time, and in Lalivero two missing stonecutters, then tremors and a cold well (14052-14054).
 
 ## 36 places
