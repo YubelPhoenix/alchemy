@@ -140,3 +140,8 @@ sun shade and its smoke without a chimney are gone.
 They must make sense to look at; the standard is Menardi Atropos: one creature, changed only by what its life did to it. Start from who it is, keep real materials (bone, cloth,
 metal, fur), and never join parts that could not belong together or tint a whole body. First four drafts (`battleforge/creatures/nereth.py`, art only): Tomb Guard, Court
 Recorder, Pale Jackal, Roof Drake.
+
+**Lost Age strength is not ours (the author, 23 December 2026).** Monsters found in both games have the same HP, attack and agility at the same level, up to about level 35.
+Above that The Lost Age jumps, for a party of eight with up to nine Djinn each; ours is four with seven. So take its art and ideas, never its late stats. Party
+measured in play, HP/defense for Isaac and Ivan: level 30 515/228, 267/124; level 35 669/261, 339/148; level 40 759/270, 381/162. Start for an ordinary Nereth enemy:
+level 30 attack 327, defense 138, HP 400; level 35 406, 160, 460; level 40 452, 174, 505; enemies move along that line with the party's level. Test by fighting.
