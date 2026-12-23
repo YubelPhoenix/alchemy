@@ -2241,6 +2241,26 @@
    "name": "FLAG_STAIR_WALKED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc49": {
+   "name": "FLAG_VEYRA_STREET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc4a": {
+   "name": "FLAG_VEYRA_PENDING",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc4b": {
+   "name": "FLAG_VEYRA_WON",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc4c": {
+   "name": "FLAG_VEYRA_RING",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -1519,7 +1519,7 @@ msgstr "Shirt: PP and Wind Resistance"
 
 msgctxt "message"
 msgid "00371"
-msgstr "?"
+msgstr "PP recovery; more HP"
 
 msgctxt "message"
 msgid "00372"
@@ -2596,7 +2596,7 @@ msgstr "{article_class:5}Warded Vest"
 
 msgctxt "message"
 msgid "00640"
-msgstr "?"
+msgstr "{article_class:2}King's Ring"
 
 msgctxt "message"
 msgid "00641"
@@ -75139,3 +75139,147 @@ msgstr "Then there are people here\ntoo. Come on.{end_wait}"
 msgctxt "MsgStairCrystal"
 msgid "14707"
 msgstr "The crystal hums. You can\nsee the other end of the\nstair in it.{page_break}Step through?{end_now}"
+
+msgctxt "MsgVeyraFine"
+msgid "14708"
+msgstr "This flour's late. That's a\nfine. I'm taking half.{end_wait}"
+
+msgctxt "MsgVeyraFair"
+msgid "14709"
+msgstr "The north gate shut at\ndusk. He waited outside,\nlike he was told.{page_break}You can't fine him for\nthat. Put it back.{end_wait}"
+
+msgctxt "MsgVeyraYes"
+msgid "14710"
+msgstr "...Yes, Veyra.{end_wait}"
+
+msgctxt "MsgVeyraWho"
+msgid "14711"
+msgstr "Who's that?{end_wait}"
+
+msgctxt "MsgVeyraSeller"
+msgid "14712"
+msgstr "The king's sword. She's the\nonly fair one left up\nthere.{page_break}She carried his coffin, you\nknow. And then he came\nhome.{page_break}She hasn't smiled since.{end_wait}"
+
+msgctxt "MsgVeyraCareful"
+msgid "14713"
+msgstr "You're not from here.{page_break}Be careful who you show\nthose papers to.{end_wait}"
+
+msgctxt "MsgVeyraStop"
+msgid "14714"
+msgstr "Stop there. You've been in\nthe kings' tomb.{end_wait}"
+
+msgctxt "MsgVeyraFollowed"
+msgid "14715"
+msgstr "You followed us?{end_wait}"
+
+msgctxt "MsgVeyraTold"
+msgid "14716"
+msgstr "I was told to wait here for\nwhoever came back.{page_break}Give me the paper.{end_wait}"
+
+msgctxt "MsgVeyraToldLate"
+msgid "14717"
+msgstr "I was told to wait here for\nwhoever came back.{page_break}You gave them a paper. Go\nin and get it for me.{end_wait}"
+
+msgctxt "MsgVeyraKnow"
+msgid "14718"
+msgstr "Do you know what it says?{end_wait}"
+
+msgctxt "MsgVeyraWants"
+msgid "14719"
+msgstr "I know who wants it.{end_wait}"
+
+msgctxt "MsgVeyraRead"
+msgid "14720"
+msgstr "The steward signed it. You\nshould read it.{end_wait}"
+
+msgctxt "MsgVeyraJob"
+msgid "14721"
+msgstr "That's not my job.{end_wait}"
+
+msgctxt "MsgVeyraCoffin"
+msgid "14722"
+msgstr "You carried the king's\ncoffin. They told us.{end_wait}"
+
+msgctxt "MsgVeyraStairs"
+msgid "14723"
+msgstr "I did. I helped bury him.{page_break}Two days later he walked\npast me on the stairs.{page_break}He didn't know my name.{end_wait}"
+
+msgctxt "MsgVeyraNobody"
+msgid "14724"
+msgstr "And you didn't tell\nanybody?!{end_wait}"
+
+msgctxt "MsgVeyraWhom"
+msgid "14725"
+msgstr "Who would I tell?{end_wait}"
+
+msgctxt "MsgVeyraNo"
+msgid "14726"
+msgstr "We're not giving you the\npaper.{end_wait}"
+
+msgctxt "MsgVeyraThought"
+msgid "14727"
+msgstr "No. I didn't think so.{end_wait}"
+
+msgctxt "MsgVeyraAloud"
+msgid "14728"
+msgstr "...Read it to me.{end_wait}"
+
+msgctxt "MsgVeyraOrder"
+msgid "14729"
+msgstr "\"The first king is dead. By\nthe steward's order, open\nthe threshold.\"{end_wait}"
+
+msgctxt "MsgVeyraDay"
+msgid "14730"
+msgstr "What day was that?{end_wait}"
+
+msgctxt "MsgVeyraFuneral"
+msgid "14731"
+msgstr "The day of the funeral.{end_wait}"
+
+msgctxt "MsgVeyraSwore"
+msgid "14732"
+msgstr "I was still standing at the\ngrave.{page_break}I swore to a man. Not to\nhis face.{end_wait}"
+
+msgctxt "MsgVeyraArrest"
+msgid "14733"
+msgstr "So... are we under arrest?{end_wait}"
+
+msgctxt "MsgVeyraInside"
+msgid "14734"
+msgstr "No. Take it inside.\nNobody's going to stop you\nat this door.{end_wait}"
+
+msgctxt "MsgVeyraInsideLate"
+msgid "14735"
+msgstr "No. Leave it where it is.\nNobody's going to touch it.{end_wait}"
+
+msgctxt "MsgVeyraYou"
+msgid "14736"
+msgstr "What about you?{end_wait}"
+
+msgctxt "MsgVeyraDoor"
+msgid "14737"
+msgstr "I'll be standing in front\nof it.{end_wait}"
+
+msgctxt "MsgVeyraNamed"
+msgid "14738"
+msgstr "The miller signed his own\nname.{page_break}That's braver than anything\nI did.{end_wait}"
+
+msgctxt "MsgVeyraSealed"
+msgid "14739"
+msgstr "There's no name on your\npetition. Good.{page_break}They can come and ask me.{end_wait}"
+
+msgctxt "MsgVeyraAfter"
+msgid "14740"
+msgstr "The steward hasn't sent for\nme.{page_break}He knows where I am.{end_wait}"
+
+msgctxt "MsgVeyraMind"
+msgid "14741"
+msgstr "The king always asked about\nmy mother.{page_break}This one never has.{end_wait}"
+
+msgctxt "MsgVeyraRing"
+msgid "14742"
+msgstr "The king gave me this. I\nwant it to go a long way\nfrom here.{end_wait}"
+
+msgctxt "MsgVeyraFull"
+msgid "14743"
+msgstr "Your bags are full. Come\nback when you've made some\nroom.{end_wait}"

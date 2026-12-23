@@ -33,7 +33,10 @@ enum { ACTOR_ORRIN_CRACK = 13, ACTOR_ORRIN };
 void Orrin_Enter(void);
 void Orrin_Speaks(void);
 void Orrin_Talk(void);
-enum { ACTOR_CAER_NELL = 20 };
+enum { ACTOR_CAER_SELLER = 19, ACTOR_CAER_NELL, ACTOR_CAER_VEYRA, ACTOR_CAER_GUARD, ACTOR_CAER_CART, CAER_FROM_VEYRA = 11 };
+void Veyra_Enter(void);
+/* Leaves FLAG_VEYRA_PENDING set when her fight comes next; the room asks for it. */
+void Veyra_Talk(void);
 void Nell_Talk(void);
 
 /* The violet crystal in three graveyards. */

@@ -3907,3 +3907,8 @@
 #define FLAG_STAIR_LAMP 0xc46
 #define FLAG_STAIR_TREMOR 0xc47
 #define FLAG_STAIR_WALKED 0xc48
+/* Veyra, the crown's sword (src/field/story_scenes.c): seen in the street, fighting, beaten, and her king's ring given. */
+#define FLAG_VEYRA_STREET 0xc49
+#define FLAG_VEYRA_PENDING 0xc4a
+#define FLAG_VEYRA_WON 0xc4b
+#define FLAG_VEYRA_RING 0xc4c

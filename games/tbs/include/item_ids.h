@@ -129,6 +129,8 @@ enum ItemId {
   ITEM_TURTLE_BOOTS = 0x103,
   ITEM_SILT_BOOTS = 0x104,
   ITEM_COURIER_BOOTS = 0x105,
+  /// The old king of Varethia's, from Veyra; an unused row in the original.
+  ITEM_KINGS_RING = 0xfe,
   ITEM_HEALING_RING = 0x109,
   ITEM_UNICORN_RING = 0x10a,
   ITEM_FAIRY_RING = 0x10b,

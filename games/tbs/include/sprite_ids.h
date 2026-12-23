@@ -868,6 +868,8 @@ enum {
   SPRITE_VENGEFUL_WRAITH = 0x22f,
   SPRITE_MYSTERY_SEEN = 0x230,
   SPRITE_MENARDI_ATROPOS = 0x231,
+  SPRITE_VEYRA = 0x232,
+  SPRITE_FLOUR_SACKS = 0x233,
 };
 
 /* The people of Nereth, made by tools/ashfall_devkit/map_factory/nereth_people.py: nobody below has a face from Weyard. */

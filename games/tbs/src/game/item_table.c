@@ -2047,8 +2047,19 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
             {.kind = EQUIP_EFFECT_ADD_JUPITER_RESIST, .amount = 10},
         },
     },
-    // ?
-    {0},
+    // King's Ring (0xfe, an unused row in the original): the old king of Varethia's, from Veyra.
+    {
+        .price = 9000,
+        .type = ITEM_TYPE_RING,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 170,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP_REGEN, .amount = 5},
+            {.kind = EQUIP_EFFECT_ADD_HP, .amount = 30},
+        },
+    },
     // ?
     {0},
     // Hyper Boots

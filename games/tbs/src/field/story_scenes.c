@@ -1551,3 +1551,109 @@ void Nell_Talk(void) {
   Event_EndFar();
 }
 #undef N
+
+/* Veyra, the crown's own sword (docs/nereth-places-and-story.md): in the street once the petition is filed, before the
+ * hearing house with the steward's order in the party's hands, and on guard there ever after. */
+#define Y ACTOR_CAER_VEYRA
+#define C ACTOR_CAER_SELLER
+#define U ACTOR_CAER_GUARD
+enum { HOUSE_X = 472, VEYRA_STOPS_Z = 560, VEYRA_GUARDS_X = 498 };
+static const struct StoryLine sVeyraFine[] = {{U, 0, MSGNO(MsgVeyraFine)}, LINES_END};
+static const struct StoryLine sVeyraFair[] = {{Y, 10, MSGNO(MsgVeyraFair)}, {U, 20, MSGNO(MsgVeyraYes)}, LINES_END};
+static const struct StoryLine sVeyraWho[] = {{G, 0, MSGNO(MsgVeyraWho)}, {C, 0, MSGNO(MsgVeyraSeller)}, LINES_END};
+static const struct StoryLine sVeyraKnow[] = {{I, 0, MSGNO(MsgVeyraKnow)}, {Y, 0, MSGNO(MsgVeyraWants)}, {V, 0, MSGNO(MsgVeyraRead)}, {Y, 0, MSGNO(MsgVeyraJob)},
+    {M, 0, MSGNO(MsgVeyraCoffin)}, {Y, 30, MSGNO(MsgVeyraStairs)}, {G, 0, MSGNO(MsgVeyraNobody)}, {Y, 0, MSGNO(MsgVeyraWhom)}, {I, 20, MSGNO(MsgVeyraNo)},
+    {Y, 20, MSGNO(MsgVeyraThought)}, LINES_END};
+static const struct StoryLine sVeyraAfter[] = {{Y, 50, MSGNO(MsgVeyraAloud)}, {I, 10, MSGNO(MsgVeyraOrder)}, {Y, 40, MSGNO(MsgVeyraDay)}, {V, 0, MSGNO(MsgVeyraFuneral)},
+    {Y, 40, MSGNO(MsgVeyraSwore)}, {G, 20, MSGNO(MsgVeyraArrest)}, LINES_END};
+static const struct StoryLine sVeyraDoor[] = {{I, 0, MSGNO(MsgVeyraYou)}, {Y, 0, MSGNO(MsgVeyraDoor)}, LINES_END};
+
+static s32 Veyra_Waits(void) { return GameFlag_GetFar(FLAG_SEPULCHER_RECORD_READ) && !GameFlag_GetFar(FLAG_VEYRA_WON); }
+/* The two who stroll by the hearing house keep away while she is there. */
+static void Veyra_ClearsTheStreet(void) { Story_Place(12, 8, 8); Story_Place(13, 8, 8); }
+static void Veyra_InTheStreet(void) {
+  struct Actor *seller = Actor_GetByIdFar(C);
+  s32 x, z;
+  if (seller == NULL) return;
+  x = seller->x.fixed >> 16; z = seller->z.fixed >> 16;
+  GameFlag_SetFar(FLAG_VEYRA_STREET);
+  Veyra_ClearsTheStreet();
+  /* Level with the leader, clear of the text below. */
+  Story_Place(U, 526, 554); Story_Place(ACTOR_CAER_CART, 548, 552); Story_Place(C, 572, 554); Story_Place(Y, 370, 574);
+  Actor_ArmCallbackFar(U, FACING_EAST, 0); Actor_ArmCallbackFar(C, FACING_WEST, 0);
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, U, 20);
+  Story_Play(sVeyraFine);
+  Story_Walk(Y, 500, 574);
+  Story_Walk(Y, 500, 556);
+  Actor_SetAngleTowardFar(U, Y, 0);
+  Story_Play(sVeyraFair);
+  Story_Walk(U, 526, 574);
+  Story_Walk(U, 640, 574);
+  Story_Place(U, 8, 8);
+  Actor_SetAngleTowardFar(Y, ACTOR_PARTY_LEADER, 0);
+  Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, Y, 10);
+  Story_Speak(Y, MsgVeyraCareful, 0);
+  Story_Walk(Y, 500, 574);
+  Story_Walk(Y, 330, 574);
+  Story_Place(Y, 8, 8);
+  Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, C, 20);
+  Story_Play(sVeyraWho);
+  Event_EndFar();
+  Story_Place(ACTOR_CAER_CART, 8, 8);
+  Story_Place(C, x, z); Story_Place(12, 568, 568); Story_Place(13, 456, 584);
+}
+static void Veyra_Aftermath(void) {
+  GameFlag_SetFar(FLAG_VEYRA_WON);
+  Story_Place(Y, HOUSE_X, VEYRA_STOPS_Z);
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Actor_SetAngleTowardFar(Y, ACTOR_PARTY_LEADER, 0);
+  Story_Play(sVeyraAfter);
+  Story_Speak(Y, GameFlag_GetFar(FLAG_SEPULCHER_RECORD_FILED) ? MsgVeyraInsideLate : MsgVeyraInside, 0);
+  Story_Walk(Y, VEYRA_GUARDS_X, VEYRA_STOPS_Z);
+  Actor_ArmCallbackFar(Y, FACING_SOUTH, 10);
+  Story_Play(sVeyraDoor);
+  Event_EndFar();
+}
+void Veyra_Enter(void) {
+  s32 back = GameFlag_GetFar(FLAG_VEYRA_PENDING) && !GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
+             gSaveBlock.entrance == CAER_FROM_VEYRA && gSaveBlock.sequenceResult == 1;
+  GameFlag_ClearFar(FLAG_VEYRA_PENDING);
+  if (GameFlag_GetFar(FLAG_VEYRA_WON)) Story_Place(Y, VEYRA_GUARDS_X, VEYRA_STOPS_Z);
+  else if (back) {
+    Veyra_ClearsTheStreet();
+    Veyra_Aftermath();
+  } else if (Veyra_Waits()) {
+    Veyra_ClearsTheStreet();
+    /* Before the door, or a step outside it for a party already within. */
+    Story_Place(Y, HOUSE_X, gSaveBlock.entrance == 9 ? VEYRA_STOPS_Z + 28 : VEYRA_STOPS_Z);
+  } else if (GameFlag_GetFar(FLAG_VARETHIA_HEARING_FILED) && !GameFlag_GetFar(FLAG_VEYRA_STREET) && gSaveBlock.entrance == 9)
+    Veyra_InTheStreet();
+}
+void Veyra_Talk(void) {
+  Event_StartFar();
+  if (Veyra_Waits()) {
+    if (gSaveBlock.entrance != 9) {
+      Story_Walk(ACTOR_PARTY_LEADER, HOUSE_X, VEYRA_STOPS_Z + 27);
+      Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, Y, 0);
+    }
+    Actor_SetAngleTowardFar(Y, ACTOR_PARTY_LEADER, 10);
+    Story_Speak(Y, MsgVeyraStop, 0);
+    Story_Speak(I, MsgVeyraFollowed, 0);
+    Story_Speak(Y, GameFlag_GetFar(FLAG_SEPULCHER_RECORD_FILED) ? MsgVeyraToldLate : MsgVeyraTold, 0);
+    Story_Play(sVeyraKnow);
+    GameFlag_SetFar(FLAG_VEYRA_PENDING);
+  } else if (!GameFlag_GetFar(FLAG_VEYRA_RING) && GameFlag_GetFar(FLAG_SEPULCHER_RECORD_FILED)) {
+    Story_Speak(Y, MsgVeyraRing, 0);
+    if (PartyInventory_GiveItemFar(ITEM_KINGS_RING, 0) == -1) Story_Speak(Y, MsgVeyraFull, 0);
+    else GameFlag_SetFar(FLAG_VEYRA_RING);
+  } else Story_Speak(Y, GameFlag_GetFar(FLAG_VEYRA_RING) ? MsgVeyraAfter : GameFlag_GetFar(FLAG_ELDERMERE_LEVY_NAMED) ? MsgVeyraNamed : MsgVeyraSealed, 0);
+  Event_EndFar();
+}
+#undef Y
+#undef C
+#undef U

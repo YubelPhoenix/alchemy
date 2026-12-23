@@ -552,6 +552,28 @@ static void Northroad_TalkCaerVarethShop(void) {
 }
 enum { ACTOR_CAER_CANDLEKEEPER = 16, ACTOR_CAER_BELLWITNESS = 17 };
 #include "caer_vareth_square_event.inc"
+/* Veyra's scenes are in the main ROM; her fight is asked for here. */
+static void Northroad_VeyraTalk(void) {
+    s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
+    STORY_CALL(Veyra_Talk, (void))() STORY_CALL_END;
+    if (!GameFlag_Get(FLAG_VEYRA_PENDING)) return;
+    Event_Start();
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
+    if (gFieldWork->encounter) {
+        gFieldWork->encounter = FORMATION_SWORDSWOMAN; /* a room's own fight: the table only opens the way */
+        gSaveBlock.special = (u16)(s32)&ResourceId_NerethGroundBackdrop;
+        gSaveBlock.battleMusic = MUS_BOSS_BATTLE;
+        gSaveBlock.sequenceResult = 0;
+        Event_SetAfterBattleDestination((s32)&SceneId_NorthroadCaerVareth, CAER_FROM_VEYRA);
+        Event_SetDefeatDestination(-1, -1);
+        Battle_SetType(BATTLE_TYPE_SCRIPTED);
+    } else {
+        GameFlag_Clear(FLAG_VEYRA_PENDING);
+        gSaveBlock.special = oldSpecial;
+        gSaveBlock.battleMusic = oldMusic;
+    }
+    Event_End();
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"
@@ -725,6 +747,7 @@ s32 Northroad_Initialize(void) {
         Northroad_SettleInWall(PIXELS(400), PIXELS(544), FACING_NORTH);
         sCaerVegetationPhase = 2;
         ATMOSPHERE_REGISTER_NorthroadCaerVareth();
+        STORY_CALL(Veyra_Enter, (void))() STORY_CALL_END;
     }
     if (NORTHROAD_SCENE_IS(NorthroadDunrathCitadelF3)) { Northroad_DunrathRestore(); }
     if (NORTHROAD_SCENE_IS(NorthroadDunrathCitadelF1) || NORTHROAD_SCENE_IS(NorthroadDunrathCitadelF2) ||

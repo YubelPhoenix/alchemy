@@ -195,11 +195,11 @@ author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still l
 ## Veyra (the author, 23 December)
 She is the crown's own sword in Varethia, sent after the party once they have found the steward's order. The author is glad to have new characters made where the story needs them. Her fight is finished (row 200); her scenes are still to be written and shown to the author. The steward himself stays offstage.
 
-### Veyra's scenes, first draft (23 December; waiting for the author, nothing of it is in the game)
+### Veyra's scenes (shown to the author and built, 23 December; `Veyra_*` in src/field/story_scenes.c)
 She swore to the old king and carried his coffin. Then the king "came home", and she kept taking orders, because the alternative was to say it out loud. She is fair, tired and dangerous; not a villain. The impostor and the steward stay offstage. The author's rules hold: Isaac leads, plain voice.
 
 **1. Caer Vareth, once the petition is filed.** A guard is emptying a fruit cart.
-- Guard: This cart's late. That's a fine. I'm taking half.
+- Guard: This flour's late. That's a fine. I'm taking half.
 - Veyra: The north gate shut at dusk. He waited outside, like he was told. / You can't fine him for that. Put it back.
 - Guard: ...Yes, Veyra.
 - Garet: Who's that?
