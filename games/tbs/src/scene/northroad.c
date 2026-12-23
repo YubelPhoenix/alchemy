@@ -344,12 +344,13 @@ static const struct { char *scene; s16 x0, x1, z0, z1; s16 place; u16 key; } sLo
     {&SceneId_NorthroadDunrathCitadelF1, 340, 444, 660, 760, LOWER_DUNRATH, KEY_DOWN},
     {&SceneId_NorthroadHollowCrownF1, 552, 648, 608, 700, LOWER_HOLLOW_CROWN, KEY_DOWN},
     {&SceneId_NorthroadSepulcherF1, 552, 648, 608, 700, LOWER_SEPULCHER, KEY_DOWN},
+    {&SceneId_NorthroadPortVeylan, 340, 412, 652, 720, LOWER_PORT_VEYLAN, KEY_DOWN},
 };
 static void Northroad_WatchLowerWorldGate(void) {
     struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
     s32 i;
     if (leader == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || gFieldWork->exit) return;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < 6; i++) {
         if (gSaveBlock.sceneId == (s16)(s32)sLowerWorldGates[i].scene &&
             (gKeysHeld & sLowerWorldGates[i].key) &&
             leader->x.part.pixel >= sLowerWorldGates[i].x0 && leader->x.part.pixel < sLowerWorldGates[i].x1 &&
@@ -698,7 +699,7 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadWaystation))
         Northroad_SettleInWall(PIXELS(280), PIXELS(456), FACING_NORTH);
     if (NORTHROAD_SCENE_IS(NorthroadPortVeylan))
-        Northroad_SettleInWall(PIXELS(152), PIXELS(424), FACING_NORTH);
+        Northroad_SettleInWall(PIXELS(376), PIXELS(640), FACING_NORTH);
     /* Per-scene setup only; area music is chosen by Scene_ChooseMusic before entry. Scene flags such as
      * FLAG_NO_ENCOUNTERS_IN_AREA are cleared on every ordinary entry, so set them here, never by state alone. */
     if (Northroad_FindScene()) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);

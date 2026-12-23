@@ -7,8 +7,8 @@ PO = dict(re.findall(r'msgctxt "(MsgNereth\w+)"\nmsgid "\d+"\nmsgstr "(.*)"', (R
 def fn(t, head): i = t.index(head); return t[i:t.index('\n}\n', i)]
 def rows(f, t): return re.findall(r'\{\s*(\w+),(?=[^{}]*TALK_FACING)', re.search(t+r'\[\] = \{(.*?)SCENE_TABLE_END', (SC/f).read_text(), re.S)[1])
 def test_actor_numbers():
-    r = rows('tunnel_ruins.c', 'gTunnelRuinsGreatStatueActorTemplates'); assert 'ACTOR_NERETH_CRACK = 23' in H and len(r) == 20
-    assert r[15:] == ['SPRITE_VIOLET_CRACK', 'SPRITE_MYSTERY_LEADER', 'SPRITE_MAN_WITH_PICKAXE', 'SPRITE_VIOLET_CRACK', 'SPRITE_MAN_WITH_PICKAXE']
+    r = rows('tunnel_ruins.c', 'gTunnelRuinsGreatStatueActorTemplates'); assert 'ACTOR_NERETH_CRACK = 23' in H and len(r) == 24
+    assert r[15:20] == ['SPRITE_VIOLET_CRACK', 'SPRITE_MYSTERY_LEADER', 'SPRITE_MAN_WITH_PICKAXE', 'SPRITE_VIOLET_CRACK', 'SPRITE_MAN_WITH_PICKAXE']
     v = rows('northroad_scene_tables.inc', 'sNorthroadPortVeylanActors'); assert len(v) == 7 and v[5] == 'SPRITE_MAN_WITH_PICKAXE' and 'ACTOR_VEYLAN_TOBIN = 13' in I and '{ TRIGGER_TALK, 13, CONDITION_ALWAYS, EVENT(NerethDoor_TalkTobinBelow) }' in N
     for f, t, s, name, k in (('imil.c', 'gImil_TownActorTemplatesCured', 'SMALL', 'Imil', 1), ('altin.c', 'gAltin_ActorTemplates', 'MEDIUM', 'Altin', 1), ('tolbi.c', 'gTolbiActorTemplates', 'LARGE', 'Tolbi', 3)):
         r = rows(f, t); assert r[-1] == 'SPRITE_CRYSTAL_'+s and len(re.findall(r'TRIGGER_TALK, %d, \S+, EVENT\(Crystal_Listen%s\)' % (7+len(r), name), (SC/f).read_text())) == k, f
@@ -36,7 +36,7 @@ def test_her_size_in_battle():
     assert 0.97 < size('ENEMY_ID_FIRST \\+ ENEMY_ROW_MYSTERY_CAMPAIGN') < 1.15 and abs(size('ENEMY_RIFT_MYSTERY_LEADER')-1.22) < .01
     assert p.count('ENEMY_RIFT_MYSTERY_LEADER') == 2      # beside Heart, not behind her
 def test_tobin_is_in_one_place():
-    assert 'if (Door_TobinIsHome()) GameFlag_ClearFar(FLAG_TOBIN_IN_VEYLAN);' in I and 'IF_FLAG_SET(FLAG_TOBIN_IN_VEYLAN), MOVEMENT_TYPE_STAND, PIXELS(184)' in N
+    assert 'if (Door_TobinIsHome()) GameFlag_ClearFar(FLAG_TOBIN_IN_VEYLAN);' in I and 'IF_FLAG_SET(FLAG_TOBIN_IN_VEYLAN), MOVEMENT_TYPE_STAND, PIXELS(408)' in N
 def test_a_portrait_leaves_with_its_line():
     a = fn(I, 'static s32 Story_Ask('); assert a.index('Event_AskYesNoWithActorAnimationFar') < a.index('GameFlag_ClearFar(voice)')
 def test_the_crack_is_a_size_the_hardware_draws():

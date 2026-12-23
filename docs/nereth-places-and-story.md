@@ -104,7 +104,9 @@ party carries, until the violet of the crystal is the only colour left. Coming b
 
 **`???` at the gate stays as written (the author, 23 December 2026).** More hints at Dark Dawn were tried and dropped: her scene (14123-14149) is established. Do not add to it.
 
-**The Lost Age first (the author, 23 December 2026).** Its maps, about 300 of them, are in `games/tla`. The dungeons still to rebuild and every new land take their look from there That means its plants, furniture and buildings too, not only its walls and floors (the author, same day): no bare land and no empty rooms.
+**What the names mean (the author, 23 December 2026).** Nereth is the whole world below. Varethia is one land in it, and the only one that works so far; the Hollow Lands, the Obsidian Expanse, the Drowned Reach, Zealandia and Namaris are lands of Nereth still to be built. "Finish Varethia" is a task; "finish Nereth" is all of them.
+
+**The Lost Age first (the author, 23 December 2026).** Its maps, about 300 of them, are in `games/tla`. The dungeons still to rebuild and every new land take their look from there That means its plants, furniture and buildings too, not only its walls and floors (the author, same day): no bare land and no empty rooms. **Borrow the pieces, never the map** (the author, 23 December): a house, a tree or a wharf comes over whole, but the shore, the streets and the rooms' furnishing are our own, laid with `map_factory/tla_pieces.py`. Port Veylan is the first town made this way.
 before Broken Seal's own places are used again, so that nothing below looks like a place the player has already walked through.
 
 **Nereth has music of its own (the author, 23 December 2026; after the places are built).** New pieces for the original game's own instruments; nothing from Weyard's soundtrack

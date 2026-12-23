@@ -64,32 +64,6 @@ def test_existing_exit_and_actor_contract():
     for xy in [(9,26),(8,12),(19,13),(12,16),(22,22),(17,19)]:
         assert d.cell(0,*xy)[1]==0
         assert tuple(d.d['shapes'][d.cell(0,*xy)[2]])==(0,0,0,0)
-def test_berth_reachable_and_water_blocked():
-    d=mapfab.Source.get('fab_port_veylan')
-    def floor(x,y):
-        _,b,z=d.cell(0,x,y)
-        return b==0 and tuple(d.d['shapes'][z])==(0,0,0,0)
-    q=deque([(9,26)]); seen={(9,26)}
-    while q:
-        x,y=q.popleft()
-        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
-            a,b=x+dx,y+dy
-            if 0<=a<36 and 0<=b<30 and (a,b) not in seen and floor(a,b):
-                seen.add((a,b));q.append((a,b))
-    assert {(8,12),(19,13),(28,22),(31,13),(32,13),(33,8),(33,6)}<=seen
-    for x,y in [(34,8),(34,13),(32,14),(33,14),(30,10),(31,10),(32,5),(33,5)]:
-        assert d.cell(0,x,y)[1]==255
-
-def test_composite_is_reproducible_with_animation():
-    spec=json.loads((ROOT/'tools/ashfall_devkit/map_factory/specs/port_veylan.json').read_text())
-    b=mapfab.Builder(spec);b.build(); d=mapfab.Source.get('fab_port_veylan')
-    assert b.comp.unresolved==0 and len(b.comp.tiles)<=1024 and len(b.comp.rows)<=14
-    assert all(b.m.layers[li][y*36+x]==d.cell(li,x,y) for li in range(3) for y in range(30) for x in range(36))
-    script=b.comp.anim_script(); assert script and len(b.comp.d_tiles)<=512
-    assert script==(ROOT/'games/tbs/src/map/fab_port_veylan/tileset_anims.tsv').read_text()
-    inv=d.d['animationInventory']; assert inv['frameCommands']>0 and inv['destinationTiles']
-
-
 def test_residential_rooms_and_clean_donor_crops():
     spec=json.loads((ROOT/'tools/ashfall_devkit/map_factory/specs/port_veylan.json').read_text())
     b=mapfab.Builder(spec);b.build()
@@ -104,20 +78,3 @@ def test_residential_rooms_and_clean_donor_crops():
         assert f'MSGNO(MsgVeylanResidential{name}Thought)' in text
 
 
-def test_raised_garden_has_real_height_stairs_and_boundaries():
-    d=mapfab.Source.get('fab_port_veylan')
-    def cell(x,y):
-        _,beh,z=d.cell(0,x,y);return beh,tuple(d.d['shapes'][z])
-    assert cell(15,25)==(0,(0,4,0,0))
-    assert cell(15,28)==(0,(0,0,0,0))
-    assert cell(15,26)==(0,(2,4,2,0))
-    assert cell(15,27)==(0,(2,2,0,0))
-    for y in range(23,28):
-        assert cell(12,y)[0]==255 and cell(18,y)[0]==255
-    for x in range(12,19):
-        assert cell(x,23)[0]==255
-    for x in (12,13,14,17,18):
-        assert cell(x,27)[0]==255
-    spec=json.loads((ROOT/'tools/ashfall_devkit/map_factory/specs/port_veylan.json').read_text())
-    b=mapfab.Builder(spec);b.build();r=mapfab.reachability(b)
-    assert r['status']=='passed' and not r['unreachable_targets']

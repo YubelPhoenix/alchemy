@@ -74911,3 +74911,19 @@ msgstr "Your daughter's looking for\nyou.{end_wait}"
 msgctxt "MsgOrrinHome"
 msgid "14650"
 msgstr "...Nell?{page_break}I can't go home. I wouldn't\nknow what to say to her.{end_wait}"
+
+msgctxt "MsgVeylanMemorial"
+msgid "14651"
+msgstr "For the boats that didn't\ncome home.{page_break}There's room left at the\nbottom.{end_wait}"
+
+msgctxt "MsgVeylanSmithy"
+msgid "14652"
+msgstr "Closed.{page_break}The smith sailed on the\ngrain boat.{end_wait}"
+
+msgctxt "MsgVeylanNetStore"
+msgid "14653"
+msgstr "Nets, all the way down.{end_wait}"
+
+msgctxt "MsgVeylanLookout"
+msgid "14654"
+msgstr "The tide is out.{page_break}A long way off, a mast\nleans over the rocks.\nNothing moves.{end_wait}"

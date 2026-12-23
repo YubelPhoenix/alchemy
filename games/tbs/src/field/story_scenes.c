@@ -968,7 +968,7 @@ static void Lamp_Friends(const s16 (*at)[2], s32 toward) {
   }
 }
 static const s16 sAtMercy[3][2] = {{224, 332}, {208, 300}, {232, 308}};
-static const s16 sAtTheQuay[3][2] = {{160, 124}, {120, 110}, {142, 136}};
+static const s16 sAtTheQuay[3][2] = {{90, 134}, {136, 122}, {128, 146}};
 static void Lamp_Give(s32 who) {
   if (GameFlag_GetFar(FLAG_LAMP_REWARDED)) return;
   Story_Speak(who, MsgLampFist, 0);
@@ -1022,7 +1022,7 @@ s32 Lamp_AtTheQuay(void) {
   } else if (GameFlag_GetFar(FLAG_LAMP_MOTHER_TOLD)) {
     Story_Speak(K, MsgLampBread, 0);
   } else {
-    Story_Walk(I, 142, 110);
+    Story_Walk(I, 112, 126);
     Lamp_Friends(sAtTheQuay, K);
     Actor_SetAngleTowardFar(I, K, 0);
     Actor_SetAngleTowardFar(K, V, 20);
