@@ -47,9 +47,38 @@ def clean(b):
             if v==222: b[y,x]=138 if y<22 else 131
             elif v in(1,13,217,218,219) and y!=19: b[y,x]=131 if y<24 else 138
     return b
+def flown(front):
+    """20, 21: in the air, the blade over her head in both hands, the gown and her hair streaming out behind, one foot under the hem"""
+    m=(lambda x:x) if front else (lambda x:62-x); hairs={rc('robe',l) for l in range(0,256,3)}
+    grey={rc('silver',l) for l in range(0,256,3)}
+    top=T.move(part(body(12 if front else 13),lambda x,y,c:y<=(40 if front else 41) and not (c in hairs and y>=24 and (x<=30 if front else x>=35))),2 if front else -2,1)
+    a=np.zeros((64,64),'uint8')                                                    # the gown, swept back and to the left as she goes right
+    for i in range(0,241):
+        t=i/240; cx,cy=33.5-17*t**1.3,41+15*t**.8; w=5.5+5.5*t**.8; nx,ny=1-.35*t,.75*t
+        for j in range(-60,61):
+            u=j/60; x,y=cx+nx*w*u,cy+ny*w*u*.9
+            if t>.93+.06*np.sin(u*9): continue
+            X,Y=int(round(m(x))),int(round(y))
+            if not(0<=X<64 and 0<=Y<64): continue
+            l=182+58*np.sin(u*6+t*2)-34*abs(u+.2)-22*t
+            a[Y,X]=rc('gold2',215-60*abs(u)) if t<.035 or t>.85 else rc('wine',l*.55 if abs(u)>.95 else l)
+    h=np.zeros((64,64),'uint8')                                                    # her hair, three long locks behind her
+    for lock,(dy,ln) in enumerate(((-1,20),(4,25),(9,21))):
+        for i in range(0,181):
+            t=i/180; x=31-ln*t; y=21+dy*(.5+t)+4*t+1.8*np.sin(t*5+lock); w=3.4*(1-t)**.6+.4
+            for j in range(-6,7):
+                X,Y=int(round(m(x))),int(round(y+w*j/6))
+                if 0<=X<64 and 0<=Y<64: h[Y,X]=rc('robe',130+80*np.sin(t*9+j*.6)-30*t)
+    foot=np.zeros((64,64),'uint8')
+    for x,y,l in ((33,50,200),(34,50,235),(35,50,160),(34,51,235),(35,51,215),(36,51,150),(34,52,235),(35,52,225),(36,52,160),(35,53,235),(36,53,215),(37,53,150),(35,54,235),(36,54,200),(37,54,140),(36,55,235),(37,55,190),(36,56,225),(37,56,170),(37,57,215),(38,57,150),(37,58,200),(38,58,150),(38,59,170)): foot[y,m(x)]=rc('wine',l)
+    c=crown(36 if front else 27,12); blade=steel((m(47),24),longer((m(47),24),(m(26),4)))
+    o=stack(blade,h,foot,a,top,c) if front else stack(blade,foot,a,top,h,part(top,lambda x,y,c:c in grey and x<=30),c)
+    near=lambda y,x:np.count_nonzero(o[max(0,y-2):y+3,max(0,x-2):x+3])
+    return part(o,lambda x,y,c:near(y,x)>8 or c not in(1,13,217,218))
 def vaelen(k):
     front=k%2==0
     with dressed():
+        if k in(20,21): return flown(front)
         xl,xr,hl,hr,cx,cy=G[k]; g=gown(xl,xr,hl,hr); c=crown(cx,cy); hairs={rc('robe',l) for l in range(0,256,3)}
         if k in(6,7,8,9,18,19):
             m=(lambda x:x) if front else (lambda x:62-x); n=k-(0 if front else 1); up,dx,dy=(12 if n!=8 else 10)+(0 if front else 1),{6:(-2),18:2,8:4}[n],{6:1}.get(n,2)
@@ -64,6 +93,7 @@ def vaelen(k):
         if k in(0,2,4): b=clean(b)
         if front: b=stack(b,g,part(body(k),lambda x,y,c:x<xl-3 and y>=39 and k in(0,2,4)),c); return stack(b,w)
         b=stack(b,g,part(b,lambda x,y,c:c in hairs),c); return stack(w,b) if k in T.FAR else stack(b,w)
+FRAMES=22
 if __name__=='__main__':
     z=5; o=Image.new('RGB',(6*325,4*330),(70,62,96)); d=ImageDraw.Draw(o)
     for k in range(FRAMES): show(o,vaelen(k),k%6*325,k//6*330,z); d.text((k%6*325+4,k//6*330+4),str(k),fill='yellow')
