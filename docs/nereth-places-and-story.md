@@ -155,3 +155,7 @@ art: its size in `placement.c`, its x in `BattlePlacement_LayoutEnemies`, and it
 **Riders (the author, 23 December 2026: "for example Karst battle sprite riding wyvern").** The good way to combine: two whole creatures that belong together, each keeping its
 own size (mount 1.75, rider 1.0), the rider seated with one leg behind the mount and the weapon in front. Draft: `battleforge/creatures/rider.py`, art only. OPEN, for the
 author: whether the rider is Karst herself, and if so how she comes to be in Nereth.
+
+**A recolour is not a new enemy (the author, 23 December 2026: "just palette swapping is boring").** Nereth's enemies get their own silhouette, pose and gear: modelled from
+nothing (`battleforge/creatures/creature.c`, which gives front, rear and every pose from one model) or paired as two whole creatures (riders). Recolours of Lost Age monsters are
+at most filler. Drafts, art only: Tomb King (a carved king risen from his own tomb, roof crystal through his shoulder), Moon Moth, Roofshard, Lampkeeper, Groundmaw.
