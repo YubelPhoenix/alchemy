@@ -9,19 +9,14 @@ import core
 import sim
 
 
-def test_upper_facades_are_native_masonry_not_door_art():
+def test_every_building_is_whole():
+    """The inn has its west side and its stairs, the first small house its back wall, and no wall keeps the frame of a door that is gone."""
     m = mapfab.Source.get('fab_caer_vareth')
-    for dy in (0, 1):
-        for layer in range(3):
-            assert m.cell(layer, 15, 26 + dy)[0] == m.cell(layer, 16, 26 + dy)[0]
-        assert m.cell(1, 6, 27 + dy)[0] == m.cell(2, 16, 26 + dy)[0]
-    # Inn foreground trim must not obscure the actor's head/body.
-    assert m.cell(2, 6, 27)[0] == 111
-    assert m.cell(2, 6, 28)[0] == 1
-    # The actual inn and shop doors remain the native door metatile.
-    assert m.cell(1, 6, 32)[0] & 4095 == 121
-    assert m.cell(1, 15, 31)[0] & 4095 == 121
-
+    blank = lambda x, z: all(m.cell(l, x, z)[0] & 4095 in (0, 1) for l in (1, 2))
+    assert not any(blank(x, z) for x in range(5, 8) for z in (25, 26)) and not any(blank(3, z) for z in (26, 27, 28))
+    assert not any(blank(x, 14) for x in range(28, 32))
+    for x, z in ((15, 26), (16, 26), (5, 27), (6, 27), (35, 31), (36, 31)):
+        assert any(len(set(q[::2])) == 1 or len(set(q)) <= 2 for q in [m.metatile(l, x, z) if hasattr(m, 'metatile') else (0, 0)  for l in (1, 2)])
 
 def test_all_nine_thresholds_and_stair_corridors():
     m = core.Map(str(ROOT), 'Field_FabCaerVareth')

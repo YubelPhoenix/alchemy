@@ -104,6 +104,9 @@ party carries, until the violet of the crystal is the only colour left. Coming b
 
 **`???` at the gate stays as written (the author, 23 December 2026).** More hints at Dark Dawn were tried and dropped: her scene (14123-14149) is established. Do not add to it.
 
+**The Lost Age first (the author, 23 December 2026).** Its maps, about 300 of them, are in `games/tla`. The dungeons still to rebuild and every new land take their look from there
+before Broken Seal's own places are used again, so that nothing below looks like a place the player has already walked through.
+
 **Nereth has music of its own (the author, 23 December 2026; after the places are built).** New pieces for the original game's own instruments; nothing from Weyard's soundtrack
 plays below. First a list of what each place plays now, then themes for the sea, the towns, the tombs and the battles, heard by the author before they go in.
 

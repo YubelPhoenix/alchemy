@@ -722,6 +722,7 @@ Resource_DirectoryTable:
 	resource Field_FabHollowCrown_Palette, Field_FabHollowCrown_Palette
 	resource Field_FabSepulcherF1_Palette, Field_FabSepulcherF1_Palette
 	resource Field_FabSepulcherF2_Palette, Field_FabSepulcherF2_Palette
+	resource Field_FabCaerVarethRooms_Palette, Field_FabCaerVarethRooms_Palette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

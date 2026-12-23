@@ -220,6 +220,52 @@
    "phantom 19,19"
   ]
  },
+ "NorthroadCaerVareth": {
+  "map_sha256": "229819fee6ab5396ed9572fe15e6c944dbec129e87ee5ee33f057a844bca3733",
+  "reason": "24-25,37 are the city gate, the way out; 28,3 is the top of the rampart behind the fountain, which nobody can reach",
+  "reviewed": [
+   "phantom 28,3",
+   "walk_off_edge 24,37",
+   "walk_off_edge 25,37"
+  ]
+ },
+ "NorthroadCaerVarethIn08": {
+  "map_sha256": "e456fa8458ef51f75a9eaec9dab1f4e178032e1e43d08b78571c1342e9e0986d",
+  "reason": "Tolbi's own assembly hall and its own collision: stools to walk round, a platform with one step",
+  "reviewed": [
+   "hidden_slope 12,13",
+   "hidden_slope 4,13",
+   "one_way 10,3,11,3",
+   "one_way 11,11,11,12",
+   "one_way 11,13,12,13",
+   "one_way 11,3,11,4",
+   "one_way 11,8,11,9",
+   "one_way 13,11,13,12",
+   "one_way 13,7,14,7",
+   "one_way 14,7,14,8",
+   "one_way 3,11,3,12",
+   "one_way 4,13,5,13",
+   "one_way 5,11,5,12",
+   "one_way 5,8,5,9",
+   "one_way 7,5,7,6",
+   "one_way 8,5,8,6",
+   "one_way 9,5,9,6",
+   "phantom 10,2",
+   "phantom 12,14",
+   "phantom 4,14",
+   "phantom 7,9",
+   "phantom 9,9",
+   "same_level_wall 11,10,11,11",
+   "same_level_wall 11,7,11,8",
+   "same_level_wall 13,10,13,11",
+   "same_level_wall 3,10,3,11",
+   "same_level_wall 5,10,5,11",
+   "same_level_wall 5,7,5,8",
+   "same_level_wall 7,4,7,5",
+   "same_level_wall 8,4,8,5",
+   "same_level_wall 9,4,9,5"
+  ]
+ },
  "NorthroadDunrathCitadelF1": {
   "map_sha256": "52b046f82482616ac93d90fd018c3f94789194e0cbc0256533bb367ac4d2d71c",
   "reason": "R664 palace rebuild: overlay read by eye; prisoner's bed moved clear of the passage",

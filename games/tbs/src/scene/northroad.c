@@ -706,7 +706,8 @@ s32 Northroad_Initialize(void) {
     QuestSepulcher_OnEnter();
     QuestHollowCrown_OnEnter();
     if (NORTHROAD_SCENE_IS(NorthroadHollowCrownF1) || NORTHROAD_SCENE_IS(NorthroadHollowCrownF2) ||
-        NORTHROAD_SCENE_IS(NorthroadSepulcherF1) || NORTHROAD_SCENE_IS(NorthroadSepulcherF2))
+        NORTHROAD_SCENE_IS(NorthroadSepulcherF1) || NORTHROAD_SCENE_IS(NorthroadSepulcherF2) ||
+        NORTHROAD_SCENE_IS(NorthroadCaerVarethIn08))
         Northroad_SettleOldFloor();
     if (NORTHROAD_SCENE_IS(NorthroadEldermere)) {
         /* Only saves predating this layout use either historical relocation mask.
@@ -725,7 +726,6 @@ s32 Northroad_Initialize(void) {
         Northroad_SettleInWall(PIXELS(400), PIXELS(544), FACING_NORTH);
         sCaerCanopyPhase = 0;
         sCaerVegetationPhase = 2;
-        Northroad_ResetCaerShrubs();
         ATMOSPHERE_REGISTER_NorthroadCaerVareth();
     }
     if (NORTHROAD_SCENE_IS(NorthroadDunrathCitadelF3)) { Northroad_DunrathRestore(); }

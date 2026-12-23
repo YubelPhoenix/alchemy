@@ -101,7 +101,6 @@ static void Northroad_UpdateCaerCat(void) {
 }
 
 #include "caer_vareth_vegetation.inc"
-#include "caer_vareth_reactive_vegetation.inc"
 /* Local regional wind driver for particle and crown animation; no shared palettes. */
 static void Northroad_UpdateCaerWind(void) {
     s32 i,wind;
@@ -109,7 +108,6 @@ static void Northroad_UpdateCaerWind(void) {
         (gFrameCount & 3)) return;
     wind=Northroad_CaerWind(AshfallClock_Phase(gSaveBlock.ashfallDayClock));
     Northroad_UpdateCaerVegetation(wind);
-    Northroad_UpdateCaerShrubs();
     for (i=0;i<64;i++) {
         if (gActors[i].script==sCaerSmokeScript) gActors[i].velocityX=wind;
         else if (gActors[i].script==sCaerFlyScript) gActors[i].velocityX=wind/2;

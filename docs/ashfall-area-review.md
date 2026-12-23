@@ -10,7 +10,10 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - **Hollow Crown**: Tangled wall scraps, the same broken pillar everywhere. Rebuilt in R664 as a royal burial hall in the palace's stone (hollow_crown.py).
 - **Sepulcher**: A tomb with no tombs. Same scraps as Hollow Crown. Rebuilt in R664 as the hall of the later kings over the crypt of the first ones (sepulcher.py).
 - **Nythera facility**: Four wide, empty rooms. Moved here by the author; rebuilt in R664 from Mercury Lighthouse (nythera_lighthouse.py).
-- **Caer Vareth**: Square patches, cut-off stalls, straw-hut interiors in a stone city.
+- **Caer Vareth**: Square patches, cut-off stalls, straw-hut interiors in a stone city. Rebuilt in R664 from Tolbi's whole buildings and ground.
+
+## Everywhere
+- **People** (the author, 23 December 2026): in our places they all stand still, look south and share two faces. Caer Vareth is done; Port Veylan, Eldermere, the Waystation, the Parish, Harbour Mercy, Mournhollow, Veilrest and Blackmere are to follow: a look of their own, a direction, and `MOVEMENT_TYPE_WANDER` for whoever has no reason to stand.
 
 ## Improve
 - **Mournhollow**: Good mood. Square path patches, four near-identical plain rooms.

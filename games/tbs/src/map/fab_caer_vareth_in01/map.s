@@ -32,3 +32,7 @@ Field_FabCaerVarethIn01:
 .LField_FabCaerVarethIn01_MARKERS:
 	treasure_spots_end
 	.balign 4, 0
+	.global Field_FabCaerVarethRooms_Palette
+Field_FabCaerVarethRooms_Palette:
+	.incbin "games/tbs/src/map/fab_caer_vareth_in01/palette.gbapal.lz"
+	.balign 4, 0
