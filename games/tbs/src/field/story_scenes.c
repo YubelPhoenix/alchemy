@@ -435,3 +435,129 @@ static void Crystal_Listen(s32 flag, const struct StoryLine *lines) {
 void Crystal_ListenImil(void) { Crystal_Listen(FLAG_CRYSTAL_IMIL, sCrystalImil); }
 void Crystal_ListenAltin(void) { Crystal_Listen(FLAG_CRYSTAL_ALTIN, sCrystalAltin); }
 void Crystal_ListenTolbi(void) { Crystal_Listen(FLAG_CRYSTAL_TOLBI, sCrystalTolbi); }
+#undef E
+#undef D
+#undef T
+#undef I
+#undef G
+#undef V
+#undef M
+
+/* ---- Garet's own story. In Vale they say he will not speak of what happened the night of the storm (3937). He went back for a chest of toys, Isaac came
+ * back for him, and they reached the river late. He is a good person who makes mistakes: every one of these is made for somebody else's sake.
+ * One object carries it: the wooden knight from that chest, with a sun on his shield. ---- */
+#define I ACTOR_PARTY_LEADER
+#define G ACTOR_GARET
+#define V ACTOR_IVAN
+#define M ACTOR_MIA
+enum { ACTOR_VALE_AARON = ACTOR_VALE_GARETS_BROTHER, B = ACTOR_LUNPA_BOY, W = ACTOR_VEYLAN_WREN };
+static const struct StoryLine sKnight[] = {
+    {ACTOR_VALE_AARON, 10, MSGNO(MsgGaretKnightTake)}, {G, 0, MSGNO(MsgGaretKnightKeep)}, {ACTOR_VALE_AARON, 0, MSGNO(MsgGaretKnightWent)},
+    {G, 24, MSGNO(MsgGaretKnightStupid)}, {ACTOR_VALE_AARON, 0, MSGNO(MsgGaretKnightBring)}, {G, 0, MSGNO(MsgGaretKnightPromise)}, LINES_END};
+static const struct StoryLine sLunpa[] = {
+    {G, 0, MSGNO(MsgGaretLunpaUs)}, {B, 0, MSGNO(MsgGaretLunpaYou)}, {G, 0, MSGNO(MsgGaretLunpaShh)}, {M, 0, MSGNO(MsgGaretLunpaMia)}, {B, 0, MSGNO(MsgGaretLunpaHowMany)}, LINES_END};
+static const struct StoryLine sLunpaYes[] = {{I, 0, MSGNO(MsgGaretLunpaForYes)}, {B, 0, MSGNO(MsgGaretLunpaForYesBoy)}, LINES_END};
+static const struct StoryLine sLunpaNo[] = {{I, 0, MSGNO(MsgGaretLunpaForNo)}, {G, 0, MSGNO(MsgGaretLunpaForNoGaret)}, LINES_END};
+static const struct StoryLine sLunpaEnd[] = {
+    {B, 16, MSGNO(MsgGaretLunpaScared)}, {G, 0, MSGNO(MsgGaretLunpaScaredReply)}, {B, 0, MSGNO(MsgGaretLunpaStill)}, {G, 0, MSGNO(MsgGaretLunpaOnlyWay)}, {B, 0, MSGNO(MsgGaretLunpaTell)}, LINES_END};
+static const struct StoryLine sStorm[] = {
+    {V, 0, MSGNO(MsgGaretStormIvan)}, {G, 0, MSGNO(MsgGaretStormThumb)}, {G, 50, MSGNO(MsgGaretStormTold)}, {M, 40, MSGNO(MsgGaretStormChild)}, LINES_END};
+static const struct StoryLine sStormYes[] = {{I, 30, MSGNO(MsgGaretStormYes)}, {G, 30, MSGNO(MsgGaretStormYesReply)}, LINES_END};
+static const struct StoryLine sStormNo[] = {{I, 0, MSGNO(MsgGaretStormNo)}, {G, 0, MSGNO(MsgGaretStormNoReply)}, LINES_END};
+static const struct StoryLine sStormEnd[] = {{V, 20, MSGNO(MsgGaretStormIvanAfter)}, {G, 0, MSGNO(MsgGaretStormGo)}, LINES_END};
+static const struct StoryLine sWren[] = {
+    {W, 0, MSGNO(MsgGaretWrenPapa)}, {G, 0, MSGNO(MsgGaretWrenReal)}, {W, 0, MSGNO(MsgGaretWrenNice)}, {G, 0, MSGNO(MsgGaretWrenShield)}, {W, 30, MSGNO(MsgGaretWrenArms)},
+    {G, 0, MSGNO(MsgGaretWrenNose)}, {W, 0, MSGNO(MsgGaretWrenPeeled)}, LINES_END};
+static const struct StoryLine sWrenYes[] = {
+    {I, 0, MSGNO(MsgGaretWrenYes)}, {G, 20, MSGNO(MsgGaretWrenYesGive)}, {W, 30, MSGNO(MsgGaretWrenName)}, {G, 0, MSGNO(MsgGaretWrenNoName)}, {W, 0, MSGNO(MsgGaretWrenNamed)}, LINES_END};
+static const struct StoryLine sWrenNo[] = {{I, 0, MSGNO(MsgGaretWrenNo)}, {G, 20, MSGNO(MsgGaretWrenNoGaret)}, LINES_END};
+static const struct StoryLine sWrenDrawn[] = {{W, 0, MSGNO(MsgGaretWrenBigger)}, {G, 0, MSGNO(MsgGaretWrenAsBig)}, LINES_END};
+static const struct StoryLine sLetterEnd[] = {{G, 0, MSGNO(MsgGaretLetterJenna)}, {M, 20, MSGNO(MsgGaretLetterMia)}, {G, 0, MSGNO(MsgGaretLetterHome)}, LINES_END};
+static const struct StoryLine sLetterStop[] = {{G, 20, MSGNO(MsgGaretLetterStop)}, {I, 0, MSGNO(MsgGaretLetterDoor)}, LINES_END};
+static const struct StoryLine sLetterListen[] = {{I, 0, MSGNO(MsgGaretLetterListen)}, {G, 0, MSGNO(MsgGaretLetterAllOfThem)}, LINES_END};
+/* Vale, before they leave: his brother's own line first. */
+void Garet_TalkToAaron(void) {
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_GARET_KNIGHT_LENT)) {
+    Story_Speak(ACTOR_VALE_AARON, MsgGaretKnightAfter, 0);
+  } else {
+    Event_SetMessageIdFar(MsgValePleaseTakeCareOfMyBrother);
+    Event_ShowMessageThenWaitFar(ACTOR_VALE_AARON, 0, 12);
+    Story_Play(sKnight);
+    GameFlag_SetFar(FLAG_GARET_KNIGHT_LENT);
+  }
+  Event_EndFar();
+}
+/* Lunpa, once Donpa has judged his son: the boy who can breathe again. */
+void Garet_TalkToLunpaBoy(void) {
+  Event_StartFar();
+  Event_SetMessageIdFar(MsgLunpaVillageVillagerGReopened);
+  Event_ShowMessageThenWaitFar(B, 0, 12);
+  if (!GameFlag_GetFar(FLAG_GARET_LUNPA_TOLD)) {
+    Story_Play(sLunpa);
+    if (Story_Ask(G, MsgGaretLunpaForty)) {
+      GameFlag_SetFar(FLAG_GARET_LUNPA_FORTY);
+      Story_Play(sLunpaYes);
+    } else Story_Play(sLunpaNo);
+    Story_Play(sLunpaEnd);
+    GameFlag_SetFar(FLAG_GARET_LUNPA_TOLD);
+  }
+  Event_EndFar();
+}
+/* The mouth of Altmiller Cave, coming in from outside. */
+void Garet_TellOfTheStorm(void) {
+  if (GameFlag_GetFar(FLAG_GARET_STORM_TOLD) || GameFlag_GetFar(FLAG_BABI_SAVED) || GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION)) return;
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Event_WaitFramesFar(30);
+  Story_Speak(M, MsgGaretStormMia, 0);
+  Story_Speak(G, GameFlag_GetFar(FLAG_GARET_KNIGHT_LENT) ? MsgGaretStormLent : MsgGaretStormHid, 0);
+  Story_Play(sStorm);
+  if (Story_Ask(G, MsgGaretStormAsk)) {
+    GameFlag_SetFar(FLAG_GARET_STORM_BLAMED);
+    Story_Play(sStormYes);
+  } else Story_Play(sStormNo);
+  Story_Play(sStormEnd);
+  GameFlag_SetFar(FLAG_GARET_STORM_TOLD);
+  Event_EndFar();
+}
+/* Port Veylan: a girl whose father came home once with a sunburnt nose. */
+void Garet_TalkToWren(void) {
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_GARET_WREN_MET)) {
+    Story_Speak(W, GameFlag_GetFar(FLAG_GARET_KNIGHT_GIVEN) ? MsgGaretWrenAfterGiven : MsgGaretWrenAfterDrawn, 0);
+  } else {
+    Story_Play(sWren);
+    Event_WaitFramesFar(40);
+    Story_Speak(G, GameFlag_GetFar(FLAG_GARET_KNIGHT_LENT) ? MsgGaretWrenPromise : MsgGaretWrenAarons, 0);
+    if (Story_Ask(G, MsgGaretWrenAsk)) {
+      GameFlag_SetFar(FLAG_GARET_KNIGHT_GIVEN);
+      Story_Play(sWrenYes);
+    } else {
+      Story_Play(sWrenNo);
+      FieldMessage_ShowFar(MsgGaretWrenDraws, 1);
+      Story_Play(sWrenDrawn);
+    }
+    GameFlag_SetFar(FLAG_GARET_WREN_MET);
+  }
+  Event_EndFar();
+}
+/* Lalivero's wharf, before the guard lets them through to the ship. */
+void Garet_WriteToAaron(void) {
+  if (GameFlag_GetFar(FLAG_GARET_LETTER_WRITTEN)) return;
+  Event_StartFar();
+  Story_Speak(G, MsgGaretLetterWait, 0);
+  Event_WaitFramesFar(40);
+  Story_Speak(G, MsgGaretLetterDear, 0);
+  Story_Speak(G, GameFlag_GetFar(FLAG_GARET_KNIGHT_GIVEN) ? (GameFlag_GetFar(FLAG_GARET_KNIGHT_LENT) ? MsgGaretLetterGiven : MsgGaretLetterGaveAway) :
+      GameFlag_GetFar(FLAG_GARET_WREN_MET) ? MsgGaretLetterDrawn : MsgGaretLetterPocket, 0);
+  if (GameFlag_GetFar(FLAG_GARET_LUNPA_TOLD))
+    Story_Speak(G, GameFlag_GetFar(FLAG_GARET_LUNPA_FORTY) ? MsgGaretLetterForty : MsgGaretLetterFewer, 0);
+  Story_Play(sLetterEnd);
+  if (GameFlag_GetFar(FLAG_GARET_STORM_BLAMED)) Story_Play(sLetterStop);
+  Story_Speak(G, GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN) ? MsgGaretLetterHer : MsgGaretLetterOld, 0);
+  Story_Play(sLetterListen);
+  GameFlag_SetFar(FLAG_GARET_LETTER_WRITTEN);
+  Event_EndFar();
+}

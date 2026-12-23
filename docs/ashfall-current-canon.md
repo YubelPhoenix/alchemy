@@ -23,6 +23,9 @@ Author-approved after R648 (December 17, 2026): Ash Jenna knowingly chose evil a
 
 Author R577 clarification: the unnamed Jenna in Another Vale is Ash Jenna herself, before her later antagonistic appearances, not the original campaign Jenna. Tisiphone Edge is her signature/default weapon in the prologue and later encounters, with its native TLA Vengeance unleash. Preserve the concealed identity and original campaign Jenna equipment isolation. Implementation tracked separately.
 
+### Garet
+**A good person at heart who makes mistakes (the author, December 22, 2026).** Every mistake he makes is made for somebody else's sake; he is never mean and never only a joke. In the storm he would not leave a chest of toys; Isaac came back for him and they reached the river late. He had never told anyone why (the original: "he won't speak of what happened that night", 3937). It is why he always goes in first. The one thing he saved is a wooden knight with a sun on his shield: his brother Aaron lends it to him in Vale, and in Port Veylan he may give it to Wren, whose lost father told her of the sun. He writes to Aaron before the ship. `???` told him he will end at home telling old stories; he decides to be good at it. (14205-14279; `src/field/story_scenes.c`.) Open thread: Wren's father came home once with a sunburnt nose and went back for more.
+
 ### ???
 The canonical name and player-facing speaker label are exactly `???`. High Empyror is her title, not a revealed identity or substitute name. Keep her distinct from `??? Heart`.
 

@@ -141,6 +141,8 @@ static struct ActorTemplate sNorthroadPortVeylanActors[] = {
     { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND, PIXELS(376), PIXELS(0), PIXELS(216), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     /* Tobin, who came through the crack after his brother and stayed long enough to be needed; actor 13 (src/field/story_scenes.c). */
     { SPRITE_MAN_WITH_PICKAXE, IF_FLAG_SET(FLAG_TOBIN_IN_VEYLAN), MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(408), FACING_EAST, TALK_FACING_PARTY, 0 },
+    /* Wren, who has never seen the sun; actor 14 (Garet, src/field/story_scenes.c). */
+    { SPRITE_GIRL_WITH_PIGTAILS, IF_FLAG_SET(FLAG_NERETH_DOOR_SEEN), MOVEMENT_TYPE_STAND, PIXELS(312), PIXELS(0), PIXELS(216), FACING_NORTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadPortVeylanTriggers[] = {
@@ -161,6 +163,7 @@ static struct Trigger sNorthroadPortVeylanTriggers[] = {
     { TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5 },
     { TRIGGER_EXIT, 6, CONDITION_ALWAYS, 6 },
     { TRIGGER_TALK, 13, CONDITION_ALWAYS, EVENT(NerethDoor_TalkTobinBelow) },
+    { TRIGGER_TALK, 14, CONDITION_ALWAYS, EVENT(Garet_TalkToWren) },
     { TRIGGER_TALK, ACTOR_VEYLAN_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), EVENT(Northroad_TalkBurgundyAtVeylan) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VEYLAN_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightVeylanVisitorMind) },
     { TRIGGERS_END },

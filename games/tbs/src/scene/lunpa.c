@@ -55,6 +55,7 @@
 #include "save_block.h"
 #include "version.h"
 #include "scene_ids.h"
+#include "story_scenes.h"
 #include "unit/scene/lunpa.h"
 #include "unit/scene/common/actor_orbit.h"
 #include "unit/scene/common/effect_spawn.h"
@@ -1177,8 +1178,7 @@ struct Trigger gLunpaReopenedTriggers[] = {
     TALK(ACTOR_OLD_MAN_ON_LUNPA_AND_DONPA,
          MSGNO(MsgLunpaVillageVillagerEReopened)),
     TALK(ACTOR_OLD_WOMAN_ON_DONPA, MSGNO(MsgLunpaVillageVillagerFReopened)),
-    TALK(ACTOR_BOY_ASKING_TO_SEE_DONPA,
-         MSGNO(MsgLunpaVillageVillagerGReopened)),
+    TALK(ACTOR_BOY_ASKING_TO_SEE_DONPA, EVENT(Garet_TalkToLunpaBoy)),
     TALK(ACTOR_GIRL_ON_THE_CHEFS_MEALS,
          MSGNO(MsgLunpaVillageVillagerHReopened)),
     { TRIGGER_TALK, ACTOR_WEST_GUARD, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_REQUEST), EVENT(Lunpa_ReliefGuard) },

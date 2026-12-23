@@ -3817,3 +3817,19 @@
 #define FLAG_STONECUTTER_DONE 0xc19
 /// Tobin is in Port Veylan; cleared by the first climb after he chose to go home.
 #define FLAG_TOBIN_IN_VEYLAN 0xc1a
+/// Garet: Aaron lent Garet the wooden knight from the chest.
+#define FLAG_GARET_KNIGHT_LENT 0xc1b
+/// Garet: Garet told the boy in Lunpa who broke into the fortress.
+#define FLAG_GARET_LUNPA_TOLD 0xc1c
+/// Garet: Isaac backed up the forty guards.
+#define FLAG_GARET_LUNPA_FORTY 0xc1d
+/// Garet: Garet told why he and Isaac reached the river late.
+#define FLAG_GARET_STORM_TOLD 0xc1e
+/// Garet: Isaac admitted that he blamed him for a while.
+#define FLAG_GARET_STORM_BLAMED 0xc1f
+/// Garet: Garet met Wren in Port Veylan.
+#define FLAG_GARET_WREN_MET 0xc20
+/// Garet: Garet gave Wren the knight.
+#define FLAG_GARET_KNIGHT_GIVEN 0xc21
+/// Garet: Garet wrote to Aaron before the ship.
+#define FLAG_GARET_LETTER_WRITTEN 0xc22

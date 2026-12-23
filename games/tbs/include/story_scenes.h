@@ -30,4 +30,12 @@ void NerethDoor_TalkTobinBelow(void);
 void Crystal_ListenImil(void);
 void Crystal_ListenAltin(void);
 void Crystal_ListenTolbi(void);
+
+/* Garet's own story: the wooden knight from the chest he went back for. */
+enum { ACTOR_VALE_GARETS_BROTHER = 19, ACTOR_LUNPA_BOY = 15, ACTOR_VEYLAN_WREN = 14 };
+void Garet_TalkToAaron(void);
+void Garet_TalkToLunpaBoy(void);
+void Garet_TellOfTheStorm(void);
+void Garet_TalkToWren(void);
+void Garet_WriteToAaron(void);
 #endif

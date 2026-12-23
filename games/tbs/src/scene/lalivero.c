@@ -54,6 +54,7 @@
 #include "ability_ids.h"
 #include "actor_script.h"
 #include "songs.h"
+#include "story_scenes.h"
 #include "flags.h"
 #include "heap.h"
 
@@ -675,6 +676,7 @@ static void Lalivero_WomanAsksIfLeaving(s32 actorId) {
 /// aside (sets FLAG_LALIVERO_WHARF_OPEN).
 static void Lalivero_WharfGuardLetsPartyThrough(void) {
 
+  STORY_CALL(Garet_WriteToAaron, (void))() STORY_CALL_END;
   GameFlag_Set(FLAG_LALIVERO_WHARF_OPEN);
   Event_SetMessageId(MsgLaliveroWasToldLetInIf);
   Event_ShowMessageAndWait(ACTOR_WHARF_GUARD, 0);

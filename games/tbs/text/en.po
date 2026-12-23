@@ -74381,3 +74381,303 @@ msgstr "\"I'm not tired.\" That's\nwhat he says. I've heard\nhim. He's still wal
 msgctxt "MsgNerethCrownKeeperDoor"
 msgid "14204"
 msgstr "...Those were my words\nhe is answering.{page_break}Then the door stays open\ntonight. And tomorrow.{end_wait}"
+
+msgctxt "MsgGaretKnightTake"
+msgid "14205"
+msgstr "Wait. Take this.{page_break}It's the knight from your\nchest. The one with the\nsun on his shield.{end_wait}"
+
+msgctxt "MsgGaretKnightKeep"
+msgid "14206"
+msgstr "You keep him. He's all I\ngot out of that storm.{end_wait}"
+
+msgctxt "MsgGaretKnightWent"
+msgid "14207"
+msgstr "That's why. You went back\nfor him.{end_wait}"
+
+msgctxt "MsgGaretKnightStupid"
+msgid "14208"
+msgstr "...That was a stupid thing\nto do, Aaron. I nearly got\n{actor_name:1} killed.{end_wait}"
+
+msgctxt "MsgGaretKnightBring"
+msgid "14209"
+msgstr "But you both came back.{page_break}So bring him back, too.\nAnd tell me everywhere\nhe's been.{end_wait}"
+
+msgctxt "MsgGaretKnightPromise"
+msgid "14210"
+msgstr "Every bit of it.\nThat's a promise.{end_wait}"
+
+msgctxt "MsgGaretKnightAfter"
+msgid "14211"
+msgstr "Don't let him get wet.\nHis paint comes off.{end_wait}"
+
+msgctxt "MsgGaretLunpaUs"
+msgid "14212"
+msgstr "That was us!{end_wait}"
+
+msgctxt "MsgGaretLunpaYou"
+msgid "14213"
+msgstr "That was YOU?!{end_wait}"
+
+msgctxt "MsgGaretLunpaShh"
+msgid "14214"
+msgstr "Shh! Not so loud! There\nare guards down the road!{end_wait}"
+
+msgctxt "MsgGaretLunpaMia"
+msgid "14215"
+msgstr "You said it first, {actor_name:2}.{end_wait}"
+
+msgctxt "MsgGaretLunpaHowMany"
+msgid "14216"
+msgstr "How many were there?\nTell me! Tell me!{end_wait}"
+
+msgctxt "MsgGaretLunpaForty"
+msgid "14217"
+msgstr "How many? Oh... forty.\nAt least forty.\nRight, {actor_name:1}?{end_wait}"
+
+msgctxt "MsgGaretLunpaForYes"
+msgid "14218"
+msgstr "Forty. I counted.{end_wait}"
+
+msgctxt "MsgGaretLunpaForYesBoy"
+msgid "14219"
+msgstr "FORTY!{end_wait}"
+
+msgctxt "MsgGaretLunpaForNo"
+msgid "14220"
+msgstr "It wasn't quite forty.{end_wait}"
+
+msgctxt "MsgGaretLunpaForNoGaret"
+msgid "14221"
+msgstr "They were big.\nThey looked like forty.{end_wait}"
+
+msgctxt "MsgGaretLunpaScared"
+msgid "14222"
+msgstr "Weren't you scared?{end_wait}"
+
+msgctxt "MsgGaretLunpaScaredReply"
+msgid "14223"
+msgstr "Me? No! I...{page_break}...Yeah. The whole way in.{page_break}But Hammet was in there,\nand he was all alone.{end_wait}"
+
+msgctxt "MsgGaretLunpaStill"
+msgid "14224"
+msgstr "So you can be scared and\nstill go in?{end_wait}"
+
+msgctxt "MsgGaretLunpaOnlyWay"
+msgid "14225"
+msgstr "That's the only way I've\never done it.{end_wait}"
+
+msgctxt "MsgGaretLunpaTell"
+msgid "14226"
+msgstr "I'm telling everyone!{page_break}...I mean no one.\nI'm telling no one!{end_wait}"
+
+msgctxt "MsgGaretStormMia"
+msgid "14227"
+msgstr "What have you got there,\n{actor_name:2}?{end_wait}"
+
+msgctxt "MsgGaretStormLent"
+msgid "14228"
+msgstr "Aaron's knight. He's on\nloan. I thought he should\nsee a real cave.{end_wait}"
+
+msgctxt "MsgGaretStormHid"
+msgid "14229"
+msgstr "My old knight. Aaron must\nhave put him in my pack.\nI only just found him.{end_wait}"
+
+msgctxt "MsgGaretStormIvan"
+msgid "14230"
+msgstr "He has a sun on his\nshield. It's nearly\nworn away.{end_wait}"
+
+msgctxt "MsgGaretStormThumb"
+msgid "14231"
+msgstr "That's my thumb. I've had\nit on there since I was\nfour.{end_wait}"
+
+msgctxt "MsgGaretStormTold"
+msgid "14232"
+msgstr "You know about the storm\nin Vale. The night we\nlost everyone.{page_break}I had a chest of toys. I\nwouldn't leave it. The\nrocks were coming down.{page_break}{actor_name:1} came back for me.\nSo we got to the river\nlate.{page_break}I've never told anyone\nwhy we were late.{end_wait}"
+
+msgctxt "MsgGaretStormChild"
+msgid "14233"
+msgstr "You were only a boy.{end_wait}"
+
+msgctxt "MsgGaretStormAsk"
+msgid "14234"
+msgstr "I never asked you, {actor_name:1}.\nDid you ever blame me?{end_wait}"
+
+msgctxt "MsgGaretStormYes"
+msgid "14235"
+msgstr "For a while.{end_wait}"
+
+msgctxt "MsgGaretStormYesReply"
+msgid "14236"
+msgstr "...Yeah. Me too.{page_break}Thanks for not lying.{end_wait}"
+
+msgctxt "MsgGaretStormNo"
+msgid "14237"
+msgstr "Never.{end_wait}"
+
+msgctxt "MsgGaretStormNoReply"
+msgid "14238"
+msgstr "You're a terrible liar.{page_break}Thanks.{end_wait}"
+
+msgctxt "MsgGaretStormIvanAfter"
+msgid "14239"
+msgstr "So that's why you always\ngo in first.{end_wait}"
+
+msgctxt "MsgGaretStormGo"
+msgid "14240"
+msgstr "Somebody has to! Come on.\nHe's seen enough of this\nrock.{end_wait}"
+
+msgctxt "MsgGaretWrenPapa"
+msgid "14241"
+msgstr "My papa saw a light so\nbright you can't look\nat it.{page_break}Everyone says he made it\nup to help me sleep.{end_wait}"
+
+msgctxt "MsgGaretWrenReal"
+msgid "14242"
+msgstr "He didn't! It's real.\nIt's called the sun.{end_wait}"
+
+msgctxt "MsgGaretWrenNice"
+msgid "14243"
+msgstr "You're just being nice.\nThey're all very nice.{end_wait}"
+
+msgctxt "MsgGaretWrenShield"
+msgid "14244"
+msgstr "No, look! I've got...\nHere. See his shield?\nThat's it. That's the sun.{end_wait}"
+
+msgctxt "MsgGaretWrenArms"
+msgid "14245"
+msgstr "It has little arms.{end_wait}"
+
+msgctxt "MsgGaretWrenNose"
+msgid "14246"
+msgstr "It warms your whole back.\nIt burns my nose every\nsummer.{end_wait}"
+
+msgctxt "MsgGaretWrenPeeled"
+msgid "14247"
+msgstr "Papa's nose peeled!{page_break}I never told anybody\nthat. He said nobody\nwould believe it.{page_break}He went to bring me some.\nHe isn't back yet.{end_wait}"
+
+msgctxt "MsgGaretWrenPromise"
+msgid "14248"
+msgstr "{actor_name:1}... I promised Aaron\nI'd bring him home.{end_wait}"
+
+msgctxt "MsgGaretWrenAsk"
+msgid "14249"
+msgstr "She needs him more than we\ndo. Do I give him to her?{end_wait}"
+
+msgctxt "MsgGaretWrenYes"
+msgid "14250"
+msgstr "You already know.{end_wait}"
+
+msgctxt "MsgGaretWrenYesGive"
+msgid "14251"
+msgstr "...Yeah. I do.{page_break}Here. He was never scared\nof the dark. That was me.{end_wait}"
+
+msgctxt "MsgGaretWrenName"
+msgid "14252"
+msgstr "What's his name?{end_wait}"
+
+msgctxt "MsgGaretWrenNoName"
+msgid "14253"
+msgstr "He never had one.\nI'm {actor_name:2}.{end_wait}"
+
+msgctxt "MsgGaretWrenNamed"
+msgid "14254"
+msgstr "Then he's {actor_name:2}.{end_wait}"
+
+msgctxt "MsgGaretWrenNo"
+msgid "14255"
+msgstr "Aaron's waiting for him.{end_wait}"
+
+msgctxt "MsgGaretWrenNoGaret"
+msgid "14256"
+msgstr "...Yeah. He is. Hold on,\nthen. Hand me that stone.{end_wait}"
+
+msgctxt "MsgGaretWrenDraws"
+msgid "14257"
+msgstr "{actor_name:2} scratches a big sun\ninto the paving.{end_wait}"
+
+msgctxt "MsgGaretWrenBigger"
+msgid "14258"
+msgstr "Bigger!{end_wait}"
+
+msgctxt "MsgGaretWrenAsBig"
+msgid "14259"
+msgstr "As big as you want.{end_wait}"
+
+msgctxt "MsgGaretWrenAfterGiven"
+msgid "14260"
+msgstr "Shh. {actor_name:2}'s asleep.{end_wait}"
+
+msgctxt "MsgGaretWrenAfterDrawn"
+msgid "14261"
+msgstr "I say good night to it.\nIt never answers. Does\nyours?{end_wait}"
+
+msgctxt "MsgGaretLetterWait"
+msgid "14262"
+msgstr "Hold on. Before we get on\nthat ship. I owe someone\na letter.{end_wait}"
+
+msgctxt "MsgGaretLetterDear"
+msgid "14263"
+msgstr "\"Aaron. It's me. We're all\nalive. Eat your greens.\"{end_wait}"
+
+msgctxt "MsgGaretLetterGiven"
+msgid "14264"
+msgstr "\"I broke my promise. The\nknight isn't coming home.{page_break}A girl needed him. You'd\nhave given him to her\nfaster than I did.\"{end_wait}"
+
+msgctxt "MsgGaretLetterDrawn"
+msgid "14265"
+msgstr "\"The knight's fine. He's\nbeen to a land with no\nsun.{page_break}I drew one for a girl\nthere. It looked like\nan egg.\"{end_wait}"
+
+msgctxt "MsgGaretLetterPocket"
+msgid "14266"
+msgstr "\"The knight's fine. He has\nseen more of the world\nthan Grandpa.\"{end_wait}"
+
+msgctxt "MsgGaretLetterForty"
+msgid "14267"
+msgstr "\"There were forty guards\nin Lunpa. {actor_name:1} says so,\ntoo.\"{end_wait}"
+
+msgctxt "MsgGaretLetterFewer"
+msgid "14268"
+msgstr "\"I told a boy in Lunpa\nthere were forty guards.\nThere weren't.\"{end_wait}"
+
+msgctxt "MsgGaretLetterJenna"
+msgid "14269"
+msgstr "\"We don't have Jenna back.\nNot yet.{page_break}I'll tell her\ngrandparents. It should\nbe me.\"{end_wait}"
+
+msgctxt "MsgGaretLetterMia"
+msgid "14270"
+msgstr "That's all? You left out\neverything you did.{end_wait}"
+
+msgctxt "MsgGaretLetterHome"
+msgid "14271"
+msgstr "He doesn't need that part.\nHe needs to know we're\ncoming home.{end_wait}"
+
+msgctxt "MsgGaretLetterStop"
+msgid "14272"
+msgstr "{actor_name:1}. You said you blamed\nme for a while. When did\nyou stop?{end_wait}"
+
+msgctxt "MsgGaretLetterDoor"
+msgid "14273"
+msgstr "The first time you went\nthrough a door ahead\nof me.{end_wait}"
+
+msgctxt "MsgGaretLetterHer"
+msgid "14274"
+msgstr "She said I'd end up at\nhome, telling old stories.{page_break}You know what? I'm going\nto be so good at it.{end_wait}"
+
+msgctxt "MsgGaretLetterOld"
+msgid "14275"
+msgstr "When we're old, I'm going\nto tell this so well.{end_wait}"
+
+msgctxt "MsgGaretLetterListen"
+msgid "14276"
+msgstr "I'll come and listen.{end_wait}"
+
+msgctxt "MsgGaretLetterAllOfThem"
+msgid "14277"
+msgstr "You'd better. You're in\nall of them.{end_wait}"
+
+msgctxt "MsgGaretWrenAarons"
+msgid "14278"
+msgstr "{actor_name:1}... he's Aaron's\nnow. He'll want him back.{end_wait}"
+
+msgctxt "MsgGaretLetterGaveAway"
+msgid "14279"
+msgstr "\"I gave your knight away.\nI'm sorry.{page_break}A girl needed him. You'd\nhave given him to her\nfaster than I did.\"{end_wait}"

@@ -2011,6 +2011,46 @@
    "name": "FLAG_TOBIN_IN_VEYLAN",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc1b": {
+   "name": "FLAG_GARET_KNIGHT_LENT",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc1c": {
+   "name": "FLAG_GARET_LUNPA_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc1d": {
+   "name": "FLAG_GARET_LUNPA_FORTY",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc1e": {
+   "name": "FLAG_GARET_STORM_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc1f": {
+   "name": "FLAG_GARET_STORM_BLAMED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc20": {
+   "name": "FLAG_GARET_WREN_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc21": {
+   "name": "FLAG_GARET_KNIGHT_GIVEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc22": {
+   "name": "FLAG_GARET_LETTER_WRITTEN",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

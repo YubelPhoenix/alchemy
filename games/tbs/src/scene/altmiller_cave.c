@@ -82,6 +82,7 @@
 #include "edition.h"
 #include "actor_controllers.h"
 #include "scene_ids.h"
+#include "story_scenes.h"
 #include "dma.h"
 #include "io_reg.h"
 #include "event_inline.h"
@@ -2243,6 +2244,9 @@ s32 AltmillerCave_Initialize(void) {
     gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, 4);
     gFieldWork->transitionFrames = 24;
   }
+  if (gSaveBlock.sceneId == (s32)&SceneId_AltmillerCaveEntrance &&
+      gSaveBlock.entrance == ALTMILLER_CAVE_ENTRANCE_FROM_WORLD_MAP)
+    STORY_CALL(Garet_TellOfTheStorm, (void))() STORY_CALL_END;
   return 0;
 }
 
