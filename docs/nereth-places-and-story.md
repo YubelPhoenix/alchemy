@@ -289,7 +289,8 @@ like Saturos and Menardi. Audio needs to let players know this isn't Weyard." Th
 - **Villains:** a scene theme and a battle theme each. Vaelen: calm, beautiful, slightly wrong. Maelis: a piece of Vaelen's tune hidden in hers. Veyra: her own.
 
 ## The Hollow Lands: story (approved by the author, 23 December)
-**Built so far:** part 1, Bleakwatch (`scene/bleakwatch.inc`, `map_factory/bleakwatch.py`, `bleakwatch_rooms.py`). Wen's letters, then the old raker's (Mia sees one hand wrote both), then Corvus, whom Ivan reads. It ends at the Weighhouse's barred gate, which is the next thing to build.
+**Built so far:** part 1, Bleakwatch (`scene/bleakwatch.inc`, `map_factory/bleakwatch.py`, `bleakwatch_rooms.py`). Wen's letters, then the old raker's (Mia sees one hand wrote both), then Corvus, whom Ivan reads. It ends at the Weighhouse's gate.
+Part 2, the Weighhouse (`scene/weighhouse.inc`, `map_factory/weighhouse.py`): two guards who turn the same way round each time, passed by counting or by Cloak on the dark floor. In the ledger the next page is already filled in: Harrow, the third guard's own house. He lets them through. The nine leave for Mirehaven, and say that Cale was walked to the Silent Threshold. Nobody in town has heard about the letter with the sun mark yet; that waits for part 5. Next: Mirehaven.
 **In one line:** a salt town sends away one of its own at a time, and everyone gets letters saying they are fine. One man writes all the letters.
 
 **Why go.** (1) The envelope of Maelis's letter carries a wax mark nobody at court knows: a sun with a line under it. The registrar has seen it once, on salt sacks from Bleakwatch. (2) Port Veylan's smith

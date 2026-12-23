@@ -38,6 +38,7 @@
 #include "harbour_mercy.inc"
 #include "endless_stair.inc"
 #include "bleakwatch.inc"
+#include "weighhouse.inc"
 
 #ifndef ABS
 #define ABS(v) ((v) < 0 ? -(v) : (v))
@@ -203,6 +204,10 @@ s32 LowerWorld_Initialize(void) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     return 0;
   }
+  if (WEIGHHOUSE_IS_HERE) {
+    Weigh_Initialize();
+    return 0;
+  }
   if (ENDLESS_STAIR_IS_HERE) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     Import_ActorSetAnimation(STAIR_CRACK, 3); /* open, as on the other side (SPRITE_VIOLET_CRACK) */
@@ -226,8 +231,8 @@ s32 LowerWorld_Initialize(void) {
   return 0;
 }
 
-const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : BLEAKWATCH_IS_HERE ? sBleakEntrances : BLEAK_ROOMS_ARE_HERE ? sBleakRoomEntrances : sEntrances; }
-const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : BLEAKWATCH_IS_HERE ? sBleakExits : BLEAK_ROOMS_ARE_HERE ? sBleakRoomExits : sExits; }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : BLEAKWATCH_IS_HERE ? sBleakActors : BLEAK_ROOMS_ARE_HERE ? sBleakRoomActors : sActors; }
-const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : BLEAKWATCH_IS_HERE ? sBleakTriggers : BLEAK_ROOMS_ARE_HERE ? sBleakRoomTriggers : sTriggers; }
+const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : BLEAKWATCH_IS_HERE ? sBleakEntrances : BLEAK_ROOMS_ARE_HERE ? sBleakRoomEntrances : WEIGHHOUSE_IS_HERE ? sWeighEntrances : sEntrances; }
+const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : BLEAKWATCH_IS_HERE ? sBleakExits : BLEAK_ROOMS_ARE_HERE ? sBleakRoomExits : WEIGHHOUSE_IS_HERE ? sWeighExits : sExits; }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : BLEAKWATCH_IS_HERE ? sBleakActors : BLEAK_ROOMS_ARE_HERE ? sBleakRoomActors : WEIGHHOUSE_IS_HERE ? sWeighActors : sActors; }
+const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : BLEAKWATCH_IS_HERE ? sBleakTriggers : BLEAK_ROOMS_ARE_HERE ? sBleakRoomTriggers : WEIGHHOUSE_IS_HERE ? sWeighTriggers : sTriggers; }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

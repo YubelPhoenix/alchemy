@@ -771,6 +771,12 @@ Resource_DirectoryTable:
 	resource Field_FabBleakwatchRooms_TilesB, Field_FabBleakwatchRooms_TilesB
 	resource Field_FabBleakwatchRooms_TilesC, Field_FabBleakwatchRooms_TilesC
 	resource Field_FabBleakwatchRooms_TilesD, Field_FabBleakwatchRooms_TilesD
+	resource Field_FabWeighhouse, Field_FabWeighhouse
+	resource Field_FabWeighhouse_Palette, Field_FabWeighhouse_Palette
+	resource Field_FabWeighhouse_TilesA, Field_FabWeighhouse_TilesA
+	resource Field_FabWeighhouse_TilesB, Field_FabWeighhouse_TilesB
+	resource Field_FabWeighhouse_TilesC, Field_FabWeighhouse_TilesC
+	resource Field_FabWeighhouse_TilesD, Field_FabWeighhouse_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

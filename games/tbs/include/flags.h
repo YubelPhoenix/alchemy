@@ -3928,3 +3928,9 @@
 #define FLAG_BLEAK_SAME_HAND 0xc59
 #define FLAG_BLEAK_ASKED 0xc5a
 #define FLAG_BLEAK_KNOWN 0xc5b
+/// The Weighhouse: the party has been in; has the ledger; the guards have stood
+/// down; the nine are gone.
+#define FLAG_WEIGH_ENTERED 0xc5c
+#define FLAG_WEIGH_LEDGER 0xc5d
+#define FLAG_WEIGH_OPEN 0xc5e
+#define FLAG_WEIGH_FREED 0xc5f

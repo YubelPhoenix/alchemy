@@ -75394,7 +75394,7 @@ msgstr "This is the Weighhouse.\nIt's shut.{page_break}It opens when the tide's\
 
 msgctxt "MsgBleakWardenAfter"
 msgid "14771"
-msgstr "You again. It's still\nshut.{page_break}Don't ask me who's in\nthere.{end_wait}"
+msgstr "The bar's off. Look, if\nyou want.{page_break}There's nobody to weigh.{end_wait}"
 
 msgctxt "MsgBleakSeller"
 msgid "14772"
@@ -75551,3 +75551,199 @@ msgstr "If I stop asking, they'll\nthink I've stopped\nwondering.{end_wait}"
 msgctxt "MsgBleakMindMaud"
 msgid "14810"
 msgstr "Cale pressed too hard. He\nalways tore the paper.{page_break}These are so neat.{end_wait}"
+
+msgctxt "MsgWeighName"
+msgid "14811"
+msgstr "Weighhouse"
+
+msgctxt "MsgWeighIvanCount"
+msgid "14812"
+msgstr "Two of them out here. The\nnear one always turns the\nsame way. I've counted.{end_wait}"
+
+msgctxt "MsgWeighGaretSeen"
+msgid "14813"
+msgstr "And if he sees us?{end_wait}"
+
+msgctxt "MsgWeighIsaacDark"
+msgid "14814"
+msgstr "Then we start again.\nStay out of the light.{end_wait}"
+
+msgctxt "MsgWeighCaughtFirst"
+msgid "14815"
+msgstr "Hey! Who let you in?{page_break}Out. Go on, out.{end_wait}"
+
+msgctxt "MsgWeighCaughtSecond"
+msgid "14816"
+msgstr "You're not on the list.{page_break}Nobody's weighed before\nthe bell. Get out.{end_wait}"
+
+msgctxt "MsgWeighScale"
+msgid "14817"
+msgstr "A salt scale. It's big\nenough for a cart.{page_break}The empty side's worn\nsmooth in the middle.{end_wait}"
+
+msgctxt "MsgWeighScaleMia"
+msgid "14818"
+msgstr "That isn't from sacks.{end_wait}"
+
+msgctxt "MsgWeighLedger"
+msgid "14819"
+msgstr "Names, with a weight next\nto each one.{page_break}Thirty-one are crossed\noff. Nine aren't.{end_wait}"
+
+msgctxt "MsgWeighMiaCale"
+msgid "14820"
+msgstr "Cale's here. Crossed off.\nIt doesn't say where he\nwent.{end_wait}"
+
+msgctxt "MsgWeighLetter"
+msgid "14821"
+msgstr "There's a letter in the\nback. The seal's a sun\nwith a line under it.{page_break}\"Thank you. We have\nlearned enough. Bleakwatch\nwill not be needed.\"{end_wait}"
+
+msgctxt "MsgWeighGaretNeeded"
+msgid "14822"
+msgstr "Needed for what?{end_wait}"
+
+msgctxt "MsgWeighMiaYear"
+msgid "14823"
+msgstr "Look at the date. That's\na year ago.{end_wait}"
+
+msgctxt "MsgWeighIsaacKept"
+msgid "14824"
+msgstr "Cale went in spring.{page_break}So he got this, and he\nkept sending them.{end_wait}"
+
+msgctxt "MsgWeighIvanHarrow"
+msgid "14825"
+msgstr "The next page is filled\nin already. It just says\nHarrow.{end_wait}"
+
+msgctxt "MsgWeighIsaacBook"
+msgid "14826"
+msgstr "Bring the book.{end_wait}"
+
+msgctxt "MsgWeighHarrow"
+msgid "14827"
+msgstr "You got past the other\ntwo?{page_break}Well, you don't get past\nme. I've got a house to\nkeep, same as anyone.{end_wait}"
+
+msgctxt "MsgWeighIvanBack"
+msgid "14828"
+msgstr "There's a room at the\nback, past the scale. The\nlamps are lit in there.{end_wait}"
+
+msgctxt "MsgWeighHarrowBook"
+msgid "14829"
+msgstr "That's the book. You\ncan't have that. Put it\nback.{end_wait}"
+
+msgctxt "MsgWeighIsaacName"
+msgid "14830"
+msgstr "What's your name?{end_wait}"
+
+msgctxt "MsgWeighHarrowName"
+msgid "14831"
+msgstr "Harrow. Why?{end_wait}"
+
+msgctxt "MsgWeighIsaacPage"
+msgid "14832"
+msgstr "You're on the next page.{end_wait}"
+
+msgctxt "MsgWeighHarrowPaid"
+msgid "14833"
+msgstr "...That's my mother's\nhouse.{page_break}We're paid up. I stand\nhere every night so we're\npaid up.{end_wait}"
+
+msgctxt "MsgWeighHarrowGo"
+msgid "14834"
+msgstr "They're through there. Go\non. I'll tell the other\ntwo.{end_wait}"
+
+msgctxt "MsgWeighHarrowEmpty"
+msgid "14835"
+msgstr "I'll say they went out\nwith the tide. That's\nwhat I always say.{end_wait}"
+
+msgctxt "MsgWeighMindHarrow"
+msgid "14836"
+msgstr "Don't look at their\nfaces. Look at the wall.{page_break}He'd say the same about\nme.{end_wait}"
+
+msgctxt "MsgWeighFirstAfter"
+msgid "14837"
+msgstr "Harrow told us. I looked\nfor my name.{page_break}It's four pages on.{end_wait}"
+
+msgctxt "MsgWeighSecondAfter"
+msgid "14838"
+msgstr "I weighed my own cousin\non that.{page_break}She asked me if it was\ncold. The plate.{end_wait}"
+
+msgctxt "MsgWeighPellTide"
+msgid "14839"
+msgstr "If it's the tide, say so\nand get on with it.{end_wait}"
+
+msgctxt "MsgWeighIsaacOpen"
+msgid "14840"
+msgstr "It isn't. The way out's\nopen. Are you the smith\nfrom Port Veylan?{end_wait}"
+
+msgctxt "MsgWeighPellBill"
+msgid "14841"
+msgstr "Pell. I was, till the\ngrain boat went down.{page_break}This lot pulled me out of\nthe sea. Then they wrote\nme a bill.{end_wait}"
+
+msgctxt "MsgWeighMiaBill"
+msgid "14842"
+msgstr "A bill?{end_wait}"
+
+msgctxt "MsgWeighPellRope"
+msgid "14843"
+msgstr "For the rope.{end_wait}"
+
+msgctxt "MsgWeighLowHouse"
+msgid "14844"
+msgstr "I'm from the low house.\nIs there still salt on\nthe step?{page_break}They put it there the day\nthey took me. So people\nknow not to knock.{end_wait}"
+
+msgctxt "MsgWeighMother"
+msgid "14845"
+msgstr "We can't go home. He'd\nwrite us down again.{end_wait}"
+
+msgctxt "MsgWeighPellMirehaven"
+msgid "14846"
+msgstr "Mirehaven, then. They\ntold him no, years back.\nIt's half under water.{page_break}So nobody looks there.{end_wait}"
+
+msgctxt "MsgWeighIsaacCale"
+msgid "14847"
+msgstr "Was there a boy here?\nCale?{end_wait}"
+
+msgctxt "MsgWeighMotherCale"
+msgid "14848"
+msgstr "He went with the spring\ntide. They walk you to\nthe Silent Threshold.{page_break}The guards come back.{end_wait}"
+
+msgctxt "MsgWeighIsaacGo"
+msgid "14849"
+msgstr "Go now, while it's quiet.\nKeep off the road.{end_wait}"
+
+msgctxt "MsgWeighPellGoes"
+msgid "14850"
+msgstr "You heard him. Up.{page_break}...Thanks. I'd given up\non being polite about it.{end_wait}"
+
+msgctxt "MsgWeighBoots"
+msgid "14851"
+msgstr "Boots, in pairs. Somebody\nhas tied the laces\ntogether.{end_wait}"
+
+msgctxt "MsgWeighBarrow"
+msgid "14852"
+msgstr "There's salt in it. The\nhandles are still damp.{end_wait}"
+
+msgctxt "MsgWeighGateOpen"
+msgid "14853"
+msgstr "The bar's off.{page_break}Past it there's a passage\ncut into the rock, and\nlamplight.{end_wait}"
+
+msgctxt "MsgWeighWenAsk"
+msgid "14854"
+msgstr "Was he there?{end_wait}"
+
+msgctxt "MsgWeighWenIsaac"
+msgid "14855"
+msgstr "No. They took him on, in\nspring. We know where.{end_wait}"
+
+msgctxt "MsgWeighWenTell"
+msgid "14856"
+msgstr "Then go.{page_break}And don't write it to me.\nCome back and tell me.{end_wait}"
+
+msgctxt "MsgWeighCorvusAfter"
+msgid "14857"
+msgstr "Nine people walked out\nlast night. The book went\nwith them.{page_break}The wall still wants its\nsalt. Who do you think it\nasks next?{end_wait}"
+
+msgctxt "MsgWeighOldAfter"
+msgid "14858"
+msgstr "Somebody went past my\ndoor in the night. A lot\nof somebodies.{page_break}I didn't see them. If\nanyone asks.{end_wait}"
+
+msgctxt "MsgWeighMaudAfter"
+msgid "14859"
+msgstr "The low house woman's my\nfriend. I walked past her\nstep every day.{page_break}...Is she eating?{end_wait}"

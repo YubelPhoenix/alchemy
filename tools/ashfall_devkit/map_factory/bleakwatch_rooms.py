@@ -112,7 +112,8 @@ def build():
 
 
 def picture(p, name, k=2):
-    sheets = [np.array(Image.open(f)) for f in p.files[1:4]]
+    flat = lambda f: f.reshape(16, 32, 8, 8).swapaxes(1, 2).reshape(128, 256) if isinstance(f, np.ndarray) else np.array(Image.open(f))
+    sheets = [flat(f) for f in p.files[1:4]]
     im = np.zeros((p.h * 16, p.w * 16, 3), np.uint8)
     C = p.colours.astype(np.uint8)
     for l in (0, 1, 2):
@@ -134,9 +135,9 @@ def picture(p, name, k=2):
                     o[t % 16 > 0] = c[t % 16 > 0]
     for z, x in np.ndindex(p.h, p.w):
         e = int(p.event[z, x])
-        if e == 255:
+        if e == 255 and k > 1:
             im[z * 16 + 6:z * 16 + 10, x * 16 + 6:x * 16 + 10] = (255, 0, 0)
-        elif e:
+        elif e and k > 1:
             im[z * 16 + 5:z * 16 + 11, x * 16 + 5:x * 16 + 11] = (0, 255, 0)
     Image.fromarray(im).resize((p.w * 16 * k, p.h * 16 * k), 0).save(name)
 

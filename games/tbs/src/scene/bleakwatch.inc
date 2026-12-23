@@ -8,7 +8,7 @@
 #define BLEAKWATCH_Z 2736
 #define BLEAKWATCH_IS_HERE ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_Bleakwatch)
 #define BLEAK_ROOMS_ARE_HERE ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_BleakwatchRooms)
-enum { BLEAK_RAKER = ACTOR_FIRST_PLACED, BLEAK_RAKER_WOMAN, BLEAK_OLD_RAKER, BLEAK_WARDEN };
+enum { BLEAK_RAKER = ACTOR_FIRST_PLACED, BLEAK_RAKER_WOMAN, BLEAK_OLD_RAKER, BLEAK_WARDEN, BLEAK_WARDEN_AFTER };
 enum { BLEAK_CORVUS = ACTOR_FIRST_PLACED, BLEAK_MAUD, BLEAK_WEN, BLEAK_SELLER, BLEAK_INNKEEPER };
 
 static void Bleak_Say(s32 actor, s32 message) {
@@ -18,7 +18,11 @@ static void Bleak_Say(s32 actor, s32 message) {
 static void Bleak_TalkWen(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_WEN, ACTOR_PARTY_LEADER, 4);
-  if (GameFlag_Get(FLAG_BLEAK_KNOWN)) {
+  if (GameFlag_Get(FLAG_WEIGH_FREED)) {
+    Bleak_Say(BLEAK_WEN, MsgWeighWenAsk);
+    Stair_Say(ACTOR_PARTY_LEADER, MsgWeighWenIsaac);
+    Bleak_Say(BLEAK_WEN, MsgWeighWenTell);
+  } else if (GameFlag_Get(FLAG_BLEAK_KNOWN)) {
     Bleak_Say(BLEAK_WEN, MsgBleakWenAsks);
     Stair_Say(ACTOR_PARTY_LEADER, MsgBleakWenIsaac);
   } else if (GameFlag_Get(FLAG_BLEAK_LETTERS)) Bleak_Say(BLEAK_WEN, MsgBleakWenOrder);
@@ -36,14 +40,15 @@ static void Bleak_TalkWen(void) {
 static void Bleak_TalkMaud(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_MAUD, ACTOR_PARTY_LEADER, 4);
-  Bleak_Say(BLEAK_MAUD, GameFlag_Get(FLAG_BLEAK_KNOWN) ? MsgBleakMaudKnew : MsgBleakMaud);
+  Bleak_Say(BLEAK_MAUD, GameFlag_Get(FLAG_WEIGH_FREED) ? MsgWeighMaudAfter : GameFlag_Get(FLAG_BLEAK_KNOWN) ? MsgBleakMaudKnew : MsgBleakMaud);
   Event_End();
 }
 /* His daughter's letter, beside what Wen has shown them. */
 static void Bleak_TalkOldRaker(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_OLD_RAKER, ACTOR_PARTY_LEADER, 4);
-  if (GameFlag_Get(FLAG_BLEAK_SAME_HAND)) Bleak_Say(BLEAK_OLD_RAKER, MsgBleakOldAfter);
+  if (GameFlag_Get(FLAG_WEIGH_FREED)) Bleak_Say(BLEAK_OLD_RAKER, MsgWeighOldAfter);
+  else if (GameFlag_Get(FLAG_BLEAK_SAME_HAND)) Bleak_Say(BLEAK_OLD_RAKER, MsgBleakOldAfter);
   else if (!GameFlag_Get(FLAG_BLEAK_LETTERS)) Bleak_Say(BLEAK_OLD_RAKER, MsgBleakOldRaker);
   else {
     Bleak_Say(BLEAK_OLD_RAKER, MsgBleakOldLetter);
@@ -58,7 +63,8 @@ static void Bleak_TalkOldRaker(void) {
 static void Bleak_TalkCorvus(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_CORVUS, ACTOR_PARTY_LEADER, 4);
-  if (!GameFlag_Get(FLAG_BLEAK_SAME_HAND)) Bleak_Say(BLEAK_CORVUS, MsgBleakCorvus);
+  if (GameFlag_Get(FLAG_WEIGH_FREED)) Bleak_Say(BLEAK_CORVUS, MsgWeighCorvusAfter);
+  else if (!GameFlag_Get(FLAG_BLEAK_SAME_HAND)) Bleak_Say(BLEAK_CORVUS, MsgBleakCorvus);
   else if (GameFlag_Get(FLAG_BLEAK_ASKED)) Bleak_Say(BLEAK_CORVUS, MsgBleakCorvusBusy);
   else {
     Stair_Say(ACTOR_PARTY_LEADER, MsgBleakIsaacCale);
@@ -81,10 +87,14 @@ static void Bleak_ReadCorvus(void) {
   }
   Event_End();
 }
-static void Bleak_TalkWarden(void) {
+/* The warden at the gate goes in with the others once the letters are known,
+ * and stands by an open gate when it is over. */
+static void Bleak_Gate(void) {
   Event_Start();
-  Actor_FaceActor(BLEAK_WARDEN, ACTOR_PARTY_LEADER, 4);
-  Bleak_Say(BLEAK_WARDEN, GameFlag_Get(FLAG_BLEAK_KNOWN) ? MsgBleakWardenAfter : MsgBleakWarden);
+  if (GameFlag_Get(FLAG_BLEAK_KNOWN)) {
+    if (!GameFlag_Get(FLAG_WEIGH_ENTERED)) Bleak_Say(-1, MsgWeighGateOpen);
+    Event_SetExitRequest(6);
+  } else Bleak_Say(-1, MsgBleakGate);
   Event_End();
 }
 static void Bleak_TalkSeller(void) {
@@ -106,7 +116,7 @@ static void Bleak_TalkInnkeeper(void) {
 #define BLEAK_IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
 static const struct SceneEntrance sBleakEntrances[] = {
     BLEAK_IN(1, 200, 632, FACING_NORTH), BLEAK_IN(2, 424, 250, FACING_SOUTH), BLEAK_IN(3, 120, 282, FACING_SOUTH),
-    BLEAK_IN(4, 536, 346, FACING_SOUTH), BLEAK_IN(5, 120, 378, FACING_SOUTH), {SCENE_TABLE_END},
+    BLEAK_IN(4, 536, 346, FACING_SOUTH), BLEAK_IN(5, 120, 378, FACING_SOUTH), BLEAK_IN(6, 288, 120, FACING_SOUTH), {SCENE_TABLE_END},
 };
 static const struct SceneEntrance sBleakRoomEntrances[] = {
     BLEAK_IN(2, 128, 206, FACING_NORTH), BLEAK_IN(3, 336, 146, FACING_NORTH), BLEAK_IN(4, 144, 456, FACING_NORTH),
@@ -116,6 +126,7 @@ static const u32 sBleakExits[] = {
     SCENE_EXITS(Bleakwatch),
     SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_BLEAKWATCH)),
     SCENE_EXIT(2, BleakwatchRooms, 2), SCENE_EXIT(3, BleakwatchRooms, 3), SCENE_EXIT(4, BleakwatchRooms, 4), SCENE_EXIT(5, BleakwatchRooms, 5),
+    SCENE_EXIT(6, Weighhouse, 1),
     SCENE_EXITS_END,
 };
 static const u32 sBleakRoomExits[] = {
@@ -127,7 +138,8 @@ static const struct ActorTemplate sBleakActors[] = {
     MERCY_PERSON(SPRITE_NERETH_RAKER, 88, 480, FACING_WEST),
     MERCY_PERSON(SPRITE_NERETH_RAKER_WOMAN, 568, 376, FACING_EAST),
     MERCY_PERSON(SPRITE_NERETH_OLD_RAKER, 264, 312, FACING_SOUTH),
-    MERCY_PERSON(SPRITE_NERETH_SALT_WARDEN, 312, 132, FACING_SOUTH),
+    {SPRITE_NERETH_SALT_WARDEN, FLAG_BLEAK_KNOWN, MOVEMENT_TYPE_STAND, PIXELS(312), 0, PIXELS(132), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_NERETH_SALT_WARDEN, IF_FLAG_SET(FLAG_WEIGH_FREED), MOVEMENT_TYPE_STAND, PIXELS(312), 0, PIXELS(132), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sBleakRoomActors[] = {
@@ -144,9 +156,10 @@ static const struct Trigger sBleakTriggers[] = {
     {TRIGGER_TALK, BLEAK_RAKER, CONDITION_ALWAYS, MSGNO(MsgBleakRaker)},
     {TRIGGER_TALK, BLEAK_RAKER_WOMAN, CONDITION_ALWAYS, MSGNO(MsgBleakRakerWoman)},
     {TRIGGER_TALK, BLEAK_OLD_RAKER, CONDITION_ALWAYS, EVENT(Bleak_TalkOldRaker)},
-    {TRIGGER_TALK, BLEAK_WARDEN, CONDITION_ALWAYS, EVENT(Bleak_TalkWarden)},
+    {TRIGGER_TALK, BLEAK_WARDEN, CONDITION_ALWAYS, MSGNO(MsgBleakWarden)},
+    {TRIGGER_TALK, BLEAK_WARDEN_AFTER, CONDITION_ALWAYS, MSGNO(MsgBleakWardenAfter)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 50, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgBleakLowHouse))},
-    {EXAMINE_TRIGGER(EXAMINE_SILENT), 51, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgBleakGate))},
+    {TRIGGER_STEP, 51, CONDITION_ALWAYS, EVENT(Bleak_Gate)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 52, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgBleakDome))},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 53, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgBleakGraves))},
     {TRIGGERS_END},

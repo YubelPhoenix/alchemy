@@ -350,6 +350,7 @@ gScenes:
 @ The salt town of the Hollow Lands and its four rooms, on LowerWorld's overlay.
 	scene Bleakwatch, 0x55c, 0x11, 2, 0x12d
 	scene BleakwatchRooms, 0x55c, 0x11, 2, 0x12e
+	scene Weighhouse, 0x55c, 0x11, 2, 0x12f
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

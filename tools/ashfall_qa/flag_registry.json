@@ -2321,6 +2321,26 @@
    "name": "FLAG_BLEAK_KNOWN",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc5c": {
+   "name": "FLAG_WEIGH_ENTERED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc5d": {
+   "name": "FLAG_WEIGH_LEDGER",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc5e": {
+   "name": "FLAG_WEIGH_OPEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc5f": {
+   "name": "FLAG_WEIGH_FREED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

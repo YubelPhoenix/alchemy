@@ -19,7 +19,7 @@ beside = lambda seen, x, z: any((x+a, z+b) in seen for a, b in ((0, 1), (1, 0), 
 def test_town_can_be_walked():
     g = grid('fab_bleakwatch'); at = spots('sBleakEntrances'); seen = reach(g, at[0][1:]); doors = {g[z][x]: (x, z) for z in range(42) for x in range(46) if 1 <= g[z][x] <= 5}
     assert set(doors) == {1, 2, 3, 4, 5} and all(d in seen for d in doors.values())
-    for n, x, z in at: assert (x, z) in seen and g[z][x] == 0 and (n == 1 or abs(x-doors[n][0])+abs(z-doors[n][1]) == 1), n
+    for n, x, z in at: assert (x, z) in seen and g[z][x] == 0 and (n in (1, 6) or abs(x-doors[n][0])+abs(z-doors[n][1]) == 1), n
     for s, x, z in people('sBleakActors'): assert beside(seen, x, z) and g[z][x] == 0, s
     for n in (50, 51, 52, 53): assert any(beside(seen, x, z) for z in range(42) for x in range(46) if g[z][x] == n), n
 
@@ -31,7 +31,7 @@ def test_rooms_can_be_walked():
     assert met == {s for s, *_ in who}
 
 def test_nobody_wears_the_same_face():
-    used = [s for n in ('sBleakActors', 'sBleakRoomActors') for s, *_ in people(n)]; assert len(set(used)) == len(used) == 9
+    used = [s for n in ('sBleakActors', 'sBleakRoomActors') for s, *_ in people(n)]; assert len(set(used)) == len(used) == 8 and INC.count('{SPRITE_NERETH_SALT_WARDEN,') == 2
 
 def test_story_is_in_order():
     f = lambda name: INC[INC.index(f'static void {name}(void)'):].split('\n}\n')[0]
