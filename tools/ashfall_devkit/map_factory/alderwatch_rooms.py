@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""The seven rooms of Alderwatch, built as in house_rooms.py. The village stands in river woodland among autumn trees, under red
+timber and thatch; its people came here with whatever was in their houses and are making it last.
+
+`python3 alderwatch_rooms.py [--write] [--sheet FILE]`"""
+import argparse, re
+import house_rooms as h
+from house_rooms import (Donor, ROOT, shell, fire, BED, BED_WIDE, ROUND, TABLE, STOOL, CRATES, BUNDLE, BASKET, SACKS, JAR, HERBS,
+                         POTS, BENCH, COUNTER, COUNTER_L, PLANT, RUG, NOTES, PANS)
+SWORDS, RACK = (7, 21, 2, 3), (12, 21, 2, 2)
+LAMP, LAMP_GLOW, DESK = (3, 5, 1, 2), (2, 5, 3, 3), (26, 23, 3, 7)          # the shelf with the desk under it
+
+def autumn(c):
+    """red-brown wood under the thatch"""
+    r, g, b = c; return tuple(min(248, int(v)//8*8) for v in (r*1.0, g*.88+2, b*.82+4))
+def lamp(s, x, z): s.put(LAMP, x, z, block=False); s.glow(LAMP_GLOW, x-1, z)
+
+def broad(D, n):
+    """the round room, n squares wider"""
+    s = shell(D, 'D').wider(8, n); s.art[0][11, 8:8+n] = D.blank[0]; return s
+
+def inn(D):
+    """A bed ready, the other waiting for its blanket, and one more for whoever the hall sends over."""
+    s = broad(D, 4); s.put(COUNTER_L, 11, 6); s.put(PANS, 4, 1); s.put(POTS, 13, 2)
+    for x, z in ((3, 3), (7, 3), (3, 7)): s.put(BED, x, z)
+    s.put(BASKET, 6, 4); s.put(PLANT, 15, 8); s.put(RUG, 7, 8, block=False); lamp(s, 10, 0)
+    return s, dict(door=(13, 10), who=[(13, 6), (8, 8)])
+
+def item_shop(D):
+    """What was put aside for travellers, and the leaves the herbalist has not made her mind up about."""
+    s = shell(D, 'A').wider(2, 2); s.put(COUNTER_L, 8, 6); s.put(CRATES, 9, 3); s.put(JAR, 11, 4); s.put(SACKS, 12, 5); s.put(TABLE, 3, 7); s.put(STOOL, 5, 8)
+    for x, z in ((2, 5), (3, 5), (5, 5)): s.put(HERBS, x, z)
+    s.put(BASKET, 2, 9); lamp(s, 3, 2)
+    return s.flip(), dict(door=(10, 10), who=[(10, 6), (6, 9)])
+
+def hall(D):
+    """The long table where the whole village can sit, supper laid for whoever is on watch, and the record book's shelf."""
+    s = shell(D, 'E'); s.put(DESK, 1, 4); s.put(TABLE, 9, 7); s.put(TABLE, 11, 7); s.put(NOTES, 9, 1, trim='L')
+    for x in (9, 11, 12): s.put(STOOL, x, 9)
+    s.put(POTS, 9, 4); s.put(BENCH, 3, 12); s.put(JAR, 13, 11); s.put(BASKET, 13, 5); lamp(s, 7, 6)
+    return s, dict(door=(10, 14), who=[(8, 9), (5, 9), (7, 12)])
+
+def west_home(D):
+    """Scraps sorted into piles by the mender's chair; seeds in a jar on the sill, not yet risked."""
+    s = shell(D, 'B').without(rows=(8, 9)); fire(s, 4, 0, True); s.put(BED, 2, 6); s.put(TABLE, 6, 9); s.put(STOOL, 7, 11)
+    for x, z in ((8, 6), (8, 7), (7, 6), (2, 10), (2, 11)): s.put(SACKS, x, z)
+    s.put(JAR, 8, 12); s.put(HERBS, 2, 12)
+    return s.flip(), dict(door=(6, 13), who=[(3, 10), (6, 8)])
+
+def weapon_shop(D):
+    """One counter for the smith and the armourer. There is less iron on the wall than there are hooks for it."""
+    s = broad(D, 2); s.put(COUNTER, 5, 6); s.put(SWORDS, 2, 1); s.put(RACK, 8, 0, trim='L'); s.put(CRATES, 2, 8); s.put(BUNDLE, 3, 4); s.put(BUNDLE, 2, 5); s.put(BASKET, 14, 8); s.put(BASKET, 14, 5)
+    lamp(s, 5, 0); return s, dict(door=(11, 10), who=[(7, 6), (10, 6)])
+
+def east_home(D):
+    """A child not allowed past the door, and a chair where the road can be seen from."""
+    s = shell(D, 'F').join(shell(D, 'A').without(cols=(0, 1, 2, 3, 4))); fire(s, 9, 0); s.put(BED, 2, 5); s.put(BED, 2, 8); s.put(ROUND, 7, 7); s.put(STOOL, 6, 8); s.put(RUG, 5, 5, block=False)
+    s.put(POTS, 11, 8); s.put(PLANT, 12, 5); lamp(s, 5, 3)
+    return s.flip(), dict(door=(10, 10), who=[(6, 6), (9, 9)])
+
+def south_home(D):
+    """She stays up. The chair faces the door and the bed is still made."""
+    s = shell(D, 'A').wider(2, 1); fire(s, 8, 0); s.put(BED_WIDE, 2, 5); s.put(STOOL, 8, 8); s.put(TABLE, 11, 6); s.put(SACKS, 11, 5); s.put(BASKET, 2, 9); s.put(RUG, 7, 6, block=False); lamp(s, 3, 3)
+    return s, dict(door=(9, 10), who=[(6, 8)])
+
+ROOMS = {'Inn': (inn, 'inn'), 'ItemShop': (item_shop, 'item_shop'), 'Hall': (hall, 'hall'), 'WestHome': (west_home, 'west_home'), 'WeaponShop': (weapon_shop, 'weapon_shop'), 'EastHome': (east_home, 'east_home'), 'SouthHome': (south_home, 'south_home')}
+LENT = ('south_home',)        # rooms in Blackmere, Mournhollow and the Parish still use the old art of this one
+def places(s, at): return dict(door=s.spot(at['door'][0]*16+16, at['door'][1]*16+8), who=[s.spot(x*16+8, z*16+8) for x, z in at['who']])
+
+def asm(name):
+    """the room's data; its art is the shared house set, so the old private sheets' names point at the palette and hold nothing"""
+    f, p = 'Field_Alderwatch_'+name, 'games/tbs/src/map/alderwatch/village_'+name
+    kinds = (('METATILES', 'metatiles.delta1.lz'), ('SHAPES', 'shapes.table.lz'), ('GRID', 'map.grid.lz'), ('ANIMATION', 'tileset_anims.script.lz'), ('BLEND', 'blend.script.lz'))
+    return (f'@ Generated by tools/ashfall_devkit/map_factory/alderwatch_rooms.py.\n\t.include "games/tbs/src/map/map.inc"\n\t.section .rodata\n\t.balign 4\n\t.global {f}\n{f}:\n\tmap_header 0\n\tmap_layer 0\n'
+            + ''.join(f'\tmap_offset {f}, .L{f}_{k}\n' for k, _ in kinds)+f'\tmap_offset {f}, .L{f}_MARKERS\n'
+            + ''.join(f'.L{f}_{k}:\n\t.incbin "{p}/{n}"\n\t.balign 4, 0\n' for k, n in kinds)+f'.L{f}_MARKERS:\n\ttreasure_spots_end\n\t.balign 4, 0\n'
+            + (''.join(f'\t.global {f}_Tiles{c}\n{f}_Tiles{c}:\n\t.incbin "{p}/tiles_{c.lower()}.4bpp.mtf"\n\t.balign 4, 0\n' for c in 'ABCD') if name in LENT
+               else ''.join(f'\t.global {f}_Tiles{c}\n{f}_Tiles{c}:\n' for c in 'ABCD'))
+            + f'\t.global {f}_Palette\n{f}_Palette:\n\t.incbin "{p}/palette.gbapal.lz"\n\t.balign 4, 0\n')
+
+if __name__ == '__main__':
+    from PIL import Image, ImageDraw
+    ap = argparse.ArgumentParser(); ap.add_argument('--write', action='store_true'); ap.add_argument('--sheet'); a = ap.parse_args(); D = Donor(); ims = []
+    for n, (make, folder) in ROOMS.items():
+        s, at = make(D); h.finish(s); at = places(s, at); shut = [p for p in at['who']+[at['door']] if (p[0]//16, p[1]//16) not in s.seen]
+        print(n, (s.W, s.H), at, 'metatiles', len(s.mt), f'BLOCKED {shut}' if shut else '')
+        if a.write:
+            base = ROOT/'games/tbs/src/map/alderwatch'/('village_'+folder); (base/'map.s').write_text(asm(folder)); h.write(s, 'alderwatch/village_'+folder, autumn)
+            for c in 'abcd' if folder not in LENT else '': (base/f'tiles_{c}.png').unlink(missing_ok=True)
+        im = h.picture(s); d = ImageDraw.Draw(im); d.text((2, 0), n, fill='white')
+        for x, z in s.seen: d.point((x*16+8, z*16+8), fill=(0, 255, 0))
+        for p in at['who']+[at['door']]: d.ellipse((p[0]-3, p[1]-3, p[0]+3, p[1]+3), outline=(255, 0, 255))
+        ims.append(im)
+    if a.sheet:
+        o = Image.new('RGB', (4*330, 2*290)); [o.paste(im, (k % 4*330, k//4*290)) for k, im in enumerate(ims)]; o.resize((1980, 870), 0).save(a.sheet)

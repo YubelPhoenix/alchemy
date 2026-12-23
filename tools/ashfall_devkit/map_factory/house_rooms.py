@@ -116,7 +116,7 @@ def finish(s, size=(20, 16)):
 
 def write(s, folder, colour):
     from PIL import Image
-    base = ROOT/'games/tbs/src/map'/('map_editor_'+folder); m = (base/'map.s').read_text(); W, H = s.W, s.H
+    base = ROOT/'games/tbs/src/map'/(folder if '/' in folder else 'map_editor_'+folder); m = (base/'map.s').read_text(); W, H = s.W, s.H
     m = re.sub(r'map_header [^\n]+', f'map_header 0, 0, {W*2}, {H*2}, 3, 2, 1, 0, 2, 2, 0, 0', m)
     m = re.sub(r'(\tmap_layer [^\n]+\n)+', ''.join(f'\tmap_layer {a}, {b}, 16, 16, 0, 0, 255, 255\n' for a, b in ((0, 0), (0, H*2), (W*2, 0))), m); (base/'map.s').write_text(m)
     (base/'metatiles.tsv').write_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16\n'+''.join('\t'.join('0x%x' % v for v in q)+'\n' for q in s.mt))
@@ -130,7 +130,7 @@ def write(s, folder, colour):
         im = Image.open(s.D.P.path(s.D.P.source(s.D.P.labels['Tileset_Set24Palette'], 'PALETTE'))); light, solid = s.colours(s.D.shine), s.colours(0) | s.colours(s.D.things)      # the glow keeps its own colours, frame by frame
         p = im.getpalette(); q = list(p)
         for i in range(len(p)//3):
-            if i in solid-light: q[i*3:i*3+3] = tint(p[i*3:i*3+3], *colour)
+            if i in solid-light: q[i*3:i*3+3] = colour(p[i*3:i*3+3]) if callable(colour) else tint(p[i*3:i*3+3], *colour)
         im.putpalette(q); im.save(base/'palette.png')
 
 def picture(s, palette=None):

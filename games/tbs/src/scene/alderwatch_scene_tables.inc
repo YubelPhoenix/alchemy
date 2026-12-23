@@ -4,7 +4,7 @@ enum { ALDERWATCH_INN_DOOR = 2, ALDERWATCH_INN_RETURN = 2 };
 
 /* Inn interior */
 static struct SceneEntrance sAlderwatchInnEntrances[] = {
-{ 1, CONDITION_ALWAYS, 296, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 240, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sAlderwatchInnExits[] = {
@@ -25,7 +25,7 @@ enum { ALDERWATCH_ITEM_SHOP_DOOR = 3, ALDERWATCH_ITEM_SHOP_RETURN = 3 };
 
 /* ItemShop interior */
 static struct SceneEntrance sAlderwatchItemShopEntrances[] = {
-{ 1, CONDITION_ALWAYS, 72, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 112, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sAlderwatchItemShopExits[] = {
@@ -45,7 +45,7 @@ enum { ALDERWATCH_HALL_DOOR = 4, ALDERWATCH_HALL_RETURN = 4 };
 
 /* Hall interior */
 static struct SceneEntrance sAlderwatchHallEntrances[] = {
-{ 1, CONDITION_ALWAYS, 168, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 208, 0, 232, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sAlderwatchHallExits[] = {
@@ -67,7 +67,7 @@ enum { ALDERWATCH_WEST_HOME_DOOR = 5, ALDERWATCH_WEST_HOME_RETURN = 5 };
 
 /* WestHome interior */
 static struct SceneEntrance sAlderwatchWestHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 152, 0, 232, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 128, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sAlderwatchWestHomeExits[] = {
@@ -87,7 +87,7 @@ enum { ALDERWATCH_WEAPON_SHOP_DOOR = 6, ALDERWATCH_WEAPON_SHOP_RETURN = 6 };
 
 /* WeaponShop interior */
 static struct SceneEntrance sAlderwatchWeaponShopEntrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 208, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sAlderwatchWeaponShopExits[] = {
@@ -107,7 +107,7 @@ enum { ALDERWATCH_EAST_HOME_DOOR = 7, ALDERWATCH_EAST_HOME_RETURN = 7 };
 
 /* EastHome interior */
 static struct SceneEntrance sAlderwatchEastHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 104, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 112, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sAlderwatchEastHomeExits[] = {
@@ -127,7 +127,7 @@ enum { ALDERWATCH_SOUTH_HOME_DOOR = 8, ALDERWATCH_SOUTH_HOME_RETURN = 8 };
 
 /* SouthHome interior */
 static struct SceneEntrance sAlderwatchSouthHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 104, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 192, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sAlderwatchSouthHomeExits[] = {

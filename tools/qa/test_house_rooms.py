@@ -38,3 +38,16 @@ def test_moonlight_home(name):
     e = tuple(int(v) for v in re.search('sNorthroadMoonlight'+name+r'Entrances\[\] = \{\n\{ 1, CONDITION_ALWAYS, (\d+), 0, (\d+)', T).groups())
     w = tuple(int(v) for v in re.search('sNorthroadMoonlight'+name+r'Actors\[\] = \{\n[^\n]*?PIXELS\((\d+)\), PIXELS\(0\), PIXELS\((\d+)\)', T).groups())
     assert e == at['door'] and [w] == at['who'] and all((x//16, z//16) in s.seen for x, z in (e, w))
+
+import alderwatch_rooms as w
+AS, AA = ((R/f'games/tbs/src/scene/alderwatch_{k}_tables.inc').read_text() for k in ('scene', 'actor'))
+@pytest.mark.parametrize('name', w.ROOMS)
+def test_alderwatch_room(name):
+    make, folder = w.ROOMS[name]; s, at = make(D); h.finish(s); at = w.places(s, at)
+    rows = [l.split() for l in (R/f'games/tbs/src/map/alderwatch/village_{folder}/map.txt').read_text().splitlines()[1:]]
+    assert rows[:s.H] == [['%x:%x:%x' % s.grid[x, z] for x in range(s.W*2)] for z in range(s.H)]
+    e = tuple(int(v) for v in re.search('sAlderwatch'+name+r'Entrances\[\] = \{\n\{ 1, CONDITION_ALWAYS, (\d+), 0, (\d+)', AS).groups())
+    b = AA[AA.index(f'sAlderwatch{name}Actors[]'):]; b = b[:b.index('SCENE_TABLE_END')]; who = [(int(x), int(z)) for x, z in re.findall(r'PIXELS\((\d+)\), 0, PIXELS\((\d+)\)', b)]
+    assert e == at['door'] and who == at['who'] and all((x//16, z//16) in s.seen for x, z in who+[e])
+    for r in re.findall(r'ALDERWATCH_SCRIPT\((\w+)\)', b):          # nobody walks into the furniture
+        c = AA[AA.index(f'static s32 {r}[]'):]; assert all((int(x)//16, int(z)//16) in s.seen for x, z in re.findall(r'SC_MOVE\(PIXELS\((\d+)\), 0, PIXELS\((\d+)\)', c[:c.index('};')]))
