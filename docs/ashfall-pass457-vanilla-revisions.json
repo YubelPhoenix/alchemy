@@ -2222,7 +2222,7 @@
       "id": "08764",
       "context": "MsgBabiPalaceBabiIsADeliberateManHe",
       "original": "Babi is a deliberate\\nman{em_dash}he wouldn't play\\nfavorites like that!{page_break}What could these\\nwarriors possibly have\\nthat Babi wants?{end_wait}",
-      "revised": "Babi is a careful man{em_dash}\nhe owes these warriors\nhis life.{page_break}But he never gives a gift\nwithout expecting\nsomething in return.{end_wait}",
+      "revised": "Babi's careful. These\nwarriors saved his life,\nand he knows it.{page_break}But he never gives you\nanything unless he wants\nsomething back.{end_wait}",
       "reason": "Palace guard private thought reinforces Babi’s instrumental use of the party without revealing any secret or changing the sequence."
     },
     {

@@ -45015,7 +45015,7 @@ msgstr ""
 
 msgctxt "MsgAltmillerDontTrustAnyone"
 msgid "08552"
-msgstr "I'm not sure about this,\n{actor_name:1}. We have no way{page_break}to tell who's speaking to\nus.{end_wait}"
+msgstr "I'm not sure about this,\n{actor_name:1}. We don't even\nknow who's talking to us.{end_wait}"
 
 msgctxt "message"
 msgid "08553"
@@ -45186,7 +45186,7 @@ msgstr "Five rocks guard the door.\nTurn the leftmost first,\nthen the rightmost
 
 msgctxt "MsgAltmillerNeedDraught"
 msgid "08578"
-msgstr "I have to stay still.\nEven breathing hurts.{page_break}Please let them find\nthe draught in time.{end_wait}"
+msgstr "I have to stay still. It\nhurts to breathe.{page_break}Please let them find that\ndraught soon.{end_wait}"
 
 msgctxt "MsgAltmillerCameBackPleaseDraughtQuickly"
 msgid "08579"
@@ -45238,7 +45238,7 @@ msgstr ""
 
 msgctxt "MsgAltmillerMustTraveledIndeedIfDidnt"
 msgid "08587"
-msgstr "You took that\nrather calmly.{page_break}I suppose you've\nseen stranger things\non your travels.{end_wait}"
+msgstr "You don't look very\nsurprised.{page_break}I guess you've seen\nstranger things on\nyour trip.{end_wait}"
 
 msgctxt "MsgAltmillerHowDidBecomeParalyzedWhile"
 msgid "08588"
@@ -48863,11 +48863,11 @@ msgstr ""
 
 msgctxt "MsgGondowanCaveUsWereTheSoldiersWhoGuard"
 msgid "09167"
-msgstr "We're stationed at\nthe Gondowan bridge.{page_break}Most days there's nothing\nto do but watch the road.\nI suppose that's the point.{end_wait}"
+msgstr "We guard the Gondowan\nbridge.{page_break}Most days nothing happens.\nWe just watch the road.{end_wait}"
 
 msgctxt "MsgGondowanCaveEvenIfYouHeadEastYou"
 msgid "09168"
-msgstr "You won't reach Kalay by\ngoing east through here.{page_break}People have tried. We\nnever saw them again.{end_wait}"
+msgstr "You can't get to Kalay by\ngoing east from here.{page_break}People have tried. They\nnever came back.{end_wait}"
 
 msgctxt "MsgGondowanCaveThoseWhoGoToGondowanRarely"
 msgid "09169"
@@ -48878,11 +48878,11 @@ msgstr ""
 
 msgctxt "MsgKaragolWarriorsHaveBeenFightingWhile"
 msgid "09170"
-msgstr "The best warriors are\nfighting at Colosso{page_break}while I'm stuck guarding\na bridge.{page_break}Such is a soldier's life.{end_wait}"
+msgstr "The best warriors are all\nfighting at Colosso,{page_break}and I'm stuck guarding a\nbridge.{page_break}That's a soldier's life\nfor you.{end_wait}"
 
 msgctxt "MsgGondowanCaveYoudThinkYouCouldGetThrough"
 msgid "09171"
-msgstr "That cave to the east\nlooks passable, doesn't it?{page_break}Everyone thinks so. Nobody\nI've seen made it through.{end_wait}"
+msgstr "It looks like you could get\nthrough that cave to the\neast, right?{page_break}Everyone thinks so. I\nhaven't seen anyone do\nit yet.{end_wait}"
 
 msgctxt "message"
 msgid "09172"
@@ -48904,7 +48904,7 @@ msgstr "Why would Iodem\nwait here for us?{page_break}I don't like being\nwatche
 
 msgctxt "MsgGondowanCaveWeHaventSeenAnybodyUnusualCrossing"
 msgid "09175"
-msgstr "Nothing strange\ncrossed today.{page_break}Well, except six travelers\nwho didn't look like\nthey belonged together.{end_wait}"
+msgstr "Nothing strange came by\ntoday.{page_break}Well, there were these six\ntravelers. They were an odd\nbunch.{end_wait}"
 
 msgctxt "MsgGondowanCaveEvenIfYouGoEastFrom"
 msgid "09176"
@@ -48950,7 +48950,7 @@ msgstr ""
 
 msgctxt "MsgGondowanCaveItsALotOfStressBut"
 msgid "09182"
-msgstr "I can handle a\ndifficult post.{page_break}It's Iodem standing nearby\nthat makes me nervous.{end_wait}"
+msgstr "I don't mind the work.{page_break}It's Iodem standing right\nthere that makes me\nnervous.{end_wait}"
 
 msgctxt "MsgGondowanCaveEveryoneComesDownThisWayWhen"
 msgid "09183"
@@ -50653,7 +50653,7 @@ msgstr ""
 
 msgctxt "MsgLunpaInteriorsThirdHomeAReopened"
 msgid "09457"
-msgstr "Monsters came from\nMt. Aleph's eruption?{page_break}Then the trouble isn't\nonly here. That's\nworse than I thought.{end_wait}"
+msgstr "Monsters came from Mt.\nAleph's eruption?{page_break}Then it's happening\neverywhere. That's worse\nthan I thought.{end_wait}"
 
 msgctxt "MsgLunpaInteriorsThirdHomeBReopened"
 msgid "09458"
@@ -52031,7 +52031,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaInteriorsMyFatherLovesPeopleSoMuch"
 msgid "09671"
-msgstr "My father can't turn\naway anyone in need.{page_break}He gives too much of\nhimself, but I love him\nfor it.{end_wait}"
+msgstr "My father always helps\nanyone who asks.{page_break}He wears himself out doing\nit, but I love him for it.{end_wait}"
 
 msgctxt "MsgSuhallaInteriorsLetMeKnowIfYouHave"
 msgid "09672"
@@ -52039,7 +52039,7 @@ msgstr "Tell me if you need\nanything. I'll help\nwhere I can.{end_wait}"
 
 msgctxt "MsgSuhallaInteriorsWhenISeePeopleInTrouble"
 msgid "09673"
-msgstr "I can't watch someone\nin trouble and do\nnothing.{page_break}My father says that\ninstinct is both a gift\nand a burden.{end_wait}"
+msgstr "If someone's in trouble, I\nhave to help. I can't stop\nmyself.{page_break}My father says that's going\nto get me hurt one day.{end_wait}"
 
 msgctxt "MsgSuhallaInteriorsIWantToHelpPeopleSo"
 msgid "09674"
@@ -52090,7 +52090,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaInteriorsAVillageThisSmallCantSupport"
 msgid "09680"
-msgstr "A village this small\ncan't support many\nshops.{end_wait}"
+msgstr "There aren't enough people\nin this village for more\nshops.{end_wait}"
 
 msgctxt "MsgSuhallaSighNothinMaybe"
 msgid "09681"
@@ -52240,7 +52240,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaLatelyAllTheSandstormsHaveBeen"
 msgid "09701"
-msgstr "The storms have grown\nstronger with each day.{page_break}The winds uncover stones\nour elders left buried.\nWhat lies beneath them?{end_wait}"
+msgstr "The storms get stronger\nevery day.{page_break}The wind keeps digging up\nstones our elders buried.\nWhat's under them?{end_wait}"
 
 msgctxt "MsgSuhallaIfYouFightTheStormsYoull"
 msgid "09702"
@@ -52253,7 +52253,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaGrownUpsSayTheSandstormsAttack"
 msgid "09703"
-msgstr "The adults say the storms\nattack people. But how\ncan a storm choose?{page_break}It's only wind and sand.\nIsn't it?{end_wait}"
+msgstr "The grown-ups say the\nstorms go after people. But\nhow can a storm do that?{page_break}It's just wind and sand,\nright?{end_wait}"
 
 msgctxt "MsgSuhallaTheySayTheSoldiersWereRavaged"
 msgid "09704"
@@ -52272,7 +52272,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaInteriorsIAmAmazedTheseSoldiersSurvived"
 msgid "09706"
-msgstr "I can't believe these\nsoldiers survived such\nterrible wounds.{page_break}They must have been\nstrong before the storm\nfound them.{end_wait}"
+msgstr "I can't believe these\nsoldiers lived\nthrough that.{page_break}They must have been really\nstrong to begin with.{end_wait}"
 
 msgctxt "MsgSuhallaIodem"
 msgid "09707"
@@ -52585,7 +52585,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaInteriorsDeathStormsHuhThereWasA"
 msgid "09753"
-msgstr "Death storms... There was\na warning about them.\nI used to know it.{page_break}Something about eyes...\nNo, I can't remember.{end_wait}"
+msgstr "Death storms... Someone\nwarned me about them once.{page_break}It was something about\neyes... No, I can't\nremember.{end_wait}"
 
 msgctxt "MsgSuhallaInteriorsOnceYouGetSweptUpIn"
 msgid "09754"
@@ -52632,7 +52632,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaBusyEverSince"
 msgid "09760"
-msgstr "The storms have kept us\nbusy. More travelers\nneed food and shelter.{page_break}I'm glad we can help.\nI just wish they'd made\nit home safely.{end_wait}"
+msgstr "The storms keep us busy.\nMore travelers need food\nand a place to sleep.{page_break}I'm glad we can help. I\njust wish they'd\ngotten home.{end_wait}"
 
 msgctxt "MsgSuhallaInteriorsItWillTakeTimeForThe"
 msgid "09761"
@@ -52643,7 +52643,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaInteriorsWeWentIntoTheSuhallaTo"
 msgid "09762"
-msgstr "We entered the desert\nto help build Babi's\nlighthouse.{page_break}The storm drove us back.\nWe can't reach the\nworksite now.{end_wait}"
+msgstr "We were going to help build\nBabi's lighthouse.{page_break}The storm drove us back. We\ncan't get there now.{end_wait}"
 
 msgctxt "MsgSuhallaInteriorsTheSandstormsAreSoBadWeve"
 msgid "09763"
@@ -52682,7 +52682,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaInteriorsEvenIfWeCantGoIt"
 msgid "09769"
-msgstr "Even if we can't reach\nthe lighthouse, the work\nwill continue without us.{end_wait}"
+msgstr "Even if we can't get to the\nlighthouse, they'll keep\nbuilding it without us.{end_wait}"
 
 msgctxt "MsgSuhallaInteriorsSoShallWeGiveUpOn"
 msgid "09770"
@@ -52693,7 +52693,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaInteriorsWhenThatCycloneThrewUsInto"
 msgid "09771"
-msgstr "When the cyclone lifted\nus off the ground, I\nthought we were done for.{page_break}I'm just glad to be\nalive. Nothing else\nmatters right now.{end_wait}"
+msgstr "When that cyclone picked us\nup, I thought we were dead.{page_break}I'm just glad to be alive.{end_wait}"
 
 msgctxt "MsgSuhallaWonderWhySandstorms"
 msgid "09772"
@@ -52740,7 +52740,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaNowhereFound"
 msgid "09779"
-msgstr "No sign of {actor_name:7}.\nWe can't leave her\nto whatever took her.{end_wait}"
+msgstr "I don't see {actor_name:7}\nanywhere. We've got to\nfind her.{end_wait}"
 
 msgctxt "message"
 msgid "09780"
@@ -53023,7 +53023,7 @@ msgstr "Oh...{pause_20_skippable} I can't stand.\nThe other men need\nhelp as mu
 
 msgctxt "MsgSuhallaPityColossoVictor"
 msgid "09832"
-msgstr "I won at Colosso.\nNow I can barely stand.{page_break}I want to get my men\nhome before I think\nabout revenge.{end_wait}"
+msgstr "I won at Colosso, and now I\ncan barely stand.{page_break}I just want to get my\nmen home.{end_wait}"
 
 msgctxt "MsgSuhallaAshamedBeforeIodem"
 msgid "09833"
@@ -53117,7 +53117,7 @@ msgstr ""
 
 msgctxt "MsgVenusLighthouseUhnnnIfOnlyICouldMove"
 msgid "09845"
-msgstr "I can't even stand.\nWe spent years trying\nto open that door.{page_break}Now it's open.\nHow many of us will\nlive to study it?{end_wait}"
+msgstr "I can't even stand. We\nspent years trying to open\nthat door.{page_break}Now it's open, and we're\ntoo hurt to go in.{end_wait}"
 
 msgctxt "MsgVenusLighthouseTheirPowersWereSoStrangeWho"
 msgid "09846"
@@ -53591,7 +53591,7 @@ msgstr "We couldn't stop them.\nWe couldn't protect\n{actor_name:7}.{end_wait}"
 
 msgctxt "MsgLaliveroWhatDoTheyPlanToDo"
 msgid "09918"
-msgstr "What will they do with\n{actor_name:7} in the ruins?{page_break}No, I don't even want\nto think about it.{end_wait}"
+msgstr "What are they going to do\nto {actor_name:7} in the ruins?{page_break}No. I don't even want to\nthink about it.{end_wait}"
 
 msgctxt "MsgLaliveroWeNeverShouldHaveLetTolbi"
 msgid "09919"
@@ -53626,7 +53626,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroITriedToStepInFront"
 msgid "09923"
-msgstr "I stepped in front\nof the attackers.{page_break}Then I saw the fire.\nMy legs just wouldn't\nmove.{end_wait}"
+msgstr "I got in front of them.{page_break}Then I saw the fire, and my\nlegs just wouldn't move.{end_wait}"
 
 msgctxt "MsgLaliveroTheyAllHaveALessonComing"
 msgid "09924"
@@ -53638,7 +53638,7 @@ msgstr ""
 
 msgctxt "MsgBabiLighthouseThereWasABigFightThat"
 msgid "09925"
-msgstr "The strangers fought\ntheir way into the\nruins.{page_break}Nobody's gone back to\nwork since. We're all\nafraid they'll return.{end_wait}"
+msgstr "Those strangers fought\ntheir way into the ruins.{page_break}Nobody's gone back to work.\nWe're all scared they'll\ncome back.{end_wait}"
 
 msgctxt "MsgBabiLighthouseIfFaranWentAfterThemThen"
 msgid "09926"
@@ -53665,7 +53665,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsOfCourseIHaveSeenActor"
 msgid "09929"
-msgstr "I have seen what\n{actor_name:7}{possessive_suffix} power can do.\nIt is remarkable.{page_break}How could someone with\nsuch gifts be held\nagainst her will?{end_wait}"
+msgstr "I've seen {actor_name:7}{possessive_suffix} power.\nIt's amazing.{page_break}So how did they manage to\ntake her?{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsThereAreSomeWhoDoNot"
 msgid "09930"
@@ -53685,7 +53685,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsIfActorCantUseHerPowers"
 msgid "09932"
-msgstr "If {actor_name:7} can't use\nher gifts now, what good\nare they to her?{end_wait}"
+msgstr "If {actor_name:7} can't use her\npower now, what good is it?{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsActorCameFlyingToTheRuins"
 msgid "09933"
@@ -53759,7 +53759,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsActorIfThePowerThatYou"
 msgid "09942"
-msgstr "{actor_name:7}, if your power is\nreal, then use it now.{page_break}Please get away. I don't\nknow how much longer\nwe can wait.{end_wait}"
+msgstr "{actor_name:7}, if your power's\nreal, use it now!{page_break}Please get away from them.\nI can't stand this waiting.{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsActorIsTheSaviorOfLalivero"
 msgid "09943"
@@ -53787,7 +53787,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsEvenThoughSheFellOutOf"
 msgid "09946"
-msgstr "She fell out of the sky\nwithout a scratch.{page_break}They can't hold\n{actor_name:7} forever.{end_wait}"
+msgstr "She fell out of the sky and\ndidn't get a scratch.{page_break}They can't hold on to\n{actor_name:7} forever.{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsIfSomethingHappensToActorWhat"
 msgid "09947"
@@ -53812,7 +53812,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsIWonderHowActorKnewAbout"
 msgid "09950"
-msgstr "How did {actor_name:7} know of\nthe caves beneath the\nruins?{page_break}Her visions can't all\nbe true... can they?{end_wait}"
+msgstr "How did {actor_name:7} know about\nthe caves under the ruins?{page_break}She can't really see all\nthat... can she?{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsThoseCavesAreTooDangerousFor"
 msgid "09951"
@@ -53824,7 +53824,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsItsSoPainfulToEvenThink"
 msgid "09952"
-msgstr "I hate thinking about\nwhat might happen to\n{actor_name:7}.{page_break}I'd trade places with\nher in a heartbeat.{end_wait}"
+msgstr "I hate thinking about what\nmight happen to {actor_name:7}.{page_break}I wish they'd taken me\ninstead.{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsIJustWishSomeoneWouldPlease"
 msgid "09953"
@@ -53894,7 +53894,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroWantStayLet"
 msgid "09963"
-msgstr "You're welcome to stay.\nWe've got room.{page_break}But if you're a warrior,\nshouldn't you be looking\nfor {actor_name:7}?{end_wait}"
+msgstr "You can stay. We've\ngot room.{page_break}But you're a warrior,\nright? Shouldn't you be\nlooking for {actor_name:7}?{end_wait}"
 
 msgctxt "MsgLaliveroImSorry"
 msgid "09964"
@@ -53937,7 +53937,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsHousecleaningChangingSheetsItsAllDone"
 msgid "09971"
-msgstr "The rooms are clean.\nThe sheets are changed.\nEverything's in order.{page_break}And yet I can't focus.\nMy thoughts keep drifting\nto the girl.{end_wait}"
+msgstr "The rooms are clean, and\nI've changed the sheets.{page_break}But I can't stop thinking\nabout that poor girl.{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsOnceThisIncidentIsOverI"
 msgid "09972"
@@ -54036,7 +54036,7 @@ msgstr ""
 
 msgctxt "MsgBabiLighthouseNoneOfThemHadAnyTorches"
 msgid "09985"
-msgstr "None of them carried\na torch.{page_break}The fire appeared from\nnowhere. I still can't\nexplain it.{end_wait}"
+msgstr "None of them had a torch.{page_break}The fire just came out of\nnowhere. I still can't\nexplain it.{end_wait}"
 
 msgctxt "MsgBabiYoureSureTheyWentThrough"
 msgid "09986"
@@ -54291,11 +54291,11 @@ msgstr ""
 
 msgctxt "MsgBabiLighthouseIDoNotMeanToDoubt"
 msgid "10026"
-msgstr "I believe you,\n{actor_name:1}. I'm just afraid\nof what's down there.{page_break}If this door stays shut,\nwe may lose her.{end_wait}"
+msgstr "I believe you, {actor_name:1}.\nI'm just scared of what's\ndown there.{page_break}But if this door stays\nshut, we could lose her.{end_wait}"
 
 msgctxt "MsgBabiLighthouseNobodyThinksTheDoorCanBe"
 msgid "10027"
-msgstr "Can this door really be\nopened? I'm starting\nto have my doubts.{page_break}I never saw them go in.\nThat's just what I've\nheard from others.{end_wait}"
+msgstr "Can this door really open?\nI'm not so sure anymore.{page_break}I didn't see them go in. I\nonly heard about it.{end_wait}"
 
 msgctxt "MsgBabiLighthouseIDontKnowWhatTheyreWaiting"
 msgid "10028"
@@ -54305,7 +54305,7 @@ msgstr ""
 
 msgctxt "MsgBabiLighthouseThisIsAllAHugeWaste"
 msgid "10029"
-msgstr "What are we waiting for?\nWe've got to find\n{actor_name:7}.{page_break}She could be dying\nbehind that door.{end_wait}"
+msgstr "What are we waiting for? We\nhave to find {actor_name:7}!{page_break}She could be hurt in there!{end_wait}"
 
 msgctxt "MsgBabiLighthouseIHopeTheyCanOpenThe"
 msgid "10030"
@@ -54475,7 +54475,7 @@ msgstr "Go now, {actor_name:1}.\nWe'll wait for you here.{end_wait}"
 
 msgctxt "MsgBabiLighthouseIBegOfYouIsaacPlease"
 msgid "10060"
-msgstr "Please, {actor_name:1}. Bring\n{actor_name:7} back to us.\nYou're our only hope.{end_wait}"
+msgstr "Please, {actor_name:1}. Bring\n{actor_name:7} back. You're the\nonly one who can.{end_wait}"
 
 msgctxt "MsgBabiLighthouseICantBelieveThisDoorActually"
 msgid "10061"
@@ -56215,7 +56215,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroDoNotWorryAboutSheba"
 msgid "10337"
-msgstr "Don't lose hope for\n{actor_name:7}. I pray you can\nfind {actor_name:6} as well.{end_wait}"
+msgstr "Don't give up on {actor_name:7}.\nI hope you find\n{actor_name:6}, too.{end_wait}"
 
 msgctxt "message"
 msgid "10338"
@@ -56497,7 +56497,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroWhereGoingIsaacIodemAsked"
 msgid "10382"
-msgstr "Where are you going,\n{actor_name:1}? Iodem asked us\nto wait. We owe him that.{end_now}"
+msgstr "Where are you going,\n{actor_name:1}? Iodem asked us to\nwait for him.{end_now}"
 
 msgctxt "message"
 msgid "10383"
@@ -56834,11 +56834,11 @@ msgstr ""
 
 msgctxt "MsgLaliveroThePeninsulaBehindVenusLighthouseIs"
 msgid "10435"
-msgstr "The peninsula is gone.\nThe sea has swallowed\nthe road beyond Venus.{page_break}I keep looking there,\nas though the land\nwill come back.{end_wait}"
+msgstr "The peninsula's gone. The\nroad past Venus is under\nthe sea.{page_break}I keep looking out there. I\nstill can't believe it.{end_wait}"
 
 msgctxt "MsgLaliveroICantBelieveYouEscapedVenus"
 msgid "10436"
-msgstr "You escaped Venus?\nThe tunnel beneath it\nbrought you back alive.{page_break}Not everyone has made\nit home. We still wait\nfor those lost at sea.{end_wait}"
+msgstr "You got out of Venus? You\ncame back through the\ntunnel?{page_break}Not everyone got home. Some\nof our people are still out\nat sea.{end_wait}"
 
 msgctxt "MsgLaliveroIfYouDefeatedThatEvilBunch"
 msgid "10437"
@@ -56864,7 +56864,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroIAmAllHealedNowBut"
 msgid "10440"
-msgstr "My wounds have closed.\nBut every shout takes\nme back to that day.{page_break}I won't return to the\narena in Tolbi.\nNot for any prize.{end_wait}"
+msgstr "My wounds have healed, but\nI still jump when somebody\nshouts.{page_break}I'm never fighting in Tolbi\nagain. I don't care what\nthe prize is.{end_wait}"
 
 msgctxt "MsgLaliveroIWantedToBeAPart"
 msgid "10441"
@@ -56934,7 +56934,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsTheContinentBrokeApartAroundThe"
 msgid "10450"
-msgstr "The land split around\nthe lighthouse.{page_break}The coast beyond it now\nlies far from Gondowan.{page_break}I wonder whether\nthose lands will ever\ndraw close again.{end_wait}"
+msgstr "The land split apart around\nthe lighthouse.{page_break}That whole coast is a long\nway from Gondowan now.{page_break}Do you think it'll ever\ncome back?{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsWhatHappenedToThoseLivingOn"
 msgid "10451"
@@ -56945,7 +56945,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsIShudderToThinkWhatWould"
 msgid "10452"
-msgstr "I can't bear to think\nwhat would happen if\nLalivero were swept away.{end_wait}"
+msgstr "What if Lalivero gets\nwashed away, too? I don't\nwant to think about it.{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsWereLuckyThatWeLiveNorth"
 msgid "10453"
@@ -57055,7 +57055,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsImWorriedThatWeWontGet"
 msgid "10467"
-msgstr "I don't think we'll be\npaid now that the work\nhas stopped.{end_wait}"
+msgstr "I don't think they're going\nto pay us now that the\nwork's stopped.{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsWeCantPossiblyDigAHole"
 msgid "10468"
@@ -57075,7 +57075,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsFaranSaysKnowingHerPowersActor"
 msgid "10470"
-msgstr "Faran believes {actor_name:7}\nis alive because of her\npower.{page_break}I can't rest until\nI see her with my\nown eyes.{end_wait}"
+msgstr "Faran says {actor_name:7} is\nalive. He thinks her power\nsaved her.{page_break}I won't sleep until I see\nher myself.{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsYouAreLeavingAfterAllArent"
 msgid "10471"
@@ -57184,7 +57184,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroDidntKnowTime"
 msgid "10486"
-msgstr "I didn't know what the\nnoise was at first.{page_break}Then I saw the beacon\nflare, and everyone\nran into the street.{end_wait}"
+msgstr "I didn't know what that\nnoise was at first.{page_break}Then the beacon lit up, and\neveryone ran outside.{end_wait}"
 
 msgctxt "MsgLaliveroInteriorsIMustSayItIsNice"
 msgid "10487"
@@ -57216,7 +57216,7 @@ msgstr ""
 
 msgctxt "MsgLaliveroInteriorsGeeWhatAmIGoingTo"
 msgid "10491"
-msgstr "How will we feed everyone\nif the fishing boats\nstay grounded?{end_wait}"
+msgstr "How are we going to feed\neveryone if the fishing\nboats can't go out?{end_wait}"
 
 msgctxt "MsgLaliveroBabiLighthouseStruck"
 msgid "10492"

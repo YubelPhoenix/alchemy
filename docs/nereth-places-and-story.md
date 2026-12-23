@@ -194,3 +194,48 @@ author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still l
 
 ## Veyra (the author, 23 December)
 She is the crown's own sword in Varethia, sent after the party once they have found the steward's order. The author is glad to have new characters made where the story needs them. Her fight is finished (row 200); her scenes are still to be written and shown to the author. The steward himself stays offstage.
+
+### Veyra's scenes, first draft (23 December; waiting for the author, nothing of it is in the game)
+She swore to the old king and carried his coffin. Then the king "came home", and she kept taking orders, because the alternative was to say it out loud. She is fair, tired and dangerous; not a villain. The impostor and the steward stay offstage. The author's rules hold: Isaac leads, plain voice.
+
+**1. Caer Vareth, once the petition is filed.** A guard is emptying a fruit cart.
+- Guard: This cart's late. That's a fine. I'm taking half.
+- Veyra: The north gate shut at dusk. He waited outside, like he was told. / You can't fine him for that. Put it back.
+- Guard: ...Yes, Veyra.
+- Garet: Who's that?
+- Cart seller: The king's sword. She's the only fair one left up there. / She carried his coffin, you know. And then he came home. / She hasn't smiled since.
+- Veyra, passing Isaac: You're not from here. Be careful who you show those papers to.
+
+**2. At the hearing house, with the steward's order from the Sepulcher.** She is standing in front of the door. The party cannot hand it in without meeting her.
+- Veyra: Stop there. You've been in the kings' tomb.
+- Isaac: You followed us?
+- Veyra: I was told to wait here for whoever came back. Give me the paper.
+- Isaac: Do you know what it says?
+- Veyra: I know who wants it.
+- Ivan: The steward signed it. You should read it.
+- Veyra: That's not my job.
+- Mia: You carried the king's coffin. They told us.
+- Veyra: I did. I helped bury him. / Two days later he walked past me on the stairs. He didn't know my name.
+- Garet: And you didn't tell anybody?!
+- Veyra: Who would I tell?
+- Isaac: We're not giving you the paper.
+- Veyra: No. I didn't think so.
+The fight.
+
+**3. After the fight.**
+- Veyra: ...Read it to me.
+- Isaac: "The first king is dead. By the steward's order, open the threshold."
+- Veyra: What day was that?
+- Ivan: The day of the funeral.
+- Veyra: I was still standing at the grave. / I swore to a man. Not to his face.
+- Garet: So... are we under arrest?
+- Veyra: No. Take it inside. Nobody's going to stop you at this door.
+- Isaac: What about you?
+- Veyra: I'll be standing in front of it.
+
+**4. Afterwards, on guard at the hearing house.**
+- Miller named: The miller signed his own name. That's braver than anything I did.
+- Unsigned: There's no name on your petition. Good. They can come and ask me.
+- After the hearing: The steward hasn't sent for me. He knows where I am.
+- Mind Read: The king always asked about my mother. This one never has.
+- Once, with the old king's ring: He gave me this. I want it to go somewhere far away from here. (reward, to be chosen)

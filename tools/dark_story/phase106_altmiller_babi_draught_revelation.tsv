@@ -5,11 +5,11 @@
 08552	MsgAltmillerDontTrustAnyone	I'm not sure about this,\n{actor_name:1}. We have no way to\ntell who's speaking to us.{end_wait}
 08573	MsgAltmillerWait	Wait. Don't go yet.{end_wait}
 08575	MsgAltmillerForgetOrderRock	Have you forgotten the\norder of the colored rocks?{end_now}
-08578	MsgAltmillerNeedDraught	I have to stay still.\nEven breathing hurts.{page_break}Please let them find\nthe draught in time.{end_wait}
+08578	MsgAltmillerNeedDraught	I have to stay still. It\nhurts to breathe.{page_break}Please let them find that\ndraught soon.{end_wait}
 08579	MsgAltmillerCameBackPleaseDraughtQuickly	You're back. Please,\ngive me the draught.\nI can barely speak.{end_wait}
 08585	message	Did I startle you\nwhen I appeared?{end_now}
 08586	MsgAltmillerWouldHaveRevealedMyselfSooner	I would have shown myself\nearlier if I could. I\ncouldn't even move.{end_wait}
-08587	MsgAltmillerMustTraveledIndeedIfDidnt	You took that\nrather calmly.{page_break}I suppose you've\nseen stranger things\non your travels.{end_wait}
+08587	MsgAltmillerMustTraveledIndeedIfDidnt	You don't look very\nsurprised.{page_break}I guess you've seen\nstranger things on\nyour trip.{end_wait}
 08588	MsgAltmillerHowDidBecomeParalyzedWhile	How could you be invisible\nand unable to move at the\nsame time?{end_wait}
 08612	MsgAltmillerThatsKradenSaidAlchemyCould	Kraden said Alchemy might\neven overcome death itself.\nDo you remember?{end_wait}
 08613	MsgAltmillerForgotKradenSaidAlchemyCould	Kraden told us Alchemy\ncould defy death. I haven't\nforgotten that.{end_wait}
