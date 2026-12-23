@@ -135,3 +135,8 @@ What it really is stays unsaid in Varethia. OPEN, for the author: its secret, an
 **Day and night in Nereth (checked in play, 23 December 2026).** The day clock keeps running below, but nothing there follows it: towns, streets and battles are the same pixel for
 pixel at noon and at midnight; on the surface the same test goes dark. The clock may move people (their day is the roof brightening), never light or shade. Caer Vareth's old
 sun shade and its smoke without a chimney are gone.
+
+**Nereth's own enemies (the author, 23 December 2026).** Nereth is an endgame world: its enemies are new, use The Lost Age's late creatures, and grow with the party's level.
+They must make sense to look at; the standard is Menardi Atropos: one creature, changed only by what its life did to it. Start from who it is, keep real materials (bone, cloth,
+metal, fur), and never join parts that could not belong together or tint a whole body. First four drafts (`battleforge/creatures/nereth.py`, art only): Tomb Guard, Court
+Recorder, Pale Jackal, Roof Drake.
