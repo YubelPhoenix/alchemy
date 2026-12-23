@@ -8,7 +8,7 @@
 04518	MsgValeYouMustSaveJenna	You must save {actor_name:6}!{pause_20_skippable}\nBring her home, {actor_name:1}!{end_wait}
 04519	MsgValeComeBackAsAStrongWarrior	Come back alive,\n{actor_name:1}.{page_break}I'll have a proper\nforge waiting.{end_wait}
 04520	MsgValeIWantedJennaToBeMy	I thought {actor_name:6}\nmight join our family.{page_break}Now I only hope\nshe's safe.{end_wait}
-04521	MsgValeTheVisitorsCausedTheEruption	Those visitors vanished\nwhen the mountain erupted,\nand now {actor_name:6} is missing.{page_break}We never should've let them\nin.{end_wait}
+04521	MsgValeTheVisitorsCausedTheEruption	Those visitors vanished\nwhen the mountain erupted.\nNow {actor_name:6} is gone.{page_break}We never should've let them\nin.{end_wait}
 04522	MsgValeTheMaskedManWasFelix	That masked man...\nHe was {actor_name:5}, right?{end_now}
 04523	message	What if {actor_name:6} knew\nmore than she told us?{end_wait}
 04524	message	What?{pause_20_skippable} But didn't {actor_name:6}\nsee his face?{end_now}

@@ -21125,7 +21125,7 @@ msgstr ""
 
 msgctxt "MsgValeTheVisitorsCausedTheEruption"
 msgid "04521"
-msgstr "Those visitors vanished\nwhen the mountain erupted,\nand now {actor_name:6} is missing.{page_break}We never should've let them\nin.{end_wait}"
+msgstr "Those visitors vanished\nwhen the mountain erupted.\nNow {actor_name:6} is gone.{page_break}We never should've let them\nin.{end_wait}"
 
 msgctxt "MsgValeTheMaskedManWasFelix"
 msgid "04522"
@@ -21602,7 +21602,7 @@ msgstr ""
 
 msgctxt "MsgValeFelixWasAGoodPersonI"
 msgid "04595"
-msgstr "{actor_name:5} was a good person. I\nstill believe in him.{page_break}Nobody else seems to.{end_wait}"
+msgstr "{actor_name:5} was a good person.\nI still believe in him.{page_break}Nobody else seems to.{end_wait}"
 
 msgctxt "MsgValeStonesReplenishPsynergy"
 msgid "04596"
@@ -37175,7 +37175,7 @@ msgstr ""
 
 msgctxt "MsgValeWelcomeHome"
 msgid "07150"
-msgstr "Welcome home, {actor_name:1}. I'm so\nglad you're safe.{end_wait}"
+msgstr "Welcome home, {actor_name:1}. I'm\nso glad you're safe.{end_wait}"
 
 msgctxt "MsgValeWantToMakeFriends"
 msgid "07151"

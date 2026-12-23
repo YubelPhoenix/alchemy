@@ -214,7 +214,7 @@
 04584	MsgValeMyBrothersStrengthIsHisBest	My brother's strength is\nhis best quality. Let him\ncarry what he can for you.{end_wait}
 04593	MsgValeCuriousBeyondFence	Doesn't anyone else want to\nknow what's past this\nfence?{page_break}Or are they all just\nscared?{end_wait}
 04594	MsgValeImGladThatFelixIsAlive	I'm glad {actor_name:5} is alive.\nI was so afraid for\n{actor_name:6}.{end_wait}
-04595	MsgValeFelixWasAGoodPersonI	{actor_name:5} was a good person. I\nstill believe in him.{page_break}Nobody else seems to.{end_wait}
+04595	MsgValeFelixWasAGoodPersonI	{actor_name:5} was a good person.\nI still believe in him.{page_break}Nobody else seems to.{end_wait}
 04596	MsgValeStonesReplenishPsynergy	If your Psynergy runs low,\nfind a Psynergy Stone.{page_break}It restores you at once.\nThey're rarer now.{end_wait}
 04597	MsgValePoorKradenWasTakenToSome	Poor Kraden... dragged off\nto some faraway place.{page_break}I liked that old coot.\nI hope he's still alive.{end_wait}
 04598	MsgValeValeWasSavedBecausePeopleLike	Vale made it because old\nwomen like me stood our\nground.{page_break}Somebody had to look after\nthe little ones.{end_wait}
@@ -273,7 +273,7 @@
 07147	message	Ha. Really?{page_break}I was joking. You don't\nhave to be polite.{end_wait}
 07148	message	Yeah. I knew you'd say no.{end_wait}
 07149	MsgValeReturnHowHaveYouBeen	{actor_name:1}! You're alive.\nHow have you been?{end_wait}
-07150	MsgValeWelcomeHome	Welcome home, {actor_name:1}. I'm so\nglad you're safe.{end_wait}
+07150	MsgValeWelcomeHome	Welcome home, {actor_name:1}. I'm\nso glad you're safe.{end_wait}
 07151	MsgValeWantToMakeFriends	You've made some friends\nout there. Good.{page_break}I wish I were as brave as\nyou, {actor_name:1}.{end_wait}
 07152	MsgValeEruptionMadeMess	Mt. Aleph's far side is a\nruin since the eruption.{end_wait}
 07153	MsgValeNorthwestCrack	A crack opened in Mt.\nAleph's northwest side.\nIt's very deep.{end_wait}
