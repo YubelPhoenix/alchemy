@@ -698,7 +698,7 @@ s32 UmbralRift_Initialize(void) {
     GameFlag_Clear(FLAG_DARK_RIFT_FOUGHT);
     UmbralRift_PairDark();
   }
-  // Karis stands black in the Ritual Room's pentagram until beaten; back from
+  // Karis stands in the Ritual Room's pentagram until beaten; back from
   // her fight (a win: a loss goes to the restart point), she fades.
   if (UMBRAL_SCENE_IS(UmbralRitual) &&
       GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) == 0) {
@@ -708,7 +708,7 @@ s32 UmbralRift_Initialize(void) {
       // No reward trigger is installed until a real victory. Reset stale
       // pending state so a rejected request or interrupted attempt is retryable.
       GameFlag_Clear(FLAG_DARK_RIFT_KARIS_FOUGHT);
-      UmbralRift_PairShow(ACTOR_RITUAL_KARIS, ACTOR_RITUAL_KARIS);
+      Actor_ConfigureSpriteColor(ACTOR_RITUAL_KARIS, SPRITE_COLOR_NORMAL);
       // She stands on the pentagram, drawn above the floor's markings.
       Actor_SetSpritePriority(ACTOR_RITUAL_KARIS, 1);
     }
@@ -1211,7 +1211,7 @@ static struct ActorTemplate sUmbralThroneActorTemplates[] = {
     // Both remain accessible from the original approach, and neither blocks the return seal.
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
      PIXELS(328), 0, PIXELS(104), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
+    {SPRITE_HEART, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
      PIXELS(376), 0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
@@ -1247,7 +1247,7 @@ static struct ActorTemplate sUmbralFountainActorTemplates[] = {
     // ??? and Heart on the ledge toward the left arch, the first time.
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_FOUNTAIN, MOVEMENT_TYPE_STAND,
      PIXELS(56), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_PAIR_FOUNTAIN,
+    {SPRITE_HEART, FLAG_DARK_RIFT_PAIR_FOUNTAIN,
      MOVEMENT_TYPE_STAND, PIXELS(80), 0, PIXELS(192), FACING_SOUTH,
      TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
@@ -1257,10 +1257,10 @@ static struct ActorTemplate sUmbralMazeActorTemplates[] = {
     // Stage the echoes on the west floor, away from the Crossbone arrival.
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_MAZE, MOVEMENT_TYPE_STAND,
      PIXELS(296), 0, PIXELS(520), FACING_EAST, TALK_FACING_KEEP, 0},
-    {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_PAIR_MAZE,
+    {SPRITE_HEART, FLAG_DARK_RIFT_PAIR_MAZE,
      MOVEMENT_TYPE_STAND, PIXELS(272), 0, PIXELS(520), FACING_EAST,
      TALK_FACING_KEEP, 0},
-    {SPRITE_YOUNG_WOMAN_IN_GREEN, FLAG_RIFT_WRAITH_APPROACHED,
+    {SPRITE_VENGEFUL_WRAITH, FLAG_RIFT_WRAITH_APPROACHED,
      MOVEMENT_TYPE_STAND, PIXELS(440), 0, PIXELS(280), FACING_WEST,
      TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
@@ -1275,7 +1275,7 @@ static struct ActorTemplate sUmbralMemoryActorTemplates[] = {
     // the echo, so they never block the walkway).
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_MEMORY, MOVEMENT_TYPE_STAND,
      PIXELS(104), 0, PIXELS(166), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_PAIR_MEMORY,
+    {SPRITE_HEART, FLAG_DARK_RIFT_PAIR_MEMORY,
      MOVEMENT_TYPE_STAND, PIXELS(168), 0, PIXELS(166), FACING_SOUTH,
      TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
@@ -1465,15 +1465,15 @@ static struct Trigger sUmbralCausewayTriggers[] = {
     {TRIGGERS_END},
 };
 
-/// Karis speaks, kept black (a message window would redraw her in colour).
+/// Karis speaks: seen at last in her own cloak, no longer a black shape.
 static void UmbralRift_KarisSay(s32 message, s32 actor) {
-  Actor_ConfigureSpriteColor(ACTOR_RITUAL_KARIS, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_RITUAL_KARIS, SPRITE_COLOR_NORMAL);
   // Her own lines show her mugshot; the party's keep theirs.
   if (actor == ACTOR_RITUAL_KARIS)
     GameFlag_Set(FLAG_DARK_WRAITH_SPEAKING);
   UmbralRift_Say(message, actor);
   GameFlag_Clear(FLAG_DARK_WRAITH_SPEAKING);
-  Actor_ConfigureSpriteColor(ACTOR_RITUAL_KARIS, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_RITUAL_KARIS, SPRITE_COLOR_NORMAL);
 }
 
 // Only an actual spoken encounter changes this greeting. The silent
@@ -1582,10 +1582,10 @@ static struct SceneEntrance sUmbralRitualEntrances[] = {
 };
 
 static struct ActorTemplate sUmbralRitualActorTemplates[] = {
-    // Karis at the pentagram's heart, drawn black, facing the arch: a young
-    // woman's sprite with no portrait of its own (her lines show her mugshot,
+    // Karis at the pentagram's heart, facing the arch: her own sprite, with no
+    // portrait of its own (her lines show her mugshot,
     // FLAG_DARK_WRAITH_SPEAKING), and Mia's young woman's voice.
-    {SPRITE_YOUNG_WOMAN_IN_GREEN, FLAG_DARK_RIFT_KARIS_BEATEN,
+    {SPRITE_VENGEFUL_WRAITH, FLAG_DARK_RIFT_KARIS_BEATEN,
      MOVEMENT_TYPE_STAND, PIXELS(136), 0, PIXELS(120), FACING_NORTH,
      TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
@@ -1978,7 +1978,7 @@ static struct ActorTemplate sUmbralFracturedActors[] = {
      PIXELS(120), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
      PIXELS(520), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_YOUNG_WOMAN_IN_GREEN, FLAG_RIFT_WRAITH_GLIMPSED,
+    {SPRITE_VENGEFUL_WRAITH, FLAG_RIFT_WRAITH_GLIMPSED,
      MOVEMENT_TYPE_STAND, PIXELS(392), 0, PIXELS(56), FACING_SOUTH,
      TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},

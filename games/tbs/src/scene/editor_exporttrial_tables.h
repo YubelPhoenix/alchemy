@@ -26,7 +26,7 @@ static void UmbralRift_ChallengeAtropos(void);
 /* Keep Atropos grounded in the chapel; X=128 is the altar axis and
  * the post-battle entrance uses the same X coordinate. */
 static const struct ActorTemplate sHarmelChapelActors[] = {
-    {SPRITE_MENARDI, FLAG_DARK_ATROPOS_BEATEN, MOVEMENT_TYPE_STAND,
+    {SPRITE_MENARDI_ATROPOS, FLAG_DARK_ATROPOS_BEATEN, MOVEMENT_TYPE_STAND,
      PIXELS(128), 0, PIXELS(120), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };

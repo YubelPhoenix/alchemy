@@ -750,7 +750,7 @@ enum SpriteId {
   /// mountain (spr_504.png)
   SPRITE_WORLD_MAP_ISLAND = 0x1f8,
   /// The "???" commander in her dark coat and cap, with a halberd (spr_490.png,
-  /// built by tools/dark_story/build_mystery_overworld.py)
+  /// built by tools/ashfall_devkit/sprites/story_people/build.py)
   SPRITE_MYSTERY_LEADER = 0x1ea,
   /// "???" filling the sky in Judgment's place when she casts P-Storm: three
   /// 128x128 frames, Judgment's layout (spr_509.png): crouched in her cloak
@@ -860,6 +860,15 @@ enum TorchAnimation {
       3 ///< the flame dies in smoke, then TORCH_ANIMATION_UNLIT
 };
 
+
+/* Heart, the Vengeful Wraith and ??? on the map, made by tools/ashfall_devkit/sprites/story_people/build.py.
+ * SPRITE_MYSTERY_LEADER is ??? as a black shape, until she shows herself at the crack to Nereth (SPRITE_MYSTERY_SEEN). */
+enum {
+  SPRITE_HEART = 0x22e, /* 44 frames: the last eleven are her left side (Sprite_ComposeFrame). */
+  SPRITE_VENGEFUL_WRAITH = 0x22f,
+  SPRITE_MYSTERY_SEEN = 0x230,
+  SPRITE_MENARDI_ATROPOS = 0x231,
+};
 
 /* The people of Nereth, made by tools/ashfall_devkit/map_factory/nereth_people.py: nobody below has a face from Weyard. */
 enum {

@@ -13,10 +13,10 @@ def test_concealed_mystery_walk():
         assert tuple(im.getpalette()[3:6]) == (0, 0, 0)
         frames = np.asarray(im).reshape(33, 32, 32)
         assert set(np.unique(frames)) == {0, 1}
-        with Image.open(DIR / 'spr_033.png') as native:
-            assert np.array_equal(frames, (np.asarray(native)[:33*32] != 0).reshape(33,32,32))
+        with Image.open(DIR / 'spr_560.png') as seen:  # her own figure, in black
+            assert np.array_equal(frames, (np.asarray(seen) != 0).reshape(33,32,32))
     scripts = (DIR / 'spr_490.tsv').read_text().splitlines()
-    assert len(scripts) == 6
+    assert len(scripts) == 11
     for script in scripts:
         assert all(int(base)+2 < len(frames) for base in re.findall(r'frame (\d+)', script))
     for i in (2, 5):

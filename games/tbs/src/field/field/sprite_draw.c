@@ -7,6 +7,10 @@
 #include "atropos_aura.h"
 #include "ashfall_rear_facing.h"
 #include "affine.h"
+#include "sprite_ids.h"
+
+/// Heart's frames facing left start here (graphics/sprite/spr_558.png).
+enum { HEART_LEFT_SIDE_FRAMES = 33 };
 
 /// Draws one anim's frame into a sprite's pixel buffer (Render_DecodeFrame,
 /// run from RAM).
@@ -214,6 +218,15 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
     if (layer->kind == 44 && gBattleCamera != 0 && i == 0 &&
         AshfallAjaMirrorsLeap(layer->animationId, layer->frameBase))
       facing ^= 0x80;
+    // Heart's two sides differ (one horn, on her right; hair over the left of
+    // her face): her front and back are never mirrored, and facing left she
+    // has frames of her own after the ordinary 33.
+    if ((layer->animationId & 0xfff) == SPRITE_HEART && layer->kind == ANIM_FACING_THREE_FRAMES) {
+      if (facing == 0x81)
+        frame = HEART_LEFT_SIDE_FRAMES + (u32)frame / 3 - 1;
+      else
+        facing &= 7;
+    }
     frame += facing & 7;
     if (i == 0 && (facing >> 7) != 0) {
       mirrored = 1;

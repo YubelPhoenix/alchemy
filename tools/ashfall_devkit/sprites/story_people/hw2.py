@@ -87,11 +87,3 @@ def who():
         out[f]=o
     return out
 OLDWHO=None
-if __name__=='__main__':
-    h,w=heart(),who(); np.save('/tmp/play/heart.npy',h); np.save('/tmp/play/who.npy',w)
-    fs=(0,1,2,15,16,17,6,9)
-    o=Image.new('RGB',(8*196,2*196),(80,80,110))
-    for j,q in enumerate((h,w)):
-        for k,f in enumerate(fs):
-            im=pal[q[f]%224].astype('uint8'); im[q[f]==0]=(80,80,110); o.paste(Image.fromarray(im).resize((192,192),0),(k*196,j*196))
-    o.save('/tmp/play/z.png')

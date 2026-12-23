@@ -1,0 +1,40 @@
+"""Heart, ???, the Vengeful Wraith and Menardi Atropos on the map (the author, 23 December): writes their sprites.
+
+SPR_558 Heart: one horn on her right side, hair over the damaged left of her face. Her two sides differ, so frames
+        33-43 are her left side, which Sprite_ComposeFrame (field/sprite_draw.c) picks instead of mirroring the right.
+SPR_559 the Wraith: Karis in a black cloak, white dress and boots, purple eyes in an empty hood.
+SPR_560 ???, seen. SPR_490 is the same figure as a black shape, for every scene before the crack to Nereth.
+SPR_561 Menardi Atropos: Menardi's own sprite in the colours of her battle art, nothing redrawn."""
+import sys; from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import numpy as np
+from hm import picture, a, frames, near, ROOT, FRAMES, top
+import hw3, wr, at
+OUT = ROOT/'games/tbs/src/graphics/sprite'
+MOVES = ['frame 0 6, hold', 'frame 0 110, frame 3 6, frame 0 60, frame 3 5, frame 0 6, frame 3 5, frame 0 90, loop',
+         'frame 30 8, frame 15 8, frame 18 8, frame 21 8, frame 24 8, frame 27 8, loop', 'frame 6 16, play 1',
+         'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
+
+def left_sides(h):
+    """Her left side: no horn, and the lock of hair falling over her face. Drawn facing right; the game mirrors it."""
+    out = []
+    for f in range(1, FRAMES, 3):
+        horn = hw3.HORN[1]; hw3.HORN[1] = ['.'*8]; o = hw3.heart_frame(f); hw3.HORN[1] = horn
+        nb = hw3.neck_of(hw3.GIRL, f, 17)+(1 if f//3 == 2 else 0)
+        for y in range(-9, 3):
+            for x in range(17 if y < -5 else 18, 22):
+                if 0 <= nb+y < 32 and (y < 0 or x < 21) and (y > -7 or o[nb+y, x]): o[nb+y, x] = hw3.PK[(2, 3, 4, 3, 1)[(x-17) % 5]]
+        out.append(o)
+    return np.stack(out)
+
+# ???'s sixth animation: a second walk her scenes may ask for.
+HER_WALK = 'frame 30 6, frame 15 6, frame 18 6, frame 21 6, frame 24 6, frame 27 6, loop'
+
+def save(n, px):
+    from PIL import Image
+    im = Image.fromarray(px.reshape(-1, 32).astype('uint8'), 'P'); im.putpalette(picture(a(120)).getpalette()); im.save(OUT/f'spr_{n}.png')
+    (OUT/f'spr_{n}.tsv').write_text(''.join(f'anim\t{m}\n' for m in MOVES+[HER_WALK if n in (490, 560) else MOVES[0]]+[MOVES[0]]*5))
+
+if __name__ == '__main__':
+    h, w = hw3.heart(), hw3.who()
+    save(558, np.concatenate([h, left_sides(h)])); save(559, wr.wraith()); save(560, w); save(561, at.atropos()); save(490, (w > 0).astype('uint8'))

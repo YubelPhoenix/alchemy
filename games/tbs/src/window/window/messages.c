@@ -558,8 +558,16 @@ s32 Portrait_GetForSpeaker(u32 value) {
   if (value == SPRITE_KEGARE)
     return 128 + 55;
 
+  // On the map Heart has a sprite of her own, so her portrait needs no flag.
+  if (value == SPRITE_HEART)
+    return 128 + 50;
+
+  // Atropos keeps the portrait of the Menardi she was.
+  if (value == SPRITE_MENARDI_ATROPOS)
+    return 128 + 6;
+
   // The mystery leader uses a dedicated portrait (icon 70).
-  if (value == SPRITE_MYSTERY_LEADER)
+  if (value == SPRITE_MYSTERY_LEADER || value == SPRITE_MYSTERY_SEEN)
     return 128 + 54;
 
   // Both maps are {speaker, portrait} pairs ending in -1 (window/scales.c).
@@ -624,7 +632,7 @@ struct Window *Portrait_OpenWindow(s32 speaker, s32 portraitOption, s32 x,
       GameFlag_GetFar(FLAG_DARK_SARAH_SPEAKING) != 0 ||
       GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0 ||
       GameFlag_GetFar(FLAG_DARK_KEGARE_SPEAKING) != 0 ||
-      speaker == SPRITE_MYSTERY_LEADER ||
+      speaker == SPRITE_MYSTERY_LEADER || speaker == SPRITE_MYSTERY_SEEN ||
       speaker == SPRITE_KEGARE) {
     s32 own = Portrait_GetForSpeaker(speaker);
     s32 slot;

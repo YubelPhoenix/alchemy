@@ -1,4 +1,4 @@
-import sys,colorsys; sys.path.insert(0,'tools/ashfall_devkit/map_factory')
+import sys,colorsys; sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]/'map_factory'))
 from nereth_people import *
 pal=np.array(picture(a(120)).getpalette()[:672]).reshape(-1,3)
 def near(rgb): return 1+int((((pal[1:224]-np.array(rgb))*[.55,.75,.45])**2).sum(1).argmin())

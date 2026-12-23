@@ -52,6 +52,8 @@ static void Story_Speak(s32 who, s32 message, s32 question) {
     return; /* Story_Ask ends it */
   }
   Event_ShowMessageThenWaitFar(speaker, 0, 12);
+  /* As UmbralRift_Say: the friends share one place on the screen, so each portrait goes before the next comes. */
+  if (who == ACTOR_PARTY_LEADER || who == ACTOR_GARET || who == ACTOR_IVAN || who == ACTOR_MIA) Portrait_CloseWindowFar(who);
   if (voice) GameFlag_ClearFar(voice);
 }
 static void Story_Play(const struct StoryLine *line) {
@@ -287,7 +289,7 @@ void NerethDoor_Enter(void) {
   Door_IsScenery(ACTOR_NERETH_CRACK);
   Door_IsScenery(ACTOR_NERETH_LAMP);
   if (Actor_GetByIdFar(ACTOR_NERETH_LAMP) != NULL) Actor_GetByIdFar(ACTOR_NERETH_LAMP)->collisionFlags |= ACTOR_NOT_TARGETED; /* A talks to Aldo */
-  if (Actor_GetByIdFar(ACTOR_NERETH_EMPYROR) != NULL) Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_BLACK);
+  if (Actor_GetByIdFar(ACTOR_NERETH_EMPYROR) != NULL) Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, Door_SheWaits() ? SPRITE_COLOR_BLACK : SPRITE_COLOR_NORMAL);
   if (Door_SheWaits()) {
     Story_Place(ACTOR_NERETH_ALDO, 8, 8);
     for (i = 7; i <= 8; i++) Door_Behaviour(i, 14, MB_NERETH_APPROACH);
@@ -295,7 +297,7 @@ void NerethDoor_Enter(void) {
   }
 }
 static void Door_SheLeaves(void) {
-  Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFramesFar(40);
   Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_HIDDEN);
   Story_Place(ACTOR_NERETH_EMPYROR, 8, 8);
@@ -342,8 +344,14 @@ void NerethDoor_Approach(void) {
   Story_Walk(ACTOR_PARTY_LEADER, 124, 256);
   Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, 20);
   Actor_SetAngleTowardFar(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, 0);
+  /* A black shape in every place before this one. She turns, and is seen. */
+  Actor_ArmCallbackFar(ACTOR_NERETH_EMPYROR, FACING_EAST, 0);
+  Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_NORMAL);
+  Event_WaitFramesFar(40);
   Story_Play(sDoorMeet);
   Door_Splits();
+  /* Side on, as the wall is behind her: turned at the leader from below she would show only her back. */
+  Actor_ArmCallbackFar(ACTOR_NERETH_EMPYROR, FACING_EAST, 20);
   Story_Play(sDoorFutures);
   Story_Play(sDoorGift);
   if (Story_Ask(ACTOR_NERETH_EMPYROR, MsgNerethDoorQuestion)) {

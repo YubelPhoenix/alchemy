@@ -276,7 +276,7 @@ def check_flags_and_quest_order() -> None:
     portraits = read("games/tbs/src/window/window/messages.c")
     require("if (value == SPRITE_KEGARE)" in portraits and "return 128 + 55;" in portraits,
             "Kegare's independent sprite must select icon 71")
-    require("if (value == SPRITE_MYSTERY_LEADER)" in portraits and "return 128 + 54;" in portraits,
+    require("if (value == SPRITE_MYSTERY_LEADER || value == SPRITE_MYSTERY_SEEN)" in portraits and "return 128 + 54;" in portraits,
             "Mystery leader must retain icon 70")
     require("speaker == SPRITE_KEGARE" in portraits,
             "Kegare's portrait must close unrelated portrait windows")

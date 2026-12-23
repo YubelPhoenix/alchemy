@@ -103,15 +103,13 @@ def turn(o,f,nb,x0,x1):
 def whole_head(o,f,nb):
     """frames 9 and 12: hair, horn and cap turn with the face"""
     if f//3 in (3,4) and f%3==0: o[:nb]=np.roll(o[:nb],-1 if f//3==3 else 1,1)
-def heart():
-    out=np.zeros_like(GIRL)
-    for f in range(FRAMES):
-        o,nb=body_girl(f); d=f%3; head(o,f,nb,PK,EY,True)
-        if d==0: turn(o,f,nb,12,16)
-        stamp(o,HORN[d],HC,{0:5,1:11,2:19}[d],nb-12+{0:1,1:3,2:1}[d]); whole_head(o,f,nb); boots(o,f,nb)
-        if f//3==2: o[1:nb+1]=o[:nb].copy(); o[0]=0
-        out[f]=o
-    return out
+def heart_frame(f):
+    o,nb=body_girl(f); d=f%3; head(o,f,nb,PK,EY,True)
+    if d==0: turn(o,f,nb,12,16)
+    stamp(o,HORN[d],HC,{0:5,1:11,2:19}[d],nb-12+{0:1,1:3,2:1}[d]); whole_head(o,f,nb); boots(o,f,nb)
+    if f//3==2: o[1:nb+1]=o[:nb].copy(); o[0]=0
+    return o
+def heart(): return np.stack([heart_frame(f) for f in range(FRAMES)])
 def who():
     out=np.zeros_like(GIRL)
     for f in range(FRAMES):
@@ -153,11 +151,3 @@ def who():
         if f//3==2: o[1:nb+1]=o[:nb].copy(); o[0]=0
         out[f]=o
     return out
-if __name__=='__main__':
-    h,w=heart(),who(); np.save('/tmp/play/heart.npy',h); np.save('/tmp/play/who.npy',w)
-    fs=(0,1,2,15,16,17,6,9)
-    o=Image.new('RGB',(8*196,2*196),(80,80,110))
-    for j,q in enumerate((h,w)):
-        for k,f in enumerate(fs):
-            im=pal[q[f]%224].astype('uint8'); im[q[f]==0]=(80,80,110); o.paste(Image.fromarray(im).resize((192,192),0),(k*196,j*196))
-    o.save('/tmp/play/z.png')

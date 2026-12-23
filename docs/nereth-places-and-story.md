@@ -184,4 +184,8 @@ author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still l
 - Nobody unimportant may wear the face of somebody important: no Lady McCoy, Garet's or Jenna's family, Iodem, Heart and so on for passers-by, here or in any place of ours.
 - Nereth's people are new: a head from one Golden Sun or Lost Age townsperson on another's body, in cold, plain cloth (`tools/ashfall_devkit/map_factory/nereth_people.py`). Add more there rather than using the same ones again.
 - Somebody who appears in two places keeps one look (Orrin, Nell, the pilot, the lamp's mother and son).
-- Heart on the map: straight pink hair, one curled horn on her right side, hair over the damaged left side of her face, blue jacket, black skirt and gloves. In progress, for the author to approve.
+- Heart on the map (approved 23 December): straight pink hair, one curled horn on her right side, hair over the damaged left side of her face, blue jacket, black skirt and gloves, no mouth. Facing left she shows her left side: no horn.
+- ??? (approved): cap, long silver hair, black cape lined red, no halberd, no mouth. A black shape until she turns at the crack to Nereth.
+- The Vengeful Wraith (approved): black torn cloak, red jewel, purple eyes shining in an empty hood; Karis's short white dress, dark stockings and white boots under it. Still a black shape where she is only glimpsed.
+- Menardi Atropos (approved): Menardi's own sprite in her battle colours, nothing redrawn.
+- All four: `tools/ashfall_devkit/sprites/story_people/build.py`.
