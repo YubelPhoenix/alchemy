@@ -151,3 +151,7 @@ Seal's; the battle code does not. The Lost Age sizes monsters one by one (`recon
 1.2, 1.25; sea dragons 1.25; scorpions 0.75; Minos and the demons 1.1; Dullahan and the Sentinel 1.3; all others 1.0 unless listed. It also stands nine big ones at x -50
 instead of -80 (`Summon_LayoutPositions`: Kraken, Fusion Dragon and the seven Serpents); ours does so only for the first two. An import therefore needs three things besides its
 art: its size in `placement.c`, its x in `BattlePlacement_LayoutEnemies`, and its foot line (`ashfall-enemy-battle-alignment.md`). Judge it in a real battle beside the party.
+
+**Riders (the author, 23 December 2026: "for example Karst battle sprite riding wyvern").** The good way to combine: two whole creatures that belong together, each keeping its
+own size (mount 1.75, rider 1.0), the rider seated with one leg behind the mount and the weapon in front. Draft: `battleforge/creatures/rider.py`, art only. OPEN, for the
+author: whether the rider is Karst herself, and if so how she comes to be in Nereth.
