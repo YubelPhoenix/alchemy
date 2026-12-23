@@ -1,5 +1,5 @@
 anim	frame 0 6, hold
-anim	frame 0 200, frame 2 45, frame 4 25, frame 2 55, frame 4 35, frame 2 45, frame 4 35, frame 0 250, frame 2 55, frame 4 25, frame 2 45, frame 4 35, frame 0 200, frame 2 45, frame 4 25, frame 2 55, frame 4 35, loop
+anim	frame 0 30, frame 2 12, frame 4 28, frame 2 12, loop
 anim	frame 6 13, frame 8 6, hold
 anim	frame 10 40, frame 12 30, frame 14 30, jump 1
 anim	frame 10 30, frame 12 30, frame 14 30, jump 1

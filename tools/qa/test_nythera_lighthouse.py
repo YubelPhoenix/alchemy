@@ -40,7 +40,7 @@ def test_floor(n):
     assert len(south) == 1 and (south[0][0], south[0][1]-1) == s and south[0] in r
     if n == 'reflection': return
     assert {(x, z) for z in range(H) for x in range(W) if g[z][x][1] == 0}-set(who) <= r                      # no square a player can see but never reach
-    for x, z in who: assert g[z][x][1] == 0 and r & {(x+1, z), (x-1, z), (x, z+1), (x, z-1)}
+    for x, z in who: assert g[z][x][1] == 0 and (n == 'access' or (x, z) != actors(n)[-1] or all(g[c[1]][c[0]][1] == 255 for c in ((x-1, z), (x+1, z), (x-1, z-1), (x, z-1), (x+1, z-1), (x, z-2)))) and r & {(x+1, z), (x-1, z), (x, z+1), (x, z-1)}
     if n == 'access': assert north[0] in r and door(n, 2) == (north[0][0], north[0][1]+1)
     if n == 'spillway':
         assert not north; o = opened(n); north = at(o, n, 2); assert len(north) == 1 and north[0] in reach(o, s, who) and door(n, 2) == (north[0][0], north[0][1]+1)
@@ -71,7 +71,7 @@ def test_old_saves_and_flags():
 def test_jezeras_scene_stays_on_open_floor():
     v = {k: int(a) for k, a in re.findall(r'(REVEAL_\w+) = (\d+)', REV)}; g = grid('receiver'); ok = lambda x, z: g[z//16][x//16][1] == 0; X, Z = v['REVEAL_X'], v['REVEAL_Z']
     D = v['REVEAL_DOOR_X']; assert all(ok(D, z) for z in range(232, v['REVEAL_DOOR_Z']+1)) and all(ok(D+(X-D)*t//32, 232+(Z-232)*t//32) for t in range(33)); assert all(ok(x, Z) for x in range(v['REVEAL_WEST_LANE'], v['REVEAL_CLOAK_X']+1)) and X-v['REVEAL_EAST_LANE'] >= 32; assert v['REVEAL_DOOR_Z'] > 216+80+16         # she waits below the view
-    orb = actors('receiver')[1]; stand = reach(g, door('receiver', 1), [orb]) & {(orb[0]+a, orb[1]+b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))}; assert len(stand) == 4
+    orb = actors('receiver')[1]; stand = reach(g, door('receiver', 1), [orb]) & {(orb[0]+a, orb[1]+b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))}; assert stand == {(orb[0], orb[1]+1)}                        # its whole foot is solid: used from the front, never stood on
     for x, z in stand:
         if (x, z) == (orb[0], orb[1]+1): assert z*16+8 >= v['REVEAL_NEAR_SIDE'] and all(ok(x*16+8, q) for q in range(z*16+8, Z+1)); continue       # below it: straight down
         lane = v['REVEAL_EAST_LANE'] if x*16+8 > v['REVEAL_RECEIVER_X'] else v['REVEAL_WEST_LANE']; path = [(q, z*16+8) for q in range(min(x*16+8, lane), max(x*16+8, lane)+1)]+[(lane, q) for q in range(z*16+8, Z+1)]
@@ -98,3 +98,9 @@ def test_the_rooms_wear_their_own_colours():
         p = Image.open(ROOT/f'games/tbs/src/map/fab_nythera_{n}/palette.png').getpalette(); assert not any(g > r+40 and g > b+40 for i in (*range(6), 7, 8) for r, g, b in [p[(i*16+j)*3:(i*16+j)*3+3] for j in range(1, 16)]), n
 def test_one_fall_stops_and_leaves_no_spray():
     o = opened('spillway'); H = 24; assert all(o[H*0+z][29+x][0] & 4095 == 0 for z in (5, 6) for x in range(17, 20)), 'spray without a fall'
+def test_jezera_breathes_without_long_pauses():
+    idle = (ROOT/'games/tbs/src/graphics/sprite/spr_518.tsv').read_text().splitlines()[1]; n = list(map(int, re.findall(r'frame \d+ (\d+)', idle))); assert max(n) <= 40 and sum(n) <= 100 and idle.endswith('loop')
+def test_the_village_rock_is_solid_and_the_cliff_tops_are_open():
+    g = [[c.split(':') for c in l.split()] for l in (ROOT/'games/tbs/src/map/fab_moonlightvillage/map.txt').read_text().splitlines()[1:]]; b = lambda x, z: tuple(g[z][x][1:])
+    assert b(31, 18)[0] == b(33, 18)[0] == 'ff' and b(32, 18) == ('0', '1') and all(b(x, 17) == ('0', '1') for x in range(34, 39)) and all(b(x, 16) == ('0', '1') for x in range(24, 28))
+    for c in ((26, 18), (26, 19)): assert int(g[c[1]][c[0]][0], 16) >> 14 == 1                  # Isaac whole in the door behind the falls

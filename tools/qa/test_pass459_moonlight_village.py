@@ -73,6 +73,7 @@ class Village(unittest.TestCase):
         for x, lip, hi, lo in n.STAIRS:
             for c in (x, x + 1):
                 foot, head = lip + hi // 2 + 2, lip + hi // 2 - 2      # the flat cells below and above the three tread rows
+                if (c, head) == (37, 23): head = 24                                   # a tree's trunk stands behind this landing, and is solid (R664)
                 for start, heading, end, height in ((foot, 12, head, hi), (head, 4, foot, lo)):
                     w = sim.walk(self.m, c * 16 + 8, start * 16 + 8, heading, abs(head - foot) * 16)
                     self.assertIsNone(w['blocked_at'], (c, start, w['result'])); self.assertEqual(w['final'], (c * 16 + 8, end * 16 + 8))
