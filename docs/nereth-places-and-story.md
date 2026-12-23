@@ -242,4 +242,5 @@ The fight.
 
 ### Places that still copy an original room (measured 23 December, `tools/qa/map_graphics/borrowed_maps.py`)
 Done: the ten houses of Blackmere, Veilrest and the Parish (`house_rooms.py`); the four homes of Moonlight Village (`moonlight_rooms.py`).
-To do, worst first: the observatory's exterior (78%), Alderwatch's rooms (48-65%), Nythera's access hall (59%), the Umbral Beacon (56%).
+The observatory's exterior is its own valley now (`observatory_land.py`).
+To do, worst first: Alderwatch's rooms (48-65%), Nythera's access hall (59%), the Umbral Beacon (56%).

@@ -359,22 +359,10 @@ static void Observatory_Initialize(void) {
     struct Actor *leader=Actor_GetById(ACTOR_PARTY_LEADER);
     if (leader) {
       s32 x=leader->x.part.pixel/16, z=leader->z.part.pixel/16;
-      /* Round187 extended the exterior north by eight metatiles. Preserve
-       * valid saved positions, and move obsolete wall/exit positions to the
-       * new portal forecourt. The generated floor masks match map behavior 0;
-       * a regression test checks every cell against the installed map. */
-      static const unsigned long floor[36]={
-        0x00000000ul, 0x00000000ul, 0x00000000ul, 0x00000000ul,
-        0x00000100ul, 0x000007f0ul, 0x000007f8ul, 0x00000008ul,
-        0x00000008ul, 0x3800000cul, 0x7800031eul, 0x7c0007fcul,
-        0x7c0007f0ul, 0x1e000fc0ul, 0x1e000fc0ul, 0x1f001fc0ul,
-        0x03ffffc0ul, 0x03ffffe0ul, 0x03fffff0ul, 0x07fffff0ul,
-        0x0fffc780ul, 0x0f3fc000ul, 0x000e0000ul, 0x000e0000ul,
-        0x000e0000ul, 0x000e0000ul, 0x000e0000ul, 0x001fc200ul,
-        0x003ff700ul, 0x003fbf80ul, 0x003ffe00ul, 0x003f7f00ul,
-        0x003ffd00ul, 0x003fef00ul, 0x007fff00ul, 0x00000000ul,
-      };
-      if (x<0 || x>=32 || z<0 || z>=36 || !(floor[z]&(1ul<<x)))
+      /* The ground was laid afresh by the mountain: a save made on the old
+       * desert wakes before the door if it would stand in rock. */
+#include "observatory_exterior_floor.inc"
+      if (x<0 || x>=32 || z<0 || z>=36 || !(sObservatoryExteriorFloor[z]&(1ul<<x)))
         Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(296),PIXELS(264));
     }
   }

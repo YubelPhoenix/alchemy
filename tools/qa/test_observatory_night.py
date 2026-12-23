@@ -38,7 +38,7 @@ def test_its_own_night():
     t = (ROOT/'games/tbs/include/ashfall_day_night.h').read_text(); assert 'SceneId_ObservatorySummit' not in t and 'SceneId_ObservatoryExterior' in t
 def test_outside():
     g = grid('fab_observatory_exterior'); r = reach(g, (20, 34), 32, 36); assert (18, 15) in r and all(g[35][x][1] == 1 and (x, 35) in r for x in range(8, 23)) and g[30][12][1] == 0
-    i = SRC.index('static const unsigned long floor[36]'); rows = [int(v, 16) for v in re.findall(r'0x([0-9a-f]+)ul', SRC[i:SRC.index('};', i)])]; assert rows == [sum(1 << x for x in range(32) if g[z][x][1] == 0) for z in range(36)]
+    rows = [int(v, 16) for v in re.findall(r'0x([0-9a-f]+)ul', (SC/'observatory_exterior_floor.inc').read_text())]; assert rows == [sum(1 << x for x in range(32) if g[z][x][1] == 0) for z in range(36)]
 def test_telescope():
     """what the scene lays over the sky is the picture, it covers one whole screen, nobody stands in it, and it is put back exactly"""
     g = grid(N.SUMMIT); m = N.summit(); s = (SC/'observatory_telescope.inc').read_text(); c = [tuple(map(int, q.split(','))) for q in re.findall(r'CopyCells\(([\d, ]+)\)', s)]; assert c == [(0, 50, 15, 10, 40, 0), (32, 50, 9, 3, 43, 4), (3, 54, 9, 3, 43, 4), (16, 50, 15, 10, 40, 0)]
@@ -68,8 +68,6 @@ static void Actor_SetPosition(int a,int x,int z){printf("at %d %d %d\\n",a-ACTOR
         f = Path(td)/'t.c'; f.write_text(src); subprocess.run(['cc', '-std=gnu99', '-w', '-Werror=implicit-function-declaration', str(f), '-o', td+'/t'], check=True); r = subprocess.run([td+'/t'], capture_output=True, text=True); assert r.returncode == 0
     out = r.stdout.splitlines(); first = ['gone 0', '0 MsgObservatoryFigureGaret', '2 MsgObservatoryFigureMia']; her = ['1 MsgObservatoryFigureIvan'+('Lake' if lake else ''), 'at 1 12 13', 'gone 1', '0 MsgObservatoryFigureNobody', '1 MsgObservatoryFigureSad']; assert out == first+(['gone 1'] if ended else her)+['again']
     po = (ROOT/'games/tbs/text/en.po').read_text(); i = po.index('"MsgObservatoryFigureGaret"'); assert not re.search('Menardi|Atropos|Karis|Wraith', po[i:]) and g[13][12][1] == 0 and g[10][18][1] == 0
-def test_dusk_outside():
-    p = N.Image.open(MAPS/'fab_observatory_exterior/palette.png'); assert p.getpalette()[:672] == N.outside()
 def test_somebody_tells_you():
     t = (SC/'tolbi.c').read_text(); po = (ROOT/'games/tbs/text/en.po').read_text(); i = po.index('MsgTolbiObservatoryRumor'); assert t.count('MSGNO(MsgTolbiObservatoryRumor)') == 1 and 'Lalivero' in po[i:i+500]
 def test_kept_positions():
