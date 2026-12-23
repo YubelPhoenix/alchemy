@@ -318,3 +318,5 @@ The Compact believes its tests failed. They did not, and nobody below knows. The
 Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working." / Isaac: "Where?"
 
 **Decided with it:** Sarah and the salt-fog ambush by the Woman in Ash (old plan, master architecture M1) are left out, so that the story stays with Bleakwatch's people and Vaelen. The boat is already the player's, so it is no longer a reward.
+- **Overworld, draft 1:** "Under the Pale Moon" (`tools/music/compose_nereth.py`, `overworld`), 40 bars, 1:42, recorded from the game's own sound engine. Not in the game: waiting for the author to hear it. THE TUNE is A D E F, E, down a tritone to B flat.
+- Found on the way: every place in Varethia plays Weyard's "town in trouble" (song 2) today. New songs go in through `gScene_MusicRules` (`scene_rules.s`); the world below shares area 2 with the surface map, so it needs `scene_music` rows of its own.
