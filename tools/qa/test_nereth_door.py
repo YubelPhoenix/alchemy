@@ -31,8 +31,10 @@ def test_the_way_through():
     assert 'Event_SetExitRequestFar(TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD)' in I and re.search(r'FROM_LOWER_WORLD, CONDITION_ALWAYS, 124, 0, 256', T)
     s = fn(T, 's32 TunnelRuins_Initialize(void) {'); assert s.index('NerethDoor_Enter') < s.index('FLAG_VENUS_LIGHTHOUSE_FIRST_PATH') < s.index('NerethDoor_OnArrival')
     assert 'Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, 808, 448)' in fn(T, 'static void TunnelRuins_LeaveOldDoor(void) {')
-def test_she_is_as_tall_as_menardi():
-    p = (R/'src/battle/battle/placement.c').read_text(); k = int(re.search(r'case ENEMY_RIFT_MYSTERY_LEADER:\n    actor->scale = (0x\w+);', p)[1], 16)/65536; assert abs(50*k-54*0xe666/65536) < .5
+def test_her_size_in_battle():
+    p = (R/'src/battle/battle/placement.c').read_text(); size = lambda c: int(re.search(r'case %s:\n    actor->scale = (0x\w+);' % c, p)[1], 16)/65536
+    assert 0.97 < size('ENEMY_ID_FIRST \\+ ENEMY_ROW_MYSTERY_CAMPAIGN') < 1.15 and abs(size('ENEMY_RIFT_MYSTERY_LEADER')-1.15) < .01
+    assert p.count('ENEMY_RIFT_MYSTERY_LEADER') == 2      # beside Heart, not behind her
 def test_tobin_is_in_one_place():
     assert 'if (Door_TobinIsHome()) GameFlag_ClearFar(FLAG_TOBIN_IN_VEYLAN);' in I and 'IF_FLAG_SET(FLAG_TOBIN_IN_VEYLAN), MOVEMENT_TYPE_STAND, PIXELS(184)' in N
 def test_a_portrait_leaves_with_its_line():
