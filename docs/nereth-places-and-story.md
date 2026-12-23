@@ -156,6 +156,15 @@ art: its size in `placement.c`, its x in `BattlePlacement_LayoutEnemies`, and it
 own size (mount 1.75, rider 1.0), the rider seated with one leg behind the mount and the weapon in front. Draft: `battleforge/creatures/rider.py`, art only. OPEN, for the
 author: whether the rider is Karst herself, and if so how she comes to be in Nereth.
 
-**A recolour is not a new enemy (the author, 23 December 2026: "just palette swapping is boring").** Nereth's enemies get their own silhouette, pose and gear: modelled from
-nothing (`battleforge/creatures/creature.c`, which gives front, rear and every pose from one model) or paired as two whole creatures (riders). Recolours of Lost Age monsters are
-at most filler. Drafts, art only: Tomb King (a carved king risen from his own tomb, roof crystal through his shoulder), Moon Moth, Roofshard, Lampkeeper, Groundmaw.
+**A recolour is not a new enemy (the author, 23 December 2026: "just palette swapping is boring").** (Creatures modelled from nothing were tried and turned down the same day: they look too strange beside the game's own sprites.)
+
+**How Nereth's enemies are made (the author, 23 December 2026).** Always a real battle sprite, all its frames kept, changed enough to be somebody else: new colours AND a new
+weapon, horns or gear, a new name, its own moves. People and beasts alike. The first, and the measure: Karst with yellow hair, all in black, a sword for her scythe ("this looks
+cool", "this is what I want you to do"). Tools: `battleforge/creatures/swordswoman.py`, `beasts.py`. In the game: Dusk Wolf, Horn Raptor, Wyvern, Little Death, Headsman (the
+Lost Age beastman, black-furred, with the crown's axe), Soul Army, Crown Armor; the Royal Sentinel is now The Lost Age's Sentinel. All grow with the party (`Nereth_MatchParty`).
+**Veyra**, the swordswoman, is finished as a fight but no scene starts her. OPEN, for the author: her name, who she is, and where she stands.
+
+**Every Nereth enemy has moves of its own (the author, 23 December 2026: "make sure they have move sets").** Nineteen named moves, abilities 540 to 558, on the game's own
+attack animations. Veyra: Moon Cut, Silencing Cut (may seal Psynergy), Crescent Sweep, Last Light after a round of waiting. Headsman: Verdict lowers one person's Defense,
+Execution follows next turn, so the marked one should defend. Horn Raptor: Gore, Ember Rush. Dusk Wolf: Dusk Howl, Pack Bite. Wyvern: Roof Dive, Pale Breath. Little Death:
+Grave Whisper, Snuff Out. Soul Army: Shield Line, Long Spear. Crown Armor: defends, then Empty Blow. Royal Sentinel: Royal Decree, Tomb Gate. All seen working in battle.

@@ -76,4 +76,13 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_TlaSkullMageSprites, 508
 	.2byte ResourceId_WiseOneSprites, 512
 	.2byte ResourceId_JezeraSprites, 518
+	.2byte ResourceId_TlaWolfSprites, 519
+	.2byte ResourceId_TlaWyvernSprites, 520
+	.2byte ResourceId_TlaLittleDeathSprites, 521
+	.2byte ResourceId_TlaSoulArmySprites, 522
+	.2byte ResourceId_TlaCrownArmorSprites, 523
+	.2byte ResourceId_TlaSentinelSprites, 524
+	.2byte ResourceId_SwordswomanSprites, 525
+	.2byte ResourceId_HeadsmanSprites, 526
+	.2byte ResourceId_HornRaptorSprites, 527
 	.2byte 0, 0

@@ -113,6 +113,58 @@ static void Captain_MatchParty(struct Unit *unit) {
   unit->hpMax = hp;
 }
 
+/// Nereth's enemies grow with the party and are never weaker than their row.
+/// Percent of an ordinary one (about three blows to fell, and a blow worth
+/// three eighths of an average member's HP): HP, Attack, Defense, Agility.
+static const u16 sNerethShare[][4] = {
+    {105, 104, 90, 120},  // Dusk Wolf
+    {230, 116, 114, 105}, // Wyvern
+    {95, 100, 95, 130},   // Little Death
+    {120, 108, 112, 90}, // Soul Army
+    {165, 116, 138, 70}, // Crown Armor
+    {800, 112, 106, 125}, // Veyra
+    {160, 112, 106, 95}, // Headsman
+    {105, 102, 92, 125}, // Horn Raptor
+    {1100, 98, 118, 94}, // the Sepulcher's Royal Sentinel
+};
+
+static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
+  s32 count = Party_CountMembers();
+  s32 i, hp = 0, def = 0, atk = 0, agi = 0, level = 0, value;
+
+  if (count <= 0)
+    return;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_Get(gSaveBlock.party[i]);
+
+    hp += member->hpMax;
+    def += member->def;
+    atk += member->atk;
+    agi += member->agi;
+    level += member->level;
+  }
+  level /= count;
+  if (level > unit->level)
+    unit->level = level;
+  value = (def + hp * 3 / 8) / count * share[1] / 100;
+  if (value > unit->baseAttack)
+    unit->baseAttack = value > 999 ? 999 : value;
+  value = atk * 9 / 20 / count * share[2] / 100;
+  if (value > unit->baseDefense)
+    unit->baseDefense = value > 999 ? 999 : value;
+  value = agi * 4 / 5 / count * share[3] / 100;
+  if (value > unit->baseAgility)
+    unit->baseAgility = value > 999 ? 999 : value;
+  value = atk / count * 13 / 10 * share[0] / 100;
+  if (value > 9999)
+    value = 9999;
+  if (value > unit->baseHp) {
+    unit->baseHp = value;
+    unit->hp = value;
+    unit->hpMax = value;
+  }
+}
+
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   struct Unit *unit;
   const struct EnemyDefinition *enemy;
@@ -168,6 +220,10 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   }
   if (index == ENEMY_ROW_GAOL_CAPTAIN)
     Captain_MatchParty(unit);
+  if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR)
+    Nereth_MatchParty(unit, sNerethShare[index - ENEMY_ROW_NERETH_WOLF]);
+  if (index == ENEMY_ROW_ROYAL_SENTINEL)
+    Nereth_MatchParty(unit, sNerethShare[8]);
   unit->baseHpRegen = enemy->hpRegen;
   unit->basePpRegen = enemy->ppRegen;
   // The "???" commander's name is its own message: row 0's is Ash Jenna's.
@@ -189,6 +245,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_NYTHERA_SENTINEL ? 122 + MsgEnemyName
                            : index == ENEMY_ROW_JEZERA ? MsgEnemyJezera
                            : index == ENEMY_ROW_GAOL_CAPTAIN ? MsgEnemyGaolCaptain
+                           : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF
                            : index == ENEMY_ROW_WISE_ONE ? MsgEnemyWiseOnePrologue
                            : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName
                            : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName

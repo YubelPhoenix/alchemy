@@ -860,23 +860,23 @@ const struct EncounterZone gEncounterZones[] = {
     // 132: Nereth's open ground. Met rarely: the roads below are lonely, not busy.
     {
         .rate = 70,
-        .level = 27,
-        .enemies = {343, 340, 339, 330},
-        .weights = {4, 4, 2, 3},
+        .level = 28,
+        .enemies = {FORMATION_NERETH_WOLVES, FORMATION_NERETH_RAPTORS, FORMATION_NERETH_WYVERN, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_HEADSMAN_PACK},
+        .weights = {4, 4, 3, 2, 1},
     },
     // 133: Hollow Crown, beyond the sealed arch: the dead, and what sits on tombs.
     {
         .rate = 48,
         .level = 28,
-        .enemies = {329, 340, 414, 331},
-        .weights = {4, 4, 3, 3},
+        .enemies = {FORMATION_NERETH_SOUL_ARMY, FORMATION_NERETH_HEADSMAN, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_ARMOR_HAUNTED},
+        .weights = {4, 3, 2, 2},
     },
     // 134: Sepulcher of Kings: the stone that guards the first kings.
     {
         .rate = 48,
         .level = 29,
-        .enemies = {342, 415, 414, 343},
-        .weights = {3, 4, 3, 2},
+        .enemies = {FORMATION_NERETH_SOUL_ARMY, FORMATION_NERETH_ARMOR_ESCORT, FORMATION_NERETH_ARMOR_HAUNTED},
+        .weights = {4, 4, 3},
     },
 };
 // clang-format on

@@ -6,16 +6,24 @@ SRC = Path(__file__).resolve().parents[2] / 'games/tbs/src'
 ZONES = re.findall(r'\n    \{(0\}|\n.*?\n    \}),', (SRC / 'overworld/encounter_zones.c').read_text().split('gEncounterZones[] = {')[1], re.S)
 
 
-def zone(n):
-    b = ZONES[n]
-    return int(re.search(r'\.level = (\d+)', b)[1]), [int(v) for v in re.search(r'\.enemies = \{([^}]*)\}', b)[1].split(',')]
-
-
-def test_the_zones_are_where_the_code_looks():
+def test_nereth_meets_only_its_own_monsters():
     assert 'FORMATION_GAOL_CAPTAIN' in ZONES[131] and len(ZONES) == 135
     for n in (132, 133, 134):
-        level, groups = zone(n)
-        assert 27 <= level <= 30 and all(329 <= g <= 343 or g in (414, 415) for g in groups), (n, groups)
+        assert int(re.search(r'\.level = (\d+)', ZONES[n])[1]) >= 28
+        groups = re.search(r'\.enemies = \{([^}]*)\}', ZONES[n])[1].split(', ')
+        assert groups and all(g.startswith('FORMATION_NERETH_') for g in groups), (n, groups)
+
+
+def test_every_nereth_enemy_is_complete():
+    """Row, art, name and its share of the party's strength; one missing shows a nameless or weightless enemy."""
+    rows = {n: int(v) for n, v in re.findall(r'#define ENEMY_ROW_(NERETH_\w+|SWORDSWOMAN) (\d+)', (SRC.parent / 'include/heart_campaign.h').read_text())}
+    assert sorted(rows.values()) == list(range(195, 203))
+    names = re.findall(r'msgctxt "MsgEnemy(?:Nereth\w+|Swordswoman)"\nmsgid "(\d+)"\nmsgstr "(.*)"', (SRC.parent / 'text/en.po').read_text())
+    assert [int(i) for i, _ in names] == list(range(14658, 14666)) and all(len(n) <= 12 for _, n in names)
+    shares = re.search(r'sNerethShare\[\]\[4\] = \{(.*?)\n\};', (SRC / 'game/game/party.c').read_text(), re.S)[1]
+    assert shares.count('// ') == 9 and 'sNerethShare[8]' in (SRC / 'game/game/party.c').read_text()
+    cache = (SRC / 'system/resource/animdata.s').read_text()
+    assert all(f', {n}\n' in cache for n in range(519, 528))
 
 
 def test_the_rules():
@@ -42,3 +50,17 @@ def test_the_open_ground_has_nereths_own_sky():
 def test_no_sun_shade_in_nereth():
     capital = (SRC / 'scene/capital_regional_profiles.inc').read_text()
     assert 'Canopy' not in capital and 'Smoke' not in capital
+
+
+def test_nereth_moves_are_whole():
+    """Each new move needs its number, its record, its animation and its name, all in the same order."""
+    ids = (SRC.parent / 'include/ability_ids.h').read_text()
+    first, last = 0x21c, 0x21c + 18
+    assert f'ABILITY_VEYRA_MOON_CUT = {first:#x}' in ids and f'ABILITY_SENTINEL_TOMB_GATE = {last:#x}' in ids
+    table = (SRC / 'game/abilities.c').read_text().split('[] = {', 1)[1]
+    assert len(re.findall(r'\n    \{', table)) == last + 1
+    names = re.findall(r'msgctxt "MsgBelowMove\w+"\nmsgid "(\d+)"\nmsgstr "(.*)"', (SRC.parent / 'text/en.po').read_text())
+    assert [int(i) for i, _ in names] == list(range(14666, 14685))
+    records = re.findall(r'\n    // ([\w ]+)\. (?:Veyra|Headsman|Horn Raptor|Dusk Wolf|Wyvern|Little Death|Soul Army|Crown Armor|Royal Sentinel)\b', table)
+    staged = re.findall(r'// ([\w ]+), as ', (SRC / 'battle/ability_staging.c').read_text())[-19:]
+    assert [n for _, n in names] == records == staged

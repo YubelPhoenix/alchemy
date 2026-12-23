@@ -1836,6 +1836,59 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
+    // 432 to 437: Nereth
+    [FORMATION_NERETH_WOLVES] = {
+        .memberIds = {ENEMY_ROW_NERETH_WOLF},
+        .minimumCounts = {3},
+        .maximumCounts = {4},
+    },
+    [FORMATION_NERETH_WYVERN] = {
+        .memberIds = {ENEMY_ROW_NERETH_WYVERN},
+        .minimumCounts = {1},
+        .maximumCounts = {2},
+    },
+    [FORMATION_NERETH_LITTLE_DEATHS] = {
+        .memberIds = {ENEMY_ROW_NERETH_LITTLE_DEATH},
+        .minimumCounts = {3},
+        .maximumCounts = {3},
+    },
+    [FORMATION_NERETH_SOUL_ARMY] = {
+        .memberIds = {ENEMY_ROW_NERETH_SOUL_ARMY},
+        .minimumCounts = {3},
+        .maximumCounts = {3},
+    },
+    [FORMATION_NERETH_ARMOR_ESCORT] = {
+        .memberIds = {ENEMY_ROW_NERETH_CROWN_ARMOR, ENEMY_ROW_NERETH_SOUL_ARMY},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 2},
+    },
+    [FORMATION_NERETH_ARMOR_HAUNTED] = {
+        .memberIds = {ENEMY_ROW_NERETH_CROWN_ARMOR, ENEMY_ROW_NERETH_LITTLE_DEATH},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 2},
+    },
+    // 438: Veyra, not started by any scene yet.
+    [FORMATION_SWORDSWOMAN] = {
+        .memberIds = {ENEMY_ROW_SWORDSWOMAN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 439 to 441: Nereth again
+    [FORMATION_NERETH_RAPTORS] = {
+        .memberIds = {ENEMY_ROW_NERETH_RAPTOR},
+        .minimumCounts = {2},
+        .maximumCounts = {3},
+    },
+    [FORMATION_NERETH_HEADSMAN] = {
+        .memberIds = {ENEMY_ROW_NERETH_HEADSMAN, ENEMY_ROW_NERETH_SOUL_ARMY},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 2},
+    },
+    [FORMATION_NERETH_HEADSMAN_PACK] = {
+        .memberIds = {ENEMY_ROW_NERETH_HEADSMAN, ENEMY_ROW_NERETH_WOLF},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

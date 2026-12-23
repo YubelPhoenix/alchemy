@@ -1071,5 +1071,24 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_AJA_TORNADO_SLASHER, // Aja diagnostic candidate
     BATTLE_ANIM_AJA_WIND_ARC, // Aja Wind Arc: scoped sword trial
     BATTLE_ANIM_AJA_FLARE_COMBO, // Aja diagnostic candidate
+    BATTLE_ANIM_SWIFT_STRIKE, // Moon Cut, as Swift Strike
+    BATTLE_ANIM_QUICK_STRIKE, // Silencing Cut, as Piercing Thrust
+    0x82 | ANIM_BY_ID_RANGE, // Crescent Sweep, as Sweeping Arc
+    BATTLE_ANIM_DEATH_PLUNGE, // Last Light, as Vaulting Strike
+    BATTLE_ANIM_HELM_SPLITTER, // Verdict, as Disarm
+    ANIM_ID_SEVERE_BLOW | ANIM_BY_ID_RANGE, // Execution, as Severe Blow
+    BATTLE_ANIM_HEADBUTT, // Gore, as Headbutt
+    BATTLE_ANIM_MAD_DASH, // Ember Rush, as Mad Dash
+    BATTLE_ANIM_WICKED_HOWL, // Dusk Howl, as Wicked Howl
+    BATTLE_ANIM_DOUBLE_FANG, // Pack Bite, as Double Fang
+    BATTLE_ANIM_FLYING_ATTACK, // Roof Dive, as Flying Attack
+    BATTLE_ANIM_ICE_BLESSING | ANIM_VIEW_REVERSED, // Pale Breath, as Ice Blessing
+    BATTLE_ANIM_HAUNTING, // Grave Whisper, as Haunting
+    BATTLE_ANIM_DRAIN_FANG, // Snuff Out, as Drain Fang
+    BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Shield Line, as Protect
+    BATTLE_ANIM_BONE_CHARGE, // Long Spear, as Bone Charge
+    BATTLE_ANIM_BRUTE_FORCE, // Empty Blow, as Brute Force
+    BATTLE_ANIM_WEAKEN | (1 << ANIM_VARIANT_SHIFT), // Royal Decree, as Enfeeble
+    BATTLE_ANIM_QUAKE | (2 << ANIM_VARIANT_SHIFT), // Tomb Gate, as Quake Sphere
 };
 // clang-format on

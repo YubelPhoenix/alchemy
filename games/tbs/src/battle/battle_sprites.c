@@ -1162,11 +1162,13 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 1,
         .effectHeight = 42,
     },
-    // Enemy id 199: Royal Sentinel; existing native stone golem artwork.
+    // Enemy id 199: Royal Sentinel, Lost Age's own Sentinel, TLA art and presentation.
     {
-        .animation = 403,
-        .palette = 0,
-        .defeatSound = 1,
+        .animation = 524,
+        .attackAnim = 1,
+        .attackHop = 7,
+        .heavyImpact = 1,
+        .defeatSound = 2,
     },
     // Enemy id 200: Jezera unveiled, the author-approved R594 battle art.
     {
@@ -1187,6 +1189,63 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .animation = 485,
         .palette = 6, // SPRITE_COLOR_GREY
         .attackHop = 5,
+        .defeatSound = 1,
+    },
+    // Enemy id 203: Dusk Wolf, a Lost Age monster reworked for Nereth (creatures/five.py).
+    {
+        .animation = 519,
+        .attackAnim = 1,
+        .attackHop = 4,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 204: Wyvern, a Lost Age monster reworked for Nereth (creatures/five.py).
+    {
+        .animation = 520,
+        .attackAnim = 1,
+        .attackHop = 6,
+        .defeatSound = 2,
+    },
+    // Enemy id 205: Little Death, a Lost Age monster reworked for Nereth (creatures/five.py).
+    {
+        .animation = 521,
+        .attackAnim = 1,
+        .attackHop = 5,
+        .defeatSound = 1,
+    },
+    // Enemy id 206: Soul Army, a Lost Age monster reworked for Nereth (creatures/five.py).
+    {
+        .animation = 522,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 207: Crown Armor, a Lost Age monster reworked for Nereth (creatures/five.py).
+    {
+        .animation = 523,
+        .attackAnim = 1,
+        .attackHop = 5,
+        .heavyImpact = 1,
+        .defeatSound = 2,
+    },
+    // Enemy id 208: Veyra. Karst's own animation, repainted and given a sword (battleforge/creatures/swordswoman.py).
+    {
+        .animation = 525,
+        .attackAnim = 5,
+        .defeatSound = 4, // a woman's fall
+    },
+    // Enemy id 209: Headsman. The Lost Age beastman's animation, repainted and given an axe (creatures/beasts.py).
+    {
+        .animation = 526,
+        .attackAnim = 2,
+        .attackHop = 4,
+        .defeatSound = 1,
+    },
+    // Enemy id 210: Horn Raptor. The Lost Age raptor's animation, repainted and given horns (creatures/beasts.py).
+    {
+        .animation = 527,
+        .attackAnim = 1,
+        .attackHop = 7,
         .defeatSound = 1,
     },
 };

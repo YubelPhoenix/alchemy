@@ -617,6 +617,11 @@ s32 Message_Decode(s32 script, s32 clear) {
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
                                 name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_VEYRA_MOON_CUT &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgBelowMoveName +
+                                    (argument - ABILITY_VEYRA_MOON_CUT),
+                                name, MESSAGE_NAME_HALFWORDS);
             else
               Message_DecodeRaw(argument + MsgAbilityName, name,
                                 MESSAGE_NAME_HALFWORDS);
@@ -1103,6 +1108,11 @@ s32 Message_Decode(s32 script, s32 clear) {
                      argument <= ABILITY_AJA_FLARE_COMBO)
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
+                                name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_VEYRA_MOON_CUT &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgBelowMoveName +
+                                    (argument - ABILITY_VEYRA_MOON_CUT),
                                 name, MESSAGE_NAME_HALFWORDS);
             else
               Message_DecodeRaw(argument + MsgAbilityName, name,

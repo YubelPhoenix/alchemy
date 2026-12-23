@@ -74939,3 +74939,111 @@ msgstr "Sacks of seed, right up to\nthe ceiling.{end_wait}"
 msgctxt "MsgEldermereCellar"
 msgid "14657"
 msgstr "An old bell, wrapped in a\nblanket.{end_wait}"
+
+msgctxt "MsgEnemyNerethWolf"
+msgid "14658"
+msgstr "Dusk Wolf"
+
+msgctxt "MsgEnemyNerethWyvern"
+msgid "14659"
+msgstr "Wyvern"
+
+msgctxt "MsgEnemyNerethLittleDeath"
+msgid "14660"
+msgstr "Little Death"
+
+msgctxt "MsgEnemyNerethSoulArmy"
+msgid "14661"
+msgstr "Soul Army"
+
+msgctxt "MsgEnemyNerethCrownArmor"
+msgid "14662"
+msgstr "Crown Armor"
+
+msgctxt "MsgEnemySwordswoman"
+msgid "14663"
+msgstr "Veyra"
+
+msgctxt "MsgEnemyNerethHeadsman"
+msgid "14664"
+msgstr "Headsman"
+
+msgctxt "MsgEnemyNerethRaptor"
+msgid "14665"
+msgstr "Horn Raptor"
+
+msgctxt "MsgBelowMoveName"
+msgid "14666"
+msgstr "Moon Cut"
+
+msgctxt "MsgBelowMoveVeyraSilence"
+msgid "14667"
+msgstr "Silencing Cut"
+
+msgctxt "MsgBelowMoveVeyraCrescent"
+msgid "14668"
+msgstr "Crescent Sweep"
+
+msgctxt "MsgBelowMoveVeyraLastLight"
+msgid "14669"
+msgstr "Last Light"
+
+msgctxt "MsgBelowMoveHeadsmanVerdict"
+msgid "14670"
+msgstr "Verdict"
+
+msgctxt "MsgBelowMoveHeadsmanExecution"
+msgid "14671"
+msgstr "Execution"
+
+msgctxt "MsgBelowMoveRaptorGore"
+msgid "14672"
+msgstr "Gore"
+
+msgctxt "MsgBelowMoveRaptorEmberRush"
+msgid "14673"
+msgstr "Ember Rush"
+
+msgctxt "MsgBelowMoveWolfDuskHowl"
+msgid "14674"
+msgstr "Dusk Howl"
+
+msgctxt "MsgBelowMoveWolfPackBite"
+msgid "14675"
+msgstr "Pack Bite"
+
+msgctxt "MsgBelowMoveWyvernRoofDive"
+msgid "14676"
+msgstr "Roof Dive"
+
+msgctxt "MsgBelowMoveWyvernPaleBreath"
+msgid "14677"
+msgstr "Pale Breath"
+
+msgctxt "MsgBelowMoveDeathGraveWhisper"
+msgid "14678"
+msgstr "Grave Whisper"
+
+msgctxt "MsgBelowMoveDeathSnuff"
+msgid "14679"
+msgstr "Snuff Out"
+
+msgctxt "MsgBelowMoveArmyShieldLine"
+msgid "14680"
+msgstr "Shield Line"
+
+msgctxt "MsgBelowMoveArmyLongSpear"
+msgid "14681"
+msgstr "Long Spear"
+
+msgctxt "MsgBelowMoveArmorEmptyBlow"
+msgid "14682"
+msgstr "Empty Blow"
+
+msgctxt "MsgBelowMoveSentinelDecree"
+msgid "14683"
+msgstr "Royal Decree"
+
+msgctxt "MsgBelowMoveSentinelTombGate"
+msgid "14684"
+msgstr "Tomb Gate"

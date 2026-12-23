@@ -91,5 +91,27 @@
  * His figures are matched to the party when the battle is set up. */
 #define ENEMY_ROW_GAOL_CAPTAIN 194
 #define FORMATION_GAOL_CAPTAIN 431
-#define ENEMY_ROW_LAST ENEMY_ROW_GAOL_CAPTAIN
+/* Nereth's own monsters: Lost Age creatures this game never showed, matched to
+ * the party when the battle is set up (party.c). */
+#define ENEMY_ROW_NERETH_WOLF 195
+#define ENEMY_ROW_NERETH_WYVERN 196
+#define ENEMY_ROW_NERETH_LITTLE_DEATH 197
+#define ENEMY_ROW_NERETH_SOUL_ARMY 198
+#define ENEMY_ROW_NERETH_CROWN_ARMOR 199
+#define FORMATION_NERETH_WOLVES 432
+#define FORMATION_NERETH_WYVERN 433
+#define FORMATION_NERETH_LITTLE_DEATHS 434
+#define FORMATION_NERETH_SOUL_ARMY 435
+#define FORMATION_NERETH_ARMOR_ESCORT 436
+#define FORMATION_NERETH_ARMOR_HAUNTED 437
+/* A swordswoman of Nereth (the author, 23 December 2026). Art and fight only:
+ * no scene starts it until the author has settled who she is. */
+#define ENEMY_ROW_SWORDSWOMAN 200
+#define FORMATION_SWORDSWOMAN 438
+#define ENEMY_ROW_NERETH_HEADSMAN 201
+#define ENEMY_ROW_NERETH_RAPTOR 202
+#define FORMATION_NERETH_RAPTORS 439
+#define FORMATION_NERETH_HEADSMAN 440
+#define FORMATION_NERETH_HEADSMAN_PACK 441
+#define ENEMY_ROW_LAST ENEMY_ROW_NERETH_RAPTOR
 #endif

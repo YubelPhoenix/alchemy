@@ -734,6 +734,15 @@ Resource_DirectoryTable:
 	resource Field_FabCabinRooms_TilesC, Field_FabCabinRooms_TilesC
 	resource Field_FabCabinRooms_TilesD, Field_FabCabinRooms_TilesD
 	resource NerethGroundBackdrop, Battle_NerethGroundBackdrop
+	resource TlaWolfSprites, Monster_TlaWolfSprites
+	resource TlaWyvernSprites, Monster_TlaWyvernSprites
+	resource TlaLittleDeathSprites, Monster_TlaLittleDeathSprites
+	resource TlaSoulArmySprites, Monster_TlaSoulArmySprites
+	resource TlaCrownArmorSprites, Monster_TlaCrownArmorSprites
+	resource TlaSentinelSprites, Monster_TlaSentinelSprites
+	resource SwordswomanSprites, Monster_SwordswomanSprites
+	resource HeadsmanSprites, Monster_HeadsmanSprites
+	resource HornRaptorSprites, Monster_HornRaptorSprites
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

@@ -19,3 +19,42 @@ Monster_TlaSkullMageSprites:
 	.global Monster_WiseOneSprites
 Monster_WiseOneSprites:
 	.incbin "games/tbs/src/graphics/monster/wise_one.frames.lz"
+	.balign 4, 0
+	.global Monster_TlaWolfSprites
+Monster_TlaWolfSprites:
+	.incbin "games/tbs/src/graphics/monster/dusk_wolf.frames.lz"
+	.balign 4, 0
+	.global Monster_TlaWyvernSprites
+Monster_TlaWyvernSprites:
+	.incbin "games/tbs/src/graphics/monster/nereth_wyvern.frames.lz"
+	.balign 4, 0
+	.global Monster_TlaLittleDeathSprites
+Monster_TlaLittleDeathSprites:
+	.incbin "games/tbs/src/graphics/monster/little_death.frames.lz"
+	.balign 4, 0
+	.global Monster_TlaSoulArmySprites
+Monster_TlaSoulArmySprites:
+	.incbin "games/tbs/src/graphics/monster/soul_army.frames.lz"
+	.balign 4, 0
+	.global Monster_TlaCrownArmorSprites
+Monster_TlaCrownArmorSprites:
+	.incbin "games/tbs/src/graphics/monster/crown_armor.frames.lz"
+	.balign 4, 0
+	.global Monster_TlaSentinelSprites
+Monster_TlaSentinelSprites:
+	.incbin "games/tbs/src/graphics/monster/tla_green_knight.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SwordswomanSprites
+Monster_SwordswomanSprites:
+	.incbin "games/tbs/src/graphics/monster/swordswoman.frames.lz"
+
+	.balign 4, 0
+	.global Monster_HeadsmanSprites
+Monster_HeadsmanSprites:
+	.incbin "games/tbs/src/graphics/monster/headsman.frames.lz"
+
+	.balign 4, 0
+	.global Monster_HornRaptorSprites
+Monster_HornRaptorSprites:
+	.incbin "games/tbs/src/graphics/monster/horn_raptor.frames.lz"
