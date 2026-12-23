@@ -2198,6 +2198,431 @@
       "context": "message",
       "tsv": "...{pause_20_skippable}...{pause_20_skippable}...{pause_20_skippable}\\nPerhaps...{pause_20_skippable}...{pause_20_skippable}...{pause_20_skippable}{end_wait}",
       "effective": "...{pause_20_skippable}...{pause_20_skippable}...\\nPerhaps...{pause_20_skippable}{end_wait}"
+    },
+    "01858": {
+      "context": "message",
+      "tsv": "Cadet",
+      "effective": "Valeborn"
+    },
+    "01859": {
+      "context": "message",
+      "tsv": "Sentinel",
+      "effective": "Wayfarer"
+    },
+    "01860": {
+      "context": "message",
+      "tsv": "Bulwark",
+      "effective": "Stoneward"
+    },
+    "01861": {
+      "context": "message",
+      "tsv": "Warden",
+      "effective": "Sealkeeper"
+    },
+    "01862": {
+      "context": "message",
+      "tsv": "Earthlord",
+      "effective": "Pathfinder"
+    },
+    "01867": {
+      "context": "message",
+      "tsv": "Torchbearer",
+      "effective": "Kindler"
+    },
+    "01868": {
+      "context": "message",
+      "tsv": "Firebrand",
+      "effective": "Emberhand"
+    },
+    "01869": {
+      "context": "message",
+      "tsv": "Blazeknight",
+      "effective": "Torchward"
+    },
+    "01870": {
+      "context": "message",
+      "tsv": "Flamelord",
+      "effective": "Flamekeeper"
+    },
+    "01871": {
+      "context": "message",
+      "tsv": "Sunforged",
+      "effective": "Sunbringer"
+    },
+    "01877": {
+      "context": "message",
+      "tsv": "Windreader",
+      "effective": "Listener"
+    },
+    "01878": {
+      "context": "message",
+      "tsv": "Gale Mage",
+      "effective": "Windreader"
+    },
+    "01879": {
+      "context": "message",
+      "tsv": "Stormcaller",
+      "effective": "Mindseer"
+    },
+    "01880": {
+      "context": "message",
+      "tsv": "Tempest",
+      "effective": "Stormcaller"
+    },
+    "01881": {
+      "context": "message",
+      "tsv": "Skylord",
+      "effective": "Skyseer"
+    },
+    "01887": {
+      "context": "message",
+      "tsv": "Tidereader",
+      "effective": "Healer"
+    },
+    "01888": {
+      "context": "message",
+      "tsv": "Mistscribe",
+      "effective": "Tidekeeper"
+    },
+    "01889": {
+      "context": "message",
+      "tsv": "Mender",
+      "effective": "Springward"
+    },
+    "01890": {
+      "context": "message",
+      "tsv": "Tidesaint",
+      "effective": "Lightmender"
+    },
+    "01891": {
+      "context": "message",
+      "tsv": "Seraph",
+      "effective": "Wellspring"
+    },
+    "01897": {
+      "context": "message",
+      "tsv": "Riverblade",
+      "effective": "Riverhand"
+    },
+    "01898": {
+      "context": "message",
+      "tsv": "Tidewall",
+      "effective": "Fordkeeper"
+    },
+    "01899": {
+      "context": "message",
+      "tsv": "Siltknight",
+      "effective": "Bridgeward"
+    },
+    "01900": {
+      "context": "message",
+      "tsv": "Floodguard",
+      "effective": "Harborward"
+    },
+    "01901": {
+      "context": "message",
+      "tsv": "Deepwarden",
+      "effective": "Lakewarden"
+    },
+    "01907": {
+      "context": "message",
+      "tsv": "Steamblade",
+      "effective": "Lampbearer"
+    },
+    "01908": {
+      "context": "message",
+      "tsv": "Mistguard",
+      "effective": "Lamplighter"
+    },
+    "01909": {
+      "context": "message",
+      "tsv": "Fogknight",
+      "effective": "Signalman"
+    },
+    "01910": {
+      "context": "message",
+      "tsv": "Lightbearer",
+      "effective": "Lightkeeper"
+    },
+    "01911": {
+      "context": "message",
+      "tsv": "Dawnbringer",
+      "effective": "Harborlight"
+    },
+    "01917": {
+      "context": "message",
+      "tsv": "Drakeknight",
+      "effective": "Companion"
+    },
+    "01919": {
+      "context": "message",
+      "tsv": "Dawnwarden",
+      "effective": "Shieldmate"
+    },
+    "01927": {
+      "context": "message",
+      "tsv": "Dustwalker",
+      "effective": "Scout"
+    },
+    "01928": {
+      "context": "message",
+      "tsv": "Mirage",
+      "effective": "Trailfinder"
+    },
+    "01929": {
+      "context": "message",
+      "tsv": "Sandbinder",
+      "effective": "Dunewalker"
+    },
+    "01930": {
+      "context": "message",
+      "tsv": "Stoneweaver",
+      "effective": "Cliffwalker"
+    },
+    "01931": {
+      "context": "message",
+      "tsv": "Dunelord",
+      "effective": "Farstrider"
+    },
+    "01937": {
+      "context": "message",
+      "tsv": "Cindling",
+      "effective": "Sparkhand"
+    },
+    "01938": {
+      "context": "message",
+      "tsv": "Smokeseer",
+      "effective": "Smokereader"
+    },
+    "01939": {
+      "context": "message",
+      "tsv": "Cinderwind",
+      "effective": "Firedancer"
+    },
+    "01940": {
+      "context": "message",
+      "tsv": "Pyrecaller",
+      "effective": "Suncatcher"
+    },
+    "01941": {
+      "context": "message",
+      "tsv": "Firestorm",
+      "effective": "Daystar"
+    },
+    "01947": {
+      "context": "message",
+      "tsv": "Nightblade",
+      "effective": "Pathmaker"
+    },
+    "01948": {
+      "context": "message",
+      "tsv": "Shadowstep",
+      "effective": "Waymaker"
+    },
+    "01949": {
+      "context": "message",
+      "tsv": "Duskmaster",
+      "effective": "Starfinder"
+    },
+    "01957": {
+      "context": "message",
+      "tsv": "Dowser",
+      "effective": "Gardener"
+    },
+    "01958": {
+      "context": "message",
+      "tsv": "Rootseer",
+      "effective": "Herbalist"
+    },
+    "01959": {
+      "context": "message",
+      "tsv": "Grovecaller",
+      "effective": "Rootspeaker"
+    },
+    "01960": {
+      "context": "message",
+      "tsv": "Oakdruid",
+      "effective": "Grovekeeper"
+    },
+    "01961": {
+      "context": "message",
+      "tsv": "Stoneoracle",
+      "effective": "Wellwarden"
+    },
+    "01967": {
+      "context": "message",
+      "tsv": "Dustseer",
+      "effective": "Shepherd"
+    },
+    "01968": {
+      "context": "message",
+      "tsv": "Shalemage",
+      "effective": "Fieldsinger"
+    },
+    "01969": {
+      "context": "message",
+      "tsv": "Stoneshaman",
+      "effective": "Stonereader"
+    },
+    "01970": {
+      "context": "message",
+      "tsv": "Mossdruid",
+      "effective": "Hillspeaker"
+    },
+    "01971": {
+      "context": "message",
+      "tsv": "Duskoracle",
+      "effective": "Landspeaker"
+    },
+    "01977": {
+      "context": "message",
+      "tsv": "Dreamwalker",
+      "effective": "Scholar"
+    },
+    "01978": {
+      "context": "message",
+      "tsv": "Nightmage",
+      "effective": "Archivist"
+    },
+    "01979": {
+      "context": "message",
+      "tsv": "Eclipsemage",
+      "effective": "Loremaster"
+    },
+    "01987": {
+      "context": "message",
+      "tsv": "Drifter",
+      "effective": "Warmhand"
+    },
+    "01988": {
+      "context": "message",
+      "tsv": "Rainwalker",
+      "effective": "Hearthward"
+    },
+    "01989": {
+      "context": "message",
+      "tsv": "Stillmonk",
+      "effective": "Comforter"
+    },
+    "01990": {
+      "context": "message",
+      "tsv": "Brinemonk",
+      "effective": "Lifemender"
+    },
+    "01991": {
+      "context": "message",
+      "tsv": "Depthsage",
+      "effective": "Lifekeeper"
+    },
+    "01997": {
+      "context": "message",
+      "tsv": "Kindler",
+      "effective": "Candleseer"
+    },
+    "01998": {
+      "context": "message",
+      "tsv": "Flamewalker",
+      "effective": "Emberseer"
+    },
+    "01999": {
+      "context": "message",
+      "tsv": "Hearthmonk",
+      "effective": "Lanternseer"
+    },
+    "02000": {
+      "context": "message",
+      "tsv": "Pyremonk",
+      "effective": "Flamesinger"
+    },
+    "02001": {
+      "context": "message",
+      "tsv": "Embersage",
+      "effective": "Starseer"
+    },
+    "02007": {
+      "context": "message",
+      "tsv": "Pathfinder",
+      "effective": "Minstrel"
+    },
+    "02009": {
+      "context": "message",
+      "tsv": "Spellbinder",
+      "effective": "Songkeeper"
+    },
+    "02017": {
+      "context": "message",
+      "tsv": "Brawler",
+      "effective": "Apprentice"
+    },
+    "02018": {
+      "context": "message",
+      "tsv": "Marauder",
+      "effective": "Smith"
+    },
+    "02019": {
+      "context": "message",
+      "tsv": "Wildborn",
+      "effective": "Forgehand"
+    },
+    "02020": {
+      "context": "message",
+      "tsv": "Ravager",
+      "effective": "Ironward"
+    },
+    "02021": {
+      "context": "message",
+      "tsv": "Berserker",
+      "effective": "Champion"
+    },
+    "02022": {
+      "context": "message",
+      "tsv": "Warlord",
+      "effective": "Hero"
+    },
+    "02027": {
+      "context": "message",
+      "tsv": "Swordsaint",
+      "effective": "Strider"
+    },
+    "02028": {
+      "context": "message",
+      "tsv": "Exileblade",
+      "effective": "Trailblazer"
+    },
+    "02037": {
+      "context": "message",
+      "tsv": "Recluse",
+      "effective": "Mistreader"
+    },
+    "02038": {
+      "context": "message",
+      "tsv": "Greyelder",
+      "effective": "Rainreader"
+    },
+    "02039": {
+      "context": "message",
+      "tsv": "Cloudscribe",
+      "effective": "Cloudkeeper"
+    },
+    "02040": {
+      "context": "message",
+      "tsv": "Fogsavant",
+      "effective": "Stormkeeper"
+    },
+    "02041": {
+      "context": "message",
+      "tsv": "Stormsage",
+      "effective": "Skymender"
+    },
+    "02047": {
+      "context": "message",
+      "tsv": "Dawnmage",
+      "effective": "Stargazer"
+    },
+    "02048": {
+      "context": "message",
+      "tsv": "Lumenmage",
+      "effective": "Starkeeper"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
