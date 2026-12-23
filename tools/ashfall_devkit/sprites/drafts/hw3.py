@@ -100,12 +100,15 @@ def turn(o,f,nb,x0,x1):
     if g in (3,4):
         h=o[:nb].copy(); o[nb-7:nb-1,x0:x1]=0; k=-1 if g==3 else 1
         o[nb-7:nb-1,x0:x1]=np.where(np.roll(h[nb-7:nb-1],k,1)[:,x0:x1]>0,np.roll(h[nb-7:nb-1],k,1)[:,x0:x1],h[nb-7:nb-1,x0:x1])
+def whole_head(o,f,nb):
+    """frames 9 and 12: hair, horn and cap turn with the face"""
+    if f//3 in (3,4) and f%3==0: o[:nb]=np.roll(o[:nb],-1 if f//3==3 else 1,1)
 def heart():
     out=np.zeros_like(GIRL)
     for f in range(FRAMES):
         o,nb=body_girl(f); d=f%3; head(o,f,nb,PK,EY,True)
         if d==0: turn(o,f,nb,12,16)
-        stamp(o,HORN[d],HC,{0:5,1:11,2:19}[d],nb-12+{0:1,1:3,2:1}[d]); boots(o,f,nb)
+        stamp(o,HORN[d],HC,{0:5,1:11,2:19}[d],nb-12+{0:1,1:3,2:1}[d]); whole_head(o,f,nb); boots(o,f,nb)
         if f//3==2: o[1:nb+1]=o[:nb].copy(); o[0]=0
         out[f]=o
     return out
@@ -146,7 +149,7 @@ def who():
                 Y=t-1+y; X=10+x
                 if ch!='.' and 0<=Y<32: o[Y,X]=C[ch]
         for y in range(0,max(0,t-1)): o[y]=0
-        boots(o,f,nb)
+        whole_head(o,f,nb); boots(o,f,nb)
         if f//3==2: o[1:nb+1]=o[:nb].copy(); o[0]=0
         out[f]=o
     return out
