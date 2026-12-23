@@ -645,7 +645,7 @@ s32 Goma_MeetDrivers(void) {
 void Goma_AfterTheFight(void) {
   Event_StartFar();
   Story_Place(O, 536, 296);
-  Story_Place(P, 578, 304);
+  Story_Place(P, 582, 296);
   Story_Place(Y, 598, 294);
   Event_StartScreenTransitionFar();
   Event_WaitTransitionFramesFar();

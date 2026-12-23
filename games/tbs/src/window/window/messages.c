@@ -688,6 +688,29 @@ static void Portrait_CloseResource(s32 resourceId) {
   }
 }
 
+/// Ashfall: the portrait is placed once, for a message's first page, and a
+/// narrower page after it used to leave the portrait hanging past the end of
+/// the window. Returns x, or the nearest x at which a window of this width
+/// still reaches the whole portrait. With no portrait or two, x is returned.
+s32 Portrait_KeepMessageUnder(s32 x, s32 width) {
+  struct WindowWork *state = WINDOW_WORK;
+  struct Window *window = state->windows;
+  struct Window *found = NULL;
+  s32 i;
+
+  for (i = 0; i != WINDOW_COUNT; i++, window++) {
+    if (window->sprites.head == NULL ||
+        (u8)window->sprites.head->kind != WINDOW_SPRITE_PORTRAIT)
+      continue;
+    if (found != NULL) return x;
+    found = window;
+  }
+  if (found == NULL || width < found->width) return x;
+  if (x > found->x) return found->x;
+  if (x + width < found->x + found->width) return found->x + found->width - width;
+  return x;
+}
+
 /// Closes the portrait window showing speaker entry, if one is open, at once.
 void Portrait_CloseWindow(u32 speaker) {
   s32 resourceId = Portrait_GetForSpeaker(speaker);

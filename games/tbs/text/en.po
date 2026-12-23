@@ -74904,7 +74904,7 @@ msgstr "She'd have followed the\nwrong girl for weeks.{end_wait}"
 
 msgctxt "MsgKalayFerry"
 msgid "14335"
-msgstr "I've asked after {actor_name:6} in\nevery village since Vault.{page_break}A woman saw a girl with\nred hair on the north\nroad. On her feet.{end_wait}"
+msgstr "I've asked after {actor_name:6} in\nevery village since Vault.{page_break}A woman on the road gave\nher water. She was on her\nfeet, and angry.{end_wait}"
 
 msgctxt "MsgKalayArguing"
 msgid "14336"
@@ -74912,7 +74912,7 @@ msgstr "She was telling a man\ntwice her size that\nhe'd be sorry.{end_wait}"
 
 msgctxt "MsgKalayHer"
 msgid "14337"
-msgstr "...That's her.\nThat's {actor_name:6}.{end_wait}"
+msgstr "That's {actor_name:6}, all right.\nShe's still fighting them.{end_wait}"
 
 msgctxt "MsgKalayThanks"
 msgid "14338"
@@ -74952,7 +74952,7 @@ msgstr "Oh, no. No, no, no.{page_break}{actor_name:3}! You read minds.\nRead the
 
 msgctxt "MsgTwinSame"
 msgid "14347"
-msgstr "I did. They're thinking the\nsame thing.{page_break}Please know me.{end_wait}"
+msgstr "I did. They're both scared\nwe'll pick the wrong one.{end_wait}"
 
 msgctxt "MsgTwinAsk"
 msgid "14348"
@@ -74984,19 +74984,19 @@ msgstr "{actor_name:1}. The one on the left.\nIs that our {actor_name:4}?{end_no
 
 msgctxt "MsgTwinHow"
 msgid "14355"
-msgstr "How? I had every word.{end_wait}"
+msgstr "How did you know?\nI had every word right.{end_wait}"
 
 msgctxt "MsgTwinHadThem"
 msgid "14356"
-msgstr "You did. She didn't.{end_wait}"
+msgstr "That's how. She didn't.{end_wait}"
 
 msgctxt "MsgTwinFoot"
 msgid "14357"
-msgstr "And she looked at my foot.{end_wait}"
+msgstr "And {actor_name:4} saw my foot.\nYou never even looked.{end_wait}"
 
 msgctxt "MsgTwinWatched"
 msgid "14358"
-msgstr "I've watched her for so\nlong.{page_break}I never once thought to\nwatch what she looks at.{end_wait}"
+msgstr "I watched her for so long.\nI thought I had all of her.{end_wait}"
 
 msgctxt "MsgTwinUnsure"
 msgid "14359"
@@ -75012,7 +75012,7 @@ msgstr "Thank you for not lying.{end_wait}"
 
 msgctxt "MsgTwinKnew"
 msgid "14362"
-msgstr "Thank you, {actor_name:1}.\nI knew you'd know me.{end_wait}"
+msgstr "Thank you, {actor_name:1}. I was so\nafraid you'd choose her.{end_wait}"
 
 msgctxt "MsgTwinBoot"
 msgid "14363"
@@ -75020,11 +75020,11 @@ msgstr "...{actor_name:2}. Keep that foot\nout of the sand.{end_wait}"
 
 msgctxt "MsgTwinWrong"
 msgid "14364"
-msgstr "{actor_name:1}. That's her.\nThat one. That's {actor_name:4}.{end_wait}"
+msgstr "{actor_name:1}, that's {actor_name:4}!\nWe got it wrong.{end_wait}"
 
 msgctxt "MsgTwinChose"
 msgid "14365"
-msgstr "You looked at us both, and\nyou chose me.{page_break}Do you know how long I've\nwanted someone to?{end_wait}"
+msgstr "You looked at us both, and\nyou chose me.{page_break}Nobody has ever chosen me.{end_wait}"
 
 msgctxt "MsgTwinAllRight"
 msgid "14366"
@@ -75036,7 +75036,7 @@ msgstr "No. It isn't.{end_wait}"
 
 msgctxt "MsgTwinBag"
 msgid "14368"
-msgstr "No. It isn't.{page_break}Carry my bag to Kalay.\nThen it will be.{end_wait}"
+msgstr "No. It isn't.{page_break}You can carry my bag until\nwe're out of this sand.{end_wait}"
 
 msgctxt "MsgTwinLaterWord"
 msgid "14369"
@@ -75044,7 +75044,7 @@ msgstr "I had every word right.\nIn the desert.{end_wait}"
 
 msgctxt "MsgTwinLaterKnew"
 msgid "14370"
-msgstr "That's how they knew.{end_wait}"
+msgstr "And you never saw that\n{actor_name:2} was hurt.{end_wait}"
 
 msgctxt "MsgTwinLaterChose"
 msgid "14371"
@@ -75052,4 +75052,4 @@ msgstr "He chose me once, {actor_name:4}.\nDid he ever tell you he\nwas sorry?{e
 
 msgctxt "MsgTwinLaterBag"
 msgid "14372"
-msgstr "He carried my bag all the\nway to Kalay.{page_break}I never had to ask twice.{end_wait}"
+msgstr "He carried my bag out of\nthat desert.{page_break}I never had to ask twice.{end_wait}"

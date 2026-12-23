@@ -427,6 +427,7 @@ void Message_Find(struct MessageReader *reader, s32 message);
 s32 Text_DecodeSymbolInC(struct MessageReader *reader);
 void Portrait_ClearSlots(void);
 s32 Portrait_GetForSpeaker(u32 value);
+s32 Portrait_KeepMessageUnder(s32 x, s32 width);
 struct Window *Portrait_OpenWindow(s32 speaker, s32 portraitOption, s32 x,
                                    s32 y);
 void Portrait_CloseWindow(u32 entry);
