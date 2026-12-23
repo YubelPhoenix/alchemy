@@ -3934,3 +3934,9 @@
 #define FLAG_WEIGH_LEDGER 0xc5d
 #define FLAG_WEIGH_OPEN 0xc5e
 #define FLAG_WEIGH_FREED 0xc5f
+/// Mirehaven: Tilly has told of the day they said no; Nan has given her letter;
+/// the old raker has read it; Nan has heard what he said.
+#define FLAG_MIRE_TILLY 0xc60
+#define FLAG_MIRE_LETTER 0xc61
+#define FLAG_MIRE_DELIVERED 0xc62
+#define FLAG_MIRE_NAN_TOLD 0xc63

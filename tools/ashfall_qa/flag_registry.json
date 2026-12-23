@@ -2341,6 +2341,26 @@
    "name": "FLAG_WEIGH_FREED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc60": {
+   "name": "FLAG_MIRE_TILLY",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc61": {
+   "name": "FLAG_MIRE_LETTER",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc62": {
+   "name": "FLAG_MIRE_DELIVERED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc63": {
+   "name": "FLAG_MIRE_NAN_TOLD",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

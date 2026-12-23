@@ -11,6 +11,7 @@
 enum { BLEAK_RAKER = ACTOR_FIRST_PLACED, BLEAK_RAKER_WOMAN, BLEAK_OLD_RAKER, BLEAK_WARDEN, BLEAK_WARDEN_AFTER };
 enum { BLEAK_CORVUS = ACTOR_FIRST_PLACED, BLEAK_MAUD, BLEAK_WEN, BLEAK_SELLER, BLEAK_INNKEEPER };
 
+static void Mire_GiveLetter(void); /* mirehaven.inc */
 static void Bleak_Say(s32 actor, s32 message) {
   Event_SetMessageId(message);
   Event_ShowMessageAndWait(actor, 0);
@@ -47,7 +48,9 @@ static void Bleak_TalkMaud(void) {
 static void Bleak_TalkOldRaker(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_OLD_RAKER, ACTOR_PARTY_LEADER, 4);
-  if (GameFlag_Get(FLAG_WEIGH_FREED)) Bleak_Say(BLEAK_OLD_RAKER, MsgWeighOldAfter);
+  if (GameFlag_Get(FLAG_MIRE_DELIVERED)) Bleak_Say(BLEAK_OLD_RAKER, MsgMireOldAfter);
+  else if (GameFlag_Get(FLAG_MIRE_LETTER)) Mire_GiveLetter();
+  else if (GameFlag_Get(FLAG_WEIGH_FREED)) Bleak_Say(BLEAK_OLD_RAKER, MsgWeighOldAfter);
   else if (GameFlag_Get(FLAG_BLEAK_SAME_HAND)) Bleak_Say(BLEAK_OLD_RAKER, MsgBleakOldAfter);
   else if (!GameFlag_Get(FLAG_BLEAK_LETTERS)) Bleak_Say(BLEAK_OLD_RAKER, MsgBleakOldRaker);
   else {
@@ -87,6 +90,14 @@ static void Bleak_ReadCorvus(void) {
   }
   Event_End();
 }
+/* A door that stays shut is stood on, and would ask again every frame: say it, and step back off it. */
+static void Bleak_TurnBack(s32 message) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  Bleak_Say(-1, message);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1));
+  Actor_WalkTo(ACTOR_PARTY_LEADER, leader->x.fixed >> 16, ((leader->z.fixed >> 16) & ~15) + 24);
+  Actor_WaitForMoveById(ACTOR_PARTY_LEADER);
+}
 /* The warden at the gate goes in with the others once the letters are known,
  * and stands by an open gate when it is over. */
 static void Bleak_Gate(void) {
@@ -94,7 +105,7 @@ static void Bleak_Gate(void) {
   if (GameFlag_Get(FLAG_BLEAK_KNOWN)) {
     if (!GameFlag_Get(FLAG_WEIGH_ENTERED)) Bleak_Say(-1, MsgWeighGateOpen);
     Event_SetExitRequest(6);
-  } else Bleak_Say(-1, MsgBleakGate);
+  } else Bleak_TurnBack(MsgBleakGate);
   Event_End();
 }
 static void Bleak_TalkSeller(void) {

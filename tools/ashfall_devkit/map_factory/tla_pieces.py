@@ -70,14 +70,18 @@ class Canvas:
                 self.event[Z, X] = e if e in (242, 243, 244, 245, 255) else 0
 
 
-def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None):
-    """Write the canvas as a map with its own art. `sea` is (Source, layer) for the ground under everything."""
+def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, split=False):
+    """Write the canvas as a map with its own art. `sea` is (Source, layer) for the ground under everything.
+
+    With `split` the second layer's tiles are its own, laid from the far end of the three sheets: half as many again fit."""
     out = MAPS / folder
     out.mkdir(exist_ok=True)
     sheet = np.zeros((1024 + 512, 64), np.uint8)                      # tiles 512 to 2047
     rows, row_of, index, taken = [], {}, {}, 1
     colours = {s.n: s.colours for s in sources}
     reserve = set(range(0x7e0, 0x7e8)) if sea else set()
+    if split:
+        reserve.add(1024)                                           # the second layer's empty tile
 
     def row(key):
         if key not in row_of:
@@ -85,10 +89,24 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None):
             rows.append([(recolour(key, k, v) if recolour else list(v)) for k, v in enumerate(colours[key[0]][key[1]])])
         return row_of[key]
 
-    def word(t):
-        nonlocal taken
+    high, upper = 2048, {}
+
+    def word(t, l=0):
+        nonlocal taken, high
         if t is None:
             return 0
+        if split and l:
+            p, key = np.frombuffer(t[0], np.uint8).reshape(8, 8), t[1]
+            for flip, q in ((0, p), (1024, p[:, ::-1]), (2048, p[::-1]), (3072, p[::-1, ::-1])):
+                if q.tobytes() in upper:
+                    return upper[q.tobytes()] | flip | row(key) << 12
+            high -= 1
+            while high in reserve:
+                high -= 1
+            assert high > max(1024, 512 + taken), 'too many different tiles'
+            sheet[high - 512] = p.ravel()
+            upper[t[0]] = high - 1024
+            return upper[t[0]] | row(key) << 12
         p, key = np.frombuffer(t[0], np.uint8).reshape(8, 8), t[1]
         for flip, q in ((0, p), (1024, p[:, ::-1]), (2048, p[::-1]), (3072, p[::-1, ::-1])):
             if q.tobytes() in index:
@@ -113,7 +131,7 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None):
     for l in range(2):
         for z in range(c.h):
             for x in range(c.w):
-                art[l][z, x] = square(tuple(word(c.tiles[l][z * 2 + j, x * 2 + i]) for j in (0, 1) for i in (0, 1)))
+                art[l][z, x] = square(tuple(word(c.tiles[l][z * 2 + j, x * 2 + i], l) for j in (0, 1) for i in (0, 1)))
     if sea:
         s, l = sea
         for z in range(c.h):
@@ -125,7 +143,7 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None):
                     q.append((at - 1024) | (e & 0xc00) | row((s.n, e >> 12)) << 12)
                 art[2][z, x] = square(tuple(q))
         w, px = s.sheet[2]
-        for at in reserve:
+        for at in reserve - {1024}:
             k = at - 1536
             sheet[at - 512] = [px[(k // 32 * 8 + j) * w + k % 32 * 8 + i] for j in range(8) for i in range(8)]
     assert len(rows) <= 14, ('palette rows', len(rows))
@@ -144,9 +162,9 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None):
     p = Place.__new__(Place)
     p.colours = np.array(rows + [[[0, 0, 0]] * 16] * (14 - len(rows)))
     p.save_art(out, [sheet[k:k + 512] for k in (0, 512, 1024)], sources[-1].files[4])
-    p.header, p.w, p.h = [0, 0, 0, 0, 2, 1, 3, 1, 1, 2, 0, 0], c.w, c.h
+    p.header, p.w, p.h = [0, 0, 0, 0, 2, 1, 3, 1, 2 if split else 1, 2, 0, 0], c.w, c.h
     p.write_source(out, folder, label, note, label, None, anims)
-    return dict(tiles=taken, palettes=len(rows), squares=len(mt), shapes=len(kinds))
+    return dict(tiles=taken + 2048 - high, palettes=len(rows), squares=len(mt), shapes=len(kinds))
 
 
 def pixels(t):

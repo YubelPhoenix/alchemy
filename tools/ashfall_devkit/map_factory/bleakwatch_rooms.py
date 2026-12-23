@@ -84,8 +84,8 @@ def inn():
 ROOMS = {'hall': (hall, 0, 0), 'home': (home, 18, 0), 'shop': (shop, 0, 17), 'inn': (inn, 18, 17)}
 
 
-def build():
-    whole, spots = Room(N, 0, 0, 36, 34, colour), {}
+def build(N=N, ROOMS=ROOMS, colour=colour, size=(36, 34)):
+    whole, spots = Room(N, 0, 0, *size, colour), {}
     for a in whole.art:
         a[:] = whole.blank
     whole.event[:], whole.shape[:] = 255, whole.level(0)
@@ -105,7 +105,7 @@ def build():
             if s not in whole.shapes:
                 whole.shapes.append(s)
             whole.shape[Z + i, X + j] = whole.shapes.index(s)
-        spots[name] = {k: tuple(int(a + b) for a, b in zip(p.spot(v[0] * 16 + 8, v[1] * 16 + 8), (X * 16, Z * 16))) for k, v in dict(at=p.at, who=p.who, other=p.other).items() if v}
+        spots[name] = {k: tuple(int(a + b) for a, b in zip(p.spot(v[0] * 16 + 8, v[1] * 16 + 8), (X * 16, Z * 16))) for k, v in dict(at=getattr(p, 'at', None), who=getattr(p, 'who', None), other=getattr(p, 'other', None)).items() if v}
     empty = int(np.bincount(Room(N, 0, 0, 64, 64).art[2].ravel()).argmax())
     whole.art[2][whole.art[2] == whole.blank] = empty
     return whole, spots

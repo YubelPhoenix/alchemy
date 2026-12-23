@@ -47,6 +47,8 @@ WEIGHED = [
     ('PELL', a(118), s(124), RUST, SLATE, 'MAN_1'), ('LOW_HOUSE_WOMAN', a(128), a(120), SALT, RUST, 'WOMAN_1'), ('WEIGHED_MAN', s(156), s(113), BONE, SALT, 'YOUNG_MAN_1'),
     ('WEIGHED_OLD_WOMAN', a(125), s(125), SALT, SALT, 'WOMAN_1'), ('WEIGHED_BOY', a(126), s(107), BONE, SLATE, 'BOY_1'), ('WEIGHED_RAKER', a(115), s(103), RUST, SLATE, 'MAN_1'),
     ('WEIGHED_MOTHER', s(162), s(148), SALT, BONE, 'WOMAN_1'), ('WEIGHED_OLD_MAN', a(124), s(156), SALT, RUST, 'OLD_MAN_1'), ('WEIGHED_GIRL', a(138), s(118), BONE, BONE, 'WOMAN_1')]
+# Mirehaven: Tilly and Hobb, and Nan, whom Hobb pulled out of the mud.
+MIRE_FOLK = [('TILLY', a(117), s(128), MOSS, RUST, 'WOMAN_1'), ('HOBB', a(112), s(166), MOSS, SALT, 'OLD_MAN_1'), ('NAN', a(122), s(118), RUST, MOSS, 'WOMAN_1')]
 MOVES = ['frame 0 4, hold', 'frame 0 120, frame 3 5, frame 0 6, frame 3 5, frame 0 80, frame 12 120, frame 0 80, loop',
          'frame 30 7, frame 15 7, frame 18 7, frame 21 7, frame 24 7, frame 27 7, loop', 'frame 6 16, play 1',
          'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
@@ -80,7 +82,7 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED, SECOND)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND)]:
         o = Image.fromarray(person(head, body, warm, cool, pal), 'P'); o.putpalette(flat); yield n, name, voice, o
 
 if __name__ == '__main__':

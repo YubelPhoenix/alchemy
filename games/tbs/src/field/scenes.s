@@ -351,6 +351,8 @@ gScenes:
 	scene Bleakwatch, 0x55c, 0x11, 2, 0x12d
 	scene BleakwatchRooms, 0x55c, 0x11, 2, 0x12e
 	scene Weighhouse, 0x55c, 0x11, 2, 0x12f
+	scene Mirehaven, 0x55c, 0x11, 2, 0x130
+	scene MirehavenRooms, 0x55c, 0x11, 2, 0x131
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

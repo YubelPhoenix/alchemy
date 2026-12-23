@@ -75747,3 +75747,239 @@ msgstr "Somebody went past my\ndoor in the night. A lot\nof somebodies.{page_bre
 msgctxt "MsgWeighMaudAfter"
 msgid "14859"
 msgstr "The low house woman's my\nfriend. I walked past her\nstep every day.{page_break}...Is she eating?{end_wait}"
+
+msgctxt "MsgMireName"
+msgid "14860"
+msgstr "Mirehaven"
+
+msgctxt "MsgMireTillyNo"
+msgid "14861"
+msgstr "If Corvus sent you, it's\nstill no.{end_wait}"
+
+msgctxt "MsgMireIsaacDidnt"
+msgid "14862"
+msgstr "He didn't.{end_wait}"
+
+msgctxt "MsgMireTillyMind"
+msgid "14863"
+msgstr "Good. Mind the water. It\ncomes up quicker than it\nlooks.{end_wait}"
+
+msgctxt "MsgMireTillyNine"
+msgid "14864"
+msgstr "You're the ones who\nopened the gate.{page_break}Nine of them, wet to the\nknees, at my door in the\nmiddle of the night.{end_wait}"
+
+msgctxt "MsgMireIsaacRight"
+msgid "14865"
+msgstr "Are they all right?{end_wait}"
+
+msgctxt "MsgMireTillyFed"
+msgid "14866"
+msgstr "They're fed. We'll see\nabout the rest.{end_wait}"
+
+msgctxt "MsgMireGaretAfter"
+msgid "14867"
+msgstr "Won't he come after them?{end_wait}"
+
+msgctxt "MsgMireTillyBook"
+msgid "14868"
+msgstr "He's been. Years back,\nwith his book. Every\nhouse was to send one.{page_break}We said no. So the salt\nstopped, and the wall\nwent.{end_wait}"
+
+msgctxt "MsgMireIvanLeft"
+msgid "14869"
+msgstr "And everyone left?{end_wait}"
+
+msgctxt "MsgMireTillyFeet"
+msgid "14870"
+msgstr "Everyone who minded wet\nfeet.{end_wait}"
+
+msgctxt "MsgMireTillyFloor"
+msgid "14871"
+msgstr "If he does come, they go\nunder the floor.{page_break}There's an old salt mine\ndown there. It goes back\na long way.{end_wait}"
+
+msgctxt "MsgMireMindTilly"
+msgid "14872"
+msgstr "Hobb never says we were\nright. He just looks at\nthe roofs.{end_wait}"
+
+msgctxt "MsgMireHobbRoofs"
+msgid "14873"
+msgstr "The big one was the\nbaker's. The little one\nbeside it was ours.{end_wait}"
+
+msgctxt "MsgMireHobbKitchen"
+msgid "14874"
+msgstr "I still say \"ours\".{page_break}Tilly's got the kettle on\nin what used to be my\nbrother's.{end_wait}"
+
+msgctxt "MsgMireMindHobb"
+msgid "14875"
+msgstr "Forty houses. I was the\nfirst to put my hand up.{end_wait}"
+
+msgctxt "MsgMirePell"
+msgid "14876"
+msgstr "These boards have been\nunder salt water a year.{page_break}Nobody's looked at the\nnails. I'll go home when\nit holds somebody.{end_wait}"
+
+msgctxt "MsgMireGirl"
+msgid "14877"
+msgstr "You can see a table down\nthere. It's still laid.{end_wait}"
+
+msgctxt "MsgMireBoy"
+msgid "14878"
+msgstr "I could swim to that\nroof. Nobody's said I\ncan't.{end_wait}"
+
+msgctxt "MsgMireRaker"
+msgid "14879"
+msgstr "Thirty years I've raked.\nMy hands don't know what\nto do with themselves.{end_wait}"
+
+msgctxt "MsgMireCounter"
+msgid "14880"
+msgstr "Hobb gave me a rope with\nknots in it. I count the\nwet ones.{page_break}Three more than last\nweek.{end_wait}"
+
+msgctxt "MsgMireLowHouse"
+msgid "14881"
+msgstr "Tilly won't let me wash a\ncup. I'm a guest, she\nsays.{page_break}Is Maud all right? I used\nto hear her stop outside\nmy door.{end_wait}"
+
+msgctxt "MsgMireMother"
+msgid "14882"
+msgstr "I keep waking up for the\nbell. There isn't one.{end_wait}"
+
+msgctxt "MsgMireOldWoman"
+msgid "14883"
+msgstr "I owe eleven sacks. Does\nthat still count, out\nhere?{end_wait}"
+
+msgctxt "MsgMireMan"
+msgid "14884"
+msgstr "I asked Hobb what I owe\nhim for the bed.{page_break}He didn't understand the\nquestion.{end_wait}"
+
+msgctxt "MsgMireNobody"
+msgid "14885"
+msgstr "Nobody answers.{page_break}Somebody in there is\nholding their breath.{end_wait}"
+
+msgctxt "MsgMireNanFather"
+msgid "14886"
+msgstr "You've been in\nBleakwatch? Is my father\nstill raking?{page_break}Old. Bad knees. Talks to\nthe salt.{end_wait}"
+
+msgctxt "MsgMireMiaWrites"
+msgid "14887"
+msgstr "We met him. He said you\nwrite to him.{end_wait}"
+
+msgctxt "MsgMireNanNever"
+msgid "14888"
+msgstr "I've never written him\nanything.{end_wait}"
+
+msgctxt "MsgMireIsaacLetters"
+msgid "14889"
+msgstr "He's got twenty-four\nletters. He reads one\nevery night.{end_wait}"
+
+msgctxt "MsgMireNanSay"
+msgid "14890"
+msgstr "...What do they say?{end_wait}"
+
+msgctxt "MsgMireGaretWarm"
+msgid "14891"
+msgstr "That it's warm.{end_wait}"
+
+msgctxt "MsgMireNanFreezing"
+msgid "14892"
+msgstr "It's freezing.{end_wait}"
+
+msgctxt "MsgMireNanMud"
+msgid "14893"
+msgstr "They were walking me to\nthe Threshold. I went off\nthe path, in the dark.{page_break}The guard saw me go. He\nlooked at the wall.{page_break}Hobb pulled me out of the\nmud in the morning. I\nnever dared send word.{end_wait}"
+
+msgctxt "MsgMireIsaacThreshold"
+msgid "14894"
+msgstr "What's at the Threshold?{end_wait}"
+
+msgctxt "MsgMireNanStones"
+msgid "14895"
+msgstr "Stones, standing in the\nsea. They leave you there\nwhen the tide's out.{page_break}Then somebody comes from\nthe other side. I only\nsaw the lamp.{end_wait}"
+
+msgctxt "MsgMireIsaacCarry"
+msgid "14896"
+msgstr "We could take him a\nletter. A real one.{end_wait}"
+
+msgctxt "MsgMireNanMinute"
+msgid "14897"
+msgstr "...Give me a minute.{end_wait}"
+
+msgctxt "MsgMireNanHere"
+msgid "14898"
+msgstr "Here. Don't let Corvus\nsee it. He reads\neverything.{end_wait}"
+
+msgctxt "MsgMireNanWaits"
+msgid "14899"
+msgstr "Did you find him? He's\nusually by the wall.{end_wait}"
+
+msgctxt "MsgMireIsaacGirl"
+msgid "14900"
+msgstr "This is from your girl.{end_wait}"
+
+msgctxt "MsgMireOldFirst"
+msgid "14901"
+msgstr "It isn't the first of the\nmonth.{page_break}...This isn't her\nwriting.{end_wait}"
+
+msgctxt "MsgMireOldHers"
+msgid "14902"
+msgstr "No. Wait. It is.{page_break}Look at that. She never\ncould do an s.{end_wait}"
+
+msgctxt "MsgMireLetter"
+msgid "14903"
+msgstr "\"Da. I'm not inland. I'm\ncold and I'm fine. Don't\ntell anyone. Nan.\"{end_wait}"
+
+msgctxt "MsgMireOldWho"
+msgid "14904"
+msgstr "Then who have I been\nreading?{end_wait}"
+
+msgctxt "MsgMireIsaacCorvus"
+msgid "14905"
+msgstr "Corvus. We think he\nwrites all of them.{end_wait}"
+
+msgctxt "MsgMireOldNext"
+msgid "14906"
+msgstr "Twenty-four.\n...They were good, too.{end_wait}"
+
+msgctxt "MsgMireOldTell"
+msgid "14907"
+msgstr "Don't tell him I know. I\nwant to see what he puts\nin the next one.{page_break}And tell her that s is\nstill wrong.{end_wait}"
+
+msgctxt "MsgMireOldAfter"
+msgid "14908"
+msgstr "She's cold, she says.{page_break}I've never been so glad\nto hear it.{end_wait}"
+
+msgctxt "MsgMireNanWhat"
+msgid "14909"
+msgstr "You saw him? What did he\nsay?{end_wait}"
+
+msgctxt "MsgMireIsaacS"
+msgid "14910"
+msgstr "He says your s is still\nwrong.{end_wait}"
+
+msgctxt "MsgMireNanS"
+msgid "14911"
+msgstr "...It is not.{end_wait}"
+
+msgctxt "MsgMireNanAfter"
+msgid "14912"
+msgstr "I've started another one.\nI've got two years to\ntell him about.{end_wait}"
+
+msgctxt "MsgMireMindNan"
+msgid "14913"
+msgstr "He'll have kept my boots\nby the door. He'd never\nsay so.{end_wait}"
+
+msgctxt "MsgMireBowlsTwo"
+msgid "14914"
+msgstr "Two bowls, washed and\nturned over.{end_wait}"
+
+msgctxt "MsgMireBowls"
+msgid "14915"
+msgstr "Twelve bowls, washed and\nturned over. No two are\nthe same.{end_wait}"
+
+msgctxt "MsgMireBlankets"
+msgid "14916"
+msgstr "Blankets, folded into\nsquares. One has a name\nsewn in and picked out.{end_wait}"
+
+msgctxt "MsgMirePaper"
+msgid "14917"
+msgstr "Sheets of paper. Each one\nsays \"Da\" at the top.{page_break}There's nothing under it.{end_wait}"
+
+msgctxt "MsgMireNets"
+msgid "14918"
+msgstr "Nets, hung up to dry.\nThey're not drying.{end_wait}"

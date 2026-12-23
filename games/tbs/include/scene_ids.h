@@ -679,4 +679,6 @@ extern char SceneId_NorthroadCaerVarethIn10;
 extern char SceneId_Bleakwatch;
 extern char SceneId_BleakwatchRooms;
 extern char SceneId_Weighhouse;
+extern char SceneId_Mirehaven;
+extern char SceneId_MirehavenRooms;
 #endif

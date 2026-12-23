@@ -41,9 +41,17 @@ def way_up(p):
     p.put([(x, 27) for x in range(12, 22)], (150, 104, 216)); p.put([(x, 25) for x in range(13, 21)], (104, 68, 168)); p.put([(x, 23) for x in range(14, 20)], (66, 42, 116))
 def hollow_crown(p): p.lamps((5, 14), (25, 14)); p.put([(15, 14), (16, 14), (15, 15), (16, 15)], (150, 24, 52))
 def bleakwatch(p): p.lamps((12, 13), (13, 13), (19, 12), (19, 13))
+def mirehaven(p):
+    for y in range(26, 32):                                                                      # the sea under its legs
+        for x in range(1, 31):
+            if (y, x) in EDGE: continue
+            if not p.on[y, x] or y > 28: p.put([(x, y)], ramp(70+46*((x+2*y) % 5 == 0)+70*(y == 26 and x % 3 == 0), *WATER))
+    p.lamps((13, 18), (14, 18))
+EDGE = {(y, x) for y in range(26, 32) for x in list(range(0, 2+(y-26)*(y-26)//3))+list(range(30-(y-26)*(y-26)//3, 32))}
 #            sprite number, the original (Lost Age), its light, what is done to it
 ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': (0x130, 480, dict(keep=.6), eldermere), 'CAER_VARETH': (0x132, 481, dict(keep=.3), caer_vareth), 'DUNRATH': (0x133, 455, dict(keep=.35, dim=.74), dunrath),
-         'SEPULCHER': (0x134, 444, dict(all_=STONE), sepulcher), 'HARBOUR_MERCY': (0x135, 458, dict(keep=.55), harbour_mercy), 'WAY_UP': (0x136, 444, dict(all_=VIOLET), way_up), 'HOLLOW_CROWN': (0x63, 456, dict(all_=STONE), hollow_crown), 'BLEAKWATCH': (0x137, 486, dict(keep=.1, dim=.86), bleakwatch)}
+         'SEPULCHER': (0x134, 444, dict(all_=STONE), sepulcher), 'HARBOUR_MERCY': (0x135, 458, dict(keep=.55), harbour_mercy), 'WAY_UP': (0x136, 444, dict(all_=VIOLET), way_up), 'HOLLOW_CROWN': (0x63, 456, dict(all_=STONE), hollow_crown), 'BLEAKWATCH': (0x137, 486, dict(keep=.1, dim=.86), bleakwatch),
+         'MIREHAVEN': (0x138, 474, dict(keep=.5, dim=.86), mirehaven)}
 class Icon:
     def __init__(s, n, light):
         im = Image.open(T/f'spr_{n:03d}.png'); a = np.array(im); s.on = a > 0; s.src = np.array(im.convert('RGB')).astype(int); s.out = np.zeros((32, 32, 3))

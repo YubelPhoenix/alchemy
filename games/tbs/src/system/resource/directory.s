@@ -777,6 +777,18 @@ Resource_DirectoryTable:
 	resource Field_FabWeighhouse_TilesB, Field_FabWeighhouse_TilesB
 	resource Field_FabWeighhouse_TilesC, Field_FabWeighhouse_TilesC
 	resource Field_FabWeighhouse_TilesD, Field_FabWeighhouse_TilesD
+	resource Field_FabMirehaven, Field_FabMirehaven
+	resource Field_FabMirehaven_Palette, Field_FabMirehaven_Palette
+	resource Field_FabMirehaven_TilesA, Field_FabMirehaven_TilesA
+	resource Field_FabMirehaven_TilesB, Field_FabMirehaven_TilesB
+	resource Field_FabMirehaven_TilesC, Field_FabMirehaven_TilesC
+	resource Field_FabMirehaven_TilesD, Field_FabMirehaven_TilesD
+	resource Field_FabMirehavenRooms, Field_FabMirehavenRooms
+	resource Field_FabMirehavenRooms_Palette, Field_FabMirehavenRooms_Palette
+	resource Field_FabMirehavenRooms_TilesA, Field_FabMirehavenRooms_TilesA
+	resource Field_FabMirehavenRooms_TilesB, Field_FabMirehavenRooms_TilesB
+	resource Field_FabMirehavenRooms_TilesC, Field_FabMirehavenRooms_TilesC
+	resource Field_FabMirehavenRooms_TilesD, Field_FabMirehavenRooms_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

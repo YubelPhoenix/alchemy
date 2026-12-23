@@ -253,9 +253,9 @@ def town():
     return a, b, c
 
 
-def sink(c, s):
+def sink(c, s, look=None):
     """The foot of everything goes to the lowest layer, or it is drawn over whoever stands in front of it."""
-    look = lambda k: [salt(k, n, v) for n, v in enumerate(s.colours[k[1]])]
+    look = look or (lambda k: [salt(k, n, v) for n, v in enumerate(s.colours[k[1]])])
     for x in range(W * 2):
         for foot in range(12, H * 2 - 1):
             if not c.tiles[1][foot, x] or c.tiles[1][foot + 1, x] or c.event[(foot + 1) // 2, x // 2] == 255 and c.event[min(H - 1, (foot + 2) // 2), x // 2] == 255:

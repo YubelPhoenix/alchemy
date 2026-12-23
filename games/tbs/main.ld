@@ -110,17 +110,17 @@ SECTIONS
            Bleakwatch, its rooms and its nine people: 0x60 of the
            remaining 0x6c (EN only).
            The Weighhouse and its nine people: 0x60 more, taken from the
-           start of banks 05 and 06 alike (EN only). */
+           start of banks 05 and 06 alike (EN only). Mirehaven: 0x60 more. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1da0 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1e00 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080b2600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080b4000 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080b00e0 : /* the menu padding above is spent: 0x80 of bank 06's own */
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080b0140 : /* the menu padding above is spent: 0x80 of bank 06's own */
                                                                           0x080b0000);
         INCLUDE "rom_main_06.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080ac000 :
