@@ -1778,7 +1778,7 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
-    // 421 remains empty and reserved for Claude's spectator duel.
+    // 421 is empty and free (the watched duel of Ash Jenna and Heart was retired before it was ever in the game).
     // 422: mandatory Mogall Kegare (scripted only).
     [FORMATION_KEGARE_MOGALL] = {
         .memberIds = {ENEMY_ROW_KEGARE_MOGALL},

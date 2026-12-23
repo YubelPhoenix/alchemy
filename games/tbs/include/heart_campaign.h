@@ -63,7 +63,7 @@
 #define FORMATION_KEGARE_ALTIN 425
 #define ENEMY_ROW_HEART_GONDOWAN 188
 #define FORMATION_HEART_GONDOWAN 426
-/* The Sunken Aqueduct's optional guardian. 421 stays reserved for the spectator duel. */
+/* The Sunken Aqueduct's optional guardian. 421 is free. */
 #define ENEMY_ROW_CISTERN_BEAST 189
 #define FORMATION_CISTERN_BEAST 427
 /* The playable prologue, "Another Vale". Proposed slots: renumber here only. */
