@@ -552,6 +552,9 @@ s32 Portrait_GetForSpeaker(u32 value) {
     return 128 + 52;
 
   // Kegare has an independent sprite and icon 71; never remap Mia.
+  // In Lamakan Desert her figure is Mia's, so her own voice needs the flag.
+  if (GameFlag_GetFar(FLAG_DARK_KEGARE_SPEAKING) != 0)
+    value = SPRITE_KEGARE;
   if (value == SPRITE_KEGARE)
     return 128 + 55;
 
@@ -620,6 +623,7 @@ struct Window *Portrait_OpenWindow(s32 speaker, s32 portraitOption, s32 x,
       GameFlag_GetFar(FLAG_DARK_ASH_JENNA_SPEAKING) != 0 ||
       GameFlag_GetFar(FLAG_DARK_SARAH_SPEAKING) != 0 ||
       GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0 ||
+      GameFlag_GetFar(FLAG_DARK_KEGARE_SPEAKING) != 0 ||
       speaker == SPRITE_MYSTERY_LEADER ||
       speaker == SPRITE_KEGARE) {
     s32 own = Portrait_GetForSpeaker(speaker);

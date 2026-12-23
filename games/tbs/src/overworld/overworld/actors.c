@@ -120,6 +120,8 @@ void Event_SpawnActorTemplates(struct ActorTemplate *entry, s32 slot) {
         !GameFlag_IsConditionActive(condition + ACTOR_DJINNI_FLAG_COUNT))
       continue;
     spriteId = Party_RemapCharacterIdByFlags(entry->sprite);
+    // The two Mias of Lamakan Desert: she has the whole of her until Isaac answers.
+    if (spriteId == SPRITE_KEGARE && GameFlag_GetFar(FLAG_KEGARE_AS_MIA)) spriteId = ACTOR_MIA;
     /* Nythera containment is saved; every later Jezera template resolves
      * to her unveiled form, including revisits and pre-update saves. */
     if (spriteId == SPRITE_MOONLIGHT_BURGUNDY &&

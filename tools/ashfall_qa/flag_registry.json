@@ -2091,6 +2091,21 @@
    "name": "FLAG_VAULT_WITNESS_KALAY",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc2b": {
+   "name": "FLAG_KEGARE_AS_MIA",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc2c": {
+   "name": "FLAG_KEGARE_TWIN_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc2d": {
+   "name": "FLAG_KEGARE_TWIN_WRONG",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

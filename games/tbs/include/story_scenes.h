@@ -51,4 +51,10 @@ enum { ACTOR_VAULT_WITNESS = 8, ACTOR_SARAH_IN_VAULT = 25, ACTOR_SARAH_IN_KALAY 
 void Sarah_WitnessRead(void);
 void Sarah_AskInVault(void);
 void Sarah_ReportsInKalay(void);
+
+/* Lamakan Desert: two Mias come out of the haze. */
+enum { ACTOR_TWIN_KEGARE = 14 };
+void Twin_Arrange(void); /* before the room's actors are made */
+void Twin_OnArrival(void);
+void Twin_Recall(s32 kegare, s32 mia); /* what is thrown up between them at Lalivero */
 #endif

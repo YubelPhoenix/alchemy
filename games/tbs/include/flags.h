@@ -3849,3 +3849,9 @@
 #define FLAG_VAULT_WITNESS_HID 0xc29
 /// She has spoken of it in Kalay.
 #define FLAG_VAULT_WITNESS_KALAY 0xc2a
+/// Kegare's lines are shown with Mia's portrait (the two Mias of Lamakan).
+#define FLAG_KEGARE_AS_MIA 0xc2b
+/// Lamakan Desert: Isaac had to say which of two was Mia.
+#define FLAG_KEGARE_TWIN_SEEN 0xc2c
+/// He chose Kegare.
+#define FLAG_KEGARE_TWIN_WRONG 0xc2d

@@ -59,6 +59,7 @@
 #include "types.h"
 #include "event_layer.h"
 #include "scene_tables.h"
+#include "story_scenes.h"
 #include "fixed_point_position.h"
 #include "scene.h"
 #include "battle.h"
@@ -266,6 +267,7 @@ const u32 *LamakanDesert_GetExits(void) { return gLamakanDesertExits; }
 /// way back from the Manticore's battle, marks it beaten; in the patched
 /// editions it also sets FLAG_KALAY_REACHED.
 const struct ActorTemplate *LamakanDesert_GetActorTemplates(void) {
+  STORY_CALL(Twin_Arrange, (void))() STORY_CALL_END;
   // Ash Jenna's glimpse is pending in the Manticore pass only; the trigger
   // table is shared, so the flag is cleared in the other scenes.
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertManticore &&
@@ -1529,6 +1531,8 @@ s32 LamakanDesert_Initialize(void) {
     }
     LamakanDesert_AshJennaFinale();
   }
+  if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertSmog && gSaveBlock.entrance == LAMAKAN_DESERT_SMOG_FROM_LAMAKAN_DESERT_EAST)
+    STORY_CALL(Twin_OnArrival, (void))() STORY_CALL_END;
   return 0;
 }
 
@@ -1843,6 +1847,11 @@ struct ActorTemplate gLamakanDesertSmogActorTemplates[] = {
         PIXELS(576), 0, PIXELS(716), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { JUPITER_DJINNI, FLAG_DJINNI(DJINNI_SMOG), MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    // Two Mias (Twin_OnArrival): ACTOR_TWIN_KEGARE, and the companions.
+    { SPRITE_KEGARE, FLAG_KEGARE_TWIN_SEEN, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_GARET, FLAG_KEGARE_TWIN_SEEN, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, FLAG_KEGARE_TWIN_SEEN, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_MIA, FLAG_KEGARE_TWIN_SEEN, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 

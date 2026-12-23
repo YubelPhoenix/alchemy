@@ -74929,3 +74929,127 @@ msgstr "It was our friend, not\nyours. I didn't want you\nto hope for nothing.{e
 msgctxt "MsgKalayMine"
 msgid "14341"
 msgstr "Leave the hoping to me,\n{actor_name:1}.{page_break}I've had more practice.{end_wait}"
+
+msgctxt "MsgTwinFeet"
+msgid "14342"
+msgstr "Stop. Five minutes.\nMy feet are on fire.{end_wait}"
+
+msgctxt "MsgTwinWhere"
+msgid "14343"
+msgstr "{actor_name:1}... where's {actor_name:4}?{end_wait}"
+
+msgctxt "MsgTwinLost"
+msgid "14344"
+msgstr "I'm here. I'm sorry.\nI lost you in the haze.{end_wait}"
+
+msgctxt "MsgTwinNotMe"
+msgid "14345"
+msgstr "{actor_name:1}, that isn't me!{end_wait}"
+
+msgctxt "MsgTwinOhNo"
+msgid "14346"
+msgstr "Oh, no. No, no, no.{page_break}{actor_name:3}! You read minds.\nRead them!{end_wait}"
+
+msgctxt "MsgTwinSame"
+msgid "14347"
+msgstr "I did. They're thinking the\nsame thing.{page_break}Please know me.{end_wait}"
+
+msgctxt "MsgTwinAsk"
+msgid "14348"
+msgstr "What did you tell the\nchildren in Imil, the day\nwe left?{end_wait}"
+
+msgctxt "MsgTwinPerfect"
+msgid "14349"
+msgstr "To boil the water. To count\neach breath, and to fetch\nhelp if the fever climbs.{end_wait}"
+
+msgctxt "MsgTwinForgot"
+msgid "14350"
+msgstr "...I don't remember.{page_break}I was trying not to cry in\nfront of them.{end_wait}"
+
+msgctxt "MsgTwinPress"
+msgid "14351"
+msgstr "She doesn't even remember.\nWhat more do you need?{end_wait}"
+
+msgctxt "MsgTwinLimp"
+msgid "14352"
+msgstr "{actor_name:2}, you're limping.{page_break}Sit down. Take that boot\noff before it blisters.{end_wait}"
+
+msgctxt "MsgTwinSand"
+msgid "14353"
+msgstr "What? It's only sand...{end_wait}"
+
+msgctxt "MsgTwinLeft"
+msgid "14354"
+msgstr "{actor_name:1}. The one on the left.\nIs that our {actor_name:4}?{end_now}"
+
+msgctxt "MsgTwinHow"
+msgid "14355"
+msgstr "How? I had every word.{end_wait}"
+
+msgctxt "MsgTwinHadThem"
+msgid "14356"
+msgstr "You did. She didn't.{end_wait}"
+
+msgctxt "MsgTwinFoot"
+msgid "14357"
+msgstr "And she looked at my foot.{end_wait}"
+
+msgctxt "MsgTwinWatched"
+msgid "14358"
+msgstr "I've watched her for so\nlong.{page_break}I never once thought to\nwatch what she looks at.{end_wait}"
+
+msgctxt "MsgTwinUnsure"
+msgid "14359"
+msgstr "You weren't sure.\nWere you?{end_wait}"
+
+msgctxt "MsgTwinAtFirst"
+msgid "14360"
+msgstr "...Not at first.{end_wait}"
+
+msgctxt "MsgTwinHonest"
+msgid "14361"
+msgstr "Thank you for not lying.{end_wait}"
+
+msgctxt "MsgTwinKnew"
+msgid "14362"
+msgstr "Thank you, {actor_name:1}.\nI knew you'd know me.{end_wait}"
+
+msgctxt "MsgTwinBoot"
+msgid "14363"
+msgstr "...{actor_name:2}. Keep that foot\nout of the sand.{end_wait}"
+
+msgctxt "MsgTwinWrong"
+msgid "14364"
+msgstr "{actor_name:1}. That's her.\nThat one. That's {actor_name:4}.{end_wait}"
+
+msgctxt "MsgTwinChose"
+msgid "14365"
+msgstr "You looked at us both, and\nyou chose me.{page_break}Do you know how long I've\nwanted someone to?{end_wait}"
+
+msgctxt "MsgTwinAllRight"
+msgid "14366"
+msgstr "It's all right.{end_wait}"
+
+msgctxt "MsgTwinIsnt"
+msgid "14367"
+msgstr "No. It isn't.{end_wait}"
+
+msgctxt "MsgTwinBag"
+msgid "14368"
+msgstr "No. It isn't.{page_break}Carry my bag to Kalay.\nThen it will be.{end_wait}"
+
+msgctxt "MsgTwinLaterWord"
+msgid "14369"
+msgstr "I had every word right.\nIn the desert.{end_wait}"
+
+msgctxt "MsgTwinLaterKnew"
+msgid "14370"
+msgstr "That's how they knew.{end_wait}"
+
+msgctxt "MsgTwinLaterChose"
+msgid "14371"
+msgstr "He chose me once, {actor_name:4}.\nDid he ever tell you he\nwas sorry?{end_wait}"
+
+msgctxt "MsgTwinLaterBag"
+msgid "14372"
+msgstr "He carried my bag all the\nway to Kalay.{page_break}I never had to ask twice.{end_wait}"

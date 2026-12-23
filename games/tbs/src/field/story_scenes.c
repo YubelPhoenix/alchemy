@@ -34,6 +34,7 @@ static s32 Story_Voice(s32 who) {
   if (who == ACTOR_TOWER_SARAH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseGroundFloor) return FLAG_DARK_SARAH_SPEAKING;
   if ((who == ACTOR_SARAH_IN_VAULT && gSaveBlock.sceneId == (s32)&SceneId_Vault) ||
       (who == ACTOR_SARAH_IN_KALAY && gSaveBlock.sceneId == (s32)&SceneId_Kalay)) return FLAG_DARK_SARAH_SPEAKING;
+  if (who == ACTOR_TWIN_KEGARE && gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertSmog && !GameFlag_GetFar(FLAG_KEGARE_AS_MIA)) return FLAG_DARK_KEGARE_SPEAKING;
   if (who == ACTOR_TOWER_ASH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseFourthFloor) return FLAG_DARK_ASH_JENNA_SPEAKING;
   return 0;
 }
@@ -754,5 +755,113 @@ void Sarah_ReportsInKalay(void) {
     Story_Speak(I, report->isaac, 0);
     Story_Speak(K, report->sarah, 0);
     GameFlag_SetFar(report->shared);
+  }
+}
+
+/* ---- Lamakan Desert. Two Mias come out of the haze, and Isaac must say which is his friend. One knows every word Mia ever said in Imil;
+ * the other has forgotten, and sees that Garet is limping. The sides change from game to game. ---- */
+#undef K
+#define K ACTOR_TWIN_KEGARE
+#define M ACTOR_MIA
+static const struct StoryLine sTwinIntro[] = {{G, 0, MSGNO(MsgTwinFeet)}, {V, 40, MSGNO(MsgTwinWhere)}, LINES_END};
+static const struct StoryLine sTwinBoth[] = {{K, 20, MSGNO(MsgTwinLost)}, {M, 0, MSGNO(MsgTwinNotMe)}, {G, 0, MSGNO(MsgTwinOhNo)}, {V, 50, MSGNO(MsgTwinSame)}, {I, 20, MSGNO(MsgTwinAsk)}, {K, 10, MSGNO(MsgTwinPerfect)}, {M, 50, MSGNO(MsgTwinForgot)}, {K, 0, MSGNO(MsgTwinPress)}, {M, 40, MSGNO(MsgTwinLimp)}, {G, 0, MSGNO(MsgTwinSand)}, LINES_END};
+static const struct StoryLine sTwinRight[] = {{K, 40, MSGNO(MsgTwinHow)}, {I, 0, MSGNO(MsgTwinHadThem)}, {G, 0, MSGNO(MsgTwinFoot)}, {K, 30, MSGNO(MsgTwinWatched)}, LINES_END};
+static const struct StoryLine sTwinRightAfter[] = {{M, 30, MSGNO(MsgTwinUnsure)}, {I, 40, MSGNO(MsgTwinAtFirst)}, {M, 20, MSGNO(MsgTwinHonest)}, LINES_END};
+static const struct StoryLine sTwinWrong[] = {{M, 60, MSGNO(MsgTwinBoot)}, {G, 40, MSGNO(MsgTwinWrong)}, LINES_END};
+static const struct StoryLine sTwinWrongAfter[] = {{M, 50, MSGNO(MsgTwinAllRight)}, {I, 0, MSGNO(MsgTwinIsnt)}, {M, 40, MSGNO(MsgTwinBag)}, LINES_END};
+
+enum { TWIN_X = 938, TWIN_Z = 920 };
+/* Kegare's row is made with Mia's figure and speaks with her portrait only while this flag stands. */
+void Twin_Arrange(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertSmog && gSaveBlock.entrance == LAMAKAN_DESERT_SMOG_FROM_LAMAKAN_DESERT_EAST &&
+      !GameFlag_GetFar(FLAG_KEGARE_TWIN_SEEN) && !GameFlag_GetFar(FLAG_DARK_KEGARE_MET) && !GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
+      GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_MIA)) && GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_IVAN)) &&
+      (GameFlag_GetFar(FLAG_WEYARD_KEGARE_EARLY) || GameFlag_GetFar(FLAG_KEGARE_ALTIN_GATE_WON)))
+    GameFlag_SetFar(FLAG_KEGARE_AS_MIA);
+  else GameFlag_ClearFar(FLAG_KEGARE_AS_MIA);
+}
+void Twin_OnArrival(void) {
+  s32 side = (gFrameCount & 16) ? -26 : 26; /* where Mia stands */
+  s32 wrong;
+  if (!GameFlag_GetFar(FLAG_KEGARE_AS_MIA) || !Actor_GetByIdFar(K)) return;
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Story_Walk(I, 912, 978);
+  Story_Walk(I, TWIN_X, TWIN_Z + 34);
+  Story_Place(G, TWIN_X, TWIN_Z + 34);
+  Story_Walk(G, TWIN_X - 24, TWIN_Z + 38);
+  Story_Place(V, TWIN_X, TWIN_Z + 34);
+  Story_Walk(V, TWIN_X + 24, TWIN_Z + 34);
+  Actor_SetAngleTowardFar(G, I, 0);
+  Actor_SetAngleTowardFar(V, I, 0);
+  Story_Play(sTwinIntro);
+  Event_WaitFramesFar(30);
+  /* Both at once, white out of the glare. */
+  Actor_ConfigureSpriteColorFar(M, SPRITE_COLOR_WHITE);
+  Actor_ConfigureSpriteColorFar(K, SPRITE_COLOR_WHITE);
+  Story_Place(M, TWIN_X + side, TWIN_Z);
+  Story_Place(K, TWIN_X - side, TWIN_Z);
+  Event_WaitFramesFar(24);
+  Actor_ConfigureSpriteColorFar(M, SPRITE_COLOR_NORMAL);
+  Actor_ConfigureSpriteColorFar(K, SPRITE_COLOR_NORMAL);
+  Actor_SetAngleTowardFar(M, I, 0);
+  Actor_SetAngleTowardFar(K, I, 0);
+  Actor_ArmCallbackFar(I, FACING_NORTH, 0);
+  Actor_ArmCallbackFar(G, FACING_NORTH, 0);
+  Actor_ArmCallbackFar(V, FACING_NORTH, 0);
+  Story_Play(sTwinBoth);
+  wrong = Story_Ask(G, MsgTwinLeft) != (side < 0);
+  Story_Walk(I, TWIN_X + (wrong ? -side : side) / 2, TWIN_Z + 22);
+  if (wrong) {
+    GameFlag_SetFar(FLAG_KEGARE_TWIN_WRONG);
+    Story_Speak(K, MsgTwinKnew, 0);
+    Story_Play(sTwinWrong);
+  }
+  GameFlag_ClearFar(FLAG_KEGARE_AS_MIA);
+  if (wrong) Story_Speak(K, MsgTwinChose, 0);
+  else Story_Play(sTwinRight);
+  Story_AshLeaves(K);
+  Story_Place(K, -64, -64);
+  Actor_SetAngleTowardFar(I, M, 20);
+  Story_Play(wrong ? sTwinWrongAfter : sTwinRightAfter);
+  GameFlag_SetFar(FLAG_KEGARE_TWIN_SEEN);
+  for (wrong = G; wrong <= M; wrong++) {
+    struct Actor *leader = Actor_GetByIdFar(I);
+    Story_Walk(wrong, leader->x.part.pixel, leader->z.part.pixel);
+    Story_Place(wrong, 0, 0);
+  }
+  Event_EndFar();
+}
+
+/* At Lalivero they used to go through everything they had against each other, twenty windows of it. Now the desert, and the two that matter most. */
+struct TwinRecall { s16 known, also, without; s32 mia, kegare; };
+static const struct TwinRecall sTwinRecalls[] = {
+  {FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES, FLAG_WEYARD_ALTIN_MEDICINE_REPLACED, 0, MSGNO(MsgWeyardKegareRestitutionMia), MSGNO(MsgWeyardKegareRestitutionAnswer)},
+  {FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES, 0, FLAG_WEYARD_ALTIN_MEDICINE_REPLACED, MSGNO(MsgWeyardKegareMedicineMia), MSGNO(MsgWeyardKegareMedicineAnswer)},
+  {FLAG_KEGARE_SUHALLA_MET, 0, 0, MSGNO(MsgKegareSuhallaMiaRecall), MSGNO(MsgKegareSuhallaAnswer)},
+  {FLAG_WEYARD_KEGARE_XIAN_RELIEF, FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS, 0, MSGNO(MsgWeyardKegareManifestMia), MSGNO(MsgWeyardKegareManifestAnswer)},
+  {FLAG_WEYARD_KEGARE_XIAN_RELIEF, FLAG_WEYARD_XIAN_MANIFEST_DECIDED, FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS, MSGNO(MsgWeyardKegareManifestNamed), MSGNO(MsgWeyardKegareManifestAnswer)},
+  {FLAG_WEYARD_KEGARE_XIAN_RELIEF, 0, FLAG_WEYARD_XIAN_MANIFEST_DECIDED, MSGNO(MsgWeyardKegareManifestUnrecorded), MSGNO(MsgWeyardKegareManifestUnrecordedAnswer)},
+  {FLAG_WEYARD_KEGARE_WARNING_DELIVERED, 0, 0, MSGNO(MsgWeyardKegareRouteMia), MSGNO(MsgWeyardKegareRouteAnswer)},
+  {FLAG_WEYARD_KEGARE_ALTIN_WITNESSED, 0, 0, MSGNO(MsgWeyardKegareAltinMia), MSGNO(MsgWeyardKegareAltinAnswer)},
+};
+static void Twin_Say(s32 speaker, s32 message) {
+  Event_SetMessageIdFar(message);
+  Event_ShowMessageThenWaitFar(speaker, 0, 20);
+}
+void Twin_Recall(s32 kegare, s32 mia) {
+  u32 i, told = 0;
+  if (GameFlag_GetFar(FLAG_KEGARE_TWIN_SEEN)) {
+    s32 wrong = GameFlag_GetFar(FLAG_KEGARE_TWIN_WRONG);
+    Twin_Say(kegare, wrong ? MsgTwinLaterChose : MsgTwinLaterWord);
+    Twin_Say(mia, wrong ? MsgTwinLaterBag : MsgTwinLaterKnew);
+  }
+  for (i = 0; i < sizeof(sTwinRecalls) / sizeof(*sTwinRecalls) && told < 2; i++) {
+    const struct TwinRecall *r = &sTwinRecalls[i];
+    if (!GameFlag_GetFar(r->known) || (r->also && !GameFlag_GetFar(r->also)) || (r->without && GameFlag_GetFar(r->without))) continue;
+    Twin_Say(mia, r->mia);
+    Twin_Say(kegare, r->kegare);
+    told++;
   }
 }

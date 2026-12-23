@@ -2100,61 +2100,7 @@ static void Lalivero_TalkToKegare(void) {
         GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) ?
         MsgWeyardKegareReunionName : MsgDarkKegareName);
     Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-    if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) {
-      Event_SetMessageId(MsgWeyardKegareLaliveroRecall);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-    }
-    if (GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)) {
-      Event_SetMessageId(MsgWeyardKegareRouteMia);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-      Event_SetMessageId(MsgWeyardKegareRouteAnswer);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-    }
-    if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)) {
-      Event_SetMessageId(MsgWeyardKegareAltinMia);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-      Event_SetMessageId(MsgWeyardKegareAltinAnswer);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-    }
-    if (GameFlag_Get(FLAG_KEGARE_SUHALLA_MET)) {
-      Event_SetMessageId(MsgKegareSuhallaMiaRecall);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-      Event_SetMessageId(MsgKegareSuhallaAnswer);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-    }
-    // The stolen supplies and the earlier impersonation are distinct witnesses.
-    if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)) {
-      Event_SetMessageId(MsgWeyardKegareMedicineMia);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-      Event_SetMessageId(MsgWeyardKegareMedicineAnswer);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-      if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
-        Event_SetMessageId(MsgWeyardKegareMinerMia);
-        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-        Event_SetMessageId(MsgWeyardKegareMinerAnswer);
-        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-      }
-      // Restitution is optional; Mia cannot claim to have donated if she did not.
-      if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
-        Event_SetMessageId(MsgWeyardKegareRestitutionMia);
-        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-        Event_SetMessageId(MsgWeyardKegareRestitutionAnswer);
-        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-      }
-    }
-    if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
-      if (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
-        Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
-            MsgWeyardKegareManifestMia : MsgWeyardKegareManifestNamed);
-        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-        Event_SetMessageId(MsgWeyardKegareManifestAnswer);
-      } else {
-        Event_SetMessageId(MsgWeyardKegareManifestUnrecorded);
-        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
-        Event_SetMessageId(MsgWeyardKegareManifestUnrecordedAnswer);
-      }
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-    }
+    STORY_CALL(Twin_Recall, (s32, s32))(Lalivero_KegareSpeaker(actor, framed), Lalivero_KegareSpeaker(ACTOR_MIA, framed)) STORY_CALL_END;
     Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
         GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON) ||
         GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) ?
