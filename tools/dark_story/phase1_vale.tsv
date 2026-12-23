@@ -180,28 +180,28 @@
 03903	MsgValeADifficultTimeThreeYears	You had a terrible time\nthree years ago. Didn't\nyou?{end_now}
 03904	message	You lost your father.\n{actor_name:6} lost her family.{page_break}Her grandparents took\nher in. Thank goodness.{end_wait}
 03905	message	You kept going, {actor_name:1}.{page_break}I still remember how\n{actor_name:6} looked that day.{end_wait}
-03906	MsgValeChosenPeople	They say we're a chosen\npeople. Our Psynergy proves\nit.{page_break}Chosen for what, I wonder.{end_wait}
-03907	MsgValeProudOfAdeptGrandfather	My grandfather was a\npowerful Adept. I was\ntaught to be proud.{page_break}I never asked what it cost\nhim. Maybe I should have.{end_wait}
+03906	MsgValeChosenPeople	They say we're a chosen\npeople because of our\nPsynergy.{page_break}Nobody's ever told me what\nwe were chosen for.{end_wait}
+03907	MsgValeProudOfAdeptGrandfather	My grandfather was a\npowerful Adept. Everyone's\nproud of him.{page_break}He never talked about it\nmuch, though.{end_wait}
 03908	MsgValeDidTheTravelersMeetThe	Those travelers who came\nthrough... did they see\nthe mayor?{end_now}
 03909	message	I told them where Kraden\nlives. Not one thank you.\nThey barely looked at me.{page_break}Strange folk. They watched\neverything.{end_wait}
 03910	message	A visitor greets the mayor.\nThat's decency.{page_break}Those people have none. I\ndon't trust them.{end_wait}
-03911	MsgValePracticePsynergy	Psynergy rewards practice.\nBut I wonder... should\neverything be practiced?{end_wait}
+03911	MsgValePracticePsynergy	You should practice your\nPsynergy.{page_break}You won't get better just\nstanding around.{end_wait}
 03912	MsgValeShownNewAbility	Hey, {protagonist_name}. Have I\nshown you my new trick?{end_now}
 03913	message	It took years of work to\nget this good, {protagonist_name}.{end_wait}
 03914	message	Really? Fine, here's a\nlittle sample.{end_wait}
 03915	MsgValeBeholdPowerPsynergy	Behold! The power of\nPsynergy! Hah!{pause_20_skippable} ...Well? Not\nimpressed?{end_wait}
-03916	MsgValeWalkToRecoverPsynergy	If your Psynergy runs low,\nwalk. It comes back slowly.\nEverything does.{end_wait}
-03919	MsgValePuppiesPlayingOver	The puppies are playing\nover there.{page_break}Let them. They don't\nknow what happened.{end_wait}
+03916	MsgValeWalkToRecoverPsynergy	If your Psynergy runs low,\njust walk around. It comes\nback slowly.{end_wait}
+03919	MsgValePuppiesPlayingOver	The puppies are playing\nover there.{page_break}At least someone's having a\ngood time.{end_wait}
 03920	message	Those who wield Psynergy\nare called Adepts.{page_break}We're supposed to be the\nservants of good. Never\nforget that, they say.{end_wait}
 03921	message	Our Psynergy came from Mt.\nAleph. A divine gift, they\nsay.{page_break}It's why wishes come true\nhere. When they come true.{end_wait}
 03922	message	Psynergy is meant to\nprotect people.{page_break}That's what we were\ntaught, anyway.{end_wait}
-03923	MsgValeGoodWeaponsDrawOutStrength	A good blade isn't only\nsharp. It draws out the\nstrength of its wielder.{page_break}My father said that. I\nfinally understand what\nhe meant, {protagonist_name}.{end_wait}
-03924	MsgValeGoodArmorDrawsOutStrength	Good armor isn't only\nsturdy. It draws out the\nstrength of its wearer.{page_break}That's what they say. I\ndon't know what it means.{end_wait}
-03925	MsgValeAWiseManFleesWhen	A wise man flees a fight\nwhen he's hurt. Dead heroes\nfeed no one.{end_wait}
+03923	MsgValeGoodWeaponsDrawOutStrength	A good blade isn't just\nsharp. It makes you\nstronger, too.{page_break}My father used to say that.\nI finally get what he\nmeant, {protagonist_name}.{end_wait}
+03924	MsgValeGoodArmorDrawsOutStrength	Good armor isn't just\ntough. It makes you\nstronger, too.{page_break}That's what they say,\nanyway. I don't really get\nit.{end_wait}
+03925	MsgValeAWiseManFleesWhen	If you're hurt, run.\nThere's no shame in it.{page_break}I'd rather see you back\nhere than dead.{end_wait}
 03926	MsgValeMyFatherAlsoDiedInThat	My father died in the\nstorm too.{page_break}I train every morning.\nI can't lose anyone else.{end_wait}
-03927	MsgValeMySonIsStillYoungSo	My son's still young. I\ndon't work him too hard.{page_break}He's like his father. He'll\nbe fine. He has to be.{end_wait}
+03927	MsgValeMySonIsStillYoungSo	My son's still young, so I\ndon't work him too hard.{page_break}He's like his father. I\nthink he'll be fine.{end_wait}
 03928	MsgValeTheThreeTravelersSeemOdd	Those three travelers\nare staying at my inn.\nThey keep to themselves.{page_break}I wish I knew what\nbrought them to Vale.{end_wait}
-03929	MsgValeOneOfTheMenFromThat	One of them wore a mask.\nNever took it off. Not\neven to eat.{page_break}Scars, maybe. Or maybe\nsomething worse.{end_wait}
+03929	MsgValeOneOfTheMenFromThat	One of them wears a mask.\nHe doesn't even take it off\nto eat.{page_break}Maybe he has scars under\nit.{end_wait}
 03930	MsgValeTwoOfThoseThreeGuestsStaying	Two of our three guests\nwent out this morning.\nThey didn't say where.{end_wait}
 03933	message	Then we have nothing to\ndiscuss. Be off.{end_wait}
 03934	message	Then stop wasting my time.{end_wait}
@@ -235,12 +235,12 @@
 03964	MsgValeDoYouNeedToGo	Do you need to go past\nhere?{end_now}
 03965	message	You must be heading to\nKraden's cottage...\nWatch yourself.{end_wait}
 03966	MsgValeDontGoBeyondKradensCottage	Stay near Kraden's\ncottage, children.{page_break}The mountain path is\ndangerous. If you see\nmonsters, turn back.{end_wait}
-03967	MsgValeMtAlephLooksBeautifulTodayIts	Mt. Aleph looks peaceful\ntoday. Beautiful, even.\nThat's what scares me.{end_wait}
-03968	MsgValeValeStaysPristineBecauseOfMt	Vale stays pure because of\nMt. Aleph.{page_break}If we taint that purity,\nthe mountain will answer.{end_wait}
+03967	MsgValeMtAlephLooksBeautifulTodayIts	Mt. Aleph looks beautiful\ntoday.{page_break}It makes me nervous when\nit's this quiet.{end_wait}
+03968	MsgValeValeStaysPristineBecauseOfMt	Vale stays so clean because\nof Mt. Aleph.{page_break}If we ever spoil it, the\nmountain will be angry with\nus.{end_wait}
 03969	MsgValeYourGrandpaIsTheMayor	I envy you, {actor_name:2}. Your\ngrandpa's the mayor.{page_break}Do you envy him too,\n{actor_name:1}?{end_now}
 03970	message	Yeah... When travelers\ncome, he hears all about\nthe outside world.{end_wait}
 03971	message	Hmph. I can't believe you\ndon't envy him, {actor_name:1}.{page_break}I'd give anything to hear\na traveler's stories.{end_wait}
-03972	MsgValeValeMustRemainHiddenPsynergysSecrets	Vale must stay hidden.\nPsynergy's secrets can't\nreach the wrong hands.{page_break}That's our oldest law.\nHanded down for a reason.{end_wait}
+03972	MsgValeValeMustRemainHiddenPsynergysSecrets	Nobody can know about Vale.\nPsynergy could end up in\nthe wrong hands.{page_break}That's our oldest law, and\nthere's a good reason for\nit.{end_wait}
 03973	MsgValeTheyKnowLittleOfThe	They know nothing of what\nthe Sanctum holds.{end_wait}
 03974	message	The elders will let no one\ninside. Not even Kraden.{end_wait}
 03975	message	Kraden...{pause_20_skippable} He knew more\nthan he was telling us.{end_wait}

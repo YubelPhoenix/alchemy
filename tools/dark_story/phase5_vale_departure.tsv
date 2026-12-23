@@ -8,7 +8,7 @@
 04518	MsgValeYouMustSaveJenna	You must save {actor_name:6}!{pause_20_skippable}\nBring her home, {actor_name:1}!{end_wait}
 04519	MsgValeComeBackAsAStrongWarrior	Come back alive,\n{actor_name:1}.{page_break}I'll have a proper\nforge waiting.{end_wait}
 04520	MsgValeIWantedJennaToBeMy	I thought {actor_name:6}\nmight join our family.{page_break}Now I only hope\nshe's safe.{end_wait}
-04521	MsgValeTheVisitorsCausedTheEruption	Those visitors vanished\nwhen the mountain erupted.{page_break}Now {actor_name:6} is missing.\nI keep wondering what\nwe let into our village.{end_wait}
+04521	MsgValeTheVisitorsCausedTheEruption	Those visitors vanished\nwhen the mountain erupted,\nand now {actor_name:6} is missing.{page_break}We never should've let them\nin.{end_wait}
 04522	MsgValeTheMaskedManWasFelix	That masked man...\nHe was {actor_name:5}, right?{end_now}
 04523	message	What if {actor_name:6} knew\nmore than she told us?{end_wait}
 04524	message	What?{pause_20_skippable} But didn't {actor_name:6}\nsee his face?{end_now}
@@ -26,7 +26,7 @@
 04543	message	Then others can use\nPsynergy, too.{page_break}I don't know what\nthat means for us.{end_wait}
 04544	message	Then perhaps it's\nonly a rumor.{page_break}I'd like to believe it.{end_wait}
 04545	MsgValeImSoJealousOfYouBeing	Part of me envies you.\nThen I remember\nwhy you're leaving.{end_wait}
-04546	MsgValeOnceYouLeaveTownTakeCare	Don't show your Psynergy\nto strangers.{page_break}Fear makes people cruel.{end_wait}
+04546	MsgValeOnceYouLeaveTownTakeCare	Don't show your Psynergy to\nstrangers.{page_break}People can be cruel when\nthey're scared.{end_wait}
 04547	MsgValeIHadNoIdeaThatSuch	We guarded the Sanctum\nwithout knowing why.{page_break}Now it's too late\nto ask the elders.{end_wait}
 04571	MsgValeIsaacYoureGoingOnADifficult	The road will be hard,\n{protagonist_name}.{page_break}Ask for help when\nyou need it.{end_wait}
 04572	MsgValeIfYouFaceAnyHardshipIn	If you need to\ncome home, come home.{page_break}No one here will\nthink less of you.{end_wait}
@@ -40,10 +40,10 @@
 04580	MsgValeTheWiseOneChoseGaretHimself	The Wise One chose\n{actor_name:2}.{page_break}That doesn't make\nme less afraid.{end_wait}
 04581	MsgValeOnceGaretLeavesIWontBe	When {actor_name:2} leaves,\nI'll wait for news.{page_break}Every day until\nhe comes home.{end_wait}
 04582	MsgValeIAmConcernedForGaretBut	I worry about\n{actor_name:2}.{page_break}I'll try to trust\nhis judgment.{end_wait}
-04585	MsgValeFelixInheritedHisFathersSkillWith	{actor_name:5} was gifted\nwith Psynergy.{page_break}I hope {actor_name:5}\nuses it to protect.{end_wait}
-04586	MsgValeJennaAnytimeYouFaceDangerJust	{actor_name:6}, stay strong.{page_break}Your mother's fire\nis still with you.{end_wait}
+04585	MsgValeFelixInheritedHisFathersSkillWith	{actor_name:5} was gifted with\nPsynergy.{page_break}I hope he uses it to\nprotect people.{end_wait}
+04586	MsgValeJennaAnytimeYouFaceDangerJust	{actor_name:6}, stay strong.{page_break}You're a lot like your\nmother.{end_wait}
 04587	MsgValeWhyWouldFelixTakeHisSister	Why would {actor_name:5}\ntake {actor_name:6} away?{end_wait}
-04588	MsgValeWeAlmostLostTheTownOver	We guarded those secrets\nfor years and years.\nWhat were we protecting?{end_wait}
+04588	MsgValeWeAlmostLostTheTownOver	We guarded those secrets\nfor years and years.{page_break}I don't even know what they\nwere.{end_wait}
 04589	MsgValeIdLikeToBelieveThatOnly	I once believed Psynergy\nbelonged only to Vale.{page_break}I was wrong.{end_wait}
 04590	MsgValeIfOnlyIdGoneToSol	If I'd gone with\n{protagonist_name}...{page_break}Maybe I could\nhave helped.{end_wait}
 04591	MsgValeValesLawsStateThatYouCannot	Vale forbids using\nPsynergy outside.{page_break}Remember that,\n{protagonist_name}.{end_wait}

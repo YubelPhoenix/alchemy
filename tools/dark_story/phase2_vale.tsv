@@ -98,7 +98,7 @@
 04040	message	You don't have to be so\nharsh...{end_wait}
 04043	message	There's no need to be\ncruel...{end_wait}
 04045	message	All right.{pause_20_skippable} Let's go.{end_wait}
-04381	MsgValeItIsVeryDangerousToGo	Go no further. Mt. Aleph is\nawake and it's angry.{page_break}Turn back. Now.{end_wait}
+04381	MsgValeItIsVeryDangerousToGo	Don't go any further. Mt.\nAleph still isn't calm.{page_break}Turn back. Now.{end_wait}
 04382	MsgValeIAmAllAloneInThis	I'm alone out here, in the\nmiddle of all this.{page_break}Did the Great Healer\nforget about me...?{end_wait}
 04383	MsgValeCheckedThePsynergyStone	{protagonist_name} examined the\nPsynergy Stone.{end_wait}
 04384	MsgValeSChestValuables	It's {actor_name:2}'s chest of\nvaluables. He nearly died\nfor it.{end_wait}
@@ -167,9 +167,9 @@
 04447	message	We're all responsible\nfor this. Every one of us.{end_wait}
 04448	message	Now each of you must\nchoose for yourselves.{end_wait}
 04449	message	I don't know what to do.\n{actor_name:1}... you decide.{end_wait}
-04493	MsgValeTremorsSettled	You're {actor_name:1}, right?{page_break}The tremors have eased a\nlittle. That's something.\nIt won't last, though.{end_wait}
-04494	MsgValeRoadToVault	Lost? Try Vault.{page_break}East a little, then south.\nThey'll take in strangers.\nMaybe.{end_wait}
-04495	MsgValeRoadToGomaRange	East along the road, then\nnorth, and you'll reach the\nGoma Range. Bleak country.{end_wait}
+04493	MsgValeTremorsSettled	You're {actor_name:1}, right?{page_break}The tremors have eased a\nlittle. I don't think it'll\nlast, though.{end_wait}
+04494	MsgValeRoadToVault	Are you lost? Try Vault.{page_break}Go east a little, then\nsouth. They might let you\nstay.{end_wait}
+04495	MsgValeRoadToGomaRange	Go east along the road,\nthen north, and you'll\nreach the Goma Range.{page_break}There's not much up there.{end_wait}
 04496	MsgValePsynergyStonePowder	The air glitters since the\nmountain blew.{page_break}Is it ash... or crushed\nPsynergy Stones, falling\nlike snow?{end_wait}
 04497	MsgValeYouSawTheWiseOne	You saw the Wise One? The\none in the healers' tales?{end_now}
 04498	message	Then you've been blessed.{pause_20_skippable}\nOr cursed. Time will say.{end_wait}
@@ -182,7 +182,7 @@
 04505	message	Four of you, against all\nthat? Aren't you afraid?{end_now}
 04506	message	Don't wander too deep into\nthe unknown.{page_break}Fighting hopeless odds is\nnot brave. It's foolish.{end_wait}
 04507	message	It's all right to run\nwhen a fight goes wrong.{page_break}Better to live\nand try again.{end_wait}
-04508	MsgValeReplenishPsynergyBeforeDungeon	Restore your Psynergy\nbefore any dungeon.{page_break}The ones who come back\nalways do.{end_wait}
+04508	MsgValeReplenishPsynergyBeforeDungeon	Restore your Psynergy\nbefore you go into a\ndungeon.{page_break}You'll be sorry if you\ndon't.{end_wait}
 04530	MsgValeImProudOfYouGaretMy	I'm proud of you, {actor_name:2}.\nMy son... on a quest like\nthis. Come back to me.{end_wait}
 04532	MsgValeYouGuysAreSoLuckyGaret	You're lucky, {actor_name:2}.{page_break}I'd give anything to go\nwith you. Anything.{end_wait}
 04533	MsgValePleaseTakeCareOfMyBrother	Look after my brother,{pause_20_skippable}\n{actor_name:1}. Please.{end_wait}
@@ -212,13 +212,13 @@
 04567	MsgValeRecoverPsynergyByWalking	If Psynergy runs low in a\ndungeon, don't panic.{page_break}Just keep walking.\nIt comes back, slowly.{end_wait}
 04583	MsgValeGeeIWishICouldSee	I wish I could see new\nlands too. Even scary ones.{end_wait}
 04584	MsgValeMyBrothersStrengthIsHisBest	My brother's strength is\nhis best quality. Let him\ncarry what he can for you.{end_wait}
-04593	MsgValeCuriousBeyondFence	Why isn't anyone else\ncurious what's beyond this\nfence? Or just afraid?{end_wait}
+04593	MsgValeCuriousBeyondFence	Doesn't anyone else want to\nknow what's past this\nfence?{page_break}Or are they all just\nscared?{end_wait}
 04594	MsgValeImGladThatFelixIsAlive	I'm glad {actor_name:5} is alive.\nI was so afraid for\n{actor_name:6}.{end_wait}
-04595	MsgValeFelixWasAGoodPersonI	{actor_name:5} was a good man.\nI still believe in him.\nSomeone has to.{end_wait}
+04595	MsgValeFelixWasAGoodPersonI	{actor_name:5} was a good person. I\nstill believe in him.{page_break}Nobody else seems to.{end_wait}
 04596	MsgValeStonesReplenishPsynergy	If your Psynergy runs low,\nfind a Psynergy Stone.{page_break}It restores you at once.\nThey're rarer now.{end_wait}
 04597	MsgValePoorKradenWasTakenToSome	Poor Kraden... dragged off\nto some faraway place.{page_break}I liked that old coot.\nI hope he's still alive.{end_wait}
-04598	MsgValeValeWasSavedBecausePeopleLike	Vale survived because old\nwomen like me stood our\nground...{page_break}to shield those who\ncouldn't shield themselves.{end_wait}
-04599	MsgValeICantBelieveAnyoneWouldClimb	Who'd climb that mountain\nafter what it did to us?\nMadness.{end_wait}
+04598	MsgValeValeWasSavedBecausePeopleLike	Vale made it because old\nwomen like me stood our\nground.{page_break}Somebody had to look after\nthe little ones.{end_wait}
+04599	MsgValeICantBelieveAnyoneWouldClimb	Who'd climb that mountain\nafter what it did to us?\nThat's crazy.{end_wait}
 04600	MsgValeIJustDontFeelSafeKnowing	I won't feel safe again,\nknowing it could erupt\nany night.{end_wait}
 04601	MsgValeThePeopleOfValeWillNever	Vale will never trust\ntravelers again.{page_break}Not that I ever did.{end_wait}
 04602	MsgValeWhysEveryoneHanging	Why is everyone crowding\nthe town gate?{end_wait}
@@ -264,17 +264,17 @@
 06632	message	Good. If Silk Road stays\nblocked, folks will starve.{end_wait}
 07139	MsgValeYouCameBackHome	Well. {actor_name:1}.{pause_20_skippable} You came\nback. I'm... glad.{end_wait}
 07140	MsgValeThisIsVale	This is Vale.{pause_20_skippable}\n...You know that,\n{actor_name:1}. Of course you do.{end_wait}
-07141	MsgValeCameBackSooner	Back so soon, {actor_name:1}?\nThat can't be a good sign.{end_wait}
+07141	MsgValeCameBackSooner	Back so soon, {actor_name:1}? Is\nsomething wrong?{end_wait}
 07142	MsgValeMadeFriendsOnJourney	You've picked up company\non the road, {actor_name:1}.{page_break}Good. Nobody should\ntravel alone.{end_wait}
-07143	MsgValeRiverHeatedAndCooled	The river ran scalding hot\nwhen Aleph erupted. People\nthought it was a spring.{page_break}Then it ran cold again.\nRivers don't do that on\ntheir own.{end_wait}
+07143	MsgValeRiverHeatedAndCooled	The river ran scalding hot\nwhen Aleph erupted. People\nthought it was a spring.{page_break}Then it ran cold again.\nThat's not normal.{end_wait}
 07144	MsgValeAnythingInterestingOnYourTrip	What did you see out there,\n{actor_name:1}? Anything worth\nthe trouble?{end_now}
 07145	message	Nothing? Hm. Your eyes say\notherwise.{end_wait}
 07146	message	Oh? Must've been something.{page_break}Could I come along\nnext time?{end_now}
 07147	message	Ha. Really?{page_break}I was joking. You don't\nhave to be polite.{end_wait}
 07148	message	Yeah. I knew you'd say no.{end_wait}
 07149	MsgValeReturnHowHaveYouBeen	{actor_name:1}! You're alive.\nHow have you been?{end_wait}
-07150	MsgValeWelcomeHome	Welcome home, {actor_name:1}.\nIt's good to see you\nbreathing.{end_wait}
-07151	MsgValeWantToMakeFriends	You've made friends out\nthere. Good.{page_break}I wish I had your nerve,\n{actor_name:1}.{end_wait}
+07150	MsgValeWelcomeHome	Welcome home, {actor_name:1}. I'm so\nglad you're safe.{end_wait}
+07151	MsgValeWantToMakeFriends	You've made some friends\nout there. Good.{page_break}I wish I were as brave as\nyou, {actor_name:1}.{end_wait}
 07152	MsgValeEruptionMadeMess	Mt. Aleph's far side is a\nruin since the eruption.{end_wait}
 07153	MsgValeNorthwestCrack	A crack opened in Mt.\nAleph's northwest side.\nIt's very deep.{end_wait}
 07154	MsgValeSurprisedByEarlyReturn	{actor_name:1}! We didn't expect\nyou back so soon. Some\nsaid you wouldn't be.{end_wait}
