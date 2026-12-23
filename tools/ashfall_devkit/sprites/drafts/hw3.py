@@ -24,7 +24,6 @@ def face(o,f,nb,eye,covered,R):
     for y,r in rows.items():
         for q,ch in enumerate(r):
             if ch!='.': o[nb+y,12+q]=SKIN[int(ch)]
-    o[nb-2,15]=o[nb-2,16]=SKIN[0]
     if f not in (3,6):
         for x,w in ((14,13),(17,18)): o[nb-5,x]=o[nb-4,x]=eye; o[nb-5,w]=o[nb-4,w]=SKIN[3]
         for x in (13,14,17,18): o[nb-6,x]=SKIN[0]
