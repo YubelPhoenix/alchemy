@@ -287,3 +287,34 @@ like Saturos and Menardi. Audio needs to let players know this isn't Weyard." Th
 - **Not Weyard:** lower, slower, emptier. Lone flute and harp, low strings, far bells, long rests, minor modes that do not settle. One short tune runs through every piece.
 - **Set:** overworld (first; it sets the feel), towns, ship, dungeons, battle, boss battle.
 - **Villains:** a scene theme and a battle theme each. Vaelen: calm, beautiful, slightly wrong. Maelis: a piece of Vaelen's tune hidden in hers. Veyra: her own.
+
+## The Hollow Lands: story, first draft (23 December; WAITING FOR THE AUTHOR, nothing of it is built)
+**In one line:** a salt town sends away one of its own at a time, and everyone gets letters saying they are fine. One man writes all the letters.
+
+**Why go.** (1) The envelope of Maelis's letter carries a wax mark nobody at court knows: a sun with a line under it. The registrar has seen it once, on salt sacks from Bleakwatch. (2) Port Veylan's smith
+sailed on the grain boat (14652). The boat sank (Wil and Joss); the smith was never found. (3) It is the shore the party first landed on; the road inland was shut.
+
+**Bleakwatch.** A town under the cave wall, behind a dike of salt. The sea is a little higher every year. Each house owes the dike its salt. A house that can't pay sends one person "to work inland". Letters come back.
+People are friendly and will not talk about it. Anyone pulled out of the sea owes salt too: that is what happened to the smith.
+- **Corvus**, who runs the town. Tidy, kind to children, good at sums. "One goes, and four hundred stay dry." Not grieving, unlike Maelis; he is proud of it.
+- **Wen**, ten. Her brother Cale went in spring. She has nine letters and has noticed that he spells her name wrong.
+- **Maud**, their mother, who has noticed too and asks Wen to stop.
+- **Pell**, the smith from Port Veylan. Stubborn, rude, alive.
+
+**1. Bleakwatch.** Wen shows Isaac the letters. Mia: all the letters in town are in one hand. Mind Read on Corvus: he is choosing what Cale will say next.
+**2. The Weighhouse** (Cloak past the guards). People are set on the salt scale against what their house owes, then wait for the tide. The party frees nine, Pell among them. In the ledger: 31 names, and under them a short
+letter with the sun mark, a year old: "Thank you. We have learned enough. Bleakwatch will not be needed." Corvus was promised that his town would be taken up to Weyard. It was dropped a year ago. He told no one, and kept sending people.
+**3. Mirehaven,** the village that refused. Half under water, one old couple left (Tilly and Hobb). They hid Bleakwatch's runaways in the salt mine below: the Salt-Vein Catacombs (optional; Douse melts salt, some of it holds the roof; Venus Djinn).
+**4. The Silent Threshold** (the tide rises and falls; Move and plates). Corvus is taking the last group himself, Maud among them: Wen could not pay. Menardi Atropos is there, paying him. She is seen, not fought. She buys what is left of people the
+Compact no longer wants. If the party beat her in the Rift she remembers; if not, Garet takes her for Menardi. Then Corvus and two Salt-Wardens fight.
+**5. After.** The party reads the letter aloud in the square. Corvus: "If I'd told them, they would have stopped hoping." Maud: "You wrote every letter. Now go to every door and tell them." That is his sentence, and he is seen doing it, door by door, on later visits.
+
+**What is found.** None of the 31 came back through the Threshold. But one got out alive on the other side: **Cale is in Weyard**, in a healer's house in Lalivero, who took him for a shipwrecked sailor because he can't bear the sun. He is found on the next visit above.
+The Compact believes its tests failed. They did not, and nobody below knows. The player chooses: tell the whole town, or only Wen and Maud. If the town knows, Vaelen hears of it, and it comes back in Namaris.
+
+**What it leaves.** The sun mark on both Maelis's letter and Corvus's: the same person promised both of them. No name yet. The ledger says where the salt goes: Zealandia, the next land. Pell goes home and his shop opens (new gear). The road inland, the dike and the boats stay open.
+
+**Sample lines.** Corvus: "You're from off the boat? Good. Mind the third step, it's loose." / Wen: "He wrote 'Wenn'. He taught me to write it." / Maud: "She's ten. Let her have the letters." / Mia: "It's the same handwriting. All of them." /
+Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working." / Isaac: "Where?"
+
+**Decided here, for the author to undo:** Sarah and the salt-fog ambush by the Woman in Ash (old plan, master architecture M1) are left out, so that the story stays with Bleakwatch's people and Vaelen. The boat is already the player's, so it is no longer a reward.
