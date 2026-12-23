@@ -71,6 +71,7 @@
 #include "text/msg_ids.h"
 #include "ability_ids.h"
 #include "flags.h"
+#include "story_scenes.h"
 #include "unit/window/window.h"
 #include "item_ids.h"
 #include "songs.h"
@@ -1540,6 +1541,9 @@ struct ActorTemplate gAltin_ActorTemplates[] = {
      PIXELS(472), 0, PIXELS(184), FACING_WEST, TALK_FACING_KEEP, 0},
     {SPRITE_MYSTERY_LEADER, FLAG_ASH_EMPYROR_ALTIN_MET, MOVEMENT_TYPE_STAND,
      PIXELS(472), 0, PIXELS(184), FACING_WEST, TALK_FACING_KEEP, 0},
+    /* Ashfall: the violet crystal among the graves (src/field/story_scenes.c). */
+    {SPRITE_CRYSTAL_MEDIUM, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(56), 0, PIXELS(228), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -2331,6 +2335,7 @@ static void Altin_ReplaceMedicine(void) {
 }
 
 struct Trigger gAltin_Triggers[] = {
+    {TRIGGER_TALK, 32, CONDITION_ALWAYS, EVENT(Crystal_ListenAltin)},
     {STEP_TRIGGER_FACING(FACING_NORTH), 10, CONDITION_ALWAYS, EVENT(Altin_WalkThroughDoorway)},
     {STEP_TRIGGER_FACING(FACING_NORTH), 11, CONDITION_ALWAYS, EVENT(Altin_WalkThroughDoorway)},
     {STEP_TRIGGER_FACING(FACING_NORTH), 12, CONDITION_ALWAYS, EVENT(Altin_WalkThroughDoorway)},

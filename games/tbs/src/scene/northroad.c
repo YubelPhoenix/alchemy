@@ -42,6 +42,7 @@
 #include "quest_sepulcher_record.inc"
 #include "unit/shop/shop.h"
 #include "songs.h"
+#include "story_scenes.h"
 #include "heart_campaign.h"
 #include "ashfall_day_night.h"
 #include "frame.h"

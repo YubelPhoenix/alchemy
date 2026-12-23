@@ -75,6 +75,7 @@
 #include "game.h"
 #include "actor_script.h"
 #include "songs.h"
+#include "story_scenes.h"
 #include "fixed_math.h"
 #include "map_grid.h"
 
@@ -1673,11 +1674,15 @@ struct ActorTemplate gTolbiActorTemplates[] = {
         PIXELS(264), 0, PIXELS(296), FACING_WEST, TALK_FACING_KEEP, 0 },
     { SPRITE_MYSTERY_LEADER, FLAG_SARAH_EMPYROR_TOLBI_MET, MOVEMENT_TYPE_STAND,
         PIXELS(264), 0, PIXELS(296), FACING_WEST, TALK_FACING_KEEP, 0 },
+    /* Ashfall: the violet crystal among the graves (src/field/story_scenes.c). */
+    { SPRITE_CRYSTAL_LARGE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(56), 0, PIXELS(456), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
 /// During the festival, before the finals.
 struct Trigger gTolbiTriggersFestival[] = {
+    { TRIGGER_TALK, 37, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiVisitor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
@@ -1753,6 +1758,7 @@ struct Trigger gTolbiTriggersFestival[] = {
 
 /// On finals day.
 struct Trigger gTolbiTriggersFinalsDay[] = {
+    { TRIGGER_TALK, 37, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiFinalsVisitor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiFinalsVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
@@ -1830,6 +1836,7 @@ struct Trigger gTolbiTriggersFinalsDay[] = {
 
 /// After Colosso has ended.
 struct Trigger gTolbiTriggersAfterColosso[] = {
+    { TRIGGER_TALK, 37, CONDITION_ALWAYS, EVENT(Crystal_ListenTolbi) },
     { TRIGGER_TALK, ACTOR_TOLBI_EMPYROR, FLAG_SARAH_EMPYROR_TOLBI_MET, EVENT(Tolbi_SarahEmpyrorExchange) },
     { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), EVENT(Tolbi_JezeraSarahExchange) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiAfterVisitorMind) },

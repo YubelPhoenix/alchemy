@@ -93,6 +93,7 @@
 #include "fixed_math.h"
 #include "scene.h"
 #include "flags.h"
+#include "story_scenes.h"
 #include "songs.h"
 #include "audio_engine_symbols.h"
 #include "item_ids.h"
@@ -561,6 +562,8 @@ const struct ActorTemplate *TunnelRuins_GetActorTemplates(void) {
 
   if (gSaveBlock.sceneId == (s32)&SceneId_TunnelRuinsGreatStatue) {
     table = gTunnelRuinsGreatStatueActorTemplates;
+    STORY_CALL(NerethDoor_Arrange, (struct ActorTemplate *))
+        (&table[ACTOR_NERETH_CRACK - ACTOR_FIRST_PLACED]) STORY_CALL_END;
   } else {
     table = gTunnelRuinsActorTemplatesOther;
   }
@@ -1500,66 +1503,14 @@ static void TunnelRuins_MarkPushPillarCells(void) {
       Actor_GetById(ACTOR_EAST_PILLAR_B)->z.fixed >> 20, 1, 1, MB_WALL);
 }
 
-/// The tunnel with no end, in the north wall of the long passage: the way to the
-/// world below (include/ashfall_lower_world.h). The doorway's cells are those of
-/// the sinking pillars' room, whose own exit behavior gives way to this one's.
-enum { LOWER_DOOR_COLUMN = 50, LOWER_DOOR_ROW = 23, MB_LOWER_DOOR = 19, MB_LOWER_DOOR_SEALED = 20 };
-static void TunnelRuins_DrawLowerDoor(void) {
-  MapGrid_CopyCells(45, 3, 3, 4, LOWER_DOOR_COLUMN - 1, LOWER_DOOR_ROW - 1);
-  MapGrid_CopyCells(45, 6, 1, 1, LOWER_DOOR_COLUMN + 1, LOWER_DOOR_ROW + 2);
-  /* The upper layer, 64 columns on: the glow of the wall's edge goes round it. */
-  MapGrid_CopyCellsTo(108, 3, LOWER_DOOR_COLUMN + 62, LOWER_DOOR_ROW - 1, 5, 2);
-  Field_SetMetatileBehaviorAt(0, PIXELS(LOWER_DOOR_COLUMN * 16 + 8),
-                              PIXELS(LOWER_DOOR_ROW * 16 + 24), MB_LOWER_DOOR);
-}
-/// The original finale's durable return milestone follows Sheba's fall.
-/// FLAG_VENUS_LIGHTHOUSE_LIT is transient on area changes; the discovery
-/// latch alone is not proof of campaign progress either.
-static s32 TunnelRuins_CanDescend(void) {
-  return GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED);
-}
-/// The wall opens the first time the party passes it after Venus.
-/// Reached by walking along the wall: metatile behavior 20.
-static void TunnelRuins_OpenLowerDoor(void) {
-  if (!TunnelRuins_CanDescend())
-    return;
-  Event_Start();
-  Sound_PlaySong(SE_STONE_RUMBLE);
-  MapGrid_SetScreenShake(PIXELS(1), 0, Q16_ONE);
-  Event_WaitFrames(50);
-  GameFlag_Set(FLAG_LOWER_WORLD_DOOR_OPEN);
-  TunnelRuins_DrawLowerDoor();
-  Sound_PlaySong(SE_HEAVY_IMPACT);
-  MapGrid_SetScreenShake(0, 0, 0);
-  Event_WaitFrames(30);
-  Event_End();
-}
-static void TunnelRuins_SetLowerDoor(void) {
-  s32 i;
-  /* Coming back up is leaving the world below. */
-  GameFlag_Clear(FLAG_LOWER_WORLD_PARTY_BELOW);
-  /* Legacy saves already below may return to the corridor outside the wall.
-   * Keep their discovery latch and ship, but do not reopen early. */
-  if (!TunnelRuins_CanDescend()) {
-    struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
-    /* Old saves may have been made on the open stair's tiles, which are
-     * now solid. Move only that footprint to the original corridor. */
-    if (leader->x.part.pixel >= (LOWER_DOOR_COLUMN - 1) * 16 &&
-        leader->x.part.pixel < (LOWER_DOOR_COLUMN + 2) * 16 &&
-        leader->z.part.pixel >= (LOWER_DOOR_ROW - 1) * 16 &&
-        leader->z.part.pixel < LOWER_DOOR_ROW * 16 + 56) {
-      Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, 808, 448);
-    }
-    return;
-  }
-  if (GameFlag_Get(FLAG_LOWER_WORLD_DOOR_OPEN)) {
-    TunnelRuins_DrawLowerDoor();
-    return;
-  }
-  for (i = -1; i <= 1; i++)
-    Field_SetMetatileBehaviorAt(0, PIXELS((LOWER_DOOR_COLUMN + i) * 16 + 8),
-                                PIXELS(LOWER_DOOR_ROW * 16 + 56),
-                                MB_LOWER_DOOR_SEALED);
+/// Older saves may stand on the tiles of the first Nereth door, once an arch in
+/// the long passage: they are put back in the corridor. The way below is now
+/// the crack in the first room (src/field/story_scenes.c).
+static void TunnelRuins_LeaveOldDoor(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader->x.part.pixel >= 784 && leader->x.part.pixel < 832 &&
+      leader->z.part.pixel >= 352 && leader->z.part.pixel < 424)
+    Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, 808, 448);
 }
 
 /// On entering a room: the puzzle as it was left, and the path the statue in
@@ -1585,6 +1536,8 @@ s32 TunnelRuins_Initialize(void) {
     switch (gSaveBlock.entrance) {
     case TUNNEL_RUINS_GREAT_STATUE_FROM_BABI_LIGHTHOUSE_STONE_DOOR:
     case TUNNEL_RUINS_GREAT_STATUE_STATUE_FROM_FIRST_PILLARS:
+    case TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD:
+      STORY_CALL(NerethDoor_Enter, (void))() STORY_CALL_END;
       if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH)) {
         MapGrid_CopyCellsTo(121, 4, 74, 9, 5, 8);
         MapGrid_CopyCellsTo(18, 83, 9, 73, 3, 2);
@@ -1703,8 +1656,7 @@ s32 TunnelRuins_Initialize(void) {
       break;
     case TUNNEL_RUINS_GREAT_STATUE_LONG_PASSAGE_FROM_WHIRLWIND_ROOM:
     case TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_NORTH:
-    case TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD:
-      TunnelRuins_SetLowerDoor();
+      TunnelRuins_LeaveOldDoor();
       break;
     }
   } else {
@@ -1875,6 +1827,8 @@ s32 TunnelRuins_Initialize(void) {
       break;
     }
   }
+  if (gSaveBlock.sceneId == (s32)&SceneId_TunnelRuinsGreatStatue)
+    STORY_CALL(NerethDoor_OnArrival, (void))() STORY_CALL_END;
   return 0;
 }
 
@@ -2008,8 +1962,8 @@ struct SceneEntrance gTunnelRuinsGreatStatueEntrances[] = {
      CONDITION_ALWAYS, 744, 0, 944, FACING_NORTH, 0, 688, 736, 928, 976, 0},
     {TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST,
      CONDITION_ALWAYS, 872, 0, 880, FACING_NORTH, 0, 688, 736, 928, 976, 0},
-    {TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD, CONDITION_ALWAYS, 808, 0, 408,
-     FACING_SOUTH, 0, 688, 352, 928, 640, 0},
+    {TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD, CONDITION_ALWAYS, 124, 0, 256,
+     FACING_SOUTH, 0, 48, 48, 288, 368, 0},
     {SCENE_TABLE_END},
 };
 
@@ -2214,6 +2168,17 @@ struct ActorTemplate gTunnelRuinsGreatStatueActorTemplates[] = {
     // and no shadow.
     {SPRITE_WORLD_MAP_VENUS_LIGHTHOUSE, 0, (s32)gTunnelRuins_ShrinkScript,
      PIXELS(232), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    // Ashfall: the way to Nereth, from ACTOR_NERETH_CRACK (story_scenes.h).
+    {SPRITE_VIOLET_CRACK, 0, MOVEMENT_TYPE_STAND, PIXELS(102), 0, PIXELS(256),
+     FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MYSTERY_LEADER, 0, MOVEMENT_TYPE_STAND, PIXELS(102), 0,
+     PIXELS(266), FACING_NORTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MAN_WITH_PICKAXE, 0, MOVEMENT_TYPE_STAND, PIXELS(76), 0,
+     PIXELS(180), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_VIOLET_CRACK, 0, MOVEMENT_TYPE_STAND, PIXELS(76), 0, PIXELS(160),
+     FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MAN_WITH_PICKAXE, 0, MOVEMENT_TYPE_STAND, PIXELS(92), 0,
+     PIXELS(164), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {SCENE_TABLE_END},
 };
 
@@ -2274,8 +2239,11 @@ struct Trigger gTunnelRuinsGreatStatueTriggers[] = {
     {TRIGGER_EXIT, 16, CONDITION_ALWAYS, TUNNEL_RUINS_GREAT_STATUE_COLUMNS_SOUTH_TO_SINKING_PILLARS},
     {TRIGGER_EXIT, 17, CONDITION_ALWAYS, TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHWEST},
     {TRIGGER_EXIT, 18, CONDITION_ALWAYS, TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST},
-    {TRIGGER_EXIT, 19, CONDITION_ALWAYS, TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD},
-    {TRIGGER_STEP, 20, FLAG_LOWER_WORLD_DOOR_OPEN, EVENT(TunnelRuins_OpenLowerDoor)},
+    {STEP_TRIGGER_WALKING_INTO(FACING_NORTH), MB_NERETH_CRACK, IF_FLAG_SET(FLAG_LOWER_WORLD_DOOR_OPEN), EVENT(NerethDoor_GoDown)},
+    {TRIGGER_STEP, MB_NERETH_APPROACH, FLAG_NERETH_DOOR_SEEN, EVENT(NerethDoor_Approach)},
+    {TRIGGER_TALK, ACTOR_NERETH_CRACK, FLAG_LOWER_WORLD_DOOR_OPEN, EVENT(NerethDoor_Listen)},
+    {TRIGGER_TALK, ACTOR_NERETH_ALDO, CONDITION_ALWAYS, EVENT(NerethDoor_TalkAldo)},
+    {TRIGGER_TALK, ACTOR_NERETH_TOBIN, CONDITION_ALWAYS, EVENT(NerethDoor_TalkTobin)},
     {STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 23, CONDITION_ALWAYS, EVENT(TunnelRuins_JumpDownLedge)},
     {STEP_TRIGGER_WALKING_INTO(FACING_WEST), 23, CONDITION_ALWAYS,
         EVENT(TunnelRuins_HopWest)},

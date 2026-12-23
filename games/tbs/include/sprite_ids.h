@@ -886,6 +886,12 @@ enum {
   SPRITE_WORLD_MAP_OBSERVATORY = 0x62,
   SPRITE_WORLD_MAP_HOLLOW_CROWN = 0x63,
   SPRITE_MINE_WINCH = 0x64,
+  /// Ashfall: the crack in the Tunnel Ruins that leads to Nereth, and the violet
+  /// crystal in three graveyards, larger each time (sprites/violet_crystal.py).
+  SPRITE_VIOLET_CRACK = 0x89,
+  SPRITE_CRYSTAL_SMALL = 0x8a,
+  SPRITE_CRYSTAL_MEDIUM = 0x8b,
+  SPRITE_CRYSTAL_LARGE = 0x8c,
 };
 
 #endif

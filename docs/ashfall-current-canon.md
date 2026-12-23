@@ -9,7 +9,7 @@ Status: consolidation of the author's explicit decisions and the currently imple
 - Ordinary citizens, shops, children, travelers and original side stories remain recognizable. Do not invent universal ash contamination, mass death, possession or supernatural causes simply to darken a line.
 - Original base dialogue is the fallback when a rewrite is obsolete. Keep the original progression, names, choice logic, gameplay hints and the party's knowledge. Do not replace a removed storyline with another invented one.
 
-- Maritime progression (author's decision, R664; replaces the December 7 relief vessel): there is no Ashfall ship on the surface. The new ship belongs to Nereth alone and is waiting there on arrival. The original Tolbi crossing, Babi's Lemurian ship, Iodem's Black Orb handoff and the ending departure stay as they are. The road east of Lalivero, which leads to Nereth's entrance, opens after Iodem's farewell. Port Veylan is a town of Nereth and is never reached from the surface sea.
+- Maritime progression (author's decision, R664; replaces the December 7 relief vessel): there is no Ashfall ship on the surface. The new ship belongs to Nereth alone and is waiting there on arrival. The original Tolbi crossing, Babi's Lemurian ship, Iodem's Black Orb handoff and the ending departure stay as they are. Nereth is entered from the Tunnel Ruins, before the Fusion Dragon. After the dragon the story's own lock stands: Lalivero, the ship, the ending; the road east stays shut (a save that had already opened Nereth afterwards keeps it). Port Veylan is a town of Nereth and is never reached from the surface sea.
 
 ## 2. Established custom characters
 
@@ -27,6 +27,8 @@ Author R577 clarification: the unnamed Jenna in Another Vale is Ash Jenna hersel
 The canonical name and player-facing speaker label are exactly `???`. High Empyror is her title, not a revealed identity or substitute name. Keep her distinct from `??? Heart`.
 
 Author R367 clarification: the High Empyror knows events that will transpire. Her foreknowledge informs deliberate actions, not merely investigation after the fact. Do not invent unlimited omniscience, the mechanism or scope of her knowledge, or reveal future identities. Isaac may question concrete predictions; preserve the protected reveal.
+
+**The door to Nereth (author, December 22, 2026).** After their fight at Venus Lighthouse `???` waits in the Tunnel Ruins, without a battle. She knows how all four of their futures end and hints at each without a name or a date; in none of them do they walk through this wall, and she cannot see past it. She gives them the chance to change what is coming, out of curiosity and not kindness. She does not say what the cracks are or who makes them. She meets them once more on their first climb back. (14121-14187; `src/field/story_scenes.c`.)
 
 Keep the original protected dialogue in phase118_mystery_leader.tsv and approved_mystery_prebattle.txt, and the fight-together battle dialogue. Her permanent solo encounter is on the western approach outside Venus Lighthouse, per the author's decision. Vale was a temporary testing location. Prior encounters/attempts are presumed for the approved test exchange; optional bosses have no required defeat sequence. Do not rewrite her approved lines to accommodate a temporary location. Her identity remains undisclosed; she is interested in Isaac as the original and in the properties of his Psynergy. Heart answers to her. She is female and among the most powerful people in Ashfall. Following Heart’s betrayal alongside Spade during Dark Dawn, she intended to kill Heart outright; Heart survived solely because ??? still has use for her. Maintain her coercive authority and anger over the betrayal and Apollo Lens failure. Her Rift research concerns stabilizing a passage; do not state that she intends to return to her destroyed home world. The precise thing she seeks and destination remain undisclosed, not license to invent one.
 
@@ -63,7 +65,7 @@ Karis of Dark Dawn, from the world that was destroyed after it (author, December
 - His openings did **not** destroy the worlds these people come from. Two different worlds ended: Ash Jenna's (Another Vale: its balance was spent and Isaac died young; the Rift's rooms are its remains, 11042) and the one after Dark Dawn, thirty years on, where Matthew and Karis lived. Never merge them. The cracks are only how their people came through. What ended the second is not decided.
 - `???` already says it: the Rift was "safe from this opening, not from every Rift" (11145).
 - His drills are also what is killing Nereth. Stopping him saves both worlds; the seal holds, the cracks stop spreading, and those already here remain.
-- Nereth opens after Venus Lighthouse and ends before the ship leaves, so the original ending and The Lost Age stand.
+- Nereth opens in the Tunnel Ruins, after `???`'s fight outside Venus Lighthouse and before the Fusion Dragon (author, December 22, 2026), and is closed by the dragon, so the original ending and The Lost Age stand. **Time runs faster below:** an hour above is days there, so nobody abandons Sheba. `???` says so, and the stonecutter Aldo's month of beard beside a lamp still burning proves it.
 
 ## 3. Umbral Rift
 

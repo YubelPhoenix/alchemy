@@ -11,7 +11,7 @@ cc(){ mkdir -p "$1/.gen/text"; "$R/tools/out/ags-text" "$1/games/tbs/text/en.po"
 fail=0
 for f in "$@"; do n=$(basename "$f"); rm -f "$W/o/$n.o" "$W/n/$n.o"; cc "$W/old" "$f" "$W/o/$n"; cc "$R" "$f" "$W/n/$n"; imp=games/tbs/src/$(dirname "$f")/import/$n.s
  [ -f "$W/n/$n.o" ] || { echo "FAIL $n does not compile"; fail=1; continue; }
- for s in $(comm -13 <(arm-none-eabi-nm -u "$W/o/$n.o" | awk '{print $2}' | sort) <(arm-none-eabi-nm -u "$W/n/$n.o" | awk '{print $2}' | sort)); do case $s in Msg*|SceneId_*|ResourceId_*|g[A-Z]*) continue;; esac
+ for s in $(comm -13 <(arm-none-eabi-nm -u "$W/o/$n.o" | awk '{print $2}' | sort) <(arm-none-eabi-nm -u "$W/n/$n.o" | awk '{print $2}' | sort)); do case $s in Msg*|Tower_*|NerethDoor_*|Crystal_*|SceneId_*|ResourceId_*|g[A-Z]*) continue;; esac
   grep -q "import\.$s," "$imp" || { echo "FAIL $n calls $s, which is not in $imp"; fail=1; }; done
  a=$(arm-none-eabi-size "$W/o/$n.o" | awk 'NR==2{print $4}'); b=$(arm-none-eabi-size "$W/n/$n.o" | awk 'NR==2{print $4}'); echo "ok   $n $a -> $b bytes ($((b-a)))"
 done; rm -rf .gen; exit $fail

@@ -1956,6 +1956,56 @@
    "name": "FLAG_TOWER_ASH_JENNA_FIRST",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc10": {
+   "name": "FLAG_NERETH_DOOR_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc11": {
+   "name": "FLAG_LALIVERO_EAST_ROAD_KEPT",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc12": {
+   "name": "FLAG_NERETH_WOULD_CHANGE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc13": {
+   "name": "FLAG_NERETH_RETURN_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc14": {
+   "name": "FLAG_CRYSTAL_IMIL",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc15": {
+   "name": "FLAG_CRYSTAL_ALTIN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc16": {
+   "name": "FLAG_CRYSTAL_TOLBI",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc17": {
+   "name": "FLAG_TOBIN_FOUND",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc18": {
+   "name": "FLAG_TOBIN_HOME",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc19": {
+   "name": "FLAG_STONECUTTER_DONE",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

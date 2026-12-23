@@ -40,6 +40,11 @@ static s32 HollowCrown_TellKeeper(s32 actor) {
     if (!GameFlag_Get(FLAG_HOLLOW_CROWN_KEEPER_TOLD)) {
         QuestHollowCrown_Say(ACTOR_PARTY_LEADER, MsgCrownKeeperIsaac);
         QuestHollowCrown_Say(actor, MsgCrownKeeperSon);
+        /* Whoever heard the crystal in a graveyard above has heard his son. */
+        if (GameFlag_Get(FLAG_CRYSTAL_IMIL) || GameFlag_Get(FLAG_CRYSTAL_ALTIN) || GameFlag_Get(FLAG_CRYSTAL_TOLBI)) {
+            QuestHollowCrown_Say(ACTOR_IVAN, MsgNerethCrownIvanVoice);
+            QuestHollowCrown_Say(actor, MsgNerethCrownKeeperDoor);
+        }
         GameFlag_Set(FLAG_HOLLOW_CROWN_KEEPER_TOLD);
     }
     if (GameFlag_Get(FLAG_HOLLOW_CROWN_KEEPER_GIFT)) {

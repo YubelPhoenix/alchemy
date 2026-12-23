@@ -423,9 +423,6 @@ static void Lalivero_EastSoldierAfterVenus(void) {
       Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardLaliveroOrderCopyRepeat);
     }
   }
-  /* Signs of what is happening below, once the east road is open. */
-  if (GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN))
-    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgLaliveroSignMissing);
   Event_End();
 }
 
@@ -1412,9 +1409,9 @@ static void Lalivero_TalkAboutIdejimaShip(void) {
 /// Lalivero, step trigger 51 after Venus Lighthouse: Garet turns the leader
 /// back toward Babi's ship and the wharf the guard was keeping.
 static void Lalivero_TurnBackToTheShip(void) {
-  /* Golden Sun: Ashfall: once Iodem has given them the orb the ship waits, and
-   * the east road is open: the way beneath the Tunnel Ruins has opened. */
-  if (GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)) return;
+  /* The story's own lock: after the Fusion Dragon there is only the ship. Nereth
+   * is before it. A save that opened Nereth afterwards keeps the road. */
+  if (GameFlag_Get(FLAG_LALIVERO_EAST_ROAD_KEPT)) return;
   Event_Start();
   Event_SetMessageId(MsgLaliveroWhereGoingArentWeTaking);
   Event_ShowMessage(ACTOR_GARET, 0);
@@ -1426,6 +1423,9 @@ static void Lalivero_TurnBackToTheShip(void) {
 /// back from Venus Lighthouse.
 const struct Trigger *Lalivero_GetTriggers(void) {
   if (Lalivero_IsPostVenusState()) {
+    if (GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN) && GameFlag_Get(FLAG_LOWER_WORLD_DOOR_OPEN) &&
+        !GameFlag_Get(FLAG_NERETH_DOOR_SEEN))
+      GameFlag_Set(FLAG_LALIVERO_EAST_ROAD_KEPT);
     return gLaliveroTriggersAfterLighthouse;
   }
   return gLaliveroTriggers;
@@ -2682,6 +2682,8 @@ struct Trigger gLaliveroTriggers[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 9, CONDITION_ALWAYS, EVENT(Lalivero_EnterDoor) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 10, CONDITION_ALWAYS, EVENT(Lalivero_EnterDoor) },
     { TRIGGER_STEP, 11, CONDITION_ALWAYS, EVENT(Lalivero_EnterDoorway) },
+    /* Signs of what is happening below: the brothers, then the ground and the well (src/field/story_scenes.c). */
+    { TRIGGER_TALK, ACTOR_WEST_SOLDIER, IF_FLAG_SET(FLAG_DARK_MYSTERY_DONE), MSGNO(MsgLaliveroSignMissing) },
     { TRIGGER_TALK, ACTOR_WEST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroUhhnnWeWereTakenBySurprise) },
     { TRIGGER_TALK, ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheyWereTerribleWeWereNo) },
     { TRIGGER_TALK, ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, EVENT(Lalivero_TalkToVillagerTheyTookSheba) },
@@ -2689,7 +2691,9 @@ struct Trigger gLaliveroTriggers[] = {
     { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, EVENT(Lalivero_ResidentBeforeVenus) },
     { TRIGGER_TALK, ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, MSGNO(MsgLaliveroFaranFollowedActorImSureHell) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheRumblingAtTheRuinsMust) },
+    { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, IF_FLAG_SET(FLAG_NERETH_DOOR_SEEN), MSGNO(MsgLaliveroSignTremor) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroThereWasAnEarthquakeAtThe) },
+    { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, IF_FLAG_SET(FLAG_NERETH_DOOR_SEEN), MSGNO(MsgLaliveroSignWell) },
     { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfIWereBiggerIWould) },
     { TRIGGER_TALK, ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroIBetActorCanUseHer) },
     { TRIGGER_TALK, ACTOR_WHARF_GUARD, CONDITION_ALWAYS, MSGNO(MsgLaliveroBabisMostPreciousBelongingIsKept) },
@@ -2717,7 +2721,7 @@ struct Trigger gLaliveroTriggers[] = {
 struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { TRIGGER_TALK, ACTOR_BURGUNDY_AFTER_VENUS, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), EVENT(Lalivero_JezeraKegareExchange) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BURGUNDY_AFTER_VENUS, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightLaliveroAfterVisitorMind) },
-    { TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), LALIVERO_TO_WORLD_MAP_EAST },
+    { TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_LALIVERO_EAST_ROAD_KEPT), LALIVERO_TO_WORLD_MAP_EAST },
     { TRIGGER_TALK, ACTOR_KEGARE_AFTER_VENUS, FLAG_DARK_KEGARE_BEATEN, EVENT(Lalivero_TalkToKegare) },
     { TRIGGER_STEP, 50, FLAG_IODEM_FAREWELL_SEEN, EVENT(Lalivero_IodemGivesBlackOrb) },
     { TRIGGER_STEP, 51, CONDITION_ALWAYS, EVENT(Lalivero_TurnBackToTheShip) },
@@ -2741,14 +2745,12 @@ struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 0x400 | ACTOR_WHARF_GUARD, FLAG_LALIVERO_WHARF_OPEN, EVENT(Lalivero_WharfGuardLetsPartyThrough) },
     { TRIGGER_TALK, ACTOR_WEST_SOLDIER, CONDITION_ALWAYS, EVENT(Lalivero_WestSoldierAfterVenus) },
     { TRIGGER_TALK, ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, EVENT(Lalivero_EastSoldierAfterVenus) },
-    { TRIGGER_TALK, ACTOR_VILLAGER_THEY_TOOK_SHEBA, IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), MSGNO(MsgLaliveroSignTremor) },
     { TRIGGER_TALK, ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, MSGNO(MsgLaliveroWhereCouldActorBeNowIm) },
     { TRIGGER_TALK, ACTOR_WOMAN_OUR_ONLY_HOPE, CONDITION_ALWAYS, EVENT(Lalivero_WomanAsksIfLeaving) },
     { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, EVENT(Lalivero_ResidentAfterVenus) },
     { TRIGGER_TALK, ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, EVENT(Lalivero_WomanAfterVenus) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, EVENT(Lalivero_OldManAfterVenus) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, EVENT(Lalivero_SarahShoreReward) },
-    { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), MSGNO(MsgLaliveroSignWell) },
     { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfYouDefeatedThatEvilBunch) },
     { TRIGGER_TALK, ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroActorJumpedIntoTheOceanFrom) },
     { TRIGGER_TALK, ACTOR_NORTH_EXIT_SIGN, CONDITION_ALWAYS, MSGNO(MsgLaliveroNoTrespassingDangerBeyondThisPoint) },

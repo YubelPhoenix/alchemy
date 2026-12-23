@@ -94,12 +94,12 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   // Bandit and Orc Captain are set to 1.0 again.
   actor->scale = Q16_ONE;
   switch (unit->id) {
-  // "???" is drawn shorter than Heart; stand her at Heart's height in both the
-  // Vale fight (row 164) and the Umbral Rift.
+  // "???" stands as tall as Menardi (the author, 22 December 2026): cap to boot
+  // she is 50 pixels, Menardi 54 at 0.9.
   case ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER:
   case ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_CAMPAIGN:
   case ENEMY_RIFT_MYSTERY_LEADER:
-    actor->scale = 0x12666;
+    actor->scale = 0xf8d4;
     break;
   case ENEMY_KILLER_APE:
     actor->scale = 0x19999;
@@ -333,7 +333,6 @@ void BattlePlacement_LayoutEnemies(u16 *actorIds, s32 count, s32 *xPositions,
     if (!IS_PLACEHOLDER_ID(actorIds[index]) &&
         (Unit_GetFar(actorIds[index])->id == 109 ||
          Unit_GetFar(actorIds[index])->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN ||
-         Unit_GetFar(actorIds[index])->id == ENEMY_RIFT_MYSTERY_LEADER ||
          Unit_GetFar(actorIds[index])->id == ENEMY_ID_FIRST + 165 ||  // Rift Heart
          Unit_GetFar(actorIds[index])->id == ENEMY_ID_FIRST + 166 ||  // Karis
          Unit_GetFar(actorIds[index])->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS ||

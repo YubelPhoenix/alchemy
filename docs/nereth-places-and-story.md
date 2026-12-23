@@ -36,7 +36,7 @@ question without changing a line; reveal it later, in Namaris or at the Broken P
 Atropos supplies the lives the drills run on. The Wraith has watched one world end and knows what breaking the seal does; she may warn, never explain.
 
 **What it does above.** His openings are the cause of the convergence (current canon, section 2). So Nereth is not a side story: it explains the Rift and the
-people who came through. Sarah comes down after a rumour of a missing girl. Signs above, in Lalivero after Iodem's farewell: tremors, a cold well, missing people (14052-14054).
+people who came through. Sarah comes down after a rumour of a missing girl. Signs above: a humming violet crystal in the graveyards of Imil, Altin and Tolbi, larger each time, and in Lalivero two missing stonecutters, then tremors and a cold well (14052-14054).
 
 ## 36 places
 Open ground on the design map, against Varethia: Namaris 109%, Hollow Lands, Obsidian Expanse and Drowned Reach about half each, Zealandia a fifth.
@@ -97,11 +97,11 @@ decision, 22 December); the original drifting island beside it, where the ending
 **The Endless Stair (approved by the author, 22 December; after the Sepulcher).** A place between the Tunnel Ruins' door and the Hollow Lands, so that the way to Nereth goes
 down. Three parts, always walked down the screen: a dark landing in the ruins' stone; a long stair round a shaft where the stone turns to violet crystal, with what the
 three missing people of Lalivero left behind and a tremor from below; an overlook with the first sight of Nereth (crystal roof, purple sea, the ship at the shore) and a
-short scene, then the Hollow Lands. No puzzle, no boss. After the first trip a crystal on the landing goes straight down or back up. Opens as the door does now, after
-Venus Lighthouse; old saves stay safe.
+short scene, then the Hollow Lands. No puzzle, no boss. After the first trip a crystal on the landing goes straight down or back up. Opens from the crack in the
+Tunnel Ruins' first room; old saves stay safe.
 
-**Why the party goes there (the author's request, 22 December; built with the Endless Stair).** Nothing says "a new world"; the party follows people in trouble. After Iodem's
-farewell the ground shakes hard and a worker runs in from Babi Lighthouse: the ruins below it have cracked, violet light comes up, and three men who went down have not
-come back. On the world map, the first time out, a tremor and a violet glow over Babi Lighthouse. At the lighthouse the workers have fled the lower floor and point to the
-stone door. In the Tunnel Ruins cold violet light lies along the long passage, and the men's lantern stands before the wall that opens. The Lalivero lines (14052, 14054)
-must then name Babi Lighthouse instead of the east road.
+**Why the party goes there (rewritten and built, 22 December 2026; the author: Nereth must come before the Fusion Dragon).** Only Lalivero, the ship and the ending follow
+the dragon, and Babi Lighthouse has fallen by then. So the way in is a crack in the first room of the Tunnel Ruins, which every player crosses. `???` waits there once her fight
+at Venus Lighthouse is over (her door scene: `ashfall-current-canon.md`); until then it is a hairline that hums, and Ivan names the woman outside the lighthouse. When she has
+gone, Aldo the stonecutter falls out with a month's beard and a lamp lit that morning, and asks for his brother Tobin. Tobin is in Port Veylan, humming at his work; Isaac's
+answer decides whether he goes home or stays. The crystal in the graveyards carries a man who says "I'm not tired": the crypt keeper's eldest son, who is told so in Hollow Crown.

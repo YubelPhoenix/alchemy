@@ -1,5 +1,5 @@
 """The ship belongs to Nereth alone (R664, the author's decision). No surface boat is offered, drawn or sailed; older saves that held one are set down on land;
-the road from Lalivero opens after Iodem's farewell; Port Veylan's errands are done with Harbour Mercy."""
+the road from Lalivero stays shut after the Fusion Dragon, since Nereth comes before it; Port Veylan's errands are done with Harbour Mercy."""
 import re, subprocess, tempfile
 from pathlib import Path
 import pytest
@@ -10,10 +10,12 @@ def text(i): return re.search(r'msgid "%d"\nmsgstr "([^\n]*)"' % i, PO)[1]
 def test_nothing_of_it_is_left_above():
     for t in (LAL, WM): assert 'NAVAL_TRIAL' not in t and 'CoastalRelief' not in t and 'PORT_VEYLAN' not in t and 'NAVAL_CAMPAIGN' not in t
     setters = [p for p in (G/'src').rglob('*') if p.suffix in ('.c', '.inc') and re.search(r'GameFlag_Set(Far)?\(FLAG_ASHFALL_NAVAL_(TRIAL|OWNED)\)', p.read_text(errors='ignore'))]; assert not setters
-def test_the_road_to_nereth_opens():
-    after = LAL[LAL.index('gLaliveroTriggersAfterLighthouse[]'):]; assert '{ TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), LALIVERO_TO_WORLD_MAP_EAST }' in after[:after.index('\n};')]
-    b = fn(LAL, 'static void Lalivero_TurnBackToTheShip(void) {'); assert b.index('if (GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)) return;') < b.index('Event_Start()')
-    assert 'TRIGGER_STEP, 50, FLAG_IODEM_FAREWELL_SEEN' in after                                          # he always speaks first
+def test_the_road_east_stays_shut_after_the_dragon():
+    after = LAL[LAL.index('gLaliveroTriggersAfterLighthouse[]'):]; assert '{ TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_LALIVERO_EAST_ROAD_KEPT), LALIVERO_TO_WORLD_MAP_EAST }' in after[:after.index('\n};')]
+    b = fn(LAL, 'static void Lalivero_TurnBackToTheShip(void) {'); assert b.index('if (GameFlag_Get(FLAG_LALIVERO_EAST_ROAD_KEPT)) return;') < b.index('Event_Start()')
+    k = fn(LAL, 'const struct Trigger *Lalivero_GetTriggers(void) {'); assert LAL.count('GameFlag_Set(FLAG_LALIVERO_EAST_ROAD_KEPT)') == 1
+    for need in ('GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)', 'GameFlag_Get(FLAG_LOWER_WORLD_DOOR_OPEN)', '!GameFlag_Get(FLAG_NERETH_DOOR_SEEN)'): assert need in k   # only a save from the old order
+    assert 'TRIGGER_STEP, 50, FLAG_IODEM_FAREWELL_SEEN' in after
 @pytest.mark.parametrize('mode,east,beach,moved', [(0, 0, 0, 0), (3, 0, 0, 1), (4, 0, 0, 1), (5, 0, 0, 1), (0, 1, 0, 1), (0, 0, 1, 1), (1, 0, 0, 0)])
 def test_older_saves(mode, east, beach, moved):
     body = fn(WORLDS, 'static void RetireSurfaceShip(void) {')+fn(WORLDS, 'void AshfallWorlds_Enter(void) {'); ids = sorted(set(re.findall(r'\bFLAG_\w+', body)))
@@ -41,9 +43,8 @@ static void Mercy_Say(int a,int i){(void)a;puts(n[i]);}static int PartyInventory
         p = Path(td)/'t.c'; p.write_text(src); subprocess.run(['cc', '-std=gnu99', '-Wall', '-Werror', str(p), '-o', td+'/t'], check=True); r = subprocess.run([td+'/t'], capture_output=True, text=True, check=True).stdout.split()
     offer = 'MsgVeylanMedicalMainlandOffer'; assert r == ['MsgMercySailor', 'MsgVeylanDispatchMainland', 'MsgMercySailor', offer]+(['MsgVeylanMedicalMainlandLoaded', '-', '1'] if ok else ['MsgVeylanMedicalMainlandFull', '-', offer, 'MsgVeylanMedicalMainlandFull', '0'])
 def test_signs_and_the_sky():
-    after = LAL[LAL.index('gLaliveroTriggersAfterLighthouse[]'):]
-    for sign, usual in (('Tremor', 'WhereCouldActorBeNowIm'), ('Well', 'IfYouDefeatedThatEvilBunch')): assert after.index(f'IF_FLAG_SET(FLAG_IODEM_FAREWELL_SEEN), MSGNO(MsgLaliveroSign{sign})') < after.index(f'MSGNO(MsgLalivero{usual})')
-    b = fn(LAL, 'static void Lalivero_EastSoldierAfterVenus(void) {'); assert b.index('FLAG_IODEM_FAREWELL_SEEN') < b.index('MsgLaliveroSignMissing')
+    before = LAL[LAL.index('struct Trigger gLaliveroTriggers[]'):LAL.index('gLaliveroTriggersAfterLighthouse[]')]; assert 'MsgLaliveroSign' not in LAL.replace(before, '')
+    for flag, sign, usual in (('NERETH_DOOR_SEEN', 'Tremor', 'ThereWasAnEarthquakeAtThe'), ('NERETH_DOOR_SEEN', 'Well', 'IfIWereBiggerIWould'), ('DARK_MYSTERY_DONE', 'Missing', 'UhhnnWeWereTakenBySurprise')): assert before.index(f'IF_FLAG_SET(FLAG_{flag}), MSGNO(MsgLaliveroSign{sign})') < before.index(f'MSGNO(MsgLalivero{usual})')
     w = fn(NR, 'static void Northroad_TalkVeylanWorker(void) {'); assert w.index('!GameFlag_Get(FLAG_VEYLAN_ROOF_EXPLAINED)') < w.index('MsgVeylanRoofSky') < w.index('GameFlag_Set(FLAG_VEYLAN_ROOF_EXPLAINED)') < w.index('} else if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED))')
 def test_the_surface_sea_is_plain_again():
     rows = [r.split('\t') for r in (G/'src/map/world/blocks.tsv').read_text().rstrip('\n').split('\n')]

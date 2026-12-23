@@ -3795,3 +3795,23 @@
 #define FLAG_TOWER_ASH_MET 0xc0e
 /// Venus Lighthouse: Isaac answered that he would choose Jenna.
 #define FLAG_TOWER_ASH_JENNA_FIRST 0xc0f
+/// Tunnel Ruins: ??? has spoken of Nereth and its crack is open.
+#define FLAG_NERETH_DOOR_SEEN 0xc10
+/// An older save that opened Nereth after Venus Lighthouse keeps the road out of Lalivero.
+#define FLAG_LALIVERO_EAST_ROAD_KEPT 0xc11
+/// Isaac told ??? he would change what is coming.
+#define FLAG_NERETH_WOULD_CHANGE 0xc12
+/// ??? has met the party on its first return from Nereth.
+#define FLAG_NERETH_RETURN_SEEN 0xc13
+/// The violet crystal in the graveyard of Imil was heard.
+#define FLAG_CRYSTAL_IMIL 0xc14
+/// The violet crystal in the graveyard of Altin was heard.
+#define FLAG_CRYSTAL_ALTIN 0xc15
+/// The violet crystal in the graveyard of Tolbi was heard.
+#define FLAG_CRYSTAL_TOLBI 0xc16
+/// The stonecutter Tobin was found in Port Veylan.
+#define FLAG_TOBIN_FOUND 0xc17
+/// Tobin chose to climb home to his brother.
+#define FLAG_TOBIN_HOME 0xc18
+/// Aldo knows what became of Tobin.
+#define FLAG_STONECUTTER_DONE 0xc19

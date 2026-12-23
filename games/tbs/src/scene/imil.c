@@ -106,6 +106,7 @@
 #include "map_grid_scroll.h"
 #include "macros.h"
 #include "flags.h"
+#include "story_scenes.h"
 #include "character_ids.h"
 #include "songs.h"
 #include "sarah_fight.h"
@@ -2347,6 +2348,9 @@ struct ActorTemplate gImil_TownActorTemplatesCured[] = {
         PIXELS(424), 0, PIXELS(424), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WOMAN_IN_GREEN_DRESS, FLAG_KEGARE_IMIL_GLIMPSE, MOVEMENT_TYPE_STAND,
         PIXELS(352), 0, PIXELS(440), FACING_EAST, TALK_FACING_KEEP, 0 },
+    /* Ashfall: the violet crystal among the graves (src/field/story_scenes.c). */
+    { SPRITE_CRYSTAL_SMALL, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(136), 0, PIXELS(440), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2391,6 +2395,7 @@ struct ActorTemplate gImil_InteriorActorTemplates[] = {
 };
 
 struct Trigger gImil_TownTriggers[] = {
+    { TRIGGER_TALK, 15, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Crystal_ListenImil) },
     { TRIGGER_TALK, ACTOR_WEYARD_KEGARE_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_KegareGlimpse) },
     { TRIGGER_TALK, ACTOR_WEYARD_HEART_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_PairLightInquiry) },
     { TRIGGER_TALK, ACTOR_WEYARD_MYSTERY_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_PairLightInquiry) },

@@ -63820,7 +63820,7 @@ msgstr "What if they'd gone?\nI'd have sent them out\nthere without a thought.{e
 
 msgctxt "MsgWeyardFragmentGuard"
 msgid "11586"
-msgstr "Wait. I found this\nin the channel.\nHave you seen its like?{end_wait}"
+msgstr "Wait. I found this\nin the channel. It hums,\nand I swear it has grown.{end_wait}"
 
 msgctxt "MsgWeyardFragmentRequest"
 msgid "11587"
@@ -63828,7 +63828,7 @@ msgstr "That mark... May I\nkeep this fragment?{end_wait}"
 
 msgctxt "MsgWeyardFragmentConsent"
 msgid "11588"
-msgstr "Take it. I thought it\nwas broken pottery.{end_wait}"
+msgstr "Take it. It was smaller\nthis morning.{end_wait}"
 
 msgctxt "MsgWeyardFragmentDecision"
 msgid "11589"
@@ -73772,7 +73772,7 @@ msgstr "It brightens and it dims.\nWe call that our day\nand our night.{page_bre
 
 msgctxt "MsgLaliveroSignTremor"
 msgid "14052"
-msgstr "The ground shook again\nlast night.{page_break}It didn't come from the\nlighthouse. It came from\nunder the east road.{end_wait}"
+msgstr "The ground shook again.{page_break}It didn't come from the\nlighthouse. It came from\nunder Lord Babi's tower.{end_wait}"
 
 msgctxt "MsgLaliveroSignWell"
 msgid "14053"
@@ -73780,7 +73780,7 @@ msgstr "Our well water went cold.\nIt hurts my teeth.{page_break}Mother says it 
 
 msgctxt "MsgLaliveroSignMissing"
 msgid "14054"
-msgstr "The east road is open,\nbut be careful.{page_break}Three people went that\nway for firewood. We\nfound only their cart.{end_wait}"
+msgstr "Two stonecutters never\ncame up from the ruins.{page_break}Brothers. We found their\nlunch, still warm.{end_wait}"
 
 msgctxt "MsgCrownTombFirst"
 msgid "14055"
@@ -74045,3 +74045,339 @@ msgstr "So? Which one did\nyou lose?{end_wait}"
 msgctxt "MsgTowerIsaacNotYet"
 msgid "14120"
 msgstr "Nobody. Not until I've\nlooked for them.{end_wait}"
+
+msgctxt "MsgNerethCrackHum"
+msgid "14121"
+msgstr "A thin violet crack.\nIt hums, very softly.{end_wait}"
+
+msgctxt "MsgNerethCrackHumIvan"
+msgid "14122"
+msgstr "It's the same cold I felt\nfrom the woman outside\nVenus Lighthouse.{end_wait}"
+
+msgctxt "MsgNerethDoorGaret"
+msgid "14123"
+msgstr "You! You said thirty\nyears!{end_wait}"
+
+msgctxt "MsgNerethDoorThirty"
+msgid "14124"
+msgstr "In what I have seen,\nit was thirty.{page_break}So this is already\nsomething new.{end_wait}"
+
+msgctxt "MsgNerethDoorIsaacBehind"
+msgid "14125"
+msgstr "What's behind you?{end_wait}"
+
+msgctxt "MsgNerethDoorNereth"
+msgid "14126"
+msgstr "Nereth. A land under this\none. A sea without a sun,\nand people in the dark.{end_wait}"
+
+msgctxt "MsgNerethDoorHours"
+msgid "14127"
+msgstr "An hour here is days down\nthere. Go, and the girl in\nthe tower loses nothing.{end_wait}"
+
+msgctxt "MsgNerethDoorMiaWhy"
+msgid "14128"
+msgstr "Why would you tell us\nthat?{end_wait}"
+
+msgctxt "MsgNerethDoorFutures"
+msgid "14129"
+msgstr "I know your futures.\nAll four of them.{page_break}In none of them do you\nwalk through this wall.{end_wait}"
+
+msgctxt "MsgNerethDoorGaretAsks"
+msgid "14130"
+msgstr "Go on, then. What do\nI get?{end_wait}"
+
+msgctxt "MsgNerethDoorGaretFate"
+msgid "14131"
+msgstr "A house near home. Old\nstories. Children who\nhave heard them before.{end_wait}"
+
+msgctxt "MsgNerethDoorGaretReply"
+msgid "14132"
+msgstr "That's not so bad.\nI'd just like to be the\none who picks it.{end_wait}"
+
+msgctxt "MsgNerethDoorIvanAsks"
+msgid "14133"
+msgstr "I've tried to see ahead.\nIt's only fog.{end_wait}"
+
+msgctxt "MsgNerethDoorIvanFate"
+msgid "14134"
+msgstr "It clears, Ivan. You will\nsee everything coming.{page_break}You will find it a lonely\ngift. I do.{end_wait}"
+
+msgctxt "MsgNerethDoorMiaFate"
+msgid "14135"
+msgstr "You mend them all, healer.\nThen they are well, and\nthey stop knocking.{end_wait}"
+
+msgctxt "MsgNerethDoorMiaReply"
+msgid "14136"
+msgstr "If they're well, then\nI did what I came to do.{end_wait}"
+
+msgctxt "MsgNerethDoorIsaacAsks"
+msgid "14137"
+msgstr "And can it be changed?{end_wait}"
+
+msgctxt "MsgNerethDoorNever"
+msgid "14138"
+msgstr "I have never seen anyone\ndo it. I would like to.{page_break}Every road you have, I\nhave walked to its end.\nThis one, I cannot see.{end_wait}"
+
+msgctxt "MsgNerethDoorGift"
+msgid "14139"
+msgstr "So I am giving it to you.\nA chance at something\nother than what I know.{end_wait}"
+
+msgctxt "MsgNerethDoorQuestion"
+msgid "14140"
+msgstr "If you could change what\nis coming, {actor_name:1},\nwould you?{end_wait}"
+
+msgctxt "MsgNerethDoorYes"
+msgid "14141"
+msgstr "If it saves someone, yes.{end_wait}"
+
+msgctxt "MsgNerethDoorYesReply"
+msgid "14142"
+msgstr "Then do it where I can\nwatch.{end_wait}"
+
+msgctxt "MsgNerethDoorNo"
+msgid "14143"
+msgstr "I don't need to see it.\nWe'll make our own way.{end_wait}"
+
+msgctxt "MsgNerethDoorNoReply"
+msgid "14144"
+msgstr "You say that in every one\nof them.{end_wait}"
+
+msgctxt "MsgNerethDoorLeaves"
+msgid "14145"
+msgstr "The wall stays open. What\nyou do with it is yours.{end_wait}"
+
+msgctxt "MsgNerethDoorIvanStone"
+msgid "14146"
+msgstr "It hums. It's the crystal\nthat grew in the graves.{end_wait}"
+
+msgctxt "MsgNerethDoorIvanHum"
+msgid "14147"
+msgstr "It hums. As if someone\nwere breathing in there.{end_wait}"
+
+msgctxt "MsgNerethDoorGaretTrap"
+msgid "14148"
+msgstr "She wants us to go in.\nThat's a good reason\nnot to.{end_wait}"
+
+msgctxt "MsgNerethDoorMiaReason"
+msgid "14149"
+msgstr "She has her reason.\nWe'd need one of our own.{end_wait}"
+
+msgctxt "MsgNerethAldoLamps"
+msgid "14150"
+msgstr "Lamps! Oh, bless me.\nLamps!{end_wait}"
+
+msgctxt "MsgNerethAldoGaret"
+msgid "14151"
+msgstr "Where did you come from?!{end_wait}"
+
+msgctxt "MsgNerethAldoMorning"
+msgid "14152"
+msgstr "The wall split, and I went\nin to mark it. It shut\nbehind me.{page_break}That's my lamp. One day's\noil. It's still burning.{page_break}Now feel this beard.\nThat's a month.{end_wait}"
+
+msgctxt "MsgNerethAldoMia"
+msgid "14153"
+msgstr "Then she told us the\ntruth.{end_wait}"
+
+msgctxt "MsgNerethAldoTobin"
+msgid "14154"
+msgstr "My brother Tobin came in\nafter me. We lost each\nother in the dark.{page_break}I got as far as the light\nand my legs quit.\nI can't go back in there.{end_wait}"
+
+msgctxt "MsgNerethAldoAsks"
+msgid "14155"
+msgstr "Would you look for him?{end_wait}"
+
+msgctxt "MsgNerethAldoYes"
+msgid "14156"
+msgstr "We'll find him.{end_wait}"
+
+msgctxt "MsgNerethAldoNo"
+msgid "14157"
+msgstr "We can't promise that.{end_wait}"
+
+msgctxt "MsgNerethAldoNoReply"
+msgid "14158"
+msgstr "No. But you didn't look\naway when you said it.{end_wait}"
+
+msgctxt "MsgNerethAldoHums"
+msgid "14159"
+msgstr "He hums when he's scared.\nYou'll hear him before\nyou see him.{end_wait}"
+
+msgctxt "MsgNerethAldoWaits"
+msgid "14160"
+msgstr "I'll wait by the lamp.\nTobin hums, remember.\nListen for it.{end_wait}"
+
+msgctxt "MsgNerethTobinHum"
+msgid "14161"
+msgstr "Mm, mm-mm... Oh. Sorry.\nI hum when I work.{end_wait}"
+
+msgctxt "MsgNerethTobinIsaac"
+msgid "14162"
+msgstr "Tobin? Your brother\nsent us.{end_wait}"
+
+msgctxt "MsgNerethTobinAlive"
+msgid "14163"
+msgstr "Aldo's alive?{page_break}I looked until my light\nwent out. The people here\nfollowed the humming.{end_wait}"
+
+msgctxt "MsgNerethTobinHowLong"
+msgid "14164"
+msgstr "How long have I been gone,\nup there?{end_wait}"
+
+msgctxt "MsgNerethTobinMia"
+msgid "14165"
+msgstr "His lamp is still burning.{end_wait}"
+
+msgctxt "MsgNerethTobinDay"
+msgid "14166"
+msgstr "Not even a day...{page_break}I've carried two men to\ntheir graves down here.\nI know their children.{end_wait}"
+
+msgctxt "MsgNerethTobinAsks"
+msgid "14167"
+msgstr "Should I go home?{end_wait}"
+
+msgctxt "MsgNerethTobinGo"
+msgid "14168"
+msgstr "Go. He's waiting.{end_wait}"
+
+msgctxt "MsgNerethTobinGoReply"
+msgid "14169"
+msgstr "I'll finish this wall\nfirst. Tell him to keep\nthe lamp lit.{end_wait}"
+
+msgctxt "MsgNerethTobinStay"
+msgid "14170"
+msgstr "Only if this isn't home.{end_wait}"
+
+msgctxt "MsgNerethTobinStayReply"
+msgid "14171"
+msgstr "...No one's asked me that.\nTell Aldo I'm needed.\nTell him I'm not scared.{end_wait}"
+
+msgctxt "MsgNerethTobinStayAfter"
+msgid "14172"
+msgstr "Mm-mm... I still hum.\nNow the children do, too.{end_wait}"
+
+msgctxt "MsgNerethTobinGoAfter"
+msgid "14173"
+msgstr "One more stone. Then up,\ntoward the light.{end_wait}"
+
+msgctxt "MsgNerethAldoHome"
+msgid "14174"
+msgstr "I heard him before I saw\nhim. I told you!{end_wait}"
+
+msgctxt "MsgNerethTobinHome"
+msgid "14175"
+msgstr "You grew a beard, Aldo.\nIt's terrible.{end_wait}"
+
+msgctxt "MsgNerethAldoStayed"
+msgid "14176"
+msgstr "He's staying? Tobin never\nstayed anywhere.{page_break}...He wasn't humming?\nThen it's a good place.{end_wait}"
+
+msgctxt "MsgNerethAldoGift"
+msgid "14177"
+msgstr "This was in the wall when\nit split. It should go\nto you.{end_wait}"
+
+msgctxt "MsgNerethAldoReceived"
+msgid "14178"
+msgstr "The party received\na Psy Crystal.{end_wait}"
+
+msgctxt "MsgNerethAldoFull"
+msgid "14179"
+msgstr "You've no room to carry\nit. I'll hold on to it.{end_wait}"
+
+msgctxt "MsgNerethAldoAfter"
+msgid "14180"
+msgstr "I'll go up soon. I just\nlike the sound of the\nlamp.{end_wait}"
+
+msgctxt "MsgNerethAldoHomeAfter"
+msgid "14181"
+msgstr "We'll go up when he's\ndone laughing at me.{end_wait}"
+
+msgctxt "MsgNerethTobinHomeAfter"
+msgid "14182"
+msgstr "A month down there, and\nhe still blames me for\nthe lunch.{end_wait}"
+
+msgctxt "MsgNerethBackWent"
+msgid "14183"
+msgstr "You went.{end_wait}"
+
+msgctxt "MsgNerethBackGaret"
+msgid "14184"
+msgstr "You're still here?{end_wait}"
+
+msgctxt "MsgNerethBackBlank"
+msgid "14185"
+msgstr "I looked ahead, as I do\nevery day.{page_break}There was nothing there.{end_wait}"
+
+msgctxt "MsgNerethBackIvan"
+msgid "14186"
+msgstr "You can't see us anymore?{end_wait}"
+
+msgctxt "MsgNerethBackQuiet"
+msgid "14187"
+msgstr "Not past this wall. You\ncannot know how quiet\nthat is.{end_wait}"
+
+msgctxt "MsgNerethBackYes"
+msgid "14188"
+msgstr "You said you would change\nwhat is coming. I had\nheard that before.{page_break}I had not seen it begin.{end_wait}"
+
+msgctxt "MsgNerethBackNo"
+msgid "14189"
+msgstr "You said you would make\nyour own way.{page_break}For once, it was not\nan echo.{end_wait}"
+
+msgctxt "MsgNerethBackMia"
+msgid "14190"
+msgstr "You sound almost happy.{end_wait}"
+
+msgctxt "MsgNerethBackCurious"
+msgid "14191"
+msgstr "I am curious, healer.\nDo not mistake it.{page_break}Do it again.{end_wait}"
+
+msgctxt "MsgNerethCrystalImilGaret"
+msgid "14192"
+msgstr "What's a crystal doing\nin a graveyard?{end_wait}"
+
+msgctxt "MsgNerethCrystalImilMia"
+msgid "14193"
+msgstr "It wasn't here when I\nleft. It's growing.{end_wait}"
+
+msgctxt "MsgNerethCrystalImilIvan"
+msgid "14194"
+msgstr "Someone is in it. A man,\nvery far away. He says...{page_break}\"I'm not tired.\"{end_wait}"
+
+msgctxt "MsgNerethCrystalAltinGaret"
+msgid "14195"
+msgstr "Another one. And it's\nbigger.{end_wait}"
+
+msgctxt "MsgNerethCrystalAltinIvan"
+msgid "14196"
+msgstr "It's the same man. He's\nstill walking.{page_break}\"I'm not tired.\" He says\nit over and over.{end_wait}"
+
+msgctxt "MsgNerethCrystalAltinMia"
+msgid "14197"
+msgstr "Who tells himself that?\nSomeone who was told he\nwas.{end_wait}"
+
+msgctxt "MsgNerethCrystalTolbiGaret"
+msgid "14198"
+msgstr "This one's as tall as\nme!{end_wait}"
+
+msgctxt "MsgNerethCrystalTolbiIvan"
+msgid "14199"
+msgstr "He's slower now. He has a\nhand on the wall. He's\nlooking for a door.{end_wait}"
+
+msgctxt "MsgNerethCrystalTolbiIsaac"
+msgid "14200"
+msgstr "Where is he, Ivan?{end_wait}"
+
+msgctxt "MsgNerethCrystalTolbiIvanEnd"
+msgid "14201"
+msgstr "Not in the ground.\nUnder it.{end_wait}"
+
+msgctxt "MsgNerethCrystalHums"
+msgid "14202"
+msgstr "It hums. He's still\nwalking.{end_wait}"
+
+msgctxt "MsgNerethCrownIvanVoice"
+msgid "14203"
+msgstr "\"I'm not tired.\" That's\nwhat he says. I've heard\nhim. He's still walking.{end_wait}"
+
+msgctxt "MsgNerethCrownKeeperDoor"
+msgid "14204"
+msgstr "...Those were my words\nhe is answering.{page_break}Then the door stays open\ntonight. And tomorrow.{end_wait}"
