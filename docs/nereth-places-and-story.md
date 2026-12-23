@@ -288,7 +288,7 @@ like Saturos and Menardi. Audio needs to let players know this isn't Weyard." Th
 - **Set:** overworld (first; it sets the feel), towns, ship, dungeons, battle, boss battle.
 - **Villains:** a scene theme and a battle theme each. Vaelen: calm, beautiful, slightly wrong. Maelis: a piece of Vaelen's tune hidden in hers. Veyra: her own.
 
-## The Hollow Lands: story, first draft (23 December; WAITING FOR THE AUTHOR, nothing of it is built)
+## The Hollow Lands: story (approved by the author, 23 December; nothing of it is built yet)
 **In one line:** a salt town sends away one of its own at a time, and everyone gets letters saying they are fine. One man writes all the letters.
 
 **Why go.** (1) The envelope of Maelis's letter carries a wax mark nobody at court knows: a sun with a line under it. The registrar has seen it once, on salt sacks from Bleakwatch. (2) Port Veylan's smith
@@ -317,4 +317,4 @@ The Compact believes its tests failed. They did not, and nobody below knows. The
 **Sample lines.** Corvus: "You're from off the boat? Good. Mind the third step, it's loose." / Wen: "He wrote 'Wenn'. He taught me to write it." / Maud: "She's ten. Let her have the letters." / Mia: "It's the same handwriting. All of them." /
 Garet: "So he just... makes it up?" / Isaac: "Where's Cale?" / Corvus: "Working." / Isaac: "Where?"
 
-**Decided here, for the author to undo:** Sarah and the salt-fog ambush by the Woman in Ash (old plan, master architecture M1) are left out, so that the story stays with Bleakwatch's people and Vaelen. The boat is already the player's, so it is no longer a reward.
+**Decided with it:** Sarah and the salt-fog ambush by the Woman in Ash (old plan, master architecture M1) are left out, so that the story stays with Bleakwatch's people and Vaelen. The boat is already the player's, so it is no longer a reward.
