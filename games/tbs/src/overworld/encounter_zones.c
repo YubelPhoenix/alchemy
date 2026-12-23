@@ -796,11 +796,11 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 23,
         .enemies = {FORMATION_OSSUARY_GUARDIAN},
     },
-    // 120: Hollow Roots, fixed encounters only; maps supplied separately.
+    // 120: not used: its dungeon was removed.
     {
         .level = 11,
-        .enemies = {FORMATION_HOLLOW_ROOTS_BLIGHT_A, FORMATION_HOLLOW_ROOTS_BLIGHT_B,
-                    FORMATION_HOLLOW_ROOTS_GUARDIAN},
+        .enemies = {FORMATION_SPARE_GLOOMCAPS, FORMATION_SPARE_CREEPERS,
+                    FORMATION_SPARE_WARDEN},
     },
     // 121: Observatory automaton, explicit request only.
     {

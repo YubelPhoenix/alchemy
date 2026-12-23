@@ -1052,7 +1052,7 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .palette = 0,
         .defeatSound = 1,
     },
-    // Enemy id 182: Blightcap, provisional native donor row 9.
+    // Enemy id 182: Gloomcap, provisional native donor row 9.
     {
         .animation = 454,
         .isSmall = 1,

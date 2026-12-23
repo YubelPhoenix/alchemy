@@ -1689,19 +1689,19 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1, 1},
         .maximumCounts = {1, 1, 1},
     },
-    // 406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.
+    // 406: SPARE_GLOOMCAPS, explicit encounter only.
     {
-        .memberIds = {ENEMY_ROW_BLIGHTCAP, ENEMY_ROW_ROT_CREEPER},
+        .memberIds = {ENEMY_ROW_GLOOMCAP, ENEMY_ROW_ROT_CREEPER},
         .minimumCounts = {2, 1},
         .maximumCounts = {2, 1},
     },
-    // 407: HOLLOW_ROOTS_BLIGHT_B, explicit encounter only.
+    // 407: SPARE_CREEPERS, explicit encounter only.
     {
-        .memberIds = {ENEMY_ROW_BLIGHTCAP, ENEMY_ROW_ROT_CREEPER},
+        .memberIds = {ENEMY_ROW_GLOOMCAP, ENEMY_ROW_ROT_CREEPER},
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},
     },
-    // 408: HOLLOW_ROOTS_GUARDIAN, explicit encounter only.
+    // 408: SPARE_WARDEN, explicit encounter only.
     {
         .memberIds = {ENEMY_ROW_ROOT_WARDEN},
         .minimumCounts = {1},

@@ -295,9 +295,10 @@ gScenes:
 	scene ForbiddenSanctum, 0x3d5, 0x47, 1, 0xfe
 	scene ObservatoryHall, 0x3c0, 0x32, 1, 0xff
 	scene ObservatorySummit, 0x3c0, 0x32, 1, 0x100
-	scene HollowRootsF1, 0x392, 0x0d, 1, 0x101
-	scene HollowRootsF2, 0x392, 0x0d, 1, 0x102
-	scene HollowRootsF3, 0x392, 0x0d, 1, 0x103
+@ Three rows of a dungeon removed on 22 December 2026: the rows after them keep their numbers in saves. Each is the forest glade.
+	scene KolimaForestGladeSpare1, 0x392, 0x0d, 1, 0x2c
+	scene KolimaForestGladeSpare2, 0x392, 0x0d, 1, 0x2c
+	scene KolimaForestGladeSpare3, 0x392, 0x0d, 1, 0x2c
 	scene NorthroadMoonlightVillage, 0x557, 0x11, 2, 0x109
 	scene NorthroadMoonlightKeeperHome, 0x557, 0x11, 2, 0x104
 	scene NorthroadMoonlightInn, 0x557, 0x11, 2, 0x105

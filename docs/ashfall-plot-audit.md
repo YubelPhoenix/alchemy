@@ -7,7 +7,6 @@ proposals until the author approves them.
 ## Weak
 | Place | What is missing | Proposed |
 |---|---|---|
-| Hollow Roots (Kolima Forest) | Ten lines, nobody in it, nobody sends you, "the blight" is never explained | A Kolima child hears the trees hum and will not sleep. At the bottom, violet crystal has grown into the roots: the same crystal as the second coffin. Kolima's people thank you afterwards |
 | Forbidden Sanctum (Umbral Rift) | A puzzle and three old inscriptions; the party never speaks | The four react to "the voices that answered were not our own"; the record ends on a door like Varethia's threshold, so it becomes the first clue to the seal |
 | Port Veylan | Six errands around a boat lost three nights ago, and nobody ever learns what happened | The boat is the wreck at Keel's End. Its last sailor has the crew's letters. The mother with the lamp gets hers |
 | Harbour Mercy | Six lines; a place to rest, no story of its own | One of the sick is the third sailor, who cannot say his name. Port Veylan is where he is known |
@@ -73,7 +72,8 @@ No new land, town or dungeon until these are done, in this order. Tick them here
 - [ ] Nereth foreshadowed on the main road: the violet crystal thread
 - [ ] Garet and Ivan: a fear, a choice and a loss of their own; Vale to Vault, Lama Temple, Altmiller, Lunpa
 - [ ] Fewer, clearer errands in Kalay, the docks and Suhalla; Sarah and Kegare sharpened
-- [ ] Hollow Roots, Port Veylan, Harbour Mercy, Sepulcher, Forbidden Sanctum, Northern Waystation, Forsaken Parish
+- [x] Hollow Roots: removed (author, 22 December 2026)
+- [ ] Port Veylan, Harbour Mercy, Sepulcher, Forbidden Sanctum, Northern Waystation, Forsaken Parish
 - [ ] Umbral Rift played through; bosses fought by a party of the right level
 
 ## What a scene must do (22 December 2026)

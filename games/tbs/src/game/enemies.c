@@ -3419,7 +3419,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 155,
         .experience = 132,
     },
-    // Row 174: Blightcap, dungeon combat candidate; no equipment drops.
+    // Row 174: Gloomcap, dungeon combat candidate; no equipment drops.
     {
         .name = "              ",
         .level = 10,

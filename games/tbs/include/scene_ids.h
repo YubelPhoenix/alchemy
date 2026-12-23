@@ -470,9 +470,9 @@ extern char SceneId_SuhallaDesertNorth;
 /// ★ Named from what the player sees: the southern half of the desert, whose
 /// way out leads on toward Suhalla Gate (its render)
 extern char SceneId_SuhallaDesertSouth;
-extern char SceneId_HollowRootsF1;
-extern char SceneId_HollowRootsF2;
-extern char SceneId_HollowRootsF3;
+extern char SceneId_KolimaForestGladeSpare1;
+extern char SceneId_KolimaForestGladeSpare2;
+extern char SceneId_KolimaForestGladeSpare3;
 extern char SceneId_ObservatoryHall;
 extern char SceneId_ObservatorySummit;
 extern char SceneId_ObservatoryAscent;

@@ -27,20 +27,3 @@ int main(void){for(int mask=0;mask<32;mask++)for(int pack=0;pack<2;pack++){
  full=0;Lalivero_SarahShoreReward();Lalivero_SarahShoreReward();assert(count==(eligible&&!claimed));assert(start==3&&end==3);
  }return 0;}
 ''')
-
-
-def test_hollow_roots_required_path():
-    sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/quest'))
-    import solve
-    base=ROOT/'tools/ashfall_devkit/map_factory/specs/hollow_roots'
-    plan=json.loads((base/'hr_solve.json').read_text())
-    grids={k:solve.load_grid(base/v) for k,v in plan['floors'].items()}
-    for a,x,y,b,u,v in plan['links']:
-        assert (x,y) in grids[a] and (u,v) in grids[b]
-    seen=solve.reach(solve.walkable_now(grids,plan,set()),plan)
-    assert ('f2',10,4) in seen and ('f2',42,2) not in seen
-    assert solve.solve(plan,grids)['order']==['west_root','east_root','frost_crossing','root_warden']
-    for p in plan['puzzles']:
-        pruned={**plan,'puzzles':[x for x in plan['puzzles'] if x['key']!=p['key']]}
-        assert not solve.solve(pruned,grids)['solvable']
-    assert len(grids['f3'])==364

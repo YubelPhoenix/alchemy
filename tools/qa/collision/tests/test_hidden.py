@@ -9,7 +9,7 @@ import hidden  # noqa: E402
 
 LAYERS = """FabGaolDetention FabGaolServiceLower EditorGaolWard EditorGaolArchive EditorGaolIntake FabDunrathCitadelF1 FabDunrathCitadelF2 FabDunrathCitadelF3
 EditorKalaySurveyCavern EditorKalaySurveyAncientChamber EditorKalaySurveyRiftGolemSanctuary FabRiftNexus""".split()
-CELLS = 'FabRiftArchive FabObservatoryAscent FabMoonlightMeeting FabRiftFractured FabHollowRootsF1 FabHollowRootsF2 FabPortVeylan'.split()
+CELLS = 'FabRiftArchive FabObservatoryAscent FabMoonlightMeeting FabRiftFractured FabPortVeylan'.split()
 
 
 class Hidden(unittest.TestCase):
