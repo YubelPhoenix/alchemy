@@ -34,7 +34,9 @@ def room(x, z, w, h):
         p.event[i, j] = 0
     p.event[p.event == 200] = 0
     # Nothing is walked on outside the rooms.
-    empty = {k for k, m in enumerate(p.metatiles) if not any(m)}
+    light = Place(90, 0, 0, 60, 60).art[1]
+    blank = p.metatiles[int(np.bincount(light.ravel()).argmax())]           # what this map draws where there is nothing
+    empty = {k for k, m in enumerate(p.metatiles) if not any(m) or m == blank}
     for i in range(h):
         for j in range(w):
             if all(int(a[i, j]) in empty for a in p.art) and p.event[i, j] == 0:

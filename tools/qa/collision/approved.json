@@ -595,9 +595,19 @@
    "walk_off_edge 9,41"
   ]
  },
+ "NorthroadVeylanLodging": {
+  "map_sha256": "2d38864aabd65c8435d008c979a11d21c03f2da653ac11dbb95c3cf0f182b851",
+  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "reviewed": []
+ },
+ "NorthroadVeylanNetmaker": {
+  "map_sha256": "27af92e9bc5244f901fe4a071fb957bc171f7da8b6df7f332ccd4a9245769fd9",
+  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "reviewed": []
+ },
  "NorthroadVeylanPilotHome": {
-  "map_sha256": "3de4f9c1626807b8e44eb979633791b03d5b0210212273a7028c43ee6eb1e20a",
-  "reason": "Stair treads and rails, with the heights they had in the original rooms; every stair was walked both ways in the emulator.",
+  "map_sha256": "64ccfef5e7fb2dca14cd125839bb24d4e4ff017e99b9d007787bf30574e2bdba",
+  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": [
    "hidden_slope 8,31",
    "one_way 12,9,13,9",
@@ -624,6 +634,16 @@
    "same_level_wall 13,9,14,9",
    "same_level_wall 48,20,48,21"
   ]
+ },
+ "NorthroadVeylanQuayHome": {
+  "map_sha256": "8015fe33f9692aa9ee72808a4b650177540c050fef7caa1904241d8d8aed605e",
+  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "reviewed": []
+ },
+ "NorthroadVeylanStorehouse": {
+  "map_sha256": "81af33217fbc47bb63399c2e18fd2095822bbc452b4852478c5c6b6ec9d15ae5",
+  "reason": "Black beyond the walls is closed; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "reviewed": []
  },
  "ObservatorySummit": {
   "map_sha256": "3e3b0865a73411fdacf06141c7b038ef46715063d2196cb2389a1cf2494eee07",
