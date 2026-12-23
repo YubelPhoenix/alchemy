@@ -582,7 +582,6 @@ static __attribute__((noinline)) s32 Northroad_CaerAmbientAllowed(void) {
 }
 #include "caer_vareth_particle_runtime.inc"
 #include "caer_vareth_resident_runtime.inc"
-#include "caer_vareth_canopy.inc"
 #include "sound/audio_engine_types.h"
 #include "caer_vareth_sound.inc"
 /* Sparse finite source cue. Never replace a live non-BGM music player. */
@@ -605,22 +604,7 @@ static void Northroad_UpdateCaerSound(void) {
 #include "capital_regional_profiles.inc"
 #include "eldermere_ambient.inc"
 
-/* Former R463 paths behind the rampart, fountain and terrace walls.
- * Exclude old door tiles that loaded directly into interiors. */
-static s32 Northroad_CaerStrandedCell(s32 column, s32 row) {
-    switch (row) {
-    case 3:  return column >= 1 && column <= 22;
-    case 6:
-    case 7:  return column >= 24 && column <= 27;
-    case 15: return column >= 14 && column <= 17;
-    case 19: return column == 30 || column == 32 || column == 37;
-    case 25:
-    case 31: return column >= 5 && column <= 7;
-    case 33: return column == 7 || column == 8;
-    default: return 0;
-    }
-}
-
+/* A save made in the old city may stand where the new one has a wall. */
 static void Northroad_CaerSettleArcadePosition(void) {
     struct Actor *leader;
     s32 column, row;
@@ -632,8 +616,7 @@ static void Northroad_CaerSettleArcadePosition(void) {
     column = leader->x.part.pixel >> 4;
     row = leader->z.part.pixel >> 4;
     if (row != 29 || (column != 23 && column != 26)) {
-        if (!Northroad_CaerStrandedCell(column, row) &&
-            MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
+        if (MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
             return;
         /* The main avenue above and below the central stairs. */
         Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(408), PIXELS(row < 22 ? 200 : 520));
@@ -733,7 +716,6 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadCaerVareth)) {
         Northroad_CaerSettleArcadePosition();
         Northroad_SettleInWall(PIXELS(400), PIXELS(544), FACING_NORTH);
-        sCaerCanopyPhase = 0;
         sCaerVegetationPhase = 2;
         ATMOSPHERE_REGISTER_NorthroadCaerVareth();
     }

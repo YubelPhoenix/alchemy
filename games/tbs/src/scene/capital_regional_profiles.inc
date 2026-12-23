@@ -2,11 +2,9 @@
 static void Atmosphere_Run_NorthroadCaerVareth(void) {
     if (gSaveBlock.sceneId!=(s32)&SceneId_NorthroadCaerVareth) return;
     Northroad_UpdateCaerFireflies();
-    Northroad_UpdateCaerSmoke();
     Northroad_UpdateCaerRipple();
     Northroad_UpdateCaerCat();
     Northroad_UpdateCaerWind();
-    Northroad_UpdateCaerCanopy();
     Northroad_UpdateCaerSound();
     Northroad_UpdateCaerResident();
 }

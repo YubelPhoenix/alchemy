@@ -37,3 +37,8 @@ def test_class_names_are_all_different_and_fit():
 def test_the_open_ground_has_nereths_own_sky():
     assert 'ResourceId_NerethGroundBackdrop' in (SRC / 'overworld/overworld/encounter.c').read_text()
     assert (SRC / 'graphics/battle_bg/nereth_ground.png').exists()
+
+
+def test_no_sun_shade_in_nereth():
+    capital = (SRC / 'scene/capital_regional_profiles.inc').read_text()
+    assert 'Canopy' not in capital and 'Smoke' not in capital

@@ -10,18 +10,20 @@ TLA = ROOT / 'games/tla/src/graphics/backdrop'
 OUT = ROOT / 'games/tbs/src/graphics/battle_bg/nereth_ground.png'
 
 
-MOON = 48  # across
-MOON_AT = 112, 30
+MOON = 40  # across; its top stays clear of the battle menu
+MOON_AT = 110, 35
 
 
 def moon():
-    """Lost Age's great moon, cut along its own edge and drawn small."""
-    art = Image.open(TLA / 'purple_moon.png').convert('RGB')
-    lit = np.asarray(art)[..., 0] > 110
-    lit[:, 150:] = False
-    ys, xs = np.where(lit)
-    face = art.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))  # a little wider than tall in the art
-    return np.asarray(face.resize((MOON, MOON), Image.Resampling.LANCZOS)).astype(float)
+    """Lost Age's great moon as a true circle. Its art stops at the picture's top edge, fifteen rows short
+    of the moon's own, so those rows are the ones below them turned over."""
+    art = np.asarray(Image.open(TLA / 'purple_moon.png').convert('RGB'))
+    middle, centre, radius = 78, 50, 64
+    rows = np.abs(np.arange(centre - radius, centre + radius + 1))
+    face = art[rows][:, middle - radius:middle + radius + 1].copy()
+    yy, xx = np.mgrid[-radius:radius + 1, -radius:radius + 1]
+    face[np.hypot(xx, yy) > radius - 2] = (214, 178, 214)  # an even rim all the way round
+    return np.asarray(Image.fromarray(face).resize((MOON, MOON), Image.Resampling.LANCZOS)).astype(float)
 
 
 def picture():
@@ -36,13 +38,13 @@ def picture():
     clouds = sky * (.54, .43, .74) + (0, 0, 8)
     face = moon()
     yy, xx = np.mgrid[:120, :256]
-    away = np.hypot(xx - MOON_AT[0], yy - MOON_AT[1])
+    away = np.hypot(xx + .5 - MOON_AT[0], yy + .5 - MOON_AT[1])
     halo = np.clip(1 - (away - MOON / 2) / 34, 0, 1)[..., None] ** 2
     clouds += halo * (52, 34, 62)
-    radius = MOON / 2 - 1
-    for y, x in zip(*np.where(away < radius + 1)):
-        cover = min(1, radius + 1 - away[y, x]) * .88  # a little cloud over it
-        spot = face[int(y - MOON_AT[1] + MOON / 2), int(x - MOON_AT[0] + MOON / 2)]
+    radius = MOON / 2 - .5
+    for y, x in zip(*np.where(away < radius + .5)):
+        cover = min(1, radius + .5 - away[y, x]) * .88  # a little cloud over it
+        spot = face[y - MOON_AT[1] + MOON // 2, x - MOON_AT[0] + MOON // 2]
         clouds[y, x] = spot * cover + clouds[y, x] * (1 - cover)
     out[is_sky] = clouds[is_sky]
     return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))

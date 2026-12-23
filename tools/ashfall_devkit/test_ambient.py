@@ -49,8 +49,8 @@ def test_permanent_night_has_no_daylight_cadence():
 
 
 def test_the_capital_uses_the_same_routine():
-    """Its three reviewed effects are rows now; a fourth copy of the code must not come back."""
-    assert CAPITAL.count('Ambient_Emit(&') == 3 and CAPITAL.count('Actor_Create(') == 1             # the cat is a resident, not an emitter
-    for k in ambient.KINDS.values():
-        assert f'#define CV_{dict({285: "FLY", 222: "SMOKE", 24: "RIPPLE"})[k["sprite"]]}_SPRITE {k["sprite"]}' in ''.join(
-            (m.ROOT / f'games/tbs/src/scene/caer_vareth_{n}.inc').read_text() for n in ('fireflies', 'smoke', 'ripple'))
+    """Its two reviewed effects are rows now (its roofs have no chimneys); a fourth copy of the code must not come back."""
+    assert CAPITAL.count('Ambient_Emit(&') == 2 and CAPITAL.count('Actor_Create(') == 1             # the cat is a resident, not an emitter
+    for k in (k for k in ambient.KINDS.values() if k['sprite'] != 222):
+        assert f'#define CV_{dict({285: "FLY", 24: "RIPPLE"})[k["sprite"]]}_SPRITE {k["sprite"]}' in ''.join(
+            (m.ROOT / f'games/tbs/src/scene/caer_vareth_{n}.inc').read_text() for n in ('fireflies', 'ripple'))

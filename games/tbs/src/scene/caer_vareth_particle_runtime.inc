@@ -22,22 +22,6 @@ static const struct AmbientEmitter sCaerFireflies={
     CV_FLY_CADENCE_DIM,CV_FLY_CADENCE_DARK,CV_FLY_SCALE,16384,sCaerFlyScript};
 static void Northroad_UpdateCaerFireflies(void) { Ambient_Emit(&sCaerFireflies); }
 
-#include "caer_vareth_smoke.inc"
-static const s32 sCaerSmokeScript[]={
-    SC_WAIT(CV_SMOKE_STEP),
-    SC_SET(SW_SCALE_X,CV_SMOKE_PEAK_SCALE),SC_SET(SW_SCALE_Y,CV_SMOKE_PEAK_SCALE),
-    SC_WAIT(CV_SMOKE_STEP),
-    SC_SET(SW_SCALE_X,CV_SMOKE_DIM_SCALE),SC_SET(SW_SCALE_Y,CV_SMOKE_DIM_SCALE),
-    SC_WAIT(CV_SMOKE_STEP),
-    SC_SET(SW_SCALE_X,CV_SMOKE_END_SCALE),SC_SET(SW_SCALE_Y,CV_SMOKE_END_SCALE),
-    SC_WAIT(CV_SMOKE_STEP),SC_RELEASE};
-/* Smoke from the existing stone chimney. Native grey remap is per actor;
- * no shared palette writes, weather blend or gameplay RNG. */
-static const struct AmbientEmitter sCaerSmoke={
-    CV_SMOKE_X,CV_SMOKE_Z,36,{0,0,0},64,64,CV_SMOKE_SPRITE,CV_SMOKE_ANIMATION,CV_ADMIT_SMOKE,0,0,1,0,1,
-    CV_SMOKE_CADENCE,CV_SMOKE_CADENCE,CV_SMOKE_SCALE,32768,sCaerSmokeScript};
-static void Northroad_UpdateCaerSmoke(void) { Ambient_Emit(&sCaerSmoke); }
-
 #include "caer_vareth_ripple.inc"
 static const s32 sCaerRippleScript[]={SC_WAIT(CV_RIPPLE_LIFETIME),SC_RELEASE};
 /* Local fountain surface animation: an ordinary native ripple OBJ, not a
@@ -109,7 +93,6 @@ static void Northroad_UpdateCaerWind(void) {
     wind=Northroad_CaerWind(AshfallClock_Phase(gSaveBlock.ashfallDayClock));
     Northroad_UpdateCaerVegetation(wind);
     for (i=0;i<64;i++) {
-        if (gActors[i].script==sCaerSmokeScript) gActors[i].velocityX=wind;
-        else if (gActors[i].script==sCaerFlyScript) gActors[i].velocityX=wind/2;
+        if (gActors[i].script==sCaerFlyScript) gActors[i].velocityX=wind/2;
     }
 }

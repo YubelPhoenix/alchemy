@@ -4,10 +4,8 @@ from atmosphere.particles import author
 from atmosphereforge import m
 PLAN=m.ROOT/'tools/ashfall_devkit/map_factory/specs/caer_vareth_smoke.json'
 
-def test_exact_header(tmp_path):
-    r=author(json.loads(PLAN.read_text()),tmp_path/'out')
-    assert r['map_row']==280 and r['constants']['CV_SMOKE_X']==616
-    assert (tmp_path/'out/caer_vareth_smoke.inc').read_bytes()==(m.ROOT/'games/tbs/src/scene/caer_vareth_smoke.inc').read_bytes()
+def test_the_rebuilt_city_has_no_chimney_smoke():
+    assert not (m.ROOT/'games/tbs/src/scene/caer_vareth_smoke.inc').exists()
 
 @pytest.mark.parametrize('key,value',[('count',2),('phases',['day']),('at',[608,216]),('layer','ground'),('transition_frames',80),('trigger','walk'),('kind','firefly')])
 def test_fail_closed(key,value,tmp_path):
