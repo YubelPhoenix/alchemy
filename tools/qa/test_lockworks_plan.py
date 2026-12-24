@@ -52,3 +52,14 @@ def test_the_scene_agrees_with_the_plan():
     src = (Path(__file__).resolve().parents[2] / 'games/tbs/src/scene/lockworks.inc').read_text()
     rows = ', '.join('{%d, %d, %d, FLAG_LOCK_%d_LOW}' % (x, z, side == 'E', n) for n, ((x, z), side) in enumerate(zip(L.LOCKS, L.SIDE), 1)); assert '{%s}' % rows in src
     assert '#define LOCK_STAGES_X %d\n' % L.SPARE[0] in src and '#define LOCK_WIDTH %d\n' % L.LW in src
+
+
+def test_everybody_stands_on_the_floor_and_nobody_blocks_the_way():
+    import re
+    root = Path(__file__).resolve().parents[2] / 'games/tbs'; src = (root / 'src/scene/lockworks.inc').read_text(); po = (root / 'text/en.po').read_text(); g = L.layers((1, 1, 1))
+    who = [(int(x), int(z)) for x, z in re.findall(r'LOCK_SHIFT\(SPRITE_\w+, (\d+), (\d+),', src)]; assert len(who) == 10 and len(set(who)) == 10 and all(g[z, x] == 0 for x, z in who)
+    assert sum(z < 33 and x > 33 for x, z in who) == 9                 # "nine people still in there"
+    assert g[33, 38] == 47 and all(g[33, x] != 0 for x in range(33, 43))
+    names = re.findall(r'LOCK_SHIFT\((SPRITE_\w+),', src); berth = (root / 'src/scene/zealandia.c').read_text(); assert len(set(names)) == 10 and not any(n in berth for n in names)
+    for m in set(re.findall(r'\bMsgLock\w+', src)): assert f'msgctxt "{m}"' in po, m
+    lw = (root / 'src/scene/lower_world.c').read_text(); assert 'SCENE_EXIT(LOWER_LOCKWORKS + 1, Lockworks, 1)' in lw and 'DOOR(LOWER_LOCKWORKS)' in lw

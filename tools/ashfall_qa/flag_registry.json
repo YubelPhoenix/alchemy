@@ -2756,6 +2756,26 @@
    "name": "FLAG_LOCK_BARS_DOWN",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcbc": {
+   "name": "FLAG_LOCK_WORKER_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcbd": {
+   "name": "FLAG_LOCK_VOICE_HEARD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcbe": {
+   "name": "FLAG_LOCK_ELIN_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcbf": {
+   "name": "FLAG_LOCK_DROWNED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

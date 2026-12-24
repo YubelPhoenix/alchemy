@@ -4042,3 +4042,8 @@
 #define FLAG_LOCK_3_LOW 0xcba
 /// The crate stands on the plate and the bars on the third floor are down for good.
 #define FLAG_LOCK_BARS_DOWN 0xcbb
+/// The worker at the door has been heard; the crystal has spoken; Elin has; the last gate is open, the drill drowned and the nine are out.
+#define FLAG_LOCK_WORKER_MET 0xcbc
+#define FLAG_LOCK_VOICE_HEARD 0xcbd
+#define FLAG_LOCK_ELIN_MET 0xcbe
+#define FLAG_LOCK_DROWNED 0xcbf

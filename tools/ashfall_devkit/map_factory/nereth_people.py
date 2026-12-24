@@ -62,6 +62,11 @@ BERTH_FOLK = [
 DRIFT, SAIL, FOURTH = (30, .4, .95), (205, .3, 1.1), 620
 SHOAL_FOLK = [('SHOAL_SELLER', a(116), s(118), (12, .8, .85), DRIFT, 'WOMAN_1'), ('SHOAL_CART_MAN', s(133), s(156), SAIL, SLATE, 'MAN_1'), ('SHOAL_WOMAN', a(128), a(123), DRIFT, MOSS, 'WOMAN_1'),
               ('SHOAL_BOY', a(106), s(168), SAIL, RUST, 'BOY_1'), ('SHOAL_OLD_MAN', a(124), s(166), DRIFT, SAIL, 'OLD_MAN_1')]
+# The Sunken Lockworks: the shift behind the bars, the girl who cooks for them, and the overseer.
+WET, IRON, FIFTH = (200, .45, .7), (215, .15, .75), 625
+LOCK_FOLK = [('ELIN', a(138), s(125), (32, .55, 1.0), WET, 'WOMAN_1'), ('DRESK', s(150), s(156), (352, .9, .6), IRON, 'MAN_1'), ('LOCK_MAN', a(118), s(103), WET, TAR, 'MAN_1'),
+             ('LOCK_WOMAN', a(122), s(119), IRON, WET, 'WOMAN_1'), ('LOCK_BROTHER', s(133), s(119), TAR, IRON, 'MAN_1'), ('LOCK_GREYBEARD', a(112), s(124), WET, IRON, 'OLD_MAN_1'), ('LOCK_LAD', s(156), a(118), IRON, TAR, 'YOUNG_MAN_1'),
+             ('LOCK_HAULER', a(115), s(119), WET, IRON, 'MAN_1'), ('LOCK_MASON', s(114), s(103), IRON, WET, 'MAN_1'), ('LOCK_COUSIN', a(128), s(124), TAR, WET, 'WOMAN_1'), ('LOCK_MATE', s(117), a(118), TAR, IRON, 'MAN_1')]
 MOVES = ['frame 0 4, hold', 'frame 0 120, frame 3 5, frame 0 6, frame 3 5, frame 0 80, frame 12 120, frame 0 80, loop',
          'frame 30 7, frame 15 7, frame 18 7, frame 21 7, frame 24 7, frame 27 7, loop', 'frame 6 16, play 1',
          'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
@@ -97,8 +102,11 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH)]:
-        o = Image.fromarray(person(head, body, warm, cool, pal), 'P'); o.putpalette(flat); yield n, name, voice, o
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH)]:
+        px = person(head, body, warm, cool, pal)
+        if name == 'ELIN':                                            # fair hair: Cale said so
+            for dark, fair in ((219, 11), (36, 11), (59, 94), (51, 59), (58, 66)): px = np.where(px == dark, fair, px).astype(np.uint8)
+        o = Image.fromarray(px, 'P'); o.putpalette(flat); yield n, name, voice, o
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['sheet']:

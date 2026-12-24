@@ -88,6 +88,7 @@ static const s32 sLowerWorldMarkers[] = {
     LOWER_ROW(LOWER_THRESHOLD, MsgThreshName),
     LOWER_ROW(LOWER_DEEP_BERTH, MsgBerthName),
     LOWER_ROW(LOWER_SHOAL_MARKET, MsgShoalName),
+    LOWER_ROW(LOWER_LOCKWORKS, MsgLockName),
     -1, -1,
 };
 #undef LOWER_ROW

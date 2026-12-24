@@ -183,7 +183,7 @@ def fittings(im, put, bars=True):
     from weighhouse import Room, alone, piece as bit
     for x, z in ((9, 34), (13, 36)):                                  # two beds for nine men
         put(recolour(alone(bit(Room(131, 0, 0, 40, 32, None), 8, 5, 3, 3)), lambda h, l, s: (.6, l * .62, .12) if s < .2 else (.08, l * .55, .3)), x, z)
-    post(*[(x, 33) for x in range(33, 43) if x != 38], *[(33, z) for z in range(29, 33)])                                   # the workers' side of the bars
+    post(*[(x, 33) for x in range(33, 43)], *[(33, z) for z in range(29, 33)])                                   # the workers' side of the bars
     x0, z0, x1, z1 = 18, 49, 28, 55                                   # the drill's shaft, and the head standing in it
     for z in range(z0, z1):
         for x in range(x0, x1): put(cell(270, 54 + x % 2, 8 if z == z0 else 9 + z % 2, 1, 1, pit), x, z)
@@ -229,7 +229,7 @@ def layers(states, bridge=False):
         x, z = LOCKS[0]; ev[z + 1:z + 3, x + 3:x + LW + 1] = 0
     for q in SOLID: ev[q[1], q[0]] = 255
     for n, w in enumerate([w for pair in WHEELS for w in pair]): ev[w[1] + 1, w[0] + 1] = 40 + n
-    ev[5, 19] = 0
+    ev[5, 19] = 0; ev[33, 38], ev[33, 35], ev[33, 40] = 47, 48, 49                                      # what Elin is spoken to through
     return ev
 
 

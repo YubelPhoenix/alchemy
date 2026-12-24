@@ -58,6 +58,7 @@ def shoal(p):
         if r > b+34 and r >= g: p.exact[y, x] = (tuple(ramp(l, (60, (56, 48, 40)), (150, (88, 80, 56)), (230, (120, 112, 64)))) if r-b > 88 else tuple(ramp(l, (100, (80, 80, 96)), (190, (160, 156, 164)), (240, (190, 186, 190)))))
     p.lamps((9, 9), (10, 9), (22, 12), (13, 19), (23, 20), (24, 20))
 def sign(p): pass
+def lockworks(p): p.lamps((8, 9), (23, 9), (11, 20), (20, 20))
 def threshold(p):
     for y, x in np.argwhere(p.on):                                                                # two stumps on a green: stones in the sea
         r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
@@ -69,7 +70,7 @@ ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': 
          'SEPULCHER': (0x134, 444, dict(all_=STONE), sepulcher), 'HARBOUR_MERCY': (0x135, 458, dict(keep=.55), harbour_mercy), 'WAY_UP': (0x136, 444, dict(all_=VIOLET), way_up), 'HOLLOW_CROWN': (0x63, 456, dict(all_=STONE), hollow_crown), 'BLEAKWATCH': (0x137, 486, dict(keep=.1, dim=.86), bleakwatch),
          'MIREHAVEN': (0x138, 474, dict(keep=.5, dim=.86), mirehaven),
          'THRESHOLD': (0x139, 440, dict(), threshold), 'DEEP_BERTH': (0x13a, 468, dict(keep=.45), deep_berth),
-         'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
+         'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'LOCKWORKS': (0x13f, 454, dict(keep=.35, dim=.78), lockworks), 'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
 class Icon:
     def __init__(s, n, light):
         im = Image.open(T/f'spr_{n:03d}.png').crop((0, 0, 32, 32)); a = np.array(im); s.on = a > 0; s.src = np.array(im.convert('RGB')).astype(int); s.out = np.zeros((32, 32, 3))
