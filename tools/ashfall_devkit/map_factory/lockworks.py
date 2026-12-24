@@ -8,8 +8,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 import deepberth as D
 from deepberth import art, recolour, lone
+from tla_pieces import Canvas, pack
 
-W, H = 50, 64
+W, H = 64, 64                                                        # the works are fifty wide; the rest holds the six stages of a lock, for either side (stage())
 # floors: the rows and columns of each, and what is cut out of its corners
 FLOORS = [((15, 5, 39, 13), (31, 5, 39, 9)), ((5, 15, 44, 27), (5, 15, 9, 18), (5, 24, 9, 27), (21, 20, 33, 24), (34, 15, 36, 21), (39, 24, 44, 27)),
           ((9, 29, 47, 41), (43, 29, 47, 32), (9, 38, 12, 41), (18, 33, 28, 37)), ((7, 43, 43, 60), (7, 43, 11, 46), (36, 56, 43, 60), (7, 56, 10, 60), (11, 48, 13, 52))]
@@ -101,26 +102,24 @@ def compose(states=(1, 0, 1), barges=True):
     return im, m, face
 
 
+def stage(k, side):
+    """A lock's water, seven squares by nine: k from 0 (full, barge above) to 5 (empty, barge below). The gate below opens as the water comes level with it."""
+    water = np.tile(D.texture('pool', 1, 1), (9, LW, 1)); a = np.dstack([water, np.full(water.shape[:2], 255, np.uint8)]); dark = (24, 16, 40, 255)
+    ledge = np.concatenate([cell(260, 5 + i % 2, 45, 1, 2) for i in range(LW)], 1); wall = np.concatenate([ledge, ledge], 0)
+    top, foot = min(k, 4), 7 if k < 4 else 8 if k == 4 else 9
+    a[:top * 16] = wall[:top * 16]
+    if foot < 9: a[foot * 16:] = ledge[:(9 - foot) * 16]
+    e = a[top * 16:foot * 16]; e[:2] = e[:, :2] = e[:, -2:] = dark; e[-2:] = (152, 144, 184, 255) if k == 5 else dark
+    over(a, BARGE(), (0 if side == 'W' else LW - 3) * 16, k * 16); return a
+
+
 def lock(im, x, z, high, barge, side='W'):
-    """The chamber: a coping all round, dark water in it, and what shows of its walls."""
-    X, Z = x * 16, z * 16; water = np.tile(D.texture('pool', 1, 1), (LD, LW, 1)); a = np.dstack([water, np.full(water.shape[:2], 255, np.uint8)]); yy, xx = np.mgrid[:LD * 16, :LW * 16]
-    ledge = np.concatenate([cell(260, 5 + i % 2, 45, 1, 2) for i in range(LW)], 1); top, back = (0, 7) if high else (4, 9)
-    pic = a.copy()
-    if high:
-        pic[7 * 16:9 * 16] = ledge                                    # the lower gate stands shut
-        pic[9 * 16:] = 0
-    else:
-        pic[0:32] = ledge; pic[32:64] = np.concatenate([cell(260, 5 + i % 2, 46) for i in range(LW)], 1).repeat(2, 0)[:32] if False else ledge
-        pic[9 * 16:] = 0
-    e = pic[top * 16:back * 16]; e[:2] = (24, 16, 40, 255); e[:, :2] = e[:, -2:] = (24, 16, 40, 255); e[-2:] = (152, 144, 184, 255) if not high else (24, 16, 40, 255)
-    over(im, pic, X, Z)
-    post = cell(261, 11, 17); gap = LANDING[high]
+    X, Z = x * 16, z * 16; over(im, stage(0 if high else 5, side), X, Z)
+    post = cell(261, 11, 17)
     for i in range(9):                                               # posts down both sides, open where the barge comes in
         for px, k in ((X - 16, 'W'), (X + LW * 16, 'E')):
-            if k != side or i not in gap:
+            if k != side or i not in LANDING[0] + LANDING[1]:
                 over(im, post, px, Z + i * 16)
-    if barge:
-        bx, bz = berth(x, z, high, side); over(im, BARGE(), bx * 16, bz * 16)
 
 
 LANDING = {1: (1, 2), 0: (6, 7)}                                      # the rows of a chamber where one steps on and off
@@ -210,7 +209,8 @@ def layers(states, bridge=False):
         ev[z:z + 9, x - 1:x + LW + 1] = 255
         bx, bz = berth(x, z, high, side); ev[bz:bz + 4, bx:bx + 3] = 0
         lx = x - 1 if side == 'W' else x + LW
-        for i in LANDING[high]: ev[z + i, lx] = 0
+        for i in LANDING[0] + LANDING[1]: ev[z + i, lx] = 0
+        ev[bz + 1, bx + 1] = 46    # the chain by the box on the deck
     if bridge and states[0]:
         x, z = LOCKS[0]; ev[z + 1:z + 3, x + 3:x + LW + 1] = 0
     for q in SOLID: ev[q[1], q[0]] = 255
@@ -253,11 +253,14 @@ def solve():
     return seen, [k for k in seen if k not in home]
 
 
+SPARE = (50, 0)
+
+
 def pit(h, l, s): return (.70, l * .28, .5)
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); args = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); ap.add_argument('--most', action='store_true'); args = ap.parse_args()
     for n, st in enumerate(((1, 1, 1), (0, 0, 0))):
         im, m, face = compose(st); pic = Image.fromarray(im[..., :3]).resize((W * 32, H * 32), 0); pic.save(args.png.replace('.png', f'_{n}.png'))
         ev = layers(st); d = ImageDraw.Draw(pic, 'RGBA')
@@ -265,5 +268,15 @@ if __name__ == '__main__':
             if ev[z, x] != 255: d.rectangle((x * 32, z * 32, x * 32 + 31, z * 32 + 31), fill=(0, 255, 0, 70) if ev[z, x] == 0 else (255, 210, 0, 130), outline=(0, 255, 0, 160))
         pic.save(args.png.replace('.png', f'_walk{n}.png'))
     seen, stuck = solve(); trod = set().union(*seen.values()); left = sorted({(int(x), int(z)) for st in np.ndindex(2, 2, 2) for z, x in np.argwhere(layers(st) == 0)} - trod)
-    nook = [q for q in left if q[0] > 32 and q[1] < 13]; print('floor nobody can reach, but for the prize:', [q for q in left if q not in nook])
-    print(len(seen), 'places and settings;', len(stuck), 'from which the door cannot be reached'); print('floors reached:', sorted({int(m[z, x]) for reg in seen.values() for x, z in reg if m[z, x]}))
+    print('floor nobody can reach, but for the prize:', [q for q in left if not (q[0] > 32 and q[1] < 13)]); print(len(seen), 'places and settings;', len(stuck), 'from which the door cannot be reached')
+    if args.write:
+        im, m, face = compose((1, 1, 1)); ev = layers((1, 1, 1)); ev[4, 19] = 1; ev[3, 18:20] = 255; ev[SPARE[1]:, SPARE[0]:] = 255
+        for s, side in enumerate('WE'):
+            for k in range(6):
+                x, z = SPARE[0] + LW * s, SPARE[1] + 9 * k; over(im, stage(k, side), x * 16, z * 16)
+                if k in (0, 5):
+                    bx = x + (0 if side == 'W' else LW - 3); ev[z + k:z + k + 4, bx:bx + 3] = 0; ev[z + k + 1, bx + 1] = 46
+        im[(im[..., :3] == 0).all(-1)] = 0; low = D.fewer(im, 1015, keep=set()) if args.most else im
+        c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, np.zeros_like(low))
+        for z, x in np.argwhere((ev >= 40) & (ev < 255)): c.shape[z][x] = (0, 16, 0, 0)
+        print(pack(c, 'fab_lockworks', 'Field_FabLockworks', 'Our own locks, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/lockworks.py', (D.Mixed, D.source(91)), anims='games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz', split=True))

@@ -245,6 +245,7 @@ gArea_NameRules:
 	scene_name DeepBerthShip, -1, 15209
 	scene_name ShoalMarket, -1, 15275
 	scene_name ShoalMarketRooms, -1, 15275
+	scene_name Lockworks, -1, 15317
 	scene_name NorthroadCaerVarethIn10, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877

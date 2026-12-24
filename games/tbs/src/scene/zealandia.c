@@ -15,6 +15,7 @@
 #include "flags.h"
 #include "game.h"
 #include "field.h"
+#include "songs.h"
 #include "save_block.h"
 #include "speaker.h"
 #include "script_operands.h"
@@ -346,15 +347,18 @@ static const struct Trigger sHutTriggers[] = {
     {TRIGGERS_END},
 };
 
+#include "lockworks.inc"
+
 s32 Zealandia_Initialize(void) {
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  if (SCENE_IS(Lockworks)) Lockworks_Initialize();
   /* Sarah comes down for the girl Cale told her of, and only then. */
   if (SCENE_IS(ShoalMarket) && !(GameFlag_Get(FLAG_CALE_FOUND) && GameFlag_Get(FLAG_TOWER_SARAH_MET))) Actor_SetPosition(SHOAL_SARAH, PIXELS(-64), PIXELS(-64));
   return 0;
 }
-#define HERE(outside, rooms, ship, shoal, huts) (SCENE_IS(ShoalMarket) ? shoal : SCENE_IS(ShoalMarketRooms) ? huts : SCENE_IS(DeepBerthShip) ? ship : SCENE_IS(DeepBerthRooms) ? rooms : outside)
-const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sBerthEntrances, sRoomEntrances, sShipEntrances, sShoalEntrances, sHutEntrances); }
-const u32 *Scene_GetExits(void) { return HERE(sBerthExits, sRoomExits, sShipExits, sShoalExits, sHutExits); }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sBerthActors, sRoomActors, sShipActors, sShoalActors, sHutActors); }
-const struct Trigger *Scene_GetTriggers(void) { return HERE(sBerthTriggers, sRoomTriggers, sShipTriggers, sShoalTriggers, sHutTriggers); }
+#define HERE(outside, rooms, ship, shoal, huts, locks) (SCENE_IS(Lockworks) ? locks : SCENE_IS(ShoalMarket) ? shoal : SCENE_IS(ShoalMarketRooms) ? huts : SCENE_IS(DeepBerthShip) ? ship : SCENE_IS(DeepBerthRooms) ? rooms : outside)
+const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sBerthEntrances, sRoomEntrances, sShipEntrances, sShoalEntrances, sHutEntrances, sLockEntrances); }
+const u32 *Scene_GetExits(void) { return HERE(sBerthExits, sRoomExits, sShipExits, sShoalExits, sHutExits, sLockExits); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sBerthActors, sRoomActors, sShipActors, sShoalActors, sHutActors, sLockActors); }
+const struct Trigger *Scene_GetTriggers(void) { return HERE(sBerthTriggers, sRoomTriggers, sShipTriggers, sShoalTriggers, sHutTriggers, sLockTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

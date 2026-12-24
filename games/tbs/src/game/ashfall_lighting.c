@@ -61,7 +61,7 @@ static unsigned AshfallBelow_Color(unsigned c, unsigned policy, unsigned i, unsi
  * The permanently dark moonlit village is not registered yet. */
 static unsigned AshfallTown_Policy(void) {
   /* Bleakwatch's maps are painted without a sun already. */
-  if (gSaveBlock.sceneId >= (s32)&SceneId_Bleakwatch && gSaveBlock.sceneId <= (s32)&SceneId_ShoalMarketRooms) return 0;
+  if (gSaveBlock.sceneId >= (s32)&SceneId_Bleakwatch && gSaveBlock.sceneId <= (s32)&SceneId_Lockworks) return 0;
   if (AshfallWorlds_IsBelow() && !ASHFALL_IN_LOWER_WORLD) {
     if (ASHFALL_OUTDOOR_TOWN(gSaveBlock.sceneId)) return BELOW_OPEN;
     return gSaveBlock.sceneId >= (s32)&SceneId_NorthroadDunrathCitadelF1 &&

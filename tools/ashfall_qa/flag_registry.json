@@ -2736,6 +2736,21 @@
    "name": "FLAG_ALDERWATCH_SIGN_GIFT",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcb8": {
+   "name": "FLAG_LOCK_1_LOW",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcb9": {
+   "name": "FLAG_LOCK_2_LOW",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcba": {
+   "name": "FLAG_LOCK_3_LOW",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

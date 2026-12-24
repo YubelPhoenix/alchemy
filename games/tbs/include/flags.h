@@ -4036,3 +4036,7 @@
 #define FLAG_SHOAL_SARAH_MET 0xcb6
 /// Alderwatch's gate watchman has given his thanks for the sign.
 #define FLAG_ALDERWATCH_SIGN_GIFT 0xcb7
+/// The Sunken Lockworks: lock 1, 2 or 3 stands empty, its barge at the floor below.
+#define FLAG_LOCK_1_LOW 0xcb8
+#define FLAG_LOCK_2_LOW 0xcb9
+#define FLAG_LOCK_3_LOW 0xcba

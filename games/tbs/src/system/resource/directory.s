@@ -877,6 +877,12 @@ Resource_DirectoryTable:
 	resource Field_FabShoalRooms_TilesB, Field_FabShoalRooms_TilesB
 	resource Field_FabShoalRooms_TilesC, Field_FabShoalRooms_TilesC
 	resource Field_FabShoalRooms_TilesD, Field_FabShoalRooms_TilesD
+	resource Field_FabLockworks, Field_FabLockworks
+	resource Field_FabLockworks_Palette, Field_FabLockworks_Palette
+	resource Field_FabLockworks_TilesA, Field_FabLockworks_TilesA
+	resource Field_FabLockworks_TilesB, Field_FabLockworks_TilesB
+	resource Field_FabLockworks_TilesC, Field_FabLockworks_TilesC
+	resource Field_FabLockworks_TilesD, Field_FabLockworks_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

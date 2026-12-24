@@ -30,8 +30,14 @@ def test_nobody_stands_on_water():
         g = L.layers(st)
         for (x, z), high, side in zip(L.LOCKS, st, L.SIDE):
             bx, bz = L.berth(x, z, high, side); deck = {(a, b) for a in range(bx, bx + 3) for b in range(bz, bz + 4)}
-            assert {(a, b) for a in range(x, x + L.LW) for b in range(z, z + 9) if g[b, a] == 0} == deck
+            assert {(a, b) for a in range(x, x + L.LW) for b in range(z, z + 9) if g[b, a] != 255} == deck and g[bz + 1, bx + 1] == 46
 
 
 def test_the_way_to_the_prize_opens_only_with_the_bridge():
-    g = L.layers((1, 1, 1), bridge=True); assert all(g[10, x] == 0 for x in range(26, 37)) and L.layers((0, 1, 1), bridge=True)[10, 30] == 255
+    g = L.layers((1, 1, 1), bridge=True); assert all(g[11, x] == 0 for x in range(26, 36)) and L.layers((0, 1, 1), bridge=True)[11, 30] == 255 and L.layers((1, 1, 1))[11, 30] == 255
+
+
+def test_the_scene_agrees_with_the_plan():
+    src = (Path(__file__).resolve().parents[2] / 'games/tbs/src/scene/lockworks.inc').read_text()
+    rows = ', '.join('{%d, %d, %d, FLAG_LOCK_%d_LOW}' % (x, z, side == 'E', n) for n, ((x, z), side) in enumerate(zip(L.LOCKS, L.SIDE), 1)); assert '{%s}' % rows in src
+    assert '#define LOCK_STAGES_X %d\n' % L.SPARE[0] in src and '#define LOCK_WIDTH %d\n' % L.LW in src
