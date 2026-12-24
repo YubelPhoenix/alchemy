@@ -124,6 +124,44 @@ def compose():
     return k, low, high
 
 
+# ---------------------------------------------------------------- where the party can walk
+DOORS = {2: (7, 10), 3: (44, 8), 4: (14, 31), 5: (38, 30)}           # the square under each hut's curtain, found by eye on the picture; a hut is entered from the south and from nowhere else
+DECK = ((16, 17, 33, 23), (22, 23, 24, 24), (27, 23, 33, 24), (33, 21, 35, 23), (35, 17, 38, 22)); CARGO = ((14, 16, 17, 19), (17, 16, 28, 21), (21, 21, 28, 22), (37, 18, 38, 20), (28, 17, 31, 18), (28, 18, 29, 19)); LADDER = ((30, 23), (30, 24), (30, 25))
+
+
+def walkable(k, high, low):
+    """255 is solid. From what Nythera got wrong (19 December): nothing is solid without a picture on it, nothing drawn is walked through, no door opens from the side."""
+    ev = np.full((H, W), 255); S = np.zeros((H, W), bool); X0, Z0 = (SHIP_AT[0] - 2) * 16, SHIP_AT[1] * 16; q = np.zeros_like(low); over(q, ship(), X0, Z0)
+    for z, x in np.ndindex(H, W):
+        c = np.s_[z * 16:z * 16 + 16, x * 16:x * 16 + 16]; S[z, x] = (q[c][..., 3] > 0).mean() > .12
+        dry = np.isin(k[c], (SAND, GRASS, PATH, WET)).mean() > .72; cover = (high[c][..., 3] > 0).mean()
+        ev[z, x] = 0 if dry and cover < .09 and not S[z, x] else 255
+    ev[33:43, 6:11] = np.where(np.mgrid[33:43, 6:11][1] < 10, 255, ev[33:43, 6:11])      # the raft is loaded and afloat
+    for x0, z0, x1, z1 in (PLANK,):
+        ev[z0:z1, x0:x1] = 0
+    for n, (x, z) in DOORS.items():
+        ev[z, x] = n; ev[z, x - 1] = ev[z, x + 1] = 255; ev[z + 1, x] = 0
+    ev[0, 26:29] = 1; ev[[0, H - 1]] = np.where(ev[[0, H - 1]] == 0, 255, ev[[0, H - 1]]); ev[:, [0, W - 1]] = 255
+    for x0, z0, x1, z1 in DECK:
+        ev[z0:z1, x0:x1] = 0
+    for x0, z0, x1, z1 in CARGO:
+        ev[z0:z1, x0:x1] = 255
+    for x, z in LADDER:
+        ev[z, x] = 0
+    seen = {(27, 1)}; todo = [(27, 1)]
+    while todo:
+        x, z = todo.pop()
+        for p in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+            if p not in seen and 0 <= p[0] < W and 0 <= p[1] < H and ev[p[1], p[0]] != 255:
+                seen.add(p)
+                if ev[p[1], p[0]] == 0: todo.append(p)
+    for z, x in np.argwhere(ev != 255):
+        if (x, z) not in seen: ev[z, x] = 255
+    for n, (x, z) in DOORS.items():
+        assert (x, z) in seen and ev[z, x - 1] == ev[z, x + 1] == 255 and ev[z + 1, x] == 0, ('door', n)
+    return ev
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); args = ap.parse_args()
-    k, low, high = compose(); D.show((low, high), args.png)
+    k, low, high = compose(); im = D.show((low, high), args.png); ev = walkable(k, high, low); D.overlay(im, ev, args.png.replace('.png', '_walk.png'))
