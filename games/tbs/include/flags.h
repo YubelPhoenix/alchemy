@@ -3978,3 +3978,8 @@
 #define FLAG_SALT_TOLD 0xc7e
 #define FLAG_SALT_COAT 0xc7f
 #define FLAG_SALT_DISTAFF 0xc80
+/// The Forbidden Sanctum: the party has seen a statue's twin move.
+#define FLAG_TWIN_SEEN 0xc81
+#define FLAG_TWIN_SWORD 0xc82
+/// The Rift's archive has said where the Sanctum is.
+#define FLAG_TWIN_POINTED 0xc83

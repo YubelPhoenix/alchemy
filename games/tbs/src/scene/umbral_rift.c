@@ -2101,6 +2101,13 @@ static void UmbralRift_ArchiveReward(void) {
     FieldMessage_Show(MsgRiftArchiveReward, 1);
     ItemDisplay_ShowItem(ITEM_WATER_OF_LIFE, 3);
   }
+  // It also says where the Forbidden Sanctum is, and why to go.
+  if (GameFlag_Get(FLAG_RIFT_ARCHIVE_CLAIMED)) {
+    FieldMessage_Show(MsgTwinPointer, 1);
+    if (!GameFlag_Get(FLAG_TWIN_POINTED) && !GameFlag_Get(FLAG_TWIN_SWORD))
+      UmbralRift_Say(MsgTwinIsaacBehind, ACTOR_PARTY_LEADER);
+    GameFlag_Set(FLAG_TWIN_POINTED);
+  }
   Actor_Get(ACTOR_ARCHIVE_REWARD)->x.fixed = x;
   Actor_Get(ACTOR_ARCHIVE_REWARD)->y.fixed = y;
   Event_End();

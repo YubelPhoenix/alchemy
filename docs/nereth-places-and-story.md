@@ -432,3 +432,5 @@ New facts in it: Vaelen wants the party's way up, and will wait for them to come
 summons, weaker than the summon and doing something else than it does there, never a copy of it. Done: the Darksword, Megaera's *Undying Grudge* (one pass through the
 enemy; the author gave her to it, so there is no Megaera Edge); Themis' Axe, Zagan's *Weight of Guilt* (breaks what guards the enemy). Planned: Sword of Dusk, Ulysses (binds); Thanatos Mace, Charon (may take one outright); Atropos' Rod, Flora (sleep);
 Lachesis' Rule, Moloch (slows); Clotho's Distaff, Coatlicue (what the blow takes, Mia's side gets back). Armor and trinkets have no spirits.
+
+**Where the Darksword is (23 December 2026).** In the Forbidden Sanctum, not the Hollow Crown: it cut the first way between the worlds. The last page in the Rift's archive sends the party there. The Hollow Crown gets the Sword of Dusk instead.

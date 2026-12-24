@@ -113,8 +113,14 @@ class Place:
         for z in range(self.event.shape[0]):
             for x in range(self.w):
                 g[z][x][1:] = [int(self.event[z, x]), kind[int(self.shape[z, x])]]
+        if getattr(self, 'ground_twice', False):               # a pushed stone reads its ground from the overhead layer (field/pushed_stone.c)
+            for z in range(self.h):
+                for x in range(self.w):
+                    g[z + self.h][x][1:] = g[z][x][1:]
         for (x, z), v in spare.items():
             g[self.h + z][self.w + x][0] = new[v]
+            if getattr(self, 'ground_twice', False):           # these are floor, to be walked on once they are there
+                g[self.h + z][self.w + x][1:] = [0, kind[self.level(0)]]
         assert rows <= 128 and cols <= 128, (rows, cols)
         (out / 'map.txt').write_text('grid:128x128\tat:0,0\tfill:0:ff:0\n' + ''.join(' '.join('%x:%x:%x' % tuple(c) for c in r) + '\n' for r in g))
         (out / 'metatiles.tsv').write_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16\n' + '\t'.join('0x%x' % v for v in self.outside()) + '\n' + ''.join('\t'.join('0x%x' % v for v in self.metatiles[m]) + '\n' for m in used))

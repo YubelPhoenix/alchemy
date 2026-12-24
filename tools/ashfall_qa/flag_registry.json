@@ -2506,6 +2506,21 @@
    "name": "FLAG_SALT_DISTAFF",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc81": {
+   "name": "FLAG_TWIN_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc82": {
+   "name": "FLAG_TWIN_SWORD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc83": {
+   "name": "FLAG_TWIN_POINTED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

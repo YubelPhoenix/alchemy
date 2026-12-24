@@ -21,7 +21,7 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - **Forsaken Parish**: Too bright and tidy for a forsaken place.
 - **Veilrest**: Chopped cliff pieces at the edges, plants set out in rows.
 - **Hollow Roots**: Good cave shapes but empty. Cut-off water, stray wall scraps.
-- **Forbidden Sanctum**: Clear design, but flat and bare.
+- **Forbidden Sanctum**: Rebuilt 23 December 2026: mirrored floors of Weyard and Nereth, twin statues (`map_factory/sanctum.py`). Before: clear design, but flat and bare.
 - **Rift: Nexus, Crossbone**: Tiny pasted buildings look like mistakes.
 - **Kalay: first cavern**: A flat box, unlike the good caves after it.
 - **Observatory summit**: Harsh yellow, seam in the sky, tiny walkable ledge. Rebuilt in R664 as a starry night, with the stairs and the approach (observatory_night.py).
