@@ -70,16 +70,20 @@ class Canvas:
                 self.event[Z, X] = e if e in (242, 243, 244, 245, 255) else 0
 
 
-def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, split=False, first=()):
+def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, split=False, first=(), run=None):
     """Write the canvas as a map with its own art. `sea` is (Source, layer) for the ground under everything.
 
-    With `split` the second layer's tiles are its own, laid from the far end of the three sheets: half as many again fit."""
+    With `split` the second layer's tiles are its own, laid from the far end of the three sheets: half as many again fit. `run` is (squares, tiles): where the water
+    goes another way than the sea, on tiles 0x7d8 to 0x7df (flowing.py moves them)."""
     out = MAPS / folder
     out.mkdir(exist_ok=True)
     sheet = np.zeros((1024 + 512, 64), np.uint8)                      # tiles 512 to 2047
     rows, row_of, index, taken = [], {}, {}, 1
     colours = {s.n: s.colours for s in sources}
     reserve = set(range(0x7e0, 0x7e8)) if sea else set()
+    if run:
+        reserve |= set(range(0x7d8, 0x7e0))
+        sheet[0x7d8 - 512:0x7e0 - 512] = [t.ravel() for t in run[1]]
     if split:
         reserve.add(1024)                                           # the second layer's empty tile
 
@@ -142,9 +146,11 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, s
                     at = s.header[7 + l] * 512 + (e & 1023)
                     assert at in reserve, hex(at)
                     q.append((at - 1024) | (e & 0xc00) | row((s.n, e >> 12)) << 12)
+                if run and run[0][z, x]:
+                    q = [(0x7d8 - 1024 + (z % 2 * 2 + j) * 2 + i) | q[0] & 0xf000 for j in (0, 1) for i in (0, 1)]
                 art[2][z, x] = square(tuple(q))
         w, px = s.sheet[2]
-        for at in reserve - {1024}:
+        for at in reserve & set(range(0x7e0, 0x7e8)):
             k = at - 1536
             sheet[at - 512] = [px[(k // 32 * 8 + j) * w + k % 32 * 8 + i] for j in range(8) for i in range(8)]
     assert len(rows) <= 14, ('palette rows', len(rows))

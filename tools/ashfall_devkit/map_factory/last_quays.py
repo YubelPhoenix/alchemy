@@ -271,7 +271,8 @@ if __name__ == '__main__':
     if a.png:
         im = D.picture(c, D.show((np.zeros_like(low),), a.png)); Image.fromarray(im).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1)
     if a.write:
+        maps = __import__('tla_import').MAPS; share = lambda v: (k == v).reshape(H, 16, W, 16).mean((1, 3)); Z, X = np.mgrid[:H, :W]; slanted = (Z >= 23) & (X > 30) & (share(RIVER) > 0) & (share(RIVER) >= share(SEA))      # from under the lower bridge to the cove
         sea = D.source(91); night = lambda h, l, s: colorsys.hls_to_rgb(.725, l * .74, min(.5, s * .46))
         print(pack(c, 'fab_last_quays', 'Field_FabLastQuays', 'Our own harbour town round a drowned cove, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/last_quays.py', (D.Mixed, flowing.Fall, sea), sea=(sea, 2),
                    recolour=lambda key, n, v: list(v) if key[0] in ('mix', 'fall') else [min(248, int(q * 255 / 8 + .5) * 8) for q in night(*colorsys.rgb_to_hls(*(int(u) / 255 for u in v)))],
-                   anims='games/tbs/src/map/fab_last_quays/tileset_anims.script.lz', split=True, first=first)); flowing.install('fab_last_quays', __import__('tla_import').MAPS)
+                   anims='games/tbs/src/map/fab_last_quays/tileset_anims.script.lz', split=True, first=first, run=(slanted, flowing.slant(maps)[0]))); flowing.install('fab_last_quays', maps, stream=True)

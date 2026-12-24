@@ -190,4 +190,4 @@ if __name__ == '__main__':
         print('closed', hidden)
         for x, z in hidden:
             c.event[z, x] = 255
-    (MAPS / 'fab_port_veylan/tileset_anims.tsv').write_text('channel\t0x0\n' + ''.join('frame\t0x%x\t8\t0x5e0\t4\n' % (g + k * 32) for g in (0x618, 0x708, 0x710) for k in range(8)) + 'jump\t0\nend\n')
+    (MAPS / 'fab_port_veylan/tileset_anims.tsv').write_text('channel\t0x0\n' + ''.join('frame\t0x%x\t8\t0x5e0\t4\n' % (g + k * 32) for g in (0x618, 0x700, 0x708, 0x710) for k in range(8)) + 'jump\t0\nend\n')
