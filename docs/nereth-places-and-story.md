@@ -479,6 +479,8 @@ Moloch (slows); Coatlicue (what the blow takes, Mia's side gets back).
 **5. After.** A letter in a bottle goes down the river and up in the well keeper's bucket. Berit and her sister. Talia signed the drilling papers without being told a town would go, her brother was in it, and the tax pays for the pumps; she has told nobody. She breaks with the Compact.
 **Leaves:** Vaelen's voice (no name), the brother's answer, and the next boat out: the Drowned Reach. (Aja: see "Not a generic villain".)
 
+**Between the places** (built, 24 December 2026). "It lacks the Angara look which is the standard" (the author). Before any land is shown to him: render the whole of it, and count wood, hill and open grass against Angara (17%, 24%, 45%). `worldforge/zealandia_ways.py` makes the shores, the road and the ground; `nereth_inland.py` takes the ground from whole pieces of Angara.
+
 ## The last three lands: story (shown to the author 24 December 2026, who said yes, "because part of the 10/10 goal is the narrative")
 Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Lines for each land are shown to him before it is built.
 
