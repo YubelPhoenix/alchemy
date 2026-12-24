@@ -1110,5 +1110,6 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_BREAK, // Left Behind, as Break
     BATTLE_ANIM_WISH, // My Chosen Few, as Wish
     BATTLE_ANIM_UNDYING_GRUDGE, // Undying Grudge
+    BATTLE_ANIM_WEIGHT_OF_GUILT, // Weight of Guilt
 };
 // clang-format on

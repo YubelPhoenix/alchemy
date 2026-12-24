@@ -435,8 +435,18 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = 211,
         .element = ELEMENT_NONE,
     },
-    // ?
-    {0},
+    // Themis' Axe (Ashfall), found in Nereth
+    {
+        .price = 20000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x13,
+        .icon = 23,
+        .primaryBonus = 160,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_WEIGHT_OF_GUILT,
+        .element = ELEMENT_NONE,
+    },
     // ?
     {0},
     // ?

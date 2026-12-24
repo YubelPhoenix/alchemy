@@ -31,5 +31,5 @@ that skipped it, half finished it or finished it.
 
 ## After her Rift defeat (the author, 23 December: "this shouldn't be the last time we see her")
 Decided: she returns after the Rift, and in any later fight her hood stays down (art: `assets/wraith/unhooded_battle.png`, made by `sprites/story_people/karis_battle.py`).
-Offered to the author, not yet approved: she fades into another crack and wakes in Nereth; the Sealed Infirmary; a warning before the end ("What's left?" "Me."); at Ivan's side
+Settled (the author, 23 December): "we will have her do stuff in Nereth". The outline offered, its lines still to be shown before building: she fades into another crack and wakes in Nereth; the Sealed Infirmary; a warning before the end ("What's left?" "Me."); at Ivan's side
 against Vaelen; Kalay at the end. "Dad..." is said once only, and she is never named. Nothing here is built.

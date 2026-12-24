@@ -703,6 +703,8 @@ BattleAnimHandler gBattleAnim_Handlers[BATTLE_ANIM_COUNT - 1] = {
     [BATTLE_ANIM_VENGEANCE - 1] = BattleAnim_RunVengeance,
     [BATTLE_ANIM_UNDYING_GRUDGE - 1] =
         BattleAnim_RunUndyingGrudge, // called_spirits.c (Ashfall)
+    [BATTLE_ANIM_WEIGHT_OF_GUILT - 1] =
+        BattleAnim_RunWeightOfGuilt, // called_spirits.c (Ashfall)
 };
 
 // boreas.c, cybele.c and drain.c: Rock and ice animation geometry.

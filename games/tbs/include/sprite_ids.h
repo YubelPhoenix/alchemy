@@ -982,6 +982,9 @@ enum {
   /// The Wraith with her hood off (sprites/story_people/karis.py), at the end
   /// of her fight only.
   SPRITE_WRAITH_UNHOODED = 0x254,
+  SPRITE_ZAGAN = 0x255, ///< of The Lost Age: 12 to 23 with his axe up, 24 to 34 bringing it down
+  SPRITE_THEMIS_AXE_GARET = 0x256, ///< laid over his battle sprite
+  SPRITE_THEMIS_AXE_ISAAC = 0x257, ///< laid over his battle sprite
 };
 
 #endif

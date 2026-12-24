@@ -233,6 +233,8 @@ static const struct {
   u16 item, unit, sprite;
 } sOwnWeaponSprites[] = {
     {ITEM_DARKSWORD, ISAAC, SPRITE_DARKSWORD_ISAAC},
+    {ITEM_THEMIS_AXE, ISAAC, SPRITE_THEMIS_AXE_ISAAC},
+    {ITEM_THEMIS_AXE, GARET, SPRITE_THEMIS_AXE_GARET},
 };
 
 /// Returns the weapon sprite a party member's attack shows for the kind of

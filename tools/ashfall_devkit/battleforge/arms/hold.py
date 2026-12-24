@@ -2,6 +2,7 @@
 """Puts a new weapon in a character's hand. In battle a weapon is a sprite laid over the body's, frame for frame. For each frame this finds
 how the original weapon was held (where, which way it points, how far it leans at us, how it is rolled), by fitting a plain model of it to
 its picture, and what hid it; then it draws the new model held the same way and hides the same parts."""
+import re
 import sys
 from pathlib import Path
 import numpy as np
@@ -9,12 +10,21 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent)); from model import load, turn, render
 S = Path(__file__).resolve().parents[4]/'games/tbs/src/graphics/sprite'; K = 4
 def frames(n): im = Image.open(S/f'spr_{n}.png'); a = np.asarray(im); return a.reshape(-1, 64, 64), im.getpalette()
+def pairs(weapon, body):
+    """which frame of the body each of the weapon's is laid over: their animations run side by side, three-quarter front then back"""
+    q = lambda n: [[int(k) for k in re.findall(r'frame (\d+)', l)] for l in (S/f'spr_{n}.tsv').read_text().split('\n') if l.startswith('anim')]
+    m = {}
+    for a, b in zip(q(weapon), q(body)):
+        for i, j in zip(a, b): m.setdefault(i, j); m.setdefault(i+1, j+1)
+    return [m.get(i, i) for i in range(20)]
 def pose(P, p):
     """p: x, y of the guard, angle on screen, lean towards us, roll, scale"""
     x, y, ang, lean, roll, sc = p; Q = turn(P, 0, roll, 0); Q = turn(Q, lean, 0, 0); Q = turn(Q, 0, 0, ang); Q = Q*sc; Q[..., 0] += x; Q[..., 1] -= y; return Q       # y up in the model, down on screen
 def plain(kind):
     """boxes: (lo, hi, is blade)"""
-    b = {'sword': [((-.75, 0, -.12), (.75, 9.6, .12), 1), ((-1.5, -.45, -.3), (1.5, .3, .3), 0), ((-.25, -2.7, -.25), (.25, -.3, .25), 0)]}[kind]; return b
+    b = {'sword': [((-.75, 0, -.12), (.75, 9.6, .12), 1), ((-1.5, -.45, -.3), (1.5, .3, .3), 0), ((-.25, -2.7, -.25), (.25, -.3, .25), 0)],
+         'axe': [((-2.6, 2.5, -.12), (-1.2, 6.9, .12), 1), ((-1.3, 3.2, -.3), (.9, 5.7, .3), 0), ((-.25, -4, -.25), (.25, 6.2, .25), 0)],                                    # one blade
+         'axe2': [((-2.3, 3, -.12), (2.3, 6.4, .12), 1), ((-1, 3.6, -.3), (1, 5.9, .3), 0), ((-.22, -4, -.22), (.22, 6.9, .22), 0)]}[kind]; return b
 def hull(q):
     q = sorted(map(tuple, q)); 
     def half(q):
@@ -50,7 +60,7 @@ def fit(f, body, pal, kind, scale, near=None, rng=None):
     return min(best)
 def poses(weapon, body, kind, scale, cache=None):
     if cache and Path(cache).exists(): return [tuple(x) for x in np.load(cache)]
-    W, pal = frames(weapon); B, _ = frames(body); rng = np.random.default_rng(1); out = []
+    W, pal = frames(weapon); B, _ = frames(body); B = B[pairs(weapon, body)]; rng = np.random.default_rng(1); out = []
     for i in range(len(W)): v, p = min(fit(W[i], B[i], pal, kind, scale, rng=rng) for _ in range(2)); out.append(p); print(i, round(v, 1), int((W[i] > 0).sum()), [round(x, 1) for x in p], flush=True)
     if cache: np.save(cache, np.array(out))
     return out

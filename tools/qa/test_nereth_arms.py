@@ -4,10 +4,13 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]; G = R/'games/tbs'
 def t(p): return (G/p).read_text()
 def test_unleash_ids_line_up():
-    ids = t('include/ability_ids.h'); assert 'ABILITY_UNDYING_GRUDGE = 0x242' in ids
-    staging = t('src/battle/ability_staging.c'); body = re.sub(r'//.*|/\*.*?\*/', '', staging[staging.rindex('[] = {')+6:staging.rindex('};')])
-    assert len([x for x in body.split(',') if x.strip()]) == 0x242+1
-    assert 'BATTLE_ANIM_UNDYING_GRUDGE, // Undying Grudge\n};' in staging
+    """each unleash has its number, its record, its animation and its name, in one order"""
+    ids = t('include/ability_ids.h'); mine = re.findall(r'  ABILITY_(\w+) = (0x\w+),', ids[ids.index('ABILITY_UNDYING_GRUDGE'):].join(['  ', ''])); n = 0x242+len(mine)
+    assert [int(v, 16) for _, v in mine] == list(range(0x242, n)) and f'ABILITY_LAST = ABILITY_{mine[-1][0]}' in ids
+    staging = t('src/battle/ability_staging.c'); body = re.sub(r'//.*|/\*.*?\*/', '', staging[staging.rindex('[] = {')+6:staging.rindex('};')]); assert len([x for x in body.split(',') if x.strip()]) == n
+    assert re.findall(r'BATTLE_ANIM_(\w+), // ', staging)[-len(mine):] == [k for k, _ in mine]
+    a = t('src/game/abilities.c'); assert len(re.findall(r'\n    \{', a.split('[] = {', 1)[1])) == n
+    names = re.findall(r'msgctxt "MsgUnleash(\w+)"\nmsgid "(\d+)"\nmsgstr "(.*)"', t('text/en.po')); names = [x for x in names if int(x[1]) >= 15099]; assert [int(i) for _, i, _ in names] == list(range(15099, 15099+len(mine))) and [x.upper().replace(' ', '_') for _, _, x in names] == [k for k, _ in mine]
 def test_called_spirits_clear_the_field():
     assert re.search(r'abilityId >= ABILITY_UNDYING_GRUDGE && abilityId <= ABILITY_LAST\)\s+plan->staging = STAGING_SUMMON', t('src/battle/battle/turn.c'))
 def test_megaera_is_whole():
@@ -19,6 +22,7 @@ def test_art_is_what_the_tool_draws(tmp_path):
 def test_every_nereth_weapon_is_swung():
     """A weapon the kind list lacks is swung as an empty hand's; one with a picture of its own has twenty frames like the rest."""
     from PIL import Image
-    kinds = t('src/battle/battle_vars.s'); assert '0x001d, 0x001e, 0xffff' in kinds
+    kinds = t('src/battle/battle_vars.s'); items = {k: int(v, 16) for k, v in re.findall(r'ITEM_(\w+) = (0x\w+), ///< Ashfall: found in Nereth', t('include/item_ids.h'))}; assert items
+    for k, v in items.items(): assert re.search(rf'0x0[0-9a-f]{{3}}', kinds) and any(int(x, 16) & 0x1ff == v for x in re.findall(r'0x([0-9a-f]{4})\b', kinds[kinds.index('gBattleUnit_WeaponKinds:'):kinds.index('0xffff @')])), k
     own = re.findall(r'\{ITEM_\w+, \w+, (SPRITE_\w+)\}', t('src/battle/battle/sprites.c')); ids = t('include/sprite_ids.h'); assert own
     for n in own: assert Image.open(G/f"src/graphics/sprite/spr_{int(re.search(n+r' = (0x\w+)', ids).group(1), 16)}.png").size == (64, 1280)

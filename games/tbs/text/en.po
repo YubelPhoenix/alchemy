@@ -659,7 +659,7 @@ msgstr "Axe: Unleashes Poison Cloud"
 
 msgctxt "message"
 msgid "00156"
-msgstr "?"
+msgstr "Axe: Unleashes Weight of Guilt"
 
 msgctxt "message"
 msgid "00157"
@@ -1736,7 +1736,7 @@ msgstr "{article_class:2}Demon Axe"
 
 msgctxt "message"
 msgid "00425"
-msgstr "?"
+msgstr "{article_class:6}Themis' Axe"
 
 msgctxt "message"
 msgid "00426"
@@ -77114,3 +77114,7 @@ msgstr ""
 msgctxt "MsgUnleashUndyingGrudge"
 msgid "15099"
 msgstr "Undying Grudge"
+
+msgctxt "MsgUnleashWeightOfGuilt"
+msgid "15100"
+msgstr "Weight of Guilt"

@@ -17,6 +17,11 @@
 #define SPIRIT_RIPPLES 6
 
 #define MEGAERA_PIECES 11
+#define ZAGAN_PIECES 12
+/// Zagan's pictures: his axe raised, and brought down (one piece fewer).
+#define ZAGAN_RAISED 12
+#define ZAGAN_STRIKES 24
+#define ZAGAN_STRIKE_PIECES 11
 
 /// What every one of them draws with. Places are screen pixels; the canvas
 /// is half as wide, and the drawing functions halve x.
@@ -37,6 +42,15 @@ struct SpiritRamp {
 
 static const struct SpiritRamp sFuryRamp = {
     {15, 2, 1}, {30, 13, 2}, {31, 31, 23}};
+static const struct SpiritRamp sScaleRamp = {
+    {9, 6, 1}, {29, 21, 7}, {31, 31, 27}};
+/// Where Zagan's pieces sit, in pixels from his corner, in either picture.
+static const u8 sZaganRaised[ZAGAN_PIECES][2] = {
+    {0, 16},  {0, 48},  {32, 0},  {32, 32}, {32, 64}, {64, 0},
+    {64, 32}, {64, 64}, {64, 96}, {96, 0},  {96, 64}, {96, 96}};
+static const u8 sZaganStrikes[ZAGAN_STRIKE_PIECES][2] = {
+    {0, 0},   {0, 32},  {32, 0},  {32, 32}, {32, 64}, {64, 0},
+    {64, 32}, {64, 64}, {96, 0},  {96, 32}, {96, 64}};
 /// Where Megaera's eleven pieces sit, in pixels from her corner.
 static const s8 sMegaeraX[MEGAERA_PIECES] = {16, 48, 80, 16, 48, 80,
                                              -16, 16, 48, 80, 42};
@@ -177,6 +191,9 @@ static void Spirit_Place(struct SpiritStage *stage, s32 piece, s32 x, s32 y) {
   struct SpriteScale scale = sFull;
   struct SpritePlacement place;
 
+  // Far above the screen a sprite would come round at the bottom of it.
+  if (y < -4)
+    x = -120;
   place.x = x << 16;
   // Lower on the ground and as much higher off it: the drawing order follows
   // y alone, so the figure stands in front of everyone.
@@ -258,6 +275,100 @@ void BattleAnim_RunUndyingGrudge(struct BattleAnimArgs *args) {
         Sprite_DestroyFar(stage.work->animations[i]);
     Spirit_EndFrame(&stage);
   }
+  for (tick = 0; tick < SPIRIT_FADE_FRAMES; tick++)
+    Spirit_EndFrame(&stage);
+  ANIM_FINISH_CANVAS();
+}
+
+/// The scales over the first target: two lights on a beam, the near one
+/// `sink` pixels lower.
+static void Spirit_Scales(struct SpiritStage *stage, s32 y, s32 sink,
+                          s32 size) {
+  s32 i;
+
+  for (i = -5; i <= 5; i++)
+    Spirit_Draw(stage, stage->light, &sGlow[1], stage->x + i * 8,
+                y + i * sink / 5);
+  for (i = -1; i <= 1; i += 2) {
+    Spirit_Draw(stage, stage->light, &sGlow[size], stage->x + i * 40,
+                y + 14 + i * sink);
+    Spirit_Draw(stage, stage->light, &sGlow[1], stage->x + i * 40,
+                y + 6 + i * sink);
+  }
+  Spirit_Draw(stage, stage->light, &sGlow[2], stage->x, y - 4);
+}
+
+/// Weight of Guilt (Themis' Axe, ABILITY_WEIGHT_OF_GUILT). Two lights are
+/// weighed over the enemy until one side sinks; then Zagan comes down out of
+/// the sky, axe first, and is gone the way he came.
+void BattleAnim_RunWeightOfGuilt(struct BattleAnimArgs *args) {
+  struct SpiritStage stage;
+  s32 tick, x, y, land, i, sink;
+
+  Spirit_Start(args, &stage, &sScaleRamp);
+  y = stage.middle - 44;
+  if (y < 34)
+    y = 34;
+  Sound_PlaySongFar(SE_POWER_UP);
+  for (tick = 0; tick < 54; tick++) {
+    // It swings less and less, and then does not come back up.
+    if (tick < 40)
+      sink = (Trig_Sin((tick * 0x1000) & 0xFFFF) * (12 - tick / 4)) >> 16;
+    else
+      sink = (tick - 40) * 3 / 2;
+    if (tick == 40)
+      Sound_PlaySongFar(SE_BELL);
+    Spirit_Scales(&stage, y, sink, tick < 6 ? 2 : tick < 40 ? 3 : 4);
+    Spirit_EndFrame(&stage);
+  }
+  // His axe's edge is 60 across his picture and 96 down it.
+  x = stage.x - 44;
+  // His axe stays clear of the message window, whoever is under it.
+  land = stage.feet - 32;
+  if (land > 82)
+    land = 82;
+  BattleAnim_SpawnObjects(ZAGAN_PIECES, SPRITE_ZAGAN, 2);
+  for (i = 0; i < ZAGAN_PIECES; i++) {
+    Sprite_StartAnimFar(stage.work->animations[i], ZAGAN_RAISED + i);
+    Spirit_Place(&stage, i, x + sZaganRaised[i][0], -140);
+  }
+  Sound_PlaySongFar(SE_WHOOSH);
+  for (tick = 0; tick < 69; tick++) {
+    if (tick < 10) { // down, his axe raised
+      y = land - 24 - (11 - tick) * (11 - tick) * 5 / 4;
+      for (i = 0; i < ZAGAN_PIECES; i++)
+        Spirit_Place(&stage, i, x + sZaganRaised[i][0],
+                     y + sZaganRaised[i][1]);
+    } else if (tick < 17) {
+      // Out of sight behind the flash of the blow, and only then, since a
+      // picture changes before its place does, his pieces' next pictures.
+      if (tick == 13) {
+        for (i = 0; i < ZAGAN_STRIKE_PIECES; i++)
+          Sprite_StartAnimFar(stage.work->animations[i], ZAGAN_STRIKES + i);
+      }
+      for (i = 0; i < ZAGAN_PIECES; i++)
+        Spirit_Place(&stage, i, x, -140);
+      Iwram_FillWords(stage.canvas, CANVAS_BYTES,
+                      CANVAS_FILL_WORD(36 + (tick - 10) * 4));
+    } else {
+      y = tick < 51 ? land : land - (tick - 51) * (tick - 51);
+      for (i = 0; i < ZAGAN_STRIKE_PIECES; i++)
+        Spirit_Place(&stage, i, x + sZaganStrikes[i][0],
+                     y + sZaganStrikes[i][1]);
+    }
+    if (tick == 51)
+      Sound_PlaySongFar(SE_WHOOSH);
+    if (tick == 16) {
+      Spirit_Hit(&stage, KNOCKBACK_JOLT, 28, 1);
+      Spirit_Throw(&stage, stage.x, stage.middle, 40, 0x500);
+    }
+    if (tick > 17 && tick < 39 && (tick & 1))
+      Spirit_Throw(&stage, stage.x, stage.feet, 3, 0x300);
+    Spirit_Ripple(&stage, tick - 17);
+    Spirit_EndFrame(&stage);
+  }
+  for (i = 0; i < ZAGAN_PIECES; i++)
+    Sprite_DestroyFar(stage.work->animations[i]);
   for (tick = 0; tick < SPIRIT_FADE_FRAMES; tick++)
     Spirit_EndFrame(&stage);
   ANIM_FINISH_CANVAS();

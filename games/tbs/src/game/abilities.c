@@ -4730,5 +4730,15 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 85,
     },
+    // Weight of Guilt (Ashfall): Themis' Axe calls Zagan, who breaks one enemy's
+    // guard.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN_2,
+        .range = 1,
+        .power = 75,
+    },
 };
 // clang-format on

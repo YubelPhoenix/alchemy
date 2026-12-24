@@ -32,6 +32,7 @@ enum ItemId {
   ITEM_VULCAN_AXE = 0x24,
   ITEM_BURNING_AXE = 0x25,
   ITEM_DEMON_AXE = 0x26,
+  ITEM_THEMIS_AXE = 0x27, ///< Ashfall: found in Nereth
   ITEM_BLESSED_MACE = 0x31,
   ITEM_WICKED_MACE = 0x32,
   ITEM_ANGELIC_ANKH = 0x3d,
