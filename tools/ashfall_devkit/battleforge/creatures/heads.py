@@ -28,11 +28,7 @@ o232ccELcbE21o
 o232cceLcbe21o
 o232ccWLccb21o
 '''                                      # as the originals draw them (sword_girl, Menardi, Jenna): one upright line, its colour and white beside it, the far eye a line at the edge; three tall, with no lid over it (the author, 24 December: a lid made them look too long); no mouth
-SHUT='''o232ccccccb21o
-o232cccccbb21o
-o232cLLLcLL21o
-o232ccccccb21o
-'''
+# never shut: in Golden Sun nobody closes their eyes when they are struck (the author, 24 December)
 JAW='''o232cccccb221o
 .o232cccb.21o.
 .o22..bb...2o.
@@ -129,7 +125,7 @@ def chin(a,k):
 def head(a,k,style):
     """a with a whole head; style 'swept' (the steward: short behind) or 'part' (the Archon: her long hair goes on down)"""
     x0,y0=AT[k]; f=k%2==0; hair={rc('silver',l) for l in range(256)}|{rc('robe',l) for l in range(256)}; a=a.copy()
-    t=((PART if style=='part' else SWEPT)+(SHUT if k==16 else EYES)+(JAW if style=='part' else JAWS)) if f else FALL if style=='swept' else BACK
+    t=((PART if style=='part' else SWEPT)+EYES+(JAW if style=='part' else JAWS)) if f else FALL if style=='swept' else BACK
     n=len(t.split()); low=y0+(9 if f else n-1 if style=='part' else n-3)
     for y in range(0,min(64,low+1)):                                         # the old skull, its corners and what the horns left
         for x in range(max(0,x0-5),min(64,x0+19)):

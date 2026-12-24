@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image
 R = Path(__file__).resolve().parents[4]; sys.path.insert(0, str(R/'tools/ashfall_devkit/battleforge/arms')); from hold import nearest
 G = R/'games/tbs/src/graphics'
-# frame: where her neck is, how far she is turned to our right, how far she bows, the tilt; how far down the old hood goes; and which eyes
-POSE = {0: (33, 25.5, 40, 6, 0, 24, 'open'), 2: (39, 16.5, 42, 18, -6, 15, 'open'), 4: (37.5, 37.5, 45, 16, -10, 36, 'open'), 6: (32.5, 25.5, 40, 4, 0, 24, 'shut'), 7: (32, 26, 215, 4, 0, 25, None), 8: (30, 25.5, 40, -14, 12, 24, 'shut'), 10: (33, 26.5, 40, 6, 0, 25, 'open')}
+# frame: where her neck is, how far she is turned to our right, how far she bows, the tilt; how far down the old hood goes; and whether her face shows
+POSE = {0: (33, 25.5, 40, 6, 0, 24, 'open'), 2: (39, 16.5, 42, 18, -6, 15, 'open'), 4: (37.5, 37.5, 45, 16, -10, 36, 'open'), 6: (32.5, 25.5, 40, 4, 0, 24, 'open'), 7: (32, 26, 215, 4, 0, 25, None), 8: (30, 25.5, 40, -14, 12, 24, 'open'), 10: (33, 26.5, 40, 6, 0, 25, 'open')}
 SAME = {1: 0, 3: 2, 5: 4, 9: 8, 11: 10}
 def build():
     W = Image.open(G/'monster/wraith.png'); pal = W.getpalette(); a = np.asarray(W).reshape(-1, 64, 64); rgb = np.array(pal).reshape(-1, 3); near = lambda c: int(nearest(np.array([[c]], float), pal[:672])[0, 0]); out = a.copy()
@@ -21,7 +21,6 @@ def build():
              'v': near((112, 56, 176)), 'V': near((168, 64, 224)), 'w': near((248, 248, 248)), 'L': near((184, 96, 88)), 'g': near((248, 216, 0))}
         if eyes:
             for r, row in enumerate(HEAD):
-                row = SHUT.get(r, row) if eyes == 'shut' else row
                 for i, ch in enumerate(row):
                     y, x = int(ny)-15+r, int(nx)-12+i
                     if ch != '.' and 0 <= y < 64 and 0 <= x < 64 and not (f == 2 and keep[y, x] and i < 8): o[y, x] = K[ch]
@@ -33,13 +32,12 @@ def build():
     for k, v in SAME.items(): out[k] = out[v]
     return out, pal
 EYE = {}
-# Her head by hand, turned to our right as the party's are drawn: her eye an upright line, its iris in the same column, white beside it, a dark lash
-# above, and the far eye a sliver at the edge of the face. 0 to 5 the green of her hair, R r her band, S m s skin, k d v V the eye, w white, g her earring.
+# Her head by hand, turned to our right as the party's are drawn: her eye an upright line, its iris in the same column, white beside it and nothing
+# over it, open in every pose (the author, 24 December), and the far eye a sliver at the edge of the face. 0 to 5 the green of her hair, R r her band, S m s skin, k d v V the eye, w white, g her earring.
 HEAD = ('.......1221........', '....12233432.1.....', '...12343rR234432...', '..123431rR23454431.', '..13431.123455544321', '.12431.0123455544331', '.12431.0122344544332', '.12431.01122343S4332',
-        '.12321.0112mkkSSSk31', '.12321..1msSwVSSSkS', '..1231..0msSwvSSSd.', '..1220..0gmSSdSSSS.', '..0121...0msSSSSSS.', '...011....0msSSLs..', '....01.....0mss....', '.....0.....0ms.....')
+        '.12321.0112mSSSSSS31', '.12321..1msSwVSSSkS', '..1231..0msSwvSSSd.', '..1220..0gmSSdSSSS.', '..0121...0msSSSSSS.', '...011....0msSSLs..', '....01.....0mss....', '.....0.....0ms.....')
 BACK = ('.....1221.......', '...12233221.....', '..1233RR344321..', '.12343rR3445431.', '.123431223445431', '.1234432123444321', '.1234432123344321', '.1234432112334321', '..123432112333321', '..12343211223321.',
         '..12343210122321.', '...1234321012210.', '...1233210.0110..', '....123210..0....', '....12210........', '.....010.........')
-SHUT = {8: '.12321.0112m3SSSSS31', 9: '.12321..1msSSSSSSSS', 10: '..1231..0msSkkSSkk.', 11: '..1220..0gmSSSSSSS.'}
 RAMP = [(0, 80, 72), (24, 120, 88), (56, 168, 104), (112, 192, 88), (168, 224, 104), (224, 248, 152)]
 if __name__ == '__main__':
     o, pal = build(); im = Image.fromarray(o.reshape(-1, 64).astype('uint8'), 'P'); im.putpalette(pal); im.save(sys.argv[1])
