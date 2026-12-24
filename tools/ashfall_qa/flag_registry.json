@@ -2866,6 +2866,21 @@
    "name": "FLAG_TRENCH_OIL",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcd2": {
+   "name": "FLAG_TRENCH_LETTER",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcd3": {
+   "name": "FLAG_TRENCH_OSK_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcd4": {
+   "name": "FLAG_TRENCH_ORDERS",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

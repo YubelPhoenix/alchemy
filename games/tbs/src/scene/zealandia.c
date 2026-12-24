@@ -33,7 +33,9 @@
 #include "actor_script.h"
 
 #define SCENE_IS(name) ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_##name)
-enum { BERTH_BERIT = ACTOR_FIRST_PLACED, BERTH_GIRL, BERTH_BOATMAN, BERTH_YOUNG, BERTH_BROTHER, BERTH_COUSIN, BERTH_ELIN };
+enum { BERTH_BERIT = ACTOR_FIRST_PLACED, BERTH_GIRL, BERTH_BOATMAN, BERTH_YOUNG, BERTH_BROTHER, BERTH_COUSIN, BERTH_ELIN, BERTH_LADDER };
+enum { BERTH_GOES_DOWN = 92 };
+#define BERTH_INTO_HOLE 70
 enum { ROOM_INNKEEPER = ACTOR_FIRST_PLACED, ROOM_SELLER, ROOM_SMITH, ROOM_MOTHER, ROOM_KEGARE, ROOM_OLD, ROOM_WORKER };
 enum { SHIP_TALIA = ACTOR_FIRST_PLACED, SHIP_PUMP_MAN };
 enum { SHOAL_SELLER = ACTOR_FIRST_PLACED, SHOAL_CART_MAN, SHOAL_WOMAN, SHOAL_BOY, SHOAL_OLD_MAN, SHOAL_SARAH, SHOAL_SIGN, SHOAL_ELIN };
@@ -271,7 +273,7 @@ static void Shoal_TalkOldMan(void) {
  * boatman's, 6 the smith's, 7 the lock workers', 8 Berit's, 9 the ship. */
 static const struct SceneEntrance sBerthEntrances[] = {
     IN(1, 488, 760, FACING_NORTH), IN(2, 328, 200, FACING_SOUTH), IN(3, 584, 216, FACING_SOUTH), IN(4, 376, 392, FACING_SOUTH), IN(5, 488, 392, FACING_SOUTH),
-    IN(6, 600, 392, FACING_SOUTH), IN(7, 392, 568, FACING_SOUTH), IN(8, 792, 184, FACING_SOUTH), IN(9, 120, 360, FACING_SOUTH), {SCENE_TABLE_END},
+    IN(6, 600, 392, FACING_SOUTH), IN(7, 392, 568, FACING_SOUTH), IN(8, 792, 184, FACING_SOUTH), IN(9, 120, 360, FACING_SOUTH), IN(10, 840, 264, FACING_NORTH), {SCENE_TABLE_END},
 };
 static const struct SceneEntrance sRoomEntrances[] = {
     IN(2, 64, 152, FACING_NORTH), IN(3, 480, 152, FACING_NORTH), IN(4, 800, 152, FACING_NORTH), IN(5, 80, 424, FACING_NORTH),
@@ -284,7 +286,7 @@ static const struct SceneEntrance sShipEntrances[] = {
 static const u32 sBerthExits[] = {
     SCENE_EXITS(DeepBerth), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_DEEP_BERTH)),
     SCENE_EXIT(2, DeepBerthRooms, 2), SCENE_EXIT(3, DeepBerthRooms, 3), SCENE_EXIT(4, DeepBerthRooms, 4), SCENE_EXIT(5, DeepBerthRooms, 5),
-    SCENE_EXIT(6, DeepBerthRooms, 6), SCENE_EXIT(7, DeepBerthRooms, 7), SCENE_EXIT(8, DeepBerthRooms, 8), SCENE_EXIT(9, DeepBerthShip, 9), SCENE_EXITS_END,
+    SCENE_EXIT(6, DeepBerthRooms, 6), SCENE_EXIT(7, DeepBerthRooms, 7), SCENE_EXIT(8, DeepBerthRooms, 8), SCENE_EXIT(9, DeepBerthShip, 9), SCENE_EXIT(10, RiftScarTrench, 1), SCENE_EXITS_END,
 };
 static const u32 sRoomExits[] = {
     SCENE_EXITS(DeepBerthRooms), SCENE_EXIT(2, DeepBerth, 2), SCENE_EXIT(3, DeepBerth, 3), SCENE_EXIT(4, DeepBerth, 4), SCENE_EXIT(5, DeepBerth, 5),
@@ -299,6 +301,7 @@ static const struct ActorTemplate sBerthActors[] = {
     PERSON(SPRITE_NERETH_BOATMAN, 552, 552, FACING_EAST),
     PERSON(SPRITE_NERETH_LOCK_WORKER_YOUNG, 264, 488, FACING_WEST),
     BACK_HOME(SPRITE_NERETH_LOCK_BROTHER, 472, 424, FACING_SOUTH), BACK_HOME(SPRITE_NERETH_LOCK_COUSIN, 696, 424, FACING_WEST), BACK_HOME(SPRITE_NERETH_ELIN, 584, 424, FACING_EAST),
+    {SPRITE_TRENCH_LADDER, IF_FLAG_SET(FLAG_LOCK_DROWNED), MOVEMENT_TYPE_STAND, PIXELS(840), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sRoomActors[] = {
@@ -320,6 +323,7 @@ static const struct ActorTemplate sShipActors[] = {
 #define TALK(who, flag, event) {TRIGGER_TALK, who, flag, event}
 #define MIND(who, flag, message) {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), who, flag, message}
 #define LOOK(n, message) {EXAMINE_TRIGGER(EXAMINE_SILENT), n, CONDITION_ALWAYS, FIND_MESSAGE(message)}
+static void Berth_GoDown(void);
 static const struct Trigger sBerthTriggers[] = {
     OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), OUT(8), OUT(9),
     TALK(BERTH_BERIT, CONDITION_ALWAYS, EVENT(Berth_TalkBerit)), MIND(BERTH_BERIT, CONDITION_ALWAYS, MSGNO(MsgBerthBeritMind)),
@@ -331,6 +335,7 @@ static const struct Trigger sBerthTriggers[] = {
     TALK(BERTH_BROTHER, CONDITION_ALWAYS, MSGNO(MsgBerthBrother)), MIND(BERTH_BROTHER, CONDITION_ALWAYS, MSGNO(MsgBerthBrotherMind)),
     TALK(BERTH_COUSIN, CONDITION_ALWAYS, MSGNO(MsgBerthCousin)), MIND(BERTH_COUSIN, CONDITION_ALWAYS, MSGNO(MsgBerthCousinMind)),
     TALK(BERTH_ELIN, CONDITION_ALWAYS, MSGNO(MsgBerthElin)),
+    {TRIGGER_RAISED, BERTH_GOES_DOWN, CONDITION_ALWAYS, EVENT(Berth_GoDown)}, {TRIGGER_EXIT, BERTH_INTO_HOLE, CONDITION_ALWAYS, 10},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, FLAG_BERTH_CRATE, FIND_ITEM(ITEM_WATER_OF_LIFE)},
     {TRIGGERS_END},
 };
@@ -406,6 +411,41 @@ static const struct Trigger sHutTriggers[] = {
 #include "lockworks.inc"
 #include "trench.inc"
 
+/* Deep Berth, at the edge of the hole. Once the drill is drowned there is a ladder. */
+#define BERTH_LADDER_X 52
+#define BERTH_LADDER_Z 17
+static void Berth_LadderTask(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  if (leader == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  if (leader->x.fixed >> 20 == BERTH_LADDER_X && leader->z.fixed >> 20 == BERTH_LADDER_Z && ((leader->facing + 0x2000) & 0xc000) == FACING_SOUTH)
+    gFieldWork->raisedTrigger = BERTH_GOES_DOWN;
+}
+static void Berth_GoDown(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  s32 z = SQUARE(BERTH_LADDER_Z), i;
+  Event_Start();
+  if (GameFlag_Get(FLAG_BERTH_BERIT_TOLD) && !GameFlag_Get(FLAG_TRENCH_LETTER)) {
+    Actor_FaceActor(BERTH_BERIT, ACTOR_PARTY_LEADER, 10);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, BERTH_BERIT, 10);
+    Say(BERTH_BERIT, MsgTrenchBerit);
+    PartySay(ACTOR_PARTY_LEADER, MsgTrenchBeritIsaac);
+    Event_WaitFrames(20);
+    Say(BERTH_BERIT, MsgTrenchBeritRiver);
+    GameFlag_Set(FLAG_TRENCH_LETTER);
+    Event_WaitFrames(20);
+  }
+  leader->sprite->flags = 0;
+  Import_ActorSetAnimation(gSaveBlock.leaderActorId, ANIM_LEADER_CLIMB);
+  for (i = 0; i < 28; i++) {
+    z += TRENCH_CLIMB_SPEED;
+    Actor_SetPosition(gSaveBlock.leaderActorId, SQUARE(BERTH_LADDER_X), z);
+    leader->facing = FACING_NORTH;
+    Event_WaitFrames(1);
+  }
+  Event_End();
+  gFieldWork->stepTrigger = BERTH_INTO_HOLE;
+}
+
 s32 Zealandia_Initialize(void) {
   s32 sarah;
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
@@ -418,6 +458,14 @@ s32 Zealandia_Initialize(void) {
       Actor_SetPosition(SHOAL_SARAH, PIXELS(-64), PIXELS(-64));
       if (Actor_GetById(SHOAL_ELIN) != NULL) Actor_SetPosition(SHOAL_ELIN, PIXELS(-64), PIXELS(-64));
     } else if (GameFlag_Get(FLAG_LOCK_DROWNED)) Task_Add(Shoal_Task, TASK_PASS_FRAME - 10);
+  }
+  if (SCENE_IS(DeepBerth) && GameFlag_Get(FLAG_LOCK_DROWNED)) {
+    struct Actor *ladder = Actor_GetById(BERTH_LADDER);
+    ladder->motionFlags = 0;
+    ladder->collisionFlags &= ~ACTOR_SOLID;
+    ladder->sprite->flags = 0;
+    ladder->y.fixed = -PIXELS(68); /* it lies behind whoever stands at the edge, and hangs down from there */
+    Task_Add(Berth_LadderTask, TASK_PASS_FRAME - 10);
   }
   if (SCENE_IS(DeepBerth) && sarah && Actor_GetById(BERTH_ELIN) != NULL) Actor_SetPosition(BERTH_ELIN, PIXELS(-64), PIXELS(-64));
   return 0;

@@ -53,3 +53,13 @@ def test_the_lit_and_cold_pictures_carry_their_own_ground():
 def test_each_side_of_a_guarded_bridge_can_draw_the_moth_off():
     """Ledge 2 has a lamp on either side; ledge 3 and the camp are free both ways for good once crossed (the cage, the broken boards)."""
     s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text(); assert '{{9, 18, 0}, {38, 17, 0}' in s and 'FLAG_TRENCH_CAGE_LIT' in s and 'sMoth.state = MOTH_GONE' in s
+
+
+def test_the_way_in_opens_with_the_drowned_drill_and_leads_back():
+    z = (ROOT / 'games/tbs/src/scene/zealandia.c').read_text(); s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text()
+    assert 'SPRITE_TRENCH_LADDER, IF_FLAG_SET(FLAG_LOCK_DROWNED)' in z and 'SCENE_IS(DeepBerth) && GameFlag_Get(FLAG_LOCK_DROWNED)' in z
+    assert 'SCENE_EXIT(10, RiftScarTrench, 1)' in z and 'SCENE_EXIT(1, DeepBerth, 10)' in s and grid()[5][29] == 0
+
+
+def test_mia_only_knows_the_words_if_she_heard_them():
+    s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text(); assert 'if (GameFlag_Get(FLAG_LAMAKAN_CAMP) && GameFlag_Get(FLAG_KEGARE_TWIN_SEEN)) PartySay(ACTOR_MIA, MsgTrenchOrderMia);' in s

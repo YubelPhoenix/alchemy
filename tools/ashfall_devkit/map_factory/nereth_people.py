@@ -72,6 +72,10 @@ MOVES = ['frame 0 4, hold', 'frame 0 120, frame 3 5, frame 0 6, frame 3 5, frame
          'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
 
 def picture(k): return Image.open(ROOT/f'games/{k[0]}/src/graphics/sprite/spr_{k[1]:03}.png')
+# The Trench: Osk, whose wife was in the town.
+SIXTH = 646
+TRENCH_FOLK = [('OSK', s(114), s(103), (28, .55, .72), TIDE, 'MAN_1')]
+
 def frames(k): return np.asarray(picture(k))[:32*FRAMES].reshape(FRAMES, 32, 32)
 def top(f): return np.nonzero(f.any(1))[0][0]
 
@@ -102,7 +106,7 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH)]:
         px = person(head, body, warm, cool, pal)
         if name == 'ELIN':                                            # fair hair: Cale said so
             for dark, fair in ((219, 11), (36, 11), (59, 94), (51, 59), (58, 66)): px = np.where(px == dark, fair, px).astype(np.uint8)

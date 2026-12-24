@@ -47,8 +47,10 @@ static const struct TrenchLamp sTrenchLamps[] = {{9, 18, 0}, {38, 17, 0}, {8, 29
 static const s16 sTrenchRoosts[] = {18, 29, 42}; /* rows, by ledge; all of them on the river */
 #define TRENCH_ROOST_X 376
 static const s16 sTrenchBoards[][2] = {{5, 28}, {12, 44}};
-enum { TRENCH_MOTH = ACTOR_FIRST_PLACED };
-enum { TRENCH_STRUCK = 90 };
+enum { TRENCH_MOTH = ACTOR_FIRST_PLACED, TRENCH_OSK };
+enum { TRENCH_STRUCK = 90, TRENCH_READS_ORDERS, TRENCH_GOES_UP };
+#define TRENCH_LEAVES 70
+#define TRENCH_LAMP_FIRST 1 /* the lamp Osk stands by */
 enum { MOTH_RESTS, MOTH_FLIES, MOTH_BEATS, MOTH_LEAVES, MOTH_GONE };
 #define MOTH_SPEED 2
 #define MOTH_SPEED_HOME 3 /* it overtakes somebody who walks, and not somebody who runs */
@@ -131,10 +133,18 @@ static void Moth_Task(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId), *moth = Actor_GetById(TRENCH_MOTH);
   s32 ledge, wave = gFrameCount & 15;
   if (leader == NULL || moth == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  if (leader->x.fixed >> 20 == 29 && leader->z.fixed >> 20 == 5 && ((leader->facing + 0x2000) & 0xc000) == FACING_NORTH) {
+    gFieldWork->raisedTrigger = TRENCH_GOES_UP;
+    return;
+  }
   wave = wave < 8 ? wave - 4 : 12 - wave;
   if (sMoth.state != MOTH_GONE && sMoth.state != MOTH_LEAVES) {
     ledge = Trench_Ledge(leader->x.fixed >> 20, leader->z.fixed >> 20);
     if (ledge >= 0 && ledge != sMoth.ledge) Moth_Sit(ledge);
+  }
+  if (sMoth.ledge == 2 && leader->z.fixed >> 20 >= 41 && leader->z.fixed >> 20 < 47 && !GameFlag_Get(FLAG_TRENCH_ORDERS)) {
+    gFieldWork->raisedTrigger = TRENCH_READS_ORDERS;
+    return;
   }
   switch (sMoth.state) {
   case MOTH_FLIES: {
@@ -222,10 +232,57 @@ static void Trench_TakeOil(void) {
   GameFlag_Set(FLAG_TRENCH_OIL);
   Event_End();
 }
+static void Trench_MeetOsk(void) {
+  Event_Start();
+  Actor_FaceActor(TRENCH_OSK, ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_TRENCH_OSK_MET)) Say(TRENCH_OSK, MsgTrenchOskWife);
+  else {
+    Say(TRENCH_OSK, MsgTrenchOsk);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, TRENCH_OSK, 10);
+    PartySay(ACTOR_GARET, MsgTrenchOskGaret);
+    Say(TRENCH_OSK, MsgTrenchOskLamps);
+    PartySay(ACTOR_PARTY_LEADER, MsgTrenchOskIsaac);
+    Event_WaitFrames(20);
+    Actor_FaceDirection(TRENCH_OSK, FACING_WEST, 20);
+    Say(TRENCH_OSK, MsgTrenchOskWife);
+    GameFlag_Set(FLAG_TRENCH_OSK_MET);
+  }
+  Event_End();
+}
+static void Trench_ReadOrders(void) {
+  Event_Start();
+  GameFlag_Set(FLAG_TRENCH_ORDERS);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 30);
+  PartySay(ACTOR_IVAN, MsgTrenchOrder);
+  Event_WaitFrames(30);
+  if (GameFlag_Get(FLAG_LAMAKAN_CAMP) && GameFlag_Get(FLAG_KEGARE_TWIN_SEEN)) PartySay(ACTOR_MIA, MsgTrenchOrderMia);
+  PartySay(ACTOR_GARET, MsgTrenchOrderGaret);
+  PartySay(ACTOR_IVAN, MsgTrenchOrderTalia);
+  Event_WaitFrames(20);
+  PartySay(ACTOR_PARTY_LEADER, MsgTrenchOrderIsaac);
+  Event_End();
+}
+/* Up the ladder to Deep Berth: a few rungs, and out. */
+static void Trench_GoUp(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  s32 z = SQUARE(5), i;
+  Event_Start();
+  leader->sprite->flags = 0;
+  Import_ActorSetAnimation(gSaveBlock.leaderActorId, ANIM_LEADER_CLIMB);
+  for (i = 0; i < 24; i++) {
+    z -= TRENCH_CLIMB_SPEED;
+    Actor_SetPosition(gSaveBlock.leaderActorId, SQUARE(29), z);
+    leader->facing = FACING_NORTH;
+    Event_WaitFrames(1);
+  }
+  Event_End();
+  gFieldWork->stepTrigger = TRENCH_LEAVES;
+}
 #define LIGHTS(n) \
   static void Trench_Light##n(void) { \
     Event_Start(); \
-    if (!(sMoth.lit & 1 << n)) Trench_Light(n); \
+    if (n == TRENCH_LAMP_FIRST && !GameFlag_Get(FLAG_TRENCH_OSK_MET)) Trench_MeetOsk(); \
+    else if (!(sMoth.lit & 1 << n)) Trench_Light(n); \
     Event_End(); \
   }
 LIGHTS(0) LIGHTS(1) LIGHTS(2) LIGHTS(4) LIGHTS(5)
@@ -249,11 +306,12 @@ static void Trench_Initialize(void) {
 
 /* The view stops at the wall's end: the lamps' light stands beyond. */
 static const struct SceneEntrance sTrenchEntrances[] = {
-    {1, CONDITION_ALWAYS, SQUARE(30) >> 16, 0, SQUARE(7) >> 16, FACING_WEST, 0, 0, 0, 704, 1024, 0}, {SCENE_TABLE_END},
+    {1, CONDITION_ALWAYS, SQUARE(29) >> 16, 0, SQUARE(6) >> 16, FACING_SOUTH, 0, 0, 0, 704, 1024, 0}, {SCENE_TABLE_END},
 };
-static const u32 sTrenchExits[] = {SCENE_EXITS(RiftScarTrench), SCENE_EXIT(1, DeepBerth, 1), SCENE_EXITS_END};
+static const u32 sTrenchExits[] = {SCENE_EXITS(RiftScarTrench), SCENE_EXIT(1, DeepBerth, 10), SCENE_EXITS_END};
 static const struct ActorTemplate sTrenchActors[] = {
-    {SPRITE_TRENCH_MOTH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(TRENCH_ROOST_X), 0, PIXELS(18 * 16), FACING_SOUTH, TALK_FACING_KEEP, 0}, {SCENE_TABLE_END},
+    {SPRITE_TRENCH_MOTH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(TRENCH_ROOST_X), 0, PIXELS(18 * 16), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_NERETH_OSK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, SQUARE(36), 0, SQUARE(16), FACING_SOUTH, TALK_FACING_PARTY, 0}, {SCENE_TABLE_END},
 };
 #define LADDER(n) \
   {STEP_TRIGGER_FACING(FACING_SOUTH), TRENCH_LADDER_TOP + n, CONDITION_ALWAYS, EVENT(Trench_Down##n)}, \
@@ -261,4 +319,6 @@ static const struct ActorTemplate sTrenchActors[] = {
 static const struct Trigger sTrenchTriggers[] = {LADDER(0), LADDER(1), LADDER(2), LADDER(3), LADDER(4),
     WHEEL(40, Trench_Light0), WHEEL(41, Trench_Light1), WHEEL(42, Trench_Light2), WHEEL(43, Trench_LightCaged), WHEEL(44, Trench_Light4), WHEEL(45, Trench_Light5),
     LOOK(46, MSGNO(MsgTrenchBoards)), {EXAMINE_TRIGGER(EXAMINE_SILENT), 47, CONDITION_ALWAYS, EVENT(Trench_TakeOil)},
+    TALK(TRENCH_OSK, CONDITION_ALWAYS, EVENT(Trench_MeetOsk)), {TRIGGER_RAISED, TRENCH_READS_ORDERS, CONDITION_ALWAYS, EVENT(Trench_ReadOrders)},
+    {TRIGGER_RAISED, TRENCH_GOES_UP, CONDITION_ALWAYS, EVENT(Trench_GoUp)}, {TRIGGER_EXIT, TRENCH_LEAVES, CONDITION_ALWAYS, 1},
     {TRIGGER_RAISED, TRENCH_STRUCK, CONDITION_ALWAYS, EVENT(Trench_Struck)}, {TRIGGERS_END}};

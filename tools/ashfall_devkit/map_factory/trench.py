@@ -99,7 +99,7 @@ def compose(lit=(), bridges=True, boards=True):
     if bridges:
         for x, z in BRIDGES:
             a = np.zeros_like(im); bridge(a, x, z); m = a[..., :3].any(-1); im[m, :3] = a[m, :3] * night(z)
-    for x, z0, z1 in LADDERS:                                           # the ladders stay plain to see all the way down
+    for x, z0, z1 in [ENTRY] + LADDERS:                                 # the ladders stay plain to see all the way down
         a = np.zeros_like(im); ladder(a, x, z0, z1); m = a[..., :3].any(-1); im[m, :3] = a[m, :3] * min(1, 1.25 * night(z1))
     for q in BOARDS if boards else (): board(im, *q)
     for n, (x, z) in enumerate(LAMPS): lamp(im, x, z, n in lit, n == CAGED)
@@ -170,6 +170,7 @@ def ladder(im, x, z0, z1):
 
 # Lamps: ledge 2, one at each end; ledge 3, by the boards, and the one in a cage; the camp, the far one, and the one by the boards.
 LAMPS = [(9, 18), (38, 17), (8, 29), (17, 28), (39, 40), (15, 42)]; CAGED = 3
+ENTRY = (29, 0, 5)                                                     # the ladder up to Deep Berth
 BOARDS = [(5, 28), (12, 44)]                                           # what the drill crew nailed shut: the foot of the ladder to the shelf, and the head of the last one
 SPARE = 44                                                             # from this column on, the ground round each lamp with the lamp lit, 5 by 5
 

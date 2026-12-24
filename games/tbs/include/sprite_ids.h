@@ -1034,6 +1034,8 @@ enum {
   SPRITE_FERRYMANS_MACE_MIA = 0x282,
   SPRITE_JENNAS_STONE = 0x283, ///< map_factory/stone_sign.py
   SPRITE_TRENCH_MOTH = 0x284, ///< map_factory/trench_moth.py
+  SPRITE_TRENCH_LADDER = 0x285, ///< down into the hole from Deep Berth
+  SPRITE_NERETH_OSK = 0x286,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

@@ -4066,3 +4066,6 @@
 #define FLAG_TRENCH_WAY_OPEN 0xccf ///< and those over the last ladder
 #define FLAG_TRENCH_CAGE_LIT 0xcd0 ///< the lamp it cannot break is burning
 #define FLAG_TRENCH_OIL 0xcd1 ///< the party has oil for that lamp
+#define FLAG_TRENCH_LETTER 0xcd2 ///< Berit's letter to her sister is with the party
+#define FLAG_TRENCH_OSK_MET 0xcd3 ///< Osk has shouted at them not to light the lamp
+#define FLAG_TRENCH_ORDERS 0xcd4 ///< they have read the order to drill
