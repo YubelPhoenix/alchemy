@@ -90,8 +90,15 @@ s32 Ability_EffectAppliesToDowned(s32 effect) {
       if (guard == DEFEND_NORMAL)                                              \
         (damage) /= 2;                                                         \
       else                                                                     \
-        (damage) /= 10;                                                        \
+        (damage) /= BossLearn_GuardDivisor();                                  \
     }                                                                          \
+  }
+
+/// A hold that took: a boss will know the next one.
+#define LEARN_HOLD(unit)                                                       \
+  {                                                                            \
+    if (IS_LEARNING_BOSS(unit))                                                \
+      BOSS_WARY(unit) = 6;                                                     \
   }
 
 /// Applies the turn's ability to one of its targets: first its damage or
@@ -469,6 +476,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         amount -= amount / 10;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
+      amount = BossLearn_HoldOn(target, hp, amount);
       if (AnotherVale_AbsorbDamage(plan, targetId, multiplier > 0 ? amount : 0)) {
         Free(savedTarget);
 #ifdef UBFIX
@@ -705,6 +713,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           break;
         }
         amount += Battle_RandomFar() & 3;
+        if (plan->command == COMMAND_SUMMON)
+          amount = BossLearn_SummonDamage(target, amount);
         REDUCE_BY_GUARD(amount, target);
         // In the Djinn tutorial a summon always fells its target.
         if (GameFlag_GetFar(FLAG_DJINN_LESSON) != 0 &&
@@ -720,6 +730,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         amount -= amount / 10;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, newHp, amount);
+      amount = BossLearn_HoldOn(target, newHp, amount);
       if (AnotherVale_AbsorbDamage(plan, targetId, multiplier > 0 ? amount : 0)) {
         Free(savedTarget);
 #ifdef UBFIX
@@ -1162,31 +1173,37 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
     case ABILITY_EFFECT_CONFUSION:
       PUSH_MESSAGE(MsgConfused);
       target->confusion = STATUS_TURNS;
+      LEARN_HOLD(target);
       break;
 
     case ABILITY_EFFECT_CHARM: // "X's heart has been stolen!"
       PUSH_MESSAGE(MsgCharmed);
       target->charm = STATUS_TURNS;
+      LEARN_HOLD(target);
       break;
 
     case ABILITY_EFFECT_STUN:
       PUSH_MESSAGE(MsgStunned);
       target->stun = STATUS_TURNS;
+      LEARN_HOLD(target);
       break;
 
     case ABILITY_EFFECT_SLEEP:
       PUSH_MESSAGE(MsgAsleep);
       target->sleep = STATUS_TURNS;
+      LEARN_HOLD(target);
       break;
 
     case ABILITY_EFFECT_SEAL:
       PUSH_SIDE_MESSAGE(targetId, MsgPsyBlock, MsgPsySeal);
       target->psySeal |= PSY_SEAL_BIND;
+      LEARN_HOLD(target);
       break;
 
     case ABILITY_EFFECT_SEAL_2_TURNS:
       PUSH_SIDE_MESSAGE(targetId, MsgPsyBlock, MsgPsySeal);
       target->psySeal |= PSY_SEAL_LUFF;
+      LEARN_HOLD(target);
       break;
 
     // Instant death: "X goes down!" on the party, Drown's "X suffocates!"
@@ -1350,6 +1367,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
     case ABILITY_EFFECT_GROUND:
       PUSH_MESSAGE(MsgImmobile);
       target->immobile = 1;
+      LEARN_HOLD(target);
       break;
 
     // The guards: the message shows either way, but a guard is never lowered.

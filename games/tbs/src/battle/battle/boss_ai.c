@@ -53,6 +53,111 @@ static struct Unit *BossAI_FindRow(s32 row) {
   return 0;
 }
 
+// ---------------------------------------------------------------------------
+// Bosses that learn (Ashfall, 24 December 2026): a trick works on a boss once.
+// Every enemy with BOSS_LEARN_HP or more:
+//  - takes less from each summon that follows another (one a round is always
+//    whole), so four heroes' Djinn can't be poured out at once;
+//  - shakes off sleep, stun, charm, confusion and seals for a while after one
+//    has held it;
+//  - sees through Total Defense used round after round;
+//  - can't go from above half its HP to nothing in one round, once a battle.
+// ---------------------------------------------------------------------------
+/// Percent of its damage a summon does, by the summons before it.
+static const u8 sBossSummonShare[] = {100, 65, 45, 35, 30, 25};
+
+s32 BossLearn_SummonDamage(struct Unit *boss, s32 amount) {
+  s32 taken;
+
+  if (!IS_LEARNING_BOSS(boss) || gBattleWork->isLink != 0)
+    return amount;
+  taken = BOSS_SUMMONS(boss);
+  if (taken > 5)
+    taken = 5;
+  if (BOSS_SUMMONS(boss) < 9)
+    BOSS_SUMMONS(boss)++;
+  return amount * sBossSummonShare[taken] / 100;
+}
+
+/// The damage a boss takes at `hp`, held back once a battle when a single
+/// round would take it from above half to nothing: the blow that would have
+/// felled it, or nearly, leaves a fifth, and what follows in that round
+/// glances off and can't fell it.
+s32 BossLearn_HoldOn(struct Unit *boss, s32 hp, s32 amount) {
+  s32 left;
+
+  if (!IS_LEARNING_BOSS(boss) || gBattleWork->isLink != 0 || amount <= 0 ||
+      (BOSS_WIND(boss) & (BOSS_STOOD_TALL | BOSS_WIND_SPENT)) != BOSS_STOOD_TALL)
+    return amount;
+  left = boss->hpMax / 5;
+  if (BOSS_WIND(boss) & BOSS_HELD_ON) {
+    amount = amount / 8 + 1;
+    return amount >= hp ? hp - 1 : amount;
+  }
+  if (hp - amount >= left)
+    return amount;
+  BOSS_WIND(boss) |= BOSS_HELD_ON;
+  return hp > left ? hp - left : 1;
+}
+
+/// What Total Defense divides damage by: a tenth gets through at first, a
+/// quarter the second round running, then half.
+s32 BossLearn_GuardDivisor(void) {
+  s32 index, unitId, rounds = 0;
+
+  if (gBattleWork->isLink == 0) {
+    for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
+      struct Unit *unit;
+
+      unitId = gBattleWork->enemyIds[index];
+      if (unitId == BATTLE_UNIT_REMOVED)
+        continue;
+      unit = Unit_GetFar(unitId);
+      if (IS_LEARNING_BOSS(unit) && unit->hp != 0) {
+        rounds = BOSS_GUARDS(unit) & ~BOSS_GUARD_NOW;
+        BOSS_GUARDS(unit) |= BOSS_GUARD_NOW;
+        break;
+      }
+    }
+  }
+  return rounds == 0 ? 10 : rounds == 1 ? 4 : 2;
+}
+
+static void BossLearn_BeginRound(void) {
+  s32 index, unitId;
+
+  if (gBattleWork->isLink != 0)
+    return;
+  // The battle's luck ran in one fixed order from power-on; the moment the
+  // round's orders were given now has a part in it.
+  gBattleRandomSeed ^= gFrameCount * 0x9e3779b1U;
+  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
+    struct Unit *unit;
+
+    unitId = gBattleWork->enemyIds[index];
+    if (unitId == BATTLE_UNIT_REMOVED)
+      continue;
+    unit = Unit_GetFar(unitId);
+    if (!IS_LEARNING_BOSS(unit))
+      continue;
+    if (BOSS_SUMMONS(unit) != 0)
+      BOSS_SUMMONS(unit)--;
+    if (BOSS_WARY(unit) != 0)
+      BOSS_WARY(unit)--;
+    if (BOSS_WIND(unit) & BOSS_HELD_ON)
+      BOSS_WIND(unit) = BOSS_WIND_SPENT;
+    BOSS_WIND(unit) &= ~BOSS_STOOD_TALL;
+    if (unit->hp > unit->hpMax / 2)
+      BOSS_WIND(unit) |= BOSS_STOOD_TALL;
+    if (BOSS_GUARDS(unit) & BOSS_GUARD_NOW) {
+      BOSS_GUARDS(unit) &= ~BOSS_GUARD_NOW;
+      if (BOSS_GUARDS(unit) < 2)
+        BOSS_GUARDS(unit)++;
+    } else if (BOSS_GUARDS(unit) != 0)
+      BOSS_GUARDS(unit)--;
+  }
+}
+
 /// Where the enemy's staged request sits in its action list, or -1 when it is
 /// not a move of its list. A plain Attack is looked up as ABILITY_ATTACK.
 static s32 BossAI_RequestSlot(struct Unit *unit, struct BattleAction *request) {
@@ -1018,6 +1123,7 @@ static void BossAI_WraithAwaken(struct Unit *unit, s32 unitId) {
 /// view of the party brought up to date. Called once a round by
 /// BattleTurnOrder_Sort, before anyone acts.
 void BossAI_BeginRound(void) {
+  BossLearn_BeginRound();
   BossAI_KegareBeginRound();
   BossAI_AshBeginRound();
   BossAI_AshGateBeginRound();

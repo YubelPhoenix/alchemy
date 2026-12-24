@@ -174,6 +174,63 @@ static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
   }
 }
 
+/// How far the party has outgrown an enemy of `level`, in levels. A row's level
+/// runs about a third above the party it was made for, so three quarters of it,
+/// and four more, is a party that has kept up; and a Djinni set for every four
+/// of those levels. Each Djinni past that counts as two levels.
+static s32 Party_Lead(s32 level) {
+  s32 count = Party_CountMembers();
+  s32 i, j, levels = 0, djinn = 0, lead;
+
+  if (count <= 0)
+    return 0;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_Get(gSaveBlock.party[i]);
+
+    levels += member->level;
+    for (j = 0; j < ELEMENT_COUNT; j++)
+      djinn += member->djinnSetCounts[j];
+  }
+  level = level * 3 / 4;
+  lead = levels / count - (level + 4);
+  if (lead < 0)
+    lead = 0;
+  djinn = djinn / count - (level / 4 + 1);
+  if (djinn > 0)
+    lead += djinn * 2;
+  return lead > 30 ? 30 : lead;
+}
+
+static s32 Lead_Grow(s32 value, s32 percent, s32 most) {
+  s32 grown = value + value * percent / 100;
+
+  return value >= most ? value : grown > most ? most : grown;
+}
+
+/// Enemies keep pace with a party that has outgrown them, so that levels,
+/// Djinn and classes make it stronger without making the fight nothing. A
+/// party that has only kept up meets every enemy as its row has it.
+static void Enemy_KeepPace(struct Unit *unit) {
+  s32 lead = Party_Lead(unit->level);
+  s32 boss = unit->baseHp >= BOSS_LEARN_HP;
+
+  if (lead == 0)
+    return;
+  unit->baseHp = Lead_Grow(unit->baseHp, lead * (boss ? 4 : 3), 9999);
+  unit->hp = unit->baseHp;
+  unit->hpMax = unit->baseHp;
+  unit->baseAttack = Lead_Grow(unit->baseAttack, lead * (boss ? 2 : 1), 999);
+  unit->baseDefense = Lead_Grow(unit->baseDefense, lead * (boss ? 2 : 1), 999);
+  unit->baseAgility = Lead_Grow(unit->baseAgility, lead, 999);
+}
+
+/// The enemies Enemy_KeepPace leaves alone: those with a match of their own,
+/// and the figures of scripted fights.
+static s32 Enemy_HasOwnMatch(s32 index) {
+  return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
+         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_LAST) || index == 0 || index == 114 || index == 117 || index == 190;
+}
+
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   struct Unit *unit;
   const struct EnemyDefinition *enemy;
@@ -233,6 +290,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNerethShare[index - ENEMY_ROW_NERETH_WOLF]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[17]);
+  if (!Enemy_HasOwnMatch(index))
+    Enemy_KeepPace(unit);
   unit->baseHpRegen = enemy->hpRegen;
   unit->basePpRegen = enemy->ppRegen;
   // The "???" commander's name is its own message: row 0's is Ash Jenna's.

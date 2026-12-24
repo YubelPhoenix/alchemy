@@ -365,6 +365,15 @@ action4_done:
     return 0;
   }
 
+  // Ashfall: nor is it held a second time so soon after the first.
+  if (IS_LEARNING_BOSS(unit) && BOSS_WARY(unit) != 0 &&
+      (effectId == ABILITY_EFFECT_SLEEP || effectId == ABILITY_EFFECT_STUN ||
+       effectId == ABILITY_EFFECT_CHARM || effectId == ABILITY_EFFECT_CONFUSION ||
+       effectId == ABILITY_EFFECT_SEAL || effectId == ABILITY_EFFECT_SEAL_2_TURNS ||
+       effectId == ABILITY_EFFECT_GROUND)) {
+    return 0;
+  }
+
   // A positive base rate is adjusted by the element levels, the target's luck
   // and its weaknesses; 0 or a negative one is a fixed chance.
   score = Battle_GetEffectBaseSuccessRate(effectId);

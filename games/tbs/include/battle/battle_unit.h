@@ -398,6 +398,25 @@ struct Unit {
   u16 enemyId; ///< Not named by any TBS code; TLA reads it as the unit's id.
 };
 
+/// Ashfall: what a boss remembers of this battle, in bytes no other code uses
+/// (an enemy unit is cleared when it is set, and never saved). See
+/// "Bosses that learn" in battle/battle/boss_ai.c.
+#define BOSS_LEARN_HP 900
+#define IS_LEARNING_BOSS(unit) ((unit)->classId == 0 && (unit)->hpMax >= BOSS_LEARN_HP)
+/// Summons it has taken, less one for every round begun since.
+#define BOSS_SUMMONS(unit) ((unit)->baseUnused[0])
+/// Rounds left in which no sleep, stun, charm, confusion or seal takes hold.
+#define BOSS_WARY(unit) ((unit)->baseUnused[1])
+/// BOSS_STOOD_TALL, BOSS_HELD_ON and BOSS_WIND_SPENT.
+#define BOSS_WIND(unit) ((unit)->unused[0])
+#define BOSS_STOOD_TALL 1 ///< above half its HP when the round began
+#define BOSS_HELD_ON 2    ///< a blow that would have felled it did not
+#define BOSS_WIND_SPENT 4 ///< and that happens once
+/// Rounds in a row the party has hidden behind Total Defense; bit 7 is this
+/// round's.
+#define BOSS_GUARDS(unit) ((unit)->unused[1])
+#define BOSS_GUARD_NOW 0x80
+
 STATIC_ASSERT(sizeof(struct AbilityDefinition) == ABILITY_DEFINITION_SIZE);
 STATIC_ASSERT(offsetof(struct AbilityDefinition, effect) == 0x03);
 STATIC_ASSERT(offsetof(struct AbilityDefinition, power) == 0x0a);

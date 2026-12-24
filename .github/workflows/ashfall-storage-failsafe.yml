@@ -190,7 +190,10 @@ jobs:
               if idx % 20 == 0:
                   print(f"Deleted {idx}/{len(obsolete)} old runs", flush=True)
               time.sleep(0.45)
-          verified = inventory("/actions/runs", "workflow_runs")
+          # A build that starts while the old records are being removed is not a
+          # leftover: only runs known when the cleanup began are counted.
+          newest = max(ids | {current_id})
+          verified = [r for r in inventory("/actions/runs", "workflow_runs") if r["id"] <= newest]
           print(f"Run history after cleanup: {len(verified)}", flush=True)
           if len(verified) > 10:
               raise SystemExit("SAFETY STOP: more than ten runs remain")
