@@ -387,6 +387,7 @@ const struct SpeakerDefinition gSpeakerDefinitions[] = {
     {SPRITE_VAELEN, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
     {SPRITE_HEART, 12, 0x00},
     {SPRITE_VENGEFUL_WRAITH, 12, 0x00},
+    {SPRITE_WRAITH_UNHOODED, 12, 0x00},
     {SPRITE_MYSTERY_SEEN, 20, 0x00},
     {SPRITE_MENARDI_ATROPOS, 20, 0x00},
     {SPRITE_VEYRA, 20, 0x00},

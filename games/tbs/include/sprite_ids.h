@@ -979,6 +979,9 @@ enum {
   SPRITE_MEGAERA = 0x251, ///< eleven pieces, an animation each
   SPRITE_MEGAERA_SWORDS = 0x252, ///< the two, an animation each
   SPRITE_DARKSWORD_ISAAC = 0x253, ///< laid over his battle sprite
+  /// The Wraith with her hood off (sprites/story_people/karis.py), at the end
+  /// of her fight only.
+  SPRITE_WRAITH_UNHOODED = 0x254,
 };
 
 #endif

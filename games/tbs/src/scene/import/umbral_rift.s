@@ -31,4 +31,5 @@
 .set import.TreasureSpot_SetActorPosition, 1
 .set import.Actor_SetSpeedParameters, 1
 .set import.Actor_SetPositionAndReset, 1
+.set import.Import_ActorSetAnimation, 1
 .include "games/tbs/src/system/overlay.inc"

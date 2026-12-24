@@ -107,7 +107,13 @@ enum { UMBRAL_RITUAL_CHEST = 100 };
 enum { UMBRAL_RITUAL_STEP = 0x20 };
 /// The Vengeful Wraith (Dark Dawn's Karis), standing black at the
 /// pentagram's heart until she is beaten.
-enum { ACTOR_RITUAL_KARIS = ACTOR_FIRST_PLACED };
+enum {
+  ACTOR_RITUAL_KARIS = ACTOR_FIRST_PLACED,
+  /// The same woman with her hood off, off the map until the fight is won.
+  ACTOR_RITUAL_UNHOODED
+};
+/// Animations of SPRITE_WRAITH_UNHOODED: the hood slipping back, eyes shut.
+enum { UNHOODED_HOOD_FALLS = 3, UNHOODED_EYES_SHUT = 4 };
 
 /// The Memory Room (map row 0xbd): Isaac's house in Vale, rebuilt in obsidian
 /// inside the rift. In at the front door from the maze; the stair at the top
@@ -1536,6 +1542,11 @@ static void UmbralRift_KarisAftermath(void) {
   // The chest is registered on a verified victory return, but must remain
   // hidden until the Wraith fades during this cutscene.
   TreasureSpot_SetPosition(UMBRAL_RITUAL_CHEST, 0, 0);
+  // Ivan stands with Isaac: it is him she is speaking to.
+  Actor_SetPosition(ACTOR_IVAN, PIXELS(156), PIXELS(76));
+  Actor_ConfigureSpriteColor(ACTOR_IVAN, SPRITE_COLOR_NORMAL);
+  Actor_SetSpritePriority(ACTOR_IVAN, 1);
+  Actor_FaceDirection(ACTOR_IVAN, FACING_SOUTH, 0);
   // The scene is still dark here: bring it in first, as the dais does.
   MapGrid_CenterOnFollowedPoint();
   WaitFrames(1);
@@ -1544,11 +1555,32 @@ static void UmbralRift_KarisAftermath(void) {
   UmbralRift_KarisSay(MsgDarkRiftKaris004, ACTOR_RITUAL_KARIS);
   Event_WaitFrames(40);
   UmbralRift_KarisSay(MsgDarkRiftKaris015, ACTOR_RITUAL_KARIS);
-  UmbralRift_KarisSay(MsgDarkRiftKaris016, ACTOR_RITUAL_KARIS);
-  Event_WaitFrames(60);
-  UmbralRift_FlickerOut(ACTOR_RITUAL_KARIS, ACTOR_RITUAL_KARIS);
+  // Her hood falls, and Ivan sees her. She looks at him a while; then she
+  // turns away from him, toward the player, to say what she calls him.
+  Event_WaitFrames(20);
+  Actor_SetPosition(ACTOR_RITUAL_UNHOODED, PIXELS(136), PIXELS(120));
+  Actor_SetSpritePriority(ACTOR_RITUAL_UNHOODED, 1);
+  Actor_FaceDirection(ACTOR_RITUAL_UNHOODED, FACING_NORTH, 0);
+  Import_ActorSetAnimation(ACTOR_RITUAL_UNHOODED, UNHOODED_HOOD_FALLS);
   Actor_ConfigureSpriteColor(ACTOR_RITUAL_KARIS, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_RITUAL_KARIS, PIXELS(-9), PIXELS(488));
+  Event_WaitFrames(50);
+  Actor_SetSpeed(ACTOR_IVAN, PIXELS(2) / 5, PIXELS(1) / 5);
+  Actor_WalkToAndWait(ACTOR_IVAN, 156, 92);
+  Import_ActorSetAnimation(ACTOR_IVAN, ANIM_STAND);
+  Event_WaitFrames(50);
+  Import_ActorSetAnimation(ACTOR_RITUAL_UNHOODED, ANIM_STAND);
+  Actor_FaceDirection(ACTOR_RITUAL_UNHOODED, FACING_WEST, 0);
+  Event_WaitFrames(14);
+  Actor_FaceDirection(ACTOR_RITUAL_UNHOODED, FACING_SOUTH, 0);
+  Event_WaitFrames(60);
+  Import_ActorSetAnimation(ACTOR_RITUAL_UNHOODED, UNHOODED_EYES_SHUT);
+  Event_WaitFrames(30);
+  UmbralRift_Say(MsgDarkRiftKaris016, ACTOR_RITUAL_UNHOODED);
+  Event_WaitFrames(60);
+  UmbralRift_FlickerOut(ACTOR_RITUAL_UNHOODED, ACTOR_RITUAL_UNHOODED);
+  Actor_ConfigureSpriteColor(ACTOR_RITUAL_UNHOODED, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_RITUAL_UNHOODED, PIXELS(-9), PIXELS(488));
   // Where she stood, the chest she leaves behind.
   TreasureSpot_SetPosition(UMBRAL_RITUAL_CHEST, -1, -1);
   GameFlag_Set(FLAG_DARK_RIFT_KARIS_BEATEN);
@@ -1567,6 +1599,8 @@ static void UmbralRift_KarisAftermath(void) {
   UmbralRift_Say(MsgDarkRiftKaris019, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftKaris020, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris021, ACTOR_PARTY_LEADER);
+  Actor_WalkToAndWait(ACTOR_IVAN, 136, 72);
+  Actor_SetPosition(ACTOR_IVAN, 0, 0);
   GameFlag_Set(FLAG_DARK_RIFT_RITUAL_SEEN);
   Event_End();
 }
@@ -1588,6 +1622,12 @@ static struct ActorTemplate sUmbralRitualActorTemplates[] = {
     {SPRITE_VENGEFUL_WRAITH, FLAG_DARK_RIFT_KARIS_BEATEN,
      MOVEMENT_TYPE_STAND, PIXELS(136), 0, PIXELS(120), FACING_NORTH,
      TALK_FACING_KEEP, 0},
+    {SPRITE_WRAITH_UNHOODED, FLAG_DARK_RIFT_KARIS_BEATEN,
+     MOVEMENT_TYPE_STAND, PIXELS(-9), 0, PIXELS(488), FACING_NORTH,
+     TALK_FACING_KEEP, 0},
+    // Ivan himself, out beside Isaac for what follows the fight.
+    {ACTOR_IVAN, FLAG_DARK_RIFT_KARIS_BEATEN, MOVEMENT_TYPE_STAND, 0, 0, 0,
+     FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
