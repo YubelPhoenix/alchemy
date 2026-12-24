@@ -13,6 +13,9 @@ def test_every_enemy_breathes():
         a = np.asarray(Image.open(M/f'{art[name]}.png')); f = a.reshape(-1, a.shape[1], a.shape[1]); idle = script.read_text().split('\n')[1]; ks = sorted({int(v) for v in re.findall(r'frame (\d+)', idle)}); body = (f[ks[0]] > 0).sum()
         assert len(ks) > 1 and idle.rstrip().endswith('loop'), name
         assert max((f[ks[0]] != f[k]).sum() for k in ks[1:]) > .1*body, name
+        low = f.shape[1]*5//8                                                 # not only from the belt up (the author): hips, legs and cloth too, before and behind
+        if name in ('Corvus', 'SaltWarden', 'Maelis', 'Vaelen', 'Swordswoman'):
+            assert all(max((f[ks[0]+b][low:] != f[k+b][low:]).sum() for k in ks[1:]) > .12*(f[ks[0]+b][low:] > 0).sum() for b in (0, 1)), name
         seen += 1
     assert seen > 75
 

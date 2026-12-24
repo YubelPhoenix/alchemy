@@ -96,13 +96,14 @@ def strike(k):
     """6 drawn back over her head, 18 the blade coming through, 8 the end of the blow; odd ones from behind"""
     f=k%2==0; m=lambda x:x if f else 62-x; n=k-(0 if f else 1)
     if n==6: b=lunge(f,12 if f else 13,-2,1); return stack(steel((m(43),24),(m(20),2)),b)
-    if n==18: b=lunge(f,12 if f else 13,2,2); return stack(sweep(m(37),29,26,-128,-4,not f),b,steel((m(47),27),(m(63),29)))
-    b=lunge(f,10 if f else 11,4 if f else -4,2); return stack(sweep(m(38),32,26,-30,50,not f,6),b,steel((m(44),39),(m(57),56)))
+    if n==18: b=lunge(f,12 if f else 13,2,2); return stack(b,steel((m(47),27),(m(63),29)))
+    b=lunge(f,10 if f else 11,4 if f else -4,2); return stack(b,steel((m(44),39),(m(57),56)))
 FRAMES=20
 def steward(k):
-    if k in(2,3,4,5): return HD.breathe(steward(k%2),k//2)
+    if k in(2,3,4,5):
+        n,b=k//2,k%2; g,t=F[b][2:]; body_=HD.alive(HD.chin(body(b),b),n,{rc('robe',l) for l in range(256)},{rc('boot',l) for l in range(256)},whole=b==1); up=n-1; w=steel((g[0],g[1]-up),(t[0]+(up if not b else -up),t[1]-up)); return stack(w,body_) if b in FAR else stack(body_,w)
     if k in(6,7,8,9,18,19): return strike(k)
-    g,t=F[k][2:]; b,w=hurt(k) if k in(16,17) else body(k),steel(g,t); return stack(w,b) if k in FAR else stack(b,w)
+    g,t=F[k][2:]; b,w=hurt(k) if k in(16,17) else HD.chin(body(k),k),steel(g,t); return stack(w,b) if k in FAR else stack(b,w)
 if __name__=='__main__':
     z=5; o=Image.new('RGB',(6*325,4*330),(70,62,96)); d=ImageDraw.Draw(o)
     for k in range(FRAMES): show(o,steward(k),k%6*325,k//6*330,z); d.text((k%6*325+4,k//6*330+4),str(k),fill='yellow')

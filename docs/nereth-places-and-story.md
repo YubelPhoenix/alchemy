@@ -203,7 +203,7 @@ Defense, False Light blinds). **Reefback**: alone, two actions a turn, crystal r
 author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still look borrowed; 4) Veyra's story; 5) Nereth's own music. No new land before then.
 
 ## The people of Nereth (the author, 23 December)
-- Every enemy breathes while it waits, and faces the party (the author, 23 December 2026). A sprite row copied from the Lost Age with draw 22 is mirrored: use 2, with adjust_y 4. Checked by `tools/qa/test_enemies_breathe.py`.
+- Every enemy breathes while it waits, and faces the party (the author, 23 December 2026). All of the body, not only from the belt up: knees, hips and cloth move, before and behind. Swords swing without a white arc behind them. Moonlight on water is a glow, never drawn strokes. A sprite row copied from the Lost Age with draw 22 is mirrored: use 2, with adjust_y 4. Checked by `tools/qa/test_enemies_breathe.py`.
 - Nobody unimportant may wear the face of somebody important: no Lady McCoy, Garet's or Jenna's family, Iodem, Heart and so on for passers-by, here or in any place of ours.
 - Nereth's people are new: a head from one Golden Sun or Lost Age townsperson on another's body, in cold, plain cloth (`tools/ashfall_devkit/map_factory/nereth_people.py`). Add more there rather than using the same ones again.
 - Somebody who appears in two places keeps one look (Orrin, Nell, the pilot, the lamp's mother and son).

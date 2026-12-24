@@ -9,13 +9,13 @@ class dressed:
     """her colours, for as long as one of her frames is being made; the steward keeps her own"""
     def __enter__(s): s.old={k:VV.R.get(k) for k in NEW}; VV.R.update(NEW); T.ROBE=None; T.STYLE='part'
     def __exit__(s,*a): VV.R.update(s.old); T.ROBE=None; T.STYLE='swept'
-def gown(xl,xr,hl,hr,y0=39,y1=61):
+def gown(xl,xr,hl,hr,y0=39,y1=61,ph=0):
     """from the belt to the ground, in long folds, gold at the belt and the hem"""
     a=np.zeros((64,64),'uint8')
     for y in range(y0,y1+1):
         t=(y-y0)/(y1-y0); e=t**.8; low=lambda u:y1-2.6*abs(u-.5)**1.5*2; L=xl+(hl-xl)*e; R=xr+(hr-xr)*e
         for x in range(int(round(L)),int(round(R))+1):
-            u=(x-L)/max(1,R-L); l=178+62*np.sin(u*11+t*1.6)-46*abs(u-.42)-18*t
+            u=(x-L)/max(1,R-L); l=178+62*np.sin(u*11+t*1.6+ph*t)-46*abs(u-.42)-18*t
             if y<=y0+1: a[y,x]=rc('gold2',215-70*abs(u-.4)); continue
             if y>low(u): continue
             if y>=low(u)-1.4-(int(x)%5==0): a[y,x]=rc('gold2',190-60*abs(u-.4)); continue
@@ -71,11 +71,11 @@ def flown(front):
     near=lambda y,x:np.count_nonzero(o[max(0,y-2):y+3,max(0,x-2):x+3])
     return part(o,lambda x,y,c:near(y,x)>8 or c not in(1,13,217,218))
 def vaelen(k):
-    if k in(2,3,4,5): return T.HD.breathe(vaelen(k%2),k//2)
+    n=k//2 if k in(2,3,4,5) else 0; k=k%2 if n else k
     front=k%2==0
     with dressed():
         if k in(20,21): return flown(front)
-        xl,xr,hl,hr=G[k][:4]; g=gown(xl,xr,hl,hr); c=crown(*seat(k)); hairs={rc('robe',l) for l in range(0,256,3)}
+        xl,xr,hl,hr=G[k][:4]; g=gown(xl,xr,hl-(n+1)//2*(1 if front else -1),hr-n//2*(1 if front else -1),ph=.55*n); c=crown(*seat(k)); hairs={rc('robe',l) for l in range(0,256,3)}
         if k in(6,7,8,9,18,19):
             m=(lambda x:x) if front else (lambda x:62-x); n=k-(0 if front else 1); up,dx,dy=(12 if n!=8 else 10)+(0 if front else 1),{6:(-2),18:2,8:4}[n],{6:1}.get(n,2)
             b=T.lunge(front,up,dx if front or n==6 else -dx if n==8 else 2,dy)
@@ -83,11 +83,12 @@ def vaelen(k):
             else: b=stack(b,part(g,lambda x,y,c:y>=39+dy),part(b,lambda x,y,c:c in hairs and x>=30))
             b=stack(b,c)
             if n==6: return stack(steel((m(43),24),longer((m(43),24),(m(20),2))),b)
-            if n==18: return stack(sweep(m(37),29,27,-140,-3,not front,9),b,steel((m(47),27),(m(63),29)))
-            return stack(sweep(m(38),32,27,-44,52,not front,8),b,steel((m(44),39),(m(59),59)))
-        t0,t1=F[k][2:]; b=T.hurt(k) if k in(16,17) else body(k); w=steel(t0,longer(t0,t1))
-        if front: b=stack(b,g,part(body(k),lambda x,y,c:x<xl-3 and y>=39 and k in(0,2,4)),c); return stack(b,w)
-        b=stack(b,g,part(b,lambda x,y,c:c in hairs),c); return stack(w,b) if k in T.FAR else stack(b,w)
+            if n==18: return stack(b,steel((m(47),27),(m(63),29)))
+            return stack(b,steel((m(44),39),(m(59),59)))
+        t0,t1=F[k][2:]; b=T.hurt(k) if k in(16,17) else T.HD.chin(body(k),k); up=max(0,n-1); w=steel((t0[0],t0[1]-up),longer((t0[0],t0[1]-up),(t1[0]+(up if front else -up),t1[1]-up)))
+        if front: b=stack(b,g,part(body(k),lambda x,y,c:x<xl-3 and y>=39 and k in(0,2,4)),c); return stack(live(b,n,hairs),w)
+        b=stack(b,g,part(b,lambda x,y,c:c in hairs),c); b=live(b,n,hairs); return stack(w,b) if k in T.FAR else stack(b,w)
+def live(b,n,hairs): return T.HD.alive(b,n,whole=True)
 FRAMES=22
 if __name__=='__main__':
     z=5; o=Image.new('RGB',(6*325,4*330),(70,62,96)); d=ImageDraw.Draw(o)

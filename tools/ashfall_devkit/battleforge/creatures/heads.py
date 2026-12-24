@@ -23,10 +23,10 @@ o234234324321o
 o2342342b2432o
 1232b23bc3431o
 '''
-EYES='''o232ccELcbL21o
-o232cWELcbL21o
-o232cWeLcbL21o
-o232cccLccb21o
+EYES='''o232ccllcbl21o
+o232ccELcbE21o
+o232cceLcbe21o
+o232ccWLccb21o
 '''                                      # as the originals draw them (sword_girl, Menardi, Jenna): one upright line, its colour and white beside it, the far eye a line at the edge; no lash, no mouth
 SHUT='''o232ccccccb21o
 o232cccccbb21o
@@ -71,8 +71,8 @@ FALL='''....11.21o....
 ..1..31.2..1..
 .....2........
 '''
-RAMP={'o':('silver',45),'1':('silver',88),'2':('silver',135),'3':('silver',190),'4':('silver',250),'a':('skin',95),'b':('skin',165),'c':('skin',225),'L':('lash',30),'W':('lash',255),'E':('iris',95),'e':('iris',190)}
-VV.R.update(lash=[(8,8,8),(56,40,48),(160,152,168),(255,255,255)],iris=[(24,16,56),(72,48,136),(136,112,208),(208,200,248)])
+RAMP={'o':('silver',45),'1':('silver',88),'2':('silver',135),'3':('silver',190),'4':('silver',250),'a':('skin',95),'b':('skin',165),'c':('skin',225),'L':('lash',30),'W':('lash',255),'l':('lid',90),'E':('iris',105),'e':('iris',190)}
+VV.R.update(lid=[(56,32,24),(112,72,56),(152,104,80),(200,152,120)]); VV.R.update(lash=[(8,8,8),(56,40,48),(160,152,168),(255,255,255)],iris=[(24,16,56),(72,48,136),(136,112,208),(208,200,248)])
 GOLDEN={'o':52,'1':52,'2':59,'3':102,'4':144}                                          # the Archon's hair, in the colours of its own long strands
 def draw(t,x0,y0,gold=False):
     a=np.zeros((64,64),'uint8')
@@ -82,6 +82,50 @@ def draw(t,x0,y0,gold=False):
     return a
 # where the head sits in each of the Siren's frames: left edge and top
 AT={0:(25,8),10:(29,10),12:(30,9),14:(30,9),16:(31,11),1:(28,9),11:(23,11),13:(24,10),15:(23,10),17:(23,10)}
+def alive(a,n,cloth=(),legs=(),whole=False):
+    """n 0 out, 1 half, 2 in. The whole of her breathes, as the originals do: chest, shoulders and head rise, the hips follow, the knees give, the skirt or cape swings, and only the feet stay.
+    Without the sword, which the caller moves with her hand."""
+    if not n: return a
+    o=np.zeros_like(a); lift=lambda y:(n if y<37 else n-1 if y<49 else 0)
+    for y in range(64): o[y]=a[min(63,y+lift(y))]
+    out=o.copy()
+    if whole:                                                                # a gown or a cape from behind: everything below the hips swings as one
+        for y in range(46,61):
+            dx=(1 if y>=52 else 0) if n==1 else (1 if y<56 else 2)
+            if dx: out[y,:64-dx]=o[y,dx:]; out[y,64-dx:]=0
+        return out
+    for y in range(40,63):                                                   # cloth swings away from the way she faces, more toward the hem
+        dx=(1 if y>=50 else 0) if n==1 else (1 if y<54 else 2)
+        if not dx or not len(cloth): continue
+        m=np.isin(o[y],list(cloth)); xs=np.nonzero(m)[0]
+        if not len(xs): continue
+        runs=np.split(xs,np.nonzero(np.diff(xs)>1)[0]+1)
+        for r in runs:                                                       # each fold slides whole, and its near edge stretches after it
+            a_,b_=int(r[0]),int(r[-1])
+            if b_-a_<2: continue
+            for x in range(a_-dx,b_+1):
+                if x<0: continue
+                if x<a_ and o[y,x] and x!=a_-dx: continue
+                if x<a_ and o[y,x]: continue
+                out[y,x]=o[y,min(b_,x+dx)]
+    if len(legs):
+        for y in range(43,56):                                               # the knees give a little
+            dx=1 if n==2 or 47<=y<53 else 0
+            if not dx: continue
+            m=np.isin(out[y],list(legs)); r=out[y].copy(); r[m]=0
+            for x in np.nonzero(m)[0]:
+                if x+dx<64: r[x+dx]=out[y,x]
+            back=(out[y]>0)&(r==0); xs=np.nonzero(out[y])[0]; r[back&(np.arange(64)>xs[0])]=out[y][back&(np.arange(64)>xs[0])]; out[y]=r
+    return out
+def chin(a,k):
+    """under her jaw there was a black corner of the Siren's mouth"""
+    if k not in AT or k%2: return a
+    x0,y0=AT[k]; a=a.copy(); SKIN_={rc('skin',l) for l in range(256)}
+    for y in range(y0+13,y0+18):
+        for x in range(x0+3,x0+13):
+            p_=VV.PH[a[y,x]]
+            if a[y,x] and (p_[2]<96 or 45<p_[0]<130) and any(int(a[y,x+d]) in SKIN_ for d in (-2,-1,1,2) if 0<=x+d<64): a[y,x]=131                # the warm shade of her own shoulder
+    return a
 def head(a,k,style):
     """a with a whole head; style 'swept' (the steward: short behind) or 'part' (the Archon: her long hair goes on down)"""
     x0,y0=AT[k]; f=k%2==0; hair={rc('silver',l) for l in range(256)}|{rc('robe',l) for l in range(256)}; a=a.copy()

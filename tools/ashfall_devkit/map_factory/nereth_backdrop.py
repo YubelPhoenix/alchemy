@@ -138,10 +138,14 @@ def shore():
         clouds[y, x] = face[y - centre[1] + MOON // 2, x - centre[0] + MOON // 2] * cover + clouds[y, x] * (1 - cover)
     seen = rows < 46
     out[seen] = clouds[seen]
-    glint = np.repeat(np.random.default_rng(5).random((h, w))[:, ::5], 5, 1)[:, :w]      # short level strokes, wider toward the sand
-    glint = np.pad(glint, ((0, 0), (0, w - glint.shape[1])), mode='edge')
-    road = water & (abs(cols - centre[0]) < 6 + (rows - 44) * .55) & (rows % 2 == 0) & (glint > .35)
-    out[road] += (72, 58, 60)
+    # The moon on the water: a soft glow that widens toward the sand and lights the sea's own ripples; no strokes of ours.
+    reach = 7 + (rows - 46) * .62
+    glow = np.exp(-((cols - centre[0]) / reach) ** 2)[..., None]
+    own = np.clip((grey - 118) / 46, 0, 1)                          # where the beach's own artist put light on a wave
+    lit = out + glow * (30, 23, 26) + glow * own * (58, 46, 40)
+    out[water] = lit[water]
+    near = np.clip(1 - np.abs(rows - 46) / 3, 0, 1)[..., None]      # and the far edge fades into the sky
+    out[water] = (out * (1 - near * .45) + np.array((70, 40, 118)) * near * .45)[water]
     return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
 
 
