@@ -7,11 +7,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ashfall_devkit/map
 import lockworks as L
 
 for _st in ((1, 1, 1), (0, 0, 0)): L.compose(_st)
-SEEN, STUCK = L.solve(); TROD = set().union(*SEEN.values())
+SEEN, STUCK = L.solve(); TROD = set().union(*({q for q in r} for r in {k[:2] + k[3:]: r for k, r in SEEN.items()}.values()))
 STATES = list(np.ndindex(2, 2, 2))
 
 
-def test_nobody_is_ever_stuck(): assert len(SEEN) > 20 and not STUCK
+def test_nobody_is_ever_stuck():
+    """with the crate anywhere it can be pushed to"""
+    assert len(SEEN) > 20000 and not STUCK
+
+
+def test_the_crate_opens_the_way_down():
+    assert all(k[3] for k, r in SEEN.items() if any((x, 50) in r for x in range(7, 43))) and any(k[3] for k in SEEN)
+
+
+def test_a_pushed_crate_meets_the_same_walls_as_the_party():
+    f = Path(__file__).resolve().parents[2] / 'games/tbs/src/map/fab_lockworks/map.txt'; g = [[c.split(':')[1:] for c in r.split()] for r in f.read_text().rstrip('\n').split('\n')[1:]]
+    assert all(g[z][x] == g[z % 64][x % 64] for z in range(128) for x in range(128))
 
 
 def test_all_floor_is_reached_but_the_prize():

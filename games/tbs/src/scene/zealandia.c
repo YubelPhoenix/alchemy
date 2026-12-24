@@ -15,6 +15,8 @@
 #include "flags.h"
 #include "game.h"
 #include "field.h"
+#include "pushed_stone.h"
+#include "task.h"
 #include "songs.h"
 #include "save_block.h"
 #include "speaker.h"

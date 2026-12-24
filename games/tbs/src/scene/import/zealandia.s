@@ -18,5 +18,8 @@
 	.set import.Actor_GetById, 1
 	.set import.FieldMessage_Show, 1
 	.set import.Sound_PlaySong, 1
+	.set import.Task_Add, 1
+	.set import.MapGrid_SetScreenShake, 1
+	.set import.FieldCamera_MoveWithinMapBounds, 1
 	.set import.Import_ActorSetPosition, 1
 	.include "games/tbs/src/system/overlay.inc"

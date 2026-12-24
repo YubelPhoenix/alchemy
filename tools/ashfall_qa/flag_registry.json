@@ -2751,6 +2751,11 @@
    "name": "FLAG_LOCK_3_LOW",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcbb": {
+   "name": "FLAG_LOCK_BARS_DOWN",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

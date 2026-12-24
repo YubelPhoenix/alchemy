@@ -4040,3 +4040,5 @@
 #define FLAG_LOCK_1_LOW 0xcb8
 #define FLAG_LOCK_2_LOW 0xcb9
 #define FLAG_LOCK_3_LOW 0xcba
+/// The crate stands on the plate and the bars on the third floor are down for good.
+#define FLAG_LOCK_BARS_DOWN 0xcbb
