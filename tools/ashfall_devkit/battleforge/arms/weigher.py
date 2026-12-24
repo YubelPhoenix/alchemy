@@ -11,4 +11,4 @@ def steady(ps):
 if __name__ == '__main__':
     P, T, A = weigher(sys.argv[1], sys.argv[2])
     for n, w, b, k, sc in ((598, 328, 301, 'axe', 5.5), (599, 326, 300, 'axe2', 4.7)):
-        W, pal = frames(w); B = frames(b)[0][pairs(w, b)]; a = np.array([held(P, T, A, p, x, y, pal, k) for p, x, y in zip(steady(poses(w, b, k, sc)), W, B)]); im = Image.fromarray(a.astype('uint8').reshape(-1, 64), 'P'); im.putpalette(pal); im.save(S/f'spr_{n}.png')
+        W, pal = frames(w); B = frames(b)[0][pairs(w, b)]; a = np.array([held(P, T, A, p, x, y, pal, k) for p, x, y in zip(outward(steady(poses(w, b, k, sc)), B), W, B)]); im = Image.fromarray(a.astype('uint8').reshape(-1, 64), 'P'); im.putpalette(pal); im.save(S/f'spr_{n}.png')

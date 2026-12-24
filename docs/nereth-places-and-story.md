@@ -401,7 +401,12 @@ Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
 ## Not a generic villain (the author, 24 December 2026: "im fine with this")
 - **Vaelen's table has six cards.** In Namaris her offer to Isaac is real, and to make room she takes a card away: Maelis's, with Maelis standing there. It shows what she is without a speech, and gives Maelis a reason of her own in the last fights.
 - **Heart** shuts the drains of the Drowned Reach herself, with people still below, to slow Isaac. **`???`** brings the mine down on the miners herself, to see what he does. Neither is excused.
-- **Aja belongs down here** ("she complements Vaelen a lot", "they compliment and clash a lot"). This replaces "Aja is left out". Jezera, Kegare, Menardi Atropos and the Wraith are to be woven in with them. What each does is shown to him before it is settled; every line before it is built.
+- **Aja, Atropos, Kegare, Jezera and the Wraith (the author, 24 December 2026: "i agree with your plan for the extra characters").** They all want something from Vaelen's plan, and they all get in each other's way. This replaces "Aja is left out". Lines are shown to him before each is built.
+  - **Aja.** Vaelen decides who gets to live; Aja decides what it costs. Vaelen's six will need food and roads in Weyard and Aja has bought both, so they have a deal, and each means to cheat the other. They clash because Vaelen throws people away and Aja calls that waste: she would rather own them. First seen below in the Drowned Reach, buying people's dry places for food. In Namaris she watches Maelis's card taken away, sees what Vaelen's promise is worth, and stops the grain. She fights Isaac before the end, and is never on his side.
+  - **Menardi Atropos.** The grain she pays Corvus with (built, Silent Threshold) is Aja's, and Aja never knew what it was buying. Ends at the Lava Altar.
+  - **Kegare.** Drowned Reach: stays with the sick that Vaelen wrote off, and gives her own name.
+  - **Jezera.** Namaris: breaks Ash Jenna's machine because she wants the fire.
+  - **The Wraith.** Glimpsed in the Sealed Infirmary, back at the Broken Pillar. She has seen a world end this way; she warns and won't explain; she still hates Ivan.
 
 ## Vaelen and Maelis, first seen (approved by the author and built, 23 December 2026)
 `scene/laid_table.inc`, `map_factory/laid_table.py` (the Lost Age's palace, map 191, in ivory and wine), `tools/qa/test_laid_table.py`. A cutaway: the player sees them, the party does not. It plays once, as the party leaves Bleakwatch after the square (`FLAG_BLEAK_TOLD`), to "Chosen" (37). No name and no place is given, and what the steward signed is not said, so Namaris keeps its reveals. The party still first meets Vaelen in Namaris.
