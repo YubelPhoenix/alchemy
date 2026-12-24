@@ -4721,5 +4721,14 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = ABILITY_RANGE_ALL,
         .power = 240,
     },
+    // Undying Grudge (Ashfall): Megaera Edge calls the Fury for one stroke, a
+    // smaller thing than the summon.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .range = 1,
+        .power = 85,
+    },
 };
 // clang-format on

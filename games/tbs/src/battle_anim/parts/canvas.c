@@ -521,7 +521,9 @@ void BattleAnim_EndCanvasLayer(void) {
   REG_BLDCNT = 0;
   WaitFrames(1);
 
-  BattleBackground_SetModeFar(BATTLE_BACKGROUND_ZOOMED, battle->background, 7);
+  // Ashfall: 0 leaves the darkened palette alone. The original's 7 took seven
+  // from every channel here, one dark blue frame before the light came back.
+  BattleBackground_SetModeFar(BATTLE_BACKGROUND_ZOOMED, battle->background, 0);
   WaitFrames(1);
   for (i = 0; i != 8; i++) {
     BattleBackground_SetPaletteLevelFar(battle->background, 21 - i * 3);

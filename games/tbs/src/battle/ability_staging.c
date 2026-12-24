@@ -1109,5 +1109,6 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_TITAN_BLADE, // No Room for You, as Titan Blade
     BATTLE_ANIM_BREAK, // Left Behind, as Break
     BATTLE_ANIM_WISH, // My Chosen Few, as Wish
+    BATTLE_ANIM_UNDYING_GRUDGE, // Undying Grudge
 };
 // clang-format on

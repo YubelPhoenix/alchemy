@@ -619,7 +619,7 @@ msgstr "Light Blade: Unleashes Vengeance"
 
 msgctxt "message"
 msgid "00146"
-msgstr "?"
+msgstr "Long Sword: Unleashes Undying Grudge"
 
 msgctxt "message"
 msgid "00147"
@@ -1696,7 +1696,7 @@ msgstr "{article_class:6}Tisiphone Edge"
 
 msgctxt "message"
 msgid "00415"
-msgstr "?"
+msgstr "{article_class:6}Megaera Edge"
 
 msgctxt "message"
 msgid "00416"
@@ -77110,3 +77110,7 @@ msgid "15098"
 msgstr ""
 "The forge is lit. It's\n"
 "warm in here.{end_wait}"
+
+msgctxt "MsgUnleashUndyingGrudge"
+msgid "15099"
+msgstr "Undying Grudge"

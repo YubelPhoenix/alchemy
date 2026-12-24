@@ -804,6 +804,10 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     if ((abilityId >= 0 && abilityId <= ABILITY_SEVERE_BLOW) &&
         gAbilityStaging[abilityId] != 0)
       plan->staging = gAbilityStaging[abilityId];
+    // Ashfall: a weapon that calls a spirit clears the field for it, as a
+    // summon does; its figure needs the party's sprite memory.
+    else if (abilityId >= ABILITY_UNDYING_GRUDGE && abilityId <= ABILITY_LAST)
+      plan->staging = STAGING_SUMMON;
     else if (Ability_IsPsynergy(abilityId))
       plan->staging = STAGING_CAST;
     else if (plan->animation != 0) {

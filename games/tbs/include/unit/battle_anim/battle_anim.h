@@ -226,7 +226,8 @@ enum BattleAnimId {
   BATTLE_ANIM_AJA_WIND_ARC = 422,
   BATTLE_ANIM_AJA_FLARE_COMBO = 423,
   BATTLE_ANIM_VENGEANCE = 424,
-  BATTLE_ANIM_COUNT = 425 ///< one more than the last kind
+  BATTLE_ANIM_UNDYING_GRUDGE = 425, ///< Ashfall: Megaera's blade calls her
+  BATTLE_ANIM_COUNT = 426 ///< one more than the last kind
 };
 
 /// An animation's variant: the strength of the ability that plays it, from bits
@@ -385,6 +386,7 @@ void BattleAnim_RunMirroredWall(struct BattleAnimArgs *args, s32 mode);
 void BattleAnim_RunRevive(struct BattleAnimArgs *args);
 void BattleAnim_RunDew(struct BattleAnimArgs *args);
 void BattleAnim_RunDjinnBeams(struct BattleAnimArgs *args, s32 element);
+void BattleAnim_RunUndyingGrudge(struct BattleAnimArgs *args);
 void BattleAnim_RunFallingWind(struct BattleAnimArgs *args);
 void BattleAnim_RunFallingWindRevive(struct BattleAnimArgs *args);
 

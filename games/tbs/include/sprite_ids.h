@@ -975,6 +975,9 @@ enum {
   SPRITE_VAELEN = 0x24f,
   /// Wen's brother, sunburnt (sprites/story_people/nereth_women.py).
   SPRITE_NERETH_CALE = 0x250,
+  /// Megaera of The Lost Age and her two swords, for her blade's unleash.
+  SPRITE_MEGAERA = 0x251, ///< eleven pieces, an animation each
+  SPRITE_MEGAERA_SWORDS = 0x252, ///< the two, an animation each
 };
 
 #endif

@@ -701,6 +701,8 @@ BattleAnimHandler gBattleAnim_Handlers[BATTLE_ANIM_COUNT - 1] = {
     [BATTLE_ANIM_AJA_WIND_ARC - 1] = BattleAnim_RunAjaScopedSword,
     [BATTLE_ANIM_AJA_FLARE_COMBO - 1] = BattleAnim_RunAjaFlareCombo,
     [BATTLE_ANIM_VENGEANCE - 1] = BattleAnim_RunVengeance,
+    [BATTLE_ANIM_UNDYING_GRUDGE - 1] =
+        BattleAnim_RunUndyingGrudge, // called_spirits.c (Ashfall)
 };
 
 // boreas.c, cybele.c and drain.c: Rock and ice animation geometry.
