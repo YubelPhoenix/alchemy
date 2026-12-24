@@ -7,7 +7,7 @@ def test_awakening_latches_and_raises_stats_once():
     p = ROOT/'games/tbs/src/battle/battle/boss_ai.c'
     text = p.read_text()
     start = text.index('static void BossAI_WraithAwaken(')
-    code = text[start:text.index('/// Starts a round', start)]
+    code = text[start:text.index('\n}\n', start)+3]      # this one function, whatever comes after it
     run_c('''#include <assert.h>
 typedef int s32;typedef unsigned short u16;
 #define WRAITH_AWAKENED_BIT (1u<<10)
