@@ -1028,6 +1028,7 @@ enum {
   SPRITE_NERETH_LOCK_MASON = 0x279,
   SPRITE_NERETH_LOCK_COUSIN = 0x27a,
   SPRITE_NERETH_LOCK_MATE = 0x27b,
+  SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 
 #endif

@@ -13,7 +13,7 @@ from tla_pieces import Canvas, pack
 
 W, H = 64, 64                                                        # the works are fifty wide; the rest holds the six stages of a lock, for either side (stage())
 # floors: the rows and columns of each, and what is cut out of its corners
-FLOORS = [((15, 5, 39, 13), (31, 5, 39, 9)), ((5, 15, 44, 27), (5, 15, 9, 18), (5, 24, 9, 27), (21, 20, 33, 24), (34, 15, 36, 21), (39, 24, 44, 27)),
+FLOORS = [((15, 5, 39, 13), (31, 5, 39, 7), (33, 9, 34, 13)), ((5, 15, 44, 27), (5, 15, 9, 18), (5, 24, 9, 27), (21, 20, 33, 24), (34, 15, 36, 21), (39, 24, 44, 27)),
           ((9, 29, 47, 41), (43, 29, 47, 32), (9, 38, 12, 41), (18, 33, 28, 37)), ((7, 43, 43, 60), (7, 43, 11, 46), (36, 56, 43, 60), (7, 56, 10, 60), (11, 48, 13, 52))]
 # x, z of the chamber's first square: seven wide, ten deep, five rows on either side of the ledge it passes
 LOCKS = [(26, 9), (10, 23), (35, 37)]
@@ -70,7 +70,7 @@ def floors():
 
 
 SOLID = set()                                                         # squares that something standing on the floor is drawn on
-def compose(states=(1, 0, 1), barges=True, bars=True):
+def compose(states=(1, 0, 1), barges=True, bars=True, shut=True):
     m = floors(); im = np.zeros((H * 16, W * 16, 4), np.uint8); im[..., 3] = 255; face = np.zeros((H, W), bool)
     for a in range(1, len(FLOORS)):                                   # a ledge two rows high wherever one floor stands above the next
         z = FLOORS[a - 1][0][3]
@@ -101,7 +101,7 @@ def compose(states=(1, 0, 1), barges=True, bars=True):
         put(cell(272, 4, 5, 3, 2), x, z - 2)
     for (x, z), high, wheel, side in zip(LOCKS, states, WHEELS, SIDE):
         lock(im, x, z, high, barges, side); [(put(disc(), *w), put(cell(261, 11, 17), w[0] + 1, w[1] + 1)) for w in wheel]
-    fittings(im, put, bars)
+    fittings(im, put, bars, shut)
     return im, m, face
 
 
@@ -160,7 +160,11 @@ def only_pipe(h, l, s):
     return bronze(h, l, s) if .08 < h < .34 or s < .12 or (l < .5 and s < .45 and h > .5) else None
 
 
-def fittings(im, put, bars=True):
+STORE_BARS, CAGE_BARS = [(31, 7), (31, 8)], [(37, 33), (38, 33), (39, 33)]    # Dresk's own store, and the gate he shut on nine people
+DRESK_BARS = STORE_BARS + CAGE_BARS
+DRILL_WHEEL = (21, 56)                                                # the last wheel: it floods the drill and sinks every bar of his
+SHAFT = (18, 49, 28, 55)
+def fittings(im, put, bars=True, shut=True):
     draw, SOLID_ = put, SOLID.clear()
     def put(c, x, z, flat=False):
         draw(c, x, z)
@@ -183,7 +187,8 @@ def fittings(im, put, bars=True):
     from weighhouse import Room, alone, piece as bit
     for x, z in ((9, 34), (13, 36)):                                  # two beds for nine men
         put(recolour(alone(bit(Room(131, 0, 0, 40, 32, None), 8, 5, 3, 3)), lambda h, l, s: (.6, l * .62, .12) if s < .2 else (.08, l * .55, .3)), x, z)
-    post(*[(x, 33) for x in range(33, 43)], *[(33, z) for z in range(29, 33)])                                   # the workers' side of the bars
+    post(*[(x, 33) for x in range(33, 47)], *[(33, z) for z in range(29, 33)])                                   # the workers' side of the bars
+    post(*(DRESK_BARS if shut else ())); put(disc(), DRILL_WHEEL[0], DRILL_WHEEL[1], True); put(cell(261, 11, 17), DRILL_WHEEL[0] + 1, DRILL_WHEEL[1] + 1)
     x0, z0, x1, z1 = 18, 49, 28, 55                                   # the drill's shaft, and the head standing in it
     for z in range(z0, z1):
         for x in range(x0, x1): put(cell(270, 54 + x % 2, 8 if z == z0 else 9 + z % 2, 1, 1, pit), x, z)
@@ -201,7 +206,7 @@ def iron(h, l, s):
 def steel(h, l, s): return (.6, l * .8, .1) if s < .2 or l > .6 else (.60, l * .4, .16)
 
 
-PRIZE = (36, 10)                                                      # the Thanatos Mace: seen from the first floor across the lock, reached only when the drill is drowned
+PRIZE = (36, 10)                                                      # the Thanatos Mace, in Dresk's store: seen from the first room, through the bars, and open once the drill is drowned
 LAMPS = ((20, 10), (30, 6), (36, 12), (9, 17), (18, 21), (42, 23), (26, 19), (35, 25), (11, 33), (26, 31), (36, 31), (41, 30), (17, 39), (29, 40), (45, 39), (9, 47), (31, 47), (31, 57), (17, 58), (34, 48))
 def lamps(im):
     from weighhouse import Room, alone, piece as bit
@@ -211,12 +216,19 @@ def lamps(im):
 
 
 # ---------------------------------------------------------------- where the party can walk
-CRATES = ((31, 25), (32, 25), (32, 26), (14, 34), (29, 38), (29, 39), (44, 33), (45, 33), (45, 34), (8, 52), (8, 53), (9, 53), (33, 58), (34, 58), (34, 57))
+CRATES = ((31, 25), (32, 25), (32, 26), (14, 34), (29, 38), (29, 39), (44, 34), (45, 34), (45, 35), (8, 52), (8, 53), (9, 53), (33, 58), (34, 58), (34, 57))
 CRATE, PLATE = (22, 25), (20, 30)                                     # the one that rides, and what it is wanted on
 BARS = [(27, z) for z in range(29, 33)]                               # sunk into the floor for good once it stands there
 
 
-def layers(states, bridge=False):
+def drowned(im, k):
+    """The shaft with the sea in it: k of 3, and at 3 nothing of the drill is seen."""
+    x0, z0, x1, z1 = SHAFT; a = im[z0 * 16:z1 * 16, x0 * 16:x1 * 16].copy(); w = np.tile(D.texture('pool', 1, 1), (z1 - z0, x1 - x0, 1)).astype(float); part = (0, .4, .72, 1)[k]
+    a[..., :3] = np.clip(a[..., :3] * (1 - part) + w * part, 0, 255); a[:2, :, :3] = a[:, :2, :3] = a[:, -2:, :3] = (24, 16, 40)
+    return a
+
+
+def layers(states, opened=False):
     """The picture without its floor tells what is solid: whatever is drawn on the bare floors stops a foot, and nothing else does."""
     m = floors(); ev = np.where(m > 0, 0, 255)
     for (x, z), high, side, wheel in zip(LOCKS, states, SIDE, WHEELS):
@@ -225,11 +237,12 @@ def layers(states, bridge=False):
         lx = x - 1 if side == 'W' else x + LW
         for i in LANDING[0] + LANDING[1]: ev[z + i, lx] = 0
         ev[bz + 1, bx + 1] = 46    # the chain by the box on the deck
-    if bridge and states[0]:
-        x, z = LOCKS[0]; ev[z + 1:z + 3, x + 3:x + LW + 1] = 0
-    for q in SOLID: ev[q[1], q[0]] = 255
+    for q in SOLID:
+        if not opened or q not in DRESK_BARS: ev[q[1], q[0]] = 255
     for n, w in enumerate([w for pair in WHEELS for w in pair]): ev[w[1] + 1, w[0] + 1] = 40 + n
     ev[5, 19] = 0; ev[33, 38], ev[33, 35], ev[33, 40] = 47, 48, 49                                      # what Elin is spoken to through
+    if opened: ev[33, 37:40] = 0
+    ev[DRILL_WHEEL[1] + 1, DRILL_WHEEL[0] + 1] = 50
     return ev
 
 
@@ -317,7 +330,7 @@ if __name__ == '__main__':
             if ev[z, x] != 255: d.rectangle((x * 32, z * 32, x * 32 + 31, z * 32 + 31), fill=(0, 255, 0, 70) if ev[z, x] == 0 else (255, 210, 0, 130), outline=(0, 255, 0, 160))
         pic.save(args.png.replace('.png', f'_walk{n}.png'))
     seen, stuck = solve(); trod = set().union(*({q for q in r} for k, r in {(k[0], k[1], k[3]): r for k, r in seen.items()}.items())); left = sorted({(int(x), int(z)) for st in np.ndindex(2, 2, 2) for z, x in np.argwhere(layers(st) == 0)} - trod)
-    print('floor nobody can reach, but for the prize:', [q for q in left if not (q[0] > 32 and q[1] < 13)]); print(len(seen), 'places and settings;', len(stuck), 'from which the door cannot be reached')
+    print('floor nobody can reach, but for the prize and the cage:', [q for q in left if not (q[0] > 31 and q[1] < 13 or q[0] > 33 and 28 < q[1] < 33)]); print(len(seen), 'places and settings;', len(stuck), 'from which the door cannot be reached')
     if args.write:
         im, m, face = compose((1, 1, 1)); ev = layers((1, 1, 1)); ev[4, 19] = 1; ev[3, 18:20] = 255; ev[SPARE[1]:, SPARE[0]:] = 255
         for s, side in enumerate('WE'):                                 # both ends with the barge in them, for either side; then the six stages of the water alone
@@ -326,6 +339,9 @@ if __name__ == '__main__':
                 ev[z + k:z + k + 4, bx:bx + 3] = 0; ev[z + k + 1, bx + 1] = 46
         for k in range(6): over(im, stage(k), (SPARE[0] + LW * (k % 2)) * 16, (SPARE[1] + 18 + 9 * (k // 2)) * 16)
         bare = compose((1, 1, 1), bars=False)[0]; X, Z = SPARE[0], SPARE[1] + 45; im[Z * 16:Z * 16 + 64, X * 16:X * 16 + 16] = bare[29 * 16:33 * 16, 27 * 16:28 * 16]; ev[Z:Z + 4, X] = 0
+        bare = compose((1, 1, 1), shut=False)[0]                        # beside it the floor under Dresk's bars, then the shaft filling (two stages: half, whole)
+        for n, (x, z, w, h) in enumerate(((31, 7, 1, 2), (37, 33, 3, 1))): im[Z * 16:(Z + h) * 16, (X + 2 + 2 * n) * 16:(X + 2 + 2 * n + w) * 16] = bare[z * 16:(z + h) * 16, x * 16:(x + w) * 16]; ev[Z:Z + h, X + 2 + 2 * n:X + 2 + 2 * n + w] = 0
+        for n, k in enumerate((2, 3)): a = drowned(im, k); im[(Z + 5 + 6 * n) * 16:(Z + 11 + 6 * n) * 16, X * 16:(X + 10) * 16] = a
         compose((1, 1, 1)); barge_sprite()
         im[(im[..., :3] == 0).all(-1)] = 0; low = D.fewer(im, 1015, keep=set()) if args.most else im
         c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, np.zeros_like(low))

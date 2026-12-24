@@ -4785,6 +4785,31 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_DEFENSE_UP_2,
         .range = 1,
     },
+    // Back to Work. Dresk: he drives his men on.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_ATTACK_UP,
+        .range = ABILITY_RANGE_ALL,
+    },
+    // Open the Sluice. Dresk: the sea, over everyone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .range = 5,
+        .power = 130,
+    },
+    // Bore Through. Drill-Keeper: it may take the guard down with it.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 14,
+    },
 };
 // clang-format on
 

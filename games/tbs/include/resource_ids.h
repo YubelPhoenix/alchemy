@@ -132,6 +132,7 @@ extern char ResourceId_HeartBackdrop; ///< Heart's fight: dusk clouds over a dar
 extern char ResourceId_UmbralRiftBackdrop;
 extern char ResourceId_NerethShoreBackdrop; ///< the sand at the Silent Threshold.
 extern char ResourceId_NerethSaltBackdrop; ///< the salt mine under Mirehaven.
+extern char ResourceId_NerethDrillBackdrop; ///< the bottom of the Sunken Lockworks.
 extern char ResourceId_NerethDeckBackdrop; ///< the ship's deck on Nereth's sea.
 extern char ResourceId_NerethGroundBackdrop; ///< Nereth's open ground: a meadow under violet cloud.
 extern char ResourceId_MysteryBackdrop; ///< the Mystery Leader's fight: a violet void over a steel deck.

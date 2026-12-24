@@ -396,6 +396,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       (target->hp != 0 || Battle_IsReviveEffectFar(ability->effect) != 0)) {
     s32 pp;
     s32 newHp;
+    s32 relief;
     s32 power;
 
     switch (kind) {
@@ -495,6 +496,15 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       PUSH_MESSAGE((IS_PARTY_UNIT(targetId) ? MsgDmgEmphP : MsgDmgEmphE) +
                    affinity);
 
+      if (hp <= 0 && (relief = BossLearn_Relief(target)) != 0) {
+        BattlePlayback_Push(PLAYBACK_UNIT_NAME, targetId);
+        PUSH_MESSAGE(MsgKeeperRelieved);
+        BattlePlayback_Push(PLAYBACK_REFRESH_UNIT, targetId);
+        damageDealt = target->hp;
+        target->hp = relief;
+        Unit_RecalculateGaugesFar(targetId);
+        break;
+      }
       if (hp <= 0) {
         BattlePlayback_Push(PLAYBACK_DEFEAT, targetId);
         BattlePlayback_Push(PLAYBACK_UNIT_NAME, targetId);
@@ -746,6 +756,15 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
                    affinity);
       newHp -= amount;
 
+      if (newHp <= 0 && (relief = BossLearn_Relief(target)) != 0) {
+        BattlePlayback_Push(PLAYBACK_UNIT_NAME, targetId);
+        PUSH_MESSAGE(MsgKeeperRelieved);
+        BattlePlayback_Push(PLAYBACK_REFRESH_UNIT, targetId);
+        damageDealt = target->hp;
+        target->hp = relief;
+        Unit_RecalculateGaugesFar(targetId);
+        break;
+      }
       if (newHp <= 0) {
         BattlePlayback_Push(PLAYBACK_DEFEAT, targetId);
         BattlePlayback_Push(PLAYBACK_UNIT_NAME, targetId);

@@ -27,7 +27,7 @@ def test_a_pushed_crate_meets_the_same_walls_as_the_party():
 
 def test_all_floor_is_reached_but_the_prize():
     left = {(int(x), int(z)) for st in STATES for z, x in np.argwhere(L.layers(st) == 0)} - TROD
-    assert L.PRIZE in left and all(x > 32 and z < 13 for x, z in left)
+    assert L.PRIZE in left and all(x > 31 and z < 13 or x > 33 and 28 < z < 33 for x, z in left)    # Dresk's store, and the cage
 
 
 def test_what_stands_on_a_floor_is_solid():
@@ -44,8 +44,12 @@ def test_nobody_stands_on_water():
             assert {(a, b) for a in range(x, x + L.LW) for b in range(z, z + 9) if g[b, a] != 255} == deck and g[bz + 1, bx + 1] == 46
 
 
-def test_the_way_to_the_prize_opens_only_with_the_bridge():
-    g = L.layers((1, 1, 1), bridge=True); assert all(g[11, x] == 0 for x in range(26, 36)) and L.layers((0, 1, 1), bridge=True)[11, 30] == 255 and L.layers((1, 1, 1))[11, 30] == 255
+def test_dresks_bars_shut_both_places_and_his_wheel_opens_both():
+    from scipy.ndimage import label
+    for st in STATES:
+        shut, opened = (label(L.layers(st, o) == 0)[0] for o in (False, True))
+        assert shut[10, 36] != shut[8, 28] and opened[10, 36] == opened[8, 28] and shut[31, 38] != shut[35, 38] and opened[31, 38] == opened[35, 38]
+    assert L.layers((1, 1, 1))[L.DRILL_WHEEL[1] + 1, L.DRILL_WHEEL[0] + 1] == 50
 
 
 def test_the_scene_agrees_with_the_plan():
@@ -59,7 +63,9 @@ def test_everybody_stands_on_the_floor_and_nobody_blocks_the_way():
     root = Path(__file__).resolve().parents[2] / 'games/tbs'; src = (root / 'src/scene/lockworks.inc').read_text(); po = (root / 'text/en.po').read_text(); g = L.layers((1, 1, 1))
     who = [(int(x), int(z)) for x, z in re.findall(r'LOCK_SHIFT\(SPRITE_\w+, (\d+), (\d+),', src)]; assert len(who) == 10 and len(set(who)) == 10 and all(g[z, x] == 0 for x, z in who)
     assert sum(z < 33 and x > 33 for x, z in who) == 9                 # "nine people still in there"
-    assert g[33, 38] == 47 and all(g[33, x] != 0 for x in range(33, 43))
-    names = re.findall(r'LOCK_SHIFT\((SPRITE_\w+),', src); berth = (root / 'src/scene/zealandia.c').read_text(); assert len(set(names)) == 10 and not any(n in berth for n in names)
+    assert g[33, 38] == 47 and all(g[33, x] != 0 for x in range(33, 47))
+    for n, x, z in re.findall(r'LOCK_GUARD\((SPRITE_\w+), (\d+), (\d+)\)', src): assert g[int(z), int(x)] == 0, n
+    for k, (x, z) in (('STORE', L.STORE_BARS[0]), ('GATE', L.CAGE_BARS[0]), ('SHAFT', L.SHAFT[:2])): assert f'#define LOCK_{k}_X {x}\n' in src and f'#define LOCK_{k}_Z {z}\n' in src
+    names = re.findall(r'LOCK_SHIFT\((SPRITE_\w+),', src); berth = (root / 'src/scene/zealandia.c').read_text(); assert len(set(names)) == 10 and not any(n in re.sub(r'BACK_HOME\([^)]*\)', '', berth) for n in names)     # at the harbour only once they are out
     for m in set(re.findall(r'\bMsgLock\w+', src)): assert f'msgctxt "{m}"' in po, m
     lw = (root / 'src/scene/lower_world.c').read_text(); assert 'SCENE_EXIT(LOWER_LOCKWORKS + 1, Lockworks, 1)' in lw and 'DOOR(LOWER_LOCKWORKS)' in lw

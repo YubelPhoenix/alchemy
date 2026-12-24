@@ -1306,5 +1306,18 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 3,
         .defeatSound = 1,
     },
+    // Enemy id 220: Dresk. The Lost Age's brawler, repainted (creatures/lockmen.py).
+    {
+        .animation = 636,
+        .attackAnim = 5,
+        .defeatSound = 1,
+    },
+    // Enemy id 221: Drill-Keeper. The Lost Age's axe warrior, the same way.
+    {
+        .animation = 637,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

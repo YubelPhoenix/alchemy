@@ -1936,6 +1936,12 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
+    [FORMATION_DRESK] = {
+        .layout = 2, // as written, not shuffled: the first stands in the middle
+        .memberIds = {ENEMY_ROW_DRESK, ENEMY_ROW_DRILL_KEEPER},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

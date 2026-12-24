@@ -43,3 +43,9 @@ Battle_NerethSaltBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_salt.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_salt.bitmap.d7"
 	.balign 4, 0
+@ and the bottom of the Sunken Lockworks (drill_backdrop.py).
+	.global Battle_NerethDrillBackdrop
+Battle_NerethDrillBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_drill.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_drill.bitmap.d7"
+	.balign 4, 0

@@ -100,6 +100,21 @@ s32 BossLearn_HoldOn(struct Unit *boss, s32 hp, s32 amount) {
   return hp > left ? hp - left : 1;
 }
 
+/// "I can get more people." While Dresk stands, a drill-keeper who would fall
+/// is carried off and another steps into his place, once for each of the two.
+/// The new man's HP, or 0 when nobody comes.
+s32 BossLearn_Relief(struct Unit *unit) {
+  struct Unit *dresk;
+
+  if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_DRILL_KEEPER || (BOSS_WIND(unit) & BOSS_RELIEVED))
+    return 0;
+  dresk = BossAI_FindRow(ENEMY_ROW_DRESK);
+  if (dresk == 0 || dresk->hp <= 0)
+    return 0;
+  BOSS_WIND(unit) |= BOSS_RELIEVED;
+  return unit->hpMax * 7 / 10;
+}
+
 /// What Total Defense divides damage by: a tenth gets through at first, a
 /// quarter the second round running, then half.
 s32 BossLearn_GuardDivisor(void) {
@@ -145,7 +160,7 @@ static void BossLearn_BeginRound(void) {
     if (BOSS_WARY(unit) != 0)
       BOSS_WARY(unit)--;
     if (BOSS_WIND(unit) & BOSS_HELD_ON)
-      BOSS_WIND(unit) = BOSS_WIND_SPENT;
+      BOSS_WIND(unit) = BOSS_WIND_SPENT | (BOSS_WIND(unit) & BOSS_RELIEVED);
     BOSS_WIND(unit) &= ~BOSS_STOOD_TALL;
     if (unit->hp > unit->hpMax / 2)
       BOSS_WIND(unit) |= BOSS_STOOD_TALL;

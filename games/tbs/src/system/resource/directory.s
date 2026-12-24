@@ -883,6 +883,9 @@ Resource_DirectoryTable:
 	resource Field_FabLockworks_TilesB, Field_FabLockworks_TilesB
 	resource Field_FabLockworks_TilesC, Field_FabLockworks_TilesC
 	resource Field_FabLockworks_TilesD, Field_FabLockworks_TilesD
+	resource DreskSprites, Monster_DreskSprites
+	resource DrillKeeperSprites, Monster_DrillKeeperSprites
+	resource NerethDrillBackdrop, Battle_NerethDrillBackdrop
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

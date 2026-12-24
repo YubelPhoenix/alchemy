@@ -134,6 +134,8 @@ static const u16 sNerethShare[][4] = {
     {1250, 118, 112, 118}, // Vaelen
     {900, 114, 110, 72}, // Saltmaw
     {95, 100, 112, 78}, // Salt Louse
+    {760, 110, 108, 104}, // Dresk
+    {170, 106, 116, 94}, // Drill-Keeper
     {1100, 98, 118, 94}, // the Sepulcher's Royal Sentinel
 };
 
@@ -289,7 +291,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_LAST)
     Nereth_MatchParty(unit, sNerethShare[index - ENEMY_ROW_NERETH_WOLF]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
-    Nereth_MatchParty(unit, sNerethShare[17]);
+    Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
   if (!Enemy_HasOwnMatch(index))
     Enemy_KeepPace(unit);
   unit->baseHpRegen = enemy->hpRegen;
@@ -317,6 +319,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index >= ENEMY_ROW_NERETH_WRECKER && index <= ENEMY_ROW_NERETH_LAMP_JELLY ? MsgEnemyBelowWrecker + index - ENEMY_ROW_NERETH_WRECKER
                            : index >= ENEMY_ROW_CORVUS && index <= ENEMY_ROW_SALT_WARDEN ? MsgEnemyCorvus + index - ENEMY_ROW_CORVUS
                            : index == ENEMY_ROW_SALTMAW || index == ENEMY_ROW_SALT_LOUSE ? MsgEnemySaltmaw + index - ENEMY_ROW_SALTMAW
+                           : index == ENEMY_ROW_DRESK || index == ENEMY_ROW_DRILL_KEEPER ? MsgEnemyDresk + index - ENEMY_ROW_DRESK
                            : index == ENEMY_ROW_MAELIS || index == ENEMY_ROW_VAELEN ? MsgEnemyMaelis + index - ENEMY_ROW_MAELIS
                            : index == ENEMY_ROW_WISE_ONE ? MsgEnemyWiseOnePrologue
                            : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName

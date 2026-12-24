@@ -2776,6 +2776,26 @@
    "name": "FLAG_LOCK_DROWNED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcc0": {
+   "name": "FLAG_LOCK_DRESK_PENDING",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcc1": {
+   "name": "FLAG_LOCK_DRESK_WON",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcc2": {
+   "name": "FLAG_LOCK_MACE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcc3": {
+   "name": "FLAG_SHOAL_ELIN_HOME",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

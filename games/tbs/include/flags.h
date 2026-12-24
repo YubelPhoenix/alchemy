@@ -4047,3 +4047,7 @@
 #define FLAG_LOCK_VOICE_HEARD 0xcbd
 #define FLAG_LOCK_ELIN_MET 0xcbe
 #define FLAG_LOCK_DROWNED 0xcbf
+#define FLAG_LOCK_DRESK_PENDING 0xcc0
+#define FLAG_LOCK_DRESK_WON 0xcc1
+#define FLAG_LOCK_MACE 0xcc2
+#define FLAG_SHOAL_ELIN_HOME 0xcc3 ///< Sarah has taken her up

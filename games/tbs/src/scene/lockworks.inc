@@ -10,14 +10,21 @@ struct Lock { s16 x, z, east, flag; };
 static const struct Lock sLocks[] = {{26, 9, 0, FLAG_LOCK_1_LOW}, {10, 23, 1, FLAG_LOCK_2_LOW}, {35, 37, 0, FLAG_LOCK_3_LOW}};
 #define LOCK_COUNT 3
 
-enum { LOCK_BARGE = ACTOR_FIRST_PLACED, LOCK_CRATE, LOCK_WORKER, LOCK_CRYSTAL, LOCK_ELIN, LOCK_FIRST_MAN, LOCK_LAST_MAN = LOCK_FIRST_MAN + 7 };
-enum { LOCK_CRATE_PUSHED = 90, LOCK_AT_DOOR, LOCK_VOICE };
+enum { LOCK_BARGE = ACTOR_FIRST_PLACED, LOCK_CRATE, LOCK_WORKER, LOCK_CRYSTAL, LOCK_ELIN, LOCK_FIRST_MAN, LOCK_LAST_MAN = LOCK_FIRST_MAN + 7, LOCK_DRESK, LOCK_KEEPER, LOCK_LAST_KEEPER };
+enum { LOCK_CRATE_PUSHED = 90, LOCK_AT_DOOR, LOCK_VOICE, LOCK_DRESK_MEETS, LOCK_DRESK_LEAVES };
+#define LOCK_FROM_FIGHT 2
 #define LOCK_CRATE_X 22
 #define LOCK_CRATE_Z 25
 #define LOCK_PLATE_X 20
 #define LOCK_PLATE_Z 30
 #define LOCK_BARS_X 27
 #define LOCK_BARS_Z 29
+#define LOCK_STORE_X 31
+#define LOCK_STORE_Z 7
+#define LOCK_GATE_X 37
+#define LOCK_GATE_Z 33
+#define LOCK_SHAFT_X 18
+#define LOCK_SHAFT_Z 49
 #define SQUARE(n) PIXELS((n) * 16 + 8)
 #define LOCK_CRYSTAL_SPRITE SPRITE_CRYSTAL_MEDIUM
 #define LOCK_CRYSTAL_DARK SPRITE_COLOR_GREY
@@ -42,6 +49,15 @@ static void Lock_SinkBars(void) {
   MapGrid_CopyMetatileCellsRect(LOCK_STAGES_X, 5 * LOCK_DEPTH, 1, 4, LOCK_BARS_X, LOCK_BARS_Z);
   Lock_CopyWalls(LOCK_STAGES_X, 5 * LOCK_DEPTH, 1, 4, LOCK_BARS_X, LOCK_BARS_Z);
 }
+/* Dresk's wheel sinks every bar he put up: the ones round his store by the door, and the gate he shut on the nine. */
+static void Lock_SinkDresksBars(void) {
+  MapGrid_CopyMetatileCellsRect(LOCK_STAGES_X + 2, 5 * LOCK_DEPTH, 1, 2, LOCK_STORE_X, LOCK_STORE_Z);
+  Lock_CopyWalls(LOCK_STAGES_X + 2, 5 * LOCK_DEPTH, 1, 2, LOCK_STORE_X, LOCK_STORE_Z);
+  MapGrid_CopyMetatileCellsRect(LOCK_STAGES_X + 4, 5 * LOCK_DEPTH, 3, 1, LOCK_GATE_X, LOCK_GATE_Z);
+  Lock_CopyWalls(LOCK_STAGES_X + 4, 5 * LOCK_DEPTH, 3, 1, LOCK_GATE_X, LOCK_GATE_Z);
+}
+/* The sea over the drill: half, or all of it. */
+static void Lock_FloodShaft(s32 whole) { MapGrid_CopyMetatileCellsRect(LOCK_STAGES_X, 50 + whole * 6, 10, 6, LOCK_SHAFT_X, LOCK_SHAFT_Z); }
 static s32 Lock_IsAboard(const struct Lock *lock, s32 actorId) {
   struct Actor *actor = Actor_GetById(actorId);
   s32 x = (actor->x.fixed >> 20) - lock->x - lock->east * (LOCK_WIDTH - LOCK_BARGE_WIDTH);
@@ -172,6 +188,113 @@ static void Lock_TalkElin(void) {
   }
   Event_End();
 }
+static void Lock_MeetDresk(void) {
+  s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
+  s32 who;
+  Event_Start();
+  for (who = LOCK_DRESK; who <= LOCK_LAST_KEEPER; who++) Actor_FaceActor(who, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, LOCK_DRESK, 4);
+  FieldCamera_MoveWithinMapBounds((Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed + SQUARE(24)) / 2, -1, SQUARE(56), 1);
+  FieldCamera_WaitForArrival();
+  Say(LOCK_DRESK, MsgLockDreskWheel);
+  PartySay(ACTOR_PARTY_LEADER, MsgLockIsaacGate);
+  Event_WaitFrames(20);
+  Say(LOCK_DRESK, MsgLockDreskMore);
+  Event_WaitFrames(20);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
+  if (gFieldWork->encounter) {
+    gFieldWork->encounter = FORMATION_DRESK; /* a room's own fight: the table only opens the way */
+    gSaveBlock.special = (u16)(s32)&ResourceId_NerethDrillBackdrop;
+    gSaveBlock.battleMusic = MUS_NERETH_BOSS;
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_LOCK_DRESK_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_Lockworks, LOCK_FROM_FIGHT);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
+  Event_End();
+}
+/* He has nothing more to say to them, and nobody left to send for. */
+static void Lock_DreskLeaves(void) {
+  s32 who;
+  Event_Start();
+  GameFlag_Clear(FLAG_LOCK_DRESK_PENDING);
+  GameFlag_Set(FLAG_LOCK_DRESK_WON);
+  Event_WaitFrames(40);
+  for (who = LOCK_DRESK; who <= LOCK_LAST_KEEPER; who++) {
+    Actor_SetSpeed(who, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkTo(who, 11 * 16 + 8, (57 + who - LOCK_DRESK) * 16 + 8);
+    Event_WaitFrames(16);
+  }
+  for (who = LOCK_DRESK; who <= LOCK_LAST_KEEPER; who++) {
+    Actor_WaitForMoveById(who);
+    Actor_SetPosition(who, PIXELS(-64), PIXELS(-64));
+  }
+  Event_End();
+}
+static void Lock_Dark(s32 dark) {
+  PaletteFade_SetTarget(dark ? RGB(0, 0, 0) : PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(30);
+  Event_WaitFrames(34);
+}
+/* The last wheel: the sea takes the drill, the bars go down, and nine people walk out. */
+static void Lock_DrownDrill(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 who;
+  if (!GameFlag_Get(FLAG_LOCK_DRESK_WON) || GameFlag_Get(FLAG_LOCK_DROWNED)) return;
+  Event_Start();
+  Sound_PlaySong(SE_STONE_GRIND);
+  FieldCamera_MoveWithinMapBounds(SQUARE(22), -1, SQUARE(53), 1);
+  Event_WaitFrames(50);
+  Sound_PlaySong(SE_WATER_DRAIN);
+  MapGrid_SetShake(PIXELS(3), 0, Q16_ONE);
+  Event_WaitFrames(50);
+  Lock_FloodShaft(0);
+  Event_WaitFrames(50);
+  Lock_FloodShaft(1);
+  Sound_PlaySong(SE_SPLASH);
+  Event_WaitFrames(40);
+  MapGrid_SetShake(0, 0, 0);
+  GameFlag_Set(FLAG_LOCK_DROWNED);
+  Event_WaitFrames(50);
+  Lock_Dark(1);
+  FieldCamera_MoveWithinMapBounds(SQUARE(38), -1, SQUARE(33), 1);
+  FieldCamera_WaitForArrival();
+  Lock_Dark(0);
+  Sound_PlaySong(SE_STONE_GRIND);
+  Event_WaitFrames(30);
+  Lock_SinkDresksBars();
+  Event_WaitFrames(50);
+  Say(LOCK_FIRST_MAN, MsgLockWorkerStill);
+  Event_WaitFrames(20);
+  /* Elin first: she stands at the gate. */
+  for (who = LOCK_ELIN; who <= LOCK_LAST_MAN; who++) Actor_SetSpeed(who, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkTo(LOCK_ELIN, 38 * 16 + 8, 35 * 16 + 8);
+  Actor_WaitForMoveById(LOCK_ELIN);
+  Actor_WalkTo(LOCK_ELIN, 32 * 16 + 8, 35 * 16 + 8);
+  Actor_WalkTo(LOCK_FIRST_MAN, 37 * 16 + 8, 32 * 16 + 8);
+  Actor_WalkTo(LOCK_FIRST_MAN + 1, 39 * 16 + 8, 32 * 16 + 8);
+  Actor_WaitForMoveById(LOCK_FIRST_MAN);
+  Actor_WalkTo(LOCK_FIRST_MAN, 37 * 16 + 8, 35 * 16 + 8);
+  Actor_WalkTo(LOCK_FIRST_MAN + 1, 39 * 16 + 8, 35 * 16 + 8);
+  Actor_WalkTo(LOCK_FIRST_MAN + 3, 38 * 16 + 8, 32 * 16 + 8);
+  Actor_WalkTo(LOCK_FIRST_MAN + 5, 39 * 16 + 8, 32 * 16 + 8);
+  Actor_WaitForMoveById(LOCK_FIRST_MAN);
+  Actor_WalkTo(LOCK_FIRST_MAN, 33 * 16 + 8, 34 * 16 + 8);
+  Actor_WalkTo(LOCK_FIRST_MAN + 1, 34 * 16 + 8, 35 * 16 + 8);
+  Actor_WalkTo(LOCK_FIRST_MAN + 3, 38 * 16 + 8, 34 * 16 + 8);
+  Event_WaitFrames(60);
+  Lock_Dark(1);
+  for (who = LOCK_ELIN; who <= LOCK_LAST_MAN; who++) Actor_SetPosition(who, PIXELS(-64), PIXELS(-64));
+  Actor_SetPosition(LOCK_WORKER, PIXELS(-64), PIXELS(-64));
+  FieldCamera_MoveWithinMapBounds(leader->x.fixed, -1, leader->z.fixed, 1);
+  FieldCamera_WaitForArrival();
+  Lock_Dark(0);
+  Event_End();
+}
 /* The drill is felt before it is seen: a tremor every few seconds, a pixel stronger on each floor down. */
 #define LOCK_TREMOR_EVERY 420
 #define LOCK_TREMOR_LASTS 40
@@ -186,10 +309,15 @@ static void Lock_Task(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
   s32 row;
   if (leader == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  if (GameFlag_Get(FLAG_LOCK_DRESK_PENDING)) {
+    gFieldWork->raisedTrigger = LOCK_DRESK_LEAVES;
+    return;
+  }
   Lock_Tremble(leader);
   row = leader->z.fixed >> 20;
   if (!GameFlag_Get(FLAG_LOCK_WORKER_MET) && !GameFlag_Get(FLAG_LOCK_DROWNED) && row >= 6 && row < 13) gFieldWork->raisedTrigger = LOCK_AT_DOOR;
   else if (!GameFlag_Get(FLAG_LOCK_VOICE_HEARD) && row >= 15 && row < 20 && leader->x.fixed < PIXELS(24 * 16)) gFieldWork->raisedTrigger = LOCK_VOICE;
+  else if (!GameFlag_Get(FLAG_LOCK_DRESK_WON) && row >= 55) gFieldWork->raisedTrigger = LOCK_DRESK_MEETS;
   else watch(LOCK_CRATE, 1, sLockCrateDone, LOCK_CRATE_PUSHED);
 }
 static void Lock_TurnFirst(void) { Lock_Turn(0); }
@@ -210,6 +338,11 @@ static void Lockworks_Initialize(void) {
   if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION) && gSaveBlock.entrance == 1)
     for (index = 0; index < LOCK_COUNT; index++) GameFlag_Clear(sLocks[index].flag);
   for (index = 0; index < LOCK_COUNT; index++) Lock_Settle(&sLocks[index]);
+  if (gSaveBlock.entrance != LOCK_FROM_FIGHT || gSaveBlock.sequenceResult != 3) GameFlag_Clear(FLAG_LOCK_DRESK_PENDING); /* the result counts the beaten */
+  if (GameFlag_Get(FLAG_LOCK_DROWNED)) {
+    Lock_SinkDresksBars();
+    Lock_FloodShaft(1);
+  }
   Actor_GetById(LOCK_BARGE)->frozen = 1;
   Actor_GetById(LOCK_BARGE)->sprite->flags = 0; /* no shadow */
   if (GameFlag_Get(FLAG_LOCK_BARS_DOWN)) {
@@ -222,11 +355,13 @@ static void Lockworks_Initialize(void) {
 
 /* The view stops where the works do: the stages of the water stand beyond. */
 static const struct SceneEntrance sLockEntrances[] = {
-    {1, CONDITION_ALWAYS, 312, 0, 88, FACING_SOUTH, 0, 0, 0, 800, 1024, 0}, {SCENE_TABLE_END},
+    {1, CONDITION_ALWAYS, 312, 0, 88, FACING_SOUTH, 0, 0, 0, 800, 1024, 0},
+    {LOCK_FROM_FIGHT, CONDITION_ALWAYS, SQUARE(28) >> 16, 0, SQUARE(57) >> 16, FACING_WEST, 0, 0, 0, 800, 1024, 0}, {SCENE_TABLE_END},
 };
 static const u32 sLockExits[] = {SCENE_EXITS(Lockworks), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_LOCKWORKS)), SCENE_EXITS_END};
 /* They are gone once the last gate is open. */
 #define LOCK_SHIFT(sprite, x, z, facing) {sprite, FLAG_LOCK_DROWNED, MOVEMENT_TYPE_STAND, SQUARE(x), 0, SQUARE(z), facing, TALK_FACING_PARTY, 0}
+#define LOCK_GUARD(sprite, x, z) {sprite, FLAG_LOCK_DRESK_WON, MOVEMENT_TYPE_STAND, SQUARE(x), 0, SQUARE(z), FACING_EAST, TALK_FACING_PARTY, 0}
 static const struct ActorTemplate sLockActors[] = {
     {SPRITE_LOCK_BARGE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_LOCK_CRATE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, SQUARE(LOCK_CRATE_X), 0, SQUARE(LOCK_CRATE_Z), FACING_SOUTH, TALK_FACING_KEEP, 0},
@@ -236,6 +371,7 @@ static const struct ActorTemplate sLockActors[] = {
     LOCK_SHIFT(SPRITE_NERETH_LOCK_MAN, 35, 32, FACING_EAST), LOCK_SHIFT(SPRITE_NERETH_LOCK_WOMAN, 40, 32, FACING_SOUTH), LOCK_SHIFT(SPRITE_NERETH_LOCK_GREYBEARD, 35, 30, FACING_SOUTH),
     LOCK_SHIFT(SPRITE_NERETH_LOCK_LAD, 38, 30, FACING_WEST), LOCK_SHIFT(SPRITE_NERETH_LOCK_HAULER, 37, 29, FACING_EAST), LOCK_SHIFT(SPRITE_NERETH_LOCK_MASON, 40, 30, FACING_NORTH),
     LOCK_SHIFT(SPRITE_NERETH_LOCK_COUSIN, 42, 31, FACING_WEST), LOCK_SHIFT(SPRITE_NERETH_LOCK_MATE, 42, 29, FACING_SOUTH),
+    LOCK_GUARD(SPRITE_NERETH_DRESK, 24, 57), LOCK_GUARD(SPRITE_NERETH_DRILL_KEEPER, 26, 56), LOCK_GUARD(SPRITE_NERETH_DRILL_KEEPER, 26, 58),
     {SCENE_TABLE_END},
 };
 #define WHEEL(n, event) {EXAMINE_TRIGGER(EXAMINE_SILENT), n, CONDITION_ALWAYS, EVENT(event)}
@@ -248,6 +384,8 @@ static const struct Trigger sLockTriggers[] = {
     {TRIGGER_RAISED, LOCK_VOICE, CONDITION_ALWAYS, EVENT(Lock_HearVoice)}, TALK(LOCK_CRYSTAL, CONDITION_ALWAYS, MSGNO(MsgLockCrystal)),
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 47, FLAG_LOCK_DROWNED, EVENT(Lock_TalkElin)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 48, FLAG_LOCK_DROWNED, FIND_MESSAGE(MSGNO(MsgLockMenWater))}, {EXAMINE_TRIGGER(EXAMINE_SILENT), 49, FLAG_LOCK_DROWNED, FIND_MESSAGE(MSGNO(MsgLockMenHint))},
+    {TRIGGER_RAISED, LOCK_DRESK_MEETS, CONDITION_ALWAYS, EVENT(Lock_MeetDresk)}, {TRIGGER_RAISED, LOCK_DRESK_LEAVES, CONDITION_ALWAYS, EVENT(Lock_DreskLeaves)},
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 50, FLAG_LOCK_DROWNED, EVENT(Lock_DrownDrill)},
     {TRIGGER_RAISED, LOCK_CRATE_PUSHED, CONDITION_ALWAYS, EVENT(Lock_PushCrate)},
     {TRIGGERS_END},
 };

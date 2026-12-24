@@ -103,3 +103,13 @@ Monster_SaltmawSprites:
 	.global Monster_SaltLouseSprites
 Monster_SaltLouseSprites:
 	.incbin "games/tbs/src/graphics/monster/salt_louse.frames.lz"
+
+	.balign 4, 0
+	.global Monster_DreskSprites
+Monster_DreskSprites:
+	.incbin "games/tbs/src/graphics/monster/dresk.frames.lz"
+
+	.balign 4, 0
+	.global Monster_DrillKeeperSprites
+Monster_DrillKeeperSprites:
+	.incbin "games/tbs/src/graphics/monster/drill_keeper.frames.lz"

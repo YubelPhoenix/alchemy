@@ -517,6 +517,7 @@ gScene_BattleBackgroundRules:
 	backdrop UmbralThroneBackdrop, UmbralThrone
 	backdrop NerethSeaCaveBackdrop, SilentThreshold
 	backdrop NerethSaltBackdrop, SaltVein
+	backdrop NerethDrillBackdrop, Lockworks
 	backdrop SolSanctumBackdrop, OssuaryGallery
 	backdrop SolSanctumBackdrop, OssuaryVault
 	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2

@@ -412,6 +412,7 @@ struct Unit {
 #define BOSS_STOOD_TALL 1 ///< above half its HP when the round began
 #define BOSS_HELD_ON 2    ///< a blow that would have felled it did not
 #define BOSS_WIND_SPENT 4 ///< and that happens once
+#define BOSS_RELIEVED 8   ///< Dresk's keeper: another man already took his place
 /// Rounds in a row the party has hidden behind Total Defense; bit 7 is this
 /// round's.
 #define BOSS_GUARDS(unit) ((unit)->unused[1])
