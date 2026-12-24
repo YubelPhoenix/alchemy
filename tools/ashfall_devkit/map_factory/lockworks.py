@@ -7,12 +7,12 @@ import argparse
 import numpy as np
 from PIL import Image, ImageDraw
 import deepberth as D
-from deepberth import art, recolour
+from deepberth import art, recolour, lone
 
 W, H = 50, 64
 # floors: the rows and columns of each, and what is cut out of its corners
-FLOORS = [((15, 5, 34, 13), (31, 5, 34, 7)), ((5, 15, 42, 27), (5, 15, 9, 18), (5, 24, 8, 27), (39, 23, 42, 27)),
-          ((9, 29, 46, 41), (43, 29, 46, 32), (9, 38, 12, 41)), ((7, 43, 41, 60), (7, 43, 11, 46), (37, 55, 41, 60), (7, 56, 10, 60))]
+FLOORS = [((15, 5, 39, 13), (31, 5, 39, 9)), ((5, 15, 44, 27), (5, 15, 9, 18), (5, 24, 8, 27), (21, 20, 33, 24), (34, 15, 36, 21), (39, 24, 44, 27)),
+          ((9, 29, 47, 41), (43, 29, 47, 32), (9, 38, 12, 41), (18, 33, 28, 37), (17, 29, 18, 31)), ((7, 43, 43, 60), (7, 43, 11, 46), (36, 56, 43, 60), (7, 56, 10, 60), (11, 48, 13, 52))]
 # x, z of the chamber's first square: seven wide, ten deep, five rows on either side of the ledge it passes
 LOCKS = [(26, 9), (10, 23), (35, 37)]
 D.W, D.H = W, H; D.GLOW = np.zeros((H * 16, W * 16), bool)
@@ -34,6 +34,11 @@ def bronze(h, l, s):
 
 
 D.TEXTURE.update(pool=(160, (18, 14), .70, .37, .26))              # the market's still water
+def plank(h, l, s):
+    if .45 < h < .75 and s > .35: return None
+    return (.085, l * .84, min(s, .6) * .55)
+
+
 K = {}
 def cell(n, x, z, w=1, h=1, f=bronze):
     k = (n, x, z, w, h, f.__name__)
@@ -113,7 +118,7 @@ def lock(im, x, z, high, barge):
             over(im, post, X - 16, Z + i * 16)
         over(im, post, X + LW * 16, Z + i * 16)
     if barge:
-        b = D.thing(D.BOAT); b = b[:64]; bz = 1 if high else 5; over(im, b[:, :], X + 8, Z + bz * 16 - 8)
+        b = lone(recolour(art(*D.BOAT[:2]), plank)); b = b[:64]; bz = 1 if high else 5; over(im, b[:, :], X + 8, Z + bz * 16 - 8)
 
 
 def pipe(put, *path):
@@ -140,13 +145,17 @@ def fittings(im, put):
     def grate(x0, z0, x1, z1):                                        # iron grating let into the floor, water under it
         for z in range(z0, z1):
             for x in range(x0, x1): put(cell(259, 17 + x % 4, 6 + z % 2, 1, 1, iron), x, z)
-    grate(20, 6, 26, 8); grate(27, 21, 33, 24); grate(11, 18, 17, 20); grate(21, 37, 27, 40); grate(36, 47, 40, 52); grate(12, 53, 16, 56)
-    # every pipe runs from a wall to a lock or to the drill
-    pipe(put, (16, 5), (16, 11), (20, 11)); pipe(put, (39, 15), (39, 21), (35, 21), (35, 26)); pipe(put, (7, 18), (7, 21), (10, 21))
-    pipe(put, (28, 29), (28, 35), (32, 35), (32, 36)); pipe(put, (13, 43), (13, 50), (17, 50)); pipe(put, (22, 43), (22, 48)); pipe(put, (24, 43), (24, 48)); pipe(put, (40, 53), (28, 53))
+    grate(20, 6, 26, 8); grate(22, 24, 30, 26); grate(11, 18, 16, 20); grate(37, 17, 41, 20); grate(20, 38, 27, 40); grate(38, 47, 41, 52); grate(13, 54, 16, 57)
+    # every pipe runs from a wall to a lock, a pump or the drill
+    pipe(put, (16, 5), (16, 11), (20, 11)); pipe(put, (7, 18), (7, 21), (10, 21)); pipe(put, (43, 15), (43, 21), (40, 21)); pipe(put, (38, 15), (38, 16)); pipe(put, (41, 15), (41, 16))
+    pipe(put, (31, 29), (31, 36)); pipe(put, (14, 43), (14, 50), (17, 50)); pipe(put, (22, 43), (22, 48)); pipe(put, (24, 43), (24, 48)); pipe(put, (42, 54), (28, 54))
     crate = D.thing(D.CRATE)
-    for x, z in ((36, 17), (37, 17), (37, 18), (18, 19), (24, 25), (25, 25), (25, 26), (11, 35), (11, 36), (14, 34), (24, 34), (9, 52), (9, 53), (34, 57), (35, 57)):
+    for x, z in ((18, 19), (10, 22), (31, 25), (32, 25), (32, 26), (14, 34), (29, 38), (29, 39), (44, 33), (45, 33), (45, 34), (8, 53), (8, 54), (9, 54), (33, 58), (34, 58), (34, 57)):
         put(crate, x, z)
+    put(disc(), 37, 21)                                               # the pump room's wheel
+    from weighhouse import Room, alone, piece as bit
+    for x, z in ((9, 34), (12, 36)):                                  # two beds for nine men
+        put(recolour(alone(bit(Room(131, 0, 0, 40, 32, None), 8, 5, 3, 3)), lambda h, l, s: (.6, l * .62, .12) if s < .2 else (.08, l * .55, .3)), x, z)
     post(*[(x, 33) for x in range(33, 43) if x != 38], *[(33, z) for z in range(29, 33)])                                   # the workers' side of the bars
     x0, z0, x1, z1 = 18, 49, 28, 55                                   # the drill's shaft, and the head standing in it
     for z in range(z0, z1):
@@ -165,7 +174,8 @@ def iron(h, l, s):
 def steel(h, l, s): return (.6, l * .8, .1) if s < .2 or l > .6 else (.60, l * .4, .16)
 
 
-LAMPS = ((20, 10), (30, 6), (9, 17), (18, 21), (31, 19), (40, 17), (28, 26), (12, 34), (24, 31), (36, 31), (41, 30), (30, 40), (10, 48), (31, 46), (31, 57), (14, 58), (38, 50))
+PRIZE = (36, 10)                                                      # the Thanatos Mace: seen from the first floor across the lock, reached only when the drill is drowned
+LAMPS = ((20, 10), (30, 6), (36, 12), (9, 17), (18, 21), (42, 23), (26, 19), (35, 25), (11, 33), (24, 31), (36, 31), (41, 30), (16, 38), (29, 40), (45, 39), (9, 47), (31, 47), (31, 57), (17, 58), (34, 48))
 def lamps(im):
     from weighhouse import Room, alone, piece as bit
     lamp = alone(bit(Room(252, 0, 0, 60, 60, None), 26, 21, 1, 1))
