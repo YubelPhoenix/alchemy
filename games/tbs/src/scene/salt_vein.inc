@@ -5,7 +5,7 @@
  * come down for good, and the way round stays open. The six got out. The map is
  * drawn by map_factory/salt_vein.py. */
 #define SALT_VEIN_IS_HERE ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_SaltVein)
-enum { SALT_MAW = ACTOR_FIRST_PLACED, SALT_PEOPLE };
+enum { SALT_MAW = ACTOR_FIRST_PLACED, SALT_CAIRN, SALT_PEOPLE };
 enum { SALT_FROM_FIGHT = 9, SALT_ENTER = 93, SALT_AFTER };
 enum { SALT_CELLS = 62, SALT_FLOOR_X = 28, SALT_FLOOR_Z = 18 };
 enum { SALT_HALF, SALT_LOW, SALT_DAMP, SALT_FELL, SALT_SQUARES = 6 };
@@ -122,10 +122,16 @@ static void Salt_Letters(void) {
   Stair_Say(ACTOR_MIA, MsgSaltMiaDays);
   Event_End();
 }
+/* Cairn, a Djinni, kept out of the way while the beast had the pool. */
+static void Salt_CairnComesOut(void) {
+  if (GameFlag_Get(FLAG_SALT_WON) && !GameFlag_Get(FLAG_DJINNI(DJINNI_CAIRN))) Actor_SetPosition(SALT_CAIRN, PIXELS(392), PIXELS(184));
+}
+static void Salt_CairnJoins(void) { Djinn_JoinParty(SALT_CAIRN, ELEMENT_VENUS, DJINNI_INDEX(DJINNI_CAIRN)); }
 static void Salt_Won(void) {
   Event_Start();
   GameFlag_Clear(FLAG_SALT_PENDING);
   GameFlag_Set(FLAG_SALT_WON);
+  Salt_CairnComesOut();
   Stair_Say(ACTOR_GARET, MsgSaltGaretThat);
   Stair_Say(ACTOR_PARTY_LEADER, MsgSaltIsaacSlept);
   Event_End();
@@ -163,6 +169,7 @@ static void Salt_Initialize(void) {
       if (sSaltWalls[i].propped) Salt_Show(i, SALT_FELL);
       else Salt_Open(i);
     }
+  Salt_CairnComesOut();
   Task_Add(Salt_Task, TASK_PASS_FRAME);
 }
 
@@ -205,6 +212,7 @@ static const u32 sSaltExits[] = {
 };
 static const struct ActorTemplate sSaltActors[] = {
     MERCY_PERSON(SPRITE_SALTMAW, -64, 256, FACING_SOUTH),
+    {VENUS_DJINNI, FLAG_DJINNI(DJINNI_CAIRN), MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {SCENE_TABLE_END},
 };
 #define SALT_WALL(n) \
@@ -214,6 +222,7 @@ static const struct Trigger sSaltTriggers[] = {
     {TRIGGER_EXIT | EXIT_STYLE_STAIRS_UP, 1, CONDITION_ALWAYS, 1},
     {TRIGGER_RAISED, SALT_ENTER, CONDITION_ALWAYS, EVENT(Salt_Enter)},
     {TRIGGER_RAISED, SALT_AFTER, CONDITION_ALWAYS, EVENT(Salt_Won)},
+    {TRIGGER_TALK, SALT_CAIRN, CONDITION_ALWAYS, EVENT(Salt_CairnJoins)},
     SALT_WALL(50), SALT_WALL(51), SALT_WALL(52), SALT_WALL(53), SALT_WALL(54), SALT_WALL(55), SALT_WALL(56),
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgSaltBeds))},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 41, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgSaltTable))},

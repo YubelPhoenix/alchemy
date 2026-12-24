@@ -285,6 +285,9 @@ s32 Battle_IsReviveEffect(s32 effectId) {
   return 0;
 }
 
+/// An enemy with this much HP is a boss.
+#define BOSS_HP_MIN 1500
+
 /// Rolls whether effect `effectId` takes hold on `target`: it fails at once
 /// when there is nothing for it to do. The chance is the base rate, plus three
 /// times the caster's lead over the target in the element's level less half
@@ -352,6 +355,13 @@ action4_done:
   }
 
   if (effectId == ABILITY_EFFECT_CURSE && unit->grimReaper == 1) {
+    return 0;
+  }
+
+  // Ashfall: no boss falls to a knockout or a curse, however low its luck.
+  if (unit->classId == CLASS_NONE && unit->hpMax >= BOSS_HP_MIN &&
+      (effectId == ABILITY_EFFECT_CURSE ||
+       effectId == ABILITY_EFFECT_INSTANT_DEATH)) {
     return 0;
   }
 

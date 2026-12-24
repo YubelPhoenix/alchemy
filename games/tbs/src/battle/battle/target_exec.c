@@ -1204,7 +1204,10 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       break;
 
     case ABILITY_EFFECT_REGENERATE:
-      PUSH_MESSAGE(MsgRefrain);
+      if (abilityId == ABILITY_DJINNI_ROOT)
+        PUSH_MESSAGE(MsgRootsHeal);
+      else
+        PUSH_MESSAGE(MsgRefrain);
       target->regenerate = STATUS_TURNS;
       break;
 

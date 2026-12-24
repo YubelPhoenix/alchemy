@@ -52,6 +52,7 @@ enum AbilityId {
   /// ABILITY_DJINNI_FIRST + e * DJINN_PER_ELEMENT + n, djinn_table.c's ability
   /// column, whose name is the Djinni's.
   ABILITY_DJINNI_FIRST = 0x12c,
+  ABILITY_DJINNI_ROOT = ABILITY_DJINNI_FIRST + 8, ///< its healing has its own words
   /// The summons: four to an element, in the order of their Djinn costs, each
   /// element's six ids apart.
   ABILITY_VENUS = 0x17c,

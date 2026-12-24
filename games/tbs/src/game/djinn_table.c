@@ -62,13 +62,19 @@ const struct DjinnDefinition gDjinn_DefinitionTable[] = {
         .def = 1,
         .luck = 1,
     },
-    // =
+    // Cairn
     {
         .abilityId = 307,
+        .hp = 11,
+        .def = 3,
+        .luck = 1,
     },
-    // =
+    // Root
     {
         .abilityId = 308,
+        .hp = 13,
+        .pp = 4,
+        .def = 2,
     },
     // =
     {
@@ -166,13 +172,19 @@ const struct DjinnDefinition gDjinn_DefinitionTable[] = {
         .atk = 4,
         .luck = 1,
     },
-    // =
+    // Tide
     {
         .abilityId = 327,
+        .hp = 10,
+        .pp = 5,
+        .agi = 3,
     },
-    // =
+    // Hoar
     {
         .abilityId = 328,
+        .hp = 9,
+        .pp = 5,
+        .def = 3,
     },
     // =
     {
@@ -272,13 +284,18 @@ const struct DjinnDefinition gDjinn_DefinitionTable[] = {
         .atk = 1,
         .def = 2,
     },
-    // =
+    // Slag
     {
         .abilityId = 347,
+        .hp = 12,
+        .atk = 5,
     },
-    // =
+    // Wick
     {
         .abilityId = 348,
+        .hp = 9,
+        .atk = 4,
+        .agi = 3,
     },
     // =
     {
@@ -378,13 +395,19 @@ const struct DjinnDefinition gDjinn_DefinitionTable[] = {
         .atk = 2,
         .agi = 3,
     },
-    // =
+    // Hush
     {
         .abilityId = 367,
+        .hp = 9,
+        .pp = 6,
+        .agi = 3,
     },
-    // =
+    // Umbra
     {
         .abilityId = 368,
+        .hp = 11,
+        .atk = 3,
+        .agi = 4,
     },
     // =
     {

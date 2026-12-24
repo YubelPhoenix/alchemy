@@ -2596,19 +2596,21 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_REVIVE_HALF,
         .range = 1,
     },
-    // =
+    // Cairn
     {
         .targetMode = ABILITY_TARGET_FOES,
-        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
         .element = ELEMENT_VENUS,
-        .range = 1,
+        .effect = ABILITY_EFFECT_RESISTANCE_DOWN_2,
+        .range = ABILITY_RANGE_ALL,
     },
-    // =
+    // Root
     {
-        .targetMode = ABILITY_TARGET_FOES,
-        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
         .element = ELEMENT_VENUS,
-        .range = 1,
+        .effect = ABILITY_EFFECT_REGENERATE,
+        .range = ABILITY_RANGE_ALL,
     },
     // =
     {
@@ -2746,18 +2748,21 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 16,
     },
-    // =
+    // Tide
     {
         .targetMode = ABILITY_TARGET_FOES,
-        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
-        .element = ELEMENT_VENUS,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_BREAK,
         .range = 1,
+        .power = 45,
     },
-    // =
+    // Hoar
     {
-        .targetMode = ABILITY_TARGET_FOES,
-        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_REFLECT,
         .range = 1,
     },
     // =
@@ -2896,19 +2901,23 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 65,
     },
-    // =
+    // Slag
     {
         .targetMode = ABILITY_TARGET_FOES,
-        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
-        .element = ELEMENT_VENUS,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_INSTANT_DEATH,
         .range = 1,
+        .power = 60,
     },
-    // =
+    // Wick
     {
         .targetMode = ABILITY_TARGET_FOES,
-        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
-        .element = ELEMENT_VENUS,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_TRIPLE_BLOW_60,
         .range = 1,
+        .power = 30,
     },
     // =
     {
@@ -3046,18 +3055,21 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_ACT_TWICE,
         .range = 1,
     },
-    // =
+    // Hush
     {
         .targetMode = ABILITY_TARGET_FOES,
-        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
-        .element = ELEMENT_VENUS,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DRAIN_PP,
         .range = 1,
+        .power = 40,
     },
-    // =
+    // Umbra
     {
         .targetMode = ABILITY_TARGET_FOES,
-        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
-        .element = ELEMENT_VENUS,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_CURSE,
         .range = 1,
     },
     // =
@@ -4775,3 +4787,5 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
     },
 };
 // clang-format on
+
+

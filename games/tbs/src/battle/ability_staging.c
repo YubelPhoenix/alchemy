@@ -316,8 +316,8 @@ const u8 gAbilityStaging[] = {
     STAGING_ATTACK, // Sap
     STAGING_DJINNI, // Ground
     STAGING_ATTACK, // Bane
-    0, // =
-    0, // =
+    STAGING_DJINNI, // Cairn
+    STAGING_DJINNI, // Root
     0, // =
     0, // =
     0, // =
@@ -336,8 +336,8 @@ const u8 gAbilityStaging[] = {
     STAGING_DJINNI, // Hail
     STAGING_DJINNI, // Tonic
     STAGING_DJINNI, // Dew
-    0, // =
-    0, // =
+    STAGING_DJINNI, // Tide
+    STAGING_DJINNI, // Hoar
     0, // =
     0, // =
     0, // =
@@ -356,8 +356,8 @@ const u8 gAbilityStaging[] = {
     STAGING_DJINNI, // Ember
     STAGING_DJINNI, // Flash
     STAGING_DJINNI, // Torch
-    0, // =
-    0, // =
+    STAGING_DJINNI, // Slag
+    STAGING_ATTACK, // Wick
     0, // =
     0, // =
     0, // =
@@ -376,8 +376,8 @@ const u8 gAbilityStaging[] = {
     STAGING_DJINNI, // Kite
     STAGING_ATTACK, // Squall
     STAGING_DJINNI, // Luff
-    0, // =
-    0, // =
+    STAGING_DJINNI, // Hush
+    STAGING_DJINNI, // Umbra
     0, // =
     0, // =
     0, // =
@@ -838,8 +838,8 @@ const u32 gAbilityAnimations[] = {
     0x6b | ANIM_BY_ID_RANGE, // Sap
     BATTLE_ANIM_GROUND, // Ground
     0x64 | ANIM_BY_ID_RANGE, // Bane
-    0, // =
-    0, // =
+    BATTLE_ANIM_UNUSED_IMPAIR, // Cairn
+    BATTLE_ANIM_GROWTH | (1 << ANIM_VARIANT_SHIFT), // Root
     0, // =
     0, // =
     0, // =
@@ -858,8 +858,8 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_HAIL, // Hail
     BATTLE_ANIM_TONIC, // Tonic
     BATTLE_ANIM_DEW, // Dew
-    0, // =
-    0, // =
+    BATTLE_ANIM_DOUSE | (2 << ANIM_VARIANT_SHIFT), // Tide
+    BATTLE_ANIM_REFLECT, // Hoar
     0, // =
     0, // =
     0, // =
@@ -878,8 +878,8 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_PSY_CRYSTAL, // Ember
     BATTLE_ANIM_FLASH, // Flash
     BATTLE_ANIM_TORCH, // Torch
-    0, // =
-    0, // =
+    BATTLE_ANIM_NOVA | (1 << ANIM_VARIANT_SHIFT), // Slag
+    0x78 | ANIM_BY_ID_RANGE, // Wick
     0, // =
     0, // =
     0, // =
@@ -898,8 +898,8 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_KITE, // Kite
     0x6a | ANIM_BY_ID_RANGE, // Squall
     BATTLE_ANIM_LUFF, // Luff
-    0, // =
-    0, // =
+    BATTLE_ANIM_DRAIN | (1 << ANIM_VARIANT_SHIFT), // Hush
+    BATTLE_ANIM_ORBITING_SKULLS, // Umbra
     0, // =
     0, // =
     0, // =

@@ -12,6 +12,8 @@
 #include "scene_tables.h"
 #include "story_scenes.h"
 #include "ability_ids.h"
+#include "djinn_ids.h"
+#include "character_ids.h"
 #include "scene_ids.h"
 #include "scene_exits.h"
 #include "flags.h"

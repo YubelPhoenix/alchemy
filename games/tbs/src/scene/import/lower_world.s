@@ -28,4 +28,5 @@
 	.set import.Event_WaitFrames, 1
 	.set import.Actor_WaitForMoveById, 1
 	.set import.Event_SetExitRequest, 1
+	.set import.Djinn_JoinParty, 1
 	.include "games/tbs/src/system/overlay.inc"
