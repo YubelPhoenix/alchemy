@@ -44,19 +44,39 @@ def crowned(o):
         k = abs(x-m)
         for y in range(t+{0: -2, 3: -1, 5: 1}.get(k, 9), t+3):
             if y >= 0: o[y, x] = GOLDS[2]
-def profile(out, first, rows, hair):
-    """a face on every side view, where the hair of the heads they came from hides it: brow, eye, cheek and chin at the leading edge"""
-    lock = hair(.05)
-    for f in range(1, FRAMES, 3):
-        t = top(out[f])+first; edge = max(np.nonzero(out[f, y])[0][-1] for y in range(t-2, t+1))
-        for j in range(rows):
-            y = t+j; r = edge-(1 if j in (0, rows-1) else 0)
-            for x in range(edge-4, 32):
-                out[f, y, x] = 0 if x > r else out[f, y, x] if x == edge-4 and out[f, y, x] else lock if x == edge-4 else SHADE if x == edge-3 or j == rows-1 else SKIN
-        out[f, t+1, edge-1] = out[f, t+2, edge-1] = DARK
+LID, VIOLET, BLUE, MID = near((136, 72, 48)), near((112, 56, 176)), near((56, 112, 216)), near((240, 192, 136))
+# Her face, by hand, the same in every frame: only the eyes move. S skin, m and s its shades, D the pupil, L a closed lid, E the colour of the eye, W white; . leaves the hair.
+OPEN = ('sSSSSSSs', 'SWDSSDSs', 'SWESSESs', 'mSSSSSSs', '.mSSSSs.')
+SHUT = ('sSSSSSSs', 'SSSSSSSs', 'SLLSSLSs', 'mSSSSSSs', '.mSSSSs.')
+LEFT_ = ('sSSSSSSs', 'SDWSSDSs', 'SEWSSESs', 'mSSSSSSs', '.mSSSSs.')
+SIDE = ('.sSS.', '.sSDS', '.sSES', '.sSSS', '.smSS', '..mS.')
+def standing(k):
+    """a body that keeps still while she blinks, nods or turns her eyes"""
+    B = frames(k).copy()
+    for f in (3, 6, 9, 12): B[f] = B[0]
+    return B
+def heads(H, hs, hair, eye, x, y, side_y):
+    """one head to each way she can face, and that one in all her frames: front with the eyes open, shut or turned, side, and back"""
+    key = {'S': SKIN, 'm': MID, 's': SHADE, 'D': DARK, 'E': eye, 'L': LID, 'W': near((248, 248, 248))}
+    def clean(h, face, fx, fy):
+        h = h.copy(); t = top(h)
+        for r, c in np.argwhere(h > 0):                                                                  # what is left of the face it had
+            if int(h[r, c]) not in hs and r-t < fy+len(face): h[r, c] = hair(.05) if r-t > 7 else hair(.3)
+        for j, row in enumerate(face):
+            for i, k in enumerate(row):
+                if k != '.': h[t+fy+j, fx+i] = key[k]
+        return h
+    front = {k: clean(H[0], f, x, y) for k, f in (('open', OPEN), ('shut', SHUT), ('left', LEFT_))}
+    edge = max(np.nonzero(H[1][r])[0][-1] for r in range(top(H[1])+side_y-3, top(H[1])+side_y+1)); side = clean(H[1], SIDE, edge-4, side_y)
+    for j, row in enumerate(SIDE): side[top(side)+side_y+j, edge+1-(row[-1] == '.'):] = 0
+    back = H[2].copy()
+    for r, c in np.argwhere(back > 0):
+        if int(back[r, c]) not in hs: back[r, c] = hair(.05)
+    out = np.zeros_like(H)
+    for f in range(FRAMES): out[f] = side if f % 3 == 1 else back if f % 3 == 2 else front['shut' if f in (3, 6) else 'left' if f == 9 else 'open']
     return out
 def vaelen():
-    H, hs = head_of(190, FAIR); B = frames(a(209)); C = np.zeros_like(B)
+    H, hs = head_of(190, FAIR); H = heads(H, hs, FAIR, BLUE, 12, 6, 5); B = standing(a(209)); C = np.zeros_like(B)
     for f in range(FRAMES):
         for y, x in np.argwhere(B[f] > 0):
             i = B[f][y, x]; h, s_, v = hsv(i); hand = 18 <= h <= 48 and .15 < s_ < .62 and v > .8 and y > 18 and (x < 13 or x > 18 or f % 3 == 1)
@@ -69,14 +89,14 @@ def vaelen():
             for x in range(skirt[0]-1, skirt[-1]+2):
                 if not 0 <= x < 32 or not o[y, x] or o[y, x] == PALE or o[y, x] in hs: continue
                 if y == 21: o[y, x] = GOLDS[1] if abs(x-mid) < 5 else o[y, x]                             # belt
-                elif y > 21: o[y, x] = WHITE((.99, .99, .5, .8, .99, .3)[(x-mid+f//3 % 2+(y-21)*(1 if x > mid else -1)//5) % 6] if skirt[0] < x < skirt[-1] else .3)
+                elif y > 21: o[y, x] = WHITE((.99, .99, .5, .8, .99, .3)[(x-mid+(f//3 % 2 if f > 14 else 0)+(y-21)*(1 if x > mid else -1)//5) % 6] if skirt[0] < x < skirt[-1] else .3)
         for x in range(32):
             ys = np.nonzero(o[:, x])[0]
             if len(ys) and ys[-1] >= 27: o[ys[-1], x] = GOLDS[1 if x % 3 else 0]                          # the gold hem
         crowned(o)
-    return profile(out, 7, 6, FAIR)
+    return out
 def maelis():
-    H, hs = head_of(129, SILVER); B = frames(a(153)); C = np.zeros_like(B)
+    H, hs = head_of(129, SILVER); H = heads(H, hs, SILVER, VIOLET, 13, 8, 7); B = standing(a(153)); C = np.zeros_like(B)
     for f in range(FRAMES):
         lo = np.nonzero(B[f].any(1))[0][-1]
         for y, x in np.argwhere(B[f] > 0):
@@ -86,7 +106,7 @@ def maelis():
             elif f % 3 == 2: c = NAVY(.99 if (x % 4 in (1, 2)) and light else .4) if light or warm or x < 19 else WINE(min(.8, .2+l*.6))
             else: c = NAVY(.99 if light and x % 3 else .4) if light and x < 17 else WINE(min(.99, .22+l*.7))
             C[f, y, x] = c
-    return profile(compose(H, C, hs, 18, 16, below=2), 7, 6, SILVER)
+    return compose(H, C, hs, 18, 16, below=2)
 # 5: Vaelen writing a card, eyes down, a look up now and then. 6: Maelis at her plate.
 WRITES, DOWN = 'frame 3 70, frame 0 24, frame 3 90, frame 0 14, loop', 'frame 0 50, frame 3 120, loop'
 def write():

@@ -399,7 +399,7 @@ Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
 
 ## Vaelen and Maelis, first seen (approved by the author and built, 23 December 2026)
 `scene/laid_table.inc`, `map_factory/laid_table.py` (the Lost Age's palace, map 191, in ivory and wine), `tools/qa/test_laid_table.py`. A cutaway: the player sees them, the party does not. It plays once, as the party leaves Bleakwatch after the square (`FLAG_BLEAK_TOLD`), to "Chosen" (37). No name and no place is given, and what the steward signed is not said, so Namaris keeps its reveals. The party still first meets Vaelen in Namaris.
-A warm room, lamps lit. A long table laid for many, a card at each place, no one sitting. Vaelen writes the next card. Maelis comes down the carpet behind her and stands at the end of the table, where neither one's words cover the other.
+A warm room, lamps lit. A long table laid for six and no more (the author: too many chairs), a card at each place. Vaelen sits in the middle, writing one. Maelis comes down the carpet behind her and stands at the end of the table, where neither one's words cover the other.
 
 (Third version. The author: "vaelin doesnt sound like an antagonist here". She is calm and plain, never kind: people matter to her for what they are good for.)
 - Vaelen: You haven't eaten yet.
@@ -421,6 +421,6 @@ A warm room, lamps lit. A long table laid for many, a card at each place, no one
 - Vaelen: I lied. He worked hard for me because of it.
 - Maelis: But I'm still going?
 - Vaelen: As long as you do what I say. Now sit down and eat.
-- (The light goes; when it comes back Maelis is in the chair beside her. Vaelen goes back to writing.)
+- (Maelis walks round the end chair and sits down beside her. Vaelen goes back to writing.)
 
 New facts in it: Vaelen wants the party's way up, and will wait for them to come to her; she lied to Corvus about taking Bleakwatch; Maelis goes only while she obeys; nobody in Nereth has seen sunburn (it fits Wren's father, 14205-14279).

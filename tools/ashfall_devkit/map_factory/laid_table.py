@@ -15,8 +15,8 @@ from bleakwatch_rooms import picture
 
 N, ART, NAME = 191, 'fab_laid_table', 'Field_FabLaidTable'
 # in squares of the finished room: the table's first column, how many squares long, and its back row
-LEFT, LONG, TOP = 3, 12, 7
-PLACES, PITCH = 8, 24                                # each side; a chair is wider than a square
+LEFT, LONG, TOP = 4, 10, 7
+PLACES, PITCH, EDGE = 3, 48, 32                      # each side, how far apart, and the first one's middle: room to walk in between two chairs
 OWN, SEATS = 9, 11                                   # palette rows: the table with everything on it; the far chairs and the floor round them
 WHITE, PALE, GREY, WINE, DEEP, FLAME, INK = 9, 10, 11, 12, 13, 14, 15
 
@@ -114,7 +114,7 @@ REAR = ('  kk     kkkk     kk  ',
 
 
 def table(p):
-    """The palace's gold table drawn out to twelve squares and laid, with the near chairs against it: palette numbers, five squares deep."""
+    """The palace's gold table drawn out to ten squares and laid, with the near chairs against it: palette numbers, five squares deep."""
     tiles = np.concatenate([sheet(f) for f in p.files[1:4]])
     first = p.header[9] * 512 - 512
     def square(q):
@@ -128,13 +128,12 @@ def table(p):
     im = np.zeros((64, LONG * 16), int)
     im[:32] = np.hstack([left, *[middle] * (LONG - 2), right])
     for i in range(PLACES):
-        x = i * PITCH
-        stamp(im, x + 6, 2, PLATE, KEY); stamp(im, x + 8, 9, CARD, KEY); stamp(im, x + 18, 3, CUP, KEY)
-        stamp(im, x + 6, 16, PLATE, KEY); stamp(im, x + 18, 15, CUP, KEY)
-    for i in (1, 3, 5, 7):
-        stamp(im, i * PITCH - 4, 5, CANDLE, KEY)
-    for i in range(PLACES):
-        stamp(im, i * PITCH + 1, 24, REAR, KEY)
+        x = EDGE + i * PITCH
+        stamp(im, x - 6, 2, PLATE, KEY); stamp(im, x - 4, 9, CARD, KEY); stamp(im, x + 8, 3, CUP, KEY)
+        stamp(im, x - 6, 16, PLATE, KEY); stamp(im, x + 8, 15, CUP, KEY)
+        stamp(im, x - 11, 24, REAR, KEY)
+    for i in (1, 2):
+        stamp(im, EDGE + i * PITCH - 27, 5, CANDLE, KEY)
     return im
 
 
@@ -154,10 +153,11 @@ def seats(p, tiles):
     for i in range(PLACES):
         for y, r in enumerate(CHAIR):
             for x, c in enumerate(r):
+                at = (y, EDGE + i * PITCH - 11 + x)
                 if c != ' ':
-                    im[y, i * PITCH + 1 + x] = GOLDS[c]
+                    im[at] = GOLDS[c]
                 elif y > 3:
-                    im[y, i * PITCH + 1 + x] = im[y, i * PITCH + 1 + x] * 3 // 4 // 8 * 8      # its shade on the floor
+                    im[at] = im[at] * 3 // 4 // 8 * 8      # its shade on the floor
     return im
 
 
@@ -207,7 +207,10 @@ def hall():
     p.colours[SEATS, 1:1 + len(row)] = row
     near = {c: 1 + min(range(len(row)), key=lambda i: sum((a - b) ** 2 for a, b in zip(c, row[i]))) for c in set(flat)}
     ix = np.array([near[c] for c in flat]).reshape(32, LONG * 16)
+    stands = {(EDGE + n * PITCH + d) // 16 for n in range(PLACES) for d in (-11, 0, 10)}
     for j, i in np.ndindex(2, LONG):
+        if i not in stands:
+            continue                                 # open floor between the chairs
         q = [tile(0, ix[j * 16 + a:j * 16 + a + 8, i * 16 + b:i * 16 + b + 8]) | SEATS << 12 for a, b in ((0, 0), (0, 8), (8, 0), (8, 8))]
         p.art[0][TOP - 2 + j, LEFT + i] = p.metatile(q)
         p.event[TOP - 2 + j, LEFT + i] = 255
