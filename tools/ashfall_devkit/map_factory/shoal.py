@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""The Shoal-Market of Zealandia: the people Deep Berth put out, living on the tidal flats round a wreck and selling what the hole gives back.
+
+Our own place, built from pieces of the Lost Age with deepberth.py's tools: the wreck is the ship of map 123, its figurehead gone and its keel in the
+sand; the huts and the driftwood fences are map 130's; stall, posts and boats map 126's; crates map 91's. Sand, wet sand and pools are painted pixel by
+pixel with the game's own ground. `shoal.py --png OUT.png [--write]`"""
+import argparse
+import colorsys
+import numpy as np
+from PIL import Image
+from scipy.ndimage import distance_transform_edt, gaussian_filter
+import deepberth as D
+from tla_pieces import Canvas, pack
+
+W, H = D.W, D.H = 54, 44
+D.GLOW = np.zeros((H * 16, W * 16), bool)
+art, recolour, lone, over = D.art, D.recolour, D.lone, D.over
+D.TEXTURE.update(sand=(91, (33, 35), .115, .44, .16), wet=(91, (33, 35), .10, .30, .13), pool=(160, (18, 14), .70, .37, .26), grass=(160, (21, 9), .38, .285, .17))
+SEA, SAND, GRASS, PATH, POOL, WET = range(6)
+
+
+def hut(h, l, s):
+    if .17 < h < .45 and s > .5:                                    # the grass about it
+        return None
+    if .45 < h < .72:                                               # blue patches and the door: old sailcloth
+        return (.60, l * .55, .16)
+    return (.10, l * .60, .13) if l > .3 else (.72, l * .6, .16)
+
+
+def drift(h, l, s):
+    if .17 < h < .45 or l > .93:
+        return None
+    return (.09, l * .85, .12)
+
+
+def wreck(h, l, s):
+    if .45 < h < .7 and s > .5:                                     # blue trim, long faded; spray goes
+        return (.62, l * .5, .15)
+    if .17 < h < .45:                                               # woven mats: weed
+        return (.36, l * .5, .2)
+    return (.085, l * .58, min(s, .5) * .4) if l < .8 else (.12, l * .62, .12)
+
+
+def plan():
+    Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; n = np.random.default_rng(47); noise = lambda q: (lambda a: a / a.std())(gaussian_filter(n.standard_normal(X.shape), q))
+    slow, quick, fine = noise(34), noise(10), noise(2.2)
+    shore = np.minimum(np.interp(X, (0, 8, 20, 34, 46, 54), (31, 35.5, 39.5, 40, 37, 31)) - Z, np.interp(Z, (0, 8, 20, 32, 44), (3, 4.4, 3.2, 5, 11)) * -1 + X); land = np.minimum(shore, 9) + slow * .4 + quick * .16
+    k = np.where(land > 0, np.where(land < 1.5 + quick * .3, WET, SAND), SEA)
+    k[(np.interp(X, (0, 14, 25, 30, 42, 54), (6.4, 5, 3.4, 3.2, 4.6, 7)) - Z + slow * .3 + quick * .2 > 0) & (land > .8)] = GRASS
+    def line(p):
+        far = np.full(X.shape, 99.)
+        for (x0, z0, r0), (x1, z1, r1) in zip(p, p[1:]):
+            t = np.clip(((X - x0) * (x1 - x0) + (Z - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1); far = np.minimum(far, np.hypot(X - x0 - t * (x1 - x0), Z - z0 - t * (z1 - z0)) - r0 - t * (r1 - r0))
+        return far + slow * .22 + quick * .2 + fine * .05
+    # what the last tide left: two winding channels and a few pools, each with its rim of wet sand
+    for p in (((2, 14, 1.), (7, 15.5, .9), (9.5, 19, .8), (8.5, 24, 1.), (4, 27, 1.3)), ((53, 17, 1.2), (48, 18.5, .9), (45.5, 23, .8), (47, 28.5, 1.), (52, 31, 1.4)), ((19.5, 33.6, .9), (22.5, 34.2, .7)), ((37, 34.6, .8), (39.2, 33.8, .9)), ((14, 9.6, .5), (16, 9.2, .7)), ((41, 10.2, .7), (42.5, 10.8, .5))):
+        d = line(p); k[(d < .75) & np.isin(k, (SAND, GRASS))] = WET; k[(d < 0) & (k != SEA)] = POOL
+    d = line(((27, -1, 1.4), (27.4, 4, 1.3), (26.6, 8, 1.1), (27.6, 11, .9))); k[(d < 0) & np.isin(k, (GRASS,))] = PATH
+    return k
+
+
+def ground(k):
+    im = np.zeros((H * 16, W * 16, 4), np.uint8)
+    def fill(name, m, w=1, h=1):
+        im[m] = np.dstack([np.tile(D.texture(name, w, h), (H // h + 1, W // w + 1, 1))[:H * 16, :W * 16], np.full(m.shape, 255, np.uint8)])[m]
+    for name, v in (('sand', SAND), ('wet', WET), ('grass', GRASS), ('path', PATH), ('pool', POOL)):
+        fill(name, k == v)
+    wet = np.isin(k, (SEA, POOL)); d = distance_transform_edt(k == SEA); im[(k == SEA) & (d < 2.2)] = (176, 168, 208, 255)
+    im[(k == POOL) & (distance_transform_edt(k == POOL) < 1.5)] = (152, 144, 184, 255); im[(k == WET) & (distance_transform_edt(~wet) < 1.5)] = (56, 48, 48, 255)
+    e = distance_transform_edt(k == GRASS); im[(k == GRASS) & (e < 1.5) & np.isin(np.roll(k, -1, 0), (SAND, PATH, WET))] = (40, 56, 48, 255)
+    return im
+
+
+SHIP_AT = (13, 11)                                                  # where map 123's square (10, 13) goes
+HUTS = {'a': (130, (24, 17, 30, 22), hut, (1,)), 'b': (130, (33, 16, 38, 21), hut, (1,)), 'twin': (130, (31, 4, 38, 10), hut, (1,))}
+PLACED = (('twin', 3, 5), ('a', 40, 4), ('b', 37, 26), ('a', 10, 27))
+FENCE = (130, (34, 15, 38, 17), drift, (1,))
+TREES = ((8, 0), (14, 1), (20, -1), (33, -1), (40, 0), (46, 1), (50, 3), (17, -2), (11, -2), (36, 0), (24, -3), (48, -2))
+PLANK = (44, 22, 48, 24)
+STALL, POST, POST2, CRATES, CRATE, CRATE2, BOAT = D.STALL, D.POST, D.POST2, D.CRATES, D.CRATE, D.CRATE2, D.BOAT
+THINGS = ((STALL, 20, 27), (STALL, 28, 28), (CRATES, 25, 30), (CRATE, 27, 31), (CRATE2, 33, 31), (CRATE, 19, 30), (POST, 23, 5), (POST2, 30, 5), (POST, 34, 9), (POST2, 12, 13), (CRATES, 33, 6), (CRATE, 45, 9), (CRATE, 9, 11), (POST, 43, 31), (POST2, 16, 33), (CRATE2, 42, 32))
+FENCES = ((15, 4), (19, 4), (34, 3), (36, 37), (14, 36), (47, 10))
+GATE = (88, (14, 11, 18, 14), drift, (1,))                          # a length of a town's fence, given back by the hole
+LAMPS = ((24, 8), (31, 9), (25, 29), (33, 28), (10, 10), (38, 8), (43, 30), (16, 31), (17, 17), (38, 18))
+STONES = ((123, (22, 8, 26, 12), D.stone, (1, 0)),)
+
+
+def ship():
+    a = art(123, (8, 13, 46, 30), (1, 2)); z, x = np.mgrid[:a.shape[0], :a.shape[1]]
+    a[(x > 27.6 * 16 + (z - 110) * .10 + 5 * np.sin(z * .55))] = 0   # the figurehead was broken off long ago
+    return lone(recolour(a, wreck))
+
+
+def piece(t):
+    return lone(recolour(art(t[0], t[1], t[3]), t[2]))
+
+
+def compose():
+    from weighhouse import Room, alone, piece as bit
+    k = plan(); low = ground(k); high = np.zeros_like(low); S = ship(); hs, ws = S.shape[:2]
+    X0, Z0 = (SHIP_AT[0] - 2) * 16, SHIP_AT[1] * 16; keel = np.nonzero(S[..., 3].any(1))[0][-1]      # sand has come up over the keel
+    z, x = np.mgrid[:hs, :ws]; S[(z > keel - 7 - 3 * np.sin(x / 23.) - 2 * np.sin(x / 9.))] = 0
+    over(low, S, X0, Z0); foot = (S[..., 3] > 0) & (np.roll(S[..., 3], -1, 0) == 0) & (z > hs * .6); edge = np.zeros_like(low); over(edge, np.dstack([np.zeros((hs, ws, 3), np.uint8), foot * np.uint8(255)]), X0, Z0)
+    e = distance_transform_edt(edge[..., 3] == 0); shade = (e < 5) & (low[..., 3] > 0) & np.isin(k, (SAND, WET)) & (distance_transform_edt(np.pad(S[..., 3] == 0, ((Z0, H * 16 - Z0 - hs), (X0, W * 16 - X0 - ws)), constant_values=True)) > 0)
+    low[shade, :3] = (low[shade, :3] * .7).astype(np.uint8) & 248
+    over(low, D.thing(BOAT), 6 * 16, 33 * 16)
+    along, leg = (recolour(art(126, b, (0, 1)), D.timber) for b in ((13, 57, 17, 58), (13, 58, 17, 59)))
+    for z in range(PLANK[1], PLANK[3]):
+        over(low, along, PLANK[0] * 16, z * 16)
+    q = leg.copy(); m = k[PLANK[3] * 16:PLANK[3] * 16 + 16, PLANK[0] * 16:PLANK[2] * 16]; q[~np.isin(m, (POOL,))] = 0; over(low, q, PLANK[0] * 16, PLANK[3] * 16)
+    for x, z in sorted(TREES, key=lambda t: t[1]):
+        t = D.thing(D.TREE); c = t.astype(int); t[42:][c[42:, :, 1] > c[42:, :, 0] + 6] = 0; over(high, t, x * 16, z * 16)      # without the ring of grass it stood in
+    for name, x, z in sorted(PLACED, key=lambda t: t[2]):
+        over(high, piece(HUTS[name]), x * 16, z * 16)
+    for t, x, z in THINGS:
+        over(high, D.thing(t), x * 16, z * 16)
+    f = recolour(art(*FENCE[:2], (1,)), drift)
+    for x, z in FENCES:
+        over(high, f, x * 16, z * 16)
+    house = Room(252, 0, 0, 60, 60, None); over(high, recolour(alone(bit(house, 5, 29, 3, 2)), lambda h, l, s: (.08, l * .55, .2)), 31 * 16, 34 * 16 - 8); over(high, recolour(art(*GATE[:2], (1,)), drift), 22 * 16, 33 * 16)
+    lamp = alone(bit(Room(252, 0, 0, 60, 60, None), 26, 21, 1, 1))
+    for x, z in LAMPS:
+        D.lit(low, x * 16 + 8, z * 16 + 8); D.lit(high, x * 16 + 8, z * 16 + 8); over(high, lamp, x * 16 + 8 - lamp.shape[1] // 2, z * 16 + 14 - lamp.shape[0])
+    return k, low, high
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); args = ap.parse_args()
+    k, low, high = compose(); D.show((low, high), args.png)
