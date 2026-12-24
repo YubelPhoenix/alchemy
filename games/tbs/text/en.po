@@ -72675,7 +72675,7 @@ msgstr "Sarah! How did you get\npast all those soldiers?{end_wait}"
 
 msgctxt "MsgTowerGaretStranger"
 msgid "14083"
-msgstr "Who are you? How did you\nget past the soldiers?{end_wait}"
+msgstr "How did you get past\nall those soldiers?{end_wait}"
 
 msgctxt "MsgTowerSarahLyingDown"
 msgid "14084"
@@ -72731,7 +72731,7 @@ msgstr "If you find her, please\ndon't tell her about me\nyet.{page_break}Just g
 
 msgctxt "MsgTowerMiaPromise"
 msgid "14097"
-msgstr "We won't, Sarah.\nLook after him.{end_wait}"
+msgstr "We won't.\nLook after him.{end_wait}"
 
 msgctxt "MsgTowerSarahGo"
 msgid "14098"

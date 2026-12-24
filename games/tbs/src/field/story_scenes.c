@@ -149,10 +149,19 @@ static const struct StoryLine sAshAnswer[] = {{I, 0, MSGNO(MsgTowerIsaacNobody)}
 #undef G
 #undef V
 #undef M
+/* Any meeting counts, not only a win in Vault: her offers to spar can all be refused. */
+static s32 Tower_KnowsSarah(void) {
+  static const u16 sMeetings[] = {FLAG_DARK_SARAH_VAULT_FOUGHT, FLAG_DARK_SARAH_FOUGHT, FLAG_DARK_SARAH_TOLBI_FOUGHT, FLAG_WEYARD_SARAH_IMIL_SHELTER,
+                                  FLAG_WEYARD_SARAH_KALAY_NOTICE, FLAG_WEYARD_SARAH_LIST_REQUEST, FLAG_WEYARD_SARAH_LIST_CLOSED, FLAG_SURVEY_SARAH_HEART_MET};
+  u32 k;
+  for (k = 0; k < sizeof(sMeetings) / sizeof(sMeetings[0]); k++)
+    if (GameFlag_GetFar(sMeetings[k])) return 1;
+  return 0;
+}
 static void Tower_MeetSarah(void) {
   Event_StartFar();
   Story_Open(120, 168, ACTOR_TOWER_SARAH);
-  Story_Play(GameFlag_GetFar(FLAG_DARK_SARAH_VAULT_FOUGHT) ? sSarahKnown : sSarahStranger);
+  Story_Play(Tower_KnowsSarah() ? sSarahKnown : sSarahStranger);
   Actor_SetAngleTowardFar(ACTOR_TOWER_SARAH, ACTOR_PARTY_LEADER, 0);
   Story_Play(sSarahHeard);
   Actor_ArmCallbackFar(ACTOR_TOWER_SARAH, FACING_NORTH, 0);
