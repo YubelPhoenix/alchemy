@@ -7,7 +7,7 @@ import status_application as s
 def test_original_cases(tmp_path):
     constants,cases=s.cases()
     pre='#include <stdint.h>\n'+''.join(f'#define {k} {v}\n' for k,v in constants.items())
-    pre+='#define PUSH_MESSAGE(...) ((void)0)\n#define PUSH_SIDE_MESSAGE(...) ((void)0)\n#define BattlePlayback_Push(...) ((void)0)\n'
+    pre+='#define PUSH_MESSAGE(...) ((void)0)\n#define PUSH_SIDE_MESSAGE(...) ((void)0)\n#define BattlePlayback_Push(...) ((void)0)\n#define LEARN_HOLD(...) ((void)0)\n#define ABILITY_DJINNI_ROOT -1\nstatic int abilityId;\n'
     pre+='struct Unit {'+''.join(f'uint8_t {k};' for k in s.FIELDS)+'};\n'
     pre+='void apply(int effect, struct Unit *target){switch(effect){\n'
     pre+=''.join(f'case {i}:\n{cases[k]}\n' for i,k in enumerate(s.EFFECTS))+'}}\n'

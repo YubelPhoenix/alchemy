@@ -37,7 +37,7 @@ def test_source_alias_or_numeric_same(source):
     data=copy.deepcopy(source[0]);data['enemies'][178]['fields']['abilities'][6]=1
     assert tactics.describe(178,data,source[1])==tactics.describe(178,*source)
 
-@pytest.mark.parametrize('bad',[540,-1,True,'UNRESOLVED'])
+@pytest.mark.parametrize('bad',[4000,-1,True,'UNRESOLVED'])
 def test_bad_ability_rejected(source,bad):
     data=copy.deepcopy(source[0]);data['enemies'][178]['fields']['abilities'][6]=bad
     with pytest.raises(ValueError): tactics.describe(178,data,source[1])

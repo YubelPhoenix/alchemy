@@ -3,7 +3,7 @@
   "note": "Quest Factory demonstration and CI fixture, applied only in a scratch checkout; not campaign content.",
   "scene_file": "games/tbs/src/scene/alderwatch.c",
   "include_after": "alderwatch_services.inc",
-  "enter_hook": {"file": "games/tbs/src/scene/alderwatch.c", "after": "if (gSaveBlock.sceneId==(s32)&SceneId_Alderwatch) Alderwatch_ResolveAjaReturn();"},
+  "enter_hook": {"file": "games/tbs/src/scene/alderwatch.c", "after": "        Alderwatch_ResolveAjaReturn();"},
   "stages": ["accepted", "done"],
   "flags": ["bombs_given", "thanked", "traded"],
   "battles": {

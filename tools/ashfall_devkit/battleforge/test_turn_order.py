@@ -49,5 +49,5 @@ def test_source_resolves_current_ashfall_djinn_not_vanilla_names():
     assert [r['input_index'] for r in report['order']]==[3,0,2,1]
     assert report['order'][0]['resolved_djinn']['name']=='Kiln'
     assert report['order'][1]['resolved_djinn']['name']=='Mire'
-    rows[0]['djinn_id']=7
+    rows[0]['djinn_id']=10
     with pytest.raises(ValueError):t.review(dict(schema=2,mode='ordinary_nonboss',actions=rows))

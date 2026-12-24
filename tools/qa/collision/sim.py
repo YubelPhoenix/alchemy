@@ -73,7 +73,7 @@ def parse_actors(root, path, array):
     # Elevation may be a raw integer or PIXELS(n); never drop a template row
     # because its Y coordinate is expressed in fixed-point pixel units.
     elevation = r'(?:-?\d+|PIXELS\(-?\d+\))'
-    for r in re.finditer(r'\{\s*(SPRITE_\w+),\s*(\w+),\s*(?:ALDERWATCH_SCRIPT\((\w+)\)|\w+),\s*PIXELS\((-?\d+)\),\s*' + elevation + r',\s*PIXELS\((-?\d+)\)[^}]*\}\s*,?\s*(?:/\*\s*([\w ]+?)\s*\*/)?', mm[1]):
+    for r in re.finditer(r'\{\s*(SPRITE_\w+),\s*(\w+(?:\(\w+\))?),\s*(?:ALDERWATCH_SCRIPT\((\w+)\)|\w+),\s*PIXELS\((-?\d+)\),\s*' + elevation + r',\s*PIXELS\((-?\d+)\)[^}]*\}\s*,?\s*(?:/\*\s*([\w ]+?)\s*\*/)?', mm[1]):
         wp = []
         if r[3]:
             rt = re.search(r'static\s+s32\s+' + re.escape(r[3]) + r'\[\]\s*=\s*\{(.*?)\n\};', t, re.S)

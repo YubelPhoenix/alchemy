@@ -346,6 +346,21 @@ def fewer(a, most=1005, keep=None):
     return np.stack([best[0][q.tobytes()] for q in t]).reshape(H * 2, W * 2, 8, 8, 4).swapaxes(1, 2).reshape(H * 16, W * 16, 4)
 
 
+def balance(low, high, total, keep=()):
+    """Both layers within one count of tiles, each giving up the same amount of likeness: the ground alone need not pay for what stands on it."""
+    import contextlib, io, re
+    count = lambda a: len({min(q[::u, ::v].tobytes() for u in (1, -1) for v in (1, -1)) for q in a.reshape(H * 2, 8, W * 2, 8, 4).swapaxes(1, 2).reshape(-1, 8, 8, 4)}); best = None; lo, hi = max(300, total - 1000), min(1004, total - 200)
+    for _ in range(5):
+        g = (lo + hi) // 2; said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            a = fewer(low, g, keep=set(keep)); b = fewer(high, total - count(a), keep=set())
+        d = [float(v) for v in re.findall(r'allowed ([0-9.]+)', said.getvalue())]
+        if best is None or max(d) < best[0]: best = (max(d), a, b, g, d)
+        if d[0] > d[1]: lo = g
+        else: hi = g
+    print('tiles: ground', count(best[1]), 'above', count(best[2]), 'difference allowed', best[4]); return best[1], best[2]
+
+
 def picture(c, sea):
     im = sea.copy()
     for l in (0, 1):

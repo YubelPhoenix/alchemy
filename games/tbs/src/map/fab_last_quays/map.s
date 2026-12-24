@@ -24,7 +24,7 @@ Field_FabLastQuays:
 	.incbin "games/tbs/src/map/fab_last_quays/map.grid.lz"
 	.balign 4, 0
 .LField_FabLastQuays_ANIMATION:
-	.incbin "games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz"
+	.incbin "games/tbs/src/map/fab_last_quays/tileset_anims.script.lz"
 	.balign 4, 0
 .LField_FabLastQuays_MARKERS:
 	treasure_spots_end

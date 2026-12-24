@@ -43,7 +43,7 @@ static unsigned listed;static int BattleUnit_IsListed(int id){return (listed>>id
 
 def test_ashfall_djinn_names():
     assert s.djinn_names()[:7]==['Mire','Blight','Wither','Shard','Briar','Grave','Barrow']
-    assert s.named_entries([dict(element=0,index=0),dict(element=0,index=1),dict(element=0,index=7),dict(element=0,index=63)])==[dict(element=0,index=0,name='Mire'),dict(element=0,index=1,name='Blight'),dict(element=0,index=7,name=None),dict(element=0,index=63,name=None)]
+    assert s.named_entries([dict(element=0,index=0),dict(element=0,index=1),dict(element=0,index=7),dict(element=0,index=63)])==[dict(element=0,index=0,name='Mire'),dict(element=0,index=1,name='Blight'),dict(element=0,index=7,name='Cairn'),dict(element=0,index=63,name=None)]
     assert [e['name'] for e in s.review(contract())['consumed_named']]==['Blight','Wither']
 
 

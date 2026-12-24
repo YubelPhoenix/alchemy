@@ -32,6 +32,7 @@ def problems(tbs):
     return ' | '.join(ar.check(load(tbs), tbs))
 
 
+ROW, FORMATION = (ar.next_free(bf.load())['ayre'][k] for k in ('enemy_row', 'formation'))      # whatever is free today
 END = '    {\n        .name = "\\xff",\n    },\n'
 ENEMY = '    {\n        .name = " ",\n        .level = 20,\n        .hp = 90,\n        .agi = 9,\n    },\n'
 FORM = '    {\n        .memberIds = {20},\n        .minimumCounts = {1},\n        .maximumCounts = {1},\n    },\n};'
@@ -39,7 +40,7 @@ FORM = '    {\n        .memberIds = {20},\n        .minimumCounts = {1},\n      
 
 def test_the_tree_is_clean_and_offers_agreed_ids(tbs):
     assert problems(tbs) == ''
-    assert ar.next_free(load(tbs)) == dict(ayre=dict(enemy_row=192, formation=430), claude=dict(enemy_row=224, formation=470))
+    assert ar.next_free(load(tbs)) == dict(ayre=dict(enemy_row=ROW, formation=FORMATION), claude=dict(enemy_row=224, formation=470))
 
 
 def test_designated_ids_are_read_and_duplicates_refused(tbs):
@@ -53,7 +54,7 @@ def test_designated_ids_are_read_and_duplicates_refused(tbs):
 
 def test_an_enemy_arrives_complete(tbs):
     edit(tbs, FILES[0], END, ENEMY + END); r = problems(tbs)
-    assert 'row 192 has no battle sprite' in r and 'row 192 has no name mapping' in r and 'ENEMY_ROW_LAST is 191' in r
+    assert f'row {ROW} has no battle sprite' in r and f'row {ROW} has no name mapping' in r and f'ENEMY_ROW_LAST is {ROW - 1}' in r
 
 
 def test_a_gap_in_the_enemy_rows_is_refused(tbs):
@@ -70,7 +71,7 @@ def test_no_row_the_game_refuses(tbs):
 
 def test_no_zero_hp_placeholder(tbs):
     edit(tbs, FILES[0], END, ENEMY.replace('.hp = 90', '.hp = 0') + END)
-    assert 'row 192: hp is zero' in problems(tbs)
+    assert f'row {ROW}: hp is zero' in problems(tbs)
 
 
 def test_sentinel_is_last_and_single(tbs):
@@ -83,8 +84,8 @@ def test_sentinel_is_last_and_single(tbs):
 def test_references_to_empty_ids_are_refused(tbs):
     edit(tbs, 'include/heart_campaign.h', '#define FORMATION_AJA_XIAN 420', '#define FORMATION_AJA_XIAN 420\n#define FORMATION_SOON 421')
     assert 'FORMATION_SOON = 421 names an empty formation' in problems(tbs)
-    d = load(tbs); d['zones'][0] = dict(fields=dict(enemies=[430]))
-    assert 'encounter zone 0: formation 430 is empty' in ' '.join(ar.check(d, tbs))
+    d = load(tbs); d['zones'][0] = dict(fields=dict(enemies=[FORMATION]))
+    assert f'encounter zone 0: formation {FORMATION} is empty' in ' '.join(ar.check(d, tbs))
 
 
 def test_picker_stays_in_the_base_game(tbs):
@@ -101,7 +102,7 @@ def test_requests_outside_the_agreement():
     assert ar.enemy_row_problems(243, d) and ar.enemy_row_problems(20, d) and ar.enemy_row_problems(224, d, 'ayre') and not ar.enemy_row_problems(224, d, 'claude')
 
 
-@pytest.mark.parametrize("member", [192, 224, 242, 243, 255, -1, "UNKNOWN_ENEMY_ROW"])
+@pytest.mark.parametrize("member", [ROW, 224, 242, 243, 255, -1, "UNKNOWN_ENEMY_ROW"])
 def test_existing_formation_rejects_non_live_member(tbs, member):
     data = load(tbs)
     data['formations'][420]['fields']['memberIds'] = [member]

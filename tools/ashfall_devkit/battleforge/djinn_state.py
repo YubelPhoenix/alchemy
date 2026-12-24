@@ -11,7 +11,7 @@ def catalogue():
     if len(rows)!=80:raise ValueError('native table changed')
     first=int(re.search(r'ABILITY_DJINNI_FIRST\s*=\s*(0x[0-9a-fA-F]+)',IDS.read_text())[1],16)
     abilities=top_rows(ABILITIES)
-    if len(abilities)!=540:raise ValueError('native ability table changed')
+    if len(abilities)<=max(first,540):raise ValueError('native ability table is short')   # new abilities are appended; the ids below them do not move
     out=[]
     for i,r in enumerate(rows):
         fields=dict(re.findall(r'\.(\w+)\s*=\s*(\w+)',r));a=fields.pop('abilityId');ability=first if a=='ABILITY_DJINNI_FIRST' else int(a,0)

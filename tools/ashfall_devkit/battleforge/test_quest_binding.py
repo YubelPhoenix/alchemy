@@ -12,7 +12,7 @@ def battle(**changes):
 def test_exact_binding():
     r=review(battle(),ROOT); v=r['bindings'][0]
     assert (v['zone'],v['formation'],v['defeated_count'])==(114,400,3)
-    assert v['members']==[dict(row=22,count=1),dict(row=110,count=1),dict(row=112,count=1)]
+    assert v['members']==[dict(row=174,count=2),dict(row=175,count=1)]
     assert len(r['inputs'])==8 and r['native_status']=='unverified'
 
 @pytest.mark.parametrize('changes,match',[

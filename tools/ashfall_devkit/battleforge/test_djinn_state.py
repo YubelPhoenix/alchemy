@@ -5,7 +5,7 @@ def contract(active=1,entry=None,target=True):
     return dict(schema=1,unit=0,element=0,index=0,held=1,set=active,recovery=[] if entry is None else [dict(element=0,index=0,unit=0,turns=entry)],target_ok=target)
 
 def test_catalogue():
-    rows=catalogue();assert len(rows)==28
+    rows=catalogue();assert len(rows)==36                                      # seven each as it was, and the author's eight
     assert rows[0]['name']=='Mire' and rows[0]['ability']==300 and rows[0]['bonuses']['hp']==12
     assert rows[1]['name']=='Blight' and rows[1]['ability']==301
 
