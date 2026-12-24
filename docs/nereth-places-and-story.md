@@ -462,4 +462,4 @@ The sixth rung of a person's own line needs all nine of their own Djinn (level 1
 He showed Nereth on Reddit. People loved it, but not a second flat earth under Weyard. So Nereth is the dark side of a round planet, the side that never faces its sun: always night, and a moon that never moves.
 It is not under Weyard. The crystal at the end of the Endless Stair, which the party steps through (14707), carries them there. The crystal roof is what Nereth's people believe, and it is wrong.
 This replaces "Where Nereth lies" and the hollow inside the slab. **The scope does not grow:** no new lands. Nereth keeps its 36 places; the side with the sun is one scene near the end, seen and not explored.
-Two lines changed, with his yes: 14126 ("Another world.") and 14059 ("like the sky here"). 14050 and 14051 stay: they are what Nereth's people believe. Other parts of the planet may come later, after Nereth is done.
+Two lines changed, with his yes: 14126 ("Another world.") and 14059 ("like the sky here"). 14050 and 14051 stay: they are what Nereth's people believe. The author authorized more of the planet for later (24 December), after Nereth is done.
