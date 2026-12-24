@@ -396,3 +396,34 @@ the windows and adds what the place needs. Not drawn from nothing. Port Veylan 4
 Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
 
 **No portraits for Nereth's people (the author, 23 December 2026).** Vaelen, Maelis, Veyra, Corvus, Maud and Wen speak without a mugshot. The drafts in `tools/ashfall_devkit/sprites/portraits/nereth_portraits.py` stay out of the game. Portraits already in the game are unchanged.
+
+## Draft, waiting for the author: Vaelen and Maelis, first seen (23 December 2026)
+Not approved, not built. A cutaway: the player sees them, the party does not. It plays once, as the party leaves Bleakwatch after the square (`FLAG_BLEAK_TOLD`), to "Chosen" (37). No name and no place is given, and what the steward signed is not said, so Namaris keeps its reveals. The party still first meets Vaelen in Namaris.
+A warm room, lamps lit. A long table laid for many, a card at each place, no one sitting. Vaelen writes the next card. Maelis comes in with her sword on and stays by the door.
+
+- Vaelen: You haven't eaten.
+- Maelis: I'm not hungry.
+- Vaelen: Sit down anyway. What is it?
+- Maelis: Bleakwatch has stopped sending people.
+- Vaelen: I told Corvus to stop a year ago.
+- Maelis: He never told them. Somebody read your letter out in the square. The whole town heard it.
+- Vaelen: Poor Corvus. Was anyone hurt?
+- Maelis: No. He's going from door to door, telling them he's sorry.
+- Vaelen: Good. That's good. Who read it?
+- Maelis: Four people off a ship. A warden saw them. He said the big one was ill. His nose was red and the skin was coming off.
+- (Vaelen stops writing.)
+- Vaelen: That's sunburn.
+- Maelis: What's sunburn?
+- Vaelen: It's what the sun does, if you stay out in it too long. / They're from up there. And they just walked in.
+- Maelis: Do you want them stopped?
+- Vaelen: No. I'd like to meet them.
+- Maelis: What about Bleakwatch? The water's still coming up.
+- Vaelen: They have three winters. Maybe four.
+- Maelis: There are four hundred people there.
+- Vaelen: I know. I counted them. There isn't room.
+- (Maelis looks along the cards.)
+- Maelis: Am I still on here?
+- Vaelen: Of course you are. You're next to me. / Eat something. It's getting cold.
+- (Maelis sits. She doesn't touch the plate. Vaelen goes back to writing.)
+
+New facts in it, for the author to allow: Bleakwatch has three or four winters left; Vaelen has set a place for everyone she means to save; nobody in Nereth has seen sunburn (it fits Wren's father, 14205-14279).
