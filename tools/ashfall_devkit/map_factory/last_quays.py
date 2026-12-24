@@ -20,7 +20,7 @@ D.TEXTURE.update(quay_grass=(160, (21, 9), .43, .235, .20))
 
 def marble(h, l, s):
     """no sun: white stone goes to a cool grey, its violet shade stays, straw and tile to a dull slate"""
-    if .17 < h < .42 and s > .45:
+    if .17 < h < .42 and s > .66:
         return (.40, l * .42, .30)
     if .50 < h < .80:
         return (.70, l * .62, min(s, .5) * .62)
@@ -31,7 +31,19 @@ def marble(h, l, s):
 
 def bare(h, l, s):
     """the same without the grass it stood on"""
-    return None if .17 < h < .5 and s > .5 and l < .66 else marble(h, l, s)
+    return None if .17 < h < .5 and s > .66 and l < .66 else marble(h, l, s)
+
+
+def paving(h, l, s):
+    """worn grey flagstones, close to one shade, with dark joints: moss only as a breath of colour in them"""
+    if .17 < h < .42 and s > .72:
+        return (.45, .165 + l * .06, .10)
+    return (.62, .215 + l * .20, .09)
+
+
+def rampart(h, l, s):
+    """the terrace walls: the same grey, darker, its stones a little paler than the shade between them"""
+    return (.66, .125 + max(0, l - .34) * .62, .14)
 
 
 def dwelling(h, l, s):
@@ -39,6 +51,11 @@ def dwelling(h, l, s):
     if .17 < h < .5 and s > .72 and l < .58:
         return None
     return (.62, l * .68, .12) if .17 < h < .5 else marble(h, l, s)
+
+
+def figure(h, l, s):
+    """a statue without the grass and the flagstone behind it"""
+    return None if .2 < h < .45 and s > .16 else marble(h, l, s)
 
 
 def wood(h, l, s):
@@ -76,7 +93,7 @@ def piece(t, f=bare):
     raw = art(*t); r, q = np.mgrid[:raw.shape[0], :raw.shape[1]]
     if t is BIG: raw[(q > 74) & (r > 60)] = 0; raw[(q > 66) & (r > 78)] = 0      # the tree beside its door
     if t in (HALL,): raw[r > 110] = 0
-    a = recolour(raw, dwelling if t[0] == P88 else f)
+    a = recolour(raw, dwelling if t[0] == P88 else figure if t is STATUE else f)
     if t in (HALL, TOWER, BIG, SMALL, LONG, INN, WALLS, STATUE): a = lone(a)
     return a
 
@@ -84,14 +101,14 @@ def piece(t, f=bare):
 def compose():
     n = np.random.default_rng(31); noise = lambda q: (lambda a: a / a.std())(gaussian_filter(n.standard_normal((H * 16, W * 16)), q)); slow, quick, fine = noise(26), noise(8), noise(1.6); Zp, Xp = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; wide = lambda e: np.repeat(e, 16)[None, :]
     k = np.full((H, W), OPEN); low = np.zeros((H * 16, W * 16, 4), np.uint8); low[..., 3] = 255; low[..., :3] = field('quay_grass'); high = np.zeros_like(low)
-    flags = [recolour(art(190, (x, 15, x + 1, 16)), marble) for x in range(4)]; stone = np.zeros_like(low); grass = low.copy()
+    flags = [recolour(art(190, (x, 15, x + 1, 16)), paving) for x in range(4)]; stone = np.zeros_like(low); grass = low.copy()
     for z, x in np.ndindex(H, W): stone[z * 16:z * 16 + 16, x * 16:x * 16 + 16] = flags[(x + z % 2 * 2) % 4]
     far = np.full(Xp.shape, 99.)
     for line in STREETS:
         for (x0, z0, r0), (x1, z1, r1) in zip(line, line[1:]):
             t = np.clip(((Xp - x0) * (x1 - x0) + (Zp - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1); far = np.minimum(far, np.hypot(Xp - x0 - t * (x1 - x0), Zp - z0 - t * (z1 - z0)) - r0 - t * (r1 - r0))
     m = (far + slow * .14 + quick * .2 + fine * .05 < 0) | (Zp - wide(E2) - 3.7 + slow * .4 + quick * .25 > 0); low[m] = stone[m]
-    face = [recolour(art(190, (x, 38, x + 1, 41)), marble) for x in range(16, 28)]; rim, foam = (144, 144, 168), (152, 144, 184)
+    face = [recolour(art(190, (x, 38, x + 1, 41)), rampart) for x in range(16, 28)]; rim, foam = (112, 112, 128), (152, 144, 184)
     def lay(a, x, z): over(low, a, x * 16, z * 16)
     for x in range(W):
         for e in EDGE:
@@ -103,14 +120,14 @@ def compose():
     # what the water has taken, seen through it: only roofs and the tops of walls, on the sea's own layer of tiles
     for t, x, z in SUNK:
         a = piece(t).copy(); c = a[..., :3].astype(float); a[..., :3] = (c * .38 + np.array((44, 26, 84)) * .62).astype(np.uint8) & 248; r, q = np.mgrid[:a.shape[0], :a.shape[1]]; a[(r + 2 * np.sin(q / 5) > a.shape[0] - 6)] = 0; over(low, a, x * 16, z * 16)
-    st = recolour(art(*STAIR), marble)
+    st = recolour(art(*STAIR), lambda h, l, s: (.62, .16 + l * .30, .09))
     for x, w in STAIRS:
         z = EDGE[w][x]; assert EDGE[w][x + 1] == z, (x, w); lay(st, x, z); k[z:z + 4, x:x + 2] = OPEN; 
     lay(recolour(art(*PIER), wood), *PIER_AT); k[PIER_AT[1]:PIER_AT[1] + 4, PIER_AT[0] + 1] = OPEN
     for x, z in BOATS: over(low, lone(recolour(art(*BOAT), wood)), x * 16, z * 16 + 8)
     lay(piece(FOUNT), 25, 20); k[21:26, 26:30] = WALL
     tree = D.thing(D.TREE); c = tree.astype(int); tree[42:][c[42:, :, 1] > c[42:, :, 0] + 6] = 0
-    for t, x, z in sorted([(tree, *p) for p in TREES] + [(piece(q), x, z) for q, x, z in HOUSES + THINGS] + [(D.thing(q), x, z) for q, x, z in SMALLS], key=lambda q: q[2] * 16 + q[0].shape[0]): over(high, t, x * 16, z * 16)
+    for t, x, z in sorted([(tree, *p) for p in TREES] + [(piece(q), x, z) for q, x, z in HOUSES + THINGS] + [(recolour(D.thing(q), lambda h, l, s: (.07, l * .85, min(s, .22))), x, z) for q, x, z in SMALLS], key=lambda q: q[2] * 16 + q[0].shape[0]): over(high, t, x * 16, z * 16)
     from weighhouse import Room, alone, piece as bit
     lamp = alone(bit(Room(252, 0, 0, 60, 60, None), 26, 21, 1, 1))
     for x, z in LAMPS: D.lit(low, x * 16 + 8, z * 16 + 8); D.lit(high, x * 16 + 8, z * 16 + 8); over(high, lamp, x * 16 + 8 - lamp.shape[1] // 2, z * 16 + 14 - lamp.shape[0])
@@ -154,7 +171,7 @@ if __name__ == '__main__':
     D.sink(low, high, ev); D.GLOW |= (low != before).any(-1); print('squares to walk', int((ev == 0).sum()))
     t = lambda a: a.reshape(H * 2, 8, W * 2, 8, -1).swapaxes(1, 2).reshape(H * W * 4, 8, 8, -1); q = low.copy(); q[q[..., 3] == 0] = 0
     low = D.fewer(low, 962, keep={v.tobytes() for v, g in zip(t(q), t(D.GLOW)) if g.any()} if a.write else {v for v, n in Counter(v.tobytes() for v in t(q)).most_common(120)})
-    c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high)
+    c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high, 13)
     if a.png:
         im = D.picture(c, D.show((np.zeros_like(low),), a.png)); Image.fromarray(im).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1)
     if a.write:
