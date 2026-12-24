@@ -92,4 +92,6 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_SaltWardenSprites, 587
 	.2byte ResourceId_MaelisSprites, 588
 	.2byte ResourceId_VaelenSprites, 589
+	.2byte ResourceId_SaltmawSprites, 603
+	.2byte ResourceId_SaltLouseSprites, 604
 	.2byte 0, 0

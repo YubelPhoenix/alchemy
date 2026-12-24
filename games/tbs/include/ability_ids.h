@@ -187,7 +187,11 @@ enum AbilityId {
   // The unleashes of the weapons found in Nereth.
   ABILITY_UNDYING_GRUDGE = 0x242,
   ABILITY_WEIGHT_OF_GUILT = 0x243,
-  ABILITY_LAST = ABILITY_WEIGHT_OF_GUILT
+  ABILITY_THREAD_OF_LIFE = 0x244,
+  ABILITY_SALTMAW_BRINE_BREATH = 0x245, ///< its three, among the weapons' calls (turn.c)
+  ABILITY_SALTMAW_BEAR_DOWN = 0x246,
+  ABILITY_SALTMAW_SALT_OVER = 0x247,
+  ABILITY_LAST = ABILITY_SALTMAW_SALT_OVER
 };
 
 #endif

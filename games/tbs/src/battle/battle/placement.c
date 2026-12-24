@@ -114,6 +114,9 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   case ENEMY_ID_FIRST + ENEMY_ROW_ROYAL_SENTINEL:
     actor->scale = 0x14ccc;
     break;
+  case ENEMY_ID_FIRST + ENEMY_ROW_SALTMAW:
+    actor->scale = 0x18000;
+    break;
   case ENEMY_KILLER_APE:
     actor->scale = 0x19999;
     break;

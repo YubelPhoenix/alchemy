@@ -239,6 +239,7 @@ gArea_NameRules:
 	scene_name ThresholdStones, -1, 14927
 	@ Under Bleakwatch's name, so that nothing on the screen says where the hall is.
 	scene_name LaidTable, -1, 14766
+	scene_name SaltVein, -1, 15105
 	scene_name NorthroadCaerVarethIn10, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877
@@ -509,6 +510,7 @@ gScene_BattleBackgroundRules:
 	backdrop UmbralRiftBackdrop, UmbralFountain, UmbralMaze, UmbralBeacon, UmbralCrossbone, UmbralNexus, UmbralFractured, UmbralArchive, ForbiddenSanctum
 	backdrop UmbralThroneBackdrop, UmbralThrone
 	backdrop NerethSeaCaveBackdrop, SilentThreshold
+	backdrop NerethSaltBackdrop, SaltVein
 	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop

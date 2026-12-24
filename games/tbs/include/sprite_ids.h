@@ -988,6 +988,9 @@ enum {
   SPRITE_MIA_WITH_SWORD = 0x258, ///< her battle sprite while she holds a sword
   SPRITE_DARKSWORD_GARET = 0x259, ///< laid over his battle sprite
   SPRITE_DARKSWORD_MIA = 0x25a, ///< laid over SPRITE_MIA_WITH_SWORD
+  SPRITE_SALTMAW = 0x25d, ///< on the map, before its fight (0x25b and 0x25c are the battle sheets of it and the salt louse)
+  SPRITE_NERETH_EDDA = 0x25e, ///< Harbour Mercy, from Tilly's cellar
+  SPRITE_NERETH_NELL = 0x25f,
 };
 
 #endif

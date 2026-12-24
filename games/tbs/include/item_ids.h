@@ -51,6 +51,7 @@ enum ItemId {
   ITEM_STORM_GEAR = 0x60,
   ITEM_KIMONO = 0x61,
   ITEM_NINJA_GARB = 0x62,
+  ITEM_SALTWEAVE_COAT = 0x64, ///< Ashfall: the Salt-Vein Catacombs
   ITEM_CHINA_DRESS = 0x6a,
   ITEM_COCKTAIL_DRESS = 0x6c,
   ITEM_BLESSED_ROBE = 0x6d,

@@ -925,8 +925,17 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
     },
     // ?
     {0},
-    // ?
-    {0},
+    // Saltweave Coat (Ashfall), found in the Salt-Vein Catacombs
+    {
+        .price = 16000,
+        .type = ITEM_TYPE_ARMOR,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 64,
+        .secondaryBonus = 46,
+        .element = ELEMENT_NONE,
+        .effects = {{.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 40}, {.kind = EQUIP_EFFECT_ADD_HP_REGEN, .amount = 8}},
+    },
     // ?
     {0},
     // ?

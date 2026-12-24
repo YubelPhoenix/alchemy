@@ -128,5 +128,11 @@
 /* Varethia's steward and the Archon. Complete, but no scene calls them yet. */
 #define ENEMY_ROW_MAELIS 208
 #define ENEMY_ROW_VAELEN 209
-#define ENEMY_ROW_LAST ENEMY_ROW_VAELEN
+/* The Salt-Vein Catacombs. */
+#define ENEMY_ROW_SALTMAW 210
+#define ENEMY_ROW_SALT_LOUSE 211
+#define FORMATION_SALTMAW 447
+#define FORMATION_NERETH_SALT_LICE 448
+#define FORMATION_NERETH_SALT_LOUSE_LIGHTS 449
+#define ENEMY_ROW_LAST ENEMY_ROW_SALT_LOUSE
 #endif

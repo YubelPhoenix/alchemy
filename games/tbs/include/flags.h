@@ -3962,3 +3962,19 @@
 #define FLAG_CALE_HOME 0xc70
 /// Port Veylan sends Bleakwatch grain for salt, and Pell is back at his forge.
 #define FLAG_GRAIN_AGREED 0xc71
+/// The Salt-Vein Catacombs (salt_vein.inc). CAMP_WEST to LAST, in the order of sSaltWalls: melted, or for MIDDLE and EAST, the roof brought down.
+#define FLAG_SALT_ASKED 0xc72
+#define FLAG_SALT_ENTERED 0xc73
+#define FLAG_SALT_CAMP_WEST 0xc74
+#define FLAG_SALT_CAMP_EAST 0xc75
+#define FLAG_SALT_MIDDLE 0xc76
+#define FLAG_SALT_WEST 0xc77
+#define FLAG_SALT_EAST 0xc78
+#define FLAG_SALT_HALL 0xc79
+#define FLAG_SALT_LAST 0xc7a
+#define FLAG_SALT_PENDING 0xc7b
+#define FLAG_SALT_WON 0xc7c
+#define FLAG_SALT_NOTE 0xc7d
+#define FLAG_SALT_TOLD 0xc7e
+#define FLAG_SALT_COAT 0xc7f
+#define FLAG_SALT_DISTAFF 0xc80

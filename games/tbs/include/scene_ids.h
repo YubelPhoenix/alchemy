@@ -684,4 +684,5 @@ extern char SceneId_MirehavenRooms;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;
+extern char SceneId_SaltVein;
 #endif

@@ -93,3 +93,13 @@ Monster_MaelisSprites:
 	.global Monster_VaelenSprites
 Monster_VaelenSprites:
 	.incbin "games/tbs/src/graphics/monster/vaelen.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SaltmawSprites
+Monster_SaltmawSprites:
+	.incbin "games/tbs/src/graphics/monster/saltmaw.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SaltLouseSprites
+Monster_SaltLouseSprites:
+	.incbin "games/tbs/src/graphics/monster/salt_louse.frames.lz"

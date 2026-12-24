@@ -27,7 +27,7 @@ def test_village_can_be_walked():
 def test_rooms_can_be_walked():
     g = grid('fab_mirehaven_rooms'); who = people('sMireRoomActors'); met = set()
     for n, x, z in spots('sMireRoomEntrances'):
-        seen = reach(g, (x, z)); assert g[z][x] == 0 and {g[b][a] for a, b in seen if g[b][a]} == {n}, n
+        seen = reach(g, (x, z)); assert g[z][x] == 0 and {g[b][a] for a, b in seen if g[b][a]} == ({2, 6} if n in (2, 6) else {n}), n        # 6: the hole in Tilly's floor
         met |= {s for s, a, b in who if beside(seen, a, b) and g[b][a] == 0}
     assert len(who) == 5 and met == {s for s, *_ in who}
 

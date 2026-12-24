@@ -813,6 +813,15 @@ Resource_DirectoryTable:
 	resource Field_FabLaidTable_TilesB, Field_FabLaidTable_TilesB
 	resource Field_FabLaidTable_TilesC, Field_FabLaidTable_TilesC
 	resource Field_FabLaidTable_TilesD, Field_FabLaidTable_TilesD
+	resource Field_FabSaltVein, Field_FabSaltVein
+	resource Field_FabSaltVein_Palette, Field_FabSaltVein_Palette
+	resource Field_FabSaltVein_TilesA, Field_FabSaltVein_TilesA
+	resource Field_FabSaltVein_TilesB, Field_FabSaltVein_TilesB
+	resource Field_FabSaltVein_TilesC, Field_FabSaltVein_TilesC
+	resource Field_FabSaltVein_TilesD, Field_FabSaltVein_TilesD
+	resource SaltmawSprites, Monster_SaltmawSprites
+	resource SaltLouseSprites, Monster_SaltLouseSprites
+	resource NerethSaltBackdrop, Battle_NerethSaltBackdrop
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

@@ -37,3 +37,9 @@ Battle_NerethSeaCaveBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_sea_cave.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_sea_cave.bitmap.d7"
 	.balign 4, 0
+@ and the salt mine under Mirehaven (salt_backdrop.py).
+	.global Battle_NerethSaltBackdrop
+Battle_NerethSaltBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_salt.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_salt.bitmap.d7"
+	.balign 4, 0

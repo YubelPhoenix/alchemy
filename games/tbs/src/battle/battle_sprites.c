@@ -1292,5 +1292,19 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 5,
         .defeatSound = 4,
     },
+    // Enemy id 218: Saltmaw. The Lost Age's sea beast, blind and under a crust of salt (creatures/brine.py).
+    {
+        .animation = 603,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 2,
+        .effectHeight = 60,
+    },
+    // Enemy id 219: Salt Louse. The Lost Age's crawler, the same way.
+    {
+        .animation = 604,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

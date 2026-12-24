@@ -1916,6 +1916,21 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},
     },
+    [FORMATION_SALTMAW] = {
+        .memberIds = {ENEMY_ROW_SALTMAW},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    [FORMATION_NERETH_SALT_LICE] = {
+        .memberIds = {ENEMY_ROW_SALT_LOUSE},
+        .minimumCounts = {2},
+        .maximumCounts = {4},
+    },
+    [FORMATION_NERETH_SALT_LOUSE_LIGHTS] = {
+        .memberIds = {ENEMY_ROW_SALT_LOUSE, ENEMY_ROW_NERETH_LAMP_JELLY},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {2, 2},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

@@ -1111,5 +1111,9 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_WISH, // My Chosen Few, as Wish
     BATTLE_ANIM_UNDYING_GRUDGE, // Undying Grudge
     BATTLE_ANIM_WEIGHT_OF_GUILT, // Weight of Guilt
+    BATTLE_ANIM_WEIGHT_OF_GUILT, // Thread of Life
+    BATTLE_ANIM_DOUSE | (2 << ANIM_VARIANT_SHIFT), // Brine Breath, as Deluge
+    BATTLE_ANIM_BONE_CHARGE, // Bear Down, as Bone Charge
+    BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Salt Over, as Protect
 };
 // clang-format on

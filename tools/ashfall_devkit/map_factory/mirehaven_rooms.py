@@ -57,6 +57,7 @@ def store():
     return p
 
 
+HATCH = (5 * 16 + 2, 21 * 16)                              # the way down to the salt mine, in the middle of Tilly's floor
 # far enough apart that none is seen from another
 ROOMS = {'home': (home, 0, 18), 'nine': (nine, 20, 0), 'nan': (nan, 0, 0), 'store': (store, 22, 18)}
 
@@ -66,6 +67,15 @@ if __name__ == '__main__':
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
     p, _ = R.build(N, ROOMS, colour, (32, 30))
+    from weighhouse import Bench
+    from salt_vein import hatch
+    b = Bench(p); hole = hatch(); 
+    import numpy as np
+    px = hole[hole[..., 3] > 0][:, :3].astype(int)                          # no row is free here: the one of the house's own nearest to it
+    b.rows['hatch'] = min((r for r in b.taken if r not in (12, 13)), key=lambda r: np.abs(px[:, None] - p.colours[r, 1:16].astype(int)).sum(-1).min(1).sum())
+    b.put('hatch', hole, *HATCH)
+    for x in (HATCH[0] // 16, HATCH[0] // 16 + 1): p.event[HATCH[1] // 16, x] = 6
+    p.files = [p.files[0], *(b.S[k * 512:k * 512 + 512] for k in range(3)), p.files[4]]; p.colours = p.colours.astype(int) & 248
     if args.png:
         R.picture(p, args.png)
     if args.write:

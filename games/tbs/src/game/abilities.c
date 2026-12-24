@@ -4740,5 +4740,38 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 75,
     },
+    // Thread of Life (Ashfall): Clotho's Distaff calls Coatlicue, and what the
+    // blow takes goes to the party (target_exec.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MERCURY,
+        .range = 1,
+        .power = 60,
+    },
+    // Brine Breath. Saltmaw: over everyone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .range = 5,
+        .power = 130,
+    },
+    // Bear Down. Saltmaw: its weight, on one.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 1,
+        .power = 16,
+    },
+    // Salt Over. Saltmaw: its own defense.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_UP_2,
+        .range = 1,
+    },
 };
 // clang-format on

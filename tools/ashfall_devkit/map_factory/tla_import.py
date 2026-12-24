@@ -98,7 +98,8 @@ class Place:
     def write(self, folder, label, note, own_art=True, blend=None, anims=None, clip=()):
         out = MAPS / folder
         out.mkdir(exist_ok=True)
-        used = sorted({int(v) for a in self.art for v in a.ravel()})
+        spare = getattr(self, 'spare', {})                     # {(x, z) in the empty last quarter: metatile}, pictures a scene copies into place
+        used = sorted({int(v) for a in self.art for v in a.ravel()} | set(spare.values()))
         new = {v: i + 1 for i, v in enumerate(used)}      # square 0 is the empty one in our maps
         kinds = sorted({int(v) for v in self.shape.ravel()} | {0})
         kind = {v: i for i, v in enumerate(kinds)}
@@ -112,6 +113,8 @@ class Place:
         for z in range(self.event.shape[0]):
             for x in range(self.w):
                 g[z][x][1:] = [int(self.event[z, x]), kind[int(self.shape[z, x])]]
+        for (x, z), v in spare.items():
+            g[self.h + z][self.w + x][0] = new[v]
         assert rows <= 128 and cols <= 128, (rows, cols)
         (out / 'map.txt').write_text('grid:128x128\tat:0,0\tfill:0:ff:0\n' + ''.join(' '.join('%x:%x:%x' % tuple(c) for c in r) + '\n' for r in g))
         (out / 'metatiles.tsv').write_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16\n' + '\t'.join('0x%x' % v for v in self.outside()) + '\n' + ''.join('\t'.join('0x%x' % v for v in self.metatiles[m]) + '\n' for m in used))

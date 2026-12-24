@@ -11,6 +11,8 @@
 enum { MIRE_TILLY = ACTOR_FIRST_PLACED, MIRE_HOBB, MIRE_PELL, MIRE_GIRL, MIRE_BOY, MIRE_RAKER, MIRE_COUNTER };
 enum { MIRE_NAN = ACTOR_FIRST_PLACED, MIRE_LOW_HOUSE, MIRE_MOTHER, MIRE_OLD_WOMAN, MIRE_MAN };
 
+static void Salt_TalkTilly(void); /* salt_vein.inc */
+static void Salt_Hatch(void);
 static void Mire_TalkTilly(void) {
   Event_Start();
   Actor_FaceActor(MIRE_TILLY, ACTOR_PARTY_LEADER, 4);
@@ -18,8 +20,11 @@ static void Mire_TalkTilly(void) {
     Bleak_Say(MIRE_TILLY, MsgMireTillyNo);
     Stair_Say(ACTOR_PARTY_LEADER, MsgMireIsaacDidnt);
     Bleak_Say(MIRE_TILLY, MsgMireTillyMind);
-  } else if (GameFlag_Get(FLAG_MIRE_TILLY) && GameFlag_Get(FLAG_BLEAK_TOLD)) Bleak_Say(MIRE_TILLY, MsgAfterTilly);
-  else if (GameFlag_Get(FLAG_MIRE_TILLY)) Bleak_Say(MIRE_TILLY, MsgMireTillyFloor);
+  } else if (GameFlag_Get(FLAG_MIRE_TILLY)) {
+    /* Said once the square is over, and again when she has nothing else to say. */
+    if (GameFlag_Get(FLAG_BLEAK_TOLD) && (!GameFlag_Get(FLAG_SALT_ASKED) || GameFlag_Get(FLAG_SALT_TOLD))) Bleak_Say(MIRE_TILLY, MsgAfterTilly);
+    Salt_TalkTilly();
+  }
   else {
     Bleak_Say(MIRE_TILLY, MsgMireTillyNine);
     Stair_Say(ACTOR_PARTY_LEADER, MsgMireIsaacRight);
@@ -100,7 +105,7 @@ static const struct SceneEntrance sMireEntrances[] = {
 };
 static const struct SceneEntrance sMireRoomEntrances[] = {
     BLEAK_IN(2, 64, 424, FACING_NORTH), BLEAK_IN(3, 400, 136, FACING_NORTH), BLEAK_IN(4, 64, 136, FACING_NORTH),
-    BLEAK_IN(5, 432, 424, FACING_NORTH), {SCENE_TABLE_END},
+    BLEAK_IN(5, 432, 424, FACING_NORTH), BLEAK_IN(6, 104, 376, FACING_SOUTH), {SCENE_TABLE_END},
 };
 static const u32 sMireExits[] = {
     SCENE_EXITS(Mirehaven),
@@ -110,7 +115,7 @@ static const u32 sMireExits[] = {
 };
 static const u32 sMireRoomExits[] = {
     SCENE_EXITS(MirehavenRooms),
-    SCENE_EXIT(2, Mirehaven, 2), SCENE_EXIT(3, Mirehaven, 3), SCENE_EXIT(4, Mirehaven, 4), SCENE_EXIT(5, Mirehaven, 5),
+    SCENE_EXIT(2, Mirehaven, 2), SCENE_EXIT(3, Mirehaven, 3), SCENE_EXIT(4, Mirehaven, 4), SCENE_EXIT(5, Mirehaven, 5), SCENE_EXIT(6, SaltVein, 1),
     SCENE_EXITS_END,
 };
 /* Here once they are free. */
@@ -128,7 +133,7 @@ static const struct ActorTemplate sMireActors[] = {
 };
 static const struct ActorTemplate sMireRoomActors[] = {
     FREED(SPRITE_NERETH_NAN, 88, 104, FACING_SOUTH),
-    FREED(SPRITE_NERETH_LOW_HOUSE_WOMAN, 120, 360, FACING_EAST),
+    FREED(SPRITE_NERETH_LOW_HOUSE_WOMAN, 136, 376, FACING_EAST),
     FREED(SPRITE_NERETH_WEIGHED_MOTHER, 364, 92, FACING_SOUTH),
     FREED(SPRITE_NERETH_WEIGHED_OLD_WOMAN, 408, 104, FACING_WEST),
     FREED(SPRITE_NERETH_WEIGHED_MAN, 404, 378, FACING_EAST),
@@ -151,6 +156,7 @@ static const struct Trigger sMireTriggers[] = {
 };
 static const struct Trigger sMireRoomTriggers[] = {
     {TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2}, {TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3}, {TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4}, {TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5},
+    {TRIGGER_EXIT | EXIT_STYLE_STAIRS_DOWN, 6, IF_FLAG_SET(FLAG_SALT_ASKED), 6}, {TRIGGER_STEP, 6, FLAG_SALT_ASKED, EVENT(Salt_Hatch)},
     {TRIGGER_TALK, MIRE_NAN, CONDITION_ALWAYS, EVENT(Mire_TalkNan)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), MIRE_NAN, CONDITION_ALWAYS, MSGNO(MsgMireMindNan)},
     {TRIGGER_TALK, MIRE_LOW_HOUSE, CONDITION_ALWAYS, MSGNO(MsgMireLowHouse)},

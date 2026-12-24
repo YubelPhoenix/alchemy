@@ -892,5 +892,12 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_NERETH_LAMP_JELLIES, FORMATION_NERETH_WRECKER_LIGHTS, FORMATION_NERETH_LITTLE_DEATHS},
         .weights = {4, 4, 2},
     },
+    // 137: the Salt-Vein Catacombs.
+    {
+        .rate = 50,
+        .level = 28,
+        .enemies = {FORMATION_NERETH_SALT_LICE, FORMATION_NERETH_SALT_LOUSE_LIGHTS, FORMATION_NERETH_LITTLE_DEATHS},
+        .weights = {5, 3, 1},
+    },
 };
 // clang-format on
