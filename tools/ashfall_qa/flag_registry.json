@@ -2901,6 +2901,21 @@
    "name": "FLAG_TRENCH_TIARA",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcd9": {
+   "name": "FLAG_TRENCH_WELL_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcda": {
+   "name": "FLAG_TRENCH_TALIA_TELLS",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcdb": {
+   "name": "FLAG_TRENCH_OSK_TOLD",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

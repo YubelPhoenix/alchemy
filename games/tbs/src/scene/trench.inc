@@ -52,6 +52,9 @@ enum { TRENCH_STRUCK = 90, TRENCH_READS_ORDERS, TRENCH_GOES_UP, TRENCH_MEETS_MOT
 #define TRENCH_FROM_FIGHT 2
 #define MOTH_AT_RIVER_Z (55 * 16)
 #define TRENCH_LEAVES 70
+#define TRENCH_TO_WELL 71
+#define TRENCH_FROM_WELL 3
+#define ALDERWATCH_AT_WELL 90
 #define TRENCH_LAMP_FIRST 1 /* the lamp Osk stands by */
 enum { MOTH_RESTS, MOTH_FLIES, MOTH_BEATS, MOTH_LEAVES, MOTH_GONE };
 #define MOTH_SPEED 2
@@ -253,7 +256,18 @@ static void Trench_TakeOil(void) {
 static void Trench_MeetOsk(void) {
   Event_Start();
   Actor_FaceActor(TRENCH_OSK, ACTOR_PARTY_LEADER, 0);
-  if (GameFlag_Get(FLAG_TRENCH_OSK_MET)) Say(TRENCH_OSK, MsgTrenchOskWife);
+  if (GameFlag_Get(FLAG_TRENCH_OSK_TOLD)) Say(TRENCH_OSK, MsgOskHome);
+  else if (GameFlag_Get(FLAG_TRENCH_OSK_MET) && KnowAlderwatch()) {
+    Say(TRENCH_OSK, MsgTrenchOskWife);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, TRENCH_OSK, 10);
+    PartySay(ACTOR_PARTY_LEADER, MsgOskIsaac);
+    Event_WaitFrames(40);
+    Say(TRENCH_OSK, MsgOskAlive);
+    PartySay(ACTOR_PARTY_LEADER, MsgOskIsaacAll);
+    Event_WaitFrames(50);
+    Say(TRENCH_OSK, MsgOskDown);
+    GameFlag_Set(FLAG_TRENCH_OSK_TOLD);
+  } else if (GameFlag_Get(FLAG_TRENCH_OSK_MET)) Say(TRENCH_OSK, MsgTrenchOskWife);
   else {
     Say(TRENCH_OSK, MsgTrenchOsk);
     Actor_FaceActor(ACTOR_PARTY_LEADER, TRENCH_OSK, 10);
@@ -349,7 +363,11 @@ static void Trench_MothFalls(void) {
     Sound_PlaySong(SE_SPLASH_SMALL);
     FieldMessage_Show(MsgTrenchLetterGoes, 1);
     GameFlag_Set(FLAG_TRENCH_LETTER_SENT);
-    Event_WaitFrames(20);
+    Event_WaitFrames(50);
+    Event_End();
+    gSaveBlock.ashfallDayClock = 0; /* it is day there */
+    gFieldWork->stepTrigger = TRENCH_TO_WELL;
+    return;
   }
   Event_End();
 }
@@ -384,12 +402,13 @@ static void Trench_Initialize(void) {
 /* The view stops at the wall's end: the lamps' light stands beyond. */
 static const struct SceneEntrance sTrenchEntrances[] = {
     {1, CONDITION_ALWAYS, SQUARE(29) >> 16, 0, SQUARE(6) >> 16, FACING_SOUTH, 0, 0, 0, 704, 1024, 0},
-    {TRENCH_FROM_FIGHT, CONDITION_ALWAYS, SQUARE(20) >> 16, 0, SQUARE(54) >> 16, FACING_EAST, 0, 0, 0, 704, 1024, 0}, {SCENE_TABLE_END},
+    {TRENCH_FROM_FIGHT, CONDITION_ALWAYS, SQUARE(20) >> 16, 0, SQUARE(54) >> 16, FACING_EAST, 0, 0, 0, 704, 1024, 0},
+    {TRENCH_FROM_WELL, CONDITION_ALWAYS, SQUARE(20) >> 16, 0, SQUARE(54) >> 16, FACING_EAST, 0, 0, 0, 704, 1024, 0}, {SCENE_TABLE_END},
 };
-static const u32 sTrenchExits[] = {SCENE_EXITS(RiftScarTrench), SCENE_EXIT(1, DeepBerth, 10), SCENE_EXITS_END};
+static const u32 sTrenchExits[] = {SCENE_EXITS(RiftScarTrench), SCENE_EXIT(1, DeepBerth, 10), SCENE_EXIT(2, Alderwatch, ALDERWATCH_AT_WELL), SCENE_EXITS_END};
 static const struct ActorTemplate sTrenchActors[] = {
     {SPRITE_TRENCH_MOTH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(TRENCH_ROOST_X), 0, PIXELS(18 * 16), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_NERETH_OSK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, SQUARE(36), 0, SQUARE(16), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_NERETH_OSK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, SQUARE(37), 0, SQUARE(16), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {MERCURY_DJINNI, FLAG_DJINNI(DJINNI_TIDE), MOVEMENT_TYPE_STAND, SQUARE(7), 0, SQUARE(23), FACING_SOUTH, TALK_FACING_PARTY, 0}, {SCENE_TABLE_END},
 };
 #define LADDER(n) \
@@ -400,6 +419,6 @@ static const struct Trigger sTrenchTriggers[] = {LADDER(0), LADDER(1), LADDER(2)
     LOOK(46, MSGNO(MsgTrenchBoards)), {EXAMINE_TRIGGER(EXAMINE_SILENT), 47, CONDITION_ALWAYS, EVENT(Trench_TakeOil)},
     TALK(TRENCH_OSK, CONDITION_ALWAYS, EVENT(Trench_MeetOsk)), TALK(TRENCH_TIDE, CONDITION_ALWAYS, EVENT(Trench_TideJoins)),
     {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_TRENCH_TIARA, FIND_ITEM(ITEM_GLITTERING_TIARA)}, {TRIGGER_RAISED, TRENCH_READS_ORDERS, CONDITION_ALWAYS, EVENT(Trench_ReadOrders)},
-    {TRIGGER_RAISED, TRENCH_GOES_UP, CONDITION_ALWAYS, EVENT(Trench_GoUp)}, {TRIGGER_EXIT, TRENCH_LEAVES, CONDITION_ALWAYS, 1},
+    {TRIGGER_RAISED, TRENCH_GOES_UP, CONDITION_ALWAYS, EVENT(Trench_GoUp)}, {TRIGGER_EXIT, TRENCH_LEAVES, CONDITION_ALWAYS, 1}, {TRIGGER_EXIT, TRENCH_TO_WELL, CONDITION_ALWAYS, 2},
     {TRIGGER_RAISED, TRENCH_MEETS_MOTH, CONDITION_ALWAYS, EVENT(Trench_MeetMoth)}, {TRIGGER_RAISED, TRENCH_MOTH_FALLS, CONDITION_ALWAYS, EVENT(Trench_MothFalls)},
     {TRIGGER_RAISED, TRENCH_STRUCK, CONDITION_ALWAYS, EVENT(Trench_Struck)}, {TRIGGERS_END}};

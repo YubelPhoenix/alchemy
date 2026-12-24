@@ -198,3 +198,33 @@ static void Alderwatch_TalkSmith(s32 actor) {
 static void Alderwatch_TalkArmor(s32 actor) {
     Alderwatch_Merchant(actor, MsgAlderwatchArmorTalk, ALDERWATCH_ARMOR_STOCK);
 }
+
+/* Berit's letter comes up in the well, by day, with none of the party there (scene/trench.inc sends them here and takes them back). */
+#define ALDERWATCH_AT_WELL 90
+#define ALDERWATCH_TO_TRENCH 9
+#define ALDERWATCH_TO_TRENCH_STEP 71
+#define ALDERWATCH_BOTTLE 90
+enum { ALDERWATCH_WELL_KEEPER = ACTOR_FIRST_PLACED + 1, ALDERWATCH_BERITS_SISTER = ACTOR_FIRST_PLACED + 9 };
+static void Alderwatch_BottleComes(void) {
+    Event_Start();
+    GameFlag_Set(FLAG_TRENCH_WELL_SEEN);
+    Event_WaitFrames(70);
+    Sound_PlaySong(SE_SPLASH_SMALL);
+    Event_WaitFrames(40);
+    Alderwatch_Say(ALDERWATCH_WELL_KEEPER, MsgWellBottle);
+    Actor_SetSpeed(ALDERWATCH_BERITS_SISTER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ALDERWATCH_BERITS_SISTER, 232, 456);
+    Actor_FaceDirection(ALDERWATCH_BERITS_SISTER, FACING_EAST, 10);
+    Actor_FaceActor(ALDERWATCH_WELL_KEEPER, ALDERWATCH_BERITS_SISTER, 30);
+    Event_WaitFrames(50);
+    Alderwatch_Say(ALDERWATCH_BERITS_SISTER, MsgWellSister);
+    Event_WaitFrames(60);
+    Event_End();
+    gFieldWork->stepTrigger = ALDERWATCH_TO_TRENCH_STEP;
+}
+static void Alderwatch_WellTask(void) {
+    struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+    if (leader != NULL) leader->spriteStorageKind = 0; /* nobody of the party is here */
+    if (GameFlag_Get(FLAG_TRENCH_WELL_SEEN) || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || gFieldWork->raisedTrigger) return;
+    gFieldWork->raisedTrigger = ALDERWATCH_BOTTLE;
+}

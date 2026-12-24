@@ -13,6 +13,7 @@
 #include "unit/game/game.h"
 #include "unit/field/field.h"
 #include "songs.h"
+#include "task.h"
 #include "text/msg_ids.h"
 #include "unit/overworld/overworld.h"
 #include "unit/overworld/event_commands.h"
@@ -47,6 +48,10 @@ s32 Alderwatch_Initialize(void) {
     if (gSaveBlock.sceneId == (s32)&SceneId_Alderwatch) {
         Alderwatch_SettleKeptPosition();
         Alderwatch_ResolveAjaReturn();
+        if (gSaveBlock.entrance == ALDERWATCH_AT_WELL && GameFlag_Get(FLAG_TRENCH_LETTER_SENT) && !GameFlag_Get(FLAG_TRENCH_WELL_SEEN)) {
+            Actor_SetPosition(ALDERWATCH_BERITS_SISTER, PIXELS(232), PIXELS(424));
+            Task_Add(Alderwatch_WellTask, TASK_PASS_FRAME - 10);
+        }
         if (!GameFlag_Get(FLAG_ALDERWATCH_SIGN_HUNG)) Actor_SetPosition(ACTOR_FIRST_PLACED + 11, PIXELS(-64), PIXELS(-64));
     }
     return 0;

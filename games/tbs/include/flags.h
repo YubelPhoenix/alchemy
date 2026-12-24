@@ -4073,3 +4073,6 @@
 #define FLAG_TRENCH_MOTH_WON 0xcd6 ///< the Lamp Moth has fallen into the crack
 #define FLAG_TRENCH_LETTER_SENT 0xcd7 ///< Berit's letter is in the river
 #define FLAG_TRENCH_TIARA 0xcd8 ///< the chest between two walls of Alderwatch
+#define FLAG_TRENCH_WELL_SEEN 0xcd9 ///< the bottle has come up in Alderwatch
+#define FLAG_TRENCH_TALIA_TELLS 0xcda ///< Talia has read the order and broken with the Compact
+#define FLAG_TRENCH_OSK_TOLD 0xcdb ///< Osk knows that his wife is alive

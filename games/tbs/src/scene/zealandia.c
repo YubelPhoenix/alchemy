@@ -93,7 +93,24 @@ static void Berth_TalkBerit(void) {
 }
 static void Ship_TalkTalia(void) {
   Event_Start();
-  if (GameFlag_Get(FLAG_BERTH_TALIA_TOLD)) Say(SHIP_TALIA, MsgBerthTaliaNotNow);
+  if (GameFlag_Get(FLAG_TRENCH_TALIA_TELLS)) Say(SHIP_TALIA, MsgTaliaAfter);
+  else if (GameFlag_Get(FLAG_TRENCH_MOTH_WON) && GameFlag_Get(FLAG_TRENCH_ORDERS)) {
+    PartySay(ACTOR_PARTY_LEADER, MsgTaliaOrder);
+    Actor_FaceActor(SHIP_TALIA, ACTOR_PARTY_LEADER, 20);
+    Event_WaitFrames(70);
+    Say(SHIP_TALIA, MsgTaliaEmptyHill);
+    if (KnowAlderwatch()) PartySay(ACTOR_PARTY_LEADER, MsgTaliaIsaacAlive);
+    Event_WaitFrames(40);
+    Actor_FaceDirection(SHIP_TALIA, FACING_WEST, 20);
+    Say(SHIP_TALIA, MsgTaliaPaid);
+    PartySay(ACTOR_MIA, MsgTaliaMia);
+    Event_WaitFrames(30);
+    Actor_FaceActor(SHIP_TALIA, ACTOR_PARTY_LEADER, 20);
+    Say(SHIP_TALIA, MsgTaliaTell);
+    GameFlag_Set(FLAG_TRENCH_TALIA_TELLS);
+    GameFlag_Set(FLAG_BERTH_TALIA_MET);
+    if (KnowAlderwatch()) GameFlag_Set(FLAG_BERTH_TALIA_TOLD);
+  } else if (GameFlag_Get(FLAG_BERTH_TALIA_TOLD)) Say(SHIP_TALIA, MsgBerthTaliaNotNow);
   else if (!GameFlag_Get(FLAG_BERTH_TALIA_MET)) {
     Say(SHIP_TALIA, MsgBerthTalia); /* she does not look up */
     PartySay(ACTOR_PARTY_LEADER, MsgBerthTaliaIsaac);

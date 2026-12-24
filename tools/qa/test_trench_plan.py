@@ -78,3 +78,15 @@ def test_tide_the_chest_and_the_monsters():
     s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text(); r = (ROOT / 'games/tbs/src/overworld/encounter_rules.s').read_text()
     assert 'Djinn_JoinParty(TRENCH_TIDE, ELEMENT_MERCURY, DJINNI_INDEX(DJINNI_TIDE))' in s and grid()[58][33] == 100 and 'treasure_spot 33, 58, 100' in (MAP / 'map.s').read_text()
     assert 'encounter_rule RiftScarTrench, -1, -1, 1, 139' in r and 'sMoth.state == MOTH_RESTS || sMoth.state == MOTH_GONE' in s      # none while a lamp is burning, or it would be wasted
+
+
+def test_the_letter_comes_up_in_alderwatch_and_everybody_comes_back():
+    """The cutaway only runs from the river, once, and always returns; whoever visits Alderwatch on foot never meets it."""
+    s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text(); a = (ROOT / 'games/tbs/src/scene/alderwatch.c').read_text(); v = (ROOT / 'games/tbs/src/scene/alderwatch_services.inc').read_text(); w = (ROOT / 'games/tbs/src/scene/alderwatch_scene_tables.inc').read_text()
+    assert 'SCENE_EXIT(2, Alderwatch, ALDERWATCH_AT_WELL)' in s and 'SCENE_EXIT(ALDERWATCH_TO_TRENCH, RiftScarTrench, 3)' in w and '{TRENCH_FROM_WELL, CONDITION_ALWAYS' in s and '#define TRENCH_FROM_WELL 3' in s
+    assert 'gSaveBlock.entrance == ALDERWATCH_AT_WELL && GameFlag_Get(FLAG_TRENCH_LETTER_SENT) && !GameFlag_Get(FLAG_TRENCH_WELL_SEEN)' in a and 'GameFlag_Set(FLAG_TRENCH_WELL_SEEN)' in v
+
+
+def test_nobody_says_alderwatch_lives_who_has_not_been_there():
+    s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text(); z = (ROOT / 'games/tbs/src/scene/zealandia.c').read_text()
+    assert 'GameFlag_Get(FLAG_TRENCH_OSK_MET) && KnowAlderwatch()' in s and 'if (KnowAlderwatch()) PartySay(ACTOR_PARTY_LEADER, MsgTaliaIsaacAlive);' in z
