@@ -4010,3 +4010,7 @@
 #define FLAG_OSSUARY_MARK_HAND 0xc9c
 #define FLAG_OSSUARY_MARK_BARE 0xc9d
 #define FLAG_OSSUARY_MARK_KEY 0xc9e
+/// The Survey Cavern's rebuilt first caves: the winch has let the pool down; each has been entered since they were rebuilt.
+#define FLAG_SURVEY_POOL_LOW 0xc9f
+#define FLAG_SURVEY_POOL_SEEN 0xca0
+#define FLAG_SURVEY_CAMP_SEEN 0xca1

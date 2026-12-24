@@ -18,8 +18,8 @@ extern char SceneId_SurveyCavernSanctuary;
 enum { SURVEY_PORT_SOUTH = 1, SURVEY_PORT_NORTH = 2, SURVEY_VICTORY_ENTRANCE = 3 };
 
 static const struct SceneEntrance sSurveyCavernEntranceEntrances[] = {
-    { 1, CONDITION_ALWAYS, 152, 0, 328, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-    { 2, CONDITION_ALWAYS, 200, 0, 104, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { 1, CONDITION_ALWAYS, 760, 0, 568, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { 2, CONDITION_ALWAYS, 840, 0, 168, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
     { SCENE_TABLE_END },
 };
 static const u32 sSurveyCavernEntranceExits[] = {
@@ -35,8 +35,8 @@ static const struct Trigger sSurveyCavernEntrancePortTriggers[] = {
 };
 
 static const struct SceneEntrance sSurveyCavernFloodedEntrances[] = {
-    { 1, CONDITION_ALWAYS, 360, 0, 472, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-    { 2, CONDITION_ALWAYS, 344, 0, 88, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { 1, CONDITION_ALWAYS, 264, 0, 568, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { 2, CONDITION_ALWAYS, 360, 0, 168, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
     { SCENE_TABLE_END },
 };
 static const u32 sSurveyCavernFloodedExits[] = {
@@ -107,7 +107,7 @@ static const struct Trigger sSurveyCavernSanctuaryPortTriggers[] = {
  * walkable tile on an arbitrary incorrectly dispatched map. No exit header
  * means Scene_TakeExit leaves the destination untouched. */
 static const struct SceneEntrance sSurveyCavernFallbackEntrance[] = {
-    { 1, CONDITION_ALWAYS, 152, 0, 328, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { 1, CONDITION_ALWAYS, 760, 0, 568, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
     { SCENE_TABLE_END },
 };
 static const u32 sSurveyCavernFallbackExits[] = { SCENE_EXITS_END };

@@ -2646,6 +2646,21 @@
    "name": "FLAG_OSSUARY_MARK_KEY",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc9f": {
+   "name": "FLAG_SURVEY_POOL_LOW",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xca0": {
+   "name": "FLAG_SURVEY_POOL_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xca1": {
+   "name": "FLAG_SURVEY_CAMP_SEEN",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

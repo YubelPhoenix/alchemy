@@ -30,8 +30,8 @@ class FloodCache(unittest.TestCase):
     def test_reward_only_after_local_reveal_and_successful_add(self):
         c=self.source
         self.assertIn('PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS)',c)
-        self.assertIn('leader->x.part.pixel >= 400 && leader->x.part.pixel <= 456',c)
-        self.assertIn('leader->z.part.pixel >= 224 && leader->z.part.pixel <= 272',c)
+        self.assertIn('leader->x.part.pixel >= 392 && leader->x.part.pixel <= 480',c)
+        self.assertIn('leader->z.part.pixel >= 232 && leader->z.part.pixel <= 304',c)
         f=c[c.index('static void SurveyFlooded_SearchCrate'):c.index('static const struct ActorTemplate sSurveyFloodedActors')]
         names=['GameFlag_Get(FLAG_SURVEY_FLOOD_CACHE_TAKEN)', '!GameFlag_Get(FLAG_SURVEY_FLOOD_LATCH_REVEALED)', 'PartyInventory_Add(ITEM_VIAL) == -1', 'GameFlag_Set(FLAG_SURVEY_FLOOD_CACHE_TAKEN)']
         offsets=[f.index(n) for n in names];self.assertEqual(offsets,sorted(offsets))

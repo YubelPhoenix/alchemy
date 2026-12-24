@@ -7,6 +7,11 @@
 	.set import.Sound_PlaySong, 1
 	.set import.Event_WaitFrames, 1
 	.set import.MapGrid_CopyMetatileCellsRect, 1
+	.set import.MapGrid_CopyCellAttributeRect, 1
+	.set import.Actor_SetPosition, 1
+	.set import.Actor_FaceDirection, 1
+	.set import.MapGrid_CenterOnFollowedPoint, 1
+	.set import.WaitFrames, 1
 	.set import.GameFlag_Clear, 1
 	.set import.Event_SetAfterBattleDestination, 1
 	.set import.Event_SetDefeatDestination, 1

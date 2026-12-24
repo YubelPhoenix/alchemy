@@ -840,6 +840,12 @@ Resource_DirectoryTable:
 	resource Field_FabOssuary_TilesB, Field_FabOssuary_TilesB
 	resource Field_FabOssuary_TilesC, Field_FabOssuary_TilesC
 	resource Field_FabOssuary_TilesD, Field_FabOssuary_TilesD
+	resource Field_FabSurvey, Field_FabSurvey
+	resource Field_FabSurvey_Palette, Field_FabSurvey_Palette
+	resource Field_FabSurvey_TilesA, Field_FabSurvey_TilesA
+	resource Field_FabSurvey_TilesB, Field_FabSurvey_TilesB
+	resource Field_FabSurvey_TilesC, Field_FabSurvey_TilesC
+	resource Field_FabSurvey_TilesD, Field_FabSurvey_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

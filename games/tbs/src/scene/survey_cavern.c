@@ -41,11 +41,17 @@ static void SurveyEntrance_ReadNotice(void) {
 }
 static const struct ActorTemplate sSurveyEntranceActors[] = {
   { SPRITE_SIGNPOST, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-    PIXELS(120), 0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    PIXELS(728), 0, PIXELS(408), FACING_SOUTH, TALK_FACING_KEEP, 0 },
   { SPRITE_MINE_CART, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-    PIXELS(88), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0 },
+    PIXELS(696), 0, PIXELS(328), FACING_EAST, TALK_FACING_KEEP, 0 },
   { SPRITE_CRATES, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-    PIXELS(120), 0, PIXELS(168), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    PIXELS(904), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SPRITE_CRATES, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(920), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SPRITE_CRATE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(712), 0, PIXELS(360), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SPRITE_CRATE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(888), 0, PIXELS(392), FACING_SOUTH, TALK_FACING_KEEP, 0 },
   { SCENE_TABLE_END },
 };
 static const struct Trigger sSurveyEntranceTriggers[] = {
@@ -57,12 +63,13 @@ static const struct Trigger sSurveyEntranceTriggers[] = {
 /* Flooded chamber: a lost emergency supply crate lies off the main route.
  * Reveal exposes its buried latch only when cast beside the crate. Neither
  * discovery nor collection is needed to reach the excavation or sanctuary. */
-enum { SURVEY_FLOOD_SIGN = ACTOR_FIRST_PLACED, SURVEY_FLOOD_CRATE };
+enum { SURVEY_FLOOD_SIGN = ACTOR_FIRST_PLACED, SURVEY_FLOOD_CRATE, SURVEY_POOL_SIGN, SURVEY_POOL_WINCH, SURVEY_SHELF_WINCH };
+#include "survey_pool.inc"
 static void SurveyFlooded_RevealLatch(void) {
   struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
   if (!leader || GameFlag_Get(FLAG_SURVEY_FLOOD_CACHE_TAKEN)) return;
-  if (leader->x.part.pixel >= 400 && leader->x.part.pixel <= 456 &&
-      leader->z.part.pixel >= 224 && leader->z.part.pixel <= 272)
+  if (leader->x.part.pixel >= 392 && leader->x.part.pixel <= 480 &&
+      leader->z.part.pixel >= 232 && leader->z.part.pixel <= 304)
     GameFlag_Set(FLAG_SURVEY_FLOOD_LATCH_REVEALED);
 }
 static void SurveyFlooded_SearchCrate(void) {
@@ -81,9 +88,15 @@ static void SurveyFlooded_SearchCrate(void) {
 }
 static const struct ActorTemplate sSurveyFloodedActors[] = {
   { SPRITE_SIGNPOST, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-    PIXELS(392), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    PIXELS(424), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
   { SPRITE_CRATE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-    PIXELS(440), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    PIXELS(456), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SPRITE_SIGNPOST, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(312), 0, PIXELS(472), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SPRITE_MINE_WINCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(264), 0, PIXELS(456), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SPRITE_MINE_WINCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(72), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0 },
   { SCENE_TABLE_END },
 };
 static const struct Trigger sSurveyFloodedTriggers[] = {
@@ -91,6 +104,10 @@ static const struct Trigger sSurveyFloodedTriggers[] = {
   { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
   { TRIGGER_TALK, SURVEY_FLOOD_SIGN, CONDITION_ALWAYS, MSGNO(MsgSurveyFloodCacheSign) },
   { TRIGGER_TALK, SURVEY_FLOOD_CRATE, CONDITION_ALWAYS, EVENT(SurveyFlooded_SearchCrate) },
+  { TRIGGER_TALK, SURVEY_POOL_SIGN, CONDITION_ALWAYS, MSGNO(MsgSurveyPoolSign) },
+  { TRIGGER_TALK, SURVEY_POOL_WINCH, CONDITION_ALWAYS, EVENT(SurveyPool_Turn) },
+  { TRIGGER_TALK, SURVEY_SHELF_WINCH, CONDITION_ALWAYS, EVENT(SurveyPool_Turn) },
+  { EXAMINE_TRIGGER(EXAMINE_SILENT), 51, CONDITION_ALWAYS, EVENT(SurveyPool_LookUp) },
   { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, CONDITION_ALWAYS, EVENT(SurveyFlooded_RevealLatch) },
   { TRIGGERS_END },
 };
@@ -229,6 +246,7 @@ const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }
 s32 SurveyCavern_Initialize(void) {
   gSaveBlock.retreatScene = (s32)&SceneId_KalayTunnelEntrance;
   gSaveBlock.retreatEntrance = KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_NORTH;
+  if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernEntrance || gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernFlooded) SurveyPool_Arrive();
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernExcavation) SurveyExcavation_Init();
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernAncient) SurveyAncient_AlcoveReturn();
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernSanctuary) SurveyGolem_Initialize(&sSurveyGolem);
