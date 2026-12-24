@@ -11,7 +11,10 @@ def test_heart_has_a_left_side():
     assert len(sheet(558)) == 44 and 'HEART_LEFT_SIDE_FRAMES + (u32)frame / 3 - 1' in (R/'field/field/sprite_draw.c').read_text()
 def test_the_shape_is_her_shape():
     a, b = sheet(490), sheet(560); assert set(np.unique(a)) == {0, 1} and ((a > 0) == (b > 0)).all()
-def test_she_is_seen_only_at_the_crack():
-    assert [p.name for p in sorted(SC.glob('*.c')) if 'SPRITE_MYSTERY_SEEN' in p.read_text()] == ['tunnel_ruins.c']
+def test_heart_and_she_are_seen_in_colour():
+    # the author, 24 December 2026: "yes have them in color"
+    for p in [*SC.glob('*.c'), *SC.glob('*.inc')]:
+        t = p.read_text(); assert 'SPRITE_MYSTERY_LEADER,' not in t, p.name
+        for l in t.split('\n'): assert not ('SPRITE_COLOR_BLACK' in l and ('HEART' in l or 'MYSTERY' in l)), (p.name, l)
 def test_atropos_is_menardi_recoloured():
     assert ((sheet(561) > 0) == (sheet('033')[:33] > 0)).all() and 'SPRITE_MENARDI_ATROPOS, FLAG_DARK_ATROPOS_BEATEN' in (SC/'editor_exporttrial_tables.h').read_text()

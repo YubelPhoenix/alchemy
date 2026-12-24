@@ -29,13 +29,13 @@ u32 gWorldMap_GraphicsResources[3][6] = {
         (u32)&ResourceId_WorldMapTilesI,
         (u32)&ResourceId_WorldMapTilesJ,
     },
-    // The lower world: the first look's tiles under its own light.
+    // The lower world: the first look's ground, its own hills and trees, its own light.
     {
         (u32)&ResourceId_WorldMapPaletteLower,
         (u32)&ResourceId_WorldMapTilesA,
         (u32)&ResourceId_WorldMapTilesB,
-        (u32)&ResourceId_WorldMapTilesC,
-        (u32)&ResourceId_WorldMapTilesD,
+        (u32)&ResourceId_WorldMapTilesLowerC,
+        (u32)&ResourceId_WorldMapTilesLowerD,
         (u32)&ResourceId_WorldMapTilesE,
     },
 };

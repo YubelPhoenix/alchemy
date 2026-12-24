@@ -202,16 +202,22 @@ static void Lalivero_TalkToTorch(void) {
 // remain reserved for legacy saves. These actors are event-local only.
 static struct ActorTemplate sLaliveroCaptainActors[] = {
     { ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(264), 0, PIXELS(432), FACING_WEST, TALK_FACING_KEEP, 0 },
+      PIXELS(286), 0, PIXELS(445), FACING_WEST, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+      PIXELS(262), 0, PIXELS(445), FACING_WEST, TALK_FACING_KEEP, 0 },
     { ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(208), 0, PIXELS(440), FACING_NORTH, TALK_FACING_KEEP, 0 },
+      PIXELS(238), 0, PIXELS(445), FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(240), 0, PIXELS(400), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+      PIXELS(230), 0, PIXELS(402), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-      PIXELS(264), 0, PIXELS(408), FACING_WEST, TALK_FACING_KEEP, 0 },
+      PIXELS(256), 0, PIXELS(402), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
+// The gateway is five squares wide and the map ends below it: Aja to the west,
+// the captain on the road, his men behind him, the party to the east (author,
+// 24 December 2026: all eight stood on top of each other, and he died inside
+// the wall). The words are untouched.
 static void Lalivero_WitnessAjaExecution(void) {
   struct Actor *captain;
   s32 i;
@@ -219,7 +225,12 @@ static void Lalivero_WitnessAjaExecution(void) {
       GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) ||
       !Actor_GetById(ACTOR_WEYARD_AJA) || !Actor_GetById(ACTOR_WEYARD_CAPTAIN)) return;
   Event_Start();
-  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(248), PIXELS(424));
+  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(278), PIXELS(424));
+  Actor_SetPosition(ACTOR_WEYARD_AJA, PIXELS(208), PIXELS(424));
+  Actor_SetPosition(ACTOR_WEYARD_CAPTAIN, PIXELS(240), PIXELS(424));
+  Actor_SetPosition(ACTOR_WEST_SOLDIER, PIXELS(206), PIXELS(388));
+  Actor_SetPosition(ACTOR_EAST_SOLDIER, PIXELS(284), PIXELS(386));
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
   Event_SpawnActorTemplates(sLaliveroCaptainActors, ACTOR_AJA_GUARD_WEST);
   for (i = 1; i < 4; ++i) {
     if (gFieldWork->tables[i] == sLaliveroCaptainActors) {
@@ -229,7 +240,7 @@ static void Lalivero_WitnessAjaExecution(void) {
   }
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  FieldCamera_MoveWithinMapBounds(PIXELS(232), -1, PIXELS(424), 1);
+  FieldCamera_MoveWithinMapBounds(PIXELS(248), -1, PIXELS(424), 1);
   FieldCamera_WaitForArrival();
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
   Actor_FaceActor(ACTOR_WEYARD_CAPTAIN, ACTOR_WEYARD_AJA, 0);
@@ -276,51 +287,80 @@ static void Lalivero_WitnessAjaExecution(void) {
   Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN | SPEAKER_WINDOW_ABOVE, 0);
   Event_SetMessageId(MsgWeyardCaptainDifficulty);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
-  // Short forward strike and the existing wounded-soldier presentation.
-  Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(2), PIXELS(1));
-  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 208, 416);
+  // He turns his back on her to go to his men. She steps in, strikes once, and
+  // steps away; he staggers a pace and goes down on the road.
+  Actor_FaceActor(ACTOR_WEYARD_CAPTAIN, ACTOR_AJA_GUARD_EAST, 16);
+  Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(4), PIXELS(2));
+  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 226, 424);
   Event_PlaySong(SE_HEAVY_IMPACT);
   captain = Actor_GetById(ACTOR_WEYARD_CAPTAIN);
+  for (i = 0; i < 3; ++i) {
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_CAPTAIN, SPRITE_COLOR_WHITE);
+    Event_WaitFrames(3);
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_CAPTAIN, SPRITE_COLOR_NORMAL);
+    Event_WaitFrames(3);
+  }
+  Actor_SetSpeed(ACTOR_WEYARD_CAPTAIN, PIXELS(1) / 2, PIXELS(1) / 4);
+  Actor_WalkToAndWait(ACTOR_WEYARD_CAPTAIN, 244, 424);
+  Event_WaitFrames(16);
   captain->collisionFlags = 0;
   captain->priorityFlags |= ACTOR_PRIORITY_UNDERFOOT;
   captain->sprite->flags = 0;
   captain->sprite->rotation = FACING_NORTH;
-  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 216, 416);
-  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_AJA, 0);
-  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_LEADER_STRIDE);
-  Event_WaitFrames(12);
-  Actor_WalkToAndWait(ACTOR_AJA_GUARD_WEST, 232, 408);
-  Actor_WalkToAndWait(ACTOR_AJA_GUARD_EAST, 232, 432);
+  Event_PlaySong(SE_LANDING_THUD);
+  Actor_SetSpeed(ACTOR_WEYARD_AJA, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 208, 424);
+  Actor_FaceDirection(ACTOR_WEYARD_AJA, FACING_EAST, 0);
+  Actor_ShowEmote(ACTOR_AJA_GUARD_WEST, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+  Actor_ShowEmote(ACTOR_AJA_GUARD_EAST, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+  Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
+  // Isaac goes for her; the soldiers get in his way.
+  Actor_WalkTo(ACTOR_AJA_GUARD_EAST, 264, 410);
+  Actor_WalkTo(ACTOR_AJA_GUARD_WEST, 236, 402);
+  Actor_WaitForMoveById(ACTOR_AJA_GUARD_EAST);
+  Actor_WaitForMoveById(ACTOR_AJA_GUARD_WEST);
+  Actor_WalkToAndWait(ACTOR_AJA_GUARD_EAST, 262, 422);
   Actor_FaceActor(ACTOR_AJA_GUARD_WEST, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_AJA_GUARD_EAST, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_GARET, ACTOR_AJA_GUARD_EAST, 0);
   Event_SetMessageId(MsgWeyardCaptainGaret);
   Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   Event_SetMessageId(MsgWeyardCaptainSoldier);
-  Event_ShowMessageAndWait(ACTOR_AJA_GUARD_WEST | SPEAKER_WINDOW_ABOVE, 0);
-  Actor_WalkToAndWait(ACTOR_MIA, 208, 432);
+  Event_ShowMessageAndWait(ACTOR_AJA_GUARD_EAST | SPEAKER_WINDOW_ABOVE, 0);
+  Actor_WalkToAndWait(ACTOR_MIA, 234, 440);
   Actor_FaceActor(ACTOR_MIA, ACTOR_WEYARD_CAPTAIN, 0);
   Event_SetMessageId(MsgWeyardCaptainMia);
   Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
-  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
-  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 248, 440);
-  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 192, 440);
-  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 192, 432);
+  // The soldier steps back out of Isaac's way.
+  Actor_WalkToAndWait(ACTOR_AJA_GUARD_EAST, 264, 400);
+  Actor_FaceActor(ACTOR_AJA_GUARD_EAST, ACTOR_WEYARD_CAPTAIN, 0);
+  Actor_FaceActor(ACTOR_AJA_GUARD_WEST, ACTOR_WEYARD_CAPTAIN, 0);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 258, 424);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_CAPTAIN, 0);
   Event_SetMessageId(MsgWeyardCaptainLast);
   Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN | SPEAKER_WINDOW_ABOVE, 0);
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardCaptainChoice);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA | SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT, 0);
-  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 216, 424);
-  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 104, 424);
+  // Round the end of the wall and away west, under the open sky.
+  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 208, 442);
+  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 112, 442);
+  Event_WaitFrames(30);
+  Event_FinishScreenTransition();
+  Event_WaitTransitionFrames();
   Actor_SetPosition(ACTOR_WEYARD_AJA, PIXELS(-64), PIXELS(-64));
   Actor_SetPosition(ACTOR_WEYARD_CAPTAIN, PIXELS(-64), PIXELS(-64));
   Actor_ReleaseById(ACTOR_GARET);
+  Actor_ReleaseById(ACTOR_IVAN);
   Actor_ReleaseById(ACTOR_MIA);
   Actor_ReleaseById(ACTOR_AJA_GUARD_WEST);
   Actor_ReleaseById(ACTOR_AJA_GUARD_EAST);
+  Actor_SetPosition(ACTOR_WEST_SOLDIER, PIXELS(216), PIXELS(376));
+  Actor_SetPosition(ACTOR_EAST_SOLDIER, PIXELS(280), PIXELS(376));
   Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(248), PIXELS(424));
-  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 0);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
   GameFlag_Set(FLAG_WEYARD_AJA_EXECUTION_WITNESSED);
   Event_End();
 }
@@ -2342,8 +2382,8 @@ s32 Lalivero_Initialize(void) {
   if (!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
       GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN) &&
       !GameFlag_Get(FLAG_WEYARD_AJA_EXECUTION_WITNESSED)) {
-    Actor_SetPosition(ACTOR_WEYARD_AJA, PIXELS(216), PIXELS(416));
-    Actor_SetPosition(ACTOR_WEYARD_CAPTAIN, PIXELS(200), PIXELS(416));
+    Actor_SetPosition(ACTOR_WEYARD_AJA, PIXELS(208), PIXELS(424));
+    Actor_SetPosition(ACTOR_WEYARD_CAPTAIN, PIXELS(224), PIXELS(424));
     if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
         (gSaveBlock.entrance == LALIVERO_FROM_WORLD_MAP_EAST ||
          gSaveBlock.entrance == LALIVERO_FROM_WORLD_MAP_WEST))

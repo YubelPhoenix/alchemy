@@ -203,7 +203,7 @@ static void SurveyExcavation_SarahHeartExchange(void) {
   Event_ShowMessageAndWait(SURVEY_ACTOR_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
   Event_WaitFrames(12);
-  Actor_ConfigureSpriteColor(SURVEY_ACTOR_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(SURVEY_ACTOR_HEART, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Sound_PlaySong(SE_WARP);
   Event_WaitFrames(32);
   Actor_ConfigureSpriteColor(SURVEY_ACTOR_HEART, SPRITE_COLOR_HIDDEN);
@@ -263,5 +263,5 @@ void SurveyExcavation_Init(void){
  SurveyExcavation_ShowControls();
  /* Heart is concealed from the first visible frame, not only on departure. */
  if (SurveyExcavation_SarahHeartAvailable() && Actor_GetById(SURVEY_ACTOR_HEART))
-  Actor_ConfigureSpriteColor(SURVEY_ACTOR_HEART, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(SURVEY_ACTOR_HEART, SPRITE_COLOR_NORMAL);
 }

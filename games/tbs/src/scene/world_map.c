@@ -927,6 +927,12 @@ static void WorldMap_EnterObservatory(void) {
   WorldMap_EnterOptionalIcon(ACTOR_TO_OBSERVATORY, OBSERVATORY_ICON_X, OBSERVATORY_ICON_Z, WORLD_MAP_TO_OBSERVATORY);
 }
 
+/* Blackmere stands by its lake. Mournhollow is over the river, where the north loop of the road leads; the Ossuary is under the hills by the
+ * coast, off the road (author, 24 December: the three stood two steps apart). */
+#define MOURNHOLLOW_ICON_X 5416
+#define MOURNHOLLOW_ICON_Z 1684
+#define OSSUARY_ICON_X 5322
+#define OSSUARY_ICON_Z 2150
 static void WorldMap_EnterBlackmere(void) {
   WorldMap_EnterOptionalIcon(ACTOR_TO_BLACKMERE, 5530, 1854, WORLD_MAP_TO_BLACKMERE);
 }
@@ -936,14 +942,14 @@ static void WorldMap_EnterOssuary(void) {
   struct Actor *icon;
   if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS)) return;
   icon = Actor_Lookup(ACTOR_TO_OSSUARY);
-  if (icon == NULL || icon->x.fixed != PIXELS(5578) ||
-      icon->z.fixed != PIXELS(1902)) return;
+  if (icon == NULL || icon->x.fixed != PIXELS(OSSUARY_ICON_X) ||
+      icon->z.fixed != PIXELS(OSSUARY_ICON_Z)) return;
   Sound_PlaySong(SE_MAP_EXIT);
   Import_EventSetExitRequest(WORLD_MAP_TO_OSSUARY);
 }
 
 static void WorldMap_EnterMournhollow(void) {
-  WorldMap_EnterOptionalIcon(ACTOR_TO_MOURNHOLLOW, 5482, 1902, WORLD_MAP_TO_MOURNHOLLOW);
+  WorldMap_EnterOptionalIcon(ACTOR_TO_MOURNHOLLOW, MOURNHOLLOW_ICON_X, MOURNHOLLOW_ICON_Z, WORLD_MAP_TO_MOURNHOLLOW);
 }
 
 /* A town is always on the map and always open (author, 23 December). */
@@ -3741,8 +3747,8 @@ struct SceneEntrance gWorldSceneEntrances[] = {
     {WORLD_MAP_FROM_ALDERWATCH, CONDITION_ALWAYS, 5960, 0, 1720, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_NORTHROAD, CONDITION_ALWAYS, 5848, 0, 304, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_BLACKMERE, CONDITION_ALWAYS, 5530, 0, 1902, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
-    {WORLD_MAP_FROM_OSSUARY, CONDITION_ALWAYS, 5578, 0, 1940, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
-    {WORLD_MAP_FROM_MOURNHOLLOW, CONDITION_ALWAYS, 5482, 0, 1940, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_OSSUARY, CONDITION_ALWAYS, OSSUARY_ICON_X, 0, OSSUARY_ICON_Z + 38, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_MOURNHOLLOW, CONDITION_ALWAYS, MOURNHOLLOW_ICON_X, 0, MOURNHOLLOW_ICON_Z + 38, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_FORSAKEN_PARISH, CONDITION_ALWAYS, 7530, 0, 1146, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_VEILREST, CONDITION_ALWAYS, 7478, 0, 1798, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_AQUEDUCT, CONDITION_ALWAYS, 6944, 0, 1732, FACING_WEST, 0, -1, -1, -1, -1, 0},
@@ -4026,8 +4032,8 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
     { SPRITE_WORLD_MAP_BLACKMERE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(5530), 0, PIXELS(1854), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_CAVE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
-        PIXELS(5578), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_WORLD_MAP_STUMP_VILLAGE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript, PIXELS(5482), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+        PIXELS(OSSUARY_ICON_X), 0, PIXELS(OSSUARY_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_STUMP_VILLAGE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript, PIXELS(MOURNHOLLOW_ICON_X), 0, PIXELS(MOURNHOLLOW_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_TEMPLE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(7530), 0, PIXELS(1098), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_VILLAGE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,

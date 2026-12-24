@@ -902,6 +902,8 @@ Resource_DirectoryTable:
 	resource Field_FabLastQuays_TilesB, Field_FabLastQuays_TilesB
 	resource Field_FabLastQuays_TilesC, Field_FabLastQuays_TilesC
 	resource Field_FabLastQuays_TilesD, Field_FabLastQuays_TilesD
+	resource WorldMapTilesLowerC, WorldMap_TilesLowerC
+	resource WorldMapTilesLowerD, WorldMap_TilesLowerD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

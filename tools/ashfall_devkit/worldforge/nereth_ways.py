@@ -232,7 +232,7 @@ def install(name, w, drawn):
         w[1, z0+a, x0+b] = look[tuple(q)]
     for (a, b), d in drawn['br'].items(): w[0, z0+a//2, x0+b//2], w[1, z0+a//2, x0+b//2] = {'across': (0x497, 0xeca), 'down': (0x23d, 0x491)}[d]
     assert len(met) <= 8192
-    for k, s in enumerate('abcd'):
+    for k, s in enumerate(('a', 'b', 'lower_c', 'lower_d')):
         f = ROOT/T.ART/f'tiles_{s}.png'; im = Image.open(f); a = ts[k*128:k*128+128].reshape(8, 16, 8, 8).transpose(0, 2, 1, 3).reshape(64, 128); o = Image.fromarray(a.astype(np.uint8), 'P'); o.putpalette(im.getpalette())
         if not np.array_equal(np.array(im), a): o.save(f)
     j = iter(col); (T.MAP/'collision.txt').write_text('\n'.join(' '.join(next(j)) if r.split() else r for r in lines)+'\n')

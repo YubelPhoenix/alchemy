@@ -41,7 +41,7 @@ def stack_art(t, lo, up):
     """Mean RGB (0-1) of each cell's 16 px art."""
     from PIL import Image
     from naval_continents import ROOT, ART
-    banks = [np.array(Image.open(ROOT / ART / f'tiles_{s}.png')) for s in 'abcd']
+    banks = [np.array(Image.open(ROOT / ART / f'tiles_{s}.png')) for s in ('a', 'b', 'lower_c', 'lower_d')]
     palette = np.array(Image.open(ROOT / ART / 'palette_a.png').getpalette(), np.uint8).reshape(-1, 3)
     ts = np.concatenate([b.reshape(8, 8, 16, 8).transpose(0, 2, 1, 3).reshape(-1, 8, 8) for b in banks])
     met = np.asarray(t.metatiles)
@@ -55,7 +55,7 @@ def stack_pixels(t, lo, up):
     """16x16 RGB art (0-1) of each (lower, upper) word pair."""
     from PIL import Image
     from naval_continents import ROOT, ART
-    banks = [np.array(Image.open(ROOT / ART / f'tiles_{s}.png')) for s in 'abcd']
+    banks = [np.array(Image.open(ROOT / ART / f'tiles_{s}.png')) for s in ('a', 'b', 'lower_c', 'lower_d')]
     palette = np.array(Image.open(ROOT / ART / 'palette_a.png').getpalette(), np.uint8).reshape(-1, 3)
     ts = np.concatenate([b.reshape(8, 8, 16, 8).transpose(0, 2, 1, 3).reshape(-1, 8, 8) for b in banks])
     met = np.asarray(t.metatiles)

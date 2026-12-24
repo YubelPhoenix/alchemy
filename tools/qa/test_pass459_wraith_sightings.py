@@ -4,7 +4,7 @@ import re, subprocess
 
 
 def test_wraith_sightings_only_once_and_never_after_victory():
-    body=section('umbral_rift.c','static void UmbralRift_WraithPrepare(s32 actor) {','/// ??? and Heart stand in black')
+    body=section('umbral_rift.c','static void UmbralRift_WraithPrepare(s32 actor) {','/// ??? and Heart stand there')
     run_c('''#include <assert.h>
 typedef int s32;
 enum{FLAG_DARK_RIFT_KARIS_BEATEN,FLAG_RIFT_WRAITH_GLIMPSED,FLAG_RIFT_WRAITH_APPROACHED};

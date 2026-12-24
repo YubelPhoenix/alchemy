@@ -2779,9 +2779,9 @@ const struct Trigger *VenusLighthouse_GetTriggers(void) {
 
 /// The "???" commander's next message (with her own portrait).
 static void VenusLighthouse_MysterySays(void) {
-  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_NORMAL);
   Event_ShowMessageThenWait(ACTOR_VENUS_MYSTERY_LEADER, 0, 20);
-  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_NORMAL);
 }
 
 /// Isaac's next message.
@@ -3022,7 +3022,7 @@ static void VenusLighthouse_MysteryLeaderAftermath(void) {
   VenusLighthouse_MysterySays();
   VenusLighthouse_MysterySays();
   Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER,
-                             SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+                             SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(40);
   Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER,
                              SPRITE_COLOR_HIDDEN);
@@ -3084,7 +3084,7 @@ static void VenusLighthouse_SetupMystery(void) {
   mystery->paused = 0;
   // A-button examine fallback, independent of NPC targeting; no step trigger.
   MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), MB_VENUS_MYSTERY_TALK);
-  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_NORMAL);
   Actor_FaceDirection(ACTOR_VENUS_MYSTERY_LEADER, FACING_WEST, 0);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) &&
       gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE &&
@@ -4782,7 +4782,7 @@ struct ActorTemplate gVenusLighthouseEntryActorTemplates[] = {
         PIXELS(416), 0, PIXELS(412), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(192), 0, PIXELS(364), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_MYSTERY_LEADER, IF_FLAG_SET(FLAG_COLOSSO_OVER), MOVEMENT_TYPE_STAND,
+    { SPRITE_MYSTERY_SEEN, IF_FLAG_SET(FLAG_COLOSSO_OVER), MOVEMENT_TYPE_STAND,
         PIXELS(MYSTERY_X), 0, PIXELS(MYSTERY_Z), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };

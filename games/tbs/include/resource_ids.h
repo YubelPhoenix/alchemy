@@ -103,6 +103,9 @@ extern char ResourceId_AnotherValeBackdrop;
 extern char ResourceId_PerspectiveDataLower;
 extern char ResourceId_WorldMapPaletteLower;
 extern char ResourceId_WorldMapPictureLower;
+/// Nereth's own upper-layer tiles. Weyard's mountains use every tile of TilesC and TilesD.
+extern char ResourceId_WorldMapTilesLowerC;
+extern char ResourceId_WorldMapTilesLowerD;
 extern char ResourceId_TretTreeBranchBackdrop; ///< SceneId_TretTreeBranch.
 /// Set by the first slot of ENCOUNTER_ZONE_SCRIPTED
 /// (Field_RequestBattleFromEncounterTable), and by the storm opening of

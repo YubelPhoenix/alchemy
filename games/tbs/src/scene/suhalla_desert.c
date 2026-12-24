@@ -1168,7 +1168,7 @@ static void SuhallaDesert_HeartAftermath(void) {
     Event_SetMessageId(MsgWeyardHeartAfterDefeatChoice);
     SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   }
-  Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(40);
   Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(-64), PIXELS(-64));
@@ -1189,7 +1189,7 @@ static void SuhallaDesert_SetupHeart(void) {
     return;
   }
   Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(HEART_X), PIXELS(HEART_Z));
-  Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_NORMAL);
   Actor_FaceDirection(ACTOR_DESERT_HEART, FACING_SOUTH, 0);
   if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) &&
       !GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) &&

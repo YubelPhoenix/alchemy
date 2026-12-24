@@ -69,7 +69,7 @@
       "window": "above"
     },
     {
-      "say": "ACTOR_AJA_GUARD_WEST",
+      "say": "ACTOR_AJA_GUARD_EAST",
       "msg": "MsgWeyardCaptainSoldier",
       "window": "above"
     },

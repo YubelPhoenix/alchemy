@@ -222,11 +222,10 @@ enum { UMBRAL_ECHO_STEP = 0x20 };
 /// speaker opened an empty frame beside it.
 static void UmbralRift_Say(s32 message, s32 actor) {
   s32 heartSpeaking = UMBRAL_SCENE_IS(UmbralThrone) && actor == ACTOR_RIFT_HEART;
-  // Keep the throne pair silhouetted across facing and message transitions.
   if (UMBRAL_SCENE_IS(UmbralThrone) &&
       GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0) {
-    Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
-    Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_NORMAL);
+    Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_NORMAL);
   }
   // The silhouette uses a generic sprite; select Heart's existing mugshot.
   if (heartSpeaking)
@@ -244,8 +243,8 @@ static void UmbralRift_Say(s32 message, s32 actor) {
     Event_ShowMessageThenWait(actor, 0, 20);
   if (UMBRAL_SCENE_IS(UmbralThrone) &&
       GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0) {
-    Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
-    Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_NORMAL);
+    Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_NORMAL);
   }
   if (heartSpeaking) {
     Portrait_CloseWindow(actor);
@@ -698,7 +697,6 @@ s32 UmbralRift_Initialize(void) {
   if (UMBRAL_SCENE_IS(UmbralFountain) &&
       GameFlag_Get(FLAG_DARK_RIFT_ANCHOR_SEALED) != 0)
     Actor_ConfigureSpriteColor(ACTOR_RIFT_FEATURE, SPRITE_COLOR_BLACK);
-  // On the dais they are black too, until the fight.
   if (UMBRAL_SCENE_IS(UmbralThrone) && GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0 &&
       !UmbralRift_ThroneVictoryReturn()) {
     GameFlag_Clear(FLAG_DARK_RIFT_FOUGHT);
@@ -729,16 +727,15 @@ s32 UmbralRift_Initialize(void) {
   return 0;
 }
 
-/// Flickers two actors between black and gone, staying black (a blink would
-/// show their colours).
+/// Flickers two actors between seen and gone.
 static void UmbralRift_FlickerOut(s32 a, s32 b) {
-  s32 i;
+  s32 i, colour = a == b ? SPRITE_COLOR_BLACK : SPRITE_COLOR_NORMAL; /* the Wraith alone is black */
   for (i = 0; i < 6; i++) {
     Actor_ConfigureSpriteColor(a, SPRITE_COLOR_HIDDEN);
     Actor_ConfigureSpriteColor(b, SPRITE_COLOR_HIDDEN);
     Event_WaitFrames(3 + i);
-    Actor_ConfigureSpriteColor(a, SPRITE_COLOR_BLACK);
-    Actor_ConfigureSpriteColor(b, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(a, colour);
+    Actor_ConfigureSpriteColor(b, colour);
     Event_WaitFrames(6 - i);
   }
 }
@@ -799,15 +796,15 @@ static void UmbralRift_WraithApproach(void) {
   Event_End();
 }
 
-/// ??? and Heart stand in black as the room fades in, a moment, then flicker
+/// ??? and Heart stand there as the room fades in, a moment, then flicker
 /// and are gone; `flag` keeps them gone.
-/// ??? and Heart, drawn in black, waiting where the party will find them.
+/// ??? and Heart, waiting where the party will find them.
 /// Nothing is said here: the start-up must not open message windows while
 /// the area's name is still on screen.
 static void UmbralRift_PairShow(s32 mystery, s32 heart) {
   Event_Start();
-  Actor_ConfigureSpriteColor(mystery, SPRITE_COLOR_BLACK);
-  Actor_ConfigureSpriteColor(heart, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(mystery, SPRITE_COLOR_NORMAL);
+  Actor_ConfigureSpriteColor(heart, SPRITE_COLOR_NORMAL);
   Event_End();
 }
 
@@ -861,8 +858,8 @@ static void UmbralRift_ApproachMemoryEcho(void) {
 /// ??? and Heart on the dais, drawn in black.
 static void UmbralRift_PairDark(void) {
   Event_Start();
-  Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
-  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_NORMAL);
+  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_NORMAL);
   Event_End();
 }
 
@@ -875,8 +872,8 @@ static void UmbralRift_Aftermath(void) {
   WaitFrames(1);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
-  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_NORMAL);
+  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_NORMAL);
   UmbralRift_Say(MsgDarkRiftPost001, ACTOR_PARTY_LEADER);
   UmbralRift_Say(MsgDarkRiftPost002, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPost003, ACTOR_PARTY_LEADER);
@@ -959,8 +956,8 @@ static void UmbralRift_TalkToMystery(void) {
       gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
       GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
-  Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
-  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_NORMAL);
+  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_NORMAL);
   // The southern Heart approach leaves Isaac directly in front of her.
   // The floor strip below her is unobstructed; move him onto the center
   // aisle before the dialogue, without crossing Heart or the dais stairs.
@@ -1084,7 +1081,7 @@ static void UmbralRift_TalkToMystery(void) {
     FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 1);
     FieldCamera_WaitForArrival();
   }
-  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_NORMAL);
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre039, ACTOR_RIFT_HEART);
   UmbralRift_Say(MsgDarkRiftPre040, ACTOR_RIFT_MYSTERY);
@@ -1113,7 +1110,7 @@ static void UmbralRift_TalkToMystery(void) {
   Event_WaitFrames(30);
   UmbralRift_Say(MsgDarkRiftPre065, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre067, ACTOR_RIFT_MYSTERY);
-  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_NORMAL);
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre070, ACTOR_RIFT_HEART);
   Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 12);
@@ -1215,7 +1212,7 @@ static u32 sUmbralThroneExits[] = {
 static struct ActorTemplate sUmbralThroneActorTemplates[] = {
     // ??? commands the centered dais; Heart stands below, east of its stairs.
     // Both remain accessible from the original approach, and neither blocks the return seal.
-    {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
+    {SPRITE_MYSTERY_SEEN, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
      PIXELS(328), 0, PIXELS(104), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_HEART, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
      PIXELS(376), 0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
@@ -1251,7 +1248,7 @@ static struct ActorTemplate sUmbralFountainActorTemplates[] = {
      MOVEMENT_TYPE_STAND, PIXELS(136), 0, PIXELS(200), FACING_SOUTH,
      TALK_FACING_KEEP, 0},
     // ??? and Heart on the ledge toward the left arch, the first time.
-    {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_FOUNTAIN, MOVEMENT_TYPE_STAND,
+    {SPRITE_MYSTERY_SEEN, FLAG_DARK_RIFT_PAIR_FOUNTAIN, MOVEMENT_TYPE_STAND,
      PIXELS(56), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_HEART, FLAG_DARK_RIFT_PAIR_FOUNTAIN,
      MOVEMENT_TYPE_STAND, PIXELS(80), 0, PIXELS(192), FACING_SOUTH,
@@ -1261,7 +1258,7 @@ static struct ActorTemplate sUmbralFountainActorTemplates[] = {
 
 static struct ActorTemplate sUmbralMazeActorTemplates[] = {
     // Stage the echoes on the west floor, away from the Crossbone arrival.
-    {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_MAZE, MOVEMENT_TYPE_STAND,
+    {SPRITE_MYSTERY_SEEN, FLAG_DARK_RIFT_PAIR_MAZE, MOVEMENT_TYPE_STAND,
      PIXELS(296), 0, PIXELS(520), FACING_EAST, TALK_FACING_KEEP, 0},
     {SPRITE_HEART, FLAG_DARK_RIFT_PAIR_MAZE,
      MOVEMENT_TYPE_STAND, PIXELS(272), 0, PIXELS(520), FACING_EAST,
@@ -1279,7 +1276,7 @@ static struct ActorTemplate sUmbralMemoryActorTemplates[] = {
      PIXELS(98), FACING_SOUTH, TALK_FACING_KEEP, 0},
     // ??? and Heart in the middle of Isaac's home, the first time (gone after
     // the echo, so they never block the walkway).
-    {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_MEMORY, MOVEMENT_TYPE_STAND,
+    {SPRITE_MYSTERY_SEEN, FLAG_DARK_RIFT_PAIR_MEMORY, MOVEMENT_TYPE_STAND,
      PIXELS(104), 0, PIXELS(166), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_HEART, FLAG_DARK_RIFT_PAIR_MEMORY,
      MOVEMENT_TYPE_STAND, PIXELS(168), 0, PIXELS(166), FACING_SOUTH,

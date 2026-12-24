@@ -71270,7 +71270,7 @@ msgstr "We came from the pond much\nlater. Her form was the\nonly one the light 
 
 msgctxt "MsgNytheraStoryPeople"
 msgid "13737"
-msgstr "We're not copies of her.{page_break}We have our own lives, but\none pulse runs\nthrough us all.{end_wait}"
+msgstr "We're not copies of her.{page_break}We each have our own life,\nbut the same light keeps\nall of us alive.{end_wait}"
 
 msgctxt "MsgNytheraStoryNight"
 msgid "13738"

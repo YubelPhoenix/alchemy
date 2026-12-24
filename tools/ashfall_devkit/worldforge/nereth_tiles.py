@@ -12,7 +12,7 @@ MAP = ROOT/'games/tbs/src/map/default'; BLOCKED = 15
 
 def tables():
     met = np.array([[int(v, 16) for v in r.split()] for r in (MAP/'metatiles.tsv').read_text().splitlines()[1:]])
-    im = [np.array(Image.open(ROOT/ART/f'tiles_{s}.png')) for s in 'abcd']; ts = np.concatenate([i.reshape(8, 8, 16, 8).transpose(0, 2, 1, 3).reshape(-1, 8, 8) for i in im]).copy()
+    im = [np.array(Image.open(ROOT/ART/f'tiles_{s}.png')) for s in ('a', 'b', 'lower_c', 'lower_d')]; ts = np.concatenate([i.reshape(8, 8, 16, 8).transpose(0, 2, 1, 3).reshape(-1, 8, 8) for i in im]).copy()
     return met, ts
 def free(met, ts):
     """metatile rows no word names, upper tile slots no named row uses and no animation writes, colours no tile uses"""
@@ -92,7 +92,7 @@ def install():
                 n = next(mt); met[n] = [tile(c[a:a+8, d:d+8], False) if c[a:a+8, d:d+8].any() else zero for a, d in ((0, 0), (0, 8), (8, 0), (8, 8))]; r.append(n)
             grid.append(r)
         cracks.append(grid)
-    for k, s in enumerate('abcd'):
+    for k, s in enumerate(('a', 'b', 'lower_c', 'lower_d')):
         f = ROOT/ART/f'tiles_{s}.png'; im = Image.open(f); a = ts[k*128:k*128+128].reshape(8, 16, 8, 8).transpose(0, 2, 1, 3).reshape(64, 128); o = Image.fromarray(a.astype(np.uint8), 'P'); o.putpalette(im.getpalette())
         if not np.array_equal(np.array(im), a): o.save(f)
     last = max([v for v in pits.values()]+[x for g in cracks for r in g for x in r if x is not None])+1; met = met[:last]

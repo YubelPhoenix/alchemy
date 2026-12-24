@@ -1,6 +1,8 @@
 /* R562 preview: approved Nythera lore, existing memorial and meeting house.
  * No new map assets or puzzle flags are changed. */
 static void Nythera_StorySay(s32 actor, s32 message) {
+    /* She stands right above whoever talks to her: her words go below, or they hide her. */
+    if (actor == ACTOR_FIRST_PLACED) actor |= SPEAKER_WINDOW_BOTTOM_BAND;
     Event_SetMessageId(message);
     Event_ShowMessageAndWait(actor, 0);
 }

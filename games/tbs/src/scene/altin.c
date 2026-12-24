@@ -329,8 +329,8 @@ static void Altin_MeetEarlyPair(void) {
   Event_Start();
   Actor_SetPosition(ACTOR_WEYARD_HEART_ALTIN, PIXELS(376), PIXELS(184));
   Actor_SetPosition(ACTOR_WEYARD_MYSTERY_ALTIN, PIXELS(360), PIXELS(184));
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ALTIN, SPRITE_COLOR_BLACK);
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_ALTIN, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ALTIN, SPRITE_COLOR_NORMAL);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_ALTIN, SPRITE_COLOR_NORMAL);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_ALTIN, 0);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
@@ -1129,7 +1129,7 @@ s32 Scene_Initialize(void) {
     Altin_ApplyWaterLevel();
     Altin_MeetEarlyPair();
     if (Altin_ShouldMeetAshHeart() && Actor_GetById(ACTOR_WEYARD_HEART_ROAD)) {
-      Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_BLACK);
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_NORMAL);
       Actor_GetById(ACTOR_WEYARD_HEART_ROAD)->collisionFlags |= ACTOR_NOT_TARGETED;
     }
   } else if (sceneId == MAP_ALTIN_HOUSES) {
@@ -1529,7 +1529,7 @@ struct ActorTemplate gAltin_ActorTemplates[] = {
      ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE},
     {SPRITE_HEART, FLAG_WEYARD_PAIR_EARLY, MOVEMENT_TYPE_STAND,
      PIXELS(456), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0},
-    {SPRITE_MYSTERY_LEADER, FLAG_WEYARD_PAIR_EARLY, MOVEMENT_TYPE_STAND,
+    {SPRITE_MYSTERY_SEEN, FLAG_WEYARD_PAIR_EARLY, MOVEMENT_TYPE_STAND,
      PIXELS(472), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0},
     {SPRITE_KEGARE, IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES), MOVEMENT_TYPE_STAND,
      PIXELS(152), 0, PIXELS(296), FACING_EAST, TALK_FACING_KEEP, 0},
@@ -1539,7 +1539,7 @@ struct ActorTemplate gAltin_ActorTemplates[] = {
      PIXELS(392), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0},
     {SPRITE_HEART, FLAG_ASH_HEART_ALTIN_MET, MOVEMENT_TYPE_STAND,
      PIXELS(472), 0, PIXELS(184), FACING_WEST, TALK_FACING_KEEP, 0},
-    {SPRITE_MYSTERY_LEADER, FLAG_ASH_EMPYROR_ALTIN_MET, MOVEMENT_TYPE_STAND,
+    {SPRITE_MYSTERY_SEEN, FLAG_ASH_EMPYROR_ALTIN_MET, MOVEMENT_TYPE_STAND,
      PIXELS(472), 0, PIXELS(184), FACING_WEST, TALK_FACING_KEEP, 0},
     /* Ashfall: the violet crystal among the graves (src/field/story_scenes.c). */
     {SPRITE_CRYSTAL_MEDIUM, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
@@ -1771,7 +1771,7 @@ static void Altin_AshHeartExchange(void) {
     Portrait_CloseWindow(0);
     Portrait_CloseWindow(1);
     GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
-    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
     Event_WaitFrames(12);
     Actor_ReleaseById(ACTOR_WEYARD_HEART_ROAD);
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_ROAD, 8);
@@ -1843,7 +1843,7 @@ static void Altin_AshHeartExchange(void) {
     Portrait_CloseWindow(0);
     Portrait_CloseWindow(1);
     GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
-    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ROAD, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
     Event_WaitFrames(12);
     Actor_ReleaseById(ACTOR_WEYARD_HEART_ROAD);
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_ROAD, 8);

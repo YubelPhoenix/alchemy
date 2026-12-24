@@ -2573,7 +2573,7 @@ static void BabiPalace_WitnessAjaSupply(void) {
   // The commander approaches now, not on an unexplained return visit.
   if (BabiPalace_AjaCommanderAvailable() && Actor_GetById(ACTOR_COURTYARD_COMMANDER)) {
     Actor_SetPosition(ACTOR_COURTYARD_COMMANDER, PIXELS(224), PIXELS(392));
-    Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_NORMAL);
   }
   Event_End();
 }
@@ -2631,7 +2631,7 @@ static void BabiPalace_AjaCommanderExchange(void) {
   Event_SetMessageId(MsgAjaCommanderCommanderDeparture);
   Event_ShowMessageAndWait(ACTOR_COURTYARD_COMMANDER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(12);
-  Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(24);
   Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_COURTYARD_COMMANDER, PIXELS(-64), PIXELS(-64));
@@ -2753,7 +2753,7 @@ s32 BabiPalace_ApplyEntryState(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_BabiPalaceEntrance &&
       BabiPalace_AjaCommanderRosterAvailable() && Actor_GetById(ACTOR_COURTYARD_COMMANDER)) {
     if (BabiPalace_AjaCommanderAvailable())
-      Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_BLACK);
+      Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_NORMAL);
     else {
       Actor_ConfigureSpriteColor(ACTOR_COURTYARD_COMMANDER, SPRITE_COLOR_HIDDEN);
       Actor_SetPosition(ACTOR_COURTYARD_COMMANDER, PIXELS(-64), PIXELS(-64));
@@ -2985,7 +2985,7 @@ struct ActorTemplate gBabiPalace_OutsideActorTemplates[] = {
         PIXELS(240), 0, PIXELS(408), FACING_NORTH, TALK_FACING_PARTY, 0 },
     { SPRITE_SOLDIER, IF_FLAG_SET(FLAG_COLOSSO_OVER), MOVEMENT_TYPE_STAND,
         PIXELS(240), 0, PIXELS(384), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_AJA_COMMANDER_MET, MOVEMENT_TYPE_STAND,
+    { SPRITE_MYSTERY_SEEN, FLAG_WEYARD_AJA_COMMANDER_MET, MOVEMENT_TYPE_STAND,
         PIXELS(224), 0, PIXELS(392), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };

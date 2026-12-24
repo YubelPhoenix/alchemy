@@ -438,7 +438,7 @@ def check_mystery_rescue_encounter() -> None:
             "TRIGGER_STEP, MB_VENUS_MYSTERY_TALK" not in venus,
             "Mystery must not block the campaign route")
     mystery_template = template(venus, "gVenusLighthouseEntryActorTemplates")
-    require("SPRITE_MYSTERY_LEADER, IF_FLAG_SET(FLAG_COLOSSO_OVER)" in mystery_template and
+    require("SPRITE_MYSTERY_SEEN, IF_FLAG_SET(FLAG_COLOSSO_OVER)" in mystery_template and
             "PIXELS(MYSTERY_X), 0, PIXELS(MYSTERY_Z)" in mystery_template,
             "Mystery must spawn on-map with her independent sprite after Colosso")
     require(all(anchor in setup for anchor in (

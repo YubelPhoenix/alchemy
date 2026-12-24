@@ -468,7 +468,7 @@ static void GondowanCave_StageHeart(s32 visible) {
   Actor_SetPosition(ACTOR_GONDOWAN_HEART, PIXELS(visible ? 152 : -64),
                     PIXELS(visible ? 408 : -64));
   Actor_ConfigureSpriteColor(ACTOR_GONDOWAN_HEART,
-      visible ? SPRITE_COLOR_BLACK : SPRITE_COLOR_HIDDEN);
+      visible ? SPRITE_COLOR_NORMAL : SPRITE_COLOR_HIDDEN);
 }
 
 // Guards give their two reports in the same encounter rather than making

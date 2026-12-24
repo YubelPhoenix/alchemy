@@ -47,7 +47,7 @@ CHAR = {
                   text=r'^(?:\?\?\? )?Heart:|\bHeart\b(?! of)', sprite=r'\bSPRITE_\w*HEART\w*\b',
                   actor=r'\b(?:[A-Z0-9]+_)*ACTOR_(?:[A-Z0-9]+_)*HEART(?:_[A-Z0-9]+)*\b'),
     'mystery': dict(ctx=r'(Dark|Weyard\w*|PartyJoin|Rift\w*)Mystery|Mystery(Leader|Enraged|Survey)', text=r'(?!x)x',
-                    sprite=r'\bSPRITE_MYSTERY_LEADER\b',
+                    sprite=r'\bSPRITE_MYSTERY_SEEN\b',
                     actor=r'\b(?:[A-Z0-9]+_)*ACTOR_(?:[A-Z0-9]+_)*MYSTERY(?:_[A-Z0-9]+)*\b'),
     'jezera': dict(ctx=r'^MsgJezera|^MsgMoonlight(?:FirstAttack|(?:Bilibin|Veylan|Tolbi|Gate|Lalivero)\w*Visitor|VisitorReturn|Veylan(?:Isaac|Reply|Choice|Decline)|GateHeal)',
                    text=r'(?!x)x', sprite=r'\bSPRITE_MOONLIGHT_BURGUNDY\b',

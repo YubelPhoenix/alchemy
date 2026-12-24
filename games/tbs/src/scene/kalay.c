@@ -717,14 +717,14 @@ static void Kalay_PairBreak(void) {
   Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PALACE_HEART, 0);
   Kalay_PairSay(MsgWeyardPairBreakDismissal, ACTOR_PALACE_MYSTERY);
   Sound_PlaySong(SE_WARP);
-  Actor_ConfigureSpriteColor(ACTOR_PALACE_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(ACTOR_PALACE_HEART, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(32);
   Actor_ConfigureSpriteColor(ACTOR_PALACE_HEART, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_PALACE_HEART, PIXELS(-64), PIXELS(-64));
   Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PARTY_LEADER, 0);
   Kalay_PairSay(MsgWeyardPairBreakLast, ACTOR_PALACE_MYSTERY);
   Sound_PlaySong(SE_WARP);
-  Actor_ConfigureSpriteColor(ACTOR_PALACE_MYSTERY, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(ACTOR_PALACE_MYSTERY, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(32);
   Actor_ConfigureSpriteColor(ACTOR_PALACE_MYSTERY, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_PALACE_MYSTERY, PIXELS(-64), PIXELS(-64));
@@ -822,7 +822,7 @@ static void Kalay_TalkToTunnelPair(void) {
   Kalay_PairSay(MsgWeyardDisturbanceHeart, ACTOR_TUNNEL_HEART);
   Kalay_PairSay(MsgWeyardDisturbanceMystery, ACTOR_TUNNEL_MYSTERY);
   Sound_PlaySong(SE_WARP);
-  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(32);
   Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_TUNNEL_HEART, PIXELS(-64), PIXELS(-64));
@@ -877,7 +877,7 @@ static void Kalay_FragmentInquiry(void) {
   }
   Kalay_PairSay(MsgWeyardFragmentInquiryExit, ACTOR_TUNNEL_MYSTERY);
   Sound_PlaySong(SE_WARP);
-  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(32);
   Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_TUNNEL_MYSTERY, PIXELS(-64), PIXELS(-64));
@@ -966,7 +966,7 @@ static void Kalay_TalkToTunnelHeart(void) {
   Kalay_HeartReturnConfidence();
   Kalay_HeartReturnSay(MsgWeyardHeartReturnChoice, ACTOR_TUNNEL_HEART);
   Sound_PlaySong(SE_WARP);
-  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(32);
   Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_TUNNEL_HEART, PIXELS(-64), PIXELS(-64));
@@ -2203,8 +2203,8 @@ static void Kalay_PrepareHammetPalace(void) {
   if (Kalay_PairBreakAvailable() ||
       (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) && GameFlag_Get(FLAG_IVAN_REPORTED_TO_LAYANA) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) && !GameFlag_Get(FLAG_WEYARD_PAIR_KALAY))) {
-    Actor_ConfigureSpriteColor(ACTOR_PALACE_HEART, SPRITE_COLOR_BLACK);
-    Actor_ConfigureSpriteColor(ACTOR_PALACE_MYSTERY, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_PALACE_HEART, SPRITE_COLOR_NORMAL);
+    Actor_ConfigureSpriteColor(ACTOR_PALACE_MYSTERY, SPRITE_COLOR_NORMAL);
   }
   if (GameFlag_Get(FLAG_DODONPA_LOCKED_UP) != 0) {
     GameFlag_Set(FLAG_KALAY_HEARD_HAMMET_HELD_IN_LUNPA);
@@ -2230,14 +2230,14 @@ static void Kalay_PrepareTunnelEntrance(void) {
   struct Actor *guard;
 
   if (Kalay_TunnelSurveyAvailable()) {
-    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK);
-    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_NORMAL);
+    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_NORMAL);
   }
   if (Kalay_HeartReturnAvailable()) {
-    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_NORMAL);
   }
   if (Kalay_FragmentInquiryAvailable() && Actor_GetById(ACTOR_TUNNEL_MYSTERY)) {
-    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_NORMAL);
   }
   if (GameFlag_Get(FLAG_KALAY_TUNNEL_ENTRANCE_NUT_CAUGHT) == 0) {
     Scene_FloatNut(ACTOR_TUNNEL_ENTRANCE_NUT);
@@ -3790,7 +3790,7 @@ struct ActorTemplate gKalay_HammetPalaceActorTemplates[] = {
         PIXELS(212), 0, PIXELS(232), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_PARTY_AND_BACK, 0 },
     { SPRITE_HEART, FLAG_WEYARD_PAIR_KALAY, MOVEMENT_TYPE_STAND,
         PIXELS(240), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_PAIR_KALAY, MOVEMENT_TYPE_STAND,
+    { SPRITE_MYSTERY_SEEN, FLAG_WEYARD_PAIR_KALAY, MOVEMENT_TYPE_STAND,
         PIXELS(256), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
@@ -3814,7 +3814,7 @@ struct ActorTemplate gKalay_TunnelEntranceActorTemplates[] = {
         PIXELS(136), 0, PIXELS(120), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_HEART, FLAG_WEYARD_TUNNEL_SURVEY, MOVEMENT_TYPE_STAND,
         PIXELS(216), 0, PIXELS(232), FACING_NORTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_TUNNEL_SURVEY, MOVEMENT_TYPE_STAND,
+    { SPRITE_MYSTERY_SEEN, FLAG_WEYARD_TUNNEL_SURVEY, MOVEMENT_TYPE_STAND,
         PIXELS(200), 0, PIXELS(200), FACING_EAST, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };

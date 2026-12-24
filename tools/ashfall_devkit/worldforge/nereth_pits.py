@@ -11,7 +11,7 @@ DEEP = (1, 2, 3, 6)
 def art_index(st, t):
     from PIL import Image
     from naval_continents import ROOT, ART
-    ts = np.concatenate([np.array(Image.open(ROOT/ART/f'tiles_{s}.png')).reshape(8, 8, 16, 8).transpose(0, 2, 1, 3).reshape(-1, 8, 8) for s in 'abcd']); met = np.asarray(t.metatiles)
+    ts = np.concatenate([np.array(Image.open(ROOT/ART/f'tiles_{s}.png')).reshape(8, 8, 16, 8).transpose(0, 2, 1, 3).reshape(-1, 8, 8) for s in ('a', 'b', 'lower_c', 'lower_d')]); met = np.asarray(t.metatiles)
     sh = [ts[met+256*l].reshape(-1, 2, 2, 8, 8).transpose(0, 1, 3, 2, 4).reshape(-1, 16, 16) for l in (0, 1)]; a, b = sh[0][st.lo & 0xffff], sh[1][st.up & 0xffff]; return np.where(b, b, a)
 
 def fill(name, w, st, ix):

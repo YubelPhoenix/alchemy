@@ -305,7 +305,7 @@ void NerethDoor_Enter(void) {
   Door_IsScenery(ACTOR_NERETH_CRACK);
   Door_IsScenery(ACTOR_NERETH_LAMP);
   if (Actor_GetByIdFar(ACTOR_NERETH_LAMP) != NULL) Actor_GetByIdFar(ACTOR_NERETH_LAMP)->collisionFlags |= ACTOR_NOT_TARGETED; /* A talks to Aldo */
-  if (Actor_GetByIdFar(ACTOR_NERETH_EMPYROR) != NULL) Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, Door_SheWaits() ? SPRITE_COLOR_BLACK : SPRITE_COLOR_NORMAL);
+  if (Actor_GetByIdFar(ACTOR_NERETH_EMPYROR) != NULL) Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_NORMAL);
   if (Door_SheWaits()) {
     Story_Place(ACTOR_NERETH_ALDO, 8, 8);
     for (i = 7; i <= 8; i++) Door_Behaviour(i, 14, MB_NERETH_APPROACH);

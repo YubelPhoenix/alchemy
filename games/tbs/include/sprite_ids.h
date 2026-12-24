@@ -862,7 +862,7 @@ enum TorchAnimation {
 
 
 /* Heart, the Vengeful Wraith and ??? on the map, made by tools/ashfall_devkit/sprites/story_people/build.py.
- * SPRITE_MYSTERY_LEADER is ??? as a black shape, until she shows herself at the crack to Nereth (SPRITE_MYSTERY_SEEN). */
+ * Heart and ??? (SPRITE_MYSTERY_SEEN) are in their own colours everywhere (author, 24 December 2026). SPRITE_MYSTERY_LEADER is her old black shape. */
 enum {
   SPRITE_HEART = 0x22e, /* 44 frames: the last eleven are her left side (Sprite_ComposeFrame). */
   SPRITE_VENGEFUL_WRAITH = 0x22f,

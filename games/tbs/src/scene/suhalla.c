@@ -136,7 +136,7 @@ static void Suhalla_PlaceHeart(void) {
       GameFlag_Get(FLAG_WEYARD_AJA_COMMAND_WITNESSED) &&
       Actor_GetById(ACTOR_WEYARD_HEART)) {
     Actor_SetPosition(ACTOR_WEYARD_HEART, PIXELS(144), PIXELS(184));
-    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART, SPRITE_COLOR_NORMAL);
   }
 }
 
@@ -615,7 +615,7 @@ static void Suhalla_AjaHeartExchange(void) {
     Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 152, 248);
   }
   Suhalla_HeartKegareExchange();
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART, SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Sound_PlaySong(SE_WARP);
   Event_WaitFrames(32);
   Actor_ReleaseById(ACTOR_WEYARD_HEART);

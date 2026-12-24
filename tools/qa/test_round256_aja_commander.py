@@ -28,7 +28,7 @@ def test_same_visit_and_completion():
     f = function('BabiPalace_AjaCommanderExchange')
     assert f.index('MsgAjaCommanderAjaOrder') < f.index('MsgAjaCommanderQuartermasterReply') < f.index('GameFlag_Set(FLAG_WEYARD_AJA_COMMANDER_MET)') < f.index('Event_End()')
     assert 'leader->y.part.pixel == 0' in f
-    assert 'SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK' in f
+    assert 'SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK' in f
     assert 'PIXELS(-64), PIXELS(-64)' in f
 
 def test_dialogue_fit():
