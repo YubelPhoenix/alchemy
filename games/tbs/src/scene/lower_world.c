@@ -214,6 +214,7 @@ s32 LowerWorld_Initialize(void) {
   if (HARBOUR_MERCY_IS_HERE || BLEAKWATCH_IS_HERE || BLEAK_ROOMS_ARE_HERE || MIREHAVEN_IS_HERE || MIRE_ROOMS_ARE_HERE) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     if (BLEAKWATCH_IS_HERE) Bleak_Initialize();
+    if (BLEAK_ROOMS_ARE_HERE) Bleak_RoomsInitialize();
     return 0;
   }
   if (THRESHOLD_IS_HERE || THRESHOLD_STONES_ARE_HERE) {

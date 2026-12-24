@@ -3957,3 +3957,6 @@
 #define FLAG_BLEAK_TOLD 0xc6d
 /// Leaving Bleakwatch by the road shows Vaelen's hall first, once.
 #define FLAG_LAID_TABLE_DUE 0xc6e
+/// Wen's brother Cale is found in Lalivero's Sanctum, and is home with her and Maud.
+#define FLAG_CALE_FOUND 0xc6f
+#define FLAG_CALE_HOME 0xc70

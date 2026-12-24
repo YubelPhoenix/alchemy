@@ -973,6 +973,8 @@ enum {
   /// On the map (sprites/story_people/nereth_women.py).
   SPRITE_MAELIS = 0x24e,
   SPRITE_VAELEN = 0x24f,
+  /// Wen's brother, sunburnt (sprites/story_people/nereth_women.py).
+  SPRITE_NERETH_CALE = 0x250,
 };
 
 #endif

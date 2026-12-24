@@ -2416,6 +2416,16 @@
    "name": "FLAG_LAID_TABLE_DUE",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc6f": {
+   "name": "FLAG_CALE_FOUND",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc70": {
+   "name": "FLAG_CALE_HOME",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

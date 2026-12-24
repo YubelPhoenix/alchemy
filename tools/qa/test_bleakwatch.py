@@ -31,7 +31,7 @@ def test_rooms_can_be_walked():
     assert met == {s for s, *_ in who}
 
 def test_nobody_wears_the_same_face():
-    used = [s for n in ('sBleakActors', 'sBleakRoomActors') for s, *_ in people(n)]; assert len(set(used)) == len(used) == 8 and INC.count('{SPRITE_NERETH_SALT_WARDEN,') == 2
+    used = [s for n in ('sBleakActors', 'sBleakRoomActors') for s, *_ in people(n)]; assert len(set(used)) == len(used) == 9 and INC.count('{SPRITE_NERETH_SALT_WARDEN,') == 2
 
 def test_story_is_in_order():
     f = lambda name: INC[INC.index(f'static void {name}(void)'):].split('\n}\n')[0]

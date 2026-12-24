@@ -58,6 +58,8 @@
 #include "types.h"
 #include "event_layer.h"
 #include "scene_tables.h"
+#include "sprite_ids.h"
+#include "sarah_fight.h"
 #include "event_inline.h"
 #include "text/msg_ids.h"
 #include "ability_ids.h"
@@ -160,6 +162,11 @@ enum LaliveroInteriorsActorId {
   /// ★ Named from what the player sees: the bearded man behind the Sanctum's
   /// counter (its render)
   ACTOR_HEALER,
+  /// Ashfall: Wen's brother (bleakwatch.inc), in the darkest corner of the Sanctum
+  /// since spring, and Sarah beside him, once she has brought the scholar down
+  /// from Venus Lighthouse. Both only until the lighthouse is over.
+  ACTOR_CALE,
+  ACTOR_SANCTUM_SARAH,
 
   // Faran's house and the inn (TimberRoomsC).
   /// Faran's wife, who raised Sheba. "We received Sheba from the sky and
@@ -310,11 +317,71 @@ static void LaliveroInteriors_TalkToItemMerchant(s32 keeper) {
   }
 }
 
+static void Sanctum_Say(s32 actor, s32 message) {
+  Event_SetMessageId(message);
+  Event_ShowMessageThenWait(actor, 0, 12);
+}
+
+/// Ashfall: Cale, whom Corvus sent through the Silent Threshold. Nobody here
+/// knows where he comes from; the party does, once Bleakwatch has been told.
+/// Sarah hears of the girl from him, if she is there, and gets Corvus's list.
+static void LaliveroInteriors_TalkToCale(void) {
+  s32 sarah = GameFlag_Get(FLAG_TOWER_SARAH_MET);
+  Event_Start();
+  Actor_FaceActor(ACTOR_CALE, ACTOR_PARTY_LEADER, 4);
+  if (!GameFlag_Get(FLAG_BLEAK_TOLD)) Sanctum_Say(ACTOR_CALE, MsgCaleWaits);
+  else if (GameFlag_Get(FLAG_CALE_FOUND)) Sanctum_Say(ACTOR_CALE, MsgCaleFoundAgain);
+  else {
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_CALE, 4);
+    if (sarah) Actor_FaceActor(ACTOR_SANCTUM_SARAH, ACTOR_CALE, 0);
+    Sanctum_Say(ACTOR_PARTY_LEADER, MsgCaleIsaacAsk);
+    Sanctum_Say(ACTOR_CALE, MsgCaleHowName);
+    Sanctum_Say(ACTOR_PARTY_LEADER, MsgCaleIsaacLetters);
+    Sanctum_Say(ACTOR_CALE, MsgCaleNoLetters);
+    Sanctum_Say(ACTOR_PARTY_LEADER, MsgCaleIsaacCorvus);
+    Event_WaitFrames(20);
+    Sanctum_Say(ACTOR_CALE, MsgCaleAsksWen);
+    Sanctum_Say(ACTOR_MIA, MsgCaleMiaWell);
+    Sanctum_Say(ACTOR_GARET, MsgCaleGaretHow);
+    Sanctum_Say(ACTOR_CALE, MsgCaleStones);
+    if (sarah) {
+      Actor_FaceActor(ACTOR_CALE, ACTOR_SANCTUM_SARAH, 4);
+      SARAH_SAYS(ACTOR_SANCTUM_SARAH, MsgCaleSarahAnyone);
+      Sanctum_Say(ACTOR_CALE, MsgCaleGirl);
+      SARAH_SAYS(ACTOR_SANCTUM_SARAH, MsgCaleSarahWhen);
+      Sanctum_Say(ACTOR_CALE, MsgCaleSpring);
+      Actor_FaceActor(ACTOR_SANCTUM_SARAH, ACTOR_PARTY_LEADER, 4);
+      Sanctum_Say(ACTOR_PARTY_LEADER, MsgCaleIsaacSheba);
+      Event_WaitFrames(20);
+      SARAH_SAYS(ACTOR_SANCTUM_SARAH, MsgCaleSarahSomebody);
+      Sanctum_Say(ACTOR_PARTY_LEADER, MsgCaleIsaacWayDown);
+      SARAH_SAYS(ACTOR_SANCTUM_SARAH, MsgCaleSarahGoes);
+      Actor_FaceActor(ACTOR_CALE, ACTOR_PARTY_LEADER, 4);
+    }
+    Event_WaitFrames(20);
+    Sanctum_Say(ACTOR_CALE, MsgCaleHome);
+    Sanctum_Say(ACTOR_PARTY_LEADER, MsgCaleIsaacShip);
+    Sanctum_Say(ACTOR_CALE, MsgCaleDark);
+    Sanctum_Say(ACTOR_PARTY_LEADER, MsgCaleIsaacTonight);
+    GameFlag_Set(FLAG_CALE_FOUND);
+  }
+  Event_End();
+}
+static void LaliveroInteriors_TalkToSarah(void) {
+  Event_Start();
+  Actor_FaceActor(ACTOR_SANCTUM_SARAH, ACTOR_PARTY_LEADER, 4);
+  SARAH_SAYS(ACTOR_SANCTUM_SARAH, GameFlag_Get(FLAG_CALE_FOUND) ? MsgSarahFoundAgain : MsgSarahWaits);
+  Event_End();
+}
+
 /// Lalivero Sanctum: the healer offers the Sanctum's services across the
 /// counter; otherwise small talk of Babi's lighthouse.
 static void LaliveroInteriors_TalkToHealer(s32 healer) {
   if (LaliveroInteriors_LeaderGetSide() == FACING_NORTH) {
     Sanctum_Run(healer);
+  } else if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) && !GameFlag_Get(FLAG_CALE_FOUND)) {
+    Event_SetMessageId(MsgHealerCaleGone);
+    Event_ShowMessageAndWait(healer, 0);
   } else if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED)) {
     Event_SetMessageId(MsgLaliveroBabiLighthouseStruck);
     Event_ShowMessageAndWait(healer, 0);
@@ -863,6 +930,11 @@ s32 Scene_Initialize(void) {
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_LEADER);
   sceneId = gSaveBlock.sceneId;
   if (sceneId == (s32)&SceneId_TimberRoomsB) {
+    /* Cale is there from spring until he goes home with the party. */
+    if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) || GameFlag_Get(FLAG_CALE_FOUND))
+      Actor_SetPosition(ACTOR_CALE, PIXELS(-32), PIXELS(16));
+    if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) || GameFlag_Get(FLAG_CALE_FOUND) || !GameFlag_Get(FLAG_TOWER_SARAH_MET))
+      Actor_SetPosition(ACTOR_SANCTUM_SARAH, PIXELS(-32), PIXELS(48));
     // Each shopkeeper is drawn under the counter's top, and counts as nearer
     // to talk to (ACTOR_NEAR_TALK) so that the leader reaches it across the
     // counter.
@@ -1063,6 +1135,10 @@ struct ActorTemplate gTimberRoomsB_ActorTemplates[] = {
         PIXELS(68), 0, PIXELS(340), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_BEARDED_MAN_IN_LONG_ROBE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(432), 0, PIXELS(600), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_NERETH_CALE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(376), 0, PIXELS(588), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_SARAH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(400), 0, PIXELS(580), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1147,6 +1223,9 @@ struct Trigger gTimberRoomsB_Triggers[] = {
     { TRIGGER_TALK, ACTOR_ARMOR_MERCHANT, CONDITION_ALWAYS, EVENT(LaliveroInteriors_TalkToArmorMerchant) },
     { TRIGGER_TALK, ACTOR_ITEM_MERCHANT, CONDITION_ALWAYS, EVENT(LaliveroInteriors_TalkToItemMerchant) },
     { TRIGGER_TALK, ACTOR_HEALER, CONDITION_ALWAYS, EVENT(LaliveroInteriors_TalkToHealer) },
+    { TRIGGER_TALK, ACTOR_CALE, CONDITION_ALWAYS, EVENT(LaliveroInteriors_TalkToCale) },
+    { TRIGGER_TALK, ACTOR_SANCTUM_SARAH, CONDITION_ALWAYS, EVENT(LaliveroInteriors_TalkToSarah) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_CALE, CONDITION_ALWAYS, MSGNO(MsgCaleWaitsMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEAPON_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgLaliveroInteriorsTheLaliveransAreATimidPeople) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ARMOR_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgLaliveroInteriorsICantRescueActorIfI) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgLaliveroInteriorsIfAnythingHappensToActorIll) },

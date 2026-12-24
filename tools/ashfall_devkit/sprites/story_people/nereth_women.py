@@ -107,12 +107,38 @@ def maelis():
             else: c = NAVY(.99 if light and x % 3 else .4) if light and x < 17 else WINE(min(.99, .22+l*.7))
             C[f, y, x] = c
     return compose(H, C, hs, 18, 16, below=2)
+def cale():
+    """Wen's brother, 592: her dark blue hair cut short, a raker's clothes, and a face and arms the sun has had all spring."""
+    HAIR = ramp([(24, 24, 24), (24, 24, 24), (40, 40, 40), (56, 56, 112), (56, 56, 112), (112, 112, 176)])
+    H, hs = head_of(129, HAIR); H = heads(H, hs, HAIR, near((80, 48, 24)), 13, 8, 7)
+    for f in range(FRAMES):                                                                              # cropped: nothing hangs past the jaw
+        t = top(H[f])
+        for y in range(t, 32):
+            for x in range(32):
+                if H[f, y, x] and int(H[f, y, x]) not in (SKIN, SHADE, MID, DARK, near((248, 248, 248)), near((80, 48, 24))) and (y-t > (12 if f % 3 == 2 else 10) or y-t > 7 and (x < 11 or x > 22)): H[f, y, x] = 0
+    B = standing(('tbs', 108)); C = np.zeros_like(B); BURNT = {SKIN: near((248, 176, 112)), MID: near((224, 112, 112)), SHADE: near((224, 176, 112))}
+    for f in range(FRAMES):
+        for y, x in np.argwhere(B[f] > 0):
+            i = B[f][y, x]; h, s_, v = hsv(i); l = lum(i); skin = 14 < h < 50 and .12 < s_ < .62 and v > .7
+            C[f, y, x] = BURNT[SKIN if l > .72 else SHADE] if skin else near((96, 64, 40)) if y > 27 and v < .75 else SALTY(min(.99, l*1.05)) if h > 170 or s_ < .3 else RUSTY(min(.99, l*1.15))
+    out = compose(H, C, hs, 17, 17, below=0)
+    old = out.copy()
+    for a_, b_ in BURNT.items(): out[old == a_] = b_
+    for f in range(FRAMES):                                                                              # raw cheeks, and tufts so that it is no helmet
+        t = top(out[f])
+        if f % 3 == 0: out[f, t+11, 14] = out[f, t+11, 19] = near((224, 112, 112))
+        if f % 3 == 1: out[f, t+10, np.nonzero(out[f, t+10])[0][-1]-1] = near((224, 112, 112))
+        for x in (11, 13, 16, 19, 21):
+            r = np.nonzero(out[f, :, x])[0]
+            if len(r) and 0 < r[0] < t+6: out[f, r[0]-1, x] = HAIR(.1)
+    return out
+SALTY = ramp([(48, 48, 64), (88, 88, 112), (136, 136, 152), (184, 184, 192), (216, 216, 224)]); RUSTY = ramp([(56, 32, 24), (112, 56, 40), (152, 80, 56), (184, 112, 72)])
 # 5: Vaelen writing a card, eyes down, a look up now and then. 6: Maelis at her plate.
 WRITES, DOWN = 'frame 3 70, frame 0 24, frame 3 90, frame 0 14, loop', 'frame 0 50, frame 3 120, loop'
 def write():
     from nereth_people import MOVES
     d, im = ROOT/'games/tbs/src/graphics/sprite', picture(a(120))
-    for n, sheet in ((590, maelis()), (591, vaelen())):
+    for n, sheet in ((590, maelis()), (591, vaelen()), (592, cale())):
         o = Image.fromarray(sheet.reshape(-1, 32).astype('uint8'), 'P'); o.putpalette(im.getpalette()); o.save(d/f'spr_{n}.png')
         (d/f'spr_{n}.tsv').write_text(''.join(f'anim\t{m}\n' for m in [*MOVES, WRITES, DOWN, *[MOVES[0]]*4]))
 if __name__ == '__main__': write() if sys.argv[1:] == ['write'] else show([maelis(), vaelen()], sys.argv[1])
