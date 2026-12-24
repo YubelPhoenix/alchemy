@@ -590,6 +590,12 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
         scaleX = 0x1f800;
       if (scaleY > 0x1f7ff)
         scaleY = 0x1f800;
+      if (gBattleCamera != 0 && sprite->holdSize) {
+        if (scaleX > Q16_ONE)
+          scaleX = Q16_ONE;
+        if (scaleY > Q16_ONE)
+          scaleY = Q16_ONE;
+      }
       offsetX = sprite->offsetX;
       if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
           sprite->entries[0]->kind == 44) {

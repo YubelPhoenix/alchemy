@@ -121,7 +121,10 @@ struct Sprite {
   u8 retainCacheEntry : 1;
   /// Drawn at its own scale, not scaled by distance (fixed camera).
   u8 useOwnScale : 1;
-  u8 unusedFlags : 6; ///< no code names them
+  /// Ashfall: in a crowded battle, never drawn above full size
+  /// (BattleSprites_HoldSize).
+  u8 holdSize : 1;
+  u8 unusedFlags : 5; ///< no code names them
   u16 rotation;       ///< 1/65536 turns
   u8 width;           ///< pixels; zero marks a free sprite
   u8 height;          ///< pixels

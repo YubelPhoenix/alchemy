@@ -8,6 +8,61 @@
 
 #define UNIT_MAX 14 ///< the party's and the enemies' units together
 
+/// The sprite drawing time of one screen line, in the hardware's cycles.
+#define LINE_DRAW_CYCLES 1210
+
+/// The cycles a scaled sprite of this width takes on each line it covers, at
+/// up to full size and above it, where its box is twice as wide.
+#define SCALED_LINE_CYCLES(width) (10 + 2 * (width))
+#define ENLARGED_LINE_CYCLES(width) (10 + 4 * (width))
+
+/// Adds up a side's drawing cycles for one line, as if its units all stood on
+/// it, into cycles[0] (at up to full size) and cycles[1] (enlarged), or, with
+/// cycles null, sets each of its sprites' holdSize to hold.
+static void BattleSprites_VisitSide(s32 sideMask, s32 *cycles, s32 hold) {
+  u16 unitIds[UNIT_MAX + 1];
+  s32 count = BattleUnit_ListIds(sideMask, unitIds);
+  s32 i;
+  s32 k;
+
+  for (i = 0; i < count; i++) {
+    struct BattleObject *slot = BattleObject_Get(unitIds[i]);
+
+    if (slot == 0 || slot->actor == 0)
+      continue;
+    for (k = 0; k < ACTOR_SPRITE_GROUP_SIZE; k++) {
+      struct Sprite *sprite = GetMotionRecord(slot->actor, k);
+
+      if (sprite == 0)
+        continue;
+      if (cycles == 0) {
+        sprite->holdSize = hold;
+      } else {
+        cycles[0] += SCALED_LINE_CYCLES(sprite->width);
+        cycles[1] += ENLARGED_LINE_CYCLES(sprite->width);
+      }
+    }
+  }
+}
+
+/// Keeps every fighter on the screen in a crowded battle. The hardware drops
+/// the last sprites of a line that takes too long to draw, and the row nearer
+/// the camera, drawn above full size, takes twice as long: four of the party
+/// and three broad enemies lost one of the far row whenever the camera turned.
+/// When either side in front could pass the limit, nobody grows beyond full
+/// size. Counted for both views, so that no one changes size as it turns.
+static void BattleSprites_HoldSize(void) {
+  s32 party[2] = {0, 0};
+  s32 enemies[2] = {0, 0};
+  s32 hold;
+
+  BattleSprites_VisitSide(BATTLE_SIDE_MASK_PARTY, party, 0);
+  BattleSprites_VisitSide(BATTLE_SIDE_MASK_ENEMIES, enemies, 0);
+  hold = party[1] + enemies[0] > LINE_DRAW_CYCLES ||
+         enemies[1] + party[0] > LINE_DRAW_CYCLES;
+  BattleSprites_VisitSide(BATTLE_SIDE_MASK_BOTH, 0, hold);
+}
+
 /// Runs each frame of a battle: advances every unit's status icon, gives an
 /// airborne unit's shadow (BATTLE_SHADOW_SPRITE, placement.c) priority
 /// 9 and a grounded one's 0, and draws whichever side is nearer the camera in
@@ -28,6 +83,8 @@ void BattleObject_UpdateSpritePriorities(void) {
   struct Actor *actor;
   struct Sprite *record;
   struct Sprite **records;
+
+  BattleSprites_HoldSize();
 
   // Every unit's status icon.
   BattleUnit_ListIds(BATTLE_SIDE_MASK_BOTH, unitIds);
