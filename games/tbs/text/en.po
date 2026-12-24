@@ -72563,7 +72563,7 @@ msgstr "No bones. No crown.\nJust a lump of crystal.{end_wait}"
 
 msgctxt "MsgCrownCoffinMia"
 msgid "14059"
-msgstr "It's cold. It shines\nlike the roof of this\nworld.{end_wait}"
+msgstr "It's cold. It shines\nlike the sky here.{end_wait}"
 
 msgctxt "MsgCrownCoffinIvan"
 msgid "14060"
@@ -72831,7 +72831,7 @@ msgstr "What's behind you?{end_wait}"
 
 msgctxt "MsgNerethDoorNereth"
 msgid "14126"
-msgstr "Nereth. A land under this\none. A sea without a sun,\nand people in the dark.{end_wait}"
+msgstr "Nereth. Another world.\nA sea without a sun,\nand people in the dark.{end_wait}"
 
 msgctxt "MsgNerethDoorHours"
 msgid "14127"
