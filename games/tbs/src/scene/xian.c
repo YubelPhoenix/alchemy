@@ -338,8 +338,6 @@ const u32 *Xian_GetExits(void) { return gXian_Exits; }
 
 /// Once Xian has heard Hsu is trapped, ACTOR_MUSCULAR_MAN_ON_DISASTERS turns
 /// to face the party.
-static s32 Xian_EmpyrorAvailable(void);
-
 static s32 Xian_AshKegareAvailable(void) {
   return GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
       GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
@@ -352,8 +350,7 @@ static s32 Xian_AshKegareAvailable(void) {
       !GameFlag_Get(FLAG_KEGARE_WALKS) &&
       !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
       !GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
-      !GameFlag_Get(FLAG_ASH_KEGARE_XIAN_MET) &&
-      !Xian_EmpyrorAvailable();
+      !GameFlag_Get(FLAG_ASH_KEGARE_XIAN_MET);
 }
 
 // Optional early relief work: Kegare has independently offered to help
@@ -378,26 +375,6 @@ static s32 Xian_AjaAvailable(void) {
       !GameFlag_Get(FLAG_COLOSSO_OVER);
 }
 
-static s32 Xian_JezeraAvailable(void) {
-  return Xian_ReliefAvailable() &&
-      GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) &&
-      !GameFlag_Get(FLAG_JEZERA_KEGARE_XIAN_MET);
-}
-
-static s32 Xian_EmpyrorAvailable(void) {
-  return GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
-      GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) &&
-      GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) &&
-      !GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
-      !GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
-      !GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) &&
-      !GameFlag_Get(FLAG_KALAY_REACHED) &&
-      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
-      !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
-      !GameFlag_Get(FLAG_JEZERA_EMPYROR_XIAN_MET) &&
-      !Xian_ReliefAvailable();
-}
-
 // Only after relief, never while either earlier orchard dispute is active.
 static s32 Xian_KegareEmpyrorAvailable(void) {
   return GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
@@ -413,7 +390,7 @@ static s32 Xian_KegareEmpyrorAvailable(void) {
       !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
       !GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) &&
       !GameFlag_Get(FLAG_KEGARE_EMPYROR_XIAN_MET) &&
-      !Xian_EmpyrorAvailable() && !Xian_AshKegareAvailable();
+      !Xian_AshKegareAvailable();
 }
 
 /* Tomas talks with all four: the other three are lent to his scene and taken away again. */
@@ -453,11 +430,10 @@ const struct ActorTemplate *Xian_GetActorTemplates(void) {
   gXian_ActorTemplates[ACTOR_WEYARD_KEGARE - ACTOR_FIRST_PLACED].condition = condition;
   gXian_ActorTemplates[ACTOR_WEYARD_RELIEF_CRATES - ACTOR_FIRST_PLACED].condition = condition;
   gXian_ActorTemplates[ACTOR_WEYARD_BURGUNDY - ACTOR_FIRST_PLACED].condition =
-      Xian_JezeraAvailable() ? CONDITION_ALWAYS :
+      // Never: the slot stays for table numbering, as does the pair's below.
       (GameFlag_Get(FLAG_JEZERA_KEGARE_XIAN_MET) ?
        FLAG_JEZERA_KEGARE_XIAN_MET : IF_FLAG_SET(FLAG_JEZERA_KEGARE_XIAN_MET));
   gXian_ActorTemplates[ACTOR_WEYARD_BURGUNDY_XIAN - ACTOR_FIRST_PLACED].condition =
-      Xian_EmpyrorAvailable() ? CONDITION_ALWAYS :
       (GameFlag_Get(FLAG_JEZERA_EMPYROR_XIAN_MET) ? FLAG_JEZERA_EMPYROR_XIAN_MET : IF_FLAG_SET(FLAG_JEZERA_EMPYROR_XIAN_MET));
   gXian_ActorTemplates[ACTOR_WEYARD_MYSTERY_XIAN - ACTOR_FIRST_PLACED].condition =
       gXian_ActorTemplates[ACTOR_WEYARD_BURGUNDY_XIAN - ACTOR_FIRST_PLACED].condition;
@@ -611,176 +587,6 @@ static void Xian_AjaReliefExchange(void) {
   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
 }
 
-// Optional early contact: does not complete relief, award items, or gate the road.
-static void Xian_JezeraReliefDispute(void) {
-  if (!Xian_JezeraAvailable() || !Actor_GetById(ACTOR_WEYARD_BURGUNDY) ||
-      !Actor_GetById(ACTOR_WEYARD_KEGARE)) return;
-  Event_Start();
-  FieldCamera_MoveWithinMapBounds(PIXELS(296), -1, PIXELS(416), 1);
-  FieldCamera_WaitForArrival();
-  Actor_FaceActor(ACTOR_WEYARD_BURGUNDY, ACTOR_WEYARD_KEGARE, 8);
-  Event_SetMessageId(MsgJezeraXianJezera);
-  Event_ShowMessageAndWait(ACTOR_WEYARD_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-  Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_WEYARD_BURGUNDY, 8);
-  Event_SetMessageId(MsgJezeraXianKegare);
-  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-  Actor_FaceActor(ACTOR_WEYARD_BURGUNDY, ACTOR_WEYARD_KEGARE, 8);
-  Event_SetMessageId(MsgJezeraXianScorn);
-  Event_ShowMessageAndWait(ACTOR_WEYARD_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_BURGUNDY, 8);
-  Event_SetMessageId(MsgJezeraXianIsaac);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-  Actor_FaceActor(ACTOR_WEYARD_BURGUNDY, ACTOR_PARTY_LEADER, 8);
-  Event_SetMessageId(MsgJezeraXianReply);
-  Event_ShowMessageAndWait(ACTOR_WEYARD_BURGUNDY | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_BURGUNDY, 8);
-  Event_SetMessageId(MsgJezeraXianIsaacReply);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-  Actor_FaceDirection(ACTOR_WEYARD_BURGUNDY, FACING_EAST, 12);
-  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
-  GameFlag_Set(FLAG_JEZERA_KEGARE_XIAN_MET);
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_BURGUNDY, SPRITE_COLOR_HIDDEN);
-  Actor_SetPosition(ACTOR_WEYARD_BURGUNDY, PIXELS(-64), PIXELS(-64));
-  Event_End();
-}
-
-// Independent optional inquiry; the orchard must be clear of relief actors.
-static void Xian_JezeraEmpyrorExchange(void) {
-  if (!GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ||
-      !GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
-      !GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
-      GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) ||
-      GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) ||
-      GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) ||
-      GameFlag_Get(FLAG_KALAY_REACHED) ||
-      GameFlag_Get(FLAG_COLOSSO_OVER) ||
-      GameFlag_Get(FLAG_DARK_KEGARE_MET) ||
-      GameFlag_Get(FLAG_JEZERA_EMPYROR_XIAN_MET) ||
-      Xian_ReliefAvailable() ||
-      !Actor_GetById(ACTOR_WEYARD_BURGUNDY_XIAN) ||
-      !Actor_GetById(ACTOR_WEYARD_MYSTERY_XIAN)) return;
-  Event_Start();
-  if (Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed > PIXELS(312)) {
-    FieldCamera_MoveWithinMapBounds(PIXELS(296), -1, PIXELS(424), 1);
-    FieldCamera_WaitForArrival();
-    Actor_FaceDirection(ACTOR_WEYARD_MYSTERY_XIAN, FACING_WEST, 6);
-    Actor_SetSpeed(ACTOR_WEYARD_MYSTERY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_XIAN, 248, 392);
-    Actor_FaceDirection(ACTOR_WEYARD_BURGUNDY_XIAN, FACING_WEST, 6);
-    Actor_SetSpeed(ACTOR_WEYARD_BURGUNDY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_BURGUNDY_XIAN, 288, 408);
-    Actor_FaceActor(ACTOR_WEYARD_MYSTERY_XIAN, ACTOR_PARTY_LEADER, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianOrder);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_MYSTERY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_WEYARD_BURGUNDY_XIAN, ACTOR_WEYARD_MYSTERY_XIAN, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianScorn);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_BURGUNDY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_WEYARD_MYSTERY_XIAN, ACTOR_WEYARD_BURGUNDY_XIAN, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianRetort);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_MYSTERY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_MYSTERY_XIAN, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianIsaac);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_WEYARD_MYSTERY_XIAN, ACTOR_PARTY_LEADER, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianWithdraw);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_MYSTERY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_WEYARD_BURGUNDY_XIAN, ACTOR_PARTY_LEADER, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianPride);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_BURGUNDY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_BURGUNDY_XIAN, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianIsaacEnd);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceDirection(ACTOR_WEYARD_MYSTERY_XIAN, FACING_WEST, 8);
-    Actor_SetSpeed(ACTOR_WEYARD_MYSTERY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_XIAN, 232, 392);
-    Actor_FaceDirection(ACTOR_WEYARD_BURGUNDY_XIAN, FACING_WEST, 8);
-    Actor_SetSpeed(ACTOR_WEYARD_BURGUNDY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_BURGUNDY_XIAN, 272, 408);
-    Event_WaitFrames(8);
-    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
-  } else {
-    FieldCamera_MoveWithinMapBounds(PIXELS(296), -1, PIXELS(440), 1);
-    FieldCamera_WaitForArrival();
-    Actor_FaceDirection(ACTOR_WEYARD_MYSTERY_XIAN, FACING_WEST, 6);
-    Actor_SetSpeed(ACTOR_WEYARD_MYSTERY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_XIAN, 248, 392);
-    Actor_FaceDirection(ACTOR_WEYARD_BURGUNDY_XIAN, FACING_EAST, 6);
-    Actor_SetSpeed(ACTOR_WEYARD_BURGUNDY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_BURGUNDY_XIAN, 336, 408);
-    Actor_FaceActor(ACTOR_WEYARD_MYSTERY_XIAN, ACTOR_PARTY_LEADER, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianOrder);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_MYSTERY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_WEYARD_BURGUNDY_XIAN, ACTOR_WEYARD_MYSTERY_XIAN, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianScorn);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_BURGUNDY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_WEYARD_MYSTERY_XIAN, ACTOR_WEYARD_BURGUNDY_XIAN, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianRetort);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_MYSTERY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_MYSTERY_XIAN, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianIsaac);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_WEYARD_MYSTERY_XIAN, ACTOR_PARTY_LEADER, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianWithdraw);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_MYSTERY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_WEYARD_BURGUNDY_XIAN, ACTOR_PARTY_LEADER, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianPride);
-    Event_ShowMessageAndWait(ACTOR_WEYARD_BURGUNDY_XIAN | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_BURGUNDY_XIAN, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorXianIsaacEnd);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    FieldCamera_MoveWithinMapBounds(PIXELS(328), -1, PIXELS(400), 1);
-    FieldCamera_WaitForArrival();
-    Actor_FaceDirection(ACTOR_WEYARD_MYSTERY_XIAN, FACING_WEST, 8);
-    Actor_SetSpeed(ACTOR_WEYARD_MYSTERY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_XIAN, 184, 392);
-    Actor_FaceDirection(ACTOR_WEYARD_BURGUNDY_XIAN, FACING_SOUTH, 8);
-    Actor_SetSpeed(ACTOR_WEYARD_BURGUNDY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_BURGUNDY_XIAN, 336, 440);
-    Actor_FaceDirection(ACTOR_WEYARD_BURGUNDY_XIAN, FACING_EAST, 6);
-    Actor_SetSpeed(ACTOR_WEYARD_BURGUNDY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_BURGUNDY_XIAN, 392, 440);
-    Actor_FaceDirection(ACTOR_WEYARD_BURGUNDY_XIAN, FACING_SOUTH, 6);
-    Actor_SetSpeed(ACTOR_WEYARD_BURGUNDY_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_BURGUNDY_XIAN, 392, 504);
-    Event_WaitFrames(8);
-  }
-  GameFlag_Set(FLAG_JEZERA_EMPYROR_XIAN_MET);
-  Actor_ReleaseById(ACTOR_WEYARD_BURGUNDY_XIAN);
-  Actor_ReleaseById(ACTOR_WEYARD_MYSTERY_XIAN);
-  gXian_ActorTemplates[ACTOR_WEYARD_BURGUNDY_XIAN - ACTOR_FIRST_PLACED].condition = FLAG_JEZERA_EMPYROR_XIAN_MET;
-  gXian_ActorTemplates[ACTOR_WEYARD_MYSTERY_XIAN - ACTOR_FIRST_PLACED].condition = FLAG_JEZERA_EMPYROR_XIAN_MET;
-  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
-  Event_End();
-}
-
 static void Xian_TalkToReliefKegare(void) {
   s32 staged;
   if (!Actor_GetById(ACTOR_WEYARD_KEGARE)) return;
@@ -834,11 +640,6 @@ static void Xian_TalkToReliefKegare(void) {
     }
     Xian_AjaReliefExchange();
     GameFlag_Set(FLAG_WEYARD_KEGARE_XIAN_RELIEF);
-    // If the player chose to help without talking to the visitor, she leaves.
-    if (Actor_GetById(ACTOR_WEYARD_BURGUNDY)) {
-      Actor_ConfigureSpriteColor(ACTOR_WEYARD_BURGUNDY, SPRITE_COLOR_HIDDEN);
-      Actor_SetPosition(ACTOR_WEYARD_BURGUNDY, PIXELS(-64), PIXELS(-64));
-    }
   }
   Event_End();
 }
@@ -1458,8 +1259,6 @@ s32 Xian_Initialize(void) {
   actor = Actor_GetById(ACTOR_WEYARD_EMPYROR_FORECAST);
   if (actor) actor->radius = 14;
   // Unlike the hidden native crates, the relief stack is a physical object.
-  if (Actor_GetById(ACTOR_WEYARD_MYSTERY_XIAN))
-    Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_XIAN, SPRITE_COLOR_BLACK);
   if (Actor_GetById(ACTOR_WEYARD_KEGARE_XIAN))
     Actor_GetById(ACTOR_WEYARD_KEGARE_XIAN)->collisionFlags |= ACTOR_NOT_TARGETED;
   actor = Actor_GetById(ACTOR_WEYARD_RELIEF_CRATES);
@@ -2140,7 +1939,6 @@ struct Trigger gXian_Triggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_XIAN_TOMAS, CONDITION_ALWAYS, EVENT(Way_ReadTomas) },
     { TRIGGER_TALK, ACTOR_WEYARD_EMPYROR_FORECAST, FLAG_KEGARE_EMPYROR_XIAN_MET, EVENT(Xian_KegareEmpyrorExchange) },
     { TRIGGER_TALK, ACTOR_WEYARD_ASH_XIAN, FLAG_ASH_KEGARE_XIAN_MET, EVENT(Xian_AshKegareExchange) },
-    { TRIGGER_TALK, ACTOR_WEYARD_BURGUNDY_XIAN, FLAG_JEZERA_EMPYROR_XIAN_MET, EVENT(Xian_JezeraEmpyrorExchange) },
     { TRIGGER_TALK, ACTOR_WEYARD_AJA, FLAG_WEYARD_AJA_XIAN_BARGAIN, EVENT(Xian_AjaSilkBargain) },
     { TRIGGER_TALK, ACTOR_WEYARD_AJA, IF_FLAG_SET(FLAG_WEYARD_AJA_XIAN_BARGAIN), EVENT(Xian_TalkAjaAfterBargain) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 1, CONDITION_ALWAYS, EVENT(Xian_OpenDoorAndLeave) },
@@ -2155,7 +1953,6 @@ struct Trigger gXian_Triggers[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 21, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_JumpOverSpilledWater) },
     { STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 2, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_JumpOverSpilledWater) },
     { STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 3, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_JumpOverSpilledWater) },
-    { TRIGGER_TALK, ACTOR_WEYARD_BURGUNDY, FLAG_JEZERA_KEGARE_XIAN_MET, EVENT(Xian_JezeraReliefDispute) },
     { TRIGGER_TALK, ACTOR_WEYARD_KEGARE, CONDITION_ALWAYS, EVENT(Xian_TalkToReliefKegare) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_WEYARD_RELIEF_CRATES, FLAG_WEYARD_KEGARE_XIAN_RELIEF, 0 },
     { TRIGGER_TALK, ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(Xian_TalkToReliefWorker) },

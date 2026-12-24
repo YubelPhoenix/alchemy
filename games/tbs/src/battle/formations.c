@@ -1942,6 +1942,11 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},
     },
+    [FORMATION_STRAY_WOLVES] = {
+        .memberIds = {ENEMY_ROW_STRAY_WOLF},
+        .minimumCounts = {3},
+        .maximumCounts = {3},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

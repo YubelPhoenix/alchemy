@@ -2811,6 +2811,41 @@
    "name": "FLAG_LAMAKAN_OASIS_TALK",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcc7": {
+   "name": "FLAG_JENNA_STONES",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcc8": {
+   "name": "FLAG_FALSE_STONES",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcc9": {
+   "name": "FLAG_FIVE_STONES",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcca": {
+   "name": "FLAG_STONES_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xccb": {
+   "name": "FLAG_STONES_FIGHT",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xccc": {
+   "name": "FLAG_STONES_TRAPPED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xccd": {
+   "name": "FLAG_PETRA_TOLD",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

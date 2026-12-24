@@ -230,7 +230,7 @@ static void Enemy_KeepPace(struct Unit *unit) {
 /// and the figures of scripted fights.
 static s32 Enemy_HasOwnMatch(s32 index) {
   return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
-         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_LAST) || index == 0 || index == 114 || index == 117 || index == 190;
+         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == 0 || index == 114 || index == 117 || index == 190;
 }
 
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
@@ -288,7 +288,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   }
   if (index == ENEMY_ROW_GAOL_CAPTAIN)
     Captain_MatchParty(unit);
-  if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_LAST)
+  if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER)
     Nereth_MatchParty(unit, sNerethShare[index - ENEMY_ROW_NERETH_WOLF]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
@@ -315,6 +315,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_NYTHERA_SENTINEL ? 122 + MsgEnemyName
                            : index == ENEMY_ROW_JEZERA ? MsgEnemyJezera
                            : index == ENEMY_ROW_GAOL_CAPTAIN ? MsgEnemyGaolCaptain
+                           : index == ENEMY_ROW_STRAY_WOLF ? MsgEnemyNerethWolf
                            : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF
                            : index >= ENEMY_ROW_NERETH_WRECKER && index <= ENEMY_ROW_NERETH_LAMP_JELLY ? MsgEnemyBelowWrecker + index - ENEMY_ROW_NERETH_WRECKER
                            : index >= ENEMY_ROW_CORVUS && index <= ENEMY_ROW_SALT_WARDEN ? MsgEnemyCorvus + index - ENEMY_ROW_CORVUS

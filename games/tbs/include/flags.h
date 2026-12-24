@@ -4054,3 +4054,10 @@
 #define FLAG_LAMAKAN_CAMP 0xcc4 ///< the night at the edge of the desert
 #define FLAG_KEGARE_WALKS 0xcc5 ///< from the camp until the two Mias: the Mia beside them is Kegare
 #define FLAG_LAMAKAN_OASIS_TALK 0xcc6 ///< she would not get into the water
+#define FLAG_JENNA_STONES 0xcc7 ///< the four stones at the end of Mogall Forest
+#define FLAG_FALSE_STONES 0xcc8 ///< the false stones are settled, either way
+#define FLAG_FIVE_STONES 0xcc9 ///< past Suhalla Gate, once Sheba is taken
+#define FLAG_STONES_TOLD 0xcca ///< the man at Alpine Crossing has passed on her message
+#define FLAG_STONES_FIGHT 0xccb ///< in the fight in the hollow
+#define FLAG_STONES_TRAPPED 0xccc ///< they went down
+#define FLAG_PETRA_TOLD 0xccd ///< in Kalay, what became of the miner of Altin

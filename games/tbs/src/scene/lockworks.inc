@@ -248,8 +248,12 @@ static void Lock_DrownDrill(void) {
   s32 who;
   if (!GameFlag_Get(FLAG_LOCK_DRESK_WON) || GameFlag_Get(FLAG_LOCK_DROWNED)) return;
   Event_Start();
-  Sound_PlaySong(SE_STONE_GRIND);
   FieldCamera_MoveWithinMapBounds(SQUARE(22), -1, SQUARE(53), 1);
+  if (GameFlag_Get(FLAG_PETRA_TOLD)) {
+    Event_WaitFrames(50);
+    PartySay(ACTOR_GARET, MsgLockGaretAltin);
+  }
+  Sound_PlaySong(SE_STONE_GRIND);
   Event_WaitFrames(50);
   Sound_PlaySong(SE_WATER_DRAIN);
   MapGrid_SetShake(PIXELS(3), 0, Q16_ONE);

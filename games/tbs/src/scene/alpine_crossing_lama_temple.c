@@ -79,6 +79,7 @@
 #include "actor_script.h"
 #include "field_effect.h"
 #include "songs.h"
+#include "story_scenes.h"
 
 /// The temple's Psynergy Stone, an area temp flag: it refills once the
 /// party has been to another area.
@@ -248,6 +249,8 @@ const u32 *Scene_GetExits(void) { return gAlpineCrossingLamaTemple_Exits; }
 
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (gSaveBlock.sceneId == MAP_ALPINE_CROSSING) {
+    STORY_CALL(Stones_ArrangeFalse, (struct ActorTemplate *))
+        (&gAlpineCrossing_ActorTemplates[ACTOR_ALPINE_STONES - ACTOR_FIRST_PLACED]) STORY_CALL_END;
     return gAlpineCrossing_ActorTemplates;
   }
   return gLamaTemple_ActorTemplates;
@@ -937,6 +940,7 @@ s32 Scene_Initialize(void) {
     }
   } else if (gSaveBlock.sceneId == MAP_ALPINE_CROSSING) {
     // Alpine Crossing: restore the Psynergy puzzles already solved.
+    STORY_CALL(Stones_Enter, (void))() STORY_CALL_END;
     Actor_SetSpriteFlags(Actor_GetById(ACTOR_WATER_FOR_FROST), 0);
     Actor_GetById(ACTOR_WATER_FOR_FROST)->priorityFlags |=
         ACTOR_PRIORITY_UNDERFOOT;
@@ -1109,6 +1113,8 @@ struct SceneEntrance gAlpineCrossing_Entrances[] = {
      0, 248, FACING_SOUTH, 0, 16, 32, 520, 416, 0},
     {ALPINE_CROSSING_FROM_ALTIN_PEAK_SOUTH_ENTRANCE_EAST, CONDITION_ALWAYS, 216,
      0, 248, FACING_SOUTH, 0, 16, 32, 520, 416, 0},
+    {ALPINE_AFTER_WOLVES, CONDITION_ALWAYS, 414, 0, 392, FACING_NORTH, 0, 16, 32,
+     520, 416, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1179,6 +1185,15 @@ struct ActorTemplate gAlpineCrossing_ActorTemplates[] = {
         PIXELS(328), 0, PIXELS(296), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_SPROUT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(344), 0, PIXELS(194), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    // The false stones (Stones_Examine): ACTOR_ALPINE_STONES, the crack, Ash Jenna, and the companions.
+    { SPRITE_JENNAS_STONE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(416), 0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_JENNAS_STONE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(426), 0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_VIOLET_CRACK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_ASH_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MAN_CARRYING_A_PACK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { ACTOR_GARET, FLAG_FALSE_STONES, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, FLAG_FALSE_STONES, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_MIA, FLAG_FALSE_STONES, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1226,6 +1241,10 @@ struct Trigger gAlpineCrossing_Triggers[] = {
     { TRIGGER_EXIT, 5, CONDITION_ALWAYS, ALPINE_CROSSING_TO_ALTIN_PEAK_SOUTH_ENTRANCE_WEST },
     { TRIGGER_EXIT, 4, CONDITION_ALWAYS, ALPINE_CROSSING_TO_ALTIN_PEAK_SOUTH_ENTRANCE_EAST },
     { TRIGGER_STEP, MB_ALPINE_CROSSING_FEIZHI_ARRIVAL, FLAG_FEIZHI_SAW_ROCKSLIDE, EVENT(AlpineCrossing_FeizhiArrives) },
+    { TRIGGER_STEP, MB_STONES_MAN, FLAG_STONES_TOLD, EVENT(Stones_ManTells) },
+    { TRIGGER_TALK, ACTOR_ALPINE_MAN, CONDITION_ALWAYS, EVENT(Stones_ManTells) },
+    { TRIGGER_TALK, ACTOR_ALPINE_STONES, FLAG_FALSE_STONES, EVENT(Stones_Examine) },
+    { TRIGGER_TALK, ACTOR_ALPINE_STONES + 1, FLAG_FALSE_STONES, EVENT(Stones_Examine) },
     { TRIGGER_TALK, ACTOR_FEIZHI, FLAG_XIAN_HEARD_HSU_TRAPPED, EVENT(AlpineCrossing_TalkToFeizhi) },
     { TRIGGER_TALK, ACTOR_HAMA, CONDITION_ALWAYS, MSGNO(MsgAlpineCrossingLamaTempleWellIsaacAdeptsYouCameTo) },
     { TRIGGER_TALK, ACTOR_HSU, CONDITION_ALWAYS, MSGNO(MsgAlpineCrossingLamaTempleIAmTrappedBetweenTheseTwo) },

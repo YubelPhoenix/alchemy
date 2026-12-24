@@ -4175,6 +4175,23 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 400,
         .experience = 520,
     },
+    // Row 214: a Dusk Wolf on this side, for a party of level 13 or so. It keeps pace with the party as the upper world's enemies do.
+    {
+        .name = "              ",
+        .level = 15,
+        .hp = 180,
+        .atk = 152,
+        .def = 32,
+        .agi = 74,
+        .luck = 10,
+        .turns = 1,
+        .elementPreset = 19,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .abilities = {ABILITY_WOLF_PACK_BITE, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_WOLF_PACK_BITE, ABILITY_ATTACK, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
+        .coins = 85,
+        .experience = 110,
+    },
     {
         .name = "\xff",
     },

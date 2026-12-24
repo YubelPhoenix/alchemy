@@ -140,5 +140,8 @@
 #define ENEMY_ROW_DRESK 212
 #define ENEMY_ROW_DRILL_KEEPER 213
 #define FORMATION_DRESK 451
-#define ENEMY_ROW_LAST ENEMY_ROW_DRILL_KEEPER
+/* Dusk Wolves that came through the crack at Alpine Crossing, long before Nereth. */
+#define ENEMY_ROW_STRAY_WOLF 214
+#define FORMATION_STRAY_WOLVES 452
+#define ENEMY_ROW_LAST ENEMY_ROW_STRAY_WOLF
 #endif

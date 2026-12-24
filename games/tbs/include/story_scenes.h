@@ -80,6 +80,22 @@ void Lamp_TalkToWil(void);
 void Lamp_WilRead(void);
 s32 Lamp_AtTheQuay(void); /* whether she had something to say of him */
 
+/* Jenna's stones: Mogall Forest's way out (four), Alpine Crossing (two, and false), past Suhalla Gate (five). The rooms lend the companions. */
+enum { ACTOR_MOGALL_STONES = 26, ACTOR_ALPINE_STONES = 16, ACTOR_ALPINE_CRACK = 18, ACTOR_ALPINE_ASH, ACTOR_ALPINE_MAN, ACTOR_GATE_STONES = 14,
+       MB_STONES_MAN = 41, ALPINE_AFTER_WOLVES = 96 };
+void Stones_Enter(void);
+void Stones_ManTells(void);
+void Stones_ArrangeFalse(struct ActorTemplate *stones);
+void Stones_ArrangeFive(struct ActorTemplate *stones);
+void Stones_Settle(s32 first, s32 count, s32 x, s32 z);
+void Stones_First(void);
+void Stones_Examine(void);
+void Stones_Five(void);
+
+/* Kalay: Petra, from Altin's mine. The man whose medicine Kegare took lives if they brought him a Vial. */
+enum { ACTOR_KALAY_PETRA = 28 };
+void Petra_Talk(void);
+
 /* Lamakan Desert: the night at its edge, the first oasis, then two Mias come out of the haze. */
 enum { ACTOR_CAMP_FIRE = 10 };
 void Camp_OnArrival(void);

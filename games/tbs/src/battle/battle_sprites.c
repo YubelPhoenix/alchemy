@@ -1319,5 +1319,13 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 222: the Dusk Wolf of id 203, met early.
+    {
+        .animation = 519,
+        .attackAnim = 1,
+        .attackHop = 4,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
 };
 // clang-format on

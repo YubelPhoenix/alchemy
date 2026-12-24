@@ -928,17 +928,6 @@ static void SuhallaDesert_JezeraHeartExchange(void) {
   Portrait_CloseWindow(1);
   GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 8);
-  if (GameFlag_Get(FLAG_JEZERA_EMPYROR_XIAN_MET)) {
-    Event_SetMessageId(MsgJezeraEmpyrorHeartRecall);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-    Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);
-    Event_SetMessageId(MsgJezeraEmpyrorHeartAnswer);
-    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
-    Event_ShowMessageAndWait(ACTOR_DESERT_HEART | SPEAKER_WINDOW_BOTTOM_BAND, 0);
-    Portrait_CloseWindow(0);
-    Portrait_CloseWindow(1);
-    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
-  }
   Event_SetMessageId(MsgJezeraHeartIsaac);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 8);

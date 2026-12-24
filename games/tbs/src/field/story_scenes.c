@@ -18,6 +18,8 @@
 #include "field/fx_work.h"
 #include "io_reg.h"
 #include "palbuf.h"
+#include "heart_campaign.h"
+#include "battle.h"
 #include "farcall/game.h"
 #include "farcall/overworld.h"
 #include "farcall/field.h"
@@ -26,6 +28,8 @@
 #include "farcall/shop.h"
 #include "farcall/runtime.h"
 #include "story_scenes.h"
+
+extern u8 ResourceId_GrasslandBackdrop;
 
 /* A conversation is a table of who says what, after how many frames. */
 struct StoryLine { s16 who, wait; s32 message; };
@@ -39,7 +43,8 @@ static s32 Story_Voice(s32 who) {
   if ((who == ACTOR_SARAH_IN_VAULT && gSaveBlock.sceneId == (s32)&SceneId_Vault) ||
       (who == ACTOR_SARAH_IN_KALAY && gSaveBlock.sceneId == (s32)&SceneId_Kalay)) return FLAG_DARK_SARAH_SPEAKING;
   if (who == ACTOR_TWIN_KEGARE && gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertSmog && !GameFlag_GetFar(FLAG_KEGARE_AS_MIA)) return FLAG_DARK_KEGARE_SPEAKING;
-  if (who == ACTOR_TOWER_ASH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseFourthFloor) return FLAG_DARK_ASH_JENNA_SPEAKING;
+  if ((who == ACTOR_TOWER_ASH && gSaveBlock.sceneId == (s32)&SceneId_VenusLighthouseFourthFloor) ||
+      (who == ACTOR_ALPINE_ASH && gSaveBlock.sceneId == (s32)&SceneId_AlpineCrossing)) return FLAG_DARK_ASH_JENNA_SPEAKING;
   return 0;
 }
 static void Story_Speak(s32 who, s32 message, s32 question) {
@@ -997,6 +1002,196 @@ void Twin_Recall(s32 kegare, s32 mia) {
     Twin_Say(kegare, r->kegare);
     told++;
   }
+}
+
+/* ---- Jenna's stones. She does not know who follows: she leaves them and hopes (the author, 24 December 2026: "she doesnt have" telepathy). As children in Vale they left a row of stones to show the way they had gone, one for each. She leaves four, then five. The two at
+ * Alpine Crossing are Ash Jenna's: she was the same girl once, and counts only herself and Isaac. A man on the road believed her face. What comes
+ * out of her crack is Nereth's, and nobody knows it yet. The captives are never met. ---- */
+#undef A
+#define A ACTOR_ALPINE_ASH
+static const struct StoryLine sStonesFour[] = {{G, 10, MSGNO(MsgStonesLook)}, {I, 0, MSGNO(MsgStonesJenna)}, {M, 0, MSGNO(MsgStonesWhyFour)}, {I, 0, MSGNO(MsgStonesOneEach)},
+                                              {M, 0, MSGNO(MsgStonesKnow)}, {I, 20, MSGNO(MsgStonesHope)}, LINES_END};
+static const struct StoryLine sStonesMan[] = {{ACTOR_ALPINE_MAN, 0, MSGNO(MsgStonesMessage)}, {G, 0, MSGNO(MsgStonesGotAway)}, {ACTOR_ALPINE_MAN, 0, MSGNO(MsgStonesHurt)}, LINES_END};
+static const struct StoryLine sStonesTrap[] = {{A, 20, MSGNO(MsgStonesYouCame)}, {G, 0, MSGNO(MsgStonesRealOne)}, {A, 0, MSGNO(MsgStonesStillWith)}, LINES_END};
+static const struct StoryLine sStonesComing[] = {{V, 0, MSGNO(MsgStonesComing)}, {A, 0, MSGNO(MsgStonesInstead)}, LINES_END};
+static const struct StoryLine sStonesWon[] = {{M, 30, MSGNO(MsgStonesWhatWere)}, {V, 0, MSGNO(MsgStonesCantRead)}, {I, 20, MSGNO(MsgStonesUnlessFour)}, LINES_END};
+static const struct StoryLine sStonesRefused[] = {{I, 0, MSGNO(MsgStonesOnlyTwo)}, {G, 0, MSGNO(MsgStonesWhoWaits)}, {I, 20, MSGNO(MsgStonesNotJenna)}, LINES_END};
+static const struct StoryLine sStonesFive[] = {{G, 10, MSGNO(MsgStonesFive)}, {I, 0, MSGNO(MsgStonesSheba)}, LINES_END};
+static const struct StoryLine sStonesFiveAgain[] = {{G, 0, MSGNO(MsgStonesTrick)}, {I, 0, MSGNO(MsgStonesReally)}, LINES_END};
+enum { HOLLOW_X = 408, HOLLOW_Z = 352 }; /* the green hollow south of the road */
+static s32 Stones_FalseLie(void) {
+  return GameFlag_GetFar(FLAG_JENNA_STONES) && GameFlag_GetFar(FLAG_WEYARD_ASH_EARLY) && !GameFlag_GetFar(FLAG_FALSE_STONES) &&
+         !GameFlag_GetFar(FLAG_LAMAKAN_MANTICORE_BEATEN) && !GameFlag_GetFar(FLAG_DARK_FINALE_DONE) && !GameFlag_GetFar(FLAG_KALAY_REACHED);
+}
+void Stones_ArrangeFalse(struct ActorTemplate *stones) {
+  s32 i;
+  for (i = 0; i < 5; i++) stones[i].condition = Story_Presence(Stones_FalseLie());
+}
+void Stones_ArrangeFive(struct ActorTemplate *stones) {
+  s32 i;
+  for (i = 0; i < 5; i++) stones[i].condition = Story_Presence(GameFlag_GetFar(FLAG_JENNA_STONES) && GameFlag_GetFar(FLAG_SUHALLA_GATE_ATTACK_SEEN));
+}
+/* On the ground, and small enough to step over. */
+void Stones_Settle(s32 first, s32 count, s32 x, s32 z) {
+  for (; count > 0; count--, first++, x += 10) {
+    if (!Actor_GetByIdFar(first)) continue;
+    Story_Place(first, x, z);
+    Actor_GetByIdFar(first)->collisionFlags &= ~ACTOR_SOLID;
+    Actor_SetSpriteFlagsFar(Actor_GetByIdFar(first), 0); /* no shadow */
+  }
+}
+static void Stones_Stand(s32 x, s32 z) {
+  s32 who;
+  Story_Walk(I, x, z);
+  for (who = G; who <= M; who++) Story_Place(who, x, z);
+  Story_Walk(G, x - 22, z + 2);
+  Story_Walk(V, x + 22, z + 2);
+  Story_Walk(M, x - 44, z + 2);
+  for (who = I; who <= M; who++) Actor_ArmCallbackFar(who, FACING_NORTH, 0);
+}
+static void Stones_Gather(void) {
+  s32 who;
+  for (who = G; who <= M; who++) {
+    struct Actor *leader = Actor_GetByIdFar(I);
+    Story_Walk(who, leader->x.part.pixel, leader->z.part.pixel);
+    Story_Place(who, 0, 0);
+  }
+}
+/* By the last bridge out of the forest. */
+void Stones_First(void) {
+  GameFlag_SetFar(FLAG_JENNA_STONES);
+  if (!Actor_GetByIdFar(M)) return;
+  Event_StartFar();
+  Stones_Stand(163, 411);
+  Story_Play(sStonesFour);
+  Stones_Gather();
+  Event_EndFar();
+}
+void Stones_Five(void) {
+  if (GameFlag_GetFar(FLAG_FIVE_STONES) || GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) || !Actor_GetByIdFar(ACTOR_GATE_STONES) || !Actor_GetByIdFar(M)) return;
+  GameFlag_SetFar(FLAG_FIVE_STONES);
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Stones_Stand(92, 334);
+  Story_Play(sStonesFive);
+  if (GameFlag_GetFar(FLAG_STONES_TRAPPED)) Story_Play(sStonesFiveAgain);
+  Stones_Gather();
+  Event_EndFar();
+}
+static void Stones_Dark(s32 dark) {
+  PaletteFade_SetTargetFar(dark ? RGB(0, 0, 0) : PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolationFar(24);
+  Event_WaitFramesFar(26);
+}
+/* In the hollow: the crack at its head, the four below it. */
+static void Stones_InHollow(void) {
+  s32 who;
+  Story_Place(ACTOR_ALPINE_CRACK, HOLLOW_X, HOLLOW_Z - 20);
+  Door_Animate(ACTOR_ALPINE_CRACK, CRACK_OPEN);
+  Story_Place(I, HOLLOW_X + 6, HOLLOW_Z + 40);
+  Story_Place(G, HOLLOW_X - 8, HOLLOW_Z + 52);
+  Story_Place(V, HOLLOW_X + 24, HOLLOW_Z + 44);
+  Story_Place(M, HOLLOW_X + 12, HOLLOW_Z + 58);
+  for (who = I; who <= M; who++) Actor_ArmCallbackFar(who, FACING_NORTH, 0);
+}
+/* The false stones are gone; the party is on the road. */
+static void Stones_BackOnTheRoad(void) {
+  s32 who;
+  for (who = ACTOR_ALPINE_STONES; who <= ACTOR_ALPINE_MAN; who++) Story_Place(who, -64, -64);
+  for (who = G; who <= M; who++) Story_Place(who, 0, 0);
+}
+/* The room opens. The man waits on whichever road they came by. */
+void Stones_Enter(void) {
+  s32 i, west = gSaveBlock.entrance == ALPINE_CROSSING_FROM_WORLD_MAP_WEST, north = gSaveBlock.entrance == ALPINE_CROSSING_FROM_WORLD_MAP_NORTH;
+  if (!Actor_GetByIdFar(ACTOR_ALPINE_STONES)) return;
+  Stones_Settle(ACTOR_ALPINE_STONES, 2, 416, 200);
+  if (gSaveBlock.entrance == ALPINE_AFTER_WOLVES && GameFlag_GetFar(FLAG_STONES_FIGHT)) {
+    GameFlag_ClearFar(FLAG_STONES_FIGHT);
+    Event_StartFar();
+    GameFlag_SetFar(FLAG_FALSE_STONES);
+    Stones_InHollow();
+    Event_StartScreenTransitionFar();
+    Event_WaitTransitionFramesFar();
+    Story_Play(sStonesWon);
+    Stones_Dark(1);
+    Stones_BackOnTheRoad();
+    Story_Place(I, 420, 222);
+    Event_WaitFramesFar(4);
+    Stones_Dark(0);
+    Event_EndFar();
+    return;
+  }
+  GameFlag_ClearFar(FLAG_STONES_FIGHT);
+  if (west) Story_Place(ACTOR_ALPINE_MAN, 352, 268);
+  else if (north) Story_Place(ACTOR_ALPINE_MAN, 372, 190);
+  else Story_Place(ACTOR_ALPINE_MAN, 484, 196);
+  if (GameFlag_GetFar(FLAG_STONES_TOLD)) return;
+  for (i = 12; i <= 14; i++) Door_Behaviour(29, i, MB_STONES_MAN);
+  for (i = 23; i <= 25; i++) Door_Behaviour(i, 10, MB_STONES_MAN);
+  for (i = 20; i <= 23; i++) Door_Behaviour(i, 18, MB_STONES_MAN);
+}
+void Stones_ManTells(void) {
+  if (!Actor_GetByIdFar(ACTOR_ALPINE_MAN)) return;
+  Event_StartFar();
+  Actor_SetAngleTowardFar(ACTOR_ALPINE_MAN, I, 0);
+  Actor_SetAngleTowardFar(I, ACTOR_ALPINE_MAN, 8);
+  if (GameFlag_GetFar(FLAG_STONES_TOLD)) Story_Speak(ACTOR_ALPINE_MAN, MsgStonesHurt, 0);
+  else Story_Play(sStonesMan);
+  GameFlag_SetFar(FLAG_STONES_TOLD);
+  Event_EndFar();
+}
+void Stones_Examine(void) {
+  Event_StartFar();
+  if (!Story_Ask(ACTOR_ALPINE_STONES, MsgStonesTwo)) {
+    Story_Play(sStonesRefused);
+    GameFlag_SetFar(FLAG_FALSE_STONES);
+    Event_EndFar();
+    return;
+  }
+  Stones_Dark(1);
+  Stones_InHollow();
+  Story_Place(A, HOLLOW_X, HOLLOW_Z);
+  Actor_ArmCallbackFar(A, FACING_NORTH, 0);
+  Event_WaitFramesFar(4);
+  Stones_Dark(0);
+  Event_WaitFramesFar(30);
+  Story_Speak(I, MsgStonesIsaacJenna, 0);
+  Actor_SetAngleTowardFar(A, I, 20);
+  Story_Play(sStonesTrap);
+  Sound_PlaySongFar(SE_WARP);
+  Actor_ConfigureSpriteColorFar(ACTOR_ALPINE_CRACK, SPRITE_COLOR_WHITE);
+  Event_WaitFramesFar(24);
+  Actor_ConfigureSpriteColorFar(ACTOR_ALPINE_CRACK, SPRITE_COLOR_NORMAL);
+  Story_Play(sStonesComing);
+  Story_AshLeaves(A);
+  Event_WaitFramesFar(20);
+  GameFlag_SetFar(FLAG_STONES_TRAPPED);
+  Field_RequestBattleFromEncounterTableFar(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
+  gFieldWork->encounter = FORMATION_STRAY_WOLVES; /* a room's own fight: the table only opens the way */
+  gSaveBlock.special = (u16)(s32)&ResourceId_GrasslandBackdrop;
+  gSaveBlock.battleMusic = MUS_NERETH_BATTLE;
+  gSaveBlock.sequenceResult = 0;
+  GameFlag_SetFar(FLAG_STONES_FIGHT);
+  Event_SetAfterBattleDestinationFar((s32)&SceneId_AlpineCrossing, ALPINE_AFTER_WOLVES);
+  Event_SetDefeatDestinationFar(-1, -1);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Event_EndFar();
+}
+
+/* ---- Kalay. What shook Altin's mine is Archon Vaelen's drill, on the far side of the ground; they find it in the Sunken Lockworks. ---- */
+static const struct StoryLine sPetraAlive[] = {{ACTOR_KALAY_PETRA, 0, MSGNO(MsgPetraVial)}, {I, 0, MSGNO(MsgPetraQuake)}, {ACTOR_KALAY_PETRA, 0, MSGNO(MsgPetraUnderneath)}, LINES_END};
+static const struct StoryLine sPetraDead[] = {{ACTOR_KALAY_PETRA, 0, MSGNO(MsgPetraNoVial)}, {ACTOR_KALAY_PETRA, 20, MSGNO(MsgPetraDied)}, {M, 40, MSGNO(MsgPetraMia)}, {I, 20, MSGNO(MsgPetraIsaac)}, LINES_END};
+void Petra_Talk(void) {
+  s32 alive = GameFlag_GetFar(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED);
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_PETRA_TOLD)) Story_Speak(ACTOR_KALAY_PETRA, alive ? MsgPetraUnderneath : MsgPetraDied, 0);
+  else {
+    Story_Speak(ACTOR_KALAY_PETRA, MsgPetraMine, 0);
+    Story_Play(alive ? sPetraAlive : sPetraDead);
+    GameFlag_SetFar(FLAG_PETRA_TOLD);
+  }
+  Event_EndFar();
 }
 
 /* ---- Lama Temple. Ivan would not press Hama for what she knows; if they go back to her she asks him instead. He heard a crime at Hammet's

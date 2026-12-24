@@ -106,6 +106,7 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
     break;
   // Lost Age sizes its monsters here too: its White Wolf 1.25, its Sentinel 1.3.
   case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_WOLF:
+  case ENEMY_ID_FIRST + ENEMY_ROW_STRAY_WOLF:
   case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_RAPTOR: // 1.2 there
     actor->scale = 0x14000;
     break;

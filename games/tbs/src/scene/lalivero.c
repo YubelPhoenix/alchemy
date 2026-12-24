@@ -2162,8 +2162,7 @@ static void Lalivero_JezeraKegareExchange(void) {
   FieldCamera_MoveWithinMapBounds(PIXELS(416), -1, PIXELS(376), 1);
   FieldCamera_WaitForArrival();
   Actor_FaceActor(ACTOR_BURGUNDY_AFTER_VENUS, ACTOR_KEGARE_AFTER_VENUS, 8);
-  Event_SetMessageId(GameFlag_Get(FLAG_JEZERA_KEGARE_XIAN_MET) ?
-      MsgJezeraXianRecall : MsgJezeraKegareScorn);
+  Event_SetMessageId(MsgJezeraKegareScorn);
   Event_ShowMessageAndWait(ACTOR_BURGUNDY_AFTER_VENUS | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Actor_FaceActor(ACTOR_KEGARE_AFTER_VENUS, ACTOR_BURGUNDY_AFTER_VENUS, 8);
   Event_SetMessageId(MsgJezeraKegareRetort);

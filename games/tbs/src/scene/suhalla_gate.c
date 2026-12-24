@@ -69,6 +69,7 @@
 #include "songs.h"
 #include "item_ids.h"
 #include "fixed_math.h"
+#include "story_scenes.h"
 
 /// Gateway Cave's Psynergy Stone has been found; an area flag, so the
 /// stone is back once the party returns from another area.
@@ -327,6 +328,8 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   s16 sceneId = gSaveBlock.sceneId;
 
   if (sceneId == (s32)&SceneId_SuhallaGateDew) {
+    STORY_CALL(Stones_ArrangeFive, (struct ActorTemplate *))
+        (&gSuhallaGateDewActorTemplates[ACTOR_GATE_STONES - ACTOR_FIRST_PLACED]) STORY_CALL_END;
     return gSuhallaGateDewActorTemplates;
   }
   if (sceneId == (s32)&SceneId_SuhallaGateCheckpoint) {
@@ -421,14 +424,10 @@ s32 Scene_Initialize(void) {
     Import_ActorSetAnimation(ACTOR_FIRST_SPROUT + 3, SPROUT_ANIMATION_GROWN);
     Import_ActorSetAnimation(ACTOR_FIRST_SPROUT + 4,
                              SPROUT_ANIMATION_HALF_GROWN);
-    // UB: the scene places only actors up to ACTOR_DEW, so there is no
-    // actor 15 and Actor_GetById returns NULL (watched in tbs-en
-    // as the scene loads from each of its entrances); the store goes to
-    // the BIOS, which ignores it.
-#ifndef UBFIX
-    Actor_GetById(15)->scaleY = 8 * Q16_ONE / 5;
-#endif
     MapGrid_CopyCellAttributes(108, 38, 1, 1, 102, 56);
+    STORY_CALL(Stones_Settle, (s32, s32, s32, s32))(ACTOR_GATE_STONES, 5, 72, 306) STORY_CALL_END;
+    if (gSaveBlock.entrance == SUHALLA_GATE_DEW_FROM_SUHALLA_GATE_CHECKPOINT_WEST)
+      STORY_CALL(Stones_Five, (void))() STORY_CALL_END;
   }
   return 0;
 }
@@ -1131,6 +1130,15 @@ struct ActorTemplate gSuhallaGateDewActorTemplates[] = {
         PIXELS(552), 0, PIXELS(880), FACING_SOUTH + FACING_STEP, TALK_FACING_KEEP, 0 },
     { MERCURY_DJINNI, FLAG_DJINNI(DJINNI_DEW), MOVEMENT_TYPE_STAND,
         PIXELS(264), 0, PIXELS(888), FACING_SOUTHEAST, TALK_FACING_PARTY, 0 },
+    // Jenna's stones (Stones_Five): ACTOR_GATE_STONES, and the companions.
+    { SPRITE_JENNAS_STONE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(48), 0, PIXELS(256), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_JENNAS_STONE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(58), 0, PIXELS(256), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_JENNAS_STONE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(68), 0, PIXELS(256), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_JENNAS_STONE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(78), 0, PIXELS(256), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_JENNAS_STONE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), 0, PIXELS(256), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_GARET, FLAG_FIVE_STONES, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, FLAG_FIVE_STONES, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_MIA, FLAG_FIVE_STONES, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
