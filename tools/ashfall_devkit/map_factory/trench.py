@@ -133,39 +133,33 @@ def fold(im, places, x, w):
 
 
 FRAMES = 8
-D.TEXTURE['pool'] = (160, (18, 14), .71, .33, .24)                      # the rippled water of the market and the locks, a little darker down here
-SPRAY = np.array([(48, 32, 88), (64, 48, 112), (80, 64, 136), (104, 80, 160), (128, 104, 184), (168, 144, 216)], np.uint8)
-def falling(k):
-    """Four squares of the falling water by one, k frames on: the source's own streaks, dark to bright in violet, two pixels lower each time."""
-    a = src()['raw'][22 * 16:23 * 16, 51 * 16:54 * 16, :3]; l = a.astype(int) @ (30, 59, 11); shade = sorted(set(l.ravel().tolist())); return np.roll(SPRAY[np.searchsorted(shade, l)], 2 * k, 0)
+SPRAY = np.array([(24, 16, 40), (48, 32, 88), (64, 48, 112), (80, 64, 136), (104, 80, 160), (128, 104, 184), (168, 144, 216), (208, 192, 240), (240, 232, 248)], np.uint8)      # the shadow of the rock, six shades of water, two of foam
+def streaks(k):
+    """Three squares of the source's own falling water, as shades from 0 (dark) to 5, k frames on: two pixels lower each time."""
+    l = src()['raw'][22 * 16:23 * 16, 51 * 16:54 * 16, :3].astype(int) @ (30, 59, 11); shade = sorted(set(l.ravel().tolist())); return np.roll(np.searchsorted(shade, l), 2 * k, 0)
 
 
 def water(ground, k):
-    """The whole river, k frames on, and which of it falls. Its landings stand on whole tiles, so that one set of moving tiles serves them all."""
-    s, x0 = src(), FALL[0] * P; raw = s['raw'][..., :3]; blue = {tuple(c) for c in raw[22 * 16:23 * 16, 51 * 16:54 * 16].reshape(-1, 3).tolist()}; on = ground[:, x0 + 24]; fall = np.tile(falling(k), (H, 1, 1)); out = fall.copy(); moves = np.ones(H * P, bool)
-    pool = np.tile(D.texture('pool'), (H, 3, 1))
+    """The whole river, k frames on: one unbroken run of the source's falling water. It is bright where it drops, white where it lands, and dark where it runs level under a bridge."""
+    x0 = FALL[0] * P; on = ground[:, x0 + 24]; s = np.tile(streaks(k), (H, 1)); kind = np.full((H * P, 48), 1)                       # the shade of plain falling water is one step up from the shadow
     turns = np.nonzero(np.diff(on.astype(int)))[0]; tops = [int(round((y + 1) / 8)) * 8 for y in turns if on[y + 1]]; foots = [int(round((y + 1) / 8)) * 8 for y in turns if not on[y + 1]]
-    for a, b in zip(tops, foots): out[a:b] = pool[a:b]; moves[a:b] = False
-    for at, (z0, z1), up in [(t, (13 * 16, 14 * 16 + 8), 8) for t in tops] + [(t, (18 * 16, 19 * 16 + 8), 16) for t in foots]:
-        art_, y = raw[z0:z1, 51 * 16:54 * 16], at - up; n = len(art_); wet = np.array([tuple(c) in blue for c in art_.reshape(-1, 3).tolist()]).reshape(n, 48); still = s['col'][z0:z1, 51 * 16:54 * 16, :3] * .72
-        flat = np.array([tuple(c) == tuple(raw[15 * 16 + 4, 51 * 16 + 4]) for c in art_.reshape(-1, 3)]).reshape(n, 48); rows = np.arange(n)[:, None]; low = rows > up + 4 if up and at in tops else rows < 0
-        got = np.where(wet[..., None], fall[y:y + n], still); got = np.where((flat & low)[..., None], pool[y:y + n], got); got = np.where((flat & (at in foots) & (rows < 13))[..., None], pool[y:y + n], got); dirt = (art_[..., 0].astype(int) > art_[..., 2].astype(int) + 40) & (rows > 4); got = np.where((dirt & (at in tops))[..., None], pool[y:y + n], got); out[y:y + n] = got; moves[y:y + n] = True
-    return out.astype(np.uint8), moves
+    jag = np.array([int(v) for v in np.interp(np.arange(48), np.arange(0, 49, 4), (2, 5, 1, 4, 6, 2, 3, 6, 1, 5, 3, 6, 2))]); Y, X = np.mgrid[:H * P, :48]; out = np.clip(s + 1, 1, 6)
+    for a, b in zip(tops, foots):
+        level = (Y >= a + 2 + jag[X]) & (Y < b - 4 + jag[X] // 2); out[level] = np.array([1, 1, 2, 2, 3, 4])[s[level]]
+        lip = (Y >= b - 4 + jag[X] // 2) & (Y < b); out[lip] = np.clip(s[lip] + 2, 3, 6)
+        foam = (Y >= a - 6 + jag[X] // 2) & (Y < a + 2 + jag[X]); out[foam] = np.array([3, 4, 6, 6, 7, 8])[s[foam]]
+        thin = (Y >= a + 2 + jag[X]) & (Y < a + 7 + jag[X]) & (s > 3); out[thin] = 5
+    bite = np.array((0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0)); out[X < bite[Y % 16]] = 0; out[47 - X < bite[(Y + 7) % 16]] = 0
+    return SPRAY[out], None
 
 
-def river(im, ground):
-    x0, x1 = FALL[0] * P, FALL[1] * P; tops = profile('top'); n = len(tops); was = im[:, x0:x1].copy(); a, moves = water(ground, 0); im[:, x0:x1, :3] = a
-    for y in np.nonzero(~moves)[0]:                                     # a pool's banks are as ragged as the ledges are
-        a, b = (int(np.clip(4 + tops[bounce(y + k, n)][2], 0, 8)) for k in (0, 91))
-        if a: im[y, x0:x0 + a] = was[y, :a]
-        if b: im[y, x1 - b:x1] = was[y, -b:]
-        for u in (x0 + a, x1 - b - 1): im[y, u, :3] = im[y, u, :3] * .55
+def river(im, ground): im[:, FALL[0] * P:FALL[1] * P, :3] = water(ground, 0)[0]
 
 
 def plank(h, l, s): return (.07, l * .60, .24)
 def bridge(im, x, z):
     """The planks of the Lost Age's landing stage (map 134), laid low across the river: two squares deep, and no legs, for the water is level with the ground."""
-    a = recolour(art(134, (8, 14, 12, 17)), lambda h, l, s: plank(h, l, s) if h < .14 else None); a = np.concatenate([a, a[:, 16:32]], 1); a = np.concatenate([a[:16], a[:16], a[16:20]]); a[-4:] = a[14:15]; a[-4:, :, :3] = a[-4:, :, :3] * .5; a[-4:, :, 3] = 255; m = a[..., 3] > 0; im[z * P:z * P + a.shape[0], x * P:x * P + a.shape[1], :3][m] = a[..., :3][m]
+    a = recolour(art(134, (8, 14, 12, 17)), lambda h, l, s: plank(h, l, s) if h < .14 else None); a = np.concatenate([a, a[:, 16:32]], 1); a = np.concatenate([a[:16], a[:16]]); a[-4:] = a[14:15]; a[-4:, :, :3] = a[-4:, :, :3] * .5; a[-4:, :, 3] = 255; m = a[..., 3] > 0; im[z * P:z * P + a.shape[0], x * P:x * P + a.shape[1], :3][m] = a[..., :3][m]
 
 
 def ladder(im, x, z0, z1):
@@ -289,8 +283,7 @@ class Fall:
 def flow(c, im, ground):
     """The falling water as tiles of its own that the game swaps for the next ones: gives the canvas the first picture and returns every picture of them, in order."""
     x0 = FALL[0] * P; strips = [water(ground, k)[0] for k in range(FRAMES)]; kinds, first = {}, []
-    every = np.concatenate([a.reshape(-1, 3) for a in strips]); rock = Image.fromarray(np.array([c for c in every if not (SPRAY == c).all(-1).any()] or [[0, 0, 0]], np.uint8)[None]).quantize(9, Image.Quantize.MAXCOVERAGE, kmeans=3, dither=0)
-    pal = np.concatenate([SPRAY, (np.array((rock.getpalette() + [0] * 27)[:27]).reshape(9, 3) // 8 * 8)]).astype(int); Fall.colours = [[[0, 0, 0]] + pal.tolist()]
+    pal = SPRAY.astype(int); Fall.colours = [[[0, 0, 0]] + pal.tolist() + [[0, 0, 0]] * (15 - len(pal))]
     index = lambda a: (np.abs(a[:, :, None].astype(int) - pal).sum(-1).argmin(-1) + 1).astype(np.uint8)
     for z, x in np.ndindex(H * 2, (FALL[1] - FALL[0]) * 2):
         q = np.s_[z * 8:z * 8 + 8, x * 8:x * 8 + 8]; t = [a[q] for a in strips]
@@ -355,6 +348,6 @@ if __name__ == '__main__':
         for n, (x, z) in enumerate(LAMPS):                              # the ground goes with the picture
             for row in (0, 12): shut[row + 5 * (n // 3):row + 5 * (n // 3) + 5, SPARE + 5 * (n % 3):SPARE + 5 * (n % 3) + 5] = shut[z - 2:z + 3, x - 2:x + 3]
         for n, (x, z) in enumerate(BOARDS): lay(im, bare, (x - 1, z - 1, 3, 2), (SPARE + 4 * n, 10)); shut[10:12, SPARE + 4 * n:SPARE + 4 * n + 3] = shut[z - 1:z + 1, x - 1:x + 2]; shut[11, SPARE + 4 * n + 1] = ev[z, x]
-        wet = im.copy(); im[(im[..., :3] == 0).all(-1)] = 0; dry = hold(im); low = D.fewer(dry, 972, keep=precious(dry)); c = Canvas(W, H); c.event = shut; c.tiles = tiles64(low); first, kinds = flow(c, wet, GROUND[0]); print('moving tiles', len(kinds))
+        wet = im.copy(); im[(im[..., :3] == 0).all(-1)] = 0; dry = hold(im); low = D.fewer(dry, 940, keep=precious(dry)); c = Canvas(W, H); c.event = shut; c.tiles = tiles64(low); first, kinds = flow(c, wet, GROUND[0]); print('moving tiles', len(kinds))
         for z, x in np.argwhere((shut >= 40) & (shut < 100)): c.shape[z][x] = (0, 16, 0, 0)
         print(pack(c, 'fab_trench', 'Field_FabTrench', 'Our own hole in the ground, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/trench.py', (D.Mixed, Fall, D.source(148)), anims='games/tbs/src/map/fab_trench/tileset_anims.script.lz', split=True, first=first)); walls_everywhere(); moving(kinds)
