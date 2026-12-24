@@ -7,8 +7,8 @@ ZONES = re.findall(r'\n    \{(0\}|\n.*?\n    \}),', (SRC / 'overworld/encounter_
 
 
 def test_nereth_meets_only_its_own_monsters():
-    assert 'FORMATION_GAOL_CAPTAIN' in ZONES[131] and len(ZONES) == 140
-    for n in (132, 133, 134, 135, 136, 137, 139):
+    assert 'FORMATION_GAOL_CAPTAIN' in ZONES[131] and len(ZONES) == 141
+    for n in (132, 133, 134, 135, 136, 137, 139, 140):
         assert int(re.search(r'\.level = (\d+)', ZONES[n])[1]) >= 28
         groups = re.search(r'\.enemies = \{([^}]*)\}', ZONES[n])[1].split(', ')
         assert groups and all(g.startswith('FORMATION_NERETH_') for g in groups), (n, groups)
@@ -33,7 +33,7 @@ def test_the_rules():
     assert 'encounter_rule NorthroadSepulcherF2, -1, -1, 1, 134' in rules
     assert not re.search(r'encounter_rule Northroad(PortVeylan|Eldermere|CaerVareth|Dunrath|HollowCrownF1)', rules)
     ground = (SRC / 'overworld/overworld/encounter.c').read_text()
-    assert 'return ENCOUNTER_ZONE_NERETH_GROUND;' in ground
+    assert 'return ENCOUNTER_ZONE_NERETH_GROUND;' in ground and 'return ENCOUNTER_ZONE_ZEALANDIA_GROUND;' in ground
 
 
 def test_class_names_climb_and_fit():

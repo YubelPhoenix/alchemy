@@ -115,6 +115,11 @@ s32 Encounter_ResolveWorldMapZoneAndBackdrop(void *pos) {
       return ENCOUNTER_ZONE_NERETH_SEA;
     }
     gSaveBlock.special = (u16)(s32)&ResourceId_NerethGroundBackdrop;
+    // Zealandia, between Varethia and Namaris: x 9536 to 11711, z 2304 to 5375.
+    if ((u32)(((s32 *)pos)[0] - 9536 * Q16_ONE) < 2176u * Q16_ONE &&
+        (u32)(((s32 *)pos)[2] - 2304 * Q16_ONE) < 3072u * Q16_ONE) {
+      return ENCOUNTER_ZONE_ZEALANDIA_GROUND;
+    }
     return ENCOUNTER_ZONE_NERETH_GROUND;
   }
   while (rule->kind != -1) {

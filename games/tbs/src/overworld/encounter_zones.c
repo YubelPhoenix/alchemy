@@ -911,5 +911,12 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_NERETH_SOOT_MOTHS, FORMATION_NERETH_SOOT_MOTH_DEATHS, FORMATION_NERETH_LITTLE_DEATHS},
         .weights = {5, 3, 1},
     },
+    // 140: Zealandia's open ground: what the drills drove up out of the trench.
+    {
+        .rate = 70,
+        .level = 29,
+        .enemies = {FORMATION_NERETH_SOOT_MOTHS, FORMATION_NERETH_RAPTORS, FORMATION_NERETH_WYVERN, FORMATION_NERETH_SOOT_MOTH_DEATHS, FORMATION_NERETH_HEADSMAN_PACK},
+        .weights = {4, 4, 3, 2, 1},
+    },
 };
 // clang-format on

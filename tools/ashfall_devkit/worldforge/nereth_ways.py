@@ -18,7 +18,13 @@ OPEN = (GRASS, SAND, PATH, DIRT, BEACH, BRIDGE, SNOW)
 # Per land: roads between places (cells of its box; names are its sites), and where each river rises and which way it goes to the sea.
 WAYS = {'Hollow Lands': dict(
     roads=(('way up', 'Bleakwatch'), ('way up', 'The Silent Threshold'), ('Bleakwatch', 'Salt-Vein Catacombs'), ('Salt-Vein Catacombs', 'Mirehaven'), ('Mirehaven', (18, 46)), ('Bleakwatch', (53, 36))),
-    rivers=(((12, 9), (9, 26), None), ((28, 10), (30, 36), (31, 20, 'EW')), ((44, 9), (45, 36), (46, 22, 'EW')), ((50, 6), (64, 33), (63, 28, 'EW'))), more=dict(way_up=(59, 29)))}
+    rivers=(((12, 9), (9, 26), None), ((28, 10), (30, 36), (31, 20, 'EW')), ((44, 9), (45, 36), (46, 22, 'EW')), ((50, 6), (64, 33), (63, 28, 'EW'))), more=dict(way_up=(59, 29))),
+ # Zealandia: the southern island's three places on one road, and a road over the empty island in the north (cells of its box; where the pictures really stand).
+ 'Zealandia': dict(wild=True, woods=((25, 17.2, 2), (25.2, 23.4, 1.5), (26.6, 32.6, 1.7), (23.6, 28.4, 1.5), (41, 48.6, 2.2), (38.6, 51.6, 1.8), (53, 64.8, 2.2), (50.2, 67.2, 1.8), (47.6, 64, 1.5)), stay=((40, 48, 55, 61),),
+    places={'Shoal-Market': (47, 45), 'Lockworks': (60, 43), 'Deep Berth': (74, 48), 'over the bridge': (53, 42), 'the stop': (55, 50),
+            'south beach': (40, 33), 'fire': (31, 22), 'north beach': (13, 13)},
+    roads=(('Shoal-Market', 'Lockworks'), ('Lockworks', 'Deep Berth'), ('Shoal-Market', 'over the bridge'), ('south beach', 'fire'), ('fire', 'north beach')),
+    rivers=(((19, 21), (26, 16), None),))}
 
 def lattice_route(start, goals, cost, wander, bend=(0, .15, .9, 6, 9), river=False):
     """cheapest way over an 8 pixel lattice (two points to a cell), eight neighbours, turning as little as it must"""
@@ -45,21 +51,22 @@ def lattice_route(start, goals, cost, wander, bend=(0, .15, .9, 6, 9), river=Fal
 
 def plan(name, cls):
     x0, z0, x1, z1 = N.BOX[name]; h, w = cls.shape; W = WAYS[name]; N_ = N.PLAN[name]
-    place = {n: tuple(int(v) for v in s) for s, (n, _) in zip(N_['sites'], N_['names'])}; place['way up'] = W['more']['way_up']
+    place = dict(W['places']) if 'places' in W else {**{n: tuple(int(v) for v in s) for s, (n, _) in zip(N_['sites'], N_['names'])}, 'way up': W['more']['way_up']}
     big = lambda a: np.repeat(np.repeat(a, 2, 0), 2, 1); sea = np.isin(cls, (OCEAN, SHALLOWS)); land = ~sea; tall = land & (cls == MOUNTAIN); wood = land & (cls == FOREST)
     zz, xx = np.indices((h, w)); near = lambda p, r: np.hypot(zz-p[0], xx-p[1]) <= r
-    pits = np.zeros((h, w), bool); up = W['words'][1, z0:z1, x0:x1]; pits |= np.isin(up, W['pits']); pits |= W.get('avoid', False)
+    pits = np.zeros((h, w), bool); up = W['words'][1, z0:z1, x0:x1]; pits |= np.isin(up, W['pits']); pits |= W.get('avoid', False); lake = W.get('lake', np.zeros((h, w), bool))
     coast = distance_transform_edt(land)
     at = lambda p: (p[0]*2+1, p[1]*2+1)
     # rivers
     base = np.where(tall, 60., np.where(wood, 1.7, 1.)); base[binary_dilation(tall)] += 1.2; base[binary_dilation(pits, np.ones((3, 3)))] = 999; base[sea] = 1.
     for p in place.values(): base[near(p, 2.6)] = 999
+    base[binary_dilation(lake, np.ones((3, 3)))] = 999
     base[(coast <= 1.5) & land & ~np.isin(cls, (BEACH, SAND, GRASS))] = 30
     rivers = []; taken = np.zeros((h, w), bool)
     for k, (src, mouth, over) in enumerate(W['rivers']):
         c = base.copy(); c[binary_dilation(taken, np.ones((5, 5)))] = 999; goal = big(sea & near(mouth, 5)); c[0] = c[-1] = 999; start, head = at(src), []; wander = 9*np.clip(G.noise((h*2, w*2), 3.2, 31+k)+.35, 0, None); c = big(c).astype(float); bend = (0, .1, .5, 3, 9)
         if over:                                                                                  # it has to pass straight through this cell, where the road will cross
-            y, x = at(over[:2]); line = [(y, x+i) if over[2] == 'EW' else (y+i, x) for i in range(-3, 4)]; stop = np.zeros((h*2, w*2), bool); stop[line[0]] = True; q = c.copy(); q[tuple(zip(*line[1:]))] = 999
+            y, x = at(over[:2]); line = [(y, x+i) if over[2] == 'EW' else (y, x-i) if over[2] == 'WE' else (y+i, x) for i in range(-3, 4)]; stop = np.zeros((h*2, w*2), bool); stop[line[0]] = True; q = c.copy(); q[tuple(zip(*line[1:]))] = 999
             head = lattice_route(start, stop, q, wander, bend, True); assert head, (name, 'river', k, 'cannot reach', over); head += line[1:-1]; start = line[-1]; c[tuple(zip(*head))] = 999
         r = lattice_route(start, goal, c, wander, bend, True); r = head+r if r else r; assert r, (name, 'no way for river', k, src, mouth); rivers.append(r)
         for a, b in r: taken[min(h-1, a//2), min(w-1, b//2)] = True
@@ -68,7 +75,7 @@ def plan(name, cls):
         for q in r: wet[q] = True
     line_only = wet.copy(); mouth = np.zeros_like(wet); land2 = big(land); coast2 = distance_transform_edt(land2)
     # roads
-    base = np.where(tall, 60., np.where(wood, 2.6, 1.)); base[binary_dilation(tall)] += .8; base[binary_dilation(pits, np.ones((3, 3)))] = 999; base[sea] = 999; base[land & (coast < 1.5)] = 5; c0 = big(base).astype(float)
+    base = np.where(tall, 60., np.where(wood, 2.6, 1.)); base[binary_dilation(tall)] += .8; base[binary_dilation(pits, np.ones((3, 3)))] = 999; base[sea] = 999; base[land & (coast < 1.5)] = 5; base[lake] = 999; c0 = big(base).astype(float)
     fence = binary_dilation(wet, np.ones((5, 5))); roads = []; have = np.zeros_like(wet); fords = {}
     rng = np.random.default_rng(8)
     for k, r in enumerate(rivers):                                                                # a spring, a pool here and there, and a wider mouth

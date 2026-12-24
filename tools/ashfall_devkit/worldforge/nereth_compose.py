@@ -9,7 +9,7 @@ import canon, nereth_design as D, nereth_lands as N, beaches as B, geography as 
 from native import ANGARA, OCEAN, SHALLOWS, RIVER, LAKE, BEACH, SAND, GRASS, PATH, FOREST, MOUNTAIN, BRIDGE, SNOW, DIRT, Angara, cell_collision
 from coast import NativeModel, EMPTY_UP, render_words
 from reference import stock_reference
-PLAIN = 0x1b; S = 5                                                                                 # plain grass; width of the strip two pictures must share at a seam
+WOOD = (2, 3); PLAIN = 0x1b; S = 5                                                                                 # plain grass; width of the strip two pictures must share at a seam
 
 class Source:
     def __init__(self):
@@ -71,7 +71,7 @@ def compose(name, old, src, seed=0, log=print):
         if 0 <= cx < w and 0 <= cz < h: touch[max(0, cz-4):cz+5, max(0, cx-4):cx+5] = False
     want = cls.copy(); slack = np.where(d <= 1.5, .3, np.where(d <= 2.3, .7, 1.)).astype(np.float32); road = np.isin(cls, (PATH, BRIDGE)); sites = N.PLAN[name]['sites']; hard = plot | pit; want[plot & (want != BEACH)] = GRASS
     for c, r in ((FOREST, 1), (MOUNTAIN, 1)):                                                      # whole woods and ranges, not crumbs
-        m = binary_opening(binary_closing((want == c) & land, np.ones((3, 3))) & land & ~hard & ~road & (want != RIVER), np.ones((3, 3) if c == MOUNTAIN else (2, 3))); want[(want == c) & ~m] = GRASS; want[m & (want != RIVER)] = c
+        m = binary_opening(binary_closing((want == c) & land, np.ones((3, 3))) & land & ~hard & ~road & (want != RIVER), np.ones((3, 3) if c == MOUNTAIN else WOOD)); want[(want == c) & ~m] = GRASS; want[m & (want != RIVER)] = c
     patch = land & (want == GRASS) & ~hard & ~road & (G.noise(cls.shape, 4, 91) > .3)
     lab = np.where(land, np.where(want == FOREST, src.F, src.G), src.O); inside = touch
     fixed_lo, fixed_up = old[0, z0:z1, x0:x1], old[1, z0:z1, x0:x1]
