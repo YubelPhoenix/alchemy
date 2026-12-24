@@ -6,6 +6,11 @@
  * the upper bits of the animation id. */
 static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
                             u32 fallback) {
+  /* ??? has one side only and always looks at whoever she fights: turned over
+   * whenever the camera has swung round and she stands on the right (author,
+   * 24 December 2026: she spoke to Isaac with her back to him). */
+  if ((animationId & 0xfff) == 489)
+    return ((nativeFacing >> 7) ^ nativeFacing) & 1 ? 0x80 : 0;
   if ((nativeFacing & 1) == 0)
     return fallback;
   // Approved rear artwork uses the opposite horizontal convention.

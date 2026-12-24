@@ -345,7 +345,14 @@ static void Lalivero_WitnessAjaExecution(void) {
   // Round the end of the wall and away west, under the open sky.
   Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 208, 442);
   Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 112, 442);
-  Event_WaitFrames(30);
+  // With her gone his men go to him; they carry him off in the dark.
+  Actor_WalkTo(ACTOR_AJA_GUARD_WEST, 226, 412);
+  Actor_WalkTo(ACTOR_AJA_GUARD_EAST, 246, 408);
+  Actor_WaitForMoveById(ACTOR_AJA_GUARD_WEST);
+  Actor_WaitForMoveById(ACTOR_AJA_GUARD_EAST);
+  Actor_FaceDirection(ACTOR_AJA_GUARD_WEST, FACING_SOUTH, 0);
+  Actor_FaceDirection(ACTOR_AJA_GUARD_EAST, FACING_SOUTH, 0);
+  Event_WaitFrames(50);
   Event_FinishScreenTransition();
   Event_WaitTransitionFrames();
   Actor_SetPosition(ACTOR_WEYARD_AJA, PIXELS(-64), PIXELS(-64));
