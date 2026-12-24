@@ -76531,3 +76531,43 @@ msgstr ""
 "Here. Put it in his hand,\n"
 "please. He's had enough\n"
 "letters through the door.{end_wait}"
+
+msgctxt "MsgHighMoveQuietKnife"
+msgid "15006"
+msgstr "Quiet Knife"
+
+msgctxt "MsgHighMoveSealedOrder"
+msgid "15007"
+msgstr "Sealed Order"
+
+msgctxt "MsgHighMoveWinterTax"
+msgid "15008"
+msgstr "Winter Tax"
+
+msgctxt "MsgHighMoveShutTheGates"
+msgid "15009"
+msgstr "Shut the Gates"
+
+msgctxt "MsgHighMoveCrownOfRays"
+msgid "15010"
+msgstr "Crown of Rays"
+
+msgctxt "MsgHighMoveNoRoomForYou"
+msgid "15011"
+msgstr "No Room for You"
+
+msgctxt "MsgHighMoveLeftBehind"
+msgid "15012"
+msgstr "Left Behind"
+
+msgctxt "MsgHighMoveMyChosenFew"
+msgid "15013"
+msgstr "My Chosen Few"
+
+msgctxt "MsgEnemyMaelis"
+msgid "15014"
+msgstr "Maelis"
+
+msgctxt "MsgEnemyVaelen"
+msgid "15015"
+msgstr "Vaelen"

@@ -83,3 +83,13 @@ Monster_CorvusSprites:
 	.global Monster_SaltWardenSprites
 Monster_SaltWardenSprites:
 	.incbin "games/tbs/src/graphics/monster/salt_warden.frames.lz"
+
+	.balign 4, 0
+	.global Monster_MaelisSprites
+Monster_MaelisSprites:
+	.incbin "games/tbs/src/graphics/monster/maelis.frames.lz"
+
+	.balign 4, 0
+	.global Monster_VaelenSprites
+Monster_VaelenSprites:
+	.incbin "games/tbs/src/graphics/monster/vaelen.frames.lz"

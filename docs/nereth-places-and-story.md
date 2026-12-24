@@ -17,6 +17,7 @@ Hollow Crown is the first built to it. The Sepulcher, Caer Vareth and Dunrath ar
 
 Her look (draft art, not in the game; `tools/ashfall_devkit/battleforge/creatures/vaelen.py`): built on the same figure as Maelis and with a sword, as the author asked. White gown to the ground, gold hair and a crown of rays, a blade of light.
 Heads, for Maelis and Vaelen (`heads.py`; the author, 23 December): drawn whole, not patched. Eyes follow the original battle art: one upright line with its colour and white beside it, the far eye a line at the edge; no lashes, no mouth. All three women breathe: `frame 0 26, frame 2 12, frame 4 26, frame 2 12, loop`.
+In the game's tables since 23 December (rows 208 and 209, animations 588 and 589), with their own moves; no scene calls them yet. Vaelen: Crown of Rays, No Room for You, Left Behind, My Chosen Few. Maelis: Quiet Knife, Sealed Order, Winter Tax, Shut the Gates. Their effects still borrow the originals'. A leader stands in the middle (the author): layout 2, and the first in `memberIds` is the middle one.
 On the map (draft, `sprites/story_people/nereth_women.py`; to be given sprite numbers with their first scenes). WANTED: portraits for Maelis, Vaelen and Veyra (the author).
 She leaps to attack (the author). Frames 20/21 are the leap; tried in a real fight in the practice build, standing in for Veyra. Settings that worked: sprite row as the Siren's (draw 2, adjust_y 4), `.attackHop = 6`, attack pose `frame 20 13, frame 18 4, frame 8 4, hold`.
 

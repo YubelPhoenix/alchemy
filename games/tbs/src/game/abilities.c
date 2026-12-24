@@ -4654,7 +4654,72 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
         .element = ELEMENT_VENUS,
         .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = ABILITY_RANGE_ALL,
+    },
+    // Quiet Knife. Maelis: may stun.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 14,
+    },
+    // Sealed Order. Maelis: may seal Psynergy.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SEAL,
         .range = 3,
+    },
+    // Winter Tax. Maelis: something from everyone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .range = 5,
+        .power = 120,
+    },
+    // Shut the Gates. Maelis: her side's defense.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = ABILITY_RANGE_ALL,
+    },
+    // Crown of Rays. Vaelen: light on everyone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MARS,
+        .range = 5,
+        .power = 150,
+    },
+    // No Room for You. Vaelen: her heaviest, on one.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 1,
+        .power = 19,
+    },
+    // Left Behind. Vaelen: one is no longer protected.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN_2,
+        .range = 1,
+    },
+    // My Chosen Few. Vaelen: heals her own.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_HEAL_HP,
+        .element = ELEMENT_MERCURY,
+        .range = ABILITY_RANGE_ALL,
+        .power = 240,
     },
 };
 // clang-format on

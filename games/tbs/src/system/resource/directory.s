@@ -805,6 +805,8 @@ Resource_DirectoryTable:
 	resource Field_FabThresholdStones_TilesD, Field_FabThresholdStones_TilesD
 	resource NerethShoreBackdrop, Battle_NerethShoreBackdrop
 	resource NerethSeaCaveBackdrop, Battle_NerethSeaCaveBackdrop
+	resource MaelisSprites, Monster_MaelisSprites
+	resource VaelenSprites, Monster_VaelenSprites
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

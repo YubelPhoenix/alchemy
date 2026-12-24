@@ -16,14 +16,14 @@ def test_nereth_meets_only_its_own_monsters():
 
 def test_every_nereth_enemy_is_complete():
     """Row, art, name and its share of the party's strength; one missing shows a nameless or weightless enemy."""
-    rows = {n: int(v) for n, v in re.findall(r'#define ENEMY_ROW_(NERETH_\w+|SWORDSWOMAN|CORVUS|SALT_WARDEN) (\d+)', (SRC.parent / 'include/heart_campaign.h').read_text())}
-    assert sorted(rows.values()) == list(range(195, 208))
-    names = re.findall(r'msgctxt "MsgEnemy(?:Nereth\w+|Swordswoman|Below\w+|Corvus|SaltWarden)"\nmsgid "(\d+)"\nmsgstr "(.*)"', (SRC.parent / 'text/en.po').read_text())
-    assert [int(i) for i, _ in names] == [*range(14658, 14666), *range(14690, 14693), 14925, 14926] and all(len(n) <= 12 for _, n in names)
+    rows = {n: int(v) for n, v in re.findall(r'#define ENEMY_ROW_(NERETH_\w+|SWORDSWOMAN|CORVUS|SALT_WARDEN|MAELIS|VAELEN) (\d+)', (SRC.parent / 'include/heart_campaign.h').read_text())}
+    assert sorted(rows.values()) == list(range(195, 210))
+    names = re.findall(r'msgctxt "MsgEnemy(?:Nereth\w+|Swordswoman|Below\w+|Corvus|SaltWarden|Maelis|Vaelen)"\nmsgid "(\d+)"\nmsgstr "(.*)"', (SRC.parent / 'text/en.po').read_text())
+    assert [int(i) for i, _ in names] == [*range(14658, 14666), *range(14690, 14693), 14925, 14926, 15014, 15015] and all(len(n) <= 12 for _, n in names)
     shares = re.search(r'sNerethShare\[\]\[4\] = \{(.*?)\n\};', (SRC / 'game/game/party.c').read_text(), re.S)[1]
-    assert shares.count('// ') == 14 and 'sNerethShare[13]' in (SRC / 'game/game/party.c').read_text()
+    assert shares.count('// ') == 16 and 'sNerethShare[15]' in (SRC / 'game/game/party.c').read_text()
     cache = (SRC / 'system/resource/animdata.s').read_text()
-    assert all(f', {n}\n' in cache for n in (*range(519, 531), 586, 587))
+    assert all(f', {n}\n' in cache for n in (*range(519, 531), 586, 587, 588, 589))
 
 
 def test_the_rules():
@@ -55,14 +55,14 @@ def test_no_sun_shade_in_nereth():
 def test_nereth_moves_are_whole():
     """Each new move needs its number, its record, its animation and its name, all in the same order."""
     ids = (SRC.parent / 'include/ability_ids.h').read_text()
-    first, last = 0x21c, 0x21c + 29
-    assert f'ABILITY_VEYRA_MOON_CUT = {first:#x}' in ids and f'ABILITY_WARDEN_HOLD_THE_WALL = {last:#x}' in ids
+    first, last = 0x21c, 0x21c + 37
+    assert f'ABILITY_VEYRA_MOON_CUT = {first:#x}' in ids and f'ABILITY_VAELEN_MY_CHOSEN_FEW = {last:#x}' in ids
     table = (SRC / 'game/abilities.c').read_text().split('[] = {', 1)[1]
     assert len(re.findall(r'\n    \{', table)) == last + 1
-    names = re.findall(r'msgctxt "Msg(?:Below|Salt)Move\w+"\nmsgid "(\d+)"\nmsgstr "(.*)"', (SRC.parent / 'text/en.po').read_text())
-    assert [int(i) for i, _ in names] == [*range(14666, 14690), *range(14919, 14925)]
-    records = re.findall(r'\n    // ([\w ]+)\. (?:Veyra|Headsman|Horn Raptor|Dusk Wolf|Wyvern|Little Death|Soul Army|Crown Armor|Royal Sentinel|Wrecker|Reefback|Lamp Jelly|Corvus|Salt-Warden)\b', table)
-    staged = re.findall(r'// ([\w ]+), as ', (SRC / 'battle/ability_staging.c').read_text())[-30:]
+    names = re.findall(r'msgctxt "Msg(?:Below|Salt|High)Move\w+"\nmsgid "(\d+)"\nmsgstr "(.*)"', (SRC.parent / 'text/en.po').read_text())
+    assert [int(i) for i, _ in names] == [*range(14666, 14690), *range(14919, 14925), *range(15006, 15014)]
+    records = re.findall(r'\n    // ([\w ]+)\. (?:Veyra|Headsman|Horn Raptor|Dusk Wolf|Wyvern|Little Death|Soul Army|Crown Armor|Royal Sentinel|Wrecker|Reefback|Lamp Jelly|Corvus|Salt-Warden|Maelis|Vaelen)\b', table)
+    staged = re.findall(r'// ([\w ]+), as ', (SRC / 'battle/ability_staging.c').read_text())[-38:]
     assert [n for _, n in names] == records == staged
 
 

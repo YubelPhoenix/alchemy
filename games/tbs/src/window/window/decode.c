@@ -617,6 +617,11 @@ s32 Message_Decode(s32 script, s32 clear) {
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
                                 name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_MAELIS_QUIET_KNIFE &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgHighMoveQuietKnife +
+                                    (argument - ABILITY_MAELIS_QUIET_KNIFE),
+                                name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_CORVUS_TAKE_A_NAME &&
                      argument <= ABILITY_LAST)
               Message_DecodeRaw(MsgSaltMoveTakeAName +
@@ -1113,6 +1118,11 @@ s32 Message_Decode(s32 script, s32 clear) {
                      argument <= ABILITY_AJA_FLARE_COMBO)
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
+                                name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_MAELIS_QUIET_KNIFE &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgHighMoveQuietKnife +
+                                    (argument - ABILITY_MAELIS_QUIET_KNIFE),
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_CORVUS_TAKE_A_NAME &&
                      argument <= ABILITY_LAST)

@@ -1279,5 +1279,18 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 216: Maelis (creatures/steward.py).
+    {
+        .animation = 588,
+        .attackAnim = 5,
+        .defeatSound = 4,
+    },
+    // Enemy id 217: Vaelen, who leaps (creatures/vaelen.py).
+    {
+        .animation = 589,
+        .attackHop = 6,
+        .attackAnim = 5,
+        .defeatSound = 4,
+    },
 };
 // clang-format on

@@ -1101,5 +1101,13 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_DOUSE | (2 << ANIM_VARIANT_SHIFT), // Salt and Sea, as Deluge
     BATTLE_ANIM_BONE_CHARGE, // Long Rake, as Bone Charge
     BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Hold the Wall, as Protect
+    BATTLE_ANIM_CUTTING_EDGE, // Quiet Knife, as Cutting Edge
+    BATTLE_ANIM_BIND, // Sealed Order, as Bind
+    BATTLE_ANIM_FROST | (2 << ANIM_VARIANT_SHIFT), // Winter Tax, as Glacier
+    BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Shut the Gates, as Protect
+    BATTLE_ANIM_RAY | (2 << ANIM_VARIANT_SHIFT), // Crown of Rays, as Destruct Ray
+    BATTLE_ANIM_TITAN_BLADE, // No Room for You, as Titan Blade
+    BATTLE_ANIM_BREAK, // Left Behind, as Break
+    BATTLE_ANIM_WISH, // My Chosen Few, as Wish
 };
 // clang-format on

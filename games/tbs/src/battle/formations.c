@@ -1911,6 +1911,7 @@ const struct Formation gFormations[] = {
         .maximumCounts = {1, 2},
     },
     [FORMATION_CORVUS] = {
+        .layout = 2, // as written, not shuffled: the first stands in the middle
         .memberIds = {ENEMY_ROW_CORVUS, ENEMY_ROW_SALT_WARDEN},
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},

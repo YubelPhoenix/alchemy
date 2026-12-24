@@ -125,5 +125,8 @@
 #define ENEMY_ROW_CORVUS 206
 #define ENEMY_ROW_SALT_WARDEN 207
 #define FORMATION_CORVUS 446
-#define ENEMY_ROW_LAST ENEMY_ROW_SALT_WARDEN
+/* Varethia's steward and the Archon. Complete, but no scene calls them yet. */
+#define ENEMY_ROW_MAELIS 208
+#define ENEMY_ROW_VAELEN 209
+#define ENEMY_ROW_LAST ENEMY_ROW_VAELEN
 #endif
