@@ -37,9 +37,9 @@ question without changing a line; reveal it later, in Namaris or at the Broken P
 | Varethia | The steward, in secret | Its king |
 | Hollow Lands | Corvus | Townsfolk, sold as test-walkers |
 | Zealandia | Undecided (Talia turns to the party's side) | A town, sunk by the drills |
-| Drowned Reach | Cassian | The poor of the lower terraces |
-| Namaris | Solon | His people's heat |
-| Obsidian Expanse | Kaelen | The miners |
+| Drowned Reach | Cassian: there was not room for everyone, so he drew lots; his daughter's name came up, and he keeps to it | The lower terraces |
+| Namaris | Solon, who already regrets it and helps the party | His people's heat |
+| Obsidian Expanse | Kaelen, trapped below with his own miners: Vaelen left him behind too | The miners |
 
 Atropos supplies the lives the drills run on. The Wraith has watched one world end and knows what breaking the seal does; she may warn, never explain.
 
@@ -51,7 +51,7 @@ people who came through. Sarah comes down after a rumour of a missing girl. Sign
 
 | Who | Lands | What happens | What it follows from above |
 |---|---|---|---|
-| **Sarah** | Lalivero (with Cale), Zealandia, Namaris (short) | (Lalivero built, 23 December: `LaliveroInteriors_TalkToCale`.) She carried the scholar down from the lighthouse to the Sanctum, where Cale has been since spring. He tells her of a fair-haired girl from above, put on the salt boat to Zealandia; it was in spring, so it is not Sheba. Isaac gives her Corvus's thirty-one names. She comes down to Deep Berth and asks at every boat. The girl turns out to be somebody else's daughter, and Sarah takes her home. | Her list of the missing (11506), the lamp oil and search boats (11446, 11562), "I won't take anyone away from their home on a guess" (11483). Never say what Sheba is to her |
+| **Sarah** | Lalivero (with Cale), Zealandia (her last: she takes Elin home) | (Lalivero built, 23 December: `LaliveroInteriors_TalkToCale`.) She carried the scholar down from the lighthouse to the Sanctum, where Cale has been since spring. He tells her of a fair-haired girl from above, put on the salt boat to Zealandia; it was in spring, so it is not Sheba. Isaac gives her Corvus's thirty-one names. She comes down to Deep Berth and asks at every boat. The girl turns out to be somebody else's daughter, and Sarah takes her home. | Her list of the missing (11506), the lamp oil and search boats (11446, 11562), "I won't take anyone away from their home on a guess" (11483). Never say what Sheba is to her |
 | **Kegare** | Zealandia, Drowned Reach | In the harbour a healer called Mia is treating lock workers, and it isn't Mia. She is doing it properly. In the Sealed Infirmary she stays with patients everyone else has left, and helps carry them out. One asks her name, and she gives her own. | "I wish he'd asked me my name instead" (11631), "Just this once" (11653). If she was never fought above, the Infirmary holds the fight; if she was, there is none |
 | **Heart** | Drowned Reach, Broken Pillar | She scouts the falls on `???`'s orders and wants the party gone. At the Pillar she names Ash Jenna: "Ash". | Isaac's likeness to Matthew; her fear of `???` is never admitted |
 | **`???`** | Gate (built), Drowned Reach (seen only), Broken Pillar | She studies the breach. At the Pillar she tests whether Isaac saves the miners or stops Vaelen first, halts by her own choice, and leaves with Heart. | Gate scene 14123-14149, unchanged |
@@ -273,7 +273,7 @@ The king died with no heir and the lords were already quarrelling. Vaelen told h
 walked out with the king's face. She knew when he spoke. She backed him anyway, hoping it would hold the country together; half of Varethia would not have him, and it split
 into two seals. She kept choosing it: the miller watched, the man who refused the second levy sent to Dunrath.
 - Varethia: offstage. After the record is filed, her empty office (below).
-- Namaris, later: under Vaelen's protection; Veyra is there and asks, "Did he know my name?" Her no is what breaks her, and Vaelen's name follows. She goes home to the court; the verdict is never told.
+- Namaris, later: under Vaelen's protection; Veyra is there and asks Vaelen herself, "Did he know my name?" (one scene with Vaelen's offer to Isaac). Vaelen's no is what breaks her. She goes home to the court; the verdict is never told.
 Battle slot 421. Art: battleforge/creatures/steward.py (20 frames, from the Siren, her own sword attack).
 
 #### Her office (approved by the author and built, 23 December: `Office_*` in src/field/story_scenes.c, room NorthroadCaerVarethIn10)
@@ -452,6 +452,25 @@ Lachesis' Rule, Moloch (slows); Clotho's Distaff, Coatlicue (what the blow takes
 **4. Rift-Scar Trench.** A climb down the hole as the light fades. The lost river falls into the crack at the bottom, and comes up in Alderwatch's well. The Djinni Tide.
 **5. After.** A letter in a bottle goes down the river and up in the well keeper's bucket. Berit and her sister. Talia signed the drilling papers without being told a town would go, her brother was in it, and the tax pays for the pumps; she has told nobody. She breaks with the Compact.
 **Leaves:** Vaelen's voice (no name), the brother's answer, and the next boat out: the Drowned Reach. Aja is left out: her arc ends above.
+
+## The last three lands: story (shown to the author 24 December 2026, who said yes, "because part of the 10/10 goal is the narrative")
+Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Lines for each land are shown to him before it is built.
+
+**No two signers are the same man** (table above). Not another leader selling people for himself.
+
+**Drowned Reach.** *The upper terraces are dry and the lower ones are being left to drown, by lot.* Why go: the next boat out of Zealandia. The Undertow Cisterns, to open the drains; the Sealed Infirmary, where the sick were shut in and left. Kegare is with them and gives her own name. Heart scouts the falls for `???` and wants the party gone. It ends with the drains open and the people below coming up the hill, Cassian's daughter among them.
+
+**Namaris.** *A people is freezing because somebody is taking their false sun.* Ash Jenna drains it, to call to her own world once more. Solon helps the party. The cathedral, then the Mirror-Foundry. Jezera breaks what Ash Jenna built, for herself. Then Vaelen, calm and kind: Veyra asks her about the king and hears the truth; Vaelen offers Isaac a place among the saved. Sarah is not here.
+
+**Obsidian Expanse.** *The last climb, where Vaelen means to break the seal.* The Warning Galleries show what Nereth is. At the Broken Pillar: the trapped miners first, or Vaelen first; `???` watches which, and leaves with Heart. The Wraith returns. Maelis, then Vaelen. Then the side of the planet that has the sun.
+
+**A moment for each of the four.** Mia works beside Kegare in the infirmary, after all Kegare did with her face. Ivan reads what is left in the walls of the Galleries. Garet goes in after the miners when everyone says it is too late. Isaac answers Vaelen when her offer takes in everyone he loves, so that his no costs him something.
+
+**The end remembers.** Those the party helped come to the Pillar and bring the miners out while the four face Vaelen; without them it is harder, never impossible, and nobody is told off for it. What counts (flags already kept):
+- Bleakwatch: Cale is home (`FLAG_CALE_HOME`), the nine are free (`FLAG_WEIGH_FREED`). Mirehaven: the letter was carried (`FLAG_MIRE_DELIVERED`).
+- Deep Berth: Berit and Talia know that Alderwatch stands (`FLAG_BERTH_BERIT_TOLD`, `FLAG_BERTH_TALIA_TOLD`).
+- Shoal-Market: the sign hangs again (`FLAG_ALDERWATCH_SIGN_HUNG`).
+- Lockworks, the Reach and Namaris: one each, to be set as they are built.
 
 ## New Djinn (the author, 24 December 2026)
 None is in the game yet: it has the original 28, seven each for four people. Before the first new one is placed, everything that shows or counts Djinn must take it: the Djinn screen and the status figures with full
