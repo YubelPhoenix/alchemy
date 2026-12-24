@@ -46,3 +46,10 @@ def test_douse_is_named_and_the_props_are_told_apart():
     text = (ROOT / 'games/tbs/text/en.po').read_text()
     say = lambda n: re.search(rf'msgctxt "{n}"\nmsgid "\d+"\nmsgstr (.*?)(?=\n\n|\Z)', text, re.S)[1]
     assert 'Douse' in say('MsgSaltMiaWalls') and 'melt' in say('MsgSaltWall') and 'cracked' in say('MsgSaltProp')
+
+
+def test_a_win_is_counted_as_one():
+    """The battle's result is how many were beaten, and Saltmaw is alone."""
+    assert 'sequenceResult != 1)' in SCENE
+    f = (SRC / 'battle/formations.c').read_text().split('[FORMATION_SALTMAW] = {')[1].split('},\n')[0:3]
+    assert '.maximumCounts = {1}' in ','.join(f)
