@@ -23,11 +23,11 @@ o234234324321o
 o2342342b2432o
 1232b23bc3431o
 '''
-EYES='''o232ccllcbl21o
+EYES='''o232cccccbb21o
 o232ccELcbE21o
 o232cceLcbe21o
 o232ccWLccb21o
-'''                                      # as the originals draw them (sword_girl, Menardi, Jenna): one upright line, its colour and white beside it, the far eye a line at the edge; no lash, no mouth
+'''                                      # as the originals draw them (sword_girl, Menardi, Jenna): one upright line, its colour and white beside it, the far eye a line at the edge; three tall, with no lid over it (the author, 24 December: a lid made them look too long); no mouth
 SHUT='''o232ccccccb21o
 o232cccccbb21o
 o232cLLLcLL21o
