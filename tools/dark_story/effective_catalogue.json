@@ -2623,6 +2623,16 @@
       "context": "message",
       "tsv": "Lumenmage",
       "effective": "Starkeeper"
+    },
+    "12747": {
+      "context": "MsgWeyardAltinAqueductRestored",
+      "tsv": "The old channel\\nis flowing again.{page_break}We can clear the silt\\nfrom the irrigation ditch.{end_wait}",
+      "effective": "You did it. The old\\nchannel is running again.{page_break}We can clear the ditch\\nand plant this year.{end_wait}"
+    },
+    "12748": {
+      "context": "MsgWeyardAltinAqueductRoute",
+      "tsv": "The old waterworks lie\\neast of the trail from\\nthe mountain's west exit.{page_break}Our ditch still runs dry.{end_wait}",
+      "effective": "Our fields are still dry.\\nThe water used to come\\nfrom the old waterworks.{page_break}Could you find out what\\nstopped it?{page_break}Take the mountain's west\\nexit. It's a cave just\\neast of the trail.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

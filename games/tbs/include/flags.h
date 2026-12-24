@@ -3983,3 +3983,10 @@
 #define FLAG_TWIN_SWORD 0xc82
 /// The Rift's archive has said where the Sanctum is.
 #define FLAG_TWIN_POINTED 0xc83
+/// The Sunken Aqueduct (aqueduct.inc): the rebuilt cave has been entered; which way each wheel sends its fall, in two bits; one has been turned.
+#define FLAG_AQUEDUCT_CAVE_SEEN 0xc84
+#define FLAG_AQUEDUCT_FIRST_WHEEL 0xc85
+#define FLAG_AQUEDUCT_FIRST_WHEEL_HIGH 0xc86
+#define FLAG_AQUEDUCT_SECOND_WHEEL 0xc87
+#define FLAG_AQUEDUCT_SECOND_WHEEL_HIGH 0xc88
+#define FLAG_AQUEDUCT_WHEEL_TRIED 0xc89

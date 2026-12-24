@@ -18,7 +18,7 @@ def test_slots_and_rhythm():
 
 
 def test_door_logic(tmp_path):
-    src = (TBS / 'src/scene/gaol.c').read_text(); body = src[src.index('static void AqueductSay('):src.index('static const struct SceneEntrance aqueductGalleryEntrances')]
+    src = (TBS / 'src/scene/aqueduct.inc').read_text(); body = src[src.index('static void AqueductSay(s32 character,s32 actor,s32 msg) {'):src.index('/* Saves made in the first, square waterworks')]
     body = body.replace('(u16)(s32)&ResourceId_MercuryLighthouseBackdrop', '77').replace('(s32)&SceneId_AqueductRegulator', '5')
     names = sorted(set(re.findall(r'\b(?:Msg\w+|FLAG_\w+(?=[,)])|ITEM_\w+|ACTOR_\w+|ENCOUNTER_ZONE_\w+|FORMATION_\w+|BATTLE_TYPE_\w+|SPEAKER_\w+|FACING_\w+|GARET|IVAN|MIA)\b', body)) - {'FLAG_IN_PARTY'})
     c = '#include <assert.h>\n#include <string.h>\ntypedef int s32; typedef short s16; typedef unsigned short u16;\nenum {Z,' + ','.join(names) + ',N};\n' + '''
@@ -30,7 +30,7 @@ static void FieldMessage_Show(int m,int k){log_[n++]=m;} static void BlackmereSa
 static void Event_Start(void){} static void Event_End(void){} static void Event_OpenMessage(int a,int b){} static int Event_AskYesNoWithActorAnimation(int a,int b){return !yes;}
 static void Field_RequestBattleFromEncounterTable(int z,int s){assert(z==ENCOUNTER_ZONE_AQUEDUCT_GUARDIAN&&!s);w.encounter=FORMATION_CISTERN_BEAST;}
 static void Event_SetAfterBattleDestination(int s,int e){assert(s==5&&e==2);} static void Event_SetDefeatDestination(int a,int b){defeat=(a==-1&&b==-1);} static void Battle_SetType(int t){assert(t==BATTLE_TYPE_SCRIPTED);}
-static void Actor_SetPosition(int a,int x,int z){moved=(x==176&&z==344);} static void Actor_FaceDirection(int a,int b,int c){} static void MapGrid_CenterOnFollowedPoint(void){} static void WaitFrames(int k){}
+static void Actor_SetPosition(int a,int x,int z){moved=(x==136&&z==296);} static void Actor_FaceDirection(int a,int b,int c){} static void MapGrid_CenterOnFollowedPoint(void){} static void WaitFrames(int k){}
 static void Event_StartScreenTransition(void){} static void Event_WaitTransitionFrames(void){} static int full; static int PartyInventory_Add(int i){return full?-1:0;}
 static int said(int m){int i;for(i=0;i<n;i++)if(log_[i]==m)return 1;return 0;}
 ''' + body + '''

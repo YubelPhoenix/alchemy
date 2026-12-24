@@ -1456,9 +1456,6 @@ static const struct Trigger parishShelterTriggers[]={{TRIGGER_EXIT,1,CONDITION_A
 
 static const struct Trigger noTriggers[]={{TRIGGERS_END}};
 static const u32 noExits[]={SCENE_EXITS_END};
-/* Sunken Aqueduct: optional side route; exact-world acceptance remains pending.
- * Drain-only transitions replay the visual and collision strips on scene entry. */
-#include "aqueduct_strips.inc"
 /* R463 save cells that remain walkable but are cut off from the town.
  * Match only the old footprint, not the surrounding occupied buildings. */
 static s32 Gaol_IsStrandedTownCell(s32 column, s32 row) {
@@ -1490,187 +1487,10 @@ static void Gaol_SettleKeptPosition(s32 x,s32 z) {
  Actor_FaceDirection(ACTOR_PARTY_LEADER,FACING_NORTH,0);
  MapGrid_CenterOnFollowedPoint();
 }
-static void AqueductNotice(void) {
- Event_Start();
- if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
- else if (!GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductNeedOutlet,1);
- else if (!GameFlag_Get(FLAG_AQUEDUCT_EAST)) FieldMessage_Show(MsgWeyardAqueductNeedEast,1);
- else if (!GameFlag_Get(FLAG_AQUEDUCT_INSPECTED)) FieldMessage_Show(MsgWeyardAqueductNeedInspection,1);
- else if (!GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductInspect,1);
- else FieldMessage_Show(MsgWeyardAqueductRestoredNotice,1);
- Event_End();
-}
-static void AqueductWest(void) {
- Event_Start();
- if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) {
-   Apply(sAqueductWest); GameFlag_Set(FLAG_AQUEDUCT_WEST); Event_PlaySong(SE_SWITCH);
-   FieldMessage_Show(MsgWeyardAqueductWest,1);
- } else FieldMessage_Show(MsgWeyardAqueductWest,1);
- Event_End();
-}
-static void AqueductOutlet(void) {
- Event_Start();
- if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
- else if (GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) {
-  if (GameFlag_Get(FLAG_AQUEDUCT_EAST)) FieldMessage_Show(MsgWeyardAqueductEast,1);
-  else FieldMessage_Show(MsgWeyardAqueductOutlet,1);
- }
- else { Apply(sAqueductOutlet); GameFlag_Set(FLAG_AQUEDUCT_OUTLET); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardAqueductOutlet,1); }
- Event_End();
-}
-static void AqueductEast(void) {
- Event_Start();
- if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
- else if (!GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductNeedOutlet,1);
- else if (GameFlag_Get(FLAG_AQUEDUCT_EAST)) FieldMessage_Show(GameFlag_Get(FLAG_AQUEDUCT_INSPECTED) ? MsgWeyardAqueductInspect : MsgWeyardAqueductEast,1);
- else { Apply(sAqueductEast); GameFlag_Set(FLAG_AQUEDUCT_EAST); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardAqueductEast,1); }
- Event_End();
-}
-static void AqueductInspect(void) {
- Event_Start();
- if (GameFlag_Get(FLAG_AQUEDUCT_EAST)) { GameFlag_Set(FLAG_AQUEDUCT_INSPECTED); FieldMessage_Show(MsgWeyardAqueductInspect,1); }
- else if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
- else if (!GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductNeedOutlet,1);
- else FieldMessage_Show(MsgWeyardAqueductNeedEast,1);
- Event_End();
-}
-static void AqueductGauge(void) {
- Event_Start();
- GameFlag_Set(FLAG_AQUEDUCT_GAUGE);
- if (GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductPressureSafe,1);
- else FieldMessage_Show(MsgWeyardAqueductGauge,1);
- Event_End();
-}
-static void AqueductDrain(void) {
- Event_Start();
- if (!GameFlag_Get(FLAG_AQUEDUCT_GAUGE)) FieldMessage_Show(MsgWeyardAqueductNeedGauge,1);
- else if (GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductPressureSafe,1);
- else { Apply(sAqueductRegulator); GameFlag_Set(FLAG_AQUEDUCT_DRAINED); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardAqueductDrain,1); }
- Event_End();
-}
-/* The Cistern Beast: chained behind the door to guard the water, and let out to the river, not killed (approved December 16).
- * Once for everyone, also where both rewards were taken before it existed. */
-static void AqueductSay(s32 character,s32 actor,s32 msg) {
- if (GameFlag_Get(FLAG_IN_PARTY(character))) BlackmereSay(actor|SPEAKER_WINDOW_ABOVE,msg);
-}
-static void AqueductGuardianBattle(void) {
- s16 oldSpecial=gSaveBlock.special, oldMusic=gSaveBlock.battleMusic;
- if (gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
- Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_AQUEDUCT_GUARDIAN,0);
- if (gFieldWork->encounter == FORMATION_CISTERN_BEAST) {
-   gSaveBlock.special=(u16)(s32)&ResourceId_MercuryLighthouseBackdrop;
-   gSaveBlock.sequenceResult=0;
-   GameFlag_Set(FLAG_AQUEDUCT_GUARDIAN_PENDING);
-   Event_SetAfterBattleDestination((s32)&SceneId_AqueductRegulator,2);
-   Event_SetDefeatDestination(-1,-1);
-   Battle_SetType(BATTLE_TYPE_SCRIPTED);
- } else {
-   gFieldWork->encounter=0; gSaveBlock.special=oldSpecial; gSaveBlock.battleMusic=oldMusic;
- }
-}
-static void AqueductGuardian(void) {
- FieldMessage_Show(MsgAqueductGuardianChains,1);
- AqueductSay(GARET,ACTOR_GARET,MsgAqueductGuardianGaret);
- AqueductSay(IVAN,ACTOR_IVAN,MsgAqueductGuardianIvan);
- Event_SetMessageId(MsgAqueductGuardianChoice);
- Event_OpenMessage(ACTOR_PARTY_LEADER,0);
- if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) AqueductGuardianBattle();
-}
-/* Only the one-enemy victory on the scripted return entrance clears it. An escape puts the party back at the way in. */
-static void AqueductGuardianReturn(void) {
- s32 pending=GameFlag_Get(FLAG_AQUEDUCT_GUARDIAN_PENDING);
- GameFlag_Clear(FLAG_AQUEDUCT_GUARDIAN_PENDING);
- if (!pending || GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.entrance!=2) return;
- if (gSaveBlock.sequenceResult!=1) {
-   Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(176),PIXELS(344));
-   Actor_FaceDirection(ACTOR_PARTY_LEADER,FACING_NORTH,0);
-   MapGrid_CenterOnFollowedPoint();
-   return;
- }
- GameFlag_Set(FLAG_AQUEDUCT_GUARDIAN_CLEARED);
- Event_Start();
- MapGrid_CenterOnFollowedPoint(); WaitFrames(1);
- Event_StartScreenTransition(); Event_WaitTransitionFrames();
- FieldMessage_Show(MsgAqueductGuardianGone,1);
- AqueductSay(MIA,ACTOR_MIA,MsgAqueductGuardianMia);
- AqueductSay(GARET,ACTOR_GARET,MsgAqueductGuardianGaretAfter);
- FieldMessage_Show(MsgAqueductSecondRecord,1);
- Event_End();
-}
-static void AqueductReward(void) {
- Event_Start();
- if (!GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductNeedDrain,1);
- else if (!GameFlag_Get(FLAG_AQUEDUCT_GUARDIAN_CLEARED)) AqueductGuardian();
- else if (!GameFlag_Get(FLAG_AQUEDUCT_RING_CLAIMED)) {
-   FieldMessage_Show(MsgWeyardAqueductMaintenanceRecord,1);
-   if (PartyInventory_Add(ITEM_REGULATOR_RING)==-1) FieldMessage_Show(MsgWeyardAqueductRingFull,1);
-   else { GameFlag_Set(FLAG_AQUEDUCT_RING_CLAIMED); FieldMessage_Show(MsgWeyardAqueductRingClaimed,1); }
- }
- else if (GameFlag_Get(FLAG_AQUEDUCT_REWARD)) FieldMessage_Show(MsgWeyardAqueductEmpty,1);
- else if (PartyInventory_Add(ITEM_VIAL)==-1) FieldMessage_Show(MsgWeyardAqueductFull,1);
- else { GameFlag_Set(FLAG_AQUEDUCT_REWARD); FieldMessage_Show(MsgWeyardAqueductReward,1); }
- Event_End();
-}
-static const struct SceneEntrance aqueductGalleryEntrances[] = {
- {1,CONDITION_ALWAYS,288,0,472,FACING_NORTH,0,-1,-1,-1,-1,0},
- {2,CONDITION_ALWAYS,280,0,104,FACING_SOUTH,0,-1,-1,-1,-1,0},
- /* The tunnel under the basins is a second room of the same map: west end, west basin, east end, east basin. */
- {3,CONDITION_ALWAYS,104,0,648,FACING_SOUTH,0,-1,-1,-1,-1,0},
- {4,CONDITION_ALWAYS,104,-32,184,FACING_SOUTH,0,-1,-1,-1,-1,0},
- {5,CONDITION_ALWAYS,472,0,648,FACING_SOUTH,0,-1,-1,-1,-1,0},
- {6,CONDITION_ALWAYS,472,-32,184,FACING_SOUTH,0,-1,-1,-1,-1,0},
- {SCENE_TABLE_END}
-};
-static const struct SceneEntrance aqueductRegulatorEntrances[] = {
- {1,CONDITION_ALWAYS,176,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},
- /* Before the door in the drained bed: back from the Cistern Beast. */
- {2,CONDITION_ALWAYS,168,-32,232,FACING_NORTH,0,-1,-1,-1,-1,0},
- {SCENE_TABLE_END}
-};
-/* The stone that stops the tunnel's outlet, and the socket Move slides it into (specs/aqueduct/three_rooms.py). */
-enum { AQUEDUCT_STONE=ACTOR_FIRST_PLACED, AQUEDUCT_SOCKET_X=5, AQUEDUCT_SOCKET_Z=48 };
-static void AqueductStoneMoved(void) {
- struct Actor *stone=Actor_GetById(AQUEDUCT_STONE);
- if (!stone || GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) return;
- if (stone->x.part.pixel/16!=AQUEDUCT_SOCKET_X || stone->z.part.pixel/16!=AQUEDUCT_SOCKET_Z) return;
- Sound_PlaySong(SE_FLOOR_SWITCH);
- stone->y.fixed-=PIXELS(2);
- stone->targetY=stone->y.fixed;
- AqueductOutlet();
-}
-static void AqueductStoneExamined(void) {
- Event_Start();
- if (!GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductNeedOutlet,1);
- else FieldMessage_Show(GameFlag_Get(FLAG_AQUEDUCT_EAST) ? MsgWeyardAqueductEast : MsgWeyardAqueductOutlet,1);
- Event_End();
-}
-static const struct ActorTemplate aqueductGalleryActors[]={
- {SPRITE_STONE_STATUE,FLAG_AQUEDUCT_OUTLET,MOVEMENT_TYPE_STAND,PIXELS(88),0,PIXELS(760),FACING_SOUTH,TALK_FACING_KEEP,0},
- {SPRITE_STONE_STATUE,IF_FLAG_SET(FLAG_AQUEDUCT_OUTLET),MOVEMENT_TYPE_STAND,PIXELS(88),0,PIXELS(776),FACING_SOUTH,TALK_FACING_KEEP,0},
- {SCENE_TABLE_END}};
-static const u32 aqueductGalleryExits[]={SCENE_EXITS(AqueductGallery),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_AQUEDUCT),SCENE_EXIT(2,AqueductRegulator,1),
- SCENE_EXIT(3,AqueductGallery,3),SCENE_EXIT(4,AqueductGallery,4),SCENE_EXIT(5,AqueductGallery,5),SCENE_EXIT(6,AqueductGallery,6),SCENE_EXITS_END};
-static const u32 aqueductRegulatorExits[]={SCENE_EXITS(AqueductRegulator),SCENE_EXIT(1,AqueductGallery,2),SCENE_EXITS_END};
-static const struct Trigger aqueductGalleryTriggers[]={
- {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
- {TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_AQUEDUCT_INSPECTED),2},
- {TRIGGER_EXIT,3,IF_FLAG_SET(FLAG_AQUEDUCT_WEST),3},{TRIGGER_EXIT,4,IF_FLAG_SET(FLAG_AQUEDUCT_WEST),4},
- {TRIGGER_EXIT,5,IF_FLAG_SET(FLAG_AQUEDUCT_EAST),5},{TRIGGER_EXIT,6,IF_FLAG_SET(FLAG_AQUEDUCT_EAST),6},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(AqueductWest)},
- {PSYNERGY_ON_ACTOR(ABILITY_MOVE),AQUEDUCT_STONE,FLAG_AQUEDUCT_OUTLET,EVENT(AqueductStoneMoved)},
- {TRIGGER_TALK,AQUEDUCT_STONE,CONDITION_ALWAYS,EVENT(AqueductStoneExamined)},
- {TRIGGER_TALK,AQUEDUCT_STONE+1,CONDITION_ALWAYS,EVENT(AqueductStoneExamined)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(AqueductEast)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(AqueductInspect)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(AqueductNotice)}, {TRIGGERS_END}};
-static const struct Trigger aqueductRegulatorTriggers[]={
- {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(AqueductGauge)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(AqueductDrain)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(AqueductReward)}, {TRIGGERS_END}};
+#include "aqueduct.inc"
 const struct SceneEntrance *Scene_GetEntrances(void){if(GAOL_IS(GaolDetention))return detentionEntrances;if(GAOL_IS(GaolServiceLower))return serviceLowerEntrances;if(GAOL_IS(ParishPantry))return parishPantryEntrances;if(GAOL_IS(ParishMenderHome))return parishMenderHomeEntrances;if(GAOL_IS(AqueductGallery))return aqueductGalleryEntrances;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorEntrances;if(GAOL_IS(ParishShelter))return parishShelterEntrances;if(GAOL_IS(ParishReaderHome))return parishReaderHomeEntrances;if(GAOL_IS(ForsakenParish))return parishEntrances;if(GAOL_IS(ForsakenParishHall))return parishHallEntrances;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenEntrances;if(GAOL_IS(VeilrestLodging))return veilrestLodgingEntrances;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeEntrances;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerEntrances;if(GAOL_IS(Veilrest))return veilrestEntrances;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryEntrances;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeEntrances;return GAOL_IS(Mournhollow)?MournhollowEntrances:GAOL_IS(MournhollowRecords)?MournhollowRecordsEntrances:GAOL_IS(MournhollowCottage)?MournhollowCottageEntrances:GAOL_IS(MournhollowHome)?MournhollowHomeEntrances:GAOL_IS(MournhollowProvisioner)?MournhollowProvisionerEntrances:GAOL_IS(BlackmereWorkshop)?workshopEntrances:GAOL_IS(BlackmereFamilyHome)?familyhomeEntrances:GAOL_IS(BlackmereClerkHome)?clerkhomeEntrances:GAOL_IS(OssuaryGallery)?ossuaryGalleryEntrances:GAOL_IS(OssuaryVault)?ossuaryVaultEntrances:GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
 const u32 *Scene_GetExits(void){if(GAOL_IS(GaolDetention))return detentionExits;if(GAOL_IS(GaolServiceLower))return serviceLowerExits;if(GAOL_IS(ParishPantry))return parishPantryExits;if(GAOL_IS(ParishMenderHome))return parishMenderHomeExits;if(GAOL_IS(AqueductGallery))return aqueductGalleryExits;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorExits;if(GAOL_IS(ParishShelter))return parishShelterExits;if(GAOL_IS(ParishReaderHome))return parishReaderHomeExits;if(GAOL_IS(ForsakenParish))return parishExits;if(GAOL_IS(ForsakenParishHall))return parishHallExits;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenExits;if(GAOL_IS(VeilrestLodging))return veilrestLodgingExits;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeExits;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerExits;if(GAOL_IS(Veilrest))return veilrestExits;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryExits;if(GAOL_IS(Mournhollow))return MournhollowExits;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsExits;if(GAOL_IS(MournhollowCottage))return MournhollowCottageExits;if(GAOL_IS(MournhollowHome))return MournhollowHomeExits;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerExits;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeExits;if(GAOL_IS(BlackmereWorkshop))return workshopExits;if(GAOL_IS(BlackmereFamilyHome))return familyhomeExits;if(GAOL_IS(BlackmereClerkHome))return clerkhomeExits;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryExits;if(GAOL_IS(OssuaryVault))return ossuaryVaultExits;if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
-const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(GaolDetention))return detentionActors;if(GAOL_IS(GaolServiceLower))return serviceLowerActors;if(GAOL_IS(ParishPantry))return parishPantryActors;if(GAOL_IS(ParishMenderHome))return parishMenderHomeActors;if(GAOL_IS(AqueductGallery))return aqueductGalleryActors;if(GAOL_IS(AqueductRegulator))return noActors;if(GAOL_IS(ParishShelter))return parishShelterActors;if(GAOL_IS(ParishReaderHome))return parishReaderHomeActors;if(GAOL_IS(ForsakenParish))return parishActors;if(GAOL_IS(ForsakenParishHall))return parishHallActors;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenActors;if(GAOL_IS(VeilrestLodging))return veilrestLodgingActors;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeActors;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerActors;if(GAOL_IS(Veilrest))return veilrestActors;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryActors;if(GAOL_IS(BlackmereWorkshop))return workshopActors;if(GAOL_IS(BlackmereFamilyHome))return familyhomeActors;if(GAOL_IS(BlackmereClerkHome))return clerkhomeActors;if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
+const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(GaolDetention))return detentionActors;if(GAOL_IS(GaolServiceLower))return serviceLowerActors;if(GAOL_IS(ParishPantry))return parishPantryActors;if(GAOL_IS(ParishMenderHome))return parishMenderHomeActors;if(GAOL_IS(AqueductGallery))return aqueductGalleryActors;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorActors;if(GAOL_IS(AqueductRegulator))return noActors;if(GAOL_IS(ParishShelter))return parishShelterActors;if(GAOL_IS(ParishReaderHome))return parishReaderHomeActors;if(GAOL_IS(ForsakenParish))return parishActors;if(GAOL_IS(ForsakenParishHall))return parishHallActors;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenActors;if(GAOL_IS(VeilrestLodging))return veilrestLodgingActors;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeActors;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerActors;if(GAOL_IS(Veilrest))return veilrestActors;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryActors;if(GAOL_IS(BlackmereWorkshop))return workshopActors;if(GAOL_IS(BlackmereFamilyHome))return familyhomeActors;if(GAOL_IS(BlackmereClerkHome))return clerkhomeActors;if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
 const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(GaolDetention))return detentionTriggers;if(GAOL_IS(GaolServiceLower))return serviceLowerTriggers;if(GAOL_IS(ParishPantry))return parishPantryTriggers;if(GAOL_IS(ParishMenderHome))return parishMenderHomeTriggers;if(GAOL_IS(AqueductGallery))return aqueductGalleryTriggers;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorTriggers;if(GAOL_IS(ParishShelter))return parishShelterTriggers;if(GAOL_IS(ParishReaderHome))return parishReaderHomeTriggers;if(GAOL_IS(ForsakenParish))return parishTriggers;if(GAOL_IS(ForsakenParishHall))return parishHallTriggers;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenTriggers;if(GAOL_IS(VeilrestLodging))return veilrestLodgingTriggers;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeTriggers;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerTriggers;if(GAOL_IS(Veilrest))return veilrestTriggers;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryTriggers;if(GAOL_IS(Mournhollow))return MournhollowTriggers;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsTriggers;if(GAOL_IS(MournhollowCottage))return MournhollowCottageTriggers;if(GAOL_IS(MournhollowHome))return MournhollowHomeTriggers;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerTriggers;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeTriggers;if(GAOL_IS(BlackmereWorkshop))return workshopTriggers;if(GAOL_IS(BlackmereFamilyHome))return familyhomeTriggers;if(GAOL_IS(BlackmereClerkHome))return clerkhomeTriggers;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
@@ -1686,10 +1506,7 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_ESCORTED))Actor_SetPosition(GAOL_SURVIVOR_ACTOR,PIXELS(72),PIXELS(376));
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_ESCORTED))GaolService_OpenSupplyWing();
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_EAST_SHORTCUT))GaolService_OpenEastShortcut();
- if(GAOL_IS(AqueductGallery)){if(GameFlag_Get(FLAG_AQUEDUCT_WEST))Apply(sAqueductWest);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET))Apply(sAqueductOutlet);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET)&&GameFlag_Get(FLAG_AQUEDUCT_EAST))Apply(sAqueductEast);}
- if(GAOL_IS(AqueductRegulator)&&GameFlag_Get(FLAG_AQUEDUCT_DRAINED))Apply(sAqueductRegulator);
- if(GAOL_IS(AqueductGallery))Gaol_SettleKeptPosition(PIXELS(288),PIXELS(472));
- if(GAOL_IS(AqueductRegulator)){Gaol_SettleKeptPosition(PIXELS(176),PIXELS(344));AqueductGuardianReturn();}
+ if(GAOL_IS(AqueductGallery)||GAOL_IS(AqueductRegulator))Aqueduct_Arrive();
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
  if(GAOL_IS(Mournhollow)) Gaol_SettleKeptPosition(PIXELS(232),PIXELS(344));
  if(GAOL_IS(ForsakenParish)) Gaol_SettleKeptPosition(PIXELS(216),PIXELS(584));

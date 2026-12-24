@@ -822,6 +822,18 @@ Resource_DirectoryTable:
 	resource SaltmawSprites, Monster_SaltmawSprites
 	resource SaltLouseSprites, Monster_SaltLouseSprites
 	resource NerethSaltBackdrop, Battle_NerethSaltBackdrop
+	resource Field_FabAqueduct, Field_FabAqueduct
+	resource Field_FabAqueduct_Palette, Field_FabAqueduct_Palette
+	resource Field_FabAqueduct_TilesA, Field_FabAqueduct_TilesA
+	resource Field_FabAqueduct_TilesB, Field_FabAqueduct_TilesB
+	resource Field_FabAqueduct_TilesC, Field_FabAqueduct_TilesC
+	resource Field_FabAqueduct_TilesD, Field_FabAqueduct_TilesD
+	resource Field_FabCistern, Field_FabCistern
+	resource Field_FabCistern_Palette, Field_FabCistern_Palette
+	resource Field_FabCistern_TilesA, Field_FabCistern_TilesA
+	resource Field_FabCistern_TilesB, Field_FabCistern_TilesB
+	resource Field_FabCistern_TilesC, Field_FabCistern_TilesC
+	resource Field_FabCistern_TilesD, Field_FabCistern_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

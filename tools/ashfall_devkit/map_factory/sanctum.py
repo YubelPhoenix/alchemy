@@ -116,7 +116,7 @@ def furnish(p, m):
     for x, im in ((10, pillar), (16, broken)): foot(im, x, 7); p.event[7, x] = 255
     cut2 = tablet.copy(); cut2[:, :24, 3] = 0; left = tablet.copy(); left[:, 24:, 3] = 0; right = night(tablet); right[:, :24, 3] = 0
     b.put('stone', left, 12 * 16, 4 * 16 + 8); b.put('stone by moon', right, 12 * 16, 4 * 16 + 8); p.event[4:7, 12:15] = 51
-    for x, z, e in ((9, 36, 50), (8, 24, 53), (18, 24, 54)): foot(block, x, z); p.event[z, x] = e
+    for x, z, e in ((9, 36, 50), (8, 24, 53), (18, 24, 54)): foot(block, x, z); p.event[z, x] = e; p.event[z - 1, x] = 255                              # nobody stands on its face
     for x, z in ((3, 19), (23, 19), (4, 32), (22, 32), (6, 8), (20, 8), (8, 41), (18, 41), (2, 26), (24, 26)): foot(block, x, z)             # what is left of other floors
     spots = []
     for z, rows in ROOMS:

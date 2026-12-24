@@ -2521,6 +2521,36 @@
    "name": "FLAG_TWIN_POINTED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc84": {
+   "name": "FLAG_AQUEDUCT_CAVE_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc85": {
+   "name": "FLAG_AQUEDUCT_FIRST_WHEEL",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc86": {
+   "name": "FLAG_AQUEDUCT_FIRST_WHEEL_HIGH",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc87": {
+   "name": "FLAG_AQUEDUCT_SECOND_WHEEL",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc88": {
+   "name": "FLAG_AQUEDUCT_SECOND_WHEEL_HIGH",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc89": {
+   "name": "FLAG_AQUEDUCT_WHEEL_TRIED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -47,7 +47,7 @@ def test_both_rooms_can_be_solved():
 
 def test_the_halves_are_mirrors_but_for_the_holes():
     differ = {(x, z) for z in range(46) for x in range(7) if (GRID[z][x][1] == 0) != (GRID[z][14 - x][1] == 0)}
-    assert differ and all(any(top <= z < top + 6 for top, *_ in ROOMS) or z in (36,) for x, z in differ)
+    assert differ and all(any(top <= z < top + 6 for top, *_ in ROOMS) or z in (35, 36) for x, z in differ)
 
 
 def test_the_way_is_shut_until_the_bridges_stand():
@@ -78,3 +78,8 @@ def test_somebody_sends_the_party_there_and_it_is_worth_it():
     rift = (SRC / 'scene/umbral_rift.c').read_text(); archive = rift.split('static void UmbralRift_ArchiveReward(void) {')[1].split('\n}\n')[0]
     assert 'MsgTwinPointer' in archive
     assert SCENE.index('PartyInventory_Add(ITEM_DARKSWORD)==-1') < SCENE.index('GameFlag_Set(FLAG_TWIN_SWORD)')
+
+
+def test_nobody_stands_on_the_carved_blocks():
+    rows = (SRC / 'map/fab_forbidden_sanctum/map.txt').read_text().split('\n')[1:]
+    for x, z in ((3, 36), (2, 24), (12, 24)): assert int(rows[z - 1].split()[x].split(':')[1], 16) == 255 and int(rows[z].split()[x].split(':')[1], 16) >= 50
