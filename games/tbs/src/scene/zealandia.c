@@ -1,31 +1,248 @@
 /// @file
-/// Zealandia, the third land of Nereth: a harbour beside the hole where
-/// Alderwatch stood (docs/nereth-places-and-story.md, "Zealandia: story").
-/// Nothing on the world map leads here until its rooms and people are in. The
-/// map is drawn by map_factory/deepberth.py.
+/// Zealandia, the third land of Nereth (docs/nereth-places-and-story.md,
+/// "Zealandia: story"). Deep Berth is a harbour tied up beside the hole where
+/// Alderwatch stood; it lights lamps for a town that is alive in Weyard. The
+/// maps are drawn by map_factory/deepberth.py and deepberth_rooms.py.
 #include "event_layer.h"
+#include "actor_script.h"
 #include "actor.h"
 #include "scene_tables.h"
 #include "scene_ids.h"
 #include "scene_exits.h"
+#include "sprite_ids.h"
+#include "ability_ids.h"
+#include "item_ids.h"
 #include "flags.h"
+#include "game.h"
+#include "field.h"
 #include "save_block.h"
+#include "speaker.h"
+#include "script_operands.h"
+#include "unit/shop/shop.h"
+#include "text/msg_ids.h"
 #include "ashfall_lower_world.h"
 
-#define BERTH_IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
+#define SCENE_IS(name) ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_##name)
+enum { BERTH_BERIT = ACTOR_FIRST_PLACED, BERTH_GIRL, BERTH_BOATMAN, BERTH_YOUNG };
+enum { ROOM_INNKEEPER = ACTOR_FIRST_PLACED, ROOM_SELLER, ROOM_SMITH, ROOM_MOTHER, ROOM_KEGARE, ROOM_OLD, ROOM_WORKER };
+enum { SHIP_TALIA = ACTOR_FIRST_PLACED, SHIP_PUMP_MAN };
+enum { STOCK_DEEP_BERTH = 42, STOCK_DEEP_BERTH_SMITH };
 
-/* 1 is the shore road. */
+static void Say(s32 actor, s32 message) {
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(actor, 0);
+}
+static void PartySay(s32 who, s32 message) {
+  Event_SetMessageId(message);
+  Event_ShowMessageThenWait(who | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 10);
+  Portrait_CloseWindow(who);
+}
+/* They have been in the town the lamps are for. */
+static s32 KnowAlderwatch(void) {
+  return GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE) || GameFlag_Get(FLAG_ALDERWATCH_BLANKET_ACCEPTED) || GameFlag_Get(FLAG_ALDERWATCH_ROADS_ACCEPTED);
+}
+/* They have had to do with Kegare in Weyard. */
+static s32 KnowKegare(void) {
+  return GameFlag_Get(FLAG_DARK_KEGARE_FOUGHT) || GameFlag_Get(FLAG_DARK_KEGARE_MET) || GameFlag_Get(FLAG_KEGARE_MOGALL_WON) ||
+         GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON) || GameFlag_Get(FLAG_KEGARE_TWIN_SEEN) || GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED);
+}
+
+static void Berth_TalkBerit(void) {
+  Event_Start();
+  Actor_FaceActor(BERTH_BERIT, ACTOR_PARTY_LEADER, 4);
+  if (GameFlag_Get(FLAG_BERTH_BERIT_TOLD)) Say(BERTH_BERIT, MsgBerthBeritAfter);
+  else {
+    Say(BERTH_BERIT, MsgBerthBerit);
+    if (!GameFlag_Get(FLAG_BERTH_BERIT_MET) || !KnowAlderwatch()) {
+      PartySay(ACTOR_PARTY_LEADER, MsgBerthBeritIsaac);
+      Say(BERTH_BERIT, MsgBerthBeritSister);
+      Say(BERTH_BERIT, MsgBerthBeritHalf);
+      GameFlag_Set(FLAG_BERTH_BERIT_MET);
+    }
+    if (KnowAlderwatch()) {
+      Event_WaitFrames(20);
+      PartySay(ACTOR_PARTY_LEADER, MsgBerthBeritIsaacGone);
+      Actor_FaceDirection(BERTH_BERIT, FACING_EAST, 20);
+      Say(BERTH_BERIT, MsgBerthBeritDont);
+      PartySay(ACTOR_PARTY_LEADER, MsgBerthBeritIsaacTree);
+      Event_WaitFrames(40);
+      Actor_FaceActor(BERTH_BERIT, ACTOR_PARTY_LEADER, 10);
+      Say(BERTH_BERIT, MsgBerthBeritTree);
+      Event_WaitFrames(20);
+      Say(BERTH_BERIT, MsgBerthBeritAlive);
+      PartySay(ACTOR_PARTY_LEADER, MsgBerthBeritIsaacAll);
+      GameFlag_Set(FLAG_BERTH_BERIT_TOLD);
+    }
+  }
+  Event_End();
+}
+static void Ship_TalkTalia(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_BERTH_TALIA_TOLD)) Say(SHIP_TALIA, MsgBerthTaliaNotNow);
+  else if (!GameFlag_Get(FLAG_BERTH_TALIA_MET)) {
+    Say(SHIP_TALIA, MsgBerthTalia); /* she does not look up */
+    PartySay(ACTOR_PARTY_LEADER, MsgBerthTaliaIsaac);
+    Say(SHIP_TALIA, MsgBerthTaliaWater);
+    PartySay(ACTOR_GARET, MsgBerthTaliaGaret);
+    GameFlag_Set(FLAG_BERTH_TALIA_MET);
+  } else if (!GameFlag_Get(FLAG_BERTH_BERIT_TOLD)) Say(SHIP_TALIA, MsgBerthTaliaBusy);
+  else {
+    Say(SHIP_TALIA, MsgBerthTaliaBusy);
+    PartySay(ACTOR_PARTY_LEADER, MsgBerthTaliaIsaacGone);
+    Event_WaitFrames(30);
+    Actor_FaceActor(SHIP_TALIA, ACTOR_PARTY_LEADER, 20);
+    Say(SHIP_TALIA, MsgBerthTaliaAgain);
+    PartySay(ACTOR_PARTY_LEADER, MsgBerthTaliaIsaacAlive);
+    Event_WaitFrames(40);
+    Actor_FaceDirection(SHIP_TALIA, FACING_WEST, 20);
+    Say(SHIP_TALIA, MsgBerthTaliaOff);
+    PartySay(ACTOR_MIA, MsgBerthTaliaMia);
+    GameFlag_Set(FLAG_BERTH_TALIA_TOLD);
+  }
+  Event_End();
+}
+static void Rooms_MeetKegare(void) {
+  Say(ROOM_WORKER, MsgBerthWorker);
+  Actor_FaceActor(ROOM_KEGARE, ACTOR_PARTY_LEADER, 10);
+  if (KnowKegare()) {
+    PartySay(ACTOR_MIA, MsgBerthMia);
+    Event_WaitFrames(20);
+    Say(ROOM_KEGARE, MsgBerthKegareHello);
+    PartySay(ACTOR_GARET, MsgBerthGaretWhat);
+    Actor_FaceActor(ROOM_KEGARE, ROOM_OLD, 10);
+    Say(ROOM_KEGARE, MsgBerthKegareArm);
+    PartySay(ACTOR_MIA, MsgBerthMiaRight);
+    PartySay(ACTOR_PARTY_LEADER, MsgBerthIsaacWhy);
+    Actor_FaceActor(ROOM_KEGARE, ACTOR_PARTY_LEADER, 10);
+    Say(ROOM_KEGARE, MsgBerthKegareAsked);
+    PartySay(ACTOR_MIA, MsgBerthMiaTell);
+    Say(ROOM_KEGARE, MsgBerthKegareToday);
+  } else {
+    PartySay(ACTOR_MIA, MsgBerthMiaWho);
+    Event_WaitFrames(20);
+    Say(ROOM_KEGARE, MsgBerthKegareSilent);
+    PartySay(ACTOR_GARET, MsgBerthGaretSame);
+    PartySay(ACTOR_PARTY_LEADER, MsgBerthIsaacArm);
+    Say(ROOM_WORKER, MsgBerthWorkerArm);
+    PartySay(ACTOR_MIA, MsgBerthMiaRight);
+  }
+  Actor_FaceActor(ROOM_KEGARE, ROOM_OLD, 10);
+  GameFlag_Set(FLAG_BERTH_KEGARE_MET);
+}
+static void Rooms_TalkKegare(void) {
+  Event_Start();
+  if (!GameFlag_Get(FLAG_BERTH_KEGARE_MET)) Rooms_MeetKegare();
+  else Say(ROOM_KEGARE, KnowKegare() ? MsgBerthKegareToday : MsgBerthKegareSilent);
+  Event_End();
+}
+static void Rooms_TalkWorker(void) {
+  Event_Start();
+  Actor_FaceActor(ROOM_WORKER, ACTOR_PARTY_LEADER, 4);
+  if (!GameFlag_Get(FLAG_BERTH_KEGARE_MET)) Rooms_MeetKegare();
+  else Say(ROOM_WORKER, MsgBerthWorkerAfter);
+  Event_End();
+}
+static void Rooms_TalkInnkeeper(void) {
+  Event_Start();
+  Actor_FaceActor(ROOM_INNKEEPER, ACTOR_PARTY_LEADER, 4);
+  Say(ROOM_INNKEEPER, MsgBerthInn);
+  Inn_CheckIn(INN_MOONLIGHT_VILLAGE, ROOM_INNKEEPER);
+  Event_End();
+}
+static void Rooms_Sell(s32 who, s32 message, s32 stock) {
+  Event_Start();
+  Actor_FaceActor(who, ACTOR_PARTY_LEADER, 4);
+  Say(who, message);
+  Shop_Run(stock, who);
+  Event_End();
+}
+static void Rooms_TalkSeller(void) { Rooms_Sell(ROOM_SELLER, MsgBerthSeller, STOCK_DEEP_BERTH); }
+static void Rooms_TalkSmith(void) { Rooms_Sell(ROOM_SMITH, MsgBerthSmith, STOCK_DEEP_BERTH_SMITH); }
+
+#define IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
+#define PERSON(sprite, x, z, facing) {sprite, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(x), 0, PIXELS(z), facing, TALK_FACING_PARTY, 0}
+#define KEEPS_FACING(sprite, x, z, facing) {sprite, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(x), 0, PIXELS(z), facing, TALK_FACING_KEEP, 0}
+
+/* 1 is the shore road; 2 the inn, 3 the store, 4 the lamp girl's, 5 the
+ * boatman's, 6 the smith's, 7 the lock workers', 8 Berit's, 9 the ship. */
 static const struct SceneEntrance sBerthEntrances[] = {
-    BERTH_IN(1, 488, 760, FACING_NORTH), {SCENE_TABLE_END},
+    IN(1, 488, 760, FACING_NORTH), IN(2, 328, 200, FACING_SOUTH), IN(3, 584, 216, FACING_SOUTH), IN(4, 376, 392, FACING_SOUTH), IN(5, 488, 392, FACING_SOUTH),
+    IN(6, 600, 392, FACING_SOUTH), IN(7, 392, 568, FACING_SOUTH), IN(8, 792, 184, FACING_SOUTH), IN(9, 120, 360, FACING_SOUTH), {SCENE_TABLE_END},
+};
+static const struct SceneEntrance sRoomEntrances[] = {
+    IN(2, 64, 152, FACING_NORTH), IN(3, 480, 152, FACING_NORTH), IN(4, 800, 152, FACING_NORTH), IN(5, 80, 424, FACING_NORTH),
+    IN(6, 448, 424, FACING_NORTH), IN(7, 448, 792, FACING_NORTH), IN(8, 784, 440, FACING_NORTH), {SCENE_TABLE_END},
+};
+/* 9 is the deck, 10 the cabin from below, 11 the foot of the stairs. */
+static const struct SceneEntrance sShipEntrances[] = {
+    IN(9, 120, 152, FACING_NORTH), IN(10, 136, 72, FACING_WEST), IN(11, 168, 248, FACING_SOUTH), {SCENE_TABLE_END},
 };
 static const u32 sBerthExits[] = {
-    SCENE_EXITS(DeepBerth),
-    SCENE_EXIT(1, LowerWorld, 1),
-    SCENE_EXITS_END,
+    SCENE_EXITS(DeepBerth), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_DEEP_BERTH)),
+    SCENE_EXIT(2, DeepBerthRooms, 2), SCENE_EXIT(3, DeepBerthRooms, 3), SCENE_EXIT(4, DeepBerthRooms, 4), SCENE_EXIT(5, DeepBerthRooms, 5),
+    SCENE_EXIT(6, DeepBerthRooms, 6), SCENE_EXIT(7, DeepBerthRooms, 7), SCENE_EXIT(8, DeepBerthRooms, 8), SCENE_EXIT(9, DeepBerthShip, 9), SCENE_EXITS_END,
 };
-static const struct ActorTemplate sBerthActors[] = {{SCENE_TABLE_END}};
+static const u32 sRoomExits[] = {
+    SCENE_EXITS(DeepBerthRooms), SCENE_EXIT(2, DeepBerth, 2), SCENE_EXIT(3, DeepBerth, 3), SCENE_EXIT(4, DeepBerth, 4), SCENE_EXIT(5, DeepBerth, 5),
+    SCENE_EXIT(6, DeepBerth, 6), SCENE_EXIT(7, DeepBerth, 7), SCENE_EXIT(8, DeepBerth, 8), SCENE_EXITS_END,
+};
+static const u32 sShipExits[] = {
+    SCENE_EXITS(DeepBerthShip), SCENE_EXIT(9, DeepBerth, 9), SCENE_EXIT(10, DeepBerthShip, 11), SCENE_EXIT(11, DeepBerthShip, 10), SCENE_EXITS_END,
+};
+static const struct ActorTemplate sBerthActors[] = {
+    PERSON(SPRITE_NERETH_BERIT, 872, 232, FACING_SOUTH),
+    PERSON(SPRITE_NERETH_LAMP_GIRL, 568, 408, FACING_WEST),
+    PERSON(SPRITE_NERETH_BOATMAN, 552, 552, FACING_EAST),
+    PERSON(SPRITE_NERETH_LOCK_WORKER_YOUNG, 264, 488, FACING_WEST),
+    {SCENE_TABLE_END},
+};
+static const struct ActorTemplate sRoomActors[] = {
+    PERSON(SPRITE_NERETH_BERTH_INNKEEPER, 40, 120, FACING_EAST),
+    PERSON(SPRITE_NERETH_BERTH_SELLER, 424, 104, FACING_SOUTH),
+    PERSON(SPRITE_NERETH_BERTH_SMITH, 456, 344, FACING_SOUTH),
+    PERSON(SPRITE_NERETH_LAMP_MOTHER, 776, 120, FACING_EAST),
+    KEEPS_FACING(SPRITE_KEGARE, 408, 728, FACING_WEST),
+    PERSON(SPRITE_NERETH_LOCK_WORKER_OLD, 380, 728, FACING_EAST),
+    PERSON(SPRITE_NERETH_LOCK_WORKER, 504, 728, FACING_WEST),
+    {SCENE_TABLE_END},
+};
+static const struct ActorTemplate sShipActors[] = {
+    KEEPS_FACING(SPRITE_NERETH_TALIA, 72, 136, FACING_WEST),
+    PERSON(SPRITE_NERETH_PUMP_MAN, 88, 616, FACING_SOUTH),
+    {SCENE_TABLE_END},
+};
+#define OUT(n) {TRIGGER_EXIT, n, CONDITION_ALWAYS, n}
+#define TALK(who, flag, event) {TRIGGER_TALK, who, flag, event}
+#define MIND(who, flag, message) {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), who, flag, message}
+#define LOOK(n, message) {EXAMINE_TRIGGER(EXAMINE_SILENT), n, CONDITION_ALWAYS, FIND_MESSAGE(message)}
 static const struct Trigger sBerthTriggers[] = {
-    {TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1},
+    OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), OUT(8), OUT(9),
+    TALK(BERTH_BERIT, CONDITION_ALWAYS, EVENT(Berth_TalkBerit)), MIND(BERTH_BERIT, CONDITION_ALWAYS, MSGNO(MsgBerthBeritMind)),
+    TALK(BERTH_GIRL, FLAG_BERTH_BERIT_TOLD, MSGNO(MsgBerthGirl)), TALK(BERTH_GIRL, IF_FLAG_SET(FLAG_BERTH_BERIT_TOLD), MSGNO(MsgBerthGirlAfter)),
+    MIND(BERTH_GIRL, CONDITION_ALWAYS, MSGNO(MsgBerthGirlMind)),
+    TALK(BERTH_BOATMAN, CONDITION_ALWAYS, MSGNO(MsgBerthBoatman)), MIND(BERTH_BOATMAN, CONDITION_ALWAYS, MSGNO(MsgBerthBoatmanMind)),
+    TALK(BERTH_YOUNG, CONDITION_ALWAYS, MSGNO(MsgBerthYoung)), MIND(BERTH_YOUNG, CONDITION_ALWAYS, MSGNO(MsgBerthYoungMind)),
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, FLAG_BERTH_CRATE, FIND_ITEM(ITEM_WATER_OF_LIFE)},
+    {TRIGGERS_END},
+};
+static const struct Trigger sRoomTriggers[] = {
+    OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), OUT(8),
+    TALK(ROOM_INNKEEPER, CONDITION_ALWAYS, EVENT(Rooms_TalkInnkeeper)), TALK(ROOM_SELLER, CONDITION_ALWAYS, EVENT(Rooms_TalkSeller)),
+    TALK(ROOM_SMITH, CONDITION_ALWAYS, EVENT(Rooms_TalkSmith)),
+    TALK(ROOM_MOTHER, FLAG_BERTH_BERIT_TOLD, MSGNO(MsgBerthMother)), TALK(ROOM_MOTHER, IF_FLAG_SET(FLAG_BERTH_BERIT_TOLD), MSGNO(MsgBerthMotherAfter)),
+    MIND(ROOM_MOTHER, FLAG_BERTH_BERIT_TOLD, MSGNO(MsgBerthMotherMind)),
+    TALK(ROOM_KEGARE, CONDITION_ALWAYS, EVENT(Rooms_TalkKegare)), TALK(ROOM_WORKER, CONDITION_ALWAYS, EVENT(Rooms_TalkWorker)),
+    TALK(ROOM_OLD, CONDITION_ALWAYS, MSGNO(MsgBerthWorkerOld)), MIND(ROOM_OLD, CONDITION_ALWAYS, MSGNO(MsgBerthWorkerOldMind)),
+    LOOK(40, MSGNO(MsgBerthBlanket)), LOOK(41, MSGNO(MsgBerthOil)), LOOK(42, MSGNO(MsgBerthHooks)), LOOK(43, MSGNO(MsgBerthTwoLamps)),
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 48, FLAG_BERTH_POT, FIND_ITEM(ITEM_PSY_CRYSTAL)},
+    {TRIGGERS_END},
+};
+static const struct Trigger sShipTriggers[] = {
+    OUT(9), {TRIGGER_EXIT | EXIT_STYLE_STAIRS_DOWN, 10, CONDITION_ALWAYS, 10}, {TRIGGER_EXIT | EXIT_STYLE_STAIRS_UP, 11, CONDITION_ALWAYS, 11},
+    TALK(SHIP_TALIA, CONDITION_ALWAYS, EVENT(Ship_TalkTalia)),
+    MIND(SHIP_TALIA, FLAG_BERTH_TALIA_TOLD, MSGNO(MsgBerthTaliaMind)), MIND(SHIP_TALIA, IF_FLAG_SET(FLAG_BERTH_TALIA_TOLD), MSGNO(MsgBerthTaliaMindAfter)),
+    TALK(SHIP_PUMP_MAN, CONDITION_ALWAYS, MSGNO(MsgBerthPump)), MIND(SHIP_PUMP_MAN, CONDITION_ALWAYS, MSGNO(MsgBerthPumpMind)),
+    LOOK(46, MSGNO(MsgBerthList)), LOOK(47, MSGNO(MsgBerthBook)),
     {TRIGGERS_END},
 };
 
@@ -33,8 +250,9 @@ s32 Zealandia_Initialize(void) {
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   return 0;
 }
-const struct SceneEntrance *Scene_GetEntrances(void) { return sBerthEntrances; }
-const u32 *Scene_GetExits(void) { return sBerthExits; }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return sBerthActors; }
-const struct Trigger *Scene_GetTriggers(void) { return sBerthTriggers; }
+#define HERE(outside, rooms, ship) (SCENE_IS(DeepBerthShip) ? ship : SCENE_IS(DeepBerthRooms) ? rooms : outside)
+const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sBerthEntrances, sRoomEntrances, sShipEntrances); }
+const u32 *Scene_GetExits(void) { return HERE(sBerthExits, sRoomExits, sShipExits); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sBerthActors, sRoomActors, sShipActors); }
+const struct Trigger *Scene_GetTriggers(void) { return HERE(sBerthTriggers, sRoomTriggers, sShipTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

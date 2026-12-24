@@ -50,6 +50,13 @@ WEIGHED = [
 # Mirehaven: Tilly and Hobb, and Nan, whom Hobb pulled out of the mud.
 MIRE_FOLK = [('TILLY', a(117), s(128), MOSS, RUST, 'WOMAN_1'), ('HOBB', a(112), s(166), MOSS, SALT, 'OLD_MAN_1'), ('NAN', a(122), s(118), RUST, MOSS, 'WOMAN_1'),
              ('HARROW_MOTHER', s(111), a(123), RUST, SALT, 'WOMAN_1')]          # and Harrow's mother, from Bleakwatch
+# Deep Berth: the harbour mistress, the woman with half a path, and the harbour's own (tarred canvas, rope and faded sea-green).
+TIDE, TAR, ROPE, THIRD = (182, .55, .78), (20, .5, .5), (44, .3, 1.05), 608
+BERTH_FOLK = [
+    ('TALIA', a(120), s(148), (356, .8, .72), TAR, 'WOMAN_1'), ('BERIT', a(128), s(118), TIDE, ROPE, 'WOMAN_1'), ('BERTH_INNKEEPER', s(114), s(156), TIDE, TAR, 'MAN_1'),
+    ('BERTH_SELLER', a(125), s(162), ROPE, TIDE, 'WOMAN_1'), ('BERTH_SMITH', a(118), s(119), TAR, TAR, 'MAN_1'), ('BOATMAN', a(115), s(166), ROPE, TIDE, 'MAN_1'),
+    ('LAMP_GIRL', a(127), s(168), ROPE, TIDE, 'GIRL_1'), ('LAMP_MOTHER', s(162), a(123), TIDE, TIDE, 'WOMAN_1'), ('LOCK_WORKER', s(119), s(124), TAR, TIDE, 'MAN_1'),
+    ('LOCK_WORKER_OLD', a(113), s(124), ROPE, TAR, 'OLD_MAN_1'), ('LOCK_WORKER_YOUNG', s(156), s(103), TIDE, TAR, 'YOUNG_MAN_1'), ('PUMP_MAN', s(133), s(113), TAR, ROPE, 'MAN_1')]
 MOVES = ['frame 0 4, hold', 'frame 0 120, frame 3 5, frame 0 6, frame 3 5, frame 0 80, frame 12 120, frame 0 80, loop',
          'frame 30 7, frame 15 7, frame 18 7, frame 21 7, frame 24 7, frame 27 7, loop', 'frame 6 16, play 1',
          'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
@@ -83,7 +90,7 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD)]:
         o = Image.fromarray(person(head, body, warm, cool, pal), 'P'); o.putpalette(flat); yield n, name, voice, o
 
 if __name__ == '__main__':

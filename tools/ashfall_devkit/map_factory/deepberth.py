@@ -176,7 +176,7 @@ HOUSES = ((INN, 18, 6), (SHOP, 34, 7), (HOME, 21, 18), (HOME, 28, 18), (SHOP, 35
 TREES = ((46, 1), (49, 0), (52, 2), (48, 29), (55, 38), (56, 35), (57, 41), (23, 46), (25, 44), (35, 45), (38, 47), (53, 6), (59, 5), (46, 32))
 LAMPS = ((22, 24), (33, 26), (29, 35), (12, 20), (19, 13), (44, 24), (50, 14), (48, 19), (47, 28), (32, 45))
 THINGS = ((STALL, 32, 28), (POST, 28, 9), (POST2, 29, 10), (POST2, 25, 39), (POST, 15, 40), (POST2, 16, 41), (POST2, 39, 36), (POST, 33, 37), (POST2, 12, 17), (POST, 19, 21), (POST, 28, 38),
-          (CRATES, 40, 13), (CRATE, 33, 14), (CRATE2, 27, 26), (CRATES, 23, 25), (CRATE, 37, 34), (CRATE, 17, 21), (CRATE2, 17, 22), (CRATE, 13, 37), (CRATES, 36, 32))
+          (CRATES, 40, 13), (CRATE, 33, 14), (CRATE2, 27, 26), (CRATES, 23, 25), (CRATE, 37, 34), (CRATE, 17, 21), (CRATE2, 17, 22), (CRATE, 13, 37), (CRATE, 54, 39), (CRATES, 36, 32))
 BOATS = ((38, 29), (12, 3))
 
 
@@ -260,6 +260,7 @@ def walkable(k, high, deck):
     for n, squares in EVENTS.items():
         for x, z in squares:
             ev[z, x] = n
+    ev[39, 54] = 40                                                 # a crate the hole gave back
     seen = {(30, 47)}; todo = [(30, 47)]                            # what can't be walked to is not ground
     while todo:
         x, z = todo.pop()
@@ -375,7 +376,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); args = ap.parse_args()
     k, low, high, deck = compose(); ev = walkable(k, high, deck); sink(low, high, ev); t = lambda a: a.reshape(H * 2, 8, W * 2, 8, -1).swapaxes(1, 2).reshape(H * W * 4, 8, 8, -1); q = low.copy(); q[q[..., 3] == 0] = 0
     low = fewer(low, keep={v.tobytes() for v, g in zip(t(q), t(GLOW)) if g.any() and not g.all() or g.any()})
-    c = Canvas(W, H); c.event = ev; c.tiles = tiles(low, high)
+    c = Canvas(W, H); c.event = ev; c.shape[39][54] = (0, 16, 0, 0); c.tiles = tiles(low, high)
     if args.png:
         blank = np.zeros_like(low); im = picture(c, show((blank,), args.png)); Image.fromarray(im).resize((W * 32, H * 32), 0).save(args.png); overlay(im, ev, args.png.replace('.png', '_walk.png'))
     if args.write:

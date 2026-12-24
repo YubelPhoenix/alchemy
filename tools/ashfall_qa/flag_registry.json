@@ -2661,6 +2661,41 @@
    "name": "FLAG_SURVEY_CAMP_SEEN",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xca2": {
+   "name": "FLAG_BERTH_TALIA_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xca3": {
+   "name": "FLAG_BERTH_BERIT_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xca4": {
+   "name": "FLAG_BERTH_BERIT_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xca5": {
+   "name": "FLAG_BERTH_TALIA_TOLD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xca6": {
+   "name": "FLAG_BERTH_KEGARE_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xca7": {
+   "name": "FLAG_BERTH_CRATE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xca8": {
+   "name": "FLAG_BERTH_POT",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

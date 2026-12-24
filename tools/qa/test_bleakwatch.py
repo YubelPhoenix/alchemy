@@ -40,5 +40,5 @@ def test_story_is_in_order():
     for t in re.findall(r'msgctxt "MsgBleak\w+"\nmsgid "\d+"\nmsgstr "(.*)"', PO): assert 'actor_name' not in t                # an unset name breaks the window
 
 def test_the_ninth_place_has_its_own_flag():
-    h = (ROOT/'games/tbs/include/ashfall_lower_world.h').read_text(); assert 'LOWER_BLEAKWATCH, LOWER_MIREHAVEN, LOWER_THRESHOLD, LOWER_PLACE_COUNT' in h and '(place) < 8 ?' in h
+    h = (ROOT/'games/tbs/include/ashfall_lower_world.h').read_text(); assert 'LOWER_BLEAKWATCH, LOWER_MIREHAVEN, LOWER_THRESHOLD,\n  LOWER_DEEP_BERTH, LOWER_PLACE_COUNT' in h and '(place) < 8 ?' in h
     for f in ('scene/lower_world.c', 'field/story_scenes.c', 'overworld/event_commands/world_map.c'): assert 'FLAG_LOWER_WORLD_FOUND_FIRST +' not in (S/f).read_text() and 'LOWER_WORLD_FOUND_FLAG(' in (S/f).read_text()

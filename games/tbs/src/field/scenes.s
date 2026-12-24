@@ -360,6 +360,8 @@ gScenes:
 	scene SaltVein, 0x55c, 0x11, 2, 0x135
 @ Zealandia, on an overlay of its own.
 	scene DeepBerth, 0x5e8, 0x11, 2, 0x13a
+	scene DeepBerthRooms, 0x5e8, 0x11, 2, 0x13b
+	scene DeepBerthShip, 0x5e8, 0x11, 2, 0x13c
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

@@ -4014,3 +4014,12 @@
 #define FLAG_SURVEY_POOL_LOW 0xc9f
 #define FLAG_SURVEY_POOL_SEEN 0xca0
 #define FLAG_SURVEY_CAMP_SEEN 0xca1
+/// Deep Berth: Talia has been spoken to; Berit has; Berit, and then Talia, know that Alderwatch stands; Kegare has been seen there; the crate on
+/// the far shore and the boatman's jar are empty.
+#define FLAG_BERTH_TALIA_MET 0xca2
+#define FLAG_BERTH_BERIT_MET 0xca3
+#define FLAG_BERTH_BERIT_TOLD 0xca4
+#define FLAG_BERTH_TALIA_TOLD 0xca5
+#define FLAG_BERTH_KEGARE_MET 0xca6
+#define FLAG_BERTH_CRATE 0xca7
+#define FLAG_BERTH_POT 0xca8

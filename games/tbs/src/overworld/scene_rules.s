@@ -240,6 +240,9 @@ gArea_NameRules:
 	@ Under Bleakwatch's name, so that nothing on the screen says where the hall is.
 	scene_name LaidTable, -1, 14766
 	scene_name SaltVein, -1, 15105
+	scene_name DeepBerth, -1, 15209
+	scene_name DeepBerthRooms, -1, 15209
+	scene_name DeepBerthShip, -1, 15209
 	scene_name NorthroadCaerVarethIn10, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877
