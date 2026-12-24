@@ -450,11 +450,14 @@ None is in the game yet: it has the original 28, seven each for four people. Bef
 lists, the numbers each gives when set, its own move with name, text and effect, the classes, the summons and the balance of late fights. The engine has 20 slots to an element, but slots 8 to 20 are empty (no stats),
 one person holds ten of an element, and the menu's list holds ten a person. Plan: eight new, two to an element, so nine each (36), as The Lost Age has it.
 
-**Classes (the author, the same day: "the class renames are bad such as vale born. We need actual progression like knave to dark knight").** Ladders put to the author, not in the game until he says so; this
-replaces the 23 December names. A sixth rung on each person's own ladder needs all nine of their own Djinn (level 14; the fifth, level 13, needs eight, so nobody can reach it with seven).
-- Isaac, Venus: Page, Squire, Knight, Cavalier, Champion, Paragon. Garet, Mars: Brawler, Fighter, Warrior, Gladiator, Warlord, Conqueror.
-- Ivan, Jupiter: Novice, Mage, Wizard, Sorcerer, High Sorcerer, Archmage. Mia, Mercury: Acolyte, Cleric, Priestess, High Priestess, Oracle, Saint.
-- Isaac and Garet with each other's: Knave, Brigand, Mercenary, Raider, Black Knight, Dark Knight; with a third element Dragoon, Dragon Knight. With Mercury: Guard, Defender, Crusader, Paladin, Holy Knight; three
-  elements Templar, High Templar, Grand Templar. With Jupiter: Thief, Rogue, Assassin, Ninja, Shadow Master; three elements Ronin, Samurai, Shogun.
-- Ivan and Mia with each other's: Seer, Diviner, Enchanter, Summoner, High Summoner, Grand Summoner; three elements Magus, Archmagus. With Venus: Herbalist, Hermit, Shaman, Druid, Archdruid; three elements
-  Scholar, Sage, Grand Sage. With Mars: Pilgrim, Monk, Exorcist, War Monk, Grand Master; three elements Bard, Minstrel, Maestro.
+**Classes (the author, the same day: "We need actual progression like knave to dark knight"; he approved the ladders, and they are in).** They replace the 23 December names. A name has room for 11 letters.
+The sixth rung of a person's own line needs all nine of their own Djinn (level 14) and teaches two Psynergies the fifth does not; the fifth (level 13) needs eight.
+- Isaac: Page, Squire, Knight, Captain, Champion, Paragon. Garet: Brawler, Fighter, Warrior, Gladiator, Berserker, Titan. Ivan: Novice, Mage, Wizard, Sorcerer, Stormlord, Archmage. Mia: Acolyte, Cleric, Priestess, Abbess, Oracle, Saint.
+- Venus and Mars: Knave, Brigand, Mercenary, Blackguard, Dreadknight, Dark Knight; three elements Dragoon, Dragonlord. With Mercury: Guard, Defender, Crusader, Paladin, Holy Knight; three elements Templar, Justicar, Exemplar. With Jupiter: Thief, Rogue, Assassin, Ninja, Shadowblade; three elements Ronin, Samurai, Shogun.
+- Mercury and Jupiter: Seer, Diviner, Enchanter, Conjurer, Summoner, Spiritlord; three elements Magus, Archmagus. With Venus: Herbalist, Hermit, Shaman, Druid, Archdruid; three elements Scholar, Sage, Grand Sage. With Mars: Pilgrim, Monk, Exorcist, War Monk, Grandmaster; three elements Bard, Minstrel, Maestro.
+
+**Built, 24 December 2026:** the classes, the four sixth rungs, and the Djinn screens for nine each (test_nine_djinn.py). Still to do: the eight Djinn themselves, and the battle's own Djinn list with nine.
+
+## Nereth on a round world (the author, 24 December 2026; not in the game yet)
+He showed Nereth on Reddit. People loved it, but not a second flat earth under Weyard. His plan: a planet, and Nereth is part of it. This replaces "Where Nereth lies" once he has settled how.
+Lines it touches: 14050, 14051, 14059 (the crystal roof), 14126 ("A land under this one"), 14676 (Roof Dive). It helps that the end of the stair is a crystal the party steps through (14707).

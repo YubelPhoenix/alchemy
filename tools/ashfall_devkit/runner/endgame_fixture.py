@@ -76,8 +76,8 @@ def generate(rom, symbols, raw, level=40, djinn=6, seed=457, *, vault=False):
     gear = ((0x10, 0x59, 0x7f),) * 2 if vault else GEAR
     supplies = ((0xb4, 4),) if vault else SUPPLIES
     if not ((5 <= level <= 7 and djinn == 1) if vault else
-            (30 <= level <= 55 and 1 <= djinn <= 7)):
-        raise ValueError('diagnostic range: Vault level 5–7, one Venus Djinni; otherwise level 30–55, 1–7 per hero')
+            (30 <= level <= 55 and 1 <= djinn <= 9)):
+        raise ValueError('diagnostic range: Vault level 5–7, one Venus Djinni; otherwise level 30–55, 1–9 per hero')
     if len(raw) != 65536:
         raise ValueError('expected isolated 64 KiB cartridge')
     def record(name, row, size):

@@ -36,10 +36,14 @@ def test_the_rules():
     assert 'return ENCOUNTER_ZONE_NERETH_GROUND;' in ground
 
 
-def test_class_names_are_all_different_and_fit():
-    names = re.findall(r'\n    // ([^\n?]+)\n    \{', (SRC / 'game/classes.c').read_text())[1:89]
-    assert len(names) == len(set(names)) == 88 and max(map(len, names)) <= 11
-    assert names[:5] == ['Valeborn', 'Wayfarer', 'Stoneward', 'Sealkeeper', 'Pathfinder']
+def test_class_names_climb_and_fit():
+    """The author, 24 December: real ranks, one above another; the Djinn screen has room for 11 letters."""
+    rows = re.findall(r'\n    // ([^\n]+)\n    \{\n        \.series = (\d+),\n(?:        \.required = \{([\d, ]+)\},)?', (SRC / 'game/classes.c').read_text())
+    names = [n for n, s, q in rows if s != '0'][1:93]
+    assert len(names) == 92 and max(map(len, names)) <= 11
+    assert names[:6] == ['Page', 'Squire', 'Knight', 'Captain', 'Champion', 'Paragon'] and 'Dark Knight' in names
+    top = {n: q for n, s, q in rows}
+    assert [top[n] for n in ('Paragon', 'Titan', 'Archmage', 'Saint')] == ['14', '0, 0, 14', '0, 0, 0, 14', '0, 14']   # all nine of their own
 
 
 def test_the_open_ground_has_nereths_own_sky():

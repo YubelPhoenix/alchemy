@@ -1,6 +1,8 @@
 /// @file
 /// The 203 classes, by class id. The names are Ashfall's own
-/// (MsgClassName plus the class id; the author, 23 December 2026).
+/// (MsgClassName plus the class id; the author, 24 December 2026: every line
+/// climbs in rank). A name has at most 11 letters, the room the Djinn screen has.
+/// The sixth rung of a person's own line needs all nine of their own Djinn.
 
 #include "game.h"
 #include "ability_ids.h"
@@ -17,7 +19,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         .agi = 10,
         .luck = 10,
     },
-    // Valeborn
+    // Page
     {
         .series = 1,
         .required = {5},
@@ -45,7 +47,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Wayfarer
+    // Squire
     {
         .series = 1,
         .required = {7},
@@ -73,7 +75,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Stoneward
+    // Knight
     {
         .series = 1,
         .required = {9},
@@ -103,7 +105,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Sealkeeper
+    // Captain
     {
         .series = 1,
         .required = {11},
@@ -133,7 +135,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Pathfinder
+    // Champion
     {
         .series = 1,
         .required = {13},
@@ -163,15 +165,43 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
+    // Paragon
+    {
+        .series = 1,
+        .required = {14},
+        .hp = 22,
+        .pp = 12,
+        .atk = 17,
+        .def = 17,
+        .agi = 12,
+        .luck = 11,
+        .abilities = {
+            {.ability = 192, .level = 8},
+            {.ability = 162, .level = 12},
+            {.ability = 178, .level = 44},
+            {.ability = 173, .level = 20},
+            {.ability = 5, .level = 14},
+            {.ability = 6, .level = 6},
+            {.ability = 7, .level = 20},
+            {.ability = 8, .level = 42},
+            {.ability = 9, .level = 7},
+            {.ability = 10, .level = 24},
+            {.ability = 11, .level = 54},
+            {.ability = 90, .level = 1},
+            {.ability = 91, .level = 10},
+            {.ability = 92, .level = 26},
+            {.ability = 101, .level = 19},
+            {.ability = 172, .level = 8},
+        },
+        .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
+    },
     // ?
     {0},
     // ?
     {0},
     // ?
     {0},
-    // ?
-    {0},
-    // Kindler
+    // Brawler
     {
         .series = 2,
         .required = {0, 0, 5},
@@ -198,7 +228,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
     },
-    // Emberhand
+    // Fighter
     {
         .series = 2,
         .required = {0, 0, 7},
@@ -225,7 +255,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
     },
-    // Torchward
+    // Warrior
     {
         .series = 2,
         .required = {0, 0, 9},
@@ -255,7 +285,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
     },
-    // Flamekeeper
+    // Gladiator
     {
         .series = 2,
         .required = {0, 0, 11},
@@ -285,7 +315,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
     },
-    // Sunbringer
+    // Berserker
     {
         .series = 2,
         .required = {0, 0, 13},
@@ -315,6 +345,36 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
     },
+    // Titan
+    {
+        .series = 2,
+        .required = {0, 0, 14},
+        .hp = 19,
+        .pp = 13,
+        .atk = 22,
+        .def = 13,
+        .agi = 15,
+        .luck = 10,
+        .abilities = {
+            {.ability = 194, .level = 8},
+            {.ability = 196, .level = 15},
+            {.ability = 59, .level = 46},
+            {.ability = 46, .level = 6},
+            {.ability = 47, .level = 18},
+            {.ability = 171, .level = 40},
+            {.ability = 49, .level = 14},
+            {.ability = 50, .level = 36},
+            {.ability = 51, .level = 8},
+            {.ability = 52, .level = 22},
+            {.ability = 53, .level = 48},
+            {.ability = 106, .level = 3},
+            {.ability = 107, .level = 15},
+            {.ability = 108, .level = 9},
+            {.ability = 109, .level = 26},
+            {.ability = 170, .level = 10},
+        },
+        .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
+    },
     // ?
     {0},
     // ?
@@ -323,9 +383,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // ?
-    {0},
-    // Listener
+    // Novice
     {
         .series = 7,
         .required = {0, 0, 0, 5},
@@ -354,7 +412,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Windreader
+    // Mage
     {
         .series = 7,
         .required = {0, 0, 0, 7},
@@ -384,7 +442,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Mindseer
+    // Wizard
     {
         .series = 7,
         .required = {0, 0, 0, 9},
@@ -414,7 +472,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Stormcaller
+    // Sorcerer
     {
         .series = 7,
         .required = {0, 0, 0, 11},
@@ -444,7 +502,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Skyseer
+    // Stormlord
     {
         .series = 7,
         .required = {0, 0, 0, 13},
@@ -474,6 +532,36 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
+    // Archmage
+    {
+        .series = 7,
+        .required = {0, 0, 0, 14},
+        .hp = 13,
+        .pp = 20,
+        .atk = 13,
+        .def = 11,
+        .agi = 20,
+        .luck = 14,
+        .abilities = {
+            {.ability = 77, .level = 40},
+            {.ability = 70, .level = 14},
+            {.ability = 71, .level = 36},
+            {.ability = 78, .level = 1},
+            {.ability = 79, .level = 18},
+            {.ability = 80, .level = 44},
+            {.ability = 72, .level = 8},
+            {.ability = 73, .level = 26},
+            {.ability = 74, .level = 50},
+            {.ability = 102, .level = 5},
+            {.ability = 103, .level = 21},
+            {.ability = 110, .level = 6},
+            {.ability = 111, .level = 22},
+            {.ability = 126, .level = 25},
+            {.ability = 121, .level = 17},
+            {.ability = 195, .level = 6},
+        },
+        .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
+    },
     // ?
     {0},
     // ?
@@ -482,9 +570,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // ?
-    {0},
-    // Healer
+    // Acolyte
     {
         .series = 6,
         .required = {0, 5},
@@ -512,7 +598,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 127, .level = 30},
         },
     },
-    // Tidekeeper
+    // Cleric
     {
         .series = 6,
         .required = {0, 7},
@@ -540,7 +626,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 127, .level = 30},
         },
     },
-    // Springward
+    // Priestess
     {
         .series = 6,
         .required = {0, 9},
@@ -569,7 +655,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 193, .level = 6},
         },
     },
-    // Lightmender
+    // Abbess
     {
         .series = 6,
         .required = {0, 11},
@@ -598,7 +684,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 193, .level = 6},
         },
     },
-    // Wellspring
+    // Oracle
     {
         .series = 6,
         .required = {0, 13},
@@ -627,6 +713,35 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 193, .level = 6},
         },
     },
+    // Saint
+    {
+        .series = 6,
+        .required = {0, 14},
+        .hp = 15,
+        .pp = 19,
+        .atk = 15,
+        .def = 14,
+        .agi = 14,
+        .luck = 14,
+        .abilities = {
+            {.ability = 93, .level = 1},
+            {.ability = 94, .level = 16},
+            {.ability = 95, .level = 34},
+            {.ability = 96, .level = 8},
+            {.ability = 97, .level = 22},
+            {.ability = 98, .level = 46},
+            {.ability = 99, .level = 5},
+            {.ability = 100, .level = 13},
+            {.ability = 24, .level = 2},
+            {.ability = 25, .level = 9},
+            {.ability = 26, .level = 24},
+            {.ability = 101, .level = 25},
+            {.ability = 32, .level = 46},
+            {.ability = 29, .level = 42},
+            {.ability = 127, .level = 30},
+            {.ability = 193, .level = 6},
+        },
+    },
     // ?
     {0},
     // ?
@@ -635,9 +750,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // ?
-    {0},
-    // Riverhand
+    // Guard
     {
         .series = 3,
         .required = {5},
@@ -659,7 +772,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 99, .level = 5},
         },
     },
-    // Fordkeeper
+    // Defender
     {
         .series = 3,
         .required = {5, 2},
@@ -684,7 +797,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 92, .level = 26},
         },
     },
-    // Bridgeward
+    // Crusader
     {
         .series = 3,
         .required = {5, 4},
@@ -711,7 +824,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 127, .level = 30},
         },
     },
-    // Harborward
+    // Paladin
     {
         .series = 3,
         .required = {6, 6},
@@ -739,7 +852,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 193, .level = 11},
         },
     },
-    // Lakewarden
+    // Holy Knight
     {
         .series = 3,
         .required = {7, 7},
@@ -777,7 +890,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Lampbearer
+    // Guard
     {
         .series = 3,
         .required = {0, 0, 5},
@@ -799,7 +912,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 99, .level = 5},
         },
     },
-    // Lamplighter
+    // Defender
     {
         .series = 3,
         .required = {0, 2, 5},
@@ -824,7 +937,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 95, .level = 34},
         },
     },
-    // Signalman
+    // Crusader
     {
         .series = 3,
         .required = {0, 4, 5},
@@ -851,7 +964,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 195, .level = 11},
         },
     },
-    // Lightkeeper
+    // Paladin
     {
         .series = 3,
         .required = {0, 6, 6},
@@ -879,7 +992,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 194, .level = 8},
         },
     },
-    // Harborlight
+    // Holy Knight
     {
         .series = 3,
         .required = {0, 7, 7},
@@ -917,7 +1030,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Companion
+    // Templar
     {
         .series = 3,
         .required = {3, 3, 3},
@@ -941,7 +1054,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Oathkeeper
+    // Justicar
     {
         .series = 3,
         .required = {4, 4, 4},
@@ -969,7 +1082,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Shieldmate
+    // Exemplar
     {
         .series = 3,
         .required = {4, 5, 4},
@@ -1011,7 +1124,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Scout
+    // Thief
     {
         .series = 5,
         .required = {5},
@@ -1034,7 +1147,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Trailfinder
+    // Rogue
     {
         .series = 5,
         .required = {5, 0, 0, 2},
@@ -1060,7 +1173,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Dunewalker
+    // Assassin
     {
         .series = 5,
         .required = {5, 0, 0, 4},
@@ -1088,7 +1201,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Cliffwalker
+    // Ninja
     {
         .series = 5,
         .required = {6, 0, 0, 6},
@@ -1118,7 +1231,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Farstrider
+    // Shadowblade
     {
         .series = 5,
         .required = {7, 0, 0, 7},
@@ -1158,7 +1271,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Sparkhand
+    // Thief
     {
         .series = 5,
         .required = {0, 0, 5},
@@ -1180,7 +1293,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Smokereader
+    // Rogue
     {
         .series = 5,
         .required = {0, 0, 5, 2},
@@ -1204,7 +1317,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Firedancer
+    // Assassin
     {
         .series = 5,
         .required = {0, 0, 5, 4},
@@ -1230,7 +1343,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Suncatcher
+    // Ninja
     {
         .series = 5,
         .required = {0, 0, 6, 6},
@@ -1258,7 +1371,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Daystar
+    // Shadowblade
     {
         .series = 5,
         .required = {0, 0, 7, 7},
@@ -1296,7 +1409,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Pathmaker
+    // Ronin
     {
         .series = 5,
         .required = {3, 0, 3, 3},
@@ -1320,7 +1433,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Waymaker
+    // Samurai
     {
         .series = 5,
         .required = {4, 0, 4, 4},
@@ -1346,7 +1459,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Starfinder
+    // Shogun
     {
         .series = 5,
         .required = {4, 0, 4, 5},
@@ -1386,7 +1499,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Gardener
+    // Herbalist
     {
         .series = 8,
         .required = {0, 5},
@@ -1410,7 +1523,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SLEEP},
     },
-    // Herbalist
+    // Hermit
     {
         .series = 8,
         .required = {2, 5},
@@ -1437,7 +1550,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SLEEP},
     },
-    // Rootspeaker
+    // Shaman
     {
         .series = 8,
         .required = {4, 5},
@@ -1467,7 +1580,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SLEEP},
     },
-    // Grovekeeper
+    // Druid
     {
         .series = 8,
         .required = {6, 6},
@@ -1497,7 +1610,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SLEEP},
     },
-    // Wellwarden
+    // Archdruid
     {
         .series = 8,
         .required = {7, 7},
@@ -1537,7 +1650,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Shepherd
+    // Herbalist
     {
         .series = 8,
         .required = {0, 0, 0, 5},
@@ -1560,7 +1673,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SLEEP},
     },
-    // Fieldsinger
+    // Hermit
     {
         .series = 8,
         .required = {2, 0, 0, 5},
@@ -1585,7 +1698,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SLEEP},
     },
-    // Stonereader
+    // Shaman
     {
         .series = 8,
         .required = {4, 0, 0, 5},
@@ -1614,7 +1727,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SLEEP},
     },
-    // Hillspeaker
+    // Druid
     {
         .series = 8,
         .required = {6, 0, 0, 6},
@@ -1644,7 +1757,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SLEEP},
     },
-    // Landspeaker
+    // Archdruid
     {
         .series = 8,
         .required = {7, 0, 0, 7},
@@ -1706,7 +1819,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_STUN},
     },
-    // Archivist
+    // Sage
     {
         .series = 8,
         .required = {4, 4, 0, 4},
@@ -1733,7 +1846,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_STUN},
     },
-    // Loremaster
+    // Grand Sage
     {
         .series = 8,
         .required = {5, 4, 0, 4},
@@ -1774,7 +1887,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Warmhand
+    // Pilgrim
     {
         .series = 9,
         .required = {0, 5},
@@ -1799,7 +1912,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Hearthward
+    // Monk
     {
         .series = 9,
         .required = {0, 5, 2},
@@ -1827,7 +1940,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Comforter
+    // Exorcist
     {
         .series = 9,
         .required = {0, 5, 4},
@@ -1857,7 +1970,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Lifemender
+    // War Monk
     {
         .series = 9,
         .required = {0, 6, 6},
@@ -1887,7 +2000,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Lifekeeper
+    // Grandmaster
     {
         .series = 9,
         .required = {0, 7, 7},
@@ -1927,7 +2040,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Candleseer
+    // Pilgrim
     {
         .series = 9,
         .required = {0, 0, 0, 5},
@@ -1950,7 +2063,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Emberseer
+    // Monk
     {
         .series = 9,
         .required = {0, 0, 2, 5},
@@ -1977,7 +2090,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Lanternseer
+    // Exorcist
     {
         .series = 9,
         .required = {0, 0, 4, 5},
@@ -2005,7 +2118,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Flamesinger
+    // War Monk
     {
         .series = 9,
         .required = {0, 0, 6, 6},
@@ -2035,7 +2148,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Starseer
+    // Grandmaster
     {
         .series = 9,
         .required = {0, 0, 7, 7},
@@ -2075,7 +2188,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Minstrel
+    // Bard
     {
         .series = 9,
         .required = {0, 3, 3, 3},
@@ -2097,7 +2210,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Balladeer
+    // Minstrel
     {
         .series = 9,
         .required = {0, 4, 4, 4},
@@ -2123,7 +2236,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DELUSION},
     },
-    // Songkeeper
+    // Maestro
     {
         .series = 9,
         .required = {0, 4, 5, 4},
@@ -2163,7 +2276,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Apprentice
+    // Knave
     {
         .series = 4,
         .required = {1, 0, 1},
@@ -2185,7 +2298,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_ATTACK_DOWN_2, ABILITY_EFFECT_ATTACK_DOWN},
     },
-    // Smith
+    // Brigand
     {
         .series = 4,
         .required = {2, 0, 2},
@@ -2210,7 +2323,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_ATTACK_DOWN_2, ABILITY_EFFECT_ATTACK_DOWN},
     },
-    // Forgehand
+    // Mercenary
     {
         .series = 4,
         .required = {4, 0, 4},
@@ -2238,7 +2351,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_ATTACK_DOWN_2, ABILITY_EFFECT_ATTACK_DOWN},
     },
-    // Ironward
+    // Blackguard
     {
         .series = 4,
         .required = {5, 0, 5},
@@ -2268,7 +2381,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_ATTACK_DOWN_2, ABILITY_EFFECT_ATTACK_DOWN},
     },
-    // Champion
+    // Dreadknight
     {
         .series = 4,
         .required = {6, 0, 6},
@@ -2298,7 +2411,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_ATTACK_DOWN_2, ABILITY_EFFECT_ATTACK_DOWN},
     },
-    // Hero
+    // Dark Knight
     {
         .series = 4,
         .required = {7, 0, 7},
@@ -2336,7 +2449,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Strider
+    // Dragoon
     {
         .series = 4,
         .required = {4, 0, 4, 3},
@@ -2364,7 +2477,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_ATTACK_DOWN_2, ABILITY_EFFECT_ATTACK_DOWN},
     },
-    // Trailblazer
+    // Dragonlord
     {
         .series = 4,
         .required = {5, 0, 5, 4},
@@ -2408,7 +2521,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Mistreader
+    // Seer
     {
         .series = 10,
         .required = {0, 1, 0, 1},
@@ -2432,7 +2545,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Rainreader
+    // Diviner
     {
         .series = 10,
         .required = {0, 2, 0, 2},
@@ -2461,7 +2574,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Cloudkeeper
+    // Enchanter
     {
         .series = 10,
         .required = {0, 4, 0, 4},
@@ -2491,7 +2604,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Stormkeeper
+    // Conjurer
     {
         .series = 10,
         .required = {0, 5, 0, 5},
@@ -2521,7 +2634,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Skymender
+    // Summoner
     {
         .series = 10,
         .required = {0, 6, 0, 6},
@@ -2551,7 +2664,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Skyweaver
+    // Spiritlord
     {
         .series = 10,
         .required = {0, 7, 0, 7},
@@ -2589,7 +2702,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Stargazer
+    // Magus
     {
         .series = 10,
         .required = {3, 4, 0, 4},
@@ -2617,7 +2730,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 195, .level = 11},
         },
     },
-    // Starkeeper
+    // Archmagus
     {
         .series = 10,
         .required = {4, 5, 0, 5},

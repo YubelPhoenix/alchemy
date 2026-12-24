@@ -611,6 +611,18 @@ s32 DjinnMenu_BuildLists(void *table) {
 #endif
 }
 
+/// Whether a member's list is longer than the seven rows the screen had: then
+/// the names take the rows of the "Effect of unleashing" label, and the
+/// divider goes below them.
+static s32 DjinnMenu_IsTall(const struct DjinnListTable *table) {
+  s32 i;
+
+  for (i = 0; i < DJINN_LIST_MEMBERS; i++)
+    if (table->counts[i] > DJINN_SHORT_LIST_ROWS)
+      return 1;
+  return 0;
+}
+
 /// Draws each party member's Djinn column, including set and recovering
 /// entries. Rebuilds table's lists first. Each name follows its element's icon:
 /// in the normal colour when set, TEXT_COLOR_RED on standby and
@@ -638,7 +650,8 @@ void DjinnMenu_DrawElementList(struct DjinnListTable *table) {
     } while (listIndex < menu->memberCount);
   }
   WindowSprite_RedrawSavedRectFar(menu->listWindow);
-  Text_DrawMessageAsTilesFar(MsgUnleashEffect, menu->listWindow, 0, 80);
+  if (!DjinnMenu_IsTall(table))
+    Text_DrawMessageAsTilesFar(MsgUnleashEffect, menu->listWindow, 0, 80);
   for (row = 0; row < menu->memberCount; row++) {
     entries = table->ids[row];
     lineIndex = 0;
@@ -677,7 +690,8 @@ void DjinnMenu_DrawElementList(struct DjinnListTable *table) {
       }
     }
   }
-  Window_DrawDividerLineFar(menu->listWindow, 0, 10, 28, 10);
+  row = DjinnMenu_IsTall(table) ? 12 : 10;
+  Window_DrawDividerLineFar(menu->listWindow, 0, row, 28, row);
   ((struct WindowWork *)HEAP_SLOT_BLOCK(HEAP_SLOT_WINDOW))->dirty = 1;
   work->holdTilemapUpload = 0;
 }
@@ -978,7 +992,7 @@ s32 DjinnMenu_SelectDjinn(s32 mode) {
     Window_SetInteriorPaletteBitRect(menu->listWindow, fromX * 7 + 1, fromY + 2,
                                      DJINN_CURSOR_WIDTH, 1, HIGHLIGHT_PALETTE);
     Window_SetInteriorRectPalette(menu->listWindow, fromX * 7 + 1, 2,
-                                  DJINN_CURSOR_WIDTH, 7, 6);
+                                  DJINN_CURSOR_WIDTH, 9, 6);
     for (n = 0; n < menu->memberCount; n++) {
       if (n == menu->selectedColumn[0]) {
         if (menu->pairEntries[0] & DJINN_ENTRY_IS_SET)
@@ -1125,7 +1139,8 @@ s32 DjinnMenu_SelectDjinn(s32 mode) {
       }
       WindowSprite_ClearListFar(menu->listWindow);
       if (selectedRow != -1) {
-        Text_DrawMessageAsTilesFar(MsgUnleashEffect, menu->listWindow, 0, 80);
+        if (!DjinnMenu_IsTall(&menu->backdrop->list))
+          Text_DrawMessageAsTilesFar(MsgUnleashEffect, menu->listWindow, 0, 80);
 #if LANGUAGE != LANGUAGE_JAPANESE
         Window_ClearInteriorTilesFar(menu->listWindow, 0, 96, 224, 104);
         Text_DrawMessageAsTilesFar(DJINN_ELEMENT(djinn) * 20 +
@@ -1353,7 +1368,9 @@ s32 DjinnMenu_SelectDjinn(s32 mode) {
       if (i == 0) {
         Sound_PlaySongFar(SE_MENU_ERROR);
         WindowSprite_ClearListFar(menu->listWindow);
-        Window_ClearInteriorTilesFar(menu->listWindow, 0, 80, 216, 104);
+        Window_ClearInteriorTilesFar(
+            menu->listWindow, 0,
+            DjinnMenu_IsTall(&menu->backdrop->list) ? 96 : 80, 216, 104);
         Text_DrawMessageFar(MsgDjinnNowRecovering, menu->listWindow, 0, 96);
         redraw = 1;
         continue;
@@ -1398,7 +1415,9 @@ s32 DjinnMenu_SelectDjinn(s32 mode) {
       if (i == 0) {
         Sound_PlaySongFar(SE_MENU_ERROR);
         WindowSprite_ClearListFar(menu->listWindow);
-        Window_ClearInteriorTilesFar(menu->listWindow, 0, 80, 216, 104);
+        Window_ClearInteriorTilesFar(
+            menu->listWindow, 0,
+            DjinnMenu_IsTall(&menu->backdrop->list) ? 96 : 80, 216, 104);
         Text_DrawMessageFar(MsgDjinnNowRecovering, menu->listWindow, 0, 96);
         continue;
       }

@@ -20,6 +20,8 @@
 #define DJINN_ELEMENTS 4
 #define DJINN_LIST_MEMBERS 8 ///< list columns: one per party member
 #define DJINN_LIST_ROWS 10   ///< entries one party member's list holds
+/// The rows there are above the "Effect of unleashing" label.
+#define DJINN_SHORT_LIST_ROWS 7
 
 /// The Djinn menu's lists: each party member's Djinn entries and their count.
 struct DjinnListTable {

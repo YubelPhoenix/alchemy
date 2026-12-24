@@ -333,7 +333,7 @@ s32 StatusScreen_SelectMember(s32 slot) {
   return result;
 }
 
-/// Shows every Djinn the party has found, a column of seven for each element,
+/// Shows every Djinn the party has found, a column of nine for each element,
 /// until A, B or Select, then puts the screen back. Select on the Status
 /// menu's party row opens it, once the first Djinni is caught. Reads the menu
 /// work as the Djinn menu's view (struct DjinnMenuWork).
@@ -357,15 +357,15 @@ s32 DjinnMenu_ShowCurrentList(void) {
 
     for (i = 0; i < 4; i++) {
       menu->slotX[i] = 32 + i * 56;
-      menu->slotY[i] = 70;
+      menu->slotY[i] = 62;
       menu->memberY[i] = 30;
     }
   }
   WindowSprite_RedrawSavedRectFar(window);
-  Window_DrawDividerLineFar(window, 0, 11, 28, 11);
+  Window_DrawDividerLineFar(window, 0, 12, 28, 12);
   Text_DrawMessageFar(MsgCurrentDjinn, menu->helpWindow, -96, 132);
   for (element = 0; element < ELEMENT_COUNT; element++) {
-    for (djinn = 0; djinn < 7; djinn++) {
+    for (djinn = 0; djinn < 9; djinn++) {
       s32 id = element * DJINN_PER_ELEMENT + djinn;
 
       // FLAG_DJINN_FIRST on: one per Djinni found, DJINN_PER_ELEMENT to an
@@ -374,9 +374,9 @@ s32 DjinnMenu_ShowCurrentList(void) {
       // (0x1000).
       if (GameFlag_GetFar(FLAG_DJINNI(id))) {
         Window_SetTilemapEntryFar(window, 0x1001 + element, element * 7 + 1,
-                                  djinn + 3, 0);
+                                  djinn + 2, 0);
         Text_DrawMessageAsTilesFar(MsgDjinnName + id, window, element * 56 + 16,
-                                   djinn * 8 + 24);
+                                   djinn * 8 + 16);
       }
     }
   }
