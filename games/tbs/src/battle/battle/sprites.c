@@ -3,6 +3,8 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "item_ids.h"
+#include "sprite_ids.h"
 
 /// Readies the sprite of every unit in the battle (releasing those of units
 /// that left) and sets each one's display mode and motion afresh. Called by
@@ -225,6 +227,14 @@ s32 BattleUnit_GetWeaponKind(s32 itemId) {
   return weaponKind;
 }
 
+/// Ashfall: the weapons of Nereth, drawn in the hand as themselves rather
+/// than as their kind (tools/ashfall_devkit/battleforge/arms/hold.py).
+static const struct {
+  u16 item, unit, sprite;
+} sOwnWeaponSprites[] = {
+    {ITEM_DARKSWORD, ISAAC, SPRITE_DARKSWORD_ISAAC},
+};
+
 /// Returns the weapon sprite a party member's attack shows for the kind of
 /// weapon they have equipped (gBattleUnit_WeaponAnimations tables), or 0 for no
 /// weapon, for Felix, or for a unit that is no party member. Called by
@@ -239,10 +249,9 @@ s32 BattleUnit_LookupWeaponValueByClass(s32 unitId) {
   slot = Inventory_FindEquippedFar(unitId, EQUIP_WEAPON);
   weaponSprite = 0;
   if (slot >= 0) {
-    s32 weaponKind;
+    s32 itemId = unit->inventory[slot] & WEAPON_ITEM_MASK;
+    s32 weaponKind = BattleUnit_GetWeaponKind(itemId);
 
-    weaponKind =
-        BattleUnit_GetWeaponKind(unit->inventory[slot] & WEAPON_ITEM_MASK);
     switch (unit->id) {
     case ISAAC:
       weaponSprite = gBattleUnit_WeaponAnimationsIsaac[weaponKind];
@@ -262,6 +271,10 @@ s32 BattleUnit_LookupWeaponValueByClass(s32 unitId) {
       weaponSprite = gBattleUnit_WeaponAnimationsJenna[weaponKind];
       break;
     }
+    for (slot = 0; slot < (s32)(sizeof(sOwnWeaponSprites) / sizeof(sOwnWeaponSprites[0])); slot++)
+      if (sOwnWeaponSprites[slot].unit == unit->id &&
+          sOwnWeaponSprites[slot].item == itemId)
+        weaponSprite = sOwnWeaponSprites[slot].sprite;
   }
   return weaponSprite;
 }

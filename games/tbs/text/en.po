@@ -623,7 +623,7 @@ msgstr "Long Sword: Unleashes Undying Grudge"
 
 msgctxt "message"
 msgid "00147"
-msgstr "?"
+msgstr "Long Sword"
 
 msgctxt "message"
 msgid "00148"
@@ -1700,7 +1700,7 @@ msgstr "{article_class:6}Megaera Edge"
 
 msgctxt "message"
 msgid "00416"
-msgstr "?"
+msgstr "{article_class:2}Darksword"
 
 msgctxt "message"
 msgid "00417"

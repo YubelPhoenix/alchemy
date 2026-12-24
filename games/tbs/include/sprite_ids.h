@@ -978,6 +978,7 @@ enum {
   /// Megaera of The Lost Age and her two swords, for her blade's unleash.
   SPRITE_MEGAERA = 0x251, ///< eleven pieces, an animation each
   SPRITE_MEGAERA_SWORDS = 0x252, ///< the two, an animation each
+  SPRITE_DARKSWORD_ISAAC = 0x253, ///< laid over his battle sprite
 };
 
 #endif

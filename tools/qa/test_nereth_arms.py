@@ -16,3 +16,9 @@ def test_megaera_is_whole():
 def test_art_is_what_the_tool_draws(tmp_path):
     sys.path.insert(0, str(R/'tools/ashfall_devkit/battleforge/arms')); import art
     assert art.header() == t('src/battle_anim/parts/nereth_arms_art.h')
+def test_every_nereth_weapon_is_swung():
+    """A weapon the kind list lacks is swung as an empty hand's; one with a picture of its own has twenty frames like the rest."""
+    from PIL import Image
+    kinds = t('src/battle/battle_vars.s'); assert '0x001d, 0x001e, 0xffff' in kinds
+    own = re.findall(r'\{ITEM_\w+, \w+, (SPRITE_\w+)\}', t('src/battle/battle/sprites.c')); ids = t('include/sprite_ids.h'); assert own
+    for n in own: assert Image.open(G/f"src/graphics/sprite/spr_{int(re.search(n+r' = (0x\w+)', ids).group(1), 16)}.png").size == (64, 1280)

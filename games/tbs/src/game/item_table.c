@@ -338,8 +338,16 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = ABILITY_UNDYING_GRUDGE,
         .element = ELEMENT_NONE,
     },
-    // ?
-    {0},
+    // Darksword (Ashfall), found in Nereth
+    {
+        .price = 22000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x1b,
+        .icon = 10,
+        .primaryBonus = 158,
+        .element = ELEMENT_NONE,
+    },
     // Battle Axe
     {
         .price = 280,
