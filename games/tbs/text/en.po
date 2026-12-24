@@ -7598,7 +7598,7 @@ msgstr ""
 msgctxt "message"
 msgid "01863"
 msgstr ""
-"Earthwarden"
+"Earthshaker"
 
 msgctxt "message"
 msgid "01864"

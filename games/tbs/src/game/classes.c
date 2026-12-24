@@ -165,7 +165,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Earthwarden
+    // Earthshaker
     {
         .series = 1,
         .required = {14},
