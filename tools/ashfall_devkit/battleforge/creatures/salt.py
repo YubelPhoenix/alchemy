@@ -5,7 +5,7 @@ import sys; sys.path.insert(0,__import__('os').path.dirname(__file__)); from pal
 from beasts import line
 VV.R.update(navy=[(12,14,34),(30,38,84),(62,78,140),(140,156,204)],hair=[(72,72,104),(148,148,176),(208,208,224),(252,252,252)],skin=[(88,48,48),(168,108,88),(224,168,136),(252,216,184)],rust=[(48,20,24),(112,48,40),(176,88,64),(228,156,120)],
  iron=[(16,16,28),(52,52,68),(104,104,124),(176,176,192)],flame=[(168,72,24),(240,152,40),(252,224,96),(255,255,224)],salt=[(40,40,60),(96,96,124),(168,168,192),(240,240,248)],bone2=[(64,56,64),(132,120,124),(196,184,176),(244,236,220)])
-HEAD=[(33,28),(33,28),(33,28),(33,28),(33,29),(33,29),(40,27),(35,28),(29.5,32),(26,29),(33.5,29),(27,29),(31.5,27.5),(29,29),(31.5,27),(28.5,29),(28.5,32),(28,29)]      # his chin
+HEAD=[(33,28),(33,28),(33,28),(33,28),(33,28),(33,28),(40,27),(35,28),(29.5,32),(26,29),(33.5,29),(27,29),(31.5,27.5),(29,29),(31.5,27),(28.5,29),(28.5,32),(28,29)]      # his chin
 LAMP=[(13.7,11),(43,9.7),(13.7,10.6),(43.4,9),(13.7,9.4),(43,8.3),(31.4,8.6),(53.7,9),None,None,(27.7,35.4),(19,26),(21,11),(19.4,7.5),(21,11),(19.4,8),(11.4,27),(33.4,22.3)]       # the wizard's orb
 HAND=[(10,23),(45,22),(10,23),(44,22),(10,24),(45,23),(31,22),(56,24)]
 HANGS={8:(5,41),9:(14,34)}
@@ -74,16 +74,19 @@ def corvus(k):
     for y in range(h_):
         for x in range(w_):
             if e[y,x] and 0<=Y0+y<64 and 0<=X0+x<64: H[Y0+y,X0+x]=e[y,x]
-    pole=np.zeros_like(o); at=LAMP[k] or HANGS[k]; cx,cy=int(round(at[0])),int(round(at[1]))
-    if k<6: cx=HAND[k][0]+(1 if front else -1)                             # the staff goes through his fist
+    if k<6: o[(Y<17)&(np.abs(X-LAMP[k%2][0])<12)]=0                         # nothing left of the orb round the lamp
+    sink=k//2 if k<6 else 0; body=stack(o,H)                                # he breathes: all of him above the belt, the staff planted
+    if sink: body[sink:46]=body[:46-sink].copy(); body[:sink]=0; o=body
+    pole=np.zeros_like(o); at=LAMP[k%2 if k<6 else k] or HANGS[k]; cx,cy=int(round(at[0])),int(round(at[1]))
+    if k<6: cx=HAND[k%2][0]+(1 if front else -1)                             # the staff goes through his fist
     p0=(cx,cy)
     if k<6:
         line(pole,(cx,cy+5),(cx,59),lambda t:1.0,lambda t,j:rc('leather',190 if j<-.2 else 95))
     elif k in (6,7,12,13,14,15): line(pole,(cx,cy+5),(cx,cy+11),lambda t:1.0,lambda t,j:rc('leather',190 if j<-.2 else 95))
     hand=np.zeros_like(o)
     if k<8:
-        m=np.hypot(X-HAND[k][0],Y-HAND[k][1])<=4; hand[m]=np.where(np.isin(o[m],list({rc('skin',l) for l in range(256)})),o[m],0)
-    body=stack(o,H); L=lantern(cx,cy)
+        m=np.hypot(X-HAND[k][0],Y-HAND[k][1]-sink)<=4; hand[m]=np.where(np.isin(o[m],list({rc('skin',l) for l in range(256)})),o[m],0)
+    L=lantern(cx,cy)
     return tidy(stack(body,pole,hand,L) if front or k in(9,) else stack(pole,L,body))
 # the warden: (hand, butt, tip) of the rake-spear
 SPEAR={0:((19,41),(25,60),(9,8)),1:((43,39),(37,59),(53,7)),2:((19,42),(25,61),(9,9)),3:((43,40),(37,60),(53,8)),4:((19,43),(25,62),(9,10)),5:((43,40),(37,61),(53,8)),
