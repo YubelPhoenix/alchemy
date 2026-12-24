@@ -26,3 +26,6 @@ def test_every_nereth_weapon_is_swung():
     for k, v in items.items(): assert re.search(rf'0x0[0-9a-f]{{3}}', kinds) and any(int(x, 16) & 0x1ff == v for x in re.findall(r'0x([0-9a-f]{4})\b', kinds[kinds.index('gBattleUnit_WeaponKinds:'):kinds.index('0xffff @')])), k
     own = re.findall(r'\{ITEM_\w+, \w+, (SPRITE_\w+)\}', t('src/battle/battle/sprites.c')); ids = t('include/sprite_ids.h'); assert own
     for n in own: assert Image.open(G/f"src/graphics/sprite/spr_{int(re.search(n+r' = (0x\w+)', ids).group(1), 16)}.png").size == (64, 1280)
+def test_mia_stands_ready_with_a_sword():
+    p = re.sub(r'\s+', ' ', t('src/battle/battle/placement.c')); i = p.index('sprite = SPRITE_MIA_WITH_SWORD;'); assert 'classId == MIA && (weaponSprite == SPRITE_MIA_SWORD ||' in p[i-300:i] and 'actor->resource = sprite;' in p[i:i+80]
+    own = re.findall(r'\{ITEM_(\w+), (\w+),', t('src/battle/battle/sprites.c')); assert {u for k, u in own if k == 'DARKSWORD'} == {'ISAAC', 'GARET', 'MIA'}

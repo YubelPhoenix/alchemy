@@ -985,6 +985,9 @@ enum {
   SPRITE_ZAGAN = 0x255, ///< of The Lost Age: 12 to 23 with his axe up, 24 to 34 bringing it down
   SPRITE_THEMIS_AXE_GARET = 0x256, ///< laid over his battle sprite
   SPRITE_THEMIS_AXE_ISAAC = 0x257, ///< laid over his battle sprite
+  SPRITE_MIA_WITH_SWORD = 0x258, ///< her battle sprite while she holds a sword
+  SPRITE_DARKSWORD_GARET = 0x259, ///< laid over his battle sprite
+  SPRITE_DARKSWORD_MIA = 0x25a, ///< laid over SPRITE_MIA_WITH_SWORD
 };
 
 #endif

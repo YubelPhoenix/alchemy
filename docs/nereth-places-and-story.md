@@ -428,6 +428,6 @@ New facts in it: Vaelen wants the party's way up, and will wait for them to come
 **Order of work (the author, 23 December 2026):** "these 10/10 requirements need to be done. dont worry about my playthrough or ash jenna leap." The other lands no longer wait for the author to play Varethia and the Hollow Lands. Each new land's story is still shown to the author before it is built, and main still moves only on the author's yes.
 
 **Nereth's weapons (the author, 23 December).** Late-game gear, better than Weyard's, each seen in the hand as itself. Rule: every one of their unleashes calls one of The Lost Age's
-summons, weaker than the summon and doing something else than it does there, never a copy of it. Done: Megaera Edge, *Undying Grudge* (one pass through the enemy). Planned: Themis' Axe,
-Zagan (breaks what guards the enemy); Darksword, Haures; Sword of Dusk, Ulysses (binds); Thanatos Mace, Charon (may take one outright); Atropos' Rod, Flora (sleep);
+summons, weaker than the summon and doing something else than it does there, never a copy of it. Done: the Darksword, Megaera's *Undying Grudge* (one pass through the
+enemy; the author gave her to it, so there is no Megaera Edge); Themis' Axe, Zagan's *Weight of Guilt* (breaks what guards the enemy). Planned: Sword of Dusk, Ulysses (binds); Thanatos Mace, Charon (may take one outright); Atropos' Rod, Flora (sleep);
 Lachesis' Rule, Moloch (slows); Clotho's Distaff, Coatlicue (what the blow takes, Mia's side gets back). Armor and trinkets have no spirits.

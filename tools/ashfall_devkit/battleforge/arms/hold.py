@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent)); from model import load, turn, render
+HAND = 3.6      # pixels about the grip that are fingers
 S = Path(__file__).resolve().parents[4]/'games/tbs/src/graphics/sprite'; K = 4
 def frames(n): im = Image.open(S/f'spr_{n}.png'); a = np.asarray(im); return a.reshape(-1, 64, 64), im.getpalette()
 def pairs(weapon, body):
@@ -23,6 +24,7 @@ def pose(P, p):
 def plain(kind):
     """boxes: (lo, hi, is blade)"""
     b = {'sword': [((-.75, 0, -.12), (.75, 9.6, .12), 1), ((-1.5, -.45, -.3), (1.5, .3, .3), 0), ((-.25, -2.7, -.25), (.25, -.3, .25), 0)],
+         'thin': [((-.36, 0, -.08), (.36, 9.6, .08), 1), ((-1, -.5, -.3), (1, .6, .3), 0), ((-.14, -4.2, -.14), (.14, -.3, .14), 0)],                                              # Mia's old one
          'axe': [((-2.6, 2.5, -.12), (-1.2, 6.9, .12), 1), ((-1.3, 3.2, -.3), (.9, 5.7, .3), 0), ((-.25, -4, -.25), (.25, 6.2, .25), 0)],                                    # one blade
          'axe2': [((-2.3, 3, -.12), (2.3, 6.4, .12), 1), ((-1, 3.6, -.3), (1, 5.9, .3), 0), ((-.22, -4, -.22), (.22, 6.9, .22), 0)]}[kind]; return b
 def hull(q):
@@ -61,7 +63,7 @@ def fit(f, body, pal, kind, scale, near=None, rng=None):
 def poses(weapon, body, kind, scale, cache=None):
     if cache and Path(cache).exists(): return [tuple(x) for x in np.load(cache)]
     W, pal = frames(weapon); B, _ = frames(body); B = B[pairs(weapon, body)]; rng = np.random.default_rng(1); out = []
-    for i in range(len(W)): v, p = min(fit(W[i], B[i], pal, kind, scale, rng=rng) for _ in range(2)); out.append(p); print(i, round(v, 1), int((W[i] > 0).sum()), [round(x, 1) for x in p], flush=True)
+    for i in range(len(W)): v, p = (0., (32, 32, 0, 0, 0, scale)) if (W[i] > 0).sum() < 8 else min(fit(W[i], B[i], pal, kind, scale, rng=rng) for _ in range(2)); out.append(p); print(i, round(v, 1), int((W[i] > 0).sum()), [round(x, 1) for x in p], flush=True)
     if cache: np.save(cache, np.array(out))
     return out
 def nearest(rgb, pal):
@@ -69,6 +71,7 @@ def nearest(rgb, pal):
     P = np.array(pal, float).reshape(-1, 3); w = np.array([.55, .8, .45]); d = (((rgb[..., None, :]-P[None, None])*w)**2).sum(-1); d[..., 0] = 1e9; return d.argmin(-1)
 def held(P, T, tex, p, orig, body, pal, kind, size=1.0, light=(-.3, .5, .8), n=8):
     """the model `P` (guard at 0, blade up y) held as `p`, hidden where the original was"""
+    if (orig > 0).sum() < 8: return np.zeros((64, 64), int)            # nothing in the hand here
     x, y, ang, lean, roll, sc = p
     while size > .7:                                                   # the tip stays inside the 64x64 picture
         Q = pose(P*size, p); q = Q.reshape(-1, 3); far = q[P.reshape(-1, 3)[:, 1] > 0]
@@ -82,6 +85,8 @@ def held(P, T, tex, p, orig, body, pal, kind, size=1.0, light=(-.3, .5, .8), n=8
         for yy, xx in zip(*np.nonzero(on & B)):
             k = r & (abs(t-t[yy, xx]) < 1.6); hid[yy, xx] = not k.any() or (M & k).sum() < .5*k.sum()
         on &= ~hid
+        # the hand is round the grip, not under it: below the guard, only what shows beside the body, or where the old handle was clear of the hand
+        if kind in ('sword', 'thin'): g = (t < -.05*L*size) & (body > 0) & (t > -3.2*L*size); on &= ~(g & (~M | (np.hypot(X-x-u[0]*-1.3, Y-y-u[1]*-1.3) < HAND)))
     return np.where(on, nearest(col, pal), 0)
 def recolour(tex, f):
     import colorsys
@@ -103,6 +108,9 @@ def faced(ps, idle=((0, 2, 4), (1, 3, 5)), up=(), share=.8):
 def moonlit(h, s, v):
     """the Darksword's red to the violet of Nereth's moon, paler where it is brighter"""
     return (.74, min(1, s)*(.86-.72*max(0, v-.42)/.58), min(1, .2+v*.95)) if h < .12 or h > .88 else (.68, s*.6, min(1, .18+v*1.1))
-if __name__ == '__main__':           # hold.py darksword MODEL.dae TEXTURE.png: Isaac's (sprite 595), over his body (300), from his long sword (320)
-    assert sys.argv[1] == 'darksword'; W, pal = frames(320); B, _ = frames(300); P, T = load(sys.argv[2]); P = turn(P, -90, 0, 0)*[.78, 1, 1]; tex = recolour(Image.open(sys.argv[3]), moonlit)
-    a = np.array([held(P, T, tex, p, w, b, pal, 'sword', 1.04) for p, w, b in zip(faced(poses(320, 300, 'sword', 4.6)), W, B)]); im = Image.fromarray(a.astype('uint8').reshape(-1, 64), 'P'); im.putpalette(pal); im.save(S/'spr_595.png')
+if __name__ == '__main__':           # hold.py darksword MODEL.dae TEXTURE.png: Isaac's (sprite 595) and Garet's (601); Mia's is mia.py's
+    assert sys.argv[1] == 'darksword'; P, T = load(sys.argv[2]); P = turn(P, -90, 0, 0)*[.78, 1, 1]; tex = recolour(Image.open(sys.argv[3]), moonlit)
+    for n, w, b, sc in ((595, 320, 300, 4.6), (601, 329, 301, 4.9)):
+        W, pal = frames(w); B = frames(b)[0][pairs(w, b)]; ps = poses(w, b, 'sword', sc)
+        if n == 601: q = list(ps[18]); q[0] = float(np.median(np.nonzero(W[19])[1])); q[2] = -q[2]; ps[19] = tuple(q)          # kneeling, seen from behind: the mirror of the front
+        a = np.array([held(P, T, tex, p, x, y, pal, 'sword', 1.04) for p, x, y in zip(faced(ps), W, B)]); im = Image.fromarray(a.astype('uint8').reshape(-1, 64), 'P'); im.putpalette(pal); im.save(S/f'spr_{n}.png')

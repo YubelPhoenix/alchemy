@@ -7,6 +7,7 @@
 
 /// Isaac and Garet hold a Machete with sprites of their own.
 #define SPRITE_ISAAC_MACHETE 480
+#define SPRITE_MIA_SWORD 0x144 ///< gBattleUnit_WeaponAnimationsMia's sword
 #define SPRITE_GARET_MACHETE 482
 
 /// The shadow a unit casts on the ground, BattleObject.shadow as a battle
@@ -279,6 +280,14 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
       actor->resource = sprite;
     }
     actor->overlay = 0;
+  }
+
+  // Ashfall: Mia's own stance has her hands folded round a staff. With a
+  // sword she stands ready, the blade up; her swords are drawn for that.
+  if (classId == MIA && (weaponSprite == SPRITE_MIA_SWORD ||
+                         weaponSprite == SPRITE_DARKSWORD_MIA)) {
+    sprite = SPRITE_MIA_WITH_SWORD;
+    actor->resource = sprite;
   }
 
   // The prologue's Jenna includes the matching Lost Age sword layer.

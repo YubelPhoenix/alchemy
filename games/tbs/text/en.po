@@ -619,11 +619,11 @@ msgstr "Light Blade: Unleashes Vengeance"
 
 msgctxt "message"
 msgid "00146"
-msgstr "Long Sword: Unleashes Undying Grudge"
+msgstr "?"
 
 msgctxt "message"
 msgid "00147"
-msgstr "Long Sword"
+msgstr "Long Sword: Unleashes Undying Grudge"
 
 msgctxt "message"
 msgid "00148"
@@ -1696,7 +1696,7 @@ msgstr "{article_class:6}Tisiphone Edge"
 
 msgctxt "message"
 msgid "00415"
-msgstr "{article_class:6}Megaera Edge"
+msgstr "?"
 
 msgctxt "message"
 msgid "00416"

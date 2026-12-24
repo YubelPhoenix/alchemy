@@ -41,7 +41,7 @@ struct SpiritRamp {
 };
 
 static const struct SpiritRamp sFuryRamp = {
-    {15, 2, 1}, {30, 13, 2}, {31, 31, 23}};
+    {9, 1, 17}, {23, 9, 28}, {31, 28, 31}};
 static const struct SpiritRamp sScaleRamp = {
     {9, 6, 1}, {29, 21, 7}, {31, 31, 27}};
 /// Where Zagan's pieces sit, in pixels from his corner, in either picture.
@@ -212,7 +212,7 @@ static void Megaera_Place(struct SpiritStage *stage, s32 x, s32 y) {
     Spirit_Place(stage, i, x + sMegaeraX[i], y + sMegaeraY[i]);
 }
 
-/// Undying Grudge (Megaera Edge, ABILITY_UNDYING_GRUDGE). Fire gathers beside
+/// Undying Grudge (the Darksword, ABILITY_UNDYING_GRUDGE). Fire gathers beside
 /// the enemy and the Fury is in it. She hangs there a moment, draws back, and
 /// goes through the enemy in one pass, her sword's light behind her.
 void BattleAnim_RunUndyingGrudge(struct BattleAnimArgs *args) {

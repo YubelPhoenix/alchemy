@@ -326,18 +326,8 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = ABILITY_VENGEANCE,
         .element = ELEMENT_NONE,
     },
-    // Megaera Edge (Ashfall), found in Nereth: the sister of Tisiphone Edge
-    {
-        .price = 21000,
-        .type = ITEM_TYPE_WEAPON,
-        .flags = ITEM_RARE,
-        .equipMask = 0x1b,
-        .icon = 10,
-        .primaryBonus = 152,
-        .unleashChance = 7,
-        .unleashAbility = ABILITY_UNDYING_GRUDGE,
-        .element = ELEMENT_NONE,
-    },
+    // ?
+    {0},
     // Darksword (Ashfall), found in Nereth
     {
         .price = 22000,
@@ -346,6 +336,8 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .equipMask = 0x1b,
         .icon = 10,
         .primaryBonus = 158,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_UNDYING_GRUDGE,
         .element = ELEMENT_NONE,
     },
     // Battle Axe
