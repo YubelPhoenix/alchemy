@@ -4061,3 +4061,8 @@
 #define FLAG_STONES_FIGHT 0xccb ///< in the fight in the hollow
 #define FLAG_STONES_TRAPPED 0xccc ///< they went down
 #define FLAG_PETRA_TOLD 0xccd ///< in Kalay, what became of the miner of Altin
+/// The Rift-Scar Trench.
+#define FLAG_TRENCH_SHELF_OPEN 0xcce ///< the moth has smashed the boards before the shelf
+#define FLAG_TRENCH_WAY_OPEN 0xccf ///< and those over the last ladder
+#define FLAG_TRENCH_CAGE_LIT 0xcd0 ///< the lamp it cannot break is burning
+#define FLAG_TRENCH_OIL 0xcd1 ///< the party has oil for that lamp

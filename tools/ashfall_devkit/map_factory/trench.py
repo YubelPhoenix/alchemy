@@ -174,8 +174,8 @@ def ladder(im, x, z0, z1):
     over(im, np.concatenate([a[:16]] * (z1 - z0 - 1) + [a[16:]]), x * P, z0 * P)
 
 
-# Lamps: ledge 2, the near one and the far one; ledge 3, by the boards, and the one in a cage; the camp, the far one, and the one by the boards.
-LAMPS = [(29, 18), (38, 17), (8, 29), (17, 28), (39, 40), (15, 42)]; CAGED = 3
+# Lamps: ledge 2, one at each end; ledge 3, by the boards, and the one in a cage; the camp, the far one, and the one by the boards.
+LAMPS = [(9, 18), (38, 17), (8, 29), (17, 28), (39, 40), (15, 42)]; CAGED = 3
 BOARDS = [(5, 28), (12, 44)]                                           # what the drill crew nailed shut: the foot of the ladder to the shelf, and the head of the last one
 SPARE = 44                                                             # from this column on, the ground round each lamp with the lamp lit, 5 by 5
 
@@ -216,7 +216,7 @@ STREET = [((6, 18, 17, 20), 3, 55), ((6, 18, 11, 20), 11, 55)]
 WALLS = [((3, 29, 6, 32), 4, 56), ((12, 30, 17, 33), 33, 55), ((21, 30, 24, 33), 39, 55)]
 BARREL, JAR, LOGS, ROCKS = (251, (4, 25, 5, 26), goods), (251, (3, 26, 4, 27), ruin), (251, (3, 25, 4, 26), goods), (251, (30, 26, 32, 28), boulder)
 THINGS = [(BARREL, 14, 5), (LOGS, 15, 5), (JAR, 12, 6),                                                             # Osk's corner
-          (D.CRATE, 28, 40), (D.CRATE, 31, 41), (D.CRATE, 32, 41), (D.CRATE, 31, 42), (BARREL, 34, 41), (BARREL, 35, 42), (D.CRATE, 5, 41), (JAR, 7, 41), (LOGS, 37, 43),   # the drill camp
+          (D.CRATE, 28, 40), (D.CRATE, 31, 41), (D.CRATE, 32, 41), (D.CRATE, 31, 42), (BARREL, 34, 41), (BARREL, 35, 42), (D.CRATE, 5, 41), (JAR, 7, 41), (LOGS, 37, 43), (BARREL, 2, 23),   # the drill camp
           (ROCKS, 6, 16), (ROCKS, 33, 27), (ROCKS, 17, 54), (ROCKS, 28, 53), (JAR, 9, 58), (BARREL, 36, 59)]
 PEBBLES = ((0, 26, 8), (1, 14, 8), (0, 36, 8), (1, 31, 19), (0, 35, 18), (1, 16, 17), (0, 6, 19), (1, 10, 30), (0, 19, 30), (0, 28, 30), (1, 38, 30), (0, 25, 42), (1, 10, 43), (0, 19, 43), (1, 33, 44), (0, 40, 42),
            (1, 19, 53), (0, 5, 53), (1, 31, 56), (0, 36, 53), (0, 15, 57), (1, 7, 23))
@@ -229,7 +229,7 @@ def furnish(im):
 
 
 # ---------------------------------------------------------------- where the party can walk
-START = (30, 7); CRATE = (16, 29)                                       # the crate stands in front of the lamp in the cage
+START = (30, 7); OIL = (2, 23)                                          # the barrel on the shelf: oil for the lamp in the cage
 TOP, FOOT = 10, 20                                                      # behaviours: the head of ladder n, and its foot
 
 
@@ -258,6 +258,7 @@ def layers():
     for n, (x, z0, z1) in enumerate(LADDERS):
         assert 0 in (ev[z0, x - 1], ev[z0, x + 1], ev[z0 - 1, x]) and 0 in (ev[z1, x - 1], ev[z1, x + 1], ev[z1 + 1, x]), (n, ev[z0 - 1:z0 + 2, x - 1:x + 2], ev[z1 - 1:z1 + 2, x - 1:x + 2]); ev[z0:z1, x] = 255; ev[z0, x] = TOP + n; ev[z1, x] = FOOT + n
     for n, (x, z) in enumerate(LAMPS): ev[z, x] = 40 + n
+    ev[OIL[1], OIL[0]] = 47
     return im, ev
 
 
@@ -346,11 +347,14 @@ if __name__ == '__main__':
     if a.write:
         from tla_pieces import Canvas, pack
         shut = ev.copy()
-        for x, z in BOARDS: shut[z, x] = 255
+        for x, z in BOARDS: shut[z, x] = 46
         for x, z in LAMPS: shut[z, x] = ev[z, x]
         shut[:, SPARE:] = 255; lit = compose(lit=range(len(LAMPS)))[0]; bare = compose(boards=False)[0]
-        for n, (x, z) in enumerate(LAMPS): lay(im, lit, (x - 2, z - 2, 5, 5), (SPARE + 5 * (n % 3), 5 * (n // 3)))
-        for n, (x, z) in enumerate(BOARDS): lay(im, bare, (x - 1, z - 1, 3, 2), (SPARE + 4 * n, 10)); shut[11, SPARE + 4 * n + 1] = ev[z, x]
+        wet = im.copy()
+        for n, (x, z) in enumerate(LAMPS): lay(im, lit, (x - 2, z - 2, 5, 5), (SPARE + 5 * (n % 3), 5 * (n // 3))); lay(im, wet, (x - 2, z - 2, 5, 5), (SPARE + 5 * (n % 3), 12 + 5 * (n // 3)))
+        for n, (x, z) in enumerate(LAMPS):                              # the ground goes with the picture
+            for row in (0, 12): shut[row + 5 * (n // 3):row + 5 * (n // 3) + 5, SPARE + 5 * (n % 3):SPARE + 5 * (n % 3) + 5] = shut[z - 2:z + 3, x - 2:x + 3]
+        for n, (x, z) in enumerate(BOARDS): lay(im, bare, (x - 1, z - 1, 3, 2), (SPARE + 4 * n, 10)); shut[10:12, SPARE + 4 * n:SPARE + 4 * n + 3] = shut[z - 1:z + 1, x - 1:x + 2]; shut[11, SPARE + 4 * n + 1] = ev[z, x]
         wet = im.copy(); im[(im[..., :3] == 0).all(-1)] = 0; dry = hold(im); low = D.fewer(dry, 972, keep=precious(dry)); c = Canvas(W, H); c.event = shut; c.tiles = tiles64(low); first, kinds = flow(c, wet, GROUND[0]); print('moving tiles', len(kinds))
         for z, x in np.argwhere((shut >= 40) & (shut < 100)): c.shape[z][x] = (0, 16, 0, 0)
         print(pack(c, 'fab_trench', 'Field_FabTrench', 'Our own hole in the ground, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/trench.py', (D.Mixed, Fall, D.source(148)), anims='games/tbs/src/map/fab_trench/tileset_anims.script.lz', split=True, first=first)); walls_everywhere(); moving(kinds)

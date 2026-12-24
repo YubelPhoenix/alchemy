@@ -34,13 +34,231 @@ static void Trench_Climb(s32 index, s32 down) {
   static void Trench_Up##n(void) { Trench_Climb(n, 0); }
 CLIMBS(0) CLIMBS(1) CLIMBS(2) CLIMBS(3) CLIMBS(4)
 
+/* ---- The moth. It rests on the bridge of whatever ledge the party is on and lets nobody over. Any lamp that burns draws it off: it beats at the glass until
+ * the light is out, and then goes back. The boards beside two of the lamps break with them; the lamp in the iron cage does not break. */
+struct TrenchLamp { s16 x, z, ledge; };
+static const struct TrenchLamp sTrenchLamps[] = {{9, 18, 0}, {38, 17, 0}, {8, 29, 1}, {17, 28, 1}, {39, 40, 2}, {15, 42, 2}};
+#define TRENCH_LAMPS 6
+#define TRENCH_LAMP_SHELF 2
+#define TRENCH_LAMP_CAGED 3
+#define TRENCH_LAMP_WAY 5
+#define TRENCH_SPARE_X 44
+#define TRENCH_COLD_Z 12
+static const s16 sTrenchRoosts[] = {18, 29, 42}; /* rows, by ledge; all of them on the river */
+#define TRENCH_ROOST_X 376
+static const s16 sTrenchBoards[][2] = {{5, 28}, {12, 44}};
+enum { TRENCH_MOTH = ACTOR_FIRST_PLACED };
+enum { TRENCH_STRUCK = 90 };
+enum { MOTH_RESTS, MOTH_FLIES, MOTH_BEATS, MOTH_LEAVES, MOTH_GONE };
+#define MOTH_SPEED 2
+#define MOTH_SPEED_HOME 3 /* it overtakes somebody who walks, and not somebody who runs */
+#define MOTH_BEATS_FOR 28
+#define MOTH_HEIGHT 14
+#define MOTH_MERCY 70 /* frames after a blow in which it only guards the bridge */
+static struct { s16 x, z, state, timer, lamp, ledge, lit, mercy; } sMoth;
+
+static void Trench_BreakBoards(s32 which) {
+  s32 x = sTrenchBoards[which][0], z = sTrenchBoards[which][1];
+  MapGrid_CopyMetatileCellsRect(TRENCH_SPARE_X + which * 4, 10, 3, 2, x - 1, z - 1);
+  Lock_CopyWalls(TRENCH_SPARE_X + which * 4 + 1, 11, 1, 1, x, z);
+}
+static void Trench_DrawLamp(s32 lamp, s32 lit) {
+  s32 row = lamp >= 3;
+  MapGrid_CopyMetatileCellsRect(TRENCH_SPARE_X + (row ? lamp - 3 : lamp) * 5, (lit ? 0 : TRENCH_COLD_Z) + row * 5, 5, 5, sTrenchLamps[lamp].x - 2, sTrenchLamps[lamp].z - 2);
+  /* The picture was drawn with the boards still up. */
+  if (lamp == TRENCH_LAMP_SHELF && GameFlag_Get(FLAG_TRENCH_SHELF_OPEN)) Trench_BreakBoards(0);
+  if (lamp == TRENCH_LAMP_WAY && GameFlag_Get(FLAG_TRENCH_WAY_OPEN)) Trench_BreakBoards(1);
+}
+static void Moth_Sit(s32 ledge) {
+  sMoth.ledge = ledge;
+  sMoth.x = TRENCH_ROOST_X;
+  sMoth.z = sTrenchRoosts[ledge] * 16;
+  sMoth.state = MOTH_RESTS;
+  if (ledge == 1 && GameFlag_Get(FLAG_TRENCH_CAGE_LIT)) {
+    sMoth.x = sTrenchLamps[TRENCH_LAMP_CAGED].x * 16 + 8;
+    sMoth.z = sTrenchLamps[TRENCH_LAMP_CAGED].z * 16 + 8;
+    sMoth.lamp = TRENCH_LAMP_CAGED;
+    sMoth.state = MOTH_BEATS;
+  }
+}
+/* The ledge somebody at this spot is on, or -1 between two. The shelf belongs to the one below it. */
+static s32 Trench_Ledge(s32 x, s32 z) {
+  if (z >= 15 && z < 21) return 0;
+  if (z >= 21 && z < 33 && (x < 11 || z >= 26)) return 1;
+  if (z >= 38 && z < 47) return 2;
+  return -1;
+}
+/* What it does next: the last lamp lit first, then any other that burns, then back to the bridge. */
+static void Moth_Choose(void) {
+  s32 lamp;
+  for (lamp = 0; lamp < TRENCH_LAMPS; lamp++)
+    if (sMoth.lit & 1 << lamp && sTrenchLamps[lamp].ledge == sMoth.ledge) {
+      sMoth.lamp = lamp;
+      sMoth.state = MOTH_FLIES;
+      return;
+    }
+  sMoth.lamp = -1;
+  sMoth.state = MOTH_FLIES;
+}
+static s32 Moth_Near(struct Actor *leader, s32 reach) {
+  s32 dx = (leader->x.fixed >> 16) - sMoth.x, dz = (leader->z.fixed >> 16) - sMoth.z;
+  return dx * dx + dz * dz < reach * reach;
+}
+static void Moth_PutOut(void) {
+  s32 lamp = sMoth.lamp;
+  sMoth.lit &= ~(1 << lamp);
+  Trench_DrawLamp(lamp, 0);
+  Sound_PlaySong(SE_ITEM_BREAK);
+  if (lamp == TRENCH_LAMP_SHELF && !GameFlag_Get(FLAG_TRENCH_SHELF_OPEN)) {
+    GameFlag_Set(FLAG_TRENCH_SHELF_OPEN);
+    Trench_BreakBoards(0);
+    Sound_PlaySong(SE_CRASH);
+  }
+  if (lamp == TRENCH_LAMP_WAY && !GameFlag_Get(FLAG_TRENCH_WAY_OPEN)) {
+    GameFlag_Set(FLAG_TRENCH_WAY_OPEN);
+    Trench_BreakBoards(1);
+    Sound_PlaySong(SE_CRASH);
+    sMoth.state = MOTH_LEAVES; /* through the hole it has made, to the river */
+    return;
+  }
+  Moth_Choose();
+}
+static void Moth_Fly(s32 x, s32 z, s32 speed) {
+  sMoth.x += sMoth.x + speed <= x ? speed : sMoth.x - speed >= x ? -speed : x - sMoth.x;
+  sMoth.z += sMoth.z < z ? 1 : sMoth.z > z ? -1 : 0;
+}
+static void Moth_Task(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId), *moth = Actor_GetById(TRENCH_MOTH);
+  s32 ledge, wave = gFrameCount & 15;
+  if (leader == NULL || moth == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  wave = wave < 8 ? wave - 4 : 12 - wave;
+  if (sMoth.state != MOTH_GONE && sMoth.state != MOTH_LEAVES) {
+    ledge = Trench_Ledge(leader->x.fixed >> 20, leader->z.fixed >> 20);
+    if (ledge >= 0 && ledge != sMoth.ledge) Moth_Sit(ledge);
+  }
+  switch (sMoth.state) {
+  case MOTH_FLIES: {
+    s32 x = sMoth.lamp < 0 ? TRENCH_ROOST_X : sTrenchLamps[sMoth.lamp].x * 16 + 8, z = sMoth.lamp < 0 ? sTrenchRoosts[sMoth.ledge] * 16 : sTrenchLamps[sMoth.lamp].z * 16 + 8;
+    Moth_Fly(x, z, sMoth.lamp < 0 ? MOTH_SPEED_HOME : MOTH_SPEED);
+    if (sMoth.x == x && sMoth.z == z) {
+      sMoth.state = sMoth.lamp < 0 ? MOTH_RESTS : MOTH_BEATS;
+      sMoth.timer = MOTH_BEATS_FOR;
+    }
+    break;
+  }
+  case MOTH_BEATS:
+    if (wave == 3) Sound_PlaySong(SE_CLATTER);
+    if (sMoth.lamp != TRENCH_LAMP_CAGED && --sMoth.timer <= 0) {
+      if (sMoth.mercy == 0 && Moth_Near(leader, 40)) gFieldWork->raisedTrigger = TRENCH_STRUCK;
+      Moth_PutOut();
+    }
+    break;
+  case MOTH_LEAVES:
+    sMoth.z += MOTH_SPEED;
+    if (sMoth.z > 60 * 16) {
+      sMoth.state = MOTH_GONE;
+      sMoth.x = sMoth.z = -64;
+    }
+    break;
+  }
+  Actor_SetPosition(TRENCH_MOTH, PIXELS(sMoth.x + (sMoth.state == MOTH_BEATS ? wave : 0)), PIXELS(sMoth.z));
+  moth->y.fixed = PIXELS(MOTH_HEIGHT + (sMoth.state == MOTH_BEATS ? 0 : wave / 2));
+  if (sMoth.mercy > 0) sMoth.mercy--;
+  if (sMoth.state < MOTH_LEAVES && (sMoth.mercy == 0 || sMoth.state == MOTH_RESTS) && !(sMoth.state == MOTH_BEATS && sMoth.lamp == TRENCH_LAMP_CAGED) && Moth_Near(leader, sMoth.state == MOTH_RESTS ? 36 : 17))
+    gFieldWork->raisedTrigger = TRENCH_STRUCK;
+}
+static void Trench_HurtAll(void) {
+  s16 members[8], *member = members;
+  s32 left = Party_ListMembers(members);
+  while (left-- > 0) {
+    s32 id = *member++;
+    struct Unit *unit = Unit_Get(id);
+    s32 loss = unit->hpMax >> 3;
+    if (loss >= unit->hp) loss = unit->hp - 1;
+    if (loss > 0) Unit_AddHp(id, -loss);
+  }
+}
+/* It strikes: everybody loses an eighth, never the last of it, and the one in front is thrown back the way he came. */
+static void Trench_Struck(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  s32 i, way = leader->x.fixed >> 16 >= sMoth.x ? 1 : -1, x = leader->x.fixed, z = leader->z.fixed;
+  Event_Start();
+  Sound_PlaySong(SE_HEAVY_IMPACT);
+  MapGrid_SetShake(PIXELS(2), 0, Q16_ONE);
+  Trench_HurtAll();
+  Import_ActorSetAnimation(gSaveBlock.leaderActorId, ANIM_LEADER_LEAN_BACK);
+  for (i = 0; i < 28; i++) {
+    if (MapGrid_GetMetatileBehaviorAt(leader->layer, x + PIXELS(way * 10), z) == 0) x += PIXELS(way * 2);
+    Actor_SetPosition(gSaveBlock.leaderActorId, x, z);
+    Event_WaitFrames(1);
+  }
+  MapGrid_SetShake(0, 0, 0);
+  Import_ActorSetAnimation(gSaveBlock.leaderActorId, ANIM_STAND);
+  Event_WaitFrames(10);
+  sMoth.mercy = MOTH_MERCY;
+  Event_End();
+}
+static void Trench_Light(s32 lamp) {
+  Sound_PlaySong(SE_FLAME_FLARE);
+  Trench_DrawLamp(lamp, 1);
+  sMoth.lit |= 1 << lamp;
+  if (sMoth.state >= MOTH_LEAVES || (sMoth.ledge == 1 && GameFlag_Get(FLAG_TRENCH_CAGE_LIT))) return;
+  sMoth.lamp = lamp;
+  sMoth.state = MOTH_FLIES;
+}
+static void Trench_LightCaged(void) {
+  if (GameFlag_Get(FLAG_TRENCH_CAGE_LIT)) return;
+  Event_Start();
+  if (GameFlag_Get(FLAG_TRENCH_OIL)) {
+    FieldMessage_Show(MsgTrenchOilUsed, 1);
+    Trench_Light(TRENCH_LAMP_CAGED);
+    GameFlag_Set(FLAG_TRENCH_CAGE_LIT);
+  } else FieldMessage_Show(MsgTrenchNoOil, 1);
+  Event_End();
+}
+static void Trench_TakeOil(void) {
+  Event_Start();
+  FieldMessage_Show(GameFlag_Get(FLAG_TRENCH_OIL) ? MsgTrenchOilHave : MsgTrenchOil, 1);
+  GameFlag_Set(FLAG_TRENCH_OIL);
+  Event_End();
+}
+#define LIGHTS(n) \
+  static void Trench_Light##n(void) { \
+    Event_Start(); \
+    if (!(sMoth.lit & 1 << n)) Trench_Light(n); \
+    Event_End(); \
+  }
+LIGHTS(0) LIGHTS(1) LIGHTS(2) LIGHTS(4) LIGHTS(5)
+
+static void Trench_Initialize(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  s32 ledge = leader == NULL ? -1 : Trench_Ledge(leader->x.fixed >> 20, leader->z.fixed >> 20);
+  sMoth.lit = 0;
+  if (GameFlag_Get(FLAG_TRENCH_SHELF_OPEN)) Trench_BreakBoards(0);
+  if (GameFlag_Get(FLAG_TRENCH_CAGE_LIT)) Trench_DrawLamp(TRENCH_LAMP_CAGED, 1);
+  Moth_Sit(ledge < 0 ? 0 : ledge);
+  if (GameFlag_Get(FLAG_TRENCH_WAY_OPEN)) {
+    Trench_BreakBoards(1);
+    sMoth.state = MOTH_GONE;
+    sMoth.x = sMoth.z = -64;
+  }
+  Actor_GetById(TRENCH_MOTH)->collisionFlags &= ~ACTOR_SOLID;
+  Actor_GetById(TRENCH_MOTH)->motionFlags = 0; /* it hangs in the air */
+  Task_Add(Moth_Task, TASK_PASS_FRAME - 10);
+}
+
 /* The view stops at the wall's end: the lamps' light stands beyond. */
 static const struct SceneEntrance sTrenchEntrances[] = {
     {1, CONDITION_ALWAYS, SQUARE(30) >> 16, 0, SQUARE(7) >> 16, FACING_WEST, 0, 0, 0, 704, 1024, 0}, {SCENE_TABLE_END},
 };
 static const u32 sTrenchExits[] = {SCENE_EXITS(RiftScarTrench), SCENE_EXIT(1, DeepBerth, 1), SCENE_EXITS_END};
-static const struct ActorTemplate sTrenchActors[] = {{SCENE_TABLE_END}};
+static const struct ActorTemplate sTrenchActors[] = {
+    {SPRITE_TRENCH_MOTH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(TRENCH_ROOST_X), 0, PIXELS(18 * 16), FACING_SOUTH, TALK_FACING_KEEP, 0}, {SCENE_TABLE_END},
+};
 #define LADDER(n) \
   {STEP_TRIGGER_FACING(FACING_SOUTH), TRENCH_LADDER_TOP + n, CONDITION_ALWAYS, EVENT(Trench_Down##n)}, \
   {STEP_TRIGGER_FACING(FACING_NORTH), TRENCH_LADDER_FOOT + n, CONDITION_ALWAYS, EVENT(Trench_Up##n)}
-static const struct Trigger sTrenchTriggers[] = {LADDER(0), LADDER(1), LADDER(2), LADDER(3), LADDER(4), {TRIGGERS_END}};
+static const struct Trigger sTrenchTriggers[] = {LADDER(0), LADDER(1), LADDER(2), LADDER(3), LADDER(4),
+    WHEEL(40, Trench_Light0), WHEEL(41, Trench_Light1), WHEEL(42, Trench_Light2), WHEEL(43, Trench_LightCaged), WHEEL(44, Trench_Light4), WHEEL(45, Trench_Light5),
+    LOOK(46, MSGNO(MsgTrenchBoards)), {EXAMINE_TRIGGER(EXAMINE_SILENT), 47, CONDITION_ALWAYS, EVENT(Trench_TakeOil)},
+    {TRIGGER_RAISED, TRENCH_STRUCK, CONDITION_ALWAYS, EVENT(Trench_Struck)}, {TRIGGERS_END}};

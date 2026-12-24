@@ -16,6 +16,8 @@
 #include "game.h"
 #include "field.h"
 #include "pushed_stone.h"
+#include "battle/battle_unit.h"
+#include "unit/game/game.h"
 #include "task.h"
 #include "songs.h"
 #include "save_block.h"
@@ -408,6 +410,7 @@ s32 Zealandia_Initialize(void) {
   s32 sarah;
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   if (SCENE_IS(Lockworks)) Lockworks_Initialize();
+  if (SCENE_IS(RiftScarTrench)) Trench_Initialize();
   /* Sarah comes down for the girl Cale told her of, and only then. Without her Elin stays with the lamp girl's mother. */
   sarah = GameFlag_Get(FLAG_CALE_FOUND) && GameFlag_Get(FLAG_TOWER_SARAH_MET);
   if (SCENE_IS(ShoalMarket)) {

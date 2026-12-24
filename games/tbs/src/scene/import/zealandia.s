@@ -24,4 +24,8 @@
 	.set import.FieldCamera_MoveWithinMapBounds, 1
 	.set import.Import_ActorSetPosition, 1
 	.set import.Import_ActorSetAnimation, 1
+	.set import.Unit_AddHp, 1
+	.set import.Party_ListMembers, 1
+	.set import.Unit_Get, 1
+	.set import.MapGrid_GetMetatileBehaviorAt, 1
 	.include "games/tbs/src/system/overlay.inc"

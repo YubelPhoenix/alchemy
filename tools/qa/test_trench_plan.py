@@ -25,7 +25,7 @@ def walked(g):
 
 def test_everything_open_can_be_reached_once_the_boards_are_gone():
     g = grid()
-    for (x, z), n in BOARDS.items(): assert g[z][x] == 255; g[z][x] = n
+    for (x, z), n in BOARDS.items(): assert g[z][x] == 46; g[z][x] = n
     assert not [(x, z) for z in range(64) for x in range(44) if g[z][x] == 0 and (x, z) not in walked(g)]
 
 
@@ -39,3 +39,17 @@ def test_a_pushed_thing_meets_the_same_walls():
 
 def test_the_river_moves():
     rows = [r.split() for r in (MAP / 'tileset_anims.tsv').read_text().split('\n') if r.startswith('frame')]; assert len(rows) == 8 and len({r[1] for r in rows}) == 8
+
+
+def test_the_lit_and_cold_pictures_carry_their_own_ground():
+    """Copying a lamp's picture copies the walls in it, so they must be those round the lamp."""
+    g = grid(); lamps = [tuple(map(int, m)) for m in re.findall(r'\{(\d+), (\d+), [012]\}', (ROOT / 'games/tbs/src/scene/trench.inc').read_text().split('sTrenchLamps[] = ')[1].split(';')[0])]; assert len(lamps) == 6
+    for n, (x, z) in enumerate(lamps):
+        assert g[z][x] == 40 + n
+        for top in (0, 12):
+            for dz in range(5): assert g[top + n // 3 * 5 + dz][44 + n % 3 * 5:49 + n % 3 * 5] == g[z - 2 + dz][x - 2:x + 3]
+
+
+def test_each_side_of_a_guarded_bridge_can_draw_the_moth_off():
+    """Ledge 2 has a lamp on either side; ledge 3 and the camp are free both ways for good once crossed (the cage, the broken boards)."""
+    s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text(); assert '{{9, 18, 0}, {38, 17, 0}' in s and 'FLAG_TRENCH_CAGE_LIT' in s and 'sMoth.state = MOTH_GONE' in s

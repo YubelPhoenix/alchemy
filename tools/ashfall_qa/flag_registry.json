@@ -2846,6 +2846,26 @@
    "name": "FLAG_PETRA_TOLD",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcce": {
+   "name": "FLAG_TRENCH_SHELF_OPEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xccf": {
+   "name": "FLAG_TRENCH_WAY_OPEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcd0": {
+   "name": "FLAG_TRENCH_CAGE_LIT",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcd1": {
+   "name": "FLAG_TRENCH_OIL",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
