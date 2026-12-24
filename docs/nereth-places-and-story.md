@@ -401,29 +401,25 @@ Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
 Not approved, not built. A cutaway: the player sees them, the party does not. It plays once, as the party leaves Bleakwatch after the square (`FLAG_BLEAK_TOLD`), to "Chosen" (37). No name and no place is given, and what the steward signed is not said, so Namaris keeps its reveals. The party still first meets Vaelen in Namaris.
 A warm room, lamps lit. A long table laid for many, a card at each place, no one sitting. Vaelen writes the next card. Maelis comes in with her sword on and stays by the door.
 
-- Vaelen: You haven't eaten.
-- Maelis: I'm not hungry.
-- Vaelen: Sit down anyway. What is it?
-- Maelis: Bleakwatch has stopped sending people.
+(Second draft: plainer, after the author's "remember plain text is the rule".)
+- Vaelen: You haven't eaten yet.
+- Maelis: I'm not hungry. Bleakwatch has stopped sending people.
 - Vaelen: I told Corvus to stop a year ago.
-- Maelis: He never told them. Somebody read your letter out in the square. The whole town heard it.
-- Vaelen: Poor Corvus. Was anyone hurt?
-- Maelis: No. He's going from door to door, telling them he's sorry.
-- Vaelen: Good. That's good. Who read it?
-- Maelis: Four people off a ship. A warden saw them. He said the big one was ill. His nose was red and the skin was coming off.
+- Maelis: He never told the town. Now somebody has read them your letter.
+- Vaelen: Is Corvus all right?
+- Maelis: Yes. He's going to every house to say he's sorry.
+- Vaelen: Who read them the letter?
+- Maelis: Four people who came on a ship. A warden said one of them looked sick. His nose was red and the skin was peeling.
 - (Vaelen stops writing.)
-- Vaelen: That's sunburn.
-- Maelis: What's sunburn?
-- Vaelen: It's what the sun does, if you stay out in it too long. / They're from up there. And they just walked in.
-- Maelis: Do you want them stopped?
-- Vaelen: No. I'd like to meet them.
-- Maelis: What about Bleakwatch? The water's still coming up.
-- Vaelen: They have three winters. Maybe four.
-- Maelis: There are four hundred people there.
-- Vaelen: I know. I counted them. There isn't room.
-- (Maelis looks along the cards.)
-- Maelis: Am I still on here?
-- Vaelen: Of course you are. You're next to me. / Eat something. It's getting cold.
-- (Maelis sits. She doesn't touch the plate. Vaelen goes back to writing.)
+- Vaelen: That's sunburn. You get it from being out in the sun too long.
+- Maelis: So they're from Weyard?
+- Vaelen: They must be. I want to talk to them. Don't send anyone after them.
+- Maelis: What about Bleakwatch? The sea is still rising there.
+- Vaelen: I know. The town will be under water in three or four years.
+- Maelis: Four hundred people live there. Can't we take them with us?
+- Vaelen: No. We don't have room for them.
+- Maelis: But I'm still going?
+- Vaelen: Yes. I promised you. Sit down and eat something.
+- (Maelis sits down. Vaelen goes back to writing.)
 
-New facts in it, for the author to allow: Bleakwatch has three or four winters left; Vaelen has set a place for everyone she means to save; nobody in Nereth has seen sunburn (it fits Wren's father, 14205-14279).
+New facts in it, for the author to allow: Bleakwatch has three or four years left; Vaelen has set a place for everyone she means to save; nobody in Nereth has seen sunburn (it fits Wren's father, 14205-14279).
