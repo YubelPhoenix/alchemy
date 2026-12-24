@@ -1336,5 +1336,13 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .defeatSound = 1,
         .effectHeight = 52,
     },
+    // Enemy id 224: Soot Moth. The Lost Age's small moth (creatures/sootmoth.py).
+    {
+        .animation = 648,
+        .attackAnim = 1,
+        .attackHop = 4,
+        .defeatSound = 1,
+        .effectHeight = 30,
+    },
 };
 // clang-format on

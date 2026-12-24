@@ -100,6 +100,7 @@ enum AbilityId {
   /// What an enemy with nothing it can use commands.
   ABILITY_CANT_USE = 0x1fd,
   /// The last row of gAbilityStaging.
+  ABILITY_DRAIN_FANG = 0x204,
   ABILITY_SEVERE_BLOW = 0x205,
   /// The last row of abilities.c and gAbilityAnimations.
   ABILITY_THRASH = 0x206,

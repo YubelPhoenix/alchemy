@@ -16,6 +16,7 @@
 #include "game.h"
 #include "field.h"
 #include "pushed_stone.h"
+#include "djinn_ids.h"
 #include "battle/battle_unit.h"
 #include "unit/game/game.h"
 #include "task.h"

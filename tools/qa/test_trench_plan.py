@@ -71,4 +71,10 @@ def test_the_lamp_moth():
     assert 'action->element == ELEMENT_MARS && action->targetMode == ABILITY_TARGET_FOES' in b and 'BossAI_MothBeginRound();' in b
     assert 'gFieldWork->encounter = FORMATION_LAMP_MOTH' in s and '!GameFlag_Get(FLAG_TRENCH_MOTH_WON)' in s
     assert 'GameFlag_Get(FLAG_TRENCH_LETTER) && !GameFlag_Get(FLAG_TRENCH_LETTER_SENT)' in s
-    p = (ROOT / 'games/tbs/src/game/game/party.c').read_text(); rows = p.split('sNerethShare[][4] = {')[1].split('};')[0].strip().split('\n'); assert 'Lamp Moth' in rows[-2] and 'Sentinel' in rows[-1]
+    p = (ROOT / 'games/tbs/src/game/game/party.c').read_text(); rows = p.split('sNerethShare[][4] = {')[1].split('};')[0].strip().split('\n'); assert 'Lamp Moth' in rows[-3] and 'Soot Moth' in rows[-2] and 'Sentinel' in rows[-1]
+
+
+def test_tide_the_chest_and_the_monsters():
+    s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text(); r = (ROOT / 'games/tbs/src/overworld/encounter_rules.s').read_text()
+    assert 'Djinn_JoinParty(TRENCH_TIDE, ELEMENT_MERCURY, DJINNI_INDEX(DJINNI_TIDE))' in s and grid()[58][33] == 100 and 'treasure_spot 33, 58, 100' in (MAP / 'map.s').read_text()
+    assert 'encounter_rule RiftScarTrench, -1, -1, 1, 139' in r and 'sMoth.state == MOTH_RESTS || sMoth.state == MOTH_GONE' in s      # none while a lamp is burning, or it would be wasted

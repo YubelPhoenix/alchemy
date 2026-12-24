@@ -27,6 +27,7 @@ Field_FabTrench:
 	.incbin "games/tbs/src/map/fab_trench/tileset_anims.script.lz"
 	.balign 4, 0
 .LField_FabTrench_MARKERS:
+	treasure_spot 33, 58, 100
 	treasure_spots_end
 	.balign 4, 0
 	.global Field_FabTrench_Palette

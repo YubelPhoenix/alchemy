@@ -224,6 +224,7 @@ def furnish(im):
 
 
 # ---------------------------------------------------------------- where the party can walk
+CHEST = (33, 58)                                                        # between two of Alderwatch's walls
 START = (30, 7); OIL = (2, 23)                                          # the barrel on the shelf: oil for the lamp in the cage
 TOP, FOOT = 10, 20                                                      # behaviours: the head of ladder n, and its foot
 
@@ -253,7 +254,7 @@ def layers():
     for n, (x, z0, z1) in enumerate(LADDERS):
         assert 0 in (ev[z0, x - 1], ev[z0, x + 1], ev[z0 - 1, x]) and 0 in (ev[z1, x - 1], ev[z1, x + 1], ev[z1 + 1, x]), (n, ev[z0 - 1:z0 + 2, x - 1:x + 2], ev[z1 - 1:z1 + 2, x - 1:x + 2]); ev[z0:z1, x] = 255; ev[z0, x] = TOP + n; ev[z1, x] = FOOT + n
     for n, (x, z) in enumerate(LAMPS): ev[z, x] = 40 + n
-    ev[OIL[1], OIL[0]] = 47
+    ev[OIL[1], OIL[0]] = 47; ev[CHEST[1], CHEST[0]] = 100
     return im, ev
 
 
@@ -319,6 +320,12 @@ def precious(im):
     return set(many) | {t[z, x].tobytes() for (x0, z0, x1, z1), X, Z in STREET for z in range(Z * 2, (Z + z1 - z0) * 2) for x in range(X * 2, (X + x1 - x0) * 2)}
 
 
+def chest():
+    """The game's own chest, on the far bank."""
+    from tla_import import ROOT
+    f = ROOT / 'games/tbs/src/map/fab_trench/map.s'; f.write_text(f.read_text().replace('\ttreasure_spots_end', f'\ttreasure_spot {CHEST[0]}, {CHEST[1]}, 100\n\ttreasure_spots_end', 1))
+
+
 def tiles64(low):
     return D.tiles(low, np.zeros_like(low), rows=13)
 
@@ -351,4 +358,4 @@ if __name__ == '__main__':
         for n, (x, z) in enumerate(BOARDS): lay(im, bare, (x - 1, z - 1, 3, 2), (SPARE + 4 * n, 10)); shut[10:12, SPARE + 4 * n:SPARE + 4 * n + 3] = shut[z - 1:z + 1, x - 1:x + 2]; shut[11, SPARE + 4 * n + 1] = ev[z, x]
         wet = im.copy(); im[(im[..., :3] == 0).all(-1)] = 0; dry = hold(im); low = D.fewer(dry, 940, keep=precious(dry)); c = Canvas(W, H); c.event = shut; c.tiles = tiles64(low); first, kinds = flow(c, wet, GROUND[0]); print('moving tiles', len(kinds))
         for z, x in np.argwhere((shut >= 40) & (shut < 100)): c.shape[z][x] = (0, 16, 0, 0)
-        print(pack(c, 'fab_trench', 'Field_FabTrench', 'Our own hole in the ground, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/trench.py', (D.Mixed, Fall, D.source(148)), anims='games/tbs/src/map/fab_trench/tileset_anims.script.lz', split=True, first=first)); walls_everywhere(); moving(kinds)
+        print(pack(c, 'fab_trench', 'Field_FabTrench', 'Our own hole in the ground, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/trench.py', (D.Mixed, Fall, D.source(148)), anims='games/tbs/src/map/fab_trench/tileset_anims.script.lz', split=True, first=first)); walls_everywhere(); moving(kinds); chest()

@@ -28,4 +28,5 @@
 	.set import.Party_ListMembers, 1
 	.set import.Unit_Get, 1
 	.set import.MapGrid_GetMetatileBehaviorAt, 1
+	.set import.Djinn_JoinParty, 1
 	.include "games/tbs/src/system/overlay.inc"

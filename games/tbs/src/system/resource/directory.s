@@ -893,6 +893,7 @@ Resource_DirectoryTable:
 	resource Field_FabTrench_TilesC, Field_FabTrench_TilesC
 	resource Field_FabTrench_TilesD, Field_FabTrench_TilesD
 	resource LampMothSprites, Monster_LampMothSprites
+	resource SootMothSprites, Monster_SootMothSprites
 	resource NerethTrenchBackdrop, Battle_NerethTrenchBackdrop
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

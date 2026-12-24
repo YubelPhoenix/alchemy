@@ -137,6 +137,7 @@ static const u16 sNerethShare[][4] = {
     {760, 110, 108, 104}, // Dresk
     {170, 106, 116, 94}, // Drill-Keeper
     {1150, 112, 104, 126}, // Lamp Moth
+    {90, 104, 84, 134}, // Soot Moth
     {1100, 98, 118, 94}, // the Sepulcher's Royal Sentinel
 };
 
@@ -231,7 +232,7 @@ static void Enemy_KeepPace(struct Unit *unit) {
 /// and the figures of scripted fights.
 static s32 Enemy_HasOwnMatch(s32 index) {
   return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
-         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == 0 || index == 114 || index == 117 || index == 190;
+         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || index == 0 || index == 114 || index == 117 || index == 190;
 }
 
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
@@ -291,8 +292,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Captain_MatchParty(unit);
   if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER)
     Nereth_MatchParty(unit, sNerethShare[index - ENEMY_ROW_NERETH_WOLF]);
-  if (index == ENEMY_ROW_LAMP_MOTH)
-    Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 2]);
+  if (index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH)
+    Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 3 + index - ENEMY_ROW_LAMP_MOTH]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
   if (!Enemy_HasOwnMatch(index))
@@ -320,6 +321,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_GAOL_CAPTAIN ? MsgEnemyGaolCaptain
                            : index == ENEMY_ROW_STRAY_WOLF ? MsgEnemyNerethWolf
                            : index == ENEMY_ROW_LAMP_MOTH ? MsgEnemyLampMoth
+                           : index == ENEMY_ROW_SOOT_MOTH ? MsgEnemySootMoth
                            : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF
                            : index >= ENEMY_ROW_NERETH_WRECKER && index <= ENEMY_ROW_NERETH_LAMP_JELLY ? MsgEnemyBelowWrecker + index - ENEMY_ROW_NERETH_WRECKER
                            : index >= ENEMY_ROW_CORVUS && index <= ENEMY_ROW_SALT_WARDEN ? MsgEnemyCorvus + index - ENEMY_ROW_CORVUS

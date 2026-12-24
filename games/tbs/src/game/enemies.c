@@ -4209,6 +4209,23 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 2600,
         .experience = 2700,
     },
+    // Row 216: Soot Moth, the Lamp Moth's young. Quick and thin-skinned, and it drinks.
+    {
+        .name = "              ",
+        .level = 31,
+        .hp = 250,
+        .atk = 312,
+        .def = 98,
+        .agi = 178,
+        .luck = 16,
+        .turns = 1,
+        .elementPreset = 19,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .abilities = {ABILITY_DRAIN_FANG, ABILITY_ATTACK, ABILITY_WING_FLUTTER, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_DRAIN_FANG, ABILITY_ATTACK, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_SLEEP, ABILITY_EFFECT_DEFENSE_DOWN},
+        .coins = 170,
+        .experience = 330,
+    },
     {
         .name = "\xff",
     },

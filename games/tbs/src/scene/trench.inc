@@ -47,7 +47,7 @@ static const struct TrenchLamp sTrenchLamps[] = {{9, 18, 0}, {38, 17, 0}, {8, 29
 static const s16 sTrenchRoosts[] = {18, 29, 42}; /* rows, by ledge; all of them on the river */
 #define TRENCH_ROOST_X 376
 static const s16 sTrenchBoards[][2] = {{5, 28}, {12, 44}};
-enum { TRENCH_MOTH = ACTOR_FIRST_PLACED, TRENCH_OSK };
+enum { TRENCH_MOTH = ACTOR_FIRST_PLACED, TRENCH_OSK, TRENCH_TIDE };
 enum { TRENCH_STRUCK = 90, TRENCH_READS_ORDERS, TRENCH_GOES_UP, TRENCH_MEETS_MOTH, TRENCH_MOTH_FALLS };
 #define TRENCH_FROM_FIGHT 2
 #define MOTH_AT_RIVER_Z (55 * 16)
@@ -189,6 +189,9 @@ static void Moth_Task(void) {
   Actor_SetPosition(TRENCH_MOTH, PIXELS(sMoth.x + (sMoth.state == MOTH_BEATS ? wave : 0)), PIXELS(sMoth.z));
   moth->y.fixed = PIXELS(MOTH_HEIGHT + (sMoth.state == MOTH_BEATS ? 0 : wave / 2));
   if (sMoth.mercy > 0) sMoth.mercy--;
+  /* Nothing else troubles them while it is on the wing, or the lamp would be wasted. */
+  if (sMoth.state == MOTH_RESTS || sMoth.state == MOTH_GONE || sMoth.lamp == TRENCH_LAMP_CAGED) GameFlag_Clear(FLAG_NO_ENCOUNTERS_IN_AREA);
+  else GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   if (sMoth.state < MOTH_LEAVES && (sMoth.mercy == 0 || sMoth.state == MOTH_RESTS) && !(sMoth.state == MOTH_BEATS && sMoth.lamp == TRENCH_LAMP_CAGED) && Moth_Near(leader, sMoth.state == MOTH_RESTS ? 36 : 17))
     gFieldWork->raisedTrigger = TRENCH_STRUCK;
 }
@@ -264,6 +267,7 @@ static void Trench_MeetOsk(void) {
   }
   Event_End();
 }
+static void Trench_TideJoins(void) { Djinn_JoinParty(TRENCH_TIDE, ELEMENT_MERCURY, DJINNI_INDEX(DJINNI_TIDE)); }
 static void Trench_ReadOrders(void) {
   Event_Start();
   GameFlag_Set(FLAG_TRENCH_ORDERS);
@@ -371,6 +375,7 @@ static void Trench_Initialize(void) {
     sMoth.state = MOTH_GONE;
     sMoth.x = sMoth.z = -64;
   }
+  GameFlag_Clear(FLAG_NO_ENCOUNTERS_IN_AREA);
   Actor_GetById(TRENCH_MOTH)->collisionFlags &= ~ACTOR_SOLID;
   Actor_GetById(TRENCH_MOTH)->motionFlags = 0; /* it hangs in the air */
   Task_Add(Moth_Task, TASK_PASS_FRAME - 10);
@@ -384,7 +389,8 @@ static const struct SceneEntrance sTrenchEntrances[] = {
 static const u32 sTrenchExits[] = {SCENE_EXITS(RiftScarTrench), SCENE_EXIT(1, DeepBerth, 10), SCENE_EXITS_END};
 static const struct ActorTemplate sTrenchActors[] = {
     {SPRITE_TRENCH_MOTH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(TRENCH_ROOST_X), 0, PIXELS(18 * 16), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_NERETH_OSK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, SQUARE(36), 0, SQUARE(16), FACING_SOUTH, TALK_FACING_PARTY, 0}, {SCENE_TABLE_END},
+    {SPRITE_NERETH_OSK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, SQUARE(36), 0, SQUARE(16), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {MERCURY_DJINNI, FLAG_DJINNI(DJINNI_TIDE), MOVEMENT_TYPE_STAND, SQUARE(7), 0, SQUARE(23), FACING_SOUTH, TALK_FACING_PARTY, 0}, {SCENE_TABLE_END},
 };
 #define LADDER(n) \
   {STEP_TRIGGER_FACING(FACING_SOUTH), TRENCH_LADDER_TOP + n, CONDITION_ALWAYS, EVENT(Trench_Down##n)}, \
@@ -392,7 +398,8 @@ static const struct ActorTemplate sTrenchActors[] = {
 static const struct Trigger sTrenchTriggers[] = {LADDER(0), LADDER(1), LADDER(2), LADDER(3), LADDER(4),
     WHEEL(40, Trench_Light0), WHEEL(41, Trench_Light1), WHEEL(42, Trench_Light2), WHEEL(43, Trench_LightCaged), WHEEL(44, Trench_Light4), WHEEL(45, Trench_Light5),
     LOOK(46, MSGNO(MsgTrenchBoards)), {EXAMINE_TRIGGER(EXAMINE_SILENT), 47, CONDITION_ALWAYS, EVENT(Trench_TakeOil)},
-    TALK(TRENCH_OSK, CONDITION_ALWAYS, EVENT(Trench_MeetOsk)), {TRIGGER_RAISED, TRENCH_READS_ORDERS, CONDITION_ALWAYS, EVENT(Trench_ReadOrders)},
+    TALK(TRENCH_OSK, CONDITION_ALWAYS, EVENT(Trench_MeetOsk)), TALK(TRENCH_TIDE, CONDITION_ALWAYS, EVENT(Trench_TideJoins)),
+    {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_TRENCH_TIARA, FIND_ITEM(ITEM_GLITTERING_TIARA)}, {TRIGGER_RAISED, TRENCH_READS_ORDERS, CONDITION_ALWAYS, EVENT(Trench_ReadOrders)},
     {TRIGGER_RAISED, TRENCH_GOES_UP, CONDITION_ALWAYS, EVENT(Trench_GoUp)}, {TRIGGER_EXIT, TRENCH_LEAVES, CONDITION_ALWAYS, 1},
     {TRIGGER_RAISED, TRENCH_MEETS_MOTH, CONDITION_ALWAYS, EVENT(Trench_MeetMoth)}, {TRIGGER_RAISED, TRENCH_MOTH_FALLS, CONDITION_ALWAYS, EVENT(Trench_MothFalls)},
     {TRIGGER_RAISED, TRENCH_STRUCK, CONDITION_ALWAYS, EVENT(Trench_Struck)}, {TRIGGERS_END}};

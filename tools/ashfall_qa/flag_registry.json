@@ -2896,6 +2896,11 @@
    "name": "FLAG_TRENCH_LETTER_SENT",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcd8": {
+   "name": "FLAG_TRENCH_TIARA",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

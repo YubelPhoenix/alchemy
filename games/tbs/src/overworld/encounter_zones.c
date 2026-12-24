@@ -904,5 +904,12 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 23,
         .enemies = {FORMATION_OSSUARY_WAKED},
     },
+    // 139: the Rift-Scar Trench.
+    {
+        .rate = 46,
+        .level = 30,
+        .enemies = {FORMATION_NERETH_SOOT_MOTHS, FORMATION_NERETH_SOOT_MOTH_DEATHS, FORMATION_NERETH_LITTLE_DEATHS},
+        .weights = {5, 3, 1},
+    },
 };
 // clang-format on

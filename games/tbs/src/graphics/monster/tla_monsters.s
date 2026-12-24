@@ -118,3 +118,8 @@ Monster_DrillKeeperSprites:
 	.global Monster_LampMothSprites
 Monster_LampMothSprites:
 	.incbin "games/tbs/src/graphics/monster/lampmoth.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SootMothSprites
+Monster_SootMothSprites:
+	.incbin "games/tbs/src/graphics/monster/sootmoth.frames.lz"
