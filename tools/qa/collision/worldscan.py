@@ -16,6 +16,7 @@ def tables(root):
     used = {}                                                 # scenes that pick their table in code: if(X_IS(Scene))return table;
     for f in glob.glob(f'{root}/games/tbs/src/scene/*.c') + glob.glob(f'{root}/games/tbs/src/scene/*.inc'):
         for sc, t in re.findall(r'\(\s*(\w+)\s*\)\s*\)?\s*\)?\s*return\s+(\w*[eE]ntrances)\b', open(f, errors='replace').read()): used.setdefault(sc, t)
+        for sc, t in re.findall(r'GAOL_SCENE\((\w+), (\w+),', open(f, errors='replace').read()): used.setdefault(sc, t)
         for sc, t in re.findall(r'\w+_IS\((\w+)\)\s*\?\s*(\w*[eE]ntrances)\b', open(f, errors='replace').read()): used.setdefault(sc, t)
     named = {'HarmelChapel': 'sHarmelChapelEntrances', 'GaolIntake': 'intakeEntrances', 'KalaySurveyCavern': 'sSurveyEntrances', 'ForsakenParish': 'parishEntrances', 'ForsakenParishHall': 'parishHallEntrances'}
     out = {}

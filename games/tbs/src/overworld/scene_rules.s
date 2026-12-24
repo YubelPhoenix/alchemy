@@ -511,6 +511,8 @@ gScene_BattleBackgroundRules:
 	backdrop UmbralThroneBackdrop, UmbralThrone
 	backdrop NerethSeaCaveBackdrop, SilentThreshold
 	backdrop NerethSaltBackdrop, SaltVein
+	backdrop SolSanctumBackdrop, OssuaryGallery
+	backdrop SolSanctumBackdrop, OssuaryVault
 	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop

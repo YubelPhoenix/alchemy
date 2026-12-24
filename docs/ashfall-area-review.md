@@ -31,7 +31,7 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - **Eldermere**: Looks right. Collision, and some repeated interiors.
 - **Waystation**: Looks right. Collision, one cut cliff corner.
 - **Nythera village**: Looks right. A last collision check.
-- **Ossuary**: Good. Wall gaps.
+- **Ossuary**: Rebuilt 24 December 2026: three floors of graves and the vault (`map_factory/ossuary.py`). Before: two rooms, wall gaps.
 - **Sunken Aqueduct**: Rebuilt 24 December 2026: a cave under two falls with stone channels, two wheels, and the cistern (`map_factory/aqueduct.py`). Before: square rooms, striped floor seams.
 - **Observatory outside**: Good building. Unmarked exit, sand patches.
 - **Observatory ascent**: Good. Floor blocked before the door.

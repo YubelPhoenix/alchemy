@@ -30,4 +30,5 @@
 	.set import.FieldCamera_WaitForArrival, 1
 	.set import.FieldCamera_FollowActor, 1
 	.set import.MapGrid_GetMetatileBehaviorAt, 1
+	.set import.Field_EndBusyAndReveal, 1
 	.include "games/tbs/src/system/overlay.inc"

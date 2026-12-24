@@ -17,7 +17,7 @@ class OssuaryConsequences(unittest.TestCase):
   old=trigger+'CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWitnessThought)'
   self.assertLess(s.index(new),s.index(old));self.assertEqual(s.count('GameFlag_Set(FLAG_OSSUARY_IMPRESSIONS_SHARED)'),1)
  def test_repeat_register_only_after_comparison(self):
-  s=(ROOT/'games/tbs/src/scene/gaol.c').read_text().split('static void OssuaryRegister(void) {')[1].split('static void OssuaryGuardian(void)')[0]
+  s=(ROOT/'games/tbs/src/scene/ossuary.inc').read_text().split('static void OssuaryRegister(void) {')[1].split('static void OssuaryGuardian(void)')[0]
   self.assertIn('else if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED))\n   FieldMessage_Show(MsgWeyardOssuaryRegisterCompared,1);',s)
   self.assertEqual(s.count('GameFlag_Set('),1);self.assertNotIn('PartyInventory',s)
  def test_palace_story_phase(self):

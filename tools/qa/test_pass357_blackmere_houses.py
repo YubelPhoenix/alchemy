@@ -13,8 +13,7 @@ class Houses(unittest.TestCase):
    self.assertEqual(ext['cells'][y*128+x][1],flag);self.assertEqual(ext['cells'][(y+1)*128+x][1],0)
    self.assertIn(f'SCENE_EXIT({flag},{name},1)',code);self.assertIn(f'SCENE_EXITS({name}),SCENE_EXIT(1,Blackmere,{flag})',code)
    self.assertIn(f'scene {name}, 0x468, 0x49, 2, 0x{i:x}',s)
-   self.assertIn(f'GAOL_IS({name})?{slug}Entrances:',code)
-   for kind in ['Exits','Actors','Triggers']:self.assertIn(f'if(GAOL_IS({name}))return {slug}{kind};',code)
+   self.assertIn(f'GAOL_SCENE({name}, {slug}Entrances, {slug}Exits, {slug}Actors, {slug}Triggers)',code)
    start=tuple(v//16 for v in spawn);npc=tuple(v//16 for v in actor);q=deque([start]);seen={start};exit_seen=False
    self.assertEqual(d['cells'][start[1]*128+start[0]][1],0);self.assertEqual(d['cells'][npc[1]*128+npc[0]][1],0)
    while q:

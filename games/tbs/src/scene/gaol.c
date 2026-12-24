@@ -571,245 +571,38 @@ static const struct Trigger archiveTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(ArchiveLever)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),53,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_OPEN),EVENT(ArchiveRegister)},
  {TRIGGERS_END}};
-/* Ossuary: the archive identifies the burial site; return routes stay open. */
-static const struct SceneEntrance ossuaryGalleryEntrances[]={
- {1,CONDITION_ALWAYS,232,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},
- {2,CONDITION_ALWAYS,232,0,88,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const struct SceneEntrance ossuaryVaultEntrances[]={
- {1,CONDITION_ALWAYS,104,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},
- {2,CONDITION_ALWAYS,312,0,184,FACING_WEST,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const u32 ossuaryGalleryExits[]={SCENE_EXITS(OssuaryGallery),SCENE_EXIT(1,OssuaryVault,1),SCENE_EXIT(2,WorldMap,WORLD_MAP_FROM_OSSUARY),SCENE_EXITS_END};
-static const u32 ossuaryVaultExits[]={SCENE_EXITS(OssuaryVault),SCENE_EXIT(1,OssuaryGallery,2),SCENE_EXITS_END};
-static void OssuaryWest(void) {
- Event_Start();
- FieldMessage_Show(MsgWeyardOssuaryWest,1);
- GameFlag_Set(FLAG_OSSUARY_WEST_READ);
- if (GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED) &&
-     GameFlag_Get(FLAG_MOURNHOLLOW_COTTAGE_READ) &&
-     !GameFlag_Get(FLAG_OSSUARY_FATHER_REMEMBERED)) {
-   if (GameFlag_Get(FLAG_IN_PARTY(IVAN))) {
-     Event_SetMessageId(MsgWeyardOssuaryFatherIvan);
-     Event_ShowMessageAndWait(ACTOR_IVAN, 0);
-   }
-   if (GameFlag_Get(FLAG_IN_PARTY(GARET))) {
-     Event_SetMessageId(MsgWeyardOssuaryFatherGaret);
-     Event_ShowMessageAndWait(ACTOR_GARET, 0);
-   }
-   if (GameFlag_Get(FLAG_IN_PARTY(MIA))) {
-     Event_SetMessageId(MsgWeyardOssuaryFatherMia);
-     Event_ShowMessageAndWait(ACTOR_MIA, 0);
-   }
-   if (GameFlag_Get(FLAG_IN_PARTY(IVAN))) {
-     Event_SetMessageId(MsgWeyardOssuaryFatherNames);
-     Event_ShowMessageAndWait(ACTOR_IVAN, 0);
-   }
-   if (GameFlag_Get(FLAG_IN_PARTY(MIA))) {
-     Event_SetMessageId(MsgWeyardOssuaryFatherLook);
-     Event_ShowMessageAndWait(ACTOR_MIA, 0);
-   }
-   GameFlag_Set(FLAG_OSSUARY_FATHER_REMEMBERED);
- }
- Event_End();
+/* R463 save cells that remain walkable but are cut off from the town.
+ * Match only the old footprint, not the surrounding occupied buildings. */
+static s32 Gaol_IsStrandedTownCell(s32 column, s32 row) {
+    if (GAOL_IS(Mournhollow))
+        return column == 1 && row == 13;
+    if (!GAOL_IS(Veilrest))
+        return 0;
+    switch (column) {
+    case 4:  return row == 12;
+    case 14: return row == 5;
+    case 27: return row >= 15 && row <= 21;
+    case 28: return row >= 15 && row <= 19;
+    case 29: return row == 15 || row == 18;
+    case 30: return row == 18;
+    case 32: return row == 6;
+    default: return 0;
+    }
 }
-static void OssuaryEast(void) { Read(FLAG_OSSUARY_EAST_READ,MsgWeyardOssuaryEast); }
-static void OssuaryMemorial(void) {
- Event_Start();
- if (GameFlag_Get(FLAG_OSSUARY_OFFERING_TAKEN)) {
-   FieldMessage_Show(MsgWeyardOssuaryRepeat,1);
- } else if (!GameFlag_Get(FLAG_OSSUARY_WEST_READ) || !GameFlag_Get(FLAG_OSSUARY_EAST_READ)) {
-   FieldMessage_Show(MsgWeyardOssuaryNeed,1);
- } else {
-   FieldMessage_Show(MsgWeyardOssuaryMemory,1);
-   Event_SetMessageId(MsgWeyardOssuaryChoice);
-   Event_OpenMessage(ACTOR_PARTY_LEADER,0);
-   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)!=0) {
-     FieldMessage_Show(MsgWeyardOssuaryLeave,1);
-   } else if (PartyInventory_Add(ITEM_WATER_OF_LIFE)==-1) FieldMessage_Show(MsgWeyardOssuaryFull,1);
-   else {
-     GameFlag_Set(FLAG_OSSUARY_OFFERING_TAKEN);
-     FieldMessage_Show(MsgWeyardOssuaryReward,1);
-   }
- }
- Event_End();
+
+static void Gaol_SettleKeptPosition(s32 x,s32 z) {
+ struct Actor *leader;
+ if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) return;
+ leader=Actor_Get(ACTOR_PARTY_LEADER);
+ if (leader==NULL) return;
+ if (MapGrid_GetMetatileBehaviorAt(0,leader->x.fixed,leader->z.fixed)!=255 &&
+     !Gaol_IsStrandedTownCell(leader->x.part.pixel >> 4, leader->z.part.pixel >> 4))
+     return;
+ Actor_SetPosition(ACTOR_PARTY_LEADER,x,z);
+ Actor_FaceDirection(ACTOR_PARTY_LEADER,FACING_NORTH,0);
+ MapGrid_CenterOnFollowedPoint();
 }
-/* The lower tombs retain two different family marks. Reveal recovers an
- * impression only from beside the corresponding tomb; no names or identities
- * are invented. The record comparison is optional, independent of the fight. */
-static void OssuaryRevealImpressions(void) {
- struct Actor *leader=Actor_GetById(ACTOR_PARTY_LEADER);
- s32 x,z;
- if (!leader) return;
- x=leader->x.part.pixel; z=leader->z.part.pixel;
- if (z<216 || z>304) return;
- if (x>=64 && x<=144) GameFlag_Set(FLAG_OSSUARY_WEST_IMPRESSION);
- else if (x>=304 && x<=384) GameFlag_Set(FLAG_OSSUARY_EAST_IMPRESSION);
-}
-static void OssuaryWestImpression(void) {
- Event_Start();
- if (GameFlag_Get(FLAG_OSSUARY_WEST_COPIED)) {
-   FieldMessage_Show(MsgWeyardOssuaryCopiedMark,1);
- } else if (GameFlag_Get(FLAG_OSSUARY_WEST_IMPRESSION)) {
-   FieldMessage_Show(MsgWeyardOssuaryWestImpression,1);
-   GameFlag_Set(FLAG_OSSUARY_WEST_COPIED);
- } else FieldMessage_Show(MsgWeyardOssuaryImpressionHint,1);
- Event_End();
-}
-static void OssuaryEastImpression(void) {
- Event_Start();
- if (GameFlag_Get(FLAG_OSSUARY_EAST_COPIED)) {
-   FieldMessage_Show(MsgWeyardOssuaryCopiedMark,1);
- } else if (GameFlag_Get(FLAG_OSSUARY_EAST_IMPRESSION)) {
-   FieldMessage_Show(MsgWeyardOssuaryEastImpression,1);
-   GameFlag_Set(FLAG_OSSUARY_EAST_COPIED);
- } else FieldMessage_Show(MsgWeyardOssuaryImpressionHint,1);
- Event_End();
-}
-static const struct Trigger ossuaryGalleryTriggers[]={
- {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
- {TRIGGER_EXIT,2,CONDITION_ALWAYS,2},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(OssuaryWest)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(OssuaryEast)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),55,CONDITION_ALWAYS,EVENT(OssuaryWestImpression)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),56,CONDITION_ALWAYS,EVENT(OssuaryEastImpression)},
- {PSYNERGY_ANYWHERE(ABILITY_REVEAL,PSYNERGY_PHASE_ACTS),0,CONDITION_ALWAYS,EVENT(OssuaryRevealImpressions)},
- {TRIGGERS_END}};
-/* The old register and the disturbed eastern grave are independent of
- * the memorial offering. Only the exact three-enemy victory on the scripted
- * return entrance clears the guardian, never a partial retreat or stale result. */
-static void OssuaryGuardianReturn(void) {
- if (GameFlag_Get(FLAG_OSSUARY_GUARDIAN_PENDING) &&
-     !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
-     gSaveBlock.entrance == 2 && gSaveBlock.sequenceResult == 3)
-   GameFlag_Set(FLAG_OSSUARY_GUARDIAN_CLEARED);
- GameFlag_Clear(FLAG_OSSUARY_GUARDIAN_PENDING);
-}
-static void OssuaryRegister(void) {
- Event_Start();
- if (!GameFlag_Get(FLAG_OSSUARY_REGISTER_READ)) {
-   FieldMessage_Show(MsgWeyardOssuaryRegister,1);
-   if (GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) FieldMessage_Show(MsgWeyardOssuaryRegisterIsaac,1); /* he has met them */
-   FieldMessage_Show(MsgWeyardOssuaryCounting, 1);
-   if (GameFlag_Get(FLAG_IN_PARTY(GARET))) {
-     Event_SetMessageId(MsgWeyardOssuaryGaretCounting);
-     Event_ShowMessageAndWait(ACTOR_GARET, 0);
-   }
-   if (GameFlag_Get(FLAG_IN_PARTY(IVAN))) {
-     Event_SetMessageId(MsgWeyardOssuaryIvanCounting);
-     Event_ShowMessageAndWait(ACTOR_IVAN, 0);
-   }
-   GameFlag_Set(FLAG_OSSUARY_REGISTER_READ);
- } else if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED))
-   FieldMessage_Show(MsgWeyardOssuaryRegisterCompared,1);
- else FieldMessage_Show(MsgWeyardOssuaryRegisterRepeat,1);
- Event_End();
-}
-static void OssuaryGuardian(void) {
- s16 oldSpecial,oldMusic;
- Event_Start();
- if (GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED)) {
-   if (GameFlag_Get(FLAG_OSSUARY_GUARDIAN_REWARD))
-     FieldMessage_Show(MsgWeyardOssuaryGuardianQuiet,1);
-   else {
-     if (GameFlag_Get(FLAG_IN_PARTY(MIA))) {
-       Event_SetMessageId(MsgWeyardOssuaryMiaQuiet);
-       Event_ShowMessageAndWait(ACTOR_MIA, 0);
-     }
-     FieldMessage_Show(MsgWeyardOssuaryNumbersFade, 1);
-     FieldMessage_Show(MsgWeyardOssuaryGuardianAfter,1);
-     if (PartyInventory_Add(ITEM_SPIRIT_ARMLET)==-1)
-       FieldMessage_Show(MsgWeyardOssuaryGuardianFull,1);
-     else {
-       GameFlag_Set(FLAG_OSSUARY_GUARDIAN_REWARD);
-       FieldMessage_Show(MsgWeyardOssuaryGuardianReward,1);
-     }
-   }
- } else if (!GameFlag_Get(FLAG_OSSUARY_REGISTER_READ) ||
-            !GameFlag_Get(FLAG_OSSUARY_WEST_READ) || !GameFlag_Get(FLAG_OSSUARY_EAST_READ)) {
-   FieldMessage_Show(MsgWeyardOssuaryGuardianNeed,1);
- } else if (!gFieldWork->encounter && gFieldWork->mode == ACTOR_SYSTEM_MAP && !GameFlag_Get(FLAG_LINK_BATTLE)) {
-   Event_SetMessageId(MsgWeyardOssuaryGuardianChoice);
-   Event_OpenMessage(ACTOR_PARTY_LEADER,0);
-   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
-     oldSpecial=gSaveBlock.special; oldMusic=gSaveBlock.battleMusic;
-     Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_OSSUARY_GUARDIAN,0);
-     if (gFieldWork->encounter == FORMATION_OSSUARY_GUARDIAN) {
-       gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
-       gSaveBlock.sequenceResult=0;
-       GameFlag_Set(FLAG_OSSUARY_GUARDIAN_PENDING);
-       Event_SetAfterBattleDestination((s32)&SceneId_OssuaryVault,2);
-       Event_SetDefeatDestination(-1,-1);
-       Battle_SetType(BATTLE_TYPE_SCRIPTED);
-     } else {
-       gFieldWork->encounter=0; gSaveBlock.special=oldSpecial; gSaveBlock.battleMusic=oldMusic;
-     }
-   }
- }
- Event_End();
-}
-/* The two revealed marks are sufficient. Retain compared saves. */
-static s32 OssuaryVigilMarksReady(void) {
- return GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED) ||
-        (GameFlag_Get(FLAG_OSSUARY_WEST_IMPRESSION) &&
-         GameFlag_Get(FLAG_OSSUARY_EAST_IMPRESSION));
-}
-static void OssuaryVigilReward(void) {
- if (!OssuaryVigilMarksReady() ||
-     !GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED) ||
-     GameFlag_Get(FLAG_OSSUARY_VIGIL_CLAIMED)) return;
- Event_Start();
- if (PartyInventory_Add(ITEM_VIGIL_RING)==-1)
-   FieldMessage_Show(MsgWeyardOssuaryVigilFull,1);
- else {
-   GameFlag_Set(FLAG_OSSUARY_VIGIL_CLAIMED);
-   FieldMessage_Show(MsgWeyardOssuaryVigilRing,1);
- }
- Event_End();
-}
-/* Keep the earned flag and existing reward; direct the party to the actual crypt. */
-static void OssuaryVigilHint(void) {
- if (!OssuaryVigilMarksReady() ||
-     !GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED) ||
-     GameFlag_Get(FLAG_OSSUARY_VIGIL_CLAIMED)) return;
- Event_Start(); FieldMessage_Show(MsgWeyardOssuaryCryptHint,1); Event_End();
-}
-static void OssuaryRegisterWithImpressions(void) {
- OssuaryRegister();
- /* Preserve the existing downstream clerk reward while the merged family
-  * story is being integrated. Revealing both marks replaces copying. */
- if (OssuaryVigilMarksReady() &&
-     GameFlag_Get(FLAG_OSSUARY_WEST_READ) &&
-     GameFlag_Get(FLAG_OSSUARY_EAST_READ))
-   GameFlag_Set(FLAG_OSSUARY_IMPRESSIONS_COMPARED);
- OssuaryVigilHint();
-}
-static void OssuaryNamelessCrypt(void) {
- if (OssuaryVigilMarksReady() &&
-     GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED) &&
-     !GameFlag_Get(FLAG_OSSUARY_VIGIL_CLAIMED)) {
-   OssuaryVigilReward();
-   return;
- }
- Event_Start();
- if (GameFlag_Get(FLAG_OSSUARY_VIGIL_CLAIMED))
-   FieldMessage_Show(MsgWeyardOssuaryCryptEmpty,1);
- else if (OssuaryVigilMarksReady())
-   FieldMessage_Show(MsgWeyardOssuaryCryptGuarded,1);
- else FieldMessage_Show(MsgWeyardOssuaryNamelessCrypt,1);
- Event_End();
-}
-static void OssuarySealedGrave(void) {
- Event_Start();
- FieldMessage_Show(MsgWeyardOssuarySealedGrave,1);
- Event_End();
-}
-static const struct Trigger ossuaryVaultTriggers[]={
- {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(OssuaryMemorial)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(OssuaryGuardian)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(OssuaryRegisterWithImpressions)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),55,CONDITION_ALWAYS,EVENT(OssuaryNamelessCrypt)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),57,CONDITION_ALWAYS,EVENT(OssuarySealedGrave)},
- {TRIGGERS_END}};
+#include "ossuary.inc"
 static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
 
 /* BlackmereClerkHome: independent residential scene; exit returns to its own doorstep. */
@@ -1456,42 +1249,63 @@ static const struct Trigger parishShelterTriggers[]={{TRIGGER_EXIT,1,CONDITION_A
 
 static const struct Trigger noTriggers[]={{TRIGGERS_END}};
 static const u32 noExits[]={SCENE_EXITS_END};
-/* R463 save cells that remain walkable but are cut off from the town.
- * Match only the old footprint, not the surrounding occupied buildings. */
-static s32 Gaol_IsStrandedTownCell(s32 column, s32 row) {
-    if (GAOL_IS(Mournhollow))
-        return column == 1 && row == 13;
-    if (!GAOL_IS(Veilrest))
-        return 0;
-    switch (column) {
-    case 4:  return row == 12;
-    case 14: return row == 5;
-    case 27: return row >= 15 && row <= 21;
-    case 28: return row >= 15 && row <= 19;
-    case 29: return row == 15 || row == 18;
-    case 30: return row == 18;
-    case 32: return row == 6;
-    default: return 0;
-    }
-}
-
-static void Gaol_SettleKeptPosition(s32 x,s32 z) {
- struct Actor *leader;
- if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) return;
- leader=Actor_Get(ACTOR_PARTY_LEADER);
- if (leader==NULL) return;
- if (MapGrid_GetMetatileBehaviorAt(0,leader->x.fixed,leader->z.fixed)!=255 &&
-     !Gaol_IsStrandedTownCell(leader->x.part.pixel >> 4, leader->z.part.pixel >> 4))
-     return;
- Actor_SetPosition(ACTOR_PARTY_LEADER,x,z);
- Actor_FaceDirection(ACTOR_PARTY_LEADER,FACING_NORTH,0);
- MapGrid_CenterOnFollowedPoint();
-}
 #include "aqueduct.inc"
-const struct SceneEntrance *Scene_GetEntrances(void){if(GAOL_IS(GaolDetention))return detentionEntrances;if(GAOL_IS(GaolServiceLower))return serviceLowerEntrances;if(GAOL_IS(ParishPantry))return parishPantryEntrances;if(GAOL_IS(ParishMenderHome))return parishMenderHomeEntrances;if(GAOL_IS(AqueductGallery))return aqueductGalleryEntrances;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorEntrances;if(GAOL_IS(ParishShelter))return parishShelterEntrances;if(GAOL_IS(ParishReaderHome))return parishReaderHomeEntrances;if(GAOL_IS(ForsakenParish))return parishEntrances;if(GAOL_IS(ForsakenParishHall))return parishHallEntrances;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenEntrances;if(GAOL_IS(VeilrestLodging))return veilrestLodgingEntrances;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeEntrances;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerEntrances;if(GAOL_IS(Veilrest))return veilrestEntrances;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryEntrances;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeEntrances;return GAOL_IS(Mournhollow)?MournhollowEntrances:GAOL_IS(MournhollowRecords)?MournhollowRecordsEntrances:GAOL_IS(MournhollowCottage)?MournhollowCottageEntrances:GAOL_IS(MournhollowHome)?MournhollowHomeEntrances:GAOL_IS(MournhollowProvisioner)?MournhollowProvisionerEntrances:GAOL_IS(BlackmereWorkshop)?workshopEntrances:GAOL_IS(BlackmereFamilyHome)?familyhomeEntrances:GAOL_IS(BlackmereClerkHome)?clerkhomeEntrances:GAOL_IS(OssuaryGallery)?ossuaryGalleryEntrances:GAOL_IS(OssuaryVault)?ossuaryVaultEntrances:GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
-const u32 *Scene_GetExits(void){if(GAOL_IS(GaolDetention))return detentionExits;if(GAOL_IS(GaolServiceLower))return serviceLowerExits;if(GAOL_IS(ParishPantry))return parishPantryExits;if(GAOL_IS(ParishMenderHome))return parishMenderHomeExits;if(GAOL_IS(AqueductGallery))return aqueductGalleryExits;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorExits;if(GAOL_IS(ParishShelter))return parishShelterExits;if(GAOL_IS(ParishReaderHome))return parishReaderHomeExits;if(GAOL_IS(ForsakenParish))return parishExits;if(GAOL_IS(ForsakenParishHall))return parishHallExits;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenExits;if(GAOL_IS(VeilrestLodging))return veilrestLodgingExits;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeExits;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerExits;if(GAOL_IS(Veilrest))return veilrestExits;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryExits;if(GAOL_IS(Mournhollow))return MournhollowExits;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsExits;if(GAOL_IS(MournhollowCottage))return MournhollowCottageExits;if(GAOL_IS(MournhollowHome))return MournhollowHomeExits;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerExits;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeExits;if(GAOL_IS(BlackmereWorkshop))return workshopExits;if(GAOL_IS(BlackmereFamilyHome))return familyhomeExits;if(GAOL_IS(BlackmereClerkHome))return clerkhomeExits;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryExits;if(GAOL_IS(OssuaryVault))return ossuaryVaultExits;if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
-const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(GaolDetention))return detentionActors;if(GAOL_IS(GaolServiceLower))return serviceLowerActors;if(GAOL_IS(ParishPantry))return parishPantryActors;if(GAOL_IS(ParishMenderHome))return parishMenderHomeActors;if(GAOL_IS(AqueductGallery))return aqueductGalleryActors;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorActors;if(GAOL_IS(AqueductRegulator))return noActors;if(GAOL_IS(ParishShelter))return parishShelterActors;if(GAOL_IS(ParishReaderHome))return parishReaderHomeActors;if(GAOL_IS(ForsakenParish))return parishActors;if(GAOL_IS(ForsakenParishHall))return parishHallActors;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenActors;if(GAOL_IS(VeilrestLodging))return veilrestLodgingActors;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeActors;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerActors;if(GAOL_IS(Veilrest))return veilrestActors;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryActors;if(GAOL_IS(BlackmereWorkshop))return workshopActors;if(GAOL_IS(BlackmereFamilyHome))return familyhomeActors;if(GAOL_IS(BlackmereClerkHome))return clerkhomeActors;if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
-const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(GaolDetention))return detentionTriggers;if(GAOL_IS(GaolServiceLower))return serviceLowerTriggers;if(GAOL_IS(ParishPantry))return parishPantryTriggers;if(GAOL_IS(ParishMenderHome))return parishMenderHomeTriggers;if(GAOL_IS(AqueductGallery))return aqueductGalleryTriggers;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorTriggers;if(GAOL_IS(ParishShelter))return parishShelterTriggers;if(GAOL_IS(ParishReaderHome))return parishReaderHomeTriggers;if(GAOL_IS(ForsakenParish))return parishTriggers;if(GAOL_IS(ForsakenParishHall))return parishHallTriggers;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenTriggers;if(GAOL_IS(VeilrestLodging))return veilrestLodgingTriggers;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeTriggers;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerTriggers;if(GAOL_IS(Veilrest))return veilrestTriggers;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryTriggers;if(GAOL_IS(Mournhollow))return MournhollowTriggers;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsTriggers;if(GAOL_IS(MournhollowCottage))return MournhollowCottageTriggers;if(GAOL_IS(MournhollowHome))return MournhollowHomeTriggers;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerTriggers;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeTriggers;if(GAOL_IS(BlackmereWorkshop))return workshopTriggers;if(GAOL_IS(BlackmereFamilyHome))return familyhomeTriggers;if(GAOL_IS(BlackmereClerkHome))return clerkhomeTriggers;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
+/* What each scene of this overlay is made of. One table: four functions of comparisons had filled the overlay. */
+struct GaolScene {
+  const char *id;
+  const struct SceneEntrance *entrances;
+  const u32 *exits;
+  const struct ActorTemplate *actors;
+  const struct Trigger *triggers;
+};
+#define GAOL_SCENE(scene, entrances, exits, actors, triggers) {&SceneId_##scene, entrances, exits, actors, triggers}
+static struct GaolScene sGaolScenes[] = { /* not const: agbcc breaks folding its first word */
+    GAOL_SCENE(GaolDetention, detentionEntrances, detentionExits, detentionActors, detentionTriggers),
+    GAOL_SCENE(GaolServiceLower, serviceLowerEntrances, serviceLowerExits, serviceLowerActors, serviceLowerTriggers),
+    GAOL_SCENE(ParishPantry, parishPantryEntrances, parishPantryExits, parishPantryActors, parishPantryTriggers),
+    GAOL_SCENE(ParishMenderHome, parishMenderHomeEntrances, parishMenderHomeExits, parishMenderHomeActors, parishMenderHomeTriggers),
+    GAOL_SCENE(AqueductGallery, aqueductGalleryEntrances, aqueductGalleryExits, aqueductGalleryActors, aqueductGalleryTriggers),
+    GAOL_SCENE(AqueductRegulator, aqueductRegulatorEntrances, aqueductRegulatorExits, aqueductRegulatorActors, aqueductRegulatorTriggers),
+    GAOL_SCENE(ParishShelter, parishShelterEntrances, parishShelterExits, parishShelterActors, parishShelterTriggers),
+    GAOL_SCENE(ParishReaderHome, parishReaderHomeEntrances, parishReaderHomeExits, parishReaderHomeActors, parishReaderHomeTriggers),
+    GAOL_SCENE(ForsakenParish, parishEntrances, parishExits, parishActors, parishTriggers),
+    GAOL_SCENE(ForsakenParishHall, parishHallEntrances, parishHallExits, parishHallActors, parishHallTriggers),
+    GAOL_SCENE(VeilrestKitchen, veilrestKitchenEntrances, veilrestKitchenExits, veilrestKitchenActors, veilrestKitchenTriggers),
+    GAOL_SCENE(VeilrestLodging, veilrestLodgingEntrances, veilrestLodgingExits, veilrestLodgingActors, veilrestLodgingTriggers),
+    GAOL_SCENE(VeilrestFamilyHome, veilrestFamilyHomeEntrances, veilrestFamilyHomeExits, veilrestFamilyHomeActors, veilrestFamilyHomeTriggers),
+    GAOL_SCENE(VeilrestProvisioner, veilrestProvisionerEntrances, veilrestProvisionerExits, veilrestProvisionerActors, veilrestProvisionerTriggers),
+    GAOL_SCENE(Veilrest, veilrestEntrances, veilrestExits, veilrestActors, veilrestTriggers),
+    GAOL_SCENE(VeilrestInfirmary, veilrestInfirmaryEntrances, veilrestInfirmaryExits, veilrestInfirmaryActors, veilrestInfirmaryTriggers),
+    GAOL_SCENE(Mournhollow, MournhollowEntrances, MournhollowExits, noActors, MournhollowTriggers),
+    GAOL_SCENE(MournhollowRecords, MournhollowRecordsEntrances, MournhollowRecordsExits, noActors, MournhollowRecordsTriggers),
+    GAOL_SCENE(MournhollowCottage, MournhollowCottageEntrances, MournhollowCottageExits, noActors, MournhollowCottageTriggers),
+    GAOL_SCENE(MournhollowHome, MournhollowHomeEntrances, MournhollowHomeExits, noActors, MournhollowHomeTriggers),
+    GAOL_SCENE(MournhollowProvisioner, MournhollowProvisionerEntrances, MournhollowProvisionerExits, noActors, MournhollowProvisionerTriggers),
+    GAOL_SCENE(MournhollowEastHome, MournhollowEastHomeEntrances, MournhollowEastHomeExits, noActors, MournhollowEastHomeTriggers),
+    GAOL_SCENE(BlackmereWorkshop, workshopEntrances, workshopExits, workshopActors, workshopTriggers),
+    GAOL_SCENE(BlackmereFamilyHome, familyhomeEntrances, familyhomeExits, familyhomeActors, familyhomeTriggers),
+    GAOL_SCENE(BlackmereClerkHome, clerkhomeEntrances, clerkhomeExits, clerkhomeActors, clerkhomeTriggers),
+    GAOL_SCENE(OssuaryGallery, ossuaryGalleryEntrances, ossuaryGalleryExits, noActors, ossuaryGalleryTriggers),
+    GAOL_SCENE(OssuaryVault, ossuaryVaultEntrances, ossuaryVaultExits, noActors, ossuaryVaultTriggers),
+    GAOL_SCENE(GaolArchive, archiveEntrances, archiveExits, noActors, archiveTriggers),
+    GAOL_SCENE(BlackmereHome, homeEntrances, homeExits, homeActors, homeTriggers),
+    GAOL_SCENE(BlackmereDepot, depotEntrances, depotExits, depotActors, depotTriggers),
+    GAOL_SCENE(Blackmere, blackmereEntrances, blackmereExits, blackmereActors, blackmereTriggers),
+    GAOL_SCENE(GaolWard, wardEntrances, wardExits, wardActors, wardTriggers),
+    /* The last answers for the Gaol's intake and for any other. */
+    {0, intakeEntrances, intakeExits, intakeActors, intakeTriggers},
+};
+static const struct GaolScene *Gaol_Scene(void) {
+  const struct GaolScene *scene = sGaolScenes;
+  s32 here = gSaveBlock.sceneId, i;
+  for (i = 0; i < 32; i++, scene++)
+    if ((s32)scene->id == here) break;
+  return scene;
+}
+const struct SceneEntrance *Scene_GetEntrances(void) { return Gaol_Scene()->entrances; }
+const u32 *Scene_GetExits(void) { return Gaol_Scene()->exits; }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return Gaol_Scene()->actors; }
+const struct Trigger *Scene_GetTriggers(void) { return Gaol_Scene()->triggers; }
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
  if(GAOL_IS(VeilrestFamilyHome)&&GameFlag_Get(FLAG_MOURNHOLLOW_REUNITED)&&Actor_GetById(ACTOR_VEILREST_TAM))
@@ -1519,7 +1333,7 @@ s32 Gaol_Initialize(void){
   BlackmereLakeside();
   BlackmereTheftArrival();
  }
- if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();
+ if(GAOL_IS(OssuaryGallery)||GAOL_IS(OssuaryVault))Ossuary_Arrive();
  if(GAOL_IS(GaolArchive)) {
   /* Keep the complete actor sprite inside the viewport at the rear register.
    * The archive layout reserves an empty metatile row above each layer. */

@@ -2551,6 +2551,101 @@
    "name": "FLAG_AQUEDUCT_WHEEL_TRIED",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc8a": {
+   "name": "FLAG_OSSUARY_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc8b": {
+   "name": "FLAG_OSSUARY_SECOND_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc8c": {
+   "name": "FLAG_OSSUARY_THIRD_SEEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc8d": {
+   "name": "FLAG_OSSUARY_FIRST_DOOR",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc8e": {
+   "name": "FLAG_OSSUARY_SECOND_DOOR",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc8f": {
+   "name": "FLAG_OSSUARY_THIRD_DOOR",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc90": {
+   "name": "FLAG_OSSUARY_LOCK_ARCH",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc91": {
+   "name": "FLAG_OSSUARY_LOCK_CIRCLE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc94": {
+   "name": "FLAG_OSSUARY_MARK_DOTS",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc95": {
+   "name": "FLAG_OSSUARY_MARK_SQUARE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc96": {
+   "name": "FLAG_OSSUARY_MARK_ARCH_ONE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc97": {
+   "name": "FLAG_OSSUARY_MARK_CIRCLE_CROSS",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc98": {
+   "name": "FLAG_OSSUARY_MARK_CIRCLE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc99": {
+   "name": "FLAG_OSSUARY_MARK_ARCH_THREE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc9a": {
+   "name": "FLAG_OSSUARY_MARK_LINES",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc9b": {
+   "name": "FLAG_OSSUARY_MARK_STAR",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc9c": {
+   "name": "FLAG_OSSUARY_MARK_HAND",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc9d": {
+   "name": "FLAG_OSSUARY_MARK_BARE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc9e": {
+   "name": "FLAG_OSSUARY_MARK_KEY",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

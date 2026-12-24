@@ -4,7 +4,7 @@ from test_pass295_continuity import section, run_c
 
 
 def test_ring_truth_table_and_full_bag_retry():
-    source = section('gaol.c', 'static s32 OssuaryVigilMarksReady(void)', 'static void OssuarySealedGrave(void)')
+    source = section('ossuary.inc', 'static s32 OssuaryVigilMarksReady(void)', 'static void OssuarySealedGrave(void)')
     names = sorted(set(re.findall(r'(?:FLAG_\w+|MsgWeyardOssuary\w+)', source)))
     run_c('''#include <assert.h>
 #include <string.h>

@@ -59,7 +59,7 @@ def test_interior_furniture_collision_examine_and_return():
     c=(ROOT/'games/tbs/src/scene/gaol.c').read_text();assert 'SCENE_EXIT(6,MournhollowEastHome,1)' in c;assert 'SCENE_EXITS(MournhollowEastHome),SCENE_EXIT(1,Mournhollow,6)' in c
     assert '{6,CONDITION_ALWAYS,552,0,136,FACING_SOUTH' in c
     assert '{TRIGGER_EXIT,6,CONDITION_ALWAYS,6}' in next(l for l in c.splitlines() if l.startswith('static const struct Trigger MournhollowTriggers'))
-    for suffix in ('Entrances','Exits','Triggers'):assert f'if(GAOL_IS(MournhollowEastHome))return MournhollowEastHome{suffix};' in c
+    assert 'GAOL_SCENE(MournhollowEastHome, MournhollowEastHomeEntrances, MournhollowEastHomeExits, noActors, MournhollowEastHomeTriggers)' in c
     assert 'GameFlag_Set' not in c.split('static void MournhollowEastHomeTable(void) {')[1].split('}')[0]
     assert 'PartyInventory' not in c.split('static void MournhollowEastHomeTable(void) {')[1].split('}')[0]
     assert 'EVENT(MournhollowEastHomeTable)' in c

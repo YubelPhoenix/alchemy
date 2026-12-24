@@ -114,6 +114,11 @@ def parse_tables(texts, names, scene_names=()):
             bound.setdefault(table, scene)
         for scene, table in re.findall(r'SceneId_(\w+)\s*\)\s*\{?\s*return\s+(\w+)', t):
             bound.setdefault(table, scene)
+    # gaol.c's one table: GAOL_SCENE(scene, entrances, exits, actors, triggers); its last row, 0, is the intake's.
+    for t in texts.values():
+        for scene, *tables in re.findall(r'GAOL_SCENE\((\w+), (\w+), (\w+), (\w+), (\w+)\)[,;]', t) + [('GaolIntake', *v) for v in re.findall(r'\{0, (intake\w+), (\w+), (\w+), (\w+)\}', t)]:
+            for table in tables:
+                if table not in ('noActors', 'noTriggers', 'noExits'): bound.setdefault(table, scene)
     # Native tables can be compact (including the closing brace on the same line),
     # use a local enum for the cell behavior, or have a conventional table name.
     # Keep explicit getter bindings ahead of a case-insensitive exact-name fallback.

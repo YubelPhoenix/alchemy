@@ -5,7 +5,7 @@ sys.path.insert(0,str(ROOT/'tools/qa/map_graphics'))
 import viewer
 class OssuaryGuardian(unittest.TestCase):
  def test_return_and_reward(self):
-  code=section('gaol.c','static void OssuaryGuardianReturn(void)','/* The two revealed marks are sufficient. Retain compared saves. */')
+  code=section('ossuary.inc','static void OssuaryGuardianReturn(void) {','/* The two revealed marks are sufficient. Retain compared saves. */')
   symbols=sorted(set(re.findall(r'(?:FLAG_\w+|MsgWeyardOssuary\w+)',code)))
   run_c('''#include <assert.h>
 #include <stdint.h>
@@ -38,6 +38,3 @@ for(int p=0;p<2;p++)for(int k=0;k<2;k++)for(int e=0;e<2;e++)for(int r=-1;r<5;r++
 memset(f,0,sizeof(f));fw.mode=ACTOR_SYSTEM_MAP;OssuaryGuardian();assert(!request&&msg==MsgWeyardOssuaryGuardianNeed);OssuaryRegister();assert(f[FLAG_OSSUARY_REGISTER_READ]);OssuaryRegister();assert(msg==MsgWeyardOssuaryRegisterRepeat);f[FLAG_OSSUARY_WEST_READ]=f[FLAG_OSSUARY_EAST_READ]=1;
 choice=1;OssuaryGuardian();assert(!request);choice=0;gSaveBlock.sequenceResult=3;gSaveBlock.special=7;gSaveBlock.battleMusic=8;OssuaryGuardian();assert(request==1&&!fw.encounter&&gSaveBlock.sequenceResult==3&&gSaveBlock.special==7&&gSaveBlock.battleMusic==8&&!f[FLAG_OSSUARY_GUARDIAN_PENDING]);ok=1;OssuaryGuardian();assert(request==2&&fw.encounter==405&&gSaveBlock.sequenceResult==0&&f[FLAG_OSSUARY_GUARDIAN_PENDING]&&after==1&&defeat==1&&type==1);gSaveBlock.entrance=2;gSaveBlock.sequenceResult=3;OssuaryGuardianReturn();full=1;OssuaryGuardian();assert(!adds&&!f[FLAG_OSSUARY_GUARDIAN_REWARD]);full=0;OssuaryGuardian();OssuaryGuardian();assert(adds==1&&attempts==2&&f[FLAG_OSSUARY_GUARDIAN_REWARD]&&msg==MsgWeyardOssuaryGuardianQuiet&&starts==ends);return 0;}
 ''')
- def test_markers_and_existing_exits(self):
-  d=viewer.Project(ROOT).load(221);c=lambda x,y:d['cells'][128*y+x][1:]
-  self.assertEqual(c(6,9),(54,0));self.assertEqual(c(18,11),(53,0));self.assertEqual(c(11,16),(52,0));self.assertEqual(c(6,19),(1,0));self.assertEqual(c(18,12),(0,0));self.assertEqual(c(6,10),(0,0))

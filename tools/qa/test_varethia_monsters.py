@@ -7,7 +7,7 @@ ZONES = re.findall(r'\n    \{(0\}|\n.*?\n    \}),', (SRC / 'overworld/encounter_
 
 
 def test_nereth_meets_only_its_own_monsters():
-    assert 'FORMATION_GAOL_CAPTAIN' in ZONES[131] and len(ZONES) == 138
+    assert 'FORMATION_GAOL_CAPTAIN' in ZONES[131] and len(ZONES) == 139
     for n in (132, 133, 134, 135, 136, 137):
         assert int(re.search(r'\.level = (\d+)', ZONES[n])[1]) >= 28
         groups = re.search(r'\.enemies = \{([^}]*)\}', ZONES[n])[1].split(', ')

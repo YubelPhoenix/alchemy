@@ -899,5 +899,10 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_NERETH_SALT_LICE, FORMATION_NERETH_SALT_LOUSE_LIGHTS, FORMATION_NERETH_LITTLE_DEATHS},
         .weights = {5, 3, 1},
     },
+    // 138: the wrong grave in the Ossuary, asked for by its scene only.
+    {
+        .level = 23,
+        .enemies = {FORMATION_OSSUARY_WAKED},
+    },
 };
 // clang-format on
