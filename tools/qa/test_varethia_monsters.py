@@ -58,7 +58,7 @@ def test_nereth_moves_are_whole():
     first, last = 0x21c, 0x21c + 37
     assert f'ABILITY_VEYRA_MOON_CUT = {first:#x}' in ids and f'ABILITY_VAELEN_MY_CHOSEN_FEW = {last:#x}' in ids
     table = (SRC / 'game/abilities.c').read_text().split('[] = {', 1)[1]
-    assert len(re.findall(r'\n    \{', table)) == last + 1
+    assert len(re.findall(r'\n    \{', table)) == last + 2      # and Undying Grudge, a weapon's (test_nereth_arms.py)
     names = re.findall(r'msgctxt "Msg(?:Below|Salt|High)Move\w+"\nmsgid "(\d+)"\nmsgstr "(.*)"', (SRC.parent / 'text/en.po').read_text())
     assert [int(i) for i, _ in names] == [*range(14666, 14690), *range(14919, 14925), *range(15006, 15014)]
     records = re.findall(r'\n    // ([\w ]+)\. (?:Veyra|Headsman|Horn Raptor|Dusk Wolf|Wyvern|Little Death|Soul Army|Crown Armor|Royal Sentinel|Wrecker|Reefback|Lamp Jelly|Corvus|Salt-Warden|Maelis|Vaelen)\b', table)
