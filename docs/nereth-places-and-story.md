@@ -452,8 +452,8 @@ one person holds ten of an element, and the menu's list holds ten a person. Plan
 
 **Classes (the author, the same day: "We need actual progression like knave to dark knight"; he approved the ladders, and they are in).** They replace the 23 December names. A name has room for 11 letters.
 The sixth rung of a person's own line needs all nine of their own Djinn (level 14) and teaches two Psynergies the fifth does not; the fifth (level 13) needs eight.
-- Isaac: Page, Squire, Knight, Captain, Champion, Paragon. Garet: Brawler, Fighter, Warrior, Gladiator, Berserker, Titan. Ivan: Novice, Mage, Wizard, Sorcerer, Stormlord, Archmage. Mia: Acolyte, Cleric, Priestess, Abbess, Oracle, Saint.
-- Venus and Mars: Knave, Brigand, Mercenary, Blackguard, Dreadknight, Dark Knight; three elements Dragoon, Dragonlord. With Mercury: Guard, Defender, Crusader, Paladin, Holy Knight; three elements Templar, Justicar, Exemplar. With Jupiter: Thief, Rogue, Assassin, Ninja, Shadowblade; three elements Ronin, Samurai, Shogun.
+- Isaac: Page, Squire, Knight, Vanguard, Swordmaster, Earthwarden (Captain, Champion and Paragon were Piers's, Garet's and Mia's in the originals). Garet: Brawler, Fighter, Warrior, Gladiator, Berserker, Titan. Ivan: Novice, Mage, Wizard, Sorcerer, Stormlord, Archmage. Mia: Acolyte, Cleric, Priestess, Abbess, Oracle, Saint.
+- Venus and Mars: Knave, Brigand, Mercenary, Blackguard, Dreadknight, Dark Knight; three elements Dragoon, Dragonlord. With Mercury: Watchman, Defender, Crusader, Paladin, Holy Knight; three elements Templar, Justicar, Exemplar. With Jupiter: Thief, Rogue, Assassin, Ninja, Shadowblade; three elements Ronin, Samurai, Shogun.
 - Mercury and Jupiter: Seer, Diviner, Enchanter, Conjurer, Summoner, Spiritlord; three elements Magus, Archmagus. With Venus: Herbalist, Hermit, Shaman, Druid, Archdruid; three elements Scholar, Sage, Grand Sage. With Mars: Pilgrim, Monk, Exorcist, War Monk, Grandmaster; three elements Bard, Minstrel, Maestro.
 
 **Built, 24 December 2026:** the classes, the four sixth rungs, and the Djinn screens for nine each (test_nine_djinn.py). The battle's own list already turns pages.

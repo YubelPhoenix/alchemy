@@ -105,7 +105,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Captain
+    // Vanguard
     {
         .series = 1,
         .required = {11},
@@ -135,7 +135,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Champion
+    // Swordmaster
     {
         .series = 1,
         .required = {13},
@@ -165,7 +165,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Paragon
+    // Earthwarden
     {
         .series = 1,
         .required = {14},
@@ -750,7 +750,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Guard
+    // Watchman
     {
         .series = 3,
         .required = {5},
@@ -890,7 +890,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // Guard
+    // Watchman
     {
         .series = 3,
         .required = {0, 0, 5},

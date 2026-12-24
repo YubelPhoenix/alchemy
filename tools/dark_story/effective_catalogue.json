@@ -2217,12 +2217,12 @@
     "01861": {
       "context": "message",
       "tsv": "Warden",
-      "effective": "Captain"
+      "effective": "Vanguard"
     },
     "01862": {
       "context": "message",
       "tsv": "Earthlord",
-      "effective": "Champion"
+      "effective": "Swordmaster"
     },
     "01867": {
       "context": "message",
@@ -2302,7 +2302,7 @@
     "01897": {
       "context": "message",
       "tsv": "Riverblade",
-      "effective": "Guard"
+      "effective": "Watchman"
     },
     "01898": {
       "context": "message",
@@ -2327,7 +2327,7 @@
     "01907": {
       "context": "message",
       "tsv": "Steamblade",
-      "effective": "Guard"
+      "effective": "Watchman"
     },
     "01908": {
       "context": "message",
