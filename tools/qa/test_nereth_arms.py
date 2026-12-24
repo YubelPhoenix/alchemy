@@ -8,7 +8,7 @@ def test_unleash_ids_line_up():
     ids = t('include/ability_ids.h'); mine = re.findall(r'  ABILITY_(\w+) = (0x\w+),', ids[ids.index('ABILITY_UNDYING_GRUDGE'):].join(['  ', ''])); n = 0x242+len(mine)
     assert [int(v, 16) for _, v in mine] == list(range(0x242, n)) and f'ABILITY_LAST = ABILITY_{mine[-1][0]}' in ids
     staging = t('src/battle/ability_staging.c'); body = re.sub(r'//.*|/\*.*?\*/', '', staging[staging.rindex('[] = {')+6:staging.rindex('};')]); assert len([x for x in body.split(',') if x.strip()]) == n
-    assert re.findall(r'BATTLE_ANIM_(\w+), // ', staging)[-3:] == ['UNDYING_GRUDGE', 'WEIGHT_OF_GUILT', 'WEIGHT_OF_GUILT']      # Thread of Life borrows Zagan's until Coatlicue is drawn; no item has it yet. Saltmaw's moves borrow theirs
+    assert re.findall(r'BATTLE_ANIM_(\w+), // ', staging)[-4:-1] == ['UNDYING_GRUDGE', 'WEIGHT_OF_GUILT', 'WEIGHT_OF_GUILT']      # Thread of Life borrows Zagan's until Coatlicue is drawn; no item has it yet. Saltmaw's moves borrow theirs
     a = t('src/game/abilities.c'); assert len(re.findall(r'\n    \{', a.split('[] = {', 1)[1])) == n
     names = re.findall(r'msgctxt "Msg(?:Unleash|Saltmaw)(\w+)"\nmsgid "(\d+)"\nmsgstr "(.*)"', t('text/en.po')); names = [x for x in names if int(x[1]) >= 15099]; assert [int(i) for _, i, _ in names] == list(range(15099, 15099+len(mine))) and [x.upper().replace(' ', '_') for _, _, x in names] == [k.replace('SALTMAW_', '') for k, _ in mine]
 def test_called_spirits_clear_the_field():
