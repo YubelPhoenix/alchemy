@@ -58,7 +58,7 @@ people who came through. Sarah comes down after a rumour of a missing girl. Sign
 | **Ash Jenna** | Hollow Lands: nothing. Namaris: her land | She is draining the false sun to force a crack open. Her world is gone and she knows it. She wants to call through once more, and can't bear that nobody will answer. People below are freezing for it. | "I called for them. I kept calling. No one answered" (10897), "No one made me" (10899). She is not made kinder; her fear of being alone shows |
 | **Jezera** | Namaris, Obsidian Expanse (optional duel) | She breaks what Ash Jenna built, because she wants the fire herself and dislikes waste. The people are warm again; she would be insulted to be thanked. | Proud, never kind; keeps her cloak and has no name unless Nythera's reveal was seen |
 
-## 36 places
+## 38 places
 Open ground on the design map, against Varethia: Namaris 109%, Hollow Lands, Obsidian Expanse and Drowned Reach about half each, Zealandia a fifth.
 About 14 are full towns and dungeons, 12 medium, 10 one or two screens. Not more: Nereth should feel dark and lonely between its lights. Roads that lead
 somewhere, far landmarks, hidden chests, Djinn and each land's own monsters fill the space between.
@@ -66,7 +66,7 @@ somewhere, far landmarks, hidden chests, Djinn and each land's own monsters fill
 - **Varethia (9):** Port Veylan, Eldermere, Caer Vareth, Dunrath, Hollow Crown, Sepulcher (in); new: a farm village without sun, a forest dungeon, a refugee camp.
 - **Hollow Lands (5):** Bleakwatch, Silent Threshold, Mirehaven, Salt-Vein Catacombs; new: the Weighhouse.
 - **Zealandia (4):** Deep Berth Harbour, Sunken Lockworks, Shoal-Market, Rift-Scar Trench.
-- **Drowned Reach (5):** Last Quays, Undertow Cisterns, High-Roost, Cascade Grotto; new: the Sealed Infirmary.
+- **Drowned Reach (7):** Last Quays, Undertow Cisterns, High-Roost, Cascade Grotto; new: the Sealed Infirmary, and (the author, 24 December 2026: "only two this place is big", then "ok") the Lower Quays, the flooding town where those who lost the lots live, seen under water and again dry; and Reedhaven, on the long western beach, families who would not put their names in the bowl, who build the boat to Namaris. Their lines are shown to him before they are built. No more than seven.
 - **Namaris (8):** Duskwatch, Cathedral of the Unsetting Flame, Solace-Terrace, Mirror-Foundry; new: a town whose heat was taken, a violet forest, a canyon dungeon,
   a southern port. North, middle and south must look different.
 - **Obsidian Expanse (5):** Cinderpost, Broken Pillar, Ash-Harbor, Warning Galleries; new: the Lava Altar (Atropos).
