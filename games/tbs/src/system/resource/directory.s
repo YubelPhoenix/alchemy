@@ -846,6 +846,13 @@ Resource_DirectoryTable:
 	resource Field_FabSurvey_TilesB, Field_FabSurvey_TilesB
 	resource Field_FabSurvey_TilesC, Field_FabSurvey_TilesC
 	resource Field_FabSurvey_TilesD, Field_FabSurvey_TilesD
+	resource Field_FabDeepberth, Field_FabDeepberth
+	resource Field_FabDeepberth_Palette, Field_FabDeepberth_Palette
+	resource Field_FabDeepberth_TilesA, Field_FabDeepberth_TilesA
+	resource Field_FabDeepberth_TilesB, Field_FabDeepberth_TilesB
+	resource Field_FabDeepberth_TilesC, Field_FabDeepberth_TilesC
+	resource Field_FabDeepberth_TilesD, Field_FabDeepberth_TilesD
+	resource Overlay5E8, Resource_Overlay5E8 @ Zealandia (scene/zealandia.c)
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

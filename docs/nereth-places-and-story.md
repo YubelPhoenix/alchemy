@@ -435,7 +435,7 @@ Lachesis' Rule, Moloch (slows); Clotho's Distaff, Coatlicue (what the blow takes
 
 **Where the Darksword is (23 December 2026).** In the Forbidden Sanctum, not the Hollow Crown: it cut the first way between the worlds. The last page in the Rift's archive sends the party there. The Hollow Crown gets the Sword of Dusk instead.
 
-## Zealandia: story (DRAFT, shown to the author 24 December 2026; not approved, nothing built)
+## Zealandia: story (shown to the author 24 December 2026, who said to go on; nothing built yet)
 **In one line:** a harbour lights lamps every night for a town it thinks is dead. The town is Alderwatch, alive in Weyard. The party may already have eaten there.
 **Why go.** The Weighhouse ledger says Bleakwatch's salt goes to Zealandia; Cale's fair-haired girl was on that boat; Alderwatch's people ask after a two-trunked tree, a river and a sister's house (11260-11315).
 **1. Deep Berth Harbour.** Boats and rafts tied together round a hole in the sea bed's shore where a hill and a town were. Talia, harbour mistress, takes a berth tax; who can't pay is put out to the Shoal-Market. A healer called Mia treats the lock workers: Kegare, doing it properly. Berit, the sister, keeps sweeping a path that stops at the edge.

@@ -1122,6 +1122,9 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 55c	text	games/tbs/src/scene/entry/lower_world
 55c	text	games/tbs/src/scene/lower_world
 55c	text	games/tbs/src/scene/import/lower_world
+5e8	text	games/tbs/src/scene/entry/zealandia
+5e8	text	games/tbs/src/scene/zealandia
+5e8	text	games/tbs/src/scene/import/zealandia
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1197,6 +1200,7 @@ main	rom_tail_02	games/tbs/src/map/fab_aqueduct/map
 main	rom_tail_02	games/tbs/src/map/fab_cistern/map
 main	rom_tail_02	games/tbs/src/map/fab_ossuary/map
 main	rom_tail_02	games/tbs/src/map/fab_survey/map
+main	rom_tail_02	games/tbs/src/map/fab_deepberth/map
 main	rom_tail_02	games/tbs/src/map/fab_laid_table/map
 main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map

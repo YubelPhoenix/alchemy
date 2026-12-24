@@ -358,6 +358,8 @@ gScenes:
 @ Vaelen's hall, seen once from Bleakwatch's road; nobody walks in it.
 	scene LaidTable, 0x55c, 0x11, 2, 0x134
 	scene SaltVein, 0x55c, 0x11, 2, 0x135
+@ Zealandia, on an overlay of its own.
+	scene DeepBerth, 0x5e8, 0x11, 2, 0x13a
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.
