@@ -1741,3 +1741,8 @@ Resource_Overlay55C:
 Resource_Overlay5E8:
 	.incbin "overlays/resource_5e8.lz"
 	.balign 4, 0
+
+	.global Resource_Overlay613
+Resource_Overlay613:
+	.incbin "overlays/resource_613.lz"
+	.balign 4, 0

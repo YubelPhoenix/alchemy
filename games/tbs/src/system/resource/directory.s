@@ -895,6 +895,13 @@ Resource_DirectoryTable:
 	resource LampMothSprites, Monster_LampMothSprites
 	resource SootMothSprites, Monster_SootMothSprites
 	resource NerethTrenchBackdrop, Battle_NerethTrenchBackdrop
+	resource Overlay613, Resource_Overlay613 @ the Drowned Reach (scene/drowned_reach.c)
+	resource Field_FabLastQuays, Field_FabLastQuays
+	resource Field_FabLastQuays_Palette, Field_FabLastQuays_Palette
+	resource Field_FabLastQuays_TilesA, Field_FabLastQuays_TilesA
+	resource Field_FabLastQuays_TilesB, Field_FabLastQuays_TilesB
+	resource Field_FabLastQuays_TilesC, Field_FabLastQuays_TilesC
+	resource Field_FabLastQuays_TilesD, Field_FabLastQuays_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
