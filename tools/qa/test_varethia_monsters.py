@@ -41,11 +41,11 @@ def test_class_names_climb_and_fit():
     rows = re.findall(r'\n    // ([^\n]+)\n    \{\n        \.series = (\d+),\n(?:        \.required = \{([\d, ]+)\},)?', (SRC / 'game/classes.c').read_text())
     names = [n for n, s, q in rows if s != '0'][1:93]
     assert len(names) == 92 and max(map(len, names)) <= 11
-    assert names[:6] == ['Page', 'Squire', 'Knight', 'Vanguard', 'Swordmaster', 'Earthshaker'] and 'Dark Knight' in names
+    assert names[:6] == ['Page', 'Squire', 'Knight', 'Vanguard', 'High Knight', 'Lord Knight'] and 'Dark Knight' in names
     own = {'Knight Captain', 'Captain', 'Admiral', 'Champion', 'Hero', 'Soldier', 'Guard', 'Paragon', 'Angel', 'Scribe', 'Gallant', 'Lord', 'Slayer', 'Magister', 'Magician'}
     assert not own & set(names)                                      # one person's own classes in the originals (the author: Paragon was Mia's)
     top = {n: q for n, s, q in rows}
-    assert [top[n] for n in ('Earthshaker', 'Titan', 'Archmage', 'Saint')] == ['14', '0, 0, 14', '0, 0, 0, 14', '0, 14']   # all nine of their own
+    assert [top[n] for n in ('Lord Knight', 'Warmaster', 'Archmage', 'Saint')] == ['14', '0, 0, 14', '0, 0, 0, 14', '0, 14']   # all nine of their own
 
 
 def test_the_open_ground_has_nereths_own_sky():

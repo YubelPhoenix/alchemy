@@ -2222,7 +2222,7 @@
     "01862": {
       "context": "message",
       "tsv": "Earthlord",
-      "effective": "Swordmaster"
+      "effective": "High Knight"
     },
     "01867": {
       "context": "message",
@@ -2272,7 +2272,7 @@
     "01881": {
       "context": "message",
       "tsv": "Skylord",
-      "effective": "Stormlord"
+      "effective": "Storm Mage"
     },
     "01887": {
       "context": "message",
@@ -2297,7 +2297,7 @@
     "01891": {
       "context": "message",
       "tsv": "Seraph",
-      "effective": "Oracle"
+      "effective": "High Abbess"
     },
     "01897": {
       "context": "message",
@@ -2357,7 +2357,7 @@
     "01919": {
       "context": "message",
       "tsv": "Dawnwarden",
-      "effective": "Exemplar"
+      "effective": "Archtemplar"
     },
     "01927": {
       "context": "message",
@@ -2382,7 +2382,7 @@
     "01931": {
       "context": "message",
       "tsv": "Dunelord",
-      "effective": "Shadowblade"
+      "effective": "Ninja Lord"
     },
     "01937": {
       "context": "message",
@@ -2407,7 +2407,7 @@
     "01941": {
       "context": "message",
       "tsv": "Firestorm",
-      "effective": "Shadowblade"
+      "effective": "Ninja Lord"
     },
     "01947": {
       "context": "message",
@@ -2612,7 +2612,7 @@
     "02041": {
       "context": "message",
       "tsv": "Stormsage",
-      "effective": "Summoner"
+      "effective": "Evoker"
     },
     "02047": {
       "context": "message",
@@ -2647,7 +2647,7 @@
     "02042": {
       "context": "message",
       "tsv": "Skyweaver",
-      "effective": "Spiritlord"
+      "effective": "Summoner"
     },
     "01161": {
       "context": "message",

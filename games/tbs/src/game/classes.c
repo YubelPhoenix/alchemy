@@ -135,7 +135,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Swordmaster
+    // High Knight
     {
         .series = 1,
         .required = {13},
@@ -165,7 +165,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_HP, ABILITY_EFFECT_DRAIN_HALF_HP},
     },
-    // Earthshaker
+    // Lord Knight
     {
         .series = 1,
         .required = {14},
@@ -345,7 +345,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
     },
-    // Titan
+    // Warmaster
     {
         .series = 2,
         .required = {0, 0, 14},
@@ -502,7 +502,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Stormlord
+    // Storm Mage
     {
         .series = 7,
         .required = {0, 0, 0, 13},
@@ -684,7 +684,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
             {.ability = 193, .level = 6},
         },
     },
-    // Oracle
+    // High Abbess
     {
         .series = 6,
         .required = {0, 13},
@@ -1082,7 +1082,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Exemplar
+    // Archtemplar
     {
         .series = 3,
         .required = {4, 5, 4},
@@ -1231,7 +1231,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Shadowblade
+    // Ninja Lord
     {
         .series = 5,
         .required = {7, 0, 0, 7},
@@ -1371,7 +1371,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
     },
-    // Shadowblade
+    // Ninja Lord
     {
         .series = 5,
         .required = {0, 0, 7, 7},
@@ -2634,7 +2634,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Summoner
+    // Evoker
     {
         .series = 10,
         .required = {0, 6, 0, 6},
@@ -2664,7 +2664,7 @@ const struct ClassDefinition gClass_DefinitionTable[] = {
         },
         .weakEffects = {ABILITY_EFFECT_DRAIN_PP, ABILITY_EFFECT_PSY_LEECH},
     },
-    // Spiritlord
+    // Summoner
     {
         .series = 10,
         .required = {0, 7, 0, 7},
