@@ -4608,5 +4608,53 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 10,
     },
+    // Take a Name. Corvus: he writes one down, and that one is easier to hurt.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+    },
+    // One Goes. Corvus: the turn after a name is taken.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 1,
+        .power = 18,
+    },
+    // Kind Letter. Corvus: may blind.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 3,
+    },
+    // Salt and Sea. Corvus: the tide over everyone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .range = 5,
+        .power = 125,
+    },
+    // Long Rake. Salt-Warden.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 13,
+    },
+    // Hold the Wall. Salt-Warden: shields up on their side.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = 3,
+    },
 };
 // clang-format on

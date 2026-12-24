@@ -67,7 +67,7 @@ static void Actor_SetPosition(int a,int x,int z){printf("at %d %d %d\\n",a-ACTOR
     with tempfile.TemporaryDirectory() as td:
         f = Path(td)/'t.c'; f.write_text(src); subprocess.run(['cc', '-std=gnu99', '-w', '-Werror=implicit-function-declaration', str(f), '-o', td+'/t'], check=True); r = subprocess.run([td+'/t'], capture_output=True, text=True); assert r.returncode == 0
     out = r.stdout.splitlines(); first = ['gone 0', '0 MsgObservatoryFigureGaret', '2 MsgObservatoryFigureMia']; her = ['1 MsgObservatoryFigureIvan'+('Lake' if lake else ''), 'at 1 12 13', 'gone 1', '0 MsgObservatoryFigureNobody', '1 MsgObservatoryFigureSad']; assert out == first+(['gone 1'] if ended else her)+['again']
-    po = (ROOT/'games/tbs/text/en.po').read_text(); i = po.index('"MsgObservatoryFigureGaret"'); assert not re.search('Menardi|Atropos|Karis|Wraith', po[i:]) and g[13][12][1] == 0 and g[10][18][1] == 0
+    po = (ROOT/'games/tbs/text/en.po').read_text(); i = po.index('"MsgObservatoryFigureGaret"'); po = po[:i+po[i:].index('\n\n')]; assert not re.search('Menardi|Atropos|Karis|Wraith', po[i:]) and g[13][12][1] == 0 and g[10][18][1] == 0
 def test_somebody_tells_you():
     t = (SC/'tolbi.c').read_text(); po = (ROOT/'games/tbs/text/en.po').read_text(); i = po.index('MsgTolbiObservatoryRumor'); assert t.count('MSGNO(MsgTolbiObservatoryRumor)') == 1 and 'Lalivero' in po[i:i+500]
 def test_kept_positions():

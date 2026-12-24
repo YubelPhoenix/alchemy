@@ -83,7 +83,7 @@ void AshfallWorlds_Enter(void) {
 #define SCENES(first, last) \
   (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
 static int IsBelowScene(s32 scene) {
-  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, MirehavenRooms)) return 1;
+  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, ThresholdStones)) return 1;
   /* Older saves may stand in these towns by way of the surface, from before
    * the ship was kept below: the flag says so, and they leave to Lalivero. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||
@@ -109,6 +109,8 @@ int AshfallWorlds_Music(int scene) {
   if (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) || scene == (s32)&SceneId_HarbourMercy ||
       SCENES(Mirehaven, MirehavenRooms)) return MUS_NERETH_LAMP;
   if (SCENES(NorthroadEldermere, NorthroadEldermereIn06)) return GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY;
+  if (SCENES(Bleakwatch, BleakwatchRooms) && GameFlag_GetFar(FLAG_BLEAK_TOLD)) return MUS_NERETH_BREAD;
+  if (SCENES(SilentThreshold, ThresholdStones)) return MUS_NERETH_SEALS;
   if (SCENES(Bleakwatch, Weighhouse)) return GameFlag_GetFar(FLAG_BLEAK_SAME_HAND) ? MUS_NERETH_LEVY : MUS_NERETH_LAMP;
   if (SCENES(NorthroadCaerVareth, NorthroadCaerVarethIn09) || scene == (s32)&SceneId_NorthroadCaerVarethIn10) return MUS_NERETH_SEALS;
   return 0;

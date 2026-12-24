@@ -2361,6 +2361,56 @@
    "name": "FLAG_MIRE_NAN_TOLD",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc64": {
+   "name": "FLAG_THRESH_EBB",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc65": {
+   "name": "FLAG_THRESH_FLOOD",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc66": {
+   "name": "FLAG_THRESH_FOLLOWED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc67": {
+   "name": "FLAG_THRESH_AWAY",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc68": {
+   "name": "FLAG_THRESH_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc69": {
+   "name": "FLAG_THRESH_PENDING",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc6a": {
+   "name": "FLAG_THRESH_WON",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc6b": {
+   "name": "FLAG_THRESH_CRATE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc6c": {
+   "name": "FLAG_BLEAK_GATHERED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xc6d": {
+   "name": "FLAG_BLEAK_TOLD",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

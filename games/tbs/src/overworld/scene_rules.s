@@ -235,6 +235,8 @@ gArea_NameRules:
 	scene_name Weighhouse, -1, 14811
 	scene_name Mirehaven, -1, 14860
 	scene_name MirehavenRooms, -1, 14860
+	scene_name SilentThreshold, -1, 14927
+	scene_name ThresholdStones, -1, 14927
 	scene_name NorthroadCaerVarethIn10, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877
@@ -504,6 +506,7 @@ gScene_BattleBackgroundRules:
 	@ Golden Sun: Ashfall: the Umbral Rift's own backdrops (graphics/battle_bg/umbral_rift.s).
 	backdrop UmbralRiftBackdrop, UmbralFountain, UmbralMaze, UmbralBeacon, UmbralCrossbone, UmbralNexus, UmbralFractured, UmbralArchive, ForbiddenSanctum
 	backdrop UmbralThroneBackdrop, UmbralThrone
+	backdrop NerethSeaCaveBackdrop, SilentThreshold
 	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop

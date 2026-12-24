@@ -47,11 +47,17 @@ def mirehaven(p):
             if (y, x) in EDGE: continue
             if not p.on[y, x] or y > 28: p.put([(x, y)], ramp(70+46*((x+2*y) % 5 == 0)+70*(y == 26 and x % 3 == 0), *WATER))
     p.lamps((13, 18), (14, 18))
+def threshold(p):
+    for y, x in np.argwhere(p.on):                                                                # two stumps on a green: stones in the sea
+        r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
+        p.out[y, x] = ramp(l, *WATER) if g > r+6 or y > 25 else ramp(l*.92, *STONE)
+    p.lamps((17, 25), (17, 26))
 EDGE = {(y, x) for y in range(26, 32) for x in list(range(0, 2+(y-26)*(y-26)//3))+list(range(30-(y-26)*(y-26)//3, 32))}
 #            sprite number, the original (Lost Age), its light, what is done to it
 ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': (0x130, 480, dict(keep=.6), eldermere), 'CAER_VARETH': (0x132, 481, dict(keep=.3), caer_vareth), 'DUNRATH': (0x133, 455, dict(keep=.35, dim=.74), dunrath),
          'SEPULCHER': (0x134, 444, dict(all_=STONE), sepulcher), 'HARBOUR_MERCY': (0x135, 458, dict(keep=.55), harbour_mercy), 'WAY_UP': (0x136, 444, dict(all_=VIOLET), way_up), 'HOLLOW_CROWN': (0x63, 456, dict(all_=STONE), hollow_crown), 'BLEAKWATCH': (0x137, 486, dict(keep=.1, dim=.86), bleakwatch),
-         'MIREHAVEN': (0x138, 474, dict(keep=.5, dim=.86), mirehaven)}
+         'MIREHAVEN': (0x138, 474, dict(keep=.5, dim=.86), mirehaven),
+         'THRESHOLD': (0x139, 440, dict(), threshold)}
 class Icon:
     def __init__(s, n, light):
         im = Image.open(T/f'spr_{n:03d}.png'); a = np.array(im); s.on = a > 0; s.src = np.array(im.convert('RGB')).astype(int); s.out = np.zeros((32, 32, 3))
@@ -70,7 +76,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); a = ap.parse_args(); pal = Image.open(S/'spr_267.png').getpalette(); made = {}
     for k, (_, n, light, alter) in ICONS.items(): i = Icon(n, light); alter(i); made[k] = i.done(pal)
     if a.png:
-        o = Image.new('RGB', (5*330, 2*380), (58, 80, 78))
+        o = Image.new('RGB', (5*330, 3*380), (58, 80, 78))
         for i, im in enumerate(made.values()): m = Image.fromarray(((np.array(im) > 0)*255).astype(np.uint8)); x, y = i % 5*330, i//5*380; o.paste(im.convert('RGB').resize((320, 320), 0), (x+5, y+5), m.resize((320, 320), 0)); o.paste(im.convert('RGB'), (x+150, y+338), m)
         o.save(a.png)
     if a.write:

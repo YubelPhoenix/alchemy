@@ -44,6 +44,7 @@ Her overworld sprite is always a black silhouette, like `???`; preserve her dist
 Independent demon who deliberately wears Mia's face to deceive and replace her. The approved ??? dialogue also describes her loneliness and desire for companionship. No Tideglass Queen, shared-tide origin, kindness-gated awakening or harbor-child connection. The active optional confrontation is in Lalivero, not Vault (Lalivero_TalkToKegare and Lalivero_SetupKegare in lalivero.c). Preserve its existing trigger, aftermath and Mia identity conflict. Earlier Vault references are historical, not instructions to relocate the encounter.
 
 ### Sarah
+In Nereth (the author, 23 December 2026) her place is Zealandia, not the Hollow Lands: `nereth-places-and-story.md`, "Weyard's own in Nereth", which also holds Ash Jenna, Kegare, Jezera, Heart and `???`.
 A knight searching for a lost family member, following rumors. Current four encounters: Vault, Kalay, Tolbi and Lalivero. Sheba is a meaningful clue; current player-facing text does not confirm the relationship. Do not assert the precise family relationship or that she has found Sheba. The November 24 writer-only notes asserted Sheba as the relative, while later player-facing text restores uncertainty; preserve that distinction and do not resolve any remaining author-only ambiguity without approval.
 
 ### Jezera and Nythera

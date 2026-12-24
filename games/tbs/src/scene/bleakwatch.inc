@@ -8,7 +8,9 @@
 #define BLEAKWATCH_Z 2736
 #define BLEAKWATCH_IS_HERE ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_Bleakwatch)
 #define BLEAK_ROOMS_ARE_HERE ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_BleakwatchRooms)
-enum { BLEAK_RAKER = ACTOR_FIRST_PLACED, BLEAK_RAKER_WOMAN, BLEAK_OLD_RAKER, BLEAK_WARDEN, BLEAK_WARDEN_AFTER };
+enum { BLEAK_RAKER = ACTOR_FIRST_PLACED, BLEAK_RAKER_WOMAN, BLEAK_OLD_RAKER, BLEAK_WARDEN, BLEAK_WARDEN_AFTER, BLEAK_DOOR_CORVUS,
+  BLEAK_CROWD_CORVUS, BLEAK_CROWD_MAUD, BLEAK_CROWD_WEN, BLEAK_CROWD_INNKEEPER, BLEAK_CROWD_SELLER, BLEAK_CROWD_HARROW, BLEAK_CROWD_HARROW_MOTHER };
+enum { BLEAK_READ_ALOUD = 90 };
 enum { BLEAK_CORVUS = ACTOR_FIRST_PLACED, BLEAK_MAUD, BLEAK_WEN, BLEAK_SELLER, BLEAK_INNKEEPER };
 
 static void Mire_GiveLetter(void); /* mirehaven.inc */
@@ -19,7 +21,9 @@ static void Bleak_Say(s32 actor, s32 message) {
 static void Bleak_TalkWen(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_WEN, ACTOR_PARTY_LEADER, 4);
-  if (GameFlag_Get(FLAG_WEIGH_FREED)) {
+  if (GameFlag_Get(FLAG_BLEAK_TOLD)) Bleak_Say(BLEAK_WEN, MsgAfterWen);
+  else if (GameFlag_Get(FLAG_THRESH_AWAY)) Bleak_Say(BLEAK_WEN, MsgWeighWenAway);
+  else if (GameFlag_Get(FLAG_WEIGH_FREED)) {
     Bleak_Say(BLEAK_WEN, MsgWeighWenAsk);
     Stair_Say(ACTOR_PARTY_LEADER, MsgWeighWenIsaac);
     Bleak_Say(BLEAK_WEN, MsgWeighWenTell);
@@ -41,14 +45,22 @@ static void Bleak_TalkWen(void) {
 static void Bleak_TalkMaud(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_MAUD, ACTOR_PARTY_LEADER, 4);
-  Bleak_Say(BLEAK_MAUD, GameFlag_Get(FLAG_WEIGH_FREED) ? MsgWeighMaudAfter : GameFlag_Get(FLAG_BLEAK_KNOWN) ? MsgBleakMaudKnew : MsgBleakMaud);
+  Bleak_Say(BLEAK_MAUD, GameFlag_Get(FLAG_BLEAK_TOLD) ? MsgAfterMaud : GameFlag_Get(FLAG_WEIGH_FREED) ? MsgWeighMaudAfter : GameFlag_Get(FLAG_BLEAK_KNOWN) ? MsgBleakMaudKnew : MsgBleakMaud);
   Event_End();
 }
 /* His daughter's letter, beside what Wen has shown them. */
 static void Bleak_TalkOldRaker(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_OLD_RAKER, ACTOR_PARTY_LEADER, 4);
-  if (GameFlag_Get(FLAG_MIRE_DELIVERED)) Bleak_Say(BLEAK_OLD_RAKER, MsgMireOldAfter);
+  if (GameFlag_Get(FLAG_BLEAK_TOLD)) {
+    if (GameFlag_Get(FLAG_MIRE_DELIVERED)) Bleak_Say(BLEAK_OLD_RAKER, MsgAfterOldNan);
+    else if (!GameFlag_Get(FLAG_MIRE_LETTER)) Bleak_Say(BLEAK_OLD_RAKER, MsgAfterOldNoNan);
+    else {
+      Bleak_Say(BLEAK_OLD_RAKER, MsgAfterOldNew);
+      Stair_Say(ACTOR_PARTY_LEADER, MsgAfterIsaacNew);
+      GameFlag_Set(FLAG_MIRE_DELIVERED);
+    }
+  } else if (GameFlag_Get(FLAG_MIRE_DELIVERED)) Bleak_Say(BLEAK_OLD_RAKER, MsgMireOldAfter);
   else if (GameFlag_Get(FLAG_MIRE_LETTER)) Mire_GiveLetter();
   else if (GameFlag_Get(FLAG_WEIGH_FREED)) Bleak_Say(BLEAK_OLD_RAKER, MsgWeighOldAfter);
   else if (GameFlag_Get(FLAG_BLEAK_SAME_HAND)) Bleak_Say(BLEAK_OLD_RAKER, MsgBleakOldAfter);
@@ -111,23 +123,96 @@ static void Bleak_Gate(void) {
 static void Bleak_TalkSeller(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_SELLER, ACTOR_PARTY_LEADER, 4);
-  Bleak_Say(BLEAK_SELLER, MsgBleakSeller);
+  Bleak_Say(BLEAK_SELLER, GameFlag_Get(FLAG_BLEAK_TOLD) ? MsgAfterSeller : MsgBleakSeller);
   Shop_Run(38, BLEAK_SELLER); /* voyage supplies, as in Port Veylan */
   Event_End();
 }
 static void Bleak_TalkInnkeeper(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_INNKEEPER, ACTOR_PARTY_LEADER, 4);
-  Bleak_Say(BLEAK_INNKEEPER, MsgBleakInnkeeper);
+  Bleak_Say(BLEAK_INNKEEPER, GameFlag_Get(FLAG_BLEAK_TOLD) ? MsgAfterInnkeeper : MsgBleakInnkeeper);
   Inn_CheckIn(INN_MOONLIGHT_VILLAGE, BLEAK_INNKEEPER);
   Event_End();
 }
 
 /* 1 is the road; 2 the hall, 3 Maud's house, 4 the store and 5 the inn, on both maps. */
+/* Everybody in the square, and the letter read out. Corvus's sentence is to go
+ * to every door; from then on he is found at one or another of them. */
+static const s16 sBleakDoors[4][2] = {{136, 376}, {136, 284}, {552, 346}, {440, 252}};
+static void Bleak_SquareTask(void) {
+  if (GameFlag_Get(FLAG_BLEAK_GATHERED) && !gFieldWork->busy && !gFieldWork->raisedTrigger && !GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS))
+    gFieldWork->raisedTrigger = BLEAK_READ_ALOUD;
+}
+static void Bleak_Initialize(void) {
+  if (GameFlag_Get(FLAG_BLEAK_GATHERED)) {
+    Actor_SetPosition(BLEAK_OLD_RAKER, PIXELS(240), PIXELS(318));
+    Actor_SetPosition(BLEAK_RAKER, PIXELS(368), PIXELS(344));
+    Actor_SetPosition(BLEAK_RAKER_WOMAN, PIXELS(388), PIXELS(330));
+    Task_Add(Bleak_SquareTask, TASK_PASS_FRAME);
+  } else if (GameFlag_Get(FLAG_BLEAK_TOLD)) {
+    const s16 *door = sBleakDoors[gPlayTimeFrames >> 12 & 3]; /* about a minute at each */
+    Actor_SetPosition(BLEAK_DOOR_CORVUS, PIXELS(door[0]), PIXELS(door[1]));
+  }
+}
+static void Bleak_ReadAloud(void) {
+  s32 i;
+  Event_Start();
+  for (i = BLEAK_RAKER; i <= BLEAK_RAKER_WOMAN; i++) Actor_FaceDirection(i, FACING_WEST, 0);
+  Bleak_Say(BLEAK_CROWD_INNKEEPER, MsgSquareInnkeeper);
+  Actor_SetSpeed(BLEAK_CROWD_WEN, PIXELS(2), PIXELS(1));
+  Actor_WalkTo(BLEAK_CROWD_WEN, 262, 286);
+  Actor_WaitForMoveById(BLEAK_CROWD_WEN);
+  Actor_FaceActor(BLEAK_CROWD_MAUD, BLEAK_CROWD_WEN, 0);
+  Bleak_Say(BLEAK_CROWD_WEN, MsgSquareWen);
+  Bleak_Say(BLEAK_CROWD_MAUD, MsgSquareMaudHere);
+  Actor_FaceActor(BLEAK_CROWD_MAUD, ACTOR_PARTY_LEADER, 10);
+  Bleak_Say(BLEAK_CROWD_MAUD, MsgSquareMaudRead);
+  Stair_Say(ACTOR_PARTY_LEADER, MsgSquareIsaacLetter);
+  Stair_Say(ACTOR_PARTY_LEADER, MsgSquareIsaacNobody);
+  Bleak_Say(BLEAK_RAKER_WOMAN, MsgSquareRakerWoman);
+  for (i = BLEAK_CROWD_MAUD; i <= BLEAK_CROWD_HARROW_MOTHER; i++) Actor_FaceActor(i, BLEAK_CROWD_CORVUS, 0);
+  for (i = BLEAK_RAKER; i <= BLEAK_OLD_RAKER; i++) Actor_FaceActor(i, BLEAK_CROWD_CORVUS, 0);
+  Event_WaitFrames(40);
+  Bleak_Say(BLEAK_CROWD_CORVUS, MsgSquareCorvusWrote);
+  Bleak_Say(BLEAK_CROWD_SELLER, MsgSquareSeller);
+  Bleak_Say(BLEAK_CROWD_CORVUS, MsgSquareCorvusAsked);
+  Stair_Say(ACTOR_PARTY_LEADER, MsgSquareIsaacNine);
+  if (GameFlag_Get(FLAG_MIRE_LETTER) && !GameFlag_Get(FLAG_MIRE_DELIVERED)) {
+    Actor_FaceActor(BLEAK_OLD_RAKER, ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, BLEAK_OLD_RAKER, 10);
+    Stair_Say(ACTOR_PARTY_LEADER, MsgSquareIsaacNan);
+    Bleak_Say(BLEAK_OLD_RAKER, MsgSquareOldNan);
+    Stair_Say(ACTOR_PARTY_LEADER, MsgSquareIsaacAlive);
+    GameFlag_Set(FLAG_MIRE_DELIVERED);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 10);
+  }
+  Bleak_Say(BLEAK_CROWD_INNKEEPER, MsgSquareInnkeeperEat);
+  Stair_Say(ACTOR_GARET, MsgSquareGaretShip);
+  Bleak_Say(BLEAK_RAKER, MsgSquareRakerWall);
+  Bleak_Say(BLEAK_CROWD_HARROW, MsgSquareHarrowWall);
+  Event_WaitFrames(40);
+  Actor_WalkTo(BLEAK_CROWD_WEN, 292, 316);
+  Actor_WaitForMoveById(BLEAK_CROWD_WEN);
+  Actor_FaceActor(BLEAK_CROWD_WEN, BLEAK_CROWD_CORVUS, 0);
+  Actor_FaceActor(BLEAK_CROWD_CORVUS, BLEAK_CROWD_WEN, 10);
+  Bleak_Say(BLEAK_CROWD_WEN, MsgSquareWenDead);
+  Event_WaitFrames(30);
+  Bleak_Say(BLEAK_CROWD_CORVUS, MsgSquareCorvusSorry);
+  Event_WaitFrames(30);
+  Bleak_Say(BLEAK_CROWD_WEN, MsgSquareWenName);
+  Event_WaitFrames(40);
+  Bleak_Say(BLEAK_CROWD_MAUD, MsgSquareMaudDoors);
+  Event_WaitFrames(30);
+  GameFlag_Clear(FLAG_BLEAK_GATHERED);
+  GameFlag_Clear(FLAG_THRESH_AWAY);
+  GameFlag_Set(FLAG_BLEAK_TOLD);
+  Event_SetExitRequest(7);
+  Event_End();
+}
 #define BLEAK_IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
 static const struct SceneEntrance sBleakEntrances[] = {
     BLEAK_IN(1, 200, 632, FACING_NORTH), BLEAK_IN(2, 424, 250, FACING_SOUTH), BLEAK_IN(3, 120, 282, FACING_SOUTH),
-    BLEAK_IN(4, 536, 346, FACING_SOUTH), BLEAK_IN(5, 120, 378, FACING_SOUTH), BLEAK_IN(6, 288, 120, FACING_SOUTH), {SCENE_TABLE_END},
+    BLEAK_IN(4, 536, 346, FACING_SOUTH), BLEAK_IN(5, 120, 378, FACING_SOUTH), BLEAK_IN(6, 288, 120, FACING_SOUTH), BLEAK_IN(7, 312, 344, FACING_NORTH), {SCENE_TABLE_END},
 };
 static const struct SceneEntrance sBleakRoomEntrances[] = {
     BLEAK_IN(2, 128, 206, FACING_NORTH), BLEAK_IN(3, 336, 146, FACING_NORTH), BLEAK_IN(4, 144, 456, FACING_NORTH),
@@ -137,7 +222,7 @@ static const u32 sBleakExits[] = {
     SCENE_EXITS(Bleakwatch),
     SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_BLEAKWATCH)),
     SCENE_EXIT(2, BleakwatchRooms, 2), SCENE_EXIT(3, BleakwatchRooms, 3), SCENE_EXIT(4, BleakwatchRooms, 4), SCENE_EXIT(5, BleakwatchRooms, 5),
-    SCENE_EXIT(6, Weighhouse, 1),
+    SCENE_EXIT(6, Weighhouse, 1), SCENE_EXIT(7, Bleakwatch, 7),
     SCENE_EXITS_END,
 };
 static const u32 sBleakRoomExits[] = {
@@ -151,11 +236,21 @@ static const struct ActorTemplate sBleakActors[] = {
     MERCY_PERSON(SPRITE_NERETH_OLD_RAKER, 264, 312, FACING_SOUTH),
     {SPRITE_NERETH_SALT_WARDEN, FLAG_BLEAK_KNOWN, MOVEMENT_TYPE_STAND, PIXELS(312), 0, PIXELS(132), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {SPRITE_NERETH_SALT_WARDEN, IF_FLAG_SET(FLAG_WEIGH_FREED), MOVEMENT_TYPE_STAND, PIXELS(312), 0, PIXELS(132), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_NERETH_CORVUS, IF_FLAG_SET(FLAG_BLEAK_TOLD), MOVEMENT_TYPE_STAND, PIXELS(136), 0, PIXELS(376), FACING_NORTH, TALK_FACING_PARTY, 0},
+#define GATHERED(sprite, x, z, facing) \
+  {sprite, IF_FLAG_SET(FLAG_BLEAK_GATHERED), MOVEMENT_TYPE_STAND, PIXELS(x), 0, PIXELS(z), facing, TALK_FACING_PARTY, 0}
+    GATHERED(SPRITE_NERETH_CORVUS, 312, 296, FACING_SOUTH),
+    GATHERED(SPRITE_NERETH_MAUD, 284, 292, FACING_SOUTH),
+    GATHERED(SPRITE_NERETH_WEN, 128, 282, FACING_EAST),
+    GATHERED(SPRITE_NERETH_INNKEEPER, 376, 312, FACING_WEST),
+    GATHERED(SPRITE_NERETH_SALT_SELLER, 352, 296, FACING_SOUTHWEST),
+    GATHERED(SPRITE_NERETH_SALT_WARDEN, 244, 350, FACING_EAST),
+    GATHERED(SPRITE_NERETH_HARROW_MOTHER, 264, 364, FACING_NORTHEAST),
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sBleakRoomActors[] = {
-    MERCY_PERSON(SPRITE_NERETH_CORVUS, 128, 88, FACING_SOUTH),
-    MERCY_PERSON(SPRITE_NERETH_MAUD, 392, 74, FACING_SOUTH),
+    {SPRITE_NERETH_CORVUS, FLAG_THRESH_FOLLOWED, MOVEMENT_TYPE_STAND, PIXELS(128), 0, PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_NERETH_MAUD, FLAG_THRESH_AWAY, MOVEMENT_TYPE_STAND, PIXELS(392), 0, PIXELS(74), FACING_SOUTH, TALK_FACING_PARTY, 0},
     MERCY_PERSON(SPRITE_NERETH_WEN, 424, 104, FACING_WEST),
     MERCY_PERSON(SPRITE_NERETH_SALT_SELLER, 144, 376, FACING_SOUTH),
     MERCY_PERSON(SPRITE_NERETH_INNKEEPER, 424, 392, FACING_SOUTH),
@@ -164,11 +259,17 @@ static const struct ActorTemplate sBleakRoomActors[] = {
 static const struct Trigger sBleakTriggers[] = {
     {TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1}, {TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2}, {TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3},
     {TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4}, {TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5},
-    {TRIGGER_TALK, BLEAK_RAKER, CONDITION_ALWAYS, MSGNO(MsgBleakRaker)},
-    {TRIGGER_TALK, BLEAK_RAKER_WOMAN, CONDITION_ALWAYS, MSGNO(MsgBleakRakerWoman)},
+    {TRIGGER_TALK, BLEAK_RAKER, FLAG_BLEAK_TOLD, MSGNO(MsgBleakRaker)},
+    {TRIGGER_TALK, BLEAK_RAKER, IF_FLAG_SET(FLAG_BLEAK_TOLD), MSGNO(MsgAfterRaker)},
+    {TRIGGER_TALK, BLEAK_RAKER_WOMAN, FLAG_BLEAK_TOLD, MSGNO(MsgBleakRakerWoman)},
+    {TRIGGER_TALK, BLEAK_RAKER_WOMAN, IF_FLAG_SET(FLAG_BLEAK_TOLD), MSGNO(MsgAfterRakerWoman)},
+    {TRIGGER_TALK, BLEAK_DOOR_CORVUS, CONDITION_ALWAYS, MSGNO(MsgAfterCorvus)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), BLEAK_DOOR_CORVUS, CONDITION_ALWAYS, MSGNO(MsgAfterMindCorvus)},
+    {TRIGGER_RAISED, BLEAK_READ_ALOUD, CONDITION_ALWAYS, EVENT(Bleak_ReadAloud)},
     {TRIGGER_TALK, BLEAK_OLD_RAKER, CONDITION_ALWAYS, EVENT(Bleak_TalkOldRaker)},
     {TRIGGER_TALK, BLEAK_WARDEN, CONDITION_ALWAYS, MSGNO(MsgBleakWarden)},
-    {TRIGGER_TALK, BLEAK_WARDEN_AFTER, CONDITION_ALWAYS, MSGNO(MsgBleakWardenAfter)},
+    {TRIGGER_TALK, BLEAK_WARDEN_AFTER, FLAG_BLEAK_TOLD, MSGNO(MsgBleakWardenAfter)},
+    {TRIGGER_TALK, BLEAK_WARDEN_AFTER, IF_FLAG_SET(FLAG_BLEAK_TOLD), MSGNO(MsgAfterWarden)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 50, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgBleakLowHouse))},
     {TRIGGER_STEP, 51, CONDITION_ALWAYS, EVENT(Bleak_Gate)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 52, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgBleakDome))},
@@ -180,9 +281,11 @@ static const struct Trigger sBleakRoomTriggers[] = {
     {TRIGGER_TALK, BLEAK_CORVUS, CONDITION_ALWAYS, EVENT(Bleak_TalkCorvus)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), BLEAK_CORVUS, CONDITION_ALWAYS, EVENT(Bleak_ReadCorvus)},
     {TRIGGER_TALK, BLEAK_MAUD, CONDITION_ALWAYS, EVENT(Bleak_TalkMaud)},
-    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), BLEAK_MAUD, CONDITION_ALWAYS, MSGNO(MsgBleakMindMaud)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), BLEAK_MAUD, FLAG_BLEAK_TOLD, MSGNO(MsgBleakMindMaud)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), BLEAK_MAUD, IF_FLAG_SET(FLAG_BLEAK_TOLD), MSGNO(MsgAfterMindMaud)},
     {TRIGGER_TALK, BLEAK_WEN, CONDITION_ALWAYS, EVENT(Bleak_TalkWen)},
-    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), BLEAK_WEN, CONDITION_ALWAYS, MSGNO(MsgBleakMindWen)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), BLEAK_WEN, FLAG_BLEAK_TOLD, MSGNO(MsgBleakMindWen)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), BLEAK_WEN, IF_FLAG_SET(FLAG_BLEAK_TOLD), MSGNO(MsgAfterMindWen)},
     {TRIGGER_TALK, BLEAK_SELLER, CONDITION_ALWAYS, EVENT(Bleak_TalkSeller)},
     {TRIGGER_TALK, BLEAK_INNKEEPER, CONDITION_ALWAYS, EVENT(Bleak_TalkInnkeeper)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgBleakDesk))},

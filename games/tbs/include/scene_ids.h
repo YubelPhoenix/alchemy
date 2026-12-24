@@ -681,4 +681,6 @@ extern char SceneId_BleakwatchRooms;
 extern char SceneId_Weighhouse;
 extern char SceneId_Mirehaven;
 extern char SceneId_MirehavenRooms;
+extern char SceneId_SilentThreshold;
+extern char SceneId_ThresholdStones;
 #endif

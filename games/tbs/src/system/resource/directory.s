@@ -789,6 +789,22 @@ Resource_DirectoryTable:
 	resource Field_FabMirehavenRooms_TilesB, Field_FabMirehavenRooms_TilesB
 	resource Field_FabMirehavenRooms_TilesC, Field_FabMirehavenRooms_TilesC
 	resource Field_FabMirehavenRooms_TilesD, Field_FabMirehavenRooms_TilesD
+	resource CorvusSprites, Monster_CorvusSprites
+	resource SaltWardenSprites, Monster_SaltWardenSprites
+	resource Field_FabSilentThreshold, Field_FabSilentThreshold
+	resource Field_FabSilentThreshold_Palette, Field_FabSilentThreshold_Palette
+	resource Field_FabSilentThreshold_TilesA, Field_FabSilentThreshold_TilesA
+	resource Field_FabSilentThreshold_TilesB, Field_FabSilentThreshold_TilesB
+	resource Field_FabSilentThreshold_TilesC, Field_FabSilentThreshold_TilesC
+	resource Field_FabSilentThreshold_TilesD, Field_FabSilentThreshold_TilesD
+	resource Field_FabThresholdStones, Field_FabThresholdStones
+	resource Field_FabThresholdStones_Palette, Field_FabThresholdStones_Palette
+	resource Field_FabThresholdStones_TilesA, Field_FabThresholdStones_TilesA
+	resource Field_FabThresholdStones_TilesB, Field_FabThresholdStones_TilesB
+	resource Field_FabThresholdStones_TilesC, Field_FabThresholdStones_TilesC
+	resource Field_FabThresholdStones_TilesD, Field_FabThresholdStones_TilesD
+	resource NerethShoreBackdrop, Battle_NerethShoreBackdrop
+	resource NerethSeaCaveBackdrop, Battle_NerethSeaCaveBackdrop
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

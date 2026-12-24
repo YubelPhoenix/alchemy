@@ -114,6 +114,44 @@ def view(h=112):
     return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
 
 
+def shore():
+    """The sand at the Silent Threshold: the Lost Age's rocky beach at low tide, with the moon out over the stones."""
+    art = np.asarray(Image.open(TLA / 'rocky_beach.png').convert('RGB')).astype(float)
+    h, w = art.shape[:2]
+    rows, cols = np.mgrid[:h, :w]
+    grey = (art * (.3, .59, .11)).sum(-1, keepdims=True)
+    r, g, b = art[..., 0], art[..., 1], art[..., 2]
+    first = lambda m: np.where(m.any(0), m.argmax(0), h)
+    blue = (b > r + 24) & (b > g)
+    out = grey * (.44, .40, .58) + (6, 2, 16)                       # rock and sand by moonlight
+    sand = (r > b + 24) & (rows > 60)
+    out[sand] = (grey * (.50, .44, .56) + (4, 0, 10))[sand]
+    water = (rows >= 46) & ((b > r + 14) | ((b >= r - 4) & (grey[..., 0] > 200)))
+    out[water] = (grey * (.50, .30, .86) + (-14, -16, 10))[water]
+    sky = np.resize(np.asarray(Image.open(TLA / 'dusk_clouds.png').convert('RGB')).astype(float), (h, 256, 3))[:, :w]
+    clouds = sky * (.54, .43, .74) + (0, 0, 8)
+    centre, face, radius = (112, 25), moon(), MOON / 2 - .5
+    away = np.hypot(cols + .5 - centre[0], rows + .5 - centre[1])
+    clouds += np.clip(1 - (away - MOON / 2) / 34, 0, 1)[..., None] ** 2 * (52, 34, 62)
+    for y, x in zip(*np.where(away < radius + .5)):
+        cover = min(1, radius + .5 - away[y, x]) * .88
+        clouds[y, x] = face[y - centre[1] + MOON // 2, x - centre[0] + MOON // 2] * cover + clouds[y, x] * (1 - cover)
+    seen = rows < 46
+    out[seen] = clouds[seen]
+    glint = np.repeat(np.random.default_rng(5).random((h, w))[:, ::5], 5, 1)[:, :w]      # short level strokes, wider toward the sand
+    glint = np.pad(glint, ((0, 0), (0, w - glint.shape[1])), mode='edge')
+    road = water & (abs(cols - centre[0]) < 6 + (rows - 44) * .55) & (rows % 2 == 0) & (glint > .35)
+    out[road] += (72, 58, 60)
+    return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+
+
+def sea_cave():
+    """The cave the tide runs through: the Lost Age's blue cave, green with weed and nearly dark."""
+    art = np.asarray(Image.open(TLA / 'blue_cave.png').convert('RGB')).astype(float)
+    grey = (art * (.3, .59, .11)).sum(-1, keepdims=True)
+    return Image.fromarray(np.clip(grey * (.34, .58, .60) + art * (.10, .06, .22) + (2, 0, 10), 0, 255).astype('uint8'))
+
+
 def store(im, path):
     im = im.quantize(128, method=Image.Quantize.MEDIANCUT, kmeans=4, dither=Image.Dither.NONE)
     colours = (im.getpalette() + [0] * 384)[:384]
@@ -124,6 +162,8 @@ def store(im, path):
 def main():
     store(picture(), OUT)
     store(deck(), OUT.with_name('nereth_deck.png'))
+    store(shore(), OUT.with_name('nereth_shore.png'))
+    store(sea_cave(), OUT.with_name('nereth_sea_cave.png'))
 
 
 if __name__ == '__main__':

@@ -885,5 +885,12 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_NERETH_WRECKERS, FORMATION_NERETH_LAMP_JELLIES, FORMATION_NERETH_WRECKER_LIGHTS, FORMATION_NERETH_REEFBACK},
         .weights = {4, 3, 3, 2},
     },
+    // 136: the Silent Threshold's sea cave: lights that lead people wrong.
+    {
+        .rate = 54,
+        .level = 28,
+        .enemies = {FORMATION_NERETH_LAMP_JELLIES, FORMATION_NERETH_WRECKER_LIGHTS, FORMATION_NERETH_LITTLE_DEATHS},
+        .weights = {4, 4, 2},
+    },
 };
 // clang-format on

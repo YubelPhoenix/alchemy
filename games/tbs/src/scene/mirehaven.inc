@@ -18,7 +18,8 @@ static void Mire_TalkTilly(void) {
     Bleak_Say(MIRE_TILLY, MsgMireTillyNo);
     Stair_Say(ACTOR_PARTY_LEADER, MsgMireIsaacDidnt);
     Bleak_Say(MIRE_TILLY, MsgMireTillyMind);
-  } else if (GameFlag_Get(FLAG_MIRE_TILLY)) Bleak_Say(MIRE_TILLY, MsgMireTillyFloor);
+  } else if (GameFlag_Get(FLAG_MIRE_TILLY) && GameFlag_Get(FLAG_BLEAK_TOLD)) Bleak_Say(MIRE_TILLY, MsgAfterTilly);
+  else if (GameFlag_Get(FLAG_MIRE_TILLY)) Bleak_Say(MIRE_TILLY, MsgMireTillyFloor);
   else {
     Bleak_Say(MIRE_TILLY, MsgMireTillyNine);
     Stair_Say(ACTOR_PARTY_LEADER, MsgMireIsaacRight);
@@ -67,7 +68,7 @@ static void Mire_TalkNan(void) {
     Actor_FaceDirection(MIRE_NAN, FACING_NORTH, 0);
     Event_WaitFrames(90);
     Actor_FaceActor(MIRE_NAN, ACTOR_PARTY_LEADER, 10);
-    Bleak_Say(MIRE_NAN, MsgMireNanHere);
+    Bleak_Say(MIRE_NAN, GameFlag_Get(FLAG_BLEAK_TOLD) ? MsgAfterNanHere : MsgMireNanHere);
     GameFlag_Set(FLAG_MIRE_LETTER);
   }
   Event_End();

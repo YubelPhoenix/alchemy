@@ -25,3 +25,15 @@ Battle_NerethDeckBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_deck.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_deck.bitmap.d7"
 	.balign 4, 0
+@ The sand at the Silent Threshold (nereth_backdrop.py).
+	.global Battle_NerethShoreBackdrop
+Battle_NerethShoreBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_shore.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_shore.bitmap.d7"
+	.balign 4, 0
+@ and its sea cave (nereth_backdrop.py).
+	.global Battle_NerethSeaCaveBackdrop
+Battle_NerethSeaCaveBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_sea_cave.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_sea_cave.bitmap.d7"
+	.balign 4, 0

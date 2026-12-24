@@ -1910,6 +1910,11 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},
     },
+    [FORMATION_CORVUS] = {
+        .memberIds = {ENEMY_ROW_CORVUS, ENEMY_ROW_SALT_WARDEN},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

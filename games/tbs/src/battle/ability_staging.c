@@ -1095,5 +1095,11 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_ONSLAUGHT, // Hull Breaker, as Onslaught
     BATTLE_ANIM_DOUSE | (2 << ANIM_VARIANT_SHIFT), // Black Tide, as Deluge
     BATTLE_ANIM_NUMBING_STING, // Lamp Sting, as Numbing Sting
+    BATTLE_ANIM_WEAKEN | (1 << ANIM_VARIANT_SHIFT), // Take a Name, as Enfeeble
+    ANIM_ID_SEVERE_BLOW | ANIM_BY_ID_RANGE, // One Goes, as Severe Blow
+    BATTLE_ANIM_DELUDE, // Kind Letter, as Delude
+    BATTLE_ANIM_DOUSE | (2 << ANIM_VARIANT_SHIFT), // Salt and Sea, as Deluge
+    BATTLE_ANIM_BONE_CHARGE, // Long Rake, as Bone Charge
+    BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Hold the Wall, as Protect
 };
 // clang-format on

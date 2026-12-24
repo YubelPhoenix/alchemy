@@ -1266,5 +1266,18 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .isSmall = 1,
         .attackAnim = 3,
     },
+    // Enemy id 214: Corvus. The Lost Age dark wizard's animation, with a real face and a lamp (creatures/salt.py).
+    {
+        .animation = 586,
+        .attackAnim = 4,
+        .defeatSound = 1,
+    },
+    // Enemy id 215: Salt-Warden. The Lost Age gladiator's animation, repainted and given a rake-spear (creatures/salt.py).
+    {
+        .animation = 587,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

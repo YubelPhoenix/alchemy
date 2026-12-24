@@ -88,4 +88,6 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_WreckerSprites, 528
 	.2byte ResourceId_ReefbackSprites, 529
 	.2byte ResourceId_LampJellySprites, 530
+	.2byte ResourceId_CorvusSprites, 586
+	.2byte ResourceId_SaltWardenSprites, 587
 	.2byte 0, 0

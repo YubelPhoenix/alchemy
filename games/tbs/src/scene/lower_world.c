@@ -28,6 +28,8 @@
 #include "task.h"
 #include "map_grid_scroll.h"
 #include "ashfall_lower_world.h"
+#include "pushed_stone.h"
+#include "heart_campaign.h"
 #include "ashfall_naval_pilot.h"
 #include "world_map_render_work.h"
 #include "lower_world_light.inc"
@@ -40,6 +42,7 @@
 #include "bleakwatch.inc"
 #include "weighhouse.inc"
 #include "mirehaven.inc"
+#include "threshold.inc"
 
 #ifndef ABS
 #define ABS(v) ((v) < 0 ? -(v) : (v))
@@ -135,6 +138,7 @@ static const struct SceneEntrance sEntrances[] = {
     BACK(LOWER_HARBOUR_MERCY, HARBOUR_MERCY_X, HARBOUR_MERCY_Z + 28),
     BACK(LOWER_BLEAKWATCH, BLEAKWATCH_X, BLEAKWATCH_Z + 28),
     BACK(LOWER_MIREHAVEN, MIREHAVEN_X, MIREHAVEN_Z + 28),
+    BACK(LOWER_THRESHOLD, THRESHOLD_X, THRESHOLD_Z + 28),
     {LOWER_WORLD_RECOVERY_ENTRANCE, CONDITION_ALWAYS, NAVAL_MAIN_LAND_X, 0, NAVAL_MAIN_LAND_Z, FACING_EAST, 0, -1, -1, -1, -1, 0},
 #undef BACK
 #undef BACK_AT
@@ -152,6 +156,7 @@ static const u32 sExits[] = {
     SCENE_EXIT(LOWER_HARBOUR_MERCY + 1, HarbourMercy, 1),
     SCENE_EXIT(LOWER_BLEAKWATCH + 1, Bleakwatch, 1),
     SCENE_EXIT(LOWER_MIREHAVEN + 1, Mirehaven, 1),
+    SCENE_EXIT(LOWER_THRESHOLD + 1, SilentThreshold, 1),
     SCENE_EXITS_END,
 };
 #define PLACE(sprite, x, z, facing)                                            \
@@ -167,13 +172,14 @@ static const struct ActorTemplate sActors[] = {
     PLACE(SPRITE_NERETH_HARBOUR_MERCY, HARBOUR_MERCY_X, HARBOUR_MERCY_Z, FACING_EAST),
     PLACE(SPRITE_NERETH_BLEAKWATCH, BLEAKWATCH_X, BLEAKWATCH_Z, FACING_SOUTH),
     PLACE(SPRITE_NERETH_MIREHAVEN, MIREHAVEN_X, MIREHAVEN_Z, FACING_SOUTH),
+    PLACE(SPRITE_NERETH_THRESHOLD, THRESHOLD_X, THRESHOLD_Z, FACING_SOUTH),
     {SCENE_TABLE_END},
 };
 #define DOOR(place) {TRIGGER_EXIT, STEP_TRIGGER_AREA(ACTOR_FIRST_PLACED + place), CONDITION_ALWAYS, place + 1}
 static const struct Trigger sTriggers[] = {
     DOOR(LOWER_PASSAGE), DOOR(LOWER_PORT_VEYLAN), DOOR(LOWER_ELDERMERE), DOOR(LOWER_CAER_VARETH),
     DOOR(LOWER_DUNRATH), DOOR(LOWER_HOLLOW_CROWN), DOOR(LOWER_SEPULCHER),
-    DOOR(LOWER_HARBOUR_MERCY), DOOR(LOWER_BLEAKWATCH), DOOR(LOWER_MIREHAVEN),
+    DOOR(LOWER_HARBOUR_MERCY), DOOR(LOWER_BLEAKWATCH), DOOR(LOWER_MIREHAVEN), DOOR(LOWER_THRESHOLD),
     {TRIGGERS_END},
 };
 
@@ -206,6 +212,11 @@ s32 LowerWorld_Initialize(void) {
   s32 i;
   if (HARBOUR_MERCY_IS_HERE || BLEAKWATCH_IS_HERE || BLEAK_ROOMS_ARE_HERE || MIREHAVEN_IS_HERE || MIRE_ROOMS_ARE_HERE) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+    if (BLEAKWATCH_IS_HERE) Bleak_Initialize();
+    return 0;
+  }
+  if (THRESHOLD_IS_HERE || THRESHOLD_STONES_ARE_HERE) {
+    Thresh_Initialize();
     return 0;
   }
   if (WEIGHHOUSE_IS_HERE) {
@@ -235,8 +246,8 @@ s32 LowerWorld_Initialize(void) {
   return 0;
 }
 
-const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : BLEAKWATCH_IS_HERE ? sBleakEntrances : BLEAK_ROOMS_ARE_HERE ? sBleakRoomEntrances : WEIGHHOUSE_IS_HERE ? sWeighEntrances : MIREHAVEN_IS_HERE ? sMireEntrances : MIRE_ROOMS_ARE_HERE ? sMireRoomEntrances : sEntrances; }
-const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : BLEAKWATCH_IS_HERE ? sBleakExits : BLEAK_ROOMS_ARE_HERE ? sBleakRoomExits : WEIGHHOUSE_IS_HERE ? sWeighExits : MIREHAVEN_IS_HERE ? sMireExits : MIRE_ROOMS_ARE_HERE ? sMireRoomExits : sExits; }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : BLEAKWATCH_IS_HERE ? sBleakActors : BLEAK_ROOMS_ARE_HERE ? sBleakRoomActors : WEIGHHOUSE_IS_HERE ? sWeighActors : MIREHAVEN_IS_HERE ? sMireActors : MIRE_ROOMS_ARE_HERE ? sMireRoomActors : sActors; }
-const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : BLEAKWATCH_IS_HERE ? sBleakTriggers : BLEAK_ROOMS_ARE_HERE ? sBleakRoomTriggers : WEIGHHOUSE_IS_HERE ? sWeighTriggers : MIREHAVEN_IS_HERE ? sMireTriggers : MIRE_ROOMS_ARE_HERE ? sMireRoomTriggers : sTriggers; }
+const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : BLEAKWATCH_IS_HERE ? sBleakEntrances : BLEAK_ROOMS_ARE_HERE ? sBleakRoomEntrances : WEIGHHOUSE_IS_HERE ? sWeighEntrances : MIREHAVEN_IS_HERE ? sMireEntrances : MIRE_ROOMS_ARE_HERE ? sMireRoomEntrances : THRESHOLD_IS_HERE ? sThreshEntrances : THRESHOLD_STONES_ARE_HERE ? sThreshStonesEntrances : sEntrances; }
+const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : BLEAKWATCH_IS_HERE ? sBleakExits : BLEAK_ROOMS_ARE_HERE ? sBleakRoomExits : WEIGHHOUSE_IS_HERE ? sWeighExits : MIREHAVEN_IS_HERE ? sMireExits : MIRE_ROOMS_ARE_HERE ? sMireRoomExits : THRESHOLD_IS_HERE ? sThreshExits : THRESHOLD_STONES_ARE_HERE ? sThreshStonesExits : sExits; }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : BLEAKWATCH_IS_HERE ? sBleakActors : BLEAK_ROOMS_ARE_HERE ? sBleakRoomActors : WEIGHHOUSE_IS_HERE ? sWeighActors : MIREHAVEN_IS_HERE ? sMireActors : MIRE_ROOMS_ARE_HERE ? sMireRoomActors : THRESHOLD_IS_HERE ? sThreshActors : THRESHOLD_STONES_ARE_HERE ? sThreshStonesActors : sActors; }
+const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : BLEAKWATCH_IS_HERE ? sBleakTriggers : BLEAK_ROOMS_ARE_HERE ? sBleakRoomTriggers : WEIGHHOUSE_IS_HERE ? sWeighTriggers : MIREHAVEN_IS_HERE ? sMireTriggers : MIRE_ROOMS_ARE_HERE ? sMireRoomTriggers : THRESHOLD_IS_HERE ? sThreshTriggers : THRESHOLD_STONES_ARE_HERE ? sThreshStonesTriggers : sTriggers; }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

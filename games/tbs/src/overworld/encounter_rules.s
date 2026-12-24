@@ -220,4 +220,6 @@ gScene_EncounterRules:
 	encounter_rule NorthroadHollowCrownF2, -1, -1, 1, 133
 	encounter_rule NorthroadSepulcherF1, -1, -1, 1, 134
 	encounter_rule NorthroadSepulcherF2, -1, -1, 1, 134
+	@ The Silent Threshold's sea cave.
+	encounter_rule SilentThreshold, -1, -1, 1, 136
 	.2byte -1, -1, 0, 0	@ end

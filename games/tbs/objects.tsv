@@ -1189,6 +1189,8 @@ main	rom_tail_02	games/tbs/src/map/fab_bleakwatch_rooms/map
 main	rom_tail_02	games/tbs/src/map/fab_weighhouse/map
 main	rom_tail_02	games/tbs/src/map/fab_mirehaven/map
 main	rom_tail_02	games/tbs/src/map/fab_mirehaven_rooms/map
+main	rom_tail_02	games/tbs/src/map/fab_silent_threshold/map
+main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map
 main	rom_tail_02	games/tbs/src/battle/formations
 main	rom_tail_02	games/tbs/src/battle/debug_presets

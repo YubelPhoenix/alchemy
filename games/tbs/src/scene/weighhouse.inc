@@ -105,7 +105,8 @@ static void Weigh_ReadLedger(void) {
 static void Weigh_TalkHarrow(void) {
   Event_Start();
   Actor_FaceActor(WEIGH_HARROW, ACTOR_PARTY_LEADER, 4);
-  if (GameFlag_Get(FLAG_WEIGH_OPEN)) Bleak_Say(WEIGH_HARROW, GameFlag_Get(FLAG_WEIGH_FREED) ? MsgWeighHarrowEmpty : MsgWeighHarrowGo);
+  if (GameFlag_Get(FLAG_BLEAK_TOLD)) Bleak_Say(WEIGH_HARROW, MsgAfterHarrow);
+  else if (GameFlag_Get(FLAG_WEIGH_OPEN)) Bleak_Say(WEIGH_HARROW, GameFlag_Get(FLAG_WEIGH_FREED) ? MsgWeighHarrowEmpty : MsgWeighHarrowGo);
   else if (!GameFlag_Get(FLAG_WEIGH_LEDGER)) {
     Bleak_Say(WEIGH_HARROW, MsgWeighHarrow);
     Stair_Say(ACTOR_IVAN, MsgWeighIvanBack);

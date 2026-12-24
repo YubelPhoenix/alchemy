@@ -73,3 +73,13 @@ Monster_ReefbackSprites:
 	.global Monster_LampJellySprites
 Monster_LampJellySprites:
 	.incbin "games/tbs/src/graphics/monster/lamp_jelly.frames.lz"
+
+	.balign 4, 0
+	.global Monster_CorvusSprites
+Monster_CorvusSprites:
+	.incbin "games/tbs/src/graphics/monster/corvus.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SaltWardenSprites
+Monster_SaltWardenSprites:
+	.incbin "games/tbs/src/graphics/monster/salt_warden.frames.lz"

@@ -3940,3 +3940,18 @@
 #define FLAG_MIRE_LETTER 0xc61
 #define FLAG_MIRE_DELIVERED 0xc62
 #define FLAG_MIRE_NAN_TOLD 0xc63
+/// The Silent Threshold: the lower stone is on its plate and the sea is out; the
+/// upper one is, and it is back; the party follows Corvus; he and Maud are away
+/// from Bleakwatch; what was said on the sand is said; the fight is asked for;
+/// won; the crate is empty. Then Bleakwatch is gathered in the square, and has
+/// been told.
+#define FLAG_THRESH_EBB 0xc64
+#define FLAG_THRESH_FLOOD 0xc65
+#define FLAG_THRESH_FOLLOWED 0xc66
+#define FLAG_THRESH_AWAY 0xc67
+#define FLAG_THRESH_MET 0xc68
+#define FLAG_THRESH_PENDING 0xc69
+#define FLAG_THRESH_WON 0xc6a
+#define FLAG_THRESH_CRATE 0xc6b
+#define FLAG_BLEAK_GATHERED 0xc6c
+#define FLAG_BLEAK_TOLD 0xc6d
