@@ -38,6 +38,11 @@ def elder(back):
             elif 150<H_<205 or s<60 and v>150: h[Y,X]=i                                 # the eye, as it was drawn
             elif v<90: h[Y,X]=rc('leather',70)
             else: h[Y,X]=rc('skin',l*.95+14)
+        near=lambda c:int(((VV.pal[1:224]-np.array(c))**2*(.3,.59,.11)).sum(1).argmin())+1                      # the third line of Mia's eye, and no flat black in it (the author, 24 December)
+        for y in range(h.shape[0]):
+            for x in range(1,h.shape[1]-2):
+                c,q=(VV.PH[h[y,x]],VV.PH[h[y,x-1]]) if h[y,x] else ((0,0,255),)*2
+                if h[y,x] and c[2]<70 and h[y,x-1] and q[0]>140 and q[1]>60 and h[y,x+1] and VV.PH[h[y,x+1]][2]>150: h[y,x]=near((0,0,88)); h[y,x+1]=near((144,120,104))
     return h
 def lantern(cx,cy):
     L=np.zeros((64,64),'uint8')                                          # cap, four panes, foot

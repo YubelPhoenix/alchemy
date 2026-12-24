@@ -52,22 +52,22 @@ def whole(b,hb):
         for x in range(x0-3,x1+4):
             if (x<L+d or x>R-d) and is_(top+i,x): b[top+i,x]=0
     return b
-VV.R.update(face=[(112,72,56),(184,128,104),(240,200,160),(252,232,208)],eye=[(32,16,96),(72,48,168),(128,96,224),(232,224,252)],line=[(8,8,8),(32,20,32),(80,56,64),(160,130,130)])
-INKS={'d':('face',100),'s':('face',165),'c':('face',215),'f':('face',248),'l':('line',95),'L':('line',30),'E':('eye',110),'e':('eye',185),'W':('eye',252),'m':('face',120)}
+VV.R.update(face=[(112,72,56),(184,128,104),(240,200,160),(252,232,208)],third=[(24,24,24),(96,96,96),(144,136,136),(208,200,192)],glow=[(56,0,88),(112,48,176),(176,88,248),(232,208,255)],eye=[(32,16,96),(72,48,168),(128,96,224),(232,224,252)],line=[(8,8,8),(32,20,32),(80,56,64),(160,130,130)])
+INKS={'d':('face',100),'s':('face',165),'c':('face',215),'f':('face',248),'l':('line',95),'L':('line',30),'E':('glow',90),'e':('eye',185),'W':('eye',252),'m':('face',120),'D':('eye',30),'h':('third',112),'i':('third',150),'B':('glow',150),'P':('glow',225)}
 # her face: the original's was two black bars on grey. No lid over the eyes (the author, 24 December): the pupil and its colour beside it, white under; a chin, and no mouth (the same day)
-NEAR='''.ccsfccs
-sLEcfLEs
-sLEcfLEc
-sLWcfLWs
-.cccfccs
+NEAR='''.cshfcsh
+sEDhfEDh
+sBDhfBDh
+sPDifPDi
+.cWcfcWs
 .sccccs.
 ..sccs..
 '''
-LOW='''ccsfccs
-LEcfLEs
-LecfLec
-LWcfLWs
-cccfccs
+LOW='''cshfcsh
+EDhfEDh
+BDhfBDh
+PDifPDi
+cWcfcWs
 sccccs.
 .sccs..
 '''

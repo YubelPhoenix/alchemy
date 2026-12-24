@@ -9,8 +9,13 @@ SHEET = ROOT / 'games/tbs/src/graphics/monster/purple_beast.png'
 def test_heart_strike_only():
     with Image.open(SHEET) as sheet:
         assert sheet.mode == 'P' and sheet.size == (64, 896)
-        other = sheet.crop((0, 0, 64, 256)).tobytes() + sheet.crop((0, 384, 64, 640)).tobytes()
-        assert hashlib.sha256(other).hexdigest() == '2fdeb7595e185d6e81cee201ad75680f94c5694de70901d4ae46968c82f6f83d'
+        # 24 December: the author had the struck pose (8, 9) redone; every other frame is as it was
+        with Image.open(ROOT / 'assets/heart/battle_first_struck.png') as first:
+            old = first.crop((0, 0, 64, 256)).tobytes() + first.crop((0, 384, 64, 640)).tobytes()
+            assert hashlib.sha256(old).hexdigest() == '2fdeb7595e185d6e81cee201ad75680f94c5694de70901d4ae46968c82f6f83d'
+            for n in range(14):
+                same = sheet.crop((0, n * 64, 64, n * 64 + 64)).tobytes() == first.crop((0, n * 64, 64, n * 64 + 64)).tobytes()
+                assert same == (n not in (8, 9)), n
         assert hashlib.sha256(bytes(sheet.getpalette())).hexdigest() == '56365008e21ae788a5c9462fd31eb21c9841e96e756b3d94e8113155853de169'
         strike = sheet.crop((0, 256, 64, 320))
         assert strike.getbbox() == (7, 14, 58, 64)

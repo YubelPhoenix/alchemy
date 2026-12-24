@@ -146,8 +146,9 @@ SALTY = ramp([(48, 48, 64), (88, 88, 112), (136, 136, 152), (184, 184, 192), (21
 WRITES, DOWN = 'frame 3 70, frame 0 24, frame 3 90, frame 0 14, loop', 'frame 0 50, frame 3 120, loop'
 def write():
     from nereth_people import MOVES
+    import rich                                                             # the figures above were flat beside the originals (the author, 24 December)
     d, im = ROOT/'games/tbs/src/graphics/sprite', picture(a(120))
-    for n, sheet in ((590, maelis()), (591, vaelen()), (592, cale())):
+    for n, sheet in ((590, rich.still(rich.maelis(), (112, 56, 200))), (591, rich.still(rich.vaelen(), (56, 80, 232))), (592, rich.cale())):
         o = Image.fromarray(sheet.reshape(-1, 32).astype('uint8'), 'P'); o.putpalette(im.getpalette()); o.save(d/f'spr_{n}.png')
         (d/f'spr_{n}.tsv').write_text(''.join(f'anim\t{m}\n' for m in [*MOVES, WRITES, DOWN, *[MOVES[0]]*4]))
 if __name__ == '__main__': write() if sys.argv[1:] == ['write'] else show([maelis(), vaelen()], sys.argv[1])

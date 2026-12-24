@@ -23,18 +23,20 @@ o234234324321o
 o2342342b2432o
 1232b23bc3431o
 '''
-EYES='''o232cccccbb21o
-o232ccELcbE21o
-o232cceLcbe21o
-o232ccWLccb21o
+# The eye is Mia's, pixel for pixel in its tones (the author, 24 December: ours lacked what hers have): the dark half is a deep shade of the eye's own
+# colour, never black; the light half goes from middling to bright to pale to white; a glint over it, a third line of soft grey beside the dark one, and the far eye fades downward.
+EYES='''o232bbWhcbb21o
+o232cbEDhcD21o
+o232cbBDhcx21o
+o232ccPDicy21o
 '''                                      # as the originals draw them (sword_girl, Menardi, Jenna): one upright line, its colour and white beside it, the far eye a line at the edge; three tall, with no lid over it (the author, 24 December: a lid made them look too long); no mouth
 # never shut: in Golden Sun nobody closes their eyes when they are struck (the author, 24 December)
-JAW='''o232cccccb221o
+JAW='''o232ccWPccb21o
 .o232cccb.21o.
 .o22..bb...2o.
 ..o2..bb..2o..
 '''
-JAWS='''1232cccccb3241
+JAWS='''1232ccWPccb241
 12322cccb.2231
 .232..bb...31.
 .13...bb...21.
@@ -67,8 +69,8 @@ FALL='''....11.21o....
 ..1..31.2..1..
 .....2........
 '''
-RAMP={'o':('silver',45),'1':('silver',88),'2':('silver',135),'3':('silver',190),'4':('silver',250),'a':('skin',95),'b':('skin',165),'c':('skin',225),'L':('lash',30),'W':('lash',255),'l':('lid',90),'E':('iris',105),'e':('iris',190)}
-VV.R.update(lid=[(56,32,24),(112,72,56),(152,104,80),(200,152,120)]); VV.R.update(lash=[(8,8,8),(56,40,48),(160,152,168),(255,255,255)],iris=[(24,16,56),(72,48,136),(136,112,208),(208,200,248)])
+RAMP={'o':('silver',45),'1':('silver',88),'2':('silver',135),'3':('silver',190),'4':('silver',250),'a':('skin',95),'b':('skin',165),'c':('skin',225),'L':('lash',30),'W':('lash',255),'l':('lid',90),'E':('iris',95),'B':('iris',175),'P':('iris',225),'D':('iris',22),'h':('third',112),'i':('third',150),'x':('iris',60),'y':('skin',110),'e':('iris',190)}
+VV.R.update(third=[(24,24,24),(96,96,96),(144,136,136),(208,200,192)]); VV.R.update(lid=[(56,32,24),(112,72,56),(152,104,80),(200,152,120)]); VV.R.update(lash=[(8,8,8),(56,40,48),(160,152,168),(255,255,255)],iris=[(56,0,88),(112,48,176),(176,88,248),(232,208,255)])
 GOLDEN={'o':52,'1':52,'2':59,'3':102,'4':144}                                          # the Archon's hair, in the colours of its own long strands
 def draw(t,x0,y0,gold=False):
     a=np.zeros((64,64),'uint8')

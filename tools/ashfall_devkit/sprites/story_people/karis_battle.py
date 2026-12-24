@@ -18,7 +18,7 @@ def build():
         roll = ((X-(nx-(2.5 if yaw < 90 else -1)))/10.5)**2+((Y-(ny-1))/4.6)**2 < 1; rim = roll & ~(((X-(nx-(2.5 if yaw < 90 else -1)))/9.2)**2+((Y-(ny-.6))/3.6)**2 < 1); rng = np.random.default_rng(f)
         fold = roll & ~keep; o[fold] = rng.choice(tex, fold.sum()); o[rim & ~keep & (Y < ny)] = near((72, 72, 72)); o[rim & ~keep & (Y >= ny)] = near((8, 8, 8))
         K = {**{str(k): near(c) for k, c in enumerate(RAMP)}, 'R': near((248, 104, 160)), 'r': near((168, 48, 96)), 'S': near((248, 224, 184)), 's': near((232, 184, 136)), 'm': near((184, 120, 88)), 'k': near((24, 24, 24)), 'd': near((56, 0, 56)),
-             'v': near((112, 56, 176)), 'V': near((168, 64, 224)), 'w': near((248, 248, 248)), 'L': near((184, 96, 88)), 'g': near((248, 216, 0))}
+             'v': near((112, 56, 176)), 'V': near((168, 64, 224)), 'w': near((248, 248, 248)), 'L': near((184, 96, 88)), 'g': near((248, 216, 0)), 'E': near((112, 56, 176)), 'B': near((176, 88, 248)), 'P': near((224, 176, 248)), 'D': near((56, 0, 88)), 'h': near((112, 112, 112)), 'i': near((152, 144, 136)), 'x': near((96, 64, 96)), 'j': near((184, 120, 88))}
         if eyes:
             for r, row in enumerate(HEAD):
                 for i, ch in enumerate(row):
@@ -32,10 +32,11 @@ def build():
     for k, v in SAME.items(): out[k] = out[v]
     return out, pal
 EYE = {}
-# Her head by hand, turned to our right as the party's are drawn: her eye an upright line, its iris in the same column, white beside it and nothing
-# over it, open in every pose (the author, 24 December), and the far eye a sliver at the edge of the face. 0 to 5 the green of her hair, R r her band, S m s skin, k d v V the eye, w white, g her earring.
+# Her head by hand, turned to our right as the party's are drawn. Her eye is made as Mia's is (the author, 24 December), in three upright lines: the
+# colour, from middling to bright to pale; its dark half, a deep violet and not black; and a soft grey. A glint over it, white under, no lid, open in
+# every pose; the far eye at the edge of the face. 0 to 5 the green of her hair, R r her band, S m s skin, g her earring.
 HEAD = ('.......1221........', '....12233432.1.....', '...12343rR234432...', '..123431rR23454431.', '..13431.123455544321', '.12431.0123455544331', '.12431.0122344544332', '.12431.01122343S4332',
-        '.12321.0112mSSSSSS31', '.12321..1msSwVSSSkS', '..1231..0msSwvSSSd.', '..1220..0gmSSdSSSS.', '..0121...0msSSSSSS.', '...011....0msSSLs..', '....01.....0mss....', '.....0.....0ms.....')
+        '.12321.0112mswhSSs31', '.12321..1msSEDhSSDs', '..1231..0msSBDhSSx.', '..1220..0gmSPDiSSj.', '..0121...0msSwPSSs.', '...011....0msSSss..', '....01.....0mss....', '.....0.....0ms.....')
 BACK = ('.....1221.......', '...12233221.....', '..1233RR344321..', '.12343rR3445431.', '.123431223445431', '.1234432123444321', '.1234432123344321', '.1234432112334321', '..123432112333321', '..12343211223321.',
         '..12343210122321.', '...1234321012210.', '...1233210.0110..', '....123210..0....', '....12210........', '.....010.........')
 RAMP = [(0, 80, 72), (24, 120, 88), (56, 168, 104), (112, 192, 88), (168, 224, 104), (224, 248, 152)]

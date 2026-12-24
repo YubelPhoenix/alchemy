@@ -64,5 +64,5 @@ FRONT = ('......33......', '.....rR43.....', '....2344432...', '...234455432..',
          '.123WDSSDSs210', '.123WESSESs210', '.12mSSSSSSs210', '..12mSSSSs210.', '..12.mSSm.210.', '..01......10..')
 CLOSED = ('.123SSSSSSs210', '.123LLSSLLs210')
 if __name__ == '__main__':
-    K = karis(); show([K, frames(('tbs', 559)), frames(('tbs', 42))], '/tmp/play/y.png', (0, 1, 2, 3, 6, 7, 8))
+    import rich; K = rich.cloaked(karis()); show([K, frames(('tbs', 559)), frames(('tbs', 42))], '/tmp/play/y.png', (0, 1, 2, 3, 6, 7, 8))
     if sys.argv[1:] == ['write']: im = Image.fromarray(K.reshape(-1, 32).astype('uint8'), 'P'); im.putpalette(picture(('tbs', 559)).getpalette()); im.save(ROOT/'games/tbs/src/graphics/sprite/spr_596.png')

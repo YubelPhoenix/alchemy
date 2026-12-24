@@ -11,7 +11,7 @@ import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
 from hm import picture, a, frames, near, ROOT, FRAMES, top
-import hw3, wr, at, veyra, sacks
+import hw3, wr, at, veyra, sacks, rich
 OUT = ROOT/'games/tbs/src/graphics/sprite'
 MOVES = ['frame 0 6, hold', 'frame 0 110, frame 3 6, frame 0 60, frame 3 5, frame 0 6, frame 3 5, frame 0 90, loop',
          'frame 30 8, frame 15 8, frame 18 8, frame 21 8, frame 24 8, frame 27 8, loop', 'frame 6 16, play 1',
@@ -56,5 +56,5 @@ def save(n, px, moves=None):
     (OUT/f'spr_{n}.tsv').write_text(''.join(f'anim\t{m}\n' for m in moves) if moves else ''.join(f'anim\t{m}\n' for m in MOVES+[HER_WALK if n in (490, 560) else MOVES[0]]+[MOVES[0]]*5))
 
 if __name__ == '__main__':
-    h, w = hw3.heart(), tucked(hw3.who(), True)
-    save(558, tucked(np.concatenate([h, left_sides(h)]), False)); save(559, wr.wraith()); save(560, w); save(561, at.atropos()); save(562, veyra.veyra()); save(563, sacks.sacks(), ['frame 0 6, hold']+['frame 0 90, loop']*10); save(490, (w > 0).astype('uint8'))
+    h, w = rich.heart_(), rich.one_head(rich.who_(), (224, 16, 40))                                       # from the originals' own shading (the author, 24 December: the drawn ones looked flat)
+    save(558, np.concatenate([h, rich.left_sides()])); save(559, rich.cloaked(wr.wraith())); save(560, w); save(561, at.atropos()); save(562, veyra.veyra()); save(563, sacks.sacks(), ['frame 0 6, hold']+['frame 0 90, loop']*10); save(490, (w > 0).astype('uint8'))
