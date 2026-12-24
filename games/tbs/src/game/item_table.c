@@ -328,7 +328,7 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
     },
     // ?
     {0},
-    // Darksword (Ashfall), found in Nereth
+    // Moon Sword (Ashfall), found in Nereth
     {
         .price = 22000,
         .type = ITEM_TYPE_WEAPON,
@@ -427,7 +427,7 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = 211,
         .element = ELEMENT_NONE,
     },
-    // Themis' Axe (Ashfall), found in Nereth
+    // Weigher's Axe (Ashfall), found in Nereth
     {
         .price = 20000,
         .type = ITEM_TYPE_WEAPON,
@@ -530,8 +530,18 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = 212,
         .element = ELEMENT_NONE,
     },
-    // ?
-    {0},
+    // Ferryman's Mace (Ashfall), found in Nereth
+    {
+        .price = 21000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x1b,
+        .icon = 38,
+        .primaryBonus = 156,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_LAST_FARE,
+        .element = ELEMENT_NONE,
+    },
     // ?
     {0},
     // ?

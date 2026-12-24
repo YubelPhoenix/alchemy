@@ -27,7 +27,7 @@ def test_a_pushed_crate_meets_the_same_walls_as_the_party():
 
 def test_all_floor_is_reached_but_the_prize():
     left = {(int(x), int(z)) for st in STATES for z, x in np.argwhere(L.layers(st) == 0)} - TROD
-    assert L.PRIZE in left and all(x > 31 and z < 13 or x > 33 and 28 < z < 33 for x, z in left)    # Dresk's store, and the cage
+    assert L.PRIZE not in TROD and (36, 11) in left and all(x > 31 and z < 13 or x > 33 and 28 < z < 33 for x, z in left)    # Dresk's store, and the cage
 
 
 def test_what_stands_on_a_floor_is_solid():
@@ -48,7 +48,7 @@ def test_dresks_bars_shut_both_places_and_his_wheel_opens_both():
     from scipy.ndimage import label
     for st in STATES:
         shut, opened = (label(L.layers(st, o) == 0)[0] for o in (False, True))
-        assert shut[10, 36] != shut[8, 28] and opened[10, 36] == opened[8, 28] and shut[31, 38] != shut[35, 38] and opened[31, 38] == opened[35, 38]
+        assert shut[11, 36] != shut[8, 28] and opened[11, 36] == opened[8, 28] and shut[31, 38] != shut[35, 38] and opened[31, 38] == opened[35, 38]
     assert L.layers((1, 1, 1))[L.DRILL_WHEEL[1] + 1, L.DRILL_WHEEL[0] + 1] == 50
 
 

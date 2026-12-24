@@ -27,13 +27,14 @@ enum ItemId {
   ITEM_KUSANAGI = 0x1a,
   ITEM_BANDITS_SWORD = 0x1b,
   ITEM_TISIPHONE_EDGE = 0x1c,
-  ITEM_DARKSWORD = 0x1e, ///< Ashfall: found in Nereth
+  ITEM_MOON_SWORD = 0x1e, ///< Ashfall: found in Nereth
   ITEM_VULCAN_AXE = 0x24,
   ITEM_BURNING_AXE = 0x25,
   ITEM_DEMON_AXE = 0x26,
-  ITEM_THEMIS_AXE = 0x27, ///< Ashfall: found in Nereth
+  ITEM_WEIGHERS_AXE = 0x27, ///< Ashfall: found in Nereth
   ITEM_BLESSED_MACE = 0x31,
   ITEM_WICKED_MACE = 0x32,
+  ITEM_FERRYMANS_MACE = 0x33, ///< Ashfall: found in Nereth
   ITEM_ANGELIC_ANKH = 0x3d,
   ITEM_CRYSTAL_ROD = 0x3f,
   ITEM_ZODIAC_WAND = 0x40,

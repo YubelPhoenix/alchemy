@@ -105,12 +105,3 @@ def faced(ps, idle=((0, 2, 4), (1, 3, 5)), up=(), share=.8):
         best = max(range(0, 360, 5), key=lambda r: np.hypot(*wide(r))*(1 if (wide(r)[1] < 0) != (i in up) else -1) if abs(wide(r)[1]) > .15 else (1 if (wide(r)[0] < 0) != (i in up) else -1)*abs(wide(r)[0]))
         w = abs(np.sin(np.radians(best-p[4]))); d = (best-p[4]+180) % 360-180; d = d if abs(d) <= 90 else d-180*np.sign(d); p[4] = best-d*(1-share)
     return [tuple(p) for p in ps]
-def moonlit(h, s, v):
-    """the Darksword's red to the violet of Nereth's moon, paler where it is brighter"""
-    return (.74, min(1, s)*(.86-.72*max(0, v-.42)/.58), min(1, .2+v*.95)) if h < .12 or h > .88 else (.68, s*.6, min(1, .18+v*1.1))
-if __name__ == '__main__':           # hold.py darksword MODEL.dae TEXTURE.png: Isaac's (sprite 595) and Garet's (601); Mia's is mia.py's
-    assert sys.argv[1] == 'darksword'; P, T = load(sys.argv[2]); P = turn(P, -90, 0, 0)*[.78, 1, 1]; tex = recolour(Image.open(sys.argv[3]), moonlit)
-    for n, w, b, sc in ((595, 320, 300, 4.6), (601, 329, 301, 4.9)):
-        W, pal = frames(w); B = frames(b)[0][pairs(w, b)]; ps = poses(w, b, 'sword', sc)
-        if n == 601: q = list(ps[18]); q[0] = float(np.median(np.nonzero(W[19])[1])); q[2] = -q[2]; ps[19] = tuple(q)          # kneeling, seen from behind: the mirror of the front
-        a = np.array([held(P, T, tex, p, x, y, pal, 'sword', 1.04) for p, x, y in zip(faced(ps), W, B)]); im = Image.fromarray(a.astype('uint8').reshape(-1, 64), 'P'); im.putpalette(pal); im.save(S/f'spr_{n}.png')

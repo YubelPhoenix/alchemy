@@ -206,7 +206,7 @@ def iron(h, l, s):
 def steel(h, l, s): return (.6, l * .8, .1) if s < .2 or l > .6 else (.60, l * .4, .16)
 
 
-PRIZE = (36, 10)                                                      # the Thanatos Mace, in Dresk's store: seen from the first room, through the bars, and open once the drill is drowned
+PRIZE = (36, 10)                                                      # the Ferryman's Mace, in Dresk's store: seen from the first room, through the bars, and open once the drill is drowned
 LAMPS = ((20, 10), (30, 6), (36, 12), (9, 17), (18, 21), (42, 23), (26, 19), (35, 25), (11, 33), (26, 31), (36, 31), (41, 30), (17, 39), (29, 40), (45, 39), (9, 47), (31, 47), (31, 57), (17, 58), (34, 48))
 def lamps(im):
     from weighhouse import Room, alone, piece as bit
@@ -242,7 +242,7 @@ def layers(states, opened=False):
     for n, w in enumerate([w for pair in WHEELS for w in pair]): ev[w[1] + 1, w[0] + 1] = 40 + n
     ev[5, 19] = 0; ev[33, 38], ev[33, 35], ev[33, 40] = 47, 48, 49                                      # what Elin is spoken to through
     if opened: ev[33, 37:40] = 0
-    ev[DRILL_WHEEL[1] + 1, DRILL_WHEEL[0] + 1] = 50
+    ev[DRILL_WHEEL[1] + 1, DRILL_WHEEL[0] + 1] = 50; ev[PRIZE[1], PRIZE[0]] = 100    # the chest
     return ev
 
 
@@ -312,6 +312,12 @@ def walls_for_crates():
     f.write_text(head + '\n' + ''.join(' '.join(':'.join(c) for c in r) + '\n' for r in g))
 
 
+def chest():
+    """The game's own chest, where the mace is."""
+    from tla_import import ROOT
+    f = ROOT / 'games/tbs/src/map/fab_lockworks/map.s'; f.write_text(f.read_text().replace('\ttreasure_spots_end', f'\ttreasure_spot {PRIZE[0]}, {PRIZE[1]}, 100\n\ttreasure_spots_end', 1))
+
+
 def crate_sprite():
     """The game's own crate at half its size, in the colours of the crates that stand about here (spr_318)."""
     from tla_import import ROOT
@@ -345,5 +351,5 @@ if __name__ == '__main__':
         compose((1, 1, 1)); barge_sprite()
         im[(im[..., :3] == 0).all(-1)] = 0; low = D.fewer(im, 1015, keep=set()) if args.most else im
         c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, np.zeros_like(low))
-        for z, x in np.argwhere((ev >= 40) & (ev < 255)): c.shape[z][x] = (0, 16, 0, 0)
-        print(pack(c, 'fab_lockworks', 'Field_FabLockworks', 'Our own locks, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/lockworks.py', (D.Mixed, D.source(91)), anims='games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz', split=True)); walls_for_crates(); crate_sprite()
+        for z, x in np.argwhere((ev >= 40) & (ev < 100)): c.shape[z][x] = (0, 16, 0, 0)
+        print(pack(c, 'fab_lockworks', 'Field_FabLockworks', 'Our own locks, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/lockworks.py', (D.Mixed, D.source(91)), anims='games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz', split=True)); walls_for_crates(); crate_sprite(); chest()

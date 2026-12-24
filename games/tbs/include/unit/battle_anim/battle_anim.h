@@ -228,7 +228,8 @@ enum BattleAnimId {
   BATTLE_ANIM_VENGEANCE = 424,
   BATTLE_ANIM_UNDYING_GRUDGE = 425, ///< Ashfall: Megaera's blade calls her
   BATTLE_ANIM_WEIGHT_OF_GUILT = 426, ///< Ashfall: called_spirits.c
-  BATTLE_ANIM_COUNT = 427 ///< one more than the last kind
+  BATTLE_ANIM_LAST_FARE = 427, ///< Ashfall: called_spirits.c
+  BATTLE_ANIM_COUNT = 428 ///< one more than the last kind
 };
 
 /// An animation's variant: the strength of the ability that plays it, from bits
@@ -389,6 +390,7 @@ void BattleAnim_RunDew(struct BattleAnimArgs *args);
 void BattleAnim_RunDjinnBeams(struct BattleAnimArgs *args, s32 element);
 void BattleAnim_RunUndyingGrudge(struct BattleAnimArgs *args);
 void BattleAnim_RunWeightOfGuilt(struct BattleAnimArgs *args);
+void BattleAnim_RunLastFare(struct BattleAnimArgs *args);
 void BattleAnim_RunFallingWind(struct BattleAnimArgs *args);
 void BattleAnim_RunFallingWindRevive(struct BattleAnimArgs *args);
 

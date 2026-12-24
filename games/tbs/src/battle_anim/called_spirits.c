@@ -22,6 +22,7 @@
 #define ZAGAN_RAISED 12
 #define ZAGAN_STRIKES 24
 #define ZAGAN_STRIKE_PIECES 11
+#define CHARON_PIECES 12
 
 /// What every one of them draws with. Places are screen pixels; the canvas
 /// is half as wide, and the drawing functions halve x.
@@ -51,6 +52,12 @@ static const u8 sZaganRaised[ZAGAN_PIECES][2] = {
 static const u8 sZaganStrikes[ZAGAN_STRIKE_PIECES][2] = {
     {0, 0},   {0, 32},  {32, 0},  {32, 32}, {32, 64}, {64, 0},
     {64, 32}, {64, 64}, {96, 0},  {96, 32}, {96, 64}};
+static const struct SpiritRamp sFareRamp = {
+    {1, 7, 10}, {5, 21, 18}, {24, 31, 27}};
+/// Where Charon's pieces sit (battleforge/arms/charon.py).
+static const u8 sCharon[CHARON_PIECES][2] = {
+    {0, 0},  {32, 0},  {64, 0}, {96, 0},  {0, 32},  {32, 32},
+    {64, 32}, {96, 32}, {0, 64}, {32, 64}, {64, 64}, {96, 64}};
 /// Where Megaera's eleven pieces sit, in pixels from her corner.
 static const s8 sMegaeraX[MEGAERA_PIECES] = {16, 48, 80, 16, 48, 80,
                                              -16, 16, 48, 80, 42};
@@ -212,7 +219,7 @@ static void Megaera_Place(struct SpiritStage *stage, s32 x, s32 y) {
     Spirit_Place(stage, i, x + sMegaeraX[i], y + sMegaeraY[i]);
 }
 
-/// Undying Grudge (the Darksword, ABILITY_UNDYING_GRUDGE). Fire gathers beside
+/// Undying Grudge (the Moon Sword, ABILITY_UNDYING_GRUDGE). Fire gathers beside
 /// the enemy and the Fury is in it. She hangs there a moment, draws back, and
 /// goes through the enemy in one pass, her sword's light behind her.
 void BattleAnim_RunUndyingGrudge(struct BattleAnimArgs *args) {
@@ -298,7 +305,7 @@ static void Spirit_Scales(struct SpiritStage *stage, s32 y, s32 sink,
   Spirit_Draw(stage, stage->light, &sGlow[2], stage->x, y - 4);
 }
 
-/// Weight of Guilt (Themis' Axe, ABILITY_WEIGHT_OF_GUILT). Two lights are
+/// Weight of Guilt (Weigher's Axe, ABILITY_WEIGHT_OF_GUILT). Two lights are
 /// weighed over the enemy until one side sinks; then Zagan comes down out of
 /// the sky, axe first, and is gone the way he came.
 void BattleAnim_RunWeightOfGuilt(struct BattleAnimArgs *args) {
@@ -368,6 +375,68 @@ void BattleAnim_RunWeightOfGuilt(struct BattleAnimArgs *args) {
     Spirit_EndFrame(&stage);
   }
   for (i = 0; i < ZAGAN_PIECES; i++)
+    Sprite_DestroyFar(stage.work->animations[i]);
+  for (tick = 0; tick < SPIRIT_FADE_FRAMES; tick++)
+    Spirit_EndFrame(&stage);
+  ANIM_FINISH_CANVAS();
+}
+
+/// Last Fare (the Ferryman's Mace, ABILITY_LAST_FARE). Dead water spreads under
+/// the enemy. Charon drifts in over it from the right as a boat would, waits,
+/// closes his hands, and drifts on with the enemy's light beside him.
+void BattleAnim_RunLastFare(struct BattleAnimArgs *args) {
+  struct SpiritStage stage;
+  s32 tick, x, y, i, stop, light, left;
+
+  Spirit_Start(args, &stage, &sFareRamp);
+  // His near hand hangs 20 to 40 across his picture and 35 to 65 down it.
+  stop = stage.x - 34;
+  y = 62; // under the status window, over the message window
+  Sound_PlaySongFar(SE_WATER_LEVEL);
+  for (tick = 0; tick < 30; tick++) {
+    Spirit_Ripple(&stage, tick % 15);
+    if ((tick & 3) == 0)
+      Spirit_Throw(&stage, stage.x, stage.feet, 1, 0x100);
+    Spirit_EndFrame(&stage);
+  }
+  BattleAnim_SpawnObjects(CHARON_PIECES, SPRITE_CHARON, 2);
+  for (tick = 0; tick < 150; tick++) {
+    if (tick < 48) { // in, slower and slower
+      left = 48 - tick;
+      x = stop + (242 - stop) * left * left / (48 * 48);
+    } else if (tick < 84)
+      x = stop;
+    else // and on
+      x = stop - (tick - 84) * (tick - 84) / 9;
+    for (i = 0; i < CHARON_PIECES; i++)
+      Spirit_Place(&stage, i, x + sCharon[i][0],
+                   y + sCharon[i][1] + ((Trig_Sin((tick * 0x500) & 0xFFFF) * 2) >> 16));
+    if (tick < 84)
+      Spirit_Ripple(&stage, tick % 24);
+    if (tick == 52)
+      Sound_PlaySongFar(SE_BELL);
+    if (tick >= 50 && tick < 72) // what is owed is drawn out of the enemy
+      Spirit_Draw(&stage, stage.light, &sGlow[(tick - 50) / 5], stage.x,
+                  stage.middle);
+    if (tick == 72) {
+      Spirit_Hit(&stage, KNOCKBACK_JOLT, 26, 1);
+      Iwram_FillWords(stage.canvas, CANVAS_BYTES, CANVAS_FILL_WORD(44));
+      Spirit_Throw(&stage, stage.x, stage.middle, 40, 0x400);
+    }
+    if (tick > 72 && tick < 140) { // and goes with him
+      light = tick < 84 ? 0 : (tick - 84) * (tick - 84) / 9;
+      Spirit_Draw(&stage, stage.light, &sGlow[4], stage.x + 14 - light,
+                  stage.middle - (tick - 72) / 3);
+      Spirit_Draw(&stage, stage.light, &sGlow[2], stage.x + 14 - light,
+                  stage.middle - (tick - 72) / 3);
+    }
+    if (tick == 84)
+      Sound_PlaySongFar(SE_WHOOSH);
+    Spirit_EndFrame(&stage);
+    if (tick > 84 && x < -130)
+      break;
+  }
+  for (i = 0; i < CHARON_PIECES; i++)
     Sprite_DestroyFar(stage.work->animations[i]);
   for (tick = 0; tick < SPIRIT_FADE_FRAMES; tick++)
     Spirit_EndFrame(&stage);

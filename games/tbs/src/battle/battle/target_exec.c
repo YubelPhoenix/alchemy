@@ -1233,6 +1233,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         PUSH_MESSAGE(MsgKoDown);
       else if (abilityId == ABILITY_DROWN)
         PUSH_MESSAGE(MsgSuffocate);
+      else if (abilityId == ABILITY_LAST_FARE)
+        PUSH_MESSAGE(MsgCharonTakes);
       else
         PUSH_MESSAGE(MsgSpiritDrain);
       target->hp = 0;

@@ -152,7 +152,7 @@ static void ForbiddenSanctum_Archive(void) {
     FieldMessage_Show(MsgWeyardSanctumRecord,1);
     if (!GameFlag_Get(FLAG_TWIN_SWORD)) {
       FieldMessage_Show(MsgTwinSword,1);
-      if (PartyInventory_Add(ITEM_DARKSWORD)==-1) FieldMessage_Show(MsgTwinSwordFull,1);
+      if (PartyInventory_Add(ITEM_MOON_SWORD)==-1) FieldMessage_Show(MsgTwinSwordFull,1);
       else {
         GameFlag_Set(FLAG_TWIN_SWORD);
         FieldMessage_Show(MsgTwinSwordTaken,1);

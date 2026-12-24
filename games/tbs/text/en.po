@@ -707,7 +707,7 @@ msgstr "Mace: Unleashes Poison Death (cursed)"
 
 msgctxt "message"
 msgid "00168"
-msgstr "?"
+msgstr "Mace: Unleashes Last Fare"
 
 msgctxt "message"
 msgid "00169"
@@ -1700,7 +1700,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "00416"
-msgstr "{article_class:2}Darksword"
+msgstr "{article_class:2}Moon Sword"
 
 msgctxt "message"
 msgid "00417"
@@ -1736,7 +1736,7 @@ msgstr "{article_class:2}Demon Axe"
 
 msgctxt "message"
 msgid "00425"
-msgstr "{article_class:6}Themis' Axe"
+msgstr "{article_class:6}Weigher's Axe"
 
 msgctxt "message"
 msgid "00426"
@@ -1784,7 +1784,7 @@ msgstr "{article_class:2}Wicked Mace"
 
 msgctxt "message"
 msgid "00437"
-msgstr "?"
+msgstr "{article_class:6}Ferryman's Mace"
 
 msgctxt "message"
 msgid "00438"
@@ -77570,7 +77570,7 @@ msgctxt "MsgTwinSwordTaken"
 msgid "15163"
 msgstr ""
 "{actor_name:1} received\n"
-"the Darksword!{end_wait}"
+"the Moon Sword!{end_wait}"
 
 msgctxt "MsgTwinSwordFull"
 msgid "15164"
@@ -78755,3 +78755,7 @@ msgid "15365"
 msgstr ""
 "Nine went down. Nine came\n"
 "back.{end_wait}"
+
+msgctxt "MsgCharonTakes"
+msgid "15366"
+msgstr "Charon takes {argument_actor_name:1} away!"

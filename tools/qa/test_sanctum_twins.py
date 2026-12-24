@@ -77,7 +77,7 @@ def test_an_old_save_keeps_what_it_had():
 def test_somebody_sends_the_party_there_and_it_is_worth_it():
     rift = (SRC / 'scene/umbral_rift.c').read_text(); archive = rift.split('static void UmbralRift_ArchiveReward(void) {')[1].split('\n}\n')[0]
     assert 'MsgTwinPointer' in archive
-    assert SCENE.index('PartyInventory_Add(ITEM_DARKSWORD)==-1') < SCENE.index('GameFlag_Set(FLAG_TWIN_SWORD)')
+    assert SCENE.index('PartyInventory_Add(ITEM_MOON_SWORD)==-1') < SCENE.index('GameFlag_Set(FLAG_TWIN_SWORD)')
 
 
 def test_nobody_stands_on_the_carved_blocks():

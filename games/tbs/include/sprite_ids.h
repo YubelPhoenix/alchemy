@@ -984,16 +984,16 @@ enum {
   /// Megaera of The Lost Age and her two swords, for her blade's unleash.
   SPRITE_MEGAERA = 0x251, ///< eleven pieces, an animation each
   SPRITE_MEGAERA_SWORDS = 0x252, ///< the two, an animation each
-  SPRITE_DARKSWORD_ISAAC = 0x253, ///< laid over his battle sprite
+  SPRITE_MOON_SWORD_ISAAC = 0x253, ///< laid over his battle sprite
   /// The Wraith with her hood off (sprites/story_people/karis.py), at the end
   /// of her fight only.
   SPRITE_WRAITH_UNHOODED = 0x254,
   SPRITE_ZAGAN = 0x255, ///< of The Lost Age: 12 to 23 with his axe up, 24 to 34 bringing it down
-  SPRITE_THEMIS_AXE_GARET = 0x256, ///< laid over his battle sprite
-  SPRITE_THEMIS_AXE_ISAAC = 0x257, ///< laid over his battle sprite
+  SPRITE_WEIGHERS_AXE_GARET = 0x256, ///< laid over his battle sprite
+  SPRITE_WEIGHERS_AXE_ISAAC = 0x257, ///< laid over his battle sprite
   SPRITE_MIA_WITH_SWORD = 0x258, ///< her battle sprite while she holds a sword
-  SPRITE_DARKSWORD_GARET = 0x259, ///< laid over his battle sprite
-  SPRITE_DARKSWORD_MIA = 0x25a, ///< laid over SPRITE_MIA_WITH_SWORD
+  SPRITE_MOON_SWORD_GARET = 0x259, ///< laid over his battle sprite
+  SPRITE_MOON_SWORD_MIA = 0x25a, ///< laid over SPRITE_MIA_WITH_SWORD
   SPRITE_SALTMAW = 0x25d, ///< on the map, before its fight (0x25b and 0x25c are the battle sheets of it and the salt louse)
   SPRITE_NERETH_EDDA = 0x25e, ///< Harbour Mercy, from Tilly's cellar
   SPRITE_NERETH_NELL = 0x25f,
@@ -1028,6 +1028,10 @@ enum {
   SPRITE_NERETH_LOCK_MASON = 0x279,
   SPRITE_NERETH_LOCK_COUSIN = 0x27a,
   SPRITE_NERETH_LOCK_MATE = 0x27b,
+  SPRITE_CHARON = 0x27f, ///< of The Lost Age (battleforge/arms/charon.py)
+  SPRITE_FERRYMANS_MACE_ISAAC = 0x280, ///< laid over his battle sprite
+  SPRITE_FERRYMANS_MACE_GARET = 0x281,
+  SPRITE_FERRYMANS_MACE_MIA = 0x282,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

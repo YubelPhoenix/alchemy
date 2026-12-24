@@ -4733,7 +4733,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = ABILITY_RANGE_ALL,
         .power = 240,
     },
-    // Undying Grudge (Ashfall): the Darksword calls the Fury for one stroke, a
+    // Undying Grudge (Ashfall): the Moon Sword calls the Fury for one stroke, a
     // smaller thing than the summon.
     {
         .targetMode = ABILITY_TARGET_FOES,
@@ -4742,7 +4742,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 85,
     },
-    // Weight of Guilt (Ashfall): Themis' Axe calls Zagan, who breaks one enemy's
+    // Weight of Guilt (Ashfall): Weigher's Axe calls Zagan, who breaks one enemy's
     // guard.
     {
         .targetMode = ABILITY_TARGET_FOES,
@@ -4809,6 +4809,16 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_DEFENSE_DOWN,
         .range = 1,
         .power = 14,
+    },
+    // Last Fare (Ashfall): the Ferryman's Mace calls Charon, who may take the
+    // enemy with him outright.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_INSTANT_DEATH,
+        .range = 1,
+        .power = 85,
     },
 };
 // clang-format on

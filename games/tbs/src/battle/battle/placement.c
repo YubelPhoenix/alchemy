@@ -288,7 +288,7 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   // Ashfall: Mia's own stance has her hands folded round a staff. With a
   // sword she stands ready, the blade up; her swords are drawn for that.
   if (classId == MIA && (weaponSprite == SPRITE_MIA_SWORD ||
-                         weaponSprite == SPRITE_DARKSWORD_MIA)) {
+                         weaponSprite == SPRITE_MOON_SWORD_MIA)) {
     sprite = SPRITE_MIA_WITH_SWORD;
     actor->resource = sprite;
   }

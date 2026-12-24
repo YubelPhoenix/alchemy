@@ -398,6 +398,11 @@ Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
 
 **No portraits for Nereth's people (the author, 23 December 2026).** Vaelen, Maelis, Veyra, Corvus, Maud and Wen speak without a mugshot. The drafts in `tools/ashfall_devkit/sprites/portraits/nereth_portraits.py` stay out of the game. Portraits already in the game are unchanged.
 
+## Not a generic villain (the author, 24 December 2026: "im fine with this")
+- **Vaelen's table has six cards.** In Namaris her offer to Isaac is real, and to make room she takes a card away: Maelis's, with Maelis standing there. It shows what she is without a speech, and gives Maelis a reason of her own in the last fights.
+- **Heart** shuts the drains of the Drowned Reach herself, with people still below, to slow Isaac. **`???`** brings the mine down on the miners herself, to see what he does. Neither is excused.
+- **Aja belongs down here** ("she complements Vaelen a lot", "they compliment and clash a lot"). This replaces "Aja is left out". Jezera, Kegare, Menardi Atropos and the Wraith are to be woven in with them. What each does is shown to him before it is settled; every line before it is built.
+
 ## Vaelen and Maelis, first seen (approved by the author and built, 23 December 2026)
 `scene/laid_table.inc`, `map_factory/laid_table.py` (the Lost Age's palace, map 191, in ivory and wine), `tools/qa/test_laid_table.py`. A cutaway: the player sees them, the party does not. It plays once, as the party leaves Bleakwatch after the square (`FLAG_BLEAK_TOLD`), to "Chosen" (37). No name and no place is given, and what the steward signed is not said, so Namaris keeps its reveals. The party still first meets Vaelen in Namaris.
 A warm room, lamps lit. A long table laid for six and no more (the author: too many chairs), a card at each place. Vaelen sits in the middle, writing one. Maelis comes down the carpet behind her and stands at the end of the table, where neither one's words cover the other.
@@ -429,11 +434,12 @@ New facts in it: Vaelen wants the party's way up, and will wait for them to come
 **Order of work (the author, 23 December 2026):** "these 10/10 requirements need to be done. dont worry about my playthrough or ash jenna leap." The other lands no longer wait for the author to play Varethia and the Hollow Lands. Each new land's story is still shown to the author before it is built, and main still moves only on the author's yes.
 
 **Nereth's weapons (the author, 23 December).** Late-game gear, better than Weyard's, each seen in the hand as itself. Rule: every one of their unleashes calls one of The Lost Age's
-summons, weaker than the summon and doing something else than it does there, never a copy of it. Done: the Darksword, Megaera's *Undying Grudge* (one pass through the
-enemy; the author gave her to it, so there is no Megaera Edge); Themis' Axe, Zagan's *Weight of Guilt* (breaks what guards the enemy). Planned: Sword of Dusk, Ulysses (binds); Thanatos Mace, Charon (may take one outright); Atropos' Rod, Flora (sleep);
-Lachesis' Rule, Moloch (slows); Clotho's Distaff, Coatlicue (what the blow takes, Mia's side gets back). Armor and trinkets have no spirits.
+summons, weaker than the summon and doing something else than it does there, never a copy of it. Done: the Moon Sword, Megaera's *Undying Grudge* (one pass through the
+enemy; the author gave her to it, so there is no Megaera Edge); the Weigher's Axe, Zagan's *Weight of Guilt* (breaks what guards the enemy). The Ferryman's Mace, Charon's *Last Fare* (may take one outright, never a boss; Isaac, Garet and Mia). Planned, under names of their own that he sees first: Ulysses (binds); Flora (sleep);
+Moloch (slows); Coatlicue (what the blow takes, Mia's side gets back).
+**Our own weapons, not famous ones (the author, 24 December 2026).** "People familiar with the games will hate this": Heartbreak, Stone Justice and Acheron's Grief belong to the Thanatos Mace, Themis' Axe and the Darksword. So a weapon that calls a spirit has a name and a shape of its own (`battleforge/arms/own.py`), and a famous weapon, if one ever appears, keeps its own unleash. Tisiphone Edge keeps Vengeance. Armor and trinkets have no spirits.
 
-**Where the Darksword is (23 December 2026).** In the Forbidden Sanctum, not the Hollow Crown: it cut the first way between the worlds. The last page in the Rift's archive sends the party there. The Hollow Crown gets the Sword of Dusk instead.
+**Where the Moon Sword is (23 December 2026).** In the Forbidden Sanctum, not the Hollow Crown: it cut the first way between the worlds. The last page in the Rift's archive sends the party there. The Hollow Crown gets the Sword of Dusk instead.
 
 ## Zealandia: story (shown to the author 24 December 2026, who said to go on, and to the harbour's lines the same day; Deep Berth Harbour is built, the rest is not)
 **In one line:** a harbour lights lamps every night for a town it thinks is dead. The town is Alderwatch, alive in Weyard. The party may already have eaten there.
@@ -449,13 +455,13 @@ Lachesis' Rule, Moloch (slows); Clotho's Distaff, Coatlicue (what the blow takes
 - 5, at the Shoal-Market. Sarah: "You're not the girl I came for." / Elin: "...I'm sorry." / Sarah: "Don't be. Where's home?" / Elin: "Up. I don't know how to get back." / Sarah: "I do. Come on." With the drill flooded, the way into the Rift-Scar Trench opens.
 - Look: the Lost Age's maps 259 to 272 (pipes on the floor, long pool chambers, heavy walls), in green bronze and wet dark stone. Not 194 to 198: the Aqueduct is built from those. The lion heads, fire and wall pictures stay out.
 - The locks (map drafted, 24 December: `map_factory/lockworks.py`, `tools/qa/test_lockworks_plan.py`). Lock 1 teaches the ride. Lock 2: a crate is Moved aboard and comes down too. Lock 3 is fed from the two above, so it moves only when both of those are full. Every lock has a wheel above and below, and one aboard, so no setting can strand the party.
-- The prize: the Thanatos Mace (Charon, the ferryman), on the nook across lock 1, seen from the first room. It lies in Dresk's own store, behind bars; his wheel sinks every bar he put up, the store's and the cage's.
+- The prize: the Ferryman's Mace (Charon), on the nook across lock 1, seen from the first room. It lies in Dresk's own store, behind bars; his wheel sinks every bar he put up, the store's and the cage's.
 - The floor shakes, harder on each floor down, and stops when the drill is flooded. Afterwards the men are home and Deep Berth speaks of it.
 - For a party that never met Cale or Sarah they are not mentioned, and Elin stays at Deep Berth with the lamp girl's mother.
 - Built, 24 December: Dresk and his two drill-keepers ("I can get more people": while he stands, each keeper who falls is replaced once), the drill drowned, the nine out, Elin and Sarah at the Shoal-Market, Deep Berth afterwards. Dresk leaves on the first boat and says nothing.
 **4. Rift-Scar Trench.** A climb down the hole as the light fades. The lost river falls into the crack at the bottom, and comes up in Alderwatch's well. The Djinni Tide.
 **5. After.** A letter in a bottle goes down the river and up in the well keeper's bucket. Berit and her sister. Talia signed the drilling papers without being told a town would go, her brother was in it, and the tax pays for the pumps; she has told nobody. She breaks with the Compact.
-**Leaves:** Vaelen's voice (no name), the brother's answer, and the next boat out: the Drowned Reach. Aja is left out: her arc ends above.
+**Leaves:** Vaelen's voice (no name), the brother's answer, and the next boat out: the Drowned Reach. (Aja: see "Not a generic villain".)
 
 ## The last three lands: story (shown to the author 24 December 2026, who said yes, "because part of the 10/10 goal is the narrative")
 Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Lines for each land are shown to him before it is built.

@@ -1118,5 +1118,6 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_IMPACT, // Back to Work, as Impact
     BATTLE_ANIM_DOUSE | (2 << ANIM_VARIANT_SHIFT), // Open the Sluice, as Deluge
     BATTLE_ANIM_BONE_CHARGE, // Bore Through, as Bone Charge
+    BATTLE_ANIM_LAST_FARE, // Last Fare
 };
 // clang-format on

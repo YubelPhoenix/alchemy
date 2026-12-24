@@ -27,6 +27,7 @@ Field_FabLockworks:
 	.incbin "games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz"
 	.balign 4, 0
 .LField_FabLockworks_MARKERS:
+	treasure_spot 36, 10, 100
 	treasure_spots_end
 	.balign 4, 0
 	.global Field_FabLockworks_Palette
