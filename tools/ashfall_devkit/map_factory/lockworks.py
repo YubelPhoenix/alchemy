@@ -11,11 +11,12 @@ from deepberth import art, recolour, lone
 
 W, H = 50, 64
 # floors: the rows and columns of each, and what is cut out of its corners
-FLOORS = [((15, 5, 39, 13), (31, 5, 39, 9)), ((5, 15, 44, 27), (5, 15, 9, 18), (5, 24, 8, 27), (21, 20, 33, 24), (34, 15, 36, 21), (39, 24, 44, 27)),
-          ((9, 29, 47, 41), (43, 29, 47, 32), (9, 38, 12, 41), (18, 33, 28, 37), (17, 29, 18, 31)), ((7, 43, 43, 60), (7, 43, 11, 46), (36, 56, 43, 60), (7, 56, 10, 60), (11, 48, 13, 52))]
+FLOORS = [((15, 5, 39, 13), (31, 5, 39, 9)), ((5, 15, 44, 27), (5, 15, 9, 18), (5, 24, 9, 27), (21, 20, 33, 24), (34, 15, 36, 21), (39, 24, 44, 27)),
+          ((9, 29, 47, 41), (43, 29, 47, 32), (9, 38, 12, 41), (18, 33, 28, 37)), ((7, 43, 43, 60), (7, 43, 11, 46), (36, 56, 43, 60), (7, 56, 10, 60), (11, 48, 13, 52))]
 # x, z of the chamber's first square: seven wide, ten deep, five rows on either side of the ledge it passes
 LOCKS = [(26, 9), (10, 23), (35, 37)]
 D.W, D.H = W, H; D.GLOW = np.zeros((H * 16, W * 16), bool)
+SIDE = ('W', 'E', 'W')                                                # which side of each lock its landings and wheels are on
 LW, LD = 7, 10
 WHEELS = [((21, 9), (21, 15)), ((18, 23), (18, 29)), ((30, 37), (30, 43))]       # one above and one below: a lock can always be called back
 DOORS = [(18, 5)]
@@ -64,6 +65,7 @@ def floors():
     return m
 
 
+SOLID = set()                                                         # squares that something standing on the floor is drawn on
 def compose(states=(1, 0, 1), barges=True):
     m = floors(); im = np.zeros((H * 16, W * 16, 4), np.uint8); im[..., 3] = 255; face = np.zeros((H, W), bool)
     for a in range(1, len(FLOORS)):                                   # a ledge two rows high wherever one floor stands above the next
@@ -93,13 +95,13 @@ def compose(states=(1, 0, 1), barges=True):
                 put(cell(272, sx, sz), x, z)
     for x, z in DOORS:
         put(cell(272, 4, 5, 3, 2), x, z - 2)
-    for (x, z), high, wheel in zip(LOCKS, states, WHEELS):
-        lock(im, x, z, high, barges); [put(disc(), *w) for w in wheel]
+    for (x, z), high, wheel, side in zip(LOCKS, states, WHEELS, SIDE):
+        lock(im, x, z, high, barges, side); [(put(disc(), *w), put(cell(261, 11, 17), w[0] + 1, w[1] + 1)) for w in wheel]
     fittings(im, put)
     return im, m, face
 
 
-def lock(im, x, z, high, barge):
+def lock(im, x, z, high, barge, side='W'):
     """The chamber: a coping all round, dark water in it, and what shows of its walls."""
     X, Z = x * 16, z * 16; water = np.tile(D.texture('pool', 1, 1), (LD, LW, 1)); a = np.dstack([water, np.full(water.shape[:2], 255, np.uint8)]); yy, xx = np.mgrid[:LD * 16, :LW * 16]
     ledge = np.concatenate([cell(260, 5 + i % 2, 45, 1, 2) for i in range(LW)], 1); top, back = (0, 7) if high else (4, 9)
@@ -112,13 +114,20 @@ def lock(im, x, z, high, barge):
         pic[9 * 16:] = 0
     e = pic[top * 16:back * 16]; e[:2] = (24, 16, 40, 255); e[:, :2] = e[:, -2:] = (24, 16, 40, 255); e[-2:] = (152, 144, 184, 255) if not high else (24, 16, 40, 255)
     over(im, pic, X, Z)
-    post = cell(261, 11, 17)
-    for i in range(0 if high else 0, 9):                             # posts down both sides, open where the barge comes in
-        if i not in ((1, 2) if high else (5, 6, 7)):
-            over(im, post, X - 16, Z + i * 16)
-        over(im, post, X + LW * 16, Z + i * 16)
+    post = cell(261, 11, 17); gap = LANDING[high]
+    for i in range(9):                                               # posts down both sides, open where the barge comes in
+        for px, k in ((X - 16, 'W'), (X + LW * 16, 'E')):
+            if k != side or i not in gap:
+                over(im, post, px, Z + i * 16)
     if barge:
-        b = lone(recolour(art(*D.BOAT[:2]), plank)); b = b[:64]; bz = 1 if high else 5; over(im, b[:, :], X + 8, Z + bz * 16 - 8)
+        bx, bz = berth(x, z, high, side); over(im, BARGE(), bx * 16, bz * 16)
+
+
+LANDING = {1: (1, 2), 0: (6, 7)}                                      # the rows of a chamber where one steps on and off
+def berth(x, z, high, side): return (x if side == 'W' else x + LW - 3, z + (0 if high else 5))
+def BARGE():
+    """three squares by four, every one of them deck"""
+    return np.concatenate([recolour(art(D.BOAT[0], (3, z, 6, z + 1)), plank) for z in (42, 43, 44, 50)])
 
 
 def pipe(put, *path):
@@ -141,20 +150,26 @@ def only_pipe(h, l, s):
 
 
 def fittings(im, put):
+    draw, SOLID_ = put, SOLID.clear()
+    def put(c, x, z, flat=False):
+        draw(c, x, z)
+        for i in range(-(-c.shape[0] // 16)):
+            for j in range(-(-c.shape[1] // 16)):
+                if not flat and (c[i * 16:i * 16 + 16, j * 16:j * 16 + 16, 3] > 0).mean() > .12: SOLID.add((x + j, z + i))
     post = lambda *q: [put(cell(261, 11, 17), x, z) for x, z in q]
     def grate(x0, z0, x1, z1):                                        # iron grating let into the floor, water under it
         for z in range(z0, z1):
-            for x in range(x0, x1): put(cell(259, 17 + x % 4, 6 + z % 2, 1, 1, iron), x, z)
+            for x in range(x0, x1): put(cell(259, 17 + x % 4, 6 + z % 2, 1, 1, iron), x, z, True)
     grate(20, 6, 26, 8); grate(22, 24, 30, 26); grate(11, 18, 16, 20); grate(37, 17, 41, 20); grate(20, 38, 27, 40); grate(38, 47, 41, 52); grate(13, 54, 16, 57)
     # every pipe runs from a wall to a lock, a pump or the drill
-    pipe(put, (16, 5), (16, 11), (20, 11)); pipe(put, (7, 18), (7, 21), (10, 21)); pipe(put, (43, 15), (43, 21), (40, 21)); pipe(put, (38, 15), (38, 16)); pipe(put, (41, 15), (41, 16))
-    pipe(put, (31, 29), (31, 36)); pipe(put, (14, 43), (14, 50), (17, 50)); pipe(put, (22, 43), (22, 48)); pipe(put, (24, 43), (24, 48)); pipe(put, (42, 54), (28, 54))
+    pipe(put, (15, 5), (15, 11), (20, 11)); pipe(put, (5, 18), (5, 23)); pipe(put, (43, 15), (43, 21), (40, 21)); pipe(put, (38, 15), (38, 16)); pipe(put, (41, 15), (41, 16))
+    pipe(put, (31, 29), (31, 36)); [pipe(put, (x, 43), (x, 48)) for x in (21, 22, 23, 24)]; pipe(put, (7, 46), (7, 51)); pipe(put, (42, 46), (42, 55))
     crate = D.thing(D.CRATE)
-    for x, z in ((18, 19), (10, 22), (31, 25), (32, 25), (32, 26), (14, 34), (29, 38), (29, 39), (44, 33), (45, 33), (45, 34), (8, 53), (8, 54), (9, 54), (33, 58), (34, 58), (34, 57)):
+    for x, z in (CRATE, *CRATES):
         put(crate, x, z)
-    put(disc(), 37, 21)                                               # the pump room's wheel
+    put(disc(), 37, 21, True); put(cell(261, 11, 17), 38, 22)                                               # the pump room's wheel
     from weighhouse import Room, alone, piece as bit
-    for x, z in ((9, 34), (12, 36)):                                  # two beds for nine men
+    for x, z in ((9, 34), (13, 36)):                                  # two beds for nine men
         put(recolour(alone(bit(Room(131, 0, 0, 40, 32, None), 8, 5, 3, 3)), lambda h, l, s: (.6, l * .62, .12) if s < .2 else (.08, l * .55, .3)), x, z)
     post(*[(x, 33) for x in range(33, 43) if x != 38], *[(33, z) for z in range(29, 33)])                                   # the workers' side of the bars
     x0, z0, x1, z1 = 18, 49, 28, 55                                   # the drill's shaft, and the head standing in it
@@ -162,7 +177,7 @@ def fittings(im, put):
         for x in range(x0, x1): put(cell(270, 54 + x % 2, 8 if z == z0 else 9 + z % 2, 1, 1, pit), x, z)
     put(disc(), 21, 50)
     for x in (19, 21, 23, 25): put(cell(261, 12, 12, 2, 1, steel), x, 53)
-    post(*[(x, 48) for x in range(x0, x1) if x not in (22, 24)], *[(17, z) for z in range(z0, z1) if z != 50], *[(28, z) for z in range(z0, z1) if z != 53], *[(x, z1) for x in range(x0, x1) if x not in (22, 23)])
+    post(*[(x, 48) for x in range(x0, x1) if x not in (21, 22, 23, 24)], *[(17, z) for z in range(z0, z1)], *[(28, z) for z in range(z0, z1)], *[(x, z1) for x in range(x0, x1)])
     lamps(im)
 
 
@@ -175,12 +190,67 @@ def steel(h, l, s): return (.6, l * .8, .1) if s < .2 or l > .6 else (.60, l * .
 
 
 PRIZE = (36, 10)                                                      # the Thanatos Mace: seen from the first floor across the lock, reached only when the drill is drowned
-LAMPS = ((20, 10), (30, 6), (36, 12), (9, 17), (18, 21), (42, 23), (26, 19), (35, 25), (11, 33), (24, 31), (36, 31), (41, 30), (16, 38), (29, 40), (45, 39), (9, 47), (31, 47), (31, 57), (17, 58), (34, 48))
+LAMPS = ((20, 10), (30, 6), (36, 12), (9, 17), (18, 21), (42, 23), (26, 19), (35, 25), (11, 33), (24, 31), (36, 31), (41, 30), (17, 39), (29, 40), (45, 39), (9, 47), (31, 47), (31, 57), (17, 58), (34, 48))
 def lamps(im):
     from weighhouse import Room, alone, piece as bit
     lamp = alone(bit(Room(252, 0, 0, 60, 60, None), 26, 21, 1, 1))
     for x, z in LAMPS:
-        D.lit(im, x * 16 + 8, z * 16 + 8); over(im, lamp, x * 16 + 8 - lamp.shape[1] // 2, z * 16 + 14 - lamp.shape[0])
+        SOLID.add((x, z)); D.lit(im, x * 16 + 8, z * 16 + 8); over(im, lamp, x * 16 + 8 - lamp.shape[1] // 2, z * 16 + 14 - lamp.shape[0])
+
+
+# ---------------------------------------------------------------- where the party can walk
+CRATES = ((31, 25), (32, 25), (32, 26), (14, 34), (29, 38), (29, 39), (44, 33), (45, 33), (45, 34), (8, 52), (8, 53), (9, 53), (33, 58), (34, 58), (34, 57))
+CRATE = (18, 19)                                                      # the one that rides
+
+
+def layers(states, bridge=False):
+    """The picture without its floor tells what is solid: whatever is drawn on the bare floors stops a foot, and nothing else does."""
+    m = floors(); ev = np.where(m > 0, 0, 255)
+    for (x, z), high, side, wheel in zip(LOCKS, states, SIDE, WHEELS):
+        ev[z:z + 9, x - 1:x + LW + 1] = 255
+        bx, bz = berth(x, z, high, side); ev[bz:bz + 4, bx:bx + 3] = 0
+        lx = x - 1 if side == 'W' else x + LW
+        for i in LANDING[high]: ev[z + i, lx] = 0
+    if bridge and states[0]:
+        x, z = LOCKS[0]; ev[z + 1:z + 3, x + 3:x + LW + 1] = 0
+    for q in SOLID: ev[q[1], q[0]] = 255
+    for n, w in enumerate([w for pair in WHEELS for w in pair]): ev[w[1] + 1, w[0] + 1] = 40 + n
+    ev[5, 19] = 0
+    return ev
+
+
+def solve():
+    """Every state the party can bring about: where it stands (a region) and how the locks are. Proves that the door is never out of reach."""
+    from collections import deque
+    start = (19, 6); L3 = lambda st: st[0] and st[1]                  # the third lock is fed from the two above it
+    grids = {st: layers(st) for st in np.ndindex(2, 2, 2)}
+    def region(p, st):
+        g = grids[st]; seen = {p}; q = deque([p])
+        while q:
+            x, z = q.popleft()
+            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + a, z + b)
+                if n not in seen and 0 <= n[0] < W and 0 <= n[1] < H and g[n[1], n[0]] == 0: seen.add(n); q.append(n)
+        return frozenset(seen)
+    def moves(p, st):
+        reg = region(p, st); g = grids[st]; out = []
+        for n, w in enumerate([w for pair in WHEELS for w in pair]):
+            x, z = w[0] + 1, w[1] + 1; k = n // 2; stand = [(x + a, z + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + a, z + b) in reg]
+            if not stand or k == 2 and not L3(st): continue
+            new = tuple(1 - v if i == k else v for i, v in enumerate(st)); out.append((stand[0], new))
+            bx, bz = berth(*LOCKS[k], st[k], SIDE[k]); nx, nz = berth(*LOCKS[k], new[k], SIDE[k])
+            if (bx, bz + 1) in reg: out.append(((nx, nz + 1), new))   # aboard: the barge has a wheel's chain of its own
+        return reg, out
+    key = lambda p, st: (min(region(p, st)), st)
+    seen = {}; todo = deque([(start, (1, 1, 1))]); edges = {}
+    while todo:
+        p, st = todo.popleft(); k = key(p, st)
+        if k in seen: continue
+        reg, out = moves(p, st); seen[k] = reg; edges[k] = [key(*o) for o in out]; todo.extend(out)
+    home = {k for k, reg in seen.items() if start in reg}; grew = True
+    while grew:
+        new = {k for k in seen if k not in home and any(e in home for e in edges[k])}; grew = bool(new); home |= new
+    return seen, [k for k in seen if k not in home]
 
 
 def pit(h, l, s): return (.70, l * .28, .5)
@@ -189,5 +259,11 @@ def pit(h, l, s): return (.70, l * .28, .5)
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); args = ap.parse_args()
     for n, st in enumerate(((1, 1, 1), (0, 0, 0))):
-        im, m, face = compose(st)
-        Image.fromarray(im[..., :3]).resize((W * 32, H * 32), 0).save(args.png.replace('.png', f'_{n}.png'))
+        im, m, face = compose(st); pic = Image.fromarray(im[..., :3]).resize((W * 32, H * 32), 0); pic.save(args.png.replace('.png', f'_{n}.png'))
+        ev = layers(st); d = ImageDraw.Draw(pic, 'RGBA')
+        for z, x in np.ndindex(H, W):
+            if ev[z, x] != 255: d.rectangle((x * 32, z * 32, x * 32 + 31, z * 32 + 31), fill=(0, 255, 0, 70) if ev[z, x] == 0 else (255, 210, 0, 130), outline=(0, 255, 0, 160))
+        pic.save(args.png.replace('.png', f'_walk{n}.png'))
+    seen, stuck = solve(); trod = set().union(*seen.values()); left = sorted({(int(x), int(z)) for st in np.ndindex(2, 2, 2) for z, x in np.argwhere(layers(st) == 0)} - trod)
+    nook = [q for q in left if q[0] > 32 and q[1] < 13]; print('floor nobody can reach, but for the prize:', [q for q in left if q not in nook])
+    print(len(seen), 'places and settings;', len(stuck), 'from which the door cannot be reached'); print('floors reached:', sorted({int(m[z, x]) for reg in seen.values() for x, z in reg if m[z, x]}))
