@@ -18,7 +18,7 @@ def test_eventforge_choreography():
         assert ''.join('  '+l+'\n' for l in c.splitlines()) in src
 
 def test_tolbi_relay_exact_branch():
-    src=section('tolbi.c','  // Eventforge: docs/sarah/tolbi-road-watch-round185.json.', '  Tolbi_SarahTracks();')
+    src=section('tolbi.c','  // Eventforge: docs/sarah/tolbi-road-watch-round185.json.', '  Tolbi_SarahUpperTrace();')
     run_c('''#include <assert.h>
 enum {FLAG_WEYARD_SARAH_XIAN_WATCH,FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED};
 enum {MsgSarahXianRelayIsaac,MsgSarahXianRelayAnswer,MsgSarahXianRelayPlan};

@@ -245,53 +245,14 @@ static void McCoyPalaceGrounds_TalkToNorthWorker(void) {
   Event_End();
 }
 
-/// After the curse, preserve the worker's report before the same optional clue.
+/// After the curse: what the worker saw of Aja. What her letter did is told in
+/// Kalay, by the clerk's friend (his note and the cargo report were cut there).
 static void McCoyPalaceGrounds_TalkToNorthWorkerAfterCurse(void) {
   Event_Start();
   Event_SetMessageId(MsgBilibinItsOverOverMilordDecidedNot);
   Event_ShowMessageThenWait(ACTOR_NORTH_WORKER, 0, 10);
   Event_SetMessageId(MsgWeyardAjaBilibinLetterReport);
   Event_ShowMessageThenWait(ACTOR_NORTH_WORKER, 0, 10);
-  if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
-    Event_SetMessageId(MsgWeyardAjaLetterWorkerAfter);
-  } else if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN)) {
-    Event_SetMessageId(MsgWeyardAjaLetterReminder);
-  } else {
-    Event_SetMessageId(MsgWeyardAjaLetterOffer);
-    Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
-    Event_SetMessageId(MsgWeyardAjaLetterChoice);
-    FieldMessage_ShowAtActor(ACTOR_NORTH_WORKER, 0);
-    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
-      GameFlag_Set(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN);
-      Event_SetMessageId(MsgWeyardAjaLetterTaken);
-    } else {
-      Event_SetMessageId(MsgWeyardAjaLetterDeclined);
-    }
-  }
-  Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
-  if (GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_REPORTED) &&
-      GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN)) {
-    if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
-      Event_SetMessageId(MsgWeyardAjaCargoWorkerFiled);
-      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
-    } else if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN)) {
-      Event_SetMessageId(MsgWeyardAjaCargoWorkerRemind);
-      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
-    } else {
-      Event_SetMessageId(MsgWeyardAjaCargoWorkerOffer);
-      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
-      Event_SetMessageId(MsgWeyardAjaCargoChoice);
-      FieldMessage_ShowAtActor(ACTOR_NORTH_WORKER, 0);
-      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
-        Event_SetMessageId(MsgWeyardAjaCargoWorkerTaken);
-        Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
-        GameFlag_Set(FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN);
-      } else {
-        Event_SetMessageId(MsgWeyardAjaCargoWorkerDecline);
-        Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
-      }
-    }
-  }
   Event_End();
 }
 
@@ -768,7 +729,6 @@ struct Trigger gMcCoyPalaceGroundsTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaBilibinThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_WORKER, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinIfThingsLikeThisAreGoing) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_WORKER, CONDITION_ALWAYS, MSGNO(MsgBilibinWedStillBeWorkingIfWe) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_NORTH_WORKER, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterWorkerMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_NORTH_WORKER, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinIAmGladIDidntKnow) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_NORTH_WORKER, CONDITION_ALWAYS, MSGNO(MsgBilibinThatWasCloseBuildingACursed) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_LADY_MCCOY, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinIfAllThisTroubleWasCaused) },

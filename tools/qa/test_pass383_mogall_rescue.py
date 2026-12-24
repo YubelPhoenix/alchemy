@@ -57,7 +57,4 @@ int main(void){
   self.assertLess(t.index('TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING)'),t.index('TRIGGER_EXIT, 13, CONDITION_ALWAYS'))
   self.assertLess(t.index('TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_ESCORT_PENDING)'),t.index('TRIGGER_EXIT, 13, CONDITION_ALWAYS'))
   self.assertIn('EXAMINE_TRIGGER(EXAMINE_SILENT), 56',t);self.assertIn('PSYNERGY_ON_ACTOR(ABILITY_PLY)',t)
-  self.assertIn('{FLAG_WEYARD_MOGALL_RECORD_READ, FLAG_WEYARD_MOGALL_RESCUE_DONE, FLAG_WEYARD_SARAH_RESCUE_SHARED,',(SC/'../field/story_scenes.c').read_text())
-  for file in ('tolbi.c','lalivero.c'):
-   text=(SC/file).read_text();i=text.index('MsgWeyardMogallRescueSarahIsaac');self.assertIn('FLAG_WEYARD_MOGALL_RESCUE_DONE',text[i-130:i]);self.assertIn('FLAG_WEYARD_SARAH_RESCUE_SHARED',text[i:i+500]);self.assertIn('FLAG_WEYARD_SARAH_RESCUE_SHARED',text[i-200:i])
 if __name__=='__main__':unittest.main()

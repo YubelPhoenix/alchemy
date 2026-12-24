@@ -5,7 +5,7 @@ from test_pass295_continuity import ROOT, run_c, section
 def test_road_watch_relay_at_first_available_meeting():
     marker = '  if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH) &&'
     early = section('kalay.c', marker, '  // This action is independent of battle victory;')
-    late = section('lalivero.c', marker + '\n      !GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED)) {', '  Lalivero_SarahGaolReport();')
+    late = section('lalivero.c', marker + '\n      !GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED)) {', '  Lalivero_SarahLamakanReports();')
     run_c('''#include <assert.h>
 enum {FLAG_WEYARD_SARAH_XIAN_WATCH,FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED};
 enum {MsgSarahXianRelayIsaac,MsgSarahXianRelayAnswer,MsgSarahXianRelayPlan};

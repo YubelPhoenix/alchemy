@@ -768,15 +768,11 @@ void Sarah_AskInVault(void) {
     GameFlag_SetFar(FLAG_VAULT_WITNESS_HID);
   }
 }
-/* What Isaac brings her in Kalay: each once, when it is known. */
+/* What Isaac brings her in Kalay: each once, when it is known. Only what comes back later: the torn strap, and the man who leads her to Xian's lamp. */
 struct SarahReport { s16 known, also, shared; s32 isaac, sarah; };
 static const struct SarahReport sSarahReports[] = {
-  {FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED, 0, FLAG_WEYARD_SARAH_TRACKS_SHARED, MSGNO(MsgWeyardSarahTracksIsaac), MSGNO(MsgWeyardSarahTracksAnswer)},
   {FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED, FLAG_LAMAKAN_UPPER_TRACE_RECORDED, FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED, MSGNO(MsgWeyardSarahUpperTrace), MSGNO(MsgWeyardSarahUpperTraceReply)},
-  {FLAG_WEYARD_MOGALL_RECORD_READ, 0, FLAG_WEYARD_SARAH_MOGALL_SHARED, MSGNO(MsgWeyardMogallRecordSarahIsaac), MSGNO(MsgWeyardMogallRecordSarahReply)},
-  {FLAG_WEYARD_MOGALL_RECORD_READ, FLAG_WEYARD_MOGALL_RESCUE_DONE, FLAG_WEYARD_SARAH_RESCUE_SHARED, MSGNO(MsgWeyardMogallRescueSarahIsaac), MSGNO(MsgWeyardMogallRescueSarahReply)},
   {FLAG_WEYARD_MOGALL_ESCORT_DONE, 0, FLAG_WEYARD_SARAH_ESCORT_SHARED, MSGNO(MsgSarahEscortIsaac), MSGNO(MsgSarahEscortReply)},
-  {FLAG_MOURNHOLLOW_CLERK_COMPARED, 0, FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED, MSGNO(MsgWeyardSarahMournhollowIsaac), MSGNO(MsgWeyardSarahMournhollowReply)},
 };
 void Sarah_ReportsInKalay(void) {
   u32 i;

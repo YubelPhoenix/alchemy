@@ -30,9 +30,9 @@ flags[2]=0;flags[3]=1;MogallForest_ReadTrailRecord();assert(flags[2]==1&&!flags[
   t=(SC/'mogall_forest.c').read_text().split('struct Trigger gMogallForestKillerApe_Triggers[] = {')[1]
   self.assertLess(t.index('TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING)'),t.index('TRIGGER_EXIT, 13, CONDITION_ALWAYS'))
   self.assertIn('EXAMINE_TRIGGER(EXAMINE_SILENT), 55, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING)',t)
-  follow=function((SC/'tolbi.c').read_text(),'Tolbi_SarahMogallReports')
+  follow=function((SC/'tolbi.c').read_text(),'Tolbi_SarahEscortReport')
   talk=section('tolbi.c','static void Tolbi_TalkToSarah(void) {','// Optional direct manipulation of a civilian;')
-  self.assertIn('Tolbi_SarahMogallReports();',talk)
+  self.assertIn('Tolbi_SarahEscortReport();',talk)
   run_c('''#include <assert.h>
 enum {FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_SARAH_MOGALL_SHARED,FLAG_WEYARD_MOGALL_RESCUE_DONE,FLAG_WEYARD_SARAH_RESCUE_SHARED,FLAG_WEYARD_MOGALL_ESCORT_DONE,FLAG_WEYARD_SARAH_ESCORT_SHARED};
 enum {MsgWeyardMogallRecordSarahIsaac,MsgWeyardMogallRecordSarahReply,MsgWeyardMogallRescueSarahIsaac,MsgWeyardMogallRescueSarahReply,MsgSarahEscortIsaac,MsgSarahEscortLateReply,ACTOR_TOLBI_SARAH};
@@ -45,12 +45,10 @@ static void GameFlag_Set(int x){f[x]=1;}
 int main(void){
 for(int bits=0;bits<64;bits++){
  for(int i=0;i<6;i++)f[i]=!!(bits&(1<<i));
- int record=f[0]&&!f[1],rescue=f[0]&&f[2]&&!f[3],old1=f[1],old3=f[3],escort=f[4]&&!f[5],old5=f[5];count=0;
- Tolbi_SarahMogallReports();assert(count==2*(record+rescue+escort));
+ int record=0,rescue=0,old1=f[1],old3=f[3],escort=f[4]&&!f[5],old5=f[5];count=0;
+ Tolbi_SarahEscortReport();assert(count==2*(record+rescue+escort));
  assert(f[1]==(old1||record)&&f[3]==(old3||rescue)&&f[5]==(old5||escort));
- if(record){assert(logbuf[0]==MsgWeyardMogallRecordSarahIsaac&&logbuf[1]==MsgWeyardMogallRecordSarahReply);}
- if(rescue){assert(logbuf[2*record]==MsgWeyardMogallRescueSarahIsaac&&logbuf[2*record+1]==MsgWeyardMogallRescueSarahReply);}
  if(escort){assert(logbuf[2*(record+rescue)]==MsgSarahEscortIsaac&&logbuf[2*(record+rescue)+1]==MsgSarahEscortLateReply);}
- Tolbi_SarahMogallReports();assert(count==2*(record+rescue+escort));
+ Tolbi_SarahEscortReport();assert(count==2*(record+rescue+escort));
 }return 0;}
 ''')

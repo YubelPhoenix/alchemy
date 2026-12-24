@@ -125,9 +125,9 @@
   },
   {
    "id": "aja-independent-reserve-order",
-   "summary": "The party accepted Iodem’s separate reserve order. No implication about Ash Jenna’s optional encounter.",
+   "summary": "Babi and Iodem heard about Aja and kept some supplies off her lists. No implication about Ash Jenna's optional encounter.",
    "learned": [
-    "FLAG_WEYARD_AJA_INDEPENDENT_ORDERS"
+    "FLAG_WEYARD_CAMPAIGN_AJA_ORDERS"
    ],
    "references": [
     "MsgWeyardAjaReserveGuard",

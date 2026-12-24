@@ -2314,7 +2314,8 @@ static void BabiPalace_MeetBabiAfterColosso(void) {
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
     if (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED)) {
-      Event_SetMessageId(MsgWeyardCampaignAjaDockWitness);
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_AJA_WAGE_STATEMENT) ?
+          MsgWeyardAjaWageAudience : MsgWeyardCampaignAjaDockWitness);
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
     Event_SetMessageId(MsgWeyardCampaignAjaIvan);
@@ -2324,49 +2325,6 @@ static void BabiPalace_MeetBabiAfterColosso(void) {
     Event_SetMessageId(MsgWeyardCampaignAjaOrders);
     Event_ShowMessageAndWait(ACTOR_IODEM, 0);
     GameFlag_Set(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS);
-    // Aja's possession of the patrol records is established by Iodem;
-    // the missing cargo account proves losses, not who caused them.
-    if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED) ||
-        (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) &&
-         GameFlag_Get(FLAG_WEYARD_AJA_WAGE_STATEMENT)) ||
-        (GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
-         GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED))) {
-      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED) ?
-          MsgWeyardAjaReserveAccount :
-          (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) &&
-           GameFlag_Get(FLAG_WEYARD_AJA_WAGE_STATEMENT)) ?
-          MsgWeyardAjaWageAudience : MsgWeyardAltinReserveAudience);
-      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-      Event_SetMessageId(MsgWeyardAjaReserveProposal);
-      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
-      Event_SetMessageId(MsgWeyardAjaReserveChoice);
-      FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
-      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
-        GameFlag_Set(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS);
-        Event_SetMessageId(MsgWeyardAjaReserveAccepted);
-      } else {
-        Event_SetMessageId(MsgWeyardAjaReserveDeclined);
-      }
-      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
-    } else if (!GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS)) {
-      // Without corroborating records, Isaac may fund a separate reserve
-      // rather than ask the palace to divert its soldiers' provisions.
-      // The order and wallet change are atomic; refusal cannot block travel.
-      Event_SetMessageId(MsgWeyardAjaReserveFundProposal);
-      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
-      Event_SetMessageId(MsgWeyardAjaReserveFundChoice);
-      FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
-      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
-        Event_SetMessageId(MsgWeyardAjaReserveFundDeclined);
-      } else if (gSaveBlock.coins < 100) {
-        Event_SetMessageId(MsgWeyardAjaReserveFundShort);
-      } else {
-        Party_AdjustCoins(-100);
-        GameFlag_Set(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS);
-        Event_SetMessageId(MsgWeyardAjaReserveFundPaid);
-      }
-      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
-    }
     gFieldWork->message = nextMessage;
     Actor_FaceDirection(ACTOR_IODEM, FACING_EAST, 0);
   }

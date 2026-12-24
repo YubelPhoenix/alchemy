@@ -1892,7 +1892,7 @@
     "12891": {
       "context": "MsgWeyardAjaReserveGuard",
       "tsv": "I see the separate\\norder. The spare supply\\nis still here.{page_break}We kept it apart from\\nthe main supply. One Vial\\nis set aside for you.{end_wait}",
-      "effective": "I see the separate\\norder. The spare supply\\nis still here.{page_break}We kept it apart from\\nthe main supply. One Vial\\nis set aside for you.{page_break}If you leave it here,\\nit goes to the wounded.{end_wait}"
+      "effective": "We kept some supplies off\\nAja's lists. There's a Vial\\nhere for you.{page_break}If you leave it here,\\nit goes to the wounded.{end_wait}"
     },
     "06746": {
       "context": "message",

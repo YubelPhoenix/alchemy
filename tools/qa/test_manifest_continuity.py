@@ -9,7 +9,7 @@ class ManifestContinuity(unittest.TestCase):
         def extract(file, begin, end):
             s=(scene/file).read_text();i=s.index(begin);return s[i:s.index(end,i)]
         dock=extract('kalay_tolbi_docks.c','  // The missing passenger was accounted','  Event_End();')
-        sarah=extract('tolbi.c','static s32 Tolbi_SarahListFollowup(void) {','// Deliver the public route warning')
+        sarah=extract('tolbi.c','static s32 Tolbi_SarahListFollowup(void) {',"/* Lamakan's second trail")
         survey=extract('survey_cavern.c','static void SurveyAncient_ReadWarning(void) {','/* Optional east alcove: the survey team')
         body='static void arrival(void){\n'+dock+'}\n'+sarah+survey
         header=(ROOT/'games/tbs/include/flags.h').read_text()
@@ -54,8 +54,7 @@ for(int worker=0;worker<2;worker++)for(int witness=0;witness<2;witness++)for(int
  if(ready)assert(logbuf[0]==MsgWeyardDockMissingArrival&&logbuf[1]==MsgWeyardDockMissingReply);
  count=0;assert(!Tolbi_SarahListFollowup()&&!count);
  flags[FLAG_WEYARD_SARAH_LIST_REQUEST]=1;flags[FLAG_WEYARD_SARAH_LIST_VERIFIED]=1;
- assert(Tolbi_SarahListFollowup()&&count==4+2*ready&&flags[FLAG_WEYARD_SARAH_LIST_CLOSED]);
- if(ready)assert(logbuf[4]==MsgWeyardSarahMissingManifest&&logbuf[5]==MsgWeyardSarahMissingDecision);
+ assert(Tolbi_SarahListFollowup()&&count==4&&flags[FLAG_WEYARD_SARAH_LIST_CLOSED]);
  count=0;assert(!Tolbi_SarahListFollowup()&&!count);
 }
 for(int beaten=0;beaten<2;beaten++)for(int reward=0;reward<2;reward++){

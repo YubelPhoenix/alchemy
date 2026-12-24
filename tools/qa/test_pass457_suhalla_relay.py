@@ -16,9 +16,6 @@ class SuhallaRelay(unittest.TestCase):
   for a in ledger['additions']:
    if 'SuhallaRelay' in a['context']:
     id=a['id'];self.assertNotIn(id,base);self.assertEqual(now[id][0],a['context']);validate(id,now[id][1],now[id][1])
- def test_relay_requires_earned_revocation(self):
-  s=(ROOT/'games/tbs/src/scene/suhalla.c').read_text();f=s.split('static void Suhalla_RelayAjaOrder(void) {')[1].split('\n}')[0]; self.assertEqual(s.count('GameFlag_Set(FLAG_WEYARD_AJA_SUHALLA_RELAY)'),1);self.assertNotIn('GameFlag_Clear',f);self.assertNotIn('GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_REVOKED)',f)
-  later=s.split('struct Trigger gSuhallaTriggersLater[]')[1]; rows=[l for l in later.splitlines() if 'TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA,' in l]; self.assertIn('IF_FLAG_SET(FLAG_WEYARD_AJA_SUHALLA_RELAY)',rows[0]);self.assertIn('IF_FLAG_SET(FLAG_WEYARD_LALIVERO_ORDER_REVOKED), EVENT(Suhalla_RelayAjaOrder)',rows[1]); self.assertIn('CONDITION_ALWAYS',rows[-1]);self.assertIn('ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_WEYARD_AJA_SUHALLA_RELAY), MSGNO(MsgWeyardAjaSuhallaRelayThought)',later)
  def test_storm_choices_unchanged(self):
   s=(ROOT/'games/tbs/src/scene/suhalla.c').read_text().split('static void Suhalla_AskIfBroughtBySandstorm(s32 actorId) {')[1].split('\n}')[0]; self.assertIn('Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0',s);self.assertIn('firstMessage + 1',s);self.assertIn('firstMessage + 2',s)
 if __name__=='__main__':unittest.main()

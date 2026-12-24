@@ -665,11 +665,8 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
     Event_SetMessageId(MsgWeyardCampaignAjaGateResolve);
     Event_ShowMessageAndWait(ACTOR_IODEM, 0);
-    // Carrying Iodem's separate order preserves the independent reserve.
-    if (GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS)) {
-      Event_SetMessageId(MsgWeyardAjaGateReserveConfirmed);
-      Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
-    }
+    Event_SetMessageId(MsgWeyardAjaGateReserveConfirmed);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
   if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK) ?
@@ -802,7 +799,7 @@ static void SuhallaGate_DeliverDressings(void) {
 // A full bag leaves the reserve available. A deliberate donation or claim
 // closes the choice permanently, independently of the dressing quest.
 static void SuhallaGate_AjaReserveRelief(void) {
-  if (!GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS) ||
+  if (!GameFlag_Get(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS) ||
       GameFlag_Get(FLAG_WEYARD_AJA_RELIEF_CLAIMED)) return;
   if (GameFlag_Get(FLAG_WEYARD_AJA_RELIEF_DONATED)) {
     Event_SetMessageId(MsgWeyardAjaReserveDonatedRepeat);

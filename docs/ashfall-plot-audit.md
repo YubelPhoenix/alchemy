@@ -71,7 +71,8 @@ No new land, town or dungeon until these are done, in this order. Tick them here
 - [ ] Venus Lighthouse: scenes for Ash Jenna and Sarah on the way up; the original summit untouched
 - [ ] Nereth foreshadowed on the main road: the violet crystal thread
 - [ ] Garet and Ivan: a fear, a choice and a loss of their own; Vale to Vault, Lama Temple, Altmiller, Lunpa
-- [ ] Fewer, clearer errands in Kalay, the docks and Suhalla; Sarah and Kegare sharpened
+- [x] Fewer, clearer errands in Kalay and Suhalla; Sarah's dead-end reports cut (24 December 2026). Kegare left as she is
+- [ ] Mercury to Tolbi: the pressure drops after the lighthouse (author, 24 December 2026)
 - [x] Hollow Roots: removed (author, 22 December 2026)
 - [x] Port Veylan and Harbour Mercy: the lost boat (R664)
 - [ ] Forbidden Sanctum (Sepulcher, Northern Waystation and Forsaken Parish are done)

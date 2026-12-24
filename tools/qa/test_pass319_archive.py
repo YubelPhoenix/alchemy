@@ -55,6 +55,6 @@ enum{FLAG_WEYARD_SARAH_PUBLIC_NOTICE,FLAG_WEYARD_KALAY_LIST_PRIVACY,ACTOR_LALIVE
 static int f,privacy,n;static int GameFlag_Get(int x){assert(x==FLAG_WEYARD_SARAH_PUBLIC_NOTICE||x==FLAG_WEYARD_KALAY_LIST_PRIVACY);return x==FLAG_WEYARD_SARAH_PUBLIC_NOTICE?f:privacy;}
 static void SARAH_SAYS(int a,int m){assert(a==ACTOR_LALIVERO_SARAH);assert(m==MsgWeyardSarahBoatNotice+n);n++;}
 static void test(void){'''+code+'''}
-int main(void){for(f=0;f<2;f++)for(privacy=0;privacy<2;privacy++){n=0;test();assert(n==f*(2+privacy));}return 0;}
+int main(void){for(f=0;f<2;f++)for(privacy=0;privacy<2;privacy++){n=0;test();assert(n==f*2);}return 0;}
 ''')
 if __name__=='__main__':unittest.main()

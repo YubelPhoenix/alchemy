@@ -646,13 +646,6 @@ static s32 Tolbi_SarahListFollowup(void) {
     Actor_SetAnimationAndWait(ACTOR_TOLBI_SARAH, ANIM_SHAKE_HEAD);
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListDecision);
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahPublicNoticePlan);
-    // The completed boarding investigation is evidence, not proof of death.
-    if (GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER) &&
-        GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WITNESS) &&
-        GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_HANDED_OVER)) {
-      SARAH_ISAAC_SAYS(MsgWeyardSarahMissingManifest);
-      SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahMissingDecision);
-    }
     GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);
     return 1;
   }
@@ -666,28 +659,6 @@ static s32 Tolbi_SarahListFollowup(void) {
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListWait);
   }
   return 1;
-}
-
-// Deliver the public route warning before the optional sparring or list
-// investigation. Sarah chooses how to use it; the witness stays anonymous.
-static void Tolbi_SarahRouteRelay(void) {
-  if (!GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED) ||
-      !GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN) ||
-      GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED)) return;
-  SARAH_ISAAC_SAYS(MsgWeyardSarahRouteReport);
-  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahRouteResponse);
-  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahRoutePlan);
-  GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
-}
-
-/* A traveler may have bypassed Sarah in Kalay. Do not lose the first
- * trail merely because her investigation has moved to Tolbi. */
-static void Tolbi_SarahTracks(void) {
-  if (!GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) ||
-      GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) return;
-  SARAH_ISAAC_SAYS(MsgWeyardSarahTracksIsaac);
-  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahTracksLateReply);
-  GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
 }
 
 /* Lamakan's second trail can be recovered after Sarah leaves Kalay.
@@ -705,20 +676,7 @@ static void Tolbi_SarahUpperTrace(void) {
 /// Sarah in Tolbi, her third fight (stage 2, level 21): a battle Isaac can
 /// pick or leave. A defeat comes back here and she waits.
 /* Independent discoveries must remain reportable after the list closes. */
-static void Tolbi_SarahMogallReports(void) {
-  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
-    SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
-    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRecordSarahReply);
-    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
-  }
-  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
-      GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
-    SARAH_ISAAC_SAYS(MsgWeyardMogallRescueSarahIsaac);
-    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRescueSarahReply);
-    GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
-  }
+static void Tolbi_SarahEscortReport(void) {
   /* A missed Kalay contact must not close the earned escort investigation. */
   if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
@@ -1128,7 +1086,6 @@ static void Tolbi_SarahEmpyrorExchange(void) {
 static void Tolbi_TalkToSarah(void) {
   Event_Start();
   SARAH_SCENE_FRAME();
-  Tolbi_SarahRouteRelay();
   // Eventforge: docs/sarah/tolbi-road-watch-round185.json.
   if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED)) {
@@ -1141,9 +1098,8 @@ static void Tolbi_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgSarahXianRelayPlan);
     GameFlag_Set(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED);
   }
-  Tolbi_SarahTracks();
   Tolbi_SarahUpperTrace();
-  Tolbi_SarahMogallReports();
+  Tolbi_SarahEscortReport();
   if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN) &&
       !GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_SHARED)) {
     SARAH_ISAAC_SAYS(MsgWeyardSarahShebaRequest);

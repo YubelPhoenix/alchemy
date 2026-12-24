@@ -1578,26 +1578,9 @@ static void Lalivero_SarahReunionReport(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_REUNION_REPORTED);
 }
 
-/* The anonymous archive report is independent of the Mournhollow cargo lead.
- * No household names, identities or conclusions about Sheba are shared. */
-static void Lalivero_SarahGaolReport(void) {
-  if (!GameFlag_Get(FLAG_GAOL_REPORT_SHARED) ||
-      GameFlag_Get(FLAG_WEYARD_SARAH_GAOL_SHARED)) return;
-  SARAH_ISAAC_SAYS(MsgWeyardSarahGaolReportIsaac);
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahGaolReportSarah);
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahGaolReportPlan);
-  GameFlag_Set(FLAG_WEYARD_SARAH_GAOL_SHARED);
-}
-
 /* The last meeting still accepts newly earned evidence. A strap first
  * reported here has not already been investigated by Sarah. */
 static void Lalivero_SarahLamakanReports(void) {
-  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
-    SARAH_ISAAC_SAYS(MsgWeyardSarahTracksIsaac);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahTracksLateReply);
-    GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
-  }
   if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
       GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) {
@@ -1646,15 +1629,6 @@ static void Lalivero_TalkToSarah(void) {
   s32 returning = GameFlag_Get(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
   Event_Start();
   SARAH_SCENE_FRAME();
-  // Late delivery remains possible if Isaac already sparred in Tolbi.
-  if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED) &&
-      GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED)) {
-    SARAH_ISAAC_SAYS(MsgWeyardSarahRouteReport);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahRouteResponse);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahRoutePlan);
-    GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
-  }
   // Keep the investigation open when the player returns after declining.
   if (!returning) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroGreet);
@@ -1701,7 +1675,6 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgSarahXianRelayPlan);
     GameFlag_Set(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED);
   }
-  Lalivero_SarahGaolReport();
   Lalivero_SarahLamakanReports();
   if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP)) {
@@ -1710,20 +1683,6 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapReply);
     GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP);
   }
-  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
-    SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardMogallRecordSarahReply);
-    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
-  }
-  /* Rescue may be earned after the record was reported. */
-  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
-      GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
-    SARAH_ISAAC_SAYS(MsgWeyardMogallRescueSarahIsaac);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardMogallRescueSarahReply);
-    GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
-  }
   /* A missed Kalay contact must not close the earned escort investigation. */
   if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
@@ -1731,17 +1690,9 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgSarahEscortLateReply);
     GameFlag_Set(FLAG_WEYARD_SARAH_ESCORT_SHARED);
   }
-  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
-      !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
-    SARAH_ISAAC_SAYS(MsgWeyardSarahMournhollowIsaac);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahMournhollowReply);
-    GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
-  }
   if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatNotice);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatReply);
-    if (GameFlag_Get(FLAG_WEYARD_KALAY_LIST_PRIVACY))
-      SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahPrivateNotices);
   }
   if (GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF)) {
     SARAH_ISAAC_SAYS(MsgWeyardSarahReliefIsaac);

@@ -24,12 +24,12 @@ int main(void){for(int mask=0;mask<8;mask++)for(full=0;full<2;full++){
 def test_earned_callback():
     body=section('babi_palace.c','    if (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED)) {','    Event_SetMessageId(MsgWeyardCampaignAjaIvan);')
     run_c('''#include <assert.h>
-enum{FLAG_WEYARD_AJA_DOCKS_WITNESSED,MsgWeyardCampaignAjaDockWitness,ACTOR_PARTY_LEADER};
-static int flag,count;
-static int GameFlag_Get(int n){assert(n==FLAG_WEYARD_AJA_DOCKS_WITNESSED);return flag;}
-static void Event_SetMessageId(int m){assert(m==MsgWeyardCampaignAjaDockWitness);count++;}
+enum{FLAG_WEYARD_AJA_DOCKS_WITNESSED,FLAG_WEYARD_AJA_WAGE_STATEMENT,MsgWeyardCampaignAjaDockWitness,MsgWeyardAjaWageAudience,ACTOR_PARTY_LEADER};
+static int flag,wage,count;
+static int GameFlag_Get(int n){return n==FLAG_WEYARD_AJA_WAGE_STATEMENT?wage:flag;}
+static void Event_SetMessageId(int m){assert(m==(wage?MsgWeyardAjaWageAudience:MsgWeyardCampaignAjaDockWitness));count++;}
 static void Event_ShowMessageAndWait(int a,int f){assert(a==ACTOR_PARTY_LEADER&&!f);count++;}
-static void callback(void){\n'''+body+'''}\nint main(void){callback();assert(count==0);flag=1;callback();assert(count==2);return 0;}''')
+static void callback(void){\n'''+body+'''}\nint main(void){callback();assert(count==0);flag=1;callback();assert(count==2);wage=1;callback();assert(count==4);return 0;}''')
 
 def test_dialogue_and_equipment():
     p='games/tbs/text/en.po'; now=entries((ROOT/p).read_text()); old=entries(subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True)); ledger=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text())

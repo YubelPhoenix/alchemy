@@ -45,20 +45,18 @@ for(int initial=0;initial<2;initial++)for(int late=0;late<16;late++){
  assert(seen[MsgWeyardSarahSearchBoats]==!initial&&seen[MsgDarkSarahLaliveroChallenge]==!initial);
  assert(seen[MsgWeyardSarahLaliveroReturn]==initial&&seen[MsgWeyardSarahLaliveroRetrySpar]==initial);
  assert(seen[MsgWeyardSarahLaliveroDefer]==1);
- f[FLAG_GAOL_REPORT_SHARED]=late&1;f[FLAG_WEYARD_MOGALL_RECORD_READ]=(late>>1)&1;f[FLAG_WEYARD_MOGALL_RESCUE_DONE]=(late>>1)&1;
+ 
  f[FLAG_WEYARD_SARAH_TRAVELER_REUNITED]=(late>>2)&1;
  f[FLAG_WEYARD_MOGALL_ESCORT_DONE]=(late>>3)&1;
  clear();Lalivero_TalkToSarah();assert(!depth&&offers==2&&!battles);
  assert(!seen[MsgDarkSarahLaliveroGreet]&&!seen[MsgWeyardSarahFelixWitness]&&!seen[MsgWeyardSarahSearchBoats]);
  assert(seen[MsgWeyardSarahLaliveroRetrySpar]&&seen[MsgWeyardSarahLaliveroReturn]);
- assert(seen[MsgWeyardSarahGaolReportIsaac]==!!(late&1));
- assert(seen[MsgWeyardMogallRescueSarahIsaac]==!!(late&2));
  assert(seen[MsgWeyardSarahReunionReportIsaac]==!!(late&4));
  assert(seen[MsgSarahEscortIsaac]==!!(late&8)&&seen[MsgSarahEscortLateReply]==!!(late&8));
  assert(f[FLAG_WEYARD_SARAH_ESCORT_SHARED]==!!(late&8));
- assert(f[FLAG_WEYARD_SARAH_GAOL_SHARED]==!!(late&1)&&f[FLAG_WEYARD_SARAH_RESCUE_SHARED]==!!(late&2)&&f[FLAG_WEYARD_SARAH_REUNION_REPORTED]==!!(late&4));
+ assert(f[FLAG_WEYARD_SARAH_REUNION_REPORTED]==!!(late&4));
  clear();answer=0;Lalivero_TalkToSarah();assert(!depth&&offers==3&&battles==1);
- assert(!seen[MsgWeyardSarahGaolReportIsaac]&&!seen[MsgWeyardMogallRescueSarahIsaac]&&!seen[MsgWeyardSarahReunionReportIsaac]&&!seen[MsgSarahEscortIsaac]&&!seen[MsgSarahEscortLateReply]);
+ assert(!seen[MsgWeyardSarahReunionReportIsaac]&&!seen[MsgSarahEscortIsaac]&&!seen[MsgSarahEscortLateReply]);
 }
 memset(f,0,sizeof(f));clear();answer=1;Lalivero_TalkToSarah();assert(!f[FLAG_WEYARD_SARAH_VENUS_FALL_SHARED]&&!seen[MsgWeyardSarahFelixWitness]&&!seen[MsgWeyardSarahVenusFallReport]);
 for(int earned=0;earned<2;earned++)for(int relayed=0;relayed<2;relayed++)for(int returning=0;returning<2;returning++){

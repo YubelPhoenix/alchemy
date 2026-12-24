@@ -1166,44 +1166,7 @@ static void Kalay_WitnessMiaDouble(void) {
   Event_End();
 }
 
-// The worker's warning is separate from the clerk's account and never
-// blocks access to Kalay or changes the existing merchant quest.
-static void Kalay_ReceiveAjaLetterWarning(void) {
-  Event_Start();
-  Event_SetMessageId(MsgKalayWelcomeInPeace);
-  Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
-  if (!GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
-    Event_SetMessageId(MsgWeyardAjaLetterIsaac);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-    Event_SetMessageId(MsgWeyardAjaLetterGuard);
-    Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
-    Event_SetMessageId(MsgWeyardAjaLetterIsaacAnswer);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-    Event_SetMessageId(MsgWeyardAjaLetterGuardOrder);
-    Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
-    GameFlag_Set(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED);
-  } else {
-    Event_SetMessageId(MsgWeyardAjaLetterGuardAfter);
-    Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
-  }
-  if (GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_REPORTED) &&
-      GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN)) {
-    if (!GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
-      Event_SetMessageId(MsgWeyardAjaCargoGuardIsaac);
-      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-      Event_SetMessageId(MsgWeyardAjaCargoGuardReply);
-      Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
-      GameFlag_Set(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED);
-    } else {
-      Event_SetMessageId(MsgWeyardAjaCargoGuardAfter);
-      Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
-    }
-  }
-  Event_End();
-}
-
 // The returned signed account changes how caravan families view the records.
-// Keep the separate warning from the watch if it was actually delivered.
 static void Kalay_CaravanSay(s32 message) {
   Event_SetMessageId(message);
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
@@ -1226,31 +1189,13 @@ static void Kalay_DeliverKegareRouteWarning(void) {
 static void Kalay_CaravanWarningOnly(void) {
   Event_Start();
   Kalay_CaravanSay(MsgKalayHammetOnJourney);
-  if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
-    Kalay_CaravanSay(MsgWeyardAjaLetterCaravan);
-  }
   Kalay_DeliverKegareRouteWarning();
   Event_End();
 }
 
 static void Kalay_CaravanAccountAftermath(void) {
   Event_Start();
-  if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
-    Kalay_CaravanSay(MsgWeyardAjaLetterCaravan);
-  }
-  if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
-    Kalay_CaravanSay(MsgWeyardAjaCaravanAccountAfter);
-  }
-  // The Suhalla relay is independent of the Kalay account and warning.
-  // Report only the local refusal; no claim that other posts obey it.
-  if (GameFlag_Get(FLAG_WEYARD_AJA_SUHALLA_RELAY)) {
-    Event_SetMessageId(MsgWeyardAjaCaravanRelayIsaac);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-    Kalay_CaravanSay(MsgWeyardAjaCaravanRelayReply);
-  }
-  if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
-    Kalay_CaravanSay(MsgWeyardAjaCargoCaravanAfter);
-  }
+  Kalay_CaravanSay(MsgWeyardAjaCaravanAccountAfter);
   Kalay_DeliverKegareRouteWarning();
   Event_End();
 }
@@ -1260,20 +1205,10 @@ static void Kalay_CaravanAccountAftermath(void) {
 static void Kalay_AjaAccount(void) {
   if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) return;
   if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
-    if (GameFlag_Get(FLAG_WEYARD_AJA_SUHALLA_RELAY)) {
-      Event_SetMessageId(MsgWeyardAjaKalayRelayIsaac);
-      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-      Event_SetMessageId(MsgWeyardAjaKalayRelayWorker);
-    } else {
-      Event_SetMessageId(MsgWeyardAjaAccountWorkerRepeat);
-    }
+    Event_SetMessageId(MsgWeyardAjaAccountWorkerRepeat);
   } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RESOLVED)) {
     Event_SetMessageId(MsgWeyardAjaAccountIsaacReturn);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-    if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
-      Event_SetMessageId(MsgWeyardAjaAccountLetterLink);
-      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-    }
     Event_SetMessageId(MsgWeyardAjaAccountWorkerBurden);
     Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
     Event_SetMessageId(MsgWeyardAjaAccountIsaacBurden);
@@ -1501,31 +1436,6 @@ static void Kalay_TravelerLead(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_TRAVELER_LEAD);
 }
 
-// Only an explicitly public warning may leave Kolima. The merchant never
-// learns the witness's name. Sarah's registry remains independent of duels.
-static void Kalay_RouteRelay(void) {
-  if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
-      !GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED)) return;
-  if (GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED)) {
-    Event_SetMessageId(MsgWeyardSarahRouteDelivered);
-  } else if (GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN)) {
-    Event_SetMessageId(MsgWeyardSarahRouteReminder);
-  } else {
-    if (GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT)) return;
-    Event_SetMessageId(MsgWeyardSarahRouteOffer);
-    Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
-    Event_SetMessageId(MsgWeyardSarahRouteChoice);
-    Event_OpenMessage(ACTOR_ITEM_MERCHANT, 0);
-    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
-      Event_SetMessageId(MsgWeyardSarahRouteDecline);
-    } else {
-      GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN);
-      Event_SetMessageId(MsgWeyardSarahRouteAccept);
-    }
-  }
-  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
-}
-
 /* Never infer receipt from the two independent local arrangements. The
  * resident must actually have entrusted the list to the party first. */
 /* A sealed parcel is quest cargo, not a party inventory item. The
@@ -1590,7 +1500,6 @@ static void Kalay_TalkToItemMerchant(void) {
       Kalay_SarahOilDispatch();
     }
     Kalay_TravelerLead();
-    Kalay_RouteRelay();
     Event_End();
   }
 }
@@ -3940,18 +3849,14 @@ struct Trigger gKalay_TownTriggers[] = {
     { TRIGGER_EXIT, 14, CONDITION_ALWAYS, KALAY_TO_KALAY_TUNNEL_TREASURE_ROOM },
     { TRIGGER_STEP, 9, CONDITION_ALWAYS, EVENT(Kalay_WatchTourGroupDeparture) },
     { TRIGGER_STEP, 10, CONDITION_ALWAYS, EVENT(Kalay_WatchTourGroupDeparture) },
-    { TRIGGER_TALK, ACTOR_WELCOMING_SOLDIER, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN), EVENT(Kalay_ReceiveAjaLetterWarning) },
     { TRIGGER_TALK, ACTOR_WELCOMING_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgKalayWelcomeInPeace) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_GOLEM_BEATEN), EVENT(Kalay_ReportSurveyGuardian) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_ANCIENT_WARNING_READ), EVENT(Kalay_ReportSurveyGuardian) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrol) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersProtectPeace) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetGenerousMerchant) },
-    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED), EVENT(Kalay_CaravanAccountAftermath) },
-    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_SUHALLA_RELAY), EVENT(Kalay_CaravanAccountAftermath) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), EVENT(Kalay_CaravanAccountAftermath) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED), EVENT(Kalay_CaravanWarningOnly) },
-    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravan) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetOnJourney) },
     { TRIGGER_TALK, ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalayNorthernBridgeRebuilt) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_WEYARD_MIA_DOUBLE_WITNESSED), EVENT(Kalay_RepeatMiaDouble) },
@@ -3970,16 +3875,13 @@ struct Trigger gKalay_TownTriggers[] = {
     { TRIGGER_TALK, ACTOR_ARMOR_MERCHANT, CONDITION_ALWAYS, EVENT(Kalay_TalkToArmorMerchant) },
     { TRIGGER_TALK, ACTOR_ITEM_MERCHANT, CONDITION_ALWAYS, EVENT(Kalay_TalkToItemMerchant) },
     { TRIGGER_TALK, ACTOR_SARAH, FLAG_DARK_SARAH_FOUGHT, EVENT(Kalay_TalkToSarah) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_SOLDIER, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterGuardMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgKalayWarriorHonestEyes) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_GUARDIAN_REPORTED), MSGNO(MsgSurveyGuardianMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrolMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalayGuardsJudgeVisitors) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetPeaceAndLiberty) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_KEGARE_WARNING_DELIVERED), MSGNO(MsgWeyardKegareRouteThought) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED), MSGNO(MsgWeyardAjaCargoCaravanMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), MSGNO(MsgWeyardAjaCaravanAccountMind) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravanMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetCanBeRash) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersWentToVault) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_WEYARD_KEGARE_KALAY_CORRECTED), MSGNO(MsgWeyardKegareKalayCorrectThought) },
