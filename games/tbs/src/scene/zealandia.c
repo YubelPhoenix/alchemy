@@ -21,12 +21,14 @@
 #include "unit/shop/shop.h"
 #include "text/msg_ids.h"
 #include "ashfall_lower_world.h"
+#include "sarah_fight.h"
 
 #define SCENE_IS(name) ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_##name)
 enum { BERTH_BERIT = ACTOR_FIRST_PLACED, BERTH_GIRL, BERTH_BOATMAN, BERTH_YOUNG };
 enum { ROOM_INNKEEPER = ACTOR_FIRST_PLACED, ROOM_SELLER, ROOM_SMITH, ROOM_MOTHER, ROOM_KEGARE, ROOM_OLD, ROOM_WORKER };
 enum { SHIP_TALIA = ACTOR_FIRST_PLACED, SHIP_PUMP_MAN };
-enum { STOCK_DEEP_BERTH = 42, STOCK_DEEP_BERTH_SMITH };
+enum { SHOAL_SELLER = ACTOR_FIRST_PLACED, SHOAL_CART_MAN, SHOAL_WOMAN, SHOAL_BOY, SHOAL_OLD_MAN, SHOAL_SARAH, SHOAL_SIGN };
+enum { STOCK_DEEP_BERTH = 42, STOCK_DEEP_BERTH_SMITH, STOCK_SHOAL_MARKET };
 
 static void Say(s32 actor, s32 message) {
   Event_SetMessageId(message);
@@ -159,6 +161,57 @@ static void Rooms_Sell(s32 who, s32 message, s32 stock) {
 static void Rooms_TalkSeller(void) { Rooms_Sell(ROOM_SELLER, MsgBerthSeller, STOCK_DEEP_BERTH); }
 static void Rooms_TalkSmith(void) { Rooms_Sell(ROOM_SMITH, MsgBerthSmith, STOCK_DEEP_BERTH_SMITH); }
 
+/* What the hole gives back is all from outside Alderwatch's gate. */
+static void Shoal_TalkSeller(void) {
+  Event_Start();
+  Actor_FaceActor(SHOAL_SELLER, ACTOR_PARTY_LEADER, 4);
+  if (!GameFlag_Get(FLAG_SHOAL_SELLER_MET)) {
+    Say(SHOAL_SELLER, MsgShoalSeller);
+    PartySay(ACTOR_PARTY_LEADER, MsgShoalSellerIsaac);
+    Event_WaitFrames(30);
+    Say(SHOAL_SELLER, MsgShoalSellerNo);
+    PartySay(ACTOR_PARTY_LEADER, KnowAlderwatch() ? MsgShoalSellerIsaacBeen : MsgShoalSellerIsaacWhole);
+    GameFlag_Set(FLAG_SHOAL_SELLER_MET);
+  }
+  Say(SHOAL_SELLER, MsgShoalSellerShop);
+  Shop_Run(STOCK_SHOAL_MARKET, SHOAL_SELLER);
+  Event_End();
+}
+static void Shoal_TalkSarah(void) {
+  Event_Start();
+  Actor_FaceActor(SHOAL_SARAH, ACTOR_PARTY_LEADER, 4);
+  if (!GameFlag_Get(FLAG_SHOAL_SARAH_MET)) {
+    SARAH_SAYS(SHOAL_SARAH, MsgShoalSarah);
+    PartySay(ACTOR_PARTY_LEADER, MsgShoalSarahIsaac);
+    GameFlag_Set(FLAG_SHOAL_SARAH_MET);
+  }
+  SARAH_SAYS(SHOAL_SARAH, MsgShoalSarahBoat);
+  Event_End();
+}
+static void Shoal_TalkOldMan(void) {
+  Event_Start();
+  Actor_FaceActor(SHOAL_OLD_MAN, ACTOR_PARTY_LEADER, 4);
+  if (GameFlag_Get(FLAG_ALDERWATCH_SIGN_HUNG)) {
+    PartySay(ACTOR_PARTY_LEADER, MsgShoalOldHungIsaac);
+    Say(SHOAL_OLD_MAN, MsgShoalOldHung);
+  } else if (GameFlag_Get(FLAG_SHOAL_SIGN_GIVEN)) Say(SHOAL_OLD_MAN, MsgShoalOldAfter);
+  else {
+    Say(SHOAL_OLD_MAN, MsgShoalOld);
+    if (KnowAlderwatch()) {
+      PartySay(ACTOR_PARTY_LEADER, MsgShoalOldIsaac);
+      Actor_FaceActor(SHOAL_OLD_MAN, SHOAL_SIGN, 20);
+      Event_WaitFrames(40);
+      Actor_FaceActor(SHOAL_OLD_MAN, ACTOR_PARTY_LEADER, 10);
+      Say(SHOAL_OLD_MAN, MsgShoalOldCarry);
+      Actor_SetPosition(SHOAL_SIGN, PIXELS(-64), PIXELS(-64));
+      Event_WaitFrames(20);
+      GameFlag_Set(FLAG_SHOAL_SIGN_GIVEN);
+      GameFlag_Set(FLAG_SHOAL_SIGN_CARRIED);
+    }
+  }
+  Event_End();
+}
+
 #define IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
 #define PERSON(sprite, x, z, facing) {sprite, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(x), 0, PIXELS(z), facing, TALK_FACING_PARTY, 0}
 #define KEEPS_FACING(sprite, x, z, facing) {sprite, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(x), 0, PIXELS(z), facing, TALK_FACING_KEEP, 0}
@@ -246,13 +299,62 @@ static const struct Trigger sShipTriggers[] = {
     {TRIGGERS_END},
 };
 
+/* The Shoal-Market. 1 is the road; 2 the double hut, 3 the hut by the north pool, 4 the west hut, 5 the hut by the plank. */
+static const struct SceneEntrance sShoalEntrances[] = {
+    IN(1, 440, 40, FACING_SOUTH), IN(2, 120, 184, FACING_SOUTH), IN(3, 712, 152, FACING_SOUTH), IN(4, 232, 520, FACING_SOUTH), IN(5, 616, 504, FACING_SOUTH), {SCENE_TABLE_END},
+};
+static const u32 sShoalExits[] = {
+    SCENE_EXITS(ShoalMarket), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_SHOAL_MARKET)), SCENE_EXIT(2, ShoalMarketRooms, 2), SCENE_EXIT(3, ShoalMarketRooms, 3),
+    SCENE_EXIT(4, ShoalMarketRooms, 4), SCENE_EXIT(5, ShoalMarketRooms, 5), SCENE_EXITS_END,
+};
+static const struct SceneEntrance sHutEntrances[] = {
+    IN(2, 88, 168, FACING_NORTH), IN(3, 376, 136, FACING_NORTH), IN(4, 88, 424, FACING_NORTH), IN(5, 392, 424, FACING_NORTH), {SCENE_TABLE_END},
+};
+static const u32 sHutExits[] = {
+    SCENE_EXITS(ShoalMarketRooms), SCENE_EXIT(2, ShoalMarket, 2), SCENE_EXIT(3, ShoalMarket, 3), SCENE_EXIT(4, ShoalMarket, 4), SCENE_EXIT(5, ShoalMarket, 5), SCENE_EXITS_END,
+};
+static const struct ActorTemplate sShoalActors[] = {
+    PERSON(SPRITE_NERETH_SHOAL_SELLER, 488, 312, FACING_SOUTH),
+    PERSON(SPRITE_NERETH_SHOAL_CART_MAN, 536, 552, FACING_WEST),
+    PERSON(SPRITE_NERETH_SHOAL_WOMAN, 648, 504, FACING_EAST),
+    PERSON(SPRITE_NERETH_SHOAL_BOY, 392, 600, FACING_SOUTH),
+    PERSON(SPRITE_NERETH_SHOAL_OLD_MAN, 328, 504, FACING_EAST),
+    PERSON(SPRITE_SARAH, 200, 552, FACING_WEST),
+    {SPRITE_ALDERWATCH_SIGN, FLAG_SHOAL_SIGN_GIVEN, MOVEMENT_TYPE_STAND, PIXELS(392), 0, PIXELS(488), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+static const struct ActorTemplate sHutActors[] = {
+    {SCENE_TABLE_END},
+};
+static const struct Trigger sShoalTriggers[] = {
+    OUT(1), OUT(2), OUT(3), OUT(4), OUT(5),
+    TALK(SHOAL_SELLER, CONDITION_ALWAYS, EVENT(Shoal_TalkSeller)), MIND(SHOAL_SELLER, CONDITION_ALWAYS, MSGNO(MsgShoalSellerMind)),
+    TALK(SHOAL_CART_MAN, CONDITION_ALWAYS, MSGNO(MsgShoalCart)), MIND(SHOAL_CART_MAN, CONDITION_ALWAYS, MSGNO(MsgShoalCartMind)),
+    TALK(SHOAL_WOMAN, CONDITION_ALWAYS, MSGNO(MsgShoalWoman)), MIND(SHOAL_WOMAN, CONDITION_ALWAYS, MSGNO(MsgShoalWomanMind)),
+    TALK(SHOAL_BOY, CONDITION_ALWAYS, MSGNO(MsgShoalBoy)), MIND(SHOAL_BOY, CONDITION_ALWAYS, MSGNO(MsgShoalBoyMind)),
+    TALK(SHOAL_OLD_MAN, CONDITION_ALWAYS, EVENT(Shoal_TalkOldMan)),
+    MIND(SHOAL_OLD_MAN, FLAG_SHOAL_SIGN_GIVEN, MSGNO(MsgShoalOldMind)), MIND(SHOAL_OLD_MAN, IF_FLAG_SET(FLAG_SHOAL_SIGN_GIVEN), MSGNO(MsgShoalOldMindAfter)),
+    TALK(SHOAL_SARAH, CONDITION_ALWAYS, EVENT(Shoal_TalkSarah)), TALK(SHOAL_SIGN, CONDITION_ALWAYS, MSGNO(MsgShoalSign)),
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, FLAG_SHOAL_CRATE, FIND_ITEM(ITEM_MINT)},
+    LOOK(41, MSGNO(MsgShoalCartLook)), LOOK(43, MSGNO(MsgShoalStall)),
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 42, FLAG_SHOAL_SIGN_GIVEN, FIND_MESSAGE(MSGNO(MsgShoalSign))},
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 42, IF_FLAG_SET(FLAG_SHOAL_SIGN_GIVEN), FIND_MESSAGE(MSGNO(MsgShoalSignGone))},
+    {TRIGGERS_END},
+};
+static const struct Trigger sHutTriggers[] = {
+    OUT(2), OUT(3), OUT(4), OUT(5), LOOK(44, MSGNO(MsgShoalJar)), LOOK(45, MSGNO(MsgShoalBeds)),
+    {TRIGGERS_END},
+};
+
 s32 Zealandia_Initialize(void) {
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  /* Sarah comes down for the girl Cale told her of, and only then. */
+  if (SCENE_IS(ShoalMarket) && !(GameFlag_Get(FLAG_CALE_FOUND) && GameFlag_Get(FLAG_TOWER_SARAH_MET))) Actor_SetPosition(SHOAL_SARAH, PIXELS(-64), PIXELS(-64));
   return 0;
 }
-#define HERE(outside, rooms, ship) (SCENE_IS(DeepBerthShip) ? ship : SCENE_IS(DeepBerthRooms) ? rooms : outside)
-const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sBerthEntrances, sRoomEntrances, sShipEntrances); }
-const u32 *Scene_GetExits(void) { return HERE(sBerthExits, sRoomExits, sShipExits); }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sBerthActors, sRoomActors, sShipActors); }
-const struct Trigger *Scene_GetTriggers(void) { return HERE(sBerthTriggers, sRoomTriggers, sShipTriggers); }
+#define HERE(outside, rooms, ship, shoal, huts) (SCENE_IS(ShoalMarket) ? shoal : SCENE_IS(ShoalMarketRooms) ? huts : SCENE_IS(DeepBerthShip) ? ship : SCENE_IS(DeepBerthRooms) ? rooms : outside)
+const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sBerthEntrances, sRoomEntrances, sShipEntrances, sShoalEntrances, sHutEntrances); }
+const u32 *Scene_GetExits(void) { return HERE(sBerthExits, sRoomExits, sShipExits, sShoalExits, sHutExits); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sBerthActors, sRoomActors, sShipActors, sShoalActors, sHutActors); }
+const struct Trigger *Scene_GetTriggers(void) { return HERE(sBerthTriggers, sRoomTriggers, sShipTriggers, sShoalTriggers, sHutTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

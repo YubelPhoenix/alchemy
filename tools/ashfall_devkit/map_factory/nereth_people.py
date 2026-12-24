@@ -58,6 +58,10 @@ BERTH_FOLK = [
     ('BERTH_SELLER', a(125), s(162), ROPE, TIDE, 'WOMAN_1'), ('BERTH_SMITH', a(118), s(119), TAR, TAR, 'MAN_1'), ('BOATMAN', a(115), s(166), ROPE, TIDE, 'MAN_1'),
     ('LAMP_GIRL', a(127), s(168), ROPE, TIDE, 'GIRL_1'), ('LAMP_MOTHER', s(162), a(123), TIDE, TIDE, 'WOMAN_1'), ('LOCK_WORKER', s(119), s(124), TAR, TIDE, 'MAN_1'),
     ('LOCK_WORKER_OLD', a(113), s(124), ROPE, TAR, 'OLD_MAN_1'), ('LOCK_WORKER_YOUNG', s(156), s(103), TIDE, TAR, 'YOUNG_MAN_1'), ('PUMP_MAN', s(133), s(113), TAR, ROPE, 'MAN_1')]
+# The Shoal-Market: the put-out, in what the hole gave back (bleached sailcloth, driftwood, one good colour each).
+DRIFT, SAIL, FOURTH = (30, .4, .95), (205, .3, 1.1), 620
+SHOAL_FOLK = [('SHOAL_SELLER', a(116), s(118), (12, .8, .85), DRIFT, 'WOMAN_1'), ('SHOAL_CART_MAN', s(133), s(156), SAIL, SLATE, 'MAN_1'), ('SHOAL_WOMAN', a(128), a(123), DRIFT, MOSS, 'WOMAN_1'),
+              ('SHOAL_BOY', a(106), s(168), SAIL, RUST, 'BOY_1'), ('SHOAL_OLD_MAN', a(124), s(166), DRIFT, SAIL, 'OLD_MAN_1')]
 MOVES = ['frame 0 4, hold', 'frame 0 120, frame 3 5, frame 0 6, frame 3 5, frame 0 80, frame 12 120, frame 0 80, loop',
          'frame 30 7, frame 15 7, frame 18 7, frame 21 7, frame 24 7, frame 27 7, loop', 'frame 6 16, play 1',
          'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
@@ -93,12 +97,12 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH)]:
         o = Image.fromarray(person(head, body, warm, cool, pal), 'P'); o.putpalette(flat); yield n, name, voice, o
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['sheet']:
-        o = Image.new('RGB', (9*100, 10*100), (80, 80, 110))
+        o = Image.new('RGB', (9*100, 16*100), (80, 80, 110))
         for i, (n, name, voice, im) in enumerate(made()):
             for j, f in enumerate((0, 16)):
                 c = im.crop((0, f*32, 32, f*32+32)); m = Image.fromarray(np.uint8(np.asarray(c) > 0)*255).resize((96, 96), 0)

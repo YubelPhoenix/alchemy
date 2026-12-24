@@ -44,14 +44,18 @@ enum LowerWorldPlace {
   LOWER_PASSAGE, LOWER_PORT_VEYLAN, LOWER_ELDERMERE, LOWER_CAER_VARETH,
   LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_HARBOUR_MERCY,
   LOWER_BLEAKWATCH, LOWER_MIREHAVEN, LOWER_THRESHOLD,
-  LOWER_DEEP_BERTH, LOWER_PLACE_COUNT
+  LOWER_DEEP_BERTH, LOWER_SHOAL_MARKET, LOWER_PLACE_COUNT
 };
-/* Eight flags stand together; the places after them have a second row. */
-#define LOWER_WORLD_FOUND_FLAG(place) ((place) < 8 ? FLAG_LOWER_WORLD_FOUND_FIRST + (place) : FLAG_LOWER_WORLD_FOUND_NINTH + (place) - 8)
+/* Eight flags stand together; the four places after them have a second row, the rest a third. */
+#define LOWER_WORLD_FOUND_FLAG(place) ((place) < 8 ? FLAG_LOWER_WORLD_FOUND_FIRST + (place) : \
+  (place) < 12 ? FLAG_LOWER_WORLD_FOUND_NINTH + (place) - 8 : FLAG_LOWER_WORLD_FOUND_THIRTEENTH + (place) - 12)
 #define LOWER_WORLD_FROM_FIRST 200
 /* Deep Berth stands on Zealandia's southern beach, on an overlay of its own. */
 #define DEEP_BERTH_X 11072
 #define DEEP_BERTH_Z 4688
+/* The Shoal-Market stands on the beach at the other end of the same island. */
+#define SHOAL_MARKET_X 10984
+#define SHOAL_MARKET_Z 3816
 /* Saves already hold 207 for the recovery entrance, so it stays there and the
  * places after the first seven come back one number later. */
 #define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + 7)

@@ -4023,3 +4023,16 @@
 #define FLAG_BERTH_KEGARE_MET 0xca6
 #define FLAG_BERTH_CRATE 0xca7
 #define FLAG_BERTH_POT 0xca8
+/// The places below past the twelfth, in LowerWorldPlace order: 8.
+#define FLAG_LOWER_WORLD_FOUND_THIRTEENTH 0xca9
+/// The Shoal-Market: the seller has told where her goods come from; the crate on the far bank is empty; the old man has given up Alderwatch's gate
+/// sign; the party carries it; it hangs at Alderwatch's gate again.
+#define FLAG_SHOAL_SELLER_MET 0xcb1
+#define FLAG_SHOAL_CRATE 0xcb2
+#define FLAG_SHOAL_SIGN_GIVEN 0xcb3
+#define FLAG_SHOAL_SIGN_CARRIED 0xcb4
+#define FLAG_ALDERWATCH_SIGN_HUNG 0xcb5
+/// Sarah has told them at the Shoal-Market that the salt boat stopped at the locks.
+#define FLAG_SHOAL_SARAH_MET 0xcb6
+/// Alderwatch's gate watchman has given his thanks for the sign.
+#define FLAG_ALDERWATCH_SIGN_GIFT 0xcb7

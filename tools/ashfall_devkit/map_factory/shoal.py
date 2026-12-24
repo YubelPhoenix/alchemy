@@ -5,6 +5,7 @@ Our own place, built from pieces of the Lost Age with deepberth.py's tools: the 
 sand; the huts and the driftwood fences are map 130's; stall, posts and boats map 126's; crates map 91's. Sand, wet sand and pools are painted pixel by
 pixel with the game's own ground. `shoal.py --png OUT.png [--write]`"""
 import argparse
+from collections import Counter
 import colorsys
 import numpy as np
 from PIL import Image
@@ -51,7 +52,7 @@ def plan():
         far = np.full(X.shape, 99.)
         for (x0, z0, r0), (x1, z1, r1) in zip(p, p[1:]):
             t = np.clip(((X - x0) * (x1 - x0) + (Z - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1); far = np.minimum(far, np.hypot(X - x0 - t * (x1 - x0), Z - z0 - t * (z1 - z0)) - r0 - t * (r1 - r0))
-        return far + slow * .22 + quick * .2 + fine * .05
+        return far + slow * .22 + quick * .2
     # what the last tide left: two winding channels and a few pools, each with its rim of wet sand
     for p in (((2, 14, 1.), (7, 15.5, .9), (9.5, 19, .8), (8.5, 24, 1.), (4, 27, 1.3)), ((53, 17, 1.2), (48, 18.5, .9), (45.5, 23, .8), (47, 28.5, 1.), (52, 31, 1.4)), ((19.5, 33.6, .9), (22.5, 34.2, .7)), ((37, 34.6, .8), (39.2, 33.8, .9)), ((14, 9.6, .5), (16, 9.2, .7)), ((41, 10.2, .7), (42.5, 10.8, .5))):
         d = line(p); k[(d < .75) & np.isin(k, (SAND, GRASS))] = WET; k[(d < 0) & (k != SEA)] = POOL
@@ -77,11 +78,11 @@ PLACED = (('twin', 3, 5), ('a', 40, 4), ('b', 37, 26), ('a', 10, 27))
 FENCE = (130, (34, 15, 38, 17), drift, (1,))
 TREES = ((8, 0), (14, 1), (20, -1), (33, -1), (40, 0), (46, 1), (50, 3), (17, -2), (11, -2), (36, 0), (24, -3), (48, -2))
 PLANK = (44, 22, 48, 24)
-STALL, POST, POST2, CRATES, CRATE, CRATE2, BOAT = D.STALL, D.POST, D.POST2, D.CRATES, D.CRATE, D.CRATE2, D.BOAT
-THINGS = ((STALL, 20, 27), (STALL, 28, 28), (CRATES, 25, 30), (CRATE, 27, 31), (CRATE2, 33, 31), (CRATE, 19, 30), (POST, 23, 5), (POST2, 30, 5), (POST, 34, 9), (POST2, 12, 13), (CRATES, 33, 6), (CRATE, 45, 9), (CRATE, 9, 11), (POST, 43, 31), (POST2, 16, 33), (CRATE2, 42, 32))
+STALL, POST, POST2, CRATE, BOAT = D.STALL, D.POST, D.POST2, D.CRATE, D.BOAT
+THINGS = ((STALL, 20, 27), (STALL, 28, 28), (CRATE, 25, 30), (CRATE, 25, 31), (CRATE, 26, 31), (CRATE, 33, 31), (CRATE, 19, 30), (POST, 23, 5), (POST2, 30, 5), (POST, 34, 9), (POST2, 12, 13), (CRATE, 33, 6), (CRATE, 33, 7), (CRATE, 34, 7), (CRATE, 45, 9), (CRATE, 9, 11), (POST, 43, 31), (POST2, 16, 33), (CRATE, 42, 32), (CRATE, 51, 24), (CRATE, 50, 25), (CRATE, 51, 25))
 FENCES = ((15, 4), (19, 4), (34, 3), (36, 37), (14, 36), (47, 10))
 GATE = (88, (14, 11, 18, 14), drift, (1,))                          # a length of a town's fence, given back by the hole
-LAMPS = ((24, 8), (31, 9), (25, 29), (33, 28), (10, 10), (38, 8), (43, 30), (16, 31), (17, 17), (38, 18))
+LAMPS = ((24, 8), (31, 9), (25, 29), (33, 28), (10, 10), (43, 30), (17, 17), (38, 18))
 STONES = ((123, (22, 8, 26, 12), D.stone, (1, 0)),)
 
 
@@ -125,6 +126,7 @@ def compose():
 
 
 # ---------------------------------------------------------------- where the party can walk
+LOOKS = {40: (51, 25), 41: (31, 34), 42: (22, 30), 43: (31, 31)}         # the crate on the far bank; the cart; the stall with the sign; the empty stall
 DOORS = {2: (7, 10), 3: (44, 8), 4: (14, 31), 5: (38, 30)}           # the square under each hut's curtain, found by eye on the picture; a hut is entered from the south and from nowhere else
 DECK = ((16, 17, 33, 23), (22, 23, 24, 24), (27, 23, 33, 24), (33, 21, 35, 23), (35, 17, 38, 22)); CARGO = ((14, 16, 17, 19), (17, 16, 28, 21), (21, 21, 28, 22), (37, 18, 38, 20), (28, 17, 31, 18), (28, 18, 29, 19)); LADDER = ((30, 23), (30, 24), (30, 25))
 
@@ -136,6 +138,7 @@ def walkable(k, high, low):
         c = np.s_[z * 16:z * 16 + 16, x * 16:x * 16 + 16]; S[z, x] = (q[c][..., 3] > 0).mean() > .12
         dry = np.isin(k[c], (SAND, GRASS, PATH, WET)).mean() > .72; cover = (high[c][..., 3] > 0).mean()
         ev[z, x] = 0 if dry and cover < .09 and not S[z, x] else 255
+        if np.isin(k[c], (POOL, SEA)).mean() > .17 or (x < 4 and z == 10): ev[z, x] = 255           # nobody stands on water
     ev[33:43, 6:11] = np.where(np.mgrid[33:43, 6:11][1] < 10, 255, ev[33:43, 6:11])      # the raft is loaded and afloat
     for x0, z0, x1, z1 in (PLANK,):
         ev[z0:z1, x0:x1] = 0
@@ -148,6 +151,9 @@ def walkable(k, high, low):
         ev[z0:z1, x0:x1] = 255
     for x, z in LADDER:
         ev[z, x] = 0
+    for n, (x, z) in LOOKS.items():
+        ev[z, x] = n
+    ev[LOOKS[41][1], LOOKS[41][0] + 1] = 41; ev[LOOKS[42][1], 21] = ev[LOOKS[42][1], 23] = 42; ev[LOOKS[43][1], 29] = ev[LOOKS[43][1], 30] = 43
     seen = {(27, 1)}; todo = [(27, 1)]
     while todo:
         x, z = todo.pop()
@@ -163,5 +169,22 @@ def walkable(k, high, low):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); args = ap.parse_args()
-    k, low, high = compose(); im = D.show((low, high), args.png); ev = walkable(k, high, low); D.overlay(im, ev, args.png.replace('.png', '_walk.png'))
+    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); args = ap.parse_args()
+    k, low, high = compose(); ev = walkable(k, high, low); before = low.copy(); D.sink(low, high, ev); D.GLOW |= (low != before).any(-1); D.GLOW[PLANK[1] * 16:PLANK[3] * 16 + 16, PLANK[0] * 16:PLANK[2] * 16] = True      # what stands on the sand stays as it was drawn
+    t = lambda a: a.reshape(H * 2, 8, W * 2, 8, -1).swapaxes(1, 2).reshape(H * W * 4, 8, 8, -1); q = low.copy(); q[q[..., 3] == 0] = 0
+    X0, Z0 = SHIP_AT[0] - 2, SHIP_AT[1]                             # the ship is most of the ground's tiles: what nobody can stand under goes to the layer above, which has room
+    for z, x in np.ndindex(H, W):
+        c = np.s_[z * 16:z * 16 + 16, x * 16:x * 16 + 16]
+        if X0 <= x < X0 + 28 and Z0 <= z < Z0 + 16 and (ev[z:z + 3, x] == 255).all() and (ev[z:z + 3, x - 1] == 255).all() and (ev[z:z + 3, x + 1] == 255).all() and not high[c][..., 3].any():
+            high[c] = low[c]; low[c] = low[40, 40]
+    low = D.fewer(low, 1010, keep={v.tobytes() for v, g in zip(t(q), t(D.GLOW)) if g.any()} | {v for v, n in Counter(v.tobytes() for v in t(q)).most_common(90)})
+    c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high)
+    for z, x in np.argwhere((ev >= 40) & (ev < 255)):
+        c.shape[z][x] = (0, 16, 0, 0)                               # what is looked at stands up, or it can't be looked at
+    if args.png:
+        im = D.picture(c, D.show((np.zeros_like(low),), args.png)); Image.fromarray(im).resize((W * 32, H * 32), 0).save(args.png); D.overlay(im, ev, args.png.replace('.png', '_walk.png'))
+    if args.write:
+        sea = D.source(91)
+        print(pack(c, 'fab_shoal', 'Field_FabShoal', 'Our own tidal market, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/shoal.py', (D.Mixed, sea), sea=(sea, 2),
+                   recolour=lambda key, n, v: list(v) if key[0] == 'mix' else [min(248, int(q * 255 / 8 + .5) * 8) for q in (lambda h, l, s: colorsys.hls_to_rgb(.725, l * .74, min(.5, s * .46)))(*colorsys.rgb_to_hls(*(int(u) / 255 for u in v)))],
+                   anims='games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz', split=True))

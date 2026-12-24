@@ -2696,6 +2696,46 @@
    "name": "FLAG_BERTH_POT",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xca9": {
+   "name": "FLAG_LOWER_WORLD_FOUND_THIRTEENTH",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcb1": {
+   "name": "FLAG_SHOAL_SELLER_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcb2": {
+   "name": "FLAG_SHOAL_CRATE",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcb3": {
+   "name": "FLAG_SHOAL_SIGN_GIVEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcb4": {
+   "name": "FLAG_SHOAL_SIGN_CARRIED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcb5": {
+   "name": "FLAG_ALDERWATCH_SIGN_HUNG",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcb6": {
+   "name": "FLAG_SHOAL_SARAH_MET",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcb7": {
+   "name": "FLAG_ALDERWATCH_SIGN_GIFT",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

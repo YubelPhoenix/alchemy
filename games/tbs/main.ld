@@ -115,19 +115,19 @@ SECTIONS
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1f00 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a2000 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080b2600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080b4000 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080b0300 : /* the menu padding above is spent: 0xe0 of bank 06's own */
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080b0500 : /* the menu padding above is spent: 0xe0 of bank 06's own */
                                                                           0x080b0000);
         INCLUDE "rom_main_06.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080ac000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080b7600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080b9000 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080b5100 : /* the Djinn screen for nine: 0xc0 of bank 06 */
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080b5400 : /* the Djinn screen for nine: 0xc0 of bank 06 */
                                                                           0x080b5000);
         INCLUDE "rom_main_07.ld"
         /* Ashfall EN: expanded battle code exceeded the old bank by 0xa0.

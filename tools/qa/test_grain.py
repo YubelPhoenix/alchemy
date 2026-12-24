@@ -17,7 +17,7 @@ def test_the_innkeeper_has_bread_only_when_it_has_come():
 def test_the_new_counters_are_real_rows():
     body = SHOP.split('sStockTable[SHOP_STOCK_ROWS][SHOP_STOCK_COLUMNS] = {', 1)[1].split('};', 1)[0]
     rows = [[int(n) for n in re.findall(r'-?\d+', re.sub(r'/\*.*?\*/', '', r))] for r in re.findall(r'\{(.*?)\}', body, re.S)]
-    assert len(rows) == int(re.search(r'SHOP_STOCK_ROWS = (\d+)', SHOP)[1]) == 44 and all(len(r) == 33 for r in rows)
+    assert len(rows) == int(re.search(r'SHOP_STOCK_ROWS = (\d+)', SHOP)[1]) == 45 and all(len(r) == 33 for r in rows)
     assert 'Shop_Run(40, pell)' in NORTH and 'Shop_Run(41, BLEAK_SELLER)' in BLEAK
 
 def test_words():

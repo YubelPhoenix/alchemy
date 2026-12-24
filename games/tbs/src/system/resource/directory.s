@@ -865,6 +865,18 @@ Resource_DirectoryTable:
 	resource Field_FabDeepberthShip_TilesB, Field_FabDeepberthShip_TilesB
 	resource Field_FabDeepberthShip_TilesC, Field_FabDeepberthShip_TilesC
 	resource Field_FabDeepberthShip_TilesD, Field_FabDeepberthShip_TilesD
+	resource Field_FabShoal, Field_FabShoal
+	resource Field_FabShoal_Palette, Field_FabShoal_Palette
+	resource Field_FabShoal_TilesA, Field_FabShoal_TilesA
+	resource Field_FabShoal_TilesB, Field_FabShoal_TilesB
+	resource Field_FabShoal_TilesC, Field_FabShoal_TilesC
+	resource Field_FabShoal_TilesD, Field_FabShoal_TilesD
+	resource Field_FabShoalRooms, Field_FabShoalRooms
+	resource Field_FabShoalRooms_Palette, Field_FabShoalRooms_Palette
+	resource Field_FabShoalRooms_TilesA, Field_FabShoalRooms_TilesA
+	resource Field_FabShoalRooms_TilesB, Field_FabShoalRooms_TilesB
+	resource Field_FabShoalRooms_TilesC, Field_FabShoalRooms_TilesC
+	resource Field_FabShoalRooms_TilesD, Field_FabShoalRooms_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

@@ -684,6 +684,8 @@ extern char SceneId_MirehavenRooms;
 extern char SceneId_DeepBerth;
 extern char SceneId_DeepBerthRooms;
 extern char SceneId_DeepBerthShip;
+extern char SceneId_ShoalMarket;
+extern char SceneId_ShoalMarketRooms;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;

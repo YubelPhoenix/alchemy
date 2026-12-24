@@ -121,6 +121,44 @@ static void Alderwatch_TalkGateWatch(s32 actor) {
     }
     Event_End();
 }
+#define ALDERWATCH_SIGN_X 216
+#define ALDERWATCH_SIGN_Z 600
+static void Alderwatch_ThankForSign(s32 actor) {
+    Alderwatch_Say(actor, MsgAlderSignWatchThanks);
+    if (PartyInventory_Add(ITEM_HARD_NUT) == -1) Alderwatch_Say(actor, MsgAlderSignFull);
+    else {
+        GameFlag_Set(FLAG_ALDERWATCH_SIGN_GIFT);
+        ItemDisplay_ShowItem(ITEM_HARD_NUT, 3);
+    }
+}
+/* The gate sign the old man of the Shoal-Market kept for them. */
+static void Alderwatch_BringSign(s32 actor) {
+    Event_Start();
+    Alderwatch_Say(ACTOR_PARTY_LEADER, MsgAlderSignIsaac);
+    Event_WaitFrames(20);
+    Alderwatch_Say(actor, MsgAlderSignWatch);
+    Alderwatch_Say(ACTOR_PARTY_LEADER, MsgAlderSignIsaacWhere);
+    Alderwatch_Say(actor, MsgAlderSignWatchPeople);
+    Alderwatch_Say(ACTOR_PARTY_LEADER, GameFlag_Get(FLAG_BERTH_BERIT_MET) ? MsgAlderSignIsaacLamps : MsgAlderSignIsaacDead);
+    Event_WaitFrames(40);
+    Alderwatch_Say(actor, MsgAlderSignWatchHang);
+    Actor_SetPosition(ACTOR_FIRST_PLACED + 11, PIXELS(ALDERWATCH_SIGN_X), PIXELS(ALDERWATCH_SIGN_Z));
+    Event_WaitFrames(40);
+    GameFlag_Clear(FLAG_SHOAL_SIGN_CARRIED);
+    GameFlag_Set(FLAG_ALDERWATCH_SIGN_HUNG);
+    Alderwatch_ThankForSign(actor);
+    Event_End();
+}
+static void Alderwatch_TalkSignWatch(s32 actor) {
+    if (GameFlag_Get(FLAG_ALDERWATCH_SIGN_GIFT) && GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE) && !GameFlag_Get(FLAG_ALDERWATCH_AJA_GIFT)) {
+        Alderwatch_TalkGateWatch(actor); /* his own gift, still to come */
+        return;
+    }
+    Event_Start();
+    if (GameFlag_Get(FLAG_ALDERWATCH_SIGN_GIFT)) Alderwatch_Say(actor, MsgAlderSignAfter);
+    else Alderwatch_ThankForSign(actor);
+    Event_End();
+}
 static void Alderwatch_TalkScout(s32 actor) {
     Event_Start();
     Alderwatch_Say(actor, MsgAlderwatchScoutTalk);

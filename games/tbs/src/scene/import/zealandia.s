@@ -12,4 +12,6 @@
 	.set import.Actor_FaceDirection, 1
 	.set import.Inn_CheckIn, 1
 	.set import.Shop_Run, 1
+	.set import.GameFlag_Clear, 1
+	.set import.Import_ActorSetPosition, 1
 	.include "games/tbs/src/system/overlay.inc"

@@ -47,6 +47,7 @@ s32 Alderwatch_Initialize(void) {
     if (gSaveBlock.sceneId == (s32)&SceneId_Alderwatch) {
         Alderwatch_SettleKeptPosition();
         Alderwatch_ResolveAjaReturn();
+        if (!GameFlag_Get(FLAG_ALDERWATCH_SIGN_HUNG)) Actor_SetPosition(ACTOR_FIRST_PLACED + 11, PIXELS(-64), PIXELS(-64));
     }
     return 0;
 }
