@@ -13,7 +13,7 @@ def test_exact_gate_exhaustive():
     gate=live_function('xian.c','Xian_EmpyrorAvailable')
     names=list(dict.fromkeys(re.findall(r'GameFlag_Get\((FLAG_\w+)\)',relief+gate)))
     req=['FLAG_SATUROS_BEATEN_AT_MERCURY','FLAG_MOONLIGHT_ATTACK_SEEN','FLAG_WEYARD_PAIR_EARLY'];forbid=['FLAG_ALTIN_MINE_FIRST_DRAIN','FLAG_HYDROS_STATUES_DEFEATED','FLAG_XIAN_HEARD_HSU_TRAPPED','FLAG_KALAY_REACHED','FLAG_COLOSSO_OVER','FLAG_DARK_KEGARE_MET',FLAG]
-    expected=' && '.join(['GameFlag_Get('+v+')' for v in req]+['!GameFlag_Get('+v+')' for v in forbid]+['!(GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) && GameFlag_Get(FLAG_MIA_PRESENT) && !GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF))'])
+    expected=' && '.join(['GameFlag_Get('+v+')' for v in req]+['!GameFlag_Get('+v+')' for v in forbid]+['!(GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) && GameFlag_Get(FLAG_MIA_PRESENT) && !GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) && !GameFlag_Get(FLAG_KEGARE_WALKS))'])
     run_c('#include <assert.h>\ntypedef int s32;\nenum{'+','.join(names)+'};\nstatic int bits;\nstatic int GameFlag_Get(int f){return (bits>>f)&1;}\n'+relief+gate+'\nint main(void){for(bits=0;bits<'+str(1<<len(names))+';bits++)assert(!!Xian_EmpyrorAvailable()==!!('+expected+'));return 0;}')
 
 def test_guard_and_generated_branches():

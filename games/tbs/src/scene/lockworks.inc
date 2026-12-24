@@ -166,6 +166,8 @@ static void Lock_HearVoice(void) {
   Actor_ConfigureSpriteColor(LOCK_CRYSTAL, LOCK_CRYSTAL_DARK);
   Event_WaitFrames(50);
   PartySay(ACTOR_GARET, MsgLockGaretNice);
+  if (GameFlag_Get(FLAG_LAMAKAN_CAMP) && GameFlag_Get(FLAG_KEGARE_TWIN_SEEN))
+    PartySay(ACTOR_MIA, MsgLockMiaKnowsVoice);
   Event_End();
 }
 static void Lock_TalkElin(void) {

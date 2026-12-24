@@ -930,6 +930,8 @@ static void LamakanDesert_ComplainAboutHeat(s32 mark) {
   for (tries = 0; tries <= 2; tries++) {
     random = Import_RandomNext();
     member = (u32)((random << 1) + random) >> 16; // 0 to 2
+    // Kegare doesn't feel the heat.
+    if (member == 2 && GameFlag_Get(FLAG_KEGARE_WALKS)) member = random & 1;
     flag = member + FLAG_GARET_COMPLAINED;
     alreadySpoke = GameFlag_Get(flag);
     if (alreadySpoke == 0) {
@@ -1067,6 +1069,9 @@ static void LamakanDesert_BatheInOasis(void) {
     } while (--count != 0);
   }
   nearest <<= 1;
+  // Reveal is measured from the pool now, or it could end as he jumps in.
+  gFieldWork->revealCenterX = points[nearest] >> 16;
+  gFieldWork->revealCenterY = points[nearest + 1] >> 16;
   // Hop the leader into the middle of the oasis before draining the heat gauge.
   Actor_SetSpeed(ACTOR_PARTY_LEADER, 0x20000, 0x10000);
   {
@@ -1116,6 +1121,16 @@ static void LamakanDesert_BatheInOasis(void) {
     }
     WaitFrames(1);
   } while (frames != 0);
+  if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertEast &&
+      GameFlag_Get(FLAG_KEGARE_WALKS) && !GameFlag_Get(FLAG_LAMAKAN_OASIS_TALK)) {
+    // A talk ends Reveal; the pool is brought back while they stand in it.
+    Event_Start();
+    Reveal_ShowSecrets();
+    Actor_SetAnimation(ACTOR_PARTY_LEADER, ANIM_LEADER_BATHE);
+    STORY_CALL(Camp_AtOasis, (void))() STORY_CALL_END;
+    Reveal_HideSecrets();
+    Event_End();
+  }
   {
     struct Actor *actor = Actor_Get(ACTOR_PARTY_LEADER);
 
@@ -1533,6 +1548,8 @@ s32 LamakanDesert_Initialize(void) {
   }
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertSmog && gSaveBlock.entrance == LAMAKAN_DESERT_SMOG_FROM_LAMAKAN_DESERT_EAST)
     STORY_CALL(Twin_OnArrival, (void))() STORY_CALL_END;
+  if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertEast)
+    STORY_CALL(Camp_OnArrival, (void))() STORY_CALL_END;
   return 0;
 }
 
@@ -1831,6 +1848,11 @@ struct ActorTemplate gLamakanDesertEastActorTemplates[] = {
         PIXELS(8), 0, PIXELS(8), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { 0xc1, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(400), 0, PIXELS(364), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    // The camp (Camp_OnArrival): ACTOR_CAMP_FIRE, and the companions.
+    { SPRITE_FIRE, FLAG_LAMAKAN_CAMP, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_GARET, FLAG_KEGARE_TWIN_SEEN, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, FLAG_KEGARE_TWIN_SEEN, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_MIA, FLAG_KEGARE_TWIN_SEEN, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 

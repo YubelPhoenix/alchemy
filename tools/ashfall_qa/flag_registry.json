@@ -2796,6 +2796,21 @@
    "name": "FLAG_SHOAL_ELIN_HOME",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcc4": {
+   "name": "FLAG_LAMAKAN_CAMP",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcc5": {
+   "name": "FLAG_KEGARE_WALKS",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcc6": {
+   "name": "FLAG_LAMAKAN_OASIS_TALK",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

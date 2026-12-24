@@ -9,17 +9,17 @@ def test_eligibility_and_supply_precedence():
 typedef int s32;
 enum{FLAG_HYDROS_STATUES_DEFEATED,FLAG_ALTIN_PEAK_LIFTING_GEM,MIA_PRESENT,
 FLAG_KEGARE_ALTIN_GATE_WON,FLAG_LAMAKAN_MANTICORE_BEATEN,FLAG_KALAY_REACHED,
-FLAG_COLOSSO_OVER,FLAG_DARK_KEGARE_MET,FLAG_KEGARE_ALTIN_GATE_PENDING};
+FLAG_COLOSSO_OVER,FLAG_DARK_KEGARE_MET,FLAG_KEGARE_WALKS,FLAG_KEGARE_ALTIN_GATE_PENDING};
 #define FLAG_IN_PARTY(x) MIA_PRESENT
 static int mask,supply;
 static int GameFlag_Get(int f){return (mask>>f)&1;}
 static void GameFlag_Set(int f){mask|=1<<f;}
 static void GameFlag_Clear(int f){mask&=~(1<<f);}
 static int AltinPeak_SupplyActive(void){return supply;}
-'''+body+'''int main(void){for(int i=0;i<256;i++)for(supply=0;supply<2;supply++){
+'''+body+'''int main(void){for(int i=0;i<512;i++)for(supply=0;supply<2;supply++){
 mask=i; assert(!!AltinPeak_KegareGateEligible()==(i==7));
 AltinPeak_UpdateKegareGate();assert(GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_PENDING)==(i==7&&!supply));
-assert((mask&255)==i);}return 0;}''')
+assert((mask&511)==i);}return 0;}''')
 
 
 def test_gate_and_return_are_distinct():

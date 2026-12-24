@@ -375,6 +375,7 @@ static s32 Imil_KegareGlimpseAvailable(void) {
       !GameFlag_Get(FLAG_COLOSSO_OVER) &&
       !GameFlag_Get(FLAG_DARK_MIA_SOLO) &&
       !GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) &&
+      !GameFlag_Get(FLAG_KEGARE_WALKS) &&
       !GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE);
 }
 
@@ -505,6 +506,7 @@ static void Imil_KegareGlimpse(void) {
       GameFlag_Get(FLAG_COLOSSO_OVER) ||
       GameFlag_Get(FLAG_DARK_MIA_SOLO) ||
       GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) ||
+      GameFlag_Get(FLAG_KEGARE_WALKS) ||
       GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE) ||
       !Actor_GetById(ACTOR_WEYARD_KEGARE_IMIL)) return;
   approachedFromWest = Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed < PIXELS(352);

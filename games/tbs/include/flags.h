@@ -4051,3 +4051,6 @@
 #define FLAG_LOCK_DRESK_WON 0xcc1
 #define FLAG_LOCK_MACE 0xcc2
 #define FLAG_SHOAL_ELIN_HOME 0xcc3 ///< Sarah has taken her up
+#define FLAG_LAMAKAN_CAMP 0xcc4 ///< the night at the edge of the desert
+#define FLAG_KEGARE_WALKS 0xcc5 ///< from the camp until the two Mias: the Mia beside them is Kegare
+#define FLAG_LAMAKAN_OASIS_TALK 0xcc6 ///< she would not get into the water

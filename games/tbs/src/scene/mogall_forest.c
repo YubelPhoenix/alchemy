@@ -473,6 +473,7 @@ static s32 MogallForest_ShouldMeetKegare(void) {
       gSaveBlock.entrance == MOGALL_FOREST_SIGN_AFTER_KEGARE) &&
       !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
       GameFlag_Get(FLAG_DARK_MIA_REUNITED) && GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      !GameFlag_Get(FLAG_KEGARE_WALKS) &&
       !GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) && !GameFlag_Get(FLAG_COLOSSO_OVER);
 }
 

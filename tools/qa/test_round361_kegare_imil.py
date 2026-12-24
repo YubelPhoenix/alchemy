@@ -7,8 +7,8 @@ def test_exact_gate_all_states():
     body=live_function('imil.c','Imil_KegareGlimpseAvailable')
     body=body.replace('FLAG_IN_PARTY(MIA)','FLAG_MIA_PRESENT')
     flags=re.findall(r'GameFlag_Get\((FLAG_\w+)\)', body)
-    assert len(flags)==12 and len(set(flags))==12
-    run_c('#include <assert.h>\ntypedef int s32;\nenum{'+','.join(flags)+'};\nstatic int bits;\nstatic int GameFlag_Get(int f){return (bits>>f)&1;}\n'+body+'\nint main(void){for(bits=0;bits<4096;bits++)assert(!!Imil_KegareGlimpseAvailable()==(bits==7));return 0;}')
+    assert len(flags)==13 and len(set(flags))==13
+    run_c('#include <assert.h>\ntypedef int s32;\nenum{'+','.join(flags)+'};\nstatic int bits;\nstatic int GameFlag_Get(int f){return (bits>>f)&1;}\n'+body+'\nint main(void){for(bits=0;bits<8192;bits++)assert(!!Imil_KegareGlimpseAvailable()==(bits==7));return 0;}')
 
 def test_guard_and_completion():
     g=live_function('imil.c','Imil_KegareGlimpseAvailable')

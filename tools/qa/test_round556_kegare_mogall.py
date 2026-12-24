@@ -7,14 +7,14 @@ def test_entry_gate_exact_truth_table():
     body = section('mogall_forest.c', 'static s32 MogallForest_ShouldMeetKegare(void)', 'static void MogallForest_FinishKegare')
     run_c('''#include <assert.h>
 typedef int s32;
-enum{FLAG_KEEP_PARTY_POSITION,FLAG_DARK_MIA_REUNITED,FLAG_MIA_PRESENT,FLAG_WEYARD_KEGARE_EARLY,FLAG_COLOSSO_OVER};
+enum{FLAG_KEEP_PARTY_POSITION,FLAG_DARK_MIA_REUNITED,FLAG_MIA_PRESENT,FLAG_WEYARD_KEGARE_EARLY,FLAG_COLOSSO_OVER,FLAG_KEGARE_WALKS};
 enum{MOGALL_FOREST_SIGN_FROM_WORLD_MAP=0,MOGALL_FOREST_SIGN_AFTER_KEGARE=10};
 #define FLAG_IN_PARTY(x) FLAG_MIA_PRESENT
 static struct {int entrance;} gSaveBlock;
 static int mask;
 static int GameFlag_Get(int x){return (mask>>x)&1;}
 '''+body+'''
-int main(void){for(int e=0;e<12;e++)for(mask=0;mask<32;mask++){
+int main(void){for(int e=0;e<12;e++)for(mask=0;mask<64;mask++){
 gSaveBlock.entrance=e;assert(!!MogallForest_ShouldMeetKegare()==((e==0||e==10)&&mask==6));}return 0;}
 ''')
 

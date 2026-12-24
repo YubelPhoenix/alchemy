@@ -80,7 +80,10 @@ void Lamp_TalkToWil(void);
 void Lamp_WilRead(void);
 s32 Lamp_AtTheQuay(void); /* whether she had something to say of him */
 
-/* Lamakan Desert: two Mias come out of the haze. */
+/* Lamakan Desert: the night at its edge, the first oasis, then two Mias come out of the haze. */
+enum { ACTOR_CAMP_FIRE = 10 };
+void Camp_OnArrival(void);
+void Camp_AtOasis(void);
 enum { ACTOR_TWIN_KEGARE = 14 };
 void Twin_Arrange(void); /* before the room's actors are made */
 void Twin_OnArrival(void);

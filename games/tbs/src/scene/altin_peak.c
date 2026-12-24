@@ -228,6 +228,7 @@ static s32 AltinPeak_KegareGateEligible(void) {
       !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) &&
       !GameFlag_Get(FLAG_KALAY_REACHED) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_KEGARE_WALKS) &&
       !GameFlag_Get(FLAG_DARK_KEGARE_MET);
 }
 

@@ -16,6 +16,8 @@
 #include "ashfall_lower_world.h"
 #include "heap_slots.h"
 #include "field/fx_work.h"
+#include "io_reg.h"
+#include "palbuf.h"
 #include "farcall/game.h"
 #include "farcall/overworld.h"
 #include "farcall/field.h"
@@ -806,10 +808,94 @@ enum { TWIN_X = 938, TWIN_Z = 920 };
 void Twin_Arrange(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertSmog && gSaveBlock.entrance == LAMAKAN_DESERT_SMOG_FROM_LAMAKAN_DESERT_EAST &&
       !GameFlag_GetFar(FLAG_KEGARE_TWIN_SEEN) && !GameFlag_GetFar(FLAG_DARK_KEGARE_MET) && !GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
-      GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_MIA)) && GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_IVAN)) &&
-      (GameFlag_GetFar(FLAG_WEYARD_KEGARE_EARLY) || GameFlag_GetFar(FLAG_KEGARE_ALTIN_GATE_WON)))
+      GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_MIA)) && GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_IVAN)))
     GameFlag_SetFar(FLAG_KEGARE_AS_MIA);
   else GameFlag_ClearFar(FLAG_KEGARE_AS_MIA);
+}
+/* The night before, at the edge of the desert. Mia has no Reveal: she goes to look for water and is lost, and the one who comes back is Kegare. She
+ * walks with them all day and the heat does nothing to her. What Mia hears through the crack is Archon Vaelen; nobody knows that yet. */
+static const struct StoryLine sCampWater[] = {{G, 40, MSGNO(MsgCampNoWater)}, {M, 0, MSGNO(MsgCampMiaGoes)}, {I, 0, MSGNO(MsgCampNotFar)}, LINES_END};
+static const struct StoryLine sCampBack[] = {{G, 10, MSGNO(MsgCampAWhile)}, {M, 20, MSGNO(MsgCampDark)}, {I, 0, MSGNO(MsgCampSleep)}, LINES_END};
+static const struct StoryLine sCampOasis[] = {{G, 0, MSGNO(MsgCampOasis)}, {G, 0, MSGNO(MsgCampFoot)}, {V, 0, MSGNO(MsgCampGettingIn)}, {M, 20, MSGNO(MsgCampNotHot)},
+                                              {G, 0, MSGNO(MsgCampCooking)}, {M, 0, MSGNO(MsgCampKeepMoving)}, LINES_END};
+static const struct StoryLine sCampFoot[] = {{G, 0, MSGNO(MsgCampFoot)}, {M, 0, MSGNO(MsgCampKeepMoving)}, LINES_END};
+static const struct StoryLine sCampAfter[] = {{M, 30, MSGNO(MsgCampSinceNight)}, {G, 0, MSGNO(MsgCampWhoWalked)}, {V, 20, MSGNO(MsgCampDidntCheck)}, {I, 0, MSGNO(MsgCampStayAlive)},
+                                              {M, 0, MSGNO(MsgCampCrack)}, {M, 10, MSGNO(MsgCampWoman)}, {I, 0, MSGNO(MsgCampRoom)}, {M, 0, MSGNO(MsgCampKind)}, LINES_END};
+enum { CAMP_X = 880, CAMP_Z = 906 }; /* the low ground; the sand round it is higher */
+#define CAMP_NIGHT (PALETTE_TINT_CUSTOM | RGB(3, 4, 9))
+static void Camp_Light(s32 tint, s32 frames) {
+  /* The fire lights the four; only the desert is dark. */
+  PaletteFade_SetTargetFar(tint == CAMP_NIGHT ? PALETTE_TINT_NONE : tint, PALETTES_ALL);
+  if (tint == CAMP_NIGHT) PaletteFade_SetTargetFar(tint, PALETTES_BG);
+  PaletteFade_StartInterpolationFar(frames);
+  Event_WaitFramesFar(frames + 1);
+}
+static void Camp_Gather(void) {
+  s32 who;
+  for (who = G; who <= M; who++) {
+    struct Actor *leader = Actor_GetByIdFar(I);
+    Story_Walk(who, leader->x.part.pixel, leader->z.part.pixel);
+    Story_Place(who, 0, 0);
+  }
+}
+void Camp_OnArrival(void) {
+  if (gSaveBlock.entrance != LAMAKAN_DESERT_EAST_FROM_WORLD_MAP || GameFlag_GetFar(FLAG_LAMAKAN_CAMP) || GameFlag_GetFar(FLAG_KEGARE_TWIN_SEEN) ||
+      GameFlag_GetFar(FLAG_DARK_KEGARE_MET) || GameFlag_GetFar(FLAG_LAMAKAN_MANTICORE_BEATEN) || GameFlag_GetFar(FLAG_KALAY_REACHED) ||
+      GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) || !GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_MIA)) || !GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_IVAN)) ||
+      !Actor_GetByIdFar(ACTOR_CAMP_FIRE)) return;
+  Event_StartFar();
+  GameFlag_SetFar(FLAG_LAMAKAN_CAMP);
+  Story_Place(ACTOR_CAMP_FIRE, CAMP_X, CAMP_Z);
+  Story_Place(I, CAMP_X, CAMP_Z + 36);
+  Story_Place(G, CAMP_X - 32, CAMP_Z + 4);
+  Story_Place(V, CAMP_X + 32, CAMP_Z + 4);
+  Story_Place(M, CAMP_X, CAMP_Z - 26);
+  Actor_ArmCallbackFar(I, FACING_NORTH, 0);
+  Actor_ArmCallbackFar(G, FACING_EAST, 0);
+  Actor_ArmCallbackFar(V, FACING_WEST, 0);
+  Actor_ArmCallbackFar(M, FACING_SOUTH, 0);
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Camp_Light(CAMP_NIGHT, 1);
+  Story_Play(sCampWater);
+  Story_Walk(M, CAMP_X - 8, CAMP_Z - 44);
+  Story_Walk(M, CAMP_X - 8, CAMP_Z - 116);
+  Story_Place(M, 0, 0);
+  Event_WaitFramesFar(20);
+  Camp_Light(RGB(0, 0, 0), 40);
+  Event_WaitFramesFar(50);
+  Camp_Light(CAMP_NIGHT, 40);
+  Story_Place(M, CAMP_X - 8, CAMP_Z - 116);
+  Story_Walk(M, CAMP_X, CAMP_Z - 24);
+  Actor_SetAngleTowardFar(G, M, 0);
+  Actor_SetAngleTowardFar(V, M, 0);
+  Actor_SetAngleTowardFar(I, M, 0);
+  Actor_SetAngleTowardFar(M, I, 0);
+  Story_Play(sCampBack);
+  Camp_Light(RGB(0, 0, 0), 50);
+  Story_Place(ACTOR_CAMP_FIRE, -64, -64);
+  Event_WaitFramesFar(60);
+  Camp_Light(PALETTE_TINT_NONE, 50);
+  GameFlag_SetFar(FLAG_KEGARE_WALKS);
+  Camp_Gather();
+  Event_EndFar();
+}
+/* While Isaac is in the water; the desert opens and closes the event, and shows the pool. */
+void Camp_AtOasis(void) {
+  struct Actor *leader = Actor_GetByIdFar(I);
+  s32 x = leader->x.part.pixel, z = leader->z.part.pixel;
+  GameFlag_SetFar(FLAG_LAMAKAN_OASIS_TALK);
+  if (!Actor_GetByIdFar(M)) return;
+  Story_Place(G, x, z);
+  Story_Walk(G, x - 34, z + 6);
+  Story_Place(V, x, z);
+  Story_Walk(V, x + 30, z + 14);
+  Story_Place(M, x + 6, z - 32);
+  Actor_SetAngleTowardFar(G, I, 0);
+  Actor_SetAngleTowardFar(V, M, 0);
+  Actor_SetAngleTowardFar(M, I, 0);
+  Story_Play(sCampOasis);
+  Camp_Gather();
 }
 void Twin_OnArrival(void) {
   s32 side = (gFrameCount & 16) ? -26 : 26; /* where Mia stands */
@@ -824,8 +910,22 @@ void Twin_OnArrival(void) {
   Story_Walk(G, TWIN_X - 24, TWIN_Z + 38);
   Story_Place(V, TWIN_X, TWIN_Z + 34);
   Story_Walk(V, TWIN_X + 24, TWIN_Z + 34);
+  if (GameFlag_GetFar(FLAG_KEGARE_WALKS)) {
+    Story_Place(M, TWIN_X, TWIN_Z + 34);
+    Story_Walk(M, TWIN_X, TWIN_Z + 14);
+  }
   Actor_SetAngleTowardFar(G, I, 0);
   Actor_SetAngleTowardFar(V, I, 0);
+  if (GameFlag_GetFar(FLAG_KEGARE_WALKS)) {
+    /* She is with them until now, and goes on ahead into the haze. */
+    if (!GameFlag_GetFar(FLAG_LAMAKAN_OASIS_TALK)) Story_Play(sCampFoot);
+    Story_Walk(M, TWIN_X, TWIN_Z - 6);
+    Actor_ConfigureSpriteColorFar(M, SPRITE_COLOR_WHITE);
+    Event_WaitFramesFar(16);
+    Story_Place(M, 0, 0);
+    Actor_ConfigureSpriteColorFar(M, SPRITE_COLOR_NORMAL);
+    Event_WaitFramesFar(20);
+  }
   Story_Play(sTwinIntro);
   Event_WaitFramesFar(30);
   /* Both at once, white out of the glare. */
@@ -856,6 +956,8 @@ void Twin_OnArrival(void) {
   Story_Place(K, -64, -64);
   Actor_SetAngleTowardFar(I, M, 20);
   Story_Play(wrong ? sTwinWrongAfter : sTwinRightAfter);
+  if (GameFlag_GetFar(FLAG_KEGARE_WALKS)) Story_Play(sCampAfter);
+  GameFlag_ClearFar(FLAG_KEGARE_WALKS);
   GameFlag_SetFar(FLAG_KEGARE_TWIN_SEEN);
   for (wrong = G; wrong <= M; wrong++) {
     struct Actor *leader = Actor_GetByIdFar(I);

@@ -6,10 +6,10 @@ BASE='2bec485bb9'; F='FLAG_ASH_KEGARE_XIAN_MET'
 
 def test_gate_and_conflict():
     g=live_function('xian.c','Xian_AshKegareAvailable');flags=re.findall(r'GameFlag_Get\((FLAG_\w+)\)',g)
-    assert len(flags)==11 and len(set(flags))==11
+    assert len(flags)==12 and len(set(flags))==12
     assert flags[:3]==['FLAG_WEYARD_ASH_EARLY','FLAG_WEYARD_KEGARE_EARLY','FLAG_WEYARD_KEGARE_XIAN_RELIEF']
     assert flags[-1]==F
-    run_c('#include <assert.h>\ntypedef int s32;\nenum{'+','.join(flags)+'};\nstatic int bits,active;\nstatic int GameFlag_Get(int f){return (bits>>f)&1;}\nstatic s32 Xian_EmpyrorAvailable(void){return active;}\n'+g+'\nint main(void){for(active=0;active<2;active++)for(bits=0;bits<2048;bits++)assert(!!Xian_AshKegareAvailable()==(!active && bits==7));return 0;}')
+    run_c('#include <assert.h>\ntypedef int s32;\nenum{'+','.join(flags)+'};\nstatic int bits,active;\nstatic int GameFlag_Get(int f){return (bits>>f)&1;}\nstatic s32 Xian_EmpyrorAvailable(void){return active;}\n'+g+'\nint main(void){for(active=0;active<2;active++)for(bits=0;bits<4096;bits++)assert(!!Xian_AshKegareAvailable()==(!active && bits==7));return 0;}')
 
 def test_generated_dialogue_and_completion():
     s=live_function('xian.c','Xian_AshKegareExchange');assert '!Xian_AshKegareAvailable()' in s

@@ -426,7 +426,8 @@ static s32 Altin_ShouldMeetKegare(void) {
       GameFlag_Get(FLAG_DARK_MIA_REUNITED) && GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
       GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
       !GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) &&
-      !GameFlag_Get(FLAG_DARK_KEGARE_MET) && !GameFlag_Get(FLAG_COLOSSO_OVER);
+      !GameFlag_Get(FLAG_DARK_KEGARE_MET) && !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_KEGARE_WALKS);
 }
 
 // Only on the first westbound leg, never a retrospective Kalay clue.

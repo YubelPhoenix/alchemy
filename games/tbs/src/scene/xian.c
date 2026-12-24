@@ -349,6 +349,7 @@ static s32 Xian_AshKegareAvailable(void) {
       !GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) &&
       !GameFlag_Get(FLAG_KALAY_REACHED) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_KEGARE_WALKS) &&
       !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
       !GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
       !GameFlag_Get(FLAG_ASH_KEGARE_XIAN_MET) &&
@@ -362,6 +363,7 @@ static s32 Xian_ReliefAvailable(void) {
       GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
       !GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
       !GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) &&
+      !GameFlag_Get(FLAG_KEGARE_WALKS) &&
       !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) &&
       !GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF);
@@ -407,6 +409,7 @@ static s32 Xian_KegareEmpyrorAvailable(void) {
       !GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) &&
       !GameFlag_Get(FLAG_KALAY_REACHED) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_KEGARE_WALKS) &&
       !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
       !GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) &&
       !GameFlag_Get(FLAG_KEGARE_EMPYROR_XIAN_MET) &&
