@@ -1,13 +1,13 @@
 	.include "games/tbs/src/map/map.inc"
 	.section .rodata
 	.balign 4
-@ Our own terraced harbour, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/last_quays.py
+@ Our own harbour town round a drowned cove, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/last_quays.py
 	.global Field_FabLastQuays
 Field_FabLastQuays:
-	map_header 0, 0, 112, 104, 2, 1, 3, 1, 2, 2, 0, 0
+	map_header 0, 0, 104, 100, 2, 1, 3, 1, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 112, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 104, 16, 16, 0, 0, 255, 255
+	map_layer 104, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 100, 16, 16, 0, 0, 255, 255
 	map_offset Field_FabLastQuays, .LField_FabLastQuays_METATILES
 	map_offset Field_FabLastQuays, .LField_FabLastQuays_SHAPES
 	map_offset Field_FabLastQuays, .LField_FabLastQuays_GRID

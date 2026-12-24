@@ -1,68 +1,30 @@
 #!/usr/bin/env python3
-"""The Last Quays of the Drowned Reach: a marble harbour town on three terraces, its lowest street already under water.
+"""The Last Quays of the Drowned Reach: a wooden town in a ring round a cove, the middle of it under water.
 
-Our own place, built from pieces of the Lost Age: colonnades, fountain, statues and pier from the old harbour (map 190); houses, stairs, stalls and
-boats from map 88. The ground, the terraces and the water line are laid here. `last_quays.py --png OUT.png [--write]`"""
+Our own place, built from pieces of the Lost Age: the long tarred roofs of map 8, planks of map 126, boats of map 88. The cove, the cliff and the
+beach are bent pixel by pixel; nothing here runs in a straight line. The planks go from roof to roof over the drowned streets, and the party walks
+them. `last_quays.py --png OUT.png [--write]`"""
 import argparse
 import colorsys
 from collections import Counter
 import numpy as np
 from PIL import Image
-from scipy.ndimage import binary_fill_holes, gaussian_filter, label
+from scipy.ndimage import binary_fill_holes, distance_transform_edt, gaussian_filter, label
 import deepberth as D
 from tla_pieces import Canvas, pack
 
-W, H = D.W, D.H = 56, 52
+W, H = D.W, D.H = 52, 50
 D.GLOW = np.zeros((H * 16, W * 16), bool)
 art, recolour, over, lone = D.art, D.recolour, D.over, D.lone
-D.TEXTURE.update(quay_grass=(160, (21, 9), .43, .235, .20))
+D.TEXTURE.update(reach_grass=(160, (21, 9), .42, .235, .20), reach_path=(91, (33, 35), .09, .315, .15), reach_wet=(91, (33, 35), .08, .20, .14), reach_rock=(237, (9, 31), .66, .19, .14), reach_river=(144, (24, 3), .72, .36, .34))
+UPPER, CLIFF, QUAY, WET, SEA, RIVER, FALL = range(7)
 
 
-def marble(h, l, s):
-    """no sun: white stone goes to a cool grey, its violet shade stays, straw and tile to a dull slate"""
-    if .17 < h < .42 and s > .66:
-        return (.40, l * .42, .30)
-    if .50 < h < .80:
-        return (.64, l * .60, min(s, .5) * .26)
-    if .07 < h <= .17:
-        return (.67, l * .43, .15)
-    return (.62, l * .66, .13)
-
-
-def bare(h, l, s):
-    """the same without the grass it stood on"""
-    return None if .17 < h < .5 and s > .66 and l < .66 else marble(h, l, s)
-
-
-def paving(h, l, s):
-    """worn grey flagstones, close to one shade, with dark joints: moss only as a breath of colour in them"""
-    if .17 < h < .42 and s > .72:
-        return (.45, .165 + l * .06, .10)
-    return (.62, .215 + l * .20, .09)
-
-
-def rampart(h, l, s):
-    """the terrace walls: the same grey, darker, its stones a little paler than the shade between them"""
-    return (.66, .125 + max(0, l - .34) * .62, .14)
-
-
-def dwelling(h, l, s):
-    """map 88's houses: pale green stone is stone; only the bright green round them is grass"""
-    if .17 < h < .5 and s > .72 and l < .58:
-        return None
-    return (.62, l * .68, .12) if .17 < h < .5 else marble(h, l, s)
-
-
-def figure(h, l, s):
-    """a statue: grey like the rest, without the grass and the flagstone behind it"""
-    return None if .2 < h < .45 and s > .16 else (.62, l * .74, .10)
-
-
-def awning(h, l, s):
-    """a stall: the shade under it is shade, not blue"""
-    if .17 < h < .5 and s > .72 and l < .58:
-        return None
-    return (.62, .13, .10) if .5 < h < .8 else (.62, l * .66, .10) if .17 < h < .5 or l > .62 else (.07, l * .50, .18)
+def roof(h, l, s):
+    """tarred canvas over ribs of wood: the canvas a weathered slate, the wood brown"""
+    if h < .17 or h > .85:
+        return (.07, l * .58, min(s, .5) * .46)
+    return (.60, l * .50, .17) if h > .45 else (.55, l * .52, .10)
 
 
 def wood(h, l, s):
@@ -71,58 +33,26 @@ def wood(h, l, s):
     return (.075, l * .56, min(s, .5) * .42)
 
 
-P190, P88 = 190, 88
-HALL, TOWER, BIG, SMALL, LONG, INN = (P190, (33, 9, 38, 16)), (P88, (12, 2, 23, 11)), (P88, (17, 40, 24, 46)), (P88, (17, 34, 23, 39)), (P88, (26, 35, 31, 46)), (P88, (37, 42, 43, 49))
-COL, RUIN, SHORT, FOUNT, STATUE, PIER = (P190, (16, 34, 29, 38)), (P190, (24, 10, 29, 14)), (P190, (9, 10, 14, 14)), (P190, (16, 14, 22, 20)), (P190, (8, 48, 9, 52)), (P190, (9, 46, 12, 52))
-STALL, STAIR, BOAT, WALLS, JARS = (P88, (23, 28, 26, 33)), (P88, (19, 13, 21, 17)), (P88, (33, 38, 37, 40)), (P88, (41, 28, 47, 35)), (P190, (30, 40, 32, 44))
-HOUSES = ((TOWER, 6, 5), (HALL, 35, 7), (INN, 45, 8), (BIG, 2, 21), (SMALL, 13, 23), (BIG, 39, 23, True))
-THINGS = ((RUIN, 32, 2), (SHORT, 20, 8), (RUIN, 49, 23, True), (COL, 2, 35), (STALL, 33, 35), (STALL, 38, 35), (JARS, 43, 36), (SHORT, 48, 35, True))
-SMALLS = ((D.CRATES, 18, 12), (D.CRATES, 16, 33), (D.CRATE, 36, 38), (D.CRATE2, 41, 38), (D.CRATE, 41, 39), (D.CRATE, 9, 26), (D.CRATES, 53, 36))
-SUNK = ((BIG, 5, 46), (SMALL, 15, 47), (COL, 29, 47), (SMALL, 45, 47))
-TREES = ((0, 0), (3, 1), (1, 4), (13, 0), (16, 1), (22, 0), (40, 0), (43, 2), (46, 0), (52, 1), (50, 4), (53, 6), (0, 9), (3, 8), (52, 11), (10, 18), (33, 19), (36, 20), (0, 32))
-BOATS = ((25, 43), (40, 43)); PIER_AT = (22, 42)
-STAIRS = ((23, 0), (47, 0), (30, 1), (8, 1))                         # column, and which of the two walls it climbs
-LAMPS = ((25, 7), (31, 13), (20, 14), (42, 14), (23, 24), (32, 24), (11, 28), (37, 30), (16, 36), (31, 38), (42, 40), (26, 40), (47, 34))
-STREETS = (((29, -1, 1.7), (28.5, 8, 1.6), (27, 13, 1.7), (24, 14.6, 1.7), (24, 20, 1.5), (26, 25, 1.8), (31, 28.4, 1.6), (31, 35, 1.8)), ((9, 14.4, 1.1), (18, 14.8, 1.2), (28, 13.4, 1.4), (37, 14.6, 1.2), (48, 15.6, 1.4), (48, 21, 1.1), (44.5, 28, 1.)),
-           ((5.5, 27.6, 1.), (15.5, 28.6, 1.2), (27, 26.6, 1.7), (36, 29.4, 1.2), (44.5, 28.6, 1.1)), ((28, 20, 3.4), (28, 25, 3.2)), ((9, 27, 1.2), (9, 35, 1.5)))
-OPEN, WALL, SEA = range(3)
-X = np.arange(W)
-step = lambda *p: np.array([[v for a, v in p if x >= a][-1] for x in X])
-E1 = step((0, 15), (5, 14), (10, 15), (18, 16), (27, 17), (33, 16), (41, 17), (52, 18)); E2 = step((0, 28), (6, 29), (13, 30), (24, 31), (33, 32), (39, 31), (46, 30), (52, 29)); E3 = step((0, 40), (7, 41), (19, 42), (30, 41), (43, 42), (50, 41))
-EDGE = (E1, E2)
+def leaves(h, l, s):
+    if .17 < h < .32 and s > .55:
+        return None
+    return (.06, l * .42, .24) if h < .17 or h > .85 else (.45, l * .46, .22)
 
 
-def field(name, w=1, h=1):
-    return np.tile(D.texture(name, w, h), (H // h + 1, W // w + 1, 1))[:H * 16, :W * 16]
+P8, P88 = 8, 88
+TALL, HALL, WIDE, HUT, INN, LONG = (P8, (10, 11, 14, 17)), (P8, (18, 13, 24, 19)), (P8, (26, 8, 32, 14)), (P8, (5, 16, 9, 20)), (P8, (8, 22, 15, 28)), (P8, (22, 23, 27, 27))
+SIGN_INN, SIGN_ARMS, STAND, TREE, BOAT = (P8, (12, 26, 13, 27)), (P8, (24, 26, 25, 28)), (P8, (18, 25, 21, 28)), (P8, (3, 1, 7, 6)), (P88, (33, 38, 37, 40))
 
 
 def cut_out(raw):
-    """Take away everything that reaches a picture's edge without crossing its stone: grass, path, cliff and cast shadow."""
-    c = raw[..., :3].reshape(-1, 3) / 255.; hls = np.array([colorsys.rgb_to_hls(*q) for q in c]).reshape(raw.shape[:2] + (3,)); h, l, q = hls[..., 0], hls[..., 1], hls[..., 2]
-    ground = (raw[..., 3] == 0) | (h > .17) & (h < .5) & (q > .66) & (l < .6) | (h < .17) & (q > .25) & (l > .3) | (h > .5) & (h < .8) & (q > .3) & (l < .5)
-    pad = np.pad(ground, 1, constant_values=True); ids, _ = label(pad); out = raw.copy(); out[(ids == ids[0, 0])[1:-1, 1:-1]] = 0; return lone(out)
+    """Away with everything that reaches the picture's edge without crossing the building: grass, path and cast shadow."""
+    c = raw[..., :3].reshape(-1, 3) / 255.; u, back = np.unique(c, axis=0, return_inverse=True); hls = np.array([colorsys.rgb_to_hls(*q) for q in u])[back.ravel()].reshape(raw.shape[:2] + (3,)); h, l, s = hls[..., 0], hls[..., 1], hls[..., 2]
+    ground = (raw[..., 3] == 0) | (h > .17) & (h < .32) & (s > .3) | (h > .3) & (h < .5) & (s > .33) | (h > .5) & (h < .55) & (s > .5) | (h > .115) & (h < .19) & (l > .42) & ((s < .8) | (h > .135))
+    ids, _ = label(np.pad(ground, 1, constant_values=True)); out = raw.copy(); out[(ids == ids[0, 0])[1:-1, 1:-1]] = 0; return lone(out)
 
 
-BUILDINGS = (TOWER, BIG, SMALL, INN)
-
-
-def piece(t, f=bare, flip=False):
-    raw = art(*t); r, q = np.mgrid[:raw.shape[0], :raw.shape[1]]
-    if t is BIG: raw[(q > 74) & (r > 60)] = 0; raw[(q > 66) & (r > 78)] = 0      # the tree beside its door
-    if t is TOWER: raw[(q < 126) & (r < 28)] = 0; raw[(q < 46) & (r < 63)] = 0; raw[(q >= 98) & (q < 126) & (r < 49)] = 0; raw[(q < 47) & (r < 48)] = 0      # the cliff behind it
-    if t is HALL: raw[r > 110] = 0
-    if t is COL: raw[r < 7] = 0
-    if t in BUILDINGS:
-        a = cut_out(raw)
-        if t is SMALL:                                               # its roof lies open to one side: put back what is between its walls
-            for y in range(48):
-                x = np.nonzero(a[y, :, 3])[0]
-                if len(x): a[y, x[0]:x[-1] + 1] = raw[y, x[0]:x[-1] + 1]
-        if t is TOWER: a[66:108, 8:52] = raw[66:108, 8:52]             # and the roof of its west wing
-        a = recolour(a, dwelling)
-    else: a = recolour(raw, awning if t is STALL else dwelling if t[0] == P88 else figure if t is STATUE else f)
-    if t in (HALL, STATUE, RUIN, SHORT, STALL, COL): a = lone(a)
-    return a[:, ::-1] if flip else a
+def house(t, flip=False):
+    a = cut_out(art(*t)); a = recolour(a, roof); return a[:, ::-1] if flip else a
 
 
 def boat():
@@ -142,61 +72,112 @@ def apart(things):
     return seen
 
 
-def compose():
-    n = np.random.default_rng(31); noise = lambda q: (lambda a: a / a.std())(gaussian_filter(n.standard_normal((H * 16, W * 16)), q)); slow, quick, fine = noise(26), noise(8), noise(1.6); Zp, Xp = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; wide = lambda e: np.repeat(e, 16)[None, :]
-    k = np.full((H, W), OPEN); low = np.zeros((H * 16, W * 16, 4), np.uint8); low[..., 3] = 255; low[..., :3] = field('quay_grass'); high = np.zeros_like(low)
-    flags = [recolour(art(190, (x, 15, x + 1, 16)), paving) for x in range(4)]; stone = np.zeros_like(low); grass = low.copy()
-    for z, x in np.ndindex(H, W): stone[z * 16:z * 16 + 16, x * 16:x * 16 + 16] = flags[(x + z % 2 * 2) % 4]
-    far = np.full(Xp.shape, 99.)
+# ---------------------------------------------------------------- the shape of the land
+CX = 26.
+cove = lambda z: 12.4 * np.sqrt(np.clip((z - 21.6) / 12., 0, 1)) + np.clip(z - 36, 0, 20) * .10          # half the cove's width, by row
+ledge = lambda x: 11.9 + 20. * (1 - np.sqrt(np.clip(1 - ((x - CX) / 22.) ** 2, 0, 1)))                   # the row where the upper town stops, by column
+DROP = 2.6
+FALL_AT = 42.
+
+
+def plan():
+    Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; n = np.random.default_rng(71); noise = lambda q: (lambda a: a / a.std())(gaussian_filter(n.standard_normal(X.shape), q)); slow, quick, fine = noise(30), noise(9), noise(2.2)
+    cols = np.arange(W * 16) / 16; bend = gaussian_filter(n.standard_normal(W * 16), 22); bend = bend / bend.std() * .42 + (lambda q: q / q.std() * .13)(gaussian_filter(n.standard_normal(W * 16), 5))
+    side = 21.7 + .5 * np.sin(Z * .42 + (X > CX) * 2) + .35 * np.sin(Z * 1.1 + 1) + slow * .15; edge = np.where(np.abs(cols - CX) < 21.9, ledge(cols) + bend, 99.); lipped = np.abs(cols - FALL_AT) < 1.5; edge[lipped] = np.round(edge[lipped].min() * 16 + 6) / 16; k = np.where((Z < edge[None]) | (np.abs(X - CX) > side), UPPER, QUAY); k[(Z >= edge[None]) & (Z < edge[None] + DROP) & (k == QUAY)] = CLIFF
+    out = np.abs(X - CX) - cove(Z) + slow * .22 + quick * .12; k[(out < 0) & (Z > 21.6) & (k == QUAY)] = SEA; k[(out >= 0) & (out < 1.0 + quick * .22 + fine * .06) & (Z > 20.7) & (k == QUAY)] = WET
+    course = FALL_AT + (.5 * np.sin(Z * .5) + slow * .1) * np.clip((15. - Z) / 6, 0, 1); low = np.interp(Z, (0, 18, 20, 23, 27.5), (FALL_AT, FALL_AT, 41.4, 38.8, 33.8)) + slow * .12 * np.clip((Z - 21) / 3, 0, 1)
+    k[(np.abs(X - course) < 1.25) & (k == UPPER)] = RIVER; k[(np.abs(X - FALL_AT) < 1.25) & (k == CLIFF)] = FALL; k[(np.abs(X - low) < 1.2 + fine * .04) & np.isin(k, (QUAY, WET)) & (X > 30)] = RIVER
+    return k, edge, dict(slow=slow, quick=quick, fine=fine)
+
+
+STREETS = (((22, -1, 1.2), (21.6, 5, 1.1), (22.4, 10, 1.3), (26, 11.6, 1.9)), ((5, 15.5, .8), (10, 12.4, .9), (17, 10.9, 1.), (26, 10.8, 1.3), (33, 10.6, 1.), (38, 11.4, .9), (43, 12.6, .9), (47, 13, .9)))
+
+
+def ground(k, edge, N):
+    Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; im = np.zeros((H * 16, W * 16, 4), np.uint8)
+    def fill(name, m, w=1, h=1): im[m] = np.dstack([np.tile(D.texture(name, w, h), (H // h + 1, W // w + 1, 1))[:H * 16, :W * 16], np.full(m.shape, 255, np.uint8)])[m]
+    far = np.full(X.shape, 99.)
     for line in STREETS:
         for (x0, z0, r0), (x1, z1, r1) in zip(line, line[1:]):
-            t = np.clip(((Xp - x0) * (x1 - x0) + (Zp - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1); far = np.minimum(far, np.hypot(Xp - x0 - t * (x1 - x0), Zp - z0 - t * (z1 - z0)) - r0 - t * (r1 - r0))
-    m = (far + slow * .14 + quick * .2 + fine * .05 < 0) | (Zp - wide(E2) - 3.7 + slow * .4 + quick * .25 > 0); low[m] = stone[m]
-    face = [recolour(art(190, (x, 38, x + 1, 41)), rampart) for x in range(16, 28)]; rim, foam = (112, 112, 128), (152, 144, 184)
-    def lay(a, x, z): over(low, a, x * 16, z * 16)
-    for x in range(W):
-        for e in EDGE:
-            z = e[x]; lay(face[x * 5 % 12], x, z); k[z:z + 3, x] = WALL; low[z * 16:z * 16 + 2, x * 16:x * 16 + 16, :3] = rim; q = low[z * 16 + 48:z * 16 + 56, x * 16:x * 16 + 16, :3]; q[:] = q * .72 // 8 * 8
-        z = E3[x]; k[z:, x] = SEA; lay(face[x * 5 % 12][:16], x, z); low[z * 16:z * 16 + 2, x * 16:x * 16 + 16, :3] = rim; low[z * 16 + 16:, x * 16:x * 16 + 16] = 0; low[z * 16 + 14:z * 16 + 16, x * 16:x * 16 + 16, :3] = foam
-    for x in range(1, W):                                            # where the wall steps, its end is seen
-        for e, d in ((E1, 3), (E2, 3), (E3, 1)):
-            if e[x] != e[x - 1]: z = min(e[x], e[x - 1]); u = x * 16 - (1 if e[x] < e[x - 1] else 0) * 2 + (0 if e[x] < e[x - 1] else 0); low[z * 16:(z + 1) * 16, x * 16 - 1:x * 16 + 1, :3] = rim
-    # what the water has taken, seen through it: only roofs and the tops of walls, on the sea's own layer of tiles
-    for t, x, z in SUNK:
-        a = piece(t).copy(); c = a[..., :3].astype(float); a[..., :3] = (c * .38 + np.array((44, 26, 84)) * .62).astype(np.uint8) & 248; r, q = np.mgrid[:a.shape[0], :a.shape[1]]; a[(r + 2 * np.sin(q / 5) > a.shape[0] - 6)] = 0; over(low, a, x * 16, z * 16)
-    st = recolour(art(*STAIR), lambda h, l, s: (.62, .16 + l * .30, .09))
-    for x, w in STAIRS:
-        z = EDGE[w][x]; assert EDGE[w][x + 1] == z, (x, w); lay(st, x, z); k[z:z + 4, x:x + 2] = OPEN; 
-    lay(recolour(art(*PIER), wood), *PIER_AT); k[PIER_AT[1]:PIER_AT[1] + 4, PIER_AT[0] + 1] = OPEN
-    for x, z in BOATS: over(low, boat(), x * 16, z * 16 + 8)
-    lay(piece(FOUNT), 25, 20); k[21:26, 26:30] = WALL
+            t = np.clip(((X - x0) * (x1 - x0) + (Z - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1); far = np.minimum(far, np.hypot(X - x0 - t * (x1 - x0), Z - z0 - t * (z1 - z0)) - r0 - t * (r1 - r0))
+    path = (k == UPPER) & (far + N['slow'] * .2 + N['quick'] * .18 + N['fine'] * .05 < 0); tuft = (k == QUAY) & (Z - edge[None] - DROP < 1.1 + N['slow'] * .5 + N['quick'] * .4)
+    fill('reach_grass', (k == UPPER) & ~path | tuft); fill('reach_path', path | (k == QUAY) & ~tuft); fill('reach_wet', k == WET); fill('reach_river', k == RIVER)
+    lip = lambda m, q, c: im.__setitem__(m & (distance_transform_edt(~q) < 1.6), c)
+    lip(k == SEA, np.isin(k, (WET, QUAY)), (168, 160, 200, 255)); lip(k == RIVER, np.isin(k, (UPPER, QUAY, WET)), (152, 144, 192, 255)); lip(k == WET, k == QUAY, (56, 48, 48, 255)); grass = (k == UPPER) & ~path | tuft; lip(grass & (np.roll(grass, -1, 0) == 0), ~grass, (40, 56, 48, 255))
+    # the cliff: rock under a pale lip, darker towards its foot, and its shadow on the quay
+    rock = np.tile(D.texture('reach_rock', 3, 4), (H // 4 + 1, W // 3 + 1, 1))[:H * 16, :W * 16].astype(float); down = Z - edge[None]; shade = np.array((1.25, 1., .78))[np.digitize(down + N['fine'] * .07, (.95, 1.85))];              # three shades and no more, or its tiles take colours from different palettes
+    im[k == CLIFF] = np.dstack([np.minimum(248, rock * shade[..., None]).astype(np.uint8) & 248, np.full(k.shape, 255, np.uint8)])[k == CLIFF]
+    m = (k == CLIFF) & (down < .16); im[m] = (104, 104, 120, 255); m = np.isin(k, (QUAY, WET)) & (down > DROP) & (down < DROP + .42); im[m, :3] = (im[m, :3] * .7).astype(np.uint8) & 248
+    water = np.tile(D.texture('fall', 3, 2), (H // 2 + 1, W // 3 + 1, 1))[:H * 16, :W * 16]; m = k == FALL; streak = gaussian_filter(np.random.default_rng(3).standard_normal(k.shape), (9, .8)); streak /= streak.std(); im[m] = np.array(((104, 80, 176, 255), (136, 112, 200, 255), (184, 168, 224, 255)), np.uint8)[np.digitize(streak, (-.3, .9))][m]; im[(k == RIVER) & (np.abs(down) < .3) & (Z < 24)] = (184, 176, 216, 255); m = np.isin(k, (RIVER, QUAY)) & (np.hypot(X - FALL_AT, (Z - edge[None] - DROP) * 2) < 1.7) & (N['fine'] > -.4); im[m & (k == RIVER)] = (184, 176, 216, 255)
+    return im
+
+
+# ---------------------------------------------------------------- what stands on it: (piece, column, row[, turned round])
+UP = ((INN, 13, 4), (WIDE, 24, 3), (LONG, 31, 5), (TALL, 36, 4, True), (TALL, 8, 5), (HUT, 45, 7), (HUT, 3, 9))
+DOWN_ = ((TALL, 9, 25), (LONG, 6, 32, True), (HUT, 7, 37), (TALL, 6, 42, True), (WIDE, 41, 26, True), (TALL, 42, 33), (LONG, 41, 40), (HUT, 14, 18), (HUT, 32, 17, True))
+DROWNED = ((WIDE, 18, 25), (TALL, 29, 25, True), (HALL, 20, 34), (LONG, 31, 35), (TALL, 14, 41), (HUT, 19, 43, True), (HALL, 31, 42, True))
+STAIRS = (24, 28)
+DECKS = ((25, 20, 27, 32), (17, 31, 35, 33), (17, 31, 19, 39), (11, 37, 19, 39), (27, 31, 29, 42), (27, 40, 41, 42), (23, 40, 29, 42), (24, 42, 26, 46), (40, 12, 45, 14), (36, 22, 42, 24))
+LENGTH = (0, 2, 4, 7)
+BOATS = ((26, 44), (15, 47), (35, 48))
+TREES = ((0, 0), (5, 0), (11, -1), (17, -1), (29, -1), (34, 0), (45, 0), (49, 3), (0, 5), (49, 10), (0, 15), (49, 19), (1, 24), (49, 30), (0, 34), (49, 41), (0, 44))
+BARREL, WOODPILE, RAIL = (50, (16, 30, 17, 31)), (50, (15, 28, 16, 29)), (P8, (17, 31, 18, 35))
+THINGS = ((STAND, 20, 16), (STAND, 29, 16), (D.CRATES, 18, 17), (D.CRATE, 23, 18), (D.CRATE2, 28, 18), (BARREL, 13, 21), (BARREL, 12, 21), (BARREL, 36, 20), (D.CRATES, 13, 27), (BARREL, 11, 34), (BARREL, 11, 35), (D.CRATE, 11, 40), (D.CRATES, 40, 32), (BARREL, 41, 38), (BARREL, 41, 37),
+          (D.CRATE, 40, 43), (BARREL, 40, 44), (WOODPILE, 12, 9), (WOODPILE, 46, 11), (BARREL, 20, 8), (BARREL, 30, 8), (D.CRATE, 18, 32), (BARREL, 34, 31), (D.CRATE, 23, 41))
+POSTS = ((D.POST, 24, 27), (D.POST2, 27, 28), (D.POST, 16, 35), (D.POST2, 35, 30), (D.POST, 29, 37), (D.POST2, 22, 40))
+LAMPS = ((22, 11), (30, 10), (16, 11), (37, 12), (22, 19), (31, 19), (16, 23), (13, 32), (39, 31), (12, 36), (41, 44), (25, 25), (22, 32), (32, 32), (28, 37), (36, 41), (10, 47), (43, 25))
+
+
+def item(t):
+    if t == STAND: return lone(recolour(cut_out(art(*t)), roof))
+    if t in (BARREL, WOODPILE): return lone(recolour(art(*t), lambda h, l, s: None if .17 < h < .45 and s > .4 else (.62, l * .5, .2) if h > .5 and h < .7 else (.07, l * .52, .24)))
+    return recolour(D.thing(t), lambda h, l, s: (.07, min(.6, l * 1.15), min(s, .24)))
+
+
+def compose():
+    k, edge, N = plan(); low = ground(k, edge, N); high = np.zeros_like(low); im = np.zeros_like(low)
+    # drowned houses: their roofs are dry, the rest is seen through the water
+    under = np.zeros_like(low)
+    for t in DROWNED:
+        a = house(t[0], len(t) > 3).copy(); r, q = np.mgrid[:a.shape[0], :a.shape[1]]; top = np.nonzero(a[..., 3].any(1))[0][0]; line = top + (a.shape[0] - top) * .52 + 1.5 * np.sin(q / 6.); sunk = r > line; c = a[..., :3].astype(float); a[sunk, :3] = ((c * .34 + np.array((56, 34, 104)) * .66)[sunk]).astype(np.uint8) & 248
+        a[(np.abs(r - line) < 1.1) & (a[..., 3] > 0)] = (160, 152, 200, 255); a[(r > a.shape[0] - 5 - 2 * np.sin(q / 4.))] = 0; over(low, a, t[1] * 16, t[2] * 16)
+    D.DOCK, D.DOWN = DECKS, LENGTH; deck = D.docks(low)
+    x0, x1 = STAIRS; z0 = int(edge[x0 * 16:x1 * 16].min()); z1 = int(np.ceil(edge[x0 * 16:x1 * 16].max() + DROP)) + 1; step = recolour(art(126, (13, 57, 17, 58), (0, 1)), D.timber)
+    for z in range(z0, z1):                                          # wooden steps: a board, and the dark under it
+        for u in (0, 8):
+            b = step[2:9, :(x1 - x0) * 16].copy(); over(low, b, x0 * 16, z * 16 + u); low[z * 16 + u + 7, x0 * 16:x1 * 16] = (24, 20, 24, 255)
+    steps = np.zeros((H, W), bool); steps[z0:z1, x0:x1] = True
+    for t, x, z in POSTS: over(low, item(t), x * 16, z * 16)
+    for x, z in BOATS: over(low, boat(), x * 16, z * 16)
     tree = D.thing(D.TREE); c = tree.astype(int); tree[42:][c[42:, :, 1] > c[42:, :, 0] + 6] = 0
-    crate = lambda q: recolour(D.thing(q), lambda h, l, s: (.07, l * .85, min(s, .22)))
-    stand = [('tree', tree, *p) for p in TREES] + [('house', piece(q[0], flip=len(q) > 3), q[1], q[2]) for q in HOUSES] + [('thing', piece(q[0], flip=len(q) > 3), q[1], q[2]) for q in THINGS] + [('crate', crate(q), x, z) for q, x, z in SMALLS]
-    drawn = apart(stand + [('lamp', np.full((14, 10, 4), 255, np.uint8), x, z) for x, z in LAMPS]); apart([('sunk', piece(t), x, z) for t, x, z in SUNK] + [('boat', boat(), x, z + 1) for x, z in BOATS])
-    wall = [(int(x), int(z)) for z, x in np.argwhere(k != OPEN) if (drawn[z * 16:z * 16 + 16, x * 16:x * 16 + 16] > 0).sum() >= 60]; assert not wall, ('over a wall or the quay\'s edge', wall)      # nothing in front of a wall it does not stand on
+    stand = [('tree', tree, x, z) for x, z in TREES] + [('house', house(t[0], len(t) > 3), t[1], t[2]) for t in UP + DOWN_] + [('thing', item(t), x, z) for t, x, z in THINGS]
+    drawn = apart(stand + [('lamp', np.full((14, 10, 4), 255, np.uint8), x, z) for x, z in LAMPS]); apart([('drowned', house(t[0], len(t) > 3), t[1], t[2]) for t in DROWNED] + [('boat', boat(), x, z) for x, z in BOATS])
+    bad = [(int(x), int(z)) for z, x in np.ndindex(H, W) if (drawn[z * 16:z * 16 + 16, x * 16:x * 16 + 16] > 0).sum() > 60 and (np.isin(k[z * 16:z * 16 + 16, x * 16:x * 16 + 16], (SEA, RIVER, FALL)).mean() > .3 and not deck[z, x] or steps[z, x])]
+    assert not bad, ('stands in water or on the stairs', bad)
     for _, t, x, z in sorted(stand, key=lambda q: q[3] * 16 + q[1].shape[0]): over(high, t, x * 16, z * 16)
     from weighhouse import Room, alone, piece as bit
     lamp = alone(bit(Room(252, 0, 0, 60, 60, None), 26, 21, 1, 1))
-    for x, z in LAMPS: D.lit(low, x * 16 + 8, z * 16 + 8); D.lit(high, x * 16 + 8, z * 16 + 8); over(high, lamp, x * 16 + 8 - lamp.shape[1] // 2, z * 16 + 14 - lamp.shape[0])
-    return k, low, high
+    for x, z in LAMPS: D.lit(low, x * 16 + 8, z * 16 + 8); cold = high[..., 2] > high[..., 0]; keep = high.copy(); D.lit(high, x * 16 + 8, z * 16 + 8); high[cold] = keep[cold]; over(high, lamp, x * 16 + 8 - lamp.shape[1] // 2, z * 16 + 14 - lamp.shape[0])
+    return k, low, high, deck, steps
 
 
 # ---------------------------------------------------------------- where the party can walk
-DOORS = {2: (10, 13), 3: (36, 13), 4: (46, 13), 5: (5, 26), 6: (17, 26), 7: (42, 28)}      # the square under each door, found by eye on the picture
-START = (28, 1)
+DOORS = {2: (27, 8), 3: (15, 9), 4: (33, 8), 5: (10, 10), 6: (11, 30), 7: (43, 31)}      # the hall, the inn, the shop and three homes; the other doors are shut
+ROAD, LANDING, START = range(20, 23), (25, 45), (21, 1)
 
 
-def walkable(k, high):
+def walkable(k, high, deck, steps):
     """255 is solid. Nothing is solid without a picture on it, nothing drawn is walked through, no door opens from the side."""
     ev = np.full((H, W), 255)
     for z, x in np.ndindex(H, W):
-        ev[z, x] = 0 if k[z, x] == OPEN and (high[z * 16:z * 16 + 16, x * 16:x * 16 + 16, 3] > 0).mean() < .1 else 255
+        g = k[z * 16:z * 16 + 16, x * 16:x * 16 + 16]; clear = (high[z * 16:z * 16 + 16, x * 16:x * 16 + 16, 3] > 0).mean() < .1; dry = np.isin(g, (UPPER, QUAY, WET)).mean()
+        if clear and (deck[z, x] or steps[z, x] or dry > .8): ev[z, x] = 0
     ev[[0, H - 1]] = 255; ev[:, [0, W - 1]] = 255
+    for x, z in LAMPS: ev[z, x] = 255
     for n, (x, z) in DOORS.items():
         ev[z, x] = n; ev[z, x - 1] = ev[z, x + 1] = 255; ev[z + 1, x] = 0
-    ev[0, 27:31] = 1; ev[1, 27:31] = 0; ev[PIER_AT[1] + 4, PIER_AT[0] + 1] = 8          # the way in, and the boat at the end of the pier
-    for x, z in LAMPS: ev[z, x] = 255
+    for x in ROAD: ev[0, x] = 1; ev[1, x] = 0
+    ev[LANDING[1], LANDING[0] - 1:LANDING[0] + 1] = 8
     seen = {START}; todo = [START]
     while todo:
         x, z = todo.pop()
@@ -204,26 +185,32 @@ def walkable(k, high):
             if q not in seen and 0 <= q[0] < W and 0 <= q[1] < H and ev[q[1], q[0]] != 255:
                 seen.add(q)
                 if ev[q[1], q[0]] == 0: todo.append(q)
-    for z, x in np.argwhere(ev != 255):
-        if (x, z) not in seen:
-            if ev[z, x]: print('SHUT OUT', ev[z, x], x, z)
-            ev[z, x] = 255
+    lost = [(int(ev[z, x]), int(x), int(z)) for z, x in np.argwhere((ev != 255) & (ev != 0)) if (x, z) not in seen]; assert not lost, ('shut out', lost)
+    shut = [(int(x), int(z)) for z, x in np.argwhere(ev == 0) if (x, z) not in seen]; print('ground nobody can reach', len(shut), shut[:12])
+    for x, z in shut: ev[z, x] = 255
     return ev
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__); p.add_argument('--png'); p.add_argument('--write', action='store_true'); a = p.parse_args()
-    k, low, high = compose(); ev = walkable(k, high); before = low.copy()
+    p = argparse.ArgumentParser(description=__doc__); p.add_argument('--png'); p.add_argument('--draft', action='store_true'); p.add_argument('--write', action='store_true'); p.add_argument('--lift', type=int, default=420); a = p.parse_args(); k, low, high, deck, steps = compose(); ev = walkable(k, high, deck, steps); print('squares to walk', int((ev == 0).sum()))
+    if a.draft: im = D.show((low, high), '/tmp/lq_sea.png', 1); Image.fromarray(im).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1); raise SystemExit
     for x, z in DOORS.values():                                      # a door is behind whoever stands in it
         q = np.s_[z * 16 - 16:z * 16 + 16, x * 16:x * 16 + 16]; m = high[q][..., 3] > 0; low[q][m] = high[q][m]; high[q] = 0
-    D.sink(low, high, ev); D.GLOW |= (low != before).any(-1); print('squares to walk', int((ev == 0).sum()))
+    before = low.copy(); D.sink(low, high, ev); D.GLOW |= (low != before).any(-1)
+    # the ground has room for a thousand tiles and the layer above has room to spare: what nobody can stand under or before goes up there
+    solid = ev != 0; grown = np.pad(solid, ((0, 3), (1, 1)), constant_values=True); moved = 0; pool = {low[z * 16 + j:z * 16 + j + 8, x * 16 + i:x * 16 + i + 8].tobytes() for z, x in np.argwhere(~solid) for j in (0, 8) for i in (0, 8)}
+    for z, x in np.ndindex(H, W):
+        c = np.s_[z * 16:z * 16 + 16, x * 16:x * 16 + 16]
+        if grown[z:z + 3, x:x + 3].all() and not high[c][..., 3].any() and low[c][..., 3].any() and not {low[c][j:j + 8, i:i + 8].tobytes() for j in (0, 8) for i in (0, 8)} <= pool and moved < a.lift:
+            high[c] = low[c]; low[c] = 0; moved += 1
+    print('squares lifted', moved)
     t = lambda a: a.reshape(H * 2, 8, W * 2, 8, -1).swapaxes(1, 2).reshape(H * W * 4, 8, 8, -1); q = low.copy(); q[q[..., 3] == 0] = 0
-    low = D.fewer(low, 962, keep={v.tobytes() for v, g in zip(t(q), t(D.GLOW)) if g.any()} if a.write else {v for v, n in Counter(v.tobytes() for v in t(q)).most_common(120)})
+    low = D.fewer(low, 1004, keep={v.tobytes() for v, g in zip(t(q), t(D.GLOW)) if g.any()})
     c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high, 13)
     if a.png:
         im = D.picture(c, D.show((np.zeros_like(low),), a.png)); Image.fromarray(im).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1)
     if a.write:
         sea = D.source(91); night = lambda h, l, s: colorsys.hls_to_rgb(.725, l * .74, min(.5, s * .46))
-        print(pack(c, 'fab_last_quays', 'Field_FabLastQuays', 'Our own terraced harbour, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/last_quays.py', (D.Mixed, sea), sea=(sea, 2),
+        print(pack(c, 'fab_last_quays', 'Field_FabLastQuays', 'Our own harbour town round a drowned cove, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/last_quays.py', (D.Mixed, sea), sea=(sea, 2),
                    recolour=lambda key, n, v: list(v) if key[0] == 'mix' else [min(248, int(q * 255 / 8 + .5) * 8) for q in night(*colorsys.rgb_to_hls(*(int(u) / 255 for u in v)))],
                    anims='games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz', split=True))

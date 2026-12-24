@@ -1,7 +1,7 @@
 /// @file
 /// The Drowned Reach, the fourth land of Nereth (docs/nereth-places-and-story.md,
-/// "Drowned Reach, story and lines"). The Last Quays stand on three terraces
-/// over a street that is already under water. The map is drawn by
+/// "Drowned Reach, story and lines"). The Last Quays are a wooden town in a
+/// ring round a cove whose streets are already under water. The map is drawn by
 /// map_factory/last_quays.py. Nobody is in it yet and nothing leads there.
 #include "event_layer.h"
 #include "actor.h"
@@ -16,7 +16,7 @@
 #define IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
 /* 1 is the road north, 8 the end of the pier; 2 to 7 are doors. */
 static const struct SceneEntrance sQuayEntrances[] = {
-    IN(1, 456, 40, FACING_SOUTH), {SCENE_TABLE_END},
+    IN(1, 344, 40, FACING_SOUTH), {SCENE_TABLE_END},
 };
 static const u32 sQuayExits[] = {SCENE_EXITS(LastQuays), SCENE_EXITS_END};
 static const struct ActorTemplate sQuayActors[] = {{SCENE_TABLE_END}};
