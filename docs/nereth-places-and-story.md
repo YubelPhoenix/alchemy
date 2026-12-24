@@ -444,3 +444,17 @@ Lachesis' Rule, Moloch (slows); Clotho's Distaff, Coatlicue (what the blow takes
 **4. Rift-Scar Trench.** A climb down the hole as the light fades. The lost river falls into the crack at the bottom, and comes up in Alderwatch's well. Mercury Djinni only if the party can hold it.
 **5. After.** A letter in a bottle goes down the river and up in the well keeper's bucket. Berit and her sister. Talia signed the drilling papers without being told a town would go, her brother was in it, and the tax pays for the pumps; she has told nobody. She breaks with the Compact.
 **Leaves:** Vaelen's voice (no name), the brother's answer, and the next boat out: the Drowned Reach. Aja is left out: her arc ends above.
+
+## New Djinn (the author, 24 December 2026)
+None is in the game yet: it has the original 28, seven each for four people. Before the first new one is placed, everything that shows or counts Djinn must take it: the Djinn screen and the status figures with full
+lists, the numbers each gives when set, its own move with name, text and effect, the classes, the summons and the balance of late fights. The engine has 20 slots to an element, but slots 8 to 20 are empty (no stats),
+one person holds ten of an element, and the menu's list holds ten a person. Plan: eight new, two to an element, so nine each (36), as The Lost Age has it.
+
+**Classes (the author, the same day: "the class renames are bad such as vale born. We need actual progression like knave to dark knight").** Ladders put to the author, not in the game until he says so; this
+replaces the 23 December names. A sixth rung on each person's own ladder needs all nine of their own Djinn (level 14; the fifth, level 13, needs eight, so nobody can reach it with seven).
+- Isaac, Venus: Page, Squire, Knight, Cavalier, Champion, Paragon. Garet, Mars: Brawler, Fighter, Warrior, Gladiator, Warlord, Conqueror.
+- Ivan, Jupiter: Novice, Mage, Wizard, Sorcerer, High Sorcerer, Archmage. Mia, Mercury: Acolyte, Cleric, Priestess, High Priestess, Oracle, Saint.
+- Isaac and Garet with each other's: Knave, Brigand, Mercenary, Raider, Black Knight, Dark Knight; with a third element Dragoon, Dragon Knight. With Mercury: Guard, Defender, Crusader, Paladin, Holy Knight; three
+  elements Templar, High Templar, Grand Templar. With Jupiter: Thief, Rogue, Assassin, Ninja, Shadow Master; three elements Ronin, Samurai, Shogun.
+- Ivan and Mia with each other's: Seer, Diviner, Enchanter, Summoner, High Summoner, Grand Summoner; three elements Magus, Archmagus. With Venus: Herbalist, Hermit, Shaman, Druid, Archdruid; three elements
+  Scholar, Sage, Grand Sage. With Mars: Pilgrim, Monk, Exorcist, War Monk, Grand Master; three elements Bard, Minstrel, Maestro.
