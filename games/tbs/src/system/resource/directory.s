@@ -886,6 +886,12 @@ Resource_DirectoryTable:
 	resource DreskSprites, Monster_DreskSprites
 	resource DrillKeeperSprites, Monster_DrillKeeperSprites
 	resource NerethDrillBackdrop, Battle_NerethDrillBackdrop
+	resource Field_FabTrench, Field_FabTrench
+	resource Field_FabTrench_Palette, Field_FabTrench_Palette
+	resource Field_FabTrench_TilesA, Field_FabTrench_TilesA
+	resource Field_FabTrench_TilesB, Field_FabTrench_TilesB
+	resource Field_FabTrench_TilesC, Field_FabTrench_TilesC
+	resource Field_FabTrench_TilesD, Field_FabTrench_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

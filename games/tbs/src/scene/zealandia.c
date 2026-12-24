@@ -402,6 +402,7 @@ static const struct Trigger sHutTriggers[] = {
 };
 
 #include "lockworks.inc"
+#include "trench.inc"
 
 s32 Zealandia_Initialize(void) {
   s32 sarah;
@@ -418,9 +419,9 @@ s32 Zealandia_Initialize(void) {
   if (SCENE_IS(DeepBerth) && sarah && Actor_GetById(BERTH_ELIN) != NULL) Actor_SetPosition(BERTH_ELIN, PIXELS(-64), PIXELS(-64));
   return 0;
 }
-#define HERE(outside, rooms, ship, shoal, huts, locks) (SCENE_IS(Lockworks) ? locks : SCENE_IS(ShoalMarket) ? shoal : SCENE_IS(ShoalMarketRooms) ? huts : SCENE_IS(DeepBerthShip) ? ship : SCENE_IS(DeepBerthRooms) ? rooms : outside)
-const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sBerthEntrances, sRoomEntrances, sShipEntrances, sShoalEntrances, sHutEntrances, sLockEntrances); }
-const u32 *Scene_GetExits(void) { return HERE(sBerthExits, sRoomExits, sShipExits, sShoalExits, sHutExits, sLockExits); }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sBerthActors, sRoomActors, sShipActors, sShoalActors, sHutActors, sLockActors); }
-const struct Trigger *Scene_GetTriggers(void) { return HERE(sBerthTriggers, sRoomTriggers, sShipTriggers, sShoalTriggers, sHutTriggers, sLockTriggers); }
+#define HERE(outside, rooms, ship, shoal, huts, locks, trench) (SCENE_IS(RiftScarTrench) ? trench : SCENE_IS(Lockworks) ? locks : SCENE_IS(ShoalMarket) ? shoal : SCENE_IS(ShoalMarketRooms) ? huts : SCENE_IS(DeepBerthShip) ? ship : SCENE_IS(DeepBerthRooms) ? rooms : outside)
+const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sBerthEntrances, sRoomEntrances, sShipEntrances, sShoalEntrances, sHutEntrances, sLockEntrances, sTrenchEntrances); }
+const u32 *Scene_GetExits(void) { return HERE(sBerthExits, sRoomExits, sShipExits, sShoalExits, sHutExits, sLockExits, sTrenchExits); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sBerthActors, sRoomActors, sShipActors, sShoalActors, sHutActors, sLockActors, sTrenchActors); }
+const struct Trigger *Scene_GetTriggers(void) { return HERE(sBerthTriggers, sRoomTriggers, sShipTriggers, sShoalTriggers, sHutTriggers, sLockTriggers, sTrenchTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

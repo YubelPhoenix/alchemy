@@ -70,7 +70,7 @@ class Canvas:
                 self.event[Z, X] = e if e in (242, 243, 244, 245, 255) else 0
 
 
-def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, split=False):
+def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, split=False, first=()):
     """Write the canvas as a map with its own art. `sea` is (Source, layer) for the ground under everything.
 
     With `split` the second layer's tiles are its own, laid from the far end of the three sheets: half as many again fit."""
@@ -119,6 +119,7 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, s
         taken += 1
         return index[t[0]] | row(key) << 12
 
+    for t in first: word(t)                                           # tiles that must stand together, as moving ones do: from the second on
     mt, find = [(0, 0, 0, 0)], {(0, 0, 0, 0): 0}
 
     def square(q):

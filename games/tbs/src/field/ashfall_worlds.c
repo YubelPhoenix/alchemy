@@ -83,7 +83,7 @@ void AshfallWorlds_Enter(void) {
 #define SCENES(first, last) \
   (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
 static int IsBelowScene(s32 scene) {
-  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, Lockworks)) return 1;
+  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, RiftScarTrench)) return 1;
   /* Older saves may stand in these towns by way of the surface, from before
    * the ship was kept below: the flag says so, and they leave to Lalivero. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||

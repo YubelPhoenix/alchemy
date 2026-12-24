@@ -1206,6 +1206,7 @@ main	rom_tail_02	games/tbs/src/map/fab_deepberth_ship/map
 main	rom_tail_02	games/tbs/src/map/fab_shoal/map
 main	rom_tail_02	games/tbs/src/map/fab_shoal_rooms/map
 main	rom_tail_02	games/tbs/src/map/fab_lockworks/map
+main	rom_tail_02	games/tbs/src/map/fab_trench/map
 main	rom_tail_02	games/tbs/src/map/fab_laid_table/map
 main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map

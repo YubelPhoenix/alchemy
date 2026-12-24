@@ -23,4 +23,5 @@
 	.set import.MapGrid_SetScreenShake, 1
 	.set import.FieldCamera_MoveWithinMapBounds, 1
 	.set import.Import_ActorSetPosition, 1
+	.set import.Import_ActorSetAnimation, 1
 	.include "games/tbs/src/system/overlay.inc"
