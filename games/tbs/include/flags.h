@@ -3955,3 +3955,5 @@
 #define FLAG_THRESH_CRATE 0xc6b
 #define FLAG_BLEAK_GATHERED 0xc6c
 #define FLAG_BLEAK_TOLD 0xc6d
+/// Leaving Bleakwatch by the road shows Vaelen's hall first, once.
+#define FLAG_LAID_TABLE_DUE 0xc6e

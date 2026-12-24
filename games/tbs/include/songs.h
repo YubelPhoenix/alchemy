@@ -130,6 +130,8 @@
 /// Nereth's battles and bosses (AshfallWorlds_BattleMusic), and Veyra's scenes and battle.
 #define MUS_NERETH_BATTLE 35
 #define MUS_NERETH_BOSS 36
+/// Chosen: Vaelen, where she is seen (laid_table.inc).
+#define MUS_NERETH_VAELEN 37
 #define MUS_NERETH_VEYRA 39
 #define MUS_NERETH_VEYRA_BATTLE 49
 /// Weyard's own villains, in every fight they have (AshfallWorlds_VillainMusic).

@@ -1,0 +1,28 @@
+"""Vaelen and Maelis, first seen: once, on the way out of Bleakwatch, with nobody named and nothing given away."""
+import re
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]; S = ROOT/'games/tbs/src'
+INC, BLEAK, PO = (S/'scene/laid_table.inc').read_text(), (S/'scene/bleakwatch.inc').read_text(), (ROOT/'games/tbs/text/en.po').read_text()
+def said(): return {m: re.sub(r'\{\w+\}|\\n|"|\n', ' ', re.search(rf'msgctxt "{m}"\nmsgid "\d+"\nmsgstr (.*?)\n(?:\n|$)', PO+'\n', re.S)[1]) for m in re.findall(r'Msg(?:Laid)\w+', INC)}
+
+def test_it_plays_once_and_the_road_is_open_afterwards():
+    assert BLEAK.index('GameFlag_Set(FLAG_LAID_TABLE_DUE)') > BLEAK.index('static void Bleak_ReadAloud')
+    assert '{TRIGGER_EXIT, 1, FLAG_LAID_TABLE_DUE, 1}, {TRIGGER_EXIT, 1, IF_FLAG_SET(FLAG_LAID_TABLE_DUE), 8}' in BLEAK
+    end = INC[INC.index('GameFlag_Clear(FLAG_LAID_TABLE_DUE)'):]
+    assert 'Event_SetExitRequest(1)' in end and 'LOWER_WORLD_FROM(LOWER_BLEAKWATCH)' in end
+
+def test_nobody_is_named_and_the_king_is_left_for_namaris():
+    lines = said(); assert len(lines) == 17
+    for t in lines.values(): assert not re.search(r'Vaelen|Maelis|Namaris|Varethia|king|steward|Veyra', t), t
+
+def test_every_step_is_on_open_floor():
+    g = [[int(c.split(':')[1], 16) for c in r.split()[:18]] for r in (S/'map/fab_laid_table/map.txt').read_text().split('\n')[1:16]]
+    stops = [(152, 10)]+[(int(x), int(z)) for x, z in re.findall(r'Laid_Walk\((\d+), (\d+)\)', INC)]
+    for (a, b), (c, d) in zip(stops, stops[1:]):
+        assert a == c or b == d                                        # square to the room, so nothing is cut across
+        for x in range(min(a, c), max(a, c)+1, 4):
+            for z in range(min(b, d), max(b, d)+1, 4): assert g[z//16][x//16] < 40, (x, z)
+
+def test_the_table_and_chairs_cannot_be_walked_through():
+    g = [[int(c.split(':')[1], 16) for c in r.split()[:18]] for r in (S/'map/fab_laid_table/map.txt').read_text().split('\n')[1:16]]
+    assert all(g[z][x] == 255 for z in (6, 7, 8) for x in range(4, 14))

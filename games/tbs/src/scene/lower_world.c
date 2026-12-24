@@ -43,6 +43,7 @@
 #include "weighhouse.inc"
 #include "mirehaven.inc"
 #include "threshold.inc"
+#include "laid_table.inc"
 
 #ifndef ABS
 #define ABS(v) ((v) < 0 ? -(v) : (v))
@@ -219,6 +220,10 @@ s32 LowerWorld_Initialize(void) {
     Thresh_Initialize();
     return 0;
   }
+  if (LAID_TABLE_IS_HERE) {
+    Laid_Initialize();
+    return 0;
+  }
   if (WEIGHHOUSE_IS_HERE) {
     Weigh_Initialize();
     return 0;
@@ -246,8 +251,8 @@ s32 LowerWorld_Initialize(void) {
   return 0;
 }
 
-const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : BLEAKWATCH_IS_HERE ? sBleakEntrances : BLEAK_ROOMS_ARE_HERE ? sBleakRoomEntrances : WEIGHHOUSE_IS_HERE ? sWeighEntrances : MIREHAVEN_IS_HERE ? sMireEntrances : MIRE_ROOMS_ARE_HERE ? sMireRoomEntrances : THRESHOLD_IS_HERE ? sThreshEntrances : THRESHOLD_STONES_ARE_HERE ? sThreshStonesEntrances : sEntrances; }
-const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : BLEAKWATCH_IS_HERE ? sBleakExits : BLEAK_ROOMS_ARE_HERE ? sBleakRoomExits : WEIGHHOUSE_IS_HERE ? sWeighExits : MIREHAVEN_IS_HERE ? sMireExits : MIRE_ROOMS_ARE_HERE ? sMireRoomExits : THRESHOLD_IS_HERE ? sThreshExits : THRESHOLD_STONES_ARE_HERE ? sThreshStonesExits : sExits; }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : BLEAKWATCH_IS_HERE ? sBleakActors : BLEAK_ROOMS_ARE_HERE ? sBleakRoomActors : WEIGHHOUSE_IS_HERE ? sWeighActors : MIREHAVEN_IS_HERE ? sMireActors : MIRE_ROOMS_ARE_HERE ? sMireRoomActors : THRESHOLD_IS_HERE ? sThreshActors : THRESHOLD_STONES_ARE_HERE ? sThreshStonesActors : sActors; }
-const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : BLEAKWATCH_IS_HERE ? sBleakTriggers : BLEAK_ROOMS_ARE_HERE ? sBleakRoomTriggers : WEIGHHOUSE_IS_HERE ? sWeighTriggers : MIREHAVEN_IS_HERE ? sMireTriggers : MIRE_ROOMS_ARE_HERE ? sMireRoomTriggers : THRESHOLD_IS_HERE ? sThreshTriggers : THRESHOLD_STONES_ARE_HERE ? sThreshStonesTriggers : sTriggers; }
+const struct SceneEntrance *Scene_GetEntrances(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyEntrances : ENDLESS_STAIR_IS_HERE ? sStairEntrances : BLEAKWATCH_IS_HERE ? sBleakEntrances : BLEAK_ROOMS_ARE_HERE ? sBleakRoomEntrances : WEIGHHOUSE_IS_HERE ? sWeighEntrances : MIREHAVEN_IS_HERE ? sMireEntrances : MIRE_ROOMS_ARE_HERE ? sMireRoomEntrances : THRESHOLD_IS_HERE ? sThreshEntrances : THRESHOLD_STONES_ARE_HERE ? sThreshStonesEntrances : LAID_TABLE_IS_HERE ? sLaidEntrances : sEntrances; }
+const u32 *Scene_GetExits(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyExits : ENDLESS_STAIR_IS_HERE ? sStairExits : BLEAKWATCH_IS_HERE ? sBleakExits : BLEAK_ROOMS_ARE_HERE ? sBleakRoomExits : WEIGHHOUSE_IS_HERE ? sWeighExits : MIREHAVEN_IS_HERE ? sMireExits : MIRE_ROOMS_ARE_HERE ? sMireRoomExits : THRESHOLD_IS_HERE ? sThreshExits : THRESHOLD_STONES_ARE_HERE ? sThreshStonesExits : LAID_TABLE_IS_HERE ? sLaidExits : sExits; }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyActors : ENDLESS_STAIR_IS_HERE ? sStairActors : BLEAKWATCH_IS_HERE ? sBleakActors : BLEAK_ROOMS_ARE_HERE ? sBleakRoomActors : WEIGHHOUSE_IS_HERE ? sWeighActors : MIREHAVEN_IS_HERE ? sMireActors : MIRE_ROOMS_ARE_HERE ? sMireRoomActors : THRESHOLD_IS_HERE ? sThreshActors : THRESHOLD_STONES_ARE_HERE ? sThreshStonesActors : LAID_TABLE_IS_HERE ? sLaidActors : sActors; }
+const struct Trigger *Scene_GetTriggers(void) { return HARBOUR_MERCY_IS_HERE ? sHarbourMercyTriggers : ENDLESS_STAIR_IS_HERE ? sStairTriggers : BLEAKWATCH_IS_HERE ? sBleakTriggers : BLEAK_ROOMS_ARE_HERE ? sBleakRoomTriggers : WEIGHHOUSE_IS_HERE ? sWeighTriggers : MIREHAVEN_IS_HERE ? sMireTriggers : MIRE_ROOMS_ARE_HERE ? sMireRoomTriggers : THRESHOLD_IS_HERE ? sThreshTriggers : THRESHOLD_STONES_ARE_HERE ? sThreshStonesTriggers : LAID_TABLE_IS_HERE ? sLaidTriggers : sTriggers; }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

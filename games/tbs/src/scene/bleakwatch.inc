@@ -206,6 +206,7 @@ static void Bleak_ReadAloud(void) {
   GameFlag_Clear(FLAG_BLEAK_GATHERED);
   GameFlag_Clear(FLAG_THRESH_AWAY);
   GameFlag_Set(FLAG_BLEAK_TOLD);
+  GameFlag_Set(FLAG_LAID_TABLE_DUE);
   Event_SetExitRequest(7);
   Event_End();
 }
@@ -222,7 +223,7 @@ static const u32 sBleakExits[] = {
     SCENE_EXITS(Bleakwatch),
     SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_BLEAKWATCH)),
     SCENE_EXIT(2, BleakwatchRooms, 2), SCENE_EXIT(3, BleakwatchRooms, 3), SCENE_EXIT(4, BleakwatchRooms, 4), SCENE_EXIT(5, BleakwatchRooms, 5),
-    SCENE_EXIT(6, Weighhouse, 1), SCENE_EXIT(7, Bleakwatch, 7),
+    SCENE_EXIT(6, Weighhouse, 1), SCENE_EXIT(7, Bleakwatch, 7), SCENE_EXIT(8, LaidTable, 1),
     SCENE_EXITS_END,
 };
 static const u32 sBleakRoomExits[] = {
@@ -257,7 +258,7 @@ static const struct ActorTemplate sBleakRoomActors[] = {
     {SCENE_TABLE_END},
 };
 static const struct Trigger sBleakTriggers[] = {
-    {TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1}, {TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2}, {TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3},
+    {TRIGGER_EXIT, 1, FLAG_LAID_TABLE_DUE, 1}, {TRIGGER_EXIT, 1, IF_FLAG_SET(FLAG_LAID_TABLE_DUE), 8}, {TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2}, {TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3},
     {TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4}, {TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5},
     {TRIGGER_TALK, BLEAK_RAKER, FLAG_BLEAK_TOLD, MSGNO(MsgBleakRaker)},
     {TRIGGER_TALK, BLEAK_RAKER, IF_FLAG_SET(FLAG_BLEAK_TOLD), MSGNO(MsgAfterRaker)},

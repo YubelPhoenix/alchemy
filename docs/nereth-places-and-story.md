@@ -17,8 +17,8 @@ Hollow Crown is the first built to it. The Sepulcher, Caer Vareth and Dunrath ar
 
 Her look (draft art, not in the game; `tools/ashfall_devkit/battleforge/creatures/vaelen.py`): built on the same figure as Maelis and with a sword, as the author asked. White gown to the ground, gold hair and a crown of rays, a blade of light.
 Heads, for Maelis and Vaelen (`heads.py`; the author, 23 December): drawn whole, not patched. Eyes follow the original battle art: one upright line with its colour and white beside it, the far eye a line at the edge; no lashes, no mouth. All three women breathe: `frame 0 26, frame 2 12, frame 4 26, frame 2 12, loop`.
-In the game's tables since 23 December (rows 208 and 209, animations 588 and 589), with their own moves; no scene calls them yet. Vaelen: Crown of Rays, No Room for You, Left Behind, My Chosen Few. Maelis: Quiet Knife, Sealed Order, Winter Tax, Shut the Gates. Their effects still borrow the originals'. A leader stands in the middle (the author): layout 2, and the first in `memberIds` is the middle one.
-On the map (draft, `sprites/story_people/nereth_women.py`; to be given sprite numbers with their first scenes). WANTED: portraits for Maelis, Vaelen and Veyra (the author).
+In the game's tables since 23 December (rows 208 and 209, animations 588 and 589), with their own moves; no fight calls them yet. Vaelen: Crown of Rays, No Room for You, Left Behind, My Chosen Few. Maelis: Quiet Knife, Sealed Order, Winter Tax, Shut the Gates. Their effects still borrow the originals'. A leader stands in the middle (the author): layout 2, and the first in `memberIds` is the middle one.
+On the map: sprites 590 (Maelis) and 591 (Vaelen), `sprites/story_people/nereth_women.py write`.
 She leaps to attack (the author). Frames 20/21 are the leap; tried in a real fight in the practice build, standing in for Veyra. Settings that worked: sprite row as the Siren's (draw 2, adjust_y 4), `.attackHop = 6`, attack pose `frame 20 13, frame 18 4, frame 8 4, hold`.
 
 "A dying house has no duty to its neighbors." Nereth is dying; she means to break the seal, take her chosen few up to Weyard and leave the rest.
@@ -397,11 +397,10 @@ Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
 
 **No portraits for Nereth's people (the author, 23 December 2026).** Vaelen, Maelis, Veyra, Corvus, Maud and Wen speak without a mugshot. The drafts in `tools/ashfall_devkit/sprites/portraits/nereth_portraits.py` stay out of the game. Portraits already in the game are unchanged.
 
-## Draft, waiting for the author: Vaelen and Maelis, first seen (23 December 2026)
-Not approved, not built. A cutaway: the player sees them, the party does not. It plays once, as the party leaves Bleakwatch after the square (`FLAG_BLEAK_TOLD`), to "Chosen" (37). No name and no place is given, and what the steward signed is not said, so Namaris keeps its reveals. The party still first meets Vaelen in Namaris.
-A warm room, lamps lit. A long table laid for many, a card at each place, no one sitting. Vaelen writes the next card. Maelis comes in with her sword on and stays by the door.
+## Vaelen and Maelis, first seen (approved by the author and built, 23 December 2026)
+`scene/laid_table.inc`, `map_factory/laid_table.py` (the Lost Age's palace, map 191, in ivory and wine), `tools/qa/test_laid_table.py`. A cutaway: the player sees them, the party does not. It plays once, as the party leaves Bleakwatch after the square (`FLAG_BLEAK_TOLD`), to "Chosen" (37). No name and no place is given, and what the steward signed is not said, so Namaris keeps its reveals. The party still first meets Vaelen in Namaris.
+A warm room, lamps lit. A long table laid for many, a card at each place, no one sitting. Vaelen writes the next card. Maelis comes down the carpet behind her and stands at the end of the table, where neither one's words cover the other.
 
-(Second draft: plainer, after the author's "remember plain text is the rule".)
 - Vaelen: You haven't eaten yet.
 - Maelis: I'm not hungry. Bleakwatch has stopped sending people.
 - Vaelen: I told Corvus to stop a year ago.
@@ -422,4 +421,4 @@ A warm room, lamps lit. A long table laid for many, a card at each place, no one
 - Vaelen: Yes. I promised you. Sit down and eat something.
 - (Maelis sits down. Vaelen goes back to writing.)
 
-New facts in it, for the author to allow: Bleakwatch has three or four years left; Vaelen has set a place for everyone she means to save; nobody in Nereth has seen sunburn (it fits Wren's father, 14205-14279).
+New facts in it, allowed with the script: Bleakwatch has three or four years left; Vaelen has set a place for everyone she means to save; nobody in Nereth has seen sunburn (it fits Wren's father, 14205-14279).

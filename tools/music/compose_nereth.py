@@ -404,8 +404,8 @@ def mystery_battle(slot=69):
     far = [(a, k, l, max(20, int(v*(.4+.2*(a//BAR))))) for a, k, l, v in beat(['K...S...K...S...', 'K...S...K...S.SS', 'K...S.SSK...S.SS', 'K.SSK.SSKKSSSSSS'])]      # a drum coming nearer, and the bells already know the tune
     return s.reopen(4, 'F#m F#m C# F#m', [(BELL, line('F#6:8 | C#6:8 | r:4 C#6:4 | F#6:3 C#7:1 C#7:4', 0, 96)), (DRUMS, far)], [(4, 12), (20, 28), (12, 20), (28, 32)])
 PIECES = {'overworld': overworld, 'port_veylan': port_veylan, 'eldermere': eldermere, 'eldermere_helped': eldermere_helped, 'caer_vareth': caer_vareth,
-          'battle': battle, 'boss': boss, 'veyra': veyra, 'veyra_battle': veyra_battle, 'ash_jenna_battle': ash_jenna_battle, 'kegare_battle': kegare_battle, 'jezera_battle': jezera_battle, 'aja_battle': aja_battle, 'mystery_battle': mystery_battle}
-DRAFTS = {f.__name__: f for f in (vaelen, vaelen_battle, maelis, maelis_battle)}      # approved; they go in with their first scenes
+          'battle': battle, 'boss': boss, 'vaelen': vaelen, 'veyra': veyra, 'veyra_battle': veyra_battle, 'ash_jenna_battle': ash_jenna_battle, 'kegare_battle': kegare_battle, 'jezera_battle': jezera_battle, 'aja_battle': aja_battle, 'mystery_battle': mystery_battle}
+DRAFTS = {f.__name__: f for f in (vaelen_battle, maelis, maelis_battle)}      # approved; they go in with their first scenes
 def install():
     from compose_umbral_rift import ROOT
     for n in PIECES:                         # only what the author has approved; each has its slot in song_table.s and songs.h

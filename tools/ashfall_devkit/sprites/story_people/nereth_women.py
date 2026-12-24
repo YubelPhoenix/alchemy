@@ -44,6 +44,17 @@ def crowned(o):
         k = abs(x-m)
         for y in range(t+{0: -2, 3: -1, 5: 1}.get(k, 9), t+3):
             if y >= 0: o[y, x] = GOLDS[2]
+def profile(out, first, rows, hair):
+    """a face on every side view, where the hair of the heads they came from hides it: brow, eye, cheek and chin at the leading edge"""
+    lock = hair(.05)
+    for f in range(1, FRAMES, 3):
+        t = top(out[f])+first; edge = max(np.nonzero(out[f, y])[0][-1] for y in range(t-2, t+1))
+        for j in range(rows):
+            y = t+j; r = edge-(1 if j in (0, rows-1) else 0)
+            for x in range(edge-4, 32):
+                out[f, y, x] = 0 if x > r else out[f, y, x] if x == edge-4 and out[f, y, x] else lock if x == edge-4 else SHADE if x == edge-3 or j == rows-1 else SKIN
+        out[f, t+1, edge-1] = out[f, t+2, edge-1] = DARK
+    return out
 def vaelen():
     H, hs = head_of(190, FAIR); B = frames(a(209)); C = np.zeros_like(B)
     for f in range(FRAMES):
@@ -63,7 +74,7 @@ def vaelen():
             ys = np.nonzero(o[:, x])[0]
             if len(ys) and ys[-1] >= 27: o[ys[-1], x] = GOLDS[1 if x % 3 else 0]                          # the gold hem
         crowned(o)
-    return out
+    return profile(out, 7, 6, FAIR)
 def maelis():
     H, hs = head_of(129, SILVER); B = frames(a(153)); C = np.zeros_like(B)
     for f in range(FRAMES):
@@ -75,5 +86,13 @@ def maelis():
             elif f % 3 == 2: c = NAVY(.99 if (x % 4 in (1, 2)) and light else .4) if light or warm or x < 19 else WINE(min(.8, .2+l*.6))
             else: c = NAVY(.99 if light and x % 3 else .4) if light and x < 17 else WINE(min(.99, .22+l*.7))
             C[f, y, x] = c
-    return compose(H, C, hs, 18, 16, below=2)
-if __name__ == '__main__': show([maelis(), vaelen()], sys.argv[1])
+    return profile(compose(H, C, hs, 18, 16, below=2), 7, 6, SILVER)
+# 5: Vaelen writing a card, eyes down, a look up now and then. 6: Maelis at her plate.
+WRITES, DOWN = 'frame 3 70, frame 0 24, frame 3 90, frame 0 14, loop', 'frame 0 50, frame 3 120, loop'
+def write():
+    from nereth_people import MOVES
+    d, im = ROOT/'games/tbs/src/graphics/sprite', picture(a(120))
+    for n, sheet in ((590, maelis()), (591, vaelen())):
+        o = Image.fromarray(sheet.reshape(-1, 32).astype('uint8'), 'P'); o.putpalette(im.getpalette()); o.save(d/f'spr_{n}.png')
+        (d/f'spr_{n}.tsv').write_text(''.join(f'anim\t{m}\n' for m in [*MOVES, WRITES, DOWN, *[MOVES[0]]*4]))
+if __name__ == '__main__': write() if sys.argv[1:] == ['write'] else show([maelis(), vaelen()], sys.argv[1])

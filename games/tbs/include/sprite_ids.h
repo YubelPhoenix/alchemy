@@ -970,6 +970,9 @@ enum {
   SPRITE_NERETH_MIREHAVEN = 0x138,
   SPRITE_NERETH_HARROW_MOTHER = 0x249,
   SPRITE_NERETH_THRESHOLD = 0x139,
+  /// On the map (sprites/story_people/nereth_women.py).
+  SPRITE_MAELIS = 0x24e,
+  SPRITE_VAELEN = 0x24f,
 };
 
 #endif

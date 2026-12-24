@@ -1,0 +1,11 @@
+anim	frame 0 4, hold
+anim	frame 0 120, frame 3 5, frame 0 6, frame 3 5, frame 0 80, frame 12 120, frame 0 80, loop
+anim	frame 30 7, frame 15 7, frame 18 7, frame 21 7, frame 24 7, frame 27 7, loop
+anim	frame 6 16, play 1
+anim	frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1
+anim	frame 3 70, frame 0 24, frame 3 90, frame 0 14, loop
+anim	frame 0 50, frame 3 120, loop
+anim	frame 0 4, hold
+anim	frame 0 4, hold
+anim	frame 0 4, hold
+anim	frame 0 4, hold

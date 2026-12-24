@@ -2411,6 +2411,11 @@
    "name": "FLAG_BLEAK_TOLD",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc6e": {
+   "name": "FLAG_LAID_TABLE_DUE",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

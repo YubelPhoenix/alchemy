@@ -807,6 +807,12 @@ Resource_DirectoryTable:
 	resource NerethSeaCaveBackdrop, Battle_NerethSeaCaveBackdrop
 	resource MaelisSprites, Monster_MaelisSprites
 	resource VaelenSprites, Monster_VaelenSprites
+	resource Field_FabLaidTable, Field_FabLaidTable
+	resource Field_FabLaidTable_Palette, Field_FabLaidTable_Palette
+	resource Field_FabLaidTable_TilesA, Field_FabLaidTable_TilesA
+	resource Field_FabLaidTable_TilesB, Field_FabLaidTable_TilesB
+	resource Field_FabLaidTable_TilesC, Field_FabLaidTable_TilesC
+	resource Field_FabLaidTable_TilesD, Field_FabLaidTable_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

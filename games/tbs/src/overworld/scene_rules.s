@@ -237,6 +237,8 @@ gArea_NameRules:
 	scene_name MirehavenRooms, -1, 14860
 	scene_name SilentThreshold, -1, 14927
 	scene_name ThresholdStones, -1, 14927
+	@ Under Bleakwatch's name, so that nothing on the screen says where the hall is.
+	scene_name LaidTable, -1, 14766
 	scene_name NorthroadCaerVarethIn10, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877

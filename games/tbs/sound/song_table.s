@@ -44,7 +44,7 @@ gSongTable:
 	song dummy_song_header, 0
 	song sound_035, 1
 	song sound_036, 1
-	song dummy_song_header, 0
+	song sound_037, 1
 	song dummy_song_header, 0
 	song sound_039, 1
 	song sound_040, 1
