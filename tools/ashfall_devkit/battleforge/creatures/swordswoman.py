@@ -54,21 +54,21 @@ def whole(b,hb):
     return b
 VV.R.update(face=[(112,72,56),(184,128,104),(240,200,160),(252,232,208)],eye=[(32,16,96),(72,48,168),(128,96,224),(232,224,252)],line=[(8,8,8),(32,20,32),(80,56,64),(160,130,130)])
 INKS={'d':('face',100),'s':('face',165),'c':('face',215),'f':('face',248),'l':('line',95),'L':('line',30),'E':('eye',110),'e':('eye',185),'W':('eye',252),'m':('face',120)}
-# her face: the original's was two black bars on grey. A lid, the pupil and its colour beside it, white under; a mouth, a chin
-NEAR='''.lls.lls
+# her face: the original's was two black bars on grey. No lid over the eyes (the author, 24 December): the pupil and its colour beside it, white under; a chin, and no mouth (the same day)
+NEAR='''.ccsfccs
 sLEcfLEs
 sLEcfLEc
 sLWcfLWs
 .cccfccs
-.scmmcs.
+.sccccs.
 ..sccs..
 '''
-LOW='''lls.lls
+LOW='''ccsfccs
 LEcfLEs
 LecfLec
 LWcfLWs
 cccfccs
-scmmcs.
+sccccs.
 .sccs..
 '''
 WHERE={0:(NEAR,26,18),2:(NEAR,26,18),4:(NEAR,26,18),6:(LOW,24,26)}
@@ -78,6 +78,10 @@ def face_(b,k):
     for y,r in enumerate(t.split()):
         for x,c in enumerate(r):
             if c!='.': b[y0+y,x0+x]=rc(*INKS[c])
+    for y in range(y0-4,y0+3):                                               # specks of Karst's own dark in the fringe, beside the eyes
+        for x in range(x0-2,x0+9):
+            c=t.split()[y-y0][x-x0] if y>=y0 and 0<=x-x0<len(t.split()[0]) else '.'
+            if c=='.' and b[y,x] and VV.PH[b[y,x]][2]<100: b[y,x]=rc('gold2',120)
     return b
 def woman(k):
     a=sp('sword_maiden',k); er,g,t,p,hb=S[k]

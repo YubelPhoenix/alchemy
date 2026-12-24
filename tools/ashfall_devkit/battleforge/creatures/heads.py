@@ -124,7 +124,7 @@ def chin(a,k):
     for y in range(y0+13,y0+18):
         for x in range(x0+3,x0+13):
             p_=VV.PH[a[y,x]]
-            if a[y,x] and (p_[2]<96 or 45<p_[0]<130) and any(int(a[y,x+d]) in SKIN_ for d in (-2,-1,1,2) if 0<=x+d<64): a[y,x]=131                # the warm shade of her own shoulder
+            if a[y,x] and (p_[2]<96 or 45<p_[0]<130) and any(int(a[y,x+d]) in SKIN_ for d in (-2,-1,1,2) if 0<=x+d<64): a[y,x]=rc('skin',175)     # the soft shade of her own neck: darker, it looked like a mouth
     return a
 def head(a,k,style):
     """a with a whole head; style 'swept' (the steward: short behind) or 'part' (the Archon: her long hair goes on down)"""
@@ -172,6 +172,11 @@ def clean(a,k):
     for y,x in zip(*np.nonzero(a)):
         if face and y0<=y<y0+15 and x0<=x<x0+14: continue
         if VV.PH[a[y,x]][2]<70 and sum(int(v) in gold for v in a[max(0,y-1):y+2,max(0,x-1):x+2].ravel())>=3: o[y,x]=52
+    if face and k in AT:                                                     # and none of its brown across her throat, where it looked like a mouth
+        flesh={rc('skin',l) for l in range(256)}; p_=o.copy()
+        for y in range(y0+14,y0+18):
+            for x in range(x0+4,x0+12):
+                if int(p_[y,x])==52 and any(int(p_[y,x-d]) in flesh for d in(1,2)) and any(int(p_[y,x+d]) in flesh for d in(1,2)): o[y,x]=138
     return o
 def breathe(a,n,waist=37):
     """n 0 out, 1 half, 2 in: the chest rises and carries the shoulders and head with it; the hands, the sword and the feet stay"""
