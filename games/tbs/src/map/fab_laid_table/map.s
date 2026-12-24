@@ -4,14 +4,14 @@
 @ Our own room from Lost Age pieces: tools/ashfall_devkit/map_factory/laid_table.py
 	.global Field_FabLaidTable
 Field_FabLaidTable:
-	map_header 0, 0, 36, 30, 3, 1, 2, 1, 1, 2, 0, 0
+	map_header 0, 0, 36, 34, 3, 1, 2, 1, 1, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 36, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 30, 16, 16, 0, 0, 255, 255
+	map_layer 0, 34, 16, 16, 0, 0, 255, 255
 	map_offset Field_FabLaidTable, .LField_FabLaidTable_METATILES
 	map_offset Field_FabLaidTable, .LField_FabLaidTable_SHAPES
 	map_offset Field_FabLaidTable, .LField_FabLaidTable_GRID
-	map_offset Field_FabLaidTable, .LField_FabLaidTable_ANIMATION
+	map_offset Field_FabLaidTable
 	map_offset Field_FabLaidTable, .LField_FabLaidTable_BLEND
 	map_offset Field_FabLaidTable, .LField_FabLaidTable_MARKERS
 .LField_FabLaidTable_METATILES:
@@ -22,9 +22,6 @@ Field_FabLaidTable:
 	.balign 4, 0
 .LField_FabLaidTable_GRID:
 	.incbin "games/tbs/src/map/fab_laid_table/map.grid.lz"
-	.balign 4, 0
-.LField_FabLaidTable_ANIMATION:
-	.incbin "games/tbs/src/map/fab_laid_table/tileset_anims.script.lz"
 	.balign 4, 0
 .LField_FabLaidTable_BLEND:
 	.incbin "games/tbs/src/map/fab_veylan_storehouse/blend.script.lz"

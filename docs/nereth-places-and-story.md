@@ -401,24 +401,26 @@ Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
 `scene/laid_table.inc`, `map_factory/laid_table.py` (the Lost Age's palace, map 191, in ivory and wine), `tools/qa/test_laid_table.py`. A cutaway: the player sees them, the party does not. It plays once, as the party leaves Bleakwatch after the square (`FLAG_BLEAK_TOLD`), to "Chosen" (37). No name and no place is given, and what the steward signed is not said, so Namaris keeps its reveals. The party still first meets Vaelen in Namaris.
 A warm room, lamps lit. A long table laid for many, a card at each place, no one sitting. Vaelen writes the next card. Maelis comes down the carpet behind her and stands at the end of the table, where neither one's words cover the other.
 
+(Third version. The author: "vaelin doesnt sound like an antagonist here". She is calm and plain, never kind: people matter to her for what they are good for.)
 - Vaelen: You haven't eaten yet.
 - Maelis: I'm not hungry. Bleakwatch has stopped sending people.
-- Vaelen: I told Corvus to stop a year ago.
+- Vaelen: I told Corvus to stop a year ago. He was no more use to me.
 - Maelis: He never told the town. Now somebody has read them your letter.
-- Vaelen: Is Corvus all right?
-- Maelis: Yes. He's going to every house to say he's sorry.
-- Vaelen: Who read them the letter?
+- Vaelen: Do they know my name?
+- Maelis: No. Nobody there does.
+- Vaelen: Good. Who read the letter?
 - Maelis: Four people who came on a ship. A warden said one of them looked sick. His nose was red and the skin was peeling.
-- (Vaelen stops writing.)
 - Vaelen: That's sunburn. You get it from being out in the sun too long.
 - Maelis: So they're from Weyard?
-- Vaelen: They must be. I want to talk to them. Don't send anyone after them.
+- Vaelen: Yes. They know a way up, and I want it.
+- Maelis: Should I have them brought here?
+- Vaelen: No. Let them come to me. They won't trust me if I force them.
 - Maelis: What about Bleakwatch? The sea is still rising there.
-- Vaelen: I know. The town will be under water in three or four years.
-- Maelis: Four hundred people live there. Can't we take them with us?
-- Vaelen: No. We don't have room for them.
+- Vaelen: Then it will drown.
+- Maelis: Four hundred people live there. You promised Corvus you'd take them with us.
+- Vaelen: I lied. He worked hard for me because of it.
 - Maelis: But I'm still going?
-- Vaelen: Yes. I promised you. Sit down and eat something.
-- (Maelis sits down. Vaelen goes back to writing.)
+- Vaelen: As long as you do what I say. Now sit down and eat.
+- (The light goes; when it comes back Maelis is in the chair beside her. Vaelen goes back to writing.)
 
-New facts in it, allowed with the script: Bleakwatch has three or four years left; Vaelen has set a place for everyone she means to save; nobody in Nereth has seen sunburn (it fits Wren's father, 14205-14279).
+New facts in it: Vaelen wants the party's way up, and will wait for them to come to her; she lied to Corvus about taking Bleakwatch; Maelis goes only while she obeys; nobody in Nereth has seen sunburn (it fits Wren's father, 14205-14279).

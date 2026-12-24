@@ -12,11 +12,11 @@ def test_it_plays_once_and_the_road_is_open_afterwards():
     assert 'Event_SetExitRequest(1)' in end and 'LOWER_WORLD_FROM(LOWER_BLEAKWATCH)' in end
 
 def test_nobody_is_named_and_the_king_is_left_for_namaris():
-    lines = said(); assert len(lines) == 17
+    lines = said(); assert len(lines) == 19
     for t in lines.values(): assert not re.search(r'Vaelen|Maelis|Namaris|Varethia|king|steward|Veyra', t), t
 
 def test_every_step_is_on_open_floor():
-    g = [[int(c.split(':')[1], 16) for c in r.split()[:18]] for r in (S/'map/fab_laid_table/map.txt').read_text().split('\n')[1:16]]
+    g = [[int(c.split(':')[1], 16) for c in r.split()[:18]] for r in (S/'map/fab_laid_table/map.txt').read_text().split('\n')[1:18]]
     stops = [(152, 10)]+[(int(x), int(z)) for x, z in re.findall(r'Laid_Walk\((\d+), (\d+)\)', INC)]
     for (a, b), (c, d) in zip(stops, stops[1:]):
         assert a == c or b == d                                        # square to the room, so nothing is cut across
@@ -24,5 +24,10 @@ def test_every_step_is_on_open_floor():
             for z in range(min(b, d), max(b, d)+1, 4): assert g[z//16][x//16] < 40, (x, z)
 
 def test_the_table_and_chairs_cannot_be_walked_through():
-    g = [[int(c.split(':')[1], 16) for c in r.split()[:18]] for r in (S/'map/fab_laid_table/map.txt').read_text().split('\n')[1:16]]
-    assert all(g[z][x] == 255 for z in (6, 7, 8) for x in range(4, 14))
+    g = [[int(c.split(':')[1], 16) for c in r.split()[:18]] for r in (S/'map/fab_laid_table/map.txt').read_text().split('\n')[1:18]]
+    assert all(g[z][x] == 255 for z in range(5, 10) for x in range(3, 15))
+
+def test_they_sit_behind_the_table_and_before_their_chairs():
+    assert 'Actor_SetSpritePriority(actor, LAID_BEHIND_TABLE)' in INC and 'Actor_SetSpritePriority(ACTOR_PARTY_LEADER, LAID_BEHIND_TABLE)' in INC
+    head = re.search(r'map_header ([^\n]+)', (S/'map/fab_laid_table/map.s').read_text())[1].split(', ')
+    assert head[4] == '3' and head[6] == '2'                           # the far chairs' layer lies under a seated sprite, the table's over it
