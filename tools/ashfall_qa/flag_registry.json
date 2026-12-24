@@ -2426,6 +2426,11 @@
    "name": "FLAG_CALE_HOME",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xc71": {
+   "name": "FLAG_GRAIN_AGREED",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

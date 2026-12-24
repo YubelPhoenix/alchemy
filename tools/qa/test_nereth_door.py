@@ -9,7 +9,7 @@ def rows(f, t): return re.findall(r'\{\s*(\w+),(?=[^{}]*TALK_FACING)', re.search
 def test_actor_numbers():
     r = rows('tunnel_ruins.c', 'gTunnelRuinsGreatStatueActorTemplates'); assert 'ACTOR_NERETH_CRACK = 23' in H and len(r) == 24
     assert r[15:20] == ['SPRITE_VIOLET_CRACK', 'SPRITE_MYSTERY_SEEN', 'SPRITE_MAN_WITH_PICKAXE', 'SPRITE_VIOLET_CRACK', 'SPRITE_MAN_WITH_PICKAXE']
-    v = rows('northroad_scene_tables.inc', 'sNorthroadPortVeylanActors'); assert len(v) == 7 and v[5] == 'SPRITE_MAN_WITH_PICKAXE' and 'ACTOR_VEYLAN_TOBIN = 13' in I and '{ TRIGGER_TALK, 13, CONDITION_ALWAYS, EVENT(NerethDoor_TalkTobinBelow) }' in N
+    v = rows('northroad_scene_tables.inc', 'sNorthroadPortVeylanActors'); assert len(v) == 8 and v[7] == 'SPRITE_NERETH_PELL' and v[5] == 'SPRITE_MAN_WITH_PICKAXE' and 'ACTOR_VEYLAN_TOBIN = 13' in I and '{ TRIGGER_TALK, 13, CONDITION_ALWAYS, EVENT(NerethDoor_TalkTobinBelow) }' in N
     for f, t, s, name, k in (('imil.c', 'gImil_TownActorTemplatesCured', 'SMALL', 'Imil', 1), ('altin.c', 'gAltin_ActorTemplates', 'MEDIUM', 'Altin', 1), ('tolbi.c', 'gTolbiActorTemplates', 'LARGE', 'Tolbi', 3)):
         r = rows(f, t); assert r[-1] == 'SPRITE_CRYSTAL_'+s and len(re.findall(r'TRIGGER_TALK, %d, \S+, EVENT\(Crystal_Listen%s\)' % (7+len(r), name), (SC/f).read_text())) == k, f
 def test_every_line_is_used_and_fits():

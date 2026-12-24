@@ -3960,3 +3960,5 @@
 /// Wen's brother Cale is found in Lalivero's Sanctum, and is home with her and Maud.
 #define FLAG_CALE_FOUND 0xc6f
 #define FLAG_CALE_HOME 0xc70
+/// Port Veylan sends Bleakwatch grain for salt, and Pell is back at his forge.
+#define FLAG_GRAIN_AGREED 0xc71

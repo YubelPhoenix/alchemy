@@ -510,13 +510,45 @@ static void Northroad_TalkBurgundyAtVeylan(void) {
     Event_End();
 }
 /* Preserve the register reward and add the inland political lead on later talks. */
+/* Bleakwatch's side is told (scene/bleakwatch.inc): grain for its salt, and Pell's name goes back in the register. */
+static void Northroad_AskForGrain(s32 keeper) {
+    Event_Start();
+    Actor_FaceActor(ACTOR_PARTY_LEADER, keeper, 0);
+    QuestVeylanRegister_Say(ACTOR_PARTY_LEADER, MsgGrainIsaacAsk);
+    QuestVeylanRegister_Say(keeper, MsgGrainKeeperOwn);
+    QuestVeylanRegister_Say(ACTOR_PARTY_LEADER, MsgGrainIsaacSold);
+    Event_WaitFrames(30);
+    QuestVeylanRegister_Say(keeper, MsgGrainKeeperPeople);
+    QuestVeylanRegister_Say(ACTOR_MIA, MsgGrainMiaFlour);
+    QuestVeylanRegister_Say(keeper, MsgGrainKeeperBoat);
+    QuestVeylanRegister_Say(ACTOR_GARET, MsgGrainGaretShip);
+    QuestVeylanRegister_Say(ACTOR_PARTY_LEADER, MsgGrainIsaacSalt);
+    QuestVeylanRegister_Say(keeper, MsgGrainKeeperFish);
+    QuestVeylanRegister_Say(ACTOR_PARTY_LEADER, MsgGrainIsaacPell);
+    Event_WaitFrames(30);
+    QuestVeylanRegister_Say(keeper, MsgGrainKeeperPell);
+    QuestVeylanRegister_Say(ACTOR_PARTY_LEADER, MsgGrainIsaacWhere);
+    QuestVeylanRegister_Say(keeper, MsgGrainKeeperWrite);
+    GameFlag_Set(FLAG_GRAIN_AGREED);
+    Event_End();
+}
+static void Northroad_TalkPell(s32 pell) {
+    Event_Start();
+    QuestVeylanRegister_Say(pell, MsgPellForge);
+    Shop_Run(40, pell);
+    Event_End();
+}
 static void Northroad_TalkVeylanRegionalLead(s32 actor) {
+    if (GameFlag_Get(FLAG_BLEAK_TOLD) && !GameFlag_Get(FLAG_GRAIN_AGREED)) {
+        Northroad_AskForGrain(actor);
+        return;
+    }
     if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED)) {
         QuestVeylanRegister_TalkKeeper(actor);
         return;
     }
     Event_Start();
-    QuestVeylanRegister_Say(actor, MsgVeylanRegisterAfter);
+    QuestVeylanRegister_Say(actor, GameFlag_Get(FLAG_GRAIN_AGREED) ? MsgGrainKeeperAfter : MsgVeylanRegisterAfter);
     QuestVeylanRegister_Say(actor, MsgVeylanEldermereLead);
     Event_End();
 }

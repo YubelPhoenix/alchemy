@@ -122,7 +122,7 @@ enum {
   SHOP_STOCK_COLUMNS = 33,
   /// Rows, by the stock row an event passes to Shop_Run; SHOP_STOCK_ROW_EMPTY
   /// stands in for a row out of range.
-  SHOP_STOCK_ROWS = 40
+  SHOP_STOCK_ROWS = 42
 };
 
 // clang-format off
@@ -308,6 +308,8 @@ static const s16 sStockTable[SHOP_STOCK_ROWS][SHOP_STOCK_COLUMNS] = {
     { 89, 90, 75, 104, 118, 127, 136, 145, 156, 166, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 }, /* armor */
     { 180, 181, 187, 188, 226, 227, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* Port Veylan voyage supplies: ordinary stock only */
     { 180, 181, 187, 188, 226, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* Eldermere road and harvest supplies; ordinary items only */
+    { 4, 19, 33, 46, 6, 21, 47, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 }, /* Pell's forge in Port Veylan: the best of Weyard's counters, and what those keep for artifacts */
+    { 180, 181, 182, 187, 188, 226, 110, 122, 140, 150, 159, 169, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* Bleakwatch's store: supplies, and coats, gloves and helms against the salt */
 };
 // clang-format on
 

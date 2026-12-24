@@ -215,6 +215,7 @@ s32 LowerWorld_Initialize(void) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     if (BLEAKWATCH_IS_HERE) Bleak_Initialize();
     if (BLEAK_ROOMS_ARE_HERE) Bleak_RoomsInitialize();
+    if (MIREHAVEN_IS_HERE && GameFlag_Get(FLAG_GRAIN_AGREED)) Actor_SetPosition(MIRE_PELL, PIXELS(-32), PIXELS(256)); /* he has gone home */
     return 0;
   }
   if (THRESHOLD_IS_HERE || THRESHOLD_STONES_ARE_HERE) {

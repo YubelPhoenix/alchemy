@@ -126,13 +126,13 @@ static void Bleak_TalkSeller(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_SELLER, ACTOR_PARTY_LEADER, 4);
   Bleak_Say(BLEAK_SELLER, GameFlag_Get(FLAG_BLEAK_TOLD) ? MsgAfterSeller : MsgBleakSeller);
-  Shop_Run(38, BLEAK_SELLER); /* voyage supplies, as in Port Veylan */
+  Shop_Run(41, BLEAK_SELLER);
   Event_End();
 }
 static void Bleak_TalkInnkeeper(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_INNKEEPER, ACTOR_PARTY_LEADER, 4);
-  Bleak_Say(BLEAK_INNKEEPER, GameFlag_Get(FLAG_BLEAK_TOLD) ? MsgAfterInnkeeper : MsgBleakInnkeeper);
+  Bleak_Say(BLEAK_INNKEEPER, GameFlag_Get(FLAG_BLEAK_TOLD) ? GameFlag_Get(FLAG_GRAIN_AGREED) ? MsgAfterInnkeeper : MsgGrainInnWaits : MsgBleakInnkeeper);
   Inn_CheckIn(INN_MOONLIGHT_VILLAGE, BLEAK_INNKEEPER);
   Event_End();
 }
