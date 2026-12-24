@@ -1134,6 +1134,93 @@ static void BossAI_WraithAwaken(struct Unit *unit, s32 unitId) {
   WaitFrames(12);
 }
 
+/// The Lamp Moth. What it does on the ledges it does here: it goes for light.
+/// Whoever used Mars Psynergy or a Mars Djinni last is dived at until somebody
+/// else makes fire. It undoes raised stats once a round at most, blinds those
+/// who can still see, and below half its HP has two actions a round.
+enum MothSlot { MOTH_LAMP_DIVE = 0, MOTH_WING_DUST, MOTH_LIGHTS_OUT, MOTH_ATTACK };
+#define MOTH_LIT_SHIFT 4 ///< the party's unit id that made fire last, plus one
+#define MOTH_LIT_BITS (15u << MOTH_LIT_SHIFT)
+#define MOTH_DIVED (1u << 8)
+#define MOTH_DUSTED (1u << 9)
+#define MOTH_OUT_WAIT_SHIFT 10
+#define MOTH_OUT_WAIT_BITS (3u << MOTH_OUT_WAIT_SHIFT)
+STATIC_ASSERT(((MOTH_LIT_BITS | MOTH_DIVED | MOTH_DUSTED | MOTH_OUT_WAIT_BITS) &
+               (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
+
+static void BossAI_MothBeginRound(void) {
+  struct Unit *unit = BossAI_FindRow(ENEMY_ROW_LAMP_MOTH);
+  u32 memory;
+
+  if (unit == 0)
+    return;
+  memory = unit->aiActionIndex & ~(MOTH_DIVED | MOTH_DUSTED);
+  if (memory & MOTH_OUT_WAIT_BITS)
+    memory -= 1u << MOTH_OUT_WAIT_SHIFT;
+  unit->aiActionIndex = memory;
+  if (unit->hp * 2 <= unit->hpMax)
+    unit->baseActionCount = unit->actionsPerRound = 2;
+}
+
+/// Anyone's staged action: fire is remembered, and by whom.
+static void BossAI_MothWatch(struct BattleAction *request) {
+  struct Unit *moth = BossAI_FindRow(ENEMY_ROW_LAMP_MOTH);
+  struct AbilityDefinition *action;
+
+  if (moth == 0 || request->unitId > ALLY_MAX)
+    return;
+  if (request->command == COMMAND_PSYNERGY)
+    action = Ability_Get(request->parameter);
+  else if (request->command == COMMAND_DJINN)
+    action = Ability_Get(Djinn_GetAbilityIdFar(request->parameter >> 8 & 15, request->parameter & 0xff));
+  else
+    return;
+  if (action != 0 && action->element == ELEMENT_MARS && action->targetMode == ABILITY_TARGET_FOES)
+    moth->aiActionIndex = (moth->aiActionIndex & ~MOTH_LIT_BITS) | (u32)((request->unitId + 1) & 15) << MOTH_LIT_SHIFT;
+}
+
+static void BossAI_MothNoteTurn(struct Unit *unit, struct BattleAction *request) {
+  s32 slot = BossAI_RequestSlot(unit, request);
+
+  if (slot == MOTH_LAMP_DIVE)
+    unit->aiActionIndex |= MOTH_DIVED;
+  if (slot == MOTH_WING_DUST)
+    unit->aiActionIndex |= MOTH_DUSTED;
+  if (slot == MOTH_LIGHTS_OUT)
+    unit->aiActionIndex |= 3u << MOTH_OUT_WAIT_SHIFT;
+}
+
+static s32 BossAI_MothChooseSlot(struct Unit *unit, s32 firstPick) {
+  struct BossPartyView view;
+  u32 memory = unit->aiActionIndex;
+  s32 roll;
+
+  if (!firstPick)
+    return MOTH_ATTACK;
+  BossAI_ViewParty(&view);
+  roll = Battle_RandomFar() & 0xff;
+  if (view.buffed && !(memory & MOTH_OUT_WAIT_BITS) && roll < 176)
+    return MOTH_LIGHTS_OUT;
+  roll = Battle_RandomFar() & 0xff;
+  if ((memory & MOTH_LIT_BITS) && !(memory & MOTH_DIVED) && roll < 184)
+    return MOTH_LAMP_DIVE;
+  if (!(memory & MOTH_DUSTED) && roll < 224)
+    return MOTH_WING_DUST;
+  return MOTH_ATTACK;
+}
+
+/// The dive finds the fire, wherever its maker stands.
+static s32 BossAI_MothChooseTarget(struct Unit *moth, struct AbilityDefinition *action, const s32 *unitIds, s32 count) {
+  s32 lit = (s32)((moth->aiActionIndex & MOTH_LIT_BITS) >> MOTH_LIT_SHIFT) - 1, i;
+
+  if (lit < 0 || action->range != 1 || (action->flags & ABILITY_FORMULA_MASK) != ABILITY_FORMULA_ATTACK_MULTIPLIED)
+    return BOSS_AIM_STOCK;
+  for (i = 0; i < count; i++)
+    if (unitIds[i] == lit && Unit_GetFar(lit)->hp > 0)
+      return i;
+  return BOSS_AIM_STOCK;
+}
+
 /// Starts a round for the bosses: their per-round memory is cleared and their
 /// view of the party brought up to date. Called once a round by
 /// BattleTurnOrder_Sort, before anyone acts.
@@ -1146,6 +1233,7 @@ void BossAI_BeginRound(void) {
   BossAI_MysteryBeginRound();
   BossAI_WraithBeginRound();
   BossAI_AtroposBeginRound();
+  BossAI_MothBeginRound();
 }
 
 /// Records a turn that was really staged (result 0). Called by
@@ -1157,8 +1245,11 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
   BossAI_KegareNoteTurn(request, result);
   if (result != 0 || request->unitId == BATTLE_UNIT_LIST_END)
     return;
+  BossAI_MothWatch(request);
   unit = Unit_GetFar(request->unitId);
-  if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)
+    BossAI_MothNoteTurn(unit, request);
+  else if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
     BossAI_AshNoteTurn(unit, request);
   else if (unit->id == ENEMY_ID_FIRST + ASH_GATE_ROW)
     BossAI_AshGateNoteTurn(unit, request);
@@ -1210,6 +1301,8 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_WraithChooseSlot(unit, firstPick);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS)
     return BossAI_AtroposChooseSlot(unit, firstPick);
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)
+    return BossAI_MothChooseSlot(unit, firstPick);
   return slot;
 }
 
@@ -1261,6 +1354,9 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                         s32 count) {
   struct Unit *user = Unit_GetFar(userId);
   s32 i;
+
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH && userId > ALLY_MAX)
+    return BossAI_MothChooseTarget(user, action, unitIds, count);
 
   // Sarah's rematches: read the opening rather than changing the pike
   // repertoire. Vault retains the announced introductory rhythm and aim.

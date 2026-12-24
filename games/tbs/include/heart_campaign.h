@@ -143,5 +143,8 @@
 /* Dusk Wolves that came through the crack at Alpine Crossing, long before Nereth. */
 #define ENEMY_ROW_STRAY_WOLF 214
 #define FORMATION_STRAY_WOLVES 452
-#define ENEMY_ROW_LAST ENEMY_ROW_STRAY_WOLF
+/* The Rift-Scar Trench. */
+#define ENEMY_ROW_LAMP_MOTH 215
+#define FORMATION_LAMP_MOTH 453
+#define ENEMY_ROW_LAST ENEMY_ROW_LAMP_MOTH
 #endif

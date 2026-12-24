@@ -2881,6 +2881,21 @@
    "name": "FLAG_TRENCH_ORDERS",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xcd5": {
+   "name": "FLAG_TRENCH_MOTH_PENDING",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcd6": {
+   "name": "FLAG_TRENCH_MOTH_WON",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xcd7": {
+   "name": "FLAG_TRENCH_LETTER_SENT",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

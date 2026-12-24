@@ -48,14 +48,16 @@ static const s16 sTrenchRoosts[] = {18, 29, 42}; /* rows, by ledge; all of them 
 #define TRENCH_ROOST_X 376
 static const s16 sTrenchBoards[][2] = {{5, 28}, {12, 44}};
 enum { TRENCH_MOTH = ACTOR_FIRST_PLACED, TRENCH_OSK };
-enum { TRENCH_STRUCK = 90, TRENCH_READS_ORDERS, TRENCH_GOES_UP };
+enum { TRENCH_STRUCK = 90, TRENCH_READS_ORDERS, TRENCH_GOES_UP, TRENCH_MEETS_MOTH, TRENCH_MOTH_FALLS };
+#define TRENCH_FROM_FIGHT 2
+#define MOTH_AT_RIVER_Z (55 * 16)
 #define TRENCH_LEAVES 70
 #define TRENCH_LAMP_FIRST 1 /* the lamp Osk stands by */
 enum { MOTH_RESTS, MOTH_FLIES, MOTH_BEATS, MOTH_LEAVES, MOTH_GONE };
 #define MOTH_SPEED 2
 #define MOTH_SPEED_HOME 3 /* it overtakes somebody who walks, and not somebody who runs */
 #define MOTH_BEATS_FOR 28
-#define MOTH_HEIGHT 14
+#define MOTH_HEIGHT 6
 #define MOTH_MERCY 70 /* frames after a blow in which it only guards the bridge */
 static struct { s16 x, z, state, timer, lamp, ledge, lit, mercy; } sMoth;
 
@@ -137,7 +139,20 @@ static void Moth_Task(void) {
     gFieldWork->raisedTrigger = TRENCH_GOES_UP;
     return;
   }
+  if (GameFlag_Get(FLAG_TRENCH_MOTH_PENDING)) {
+    gFieldWork->raisedTrigger = TRENCH_MOTH_FALLS;
+    return;
+  }
   wave = wave < 8 ? wave - 4 : 12 - wave;
+  /* It has come down to the river, and stays. */
+  if (sMoth.state == MOTH_GONE && GameFlag_Get(FLAG_TRENCH_WAY_OPEN) && !GameFlag_Get(FLAG_TRENCH_MOTH_WON)) {
+    sMoth.x = TRENCH_ROOST_X;
+    sMoth.z = MOTH_AT_RIVER_Z;
+    Actor_SetPosition(TRENCH_MOTH, PIXELS(sMoth.x), PIXELS(sMoth.z));
+    moth->y.fixed = PIXELS(MOTH_HEIGHT + wave / 2);
+    if (Moth_Near(leader, 52)) gFieldWork->raisedTrigger = TRENCH_MEETS_MOTH;
+    return;
+  }
   if (sMoth.state != MOTH_GONE && sMoth.state != MOTH_LEAVES) {
     ledge = Trench_Ledge(leader->x.fixed >> 20, leader->z.fixed >> 20);
     if (ledge >= 0 && ledge != sMoth.ledge) Moth_Sit(ledge);
@@ -278,6 +293,62 @@ static void Trench_GoUp(void) {
   Event_End();
   gFieldWork->stepTrigger = TRENCH_LEAVES;
 }
+static void Trench_MeetMoth(void) {
+  s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
+  Event_Start();
+  Actor_FaceActor(ACTOR_PARTY_LEADER, TRENCH_MOTH, 10);
+  Sound_PlaySong(SE_VOICE_ANIMAL_3);
+  Event_WaitFrames(40);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
+  if (gFieldWork->encounter) {
+    gFieldWork->encounter = FORMATION_LAMP_MOTH; /* a room's own fight: the table only opens the way */
+    gSaveBlock.special = (u16)(s32)&ResourceId_NerethTrenchBackdrop;
+    gSaveBlock.battleMusic = MUS_NERETH_BOSS;
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_TRENCH_MOTH_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_RiftScarTrench, TRENCH_FROM_FIGHT);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
+  Event_End();
+}
+/* It drops past the edge into the light, and then there is only the river. */
+static void Trench_MothFalls(void) {
+  struct Actor *moth = Actor_GetById(TRENCH_MOTH);
+  s32 step, z = MOTH_AT_RIVER_Z, fall = 0;
+  Event_Start();
+  GameFlag_Clear(FLAG_TRENCH_MOTH_PENDING);
+  GameFlag_Set(FLAG_TRENCH_MOTH_WON);
+  Actor_SetPosition(TRENCH_MOTH, PIXELS(TRENCH_ROOST_X), PIXELS(z));
+  Actor_FaceActor(ACTOR_PARTY_LEADER, TRENCH_MOTH, 4);
+  Event_WaitFrames(50);
+  Sound_PlaySong(SE_VOICE_ANIMAL_3);
+  moth->sprite->flags = 0;
+  for (step = 0; step < 60; step++) {
+    if (z < 60 * 16) z += 2;
+    else fall += step / 8;
+    Actor_SetPosition(TRENCH_MOTH, PIXELS(TRENCH_ROOST_X), PIXELS(z));
+    moth->y.fixed = PIXELS(MOTH_HEIGHT - fall);
+    Event_WaitFrames(1);
+  }
+  Actor_SetPosition(TRENCH_MOTH, PIXELS(-64), PIXELS(-64));
+  moth->y.fixed = 0;
+  sMoth.x = sMoth.z = -64;
+  Event_WaitFrames(50);
+  if (GameFlag_Get(FLAG_TRENCH_LETTER) && !GameFlag_Get(FLAG_TRENCH_LETTER_SENT)) {
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 20);
+    Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
+    Event_WaitFrames(30);
+    Sound_PlaySong(SE_SPLASH_SMALL);
+    FieldMessage_Show(MsgTrenchLetterGoes, 1);
+    GameFlag_Set(FLAG_TRENCH_LETTER_SENT);
+    Event_WaitFrames(20);
+  }
+  Event_End();
+}
 #define LIGHTS(n) \
   static void Trench_Light##n(void) { \
     Event_Start(); \
@@ -291,6 +362,7 @@ static void Trench_Initialize(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
   s32 ledge = leader == NULL ? -1 : Trench_Ledge(leader->x.fixed >> 20, leader->z.fixed >> 20);
   sMoth.lit = 0;
+  if (gSaveBlock.entrance != TRENCH_FROM_FIGHT || gSaveBlock.sequenceResult != 1) GameFlag_Clear(FLAG_TRENCH_MOTH_PENDING); /* the result counts the beaten */
   if (GameFlag_Get(FLAG_TRENCH_SHELF_OPEN)) Trench_BreakBoards(0);
   if (GameFlag_Get(FLAG_TRENCH_CAGE_LIT)) Trench_DrawLamp(TRENCH_LAMP_CAGED, 1);
   Moth_Sit(ledge < 0 ? 0 : ledge);
@@ -306,7 +378,8 @@ static void Trench_Initialize(void) {
 
 /* The view stops at the wall's end: the lamps' light stands beyond. */
 static const struct SceneEntrance sTrenchEntrances[] = {
-    {1, CONDITION_ALWAYS, SQUARE(29) >> 16, 0, SQUARE(6) >> 16, FACING_SOUTH, 0, 0, 0, 704, 1024, 0}, {SCENE_TABLE_END},
+    {1, CONDITION_ALWAYS, SQUARE(29) >> 16, 0, SQUARE(6) >> 16, FACING_SOUTH, 0, 0, 0, 704, 1024, 0},
+    {TRENCH_FROM_FIGHT, CONDITION_ALWAYS, SQUARE(20) >> 16, 0, SQUARE(54) >> 16, FACING_EAST, 0, 0, 0, 704, 1024, 0}, {SCENE_TABLE_END},
 };
 static const u32 sTrenchExits[] = {SCENE_EXITS(RiftScarTrench), SCENE_EXIT(1, DeepBerth, 10), SCENE_EXITS_END};
 static const struct ActorTemplate sTrenchActors[] = {
@@ -321,4 +394,5 @@ static const struct Trigger sTrenchTriggers[] = {LADDER(0), LADDER(1), LADDER(2)
     LOOK(46, MSGNO(MsgTrenchBoards)), {EXAMINE_TRIGGER(EXAMINE_SILENT), 47, CONDITION_ALWAYS, EVENT(Trench_TakeOil)},
     TALK(TRENCH_OSK, CONDITION_ALWAYS, EVENT(Trench_MeetOsk)), {TRIGGER_RAISED, TRENCH_READS_ORDERS, CONDITION_ALWAYS, EVENT(Trench_ReadOrders)},
     {TRIGGER_RAISED, TRENCH_GOES_UP, CONDITION_ALWAYS, EVENT(Trench_GoUp)}, {TRIGGER_EXIT, TRENCH_LEAVES, CONDITION_ALWAYS, 1},
+    {TRIGGER_RAISED, TRENCH_MEETS_MOTH, CONDITION_ALWAYS, EVENT(Trench_MeetMoth)}, {TRIGGER_RAISED, TRENCH_MOTH_FALLS, CONDITION_ALWAYS, EVENT(Trench_MothFalls)},
     {TRIGGER_RAISED, TRENCH_STRUCK, CONDITION_ALWAYS, EVENT(Trench_Struck)}, {TRIGGERS_END}};

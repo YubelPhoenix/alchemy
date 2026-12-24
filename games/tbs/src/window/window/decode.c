@@ -617,6 +617,11 @@ s32 Message_Decode(s32 script, s32 clear) {
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
                                 name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_MOTH_LAMP_DIVE &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgMothLampDive +
+                                    (argument - ABILITY_MOTH_LAMP_DIVE),
+                                name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_DRESK_BACK_TO_WORK &&
                      argument <= ABILITY_LAST)
               Message_DecodeRaw(MsgDreskBackToWork +
@@ -1128,6 +1133,11 @@ s32 Message_Decode(s32 script, s32 clear) {
                      argument <= ABILITY_AJA_FLARE_COMBO)
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
+                                name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_MOTH_LAMP_DIVE &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgMothLampDive +
+                                    (argument - ABILITY_MOTH_LAMP_DIVE),
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_DRESK_BACK_TO_WORK &&
                      argument <= ABILITY_LAST)

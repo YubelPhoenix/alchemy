@@ -79221,3 +79221,25 @@ msgstr ""
 msgctxt "MsgTrenchOrderIsaac"
 msgid "15443"
 msgstr "They lied to her.{end_wait}"
+
+msgctxt "MsgEnemyLampMoth"
+msgid "15444"
+msgstr "Lamp Moth"
+
+msgctxt "MsgMothLampDive"
+msgid "15445"
+msgstr "Lamp Dive"
+
+msgctxt "MsgMothWingDust"
+msgid "15446"
+msgstr "Wing Dust"
+
+msgctxt "MsgMothLightsOut"
+msgid "15447"
+msgstr "Lights Out"
+
+msgctxt "MsgTrenchLetterGoes"
+msgid "15448"
+msgstr ""
+"Isaac lets Berit's letter\n"
+"go into the river.{end_wait}"

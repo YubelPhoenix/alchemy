@@ -96,4 +96,5 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_SaltLouseSprites, 604
 	.2byte ResourceId_DreskSprites, 636
 	.2byte ResourceId_DrillKeeperSprites, 637
+	.2byte ResourceId_LampMothSprites, 647
 	.2byte 0, 0

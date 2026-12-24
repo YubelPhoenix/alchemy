@@ -49,3 +49,9 @@ Battle_NerethDrillBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_drill.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_drill.bitmap.d7"
 	.balign 4, 0
+@ and the river at the bottom of the Rift-Scar Trench (trench_backdrop.py).
+	.global Battle_NerethTrenchBackdrop
+Battle_NerethTrenchBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_trench.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_trench.bitmap.d7"
+	.balign 4, 0

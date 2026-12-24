@@ -1947,6 +1947,11 @@ const struct Formation gFormations[] = {
         .minimumCounts = {3},
         .maximumCounts = {3},
     },
+    [FORMATION_LAMP_MOTH] = {
+        .memberIds = {ENEMY_ROW_LAMP_MOTH},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

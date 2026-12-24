@@ -4820,6 +4820,31 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 85,
     },
+    // Lamp Dive. The Lamp Moth: at whoever has made fire (boss_ai.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .range = 1,
+        .power = 28,
+    },
+    // Wing Dust. The Lamp Moth: over everyone, and in their eyes.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 270,
+    },
+    // Lights Out. The Lamp Moth: whatever they raised is undone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_BREAK,
+        .range = ABILITY_RANGE_ALL,
+    },
 };
 // clang-format on
 

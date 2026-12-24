@@ -113,3 +113,8 @@ Monster_DreskSprites:
 	.global Monster_DrillKeeperSprites
 Monster_DrillKeeperSprites:
 	.incbin "games/tbs/src/graphics/monster/drill_keeper.frames.lz"
+
+	.balign 4, 0
+	.global Monster_LampMothSprites
+Monster_LampMothSprites:
+	.incbin "games/tbs/src/graphics/monster/lampmoth.frames.lz"

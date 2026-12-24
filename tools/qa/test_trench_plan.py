@@ -63,3 +63,12 @@ def test_the_way_in_opens_with_the_drowned_drill_and_leads_back():
 
 def test_mia_only_knows_the_words_if_she_heard_them():
     s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text(); assert 'if (GameFlag_Get(FLAG_LAMAKAN_CAMP) && GameFlag_Get(FLAG_KEGARE_TWIN_SEEN)) PartySay(ACTOR_MIA, MsgTrenchOrderMia);' in s
+
+
+def test_the_lamp_moth():
+    """It goes for fire that is thrown at it, not for any Mars Psynergy; the fight is the room's own and once won stays won."""
+    b = (ROOT / 'games/tbs/src/battle/battle/boss_ai.c').read_text(); s = (ROOT / 'games/tbs/src/scene/trench.inc').read_text()
+    assert 'action->element == ELEMENT_MARS && action->targetMode == ABILITY_TARGET_FOES' in b and 'BossAI_MothBeginRound();' in b
+    assert 'gFieldWork->encounter = FORMATION_LAMP_MOTH' in s and '!GameFlag_Get(FLAG_TRENCH_MOTH_WON)' in s
+    assert 'GameFlag_Get(FLAG_TRENCH_LETTER) && !GameFlag_Get(FLAG_TRENCH_LETTER_SENT)' in s
+    p = (ROOT / 'games/tbs/src/game/game/party.c').read_text(); rows = p.split('sNerethShare[][4] = {')[1].split('};')[0].strip().split('\n'); assert 'Lamp Moth' in rows[-2] and 'Sentinel' in rows[-1]

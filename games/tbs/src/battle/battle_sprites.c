@@ -1327,5 +1327,14 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .defeatSound = 1,
         .effectHeight = 42,
     },
+    // Enemy id 223: the Lamp Moth. The Lost Age's harpy made over (creatures/lampmoth.py).
+    {
+        .animation = 647,
+        .attackAnim = 4,
+        .attackHop = 4,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+        .effectHeight = 52,
+    },
 };
 // clang-format on

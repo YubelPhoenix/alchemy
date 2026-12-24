@@ -4192,6 +4192,23 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 85,
         .experience = 110,
     },
+    // Row 215: the Lamp Moth. It goes for whoever made fire last, puts out what the party raised, and acts twice a round below half (boss_ai.c).
+    {
+        .name = "              ",
+        .level = 35,
+        .hp = 6000,
+        .atk = 402,
+        .def = 150,
+        .agi = 176,
+        .luck = 26,
+        .turns = 1,
+        .elementPreset = 19,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .abilities = {ABILITY_MOTH_LAMP_DIVE, ABILITY_MOTH_WING_DUST, ABILITY_MOTH_LIGHTS_OUT, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
+        .coins = 2600,
+        .experience = 2700,
+    },
     {
         .name = "\xff",
     },
