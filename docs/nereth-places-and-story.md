@@ -394,3 +394,5 @@ Suggested and still open: water seeping through at the far shore, and the edges 
 Every new place has its own icon, and it is one of Golden Sun's own world map icons, altered: `sprites/nereth_icons.py` takes The Lost Age's, puts them in moonlight, lights
 the windows and adds what the place needs. Not drawn from nothing. Port Veylan 453, Eldermere 480, Caer Vareth 481, Dunrath 455, the Sepulcher and the way up 444, Hollow
 Crown 456, Harbour Mercy 458, Bleakwatch 486 (ready, goes in with the town).
+
+**No portraits for Nereth's people (the author, 23 December 2026).** Vaelen, Maelis, Veyra, Corvus, Maud and Wen speak without a mugshot. The drafts in `tools/ashfall_devkit/sprites/portraits/nereth_portraits.py` stay out of the game. Portraits already in the game are unchanged.
