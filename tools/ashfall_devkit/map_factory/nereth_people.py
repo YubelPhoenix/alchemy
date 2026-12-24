@@ -11,6 +11,7 @@ import sys, colorsys
 from pathlib import Path
 import numpy as np
 from PIL import Image
+from scipy.ndimage import label
 ROOT = Path(__file__).resolve().parents[3]
 FIRST, FRAMES, SECOND = 531, 33, 564
 def s(n): return 'tbs', n
@@ -86,6 +87,8 @@ def person(head, body, warm, cool, pal):
         for y in range(tall):
             Y = neck-tall+y
             if 0 <= Y < 32: r = H[f][top(H[f])+y]; o[Y] = np.where(r > 0, r, o[Y])
+        n, k = label(o > 0, np.ones((3, 3)))                          # the end of the body's own old plait, left hanging in the air
+        if k > 1: o[n != 1+np.bincount(n.ravel())[1:].argmax()] = 0
     return out.reshape(-1, 32)
 
 def made():

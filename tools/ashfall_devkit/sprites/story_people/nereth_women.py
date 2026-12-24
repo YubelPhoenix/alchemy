@@ -49,13 +49,15 @@ LID, VIOLET, BLUE, MID = near((136, 72, 48)), near((112, 56, 176)), near((56, 11
 OPEN = ('sSSSSSSs', 'SWDSSDSs', 'SWESSESs', 'mSSSSSSs', '.mSSSSs.')
 SHUT = ('sSSSSSSs', 'SSSSSSSs', 'SLLSSLSs', 'mSSSSSSs', '.mSSSSs.')
 LEFT_ = ('sSSSSSSs', 'SDWSSDSs', 'SEWSSESs', 'mSSSSSSs', '.mSSSSs.')
-SIDE = ('.sSS.', '.sSDS', '.sSES', '.sSSS', '.smSS', '..mS.')
+# From the side as the originals have it (the author, 24 December: a wide flat face stuck out past the hair looked wrong): a narrow face
+# tucked in under the fringe, two shades of skin, the eye at its very front edge and nothing before it.
+SIDE = ('.mSm', 'mSSD', 'mSSE', 'mSSm', '.mSs', '..ms')
 def standing(k):
     """a body that keeps still while she blinks, nods or turns her eyes"""
     B = frames(k).copy()
     for f in (3, 6, 9, 12): B[f] = B[0]
     return B
-def heads(H, hs, hair, eye, x, y, side_y):
+def heads(H, hs, hair, eye, x, y, side_y, side_x):
     """one head to each way she can face, and that one in all her frames: front with the eyes open, shut or turned, side, and back"""
     key = {'S': SKIN, 'm': MID, 's': SHADE, 'D': DARK, 'E': eye, 'L': LID, 'W': near((248, 248, 248))}
     def clean(h, face, fx, fy):
@@ -67,8 +69,9 @@ def heads(H, hs, hair, eye, x, y, side_y):
                 if k != '.': h[t+fy+j, fx+i] = key[k]
         return h
     front = {k: clean(H[0], f, x, y) for k, f in (('open', OPEN), ('shut', SHUT), ('left', LEFT_))}
-    edge = max(np.nonzero(H[1][r])[0][-1] for r in range(top(H[1])+side_y-3, top(H[1])+side_y+1)); side = clean(H[1], SIDE, edge-4, side_y)
-    for j, row in enumerate(SIDE): side[top(side)+side_y+j, edge+1-(row[-1] == '.'):] = 0
+    side = clean(H[1], SIDE, side_x-3, side_y); t = top(side)
+    for j, row in enumerate(SIDE): side[t+side_y+j, side_x+1:] = 0
+    side[t+side_y+len(SIDE):, side_x:] = 0; low = side[t+side_y+len(SIDE):]; low[~np.isin(low, list(hs))] = 0
     back = H[2].copy()
     for r, c in np.argwhere(back > 0):
         if int(back[r, c]) not in hs: back[r, c] = hair(.05)
@@ -76,7 +79,7 @@ def heads(H, hs, hair, eye, x, y, side_y):
     for f in range(FRAMES): out[f] = side if f % 3 == 1 else back if f % 3 == 2 else front['shut' if f in (3, 6) else 'left' if f == 9 else 'open']
     return out
 def vaelen():
-    H, hs = head_of(190, FAIR); H = heads(H, hs, FAIR, BLUE, 12, 6, 5); B = standing(a(209)); C = np.zeros_like(B)
+    H, hs = head_of(190, FAIR); H = heads(H, hs, FAIR, BLUE, 12, 6, 5, 20); B = standing(a(209)); C = np.zeros_like(B)
     for f in range(FRAMES):
         for y, x in np.argwhere(B[f] > 0):
             i = B[f][y, x]; h, s_, v = hsv(i); hand = 18 <= h <= 48 and .15 < s_ < .62 and v > .8 and y > 18 and (x < 13 or x > 18 or f % 3 == 1)
@@ -85,7 +88,13 @@ def vaelen():
     for f in range(FRAMES):
         o = out[f]
         skirt = [x for x in range(32) if o[25, x] and o[25, x] != PALE]; mid = (skirt[0]+skirt[-1])//2
-        for y in range(21, 32):
+        if f % 3 == 1:                                                                                   # from the side: her own folds and sleeve, a belt and a shaded back
+            for x in range(32):
+                if o[21, x] and o[21, x] != PALE and o[21, x] not in hs: o[21, x] = GOLDS[1]
+            for y in range(22, 32):
+                xs = [x for x in range(32) if o[y, x] and o[y, x] != PALE and o[y, x] not in hs]
+                if xs: o[y, xs[0]] = WHITE(.05)
+        for y in range(21, 32) if f % 3 != 1 else ():
             for x in range(skirt[0]-1, skirt[-1]+2):
                 if not 0 <= x < 32 or not o[y, x] or o[y, x] == PALE or o[y, x] in hs: continue
                 if y == 21: o[y, x] = GOLDS[1] if abs(x-mid) < 5 else o[y, x]                             # belt
@@ -96,7 +105,7 @@ def vaelen():
         crowned(o)
     return out
 def maelis():
-    H, hs = head_of(129, SILVER); H = heads(H, hs, SILVER, VIOLET, 13, 8, 7); B = standing(a(153)); C = np.zeros_like(B)
+    H, hs = head_of(129, SILVER); H = heads(H, hs, SILVER, VIOLET, 13, 8, 7, 21); B = standing(a(153)); C = np.zeros_like(B)
     for f in range(FRAMES):
         lo = np.nonzero(B[f].any(1))[0][-1]
         for y, x in np.argwhere(B[f] > 0):
@@ -110,7 +119,7 @@ def maelis():
 def cale():
     """Wen's brother, 592: her dark blue hair cut short, a raker's clothes, and a face and arms the sun has had all spring."""
     HAIR = ramp([(24, 24, 24), (24, 24, 24), (40, 40, 40), (56, 56, 112), (56, 56, 112), (112, 112, 176)])
-    H, hs = head_of(129, HAIR); H = heads(H, hs, HAIR, near((80, 48, 24)), 13, 8, 7)
+    H, hs = head_of(129, HAIR); H = heads(H, hs, HAIR, near((80, 48, 24)), 13, 8, 7, 21)
     for f in range(FRAMES):                                                                              # cropped: nothing hangs past the jaw
         t = top(H[f])
         for y in range(t, 32):

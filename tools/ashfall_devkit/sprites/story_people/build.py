@@ -29,6 +29,24 @@ def left_sides(h):
         out.append(o)
     return np.stack(out)
 
+def tucked(h, brim):
+    """From the side her front was one straight wall from hair to foot (the author, 24 December). As the originals are drawn, the eye is the very
+    front of the face, and what is over it, fringe or hat, comes out one further."""
+    h = h.copy(); SHADE, FACE = near((224, 176, 112)), (near((248, 224, 176)), near((56, 56, 224)), near((224, 0, 56)))
+    for f in range(len(h)):
+        if f < FRAMES and f % 3 != 1: continue
+        o = h[f]; rows = []
+        for y in range(6, 20):
+            xs = np.nonzero(o[y])[0]
+            if len(xs) and o[y, xs[-1]] == SHADE and o[y, xs[-1]-1] in FACE: rows.append((y, xs[-1]))
+        if len(rows) < 2: continue
+        for y, x in rows: o[y, x] = 0
+        y0, x0 = rows[0]; over = [y for y in range(y0-6, y0) if y >= 0 and o[y, x0]]
+        over = [y for y in over if o[y, x0] == near((24, 24, 24))][-2:] if brim else over[-4:-1]
+        for y in over:
+            if not o[y, x0+1]: o[y, x0+1] = o[y, x0]
+    return h
+
 # ???'s sixth animation: a second walk her scenes may ask for.
 HER_WALK = 'frame 30 6, frame 15 6, frame 18 6, frame 21 6, frame 24 6, frame 27 6, loop'
 
@@ -38,5 +56,5 @@ def save(n, px, moves=None):
     (OUT/f'spr_{n}.tsv').write_text(''.join(f'anim\t{m}\n' for m in moves) if moves else ''.join(f'anim\t{m}\n' for m in MOVES+[HER_WALK if n in (490, 560) else MOVES[0]]+[MOVES[0]]*5))
 
 if __name__ == '__main__':
-    h, w = hw3.heart(), hw3.who()
-    save(558, np.concatenate([h, left_sides(h)])); save(559, wr.wraith()); save(560, w); save(561, at.atropos()); save(562, veyra.veyra()); save(563, sacks.sacks(), ['frame 0 6, hold']+['frame 0 90, loop']*10); save(490, (w > 0).astype('uint8'))
+    h, w = hw3.heart(), tucked(hw3.who(), True)
+    save(558, tucked(np.concatenate([h, left_sides(h)]), False)); save(559, wr.wraith()); save(560, w); save(561, at.atropos()); save(562, veyra.veyra()); save(563, sacks.sacks(), ['frame 0 6, hold']+['frame 0 90, loop']*10); save(490, (w > 0).astype('uint8'))

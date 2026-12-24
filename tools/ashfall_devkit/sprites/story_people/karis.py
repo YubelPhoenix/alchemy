@@ -30,7 +30,7 @@ def karis():
     for j, r in enumerate(SIDE):
         for i, c in enumerate(r):
             if c != '.': side[t1+SY+j, e-4+i] = key[c]
-        side[t1+SY+j, e+1:] = 0
+        side[t1+SY+j, e:] = 0
     side[t1+SY+6:, e-5:] = 0
     H[2] = one_piece(H[2], hairs | set(ROSE))
     def on(body, head, d, neck_h, neck_b):
