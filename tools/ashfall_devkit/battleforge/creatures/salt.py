@@ -75,19 +75,33 @@ def corvus(k):
         for x in range(w_):
             if e[y,x] and 0<=Y0+y<64 and 0<=X0+x<64: H[Y0+y,X0+x]=e[y,x]
     if k<6: o[(Y<17)&(np.abs(X-LAMP[k%2][0])<12)]=0                         # nothing left of the orb round the lamp
-    sink=k//2 if k<6 else 0; body=stack(o,H)                                # he breathes: all of him above the belt, the staff planted
-    if sink: body[sink:46]=body[:46-sink].copy(); body[:sink]=0; o=body
-    pole=np.zeros_like(o); at=LAMP[k%2 if k<6 else k] or HANGS[k]; cx,cy=int(round(at[0])),int(round(at[1]))
-    if k<6: cx=HAND[k%2][0]+(1 if front else -1)                             # the staff goes through his fist
-    p0=(cx,cy)
-    if k<6:
-        line(pole,(cx,cy+5),(cx,59),lambda t:1.0,lambda t,j:rc('leather',190 if j<-.2 else 95))
-    elif k in (6,7,12,13,14,15): line(pole,(cx,cy+5),(cx,cy+11),lambda t:1.0,lambda t,j:rc('leather',190 if j<-.2 else 95))
+    body=stack(o,H); pole=np.zeros_like(o); at=LAMP[k%2 if k<6 else k] or HANGS[k]; cx,cy=int(round(at[0])),int(round(at[1]))
+    if k<6: cx=HAND[k%2][0]+(1 if front else -1)
+    if k<6: line(pole,(cx,cy+5),(cx,60),lambda t:1.0,lambda t,j:rc('leather',190 if j<-.2 else 95))
+    elif k in (6,7,12,13,14,15,16): line(pole,(cx,cy+5),(cx,cy+11),lambda t:1.0,lambda t,j:rc('leather',190 if j<-.2 else 95))
     hand=np.zeros_like(o)
-    if k<8:
-        m=np.hypot(X-HAND[k][0],Y-HAND[k][1]-sink)<=4; hand[m]=np.where(np.isin(o[m],list({rc('skin',l) for l in range(256)})),o[m],0)
-    L=lantern(cx,cy)
-    return tidy(stack(body,pole,hand,L) if front or k in(9,) else stack(pole,L,body))
+    if k<8 or 12<=k<17:                                                           # the wizard's palm is open, under a floating orb: a closed fist instead
+        hx_,hy_=cx,HAND[k%2][1]+3 if k<6 else cy+10
+        side=((X<=cx+2) if front else (X>=cx-2)) if k<6 else (np.abs(X-cx)<7)&(Y>hy_-9)&(np.abs(X-hx)>5); body[side&(np.abs(X-cx)<9)&(Y<hy_+4)&np.isin(body,list(SKINS|{rc('leather',l) for l in range(256)}))]=0
+        fist=FIST if front else FIST[:,::-1]; f=hand[hy_-3:hy_-3+fist.shape[0],hx_-3:hx_-3+fist.shape[1]]; f[fist>0]=fist[fist>0]
+    L=lantern(cx,cy); out=tidy(stack(body,pole,hand,L) if front or k in (7,9,13,15) or k<6 else stack(pole,L,body))
+    sink=k//2 if k<6 else 0                                                  # he breathes: all of him above the belt, and the staff with his arm
+    if sink:
+        still=stack(o,H); up=out.copy(); staff=(pole>0)|(L>0)|(hand>0); low=np.where(staff,0,still); low[:46]=0
+        moved=np.zeros_like(out); moved[sink:]=out[:-sink]; mstaff=np.zeros_like(staff); mstaff[sink:]=staff[:-sink]
+        out=np.where((Y<46)|mstaff,moved,low)
+    return out
+SKINS={rc('skin',l) for l in range(256)}
+def _fist():
+    """the sword girl's closed hand, in his own skin"""
+    a=sp('sword_girl',0)[36:42,18:25].copy(); out=np.zeros_like(a)
+    for y,x in zip(*np.nonzero(a)):
+        if a[y,x]>223: continue
+        c=VV.pal[a[y,x]]; l=.3*c[0]+.59*c[1]+.11*c[2]; h,sat,v=VV.PH[a[y,x]]
+        if 75<h<235 and sat>80: continue
+        out[y,x]=rc('skin',min(244,l*1.05+6)) if v>95 else rc('leather',60)
+    return out
+FIST=_fist()
 # the warden: (hand, butt, tip) of the rake-spear
 SPEAR={0:((19,41),(25,60),(9,8)),1:((43,39),(37,59),(53,7)),2:((19,42),(25,61),(9,9)),3:((43,40),(37,60),(53,8)),4:((19,43),(25,62),(9,10)),5:((43,40),(37,61),(53,8)),
  6:((8,8),(15,-8),(1,34)),7:((54,7),(48,-8),(62,33)),8:((41,45),(8,34),(63,52)),9:((24,42),(56,31),(0,50)),10:((8,46),(1,26),(15,63)),11:((55,45),(62,26),(48,63))}

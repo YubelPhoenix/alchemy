@@ -16,6 +16,8 @@ def test_every_enemy_breathes():
         seen += 1
     assert seen > 75
 
-def test_corvus_rises_and_falls_with_his_staff_planted():
+def test_corvus_rises_and_falls_and_his_staff_with_him():
     f = np.asarray(Image.open(M/'corvus.png')).reshape(-1, 64, 64); head = [int(np.nonzero(f[k][:, 26:42].any(1))[0][0]) for k in (0, 2, 4)]
-    assert head == [head[0], head[0]+1, head[0]+2] and (f[0][:18, :8] == f[4][:18, :8]).all()
+    lamp = [int(np.nonzero(f[k][:, 8:15].any(1))[0][0]) for k in (0, 2, 4)]
+    assert head == [head[0], head[0]+1, head[0]+2] and lamp == [lamp[0], lamp[0]+1, lamp[0]+2]
+    assert (f[0][23:29, 8:15] > 0).sum() > 30                          # a closed hand round the staff
