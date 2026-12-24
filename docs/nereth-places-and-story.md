@@ -497,6 +497,15 @@ Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Li
 - 5, after. Tamsin: "Dad? The water's going down." / Cassian: "I put your name in the bowl." / Tamsin: "I know. I was there." / Cassian: "They told me the drains were broken. I never went and looked." / Tamsin: "You can carry Mrs. Hale's bed. She can't manage the hill."
 - Why go: the people below, Hush and Hoar, new gear, the boat to Namaris. `???` is seen once at the falls and says nothing.
 
+*The Lower Quays, lines (shown to the author the same day, who said yes).* First visit, half under water; people live upstairs and on the roofs.
+- Tamsin: "Mind the third step. It isn't there anymore." / Isaac: "Are you Cassian's daughter?" / Tamsin: "Yes. He sends food down. He doesn't come with it." / Garet: "Why don't you all just go up the hill?" / Tamsin: "We drew the lots. If I go up, somebody else has to come down."
+- Mrs. Hale: "I've lived in this house for sixty years. The water can wait its turn." / Boy: "I can touch the ceiling now! I couldn't last week." / Mia, once the boy has gone: "He doesn't know what that means."
+- After the drains open, dry and muddy, the shops open. Boy: "I can't reach the ceiling anymore." / Mia: "Good." / Shopkeeper: "Everything's a bit damp. I'll knock something off the price."
+
+*Reedhaven, lines (the same day, yes).* Bram, a boatbuilder, leads the families who left.
+- Bram: "Cassian asked for our names. We gave him the bowl back and left." / Isaac: "Where will you go?" / Bram: "Namaris. They say it's warm there." / Ivan: "Who says that?" / Bram: "The woman who came about the drains. She was very kind." / Garet, quietly: "I bet she was." (Vaelen; nobody names her.)
+- He needs iron nails and fittings from a flooded storehouse in the Lower Quays, reached only once the water is gone. Bram: "That's all of it! She'll be ready by morning." / Isaac: "Will you still leave?" / Bram: "The water's down. Half of them want to go home now. You take the boat."
+
 *Zealandia's small stop (the same day, yes).* A fishing hut past the bridge, by the lake. Fisher: "You came over the bridge? Nobody does that." / Garet: "What do you catch here?" / Fisher: "Nothing, since the drill started. I keep trying." After the drill is flooded: "I got one! Look at the size of it! Here, take this. I found it in the mud." He gives the item the chest was to hold.
 
 **Namaris.** *A people is freezing because somebody is taking their false sun.* Ash Jenna drains it, to call to her own world once more. Solon helps the party. The cathedral, then the Mirror-Foundry. Jezera breaks what Ash Jenna built, for herself. Then Vaelen, calm and kind: Veyra asks her about the king and hears the truth; Vaelen offers Isaac a place among the saved. Sarah is not here.
