@@ -27,4 +27,4 @@ def test_their_names_are_nobody_elses():
     """The author, 24 December, on Salt: "a name for a TLA djinn". Not one of The Lost Age's names or summons may come back."""
     import re
     tla = set(re.findall(r'"([A-Z][a-z]+)"', (R.parent/'tla/text/en.po').read_text()))
-    assert not tla & {'Cairn', 'Root', 'Tide', 'Hoar', 'Slag', 'Wick', 'Hush', 'Umbra'}
+    assert not tla & {'Cairn', 'Root', 'Tide', 'Hoar', 'Slag', 'Wick', 'Hush', 'Umbra', 'Clinker', 'Singe', 'Smelt'}

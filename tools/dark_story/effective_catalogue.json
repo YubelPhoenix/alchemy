@@ -2648,6 +2648,21 @@
       "context": "message",
       "tsv": "Skyweaver",
       "effective": "Spiritlord"
+    },
+    "01161": {
+      "context": "message",
+      "tsv": "Cinder",
+      "effective": "Clinker"
+    },
+    "01164": {
+      "context": "message",
+      "tsv": "Flare",
+      "effective": "Smelt"
+    },
+    "01165": {
+      "context": "message",
+      "tsv": "Brand",
+      "effective": "Singe"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
