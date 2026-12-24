@@ -465,6 +465,14 @@ Moloch (slows); Coatlicue (what the blow takes, Mia's side gets back).
 - For a party that never met Cale or Sarah they are not mentioned, and Elin stays at Deep Berth with the lamp girl's mother.
 - Built, 24 December: Dresk and his two drill-keepers ("I can get more people": while he stands, each keeper who falls is replaced once), the drill drowned, the nine out, Elin and Sarah at the Shoal-Market, Deep Berth afterwards. Dresk leaves on the first boat and says nothing.
 **4. Rift-Scar Trench.** A climb down the hole as the light fades. The lost river falls into the crack at the bottom, and comes up in Alderwatch's well. The Djinni Tide.
+*Rift-Scar Trench, story and lines (shown to the author 24 December 2026, who said to continue).* The hole where Alderwatch was; it gets darker on the way down. Its own idea: something down there goes after light. Lamps show the way and call it, so a lamp lit on one side clears the other.
+- 1, at the edge. Berit: "You're going down there? Would you take this? It's a letter to my sister." / Isaac: "How will it get to her?" / Berit: "There's a river at the bottom. I don't know where it comes out. I just want to try."
+- 2, first ledge. Osk: "Don't light that! It comes to the light." / Garet: "What does?" / Osk: "I don't know. It broke every lamp below here." / Isaac: "Then why are you down here?" / Osk: "My wife was in Alderwatch. This is as far as I've got."
+- 3, the drill camp. Ivan: "There's an order here. 'Town on the site: Alderwatch. 214 people. There isn't room for them. Drill anyway.'" / Mia: "'There isn't room.' That's what she said in the desert." (only if she heard it) / Garet: "They knew people lived here." / Ivan: "This is the copy Talia signed. It says the hill is empty." / Isaac: "They lied to her."
+- 4, the river: the fight with the thing from the dark; it falls into a violet crack; Isaac drops the letter in.
+- 5, Alderwatch, by day (a cutaway). Well keeper: "There's a bottle in my bucket." / Berit's sister: "That's Berit's writing. She's alive!"
+- 6, Talia: "I signed for an empty hill. My brother lived on that hill." / Isaac: "He's alive. They all are." / Talia: "I made these people pay to keep that drill dry. I told them it was for the harbor." / Mia: "What will you do?" / Talia: "Tell them. All of it." She breaks with the Compact; next boat, the Drowned Reach.
+- Reward: Tide. Osk learns that his wife is alive.
 **5. After.** A letter in a bottle goes down the river and up in the well keeper's bucket. Berit and her sister. Talia signed the drilling papers without being told a town would go, her brother was in it, and the tax pays for the pumps; she has told nobody. She breaks with the Compact.
 **Leaves:** Vaelen's voice (no name), the brother's answer, and the next boat out: the Drowned Reach. (Aja: see "Not a generic villain".)
 
