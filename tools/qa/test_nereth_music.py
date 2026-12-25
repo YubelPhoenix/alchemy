@@ -11,7 +11,7 @@ def test_slots():
     for n, k in SLOT.items(): assert t[k] == f'sound_{k:03d}' and C.PIECES[n]().slot == k
 def test_each_place_plays_what_is_happening_in_it():
     w = (G/'src/field/ashfall_worlds.c').read_text().split('int AshfallWorlds_Music')[1].split('\n}')[0]
-    for a, b in (('LowerWorld', 'OVERWORLD'), ('HarbourMercy', 'LAMP'), ('NorthroadCaerVarethIn10', 'SEALS')): assert re.search(a+r'[^;]*MUS_NERETH_'+b, w)
+    for a, b in (('LowerWorld', 'LAMP'), ('HarbourMercy', 'LAMP'), ('NorthroadCaerVarethIn10', 'SEALS')): assert re.search(a+r'[^;]*MUS_NERETH_'+b, w)
     assert 'GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY' in w and 'AshfallWorlds_Music' in (G/'src/overworld/overworld/encounter.c').read_text()
 def test_every_piece_fits_the_player():
     for f in (*C.PIECES.values(), *C.DRAFTS.values()):

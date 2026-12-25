@@ -35,26 +35,16 @@ static s32 NavalPilot_Near(struct Actor *actor, s32 x, s32 z, s32 tolerance) {
 }
 
 #if ASHFALL_NAVAL_EASTERN && ASHFALL_NAVAL_CAMPAIGN_DRAFT
-/* A walking player can reboard from a small clear area instead of having
- * to hit the exact two-pixel land anchor. Check the entire approach,
- * including diagonal corners, before snapping to the existing jump lane.
- * Acquisition and old diagnostic fixtures retain their original policy. */
-#define NAVAL_PILOT_BOARD_RADIUS 8
+/* A walking player boards from anywhere on the shore beside the hull, not
+ * from one spot he has to find (the author, 24 December 2026). The straight
+ * way to the jump's land anchor must be dry: nobody boards across a creek. */
+#define NAVAL_PILOT_BOARD_RADIUS 24
 static s32 NavalPilot_CanBoardFromLand(struct Actor *actor, s32 x, s32 z) {
-  s32 ax, az, bx, bz, col, row;
+  s32 fromX = actor->x.fixed, fromZ = actor->z.fixed, i;
+  s32 stepX = (x * Q16_ONE - fromX) / 8, stepZ = (z * Q16_ONE - fromZ) / 8;
   if (!NavalPilot_Near(actor, x, z, NAVAL_PILOT_BOARD_RADIUS)) return 0;
-  if (!NavalPilot_Clear(actor->x.fixed, actor->z.fixed, 0, 4) ||
-      !NavalPilot_Clear(x * Q16_ONE, z * Q16_ONE, 0, 4)) return 0;
-  ax = actor->x.fixed >> 18;
-  az = actor->z.fixed >> 18;
-  bx = x >> 2;
-  bz = z >> 2;
-  for (row = az < bz ? az : bz; row <= (az > bz ? az : bz); row++) {
-    for (col = ax < bx ? ax : bx; col <= (ax > bx ? ax : bx); col++) {
-      if (!NavalPilot_Clear(col * 4 * Q16_ONE, row * 4 * Q16_ONE, 0, 4))
-        return 0;
-    }
-  }
+  for (i = 2; i <= 8; i++)
+    if (!NavalPilot_Clear(fromX + stepX * i, fromZ + stepZ * i, 0, 0)) return 0;
   return 1;
 }
 #endif
@@ -277,13 +267,13 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     }
 #endif
     if (gSaveBlock.movementMode == 0 && (gKeysPressed & KEY_A) &&
-        NavalPilot_Near(actor, NAVAL_MAIN_LAND_X, NAVAL_MAIN_LAND_Z, 2) &&
+        NavalPilot_CanBoardFromLand(actor, NAVAL_MAIN_LAND_X, NAVAL_MAIN_LAND_Z) &&
         NavalPilot_Clear(NAVAL_MAIN_WATER_X * Q16_ONE, NAVAL_MAIN_WATER_Z * Q16_ONE, 1, 8) &&
         NavalPilot_Clear(NAVAL_MAIN_LAND_X * Q16_ONE, NAVAL_MAIN_LAND_Z * Q16_ONE, 0, 4) &&
         NavalPilot_EnsureHull() != NULL) {
       GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_OWNED));
-      return 1;
-    }
+      /* The same press boards: the first try did nothing anyone could see. */
+    } else
     return 0;
   }
   if (!NAVAL_PILOT_OWNED_ENTRANCE(gSaveBlock.entrance)) return 0;

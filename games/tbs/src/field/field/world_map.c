@@ -797,9 +797,14 @@ void WorldMap_LoadAreaGraphics(void) {
   graphicsResources = perspective->resources;
   backdropColor = *(s16 *)BG_PLTT;
   Decompress_ByteLz(Resource_GetTableEntry(graphicsResources[0]), decodeBuffer);
+  // Nereth's light drifts from land to land (scene/lower_world.c): what was
+  // on the screen before the menu comes back, not the picture's own colours.
+  if (ASHFALL_IN_LOWER_WORLD)
+    decodeBuffer = (u8 *)gPaletteFadeWork->palette;
   *(s16 *)decodeBuffer = backdropColor;
   Dma_Set(decodeBuffer, (void *)BG_PLTT, (DMA_ENABLE | DMA_32BIT) << 16 | 0x70,
           REG_DMA3);
+  decodeBuffer = (u8 *)gMapGridCellBuffer;
   Decompress_TaggedLz(Resource_GetTableEntry(graphicsResources[1]),
                       gBgTileBuffer);
   Decompress_TaggedLz(Resource_GetTableEntry(graphicsResources[2]),

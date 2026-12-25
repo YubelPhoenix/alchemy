@@ -34,6 +34,8 @@
 #include "heart_campaign.h"
 #include "ashfall_naval_pilot.h"
 #include "world_map_render_work.h"
+#include "graphics/palbuf.h"
+#include "speaker.h"
 #include "lower_world_light.inc"
 #include "unit/shop/shop.h"
 #include "item_ids.h"
@@ -110,6 +112,8 @@ static void LightTask(void) {
       sColours[i] = r | g << 5 | l << 10;
     }
     ((volatile u16 *)BG_PLTT)[i] = sColours[i];
+    /* What a closing menu puts back, or for a moment the world is Weyard's green and blue (the author, 24 December 2026). */
+    gPaletteFadeWork->palette[i] = sColours[i];
   }
 }
 

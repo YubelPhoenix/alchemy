@@ -16,11 +16,11 @@ def test_catalogue_append_only():
 def test_recognition_flags():
     for file,start,end,checks in (
         ('suhalla_desert.c','  recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY)','  if (recognized) {',2),
-        ('venus_lighthouse.c','  recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY)','  Event_SetMessageId(recognized ?',3)):
+        ('venus_lighthouse.c','  return GameFlag_Get(FLAG_WEYARD_PAIR_EARLY)','}',3)):
         body=section(file,start,end)
         flags=list(dict.fromkeys(re.findall(r'FLAG_\w+',body)))
         assert len(flags)==checks
-        run_c('#include <assert.h>\nenum{'+','.join(flags)+'};\nstatic int mask; static int GameFlag_Get(int f){return !!(mask&(1<<f));}\nstatic int choose(void){int recognized;\n'+body+'return recognized;}\nint main(void){for(mask=0;mask<(1<<'+str(checks)+');mask++)assert(!!choose()==!!mask);return 0;}')
+        run_c('#include <assert.h>\nenum{'+','.join(flags)+'};\nstatic int mask; static int GameFlag_Get(int f){return !!(mask&(1<<f));}\nstatic int choose(void){int recognized;\n'+body.replace('return ','recognized = ')+'return recognized;}\nint main(void){for(mask=0;mask<(1<<'+str(checks)+');mask++)assert(!!choose()==!!mask);return 0;}')
 
 def test_aftermath_messages_and_mechanics():
     h=section('suhalla_desert.c','static void SuhallaDesert_HeartAftermath(void) {','static void SuhallaDesert_SetupHeart(void) {')

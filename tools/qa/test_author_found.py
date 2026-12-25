@@ -87,3 +87,10 @@ def test_every_place_says_its_own_name():
         name = po.get(first + int(n), ('', ''))[1]
         if not 2 < len(name) < 30 or '{' in name or '\\n' in name: bad.append((scene, n, name))
     assert not bad, bad
+
+def test_a_menu_does_not_bring_weyards_colours_into_nereth():
+    light = (ROOT/'games/tbs/src/scene/lower_world.c').read_text(); back = (ROOT/'games/tbs/src/field/field/world_map.c').read_text().split('void WorldMap_LoadAreaGraphics(void) {')[1].split('\n}')[0]
+    assert 'gPaletteFadeWork->palette[i] = sColours[i];' in light and 'if (ASHFALL_IN_LOWER_WORLD)\n    decodeBuffer = (u8 *)gPaletteFadeWork->palette;' in back
+
+def test_the_boat_is_boarded_from_anywhere_beside_it():
+    s = (ROOT/'games/tbs/src/field/field/naval_pilot.inc').read_text(); assert int(re.search(r'BOARD_RADIUS (\d+)', s)[1]) >= 24 and s.count('NavalPilot_CanBoardFromLand(actor, NAVAL_') == 2
