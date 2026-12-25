@@ -6,13 +6,13 @@
 
 *The world you remember. A journey that no longer feels the same.*
 
-**A darker reimagining of Golden Sun. An expanded Weyard. An entirely new world beneath it.**
+**A darker reimagining of Golden Sun for the Game Boy Advance, with an expanded Weyard and a new world beyond it.**
 
 [![Release status](https://img.shields.io/badge/status-in%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Features](#features) · [Locations](#explore-new-locations) · [Installation](#installation) · [Credits](#credits)**
+**[Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features) · [Gallery](#gameplay-gallery) · [Download](#download) · [Credits](#credits)**
 
 </div>
 
@@ -22,59 +22,73 @@
 
 The storm over Vale sets Isaac and his friends on a journey they were never prepared to undertake. The Elemental Stars are stolen, the lighthouses threaten to restore the power of Alchemy, and familiar places begin to feel increasingly uncertain.
 
-As their journey unfolds, new encounters test the bonds between the Adepts. Strangers carry grievances the party cannot understand, and a breach known as the Umbral Rift offers glimpses of a world that should not exist.
+Ashfall retains the foundations of the original adventure while giving Isaac, Garet, Ivan and Mia a more personal story. Their relationships, choices and encounters evolve as they travel. New settlements have their own troubles, rivalries and consequences; strange encounters leave questions that follow the party far beyond their first meeting.
 
-Ashfall preserves the foundations of the original adventure while exploring the consequences of its events through a darker, more personal narrative. The familiar world of Golden Sun remains at its heart.
+The Umbral Rift offers glimpses of places that should not exist. The answers reach beyond Weyard itself.
 
-## Nereth — The World Beneath Weyard
+## A new cast
 
-**Beyond the familiar lands of Golden Sun lies an entirely new world.**
+New adversaries, rivals and troubled strangers intersect with the original campaign and the world of Nereth. Their identities and motives unfold through encounters rather than being revealed here.
 
-Deep beneath Weyard stretches the Sunless Sea, a vast subterranean realm of isolated civilizations, ancient ruins and forgotten kingdoms. Nereth is a major expansion of Ashfall, with its own geography, cultures, conflicts and maritime exploration.
-
-| Region | Landscape |
+| Character | Introduction |
 | --- | --- |
-| The Hollow Lands | Remote western shores |
-| Varethia | Verdant kingdoms and ancient citadels |
-| Zealandia | A partially submerged continent |
-| The Drowned Reach | Fragmented northern lands |
-| Namaris | A vast eastern realm of fractured terrain |
-| The Obsidian Expanse | Volcanic lands bordering the deeper abyss |
+| **Aja** | A calculating opponent who sees opportunity in a world she does not yet control. |
+| **Ash Jenna** | A familiar face with a very different outlook on the world and the people around her. |
+| **Heart** | A dangerous, recurring adversary whose interest in Isaac is deeply personal. |
+| **Kegare** | An unsettling stranger whose appearances challenge what the party thinks it knows. |
+| **Sarah** | A knight following fragments of information in search of someone she has lost. |
+| **???** | A mysterious figure whose knowledge and intentions are not easily understood. |
 
-Nereth introduces exclusive ship-based exploration. Sail between continents, discover new settlements and dungeons, and uncover the secrets of a world hidden beneath the original adventure.
+Other recurring figures include a cloaked woman in the permanently dark village of Nythera and the Vengeful Wraith. Nereth introduces its own cast, including Veyra, the crown's sword.
 
-*Nereth is in active development; its full campaign and gameplay are not yet release-certified.*
+## Nereth — A world without sunlight
 
-## A new cast. A familiar world changed.
+Beyond Weyard is **Nereth**, a separate world shrouded in perpetual night. A pale moon hangs motionless over the Sunless Sea, where isolated civilizations struggle to survive.
 
-Heart, Aja, Ash Jenna, Kegare, Sarah and the mysterious figure known only as ??? enter a story that extends beyond the original struggle for the Elemental Stars. Their encounters bring new rivalries, unsettling revelations and battles to Isaac's journey.
+Nereth is woven into Ashfall's late-game story. Its six lands have different communities, conflicts and dungeons, with ship-based exploration across the Sunless Sea and encounters aboard the ship itself. The new maritime system is exclusive to Nereth; the original surface-world travel remains separate.
 
-Discover their intentions through the adventure itself.
+| Land | Landscape and exploration |
+| --- | --- |
+| **Varethia** | Ports, divided kingdoms, ancient citadels and the tombs of kings. |
+| **The Hollow Lands** | Remote shores, salt towns and paths into the deep interior. |
+| **Zealandia** | A partially submerged land of harbours, markets and waterworks. |
+| **The Drowned Reach** | Fragmented northern shores, terraced settlements and flooded streets. |
+| **Namaris** | A vast eastern land of fractured terrain and the promise of warmth. |
+| **The Obsidian Expanse** | Volcanic terrain at the edge of the deeper abyss. |
+
+Development has progressed through Varethia, the Hollow Lands and Zealandia, with substantial work underway in the Drowned Reach. The remaining regions and the complete Nereth campaign are still in development and testing.
 
 ## Features
 
-- **A reimagined campaign:** rewritten dialogue, expanded character interactions and new story events woven into the original adventure.
-- **New encounters:** optional superbosses with distinct attack patterns, custom battle artwork and animations.
-- **A wider Weyard:** new settlements and dungeons expand the adventure, with ship travel exclusive to Nereth.
-- **Original characters:** new rivals, allies and adversaries with their own motives and connections to the Adepts.
-- **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
-- **Expanded combat:** custom combat abilities, battle mechanics and tactical challenges, while retaining the original game's field Psynergy.
-- **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style.
+- **An expanded campaign:** rewritten dialogue, original cinematic sequences, recurring character encounters and new story events woven into the familiar adventure.
+- **New settlements and dungeons:** explore original locations such as Alderwatch, Nythera, the Buried Observatory and the Umbral Rift, with new inhabitants, mysteries and Psynergy puzzles.
+- **Maritime exploration:** travel through Nereth aboard a ship, discover ports and islands, and face enemies at sea.
+- **Distinctive battles:** new enemies, enemy-specific moves, optional superbosses, custom animations and battle backgrounds, with selected encounters tuned to party progression.
+- **Expanded progression:** revised class ladders and an expanded Djinn system designed for up to nine Djinn per element. Eight new Djinn are defined in the game; their placements and full progression remain under development.
+- **Original music:** new themes for Nereth's overworld, settlements and battles, alongside custom character themes composed for the game's native instrument set.
+- **Atmosphere:** time-of-day changes in Weyard, enhanced lighting, custom field presentation and environmental storytelling.
+- **Familiar field Psynergy:** puzzles are designed around the original Broken Seal's field abilities.
 
-## Explore new locations
-
-New settlements and dungeons extend the adventure beyond the original game's routes.
+## Gameplay gallery
 
 | Alderwatch | Sepulcher of Kings |
 | :---: | :---: |
-| <img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village square" width="360" /> | <img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /> |
+| <img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /> | <img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /> |
 
-*Authentic in-game development captures. Locations may receive further refinements before release.*
+<div align="center">
+
+**Battle atmosphere — dusk and night**
+
+<img src="docs/round509-evidence/native-screenshots.png" alt="In-game battle and lighting development captures" width="720" />
+
+</div>
+
+*Authentic captures from earlier development builds, not a preview of the latest release candidate. Locations, lighting and balance continue to be refined.*
 
 ## Download
 
 > [!IMPORTANT]
-> Ashfall is actively in development and gameplay testing. Its first public release has not yet been published.
+> Ashfall is actively in development and gameplay testing. No public demo or first release has been published. A release will be considered after the necessary audits, fixes and full playthrough testing.
 
 ### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
 
@@ -102,11 +116,17 @@ Keep a backup of your original ROM and save files. A fresh save is recommended f
 
 ## Development status
 
-Ashfall is in active development. Current work focuses on expanding the adventure, narrative continuity, gameplay testing and stability. A successful automated build does not guarantee that every gameplay sequence has been tested.
+Ashfall is in active development. Recent work includes the Last Quays and Lower Quays, where a settlement can be seen flooded and dry; location and dialogue audits; and combat balance improvements for recurring adversaries.
 
-Technical development progress and outstanding requirements are recorded in [STATUS.md](STATUS.md).
+The [official build workflow](.github/workflows/build-ashfall.yml) verifies that the project builds. A successful automated build does not establish that an uninterrupted playthrough, every optional encounter or all visual and collision checks have passed.
 
-For technical information, see the [build instructions](INSTALL.md), the [official Ashfall workflow](.github/workflows/build-ashfall.yml), and the original [Alchemy documentation](https://alchemy.pascalpixel.com).
+- [Development builds and workflow results](https://github.com/YubelPhoenix/alchemy/actions)
+- [Technical status](STATUS.md)
+- [Known problems and audit findings](docs/known-problems.md)
+- [First-release readiness checklist](docs/ashfall-release-readiness.md)
+- [Build instructions](INSTALL.md)
+
+Development documents may contain story spoilers. The original [Alchemy documentation](https://alchemy.pascalpixel.com) describes the upstream technical foundation.
 
 ## Credits
 
