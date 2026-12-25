@@ -79742,9 +79742,9 @@ msgctxt "MsgRiftTowerVale"
 msgid "15566"
 msgstr "Vale's just over there.\nLet's make sure nothing\ngets out.{end_wait}"
 
-msgctxt "MsgEnemyLeda"
+msgctxt "MsgEnemyAchlys"
 msgid "15567"
-msgstr "Leda"
+msgstr "Achlys"
 
 msgctxt "MsgEnemyAzuki"
 msgid "15568"

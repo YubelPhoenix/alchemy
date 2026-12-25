@@ -4226,7 +4226,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 170,
         .experience = 330,
     },
-    // Row 217: Leda, of Vaelen's guard. She gives the orders, and calls one of the party a traitor for the others to go after (boss_ai.c).
+    // Row 217: Achlys, of Vaelen's guard. She gives the orders, and calls one of the party a traitor for the others to go after (boss_ai.c).
     {
         .name = "              ",
         .level = 37,
@@ -4238,7 +4238,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .abilities = {ABILITY_LEDA_CLOSE_RANKS, ABILITY_LEDA_TREASON, ABILITY_LEDA_CULL, ABILITY_LEDA_ON_YOUR_FEET, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_ACHLYS_CLOSE_RANKS, ABILITY_ACHLYS_TREASON, ABILITY_ACHLYS_CULL, ABILITY_ACHLYS_ON_YOUR_FEET, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2200,
         .experience = 2600,

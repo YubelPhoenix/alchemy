@@ -125,9 +125,9 @@ Monster_SootMothSprites:
 	.incbin "games/tbs/src/graphics/monster/sootmoth.frames.lz"
 
 	.balign 4, 0
-	.global Monster_LedaSprites
-Monster_LedaSprites:
-	.incbin "games/tbs/src/graphics/monster/leda.frames.lz"
+	.global Monster_AchlysSprites
+Monster_AchlysSprites:
+	.incbin "games/tbs/src/graphics/monster/achlys.frames.lz"
 
 	.balign 4, 0
 	.global Monster_AzukiSprites

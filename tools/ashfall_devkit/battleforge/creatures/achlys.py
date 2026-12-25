@@ -1,7 +1,7 @@
-"""Leda, of Vaelen's guard: the author's own sprites (battleforge/art/leda, 25 December 2026), put on the battle palette and into 64 by 64 frames. Nothing of hers is redrawn.
-Her standing pose from behind is made of his own pieces: the back of the wind-up, with the sword of the standing pose on the side it is held on.      leda.py SHEET.png"""
+"""Achlys, of Vaelen's guard: the author's own sprites (battleforge/art/achlys, 25 December 2026), put on the battle palette and into 64 by 64 frames. Nothing of hers is redrawn.
+Her standing pose from behind is made of his own pieces: the back of the wind-up, with the sword of the standing pose on the side it is held on.      achlys.py SHEET.png"""
 import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes import *
-ART=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art/leda/')
+ART=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art/achlys/')
 def raw(n): a=np.array(Image.open(ART+n+'.png').convert('RGBA')); a[a[...,3]<=40]=0; return a
 def box(a): y,x=np.nonzero(a[...,3]); return a[y.min():y.max()+1,x.min():x.max()+1]
 def wipe(a,*polys):

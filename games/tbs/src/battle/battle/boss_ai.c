@@ -1222,20 +1222,20 @@ static s32 BossAI_MothChooseTarget(struct Unit *moth, struct AbilityDefinition *
 }
 
 /// Vaelen's guard (Ashfall, 25 December 2026). Each has her own work, so that who is dealt with first matters:
-///  - Leda gives the orders. She calls one of the party a traitor (the strongest who isn't accused yet), and until she names another
+///  - Achlys gives the orders. She calls one of the party a traitor (the strongest who isn't accused yet), and until she names another
 ///    the whole guard goes after that one.
 ///  - Azuki goes for whoever is nearest to falling, and lames whoever is quickest.
 ///  - Rhea swears the others on, and strikes heaviest; hurt, she takes it out of the party.
 /// When one of them has fallen, those who are left act twice a round.
 /// Slots as in enemies.c, rows 217 to 219.
-enum GuardSlot { GUARD_ATTACK = 4, LEDA_RANKS = 0, LEDA_TREASON, LEDA_CULL, LEDA_FEET,
+enum GuardSlot { GUARD_ATTACK = 4, ACHLYS_RANKS = 0, ACHLYS_TREASON, ACHLYS_CULL, ACHLYS_FEET,
                  AZUKI_TWIN = 0, AZUKI_WHEEL, AZUKI_HAMSTRING,
                  RHEA_OATH = 0, RHEA_PRICE, RHEA_TIDE, RHEA_RITES };
 /// Rounds before a move comes again, two bits to each of the first four slots.
 #define GUARD_WAIT_SHIFT(slot) (4 + (slot) * 2)
 #define GUARD_WAIT_BITS (0xffu << 4)
 STATIC_ASSERT((GUARD_WAIT_BITS & (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
-#define IS_GUARD_ID(id) ((id) >= ENEMY_ID_FIRST + ENEMY_ROW_LEDA && (id) <= ENEMY_ID_FIRST + ENEMY_ROW_RHEA)
+#define IS_GUARD_ID(id) ((id) >= ENEMY_ID_FIRST + ENEMY_ROW_ACHLYS && (id) <= ENEMY_ID_FIRST + ENEMY_ROW_RHEA)
 /// By guard and slot: the wait after using it.
 static const u8 sGuardWait[3][4] = {{3, 3, 1, 3}, {1, 2, 2, 0}, {3, 2, 2, 2}};
 
@@ -1268,7 +1268,7 @@ static s32 BossAI_GuardSide(s32 *hurt, s32 *plain, s32 raised) {
 static void BossAI_GuardBeginRound(void) {
   s32 row, slot, hurt, plain;
 
-  for (row = ENEMY_ROW_LEDA; row <= ENEMY_ROW_RHEA; row++) {
+  for (row = ENEMY_ROW_ACHLYS; row <= ENEMY_ROW_RHEA; row++) {
     struct Unit *unit = BossAI_FindRow(row);
 
     if (unit == 0 || unit->hp <= 0)
@@ -1286,8 +1286,8 @@ static void BossAI_GuardNoteTurn(struct Unit *unit, struct BattleAction *request
 
   if (slot >= 0 && slot < 4 && !(unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AZUKI && slot == 3)) {
     unit->aiActionIndex &= ~(3u << GUARD_WAIT_SHIFT(slot));
-    unit->aiActionIndex |= (u32)sGuardWait[unit->id - ENEMY_ID_FIRST - ENEMY_ROW_LEDA][slot] << GUARD_WAIT_SHIFT(slot);
-    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LEDA && slot == LEDA_TREASON)
+    unit->aiActionIndex |= (u32)sGuardWait[unit->id - ENEMY_ID_FIRST - ENEMY_ROW_ACHLYS][slot] << GUARD_WAIT_SHIFT(slot);
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_ACHLYS && slot == ACHLYS_TREASON)
       unit->aiActionIndex = BossAI_RememberAim(unit->aiActionIndex, request); // the accused
   }
 }
@@ -1299,15 +1299,15 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
 
   if (!firstPick)
     return GUARD_ATTACK;
-  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LEDA) {
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_ACHLYS) {
     BossAI_GuardSide(&hurt, &plain, 1);
-    if (GUARD_READY(LEDA_TREASON) && roll < 180)
-      return LEDA_TREASON;
-    if (hurt && GUARD_READY(LEDA_FEET) && roll2 < 150)
-      return LEDA_FEET;
-    if (plain && GUARD_READY(LEDA_RANKS) && roll2 < 110)
-      return LEDA_RANKS;
-    return GUARD_READY(LEDA_CULL) ? LEDA_CULL : GUARD_ATTACK;
+    if (GUARD_READY(ACHLYS_TREASON) && roll < 180)
+      return ACHLYS_TREASON;
+    if (hurt && GUARD_READY(ACHLYS_FEET) && roll2 < 150)
+      return ACHLYS_FEET;
+    if (plain && GUARD_READY(ACHLYS_RANKS) && roll2 < 110)
+      return ACHLYS_RANKS;
+    return GUARD_READY(ACHLYS_CULL) ? ACHLYS_CULL : GUARD_ATTACK;
   }
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AZUKI) {
     if (GUARD_READY(AZUKI_HAMSTRING) && roll < 90)
@@ -1327,17 +1327,17 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
 #undef GUARD_READY
 }
 
-/// Whom a guard goes after: the one Leda has accused, while she stands. Leda accuses the strongest who isn't accused already. With nobody
+/// Whom a guard goes after: the one Achlys has accused, while she stands. Achlys accuses the strongest who isn't accused already. With nobody
 /// accused, Azuki takes the one with the least left, and for Hamstring the quickest. Three times in four; whoever is guarding is left alone.
 static s32 BossAI_GuardChooseTarget(struct Unit *user, struct AbilityDefinition *action, const s32 *unitIds, const s32 *targetPositions, s32 count) {
-  struct Unit *leda = BossAI_FindRow(ENEMY_ROW_LEDA);
+  struct Unit *achlys = BossAI_FindRow(ENEMY_ROW_ACHLYS);
   s32 i, best = BOSS_AIM_STOCK, bestScore = -1, accused = -1;
-  s32 accusing = user == leda && action->effect == ABILITY_EFFECT_DEFENSE_DOWN;
+  s32 accusing = user == achlys && action->effect == ABILITY_EFFECT_DEFENSE_DOWN;
 
   if (action->range != 1)
     return BOSS_AIM_STOCK;
-  if (leda != 0 && leda->hp > 0)
-    accused = (s32)((leda->aiActionIndex >> BOSS_LAST_AIM_SHIFT) & 7) - 1;
+  if (achlys != 0 && achlys->hp > 0)
+    accused = (s32)((achlys->aiActionIndex >> BOSS_LAST_AIM_SHIFT) & 7) - 1;
   if (!accusing && (Battle_RandomFar() & 0xff) >= 192)
     return BOSS_AIM_STOCK;
   if (!accusing && accused >= 0)

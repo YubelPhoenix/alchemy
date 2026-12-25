@@ -1,7 +1,7 @@
 """Rhea, the last of Vaelen's guard (the author, 25 December 2026: "for the last guard. alter menradi and give her a sword", "change her hair too"). A first one had a new head, hair and coat: "that looks bad. you just
 need to slighly alter menardi". So this is Menardi dot for dot: her hair is red, what was red is blue, the red marks about her eyes are gone, and a greatsword is where the scythe was, along the same line,
 because she holds it in both hands ("it looks weird because menardi uses both hands for her scythe").      last_guard.py SHEET.png"""
-import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes import *; import guards as G, swordswoman as SW, heads as HD, leda as LE
+import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes import *; import guards as G, swordswoman as SW, heads as HD, achlys as LE
 WARM=(51,52,59,88,94,95,131,132,137,138,144,174,180,211); PALE=(9,15,173,210,223,130,14,167,179); SC=(12,18,31,45,40,41,39,46,89)
 HAIR=(18,12,12,31,near((224,56,56)),near((248,112,112)))            # red, from its shade to its shine: true reds only, no orange among them
 CUTS=(120,172,212,232,247)
@@ -112,7 +112,7 @@ def paint(a,o,k,hair,hand,face,L):
         else: q=main,l*1.1+10
         o[y,x]=(18,12,31)[int(np.digitize(q[1],(95 if k%2 else 50,206 if k%2 else 150)))] if q[0]=='capered' else rc(*q)       # a dark true red, her hair the brighter one
     return o
-# "it seems rhea lacks width": without scythe and curls she was 21 dots across the shoulders, Leda 31. Her own cape, as it hangs behind her (the back view, turned round), shows on both sides of her from the front,
+# "it seems rhea lacks width": without scythe and curls she was 21 dots across the shoulders, Achlys 31. Her own cape, as it hangs behind her (the back view, turned round), shows on both sides of her from the front,
 # and she has shoulder plates. By frame: how far the cape lies to the left and to the right of where the turned back view has it; the two plates (their middle).
 WIDE={0:((-3,9),((22,28),(41,28))),1:((-3,3),((24,28),(44,28))),6:((-2,5),((41,32),(56,32))),7:((-3,3),((10,33),(28,31))),8:((-4,6),((21,34),(39,33))),9:((-3,3),((27,31),(45,31))),10:((-3,8),((22,28),(41,28))),11:((-3,3),((24,28),(43,28))),12:((-3,8),((21,27),(40,27))),13:((-3,3),((25,28),(44,28))),16:((0,0),((13,29),(31,26))),17:((0,0),((36,28),(52,29)))}
 for k_ in (2,4): WIDE[k_]=WIDE[0]; WIDE[k_+1]=WIDE[1]

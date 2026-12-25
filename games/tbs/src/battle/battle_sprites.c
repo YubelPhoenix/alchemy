@@ -1344,7 +1344,7 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .defeatSound = 1,
         .effectHeight = 30,
     },
-    // Enemy id 225: Leda, of Vaelen's guard (creatures/leda.py).
+    // Enemy id 225: Achlys, of Vaelen's guard (creatures/achlys.py).
     {
         .animation = 649,
         .attackAnim = 5,

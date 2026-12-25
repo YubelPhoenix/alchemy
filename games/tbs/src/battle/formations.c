@@ -1978,15 +1978,15 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
-    [FORMATION_RHEA_LEDA] = {
+    [FORMATION_RHEA_ACHLYS] = {
         .layout = 2, // as written, not shuffled: the first stands in the middle
-        .memberIds = {ENEMY_ROW_RHEA, ENEMY_ROW_LEDA},
+        .memberIds = {ENEMY_ROW_RHEA, ENEMY_ROW_ACHLYS},
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
-    [FORMATION_VAELEN_LEDA] = {
+    [FORMATION_VAELEN_ACHLYS] = {
         .layout = 2, // as written, not shuffled: the first stands in the middle
-        .memberIds = {ENEMY_ROW_VAELEN, ENEMY_ROW_LEDA},
+        .memberIds = {ENEMY_ROW_VAELEN, ENEMY_ROW_ACHLYS},
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },

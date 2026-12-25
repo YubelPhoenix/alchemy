@@ -200,10 +200,10 @@ enum AbilityId {
   ABILITY_MOTH_LAMP_DIVE = 0x24c, ///< the Lamp Moth's three
   ABILITY_MOTH_WING_DUST = 0x24d,
   ABILITY_MOTH_LIGHTS_OUT = 0x24e,
-  ABILITY_LEDA_CLOSE_RANKS = 0x24f, ///< Vaelen's guard (boss_ai.c): Leda four, Azuki three, Rhea four
-  ABILITY_LEDA_TREASON = 0x250,
-  ABILITY_LEDA_CULL = 0x251,
-  ABILITY_LEDA_ON_YOUR_FEET = 0x252,
+  ABILITY_ACHLYS_CLOSE_RANKS = 0x24f, ///< Vaelen's guard (boss_ai.c): Achlys four, Azuki three, Rhea four
+  ABILITY_ACHLYS_TREASON = 0x250,
+  ABILITY_ACHLYS_CULL = 0x251,
+  ABILITY_ACHLYS_ON_YOUR_FEET = 0x252,
   ABILITY_AZUKI_TWIN_CUT = 0x253,
   ABILITY_AZUKI_RED_WHEEL = 0x254,
   ABILITY_AZUKI_HAMSTRING = 0x255,

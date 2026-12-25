@@ -1,6 +1,6 @@
 """Azuki, of Vaelen's guard: the author's own sprites (battleforge/art/azuki, 25 December 2026) on the battle palette. Four pictures: standing, cast, hurt, the end of the attack; "azuki doesnt have a back pose nor a leap",
-so those are put together here from his pieces. She was 47 dots tall beside Leda's 54: her legs are six rows longer, nothing else of her is changed, and her twin blade always moves as one piece.   azuki.py SHEET.png"""
-import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes import *; import leda as LE
+so those are put together here from his pieces. She was 47 dots tall beside Achlys's 54: her legs are six rows longer, nothing else of her is changed, and her twin blade always moves as one piece.   azuki.py SHEET.png"""
+import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes import *; import achlys as LE
 ART=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art/azuki/'); P=LE.P
 # matched by hand where the nearest colour is of another family (her hair's shade would go pink, her skin's shade grey)
 TABLE={(0xa0,0x80,0x60):52,(0x70,0x58,0x40):45,(0x3e,0x38,0x38):13,(0x78,0x28,0x28):39}
@@ -95,7 +95,7 @@ POSES=[('standing',lambda:frame(idle(),1)),('cast',lambda:frame(cast(),3)),('lea
  ('standing, back',lambda:frame(idle_back(),6)),('cast, back',lambda:frame(cast_back(),4)),('leap, back',lambda:frame(leap_back(),-2,57)),('attack, back',lambda:frame(attack_back(),0)),('hurt, back',lambda:frame(hurt_back(),1))]
 def sheet(name):
     z=6; f_=ImageFont.load_default(26); o=Image.new('RGB',(6*390,2*430),(70,62,96)); d=ImageDraw.Draw(o)
-    for k,(n,a) in enumerate(POSES+[('Leda',lambda:LE.frame(LE.idle(),9))]):
+    for k,(n,a) in enumerate(POSES+[('Achlys',lambda:LE.frame(LE.idle(),9))]):
         c,r=(5,0) if k==10 else (k%5,k//5); show(o,a(),c*390+4,r*430+40,z); d.text((c*390+110,r*430+4),n,fill='white',font=f_)
     o.save(name)
 if __name__=='__main__': sheet(sys.argv[1])

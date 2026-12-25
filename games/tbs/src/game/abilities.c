@@ -4845,7 +4845,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_BREAK,
         .range = ABILITY_RANGE_ALL,
     },
-    // Close Ranks. Leda: everyone on her side stands behind her.
+    // Close Ranks. Achlys: everyone on her side stands behind her.
     {
         .targetMode = ABILITY_TARGET_ALLIES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
@@ -4853,7 +4853,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_DEFENSE_UP,
         .range = ABILITY_RANGE_ALL,
     },
-    // Treason. Leda: one is accused, and the guard turns on them (boss_ai.c).
+    // Treason. Achlys: one is accused, and the guard turns on them (boss_ai.c).
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
@@ -4861,7 +4861,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_DEFENSE_DOWN,
         .range = 1,
     },
-    // Cull. Leda: on whoever she has accused.
+    // Cull. Achlys: on whoever she has accused.
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
@@ -4869,7 +4869,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 19,
     },
-    // On Your Feet. Leda: an order to her own.
+    // On Your Feet. Achlys: an order to her own.
     {
         .targetMode = ABILITY_TARGET_ALLIES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_HEAL_HP,

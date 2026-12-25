@@ -5,7 +5,7 @@ import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes impor
 ART=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art/full_size/'); OUT='games/tbs/src/graphics/monster/'
 def strip(n): a=np.array(Image.open(ART+n+'.png')); return [a[y:y+64] for y in range(0,a.shape[0],64)]
 SETS=dict(vaelen=lambda:strip('vaelen'),maelis=lambda:strip('maelis'),swordswoman=lambda:strip('swordswoman'),**GS.ALL)
-HEAD={('leda',6):10,('leda',7):10}                                    # where a raised sword lies over the head: the row the hair begins
+HEAD={('achlys',6):10,('achlys',7):10}                                    # where a raised sword lies over the head: the row the hair begins
 def run(r):
     """the longest unbroken stretch of a row: start, length"""
     best=(0,0); x=0
