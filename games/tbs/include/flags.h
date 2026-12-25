@@ -4080,3 +4080,9 @@
 #define FLAG_RIFT_TOWER_SHUT 0xcdd ///< they have stood before the black tower outside Vale while it was shut
 #define FLAG_RIFT_TOWER_ENTERED 0xcde ///< and have spoken before going in
 #define FLAG_GATE_KNOWS_HEART 0xcdf ///< for the gate scene alone: they have met Heart, or heard of her
+#define FLAG_SHOAL_TESS_MET 0xce0 ///< Lethe, who calls herself Tess, is in the lamp woman's hut
+#define FLAG_SHOAL_TESS_ASKED 0xce1 ///< Isaac asked the woman himself
+#define FLAG_SHOAL_TESS_READ 0xce2 ///< Mind Read was used on her
+#define FLAG_SHOAL_TAKEN 0xce3 ///< the soldiers have been: the woman and her children are gone
+#define FLAG_SHOAL_TAKEN_SEEN 0xce4 ///< the notice is read
+#define FLAG_SHOAL_DOLL 0xce5 ///< they have Pim's doll

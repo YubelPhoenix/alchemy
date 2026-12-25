@@ -599,7 +599,7 @@ Achlys: "You knew?" Nemesis: "You didn't ask."
   4. The last dungeon: **Nemesis and Achlys**. Achlys learns that the names were made up. Nemesis falls here.
   5. The last battle: **Vaelen and Achlys**.
 
-**Lethe at the Shoal-Market: LINES, a draft, not yet approved** (25 December 2026). The family is the one the player already knows there: the woman with eight lamps and oil for five, and her boy, who found a doll with both her eyes and put her back.
+**Lethe at the Shoal-Market: shown to the author and BUILT, 25 December 2026** (`scene/shoal_tess.inc`, FLAG_SHOAL_TESS_* to FLAG_SHOAL_DOLL; parts 1 to 3; part 4 waits for Duskwatch). Changed in building: the lamps stay lit, because the cart man lights them now ("The boy might come back"); "She can have the rug", as the hut has no stove; Tess asks the party for help herself (yes or no); Ivan and Isaac only own up to what the player really did. The family is the one the player already knows there: the woman with eight lamps and oil for five, and her boy, who found a doll with both her eyes and put her back.
 They are given names here: the boy is Pim. Lethe calls herself Tess.
 1. *Before the Lockworks, by the plank; she is wet and barefoot.* Lethe: "Please don't tell them I'm here." / Garet: "Tell who?" / Lethe: "The soldiers. They put my name on a door." / Mia: "You're shaking. Sit down." / Isaac, to the woman: "Can she stay with
    you?" (yes or no; on no, the woman offers it herself) / Woman: "I've got three children and one room." / Woman: "...She can sleep by the stove." / Pim: "What's your name?" / Lethe: "Tess. What's yours?" / Pim: "Pim." / Lethe: "I'll remember that."

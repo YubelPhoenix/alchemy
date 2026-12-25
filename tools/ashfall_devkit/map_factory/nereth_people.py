@@ -75,6 +75,8 @@ def picture(k): return Image.open(ROOT/f'games/{k[0]}/src/graphics/sprite/spr_{k
 # The Trench: Osk, whose wife was in the town.
 SIXTH = 646
 TRENCH_FOLK = [('OSK', s(114), s(103), (28, .55, .72), TIDE, 'MAN_1')]
+# Lethe of Vaelen's guard, as she comes to the Shoal-Market: Tess, wet, in somebody else's dress. Her hair is as fair as it is in battle.
+HIDDEN, SEVENTH = [('TESS', a(120), s(120), SALT, SALT, 'GIRL_1')], 652
 
 def frames(k): return np.asarray(picture(k))[:32*FRAMES].reshape(FRAMES, 32, 32)
 def top(f): return np.nonzero(f.any(1))[0][0]
@@ -106,10 +108,15 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH)]:
         px = person(head, body, warm, cool, pal)
         if name == 'ELIN':                                            # fair hair: Cale said so
             for dark, fair in ((219, 11), (36, 11), (59, 94), (51, 59), (58, 66)): px = np.where(px == dark, fair, px).astype(np.uint8)
+        if name == 'TESS':
+            q = px.reshape(-1, 32, 32); H = frames(head)
+            for f in range(FRAMES):
+                n0 = top(q[f])
+                for dark, fair in ((217, 211), (218, 51), (13, 59), (219, 59), (220, 102), (45, 51), (46, 59), (51, 59), (52, 102)): q[f][n0:n0+15] = np.where(q[f][n0:n0+15] == dark, fair, q[f][n0:n0+15])
         o = Image.fromarray(px, 'P'); o.putpalette(flat); yield n, name, voice, o
 
 if __name__ == '__main__':
