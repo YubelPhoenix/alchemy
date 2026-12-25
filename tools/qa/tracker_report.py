@@ -133,14 +133,19 @@ def status_md(data, register=None):
     def by(pred):
         return [r for r in conv if pred(r)]
     active = by(lambda r: r['development']['state'] == 'active')
-    out.append('## Active work, by owner\n')
+    out.append('## Active work\n')
     if not active:
         out.append('None recorded in schema 2 yet.\n')
+    headings = {
+        'Author': 'Author',
+        'Claude': 'World design and enemy presentation',
+        'GPT': 'Campaign, combat and development tools',
+    }
     for owner in sorted(ts.OWNERS):
         mine = [r for r in active if r['owner'] == owner]
         if not mine:
             continue
-        out.append(f'### {owner}\n\n| Assignment | Open requirements |\n| --- | --- |')
+        out.append(f'### {headings[owner]}\n\n| Assignment | Open requirements |\n| --- | --- |')
         for r in sorted(mine, key=lambda r: r['id']):
             reqs = [q for q in r['requirements'] if q['status'] == 'open']
             text = '; '.join(f'{q["id"]} [{q["kind"]}] {q["text"]}' for q in reqs) or '(none open)'

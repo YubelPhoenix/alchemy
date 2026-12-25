@@ -1,6 +1,6 @@
 <div align="center">
 
-# GOLDEN SUN: ASHFALL
+# <img src="docs/ashfall-title.svg" alt="Golden Sun: Ashfall" width="100%" />
 
 <img src="./ashfall_heart_lighting_refined.png" alt="Golden Sun: Ashfall promotional banner" width="100%" />
 

@@ -46,7 +46,7 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 - **Lightingforge/battle-rendering** (blocker): R509/R510 matched ordinary encounter: strict 600/600 held engine frames in dawn/dusk/night; active timing control and grade recovery after effect release; one summon, one Psynergy, KO, exit and fixed superboss backdrop comparison. Include heap budget and ordinary-battle regression.
 - **Lightingforge/shared-integration** (blocker): Claude-reviewed palette/linker/heap ownership contract, integrated build, ordinary-battle regression and one field-to-battle-to-field transfer; no main merge.
 
-## Active work, by owner
+## Active work
 
 ### Author
 
@@ -68,7 +68,7 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 | `vault` | vault-01 [D] Native readback of remaining registered revised Vault lines.; vault-04 [R] Approve Vault and fight.; vault-act1-regression [D] Reproduce Sarah vic… |
 | `venus` | venus-r145-01 [N] Author: earned Venus route and Felix/Sheba finale readback.; venus-r145-02 [R] Author campaign feedback and release approval. |
 
-### Claude
+### World design and enemy presentation
 
 | Assignment | Open requirements |
 | --- | --- |
@@ -82,7 +82,7 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 | `ossuary` | ossuary-02 [N] Natural arrival and return to Blackmere, memorial/report consequence on earned route.; ossuary-03 [R] Approve gallery/vault burial courts and ai… |
 | `waystation` | waystation-02 [D] Claude: remaining native collision sweep (stairs, perimeter cardinal/diagonal, both exits, 22 targets and NPC footprints), old-save rescue an… |
 
-### GPT
+### Campaign, combat and development tools
 
 | Assignment | Open requirements |
 | --- | --- |
