@@ -10,7 +10,7 @@ Field_EditorKalaySurveyCavern:
 	map_offset Field_EditorKalaySurveyCavern, .LField_EditorKalaySurveyCavern_METATILES
 	map_offset Field_EditorKalaySurveyCavern, .LField_EditorKalaySurveyCavern_SHAPES
 	map_offset Field_EditorKalaySurveyCavern, .LField_EditorKalaySurveyCavern_GRID
-	map_offset Field_EditorKalaySurveyCavern
+	map_offset Field_EditorKalaySurveyCavern, .LField_EditorKalaySurveyCavern_ANIMATION
 	map_offset Field_EditorKalaySurveyCavern
 	map_offset Field_EditorKalaySurveyCavern, .LField_EditorKalaySurveyCavern_MARKERS
 .LField_EditorKalaySurveyCavern_METATILES:
@@ -21,6 +21,9 @@ Field_EditorKalaySurveyCavern:
 	.balign 4, 0
 .LField_EditorKalaySurveyCavern_GRID:
 	.incbin "games/tbs/src/map/map_editor_kalaysurveycavern/map.grid.lz"
+	.balign 4, 0
+.LField_EditorKalaySurveyCavern_ANIMATION:
+	.incbin "games/tbs/src/map/map_editor_kalaysurveycavern/tileset_anims.script.lz"
 	.balign 4, 0
 .LField_EditorKalaySurveyCavern_MARKERS:
 	treasure_spot 22, 10, 100

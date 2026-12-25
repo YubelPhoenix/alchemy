@@ -96,8 +96,9 @@ def compose(state):
     near = np.zeros((H, W), bool); near[1:-1, 1:-1] = (deck[2:, 1:-1] | deck[:-2, 1:-1])
     grown = flora.dress({'wood': cell(k == UPPER) > .97}, taken, 11, (('round_tree', 60), ('round_tree_b', 40)))
     for n, a, x, z in grown: taken[z:z + 3, x:x + 3] = True
-    rim = (cell(k != SEA) > .8) & ~deck & ((X == 1) | (X == W - 2) | (Z == 1) | (Z == H - 2)) & ~taken       # nobody walks off the picture: bushes close the last gaps
-    hedge = [(n + ' hedge', a, x, z) for x, z in np.argwhere(rim)[:, ::-1] for n, a in [next((n, a) for n, a, *_ in flora.dress({'open': np.ones((H, W), bool)}, np.zeros((H, W), bool), 3, (('shrub', 40),)))]]
+    rim = (cell(k == UPPER) > .97) & ((X <= 2) | (X >= W - 3) | (Z <= 2) | (Z >= H - 3)) & ~taken       # nobody walks off the picture: the wood closes, each gap with something else, and no row of the same bush
+    bits = {n: a for n, a, *_ in flora.dress({'open': np.ones((H, W), bool)}, np.zeros((H, W), bool), 3, (('shrub', 40), ('shrub_b', 40), ('stone', 20), ('stones', 20)))}; pick = np.random.default_rng(9); names = sorted(bits)
+    hedge = [(names[int(pick.integers(len(names)))] + ' hedge', x, z) for x, z in np.argwhere(rim)[:, ::-1] if X[z, x] in (1, W - 2) or pick.random() < .35]; hedge = [(n, bits[n[:-6]], x, z) for n, x, z in hedge]
     for n, a, x, z in hedge: taken[z, x] = True
     grown += hedge + flora.dress({'open': cell(k == UPPER) > .97, 'shore': cell(k == WET) * (cell(k == UPPER) == 0) > .5 if state == 'flood' else (cell(k == WET) > .97) & (cell(out > -1.6) > .5), 'water': (sea > .99) & ~near}, taken, 23, (('shrub', 16), ('shrub_b', 10), ('grass', 26), ('flowers', 10), ('reeds', 16), ('reeds_low', 12), ('weed', 22), ('rock', 3)))
     if state == 'dry':

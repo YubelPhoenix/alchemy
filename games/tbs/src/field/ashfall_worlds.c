@@ -107,12 +107,13 @@ int AshfallWorlds_VillainMusic(int formation, int music) {
 /* The music of Nereth's places, by what is happening in them; 0 for every other scene. */
 int AshfallWorlds_Music(int scene) {
   if (scene == (s32)&SceneId_LowerWorld) return MUS_NERETH_LAMP; /* the author, 24 December 2026 */
+  if (scene == (s32)&SceneId_MournhollowEastHome) return 0; /* its number lies among Port Veylan's houses */
   if (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) || scene == (s32)&SceneId_HarbourMercy ||
       SCENES(Mirehaven, MirehavenRooms) || SCENES(DeepBerth, ShoalMarketRooms) || SCENES(LastQuays, LowerRooms)) return MUS_NERETH_LAMP;
   if (SCENES(NorthroadEldermere, NorthroadEldermereIn06)) return GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY;
   if (SCENES(Bleakwatch, BleakwatchRooms) && GameFlag_GetFar(FLAG_BLEAK_TOLD)) return MUS_NERETH_BREAD;
   if (SCENES(SilentThreshold, ThresholdStones)) return MUS_NERETH_SEALS;
-  if (scene == (s32)&SceneId_SaltVein) return MUS_NERETH_SEALS;
+  if (scene == (s32)&SceneId_SaltVein || SCENES(NorthroadDunrathCitadelF1, NorthroadSepulcherF2) || SCENES(Lockworks, RiftScarTrench)) return MUS_NERETH_SEALS; /* its dungeons */
   if (scene == (s32)&SceneId_LaidTable) return MUS_NERETH_VAELEN;
   if (SCENES(Bleakwatch, Weighhouse)) return GameFlag_GetFar(FLAG_BLEAK_SAME_HAND) ? MUS_NERETH_LEVY : MUS_NERETH_LAMP;
   if (SCENES(NorthroadCaerVareth, NorthroadCaerVarethIn09) || scene == (s32)&SceneId_NorthroadCaerVarethIn10) return MUS_NERETH_SEALS;

@@ -11,7 +11,7 @@ Field_FabEndlessStair:
 	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_METATILES
 	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_SHAPES
 	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_GRID
-	map_offset Field_FabEndlessStair
+	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_ANIMATION
 	map_offset Field_FabEndlessStair
 	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_MARKERS
 .LField_FabEndlessStair_METATILES:
@@ -22,6 +22,9 @@ Field_FabEndlessStair:
 	.balign 4, 0
 .LField_FabEndlessStair_GRID:
 	.incbin "games/tbs/src/map/fab_endless_stair/map.grid.lz"
+	.balign 4, 0
+.LField_FabEndlessStair_ANIMATION:
+	.incbin "games/tbs/src/map/fab_endless_stair/tileset_anims.script.lz"
 	.balign 4, 0
 .LField_FabEndlessStair_MARKERS:
 	treasure_spots_end

@@ -349,7 +349,6 @@ static void Observatory_Initialize(void) {
   }
   if (gSaveBlock.sceneId==(s32)&SceneId_ObservatorySummit) {
     sObservatoryHeatPhase=sObservatoryHeatCue=0;
-    Observatory_PrepareFigures();
     ATMOSPHERE_REGISTER_ObservatorySummit();
   }
   if (gSaveBlock.sceneId==(s32)&SceneId_ObservatoryExterior)
@@ -446,7 +445,6 @@ static const struct ActorTemplate sObservatoryHallActors[]={
   {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sObservatorySummitActors[]={
-  {SPRITE_TLA_GAROH_VILLAGER,FLAG_OBSERVATORY_FIGURES_SEEN,MOVEMENT_TYPE_STAND,PIXELS(296),0,PIXELS(168),FACING_NORTH,TALK_FACING_KEEP,0},
   {SPRITE_VENGEFUL_WRAITH,FLAG_OBSERVATORY_FIGURES_SEEN,MOVEMENT_TYPE_STAND,PIXELS(-64),0,PIXELS(-64),FACING_SOUTH,TALK_FACING_KEEP,0},
   {SCENE_TABLE_END},
 };

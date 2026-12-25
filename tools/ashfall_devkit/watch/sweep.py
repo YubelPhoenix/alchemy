@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import pl
 STAGES = {'early': ([], []), 'late': (['FLAG_COLOSSO_OVER'], []), 'below': (['FLAG_COLOSSO_OVER', 'FLAG_LOWER_WORLD_DOOR_OPEN', 'FLAG_LOWER_WORLD_PARTY_BELOW', 'FLAG_NERETH_DOOR_SEEN', 'FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED'], [])}
 FIRST_OURS = 0xba; KNOWN = HERE/'sweep_known.json'
 def ours(): return [n for n in play.SCENES if n and story.Story.rowof(n) >= FIRST_OURS and not n.startswith(('AnotherVale', 'NorthroadCaerVarethIn', 'EditorExport'))]
-def doorsteps(scene, doors=None):
+def doorsteps(scene, doors=None, most=4):
     """squares beside a door or an exit, those from which most of the place can be walked first (a loaded game keeps its own place, so he is put on one)"""
     import core, sim
     m = core.Map(str(play.ROOT), story.Story.rowof(scene)); W = range(m.gx0, m.gx1); H = range(m.gz0, m.gz1); out = {}; done = set()
@@ -20,7 +20,7 @@ def doorsteps(scene, doors=None):
                 c = (x+a, z+b)
                 if not m.in_bounds(*c) or m.kind(m.cell(*c)) not in ('walkable', 'elevation') or c in done: continue
                 r = sim.reach(m, [c], strict=False)[0]; done |= {q for q in r if abs(q[0]-c[0])+abs(q[1]-c[1]) < 4}; out[c] = len(r)
-    return sorted(out, key=lambda c: -out[c])[:4]
+    return sorted(out, key=lambda c: -out[c])[:most]
 class Visitor(story.Story):
     def __init__(s, scene, at, stage):
         s.log_ = []; s.maps = {}; s.pictures = None; s.words = 0; s.through = set(); s.known = set(); s.since = 0; s.sums = {}; s.film = None

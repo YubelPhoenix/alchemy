@@ -50,7 +50,6 @@ static void Sound_PlaySong(int i){(void)i;}
 static void Event_Start(void){starts++;}
 static void Event_End(void){ends++;}
 static void Observatory_OpenMaintenance(void){}
-static void Observatory_PrepareFigures(void){}
 static void MapGrid_CopyCells(int a,int b,int w,int h,int x,int y){printf("copy %d %d %d %d %d %d\\n",a,b,w,h,x,y);}
 '''
 def scene(main):

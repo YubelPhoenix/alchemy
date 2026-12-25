@@ -77,6 +77,7 @@ def ground(k):
         im[m] = np.dstack([np.tile(D.texture(name, w, h), (H // h + 1, W // w + 1, 1))[:H * 16, :W * 16], np.full(m.shape, 255, np.uint8)])[m]
     for name, v in (('sand', SAND), ('trod', TROD), ('wet', WET), ('grass', GRASS), ('path', PATH), ('pool', POOL)):
         fill(name, k == v)
+    im[k == POOL] = 0                                                # the sea's own moving water shows through (25 December 2026: it stood still)
     wet = np.isin(k, (SEA, POOL)); d = distance_transform_edt(k == SEA); im[(k == SEA) & (d < 2.2)] = (176, 168, 208, 255)
     im[(k == POOL) & (distance_transform_edt(k == POOL) < 1.5)] = (152, 144, 184, 255); im[(k == WET) & (distance_transform_edt(~wet) < 1.5)] = (56, 48, 48, 255)
     e = distance_transform_edt(k == GRASS); im[(k == GRASS) & (e < 1.5) & np.isin(np.roll(k, -1, 0), (SAND, PATH, WET))] = (40, 56, 48, 255)

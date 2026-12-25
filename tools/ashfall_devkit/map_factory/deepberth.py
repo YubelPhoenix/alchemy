@@ -127,6 +127,7 @@ def ground(k):
     im = np.zeros((H * 16, W * 16, 4), np.uint8); fill = lambda name, m, w=1, h=1: im.__setitem__(m, np.dstack([np.tile(texture(name, w, h), (H // h + 1, W // w + 1, 1))[:H * 16, :W * 16], np.full(m.shape, 255, np.uint8)])[m])
     for name, v in (('sand', SAND), ('grass', GRASS), ('path', PATH), ('river', RIVER)):
         fill(name, k == v)
+    im[k == RIVER] = 0                                               # the sea's own moving water shows through
     wet = k == SEA; d = distance_transform_edt(wet)                                         # the water breaks along the shore
     im[wet & (d < 2.2)] = (176, 168, 208, 255); dry = distance_transform_edt(~wet); im[(k == SAND) & (dry < 2.2)] = (72, 64, 64, 255)
     for v in (GRASS,):                                                                      # a lip of shade where the grass stops

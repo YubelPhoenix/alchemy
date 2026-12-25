@@ -53,7 +53,7 @@ def test_telescope():
     assert g[11][11][1:] == (58, 1) and (11, 12) in reach(g, (15, 12), 32, 24) and 12*16+8-32 >= 160                                  # the leader, two squares tall, is below the picture
     assert s.index('SetHeatCue(1)') < s.index('CopyCells(0') < s.index('CopyCells(16') < s.index('SetHeatCue(0)')
 @pytest.mark.parametrize('lake,ended', [(a, b) for a in (0, 1) for b in (0, 1)])
-def test_two_figures(lake, ended):
+def test_one_figure(lake, ended):
     """the scene's own code: it cannot be walked past, plays once, names nobody, and leaves the black figure out once her story has ended"""
     g = grid(N.SUMMIT); assert all(g[z][x][1] == 21 for x, z in N.STEPS); foot = (16, 14); assert {(17, 14), (15, 14), (16, 15)} == {c for c in ((15, 14), (17, 14), (16, 15), (16, 13)) if g[c[1]][c[0]][2] == 0 and g[c[1]][c[0]][1] != 255} and foot in reach(g, (15, 12), 32, 24)
     t = (SC/'observatory_figures.inc').read_text(); ids = sorted(set(re.findall(r'\b(?:FLAG|Msg|SPRITE_COLOR|FACING|SPEAKER)_?\w+', t))-{'SPEAKER_WINDOW_BOTTOM_BAND'})
@@ -63,10 +63,10 @@ static void Actor_ConfigureSpriteColor(int a,int c){(void)a;(void)c;} static voi
 static void Event_SetMessageId(int m){msg=m;} static void Event_ShowMessageThenWait(int a,int b,int c){(void)b;(void)c;printf("%d %s\\n",a,n[msg]);} static void Actor_FaceDirection(int a,int b,int c){(void)a;(void)b;(void)c;}
 static void FieldCamera_MoveWithinMapBounds(int a,int b,int c,int d){(void)a;(void)b;(void)c;(void)d;} static void FieldCamera_WaitForArrival(void){} static void FieldCamera_FollowActor(int a,int b){(void)a;(void)b;}
 static void Actor_SetPosition(int a,int x,int z){printf("at %d %d %d\\n",a-ACTOR_FIRST_PLACED,x/16,z/16);} static void Event_Start(void){in++;} static void Event_End(void){in--;}
-'''+t+'int main(void){f[FLAG_BLACKMERE_WRAITH_SEEN]=%d;f[FLAG_DARK_RIFT_KARIS_BEATEN]=%d;Observatory_PrepareFigures();Observatory_SeeFigures();puts("again");Observatory_SeeFigures();return in;}' % (lake, ended)
+'''+t+'int main(void){f[FLAG_BLACKMERE_WRAITH_SEEN]=%d;f[FLAG_DARK_RIFT_KARIS_BEATEN]=%d;Observatory_SeeFigures();puts("again");Observatory_SeeFigures();return in;}' % (lake, ended)
     with tempfile.TemporaryDirectory() as td:
         f = Path(td)/'t.c'; f.write_text(src); subprocess.run(['cc', '-std=gnu99', '-w', '-Werror=implicit-function-declaration', str(f), '-o', td+'/t'], check=True); r = subprocess.run([td+'/t'], capture_output=True, text=True); assert r.returncode == 0
-    out = r.stdout.splitlines(); first = ['gone 0', '0 MsgObservatoryFigureGaret', '2 MsgObservatoryFigureMia']; her = ['1 MsgObservatoryFigureIvan'+('Lake' if lake else ''), 'at 1 12 13', 'gone 1', '0 MsgObservatoryFigureNobody', '1 MsgObservatoryFigureSad']; assert out == first+(['gone 1'] if ended else her)+['again']
+    out = r.stdout.splitlines(); her = ['1 MsgObservatoryFigureIvan'+('Lake' if lake else ''), 'at 0 12 13', 'gone 0', '0 MsgObservatoryFigureNobody', '1 MsgObservatoryFigureSad']; assert out == (['gone 0'] if ended else her)+['again'], out      # one figure, once (the author, 25 December 2026: "the wraith shows up twice")
     po = (ROOT/'games/tbs/text/en.po').read_text(); i = po.index('"MsgObservatoryFigureGaret"'); po = po[:i+po[i:].index('\n\n')]; assert not re.search('Menardi|Atropos|Karis|Wraith', po[i:]) and g[13][12][1] == 0 and g[10][18][1] == 0
 def test_somebody_tells_you():
     t = (SC/'tolbi.c').read_text(); po = (ROOT/'games/tbs/text/en.po').read_text(); i = po.index('MsgTolbiObservatoryRumor'); assert t.count('MSGNO(MsgTolbiObservatoryRumor)') == 1 and 'Lalivero' in po[i:i+500]

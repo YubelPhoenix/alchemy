@@ -49,6 +49,9 @@ def build():
     p.put(*BED, 28, 10); p.put(*SMALL, 21, 9); p.put(*CRATE, 30, 9)
     p.door(1, (27, 17), (28, 17)); p.flip()
     p.at, p.who = p.spot(448, 260), p.spot(424, 152)
+    # The walls of these two were open: he could walk through them and out into the black (25 December 2026; watch/offmap.py looks for it everywhere).
+    for n, walls in ((2, ((0, 0, 2, 16), (13, 0, 16, 16), (0, 0, 16, 3))), (4, ((0, 0, 3, 19), (18, 0, 21, 19), (0, 0, 21, 3), (0, 0, 7, 6), (14, 0, 21, 6), (3, 6, 4, 7)))):
+        for x0, z0, x1, z1 in walls: q = r[n].event[z0:z1, x0:x1]; q[q == 0] = 255
     for p in r.values():
         p.solid()
         p.seal()
