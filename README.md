@@ -20,54 +20,67 @@
 
 ## Return to Weyard
 
-The storm over Vale sets Isaac and his friends on a journey they were never prepared to undertake. The Elemental Stars are stolen, the lighthouses threaten to restore the power of Alchemy, and familiar places begin to feel increasingly uncertain.
+A black tower stands near Vale. Strangers recognize Isaac and his friends for things they have never done. And somewhere beyond the Umbral Rift, another Vale burns.
 
-Ashfall retains the foundations of the original adventure while giving Isaac, Garet, Ivan and Mia a more personal story. Their relationships, choices and encounters evolve as they travel. New settlements have their own troubles, rivalries and consequences; strange encounters leave questions that follow the party far beyond their first meeting.
+<div align="center">
 
-The Umbral Rift offers glimpses of places that should not exist. The answers reach beyond Weyard itself.
+<img src="games/tbs/src/graphics/battle_bg/another_vale.png" alt="Battle background of Another Vale in flames" width="512" />
+
+</div>
+
+The theft of the Elemental Stars sends Isaac, Garet, Ivan and Mia racing to stop the lighthouses from being lit. Ashfall retells that journey through the four friends’ eyes. In the towns they visit, even a child’s question can change where the party goes next.
 
 ## A new cast
 
-New adversaries, rivals and troubled strangers intersect with the original campaign and the world of Nereth. Their identities and motives unfold through encounters rather than being revealed here.
+| <img src="games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_70.png" alt="Unknown figure" width="64" /> |
+| :---: | :---: | :---: | :---: |
+| **Ash Jenna** | **Heart** | **Sarah** | **???** |
+| Cruel to the people around her, terrified of being left alone. | Looks at Isaac and sees someone else. | A knight piecing together the trail of someone missing. | Knows what lies ahead of the party. |
 
-| Character | Introduction |
-| --- | --- |
-| **Aja** | A calculating opponent who sees opportunity in a world she does not yet control. |
-| **Ash Jenna** | A familiar face with a very different outlook on the world and the people around her. |
-| **Heart** | A dangerous, recurring adversary whose interest in Isaac is deeply personal. |
-| **Kegare** | An unsettling stranger whose appearances challenge what the party thinks it knows. |
-| **Sarah** | A knight following fragments of information in search of someone she has lost. |
-| **???** | A mysterious figure whose knowledge and intentions are not easily understood. |
-
-Other recurring figures include a cloaked woman in the permanently dark village of Nythera and the Vengeful Wraith. Nereth introduces its own cast, including Veyra, the crown's sword.
+**Aja** sees an opportunity in the upheaval sweeping Weyard. **Kegare** wears a face the party already trusts. In Nythera, a cloaked woman can hear Isaac’s heartbeat from across the square.
 
 ## Nereth — A world without sunlight
 
-Beyond Weyard is **Nereth**, a separate world shrouded in perpetual night. A pale moon hangs motionless over the Sunless Sea, where isolated civilizations struggle to survive.
+A pale moon hangs motionless over the Sunless Sea. Late in the adventure, Isaac and his friends cross into **Nereth**, a world caught in perpetual night. Here they take command of a ship, chart routes between six lands and fight on deck when danger follows them out to sea.
 
-Nereth is woven into Ashfall's late-game story. Its six lands have different communities, conflicts and dungeons, with ship-based exploration across the Sunless Sea and encounters aboard the ship itself. The new maritime system is exclusive to Nereth; the original surface-world travel remains separate.
+<div align="center">
 
-| Land | Landscape and exploration |
+<img src="games/tbs/src/graphics/world_map/picture_lower.png" alt="In-game map artwork showing the six lands of Nereth around the Sunless Sea" width="480" />
+
+*Nereth and the Sunless Sea · In-game map artwork*
+
+</div>
+
+In **Bleakwatch**, a girl named Wen shows Isaac nine letters from her brother. He keeps spelling her name wrong. He’s the one who taught her to write it.
+
+| Land | What awaits |
 | --- | --- |
-| **Varethia** | Ports, divided kingdoms, ancient citadels and the tombs of kings. |
-| **The Hollow Lands** | Remote shores, salt towns and paths into the deep interior. |
-| **Zealandia** | A partially submerged land of harbours, markets and waterworks. |
-| **The Drowned Reach** | Fragmented northern shores, terraced settlements and flooded streets. |
-| **Namaris** | A vast eastern land of fractured terrain and the promise of warmth. |
-| **The Obsidian Expanse** | Volcanic terrain at the edge of the deeper abyss. |
+| **Varethia** | Two royal seals and a people paying twice. |
+| **The Hollow Lands** | A salt town where families live from one letter to the next. |
+| **Zealandia** | At Deep Berth, lamps are still lit for a missing town. |
+| **The Drowned Reach** | As the water rises, families draw lots for a place on higher ground. |
+| **Namaris** | A fractured eastern land and the promise of warmth. |
+| **The Obsidian Expanse** | Volcanic terrain at the edge of the abyss. |
 
-Development has progressed through Varethia, the Hollow Lands and Zealandia, with substantial work underway in the Drowned Reach. The remaining regions and the complete Nereth campaign are still in development and testing.
+Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expanse are still planned, and the full campaign is undergoing development and testing.
 
 ## Features
 
-- **An expanded campaign:** rewritten dialogue, original cinematic sequences, recurring character encounters and new story events woven into the familiar adventure.
-- **New settlements and dungeons:** explore original locations such as Alderwatch, Nythera, the Buried Observatory and the Umbral Rift, with new inhabitants, mysteries and Psynergy puzzles.
-- **Maritime exploration:** travel through Nereth aboard a ship, discover ports and islands, and face enemies at sea.
-- **Distinctive battles:** new enemies, enemy-specific moves, optional superbosses, custom animations and battle backgrounds, with selected encounters tuned to party progression.
-- **Expanded progression:** revised class ladders and an expanded Djinn system designed for up to nine Djinn per element. Eight new Djinn are defined in the game; their placements and full progression remain under development.
-- **Original music:** new themes for Nereth's overworld, settlements and battles, alongside custom character themes composed for the game's native instrument set.
-- **Atmosphere:** time-of-day changes in Weyard, enhanced lighting, custom field presentation and environmental storytelling.
-- **Familiar field Psynergy:** puzzles are designed around the original Broken Seal's field abilities.
+- **Field Psynergy.** Use Move to guide barges through the Sunken Lockworks. Douse dissolves the pink salt in the Salt-Vein Catacombs, but some of it holds up the roof.
+- **Battle tactics.** When the Headsman uses Verdict, your defense drops. You have a warning that Execution is coming.
+- **Classes and Djinn.** Isaac’s Page line extends to Lord Knight and Ivan’s Novice line to Archmage. Eight new Djinn are defined, including Cairn, who lowers enemy resistance. Placement and progression are still in development.
+- **Exploration.** Visit Alderwatch and Nythera, descend into the Buried Observatory and seek out optional superbosses. Ship travel is exclusive to Nereth.
+- **Music and atmosphere.** Weyard’s lighting changes with the time of day. In Nereth, *Under the Pale Moon* accompanies your travels, and Eldermere’s music changes after its story resolves.
+
+### Battle backgrounds
+
+| Aboard ship | On land |
+| :---: | :---: |
+| <img src="games/tbs/src/graphics/battle_bg/nereth_deck.png" alt="Ship deck on the Sunless Sea" width="360" /> | <img src="games/tbs/src/graphics/battle_bg/nereth_ground.png" alt="Nereth landscape under moonlight" width="360" /> |
+| **Shore** | **Trench** |
+| <img src="games/tbs/src/graphics/battle_bg/nereth_shore.png" alt="Shoreline in Nereth" width="360" /> | <img src="games/tbs/src/graphics/battle_bg/nereth_trench.png" alt="Trench in Nereth" width="360" /> |
+
+*Background artwork from the game, shown without combatants or menus.*
 
 ## Gameplay gallery
 
