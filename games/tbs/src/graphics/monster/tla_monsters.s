@@ -130,11 +130,11 @@ Monster_AchlysSprites:
 	.incbin "games/tbs/src/graphics/monster/achlys.frames.lz"
 
 	.balign 4, 0
-	.global Monster_AzukiSprites
-Monster_AzukiSprites:
-	.incbin "games/tbs/src/graphics/monster/azuki.frames.lz"
+	.global Monster_LetheSprites
+Monster_LetheSprites:
+	.incbin "games/tbs/src/graphics/monster/lethe.frames.lz"
 
 	.balign 4, 0
-	.global Monster_RheaSprites
-Monster_RheaSprites:
-	.incbin "games/tbs/src/graphics/monster/rhea.frames.lz"
+	.global Monster_NemesisSprites
+Monster_NemesisSprites:
+	.incbin "games/tbs/src/graphics/monster/nemesis.frames.lz"

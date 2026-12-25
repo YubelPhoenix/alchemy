@@ -1224,18 +1224,18 @@ static s32 BossAI_MothChooseTarget(struct Unit *moth, struct AbilityDefinition *
 /// Vaelen's guard (Ashfall, 25 December 2026). Each has her own work, so that who is dealt with first matters:
 ///  - Achlys gives the orders. She calls one of the party a traitor (the strongest who isn't accused yet), and until she names another
 ///    the whole guard goes after that one.
-///  - Azuki goes for whoever is nearest to falling, and lames whoever is quickest.
-///  - Rhea swears the others on, and strikes heaviest; hurt, she takes it out of the party.
+///  - Lethe goes for whoever is nearest to falling, and lames whoever is quickest.
+///  - Nemesis swears the others on, and strikes heaviest; hurt, she takes it out of the party.
 /// When one of them has fallen, those who are left act twice a round.
 /// Slots as in enemies.c, rows 217 to 219.
 enum GuardSlot { GUARD_ATTACK = 4, ACHLYS_RANKS = 0, ACHLYS_TREASON, ACHLYS_CULL, ACHLYS_FEET,
-                 AZUKI_TWIN = 0, AZUKI_WHEEL, AZUKI_HAMSTRING,
-                 RHEA_OATH = 0, RHEA_PRICE, RHEA_TIDE, RHEA_RITES };
+                 LETHE_TWIN = 0, LETHE_WHEEL, LETHE_HAMSTRING,
+                 NEMESIS_OATH = 0, NEMESIS_PRICE, NEMESIS_TIDE, NEMESIS_RITES };
 /// Rounds before a move comes again, two bits to each of the first four slots.
 #define GUARD_WAIT_SHIFT(slot) (4 + (slot) * 2)
 #define GUARD_WAIT_BITS (0xffu << 4)
 STATIC_ASSERT((GUARD_WAIT_BITS & (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
-#define IS_GUARD_ID(id) ((id) >= ENEMY_ID_FIRST + ENEMY_ROW_ACHLYS && (id) <= ENEMY_ID_FIRST + ENEMY_ROW_RHEA)
+#define IS_GUARD_ID(id) ((id) >= ENEMY_ID_FIRST + ENEMY_ROW_ACHLYS && (id) <= ENEMY_ID_FIRST + ENEMY_ROW_NEMESIS)
 /// By guard and slot: the wait after using it.
 static const u8 sGuardWait[3][4] = {{3, 3, 1, 3}, {1, 2, 2, 0}, {3, 2, 2, 2}};
 
@@ -1268,7 +1268,7 @@ static s32 BossAI_GuardSide(s32 *hurt, s32 *plain, s32 raised) {
 static void BossAI_GuardBeginRound(void) {
   s32 row, slot, hurt, plain;
 
-  for (row = ENEMY_ROW_ACHLYS; row <= ENEMY_ROW_RHEA; row++) {
+  for (row = ENEMY_ROW_ACHLYS; row <= ENEMY_ROW_NEMESIS; row++) {
     struct Unit *unit = BossAI_FindRow(row);
 
     if (unit == 0 || unit->hp <= 0)
@@ -1284,7 +1284,7 @@ static void BossAI_GuardBeginRound(void) {
 static void BossAI_GuardNoteTurn(struct Unit *unit, struct BattleAction *request) {
   s32 slot = BossAI_RequestSlot(unit, request);
 
-  if (slot >= 0 && slot < 4 && !(unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AZUKI && slot == 3)) {
+  if (slot >= 0 && slot < 4 && !(unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LETHE && slot == 3)) {
     unit->aiActionIndex &= ~(3u << GUARD_WAIT_SHIFT(slot));
     unit->aiActionIndex |= (u32)sGuardWait[unit->id - ENEMY_ID_FIRST - ENEMY_ROW_ACHLYS][slot] << GUARD_WAIT_SHIFT(slot);
     if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_ACHLYS && slot == ACHLYS_TREASON)
@@ -1309,26 +1309,26 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
       return ACHLYS_RANKS;
     return GUARD_READY(ACHLYS_CULL) ? ACHLYS_CULL : GUARD_ATTACK;
   }
-  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AZUKI) {
-    if (GUARD_READY(AZUKI_HAMSTRING) && roll < 90)
-      return AZUKI_HAMSTRING;
-    if (GUARD_READY(AZUKI_WHEEL) && roll < 170)
-      return AZUKI_WHEEL;
-    return GUARD_READY(AZUKI_TWIN) && roll2 < 220 ? AZUKI_TWIN : GUARD_ATTACK;
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LETHE) {
+    if (GUARD_READY(LETHE_HAMSTRING) && roll < 90)
+      return LETHE_HAMSTRING;
+    if (GUARD_READY(LETHE_WHEEL) && roll < 170)
+      return LETHE_WHEEL;
+    return GUARD_READY(LETHE_TWIN) && roll2 < 220 ? LETHE_TWIN : GUARD_ATTACK;
   }
   BossAI_GuardSide(&hurt, &plain, 2);
-  if (unit->hp * 100 < unit->hpMax * 60 && GUARD_READY(RHEA_PRICE) && roll < 150)
-    return RHEA_PRICE;
-  if (plain && GUARD_READY(RHEA_OATH) && roll < 140)
-    return RHEA_OATH;
-  if (GUARD_READY(RHEA_RITES) && roll2 < (unit->hp * 2 < unit->hpMax ? 170 : 100))
-    return RHEA_RITES;
-  return GUARD_READY(RHEA_TIDE) && roll2 < 215 ? RHEA_TIDE : GUARD_ATTACK;
+  if (unit->hp * 100 < unit->hpMax * 60 && GUARD_READY(NEMESIS_PRICE) && roll < 150)
+    return NEMESIS_PRICE;
+  if (plain && GUARD_READY(NEMESIS_OATH) && roll < 140)
+    return NEMESIS_OATH;
+  if (GUARD_READY(NEMESIS_RITES) && roll2 < (unit->hp * 2 < unit->hpMax ? 170 : 100))
+    return NEMESIS_RITES;
+  return GUARD_READY(NEMESIS_TIDE) && roll2 < 215 ? NEMESIS_TIDE : GUARD_ATTACK;
 #undef GUARD_READY
 }
 
 /// Whom a guard goes after: the one Achlys has accused, while she stands. Achlys accuses the strongest who isn't accused already. With nobody
-/// accused, Azuki takes the one with the least left, and for Hamstring the quickest. Three times in four; whoever is guarding is left alone.
+/// accused, Lethe takes the one with the least left, and for Hamstring the quickest. Three times in four; whoever is guarding is left alone.
 static s32 BossAI_GuardChooseTarget(struct Unit *user, struct AbilityDefinition *action, const s32 *unitIds, const s32 *targetPositions, s32 count) {
   struct Unit *achlys = BossAI_FindRow(ENEMY_ROW_ACHLYS);
   s32 i, best = BOSS_AIM_STOCK, bestScore = -1, accused = -1;
@@ -1344,7 +1344,7 @@ static s32 BossAI_GuardChooseTarget(struct Unit *user, struct AbilityDefinition 
     for (i = 0; i < count; i++)
       if ((targetPositions[i] & 7) == accused && Unit_GetFar(unitIds[i])->hp > 0)
         return i;
-  if (!accusing && user->id != ENEMY_ID_FIRST + ENEMY_ROW_AZUKI)
+  if (!accusing && user->id != ENEMY_ID_FIRST + ENEMY_ROW_LETHE)
     return BOSS_AIM_STOCK;
   for (i = 0; i < count; i++) {
     struct Unit *member = Unit_GetFar(unitIds[i]);

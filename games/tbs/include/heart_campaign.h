@@ -151,13 +151,13 @@
 #define FORMATION_NERETH_SOOT_MOTH_DEATHS 455
 /* Vaelen's guard. Complete, but no scene calls them yet. Each fights twice at least: docs/nereth-places-and-story.md. */
 #define ENEMY_ROW_ACHLYS 217
-#define ENEMY_ROW_AZUKI 218
-#define ENEMY_ROW_RHEA 219
-/* In order: she hunts the party in Namaris's violet forest; the town Rhea has emptied; the cathedral; the last dungeon; the last battle. */
-#define FORMATION_AZUKI 456
-#define FORMATION_RHEA 457
-#define FORMATION_AZUKI_RHEA 458
-#define FORMATION_RHEA_ACHLYS 459
+#define ENEMY_ROW_LETHE 218
+#define ENEMY_ROW_NEMESIS 219
+/* In order: she hunts the party in Namaris's violet forest; the town Nemesis has emptied; the cathedral; the last dungeon; the last battle. */
+#define FORMATION_LETHE 456
+#define FORMATION_NEMESIS 457
+#define FORMATION_LETHE_NEMESIS 458
+#define FORMATION_NEMESIS_ACHLYS 459
 #define FORMATION_VAELEN_ACHLYS 460
-#define ENEMY_ROW_LAST ENEMY_ROW_RHEA
+#define ENEMY_ROW_LAST ENEMY_ROW_NEMESIS
 #endif

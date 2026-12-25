@@ -4243,7 +4243,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 2200,
         .experience = 2600,
     },
-    // Row 218: Azuki, of Vaelen's guard. She goes for whoever is nearest to falling (boss_ai.c).
+    // Row 218: Lethe, of Vaelen's guard. She goes for whoever is nearest to falling (boss_ai.c).
     {
         .name = "              ",
         .level = 37,
@@ -4255,12 +4255,12 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .abilities = {ABILITY_AZUKI_TWIN_CUT, ABILITY_AZUKI_RED_WHEEL, ABILITY_AZUKI_HAMSTRING, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_LETHE_TWIN_CUT, ABILITY_LETHE_RED_WHEEL, ABILITY_LETHE_HAMSTRING, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2200,
         .experience = 2600,
     },
-    // Row 219: Rhea, of Vaelen's guard. The heaviest hand of the three; hurt, she drinks (boss_ai.c).
+    // Row 219: Nemesis, of Vaelen's guard. The heaviest hand of the three; hurt, she drinks (boss_ai.c).
     {
         .name = "              ",
         .level = 37,
@@ -4272,7 +4272,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .abilities = {ABILITY_RHEA_BLACK_OATH, ABILITY_RHEA_BLOOD_PRICE, ABILITY_RHEA_DARK_TIDE, ABILITY_RHEA_LAST_RITES, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_NEMESIS_BLACK_OATH, ABILITY_NEMESIS_BLOOD_PRICE, ABILITY_NEMESIS_DARK_TIDE, ABILITY_NEMESIS_LAST_RITES, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2200,
         .experience = 2600,

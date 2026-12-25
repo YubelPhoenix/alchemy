@@ -1962,25 +1962,25 @@ const struct Formation gFormations[] = {
         .minimumCounts = {2, 1},
         .maximumCounts = {2, 2},
     },
-    [FORMATION_AZUKI] = {
-        .memberIds = {ENEMY_ROW_AZUKI},
+    [FORMATION_LETHE] = {
+        .memberIds = {ENEMY_ROW_LETHE},
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
-    [FORMATION_RHEA] = {
-        .memberIds = {ENEMY_ROW_RHEA},
+    [FORMATION_NEMESIS] = {
+        .memberIds = {ENEMY_ROW_NEMESIS},
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
-    [FORMATION_AZUKI_RHEA] = {
+    [FORMATION_LETHE_NEMESIS] = {
         .layout = 2, // as written, not shuffled: the first stands in the middle
-        .memberIds = {ENEMY_ROW_RHEA, ENEMY_ROW_AZUKI},
+        .memberIds = {ENEMY_ROW_NEMESIS, ENEMY_ROW_LETHE},
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
-    [FORMATION_RHEA_ACHLYS] = {
+    [FORMATION_NEMESIS_ACHLYS] = {
         .layout = 2, // as written, not shuffled: the first stands in the middle
-        .memberIds = {ENEMY_ROW_RHEA, ENEMY_ROW_ACHLYS},
+        .memberIds = {ENEMY_ROW_NEMESIS, ENEMY_ROW_ACHLYS},
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },

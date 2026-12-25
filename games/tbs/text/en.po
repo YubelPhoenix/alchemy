@@ -79746,13 +79746,13 @@ msgctxt "MsgEnemyAchlys"
 msgid "15567"
 msgstr "Achlys"
 
-msgctxt "MsgEnemyAzuki"
+msgctxt "MsgEnemyLethe"
 msgid "15568"
-msgstr "Azuki"
+msgstr "Lethe"
 
-msgctxt "MsgEnemyRhea"
+msgctxt "MsgEnemyNemesis"
 msgid "15569"
-msgstr "Rhea"
+msgstr "Nemesis"
 
 msgctxt "MsgGuardCloseRanks"
 msgid "15570"

@@ -1,7 +1,7 @@
-"""Azuki, of Vaelen's guard: the author's own sprites (battleforge/art/azuki, 25 December 2026) on the battle palette. Four pictures: standing, cast, hurt, the end of the attack; "azuki doesnt have a back pose nor a leap",
-so those are put together here from his pieces. She was 47 dots tall beside Achlys's 54: her legs are six rows longer, nothing else of her is changed, and her twin blade always moves as one piece.   azuki.py SHEET.png"""
+"""Lethe, of Vaelen's guard: the author's own sprites (battleforge/art/lethe, 25 December 2026) on the battle palette. Four pictures: standing, cast, hurt, the end of the attack; "lethe doesnt have a back pose nor a leap",
+so those are put together here from his pieces. She was 47 dots tall beside Achlys's 54: her legs are six rows longer, nothing else of her is changed, and her twin blade always moves as one piece.   lethe.py SHEET.png"""
 import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes import *; import achlys as LE
-ART=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art/azuki/'); P=LE.P
+ART=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art/lethe/'); P=LE.P
 # matched by hand where the nearest colour is of another family (her hair's shade would go pink, her skin's shade grey)
 TABLE={(0xa0,0x80,0x60):52,(0x70,0x58,0x40):45,(0x3e,0x38,0x38):13,(0x78,0x28,0x28):39}
 HAIR=(52,59,102,144,15)

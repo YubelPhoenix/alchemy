@@ -905,8 +905,8 @@ Resource_DirectoryTable:
 	resource WorldMapTilesLowerC, WorldMap_TilesLowerC
 	resource WorldMapTilesLowerD, WorldMap_TilesLowerD
 	resource AchlysSprites, Monster_AchlysSprites
-	resource AzukiSprites, Monster_AzukiSprites
-	resource RheaSprites, Monster_RheaSprites
+	resource LetheSprites, Monster_LetheSprites
+	resource NemesisSprites, Monster_NemesisSprites
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

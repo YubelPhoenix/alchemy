@@ -4877,7 +4877,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = ABILITY_RANGE_ALL,
         .power = 260,
     },
-    // Twin Cut. Azuki: one blade, and often the other.
+    // Twin Cut. Lethe: one blade, and often the other.
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
@@ -4886,7 +4886,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 13,
     },
-    // Red Wheel. Azuki: both blades round.
+    // Red Wheel. Lethe: both blades round.
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
@@ -4894,7 +4894,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 3,
         .power = 240,
     },
-    // Hamstring. Azuki: whoever is quickest is so no longer.
+    // Hamstring. Lethe: whoever is quickest is so no longer.
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
@@ -4903,7 +4903,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 12,
     },
-    // Black Oath. Rhea: her side hits harder.
+    // Black Oath. Nemesis: her side hits harder.
     {
         .targetMode = ABILITY_TARGET_ALLIES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
@@ -4911,7 +4911,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_ATTACK_UP,
         .range = ABILITY_RANGE_ALL,
     },
-    // Blood Price. Rhea: takes back what she lost.
+    // Blood Price. Nemesis: takes back what she lost.
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
@@ -4920,7 +4920,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 260,
     },
-    // Dark Tide. Rhea: over everyone.
+    // Dark Tide. Nemesis: over everyone.
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
@@ -4929,7 +4929,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 5,
         .power = 230,
     },
-    // Last Rites. Rhea: her heaviest, on one.
+    // Last Rites. Nemesis: her heaviest, on one.
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,

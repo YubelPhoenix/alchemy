@@ -1350,14 +1350,14 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 5,
         .defeatSound = 4,
     },
-    // Enemy id 226: Azuki, of Vaelen's guard (creatures/azuki.py, who leaps).
+    // Enemy id 226: Lethe, of Vaelen's guard (creatures/lethe.py, who leaps).
     {
         .animation = 650,
         .attackAnim = 5,
         .attackHop = 6,
         .defeatSound = 4,
     },
-    // Enemy id 227: Rhea, of Vaelen's guard (creatures/last_guard.py).
+    // Enemy id 227: Nemesis, of Vaelen's guard (creatures/nemesis.py).
     {
         .animation = 651,
         .attackAnim = 5,

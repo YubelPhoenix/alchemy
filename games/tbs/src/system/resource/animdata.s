@@ -99,6 +99,6 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_LampMothSprites, 647
 	.2byte ResourceId_SootMothSprites, 648
 	.2byte ResourceId_AchlysSprites, 649
-	.2byte ResourceId_AzukiSprites, 650
-	.2byte ResourceId_RheaSprites, 651
+	.2byte ResourceId_LetheSprites, 650
+	.2byte ResourceId_NemesisSprites, 651
 	.2byte 0, 0

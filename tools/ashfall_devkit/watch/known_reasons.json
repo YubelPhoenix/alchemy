@@ -84,10 +84,10 @@
   "accepted": [
    {
     "date": "2026-12-25",
-    "why": "Azuki's twin blade reaches down beside her boots, so its tip is counted as a foot; her boots stay where they are",
+    "why": "Lethe's twin blade reaches down beside her boots, so its tip is counted as a foot; her boots stay where they are",
     "items": [
-     "jumps   azuki: from the front, the feet move 14 across and 0 up or down",
-     "jumps   azuki: from the back, the feet move 14 across and 0 up or down"
+     "jumps   lethe: from the front, the feet move 14 across and 0 up or down",
+     "jumps   lethe: from the back, the feet move 14 across and 0 up or down"
     ]
    }
   ],
