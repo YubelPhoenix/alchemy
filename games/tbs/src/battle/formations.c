@@ -1962,9 +1962,19 @@ const struct Formation gFormations[] = {
         .minimumCounts = {2, 1},
         .maximumCounts = {2, 2},
     },
-    [FORMATION_LEDA_AZUKI] = {
+    [FORMATION_AZUKI] = {
+        .memberIds = {ENEMY_ROW_AZUKI},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    [FORMATION_RHEA] = {
+        .memberIds = {ENEMY_ROW_RHEA},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    [FORMATION_AZUKI_RHEA] = {
         .layout = 2, // as written, not shuffled: the first stands in the middle
-        .memberIds = {ENEMY_ROW_LEDA, ENEMY_ROW_AZUKI},
+        .memberIds = {ENEMY_ROW_RHEA, ENEMY_ROW_AZUKI},
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
@@ -1974,11 +1984,11 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
-    [FORMATION_VAELENS_GUARD] = {
+    [FORMATION_VAELEN_LEDA] = {
         .layout = 2, // as written, not shuffled: the first stands in the middle
-        .memberIds = {ENEMY_ROW_RHEA, ENEMY_ROW_LEDA, ENEMY_ROW_AZUKI},
-        .minimumCounts = {1, 1, 1},
-        .maximumCounts = {1, 1, 1},
+        .memberIds = {ENEMY_ROW_VAELEN, ENEMY_ROW_LEDA},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 1},
     },
 };
 

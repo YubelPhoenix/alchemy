@@ -1,6 +1,7 @@
 """Archon Vaelen, the final enemy of Nereth: a woman in white and gold with a sword of light (the author, 23 December).
 Made as the steward was (steward.py: the Siren's figure, human, with her own sword attack), then set apart from her: her hair is long and
-loose where the steward wears a robe, her gown reaches the ground, she wears a crown of rays, and her blade is lit."""
+loose where the steward wears a robe, her gown reaches the ground, she wears a crown of rays, and her blade is lit.
+In the game her front frames stand one dot further right than here: at nine tenths, Menardi's size, the engine skips every tenth column, and it had been the middle ray and the light in her eye."""
 import sys; sys.path.insert(0,__import__('os').path.dirname(__file__)); import steward as T; from steward import *
 SUN=[(112,72,24),(200,144,56),(248,216,128),(255,252,224)]; IVORY=[(88,72,112),(168,152,184),(232,224,232),(255,255,255)]; GOLD=[(88,48,16),(176,112,32),(240,192,72),(255,248,184)]
 LIGHT=[(200,128,40),(248,200,96),(255,244,176),(255,255,255)]

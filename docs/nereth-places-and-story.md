@@ -592,5 +592,9 @@ Leda: "You knew?" Rhea: "You didn't ask."
 - **Azuki, the finder.** Goes ahead of the others as somebody in trouble, and learns who helps strangers. Met in Zealandia: Shoal-Market hides her with a family. After the Lockworks their house is empty and the table still laid; a notice of
   Leda's is on the door. Met as herself only in Namaris.
 - **Rhea, the last to come.** Empties the towns that can't pay. In Namaris the party comes to one she has been to. The child she sent on has reached Duskwatch and will not say a word until somebody asks the right thing.
-- **Order of the fights (changed: three guards, not four).** Namaris: Azuki and Rhea; Azuki falls, asks for help, Rhea finishes her and walks away. The last dungeon: Rhea, with Leda; there Leda learns that the names were made up. The last
-  battle: Leda alone beside Vaelen.
+- **Their battles (the author: "make sure these new guards have battles too").** Three guards, not four; each fights twice at least. Groups 456 to 460, in this order, each harder than the last:
+  1. Namaris, the violet forest: **Azuki alone**, who hunts the party for sport. She gets away.
+  2. Namaris, the town she has emptied: **Rhea alone**. She leaves when she has had enough of it.
+  3. Namaris, the cathedral: **Azuki and Rhea**. Azuki falls, asks for help, and Rhea finishes her and walks away.
+  4. The last dungeon: **Rhea and Leda**. Leda learns that the names were made up. Rhea falls here.
+  5. The last battle: **Vaelen and Leda**.
