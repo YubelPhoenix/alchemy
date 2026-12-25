@@ -576,3 +576,8 @@ In battle (mine, from that): Close Ranks, Treason (one of the party is accused, 
 Her words are to be ours alone, in the plain voice; another game has a knight of this name and temper, so nothing of that one's lines, titles or story.
 In the game's tables since 25 December (rows 217 to 219, animations 649 to 651, formations 456 to 458); no scene calls them yet. Azuki: Twin Cut, Red Wheel, Hamstring; she hunts whoever is nearest to falling. Rhea: Black Oath,
 Blood Price, Dark Tide, Last Rites; the heaviest hand. When one of the three falls, the others act twice a round. All face as Golden Sun's enemies do (`guard_sheets.py`; "make sure they arent back words").
+
+**Azuki and Rhea: DRAFT, not yet approved** (the author, 25 December: "azuki and rhea should be worse than leda", "in regards to personality"). Leda needs a reason. Azuki does it because she likes it. Rhea needs nothing at all.
+Azuki: cheerful, friendly, easy to talk to; hurts people for fun and likes them to trust her first. Lets some go so that she can hunt them. She gives Leda the names of "traitors", and most of them she made up.
+Rhea: quiet, never angry, never sorry. Burned her own town, her family in it, to be let into the guard; Vaelen had not asked. She does not hate anyone. She does not see why it should matter.
+Between them: Leda killed innocent people on Azuki's word. When she is told, she decides that they must have been guilty of something. Rhea knew all along and did not think it worth mentioning.
