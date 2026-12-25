@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Four pieces the author asked for on 24 December 2026: "give ??? an evil sounding theme. give the vengeful wraith a theme, and ash jenna needs a new one. nereth overworld needs a better one."
 The earlier villains' battles were all poured into one mould (compose_nereth.onslaught); each of these has a pulse, a key and a shape of its own. Original music; the game's own instruments."""
+import compose_nereth as C
 from compose_nereth import (BAR, BASS, BELL, BRASS, CHOIR, DRUMS, FLUTE, HARP, KIT, OBOE, PIZZ, PLUCK, PULSE, STRINGS, TIMPANI, Song, line, near, pitch)
 W = {'r': 0, 'f': 7, 'o': 12, 'v': 10, 'q': 5, 'n': 1, 'x': 6, 't': 3, 'm': 11, 'b': -1}
 
@@ -165,6 +166,7 @@ def long_dark_road(slot=31):
 
 
 NEW = {'overworld': long_dark_road, 'mystery_battle': every_road, 'wraith_battle': nobody_left, 'ash_jenna_battle': watch_it_burn}
+C.PIECES.update(NEW)                                # approved by the author on 24 December 2026
 
 
 def check(s):

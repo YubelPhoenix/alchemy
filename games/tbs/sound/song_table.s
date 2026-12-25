@@ -40,7 +40,7 @@ gSongTable:
 	song sound_030, 1
 	song sound_031, 1
 	song sound_032, 1
-	song dummy_song_header, 0
+	song sound_033, 1
 	song dummy_song_header, 0
 	song sound_035, 1
 	song sound_036, 1

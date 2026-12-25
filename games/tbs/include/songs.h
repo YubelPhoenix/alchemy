@@ -66,7 +66,7 @@
 #define MUS_ASHFALL_HEART 13
 /// Ashfall: the first "???" battle theme (The Empyrean Requiem). Kept, not played: hers is 69 now.
 #define MUS_MYSTERY_REQUIEM 14
-/// Ashfall: "???" (It Has Already Happened), wherever she fights alone.
+/// Ashfall: "???" (Every Road Ends Here), wherever she fights alone.
 #define MUS_ASHFALL_MYSTERY 69
 /// The Majesty of Ruin - Aja's first battle theme. Kept, not played: hers is 68 now.
 #define MUS_AJA_MAJESTY 15
@@ -120,7 +120,7 @@
 /// Lighthouse's aerie once its first battle has begun
 /// (FLAG_AERIE_FIRST_BATTLE_BEGUN in venus_lighthouse_aerie.c).
 #define MUS_BABI 30
-/// Under the Pale Moon: Nereth's overworld (Golden Sun: Ashfall), tools/music/compose_nereth.py. 32 to 39 are kept for Nereth's other pieces.
+/// The Long Dark Road: Nereth's overworld (Golden Sun: Ashfall), tools/music/compose_dark.py. 32 to 39 are kept for Nereth's other pieces.
 #define MUS_NERETH_OVERWORLD 31
 /// Nereth's towns, by what is happening in them: waiting, in trouble, helped, and the divided capital (AshfallWorlds_Music).
 #define MUS_NERETH_LAMP 32
@@ -137,6 +137,7 @@
 /// Weyard's own villains, in every fight they have (AshfallWorlds_VillainMusic).
 #define MUS_ASH_JENNA_BATTLE 57
 #define MUS_KEGARE_BATTLE 65
+#define MUS_WRAITH_BATTLE 33
 #define MUS_JEZERA_BATTLE 66
 /// Unused: nothing in ☀️ plays it; TRACKS_ALL names it among the songs of
 /// nine or more tracks.
