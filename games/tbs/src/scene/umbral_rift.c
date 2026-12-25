@@ -487,25 +487,25 @@ static void UmbralRift_ApplyFracturedBridge(const struct RiftStrip *s) {
     MapGrid_CopyMetatileCellsRect(s->x, s->y, s->width, 1, s->dx, s->dy);
 }
 
-// Each memory leaves a trail to the old court. Use intact local floor
-// cells outside the animated bridges. The inscription at (33,35) stays put.
+// Each memory leaves a trail to the old court. The pieces wait beside the map,
+// torn where they meet it (map_factory/rift_tear.py). The inscription at
+// (33,35) stays put.
 static const struct RiftStrip sValeCourtFloor[] = {
-  {10, 36, 4, 16, 36},
-  {10, 37, 6, 16, 37},
-  {10, 37, 6, 22, 37},
-  {10, 37, 5, 28, 37},
-  {12, 38, 3, 21, 38},
-  {12, 38, 2, 29, 38},
-  {12, 36, 2, 31, 36},
+  {88, 16, 5, 15, 36},
+  {88, 17, 18, 15, 37},
+  {88, 18, 1, 15, 38},
+  {94, 18, 3, 21, 38},
+  {102, 18, 2, 29, 38},
+  {104, 16, 2, 31, 36},
   {-1, 0, 0, 0, 0}
 };
 static const struct RiftStrip sKalayCourtFloor[] = {
-  {31, 12, 2, 35, 32},
-  {32, 12, 2, 34, 33},
-  {31, 12, 3, 34, 34},
-  {32, 12, 2, 34, 35},
-  {31, 12, 2, 33, 36},
-  {33, 12, 1, 33, 37},
+  {90, 20, 2, 35, 32},
+  {89, 21, 2, 34, 33},
+  {89, 22, 3, 34, 34},
+  {89, 23, 2, 34, 35},
+  {88, 24, 2, 33, 36},
+  {88, 25, 1, 33, 37},
   {-1, 0, 0, 0, 0}
 };
 

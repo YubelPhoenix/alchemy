@@ -17,7 +17,7 @@ def test_court_footprints():
     grid = mapfab.Source.get('fab_rift_fractured')
     terrain = core.Map(str(ROOT),'Field_FabRiftFractured')
     used = set()
-    for name,count in [('Vale',28),('Kalay',12)]:
+    for name,count in [('Vale',31),('Kalay',12)]:
         body = src.split('s'+name+'CourtFloor[] = {')[1].split('};')[0]
         changed = set()
         for row in re.findall(r'\{(\d+, .*?)\}',body):
@@ -28,7 +28,7 @@ def test_court_footprints():
                 old = grid.cell(0,dx,b)
                 assert old[1:] == floor[1:] == (0,0) and floor[0] != old[0]
                 assert all(grid.cell(l,dx,b)==(0,0,0) for l in (1,2))
-                assert 16<=dx<=36 and 32<=b<=38 and (dx,b) not in used
+                assert 15<=dx<=36 and 32<=b<=38 and (dx,b) not in used
                 used.add((dx,b))
                 changed.add((dx,b))
                 terrain.cells[b*128+dx] = floor
