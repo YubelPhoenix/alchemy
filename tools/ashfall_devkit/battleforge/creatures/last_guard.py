@@ -112,6 +112,34 @@ def paint(a,o,k,hair,hand,face,L):
         else: q=main,l*1.1+10
         o[y,x]=(18,12,31)[int(np.digitize(q[1],(95 if k%2 else 50,206 if k%2 else 150)))] if q[0]=='capered' else rc(*q)       # a dark true red, her hair the brighter one
     return o
+# "it seems rhea lacks width": without scythe and curls she was 21 dots across the shoulders, Leda 31. Her own cape, as it hangs behind her (the back view, turned round), shows on both sides of her from the front,
+# and she has shoulder plates. By frame: how far the cape lies to the left and to the right of where the turned back view has it; the two plates (their middle).
+WIDE={0:((-3,9),((22,28),(41,28))),1:((-3,3),((24,28),(44,28))),6:((-2,5),((41,32),(56,32))),7:((-3,3),((10,33),(28,31))),8:((-4,6),((21,34),(39,33))),9:((-3,3),((27,31),(45,31))),10:((-3,8),((22,28),(41,28))),11:((-3,3),((24,28),(43,28))),12:((-3,8),((21,27),(40,27))),13:((-3,3),((25,28),(44,28))),16:((0,0),((13,29),(31,26))),17:((0,0),((36,28),(52,29)))}
+for k_ in (2,4): WIDE[k_]=WIDE[0]; WIDE[k_+1]=WIDE[1]
+WIDE[14],WIDE[15]=WIDE[12],WIDE[13]
+PLATE=('....ooo','..ogggd','.ogLgdk','ogggddk','oddkkko','okoo...')      # a plate that slopes off the shoulder
+SHADE={'o':1,'k':217,'d':13,'g':219,'L':222,'S':130}
+def capes(k):
+    """the cape alone, of a back view"""
+    a=sp('menardi',k); b=body(k); S=np.array([p[1] for p in VV.PH]); m=(b>0)&np.isin(b,(18,12,31))&(S[a]<45); Y=np.mgrid[:64,:64][0]; m&=(Y>=F[k][0][0][3]+1)&(Y<56)
+    for x0,y0,x1,y1 in NOT_CAPE[k]: m[y0:y1+1,x0:x1+1]=False
+    return np.where(m,b,0)
+def broad(b,k):
+    (l,r_),plates=WIDE[k]; back=np.zeros_like(b)
+    if (l,r_)!=(0,0):
+        c=capes(k|1); c=c if k%2 else c[:,::-1]
+        for d in (l,r_): back=stack(back,np.roll(c,d,1))
+        back[:F[k|1][0][0][3]+4]=0
+        for y in range(64):                                       # closed between the two, in the shade
+            x=np.nonzero(back[y])[0]
+            if len(x): g=back[y,x[0]:x[-1]+1]; g[g==0]=18; back[y,x[0]]=back[y,x[-1]]=18
+    o=stack(back,b); hair=np.isin(b,(near((224,56,56)),near((248,112,112))))
+    for cx,cy in plates:
+        for y,row in enumerate(PLATE):
+            for x,c in enumerate(row if cx<np.mean([p[0] for p in plates]) else row[::-1]):
+                Y_,X_=cy-3+y,cx-3+x+(1 if cx<np.mean([p[0] for p in plates]) else -1)
+                if c!='.' and 0<=X_<64 and not hair[Y_,X_]: o[Y_,X_]=SHADE[c]
+    return o
 def pose(k):
     dark=dict(blade=[(0,0,0),(8,8,8),(24,24,24),(136,136,140)],gold2=[(24,24,28),(72,72,80),(136,136,148),(216,216,224)],leather=[(24,0,0),(72,0,0),(136,8,8),(184,24,24)])   # "having a dark sword would look cool on her": black steel with a pale edge, a red grip
     old={n:VV.R[n] for n in dark}; VV.R.update(dark); s=SW.sword(*F[k][4]); VV.R.update(old); b=body(k)
@@ -120,6 +148,7 @@ def pose(k):
     for x0,y0,x1,y1 in F[k][5]: h_[y0:y1+1,x0:x1+1]=True
     h_&=np.isin(b,(180,138,95,52)); g=np.zeros_like(b)
     for y,x in zip(*np.nonzero(h_)): g[y,x]={180:222,138:220,95:13,52:217}[int(b[y,x])]
+    if k in WIDE: b=broad(b,k)
     o=stack(s,b) if k%2 and k!=9 else stack(b,s); edge=np.zeros((64,64),bool)
     for j_,i_ in ((0,1),(0,-1),(1,0),(-1,0)): edge|=np.roll(h_,(j_,i_),(0,1))
     edge&=~h_&(b>0)&~np.isin(o,(12,18,31))&(s==0); o[edge]=1; o[h_]=g[h_]
