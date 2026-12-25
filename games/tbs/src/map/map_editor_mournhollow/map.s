@@ -1,17 +1,18 @@
 	.include "games/tbs/src/map/map.inc"
 	.section .rodata
 	.balign 4
+@ Our own empty village, from pieces of The Broken Seal: tools/ashfall_devkit/map_factory/mournhollow.py
 	.global Field_EditorMournhollow
 Field_EditorMournhollow:
-	map_header 0, 0, 76, 48, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 92, 84, 2, 1, 3, 1, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 80, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 80, 16, 16, 0, 0, 255, 255
+	map_layer 92, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 84, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorMournhollow, .LField_EditorMournhollow_METATILES
 	map_offset Field_EditorMournhollow, .LField_EditorMournhollow_SHAPES
 	map_offset Field_EditorMournhollow, .LField_EditorMournhollow_GRID
-	map_offset Field_EditorMournhollow, .LField_EditorMournhollow_ANIMATION
-	map_offset Field_EditorMournhollow, .LField_EditorMournhollow_BLEND
+	map_offset Field_EditorMournhollow
+	map_offset Field_EditorMournhollow
 	map_offset Field_EditorMournhollow, .LField_EditorMournhollow_MARKERS
 .LField_EditorMournhollow_METATILES:
 	.incbin "games/tbs/src/map/map_editor_mournhollow/metatiles.delta1.lz"
@@ -21,12 +22,6 @@ Field_EditorMournhollow:
 	.balign 4, 0
 .LField_EditorMournhollow_GRID:
 	.incbin "games/tbs/src/map/map_editor_mournhollow/map.grid.lz"
-	.balign 4, 0
-.LField_EditorMournhollow_ANIMATION:
-	.incbin "games/tbs/src/map/map_editor_mournhollow/tileset_anims.script.lz"
-	.balign 4, 0
-.LField_EditorMournhollow_BLEND:
-	.incbin "games/tbs/src/map/map_editor_mournhollow/blend.script.lz"
 	.balign 4, 0
 .LField_EditorMournhollow_MARKERS:
 	treasure_spots_end

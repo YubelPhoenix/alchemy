@@ -103,13 +103,13 @@ def view(h=112):
         out[y, x] = face[y - centre[1] + MOON // 2, x - centre[0] + MOON // 2] * cover + out[y, x] * (1 - cover)
     hills = shore - 5 - 5 * np.sin(cols / 23.0 + 1) - 3 * np.sin(cols / 9.0) * (cols % 97 > 30)
     out[(rows > hills) & (rows < shore)] = (38, 26, 66)
-    deep = np.clip((rows - shore) / (h - shore), 0, 1)
-    glint = np.random.default_rng(7).random((h, 256))
-    glint = np.repeat(glint[:, ::6], 6, 1)[:, :256]                # short level strokes, longer and rarer to the sides
-    glint = np.pad(glint, ((0, 0), (0, max(0, 256 - glint.shape[1]))), mode='edge')
-    road = np.clip(1.15 - abs(cols - centre[0]) / (9 + 30 * deep), 0, 1) * (rows % 2 == 0) * (glint > .3)
-    ripple = 9 * (np.sin(rows * 1.6 + np.sin(cols * .11) * 3) > .3)
-    sea = np.stack([62 + 14 * deep + ripple + 96 * road, 32 + 6 * deep + ripple + 74 * road, 124 - 18 * deep + ripple + 82 * road], -1)
+    # the sea is the Lost Age's own water in Nereth's violet; the moon lies on it only where a wave stands up to catch it
+    import deepberth as D
+    a = D.art(91, (4, 0, 8, 4), (2,))[..., :3].astype(float) @ (.3, .59, .11); a = (a - a.min()) / max(1, np.ptp(a)); wave = np.tile(a, (h // a.shape[0] + 2, 256 // a.shape[1] + 1))[:h, :256]
+    deep = np.clip((rows - shore) / max(1, h - shore), 0, 1); sea = np.stack([44 + 18 * deep + 30 * wave, 26 + 8 * deep + 20 * wave, 96 + 10 * deep + 40 * wave], -1)
+    n = np.random.default_rng(7); drift = np.cumsum(n.normal(0, .8, h)); drift -= np.linspace(drift[0], drift[-1], h); half = 11 + 17 * deep + 2.5 * np.sin(rows * .9)
+    near = np.clip(1 - np.abs(cols - centre[0] - drift[:, None]) / half, 0, 1); lit = near * (.35 + wave) * (1 - .35 * deep)
+    sea += np.clip(lit * 1.75 - .22, 0, 1)[..., None] * (128, 108, 116)
     out[rows >= shore] = sea[rows >= shore]
     return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
 

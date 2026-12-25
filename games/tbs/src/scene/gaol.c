@@ -574,8 +574,6 @@ static const struct Trigger archiveTriggers[]={
 /* R463 save cells that remain walkable but are cut off from the town.
  * Match only the old footprint, not the surrounding occupied buildings. */
 static s32 Gaol_IsStrandedTownCell(s32 column, s32 row) {
-    if (GAOL_IS(Mournhollow))
-        return column == 1 && row == 13;
     if (!GAOL_IS(Veilrest))
         return 0;
     switch (column) {
@@ -902,7 +900,7 @@ static void MournhollowEastHomeTable(void) {
 static const struct SceneEntrance MournhollowEastHomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowEastHomeExits[]={SCENE_EXITS(MournhollowEastHome),SCENE_EXIT(1,Mournhollow,6),SCENE_EXITS_END};
 static const struct Trigger MournhollowEastHomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowEastHomeTable)},{TRIGGERS_END}};
-static const struct SceneEntrance MournhollowEntrances[]={{1,CONDITION_ALWAYS,232,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,88,32,168,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,248,32,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,408,0,296,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,408,32,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,552,32,184,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance MournhollowEntrances[]={{1,CONDITION_ALWAYS,360,0,648,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,168,0,376,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,328,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,504,0,504,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,552,0,168,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,664,0,376,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowExits[]={SCENE_EXITS(Mournhollow),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_MOURNHOLLOW),SCENE_EXIT(2,MournhollowRecords,1),SCENE_EXIT(3,MournhollowCottage,1),SCENE_EXIT(4,MournhollowHome,1),SCENE_EXIT(5,MournhollowProvisioner,1),SCENE_EXIT(6,MournhollowEastHome,1),SCENE_EXITS_END};
 /* The abandoned loading point hints at the provisioner's actual record. */
 static void MournhollowLoadingPoint(void) {
@@ -1322,7 +1320,7 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_EAST_SHORTCUT))GaolService_OpenEastShortcut();
  if(GAOL_IS(AqueductGallery)||GAOL_IS(AqueductRegulator))Aqueduct_Arrive();
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
- if(GAOL_IS(Mournhollow)) Gaol_SettleKeptPosition(PIXELS(232),PIXELS(344));
+ if(GAOL_IS(Mournhollow)) Gaol_SettleKeptPosition(PIXELS(360),PIXELS(648));
  if(GAOL_IS(ForsakenParish)) Gaol_SettleKeptPosition(PIXELS(216),PIXELS(584));
  if(GAOL_IS(ForsakenParish)&&gSaveBlock.entrance==2) STORY_CALL(Parish_OnArrival,(void))() STORY_CALL_END;
  if(GAOL_IS(Veilrest)) Gaol_SettleKeptPosition(PIXELS(264),PIXELS(456));

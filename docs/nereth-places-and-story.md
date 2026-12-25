@@ -122,6 +122,8 @@ Tunnel Ruins' first room; old saves stay safe.
 The light goes with the sun (the author, 23 December 2026): every flight is darker than the one above, from the ruins' own light down to the lamp the
 party carries, until the violet of the crystal is the only colour left. Coming back up it returns the same way.
 
+**Drawn anew, 24 December 2026** (`map_factory/stair_road.py`): one winding road, no brothers, no lantern. What follows is the first version.
+
 **Built, 23 December 2026** (`map_factory/endless_stair.py`, `scene/endless_stair.inc`): one place, ten ledges and ten stairs (five flights), from the crack to a balcony over Nereth's sea and moon. The background is darkened by how far down the party stands, so the light goes with every step; people stay lit, and the crystals, on a layer of their own, shine. On the way: the brothers' tally, Tobin's lamp burned dry, Tobin's arrow ("Aldo, I can hear water"), a tremor, and the first sight of the moon. A crystal at each end joins the two after the first walk.
 
 **`???` at the gate stays as written (the author, 23 December 2026).** More hints at Dark Dawn were tried and dropped: her scene (14123-14149) is established. Do not add to it.

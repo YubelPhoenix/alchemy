@@ -63,3 +63,27 @@ def test_no_two_themes_begin_alike():
     for n, f in C.PIECES.items():
         if n == 'eldermere_helped': continue                       # the same town, in better days
         for h in set(head(f())): assert h not in seen, (n, seen[h]); seen[h] = n
+
+
+def test_nobody_who_vanishes_leaves_a_shadow():
+    """"when you beat her her shadow stays there when she teleports away" (24 December 2026): a sprite drawn hidden keeps its shadow, so ours are put off the map or lose it, in the same breath."""
+    import re
+    root = Path(__file__).resolve().parents[2] / 'games/tbs/src'; bad = []
+    for name in ('scene/venus_lighthouse.c', 'scene/kalay.c', 'scene/umbral_rift.c', 'scene/threshold.inc', 'field/story_scenes.c'):
+        lines = (root / name).read_text().split('\n')
+        for n, line in enumerate(lines):
+            m = re.search(r'Actor_ConfigureSpriteColor(?:Far)?\((\w+), SPRITE_COLOR_HIDDEN\)', line)
+            if not m or 'WaitFrames' in lines[n + 1] or 'WaitFrames' in lines[n + 2] or m[1] in ('who', 'ACTOR_PARTY_LEADER'): continue      # a flicker, a helper whose callers move them, and the leader while a scene is carried in
+            if not re.search(r'(SetPosition|Story_Place|SetSpriteFlags|PositionWithTerrain)', '\n'.join(lines[n + 1:n + 5])): bad.append(f'{name}:{n + 1}')
+    assert not bad, bad
+
+
+def test_every_place_says_its_own_name():
+    """"major issue" (24 December 2026): thirteen places of ours opened a small broken box on the way in. A name's row counts from the first of the names, not from the first of all messages."""
+    import re
+    root = Path(__file__).resolve().parents[2] / 'games/tbs'; po = {int(b): (a, c) for a, b, c in re.findall(r'msgctxt "(\w+)"\nmsgid "(\d+)"\nmsgstr "(.*)"', (root / 'text/en.po').read_text())}
+    first = next(k for k, v in po.items() if v[0] == 'MsgDebugEntryName'); bad = []
+    for scene, n in re.findall(r'^\s*scene_name (\w+), -?\d+, (\d+)', (root / 'src/overworld/scene_rules.s').read_text(), re.M):
+        name = po.get(first + int(n), ('', ''))[1]
+        if not 2 < len(name) < 30 or '{' in name or '\\n' in name: bad.append((scene, n, name))
+    assert not bad, bad

@@ -75135,7 +75135,7 @@ msgstr "A stonecutter's lamp.\nIt's burned dry.{end_wait}"
 
 msgctxt "MsgStairArrow"
 msgid "14698"
-msgstr "There's an arrow scratched\nin the crystal, and some\nwords under it.{page_break}\"Aldo, I can hear water.\nI'm going down. Tobin.\"{end_wait}"
+msgstr "There's an arrow scratched\nin the crystal. It points\ndown.{end_wait}"
 
 msgctxt "MsgStairShakeGaret"
 msgid "14699"

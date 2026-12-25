@@ -220,15 +220,13 @@ void Tower_OnArrival(void) {
 
 /* ---- The Tunnel Ruins: the way to Nereth (author, 22 December 2026). It opens before the Fusion Dragon and closes with the story's own lock.
  * ??? waits at the wall once her fight outside Venus Lighthouse is over. No battle: she has seen how all four of them end, and this is the one road
- * she cannot see. Aldo falls out of it with a month's beard and a lamp still burning: an hour above is days below, so nobody abandons Sheba. ---- */
+ * she cannot see. An hour above is days below, so nobody abandons Sheba. Nobody else is in this scene (the author, 24 December 2026). ---- */
 #define E ACTOR_NERETH_EMPYROR
-#define D ACTOR_NERETH_ALDO
-#define T ACTOR_NERETH_TOBIN
 #define I ACTOR_PARTY_LEADER
 #define G ACTOR_GARET
 #define V ACTOR_IVAN
 #define M ACTOR_MIA
-enum { CRACK_SHUT = 1, CRACK_SPLITS, CRACK_OPEN, CRACK_LAMP, CRACK_X = 102, CRACK_Z = 256, ACTOR_VEYLAN_TOBIN = 13 };
+enum { CRACK_SHUT = 1, CRACK_SPLITS, CRACK_OPEN, CRACK_X = 102, CRACK_Z = 256 };
 static const struct StoryLine sDoorMeet[] = {{I, 0, MSGNO(MsgNerethDoorGaret)}, {E, 20, MSGNO(MsgNerethDoorThirty)}, {I, 0, MSGNO(MsgNerethDoorIsaacBehind)}, LINES_END};
 static const struct StoryLine sDoorFutures[] = {
     {E, 0, MSGNO(MsgNerethDoorNereth)}, {E, 0, MSGNO(MsgNerethDoorHours)}, {M, 0, MSGNO(MsgNerethDoorMiaWhy)}, {E, 20, MSGNO(MsgNerethDoorFutures)},
@@ -239,13 +237,6 @@ static const struct StoryLine sDoorGift[] = {{E, 30, MSGNO(MsgNerethDoorNever)},
 static const struct StoryLine sDoorYes[] = {{I, 0, MSGNO(MsgNerethDoorYes)}, {E, 0, MSGNO(MsgNerethDoorYesReply)}, LINES_END};
 static const struct StoryLine sDoorNo[] = {{I, 0, MSGNO(MsgNerethDoorNo)}, {E, 0, MSGNO(MsgNerethDoorNoReply)}, LINES_END};
 static const struct StoryLine sDoorAfter[] = {{G, 0, MSGNO(MsgNerethDoorGaretTrap)}, {M, 0, MSGNO(MsgNerethDoorMiaReason)}, LINES_END};
-static const struct StoryLine sAldoFalls[] = {{D, 0, MSGNO(MsgNerethAldoLamps)}, {G, 0, MSGNO(MsgNerethAldoGaret)}, {D, 0, MSGNO(MsgNerethAldoMorning)}, {M, 0, MSGNO(MsgNerethAldoMia)}, {D, 0, MSGNO(MsgNerethAldoTobin)}, LINES_END};
-static const struct StoryLine sAldoNo[] = {{I, 0, MSGNO(MsgNerethAldoNo)}, {D, 0, MSGNO(MsgNerethAldoNoReply)}, LINES_END};
-static const struct StoryLine sTobinFound[] = {
-    {ACTOR_VEYLAN_TOBIN, 0, MSGNO(MsgNerethTobinHum)}, {I, 0, MSGNO(MsgNerethTobinIsaac)}, {ACTOR_VEYLAN_TOBIN, 0, MSGNO(MsgNerethTobinAlive)},
-    {ACTOR_VEYLAN_TOBIN, 0, MSGNO(MsgNerethTobinHowLong)}, {M, 0, MSGNO(MsgNerethTobinMia)}, {ACTOR_VEYLAN_TOBIN, 30, MSGNO(MsgNerethTobinDay)}, LINES_END};
-static const struct StoryLine sTobinGo[] = {{I, 0, MSGNO(MsgNerethTobinGo)}, {ACTOR_VEYLAN_TOBIN, 0, MSGNO(MsgNerethTobinGoReply)}, LINES_END};
-static const struct StoryLine sTobinStay[] = {{I, 0, MSGNO(MsgNerethTobinStay)}, {ACTOR_VEYLAN_TOBIN, 20, MSGNO(MsgNerethTobinStayReply)}, LINES_END};
 static const struct StoryLine sBackMeet[] = {{E, 0, MSGNO(MsgNerethBackWent)}, {G, 0, MSGNO(MsgNerethBackGaret)}, {E, 0, MSGNO(MsgNerethBackBlank)}, {V, 0, MSGNO(MsgNerethBackIvan)}, {E, 0, MSGNO(MsgNerethBackQuiet)}, LINES_END};
 static const struct StoryLine sBackEnd[] = {{M, 0, MSGNO(MsgNerethBackMia)}, {E, 0, MSGNO(MsgNerethBackCurious)}, LINES_END};
 
@@ -267,15 +258,12 @@ static s32 Door_SheReturns(void) {
 static s32 Seal_DriverIsComing(void) {
   return !GameFlag_GetFar(FLAG_SEAL_DRIVER) && (GameFlag_GetFar(FLAG_GOMA_DRIVERS_FED) || GameFlag_GetFar(FLAG_GOMA_DRIVERS_FOUGHT));
 }
-static s32 Door_TobinIsHome(void) { return GameFlag_GetFar(FLAG_TOBIN_HOME); }
 void NerethDoor_Arrange(struct ActorTemplate *crack) {
-  s32 waits = Door_SheWaits(), aldo = waits || GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN), i;
+  s32 waits = Door_SheWaits(), known = waits || GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN), i;
   crack[ACTOR_NERETH_EMPYROR - ACTOR_NERETH_CRACK].condition = Story_Presence(waits || Door_SheReturns());
-  crack[ACTOR_NERETH_ALDO - ACTOR_NERETH_CRACK].condition = Story_Presence(aldo);
-  crack[ACTOR_NERETH_LAMP - ACTOR_NERETH_CRACK].condition = Story_Presence(aldo);
-  crack[ACTOR_NERETH_TOBIN - ACTOR_NERETH_CRACK].condition = Story_Presence(aldo && Door_TobinIsHome());
-  crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK].condition = Story_Presence(aldo && (Seal_DriverIsComing() || GameFlag_GetFar(FLAG_SEAL_DRIVER)));
-  for (i = 1; i <= 3; i++) crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK + i].condition = Story_Presence(aldo && Seal_DriverIsComing());
+  for (i = ACTOR_NERETH_EMPTY; i < ACTOR_SEAL_DRIVER; i++) crack[i - ACTOR_NERETH_CRACK].condition = Story_Presence(0);
+  crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK].condition = Story_Presence(known && (Seal_DriverIsComing() || GameFlag_GetFar(FLAG_SEAL_DRIVER)));
+  for (i = 1; i <= 3; i++) crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK + i].condition = Story_Presence(known && Seal_DriverIsComing());
 }
 static void Door_Animate(s32 who, s32 animation) {
   struct Actor *actor = Actor_GetByIdFar(who);
@@ -295,19 +283,15 @@ void NerethDoor_Enter(void) {
   s32 i;
   /* Coming back up is leaving the world below. */
   GameFlag_ClearFar(FLAG_LOWER_WORLD_PARTY_BELOW);
-  if (Door_TobinIsHome()) GameFlag_ClearFar(FLAG_TOBIN_IN_VEYLAN);
   if (Door_Open()) {
     Door_Animate(ACTOR_NERETH_CRACK, CRACK_OPEN);
     Door_Behaviour(6, 16, MB_NERETH_CRACK);
   }
-  Door_Animate(ACTOR_NERETH_LAMP, CRACK_LAMP);
   if (Seal_DriverIsComing()) Story_Place(ACTOR_SEAL_DRIVER, 8, 8);
   Door_IsScenery(ACTOR_NERETH_CRACK);
-  Door_IsScenery(ACTOR_NERETH_LAMP);
-  if (Actor_GetByIdFar(ACTOR_NERETH_LAMP) != NULL) Actor_GetByIdFar(ACTOR_NERETH_LAMP)->collisionFlags |= ACTOR_NOT_TARGETED; /* A talks to Aldo */
+  if (Actor_GetByIdFar(ACTOR_NERETH_CRACK) != NULL) Actor_SetSpritePriorityFar(ACTOR_NERETH_CRACK, 2); /* or the wall may be drawn over its top half */
   if (Actor_GetByIdFar(ACTOR_NERETH_EMPYROR) != NULL) Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_NORMAL);
   if (Door_SheWaits()) {
-    Story_Place(ACTOR_NERETH_ALDO, 8, 8);
     for (i = 7; i <= 8; i++) Door_Behaviour(i, 14, MB_NERETH_APPROACH);
     Door_Behaviour(5, 17, MB_NERETH_APPROACH);
   }
@@ -330,26 +314,6 @@ static void Door_Splits(void) {
   MapGrid_SetScreenShakeFar(0, 0, 0);
   Event_WaitFramesFar(40);
   Actor_SetAngleTowardFar(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, 0);
-}
-static void Door_AldoFalls(void) {
-  Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, ACTOR_NERETH_CRACK, 0);
-  Sound_PlaySongFar(SE_HEAVY_IMPACT);
-  MapGrid_SetScreenShakeFar(PIXELS(1), 0, Q16_ONE);
-  Event_WaitFramesFar(12);
-  MapGrid_SetScreenShakeFar(0, 0, 0);
-  Story_Place(ACTOR_NERETH_ALDO, 104, 264);
-  Event_WaitFramesFar(20);
-  Actor_SetAngleTowardFar(ACTOR_NERETH_ALDO, ACTOR_PARTY_LEADER, 0);
-  Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, ACTOR_NERETH_ALDO, 0);
-  Story_Play(sAldoFalls);
-  if (Story_Ask(ACTOR_NERETH_ALDO, MsgNerethAldoAsks)) Story_Speak(ACTOR_PARTY_LEADER, MsgNerethAldoYes, 0);
-  else Story_Play(sAldoNo);
-  Story_Speak(ACTOR_NERETH_ALDO, MsgNerethAldoHums, 0);
-  /* Up to his lamp, out of the way of the stair. */
-  Story_Walk(ACTOR_NERETH_ALDO, 136, 262);
-  Story_Walk(ACTOR_NERETH_ALDO, 136, 180);
-  Story_Walk(ACTOR_NERETH_ALDO, 88, 166);
-  Actor_ArmCallbackFar(ACTOR_NERETH_ALDO, FACING_SOUTH, 0);
 }
 static void Seal_DriverArrives(void); /* below, with the drivers */
 /* Walking down to the landing: she is there, facing the wall. */
@@ -379,9 +343,7 @@ void NerethDoor_Approach(void) {
   Story_Speak(ACTOR_IVAN, GameFlag_GetFar(FLAG_CRYSTAL_IMIL) || GameFlag_GetFar(FLAG_CRYSTAL_ALTIN) || GameFlag_GetFar(FLAG_CRYSTAL_TOLBI) ?
       MsgNerethDoorIvanStone : MsgNerethDoorIvanHum, 0);
   Story_Play(sDoorAfter);
-  Door_AldoFalls();
   GameFlag_SetFar(FLAG_NERETH_DOOR_SEEN);
-  GameFlag_SetFar(FLAG_TOBIN_IN_VEYLAN);
   GameFlag_SetFar(FLAG_LOWER_WORLD_DOOR_OPEN);
   Door_Behaviour(6, 16, MB_NERETH_CRACK);
   for (i = 7; i <= 8; i++) Door_Behaviour(i, 14, 0);
@@ -420,46 +382,6 @@ void NerethDoor_OnArrival(void) {
   Story_Play(sBackEnd);
   Door_SheLeaves();
   GameFlag_SetFar(FLAG_NERETH_RETURN_SEEN);
-  Event_EndFar();
-}
-void NerethDoor_TalkAldo(void) {
-  s32 home = Door_TobinIsHome();
-  Event_StartFar();
-  if (!GameFlag_GetFar(FLAG_TOBIN_FOUND)) {
-    Story_Speak(ACTOR_NERETH_ALDO, MsgNerethAldoWaits, 0);
-  } else if (GameFlag_GetFar(FLAG_STONECUTTER_DONE)) {
-    Story_Speak(ACTOR_NERETH_ALDO, home ? MsgNerethAldoHomeAfter : MsgNerethAldoAfter, 0);
-  } else {
-    Story_Speak(ACTOR_NERETH_ALDO, home ? MsgNerethAldoHome : MsgNerethAldoStayed, 0);
-    if (home) Story_Speak(ACTOR_NERETH_TOBIN, MsgNerethTobinHome, 0);
-    Story_Speak(ACTOR_NERETH_ALDO, MsgNerethAldoGift, 0);
-    if (PartyInventory_AddFar(ITEM_PSY_CRYSTAL) == -1) {
-      Story_Speak(ACTOR_NERETH_ALDO, MsgNerethAldoFull, 0);
-    } else {
-      GameFlag_SetFar(FLAG_STONECUTTER_DONE);
-      FieldMessage_ShowFar(MsgNerethAldoReceived, 1);
-    }
-  }
-  Event_EndFar();
-}
-void NerethDoor_TalkTobin(void) {
-  Event_StartFar();
-  Story_Speak(ACTOR_NERETH_TOBIN, MsgNerethTobinHomeAfter, 0);
-  Event_EndFar();
-}
-/* In Port Veylan, where the people followed the humming. */
-void NerethDoor_TalkTobinBelow(void) {
-  Event_StartFar();
-  if (GameFlag_GetFar(FLAG_TOBIN_FOUND)) {
-    Story_Speak(ACTOR_VEYLAN_TOBIN, Door_TobinIsHome() ? MsgNerethTobinGoAfter : MsgNerethTobinStayAfter, 0);
-  } else {
-    Story_Play(sTobinFound);
-    if (Story_Ask(ACTOR_VEYLAN_TOBIN, MsgNerethTobinAsks)) {
-      GameFlag_SetFar(FLAG_TOBIN_HOME);
-      Story_Play(sTobinGo);
-    } else Story_Play(sTobinStay);
-    GameFlag_SetFar(FLAG_TOBIN_FOUND);
-  }
   Event_EndFar();
 }
 

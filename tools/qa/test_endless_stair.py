@@ -13,7 +13,7 @@ def reach(a):
     return seen
 def test_one_walk_from_the_crack_to_the_shore():
     s = reach((12, 4)); assert (24, 60) in s and any(G[z][x][1] == 2 for x, z in s) and any(G[z][x][1] == 1 for x, z in s)
-    for mark in (60, 61, 62): # every scene lies right across the way
+    for mark in (61, 62): # every scene lies right across the way
         assert any(G[z][x][1] == mark for x, z in s)
 def test_the_ends_meet():
     assert 'SCENE_EXIT(TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD, EndlessStair, 1)' in (R/'src/scene/tunnel_ruins.c').read_text()
@@ -31,6 +31,6 @@ def test_it_only_gets_darker_until_the_view():
 def test_every_line_fits_and_is_used():
     t = re.findall(r'msgctxt "(MsgStair\w+)"\nmsgid "\d+"\nmsgstr "(.*)"', (R/'text/en.po').read_text()); assert len(t) == 15
     for n, m in t:
-        assert n == 'MsgStairName' or n in I, n
+        assert n in ('MsgStairName', 'MsgStairLamp', 'MsgStairLampGaret', 'MsgStairTally', 'MsgStairOldLamp', 'MsgStairArrow') or n in I, n      # the lantern nobody could see and what the two brothers left are gone
         for pg in re.sub(r'\{end\w*\}', '', m).replace('\\"', '"').split('{page_break}'):
             ls = pg.split('\\n'); assert len(ls) <= 3 and max(map(len, ls)) <= 27, n

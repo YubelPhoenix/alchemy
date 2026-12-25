@@ -2777,11 +2777,25 @@ const struct Trigger *VenusLighthouse_GetTriggers(void) {
   return gVenusLighthouseGroundFloorTriggers;
 }
 
+/// Has the party met "???" before, in the pair's early scene, the Rift or on
+/// the road?
+static s32 VenusLighthouse_KnowsHer(void) {
+  return GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+         GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
+         GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET);
+}
+
 /// The "???" commander's next message (with her own portrait).
 static void VenusLighthouse_MysterySays(void) {
-  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_NORMAL);
   Event_ShowMessageThenWait(ACTOR_VENUS_MYSTERY_LEADER, 0, 20);
-  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_NORMAL);
+}
+
+/// She is gone: unseen, off the map (or her shadow stays) and in nobody's way.
+static void VenusLighthouse_MysteryGone(void) {
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_VENUS_MYSTERY_LEADER, PIXELS(-64), PIXELS(-64));
+  Actor_GetById(ACTOR_VENUS_MYSTERY_LEADER)->collisionFlags = ACTOR_NOT_TARGETED;
+  MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), 0);
 }
 
 /// Isaac's next message.
@@ -2802,10 +2816,10 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
       GameFlag_Get(FLAG_LINK_BATTLE))
     return;
   Event_Start();
+  // Examined through her square rather than spoken to, she must be turned here.
+  Actor_FaceActor(ACTOR_VENUS_MYSTERY_LEADER, ACTOR_PARTY_LEADER, 8);
   // The pair's earlier meeting and the road contact do not require a Rift win.
-  recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
-      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
-      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET);
+  recognized = VenusLighthouse_KnowsHer();
   Event_SetMessageId(recognized ? MsgWeyardMysteryVenusReunion :
       MsgDarkMystery01);
   VenusLighthouse_IsaacAnswers();
@@ -2993,9 +3007,9 @@ static void VenusLighthouse_MysteryLeaderAftermath(void) {
     Event_End();
     return;
   }
-  if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
-      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
-      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET)) {
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VENUS_MYSTERY_LEADER, 0);
+  Actor_FaceActor(ACTOR_VENUS_MYSTERY_LEADER, ACTOR_PARTY_LEADER, 0);
+  if (VenusLighthouse_KnowsHer()) {
     Event_SetMessageId(MsgWeyardMysteryVenusAfterQuestion);
     VenusLighthouse_IsaacAnswers();
     VenusLighthouse_MysterySays();
@@ -3009,9 +3023,7 @@ static void VenusLighthouse_MysteryLeaderAftermath(void) {
   VenusLighthouse_IsaacAnswers();
   VenusLighthouse_MysterySays();
   VenusLighthouse_MysterySays();
-  if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
-      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
-      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET)) {
+  if (VenusLighthouse_KnowsHer()) {
     Event_SetMessageId(MsgWeyardMysteryVenusAfterOrders);
     VenusLighthouse_IsaacAnswers();
     Event_SetMessageId(MsgDarkMystery22);
@@ -3024,10 +3036,7 @@ static void VenusLighthouse_MysteryLeaderAftermath(void) {
   Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER,
                              SPRITE_COLOR_NORMAL | SPRITE_COLOR_BLINK);
   Event_WaitFrames(40);
-  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER,
-                             SPRITE_COLOR_HIDDEN);
-  Actor_GetById(ACTOR_VENUS_MYSTERY_LEADER)->collisionFlags = ACTOR_NOT_TARGETED;
-  MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), 0);
+  VenusLighthouse_MysteryGone();
   // The party responds once the commander has gone.
   Event_SetMessageId(MsgDarkMysteryGaretAfter);
   Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
@@ -3058,9 +3067,7 @@ static void VenusLighthouse_SetupMystery(void) {
     return;
   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
     GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
-    mystery->collisionFlags = ACTOR_NOT_TARGETED;
-    MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), 0);
-    Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_HIDDEN);
+    VenusLighthouse_MysteryGone();
     return;
   }
   // Re-anchor the normal NPC to actual exterior terrain, including old saves.

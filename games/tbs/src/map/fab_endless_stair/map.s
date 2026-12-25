@@ -1,17 +1,17 @@
 	.include "games/tbs/src/map/map.inc"
 	.section .rodata
 	.balign 4
-@ Our own place from Lost Age pieces: tools/ashfall_devkit/map_factory/endless_stair.py
+@ The way down, from Lost Age pieces: tools/ashfall_devkit/map_factory/stair_road.py
 	.global Field_FabEndlessStair
 Field_FabEndlessStair:
-	map_header 0, 0, 60, 124, 2, 1, 3, 1, 1, 2, 0, 0
+	map_header 0, 0, 60, 124, 3, 2, 1, 1, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 60, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 124, 16, 16, 0, 0, 255, 255
 	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_METATILES
 	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_SHAPES
 	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_GRID
-	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_ANIMATION
+	map_offset Field_FabEndlessStair
 	map_offset Field_FabEndlessStair
 	map_offset Field_FabEndlessStair, .LField_FabEndlessStair_MARKERS
 .LField_FabEndlessStair_METATILES:
@@ -22,9 +22,6 @@ Field_FabEndlessStair:
 	.balign 4, 0
 .LField_FabEndlessStair_GRID:
 	.incbin "games/tbs/src/map/fab_endless_stair/map.grid.lz"
-	.balign 4, 0
-.LField_FabEndlessStair_ANIMATION:
-	.incbin "games/tbs/src/map/map_037/tileset_anims.script.lz"
 	.balign 4, 0
 .LField_FabEndlessStair_MARKERS:
 	treasure_spots_end

@@ -106,7 +106,7 @@ int AshfallWorlds_VillainMusic(int formation, int music) {
 
 /* The music of Nereth's places, by what is happening in them; 0 for every other scene. */
 int AshfallWorlds_Music(int scene) {
-  if (scene == (s32)&SceneId_LowerWorld) return MUS_NERETH_OVERWORLD;
+  if (scene == (s32)&SceneId_LowerWorld) return MUS_NERETH_LAMP; /* the author, 24 December 2026 */
   if (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) || scene == (s32)&SceneId_HarbourMercy ||
       SCENES(Mirehaven, MirehavenRooms) || SCENES(DeepBerth, ShoalMarketRooms)) return MUS_NERETH_LAMP;
   if (SCENES(NorthroadEldermere, NorthroadEldermereIn06)) return GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY;

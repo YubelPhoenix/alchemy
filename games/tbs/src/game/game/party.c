@@ -122,21 +122,21 @@ static const u16 sNerethShare[][4] = {
     {95, 100, 95, 130},   // Little Death
     {120, 108, 112, 90}, // Soul Army
     {165, 116, 138, 70}, // Crown Armor
-    {800, 112, 106, 125}, // Veyra
+    {800, 112, 136, 125}, // Veyra
     {160, 112, 106, 95}, // Headsman
     {105, 102, 92, 125}, // Horn Raptor
     {108, 104, 98, 98}, // Wrecker
     {340, 106, 120, 84}, // Reefback
     {60, 94, 74, 92}, // Lamp Jelly
-    {620, 106, 104, 108}, // Corvus
+    {620, 106, 133, 108}, // Corvus
     {190, 104, 116, 92}, // Salt-Warden
-    {850, 112, 108, 122}, // Maelis
-    {1250, 118, 112, 118}, // Vaelen
-    {900, 114, 110, 72}, // Saltmaw
+    {850, 112, 138, 122}, // Maelis
+    {1250, 118, 143, 118}, // Vaelen
+    {900, 114, 141, 72}, // Saltmaw
     {95, 100, 112, 78}, // Salt Louse
-    {760, 110, 108, 104}, // Dresk
+    {760, 110, 138, 104}, // Dresk
     {170, 106, 116, 94}, // Drill-Keeper
-    {1150, 112, 104, 126}, // Lamp Moth
+    {1150, 112, 133, 126}, // Lamp Moth
     {90, 104, 84, 134}, // Soot Moth
     {1100, 98, 118, 94}, // the Sepulcher's Royal Sentinel
 };
@@ -162,7 +162,7 @@ static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
   value = (def + hp * 3 / 8) / count * share[1] / 100;
   if (value > unit->baseAttack)
     unit->baseAttack = value > 999 ? 999 : value;
-  value = atk * 9 / 20 / count * share[2] / 100;
+  value = atk * 3 / 10 / count * share[2] / 100;
   if (value > unit->baseDefense)
     unit->baseDefense = value > 999 ? 999 : value;
   value = agi * 4 / 5 / count * share[3] / 100;

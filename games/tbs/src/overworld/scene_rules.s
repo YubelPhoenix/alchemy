@@ -226,25 +226,25 @@ gArea_NameRules:
 	scene_name GaolArchive, -1, 9876
 	scene_name GaolServiceLower, -1, 9876
 	scene_name GaolDetention, -1, 9876
-	scene_name HarbourMercy, -1, 14029
-	scene_name EndlessStair, -1, 14693
-	scene_name Bleakwatch, -1, 14766
-	scene_name BleakwatchRooms, -1, 14766
-	scene_name Weighhouse, -1, 14811
-	scene_name Mirehaven, -1, 14860
-	scene_name MirehavenRooms, -1, 14860
-	scene_name SilentThreshold, -1, 14927
-	scene_name ThresholdStones, -1, 14927
+	scene_name HarbourMercy, -1, 11570
+	scene_name EndlessStair, -1, 12234
+	scene_name Bleakwatch, -1, 12307
+	scene_name BleakwatchRooms, -1, 12307
+	scene_name Weighhouse, -1, 12352
+	scene_name Mirehaven, -1, 12401
+	scene_name MirehavenRooms, -1, 12401
+	scene_name SilentThreshold, -1, 12468
+	scene_name ThresholdStones, -1, 12468
 	@ Under Bleakwatch's name, so that nothing on the screen says where the hall is.
-	scene_name LaidTable, -1, 14766
-	scene_name SaltVein, -1, 15105
-	scene_name DeepBerth, -1, 15209
-	scene_name DeepBerthRooms, -1, 15209
-	scene_name DeepBerthShip, -1, 15209
-	scene_name ShoalMarket, -1, 15275
-	scene_name ShoalMarketRooms, -1, 15275
-	scene_name Lockworks, -1, 15317
-	scene_name RiftScarTrench, -1, 15430
+	scene_name LaidTable, -1, 12307
+	scene_name SaltVein, -1, 12646
+	scene_name DeepBerth, -1, 12750
+	scene_name DeepBerthRooms, -1, 12750
+	scene_name DeepBerthShip, -1, 12750
+	scene_name ShoalMarket, -1, 12816
+	scene_name ShoalMarketRooms, -1, 12816
+	scene_name Lockworks, -1, 12858
+	scene_name RiftScarTrench, -1, 12971
 	scene_name NorthroadCaerVarethIn10, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877

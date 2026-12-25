@@ -287,10 +287,10 @@ def sink(low, high, ev):
 
 
 class Mixed:
-    n, colours = 'mix', []
+    n, colours, error = 'mix', [], 0.
 
 
-def tiles(low, high, rows=11, keep=1430):
+def tiles(low, high, rows=11, keep=1430, seed=5):
     """Both pictures as 8 by 8 tiles in so many palettes made for them, the rarest tiles giving way to near ones if there are too many."""
     from scipy.cluster.vq import kmeans2
     cut = lambda a: a.reshape(H * 2, 8, W * 2, 8, 4).swapaxes(1, 2).reshape(-1, 8, 8, 4)
@@ -299,7 +299,7 @@ def tiles(low, high, rows=11, keep=1430):
         return min((q.tobytes(), i) for i, q in enumerate((t, t[:, ::-1], t[::-1], t[::-1, ::-1])))[0]
     names = [least(t) for t in A]; count = Counter(names); empty = np.zeros((8, 8, 4), np.uint8).tobytes(); kinds = [n for n, _ in count.most_common() if n != empty]
     K = np.array([np.frombuffer(n, np.uint8).reshape(8, 8, 4) for n in kinds]).astype(float); solid = K[..., 3] > 0; print('different tiles', len(K))
-    feature = np.array([np.concatenate([k[s, :3].mean(0) * 2, k[s, :3].std(0)]) for k, s in zip(K, solid)]); group = kmeans2(feature, rows, minit='++', seed=5)[1]
+    feature = np.array([np.concatenate([k[s, :3].mean(0) * 2, k[s, :3].std(0)]) for k, s in zip(K, solid)]); group = kmeans2(feature, rows, minit='++', seed=seed)[1]
     weight = np.sqrt([count[n] for n in kinds]).astype(int) + 1
     for _ in range(10):
         pals = []
@@ -310,6 +310,7 @@ def tiles(low, high, rows=11, keep=1430):
         if (new == group).all():
             break
         group = new
+    best = np.sort(err.min(1)); Mixed.error = float(best.mean() + best[-len(best) // 25:].mean())      # the worst twenty-fifth counts as much as all of them
     print('colour error', round(float(err.min(1).mean()), 1), 'worst', round(float(err.min(1).max()), 1))
     done = {n: (np.where(solid[i], D[group[i]][i].argmin(-1) + 1, 0).astype(np.uint8), int(group[i])) for i, n in enumerate(kinds)}
     Mixed.colours = [[[0, 0, 0]] + [[int(v) for v in q] for q in p] for p in pals]

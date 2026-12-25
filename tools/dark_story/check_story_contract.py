@@ -446,13 +446,13 @@ def check_mystery_rescue_encounter() -> None:
         "MapGrid_GetTerrainHeight(0, mystery->x.fixed, mystery->z.fixed)",
         "mystery->y.fixed = mystery->groundHeight",
         "mystery->collisionFlags = ACTOR_SOLID | ACTOR_NEAR_TALK",
-        "mystery->collisionFlags = ACTOR_NOT_TARGETED",
-        "SPRITE_COLOR_HIDDEN",
+        "VenusLighthouse_MysteryGone();",
         "MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), MB_VENUS_MYSTERY_TALK)",
     )), "Mystery must be grounded, solid and talkable until beaten")
     require("Actor_SetPosition(ACTOR_VENUS_MYSTERY_LEADER" not in setup and
-            "ACTOR_NOT_TARGETED" in aftermath and
-            "MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), 0)" in aftermath,
+            "VenusLighthouse_MysteryGone();" in aftermath and
+            all(x in function(venus, "VenusLighthouse_MysteryGone") for x in ("ACTOR_NOT_TARGETED", "PIXELS(-64), PIXELS(-64)",
+                "MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), 0)")),
             "Disable targeting and map fallback after victory")
     require("gSaveBlock.battleMusic = MUS_ASHFALL_MYSTERY;" in approach,
             "Mystery must use her approved dedicated battle music")

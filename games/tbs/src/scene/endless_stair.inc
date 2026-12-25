@@ -1,13 +1,12 @@
 /* The Endless Stair: the way down from the Tunnel Ruins to Nereth, and back.
  * No fight and no puzzle. The light goes step by step: the background alone
- * is darkened, by how far down the party stands, so the people stay lit by
- * the lamp they carry. It shares LowerWorld's overlay. The map is drawn by
- * map_factory/endless_stair.py. */
+ * is darkened, by how far down the party stands, so the people stay lit. It shares LowerWorld's overlay. The map is drawn by
+ * map_factory/stair_road.py. */
 #define ENDLESS_STAIR_IS_HERE ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_EndlessStair)
-enum { STAIR_CRYSTAL_TOP = ACTOR_FIRST_PLACED, STAIR_CRYSTAL_FOOT, STAIR_LAMP, STAIR_CRACK };
+enum { STAIR_CRYSTAL_TOP = ACTOR_FIRST_PLACED, STAIR_CRYSTAL_FOOT, STAIR_CRACK };
 enum { STAIR_TO_RUINS = 1, STAIR_TO_NERETH = 2 };
 /* In pixels: where the dark begins, where it is deepest, where the moonlight starts to reach, and the balcony. */
-enum { STAIR_DARK_FROM = 56, STAIR_DARKEST_AT = 640, STAIR_MOON_FROM = 800, STAIR_VIEW_AT = 936, STAIR_DARKEST = 14, STAIR_BY_MOONLIGHT = 2 };
+enum { STAIR_DARK_FROM = 56, STAIR_DARKEST_AT = 640, STAIR_MOON_FROM = 800, STAIR_VIEW_AT = 936, STAIR_DARKEST = 6, STAIR_BY_MOONLIGHT = 2 };
 
 static void Stair_LightTask(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
@@ -29,13 +28,6 @@ static void Stair_Say(s32 who, s32 message) {
   Event_SetMessageId(message);
   Event_ShowMessageThenWait(who | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 10);
   Portrait_CloseWindow(who);
-}
-static void Stair_Lamp(void) {
-  Event_Start();
-  GameFlag_Set(FLAG_STAIR_LAMP);
-  Stair_Say(ACTOR_PARTY_LEADER, MsgStairLamp);
-  Stair_Say(ACTOR_GARET, MsgStairLampGaret);
-  Event_End();
 }
 static void Stair_Tremor(void) {
   Event_Start();
@@ -91,21 +83,16 @@ static const u32 sStairExits[] = {
     SCENE_EXITS_END,
 };
 static const struct ActorTemplate sStairActors[] = {
-    {SPRITE_CRYSTAL_LARGE, IF_FLAG_SET(FLAG_STAIR_WALKED), MOVEMENT_TYPE_STAND, PIXELS(152), 0, PIXELS(60), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_CRYSTAL_LARGE, IF_FLAG_SET(FLAG_STAIR_WALKED), MOVEMENT_TYPE_STAND, PIXELS(376), 0, PIXELS(950), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_TORCH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), 0, PIXELS(460), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_CRYSTAL_LARGE, IF_FLAG_SET(FLAG_STAIR_WALKED), MOVEMENT_TYPE_STAND, PIXELS(248), 0, PIXELS(58), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_CRYSTAL_LARGE, IF_FLAG_SET(FLAG_STAIR_WALKED), MOVEMENT_TYPE_STAND, PIXELS(376), 0, PIXELS(948), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_VIOLET_CRACK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), 0, PIXELS(49), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 static const struct Trigger sStairTriggers[] = {
     {TRIGGER_EXIT, 1, CONDITION_ALWAYS, STAIR_TO_RUINS},
     {TRIGGER_EXIT, 2, CONDITION_ALWAYS, STAIR_TO_NERETH},
-    {TRIGGER_STEP, 60, FLAG_STAIR_LAMP, EVENT(Stair_Lamp)},
     {TRIGGER_STEP, 61, FLAG_STAIR_TREMOR, EVENT(Stair_Tremor)},
     {TRIGGER_STEP, 62, FLAG_STAIR_WALKED, EVENT(Stair_View)},
-    {EXAMINE_TRIGGER(EXAMINE_SILENT), 50, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgStairTally))},
-    {EXAMINE_TRIGGER(EXAMINE_SILENT), 52, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgStairArrow))},
-    {TRIGGER_TALK, STAIR_LAMP, CONDITION_ALWAYS, MSGNO(MsgStairOldLamp)},
     {TRIGGER_TALK, STAIR_CRYSTAL_TOP, CONDITION_ALWAYS, EVENT(Stair_CrystalTop)},
     {TRIGGER_TALK, STAIR_CRYSTAL_FOOT, CONDITION_ALWAYS, EVENT(Stair_CrystalFoot)},
     {TRIGGERS_END},
