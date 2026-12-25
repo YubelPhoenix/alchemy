@@ -902,7 +902,7 @@ static void SuhallaDesert_HeartSays(s32 framing) {
 static void SuhallaDesert_JezeraHeartExchange(void) {
   if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
       !GameFlag_Get(FLAG_COLOSSO_OVER) ||
-      !GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
+      !GameFlag_Get(FLAG_NYTHERA_CONTAINED) ||
       GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
       GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) ||
       !Actor_GetById(ACTOR_DESERT_HEART) || !Actor_GetById(ACTOR_DESERT_BURGUNDY))
@@ -1191,7 +1191,7 @@ static void SuhallaDesert_SetupHeart(void) {
   Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(HEART_X), PIXELS(HEART_Z));
   Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_NORMAL);
   Actor_FaceDirection(ACTOR_DESERT_HEART, FACING_SOUTH, 0);
-  if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) &&
+  if (GameFlag_Get(FLAG_NYTHERA_CONTAINED) &&
       !GameFlag_Get(FLAG_JEZERA_HEART_DESERT_MET) &&
       !GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
       Actor_GetById(ACTOR_DESERT_BURGUNDY))
@@ -1508,7 +1508,7 @@ struct ActorTemplate gSuhallaDesertSouthActorTemplates[] = {
      PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {SPRITE_STONE_PILLAR, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), MOVEMENT_TYPE_STAND,
      PIXELS(456), 0, PIXELS(1176), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+    {SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MOVEMENT_TYPE_STAND,
      PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_KEEP, 0},
     { SCENE_TABLE_END },
 };

@@ -11,7 +11,7 @@ def function(name):
 
 def test_gate_and_persistent_flag():
     gate = function('Tolbi_JezeraSarahAvailable')
-    for flag in ('FLAG_COLOSSO_OVER','FLAG_MOONLIGHT_ATTACK_SEEN','!GameFlag_Get(FLAG_DARK_SARAH_TOLBI_FOUGHT)','!GameFlag_Get(FLAG_JEZERA_SARAH_TOLBI_MET)'):
+    for flag in ('FLAG_COLOSSO_OVER','FLAG_NYTHERA_CONTAINED','!GameFlag_Get(FLAG_DARK_SARAH_TOLBI_FOUGHT)','!GameFlag_Get(FLAG_JEZERA_SARAH_TOLBI_MET)'):
         assert flag in gate
     assert len(re.findall(r'^#define\s+\w+\s+0xbba\b', F, re.M)) == 1
     assert S.count('GameFlag_Set(FLAG_JEZERA_SARAH_TOLBI_MET)') == 1

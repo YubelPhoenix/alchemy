@@ -15,7 +15,7 @@ def old(p):return subprocess.check_output(['git','show',BASE+':'+p],cwd=ROOT,tex
 @anchored('b534c358cf')  # round guard: checked at its own round
 def test_visitor_position_not_in_any_fixed_approach_or_farewell_lane():
     s=(ROOT/SCENE).read_text()
-    pat=r'SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET\(FLAG_MOONLIGHT_ATTACK_SEEN\), MOVEMENT_TYPE_STAND,\s*PIXELS\((\d+)\), 0, PIXELS\((\d+)\)'
+    pat=r'SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET\(FLAG_NYTHERA_CONTAINED\), MOVEMENT_TYPE_STAND,\s*PIXELS\((\d+)\), 0, PIXELS\((\d+)\)'
     assert re.findall(pat,s)==[('376','184'),('376','184')]
     # No other scene code, trigger, actor ID, or availability condition changes.
     assert s.replace('PIXELS(376), 0, PIXELS(184), FACING_WEST, TALK_FACING_PARTY, 0 },','PIXELS(392), 0, PIXELS(296), FACING_WEST, TALK_FACING_PARTY, 0 },')==old(SCENE)

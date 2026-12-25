@@ -9,7 +9,7 @@ def fn(name):
     return re.search(r'^static\s+\w+\s+'+name+r'\([^;\n]*\)\s*\{.*?^}', S,re.M|re.S)[0]
 def test_prerequisites():
     t=fn('Lalivero_JezeraKegareAvailable')
-    for flag in ['FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED','FLAG_COLOSSO_OVER','FLAG_MOONLIGHT_ATTACK_SEEN','FLAG_WEYARD_KEGARE_LALIVERO_TRUST']:
+    for flag in ['FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED','FLAG_COLOSSO_OVER','FLAG_NYTHERA_CONTAINED','FLAG_WEYARD_KEGARE_LALIVERO_TRUST']:
         assert 'GameFlag_Get('+flag+')' in t
     for flag in ['FLAG_DARK_KEGARE_MET','FLAG_DARK_KEGARE_BEATEN','FLAG_DARK_KEGARE_PENDING','FLAG_DARK_KEGARE_WON','FLAG_JEZERA_KEGARE_LALIVERO_MET']:
         assert '!GameFlag_Get('+flag+')' in t

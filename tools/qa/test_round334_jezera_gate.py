@@ -11,7 +11,7 @@ def body(): return current(SCENE).split('static void SuhallaGate_TalkToBurgundy(
 def test_scoped_scene():
     s=current(SCENE)
     s=re.sub(r'/\* Optional visitor: observe the existing wounded-guard healing branch\..*?^}\n\n','',s,flags=re.M|re.S)
-    s=s.replace('IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), EVENT(SuhallaGate_TalkToBurgundy) }','IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightGateVisitor) }')
+    s=s.replace('IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), EVENT(SuhallaGate_TalkToBurgundy) }','IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgMoonlightGateVisitor) }')
     assert s==old(SCENE)
 def test_only_append_dialogue():
     a=old(TEXT); b=current(TEXT); assert b.startswith(a)

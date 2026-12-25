@@ -26,8 +26,8 @@ def test_reward_only_after_yes_and_success():
 def test_existing_gate_and_mind_read_unchanged():
     p='games/tbs/src/scene/northroad_scene_tables.inc'
     assert read(p)==old(p)
-    assert 'TRIGGER_TALK, ACTOR_VEYLAN_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN)' in read(p)
-    assert 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VEYLAN_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN)' in read(p)
+    assert 'TRIGGER_TALK, ACTOR_VEYLAN_BURGUNDY, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED)' in read(p)
+    assert 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VEYLAN_BURGUNDY, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED)' in read(p)
 
 def test_new_lines():
     import json

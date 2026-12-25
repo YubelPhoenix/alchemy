@@ -37,3 +37,13 @@ def test_watchall_sees_doubles_flashes_and_songs():
 
 def test_nythera_is_a_dungeon_in_weyard():
     assert re.search(r'SCENES\(NorthroadNytheraAccess, NorthroadNytheraReceiver\)\) return MUS_DUNGEON;', (ROOT/'games/tbs/src/field/ashfall_worlds.c').read_text())
+
+
+def test_jezera_is_never_cloaked_after_nythera():
+    """the author, 25 December 2026: she throws the cloak off in the receiver, and nobody meets her elsewhere before that"""
+    S = ROOT/'games/tbs/src'; n = 0
+    for p in [*(S/'scene').glob('*.c'), *(S/'scene').glob('*.inc')]:
+        if p.name.startswith('nythera'): continue
+        t = p.read_text(errors='ignore'); assert 'FLAG_MOONLIGHT_ATTACK_SEEN' not in t, p.name
+        for c in re.findall(r'\{\s*SPRITE_MOONLIGHT_BURGUNDY, ([^,]+),', t): n += 1; assert c == 'IF_FLAG_SET(FLAG_NYTHERA_CONTAINED)' or p.name == 'xian.c', (p.name, c)      # Xian's two never appear
+    assert n >= 8; a = (S/'overworld/overworld/actors.c').read_text(); assert re.search(r'SPRITE_MOONLIGHT_BURGUNDY &&\s+GameFlag_GetFar\(FLAG_NYTHERA_CONTAINED\)\)\s+spriteId = SPRITE_JEZERA_UNVEILED', a)

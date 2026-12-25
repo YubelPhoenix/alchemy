@@ -9,7 +9,7 @@ def old(path):
  return subprocess.check_output(['git','show','0bebaf399d:'+path],cwd=ROOT,text=True)
 def test_only_existing_confrontation_with_earned_guard():
  t=fn(S,'Tolbi_JezeraAshAvailable')
- for k in ['FLAG_COLOSSO_OVER','FLAG_DARK_FINALE_DONE','FLAG_MOONLIGHT_ATTACK_SEEN']:
+ for k in ['FLAG_COLOSSO_OVER','FLAG_DARK_FINALE_DONE','FLAG_NYTHERA_CONTAINED']:
   assert 'GameFlag_Get('+k+')' in t
  for k in ['FLAG_DARK_ASH_JENNA_TOLBI','FLAG_JEZERA_ASH_TOLBI_MET']:
   assert '!GameFlag_Get('+k+')' in t
