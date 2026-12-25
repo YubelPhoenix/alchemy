@@ -13,28 +13,49 @@ def plan(K, n, fill=(), cut=()):
     for (x, z), v in b.items():
         if (x, z) in f: m.B[z, x] = v
     return m
+# the palace's own furniture, where it stands there: x, z, width, height
+TALL, LAID, WIDE, BIGBED = (11, 4, 1, 3), (19, 4, 1, 3), (24, 9, 3, 2), (39, 44, 3, 3); STOOL, URN, BARREL, WOOD = (25, 11, 1, 1), (29, 5, 1, 1), (29, 9, 1, 1), (3, 61, 1, 1)
+SHELF = (6, 1, 2, 3)
+def furnish(m, *things):
+    """(piece, x, z of its top left square): on open floor only, and nobody walks through it (nothing here is drawn over people, so no row of it can be stood behind)"""
+    for (sx, sz, w, h), x, z in things:
+        foot = [(x+i, z+j) for j in range(h) for i in range(w)]; assert all(c in m.f and m.B[c[1], c[0]] == 0 for c in foot), ((sx, sz), x, z, [c for c in foot if c not in m.f or m.B[c[1], c[0]]])
+        m.put(x, z, sx, sz, w, h, (2,))
+        for a, b in foot: m.B[b, a] = 255
 row = lambda z, a, b: [(x, z) for x in range(a, b+1)]
 def f1(K):
     m = plan(K, 1, fill=row(34, 30, 32), cut=[c for z in range(4) for c in row(z, 26, 27)]+[(33, 32), (34, 32), (37, 32), (38, 32)]); m.door(26, 3); m.B[3, 26] = m.B[3, 27] = 2
-    m.shelf(20, 18); m.shelf(32, 27); m.shelf(28, 31); m.cabinet(36, 27); m.desk(17, 20); m.desk(32, 30, 3); m.bed(46, 15); m.bed(42, 26)
+    m.shelf(20, 18); m.shelf(32, 27); m.shelf(28, 31); m.cabinet(36, 27); m.desk(17, 20); m.desk(32, 30, 3); m.bed(46, 15); m.bed(39, 15); m.bed(42, 26)
     for c in ((28, 6), (23, 7), (23, 8), (3, 24), (8, 24), (9, 24), (3, 27), (4, 27), (19, 32), (20, 32)): m.barrel(*c)
-    m.desk(41, 17, 3); m.rug(20, 35, 28, 38); m.rug(16, 21, 20, 23)
+    m.rug(20, 35, 28, 38); m.rug(16, 21, 20, 23)
     for c in ((23, 30), (32, 7), (37, 7), (42, 7), (8, 20), (12, 20), (10, 34), (14, 34), (41, 34), (39, 14)): m.banner(*c)
     for c in ((35, 7), (40, 7), (10, 20), (12, 34), (26, 30), (34, 26), (41, 14)): m.lamp(*c)
+    furnish(m, (BARREL, 3, 23), (BARREL, 3, 25), (URN, 4, 23), (WOOD, 3, 26), (BARREL, 9, 23), (BARREL, 9, 25), (URN, 9, 26), (WOOD, 9, 27), (WOOD, 8, 27),            # the stores
+            (TALL, 15, 18), (STOOL, 19, 20), (URN, 21, 20), (WIDE, 22, 31), (STOOL, 23, 33), (URN, 19, 38), (URN, 29, 38), (URN, 32, 31),                              # the clerk of the gate; the gate guard's table
+            (TALL, 38, 27), (STOOL, 33, 31), (STOOL, 35, 30), (URN, 35, 27),                                                                                         # who is off duty
+            (TALL, 41, 15), (LAID, 44, 26), (STOOL, 42, 18), (URN, 38, 19), (BARREL, 47, 19), (BARREL, 47, 26), (URN, 47, 27),                                        # bunks and their lockers
+            (WOOD, 29, 6), (URN, 23, 9), (BARREL, 23, 10), (URN, 44, 9))
     return m
 def f2(K):
     m = plan(K, 2, cut=[c for z in range(4) for c in row(z, 39, 40)]+[(x, 18) for x in (16, 17, 19, 20, 21, 22)]); m.door(39, 3); m.B[3, 39] = m.B[3, 40] = 2
     for c in ((36, 7), (16, 14), (21, 14), (16, 21), (20, 21), (4, 29), (8, 29)): m.shelf(*c)
-    for c in ((38, 10), (18, 24), (7, 32), (5, 35), (42, 31), (41, 34)): m.desk(*c)
+    for c in ((38, 10), (18, 24), (5, 36), (42, 31), (41, 34)): m.desk(*c)
     m.bed(25, 21); m.bed(28, 21); m.rug(9, 11, 12, 14); m.rug(22, 34, 28, 37); m.desk(20, 16); m.B[16, 20] = m.B[16, 21] = 200; m.S[16, 20] = m.S[16, 21] = 1
     for c in ((18, 13), (26, 20), (31, 23), (36, 23), (15, 34), (18, 34), (31, 32)): m.banner(*c)
     for c in ((10, 9), (33, 23), (13, 23), (6, 28), (24, 31), (33, 32)): m.lamp(*c)
+    furnish(m, (SHELF, 4, 31), (SHELF, 6, 31), (SHELF, 9, 31), (STOOL, 7, 36), (STOOL, 10, 35), (URN, 4, 36),                                                       # the rolls stand in rows
+            (STOOL, 17, 24), (URN, 21, 22), (TALL, 16, 15), (STOOL, 19, 16), (STOOL, 24, 26), (URN, 29, 26), (TALL, 36, 9), (STOOL, 37, 10), (BARREL, 41, 7), (URN, 41, 12),
+            (LAID, 8, 12), (STOOL, 9, 10), (URN, 13, 10), (URN, 13, 15),                                                                                             # where the clerk hides
+            (BARREL, 36, 30), (BARREL, 36, 31), (WOOD, 37, 30), (STOOL, 43, 34), (URN, 22, 38), (URN, 28, 38))
     return m
 def f3(K, passage=False):
     m = plan(K, 3, fill=[(35, 30), (35, 31), (35, 32)]+([(x, z) for z in range(22, 27) for x in (32, 33)] if passage else []), cut=row(33, 30, 34)+row(33, 36, 39))
     m.shelf(17, 18); m.shelf(11, 31); m.desk(19, 20); m.desk(9, 35); m.bed(34, 16); m.bed(30, 27); m.bed(37, 27); m.rug(4, 19, 10, 23); m.rug(21, 34, 28, 37)
     for c in ((4, 17), (9, 17), (21, 17), (13, 21), (26, 19), (15, 35), (24, 32)): m.banner(*c)
     for c in ((6, 17), (29, 19), (17, 35), (26, 32), (36, 26)): m.lamp(*c)
+    furnish(m, (BIGBED, 3, 23), (LAID, 3, 19), (TALL, 11, 18), (URN, 11, 25), (URN, 10, 18), (STOOL, 21, 20), (URN, 23, 18), (TALL, 36, 16), (BARREL, 31, 16), (URN, 31, 17),      # the captain sleeps where he works
+            (URN, 34, 27), (WIDE, 42, 27), (STOOL, 43, 29), (BARREL, 44, 32), (BARREL, 44, 33), (WOOD, 44, 31),                                                      # a pot of water in the cell; the warder's table
+            (BARREL, 7, 38), (BARREL, 8, 38), (LAID, 13, 33), (STOOL, 11, 35), (WOOD, 7, 31), (URN, 21, 38))      # none by 28,38: the freed man walks there
     return m
 FLOORS = {1: f1, 2: f2, 3: f3}
 GATES = {'Cell': (35, 30, 1, 3), 'Passage': (30, 21, 6, 7)}                                            # what the scripts open: x, z, width, height
