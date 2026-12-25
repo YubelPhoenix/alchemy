@@ -611,3 +611,16 @@ They are given names here: the boy is Pim. Lethe calls herself Tess.
 Who is lost: his mother and the two little ones.
 
 **The guard's names, as the author set them** (25 December 2026): **Achlys** (first Leda), **Lethe** (first Azuki, his sprites), **Nemesis** (first Rhea, from Menardi). All three are Greek: the mist over the eyes at death, the river that makes the dead forget, and the one who comes to collect. Where this file quotes him, the old names were changed too.
+
+## The ending (shown to the author and approved, 25 December 2026: "yes this is a dark story")
+Wren's father is dead and Vaelen had it done: he is the one nobody can save. Vaelen lives and faces the court (my recommendation, put to him with the lines). Not built.
+What it rests on: Vaelen knows sunburn (MsgLaidVaelenSunburn, the laid table) because she has been to the side with the sun; Wren's father came home once with a peeling nose (14205-14279).
+1. **Vaelen is beaten.** Isaac: "There's sun on the other side of your world. Did you know?" / Vaelen: "I've been there." / Mia: "Why didn't you tell anyone?" / Vaelen: "Then nobody would have needed me." / Garet: "Wren's dad found it. He told people." / Vaelen: "Yes. I had him stopped." / Veyra: "Get up. You're going to tell the court that."
+2. **`???`, before she leaves with Heart.** "I did not see this coming." / Isaac: "Is Vale still going to be destroyed?" / "I do not know anymore." / Garet: "I'll take that."
+3. **The side with the sun.** Those who were helped come through; nobody wants to be first, so Wren is. Wren: "It's so bright!" / Garet: "Don't look right at it." / Wren: "Papa didn't make it up." / Garet: "No. He didn't." His camp: an empty jar with her name on it. Wren: "Is he coming back?" / Garet: "No. I'm sorry." / Wren: "He was getting me some." She holds the jar up to the light; Garet sits down next to her.
+4. **The court.** Maelis: "You don't have to stay." / Veyra: "I know." She sits down beside her. The verdict is not told.
+5. **Kalay.** Wraith: "I grew up here. It looks the same." / Ivan: "You could stay." / Wraith: "I can't. Not yet." / Ivan: "You never told me your name." / Wraith: "I know." / Ivan: "Will I see you again?" / Wraith: "Maybe. Be careful, all right?" She leaves; the original ending plays as it always did.
+To settle when it is built: how the party knows of the sun's side by scene 1, and that Wren's father found it (the Warning Galleries can show the first; the second needs a line or a find before the last fight, shown to the author first).
+
+## No demo and no wide release until it holds up (the author, 25 December 2026)
+"not yet. i dont want release a broken product. remember all the issues i found in less than an hr". A straight playthrough of what is built, looking for what he would find, comes before more new lands than the one in hand.

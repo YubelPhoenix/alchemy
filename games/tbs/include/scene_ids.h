@@ -689,6 +689,7 @@ extern char SceneId_ShoalMarketRooms;
 extern char SceneId_Lockworks;
 extern char SceneId_RiftScarTrench;
 extern char SceneId_LastQuays;
+extern char SceneId_LastQuaysRooms;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;

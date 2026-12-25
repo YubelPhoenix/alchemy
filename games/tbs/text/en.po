@@ -80085,3 +80085,7 @@ msgid "15636"
 msgstr ""
 "Can you at least tell me\n"
 "your name?{end_wait}"
+
+msgctxt "MsgQuaysName"
+msgid "15637"
+msgstr "Last Quays"

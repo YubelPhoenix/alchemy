@@ -36,6 +36,8 @@ against Vaelen; Kalay at the end. "Dad..." is said once only, and she is never n
 
 **She never gives Ivan her name** (the author, 25 December 2026: "what adds to this is she never gives Ivan her name"). Not in any scene, not at the end. He may ask; she does not say it.
 
+**Playable?** (the author asked, the same day, then left it to Claude: "what ever works because she fits the tragic character that this series doesnt have"). Decided: never a party member. She fights beside the four once, against Vaelen, under the name "Wraith" (never `???`, who is somebody else). A short chapter of her own, the day her world ended, only after the main game is finished, and only if he wants it.
+
 ## Her return: four scenes (shown to the author and approved, 25 December 2026)
 1. **Mournhollow (built: `src/field/story_mournhollow.inc`).** Only for those who beat her in the Rift and have been told at the gate whose daughter she is. She stands before the stone in the empty town.
    Ivan: "You're alive." / Wraith: "I thought I was dead, too." / Ivan: "Are you hurt?" / Wraith: "Don't ask me that. Not you." / Isaac: "Do you have anywhere to go?" / Wraith: "No." / Mia: "You could come with us." /
@@ -45,6 +47,6 @@ against Vaelen; Kalay at the end. "Dad..." is said once only, and she is never n
    Wraith: "I've seen a world end. It looked like this." / Isaac: "Then help us stop it." / Ivan: "Please tell me what I did." / Wraith: "There was one way out, and you could only send one person. You sent me." / Ivan: "I saved you?" /
    Wraith: "I didn't ask you to! I wanted to stay with you. Everyone died, and I was left by myself." / Ivan: "I'm sorry." / Wraith: "Would you do it again?" / Ivan: "Yes. I think I would." / Wraith: "I know. That's why I'm still angry." /
    Isaac: "You don't have to forgive him. Just come with us." / Wraith: "All right. I'm not watching it happen again."
-4. **Kalay, at the end:** to be written with the rest of the ending, and shown to him with it.
+4. **Kalay, at the end:** approved the same day; in `nereth-places-and-story.md`, "The ending".
 
 The talks on the walk back to Vale (Gondowan Cave, Kalay, Isaac's mother) were shown the same day; he said to leave the walk for now. Not built.
