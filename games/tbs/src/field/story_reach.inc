@@ -1,6 +1,6 @@
 /* The Drowned Reach (docs/nereth-places-and-story.md, "Drowned Reach, story and lines"): Cassian, who drew the lots, beside the bowl he drew them from. */
 #define C ACTOR_QUAY_CASSIAN
-static const s16 sAtTheBowl[3][2] = {{104, 140}, {168, 140}, {120, 156}}; /* Garet, Ivan, Mia */
+static const s16 sAtTheBowl[3][2] = {{104, 140}, {156, 143}, {120, 156}}; /* Garet, Ivan, Mia */
 void Reach_TalkToCassian(void) {
   Event_StartFar();
   if (GameFlag_GetFar(FLAG_REACH_CASSIAN_TOLD)) {
