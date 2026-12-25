@@ -18,7 +18,10 @@ def tables(root):
         for sc, t in re.findall(r'\(\s*(\w+)\s*\)\s*\)?\s*\)?\s*return\s+(\w*[eE]ntrances)\b', open(f, errors='replace').read()): used.setdefault(sc, t)
         for sc, t in re.findall(r'GAOL_SCENE\((\w+), (\w+),', open(f, errors='replace').read()): used.setdefault(sc, t)
         for sc, t in re.findall(r'\w+_IS\((\w+)\)\s*\?\s*(\w*[eE]ntrances)\b', open(f, errors='replace').read()): used.setdefault(sc, t)
-    named = {'HarmelChapel': 'sHarmelChapelEntrances', 'GaolIntake': 'intakeEntrances', 'KalaySurveyCavern': 'sSurveyEntrances', 'ForsakenParish': 'parishEntrances', 'ForsakenParishHall': 'parishHallEntrances'}
+    named = {'HarmelChapel': 'sHarmelChapelEntrances', 'GaolIntake': 'intakeEntrances', 'KalaySurveyCavern': 'sSurveyEntrances', 'ForsakenParish': 'parishEntrances', 'ForsakenParishHall': 'parishHallEntrances',
+             'EndlessStair': 'sStairEntrances', 'Bleakwatch': 'sBleakEntrances', 'BleakwatchRooms': 'sBleakRoomEntrances', 'Weighhouse': 'sWeighEntrances', 'Mirehaven': 'sMireEntrances', 'MirehavenRooms': 'sMireRoomEntrances', 'SilentThreshold': 'sThreshEntrances',
+             'ThresholdStones': 'sThreshStonesEntrances', 'LaidTable': 'sLaidEntrances', 'SaltVein': 'sSaltEntrances', 'DeepBerth': 'sBerthEntrances', 'DeepBerthRooms': 'sRoomEntrances', 'DeepBerthShip': 'sShipEntrances', 'ShoalMarket': 'sShoalEntrances',
+             'ShoalMarketRooms': 'sHutEntrances', 'Lockworks': 'sLockEntrances', 'RiftScarTrench': 'sTrenchEntrances', 'LastQuays': 'sQuayEntrances'}
     out = {}
     for n, i in rows:
         if i < FIRST_ADDED_MAP: continue
@@ -29,7 +32,9 @@ def tables(root):
 def one(job):
     root, n, i, body = job
     if body is None: return dict(scene=n, skipped='no entrance table found by name')
+    body = re.sub(r'SQUARE\((\d+)\) >> 16', lambda m: str(int(m[1]) * 16 + 8), body)
     pts = [(int(x), int(z)) for x, z in re.findall(r'\{\s*\w+,\s*\w+,\s*(-?\d+),\s*-?\d+,\s*(-?\d+),', body)]
+    pts = pts or [(int(x), int(z)) for x, z in re.findall(r'\b[A-Z_]+\(\s*\w+,\s*(-?\d+),\s*(-?\d+),', body)]      # written with a macro: name, x, z
     if not pts: return dict(scene=n, skipped='entrances are not plain numbers')
     try:
         import viewer; m = core.Map(root, viewer.Project(root).rows[i][0]); starts = [(x // 16, z // 16) for x, z in pts]

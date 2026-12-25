@@ -1,10 +1,10 @@
 	.include "games/tbs/src/map/map.inc"
 	.section .rodata
 	.balign 4
-@ Our own town, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/bleakwatch.py
+@ Our own town, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/bleakwatch_shore.py
 	.global Field_FabBleakwatch
 Field_FabBleakwatch:
-	map_header 0, 0, 92, 84, 2, 1, 3, 1, 1, 2, 0, 0
+	map_header 0, 0, 92, 84, 2, 1, 3, 1, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 92, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 84, 16, 16, 0, 0, 255, 255
