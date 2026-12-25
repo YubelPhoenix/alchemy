@@ -24,15 +24,18 @@ class Village(unittest.TestCase):
         return self.tables.split(f'sNorthroadMoonlightVillage{name}[] = {{', 1)[1].split('\n};', 1)[0]
 
     def test_installed_files_are_the_generators(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            n.write_native(self.cv, Path(tmp))
-            for f in Path(tmp).iterdir():
-                mine = TBS / 'map/fab_moonlightvillage' / f.name
-                if f.suffix == '.png':                             # PNG bytes depend on the encoder; the picture may not
-                    self.assertEqual(*(self.picture(q) for q in (f, mine)), f.name)
-                else:
-                    self.assertEqual(f.read_bytes(), mine.read_bytes(), f.name)
-        self.assertEqual(n.walkable_inc(self.cv), (TBS / 'scene/nythera_exterior_walkable.inc').read_text())
+        """The ground is nythera_ground.py's since 25 December 2026, drawn over the map the author's playtests mended by hand; it changes no square's walking and no height."""
+        import subprocess, sys, tempfile, shutil
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]; live = root/'games/tbs/src/map/fab_moonlightvillage'; before = root/'tools/ashfall_devkit/map_factory/frozen/nythera_before'
+        kept = lambda f: [c.split(':')[1:] for l in (f/'map.txt').read_text().split('\n')[1:] for c in l.split()]
+        self.assertEqual(kept(live), kept(before)); self.assertEqual((live/'shapes.tsv').read_bytes(), (before/'shapes.tsv').read_bytes())
+        now = {f.name: f.read_bytes() for f in live.iterdir()}
+        try:
+            subprocess.run([sys.executable, str(root/'tools/ashfall_devkit/map_factory/nythera_ground.py'), '--write'], check=True, stdout=subprocess.DEVNULL)
+            self.assertEqual({f.name for f in live.iterdir() if f.read_bytes() != now[f.name]}, set())
+        finally:
+            for n, b in now.items(): (live/n).write_bytes(b)
 
     def test_budget(self):
         r = self.plan['report']
