@@ -55,3 +55,10 @@ def test_first_villains_grow_with_the_party():
     hp = [int(v) for v in re.search(r'baseHp, lead \* \(boss \? (\d+) : (\d+)\)', t).groups()]; lv = [int(v) for v in re.search(r'Party_Lead\(boss \? (\d+) : (\d+)\)', t).groups()]
     lead = lambda average, level: max(0, average-(level*3//4+4)); learn = int(re.search(r'#define BOSS_LEARN_HP (\d+)', (ROOT/'games/tbs/include/battle/battle_unit.h').read_text()).group(1))
     for base, percent, level, early, late in ((320, hp[0], lv[0], 7, 13), (460, hp[1], lv[1], 8, 11)): assert lead(early, level) == 0 and base+base*percent*lead(late, level)//100 >= learn
+
+
+def test_nythera_facility_waits_for_jezera():
+    """found by Ayre's review: he could walk in without ever hearing her"""
+    S = ROOT/'games/tbs/src/scene'; t = (S/'nythera_scene_tables.inc').read_text(); v = t[t.index('sNorthroadMoonlightVillageTriggers[]'):]; v = v[:v.index('TRIGGERS_END')]
+    assert re.findall(r'\{ TRIGGER_EXIT, 7, ([^,]+), 7 \}', v) == ['IF_FLAG_SET(FLAG_NYTHERA_JEZERA_TALKED)'] and '{ TRIGGER_STEP, 7, FLAG_NYTHERA_JEZERA_TALKED, EVENT(Nythera_TurnBackAtDoor) }' in v
+    assert 'if (GameFlag_Get(FLAG_NYTHERA_CONTAINED)) GameFlag_Set(FLAG_NYTHERA_JEZERA_TALKED);' in (S/'nythera.c').read_text()      # a finished facility is not shut to an old save

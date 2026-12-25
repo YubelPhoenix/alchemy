@@ -113,6 +113,28 @@ static void Nythera_AfterJezeraDuel(void) {
     }
     Event_End();
 }
+/* The facility waits until she has been heard: without her Isaac has no reason
+ * to go in (Ayre's review and the author, December 25, 2026). */
+static void Nythera_TurnBackAtDoor(void) {
+    Event_Start();
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 424, 316);
+    if (GameFlag_Get(FLAG_IN_PARTY(GARET)) && Actor_GetById(ACTOR_GARET)) {
+        Actor_SetPosition(ACTOR_GARET, PIXELS(424), PIXELS(316));
+        Actor_SetSpeed(ACTOR_GARET, PIXELS(1), PIXELS(1) / 2);
+        Actor_WalkToAndWait(ACTOR_GARET, 448, 320);
+        Actor_FaceActor(ACTOR_GARET, ACTOR_PARTY_LEADER, 0);
+        Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_GARET, 8);
+        Nythera_StorySay(ACTOR_GARET, MsgNytheraDoorGaret);
+    }
+    Nythera_StorySay(ACTOR_PARTY_LEADER, MsgNytheraDoorIsaac);
+    if (GameFlag_Get(FLAG_IN_PARTY(GARET)) && Actor_GetById(ACTOR_GARET)) {
+        Actor_WalkToAndWait(ACTOR_GARET, 424, 316);
+        Actor_SetPosition(ACTOR_GARET, 0, 0);
+    }
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 4);
+    Event_End();
+}
 static void Nythera_TalkJezera(void) {
     Event_Start();
     Actor_FaceActor(ACTOR_FIRST_PLACED + 9, ACTOR_PARTY_LEADER, 8);

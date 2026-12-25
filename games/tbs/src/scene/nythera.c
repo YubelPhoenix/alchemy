@@ -325,6 +325,8 @@ static void Northroad_MoonlightFirstArrival(void) {
 s32 Nythera_Initialize(void) {
     if (Nythera_FindScene()) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     if (NYTHERA_SCENE_IS(NorthroadMoonlightVillage)) {
+        /* a finished facility stays open to a save that never heard her */
+        if (GameFlag_Get(FLAG_NYTHERA_CONTAINED)) GameFlag_Set(FLAG_NYTHERA_JEZERA_TALKED);
         Northroad_NytheraSettleKeptPosition();
         Nythera_StartFog();
         Northroad_MoonlightFirstArrival();

@@ -19,8 +19,7 @@ Also open (25 December, evening):
 - No demo (the author, 25 December).
 
 Ayre's review (given by the author, 25 December, evening; main d4fce244). Its claims checked in the code:
-- **First on Tuesday, a real fault, walked in the game:** after the attack in Nythera Isaac can enter the facility (door square 26,19) without ever speaking to Jezera in the village (`FLAG_NYTHERA_JEZERA_TALKED` unset; exit 7 is CONDITION_ALWAYS). Turn the party back at the door with a line, not a silent wall; the line goes to the author first. Parties already past it (reflector aligned, or contained) must not be shut out.
-- Cale: the choice in `nereth-places-and-story.md` (tell the town, or only Wen and Maud) was never built. The author decides whether it is dropped. Cale is gone from Lalivero once the party is back from Venus Lighthouse, and the healer says so: missable on purpose.
+- Done the same evening: the facility in Nythera waits for the talk with Jezera, and the Cale choice is dropped. Cale is gone from Lalivero once the party is back from Venus Lighthouse, and the healer says so: missable on purpose.
 - The Lower Quays, once drained: the boy still speaks of the flood and Mrs. Hale says nothing (`sLowerRoomActors` and `sLowerRoomTriggers` serve both states). Nothing sets FLAG_REACH_DRAINED yet; do it with the dry version.
 - Elin and Sarah: the orders asked about are handled in the code read (Sarah comes only after the tower and Cale; Elin's talk differs if Sarah was not met). Still to be played in odd orders.
 - `STATUS.md`'s checkpoint is of 21 December: bring the tracker up to date.

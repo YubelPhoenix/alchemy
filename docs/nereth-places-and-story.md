@@ -332,7 +332,7 @@ Compact no longer wants. If the party beat her in the Rift she remembers; if not
 **5. After.** The party reads the letter aloud in the square. Corvus: "If I'd told them, they would have stopped hoping." Maud: "You wrote every letter. Now go to every door and tell them." That is his sentence, and he is seen doing it, door by door, on later visits.
 
 **What is found.** None of the 31 came back through the Threshold. But one got out alive on the other side: **Cale is in Weyard**, in a healer's house in Lalivero, who took him for a shipwrecked sailor because he can't bear the sun. He is found on the next visit above.
-The Compact believes its tests failed. They did not, and nobody below knows. The player chooses: tell the whole town, or only Wen and Maud. If the town knows, Vaelen hears of it, and it comes back in Namaris.
+The Compact believes its tests failed. They did not, and nobody below knows. No choice hangs on it (the author, 25 December 2026, dropped the one once planned): the town heard Corvus's lie read out and Cale lives there again, so all of Bleakwatch knows, and Vaelen simply hears of it by Namaris.
 
 **What it leaves.** The sun mark on both Maelis's letter and Corvus's: the same person promised both of them. No name yet. The ledger says where the salt goes: Zealandia, the next land. Pell goes home and his shop opens (new gear). The road inland, the dike and the boats stay open.
 
