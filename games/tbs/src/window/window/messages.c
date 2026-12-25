@@ -681,13 +681,12 @@ static void Portrait_CloseResource(s32 resourceId) {
 
   for (windowIndex = 0; windowIndex != WINDOW_COUNT; windowIndex++, window++) {
     portraitSprite = window->sprites.head;
-#ifdef UBFIX
-    // Window_Create and the closing update leave empty heads NULL. Skip
-    // them before reading kind: dereferencing that NULL pointer is undefined.
-    // The plain guard adds four bytes to the native English object.
+    // Window_Create and the closing update leave empty heads NULL. Read through
+    // one and what comes back is whatever the machine last fetched: now and then
+    // it passes for the portrait, the wrong window is closed and the face stays
+    // on the screen (Ivan's at the violet crack, the author, 24 December 2026).
     if (portraitSprite == NULL)
       continue;
-#endif
     if ((u8)portraitSprite->kind == WINDOW_SPRITE_PORTRAIT &&
         (u8)portraitSprite->index == resourceId) {
       Window_Close(window, 2);

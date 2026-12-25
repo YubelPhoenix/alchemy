@@ -18,3 +18,6 @@ def test_heart_and_she_are_seen_in_colour():
         for l in t.split('\n'): assert not ('SPRITE_COLOR_BLACK' in l and ('HEART' in l or 'MYSTERY' in l)), (p.name, l)
 def test_atropos_is_menardi_recoloured():
     assert ((sheet(561) > 0) == (sheet('033')[:33] > 0)).all() and 'SPRITE_MENARDI_ATROPOS, FLAG_DARK_ATROPOS_BEATEN' in (SC/'editor_exporttrial_tables.h').read_text()
+def test_a_portrait_is_never_looked_for_in_an_empty_window():
+    s = (SC.parent/'window/window/messages.c').read_text().split('static void Portrait_CloseResource(s32 resourceId) {', 1)[1].split('\n}', 1)[0]
+    assert '#ifdef' not in s and s.index('if (portraitSprite == NULL)') < s.index('portraitSprite->kind')
