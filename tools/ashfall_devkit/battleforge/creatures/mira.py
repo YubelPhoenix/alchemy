@@ -4,21 +4,31 @@ import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes impor
 from scipy.ndimage import label
 ART=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art/mira/')
 def raw(n): a=np.array(Image.open(ART+n+'.png').convert('RGBA')); a[a[...,3]<=40]=0; return L.box(a)
-HAIR=(45,52,95,102); BOOT=(38,81,82,9); SKIN=(88,10,138,180)
 def kind(c):
     r,g,b=(int(v) for v in c); h,l,q=colorsys.rgb_to_hls(r/255,g/255,b/255)
     if r-g>60 and r-b<150 and (h>.84 or h<.02) and l<.5 and q>.55 and r-b<=.62*r+20 and b>g+12: return 'boot'
     if r>205 and g>150 and (l>.86 and r-b<60 or h<.062) and r-b>12: return 'skin'
     if .02<h<.19 and r>150 and g>112 and r-b>34 or (h<.05 or h>.94) and 80<=r<=160 and .12<q<.5 and g>40: return 'hair'
     return ''
+# Her colours, matched by eye (the author: "her colors got messed"): each of his main colours has its own place on the battle palette; any other goes where the nearest of these goes.
+TABLE={(96,47,56):45,(145,81,88):52,(180,135,113):95,(219,177,128):95,(227,208,137):102,(235,240,148):144,(118,76,63):45,(132,45,64):45,(144,70,71):45,(198,138,107):52,(222,181,140):95,      # hair
+ (254,250,225):180,(255,231,205):138,(239,203,173):138,(232,176,160):131,(192,129,120):88,(162,75,88):45,(173,57,83):46,(252,176,204):132,                                                    # skin, eyes
+ (74,0,39):39,(94,0,51):39,(115,0,73):39,(150,0,79):40,(172,0,112):40,(200,0,105):82,(210,0,109):82,(58,0,22):18,(44,0,12):18,(38,0,15):18,(14,0,6):1,(53,0,36):18,                          # boots, sleeves
+ (108,19,32):12,(83,12,29):18,(70,21,30):18,(92,35,48):45,
+ (250,248,250):15,(242,234,241):173,(220,198,216):223,(193,152,186):166,(144,87,134):124,(82,50,76):81,(84,64,89):81,(48,39,60):37,(28,19,40):217,(12,3,24):1,                                 # her top
+ (69,46,124):80,(101,78,156):123,(165,165,181):130,(130,130,152):14,(97,97,119):220,(65,65,87):13,(200,200,211):223,(226,232,111):102,                                                         # belt
+ (1,1,1):1,(27,38,30):218,(53,53,53):13,(57,56,49):13,(73,70,71):219,(85,85,85):219,(96,91,93):220,(116,110,112):87,(140,138,140):14,                                                          # gloves
+ (70,47,42):218,(68,38,42):218,(93,70,65):219,(120,96,86):220,(146,121,106):222,(174,164,142):130,(207,201,180):173,                                                                          # the sword
+ (43,106,79):6,(79,152,116):92,(108,191,147):92,(136,206,170):135}                                                                                                                            # the green in her hair
+_KEYS=np.array(list(TABLE),float); _PLACE=list(TABLE.values()); _met={}
+def place(c):
+    if c not in _met: d=_KEYS-np.array(c,float); _met[c]=_PLACE[int(np.argmin((d*d*(.35,.5,.25)).sum(1)))]
+    return _met[c]
 def battle(a):
-    """on the shared battle palette: hair on one ramp and boots on one, all else to the nearest colour"""
     o=np.zeros(a.shape[:2],'uint8')
-    for y,x in zip(*np.nonzero(a[...,3])):
-        c=tuple(int(v) for v in a[y,x,:3]); k=kind(c); l=.3*c[0]+.59*c[1]+.11*c[2]
-        o[y,x]=HAIR[int(np.digitize(l,(82,130,190)))] if k=='hair' else BOOT[int(np.digitize(l,(24,42,58)))] if k=='boot' else SKIN[int(np.digitize(l,(150,196,228)))] if k=='skin' else near(c)
+    for y,x in zip(*np.nonzero(a[...,3])): o[y,x]=place(tuple(int(v) for v in a[y,x,:3]))
     return o
-TONE=[(96,48,56),(144,80,88),(184,136,112),(224,176,128),(232,232,144)]
+TONE=[(96,47,56),(145,81,88),(219,177,128),(227,208,137),(235,240,148)]
 # where her head's left edge is in each picture (the head is the same drawing in all of them), and how far down her hair falls behind
 HEAD=dict(idle=(24,33),jump_windup=(6,31),vertical_end=(28,30),hurt=(32,31),vertical_windup=(5,32))
 def turned(n):
@@ -64,5 +74,7 @@ def idles(name):
         a=pose('idle',b)
         for n,t in enumerate(('breath out','halfway','breath in')): show(o,breath(a,n,b),n*326+3,j*360+32,z); d.text((n*326+60,j*360+4),('back, ' if b else 'front, ')+t,fill='white',font=f_)
     o.save(name)
-def breath(a,n,back): return L.breath(a,n,-1 if back else 1,set(HAIR),1)      # the tail at her side swings as Leda's cape does
+def breath(a,n,back):
+    """in whole pieces, never row by row (the author: "the wavy idle is bad"); the sword and the hand that holds it are one piece"""
+    hold=np.zeros((64,64),bool); Y,X=np.mgrid[:64,:64]; X=66-X if back else X; hold=(X<=25)|(X<=30)&(Y>=40); return L.rise(a,n,(41,50,57),hold)
 if __name__=='__main__': (idles if len(sys.argv)>2 else sheet)(sys.argv[1])
