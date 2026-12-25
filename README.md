@@ -1,18 +1,18 @@
 <div align="center">
 
-# GOLDEN SUN: ASHFALL
+# <img src="docs/ashfall-title.svg" alt="Golden Sun: Ashfall" width="100%" />
 
 <img src="./ashfall_heart_lighting_refined.png" alt="Golden Sun: Ashfall promotional banner" width="100%" />
 
 *The world you remember. A journey that no longer feels the same.*
 
-**A darker reimagining of Golden Sun. An expanded Weyard. An entirely new world beneath it.**
+**A darker reimagining of Golden Sun for the Game Boy Advance, with an expanded Weyard and a new world beyond it.**
 
 [![Release status](https://img.shields.io/badge/status-in%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Nereth](#nereth--the-world-beneath-weyard) · [Features](#features) · [Locations](#explore-new-locations) · [Installation](#installation) · [Credits](#credits)**
+**[Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features) · [Gallery](#gameplay-gallery) · [Roadmap](#roadmap) · [Download](#download) · [FAQ](#faq) · [Credits](#credits)**
 
 </div>
 
@@ -20,61 +20,114 @@
 
 ## Return to Weyard
 
-The storm over Vale sets Isaac and his friends on a journey they were never prepared to undertake. The Elemental Stars are stolen, the lighthouses threaten to restore the power of Alchemy, and familiar places begin to feel increasingly uncertain.
+A black tower stands near Vale. Strangers recognize Isaac and his friends for things they have never done. And somewhere beyond the Umbral Rift, another Vale burns.
 
-As their journey unfolds, new encounters test the bonds between the Adepts. Strangers carry grievances the party cannot understand, and a breach known as the Umbral Rift offers glimpses of a world that should not exist.
+<div align="center">
 
-Ashfall preserves the foundations of the original adventure while exploring the consequences of its events through a darker, more personal narrative. The familiar world of Golden Sun remains at its heart.
+<img src="games/tbs/src/graphics/battle_bg/another_vale.png" alt="Battle background of Another Vale in flames" width="512" />
 
-## Nereth — The World Beneath Weyard
+</div>
 
-**Beyond the familiar lands of Golden Sun lies an entirely new world.**
+The theft of the Elemental Stars sends Isaac, Garet, Ivan and Mia racing to stop the lighthouses from being lit. Ashfall retells that journey through the four friends’ eyes. In the towns they visit, even a child’s question can change where the party goes next.
 
-Deep beneath Weyard stretches the Sunless Sea, a vast subterranean realm of isolated civilizations, ancient ruins and forgotten kingdoms. Nereth is a major expansion of Ashfall, with its own geography, cultures, conflicts and maritime exploration.
+## A new cast
 
-| Region | Landscape |
+| <img src="games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_70.png" alt="Unknown figure" width="64" /> |
+| :---: | :---: | :---: | :---: |
+| **Ash Jenna** | **Heart** | **Sarah** | **???** |
+| Cruel to the people around her, terrified of being left alone. | Looks at Isaac and sees someone else. | A knight piecing together the trail of someone missing. | Knows what lies ahead of the party. |
+
+**Aja** sees an opportunity in the upheaval sweeping Weyard. **Kegare** wears a face the party already trusts. In Nythera, a cloaked woman can hear Isaac’s heartbeat from across the square.
+
+## Nereth — A world without sunlight
+
+A pale moon hangs motionless over the Sunless Sea. Late in the adventure, Isaac and his friends cross into **Nereth**, a world caught in perpetual night. Here they take command of a ship, chart routes between six lands and fight on deck when danger follows them out to sea.
+
+<div align="center">
+
+<img src="games/tbs/src/graphics/world_map/picture_lower.png" alt="In-game map artwork showing the six lands of Nereth around the Sunless Sea" width="480" />
+
+*Nereth and the Sunless Sea · In-game map artwork*
+
+</div>
+
+In **Bleakwatch**, a girl named Wen shows Isaac nine letters from her brother. He keeps spelling her name wrong. He’s the one who taught her to write it.
+
+| Land | What awaits |
 | --- | --- |
-| The Hollow Lands | Remote western shores |
-| Varethia | Verdant kingdoms and ancient citadels |
-| Zealandia | A partially submerged continent |
-| The Drowned Reach | Fragmented northern lands |
-| Namaris | A vast eastern realm of fractured terrain |
-| The Obsidian Expanse | Volcanic lands bordering the deeper abyss |
+| **Varethia** | Two royal seals and a people paying twice. |
+| **The Hollow Lands** | A salt town where families live from one letter to the next. |
+| **Zealandia** | At Deep Berth, lamps are still lit for a missing town. |
+| **The Drowned Reach** | As the water rises, families draw lots for a place on higher ground. |
+| **Namaris** | A fractured eastern land and the promise of warmth. |
+| **The Obsidian Expanse** | Volcanic terrain at the edge of the abyss. |
 
-Nereth introduces exclusive ship-based exploration. Sail between continents, discover new settlements and dungeons, and uncover the secrets of a world hidden beneath the original adventure.
-
-*Nereth is in active development; its full campaign and gameplay are not yet release-certified.*
-
-## A new cast. A familiar world changed.
-
-Heart, Aja, Ash Jenna, Kegare, Sarah and the mysterious figure known only as ??? enter a story that extends beyond the original struggle for the Elemental Stars. Their encounters bring new rivalries, unsettling revelations and battles to Isaac's journey.
-
-Discover their intentions through the adventure itself.
+Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expanse are still planned, and the full campaign is undergoing development and testing.
 
 ## Features
 
-- **A reimagined campaign:** rewritten dialogue, expanded character interactions and new story events woven into the original adventure.
-- **New encounters:** optional superbosses with distinct attack patterns, custom battle artwork and animations.
-- **A wider Weyard:** new settlements and dungeons expand the adventure, with ship travel exclusive to Nereth.
-- **Original characters:** new rivals, allies and adversaries with their own motives and connections to the Adepts.
-- **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
-- **Expanded combat:** custom combat abilities, battle mechanics and tactical challenges, while retaining the original game's field Psynergy.
-- **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style.
+| In the original Golden Sun | In Ashfall |
+| --- | --- |
+| Isaac’s party pursues the stolen Elemental Stars across Weyard. | The pursuit expands into new settlements, recurring rivalries and a second world. |
+| The crossing to Tolbi takes place aboard a passenger ship. | In Nereth you steer your own ship, choose where to land and fight on deck. |
+| Each element has seven Djinn. | The target is nine per element. Placement of the eight additions is still underway. |
 
-## Explore new locations
 
-New settlements and dungeons extend the adventure beyond the original game's routes.
+- **Field Psynergy.** Use Move to guide barges through the Sunken Lockworks. Douse dissolves the pink salt in the Salt-Vein Catacombs, but some of it holds up the roof.
+- **Battle tactics.** When the Headsman uses Verdict, your defense drops. You have a warning that Execution is coming.
+- **Classes and Djinn.** Isaac’s Page line extends to Lord Knight and Ivan’s Novice line to Archmage. One of the new Djinn, Cairn, lowers enemy resistance.
+- **Exploration.** Visit Alderwatch and Nythera, descend into the Buried Observatory and seek out optional superbosses. Ship travel is exclusive to Nereth.
+- **Music and atmosphere.** Weyard’s lighting changes with the time of day. In Nereth, *Under the Pale Moon* accompanies your travels, and Eldermere’s music changes after its story resolves.
+
+### Battle backgrounds
+
+| Aboard ship | On land |
+| :---: | :---: |
+| <img src="games/tbs/src/graphics/battle_bg/nereth_deck.png" alt="Ship deck on the Sunless Sea" width="360" /> | <img src="games/tbs/src/graphics/battle_bg/nereth_ground.png" alt="Nereth landscape under moonlight" width="360" /> |
+| **Shore** | **Trench** |
+| <img src="games/tbs/src/graphics/battle_bg/nereth_shore.png" alt="Shoreline in Nereth" width="360" /> | <img src="games/tbs/src/graphics/battle_bg/nereth_trench.png" alt="Trench in Nereth" width="360" /> |
+
+*Background artwork from the game, shown without combatants or menus.*
+
+## Gameplay gallery
+
+*Archived gameplay, rounds 492–656. These scenes may have changed since capture.*
+
+<div align="center">
+
+**Caer Vareth · The capital of Varethia**
+
+<img src="docs/round656-evidence/native-review.png" alt="Six views of Isaac exploring Caer Vareth, from the dragon fountain and white ramparts to the court and market stalls" width="724" />
+
+</div>
 
 | Alderwatch | Sepulcher of Kings |
 | :---: | :---: |
-| <img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village square" width="360" /> | <img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /> |
+| <img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /> | <img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /> |
 
-*Authentic in-game development captures. Locations may receive further refinements before release.*
+<div align="center">
+
+**Battle atmosphere — dusk and night**
+
+<img src="docs/round509-evidence/native-screenshots.png" alt="In-game battle and lighting development captures" width="720" />
+
+</div>
+
+## Roadmap
+
+*Updated December 25, 2026*
+
+| Stage | Work |
+| --- | --- |
+| **Current audit** | Revisit towns and dungeons at different points in the story. Check dialogue from multiple directions, scene triggers and music when walking through doors. New builds are paused during this review. |
+| **Next in Nereth** | Continue through the Undertow Cisterns and the rest of the Drowned Reach, then develop Namaris and the Obsidian Expanse. |
+| **Balance and playtesting** | Test later bosses against opening summons, then play through from a fresh save. Check travel, saving, retries and optional encounters along the way. |
+| **Release preparation** | Fix blocking issues, retest the patched game and document compatibility, known issues and the patch checksum. |
 
 ## Download
 
 > [!IMPORTANT]
-> Ashfall is actively in development and gameplay testing. Its first public release has not yet been published.
+> No public patch is available yet. There are no plans for a separate demo.
 
 ### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
 
@@ -98,15 +151,39 @@ Ashfall is intended for the original **English Golden Sun (The Broken Seal)** on
 
 Reference: [rom.sha1](rom.sha1).
 
-Keep a backup of your original ROM and save files. A fresh save is recommended for final testing; compatibility across development builds is not guaranteed. The intended release download is a patch, not a complete playable ROM.
+## FAQ
 
-## Development status
+**Can I use The Lost Age as the base game?**
 
-Ashfall is in active development. Current work focuses on expanding the adventure, narrative continuity, gameplay testing and stability. A successful automated build does not guarantee that every gameplay sequence has been tested.
+No. Use the English version of the first Golden Sun and check the SHA-1 above before patching.
 
-Technical development progress and outstanding requirements are recorded in [STATUS.md](STATUS.md).
+**Can I keep my existing save?**
 
-For technical information, see the [build instructions](INSTALL.md), the [official Ashfall workflow](.github/workflows/build-ashfall.yml), and the original [Alchemy documentation](https://alchemy.pascalpixel.com).
+Keep a backup and start a fresh file. Compatibility with original saves and saves from earlier Ashfall builds has yet to be confirmed.
+
+**Which emulator should I use?**
+
+The project uses mGBA for testing. Check the release notes for tested versions and hardware compatibility when the patch is published.
+
+**Does a successful GitHub build mean the game is ready?**
+
+A green check means the automated workflow passed. A full playthrough and checks for optional encounters, graphics and collision still require separate testing.
+
+## Report a problem
+
+[Open a bug report](https://github.com/YubelPhoenix/alchemy/issues/new/choose) for gameplay, dialogue or presentation issues. Include the build, location and steps to reproduce the problem. Keep spoilers out of the title and never attach a ROM.
+
+## Development resources
+
+- [Official build workflow](.github/workflows/build-ashfall.yml)
+- [Development builds and workflow results](https://github.com/YubelPhoenix/alchemy/actions)
+- [Technical status](STATUS.md)
+- [Development archive by round and pass](docs/archive/README.md)
+- [Known problems and audit findings](docs/known-problems.md)
+- [First-release readiness checklist](docs/ashfall-release-readiness.md)
+- [Build instructions](INSTALL.md)
+
+Development documents may contain story spoilers. The original [Alchemy documentation](https://alchemy.pascalpixel.com) describes the upstream technical foundation.
 
 ## Credits
 

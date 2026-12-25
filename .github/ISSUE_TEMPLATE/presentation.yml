@@ -1,0 +1,46 @@
+name: Dialogue, graphics or sound
+description: Report a clipped line, continuity problem, visual glitch or missing audio.
+title: "[presentation] "
+body:
+  - type: markdown
+    attributes:
+      value: Keep spoilers out of the title. Do not attach ROMs, save states or personal information.
+  - type: input
+    id: build
+    attributes:
+      label: Ashfall version or commit
+      description: Use the patch version, commit ID or Actions run number.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Emulator and version or hardware
+      placeholder: mGBA 0.10.5
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location and story progress
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Include the speaker or object, direction faced, time of day and exact line or sound if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Tell us whether it happens every time and whether a reload helps.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional screenshot or short clip
+      description: A frame before and after the problem can help.
