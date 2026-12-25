@@ -14,6 +14,6 @@ Tools: `ASHFALL_MGBA_HOST` must be built from today's `runner/headless/mgba_host
 
 Also open (25 December, evening):
 - The scan of the original's towns (`watchall.py`, early) covered 67 of about 185 places before its time ran out; the late pass never ran (`--out` must be a new folder's name). Run the rest in smaller lots.
-- The Wraith is tuned (25 December). Heart in the Suhalla Desert is fair at the level players have there. Still to do: a player who opens every boss with summons, tried in the game.
+- The Wraith is tuned (25 December). Heart in the Suhalla Desert is fair at the level players have there. Aja and Ash Jenna's first fights grow with the party. A player who opens with four summons was tried on those two; still to be tried on the later bosses. Another session's branch claude/r665-bankroom (room in the map bank) started from an older main: bring main into it before it is merged.
 - The ending in `nereth-places-and-story.md` waits for the author's yes on the stronger version and on the last scene's lines.
 - No demo (the author, 25 December).

@@ -180,6 +180,7 @@ enum EnemyId {
 #define ENEMY_ROW_VENGEFUL_WRAITH 166
 #define ENEMY_ROW_MENARDI_ATROPOS 167
 #define ENEMY_ROW_AJA 168
+#define ENEMY_ROW_ASH_JENNA_EARLY 185 /* Bilibin, compulsory */
 #define ENEMY_ROW_AJA_XIAN 183
 #define ENEMY_ROW_AJA_KALAY 186
 #define IS_AJA_ENEMY(id) ((id) == ENEMY_ID_FIRST + ENEMY_ROW_AJA || \

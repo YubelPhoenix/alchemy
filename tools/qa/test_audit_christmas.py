@@ -47,3 +47,11 @@ def test_jezera_is_never_cloaked_after_nythera():
         t = p.read_text(errors='ignore'); assert 'FLAG_MOONLIGHT_ATTACK_SEEN' not in t, p.name
         for c in re.findall(r'\{\s*SPRITE_MOONLIGHT_BURGUNDY, ([^,]+),', t): n += 1; assert c == 'IF_FLAG_SET(FLAG_NYTHERA_CONTAINED)' or p.name == 'xian.c', (p.name, c)      # Xian's two never appear
     assert n >= 8; a = (S/'overworld/overworld/actors.c').read_text(); assert re.search(r'SPRITE_MOONLIGHT_BURGUNDY &&\s+GameFlag_GetFar\(FLAG_NYTHERA_CONTAINED\)\)\s+spriteId = SPRITE_JEZERA_UNVEILED', a)
+
+
+def test_first_villains_grow_with_the_party():
+    """Aja (Alderwatch, beside Vault: reached at level 5) and Ash Jenna (Bilibin) keep their rows for a party that comes on time, and have a learning boss's HP for one of level 12 (the author: "the vanilla game was trivial because of cheap cheese")"""
+    t = (ROOT/'games/tbs/src/game/game/party.c').read_text(); t = t[t.index('static void Enemy_KeepPace('):t.index('static s32 Enemy_HasOwnMatch(')]
+    hp = [int(v) for v in re.search(r'baseHp, lead \* \(boss \? (\d+) : (\d+)\)', t).groups()]; lv = [int(v) for v in re.search(r'Party_Lead\(boss \? (\d+) : (\d+)\)', t).groups()]
+    lead = lambda average, level: max(0, average-(level*3//4+4)); learn = int(re.search(r'#define BOSS_LEARN_HP (\d+)', (ROOT/'games/tbs/include/battle/battle_unit.h').read_text()).group(1))
+    for base, percent, level, early, late in ((320, hp[0], lv[0], 7, 13), (460, hp[1], lv[1], 8, 11)): assert lead(early, level) == 0 and base+base*percent*lead(late, level)//100 >= learn

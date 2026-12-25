@@ -218,9 +218,26 @@ static s32 Lead_Grow(s32 value, s32 percent, s32 most) {
 /// Enemies keep pace with a party that has outgrown them, so that levels,
 /// Djinn and classes make it stronger without making the fight nothing. A
 /// party that has only kept up meets every enemy as its row has it.
-static void Enemy_KeepPace(struct Unit *unit) {
+static void Enemy_KeepPace(struct Unit *unit, s32 index) {
   s32 lead = Party_Lead(unit->level);
   s32 boss = unit->baseHp >= BOSS_LEARN_HP;
+
+  /* Aja in Alderwatch, beside Vault, and Ash Jenna in Bilibin: met at level 5
+   * or at 15. Each grows from level 7 (8) on, and from 12 (11) has the HP of
+   * a boss that learns. */
+  if (index == ENEMY_ROW_AJA || index == ENEMY_ROW_ASH_JENNA_EARLY) {
+    boss = index == ENEMY_ROW_AJA;
+    lead = Party_Lead(boss ? 4 : 6);
+    if (lead > 10)
+      lead = 10;
+    unit->baseHp = Lead_Grow(unit->baseHp, lead * (boss ? 34 : 32), 9999);
+    unit->hp = unit->baseHp;
+    unit->hpMax = unit->baseHp;
+    unit->baseAttack = Lead_Grow(unit->baseAttack, lead * (boss ? 12 : 6), 999);
+    unit->baseDefense = Lead_Grow(unit->baseDefense, lead * 6, 999);
+    unit->baseAgility = Lead_Grow(unit->baseAgility, lead * (boss ? 10 : 5), 999);
+    return;
+  }
 
   if (lead == 0)
     return;
@@ -305,7 +322,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
   if (!Enemy_HasOwnMatch(index))
-    Enemy_KeepPace(unit);
+    Enemy_KeepPace(unit, index);
   unit->baseHpRegen = enemy->hpRegen;
   unit->basePpRegen = enemy->ppRegen;
   // The "???" commander's name is its own message: row 0's is Ash Jenna's.
