@@ -79329,3 +79329,291 @@ msgstr ""
 "I'm going up to find her.\n"
 "I just need a minute\n"
 "first.{end_wait}"
+
+msgctxt "MsgGateMeetIsaac"
+msgid "15464"
+msgstr "It's you. You said thirty\nyears.{end_wait}"
+
+msgctxt "MsgGateMeetHer"
+msgid "15465"
+msgstr "I did. I came to look at\nthis crack. You are not\nsupposed to be here.{end_wait}"
+
+msgctxt "MsgGateMeetGaret"
+msgid "15466"
+msgstr "Who are you? You never\ntold us.{end_wait}"
+
+msgctxt "MsgGateEmpyror"
+msgid "15467"
+msgstr "In my own world I was the\nHigh Empyror.{page_break}I ruled an empire, and I\nwanted the rest of that\nworld too.{end_wait}"
+
+msgctxt "MsgGateMiaWorld"
+msgid "15468"
+msgstr "What happened to it?{end_wait}"
+
+msgctxt "MsgGateDied"
+msgid "15469"
+msgstr "It was destroyed. Nearly\neveryone died. A few of us\nended up here.{end_wait}"
+
+msgctxt "MsgGateIsaacHeart"
+msgid "15470"
+msgstr "Is Heart one of them?{end_wait}"
+
+msgctxt "MsgGateHeart"
+msgid "15471"
+msgstr "Yes. She was my commander,\nand she betrayed me.{page_break}Then Matthew stopped her,\nand all my plans were\nruined.{end_wait}"
+
+msgctxt "MsgGateIsaacMatthew"
+msgid "15472"
+msgstr "She thinks I'm Matthew.{end_wait}"
+
+msgctxt "MsgGateSon"
+msgid "15473"
+msgstr "You have the same face. He\nis your son.{end_wait}"
+
+msgctxt "MsgGateGaretSon"
+msgid "15474"
+msgstr "{actor_name:1}... you have a son?{end_wait}"
+
+msgctxt "MsgGateIsaacNoSon"
+msgid "15475"
+msgstr "No. I don't have a son.{end_wait}"
+
+msgctxt "MsgGateNotBorn"
+msgid "15476"
+msgstr "He is not born yet.{end_wait}"
+
+msgctxt "MsgGateIsaacThere"
+msgid "15477"
+msgstr "Did I raise him? Was I\nthere?{end_wait}"
+
+msgctxt "MsgGateRaised"
+msgid "15478"
+msgstr "Yes. You raised him in a\nhouse near where Vale used\nto be.{end_wait}"
+
+msgctxt "MsgGateGaretUsed"
+msgid "15479"
+msgstr "What do you mean, used to\nbe?{end_wait}"
+
+msgctxt "MsgGateVale"
+msgid "15480"
+msgstr "Vale was destroyed.{end_wait}"
+
+msgctxt "MsgGateGaretNo"
+msgid "15481"
+msgstr "What? No. That can't be\nright.{end_wait}"
+
+msgctxt "MsgGateGaretFamily"
+msgid "15482"
+msgstr "My whole family lives\nthere!{end_wait}"
+
+msgctxt "MsgGateGotOut"
+msgid "15483"
+msgstr "They got out. Everyone\ndid.{end_wait}"
+
+msgctxt "MsgGateIsaacGaret"
+msgid "15484"
+msgstr "{actor_name:2}...{end_wait}"
+
+msgctxt "MsgGateGaretMinute"
+msgid "15485"
+msgstr "I'm all right. Just give\nme a minute.{end_wait}"
+
+msgctxt "MsgGateIsaacWhen"
+msgid "15486"
+msgstr "When does it happen?{end_wait}"
+
+msgctxt "MsgGateNotTell"
+msgid "15487"
+msgstr "I will not tell you.{page_break}You would go home, and I\nwant to know what you do\nhere.{end_wait}"
+
+msgctxt "MsgGateGaretHome"
+msgid "15488"
+msgstr "That's our home you're\ntalking about!{end_wait}"
+
+msgctxt "MsgGateLostMine"
+msgid "15489"
+msgstr "I know. I lost mine too.{end_wait}"
+
+msgctxt "MsgGateIvanLooking"
+msgid "15490"
+msgstr "You keep looking at me.{end_wait}"
+
+msgctxt "MsgGateDaughter"
+msgid "15491"
+msgstr "Your daughter is already\nhere.{page_break}People call her the\nVengeful Wraith. She has a\ngrudge against you.{end_wait}"
+
+msgctxt "MsgGateIvanHave"
+msgid "15492"
+msgstr "I have a daughter?{end_wait}"
+
+msgctxt "MsgGateIvanParents"
+msgid "15493"
+msgstr "I never knew my parents.{page_break}I'd never want a child of\nmine to feel like that.{end_wait}"
+
+msgctxt "MsgGateIvanDad"
+msgid "15494"
+msgstr "We fought her. She called\nme Dad, and I didn't know\nwhy.{end_wait}"
+
+msgctxt "MsgGateMiaKnown"
+msgid "15495"
+msgstr "You couldn't have known.{end_wait}"
+
+msgctxt "MsgGateIvanDid"
+msgid "15496"
+msgstr "What did I do to her?{end_wait}"
+
+msgctxt "MsgGateNotDone"
+msgid "15497"
+msgstr "You have not done it yet.\nShe should be the one to\ntell you.{end_wait}"
+
+msgctxt "MsgGateIvanAlone"
+msgid "15498"
+msgstr "Is anyone with her?{end_wait}"
+
+msgctxt "MsgGateAlone"
+msgid "15499"
+msgstr "No. She is alone.{end_wait}"
+
+msgctxt "MsgGateMiaFind"
+msgid "15500"
+msgstr "We'll find her, {actor_name:3}.\nWe'll all go with you.{end_wait}"
+
+msgctxt "MsgGateIvanHates"
+msgid "15501"
+msgstr "Even if she hates me?{end_wait}"
+
+msgctxt "MsgGateMiaYes"
+msgid "15502"
+msgstr "Yes.{end_wait}"
+
+msgctxt "MsgGateHealer"
+msgid "15503"
+msgstr "You were like this in my\nworld too, healer. You\nlooked after everyone.{end_wait}"
+
+msgctxt "MsgGateMiaKnew"
+msgid "15504"
+msgstr "You knew me?{end_wait}"
+
+msgctxt "MsgGatePlace"
+msgid "15505"
+msgstr "I knew of your children.\nYou had a boy and a girl.{page_break}Your son was a healer too.\nHe took your place, and he\nwent with Matthew.{end_wait}"
+
+msgctxt "MsgGateMiaOh"
+msgid "15506"
+msgstr "I have children...{end_wait}"
+
+msgctxt "MsgGateMiaSurvive"
+msgid "15507"
+msgstr "Did they survive?{end_wait}"
+
+msgctxt "MsgGateNeverSaw"
+msgid "15508"
+msgstr "I do not know. I never saw\nthem again.{end_wait}"
+
+msgctxt "MsgGateIsaacAnd"
+msgid "15509"
+msgstr "And Matthew?{end_wait}"
+
+msgctxt "MsgGateNorHim"
+msgid "15510"
+msgstr "I do not know that either.{end_wait}"
+
+msgctxt "MsgGateCared"
+msgid "15511"
+msgstr "You were never truly\nforgotten, healer.{page_break}There are people in other\nworlds who care about you.{page_break}A great many of them.{end_wait}"
+
+msgctxt "MsgGateMiaMet"
+msgid "15512"
+msgstr "But I've never met them.{end_wait}"
+
+msgctxt "MsgGateKnowYou"
+msgid "15513"
+msgstr "They know you.{end_wait}"
+
+msgctxt "MsgGateMiaThanks"
+msgid "15514"
+msgstr "Thank you for telling me.{end_wait}"
+
+msgctxt "MsgGateIsaacMust"
+msgid "15515"
+msgstr "Does all of this have to\nhappen to us?{end_wait}"
+
+msgctxt "MsgGateFound"
+msgid "15516"
+msgstr "I thought so. Then I found\nthis crack. I never saw it\ncoming.{end_wait}"
+
+msgctxt "MsgGateIsaacWhat"
+msgid "15517"
+msgstr "What's behind it?{end_wait}"
+
+msgctxt "MsgGateNereth"
+msgid "15518"
+msgstr "Another world. It is\ncalled Nereth. The sun\nnever rises there.{page_break}I cannot see what happens\nafter you go in.{end_wait}"
+
+msgctxt "MsgGateMiaHelping"
+msgid "15519"
+msgstr "Is that why you're helping\nus?{end_wait}"
+
+msgctxt "MsgGateWait"
+msgid "15520"
+msgstr "I am not helping you. I\nstill mean to take your\nworld.{page_break}That can wait until I know\nwhy this opened.{end_wait}"
+
+msgctxt "MsgGateGaretStop"
+msgid "15521"
+msgstr "Then why don't we stop you\nright now?{end_wait}"
+
+msgctxt "MsgGateHeldBack"
+msgid "15522"
+msgstr "I held back the last time\nwe fought. I would not do\nit again.{end_wait}"
+
+msgctxt "MsgGateIsaacLeave"
+msgid "15523"
+msgstr "Leave it, {actor_name:2}. We have\nto get to Sheba.{end_wait}"
+
+msgctxt "MsgGateHours"
+msgid "15524"
+msgstr "She will not be waiting\nlong. Days pass in there\nfor every hour here.{end_wait}"
+
+msgctxt "MsgGateQuestion"
+msgid "15525"
+msgstr "If you could change your\nfuture, {actor_name:1}, would you?{end_wait}"
+
+msgctxt "MsgGateYes"
+msgid "15526"
+msgstr "If it saves Vale, yes.{end_wait}"
+
+msgctxt "MsgGateYesHer"
+msgid "15527"
+msgstr "Then go in. I want to see\nif you can.{end_wait}"
+
+msgctxt "MsgGateNo"
+msgid "15528"
+msgstr "I don't care what you've\nseen. I'll make my own\nchoices.{end_wait}"
+
+msgctxt "MsgGateNoHer"
+msgid "15529"
+msgstr "Then choose. The way is\nopen.{end_wait}"
+
+msgctxt "MsgGateGaretBrother"
+msgid "15530"
+msgstr "I told my brother I'd come\nhome.{end_wait}"
+
+msgctxt "MsgGateIsaacWill"
+msgid "15531"
+msgstr "You will.{end_wait}"
+
+msgctxt "MsgGateGaretDont"
+msgid "15532"
+msgstr "You don't know that.{end_wait}"
+
+msgctxt "MsgGateIsaacMaybe"
+msgid "15533"
+msgstr "No. But she can't see what\nhappens after we go in.{page_break}Maybe we can still save\nVale.{end_wait}"
+
+msgctxt "MsgGateIvanDaughter"
+msgid "15534"
+msgstr "And my daughter.{end_wait}"
+
+msgctxt "MsgGateGaretComing"
+msgid "15535"
+msgstr "All right. I'm coming.{end_wait}"

@@ -1,0 +1,1054 @@
+{
+ "name": "Gate_Scene",
+ "doc": "The gate to Nereth, before the Great Statue (the author's scene, 24 December 2026).",
+ "actors": [
+  "ACTOR_PARTY_LEADER",
+  "ACTOR_GARET",
+  "ACTOR_IVAN",
+  "ACTOR_MIA",
+  "ACTOR_NERETH_EMPYROR",
+  "ACTOR_NERETH_CRACK"
+ ],
+ "beats": [
+  {
+   "emote": "ACTOR_PARTY_LEADER",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "wait": 46
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateMeetIsaac",
+   "away": true
+  },
+  {
+   "wait": 20
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "toward": "ACTOR_PARTY_LEADER",
+   "frames": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateMeetHer",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "walk": "ACTOR_GARET",
+   "to": [
+    204,
+    232
+   ]
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateMeetGaret",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateEmpyror",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaWorld",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "dir": "NORTH",
+   "frames": 50
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateDied",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacHeart",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateHeart",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "emote": "ACTOR_PARTY_LEADER",
+   "kind": "ELLIPSIS"
+  },
+  {
+   "wait": 46
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacMatthew",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateSon",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "emote": "ACTOR_PARTY_LEADER",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "jump": "ACTOR_PARTY_LEADER",
+   "height": 4
+  },
+  {
+   "wait": 30
+  },
+  {
+   "walk": "ACTOR_PARTY_LEADER",
+   "to": [
+    176,
+    212
+   ]
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_PARTY_LEADER",
+   "frames": 50
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretSon",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "anim": "ACTOR_PARTY_LEADER",
+   "name": "SHAKE_HEAD"
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacNoSon",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateNotBorn",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "emote": "ACTOR_PARTY_LEADER",
+   "kind": "ELLIPSIS"
+  },
+  {
+   "wait": 56
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacThere",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateRaised",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "QUESTION"
+  },
+  {
+   "wait": 46
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretUsed",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "song": "SONG_FADE_OUT_BGM"
+  },
+  {
+   "wait": 70
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateVale",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "emote": "ACTOR_PARTY_LEADER",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "emote": "ACTOR_IVAN",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "emote": "ACTOR_MIA",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "jump": "ACTOR_GARET",
+   "height": 4
+  },
+  {
+   "wait": 50
+  },
+  {
+   "anim": "ACTOR_GARET",
+   "name": "SHAKE_HEAD"
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretNo",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "walk": "ACTOR_GARET",
+   "to": [
+    204,
+    216
+   ]
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_GARET"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_GARET"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_GARET"
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretFamily",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 30
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateGotOut",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "wait": 40
+  },
+  {
+   "walk": "ACTOR_GARET",
+   "to": [
+    210,
+    244
+   ]
+  },
+  {
+   "face": "ACTOR_GARET",
+   "dir": "SOUTH",
+   "frames": 40
+  },
+  {
+   "walk": "ACTOR_PARTY_LEADER",
+   "to": [
+    190,
+    224
+   ]
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_GARET",
+   "frames": 20
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacGaret",
+   "away": true
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "ELLIPSIS"
+  },
+  {
+   "wait": 56
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretMinute",
+   "away": true
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacWhen",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateNotTell",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "ANGER_VEIN"
+  },
+  {
+   "wait": 40
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "jump": "ACTOR_GARET",
+   "height": 3
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretHome",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "dir": "NORTH",
+   "frames": 60
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateLostMine",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "wait": 30
+  },
+  {
+   "face": "ACTOR_GARET",
+   "dir": "SOUTH",
+   "frames": 60
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "toward": "ACTOR_IVAN",
+   "frames": 60
+  },
+  {
+   "emote": "ACTOR_IVAN",
+   "kind": "QUESTION"
+  },
+  {
+   "wait": 46
+  },
+  {
+   "say": "ACTOR_IVAN",
+   "msg": "MsgGateIvanLooking",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateDaughter",
+   "to": "ACTOR_IVAN"
+  },
+  {
+   "emote": "ACTOR_IVAN",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "jump": "ACTOR_IVAN",
+   "height": 4
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_IVAN"
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_IVAN"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_IVAN",
+   "frames": 50
+  },
+  {
+   "say": "ACTOR_IVAN",
+   "msg": "MsgGateIvanHave",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "when": "FLAG_DARK_RIFT_KARIS_BEATEN",
+   "then": [
+    {
+     "face": "ACTOR_IVAN",
+     "dir": "SOUTH",
+     "frames": 30
+    },
+    {
+     "emote": "ACTOR_IVAN",
+     "kind": "ELLIPSIS"
+    },
+    {
+     "wait": 50
+    },
+    {
+     "say": "ACTOR_IVAN",
+     "msg": "MsgGateIvanDad",
+     "away": true
+    },
+    {
+     "wait": 20
+    },
+    {
+     "say": "ACTOR_MIA",
+     "msg": "MsgGateMiaKnown",
+     "to": "ACTOR_IVAN"
+    }
+   ],
+   "else": [
+    {
+     "face": "ACTOR_IVAN",
+     "dir": "SOUTH",
+     "frames": 30
+    },
+    {
+     "emote": "ACTOR_IVAN",
+     "kind": "ELLIPSIS"
+    },
+    {
+     "wait": 50
+    },
+    {
+     "say": "ACTOR_IVAN",
+     "msg": "MsgGateIvanParents",
+     "away": true
+    },
+    {
+     "wait": 20
+    }
+   ]
+  },
+  {
+   "say": "ACTOR_IVAN",
+   "msg": "MsgGateIvanDid",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateNotDone",
+   "to": "ACTOR_IVAN"
+  },
+  {
+   "say": "ACTOR_IVAN",
+   "msg": "MsgGateIvanAlone",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateAlone",
+   "to": "ACTOR_IVAN"
+  },
+  {
+   "emote": "ACTOR_IVAN",
+   "kind": "WINCE"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "dir": "SOUTH",
+   "frames": 50
+  },
+  {
+   "walk": "ACTOR_MIA",
+   "to": [
+    160,
+    232
+   ]
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaFind",
+   "to": "ACTOR_IVAN"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_IVAN",
+   "msg": "MsgGateIvanHates",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "anim": "ACTOR_MIA",
+   "name": "NOD"
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaYes",
+   "to": "ACTOR_IVAN"
+  },
+  {
+   "anim": "ACTOR_PARTY_LEADER",
+   "name": "NOD"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "toward": "ACTOR_MIA",
+   "frames": 50
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateHealer",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "emote": "ACTOR_MIA",
+   "kind": "QUESTION"
+  },
+  {
+   "wait": 46
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaKnew",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGatePlace",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "emote": "ACTOR_MIA",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "jump": "ACTOR_MIA",
+   "height": 4
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_MIA"
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_MIA"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_MIA",
+   "frames": 50
+  },
+  {
+   "face": "ACTOR_MIA",
+   "dir": "SOUTH",
+   "frames": 40
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaOh",
+   "away": true
+  },
+  {
+   "wait": 30
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaSurvive",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "dir": "NORTH",
+   "frames": 50
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateNeverSaw",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "walk": "ACTOR_PARTY_LEADER",
+   "to": [
+    186,
+    212
+   ]
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacAnd",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateNorHim",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "emote": "ACTOR_PARTY_LEADER",
+   "kind": "ELLIPSIS"
+  },
+  {
+   "emote": "ACTOR_MIA",
+   "kind": "ELLIPSIS"
+  },
+  {
+   "wait": 70
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateCared",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "emote": "ACTOR_MIA",
+   "kind": "QUESTION"
+  },
+  {
+   "wait": 46
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaMet",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateKnowYou",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "wait": 50
+  },
+  {
+   "anim": "ACTOR_MIA",
+   "name": "NOD"
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaThanks",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 40
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacMust",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "toward": "ACTOR_NERETH_CRACK",
+   "frames": 40
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateFound",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "walk": "ACTOR_NERETH_EMPYROR",
+   "to": [
+    232,
+    204
+   ]
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "toward": "ACTOR_NERETH_CRACK"
+  },
+  {
+   "camera": [
+    168,
+    178
+   ]
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_NERETH_CRACK"
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_NERETH_CRACK"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_NERETH_CRACK"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_NERETH_CRACK"
+  },
+  {
+   "call": "Door_Splits"
+  },
+  {
+   "emote": "ACTOR_PARTY_LEADER",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "emote": "ACTOR_IVAN",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "emote": "ACTOR_MIA",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "jump": "ACTOR_PARTY_LEADER",
+   "height": 4
+  },
+  {
+   "together": [
+    {
+     "walk": "ACTOR_PARTY_LEADER",
+     "to": [
+      182,
+      216
+     ]
+    },
+    {
+     "walk": "ACTOR_GARET",
+     "to": [
+      214,
+      248
+     ]
+    }
+   ]
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_NERETH_CRACK"
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_NERETH_CRACK",
+   "frames": 60
+  },
+  {
+   "camera": [
+    168,
+    234
+   ]
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacWhat",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateNereth",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgGateMiaHelping",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateWait",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "ANGER_VEIN"
+  },
+  {
+   "walk": "ACTOR_GARET",
+   "to": [
+    216,
+    226
+   ]
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretStop",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 30
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateHeldBack",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "walk": "ACTOR_PARTY_LEADER",
+   "to": [
+    196,
+    222
+   ]
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacLeave",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "SCOWL"
+  },
+  {
+   "wait": 40
+  },
+  {
+   "walk": "ACTOR_GARET",
+   "to": [
+    210,
+    242
+   ]
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateHours",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "ask": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgGateQuestion",
+   "to": "ACTOR_PARTY_LEADER",
+   "yes": [
+    {
+     "set": "FLAG_NERETH_WOULD_CHANGE"
+    },
+    {
+     "anim": "ACTOR_PARTY_LEADER",
+     "name": "NOD"
+    },
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateYes",
+     "to": "ACTOR_NERETH_EMPYROR"
+    },
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateYesHer",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ],
+   "no": [
+    {
+     "anim": "ACTOR_PARTY_LEADER",
+     "name": "SHAKE_HEAD"
+    },
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateNo",
+     "to": "ACTOR_NERETH_EMPYROR"
+    },
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateNoHer",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ]
+  },
+  {
+   "call": "Door_SheLeaves"
+  },
+  {
+   "wait": 60
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_NERETH_CRACK"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_NERETH_CRACK"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_NERETH_CRACK",
+   "frames": 40
+  },
+  {
+   "face": "ACTOR_GARET",
+   "dir": "SOUTH",
+   "frames": 30
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "ELLIPSIS"
+  },
+  {
+   "wait": 50
+  },
+  {
+   "face": "ACTOR_PARTY_LEADER",
+   "toward": "ACTOR_GARET"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_GARET"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_GARET"
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretBrother",
+   "away": true
+  },
+  {
+   "walk": "ACTOR_PARTY_LEADER",
+   "to": [
+    197,
+    222
+   ]
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacWill",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "anim": "ACTOR_GARET",
+   "name": "SHAKE_HEAD"
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretDont",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_PARTY_LEADER",
+   "msg": "MsgGateIsaacMaybe",
+   "to": "ACTOR_GARET"
+  },
+  {
+   "say": "ACTOR_IVAN",
+   "msg": "MsgGateIvanDaughter",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "anim": "ACTOR_MIA",
+   "name": "NOD"
+  },
+  {
+   "wait": 30
+  },
+  {
+   "anim": "ACTOR_GARET",
+   "name": "NOD"
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgGateGaretComing",
+   "to": "ACTOR_PARTY_LEADER"
+  }
+ ],
+ "positions": {
+  "ACTOR_PARTY_LEADER": [
+   186,
+   208
+  ],
+  "ACTOR_GARET": [
+   208,
+   241
+  ],
+  "ACTOR_IVAN": [
+   180,
+   240
+  ],
+  "ACTOR_MIA": [
+   160,
+   212
+  ],
+  "ACTOR_NERETH_EMPYROR": [
+   214,
+   200
+  ]
+ }
+}

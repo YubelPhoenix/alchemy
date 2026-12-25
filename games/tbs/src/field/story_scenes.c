@@ -9,6 +9,7 @@
 #include "scene_ids.h"
 #include "scene_exits.h"
 #include "songs.h"
+#include "audio_engine_symbols.h"
 #include "item_ids.h"
 #include "game/character_ids.h"
 #include "fixed_math.h"
@@ -62,6 +63,16 @@ static void Story_Speak(s32 who, s32 message, s32 question) {
   /* As UmbralRift_Say: the friends share one place on the screen, so each portrait goes before the next comes. */
   if (who == ACTOR_PARTY_LEADER || who == ACTOR_GARET || who == ACTOR_IVAN || who == ACTOR_MIA) Portrait_CloseWindowFar(who);
   if (voice) GameFlag_ClearFar(voice);
+}
+/* Eventforge's lines (story_*.inc): who speaks looks at who is spoken to, who looks back; -1 is nobody. */
+static void Story_Turn(s32 who, s32 to) {
+  if (to < 0) return;
+  Actor_SetAngleTowardFar(to, who, 0);
+  Actor_SetAngleTowardFar(who, to, 10);
+}
+static void Story_Say(s32 who, s32 to, s32 message) {
+  Story_Turn(who, to);
+  Story_Speak(who, message, 0);
 }
 static void Story_Play(const struct StoryLine *line) {
   for (; line->message; line++) {
@@ -226,17 +237,7 @@ void Tower_OnArrival(void) {
 #define G ACTOR_GARET
 #define V ACTOR_IVAN
 #define M ACTOR_MIA
-enum { CRACK_SHUT = 1, CRACK_SPLITS, CRACK_OPEN, CRACK_X = 102, CRACK_Z = 256 };
-static const struct StoryLine sDoorMeet[] = {{I, 0, MSGNO(MsgNerethDoorGaret)}, {E, 20, MSGNO(MsgNerethDoorThirty)}, {I, 0, MSGNO(MsgNerethDoorIsaacBehind)}, LINES_END};
-static const struct StoryLine sDoorFutures[] = {
-    {E, 0, MSGNO(MsgNerethDoorNereth)}, {E, 0, MSGNO(MsgNerethDoorHours)}, {M, 0, MSGNO(MsgNerethDoorMiaWhy)}, {E, 20, MSGNO(MsgNerethDoorFutures)},
-    {I, 0, MSGNO(MsgNerethDoorGaretAsks)}, {E, 0, MSGNO(MsgNerethDoorGaretFate)}, {G, 0, MSGNO(MsgNerethDoorGaretReply)},
-    {V, 0, MSGNO(MsgNerethDoorIvanAsks)}, {E, 0, MSGNO(MsgNerethDoorIvanFate)}, {E, 0, MSGNO(MsgNerethDoorMiaFate)}, {M, 0, MSGNO(MsgNerethDoorMiaReply)},
-    {I, 20, MSGNO(MsgNerethDoorIsaacAsks)}, LINES_END};
-static const struct StoryLine sDoorGift[] = {{E, 30, MSGNO(MsgNerethDoorNever)}, {E, 0, MSGNO(MsgNerethDoorGift)}, LINES_END};
-static const struct StoryLine sDoorYes[] = {{I, 0, MSGNO(MsgNerethDoorYes)}, {E, 0, MSGNO(MsgNerethDoorYesReply)}, LINES_END};
-static const struct StoryLine sDoorNo[] = {{I, 0, MSGNO(MsgNerethDoorNo)}, {E, 0, MSGNO(MsgNerethDoorNoReply)}, LINES_END};
-static const struct StoryLine sDoorAfter[] = {{G, 0, MSGNO(MsgNerethDoorGaretTrap)}, {M, 0, MSGNO(MsgNerethDoorMiaReason)}, LINES_END};
+enum { CRACK_SHUT = 1, CRACK_SPLITS, CRACK_OPEN, PORTAL_X = 200, PORTAL_Z = 178 }; /* on the floor before the Great Statue, who can still be searched behind it */
 static const struct StoryLine sBackMeet[] = {{E, 0, MSGNO(MsgNerethBackWent)}, {G, 0, MSGNO(MsgNerethBackGaret)}, {E, 0, MSGNO(MsgNerethBackBlank)}, {V, 0, MSGNO(MsgNerethBackIvan)}, {E, 0, MSGNO(MsgNerethBackQuiet)}, LINES_END};
 static const struct StoryLine sBackEnd[] = {{M, 0, MSGNO(MsgNerethBackMia)}, {E, 0, MSGNO(MsgNerethBackCurious)}, LINES_END};
 
@@ -263,7 +264,7 @@ void NerethDoor_Arrange(struct ActorTemplate *crack) {
   crack[ACTOR_NERETH_EMPYROR - ACTOR_NERETH_CRACK].condition = Story_Presence(waits || Door_SheReturns());
   for (i = ACTOR_NERETH_EMPTY; i < ACTOR_SEAL_DRIVER; i++) crack[i - ACTOR_NERETH_CRACK].condition = Story_Presence(0);
   crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK].condition = Story_Presence(known && (Seal_DriverIsComing() || GameFlag_GetFar(FLAG_SEAL_DRIVER)));
-  for (i = 1; i <= 3; i++) crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK + i].condition = Story_Presence(known && Seal_DriverIsComing());
+  for (i = 1; i <= 3; i++) crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK + i].condition = Story_Presence(waits || (known && Seal_DriverIsComing()));
 }
 static void Door_Animate(s32 who, s32 animation) {
   struct Actor *actor = Actor_GetByIdFar(who);
@@ -279,21 +280,35 @@ static void Door_IsScenery(s32 who) {
 static void Door_Behaviour(s32 column, s32 row, s32 behaviour) {
   MapGrid_SetMetatileBehaviorAtFar(0, PIXELS(column * 16 + 8), PIXELS(row * 16 + 8), behaviour);
 }
+static void Door_OnTheFloor(s32 who) {
+  if (Actor_GetByIdFar(who) != NULL) Actor_SetSpritePriorityFar(who, 1);
+}
+static void Door_Entrance(void) {
+  s32 column;
+  for (column = 11; column <= 13; column++) Door_Behaviour(column, PORTAL_Z / 16 - 1, MB_NERETH_CRACK);
+}
+/* Every way onto the floor before the statue: down from the ledge, and up from the south door. */
+static void Door_Meeting(s32 behaviour) {
+  s32 row;
+  for (row = 9; row <= 17; row++) Door_Behaviour(9, row, behaviour);
+  Door_Behaviour(12, 18, behaviour);
+}
 void NerethDoor_Enter(void) {
-  s32 i;
   /* Coming back up is leaving the world below. */
   GameFlag_ClearFar(FLAG_LOWER_WORLD_PARTY_BELOW);
   if (Door_Open()) {
     Door_Animate(ACTOR_NERETH_CRACK, CRACK_OPEN);
-    Door_Behaviour(6, 16, MB_NERETH_CRACK);
+    Door_Entrance();
   }
   if (Seal_DriverIsComing()) Story_Place(ACTOR_SEAL_DRIVER, 8, 8);
   Door_IsScenery(ACTOR_NERETH_CRACK);
-  if (Actor_GetByIdFar(ACTOR_NERETH_CRACK) != NULL) Actor_SetSpritePriorityFar(ACTOR_NERETH_CRACK, 2); /* or the wall may be drawn over its top half */
+  if (Actor_GetByIdFar(ACTOR_NERETH_CRACK) != NULL) Actor_SetSpritePriorityFar(ACTOR_NERETH_CRACK, 1); /* or the statue is drawn over it */
+  /* The circles on this floor are drawn over whoever has not stepped onto it (the cell at the foot of the ramp raises people above them). */
+  if (gSaveBlock.entrance == TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD) Door_OnTheFloor(ACTOR_PARTY_LEADER);
+  Door_OnTheFloor(ACTOR_NERETH_EMPYROR);
   if (Actor_GetByIdFar(ACTOR_NERETH_EMPYROR) != NULL) Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_NORMAL);
   if (Door_SheWaits()) {
-    for (i = 7; i <= 8; i++) Door_Behaviour(i, 14, MB_NERETH_APPROACH);
-    Door_Behaviour(5, 17, MB_NERETH_APPROACH);
+    Door_Meeting(MB_NERETH_APPROACH);
   }
 }
 static void Door_SheLeaves(void) {
@@ -316,38 +331,46 @@ static void Door_Splits(void) {
   Actor_SetAngleTowardFar(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, 0);
 }
 static void Seal_DriverArrives(void); /* below, with the drivers */
-/* Walking down to the landing: she is there, facing the wall. */
+/* The other three come out from behind Isaac and stand with him, and go back when it is over: news like this is not for portraits alone. */
+static void Door_Friends(s32 out) {
+  static const s16 who[3] = {ACTOR_GARET, ACTOR_IVAN, ACTOR_MIA}, at[3][2] = {{208, 241}, {180, 240}, {160, 212}};
+  s32 i;
+  for (i = 0; i < 3; i++) {
+    struct Actor *leader = Actor_GetByIdFar(ACTOR_PARTY_LEADER);
+    if (out) {
+      Actor_SetHorizontalPositionWithTerrainFar(who[i], leader->x.fixed, leader->z.fixed);
+      Door_OnTheFloor(who[i]);
+    }
+    Story_Walk(who[i], out ? at[i][0] : leader->x.part.pixel, out ? at[i][1] : leader->z.part.pixel);
+    if (out) Actor_SetAngleTowardFar(who[i], ACTOR_NERETH_EMPYROR, 0);
+    else Story_Place(who[i], 0, 0);
+  }
+}
+static void Door_Look(s32 z) {
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(168), -1, PIXELS(z), 1);
+  FieldCamera_WaitForArrivalFar();
+}
+#include "story_nereth_gate.inc"
+/* Walking down to the landing: she is there, facing the wall. The author's own scene (24 December 2026): who she was, Isaac's son, Vale, Ivan's daughter,
+ * and Mia, whom nobody forgot. */
 void NerethDoor_Approach(void) {
   s32 i;
   if (!Door_SheWaits()) return;
   Event_StartFar();
-  Story_Walk(ACTOR_PARTY_LEADER, 124, 256);
-  Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, 20);
-  Actor_SetAngleTowardFar(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, 0);
-  /* A black shape in every place before this one. She turns, and is seen. */
-  Actor_ArmCallbackFar(ACTOR_NERETH_EMPYROR, FACING_EAST, 0);
-  Actor_ConfigureSpriteColorFar(ACTOR_NERETH_EMPYROR, SPRITE_COLOR_NORMAL);
-  Event_WaitFramesFar(40);
-  Story_Play(sDoorMeet);
-  Door_Splits();
-  /* Side on, as the wall is behind her: turned at the leader from below she would show only her back. */
-  Actor_ArmCallbackFar(ACTOR_NERETH_EMPYROR, FACING_EAST, 20);
-  Story_Play(sDoorFutures);
-  Story_Play(sDoorGift);
-  if (Story_Ask(ACTOR_NERETH_EMPYROR, MsgNerethDoorQuestion)) {
-    GameFlag_SetFar(FLAG_NERETH_WOULD_CHANGE);
-    Story_Play(sDoorYes);
-  } else Story_Play(sDoorNo);
-  Story_Speak(ACTOR_NERETH_EMPYROR, MsgNerethDoorLeaves, 0);
-  Door_SheLeaves();
-  Story_Speak(ACTOR_IVAN, GameFlag_GetFar(FLAG_CRYSTAL_IMIL) || GameFlag_GetFar(FLAG_CRYSTAL_ALTIN) || GameFlag_GetFar(FLAG_CRYSTAL_TOLBI) ?
-      MsgNerethDoorIvanStone : MsgNerethDoorIvanHum, 0);
-  Story_Play(sDoorAfter);
+  /* The floor before the statue; the view is moved down, so that the boxes do not cover them. */
+  Story_Walk(ACTOR_PARTY_LEADER, 186, 208);
+  Door_OnTheFloor(ACTOR_PARTY_LEADER);
+  Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, 0);
+  FieldCamera_SetSpeedParametersFar(Q16_ONE * 2, Q16_ONE / 4);
+  Door_Look(234);
+  Door_Friends(1);
+  Gate_Scene();
+  Door_Friends(0);
+  Scene_PlayMusicFar();
   GameFlag_SetFar(FLAG_NERETH_DOOR_SEEN);
   GameFlag_SetFar(FLAG_LOWER_WORLD_DOOR_OPEN);
-  Door_Behaviour(6, 16, MB_NERETH_CRACK);
-  for (i = 7; i <= 8; i++) Door_Behaviour(i, 14, 0);
-  Door_Behaviour(5, 17, 0);
+  Door_Entrance();
+  Door_Meeting(0);
   Event_EndFar();
 }
 /* The wall before she has spoken: only a hairline. */
@@ -360,6 +383,9 @@ void NerethDoor_Listen(void) {
   Event_EndFar();
 }
 void NerethDoor_GoDown(void) {
+  /* As wide as it is drawn, and no wider: the three cells are half as wide again. */
+  s32 off = Actor_GetByIdFar(ACTOR_PARTY_LEADER)->x.part.pixel - PORTAL_X;
+  if (off < -13 || off > 13) return;
   if (Seal_DriverIsComing() && Actor_GetByIdFar(ACTOR_SEAL_DRIVER) != NULL) {
     Seal_DriverArrives();
     return;
@@ -372,6 +398,7 @@ void NerethDoor_GoDown(void) {
 void NerethDoor_OnArrival(void) {
   if (!Door_SheReturns()) return;
   Event_StartFar();
+  Story_Place(ACTOR_NERETH_EMPYROR, 234, 208); /* out of the way of whoever comes up */
   Event_StartScreenTransitionFar();
   Event_WaitTransitionFramesFar();
   Event_WaitFramesFar(30);
@@ -1655,16 +1682,18 @@ static const struct StoryLine sSealOwned[] = {{G, 0, MSGNO(MsgSealOwnComing)}, {
 static const struct StoryLine sSealTold[] = {{G, 40, MSGNO(MsgSealHidUs)}, {O, 60, MSGNO(MsgSealHidKnew)}, {G, 20, MSGNO(MsgSealHidWhy)}, {O, 20, MSGNO(MsgSealHidSure)}, {G, 30, MSGNO(MsgSealHidYeah)}, {O, 0, MSGNO(MsgSealHidSit)}, LINES_END};
 static const struct StoryLine sSealLied[] = {{G, 40, MSGNO(MsgSealLieNo)}, {O, 60, MSGNO(MsgSealLieEat)}, LINES_END};
 static const struct StoryLine sSealAfter[] = {{V, 40, MSGNO(MsgSealLieIvan)}, {G, 30, MSGNO(MsgSealLieKnow)}, LINES_END};
-static const s16 sAtTheSeal[3][2] = {{136, 264}, {88, 272}, {108, 276}};
+static const s16 sAtTheSeal[3][2] = {{228, 230}, {168, 210}, {234, 206}};
 static void Seal_DriverArrives(void) {
   s32 lied = 0, i;
   Event_StartFar();
   Story_Speak(O, MsgSealHold, 0);
-  Story_Walk(I, 116, 260);
+  Story_Walk(I, 200, 208);
   Lamp_Friends(sAtTheSeal, I);
-  Story_Place(O, 104, 140);
-  Story_Walk(O, 124, 164);
-  Story_Walk(O, 124, 236);
+  for (i = G; i <= M; i++) Actor_SetSpritePriorityFar(i, 1); /* above the circles on the floor */
+  Story_Place(O, 124, 262);
+  Story_Walk(O, 124, 280);
+  Story_Walk(O, 156, 280);
+  Story_Walk(O, 196, 240);
   for (i = 0; i < 4; i++) Actor_SetAngleTowardFar(i ? G + i - 1 : I, O, 0);
   Actor_SetAngleTowardFar(O, I, 20);
   Story_Play(sSealCome);
@@ -1681,9 +1710,10 @@ static void Seal_DriverArrives(void) {
   FieldMessage_ShowFar(MsgSealAte, 1);
   Inn_PlaySleepFar(0);
   Story_Speak(O, MsgSealStay, 0);
-  Story_Walk(O, 124, 164);
-  Story_Walk(O, 104, 152);
-  Story_Walk(O, 86, 148);
+  Story_Walk(O, 156, 280);
+  Story_Walk(O, 124, 280);
+  Story_Walk(O, 124, 200);
+  Story_Place(O, 86, 148);
   Actor_ArmCallbackFar(O, FACING_SOUTH, 0);
   if (lied) Story_Play(sSealAfter);
   Lamp_Friends(0, 0);

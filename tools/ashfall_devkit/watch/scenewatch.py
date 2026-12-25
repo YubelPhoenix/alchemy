@@ -86,7 +86,7 @@ def play(spec, frames=None, limit=240):
         g.advance(1); out.append(look(g, 0))
         for k, n in spec.get('keys', ()): g.press('A', .3) if k == 'A' else g.advance(n) if k == 'wait' else g.hold([k], n)
         up = calm = 0; began = g.busy()
-        for i in range(int(limit*60/STEP)):
+        for i in range(int(spec.get('limit', limit)*60/STEP)):
             s = look(g, i*STEP/60); out.append(s); began = began or s['busy']
             if frames is not None: frames.append((s['t'], g.frame().copy()))
             up = up+1 if s['box'] or s['windows'] else 0; calm = 0 if s['busy'] else calm+1

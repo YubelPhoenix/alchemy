@@ -85,7 +85,7 @@ def flags():
 
 
 def songs():
-    return set(re.findall(r'^#define ((?:MUS|SE|SONG)_\w+)\s', (TBS / 'include' / 'songs.h').read_text(), re.M))
+    return set(re.findall(r'^#define ((?:MUS|SE|SONG)_\w+)\s', (TBS / 'include' / 'songs.h').read_text(), re.M)) | set(re.findall(r'^\s*(SONG_\w+) =', (TBS / 'include' / 'audio_engine_symbols.h').read_text(), re.M))
 
 
 @functools.lru_cache(maxsize=None)
@@ -105,9 +105,9 @@ class EventError(Exception):
 
 
 # What each beat may say besides its operation. Anything else is a spelling mistake that would be silently ignored.
-OPTIONS = dict(wait=(), field_message=(), say=('msg', 'window', 'portrait'), face=('toward', 'dir', 'frames'), emote=('kind',),
+OPTIONS = dict(wait=(), field_message=(), say=('msg', 'window', 'portrait', 'to', 'away'), face=('toward', 'dir', 'frames'), emote=('kind',),
                walk=('to', 'speed'), anim=('name',), jump=('height', 'frames'), song=(), camera=(),
-               ask=('msg', 'window', 'portrait', 'yes', 'no'), together=())
+               ask=('msg', 'window', 'portrait', 'yes', 'no', 'to'), together=(), when=('then', 'else'), set=(), call=())
 
 
 # Scene-local, reviewed runtime adapters. Never accept arbitrary C identifiers
@@ -228,8 +228,8 @@ def long_legs(ev):
 
     def run(beats, states, where):
         for i, b in enumerate(beats):
-            if 'ask' in b:
-                states = [s for k in ('yes', 'no') for s in run(b.get(k, []), [dict(x) for x in states], f'{where}{i}.{k}.')]
+            if 'ask' in b or 'when' in b:
+                states = [s for k in (('yes', 'no') if 'ask' in b else ('then', 'else')) for s in run(b.get(k, []), [dict(x) for x in states], f'{where}{i}.{k}.')]
             for g in b.get('together', [b] if 'walk' in b else []):
                 for pos in states:
                     at, p = pos.get(g['walk']), g['to']
@@ -257,6 +257,13 @@ def _check_beats(beats, actors, vocab, msgs, walkable, where, depth=0):
         extra = sorted(set(b) - {kind} - set(OPTIONS[kind]))
         if extra:
             out.append(f'{where}{i}: {kind} has no option {", ".join(map(repr, extra))}; it takes {list(OPTIONS[kind]) or "none"}')
+        if kind in ('when', 'set') and b[kind] not in flags():
+            out.append(f'{where}{i}: flag {b[kind]!r} is not in flags.h')
+        if kind == 'when':
+            for k in ('then', 'else'):
+                out += _check_beats(b.get(k, []), actors, vocab, msgs, walkable, f'{where}{i}.{k}.', depth+1)
+        if kind == 'call' and not re.search(r'^static void '+re.escape(str(b['call']))+r'\(void\)', STORY.read_text(), re.M):
+            out.append(f'{where}{i}: {b["call"]!r} is not a function of story_scenes.c')
         if kind == 'song' and b['song'] not in songs():
             out.append(f'{where}{i}: song {b["song"]!r} is not in songs.h')
         if kind == 'jump' and not all(type(b.get(k, 1)) is int and lo <= b.get(k, 1) <= hi for k, lo, hi in (('height', 1, 64), ('frames', 0, 600))):
@@ -461,7 +468,7 @@ def _c_beat(b, vocab):
     raise EventError(f'unknown beat {b}')
 
 
-BEATS = ('wait', 'field_message', 'say', 'face', 'emote', 'walk', 'anim', 'jump', 'song', 'camera', 'ask', 'together')
+BEATS = ('wait', 'field_message', 'say', 'face', 'emote', 'walk', 'anim', 'jump', 'song', 'camera', 'ask', 'together', 'when', 'set', 'call')
 
 
 def _routes_c(groups):
@@ -614,6 +621,51 @@ def map_walkable(label):
     return ok
 
 
+STORY = TBS/'src/field/story_scenes.c'
+def _story_beats(beats, vocab):
+    """Beats for field/story_scenes.c, in the main ROM: the long scenes stand there, not in a room's overlay, and call the event layer from afar."""
+    out = []
+    for b in beats:
+        k = next(x for x in BEATS if x in b)
+        if k == 'wait': out.append(f'Event_WaitFramesFar({b["wait"]});')
+        elif k == 'say': out.append(f'Story_Say({b["say"]}, {b.get("to", -1)}, {b["msg"]});')
+        elif k == 'face': out.append(f'Actor_SetAngleTowardFar({b["face"]}, {b["toward"]}, {b.get("frames", 0)});' if 'toward' in b else f'Actor_ArmCallbackFar({b["face"]}, {vocab["facing"][b["dir"]]}, {b.get("frames", 0)});')
+        elif k == 'emote': out.append(f'FieldEffect_SpawnAttachedFar({b["emote"]}, EMOTE_IN_FRONT | {vocab["emote"][b["kind"]]}, 0);')
+        elif k == 'walk': out.append(f'Story_Walk({b["walk"]}, {b["to"][0]}, {b["to"][1]});')
+        elif k == 'anim': out.append(f'Actor_SetAnimationAndWaitFar({b["anim"]}, {vocab["anim"][b["name"]]});')
+        elif k == 'jump': out.append(f'Actor_JumpFar({b["jump"]}, {b.get("height", 6)}, {b.get("frames", 0)});')
+        elif k == 'song': out.append(f'Sound_PlaySongFar({b["song"]});')
+        elif k == 'set': out.append(f'GameFlag_SetFar({b["set"]});')
+        elif k == 'call': out.append(f'{b["call"]}();')
+        elif k == 'camera': out += [f'FieldCamera_MoveWithinMapBoundsFar(PIXELS({b["camera"][0]}), -1, PIXELS({b["camera"][1]}), 1);', 'FieldCamera_WaitForArrivalFar();']
+        elif k == 'together': out += [f'Actor_ResetAndSetPositionInMode2Far({g["walk"]}, {g["to"][0]}, {g["to"][1]});' for g in b['together']]+[f'Actor_WaitForMoveByIdFar({g["walk"]});' for g in b['together']]
+        elif k in ('when', 'ask'):
+            yes, no = (('then', 'else') if k == 'when' else ('yes', 'no'))
+            if k == 'ask' and 'to' in b: out.append(f'Story_Turn({b["ask"]}, {b["to"]});')
+            out.append(f'if (GameFlag_GetFar({b["when"]})) {{' if k == 'when' else f'if (Story_Ask({b["ask"]}, {b["msg"]})) {{')
+            out += ['  '+x for x in _story_beats(b.get(yes, []), vocab)]+['} else {']+['  '+x for x in _story_beats(b.get(no, []), vocab)]+['}']
+        else: raise EventError(f'{k} is not written for story_scenes.c')
+    return out
+
+def acting(ev):
+    """What a scene in story_scenes.c must have, found missing in the scene at the gate to Nereth (the author, 24 December 2026): whoever speaks looks at
+    whoever is spoken to, who looks back, or the line is marked "away"; and nobody who is there stands through the whole scene like a post."""
+    out, speaks, moves = [], set(), {a: 0 for a in ev.get('actors', [])}
+    def run(beats, where):
+        for i, b in enumerate(beats):
+            k = next(x for x in BEATS if x in b)
+            if k in ('say', 'ask'): speaks.add(b[k])
+            if k in ('say', 'ask') and 'to' not in b and not b.get('away'): out.append(f'{where}{i}: {b[k]} says {b["msg"]} to nobody: give "to", or "away": true')
+            for g in b.get('together', [b]):
+                for x in ('emote', 'walk', 'anim', 'jump'):
+                    if x in g: moves[g[x]] = moves.get(g[x], 0)+1
+            for x in ('yes', 'no', 'then', 'else'): run(b.get(x, []), f'{where}{i}.{x}.')
+    run(ev.get('beats', []), 'beat '); return out+[f'{a} never moves or shows a feeling' for a, n in moves.items() if not n and a in speaks]
+
+def to_story(ev, source):
+    return '\n'.join([f'/* {ev["doc"]} */', f'/* Written by Eventforge from {source}: change the plan and write it again (eventforge.py story PLAN --write). */',
+                      f'static void {ev["name"]}(void) {{']+['  '+x for x in _story_beats(ev['beats'], vocabulary())]+['}'])+'\n'
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == 'film-dialogue':
@@ -629,7 +681,8 @@ def main(argv=None):
         from native_cinematic import main as native_main
         return native_main(argv[1:])
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('cmd', choices=['check', 'c', 'shots']); p.add_argument('event')
+    p.add_argument('cmd', choices=['check', 'c', 'shots', 'story']); p.add_argument('event')
+    p.add_argument('--write', action='store_true', help='story: write src/field/story_<plan>.inc')
     p.add_argument('--scene',help='Explicit native SceneId binding for historical or production plans')
     p.add_argument('--require-scene-binding',action='store_true',help='Require a native scene and map for production staging')
     args = p.parse_args(argv)
@@ -642,6 +695,13 @@ def main(argv=None):
         print('PROBLEM: production staging requires scene and map binding');return 1
     walk = map_walkable(ev['map']) if ev.get('map') else None
     problems = check(ev, walkable=walk)
+    if args.cmd == 'story':
+        problems += [] if problems else acting(ev)
+        if not problems:
+            text = to_story(ev, Path(args.event).name); f = STORY.with_name('story_'+Path(args.event).stem.replace('-', '_')+'.inc')
+            if args.write: f.write_text(text); print('wrote', f.name)
+            else: print(text)
+            return 0
     if not problems and not routed(ev):
         for where, a in long_legs(ev)[1]:
             print(f'NOTE: beat {where}: {a} starts from a place this plan does not give ("positions"): '
