@@ -1,4 +1,4 @@
-"""The last of Vaelen's guard (the author, 25 December 2026: "for the last guard. alter menradi and give her a sword", "change her hair too"). A first one had a new head, hair and coat: "that looks bad. you just
+"""Rhea, the last of Vaelen's guard (the author, 25 December 2026: "for the last guard. alter menradi and give her a sword", "change her hair too"). A first one had a new head, hair and coat: "that looks bad. you just
 need to slighly alter menardi". So this is Menardi dot for dot: her hair is red, what was red is blue, the red marks about her eyes are gone, and a greatsword is where the scythe was, along the same line,
 because she holds it in both hands ("it looks weird because menardi uses both hands for her scythe").      last_guard.py SHEET.png"""
 import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from palettes import *; import guards as G, swordswoman as SW, heads as HD, leda as LE
