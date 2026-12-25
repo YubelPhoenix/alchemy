@@ -748,10 +748,19 @@ s32 PartyJoin_ClampDamage(s32 targetId, s32 hp, s32 amount) {
     return amount;
   if (battle->joinBrink == BRINK_STRIKING) {
     amount = hp - 1;
-  } else if (battle->joinStage == JOIN_ALONE && amount >= hp &&
-             PartyJoin_FindMystery() >= 0) {
-    amount = hp - 1;
-    battle->joinEdge = 1;
+  } else if (PartyJoin_FindMystery() >= 0) {
+    // Her blows land at half their strength, and none takes more than a
+    // third of a hero's full HP: she wears them down, and nobody falls to one
+    // blow (the author, 24 December, twice: "way too much damage").
+    s32 most = Unit_GetFar(targetId)->hpMax / 3;
+
+    amount /= 2;
+    if (amount > most)
+      amount = most;
+    if (battle->joinStage == JOIN_ALONE && amount >= hp) {
+      amount = hp - 1;
+      battle->joinEdge = 1;
+    }
   }
   if (amount < 0)
     amount = 0;

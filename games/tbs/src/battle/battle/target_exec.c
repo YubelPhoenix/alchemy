@@ -469,12 +469,6 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           amount = hp - 1;
         }
       }
-      // Both solo encounters share these attacks. Ease outgoing HP damage
-      // by a fifth (a tenth until the author found her too hard, 24 December).
-      // The separate Umbral Rift encounter and scripted brink clamp are unchanged.
-      if (IS_MYSTERY_SOLO_ID(actor->id) &&
-          IS_PARTY_UNIT(targetId) && amount > 1)
-        amount -= amount / 5;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
       amount = BossLearn_HoldOn(target, hp, amount);
@@ -732,12 +726,6 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           amount = newHp;
         }
       }
-      // Both solo encounters share these attacks. Ease outgoing HP damage
-      // by a fifth (a tenth until the author found her too hard, 24 December).
-      // The separate Umbral Rift encounter and scripted brink clamp are unchanged.
-      if (IS_MYSTERY_SOLO_ID(actor->id) &&
-          IS_PARTY_UNIT(targetId) && amount > 1)
-        amount -= amount / 5;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, newHp, amount);
       amount = BossLearn_HoldOn(target, newHp, amount);

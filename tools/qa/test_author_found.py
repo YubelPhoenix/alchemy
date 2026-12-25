@@ -39,8 +39,8 @@ def test_she_faces_whoever_she_speaks_to():
     f = next(S.rglob('ashfall_rear_facing.h'), None) or next((G/'include').rglob('ashfall_rear_facing.h')); assert '== 489' in f.read_text()
 
 
-def test_alone_she_hits_a_fifth_softer():
-    s = read('battle/battle/target_exec.c').split('IS_MYSTERY_SOLO_ID(actor->id)')[1][:140]; assert 'amount -= amount / 5;' in s
+def test_her_blows_are_halved_and_none_fells_a_hero_from_full():
+    s = read('battle/party_join.c').split('s32 PartyJoin_ClampDamage(')[1].split('\n}')[0]; assert 'hpMax / 3;' in s and 'amount /= 2;' in s and s.index('BRINK_STRIKING') < s.index('amount /= 2;')
 
 
 def test_mia_has_falling_wind_in_time_for_her():
