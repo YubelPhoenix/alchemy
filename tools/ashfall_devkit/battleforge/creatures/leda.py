@@ -69,6 +69,37 @@ def back(cast=False):
         h_,w_=q.shape[:2]; r=C[y:y+h_,x:x+w_]; m=q[...,3]>0; r[m]=q[m]
     lay(sword,*((45-25,8+3) if cast else (45-28,7+4))); lay(b,45-15,4); lay(crown,45-15,7+4)
     return box(C)
+CAPE={14,15,173,223,222,130}
+def breath(a,n,side):
+    """The breathing the others have (heads.alive): n 0 out, 1 half, 2 in. Head, chest and sword rise by n, the hips by one less; the cape swings to `side`, more toward its hem; the knees give; the feet stay.
+    Shown as theirs: frame 0 26, 2 12, 4 26, 2 12, and round again."""
+    if not n: return a
+    import heads as HD; from scipy.ndimage import label
+    o=HD.alive(a,n); ids,k=label(np.isin(o,list(CAPE)),np.ones((3,3))); cloth=np.zeros((64,64),bool)
+    for i in range(1,k+1):
+        ys,xs=np.nonzero(ids==i)
+        if len(ys)>=45 and ys.min()<44: cloth|=(ids==i)
+    cloth[50:]=False; under=o.copy(); out=o.copy(); rows=[y for y in range(30,50) if cloth[y].any()]
+    for y in rows:
+        t=(y-30)/19; dx=side*(int(t>.35) if n==1 else 1+int(t>.55) if t>.2 else 0)
+        if not dx: continue
+        xs=np.nonzero(cloth[y])[0]; run=np.split(xs,np.nonzero(np.diff(xs)>1)[0]+1); r=run[-1] if side>0 else run[0]        # the free edge swings; what lies against her stays
+        if len(r)<3: continue
+        for x in (range(r[-1]+dx,r[0]-1,-1) if side>0 else range(r[0]+dx,r[-1]+1)):
+            if 0<=x<64 and r[0]<=x-dx<=r[-1]: out[y,x]=o[y,x-dx]
+            elif 0<=x<64 and r[0]<=x<=r[-1]: out[y,x]=o[y,r[0] if side>0 else r[-1]]
+    if n==2 or n==1:                                                 # the knees
+        for y in range(50,56 if n==2 else 54):
+            row=out[y].copy(); xs=[x for x in np.nonzero(row)[0] if not cloth[y,x]]
+            if len(xs)<3: continue
+            new=row.copy()
+            for x in xs: new[x]=0
+            for x in xs:
+                if 0<=x-side<64: new[x-side]=row[x]
+            for x in xs:                                             # no gap opens inside a leg
+                if new[x]==0 and x+side in xs and x-side in xs: new[x]=row[x]
+            out[y]=new
+    return out
 def attack_end():
     """His picture is 82 dots wide and a frame is 64. Her sword arm comes in twelve dots, behind her cape, and seven go from the middle of the blade; its hilt and point are whole."""
     a=box(raw('attack_end')); h_,w_=a.shape[:2]; arm=P(33,21,38,14,42,18,82,30,82,43,46,43,30,29); s_=only(a,arm); b=wipe(a,arm); s_=np.concatenate([s_[:,:62],s_[:,69:],np.zeros((h_,7,4),'uint8')],1)
@@ -78,4 +109,10 @@ def sheet(name):
     z=5; f_=ImageFont.load_default(24); o=Image.new('RGB',(4*330,2*370),(70,62,96)); d=ImageDraw.Draw(o)
     for k,(n,a) in enumerate(POSES): show(o,a(),k%4*330+4,k//4*370+40,z); d.text((k%4*330+110,k//4*370+6),n,fill='white',font=f_)
     o.save(name)
-if __name__=='__main__': sheet(sys.argv[1])
+def idles(name):
+    z=6; f_=ImageFont.load_default(24); o=Image.new('RGB',(3*390,2*424),(70,62,96)); d=ImageDraw.Draw(o)
+    for r,(w,side) in enumerate((('front',-1),('back',1))):
+        a=dict(POSES)[w]()
+        for n,t in enumerate(('breath out','halfway','breath in')): show(o,breath(a,n,side),n*390+4,r*424+34,z); d.text((n*390+100,r*424+4),f'{w}, {t}',fill='white',font=f_)
+    o.save(name)
+if __name__=='__main__': (idles if len(sys.argv)>2 else sheet)(sys.argv[1])
