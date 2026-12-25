@@ -138,3 +138,8 @@ Monster_LetheSprites:
 	.global Monster_NemesisSprites
 Monster_NemesisSprites:
 	.incbin "games/tbs/src/graphics/monster/nemesis.frames.lz"
+
+	.balign 4, 0
+	.global Monster_KingsSoldierSprites
+Monster_KingsSoldierSprites:
+	.incbin "games/tbs/src/graphics/monster/kings_soldier.frames.lz"

@@ -101,4 +101,5 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_AchlysSprites, 649
 	.2byte ResourceId_LetheSprites, 650
 	.2byte ResourceId_NemesisSprites, 651
+	.2byte ResourceId_KingsSoldierSprites, 653
 	.2byte 0, 0

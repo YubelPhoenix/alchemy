@@ -907,6 +907,7 @@ Resource_DirectoryTable:
 	resource AchlysSprites, Monster_AchlysSprites
 	resource LetheSprites, Monster_LetheSprites
 	resource NemesisSprites, Monster_NemesisSprites
+	resource KingsSoldierSprites, Monster_KingsSoldierSprites
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

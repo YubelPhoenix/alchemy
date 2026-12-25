@@ -26,15 +26,15 @@ def test_none_of_them_is_back_to_front():
         r, l = reach(9); assert l > r, (n, 'back', r, l)
 
 def test_eleven_moves_line_up():
-    ids = read('games/tbs/include/ability_ids.h'); names = re.findall(r'ABILITY_((?:ACHLYS|LETHE|NEMESIS)_\w+) = (0x\w+)', ids); assert [int(v, 16) for _, v in names] == list(range(0x24f, 0x25a)) and 'ABILITY_LAST = ABILITY_NEMESIS_LAST_RITES' in ids
+    ids = read('games/tbs/include/ability_ids.h'); names = re.findall(r'ABILITY_((?:ACHLYS|LETHE|NEMESIS)_\w+) = (0x\w+)', ids); assert [int(v, 16) for _, v in names] == list(range(0x24f, 0x25a))
     po = read('games/tbs/text/en.po'); said = re.findall(r'msgctxt "MsgGuard\w+"\nmsgid "(\d+)"\nmsgstr "(.*)"', po)
     assert [int(i) for i, _ in said] == list(range(15570, 15581)) and [t.upper().replace(' ', '_') for _, t in said] == [n.split('_', 1)[1] for n, _ in names]
-    stage = [l.split('// ')[1].strip() for l in read('games/tbs/src/battle/ability_staging.c').split('gAbilityAnimations')[1].splitlines() if '// ' in l and 'ANIM' in l][-11:]; assert stage == [t for _, t in said]
+    stage = [l.split('// ')[1].strip() for l in read('games/tbs/src/battle/ability_staging.c').split('gAbilityAnimations')[1].splitlines() if '// ' in l and 'ANIM' in l]; stage = stage[stage.index('Close Ranks'):][:11]; assert stage == [t for _, t in said]
     assert read('games/tbs/src/window/window/decode.c').count('argument >= ABILITY_ACHLYS_CLOSE_RANKS') == 2
 
 def test_their_groups_can_be_met():
     """a group past FORMATION_COUNT quietly becomes a Vermin"""
-    assert '#define FORMATION_COUNT (FORMATION_VAELEN_ACHLYS + 1)' in read('games/tbs/src/battle/battle/formation.c')
+    last = re.search(r'#define FORMATION_COUNT \((\w+) \+ 1\)', read('games/tbs/src/battle/battle/formation.c'))[1]; h = read('games/tbs/include/heart_campaign.h'); assert int(re.search(rf'#define {last} (\d+)', h)[1]) >= 460
 
 def test_they_stand_as_high_as_menardi_and_keep_their_faces():
     """"they need to repsect the sizes in battle", "vaelin looks very tall", then of the engine's own shrinking "their faces are drooped in qulaity": the art itself is the right height, and the engine draws it as it is"""

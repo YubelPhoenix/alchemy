@@ -1361,6 +1361,68 @@ static s32 BossAI_GuardChooseTarget(struct Unit *user, struct AbilityDefinition 
   return best;
 }
 
+/// The king's soldiers, three together (enemies.c, row 220). One shuts a member of the party in (Surround: slower), and the rest go for
+/// whoever is slowed. One left alone surrounds nobody. The order to hit harder is given while someone on their side still lacks it.
+enum SoldierSlot { SOLDIER_SURROUND, SOLDIER_ORDER, SOLDIER_ATTACK };
+#define IS_KINGS_SOLDIER(unit) ((unit)->id == ENEMY_ID_FIRST + ENEMY_ROW_KINGS_SOLDIER)
+static s32 BossAI_SoldiersStanding(void) {
+  s32 index, unitId, standing = 0;
+
+  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
+    unitId = gBattleWork->enemyIds[index];
+    if (unitId != BATTLE_UNIT_REMOVED && IS_KINGS_SOLDIER(Unit_GetFar(unitId)) && Unit_GetFar(unitId)->hp > 0)
+      standing++;
+  }
+  return standing;
+}
+
+static void BossAI_SoldiersBeginRound(void) {
+  s32 index, unitId, slot;
+
+  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
+    struct Unit *unit;
+
+    unitId = gBattleWork->enemyIds[index];
+    if (unitId == BATTLE_UNIT_REMOVED || !IS_KINGS_SOLDIER(unit = Unit_GetFar(unitId)))
+      continue;
+    for (slot = 0; slot < SOLDIER_ATTACK; slot++)
+      if (unit->aiActionIndex & (3u << GUARD_WAIT_SHIFT(slot)))
+        unit->aiActionIndex -= 1u << GUARD_WAIT_SHIFT(slot);
+  }
+}
+
+static void BossAI_SoldierNoteTurn(struct Unit *unit, struct BattleAction *request) {
+  s32 slot = BossAI_RequestSlot(unit, request);
+
+  if (slot == SOLDIER_SURROUND || slot == SOLDIER_ORDER)
+    unit->aiActionIndex |= 3u << GUARD_WAIT_SHIFT(slot);
+}
+
+static s32 BossAI_SoldierChooseSlot(struct Unit *unit) {
+  s32 hurt, plain, roll = Battle_RandomFar() & 0xff;
+
+  BossAI_GuardSide(&hurt, &plain, 2);
+  if ((unit->aiActionIndex >> GUARD_WAIT_SHIFT(SOLDIER_SURROUND) & 3) == 0 && roll < 120 && BossAI_SoldiersStanding() > 1)
+    return SOLDIER_SURROUND;
+  if (plain && (unit->aiActionIndex >> GUARD_WAIT_SHIFT(SOLDIER_ORDER) & 3) == 0 && roll >= 216)
+    return SOLDIER_ORDER;
+  return SOLDIER_ATTACK;
+}
+
+/// Whoever has been shut in, three times in four; not one who is guarding.
+static s32 BossAI_SoldierChooseTarget(struct AbilityDefinition *action, const s32 *unitIds, s32 count) {
+  s32 i;
+
+  if (action->range == 1 && action->targetMode == ABILITY_TARGET_FOES && (Battle_RandomFar() & 0xff) < 192)
+    for (i = 0; i < count; i++) {
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+
+      if (member->hp > 0 && member->agilityStage < 0 && member->defendLevel == 0)
+        return i;
+    }
+  return BOSS_AIM_STOCK;
+}
+
 /// Starts a round for the bosses: their per-round memory is cleared and their
 /// view of the party brought up to date. Called once a round by
 /// BattleTurnOrder_Sort, before anyone acts.
@@ -1375,6 +1437,7 @@ void BossAI_BeginRound(void) {
   BossAI_AtroposBeginRound();
   BossAI_MothBeginRound();
   BossAI_GuardBeginRound();
+  BossAI_SoldiersBeginRound();
 }
 
 /// Records a turn that was really staged (result 0). Called by
@@ -1392,6 +1455,8 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
     BossAI_MothNoteTurn(unit, request);
   else if (IS_GUARD_ID(unit->id))
     BossAI_GuardNoteTurn(unit, request);
+  else if (IS_KINGS_SOLDIER(unit))
+    BossAI_SoldierNoteTurn(unit, request);
   else if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
     BossAI_AshNoteTurn(unit, request);
   else if (unit->id == ENEMY_ID_FIRST + ASH_GATE_ROW)
@@ -1448,6 +1513,8 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_MothChooseSlot(unit, firstPick);
   if (IS_GUARD_ID(unit->id))
     return BossAI_GuardChooseSlot(unit, firstPick);
+  if (IS_KINGS_SOLDIER(unit))
+    return BossAI_SoldierChooseSlot(unit);
   return slot;
 }
 
@@ -1504,6 +1571,8 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
     return BossAI_MothChooseTarget(user, action, unitIds, count);
   if (IS_GUARD_ID(user->id) && userId > ALLY_MAX)
     return BossAI_GuardChooseTarget(user, action, unitIds, targetPositions, count);
+  if (IS_KINGS_SOLDIER(user) && userId > ALLY_MAX)
+    return BossAI_SoldierChooseTarget(action, unitIds, count);
 
   // Sarah's rematches: read the opening rather than changing the pike
   // repertoire. Vault retains the announced introductory rhythm and aim.

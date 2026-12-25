@@ -4080,9 +4080,14 @@
 #define FLAG_RIFT_TOWER_SHUT 0xcdd ///< they have stood before the black tower outside Vale while it was shut
 #define FLAG_RIFT_TOWER_ENTERED 0xcde ///< and have spoken before going in
 #define FLAG_GATE_KNOWS_HEART 0xcdf ///< for the gate scene alone: they have met Heart, or heard of her
-#define FLAG_SHOAL_TESS_MET 0xce0 ///< Lethe, who calls herself Tess, is in the lamp woman's hut
-#define FLAG_SHOAL_TESS_ASKED 0xce1 ///< Isaac asked the woman himself
-#define FLAG_SHOAL_TESS_READ 0xce2 ///< Mind Read was used on her
-#define FLAG_SHOAL_TAKEN 0xce3 ///< the soldiers have been: the woman and her children are gone
-#define FLAG_SHOAL_TAKEN_SEEN 0xce4 ///< the notice is read
-#define FLAG_SHOAL_DOLL 0xce5 ///< they have Pim's doll
+/// 0xa00 to 0xcff is full. New flags go on from here, to 0xe97 (nothing of the original's is there, and all of it is saved);
+/// tools/qa/test_flags_are_their_own.py fails when two share a number.
+#define FLAG_SHOAL_TESS_MET 0xd02 ///< Lethe, who calls herself Tess, is in the lamp woman's hut
+#define FLAG_SHOAL_TESS_ASKED 0xd03 ///< Isaac asked the woman himself
+#define FLAG_SHOAL_TESS_READ 0xd04 ///< Mind Read was used on her
+#define FLAG_SHOAL_TAKEN 0xd05 ///< the soldiers have been: the woman and her children are gone
+#define FLAG_SHOAL_TAKEN_SEEN 0xd06 ///< the notice is read
+#define FLAG_SHOAL_DOLL 0xd07 ///< they have Pim's doll
+/// Veyra at Deep Berth: in the fight with the king's soldiers; they are beaten, and she has said whom she is looking for.
+#define FLAG_BERTH_VEYRA_PENDING 0xd08
+#define FLAG_BERTH_VEYRA_MET 0xd09

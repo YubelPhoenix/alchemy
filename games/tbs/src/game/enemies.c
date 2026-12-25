@@ -4277,6 +4277,23 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 2200,
         .experience = 2600,
     },
+    // Row 220: a soldier of Varethia's, on the false king's order. Three of them shut one of the party in (boss_ai.c).
+    {
+        .name = "              ",
+        .level = 32,
+        .hp = 900,
+        .atk = 330,
+        .def = 118,
+        .agi = 128,
+        .luck = 14,
+        .turns = 1,
+        .elementPreset = 28,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .abilities = {ABILITY_SOLDIER_SURROUND, ABILITY_SOLDIER_KINGS_ORDER, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
+        .coins = 420,
+        .experience = 540,
+    },
     {
         .name = "\xff",
     },

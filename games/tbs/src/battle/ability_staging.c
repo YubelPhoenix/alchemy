@@ -1133,5 +1133,7 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_DRAIN, // Blood Price
     BATTLE_ANIM_DEMON_NIGHT, // Dark Tide
     BATTLE_ANIM_RAGNAROK, // Last Rites
+    BATTLE_ANIM_QUICK_STRIKE, // Surround
+    BATTLE_ANIM_IMPACT, // King's Order
 };
 // clang-format on

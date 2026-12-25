@@ -1364,5 +1364,11 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 4,
     },
+    // Enemy id 228: one of the king's soldiers (creatures/kings_soldier.py).
+    {
+        .animation = 653,
+        .attackAnim = 5,
+        .defeatSound = 4,
+    },
 };
 // clang-format on

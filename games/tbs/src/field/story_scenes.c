@@ -1926,7 +1926,8 @@ void Veyra_Enter(void) {
   s32 back = GameFlag_GetFar(FLAG_VEYRA_PENDING) && !GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
              gSaveBlock.entrance == CAER_FROM_VEYRA && gSaveBlock.sequenceResult == 1;
   GameFlag_ClearFar(FLAG_VEYRA_PENDING);
-  if (GameFlag_GetFar(FLAG_VEYRA_WON)) Story_Place(Y, VEYRA_GUARDS_X, VEYRA_STOPS_Z);
+  if (GameFlag_GetFar(FLAG_BERTH_VEYRA_MET)) ; /* she has left the door to look for Maelis */
+  else if (GameFlag_GetFar(FLAG_VEYRA_WON)) Story_Place(Y, VEYRA_GUARDS_X, VEYRA_STOPS_Z);
   else if (back) {
     Veyra_ClearsTheStreet();
     Veyra_Aftermath();

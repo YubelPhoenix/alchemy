@@ -4937,6 +4937,23 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 27,
     },
+    // Surround. The king's soldiers: one of the party is shut in, and the others go for that one (boss_ai.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 1,
+        .power = 11,
+    },
+    // King's Order. The king's soldiers: all of them hit harder.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_ATTACK_UP,
+        .range = ABILITY_RANGE_ALL,
+    },
 };
 // clang-format on
 
