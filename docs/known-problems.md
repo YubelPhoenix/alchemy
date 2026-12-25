@@ -394,3 +394,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - room    Field_EditorBlackmereClerkHome and Field_EditorMournhollowCottage are 100 in a hundred the same
 - room    Field_EditorMournhollowHome and Field_EditorMournhollowEastHome are 94 in a hundred the same
 - room    Field_FabCaerVarethIn07 and Field_FabCaerVarethIn09 are 100 in a hundred the same
+
+## To pick up: the straight playthrough (25 December 2026)
+`watch/sweep.py` has only ever been run on our own places. Run on the original's scenes it hangs: `doorsteps()` hands `core.Map` a map label, several original rows share one (Field_Map002, Field_Map042 ...), core exits, and the pool waits for a dead worker.
+First: let core.Map take a row number, and time Vale alone. Then every scene in story order: Vale to Mercury, Fuchin to Tolbi, Colosso to Venus (`--at early` or `late`), our places in Weyard, Nereth (`below`). Original maps are untouched art; look at pictures only where we changed something.
