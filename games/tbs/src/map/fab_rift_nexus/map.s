@@ -34,3 +34,13 @@ Field_FabRiftNexus:
 Field_FabRiftNexus_RefractionTilesA:
 	.incbin "games/tbs/src/map/fab_rift_nexus/tiles_a.4bpp.mtf"
 	.balign 4, 0
+
+	.global Field_FabRiftNexus_Palette
+Field_FabRiftNexus_Palette:
+	.incbin "games/tbs/src/map/fab_rift_nexus/palette.gbapal.lz"
+	.balign 4, 0
+
+	.global Field_FabRiftNexus_TornTilesB
+Field_FabRiftNexus_TornTilesB:
+	.incbin "games/tbs/src/map/fab_rift_nexus/tiles_b.4bpp.mtf"
+	.balign 4, 0

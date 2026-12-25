@@ -912,6 +912,8 @@ Resource_DirectoryTable:
 	resource Tileset_EditorVeilrestExteriorTilesB, Tileset_EditorVeilrestExteriorTilesB
 	resource Tileset_EditorVeilrestExteriorTilesC, Tileset_EditorVeilrestExteriorTilesC
 	resource Tileset_EditorVeilrestExteriorTilesD, Tileset_EditorVeilrestExteriorTilesD
+	resource Field_FabRiftNexus_Palette, Field_FabRiftNexus_Palette
+	resource Field_FabRiftNexus_TornTilesB, Field_FabRiftNexus_TornTilesB
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
