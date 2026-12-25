@@ -31,6 +31,9 @@ def legs(k):
     for side,dx in ((LEFT,0),(RIGHT,-1 if k in(10,12,14) else 0)):
         for y,(x,t) in side.items(): o[y,x+dx:x+dx+len(t)]=t
     return o
+# "the menardi hair strand needs to go": the curls that fly off her long hair, frame by frame
+CURLS={0:[(0,24,21,45)],6:[(20,29,37,36),(54,26,63,36)],8:[(0,26,20,42),(35,23,42,33)],10:[(0,21,21,38)],12:[(0,23,20,40)],16:[(30,0,63,24)],1:[(42,22,63,46)],7:[(0,29,11,46),(25,24,40,32)],9:[(0,24,27,36),(43,24,63,44)],11:[(42,21,63,40)],13:[(42,22,63,40)],17:[(0,0,36,25)]}
+for k_ in (2,4,14): CURLS[k_]=CURLS[0 if k_<14 else 12]; CURLS[k_+1]=CURLS[1 if k_<14 else 13]
 def body(k):
     a=sp('menardi',k); top,low,face,scythe,_,hands,leg=F[k]; Y,X=np.mgrid[:64,:64]; box=lambda b:(X>=b[0])&(X<=b[2])&(Y>=b[1])&(Y<=b[3])
     H=np.array([p[0] for p in VV.PH]); S=np.array([p[1] for p in VV.PH]); hand=np.zeros((64,64),bool)
@@ -51,7 +54,15 @@ def body(k):
     for j in (-1,0,1):
         for i_ in (-1,0,1): thin+=np.roll(a>0,(j,i_),(0,1))
     for b in low: hair|=box(b)&np.isin(a,PALE)&(thin<=4)
-    hair&=~hand&(a>0); o=a.copy(); L=VV.pal[a]@np.array((.3,.59,.11))
+    hair&=~hand&(a>0)
+    for b in CURLS.get(k,()): m=box(b)&hair; a[m]=0; hair[m]=False
+    if k in CURLS and k!=7:                                          # and the loose dots of their outline
+        near_=np.zeros((64,64),bool)
+        for b in CURLS[k]: near_|=box(b)
+        for _ in range(3):
+            n=sum(np.roll(a>0,(j,i_),(0,1)).astype(int) for j in(-1,0,1) for i_ in(-1,0,1)); a[near_&(n<=3)]=0
+    a=HD.tidy(a,12); hair&=a>0
+    o=a.copy(); L=VV.pal[a]@np.array((.3,.59,.11))
     for y,x in zip(*np.nonzero(a)):
         i=int(a[y,x])
         if face and box(face)[y,x]:
@@ -102,7 +113,8 @@ def paint(a,o,k,hair,hand,face,L):
         o[y,x]=(18,12,31)[int(np.digitize(q[1],(95 if k%2 else 50,206 if k%2 else 150)))] if q[0]=='capered' else rc(*q)       # a dark true red, her hair the brighter one
     return o
 def pose(k):
-    old=VV.R['leather']; VV.R['leather']=[(56,24,0),(112,56,0),(176,112,56),(224,176,112)]; s=SW.sword(*F[k][4]); VV.R['leather']=old; b=body(k)      # a pale wrapped grip, seen from hand to hand
+    dark=dict(blade=[(0,0,0),(8,8,8),(24,24,24),(136,136,140)],gold2=[(24,24,28),(72,72,80),(136,136,148),(216,216,224)],leather=[(24,0,0),(72,0,0),(136,8,8),(184,24,24)])   # "having a dark sword would look cool on her": black steel with a pale edge, a red grip
+    old={n:VV.R[n] for n in dark}; VV.R.update(dark); s=SW.sword(*F[k][4]); VV.R.update(old); b=body(k)
     hands=np.zeros_like(b)
     for x0,y0,x1,y1 in F[k][5]: hands[y0:y1+1,x0:x1+1]=b[y0:y1+1,x0:x1+1]
     hands[~np.isin(hands,(131,132,88,89,9,167,174,210,124,82))]=0         # her fingers alone lie over the grip
