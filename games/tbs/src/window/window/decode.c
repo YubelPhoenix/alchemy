@@ -617,6 +617,11 @@ s32 Message_Decode(s32 script, s32 clear) {
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
                                 name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_LEDA_CLOSE_RANKS &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgGuardCloseRanks +
+                                    (argument - ABILITY_LEDA_CLOSE_RANKS),
+                                name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_MOTH_LAMP_DIVE &&
                      argument <= ABILITY_LAST)
               Message_DecodeRaw(MsgMothLampDive +
@@ -1133,6 +1138,11 @@ s32 Message_Decode(s32 script, s32 clear) {
                      argument <= ABILITY_AJA_FLARE_COMBO)
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
+                                name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_LEDA_CLOSE_RANKS &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgGuardCloseRanks +
+                                    (argument - ABILITY_LEDA_CLOSE_RANKS),
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_MOTH_LAMP_DIVE &&
                      argument <= ABILITY_LAST)

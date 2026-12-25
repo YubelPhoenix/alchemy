@@ -4845,6 +4845,98 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_BREAK,
         .range = ABILITY_RANGE_ALL,
     },
+    // Close Ranks. Leda: everyone on her side stands behind her.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = ABILITY_RANGE_ALL,
+    },
+    // Treason. Leda: one is accused, and the guard turns on them (boss_ai.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+    },
+    // Cull. Leda: on whoever she has accused.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .range = 1,
+        .power = 19,
+    },
+    // On Your Feet. Leda: an order to her own.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_HEAL_HP,
+        .element = ELEMENT_MERCURY,
+        .range = ABILITY_RANGE_ALL,
+        .power = 260,
+    },
+    // Twin Cut. Azuki: one blade, and often the other.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DOUBLE_BLOW_60,
+        .range = 1,
+        .power = 13,
+    },
+    // Red Wheel. Azuki: both blades round.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MARS,
+        .range = 3,
+        .power = 240,
+    },
+    // Hamstring. Azuki: whoever is quickest is so no longer.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 1,
+        .power = 12,
+    },
+    // Black Oath. Rhea: her side hits harder.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_ATTACK_UP,
+        .range = ABILITY_RANGE_ALL,
+    },
+    // Blood Price. Rhea: takes back what she lost.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DRAIN_HP,
+        .range = 1,
+        .power = 260,
+    },
+    // Dark Tide. Rhea: over everyone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_HAUNT,
+        .range = 5,
+        .power = 230,
+    },
+    // Last Rites. Rhea: her heaviest, on one.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 1,
+        .power = 27,
+    },
 };
 // clang-format on
 

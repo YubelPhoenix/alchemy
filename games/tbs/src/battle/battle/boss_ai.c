@@ -1221,6 +1221,146 @@ static s32 BossAI_MothChooseTarget(struct Unit *moth, struct AbilityDefinition *
   return BOSS_AIM_STOCK;
 }
 
+/// Vaelen's guard (Ashfall, 25 December 2026). Each has her own work, so that who is dealt with first matters:
+///  - Leda gives the orders. She calls one of the party a traitor (the strongest who isn't accused yet), and until she names another
+///    the whole guard goes after that one.
+///  - Azuki goes for whoever is nearest to falling, and lames whoever is quickest.
+///  - Rhea swears the others on, and strikes heaviest; hurt, she takes it out of the party.
+/// When one of them has fallen, those who are left act twice a round.
+/// Slots as in enemies.c, rows 217 to 219.
+enum GuardSlot { GUARD_ATTACK = 4, LEDA_RANKS = 0, LEDA_TREASON, LEDA_CULL, LEDA_FEET,
+                 AZUKI_TWIN = 0, AZUKI_WHEEL, AZUKI_HAMSTRING,
+                 RHEA_OATH = 0, RHEA_PRICE, RHEA_TIDE, RHEA_RITES };
+/// Rounds before a move comes again, two bits to each of the first four slots.
+#define GUARD_WAIT_SHIFT(slot) (4 + (slot) * 2)
+#define GUARD_WAIT_BITS (0xffu << 4)
+STATIC_ASSERT((GUARD_WAIT_BITS & (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
+#define IS_GUARD_ID(id) ((id) >= ENEMY_ID_FIRST + ENEMY_ROW_LEDA && (id) <= ENEMY_ID_FIRST + ENEMY_ROW_RHEA)
+/// By guard and slot: the wait after using it.
+static const u8 sGuardWait[3][4] = {{3, 3, 1, 3}, {1, 2, 2, 0}, {3, 2, 2, 2}};
+
+/// Her side as she sees it: how many have fallen, and whether anyone standing is badly hurt or without `raised` (1 Defense, 2 Attack).
+static s32 BossAI_GuardSide(s32 *hurt, s32 *plain, s32 raised) {
+  s32 index, unitId, fallen = 0;
+
+  *hurt = *plain = 0;
+  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
+    struct Unit *unit;
+
+    unitId = gBattleWork->enemyIds[index];
+    if (unitId == BATTLE_UNIT_REMOVED) {
+      fallen++;
+      continue;
+    }
+    unit = Unit_GetFar(unitId);
+    if (unit->hp <= 0) {
+      fallen++;
+      continue;
+    }
+    if (unit->hp * 100 < unit->hpMax * 55)
+      *hurt = 1;
+    if ((raised == 1 ? unit->defenseStage : unit->attackStage) <= 0)
+      *plain = 1;
+  }
+  return fallen;
+}
+
+static void BossAI_GuardBeginRound(void) {
+  s32 row, slot, hurt, plain;
+
+  for (row = ENEMY_ROW_LEDA; row <= ENEMY_ROW_RHEA; row++) {
+    struct Unit *unit = BossAI_FindRow(row);
+
+    if (unit == 0 || unit->hp <= 0)
+      continue;
+    for (slot = 0; slot < 4; slot++)
+      if (unit->aiActionIndex & (3u << GUARD_WAIT_SHIFT(slot)))
+        unit->aiActionIndex -= 1u << GUARD_WAIT_SHIFT(slot);
+    if (BossAI_GuardSide(&hurt, &plain, 1) != 0)
+      unit->baseActionCount = unit->actionsPerRound = 2;
+  }
+}
+
+static void BossAI_GuardNoteTurn(struct Unit *unit, struct BattleAction *request) {
+  s32 slot = BossAI_RequestSlot(unit, request);
+
+  if (slot >= 0 && slot < 4 && !(unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AZUKI && slot == 3)) {
+    unit->aiActionIndex &= ~(3u << GUARD_WAIT_SHIFT(slot));
+    unit->aiActionIndex |= (u32)sGuardWait[unit->id - ENEMY_ID_FIRST - ENEMY_ROW_LEDA][slot] << GUARD_WAIT_SHIFT(slot);
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LEDA && slot == LEDA_TREASON)
+      unit->aiActionIndex = BossAI_RememberAim(unit->aiActionIndex, request); // the accused
+  }
+}
+
+static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
+  s32 hurt, plain, roll = Battle_RandomFar() & 0xff, roll2 = Battle_RandomFar() & 0xff;
+  u32 memory = unit->aiActionIndex;
+#define GUARD_READY(slot) (((memory >> GUARD_WAIT_SHIFT(slot)) & 3) == 0)
+
+  if (!firstPick)
+    return GUARD_ATTACK;
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LEDA) {
+    BossAI_GuardSide(&hurt, &plain, 1);
+    if (GUARD_READY(LEDA_TREASON) && roll < 180)
+      return LEDA_TREASON;
+    if (hurt && GUARD_READY(LEDA_FEET) && roll2 < 150)
+      return LEDA_FEET;
+    if (plain && GUARD_READY(LEDA_RANKS) && roll2 < 110)
+      return LEDA_RANKS;
+    return GUARD_READY(LEDA_CULL) ? LEDA_CULL : GUARD_ATTACK;
+  }
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AZUKI) {
+    if (GUARD_READY(AZUKI_HAMSTRING) && roll < 90)
+      return AZUKI_HAMSTRING;
+    if (GUARD_READY(AZUKI_WHEEL) && roll < 170)
+      return AZUKI_WHEEL;
+    return GUARD_READY(AZUKI_TWIN) && roll2 < 220 ? AZUKI_TWIN : GUARD_ATTACK;
+  }
+  BossAI_GuardSide(&hurt, &plain, 2);
+  if (unit->hp * 100 < unit->hpMax * 60 && GUARD_READY(RHEA_PRICE) && roll < 150)
+    return RHEA_PRICE;
+  if (plain && GUARD_READY(RHEA_OATH) && roll < 140)
+    return RHEA_OATH;
+  if (GUARD_READY(RHEA_RITES) && roll2 < (unit->hp * 2 < unit->hpMax ? 170 : 100))
+    return RHEA_RITES;
+  return GUARD_READY(RHEA_TIDE) && roll2 < 215 ? RHEA_TIDE : GUARD_ATTACK;
+#undef GUARD_READY
+}
+
+/// Whom a guard goes after: the one Leda has accused, while she stands. Leda accuses the strongest who isn't accused already. With nobody
+/// accused, Azuki takes the one with the least left, and for Hamstring the quickest. Three times in four; whoever is guarding is left alone.
+static s32 BossAI_GuardChooseTarget(struct Unit *user, struct AbilityDefinition *action, const s32 *unitIds, const s32 *targetPositions, s32 count) {
+  struct Unit *leda = BossAI_FindRow(ENEMY_ROW_LEDA);
+  s32 i, best = BOSS_AIM_STOCK, bestScore = -1, accused = -1;
+  s32 accusing = user == leda && action->effect == ABILITY_EFFECT_DEFENSE_DOWN;
+
+  if (action->range != 1)
+    return BOSS_AIM_STOCK;
+  if (leda != 0 && leda->hp > 0)
+    accused = (s32)((leda->aiActionIndex >> BOSS_LAST_AIM_SHIFT) & 7) - 1;
+  if (!accusing && (Battle_RandomFar() & 0xff) >= 192)
+    return BOSS_AIM_STOCK;
+  if (!accusing && accused >= 0)
+    for (i = 0; i < count; i++)
+      if ((targetPositions[i] & 7) == accused && Unit_GetFar(unitIds[i])->hp > 0)
+        return i;
+  if (!accusing && user->id != ENEMY_ID_FIRST + ENEMY_ROW_AZUKI)
+    return BOSS_AIM_STOCK;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_GetFar(unitIds[i]);
+    s32 score;
+
+    if (member->hp <= 0 || member->hpMax <= 0 || (accusing ? count > 1 && (targetPositions[i] & 7) == accused : member->defendLevel != 0))
+      continue;
+    score = accusing ? member->atk : action->effect == ABILITY_EFFECT_AGILITY_DOWN ? member->agi : 1000 - member->hp * 1000 / member->hpMax;
+    if (score > bestScore) {
+      bestScore = score;
+      best = i;
+    }
+  }
+  return best;
+}
+
 /// Starts a round for the bosses: their per-round memory is cleared and their
 /// view of the party brought up to date. Called once a round by
 /// BattleTurnOrder_Sort, before anyone acts.
@@ -1234,6 +1374,7 @@ void BossAI_BeginRound(void) {
   BossAI_WraithBeginRound();
   BossAI_AtroposBeginRound();
   BossAI_MothBeginRound();
+  BossAI_GuardBeginRound();
 }
 
 /// Records a turn that was really staged (result 0). Called by
@@ -1249,6 +1390,8 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
   unit = Unit_GetFar(request->unitId);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)
     BossAI_MothNoteTurn(unit, request);
+  else if (IS_GUARD_ID(unit->id))
+    BossAI_GuardNoteTurn(unit, request);
   else if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
     BossAI_AshNoteTurn(unit, request);
   else if (unit->id == ENEMY_ID_FIRST + ASH_GATE_ROW)
@@ -1303,6 +1446,8 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_AtroposChooseSlot(unit, firstPick);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)
     return BossAI_MothChooseSlot(unit, firstPick);
+  if (IS_GUARD_ID(unit->id))
+    return BossAI_GuardChooseSlot(unit, firstPick);
   return slot;
 }
 
@@ -1357,6 +1502,8 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
 
   if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH && userId > ALLY_MAX)
     return BossAI_MothChooseTarget(user, action, unitIds, count);
+  if (IS_GUARD_ID(user->id) && userId > ALLY_MAX)
+    return BossAI_GuardChooseTarget(user, action, unitIds, targetPositions, count);
 
   // Sarah's rematches: read the opening rather than changing the pike
   // repertoire. Vault retains the announced introductory rhythm and aim.

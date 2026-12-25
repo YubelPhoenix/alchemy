@@ -123,3 +123,18 @@ Monster_LampMothSprites:
 	.global Monster_SootMothSprites
 Monster_SootMothSprites:
 	.incbin "games/tbs/src/graphics/monster/sootmoth.frames.lz"
+
+	.balign 4, 0
+	.global Monster_LedaSprites
+Monster_LedaSprites:
+	.incbin "games/tbs/src/graphics/monster/leda.frames.lz"
+
+	.balign 4, 0
+	.global Monster_AzukiSprites
+Monster_AzukiSprites:
+	.incbin "games/tbs/src/graphics/monster/azuki.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RheaSprites
+Monster_RheaSprites:
+	.incbin "games/tbs/src/graphics/monster/rhea.frames.lz"

@@ -79741,3 +79741,59 @@ msgstr "It's open. She's in there.{end_wait}"
 msgctxt "MsgRiftTowerVale"
 msgid "15566"
 msgstr "Vale's just over there.\nLet's make sure nothing\ngets out.{end_wait}"
+
+msgctxt "MsgEnemyLeda"
+msgid "15567"
+msgstr "Leda"
+
+msgctxt "MsgEnemyAzuki"
+msgid "15568"
+msgstr "Azuki"
+
+msgctxt "MsgEnemyRhea"
+msgid "15569"
+msgstr "Rhea"
+
+msgctxt "MsgGuardCloseRanks"
+msgid "15570"
+msgstr "Close Ranks"
+
+msgctxt "MsgGuardTreason"
+msgid "15571"
+msgstr "Treason"
+
+msgctxt "MsgGuardCull"
+msgid "15572"
+msgstr "Cull"
+
+msgctxt "MsgGuardOnYourFeet"
+msgid "15573"
+msgstr "On Your Feet"
+
+msgctxt "MsgGuardTwinCut"
+msgid "15574"
+msgstr "Twin Cut"
+
+msgctxt "MsgGuardRedWheel"
+msgid "15575"
+msgstr "Red Wheel"
+
+msgctxt "MsgGuardHamstring"
+msgid "15576"
+msgstr "Hamstring"
+
+msgctxt "MsgGuardBlackOath"
+msgid "15577"
+msgstr "Black Oath"
+
+msgctxt "MsgGuardBloodPrice"
+msgid "15578"
+msgstr "Blood Price"
+
+msgctxt "MsgGuardDarkTide"
+msgid "15579"
+msgstr "Dark Tide"
+
+msgctxt "MsgGuardLastRites"
+msgid "15580"
+msgstr "Last Rites"

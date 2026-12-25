@@ -1122,5 +1122,16 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_WING_STROKE, // Lamp Dive, as Wing Stroke
     BATTLE_ANIM_WING_FLUTTER, // Wing Dust, as Wing Flutter
     BATTLE_ANIM_BREAK, // Lights Out, as Break
+    BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Close Ranks
+    BATTLE_ANIM_IMPAIR, // Treason
+    BATTLE_ANIM_CUTTING_EDGE, // Cull
+    BATTLE_ANIM_WISH, // On Your Feet
+    BATTLE_ANIM_RAPID_SMASH, // Twin Cut
+    BATTLE_ANIM_FLARE | (2 << ANIM_VARIANT_SHIFT), // Red Wheel
+    BATTLE_ANIM_QUICK_STRIKE, // Hamstring
+    BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Black Oath
+    BATTLE_ANIM_DRAIN, // Blood Price
+    BATTLE_ANIM_DEMON_NIGHT, // Dark Tide
+    BATTLE_ANIM_RAGNAROK, // Last Rites
 };
 // clang-format on

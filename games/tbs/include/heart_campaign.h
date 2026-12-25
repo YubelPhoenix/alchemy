@@ -149,5 +149,12 @@
 #define FORMATION_LAMP_MOTH 453
 #define FORMATION_NERETH_SOOT_MOTHS 454
 #define FORMATION_NERETH_SOOT_MOTH_DEATHS 455
-#define ENEMY_ROW_LAST ENEMY_ROW_SOOT_MOTH
+/* Vaelen's guard. Complete, but no scene calls them yet. Two in Namaris, two in the last dungeon, two beside her. */
+#define ENEMY_ROW_LEDA 217
+#define ENEMY_ROW_AZUKI 218
+#define ENEMY_ROW_RHEA 219
+#define FORMATION_LEDA_AZUKI 456
+#define FORMATION_RHEA_LEDA 457
+#define FORMATION_VAELENS_GUARD 458
+#define ENEMY_ROW_LAST ENEMY_ROW_RHEA
 #endif

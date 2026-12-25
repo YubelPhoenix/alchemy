@@ -97,7 +97,7 @@ def hurt_back():
     for y in range(h_): d=6 if y<17 else 4 if y<26 else 2 if y<37 else 0; C[y+4 if y<0 else y,14+d:14+d+w_]=b[y]
     sw=only(box(raw('hurt')),P(19,36,28,36,42,48,42,52,34,51,21,41))[:,::-1]; q=np.nonzero(sw[...,3]); y0,x0=q[0].min(),q[1].min(); sw=sw[y0:q[0].max()+1,x0:q[1].max()+1]
     H,W=sw.shape[:2]; r_=C[24:24+H,18:18+W]; m=(sw[...,3]>0)&(r_[...,3]==0); r_[m]=sw[m]; return box(C)
-POSES=[('front',lambda:frame(idle(),9)),('back',lambda:frame(back(),8)),('cast, front',lambda:frame(box(raw('block')),9)),('cast, back',lambda:frame(back(True),11)),('wind-up, front',lambda:frame(windup_front(),0)),('wind-up, back',lambda:frame(box(raw('windup')),6,63)),('attack, front',lambda:frame(box(raw('dash')),1)),('attack, back',lambda:frame(attack_end(),0)),('hurt, front',lambda:frame(box(raw('hurt')),12)),('hurt, back',lambda:frame(hurt_back(),4))]
+POSES=[('front',lambda:frame(idle(),9)),('back',lambda:frame(back(),8)),('cast, front',lambda:frame(box(raw('block')),9)),('cast, back',lambda:frame(back(True),11)),('wind-up, front',lambda:frame(windup_front(),0,63)),('wind-up, back',lambda:frame(box(raw('windup')),6,63)),('attack, front',lambda:frame(box(raw('dash')),1)),('attack, back',lambda:frame(attack_end(),0)),('hurt, front',lambda:frame(box(raw('hurt')),12)),('hurt, back',lambda:frame(hurt_back(),4))]
 def sheet(name):
     z=5; f_=ImageFont.load_default(24); o=Image.new('RGB',(5*330,2*370),(70,62,96)); d=ImageDraw.Draw(o)
     for k,(n,a) in enumerate(POSES): show(o,a(),k//2*330+4,k%2*370+40,z); d.text((k//2*330+110,k%2*370+6),n,fill='white',font=f_)

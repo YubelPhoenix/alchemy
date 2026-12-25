@@ -259,12 +259,14 @@ Everything the tools found that was let stand, in the order a player would meet 
 - Ossuary, waked: over too soon
 - Ash Jenna, Vale (superboss): hits too hard
 
-## Enemy pictures: cut off or jumping: 110
+## Enemy pictures: cut off or jumping: 112
 
-110 of 110 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+110 of 112 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - jumps   aja: from the front, the feet move 6 across and 21 up or down
 - jumps   aja: from the back, the feet move 6 across and 21 up or down
+- jumps   azuki: from the front, the feet move 14 across and 0 up or down
+- jumps   azuki: from the back, the feet move 14 across and 0 up or down
 - clipped blue_mage: frame 8 is cut off on the top
 - clipped blue_wisp: frame 10 is cut off on the left
 - clipped crawler: frame 0 is cut off on the right
@@ -373,6 +375,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - jumps   wraith: from the back, the feet move 6 across and 14 up or down
 - jumps   wrecker: from the front, the feet move 6 across and 0 up or down
 - jumps   wrecker: from the back, the feet move 4 across and 0 up or down
+
+2026-12-25, 2: Azuki's twin blade reaches down beside her boots, so its tip is counted as a foot; her boots stay where they are
 
 ## People who look alike in one room, and rooms that are copies: 12
 

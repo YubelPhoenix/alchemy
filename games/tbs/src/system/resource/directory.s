@@ -904,6 +904,9 @@ Resource_DirectoryTable:
 	resource Field_FabLastQuays_TilesD, Field_FabLastQuays_TilesD
 	resource WorldMapTilesLowerC, WorldMap_TilesLowerC
 	resource WorldMapTilesLowerD, WorldMap_TilesLowerD
+	resource LedaSprites, Monster_LedaSprites
+	resource AzukiSprites, Monster_AzukiSprites
+	resource RheaSprites, Monster_RheaSprites
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

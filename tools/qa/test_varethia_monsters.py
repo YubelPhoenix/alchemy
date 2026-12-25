@@ -21,7 +21,7 @@ def test_every_nereth_enemy_is_complete():
     names = re.findall(r'msgctxt "MsgEnemy(?:Nereth\w+|Swordswoman|Below\w+|Corvus|SaltWarden|Maelis|Vaelen|Saltmaw|SaltLouse|Dresk|DrillKeeper)"\nmsgid "(\d+)"\nmsgstr "(.*)"', (SRC.parent / 'text/en.po').read_text())
     assert [int(i) for i, _ in names] == [*range(14658, 14666), *range(14690, 14693), 14925, 14926, 15014, 15015, 15106, 15107, 15344, 15345] and all(len(n) <= 12 for _, n in names)
     shares = re.search(r'sNerethShare\[\]\[4\] = \{(.*?)\n\};', (SRC / 'game/game/party.c').read_text(), re.S)[1]
-    assert shares.count('// ') == 22 and 'sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 3 + index - ENEMY_ROW_LAMP_MOTH]' in (SRC / 'game/game/party.c').read_text() and 'sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]' in (SRC / 'game/game/party.c').read_text()
+    assert shares.count('// ') == 25 and 'sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 3 + index - ENEMY_ROW_LAMP_MOTH]' in (SRC / 'game/game/party.c').read_text() and 'sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]' in (SRC / 'game/game/party.c').read_text()
     cache = (SRC / 'system/resource/animdata.s').read_text()
     assert all(f', {n}\n' in cache for n in (*range(519, 531), 586, 587, 588, 589, 603, 604, 636, 637))
 

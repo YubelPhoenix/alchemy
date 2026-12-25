@@ -1344,5 +1344,25 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .defeatSound = 1,
         .effectHeight = 30,
     },
+    // Enemy id 225: Leda, of Vaelen's guard (creatures/leda.py).
+    {
+        .animation = 649,
+        .attackAnim = 5,
+        .defeatSound = 4,
+    },
+    // Enemy id 226: Azuki, of Vaelen's guard (creatures/azuki.py, who leaps).
+    {
+        .animation = 650,
+        .attackAnim = 5,
+        .attackHop = 6,
+        .defeatSound = 4,
+    },
+    // Enemy id 227: Rhea, of Vaelen's guard (creatures/last_guard.py).
+    {
+        .animation = 651,
+        .attackAnim = 5,
+        .heavyImpact = 1,
+        .defeatSound = 4,
+    },
 };
 // clang-format on

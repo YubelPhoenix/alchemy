@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent; FORGE = HERE.parent/'battleforge/battlef
 FIGHTS = [  # name, formation, level
     ('Ash Jenna, Bilibin', 423, 11), ('Aja, Alderwatch', 392, 12), ('Kegare, Mogall Forest', 422, 17), ('Gaol captain', 431, 17), ('Kegare, Altin', 425, 17), ('Aja, Xian', 420, 19), ('Aja, Kalay', 424, 19),
     ('Jezera', 430, 19), ('Ash Jenna, Vale (superboss)', 386, 30), ('Heart, Suhalla', 393, 19), ('Kegare, Tolbi', 384, 30), ('Ash Jenna, Suhalla', 387, 30), ('Heart, Gondowan', 426, 30), ('Kegare, Lalivero', 394, 30), ('???, the Lighthouse road', 388, 30),
-    ('the Wraith', 390, 30), ('??? in the Rift', 362, 30), ('Observatory guardian', 409, 30), ('Ossuary, waked', 450, 30), ('Corvus', 446, 35), ('Saltmaw', 447, 35), ('Dresk', 451, 35), ('the lamp moth', 453, 35), ('the royal sentinel', 429, 35), ('the swordswoman', 438, 35)]
+    ('the Wraith', 390, 30), ('??? in the Rift', 362, 30), ('Observatory guardian', 409, 30), ('Ossuary, waked', 450, 30), ('Corvus', 446, 35), ('Saltmaw', 447, 35), ('Dresk', 451, 35), ('the lamp moth', 453, 35), ('Leda and Azuki', 456, 36), ('Rhea and Leda', 457, 37), ("Vaelen's guard, all three", 458, 37), ('the royal sentinel', 429, 35), ('the swordswoman', 438, 35)]
 WORST, ROUND, SHORT, LONG = 75, 30, 4, 40       # the hardest blow on one hero (of his HP), what a round costs the party, fewest and most rounds
 def estimate(f, level):
     t = subprocess.run([sys.executable, str(FORGE), 'levels', f'f{f}'], capture_output=True, text=True, cwd=HERE.parents[2]); rows = [(int(a), float(b), float(c), float(d)) for a, b, c, d in re.findall(r'^\s*(\d+)\s+\d+\s+([\d.]+)\s+([\d.]+)%\s+([\d.]+)%', t.stdout, re.M)]
