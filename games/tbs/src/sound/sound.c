@@ -109,12 +109,12 @@ void Sound_PlaySong(s32 id) {
         (id == MUS_TITLE || id == MUS_ENDING_LOGO || id == MUS_ENDING)
             ? SOUND_REVERB_LONG
             : SOUND_REVERB_NORMAL);
-    // The two custom scores need up to 11/12 simultaneous PCM note gates.
+    // The first ??? theme (kept, not played) needs up to 11/12 simultaneous PCM note gates.
     // The native driver has 12 slots but normally enables only 8. Use its
     // existing mode API at BGM transitions, never during a note or an effect.
     // Restore the stock count on the next ordinary BGM, including victory.
     // A count change clears active PCM notes, so avoid redundant changes.
-    pcmCount = (id == MUS_ASHFALL_HEART || id == MUS_MYSTERY_REQUIEM)
+    pcmCount = (id == MUS_MYSTERY_REQUIEM)
                    ? MAX_DIRECTSOUND_CHANNELS
                    : ((AUDIO_INITIAL_MODE >> 8) & 15);
     if (SOUND_INFO_PTR->pcmNoteCount != pcmCount)

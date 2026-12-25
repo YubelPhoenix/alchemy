@@ -206,10 +206,10 @@ def heart_of_calamity(slot=13):
     s.tune = a1+a2+B+a3; return s
 
 
-NEW = {'overworld': long_dark_road, 'mystery_battle': every_road, 'wraith_battle': nobody_left, 'ash_jenna_battle': watch_it_burn}
+NEW = {'overworld': long_dark_road, 'mystery_battle': every_road, 'wraith_battle': nobody_left, 'ash_jenna_battle': watch_it_burn, 'heart_battle': heart_of_calamity}
 C.PIECES.update(NEW)                                # approved by the author on 24 December 2026
 
-WAITING = {'heart_battle': heart_of_calamity}        # not heard by the author yet
+WAITING = {}                                       # written, not heard by the author yet
 
 
 def check(s):

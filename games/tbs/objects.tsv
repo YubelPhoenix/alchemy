@@ -186,6 +186,7 @@ main	rom_tail_02	games/tbs/sound/songs/mus_nereth_jezera_battle	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_aja_battle	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_mystery_battle	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_wraith_battle	.rodata
+main	rom_tail_02	games/tbs/sound/songs/mus_nereth_heart_battle	.rodata
 main	rom_tail_00	games/tbs/sound/songs/mus_silence	.rodata
 main	rom_tail_00	games/tbs/sound/songs/mus_sol_sanctum	.rodata
 main	rom_tail_00	games/tbs/sound/songs/mus_forest	.rodata

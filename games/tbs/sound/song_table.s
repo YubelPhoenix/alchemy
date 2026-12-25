@@ -20,7 +20,7 @@ gSongTable:
 	song sound_010, 1
 	song sound_011, 1
 	song sound_012, 1
-	song sound_ashfall_heart, 1
+	song sound_013, 1
 	song sound_ashfall_mystery, 1
 	song mus_aja_battle, 1
 	song mus_alderwatch_v4, 1
