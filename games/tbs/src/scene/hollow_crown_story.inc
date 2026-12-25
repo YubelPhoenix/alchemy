@@ -2,7 +2,7 @@
  * second time, so the second tomb's letters are another's; the coffin in it was
  * buried before the king died and never held him. Who ordered it is not said
  * here: that belongs to the Sepulcher and to the lands after Varethia. */
-enum { CROWN_CARVER = 9, CROWN_KEEPER = 8, CROWN_THRONE_X = 304, CROWN_THRONE_Z = 456 };
+enum { CROWN_CARVER = 9, CROWN_KEEPER = 8, CROWN_THRONE_X = 304, CROWN_THRONE_Z = 480 /* no higher, or his own words lie over Isaac */ };
 static void HollowCrown_ExamineSecondTomb(void) {
     Event_Start();
     if (GameFlag_Get(FLAG_HOLLOW_CROWN_COFFIN_OPENED)) {

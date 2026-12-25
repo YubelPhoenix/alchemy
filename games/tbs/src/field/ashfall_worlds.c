@@ -108,6 +108,7 @@ int AshfallWorlds_VillainMusic(int formation, int music) {
 int AshfallWorlds_Music(int scene) {
   if (scene == (s32)&SceneId_LowerWorld) return MUS_NERETH_LAMP; /* the author, 24 December 2026 */
   if (scene == (s32)&SceneId_MournhollowEastHome) return 0; /* its number lies among Port Veylan's houses */
+  if (SCENES(NorthroadNytheraAccess, NorthroadNytheraReceiver)) return MUS_DUNGEON; /* the author, 25 December 2026: what Babi Lighthouse has */
   if (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) || scene == (s32)&SceneId_HarbourMercy ||
       SCENES(Mirehaven, MirehavenRooms) || SCENES(DeepBerth, ShoalMarketRooms) || SCENES(LastQuays, LowerRooms)) return MUS_NERETH_LAMP;
   if (SCENES(NorthroadEldermere, NorthroadEldermereIn06)) return GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY;

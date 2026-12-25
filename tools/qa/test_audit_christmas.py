@@ -24,3 +24,16 @@ def test_nobody_walks_through_a_wall_into_the_dark():
     import offmap
     for n in ('NorthroadEldermereIn01', 'NorthroadEldermereIn02', 'NorthroadEldermereIn03', 'NorthroadEldermereIn04', 'NorthroadEldermereIn05', 'NorthroadEldermereIn06', 'BleakwatchRooms', 'LastQuaysRooms', 'LowerRooms'):
         k, b = offmap.out(n); assert len(b) <= offmap.MOST, (n, b)
+
+
+def test_watchall_sees_doubles_flashes_and_songs():
+    import watchall as W
+    assert W.jumps([(50, 50, 50)]*10+[(200, 50, 50)]*4+[(50, 50, 50)]*40) == [(10, 4, (200, 50, 50))] and not W.jumps([(50, 50, 50)]*10+[(200, 50, 50)]*60)
+    P = lambda i, x: dict(id=i, x=x, y=0, z=100, seen=True); q = dict(song=1, scene='A', t=0, box=(0, 0, 9, 9), camera=(100, 100), people=[P(8, 90), P(12, 140)])
+    kinds = lambda film: [k for k, *_ in W.more(film)]
+    assert kinds([dict(q, looks={8: 83, 12: 83})]*5) == ['double'] and not kinds([dict(q, looks={8: 83, 12: 88})]*5)
+    assert kinds([dict(q, looks={}), dict(q, looks={}, song=2)]) == ['music']
+
+
+def test_nythera_is_a_dungeon_in_weyard():
+    assert re.search(r'SCENES\(NorthroadNytheraAccess, NorthroadNytheraReceiver\)\) return MUS_DUNGEON;', (ROOT/'games/tbs/src/field/ashfall_worlds.c').read_text())

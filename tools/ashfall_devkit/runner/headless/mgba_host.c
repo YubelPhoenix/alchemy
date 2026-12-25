@@ -8,6 +8,7 @@
  *   load ROM SAVE          load a ROM and its cartridge file (created if missing), reset      -> ok
  *   keys MASK              hold keys from the next frame (GBA KEYINPUT bit order, 1 = pressed)  -> ok
  *   run N                  run N frames                                                         -> ok FRAME
+ *   light                  the mean red, green, blue of every picture since the last "light"       -> ok N r,g,b ...
  *   frames                 frames run since load                                                -> ok FRAME
  *   read ADDR LEN          bus read, hex                                                        -> ok HEX
  *   write ADDR HEX         bus write (diagnostic setups only; the runner refuses it in steps)   -> ok
@@ -35,6 +36,16 @@ static struct mCore *core;
 static color_t *video;
 static unsigned width, height;
 static uint32_t frames;
+static unsigned char light[60000][3];
+static unsigned lights;
+
+/* one picture's mean colour, from every fifth dot: a flash of one frame shows here and nowhere else */
+static void note_light(void) {
+	unsigned r = 0, g = 0, b = 0, n = 0;
+	if (lights == 60000) return;
+	for (unsigned i = 0; i < width * height; i += 5, ++n) { color_t c = video[i]; r += c & 0xff; g += (c >> 8) & 0xff; b += (c >> 16) & 0xff; }
+	light[lights][0] = r / n; light[lights][1] = g / n; light[lights++][2] = b / n;
+}
 
 /* mGBA's messages go to stderr: stdout carries only replies. */
 static void log_stderr(struct mLogger *l, int category, enum mLogLevel level, const char *format, va_list args) {
@@ -98,12 +109,16 @@ int main(void) {
 			puts("ok");
 		} else if (!strcmp(cmd, "run")) {
 			long count = strtol(a, NULL, 0);
-			for (long i = 0; i < count; ++i) { core->runFrame(core); drain_audio(); ++frames; }
+			for (long i = 0; i < count; ++i) { core->runFrame(core); drain_audio(); ++frames; note_light(); }
 			printf("ok %u\n", frames);
 		} else if (!strcmp(cmd, "blind")) {
 			/* blind N: draw one picture in N+1; 0 draws every one. The game runs the same either way. */
 			((struct GBA *) core->board)->video.frameskip = atoi(a);
 			puts("ok");
+		} else if (!strcmp(cmd, "light")) {
+			fputs("ok", stdout);
+			for (unsigned i = 0; i < lights; ++i) printf(" %02x%02x%02x", light[i][0], light[i][1], light[i][2]);
+			putchar('\n'); lights = 0;
 		} else if (!strcmp(cmd, "frames")) {
 			printf("ok %u\n", frames);
 		} else if (!strcmp(cmd, "read")) {

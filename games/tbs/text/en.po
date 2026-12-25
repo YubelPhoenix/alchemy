@@ -72515,7 +72515,7 @@ msgstr "She's gone... But there's\nno other way down.{end_wait}"
 
 msgctxt "MsgObservatoryFigureIvan"
 msgid "14043"
-msgstr "Wait. There's someone else.\nOver by the chart.{end_wait}"
+msgstr "Wait. Someone's there.\nOver by the chart.{end_wait}"
 
 msgctxt "MsgObservatoryFigureIvanLake"
 msgid "14044"
