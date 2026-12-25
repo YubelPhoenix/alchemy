@@ -598,3 +598,14 @@ Achlys: "You knew?" Rhea: "You didn't ask."
   3. Namaris, the cathedral: **Azuki and Rhea**. Azuki falls, asks for help, and Rhea finishes her and walks away.
   4. The last dungeon: **Rhea and Achlys**. Achlys learns that the names were made up. Rhea falls here.
   5. The last battle: **Vaelen and Achlys**.
+
+**Azuki at the Shoal-Market: LINES, a draft, not yet approved** (25 December 2026). The family is the one the player already knows there: the woman with eight lamps and oil for five, and her boy, who found a doll with both her eyes and put her back.
+They are given names here: the boy is Pim. Azuki calls herself Tess.
+1. *Before the Lockworks, by the plank; she is wet and barefoot.* Azuki: "Please don't tell them I'm here." / Garet: "Tell who?" / Azuki: "The soldiers. They put my name on a door." / Mia: "You're shaking. Sit down." / Isaac, to the woman: "Can she stay with
+   you?" (yes or no; on no, the woman offers it herself) / Woman: "I've got three children and one room." / Woman: "...She can sleep by the stove." / Pim: "What's your name?" / Azuki: "Tess. What's yours?" / Pim: "Pim." / Azuki: "I'll remember that."
+   Mind Read on her: "They're nice. They're always so nice."
+2. *After the Lockworks, if the party looks in.* Woman: "She does the lamps now. I slept a whole night." / Pim: "Tess says I can go back for the doll." / Azuki: "Has anyone asked about me?" / Isaac: "No." / Azuki: "Good."
+3. *After the Trench. No lamp is lit. The table is laid for five.* The notice on the door, with the sun and the line under it: "Hid a traitor. Found guilty." / Cart man: "Soldiers came at supper. They knew which door." / Garet: "What about Tess?" / Cart man:
+   "She came out first. She was still eating." / Ivan: "I heard what she was thinking. I should have told you." / Isaac: "I asked them to take her in." / *On the smallest blanket: a doll with both her eyes. The party keeps her.*
+4. *Namaris, Duskwatch.* The child Rhea sent on is Pim. He won't speak to anyone. Isaac gives him the doll. / Pim: "She said she'd remember my name."
+Who is lost: his mother and the two little ones.
