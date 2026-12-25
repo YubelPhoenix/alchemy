@@ -8,14 +8,24 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import play
 from play import HeadlessSession, Game, SCENES
 sys.path[:0] = [str(play.ROOT/'tools/qa'), str(play.ROOT/'tools/qa/collision')]
+ROWS = {}
 class Stuck(Exception): pass
 class Story(Game):
     """a game started from nothing"""
     def __init__(s, work=None, state=None):
-        s.tmp = tempfile.TemporaryDirectory(); HeadlessSession.__init__(s, play.ROM, Path(work or s.tmp.name)/'run', None); s.start(); s.log_ = []; s.seen = []; s.maps = {}; s.fights = 0; s.pictures = None; s.words = 0
+        s.tmp = tempfile.TemporaryDirectory(); HeadlessSession.__init__(s, play.ROM, Path(work or s.tmp.name)/'run', None); s.start(); s.log_ = []; s.seen = []; s.maps = {}; s.fights = 0; s.pictures = None; s.words = 0; s.through = set(); s.known = set(); s.since = 0; s.sums = {}; s._cmd('blind 40')
         if state: s.load_state_from(state)
     def me(s): p = s.person(s.leader()); return p
-    def leader(s): return next((p.id for p in s.people() if p.id < 8 and p.seen), 0)
+    def leader(s):
+        import struct
+        f = s.field()
+        if not f: return 0
+        for i, p in enumerate(struct.unpack('<8I', s.rd(f+0x14, 32))):
+            if 0x02000000 <= p < 0x04000000 and s.rd(p+0x54, 1)[0] & 15: return i
+        return 0
+    def frame(s, path=None):
+        """nothing is drawn while he plays (twice as fast, and the game is the same); for a picture, two frames are"""
+        s._cmd('blind 0'); s.run(2); im = super().frame(path); s._cmd('blind 40'); return im
     def note(s, t): s.log_.append(f'{s.frames/60:7.1f} s  {s.scene():28s} {t}')
     def shot(s, n):
         if s.pictures: s.frame(Path(s.pictures)/f'{n}.png')
@@ -27,11 +37,13 @@ class Story(Game):
         p = s.me(); return bool(p and p.seen and (p.x > 8 or p.z > 8) and s.word(s.field()+0x10))
     def settle(s, limit=240, quiet=.7, a=True):
         """talk through whatever is going on until he can move again; returns when nothing has happened for a moment"""
-        calm = 0; t = 0
+        calm = 0; t = 0; menu = 0
         while t < limit:
+            menu = 0 if not s.windows() or s.box() else menu+1 if s.windows() >= 3 or menu > 6 else 0
             if not s.free():
                 calm = 0
-                if a: s.hold(['A'], 4); s.advance(.18)
+                if s.field() and menu > 6: s.hold(['B'], 4); s.advance(.3)          # a menu he opened by mistake
+                elif a: s.hold(['A'], 4); s.advance(.18)
                 else: s.advance(.25)
                 t += .25
             else:
@@ -50,15 +62,18 @@ class Story(Game):
     # -- the ground, as the game holds it at this moment
     def ground(s):
         import core, struct
-        f = s.scene(); row = s.rowof(f)
+        f = s.scene(); row = s.rowof(f); s.steps_ = 0
         if row not in s.maps: s.maps[row] = core.Map(str(play.ROOT), core_rows()[row][0])
-        m = s.maps[row]; raw = b''.join(s.rd(play.CELLS+k*4096, 4096) for k in range(16)); shp = s.rd(0x0202c000, 1024)
+        m = s.maps[row]; raw = b''.join(s.rd(play.CELLS+k*32768, 32768) for k in range(2)); shp = s.rd(0x0202c000, 1024)
+        if getattr(m, 'raw', None) == raw+shp: return m
+        m.raw = raw+shp
         m.d['cells'] = m.cells = [(raw[i] | raw[i+1] << 8, raw[i+2], raw[i+3]) for i in range(0, 65536, 4)]; m.d['shapes'] = [list(shp[i:i+4]) for i in range(0, 1024, 4)]; m.edges = {}
         return m
     @staticmethod
     def rowof(scene):
         import re
-        return int(re.search(rf'^\s*scene {scene},.*?(0x[0-9a-fA-F]+)\s*$', (play.SRC/'field/scenes.s').read_text(), re.M)[1], 16)
+        if scene in ROWS: return ROWS[scene]
+        ROWS[scene] = int(re.search(rf'^\s*scene {scene},.*?(0x[0-9a-fA-F]+)\s*$', (play.SRC/'field/scenes.s').read_text(), re.M)[1], 16); return ROWS[scene]
     def triggers(s):
         """(kind, subject, value) of the rows whose condition holds now"""
         import struct
@@ -77,7 +92,7 @@ class Story(Game):
         prev = {start: None}; q = collections.deque([start])
         while q:
             c = q.popleft()
-            if c != start and m.kind(m.cell(*c)) == 'event': continue
+            if c != start and m.kind(m.cell(*c)) == 'event' and (s.scene(), m.cell(*c)['behavior']) not in s.through: continue
             for d, (_, dx, dz) in sim.CARD.items():
                 n = (c[0]+dx, c[1]+dz)
                 if n in prev or n in avoid or not m.in_bounds(*n): continue
@@ -148,14 +163,22 @@ class Story(Game):
         s.settle(); return True
     def explore(s, done, limit=600, avoid=(), say=None):
         """try things, the least tried first, until done(s) holds; limit in things tried"""
+        s.settle()
         for i in range(limit):
             if done(s): return True
             m = s.ground(); q = s.me(); prev = s.paths(m, q.cell, s.blocked()); T = [t for t in s.things(m, prev) if (s.scene(), t[0], t[1]) not in avoid]; now = hash(s.marks()); sc = s.scene()
-            if not T: s.shot('nothing-to-do'); raise Stuck(f'{sc}: nothing can be reached from {q.cell}')
-            key = lambda t: (sc, t[0], t[1]); s.tried = getattr(s, 'tried', {})
+            if not T:
+                wait = getattr(s, 'wait_', 0); s.wait_ = wait+1
+                if wait < 4: s.advance(2); s.settle(); continue
+                s.shot('nothing-to-do'); raise Stuck(f'{sc}: nothing can be reached from {q.cell}')
+            s.wait_ = 0; key = lambda t: (sc, t[0], t[1]); s.tried = getattr(s, 'tried', {})
             rank = lambda t: (s.tried.get((*key(t), now), 0), {'step': 0, 'talk': 1, 'exit': 2}[t[0]], s.tried.get(key(t), 0), min(abs(c[0]-q.cell[0])+abs(c[1]-q.cell[1]) for c in t[2]))
+            if now not in s.known: s.known.add(now); s.since = 0
+            s.since += 1
+            if s.since > 90: s.shot('stuck'); raise Stuck(f'{sc}: ninety things tried and the story does not move; here there is '+', '.join(f'{t[0]} {t[1]}' for t in T))
             t = min(T, key=rank); s.tried[(*key(t), now)] = s.tried.get((*key(t), now), 0)+1; s.tried[key(t)] = s.tried.get(key(t), 0)+1
             old = s.marks(); r = s.do(t); new = s.marks(); fl = [k*8+b for k in range(len(old)) for b in range(8) if (old[k] ^ new[k]) >> b & 1 and k*8+b > 0x120]
+            if t[0] == 'step' and r is True and s.scene() == sc and not fl and s.me() and s.me().cell in t[2]: s.through.add((sc, t[1]))      # nothing holds him there: it can be walked across
             line = f'{t[0]} {t[1]}'+('' if s.scene() == sc else ' -> '+s.scene())+(' flags '+' '.join(NAMES.get(f, hex(f))+('' if new[f >> 3] >> (f & 7) & 1 else ' off') for f in fl[:6]) if fl else '')+('' if r is True else f' ({r})'); s.note(line); say and say(s.log_[-1])
         s.shot('no-end'); raise Stuck(f'{s.scene()}: {limit} things tried and still not done')
 NAMES = {v: k for k, v in play.FLAGS.items() if v > 0x120}

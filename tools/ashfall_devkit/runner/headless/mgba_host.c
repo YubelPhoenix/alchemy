@@ -19,6 +19,7 @@
  *   quit
  */
 #include <mgba/core/core.h>
+#include <mgba/internal/gba/gba.h>
 #include <mgba/core/config.h>
 #include <mgba/core/serialize.h>
 #include <mgba/core/blip_buf.h>
@@ -55,6 +56,7 @@ static int load(const char *rom, const char *save) {
 	if (!core->init(core)) return reply_err("core init");
 	mCoreInitConfig(core, NULL);
 	mCoreConfigSetDefaultIntValue(&core->config, "volume", 0);
+	if (getenv("MGBA_HOST_IDLE")) mCoreConfigSetDefaultValue(&core->config, "idleOptimization", "detect");
 	core->desiredVideoDimensions(core, &width, &height);
 	free(video);
 	video = calloc((size_t) width * height, BYTES_PER_PIXEL);
@@ -98,6 +100,10 @@ int main(void) {
 			long count = strtol(a, NULL, 0);
 			for (long i = 0; i < count; ++i) { core->runFrame(core); drain_audio(); ++frames; }
 			printf("ok %u\n", frames);
+		} else if (!strcmp(cmd, "blind")) {
+			/* blind N: draw one picture in N+1; 0 draws every one. The game runs the same either way. */
+			((struct GBA *) core->board)->video.frameskip = atoi(a);
+			puts("ok");
 		} else if (!strcmp(cmd, "frames")) {
 			printf("ok %u\n", frames);
 		} else if (!strcmp(cmd, "read")) {
