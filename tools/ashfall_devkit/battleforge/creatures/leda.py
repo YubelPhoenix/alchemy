@@ -70,18 +70,18 @@ def back(cast=False):
     lay(sword,*((45-25,8+3) if cast else (45-28,7+4))); lay(b,45-15,4); lay(crown,45-15,7+4)
     return box(C)
 CAPE={14,15,173,223,222,130}
-def breath(a,n,side):
+def breath(a,n,side,cape=CAPE,reach=2,top=30):
     """The breathing the others have (heads.alive): n 0 out, 1 half, 2 in. Head, chest and sword rise by n, the hips by one less; the cape swings to `side`, more toward its hem; the knees give; the feet stay.
     Shown as theirs: frame 0 26, 2 12, 4 26, 2 12, and round again."""
     if not n: return a
     import heads as HD; from scipy.ndimage import label
-    o=HD.alive(a,n); ids,k=label(np.isin(o,list(CAPE)),np.ones((3,3))); cloth=np.zeros((64,64),bool)
+    o=HD.alive(a,n); ids,k=label(np.isin(o,list(cape)),np.ones((3,3))); cloth=np.zeros((64,64),bool)
     for i in range(1,k+1):
         ys,xs=np.nonzero(ids==i)
         if len(ys)>=45 and ys.min()<44: cloth|=(ids==i)
-    cloth[50:]=False; under=o.copy(); out=o.copy(); rows=[y for y in range(30,50) if cloth[y].any()]
+    cloth[50:]=False; under=o.copy(); out=o.copy(); rows=[y for y in range(top,50) if cloth[y].any()]
     for y in rows:
-        t=(y-30)/19; dx=side*(int(t>.35) if n==1 else 1+int(t>.55) if t>.2 else 0)
+        t=(y-30)/19; dx=side*min(reach,int(t>.35) if n==1 else 1+int(t>.55) if t>.2 else 0)
         if not dx: continue
         xs=np.nonzero(cloth[y])[0]; run=np.split(xs,np.nonzero(np.diff(xs)>1)[0]+1); r=run[-1] if side>0 else run[0]        # the free edge swings; what lies against her stays
         if len(r)<3: continue
