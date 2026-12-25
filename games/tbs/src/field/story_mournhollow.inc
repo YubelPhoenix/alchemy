@@ -52,6 +52,10 @@ void Mourn_TalkToWraith(void) {
   Actor_SetSpeedParametersFar(W, Q16_ONE, Q16_ONE / 4);
   Story_Walk(W, 402, 380);
   Actor_SetAngleTowardFar(V, W, 0);
+  Story_Walk(W, 416, 358);
+  /* She stops, and does not turn round: she never gives him her name, here or anywhere (the author). */
+  Story_Speak(V, MsgMournIvanName, 0);
+  Event_WaitFramesFar(70);
   Story_Walk(W, 430, 322);
   Story_Walk(W, 432, 296);
   Story_Place(W, 8, 8);
