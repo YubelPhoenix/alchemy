@@ -632,5 +632,16 @@ What it rests on: Vaelen knows sunburn (MsgLaidVaelenSunburn, the laid table) be
 5. **Kalay.** Wraith: "I grew up here. It looks the same." / Ivan: "You could stay." / Wraith: "I can't. Not yet." / Ivan: "You never told me your name." / Wraith: "I know." / Ivan: "Will I see you again?" / Wraith: "Maybe. Be careful, all right?" She leaves; the original ending plays as it always did.
 To settle when it is built: how the party knows of the sun's side by scene 1, and that Wren's father found it (the Warning Galleries can show the first; the second needs a line or a find before the last fight, shown to the author first).
 
+### Into The Lost Age (shown to the author and approved, 25 December 2026; not built)
+The original finale stays as it is. Three short scenes round it, built with the ending:
+- **After the Fusion Dragon, the Tunnel Ruins: the gate has shut for good.** Garet: "It's shut. I told Wren I'd come back." / Mia: "She has people looking after her now." / Ivan: "If Babi hears about this place, he'll try to dig it open." / Isaac: "Then we don't tell him. We don't tell anyone." (Why nobody in The Lost Age speaks of Nereth.)
+- **Sarah hears of Sheba.** Sarah: "Did anyone see her land?" / Isaac: "No." / Sarah: "Then I'm going to look." She goes along the coast. Who Sheba is to her is still not said.
+- Then Kalay (above) and the original ending.
+- **After the credits:** early morning on the drifting island. Jenna walks the shore, sees somebody lying in the sand, and runs. Jenna: "Felix!" Black.
+`???`'s doubt about Vale is answered by The Lost Age's own ending.
+**The author's own idea for the last scene (25 December 2026): "Vaelin and her guards appearing in Weyard".** It sets up The Lost Age. Details and lines still to be approved, and so is the stronger version of the scenes above (Vaelen's last offer; Garet's promise to Wren; the doubt about the Wise One outside Venus Lighthouse; Wren waiting by the gate with Veyra), shown to him the same day.
+
+To check before it is built: the last scene against The Lost Age's real opening (`games/tla`), and that Nereth's gear and Djinn do not break the password that carries a party over.
+
 ## No demo and no wide release until it holds up (the author, 25 December 2026)
 "not yet. i dont want release a broken product. remember all the issues i found in less than an hr". A straight playthrough of what is built, looking for what he would find, comes before more new lands than the one in hand.
