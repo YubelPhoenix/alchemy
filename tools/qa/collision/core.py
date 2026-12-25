@@ -21,8 +21,9 @@ class Map:
         self.P = viewer.Project(str(self.root))
         names = [r[0] for r in self.P.rows]
         norm = lambda n: n.lower().replace('/', '_').replace('-', '_')
-        want = norm(label)
-        cand = [i for i, n in enumerate(names) if norm(n) == want] or \
+        # a number is a row: several rows of the original share one label
+        want = '' if isinstance(label, int) else norm(label)
+        cand = [label] if isinstance(label, int) else [i for i, n in enumerate(names) if norm(n) == want] or \
                [i for i, n in enumerate(names) if norm(n) == 'field_' + want] or \
                [i for i, n in enumerate(names) if norm(n).endswith('_' + want)]
         if len(cand) != 1: raise SystemExit(f'map label {label!r} matched {len(cand)} rows; candidates: {[names[i] for i in cand] or "none"}; known: {names[:5]}...')

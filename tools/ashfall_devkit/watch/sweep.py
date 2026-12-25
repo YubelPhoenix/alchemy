@@ -9,13 +9,13 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import pl
 STAGES = {'early': ([], []), 'late': (['FLAG_COLOSSO_OVER'], []), 'below': (['FLAG_COLOSSO_OVER', 'FLAG_LOWER_WORLD_DOOR_OPEN', 'FLAG_LOWER_WORLD_PARTY_BELOW', 'FLAG_NERETH_DOOR_SEEN', 'FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED'], [])}
 FIRST_OURS = 0xba; KNOWN = HERE/'sweep_known.json'
 def ours(): return [n for n in play.SCENES if n and story.Story.rowof(n) >= FIRST_OURS and not n.startswith(('AnotherVale', 'NorthroadCaerVarethIn', 'EditorExport'))]
-def doorsteps(scene):
+def doorsteps(scene, doors=None):
     """squares beside a door or an exit, those from which most of the place can be walked first (a loaded game keeps its own place, so he is put on one)"""
     import core, sim
-    m = core.Map(str(play.ROOT), story.core_rows()[story.Story.rowof(scene)][0]); W = range(m.gx0, m.gx1); H = range(m.gz0, m.gz1); out = {}; done = set()
+    m = core.Map(str(play.ROOT), story.Story.rowof(scene)); W = range(m.gx0, m.gx1); H = range(m.gz0, m.gz1); out = {}; done = set()
     for z in H:
         for x in W:
-            if m.kind(m.cell(x, z)) != 'event': continue
+            if m.kind(m.cell(x, z)) != 'event' or doors and m.cell(x, z)['behavior'] not in doors: continue
             for a, b in ((0, 1), (1, 0), (-1, 0), (0, -1)):
                 c = (x+a, z+b)
                 if not m.in_bounds(*c) or m.kind(m.cell(*c)) not in ('walkable', 'elevation') or c in done: continue
@@ -29,12 +29,18 @@ class Visitor(story.Story):
         r = super().free()
         if s.film is not None and (not s.film or s.frames-s.film[-1]['f'] >= 10): q = scenewatch.look(s, s.frames/60); q['f'] = s.frames; s.film.append(q)
         return r
-def visit(scene, stage, out, limit=70, budget=70):
+def visit(scene, stage, out, limit=70, budget=70, start=0, tried=None):
     """[(what was tried, what looked wrong)]"""
     import signal
     def late(*_): raise TimeoutError(f'gave up after {budget+40} s')
     signal.signal(signal.SIGALRM, late); signal.alarm(budget+40); found = []; t0 = time.time(); g = None
-    for at in doorsteps(scene):
+    spots = doorsteps(scene)
+    if story.Story.rowof(scene) < FIRST_OURS and spots:                  # the original's maps have ground nobody can get to, and squares that begin a scene: come in by a way out
+        try: g = Visitor(scene, spots[0], stage); doors = {sub for k, sub, v in g.triggers() if k & 15 == 1}; g.stop(); spots = doorsteps(scene, doors) or spots
+        except Exception: pass
+        g = None
+        spots = spots[start:start+1]
+    for at in spots:
         try: g = Visitor(scene, at, stage)
         except Exception as e: return [('starting', f'{type(e).__name__} {e}')], 0
         if g.scene() == scene and g.me() and g.me().x > 8:
@@ -46,7 +52,7 @@ def visit(scene, stage, out, limit=70, budget=70):
     if g is None: return [('starting', 'no door to stand beside')], 0
     n = 0
     try:
-        g.film = []; g.settle(120); found += [('arriving', x[2]) for x in scenewatch.judge(g.film)]; g.save_state(); tried = set()
+        g.film = []; g.settle(120); found += [('arriving', x[2]) for x in scenewatch.judge(g.film)]; g.save_state(); tried = set() if tried is None else tried
         if g.scene() != scene: found.append(('arriving', 'he is taken to '+g.scene())); return found, 0
         while n < limit and time.time()-t0 < budget:
             m = g.ground(); q = g.me(); prev = g.paths(m, q.cell, g.blocked()); T = [t for t in g.things(m, prev) if t[:2] not in tried]
@@ -70,7 +76,20 @@ def visit(scene, stage, out, limit=70, budget=70):
     return found, n
 def pic(g, out, scene, name):
     if out: g.frame(out/f'{scene}-{name.replace(" ", "")}.png')
-def job(a): return a[0], visit(*a)
+def visit_all(scene, stage, out):
+    """the original's towns are in pieces (ledges, stairs, houses with several doors): from every way in, and a thing counts as out of reach when no way in leads to it"""
+    if story.Story.rowof(scene) >= FIRST_OURS: return visit(scene, stage, out)
+    done, shut, found, n = set(), {}, [], 0
+    for k in range(4):
+        f, m = visit(scene, stage, out, start=k, tried=done); n += m
+        if f and f[0][0] == 'starting': found += f if not k else []; break
+        for name, what in f:
+            if what.startswith('cannot be reached'): shut[name] = what; done.discard((name.split()[0], int(name.split()[1])))
+            else: found.append((name, what))
+    return found+[(k, v) for k, v in shut.items() if (k.split()[0], int(k.split()[1])) not in done], n
+def job(a):
+    try: return a[0], visit_all(*a)
+    except (Exception, SystemExit) as e: return a[0], ([('the check itself', f'{type(e).__name__}: {str(e)[:120]}')], 0)      # a worker that dies would leave the pool waiting for ever
 def main(a):
     out = None; stage = 'late'
     if '--out' in a: i = a.index('--out'); out = Path(a[i+1]); out.mkdir(parents=True, exist_ok=True); del a[i:i+2]

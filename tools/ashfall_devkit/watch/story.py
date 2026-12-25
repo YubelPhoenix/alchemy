@@ -37,13 +37,14 @@ class Story(Game):
         p = s.me(); return bool(p and p.seen and (p.x > 8 or p.z > 8) and s.word(s.field()+0x10))
     def settle(s, limit=240, quiet=.7, a=True):
         """talk through whatever is going on until he can move again; returns when nothing has happened for a moment"""
-        calm = 0; t = 0; menu = 0
+        calm = 0; t = 0; menu = 0; sign = 0
         while t < limit:
             up = s.windows(); menu = 0 if not up else menu+1 if up >= 5 or menu > 2 else 0          # a talk never has more than three windows
             if 0 < up < 4: s.spoke = True
             if not s.free():
                 calm = 0
                 if s.field() and menu > 2: s.hold(['B'], 4); s.advance(.3)          # a menu he opened by mistake
+                elif up == 1 and s.field() and not s.busy() and sign < 5: s.advance(.25); sign += .25          # a town's name goes away by itself, and a button would open the menu
                 elif a: s.hold(['A'], 4); s.advance(.18)
                 else: s.advance(.25)
                 t += .25
@@ -68,7 +69,7 @@ class Story(Game):
         import core, struct
         f = s.scene(); row = s.rowof(f); s.steps_ = 0
         if row not in s.maps:
-            try: s.maps[row] = core.Map(str(play.ROOT), core_rows()[row][0])
+            try: s.maps[row] = core.Map(str(play.ROOT), row)
             except SystemExit as e: raise Stuck(f'{f}: no map to walk by ({str(e)[:60]})')
         m = s.maps[row]; raw = b''.join(s.rd(play.CELLS+k*32768, 32768) for k in range(2)); shp = s.rd(0x0202c000, 1024)
         if getattr(m, 'raw', None) == raw+shp: return m
