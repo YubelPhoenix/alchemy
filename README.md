@@ -91,7 +91,7 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 ## Gameplay gallery
 
-*These screenshots come from earlier development builds. The final game may look different.*
+*Archived gameplay, rounds 492–656. These scenes may have changed since capture.*
 
 <div align="center">
 
@@ -169,11 +169,16 @@ The project uses mGBA for testing. Check the release notes for tested versions a
 
 A green check means the automated workflow passed. A full playthrough and checks for optional encounters, graphics and collision still require separate testing.
 
+## Report a problem
+
+[Open a bug report](https://github.com/YubelPhoenix/alchemy/issues/new/choose) for gameplay, dialogue or presentation issues. Include the build, location and steps to reproduce the problem. Keep spoilers out of the title and never attach a ROM.
+
 ## Development resources
 
 - [Official build workflow](.github/workflows/build-ashfall.yml)
 - [Development builds and workflow results](https://github.com/YubelPhoenix/alchemy/actions)
 - [Technical status](STATUS.md)
+- [Development archive by round and pass](docs/archive/README.md)
 - [Known problems and audit findings](docs/known-problems.md)
 - [First-release readiness checklist](docs/ashfall-release-readiness.md)
 - [Build instructions](INSTALL.md)
