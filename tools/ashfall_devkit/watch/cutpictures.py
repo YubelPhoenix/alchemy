@@ -5,6 +5,7 @@ game has those two squares side by side; or where a patch of another colour simp
     cutpictures.py [NAME ...] [--draw DIR] [--all]     cuts for every hundred squares, worst first; --draw outlines them; exit 1 when a map has more than KNOWN says"""
 import collections, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import waived
 import numpy as np
 ROOT = Path(__file__).resolve().parents[3]; sys.path[:0] = [str(ROOT/'tools/qa')]; KNOWN = Path(__file__).with_name('cutpictures_known.json')
 from seamcheck import Pictures, ground, learn, names, viewer, maps, size
@@ -28,7 +29,7 @@ def cuts(P, d, seen):
     return out, im
 def W0(n, share, k): return k if share <= 2 else 0          # a map not on the list may have two for every hundred squares
 def main(a):
-    draw = None; every = '--all' in a; a = [q for q in a if q != '--all']
+    draw = None; every = '--all' in a; keep = '--accept' in a; a = [q for q in a if q not in ('--all', '--accept')]
     if '--draw' in a: i = a.index('--draw'); draw = Path(a[i+1]); draw.mkdir(parents=True, exist_ok=True); del a[i:i+2]
     P = viewer.Project(str(ROOT)); seen, _ = learn(P); known = json.loads(KNOWN.read_text()) if KNOWN.is_file() else {}; rows = []; bad = 0
     for n, d in maps(P):
@@ -42,5 +43,6 @@ def main(a):
     for share, k, n in sorted(rows, reverse=True):
         over = k > known.get(n, W0(n, share, k)); bad |= over
         if over or every or a: print(f'{"LOOK AT" if over else "known  "} {n:42s} {k:4d} cuts, {share:.1f} for every hundred squares')
+    if keep: waived.save(KNOWN, {**known, **{n: k for share, k, n in rows if n in known or k > W0(n, share, k)}}); return 0
     return bad
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

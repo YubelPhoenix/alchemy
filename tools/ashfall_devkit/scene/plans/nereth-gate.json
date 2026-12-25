@@ -18,9 +18,21 @@
    "wait": 46
   },
   {
-   "say": "ACTOR_PARTY_LEADER",
-   "msg": "MsgGateMeetIsaac",
-   "away": true
+   "when": "FLAG_DARK_MYSTERY_DONE",
+   "then": [
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateMeetIsaac",
+     "away": true
+    }
+   ],
+   "else": [
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateMeetNew",
+     "to": "ACTOR_NERETH_EMPYROR"
+    }
+   ]
   },
   {
    "wait": 20
@@ -31,9 +43,21 @@
    "frames": 20
   },
   {
-   "say": "ACTOR_NERETH_EMPYROR",
-   "msg": "MsgGateMeetHer",
-   "to": "ACTOR_PARTY_LEADER"
+   "when": "FLAG_DARK_MYSTERY_DONE",
+   "then": [
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateMeetHer",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ],
+   "else": [
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateMeetHerNew",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ]
   },
   {
    "walk": "ACTOR_GARET",
@@ -71,34 +95,62 @@
    "to": "ACTOR_MIA"
   },
   {
-   "say": "ACTOR_PARTY_LEADER",
-   "msg": "MsgGateIsaacHeart",
-   "to": "ACTOR_NERETH_EMPYROR"
-  },
-  {
-   "say": "ACTOR_NERETH_EMPYROR",
-   "msg": "MsgGateHeart",
-   "to": "ACTOR_PARTY_LEADER"
-  },
-  {
-   "emote": "ACTOR_PARTY_LEADER",
-   "kind": "ELLIPSIS"
-  },
-  {
-   "wait": 46
-  },
-  {
-   "say": "ACTOR_PARTY_LEADER",
-   "msg": "MsgGateIsaacMatthew",
-   "to": "ACTOR_NERETH_EMPYROR"
-  },
-  {
-   "wait": 20
-  },
-  {
-   "say": "ACTOR_NERETH_EMPYROR",
-   "msg": "MsgGateSon",
-   "to": "ACTOR_PARTY_LEADER"
+   "when": "FLAG_GATE_KNOWS_HEART",
+   "then": [
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateIsaacHeart",
+     "to": "ACTOR_NERETH_EMPYROR"
+    },
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateHeart",
+     "to": "ACTOR_PARTY_LEADER"
+    },
+    {
+     "emote": "ACTOR_PARTY_LEADER",
+     "kind": "ELLIPSIS"
+    },
+    {
+     "wait": 46
+    },
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateIsaacMatthew",
+     "to": "ACTOR_NERETH_EMPYROR"
+    },
+    {
+     "wait": 20
+    },
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateSon",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ],
+   "else": [
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateHeartNew",
+     "to": "ACTOR_PARTY_LEADER"
+    },
+    {
+     "wait": 20
+    },
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateWhoMatthew",
+     "to": "ACTOR_NERETH_EMPYROR"
+    },
+    {
+     "wait": 20
+    },
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateSonNew",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ]
   },
   {
    "emote": "ACTOR_PARTY_LEADER",
@@ -490,6 +542,45 @@
    "to": "ACTOR_IVAN"
   },
   {
+   "when": "FLAG_DARK_RIFT_KARIS_BEATEN",
+   "then": [],
+   "else": [
+    {
+     "say": "ACTOR_IVAN",
+     "msg": "MsgGateTowerWhere",
+     "to": "ACTOR_NERETH_EMPYROR"
+    },
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateTower",
+     "to": "ACTOR_IVAN"
+    },
+    {
+     "emote": "ACTOR_GARET",
+     "kind": "EXCLAMATION"
+    },
+    {
+     "wait": 40
+    },
+    {
+     "say": "ACTOR_GARET",
+     "msg": "MsgGateTowerGaret",
+     "to": "ACTOR_NERETH_EMPYROR"
+    },
+    {
+     "when": "FLAG_RIFT_TOWER_SHUT",
+     "then": [
+      {
+       "say": "ACTOR_IVAN",
+       "msg": "MsgGateTowerSeen",
+       "to": "ACTOR_PARTY_LEADER"
+      }
+     ],
+     "else": []
+    }
+   ]
+  },
+  {
    "emote": "ACTOR_IVAN",
    "kind": "WINCE"
   },
@@ -840,9 +931,21 @@
    "wait": 30
   },
   {
-   "say": "ACTOR_NERETH_EMPYROR",
-   "msg": "MsgGateHeldBack",
-   "to": "ACTOR_GARET"
+   "when": "FLAG_DARK_MYSTERY_DONE",
+   "then": [
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateHeldBack",
+     "to": "ACTOR_GARET"
+    }
+   ],
+   "else": [
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateNeverFought",
+     "to": "ACTOR_GARET"
+    }
+   ]
   },
   {
    "wait": 20
@@ -877,6 +980,22 @@
    "say": "ACTOR_NERETH_EMPYROR",
    "msg": "MsgGateHours",
    "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "when": "FLAG_DARK_RIFT_KARIS_BEATEN",
+   "then": [],
+   "else": [
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateTowerAsk",
+     "to": "ACTOR_NERETH_EMPYROR"
+    },
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgGateTowerOpened",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ]
   },
   {
    "face": "ACTOR_GARET",
@@ -1027,6 +1146,26 @@
    "say": "ACTOR_GARET",
    "msg": "MsgGateGaretComing",
    "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "when": "FLAG_DARK_RIFT_KARIS_BEATEN",
+   "then": [],
+   "else": [
+    {
+     "face": "ACTOR_IVAN",
+     "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+     "face": "ACTOR_MIA",
+     "toward": "ACTOR_PARTY_LEADER",
+     "frames": 20
+    },
+    {
+     "say": "ACTOR_PARTY_LEADER",
+     "msg": "MsgGateEither",
+     "to": "ACTOR_GARET"
+    }
+   ]
   }
  ],
  "positions": {

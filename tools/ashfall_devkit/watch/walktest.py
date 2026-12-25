@@ -6,6 +6,7 @@ gap      one blocked square between two open ones on the same level, drawn seven
 solid    a square he can stand on though the same picture stops him everywhere else on the map, three times or more"""
 import collections, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import waived
 import numpy as np
 ROOT = Path(__file__).resolve().parents[3]; KNOWN = Path(__file__).with_name('walktest_known.json')
 GAP = .3
@@ -50,7 +51,7 @@ def main(a):
         if draw and r[0]:
             from PIL import Image, ImageDraw
             I = Image.fromarray(r[1]).resize((r[1].shape[1]*2, r[1].shape[0]*2), 0); g = ImageDraw.Draw(I); [g.rectangle([x*32+2, z*32-2*h+2, x*32+29, z*32-2*h+29], outline=(255, 0, 0) if k == 'wall' else (255, 255, 0), width=2) for k, x, z, h in r[0]]; I.save(draw/f'walk_{n}.png')
-    if a == ['--accept']: KNOWN.write_text(json.dumps(found, indent=1)); return 0
+    if a == ['--accept']: waived.save(KNOWN, found); return 0
     known = json.loads(KNOWN.read_text()) if KNOWN.is_file() and tree == ROOT else {}; bad = 0
     for n, l in sorted(found.items(), key=lambda q: -len(q[1])):
         new = [q for q in l if q not in known.get(n, [])]; bad |= bool(new)

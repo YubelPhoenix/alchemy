@@ -4,6 +4,7 @@
     sweep.py [SCENE ...] [--at STAGE] [--out DIR]      STAGE is one of STAGES, late by default; exit 1 when something is found"""
 import json, sys, time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import waived
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import play, story, scenewatch
 STAGES = {'early': ([], []), 'late': (['FLAG_COLOSSO_OVER'], []), 'below': (['FLAG_COLOSSO_OVER', 'FLAG_LOWER_WORLD_DOOR_OPEN', 'FLAG_LOWER_WORLD_PARTY_BELOW', 'FLAG_NERETH_DOOR_SEEN', 'FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED'], [])}
 FIRST_OURS = 0xba; KNOWN = HERE/'sweep_known.json'
@@ -81,6 +82,6 @@ def main(a):
     with Pool(2) as p:
         for scene, (found, n) in p.imap(job, [(s, 'below' if both and s.startswith(BELOW) else stage, out) for s in ([q for q in a if q != '--accept'] or ours())], 1):
             every += [f'{scene} {k}: {v}' for k, v in dict.fromkeys(found)]; seen = [(k, v) for k, v in dict.fromkeys(found) if f'{scene} {k}: {v}' not in known]; bad |= bool(seen); print(f'{"LOOK AT" if seen else "ok     "} {scene}: {n} things tried', *(f'\n     {k}: {v}' for k, v in seen), flush=True)
-    if keep: KNOWN.write_text(json.dumps(sorted(set(known+every)), indent=1))
+    if keep: waived.save(KNOWN, sorted(set(known+every)))
     return bad
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

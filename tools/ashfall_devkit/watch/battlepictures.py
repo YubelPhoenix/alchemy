@@ -7,6 +7,7 @@ sizes    seen from the front and from behind, one is more than a quarter taller 
 wings    an enemy listed in WINGS whose two wings, standing and seen from the front, differ by more than two dots in reach from the middle of the body"""
 import json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import waived
 import numpy as np
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[3]; M = ROOT/'games/tbs/src/graphics/monster'; KNOWN = Path(__file__).with_name('battlepictures_known.json')
@@ -43,6 +44,6 @@ def main(a):
     draw = None
     if '--draw' in a: i = a.index('--draw'); draw = Path(a[i+1]); draw.mkdir(parents=True, exist_ok=True); del a[i:i+2]
     known = json.loads(KNOWN.read_text()) if KNOWN.is_file() else []; out = [l for p in sorted(M.glob('*.png')) if not a or a == ['--accept'] or any(q in p.stem for q in a) for l in check(p)]
-    if a == ['--accept']: KNOWN.write_text(json.dumps(out, indent=1)); return 0
+    if a == ['--accept']: waived.save(KNOWN, out); return 0
     new = [l for l in out if l not in known]; print('\n'.join(new) or f'every enemy stands whole ({len(out)} known)'); return bool(new)
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

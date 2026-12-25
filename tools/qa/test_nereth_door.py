@@ -2,7 +2,7 @@
 from pathlib import Path
 import re, sys
 R = Path(__file__).resolve().parents[2]/'games/tbs'; SC = R/'src/scene'
-GATE = (R/'src/field/story_nereth_gate.inc').read_text(); I = (R/'src/field/story_scenes.c').read_text().replace('#include "story_nereth_gate.inc"', GATE); H = (R/'include/story_scenes.h').read_text(); T = (SC/'tunnel_ruins.c').read_text(); N = (SC/'northroad_scene_tables.inc').read_text(); HC = (SC/'hollow_crown_story.inc').read_text()
+GATE = (R/'src/field/story_nereth_gate.inc').read_text(); I = (R/'src/field/story_scenes.c').read_text().replace('#include "story_nereth_gate.inc"', GATE).replace('#include "story_nereth_gate_return.inc"', (R/'src/field/story_nereth_gate_return.inc').read_text()); H = (R/'include/story_scenes.h').read_text(); T = (SC/'tunnel_ruins.c').read_text(); N = (SC/'northroad_scene_tables.inc').read_text(); HC = (SC/'hollow_crown_story.inc').read_text()
 PO = dict(re.findall(r'msgctxt "(Msg(?:Nereth|Gate)\w+)"\nmsgid "\d+"\nmsgstr "(.*)"', (R/'text/en.po').read_text()))
 def fn(t, head): i = t.index(head); return t[i:t.index('\n}\n', i)]
 def rows(f, t): return re.findall(r'\{\s*(\w+),(?=[^{}]*TALK_FACING)', re.search(t+r'\[\] = \{(.*?)SCENE_TABLE_END', (SC/f).read_text(), re.S)[1])
@@ -13,14 +13,18 @@ def test_actor_numbers():
     for f, t, s, name, k in (('imil.c', 'gImil_TownActorTemplatesCured', 'SMALL', 'Imil', 1), ('altin.c', 'gAltin_ActorTemplates', 'MEDIUM', 'Altin', 1), ('tolbi.c', 'gTolbiActorTemplates', 'LARGE', 'Tolbi', 3)):
         r = rows(f, t); assert r[-1] == 'SPRITE_CRYSTAL_'+s and len(re.findall(r'TRIGGER_TALK, %d, \S+, EVENT\(Crystal_Listen%s\)' % (7+len(r), name), (SC/f).read_text())) == k, f
 def test_every_line_is_used_and_fits():
-    kept = {m for m in PO if re.match('MsgNereth(Aldo|Tobin|Door)', m)}; assert len(PO) == 156 and set(re.findall(r'Msg(?:Nereth|Gate)\w+', I+HC)) == set(PO)-kept      # the two brothers' lines keep their numbers and are said by nobody
+    kept = {m for m in PO if re.match('MsgNereth(Aldo|Tobin|Door)', m)}; assert len(PO) == 169 and set(re.findall(r'Msg(?:Nereth|Gate)\w+', I+HC)) == set(PO)-kept      # the two brothers' lines keep their numbers and are said by nobody
     for m, t in PO.items():
         for page in t.replace('{end_wait}', '').replace('\\"', '"').split('{page_break}'):
             ls = page.replace('{actor_name:1}', 'Isaac').replace('{actor_name:2}', 'Garet').replace('{actor_name:3}', 'Ivan').split('\\n'); assert len(ls) <= 3 and max(map(len, ls)) <= 27, m
-def test_after_her_fight_and_before_the_dragon():
-    b = fn(I, 'static s32 Door_SheWaits(void) {'); assert 'GameFlag_GetFar(FLAG_DARK_MYSTERY_DONE) &&' in b and '!GameFlag_GetFar(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED)' in b
+def test_fought_or_not_and_before_the_dragon():
+    b = fn(I, 'static s32 Door_SheWaits(void) {'); assert 'FLAG_COLOSSO_OVER' in b and 'FLAG_DARK_MYSTERY_DONE' not in b and '!GameFlag_GetFar(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED)' in b
     a = fn(I, 'void NerethDoor_Approach(void) {'); assert a.index('Door_SheWaits()') < a.index('Event_StartFar') and 'Battle' not in a
     assert I.count('GameFlag_SetFar(FLAG_LOWER_WORLD_DOOR_OPEN)') == 1 and a.index('Gate_Scene();') < a.index('FLAG_LOWER_WORLD_DOOR_OPEN') < a.index('Event_EndFar')
+def test_the_black_tower_waits_for_her():
+    t = fn(I, 's32 RiftTower_Approach(void) {'); assert 'if (RiftTower_IsOpen())' in t and t.index('return 1;') < t.index('MsgRiftTowerShut')
+    o = fn(I, 'static s32 RiftTower_IsOpen(void) {'); assert all(f in o for f in ('FLAG_NERETH_GATE_TOLD', 'FLAG_STAIR_WALKED', 'FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED', 'FLAG_DARK_RIFT_KARIS_BEATEN'))   # no old save is shut out
+    w = (SC/'world_map.c').read_text(); assert 'if (!RiftTower_Approach()) return;' in fn(w, 'static void WorldMap_EnterUmbralRift(void) {')
 def test_what_she_tells_them():
     """the author's own scene, 24 December 2026: who she was, Isaac's son, Vale, Ivan's daughter, and Mia, whom nobody forgot"""
     for who in ('PARTY_LEADER', 'GARET', 'IVAN', 'MIA', 'NERETH_EMPYROR'): assert GATE.count(f'Story_Say(ACTOR_{who}, ') > 4, who
@@ -36,7 +40,7 @@ def test_she_is_no_bigger_than_the_others():                         # 384 pixel
     import numpy as np; from PIL import Image
     a = lambda n: np.array(Image.open(R/f'src/graphics/sprite/spr_{n}.png')).reshape(-1, 32, 32)[:3] != 0
     assert a('560').sum() <= 3*384 and a('560').any((0, 2)).sum() <= a('000').any((0, 2)).sum()
-def test_her_question_is_remembered(): assert 'GameFlag_SetFar(FLAG_NERETH_WOULD_CHANGE)' in I and 'GameFlag_GetFar(FLAG_NERETH_WOULD_CHANGE) ? MsgNerethBackYes : MsgNerethBackNo' in I
+def test_her_question_is_remembered(): assert 'GameFlag_SetFar(FLAG_NERETH_WOULD_CHANGE)' in I and re.search(r'if \(GameFlag_GetFar\(FLAG_NERETH_WOULD_CHANGE\)\) \{\s*Story_Say\(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgNerethBackYes\);\s*\} else \{\s*Story_Say\(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgNerethBackNo\);', I)
 def test_the_way_through():
     assert '{TRIGGER_STEP, MB_NERETH_CRACK, IF_FLAG_SET(FLAG_LOWER_WORLD_DOOR_OPEN), EVENT(NerethDoor_GoDown)}' in T
     assert 'Event_SetExitRequestFar(TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD)' in I and re.search(r'FROM_LOWER_WORLD, CONDITION_ALWAYS, 200, 0, 198', T)

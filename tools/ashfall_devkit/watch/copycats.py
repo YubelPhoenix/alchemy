@@ -6,6 +6,7 @@ one way four or more people of one table who all stand facing the same way
 room    two of our maps, on different rows, whose ground is nine tenths the same square for square"""
 import collections, json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import waived
 ROOT = Path(__file__).resolve().parents[3]; S = ROOT/'games/tbs/src'; KNOWN = Path(__file__).with_name('copycats_known.json')
 NOT_PEOPLE = re.compile(r'WORLD_MAP|PUDDLE|SPROUT|IVY|STUMP|TREE|PSYNERGY|NERETH_(?!.*(MAN|WOMAN|GIRL|BOY|CHILD|GUARD|SOLDIER))|DJINN|BOX|CHEST|JAR|DOOR|STONE|ROCK|PILLAR|SIGN|SHIP|BLANK|FLAME|LIGHT|LAMP|CAT|DOG|CHICKEN|LOG|STATUE|PLANT|ORB|STAR|CRATE|BARREL|TORCH|SWITCH|BED|FISH|BIRD|SPARK|CRYSTAL|GEM|LEVER|CRANK|GATE|WHEEL|BRIDGE|BOOK|CARGO|GOLEM')
 def tables():
@@ -34,6 +35,6 @@ def check():
     return out
 def main(a):
     known = json.loads(KNOWN.read_text()) if KNOWN.is_file() else []; out = check(); new = [l for l in out if l not in known]
-    if a == ['--accept']: KNOWN.write_text(json.dumps(out, indent=1)); return 0
+    if a == ['--accept']: waived.save(KNOWN, out); return 0
     print('\n'.join(new) or f'nobody new is anybody\'s double ({len(out)} known)'); return bool(new)
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

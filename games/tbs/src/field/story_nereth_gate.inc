@@ -3,10 +3,18 @@
 static void Gate_Scene(void) {
   FieldEffect_SpawnAttachedFar(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
   Event_WaitFramesFar(46);
-  Story_Say(ACTOR_PARTY_LEADER, -1, MsgGateMeetIsaac);
+  if (GameFlag_GetFar(FLAG_DARK_MYSTERY_DONE)) {
+    Story_Say(ACTOR_PARTY_LEADER, -1, MsgGateMeetIsaac);
+  } else {
+    Story_Say(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, MsgGateMeetNew);
+  }
   Event_WaitFramesFar(20);
   Actor_SetAngleTowardFar(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, 20);
-  Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateMeetHer);
+  if (GameFlag_GetFar(FLAG_DARK_MYSTERY_DONE)) {
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateMeetHer);
+  } else {
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateMeetHerNew);
+  }
   Story_Walk(ACTOR_GARET, 204, 232);
   Story_Say(ACTOR_GARET, ACTOR_NERETH_EMPYROR, MsgGateMeetGaret);
   Event_WaitFramesFar(20);
@@ -14,13 +22,21 @@ static void Gate_Scene(void) {
   Story_Say(ACTOR_MIA, ACTOR_NERETH_EMPYROR, MsgGateMiaWorld);
   Actor_ArmCallbackFar(ACTOR_NERETH_EMPYROR, FACING_NORTH, 50);
   Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_MIA, MsgGateDied);
-  Story_Say(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, MsgGateIsaacHeart);
-  Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateHeart);
-  FieldEffect_SpawnAttachedFar(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 0);
-  Event_WaitFramesFar(46);
-  Story_Say(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, MsgGateIsaacMatthew);
-  Event_WaitFramesFar(20);
-  Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateSon);
+  if (GameFlag_GetFar(FLAG_GATE_KNOWS_HEART)) {
+    Story_Say(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, MsgGateIsaacHeart);
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateHeart);
+    FieldEffect_SpawnAttachedFar(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 0);
+    Event_WaitFramesFar(46);
+    Story_Say(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, MsgGateIsaacMatthew);
+    Event_WaitFramesFar(20);
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateSon);
+  } else {
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateHeartNew);
+    Event_WaitFramesFar(20);
+    Story_Say(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, MsgGateWhoMatthew);
+    Event_WaitFramesFar(20);
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateSonNew);
+  }
   FieldEffect_SpawnAttachedFar(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
   Actor_JumpFar(ACTOR_PARTY_LEADER, 4, 0);
   Event_WaitFramesFar(30);
@@ -113,6 +129,18 @@ static void Gate_Scene(void) {
   Story_Say(ACTOR_IVAN, ACTOR_NERETH_EMPYROR, MsgGateIvanAlone);
   Event_WaitFramesFar(20);
   Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_IVAN, MsgGateAlone);
+  if (GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN)) {
+  } else {
+    Story_Say(ACTOR_IVAN, ACTOR_NERETH_EMPYROR, MsgGateTowerWhere);
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_IVAN, MsgGateTower);
+    FieldEffect_SpawnAttachedFar(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+    Event_WaitFramesFar(40);
+    Story_Say(ACTOR_GARET, ACTOR_NERETH_EMPYROR, MsgGateTowerGaret);
+    if (GameFlag_GetFar(FLAG_RIFT_TOWER_SHUT)) {
+      Story_Say(ACTOR_IVAN, ACTOR_PARTY_LEADER, MsgGateTowerSeen);
+    } else {
+    }
+  }
   FieldEffect_SpawnAttachedFar(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
   Actor_ArmCallbackFar(ACTOR_IVAN, FACING_SOUTH, 50);
   Story_Walk(ACTOR_MIA, 160, 232);
@@ -194,7 +222,11 @@ static void Gate_Scene(void) {
   Story_Walk(ACTOR_GARET, 216, 226);
   Story_Say(ACTOR_GARET, ACTOR_NERETH_EMPYROR, MsgGateGaretStop);
   Event_WaitFramesFar(30);
-  Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_GARET, MsgGateHeldBack);
+  if (GameFlag_GetFar(FLAG_DARK_MYSTERY_DONE)) {
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_GARET, MsgGateHeldBack);
+  } else {
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_GARET, MsgGateNeverFought);
+  }
   Event_WaitFramesFar(20);
   Story_Walk(ACTOR_PARTY_LEADER, 196, 222);
   Story_Say(ACTOR_PARTY_LEADER, ACTOR_GARET, MsgGateIsaacLeave);
@@ -202,6 +234,11 @@ static void Gate_Scene(void) {
   Event_WaitFramesFar(40);
   Story_Walk(ACTOR_GARET, 210, 242);
   Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateHours);
+  if (GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN)) {
+  } else {
+    Story_Say(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, MsgGateTowerAsk);
+    Story_Say(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, MsgGateTowerOpened);
+  }
   Actor_SetAngleTowardFar(ACTOR_GARET, ACTOR_NERETH_EMPYROR, 0);
   Actor_SetAngleTowardFar(ACTOR_IVAN, ACTOR_NERETH_EMPYROR, 0);
   Actor_SetAngleTowardFar(ACTOR_MIA, ACTOR_NERETH_EMPYROR, 0);
@@ -239,4 +276,10 @@ static void Gate_Scene(void) {
   Event_WaitFramesFar(30);
   Actor_SetAnimationAndWaitFar(ACTOR_GARET, ANIM_NOD);
   Story_Say(ACTOR_GARET, ACTOR_PARTY_LEADER, MsgGateGaretComing);
+  if (GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN)) {
+  } else {
+    Actor_SetAngleTowardFar(ACTOR_IVAN, ACTOR_PARTY_LEADER, 0);
+    Actor_SetAngleTowardFar(ACTOR_MIA, ACTOR_PARTY_LEADER, 20);
+    Story_Say(ACTOR_PARTY_LEADER, ACTOR_GARET, MsgGateEither);
+  }
 }

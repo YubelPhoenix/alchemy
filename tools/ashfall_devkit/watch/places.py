@@ -7,6 +7,7 @@ near  one of our places within 100 dots of any other place, so close that the pi
 road  road runs up to a place from two opposite sides, so that the road goes through it"""
 import json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import waived
 import numpy as np
 ROOT = Path(__file__).resolve().parents[3]; sys.path.insert(0, str(Path(__file__).parent))
 OURS = ('ALDERWATCH', 'NORTHROAD', 'BLACKMERE', 'OSSUARY', 'MOURNHOLLOW', 'OBSERVATORY', 'MOONLIGHT', 'AQUEDUCT', 'RIFT_MONOLITH')
@@ -49,6 +50,7 @@ def check(t):
     return out
 def main(a):
     known = Path(__file__).with_name('places_known.json'); t = Path(a[1]) if a[:1] == ['--tree'] else ROOT; out = check(t)          # --known: only what is not on the list of things to put right
+    if a == ['--accept']: waived.save(known, out); return 0
     if a == ['--known']: out = [l for l in out if l not in json.loads(known.read_text())]
     print('\n'.join(out) or 'every place has room, and none stands in a road'); return bool(out)
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

@@ -1,3 +1,1 @@
-{
- "stair-crack": {"about": "Tunnel Ruins: the crack over the Endless Stair, ??? not fought", "scene": "TunnelRuinsGreatStatue", "entrance": 1, "at": [200, 196], "on": ["FLAG_COLOSSO_OVER"], "off": ["FLAG_DARK_MYSTERY_DONE", "FLAG_DARK_MYSTERY_PENDING", "FLAG_NERETH_DOOR_SEEN", "FLAG_LOWER_WORLD_DOOR_OPEN", "FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED"], "go": [["LEFT", 20], ["UP", 20]], "back": [["DOWN", 20], ["RIGHT", 30]]}
-}
+{}

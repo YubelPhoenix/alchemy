@@ -776,6 +776,8 @@ static void UmbralRift_WraithGlimpse(void) {
 
 // Near the Ritual arch she addresses Ivan, not Isaac. No name or family
 // relationship is disclosed. The player can enter the duel regardless.
+/* At the gate to Nereth ??? told them who she is, of her world, and that the Wraith is Ivan's daughter: from then on nobody asks. */
+#define RIFT_GATE_TOLD GameFlag_Get(FLAG_NERETH_GATE_TOLD)
 static void UmbralRift_WraithApproach(void) {
   if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED) ||
       GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) ||
@@ -789,7 +791,7 @@ static void UmbralRift_WraithApproach(void) {
   Actor_FaceDirection(ACTOR_MAZE_WRAITH, FACING_WEST, 0);
   Event_WaitFrames(20);
   FieldMessage_Show(MsgRiftWraithApproach, 1);
-  UmbralRift_Say(MsgRiftWraithIvanQuestion, ACTOR_IVAN);
+  UmbralRift_Say(RIFT_GATE_TOLD ? MsgRiftGateIvanKnows : MsgRiftWraithIvanQuestion, ACTOR_IVAN);
   Actor_FaceDirection(ACTOR_MAZE_WRAITH, FACING_NORTH, 0);
   Event_WaitFrames(36);
   UmbralRift_WraithVanish(ACTOR_MAZE_WRAITH, FLAG_RIFT_WRAITH_APPROACHED);
@@ -979,24 +981,31 @@ static void UmbralRift_TalkToMystery(void) {
   FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 1);
   FieldCamera_WaitForArrival();
   Event_WaitFrames(8);
-  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
+  if (RIFT_GATE_TOLD)
+    UmbralRift_Say(MsgRiftGatePlans, ACTOR_PARTY_LEADER);
+  else if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
     UmbralRift_Say(MsgDarkRiftValeKnown, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre001, ACTOR_PARTY_LEADER);
   UmbralRift_Say(MsgDarkRiftPre002, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre007, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftPre008, ACTOR_RIFT_MYSTERY);
-  UmbralRift_Say(MsgDarkRiftPre005, ACTOR_GARET);
-  UmbralRift_Say(MsgDarkRiftPre006, ACTOR_RIFT_MYSTERY);
-  UmbralRift_Say(MsgDarkRiftPre009, ACTOR_PARTY_LEADER);
-  UmbralRift_Say(MsgDarkRiftPre010, ACTOR_RIFT_MYSTERY);
+  if (RIFT_GATE_TOLD) {
+    UmbralRift_Say(MsgRiftGatePlaces, ACTOR_PARTY_LEADER);
+    UmbralRift_Say(MsgRiftGateLeft, ACTOR_RIFT_MYSTERY);
+  } else {
+    UmbralRift_Say(MsgDarkRiftPre005, ACTOR_GARET);
+    UmbralRift_Say(MsgDarkRiftPre006, ACTOR_RIFT_MYSTERY);
+    UmbralRift_Say(MsgDarkRiftPre009, ACTOR_PARTY_LEADER);
+    UmbralRift_Say(MsgDarkRiftPre010, ACTOR_RIFT_MYSTERY);
+  }
   if (GameFlag_Get(FLAG_DARK_FINALE_DONE) != 0) {
     UmbralRift_Say(MsgDarkRiftPre003, ACTOR_PARTY_LEADER);
     UmbralRift_Say(MsgDarkRiftPre004, ACTOR_RIFT_MYSTERY);
   }
   if (GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) != 0) {
-    UmbralRift_Say(MsgDarkRiftPre076, ACTOR_IVAN);
-    UmbralRift_Say(MsgDarkRiftPre077, ACTOR_RIFT_MYSTERY);
+    UmbralRift_Say(RIFT_GATE_TOLD ? MsgRiftGateDaughter : MsgDarkRiftPre076, ACTOR_IVAN);
+    UmbralRift_Say(RIFT_GATE_TOLD ? MsgRiftGateNotForgotten : MsgDarkRiftPre077, ACTOR_RIFT_MYSTERY);
   }
   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0) {
     UmbralRift_Say(MsgDarkRiftKnownWarning, ACTOR_PARTY_LEADER);
@@ -1034,7 +1043,9 @@ static void UmbralRift_TalkToMystery(void) {
   // Heart confronts the face she recognizes, not the woman commanding her.
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 12);
   UmbralRift_Say(MsgDarkRiftPre023, ACTOR_RIFT_HEART);
-  if (GameFlag_Get(FLAG_DARK_HEART_MET) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+  if (RIFT_GATE_TOLD)
+    UmbralRift_Say(MsgRiftGateHeart, ACTOR_PARTY_LEADER);
+  else if (GameFlag_Get(FLAG_DARK_HEART_MET) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
     UmbralRift_Say(MsgDarkRiftHeartKnown, ACTOR_PARTY_LEADER);
   else if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
     UmbralRift_Say(MsgWeyardRiftHeartEarlyIsaac, ACTOR_PARTY_LEADER);
@@ -1042,7 +1053,7 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgDarkRiftPre024, ACTOR_PARTY_LEADER);
   // A defeated Heart already knows Isaac is not Matthew; the resemblance
   // still provokes her. Preserve the original exchange on every other route.
-  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN) && !RIFT_GATE_TOLD)
     UmbralRift_Say(MsgRiftHeartSuhallaRecognition, ACTOR_RIFT_HEART);
   else
     UmbralRift_Say(MsgDarkRiftPre025, ACTOR_RIFT_HEART);
@@ -1484,11 +1495,11 @@ static void UmbralRift_KarisSay(s32 message, s32 actor) {
 static void UmbralRift_RitualGreeting(void) {
   if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED)) {
     UmbralRift_KarisSay(MsgRiftWraithRitualRecognizes, ACTOR_RITUAL_KARIS);
-    UmbralRift_KarisSay(MsgRiftWraithRitualIvan, ACTOR_IVAN);
+    UmbralRift_KarisSay(RIFT_GATE_TOLD ? MsgRiftGateWhatDid : MsgRiftWraithRitualIvan, ACTOR_IVAN);
     UmbralRift_KarisSay(MsgRiftWraithRitualReply, ACTOR_RITUAL_KARIS);
   } else {
     UmbralRift_KarisSay(MsgDarkRiftKaris001, ACTOR_RITUAL_KARIS);
-    UmbralRift_KarisSay(MsgDarkRiftKaris002, ACTOR_IVAN);
+    UmbralRift_KarisSay(RIFT_GATE_TOLD ? MsgRiftGateIvanKnows : MsgDarkRiftKaris002, ACTOR_IVAN);
     UmbralRift_KarisSay(MsgDarkRiftKaris003, ACTOR_RITUAL_KARIS);
   }
 }
@@ -1581,6 +1592,15 @@ static void UmbralRift_KarisAftermath(void) {
   // Where she stood, the chest she leaves behind.
   TreasureSpot_SetPosition(UMBRAL_RITUAL_CHEST, -1, -1);
   GameFlag_Set(FLAG_DARK_RIFT_KARIS_BEATEN);
+  if (RIFT_GATE_TOLD) {
+    Actor_ShowEmote(ACTOR_IVAN, EMOTE_ELLIPSIS, 60);
+    UmbralRift_Say(MsgRiftGateFought, ACTOR_IVAN);
+    UmbralRift_Say(MsgRiftGateHadTo, ACTOR_GARET);
+    UmbralRift_Say(MsgRiftGateDad, ACTOR_IVAN);
+    UmbralRift_Say(MsgRiftGateAllRight, ACTOR_MIA);
+    UmbralRift_Say(MsgRiftGateFindAgain, ACTOR_IVAN);
+    goto comforted;
+  }
   UmbralRift_Say(MsgDarkRiftKaris005, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris017, ACTOR_GARET);
   // Only the spoken Maze encounter gives Ivan her exact words.
@@ -1595,6 +1615,7 @@ static void UmbralRift_KarisAftermath(void) {
                    MsgRiftWraithIvanAfter : MsgDarkRiftKaris018, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris019, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftKaris020, ACTOR_IVAN);
+comforted:
   UmbralRift_Say(MsgDarkRiftKaris021, ACTOR_PARTY_LEADER);
   Actor_WalkToAndWait(ACTOR_IVAN, 136, 72);
   Actor_SetPosition(ACTOR_IVAN, 0, 0);

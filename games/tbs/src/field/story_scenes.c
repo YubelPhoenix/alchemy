@@ -238,12 +238,10 @@ void Tower_OnArrival(void) {
 #define V ACTOR_IVAN
 #define M ACTOR_MIA
 enum { CRACK_SHUT = 1, CRACK_SPLITS, CRACK_OPEN, PORTAL_X = 200, PORTAL_Z = 178 }; /* on the floor before the Great Statue, who can still be searched behind it */
-static const struct StoryLine sBackMeet[] = {{E, 0, MSGNO(MsgNerethBackWent)}, {G, 0, MSGNO(MsgNerethBackGaret)}, {E, 0, MSGNO(MsgNerethBackBlank)}, {V, 0, MSGNO(MsgNerethBackIvan)}, {E, 0, MSGNO(MsgNerethBackQuiet)}, LINES_END};
-static const struct StoryLine sBackEnd[] = {{M, 0, MSGNO(MsgNerethBackMia)}, {E, 0, MSGNO(MsgNerethBackCurious)}, LINES_END};
 
 static s32 Door_Open(void) { return GameFlag_GetFar(FLAG_LOWER_WORLD_DOOR_OPEN); }
 static s32 Door_SheWaits(void) {
-  return GameFlag_GetFar(FLAG_DARK_MYSTERY_DONE) && !GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN) &&
+  return GameFlag_GetFar(FLAG_COLOSSO_OVER) && !GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN) && /* fought or not: she has left the lighthouse */
          !GameFlag_GetFar(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED);
 }
 /* The first climb back, once the party has been into a place below. */
@@ -260,11 +258,19 @@ static s32 Seal_DriverIsComing(void) {
   return !GameFlag_GetFar(FLAG_SEAL_DRIVER) && (GameFlag_GetFar(FLAG_GOMA_DRIVERS_FED) || GameFlag_GetFar(FLAG_GOMA_DRIVERS_FOUGHT));
 }
 void NerethDoor_Arrange(struct ActorTemplate *crack) {
-  s32 waits = Door_SheWaits(), known = waits || GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN), i;
+  s32 waits, known, i;
+  /* A save from before the scene of 24 December has the gate open and has been told nothing of it: whoever has not gone down hears it now. */
+  if (GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN) && !GameFlag_GetFar(FLAG_NERETH_GATE_TOLD) && !GameFlag_GetFar(FLAG_STAIR_WALKED) &&
+      !GameFlag_GetFar(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED)) {
+    GameFlag_ClearFar(FLAG_NERETH_DOOR_SEEN);
+    GameFlag_ClearFar(FLAG_LOWER_WORLD_DOOR_OPEN);
+  }
+  waits = Door_SheWaits();
+  known = waits || GameFlag_GetFar(FLAG_NERETH_DOOR_SEEN);
   crack[ACTOR_NERETH_EMPYROR - ACTOR_NERETH_CRACK].condition = Story_Presence(waits || Door_SheReturns());
   for (i = ACTOR_NERETH_EMPTY; i < ACTOR_SEAL_DRIVER; i++) crack[i - ACTOR_NERETH_CRACK].condition = Story_Presence(0);
   crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK].condition = Story_Presence(known && (Seal_DriverIsComing() || GameFlag_GetFar(FLAG_SEAL_DRIVER)));
-  for (i = 1; i <= 3; i++) crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK + i].condition = Story_Presence(waits || (known && Seal_DriverIsComing()));
+  for (i = 1; i <= 3; i++) crack[ACTOR_SEAL_DRIVER - ACTOR_NERETH_CRACK + i].condition = Story_Presence(waits || Door_SheReturns() || (known && Seal_DriverIsComing()));
 }
 static void Door_Animate(s32 who, s32 animation) {
   struct Actor *actor = Actor_GetByIdFar(who);
@@ -351,6 +357,7 @@ static void Door_Look(s32 z) {
   FieldCamera_WaitForArrivalFar();
 }
 #include "story_nereth_gate.inc"
+#include "story_nereth_gate_return.inc"
 /* Walking down to the landing: she is there, facing the wall. The author's own scene (24 December 2026): who she was, Isaac's son, Vale, Ivan's daughter,
  * and Mia, whom nobody forgot. */
 void NerethDoor_Approach(void) {
@@ -364,9 +371,12 @@ void NerethDoor_Approach(void) {
   FieldCamera_SetSpeedParametersFar(Q16_ONE * 2, Q16_ONE / 4);
   Door_Look(234);
   Door_Friends(1);
+  if (GameFlag_GetFar(FLAG_DARK_MYSTERY_DONE) || GameFlag_GetFar(FLAG_DARK_HEART_MET) || GameFlag_GetFar(FLAG_DARK_HEART_BEATEN) ||
+      GameFlag_GetFar(FLAG_WEYARD_PAIR_EARLY)) GameFlag_SetFar(FLAG_GATE_KNOWS_HEART);
   Gate_Scene();
   Door_Friends(0);
   Scene_PlayMusicFar();
+  GameFlag_SetFar(FLAG_NERETH_GATE_TOLD);
   GameFlag_SetFar(FLAG_NERETH_DOOR_SEEN);
   GameFlag_SetFar(FLAG_LOWER_WORLD_DOOR_OPEN);
   Door_Entrance();
@@ -381,6 +391,40 @@ void NerethDoor_Listen(void) {
   Event_ShowMessageThenWaitFar(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 8);
   if (!GameFlag_GetFar(FLAG_DARK_MYSTERY_DONE)) Story_Speak(ACTOR_IVAN, MsgNerethCrackHumIvan, 0);
   Event_EndFar();
+}
+/* The black tower outside Vale, the way into the Umbral Rift: shut until the gate to Nereth opens (the author, 25 December 2026), for nobody is to walk
+ * into the Rift who has not been told who is there. A save that is past the gate, or past the lighthouse, finds it open. */
+static s32 RiftTower_IsOpen(void) {
+  return GameFlag_GetFar(FLAG_NERETH_GATE_TOLD) || GameFlag_GetFar(FLAG_STAIR_WALKED) || GameFlag_GetFar(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) ||
+         GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN) || GameFlag_GetFar(FLAG_DARK_RIFT_BEATEN);
+}
+/* 1: go in. */
+s32 RiftTower_Approach(void) {
+  struct Actor *leader = Actor_GetByIdFar(ACTOR_PARTY_LEADER);
+  if (RiftTower_IsOpen()) {
+    if (GameFlag_GetFar(FLAG_NERETH_GATE_TOLD) && !GameFlag_GetFar(FLAG_RIFT_TOWER_ENTERED) && !GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN)) {
+      Event_StartFar();
+      WorldMap_FreezeFar();
+      Story_Speak(ACTOR_IVAN, MsgRiftTowerOpen, 0);
+      Story_Speak(ACTOR_GARET, MsgRiftTowerVale, 0);
+      WorldMap_UnfreezeFar();
+      GameFlag_SetFar(FLAG_RIFT_TOWER_ENTERED);
+      Event_EndFar();
+    }
+    return 1;
+  }
+  Event_StartFar();
+  WorldMap_FreezeFar(); /* the moving ground has no layer for a box: held still, the box and the portrait's frame are drawn */
+  Story_Speak(ACTOR_GARET, MsgRiftTowerShut, 0);
+  if (!GameFlag_GetFar(FLAG_RIFT_TOWER_SHUT)) {
+    Story_Speak(ACTOR_IVAN, MsgRiftTowerIvan, 0);
+    Story_Speak(ACTOR_PARTY_LEADER, MsgRiftTowerBack, 0);
+    GameFlag_SetFar(FLAG_RIFT_TOWER_SHUT);
+  }
+  WorldMap_UnfreezeFar();
+  Story_Walk(ACTOR_PARTY_LEADER, leader->x.part.pixel, leader->z.part.pixel + 20); /* a step back, or they would say it again */
+  Event_EndFar();
+  return 0;
 }
 void NerethDoor_GoDown(void) {
   /* As wide as it is drawn, and no wider: the three cells are half as wide again. */
@@ -402,12 +446,13 @@ void NerethDoor_OnArrival(void) {
   Event_StartScreenTransitionFar();
   Event_WaitTransitionFramesFar();
   Event_WaitFramesFar(30);
+  Story_Walk(ACTOR_PARTY_LEADER, 186, 210);
   Actor_SetAngleTowardFar(ACTOR_PARTY_LEADER, ACTOR_NERETH_EMPYROR, 0);
-  Actor_SetAngleTowardFar(ACTOR_NERETH_EMPYROR, ACTOR_PARTY_LEADER, 10);
-  Story_Play(sBackMeet);
-  Story_Speak(ACTOR_NERETH_EMPYROR, GameFlag_GetFar(FLAG_NERETH_WOULD_CHANGE) ? MsgNerethBackYes : MsgNerethBackNo, 0);
-  Story_Play(sBackEnd);
-  Door_SheLeaves();
+  FieldCamera_SetSpeedParametersFar(Q16_ONE * 2, Q16_ONE / 4);
+  Door_Look(234);
+  Door_Friends(1);
+  Gate_Return();
+  Door_Friends(0);
   GameFlag_SetFar(FLAG_NERETH_RETURN_SEEN);
   Event_EndFar();
 }

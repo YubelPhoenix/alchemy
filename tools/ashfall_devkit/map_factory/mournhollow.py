@@ -93,6 +93,7 @@ def compose():
     for n, x, z, *f in HOUSES.values():
         a = piece(n); d = DOOR[n] - T.CORNER[0]; t.stand('house ' + n, a[:, ::-1].copy() if f else a, x * 16 + 8, z * 16, middle=a.shape[1] - d if f else d)
     for n, x, z in THINGS + LONE:
+        if n == 'stones': a = piece(n); t.soft.append((a, round((x * 16 - a.shape[1] / 2) / 16) * 16, round((np.ceil(z) * 16 - a.shape[0]) / 16) * 16)); continue      # flat in the grass: walked over
         t.stand(n, piece(n), x * 16, np.ceil(z) * 16, (n, x, z) in LONE or n in ('bell', 'well'))
     # the wood round it, one stand of trees set again and again as the game does it
     TOP = (('pine', 1, 2), ('pine_b', 3, 2), ('oak', 6, 2), ('pine_d', 0, 4), ('bare', 2, 4), ('pine_c', 4, 4)); SIDE = (('pine_b', 0, 0), ('pine', 1, 1), ('bare_c', 0, 2), ('pine_d', 0, 4), ('pine_c', 1, 5)); wood = []

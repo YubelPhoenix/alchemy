@@ -152,10 +152,12 @@ class Town:
         """255 is solid. Nothing is solid without a picture on it, nothing drawn is walked through, and every door is reached."""
         W, H = self.w, self.h; ev = np.full((H, W), 255); cell = lambda m: m.reshape(H, 16, W, 16).mean((1, 3)); wall = cell(self.wall); tree, thing = np.zeros((H * 16, W * 16, 4), np.uint8), np.zeros((H * 16, W * 16, 4), np.uint8); trunk = np.zeros((H, W), bool)
         for kind, a, x, y, _ in self.stood:                          # the tips of leaves stop nobody; a trunk does, and so does whatever has corners
-            leafy = kind.startswith(('wood', 'pine', 'oak', 'bare')); over(tree if leafy else thing, a, x, y)
+            leafy = kind.startswith(('wood', 'pine', 'oak', 'bare')); dead = kind.startswith('bare')
+            if not dead: over(tree if leafy else thing, a, x, y)         # a dead tree is its trunk: one goes behind the twigs, and its shade is drawn with it
             if leafy:
-                last = int(np.nonzero(a[..., 3].any(1))[0][-1]); foot = np.nonzero(a[max(0, last - 7):last + 1, :, 3].any(0))[0]; f = (y + last) // 16
-                for c in {(x + int(foot.mean()) + d) // 16 for d in (-4, 4)}:
+                last = int(np.nonzero(a[..., 3].any(1))[0][-1]); foot = np.nonzero(a[max(0, last - 7):last + 1, :, 3].any(0) if not dead else a[last - 13:last - 7, :, 3].any(0))[0]; f = (y + last) // 16
+                part = np.bincount(np.maximum(0, (x + foot) // 16)); solid_ = [c for c in range(len(part)) if part[c] >= max(3, .38 * len(foot))] or [int(part.argmax())]
+                for c in solid_:                             # the squares the trunk is in, not the one with a root or two (the author: what looks walkable is)
                     if 0 <= c < W and 0 <= f < H: trunk[f, c] = True
         ev[(cell(tree[..., 3] > 0) < .44) & ~trunk & (cell(thing[..., 3] > 0) < .2) & ((wall < .16) | self.steps)] = 0; ev[[0, H - 1]] = 255; ev[:, [0, W - 1]] = 255
         for x, z in blocked: ev[z, x] = 255

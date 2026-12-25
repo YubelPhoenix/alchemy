@@ -22,6 +22,7 @@ void NerethDoor_OnArrival(void);
 void NerethDoor_Approach(void);
 void NerethDoor_Listen(void);
 void NerethDoor_GoDown(void);
+s32 RiftTower_Approach(void); /* 1: the black tower is open, go in */
 void Seal_TalkToDriver(void);
 void Seal_ReadDriver(void);
 

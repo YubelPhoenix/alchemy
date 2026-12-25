@@ -3065,7 +3065,8 @@ static void VenusLighthouse_SetupMystery(void) {
   mystery = Actor_GetById(ACTOR_VENUS_MYSTERY_LEADER);
   if (mystery == 0)
     return;
-  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
+  // Nor is she in two places: once met before the statue she has left here.
+  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_NERETH_GATE_TOLD)) {
     GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
     VenusLighthouse_MysteryGone();
     return;

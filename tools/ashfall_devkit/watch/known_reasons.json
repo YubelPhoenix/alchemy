@@ -1,0 +1,30 @@
+{
+ "walktest_known.json": {
+  "accepted": [],
+  "sha": "d6dbe1c7b123b7e5369554e184fc40c9e689e36a"
+ },
+ "cutpictures_known.json": {
+  "accepted": [],
+  "sha": "64948a6a47f8c81244f659c6ddb10fd702d0c76a"
+ },
+ "sweep_known.json": {
+  "accepted": [],
+  "sha": "8c3cd238e52897e712ea9752dcc2ebf2a1cb995b"
+ },
+ "places_known.json": {
+  "accepted": [],
+  "sha": "a390e7d245ef6365f36e833031fe1125d45714af"
+ },
+ "balance_known.json": {
+  "accepted": [],
+  "sha": "e4da6e265f8649ddf7452a14a5415f14b5627272"
+ },
+ "battlepictures_known.json": {
+  "accepted": [],
+  "sha": "a00f1aa4cc7e7c2f947c099266c54a83393b3d64"
+ },
+ "copycats_known.json": {
+  "accepted": [],
+  "sha": "16afac69cd4d26267affbdd3dfea79e20bb88ded"
+ }
+}

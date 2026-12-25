@@ -110,5 +110,74 @@
    ]
   },
   "why_allowed": "Garet has turned his back on the news when Isaac says his name"
+ },
+ "nereth-gate-return": {
+  "about": "??? when they first come back up from Nereth",
+  "scene": "TunnelRuinsGreatStatue",
+  "entrance": 19,
+  "at": [
+   200,
+   198
+  ],
+  "on": [
+   "FLAG_COLOSSO_OVER",
+   "FLAG_DARK_MYSTERY_DONE",
+   "FLAG_NERETH_GATE_TOLD",
+   "FLAG_STAIR_WALKED",
+   "FLAG_NERETH_DOOR_SEEN",
+   "FLAG_LOWER_WORLD_DOOR_OPEN",
+   "FLAG_LOWER_WORLD_FOUND_HARBOUR_MERCY"
+  ],
+  "off": [
+   "FLAG_NERETH_RETURN_SEEN"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ]
+ },
+ "nereth-gate-not-fought": {
+  "about": "??? before the Great Statue, when she was never fought",
+  "scene": "TunnelRuinsGreatStatue",
+  "entrance": 1,
+  "at": [
+   176,
+   264
+  ],
+  "on": [
+   "FLAG_COLOSSO_OVER"
+  ],
+  "off": [
+   "FLAG_NERETH_DOOR_SEEN",
+   "FLAG_LOWER_WORLD_DOOR_OPEN",
+   "FLAG_DARK_MYSTERY_DONE",
+   "FLAG_DARK_HEART_MET",
+   "FLAG_DARK_HEART_BEATEN",
+   "FLAG_WEYARD_PAIR_EARLY",
+   "FLAG_GATE_KNOWS_HEART",
+   "FLAG_NERETH_GATE_TOLD"
+  ],
+  "keys": [
+   [
+    "wait",
+    1.5
+   ],
+   [
+    "LEFT",
+    48
+   ]
+  ],
+  "limit": 480,
+  "allow": {
+   "away": [
+    "1",
+    "0",
+    "1 0",
+    "0 1"
+   ]
+  },
+  "why_allowed": "Garet has turned his back on the news when Isaac says his name"
  }
 }

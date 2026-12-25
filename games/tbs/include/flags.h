@@ -4076,3 +4076,7 @@
 #define FLAG_TRENCH_WELL_SEEN 0xcd9 ///< the bottle has come up in Alderwatch
 #define FLAG_TRENCH_TALIA_TELLS 0xcda ///< Talia has read the order and broken with the Compact
 #define FLAG_TRENCH_OSK_TOLD 0xcdb ///< Osk knows that his wife is alive
+#define FLAG_NERETH_GATE_TOLD 0xcdc ///< ??? has told them who she is, and of Vale and their children (the scene of 24 December 2026)
+#define FLAG_RIFT_TOWER_SHUT 0xcdd ///< they have stood before the black tower outside Vale while it was shut
+#define FLAG_RIFT_TOWER_ENTERED 0xcde ///< and have spoken before going in
+#define FLAG_GATE_KNOWS_HEART 0xcdf ///< for the gate scene alone: they have met Heart, or heard of her

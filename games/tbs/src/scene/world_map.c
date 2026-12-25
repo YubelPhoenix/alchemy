@@ -131,6 +131,7 @@
 #include "palbuf.h"
 #include "flags.h"
 #include "songs.h"
+#include "story_scenes.h"
 #include "audio_engine_symbols.h"
 #include "item_ids.h"
 
@@ -2351,6 +2352,7 @@ static void WorldMap_MiaSay(s32 actorId, s32 frames) {
 
 /// Enter the Umbral Rift directly when the player approaches its entrance.
 static void WorldMap_EnterUmbralRift(void) {
+  if (!RiftTower_Approach()) return;
   Event_Start();
   Sound_PlaySong(SE_MAP_EXIT);
   Import_EventSetExitRequest(WORLD_MAP_TO_UMBRAL_RIFT);

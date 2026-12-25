@@ -4,6 +4,7 @@
 The numbers come from battleforge.py levels: parties made by rule, plain attacks only, so they compare fights with each other and do not foretell one. LEVEL is when the story brings players there."""
 import json, re, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import waived
 HERE = Path(__file__).resolve().parent; FORGE = HERE.parent/'battleforge/battleforge.py'; KNOWN = HERE/'balance_known.json'
 FIGHTS = [  # name, formation, level
     ('Ash Jenna, Bilibin', 423, 11), ('Aja, Alderwatch', 392, 12), ('Kegare, Mogall Forest', 422, 17), ('Gaol captain', 431, 17), ('Kegare, Altin', 425, 17), ('Aja, Xian', 420, 19), ('Aja, Kalay', 424, 19),
@@ -23,6 +24,6 @@ def main(a):
         say = [t for t, x in (('hits too hard', worst > WORST or cost > ROUND), ('over too soon', rounds < SHORT), ('drags on', rounds > LONG)) if x]; new = [q for q in say if q not in known.get(name, [])]; bad |= bool(new)
         if keep: known[name] = say
         print(f'{name:28s} {l:4d}  {rounds:6.1f}  {cost:12.1f}%  {worst:9.1f}%  '+', '.join(say))
-    if keep: KNOWN.write_text(json.dumps({k: v for k, v in known.items() if v}, indent=1, ensure_ascii=False)); return 0
+    if keep: waived.save(KNOWN, {k: v for k, v in known.items() if v}); return 0
     return bad
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

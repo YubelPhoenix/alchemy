@@ -1,0 +1,158 @@
+{
+ "name": "Gate_Return",
+ "doc": "??? when they first come back up from Nereth (lines approved by the author, 25 December 2026).",
+ "actors": [
+  "ACTOR_PARTY_LEADER",
+  "ACTOR_GARET",
+  "ACTOR_IVAN",
+  "ACTOR_MIA",
+  "ACTOR_NERETH_EMPYROR",
+  "ACTOR_NERETH_CRACK"
+ ],
+ "beats": [
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgNerethBackWent",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "emote": "ACTOR_GARET",
+   "kind": "EXCLAMATION"
+  },
+  {
+   "wait": 46
+  },
+  {
+   "say": "ACTOR_GARET",
+   "msg": "MsgNerethBackGaret",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "face": "ACTOR_NERETH_EMPYROR",
+   "toward": "ACTOR_NERETH_CRACK",
+   "frames": 50
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgNerethBackBlank",
+   "to": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "emote": "ACTOR_IVAN",
+   "kind": "QUESTION"
+  },
+  {
+   "wait": 46
+  },
+  {
+   "say": "ACTOR_IVAN",
+   "msg": "MsgNerethBackIvan",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgNerethBackQuiet",
+   "to": "ACTOR_IVAN"
+  },
+  {
+   "face": "ACTOR_GARET",
+   "toward": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "face": "ACTOR_IVAN",
+   "toward": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "face": "ACTOR_MIA",
+   "toward": "ACTOR_PARTY_LEADER"
+  },
+  {
+   "wait": 40
+  },
+  {
+   "when": "FLAG_NERETH_WOULD_CHANGE",
+   "then": [
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgNerethBackYes",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ],
+   "else": [
+    {
+     "say": "ACTOR_NERETH_EMPYROR",
+     "msg": "MsgNerethBackNo",
+     "to": "ACTOR_PARTY_LEADER"
+    }
+   ]
+  },
+  {
+   "wait": 20
+  },
+  {
+   "anim": "ACTOR_PARTY_LEADER",
+   "name": "NOD"
+  },
+  {
+   "wait": 40
+  },
+  {
+   "walk": "ACTOR_MIA",
+   "to": [
+    172,
+    206
+   ]
+  },
+  {
+   "say": "ACTOR_MIA",
+   "msg": "MsgNerethBackMia",
+   "to": "ACTOR_NERETH_EMPYROR"
+  },
+  {
+   "emote": "ACTOR_NERETH_EMPYROR",
+   "kind": "ELLIPSIS"
+  },
+  {
+   "wait": 60
+  },
+  {
+   "say": "ACTOR_NERETH_EMPYROR",
+   "msg": "MsgNerethBackCurious",
+   "to": "ACTOR_MIA"
+  },
+  {
+   "wait": 20
+  },
+  {
+   "call": "Door_SheLeaves"
+  },
+  {
+   "wait": 40
+  }
+ ],
+ "positions": {
+  "ACTOR_PARTY_LEADER": [
+   186,
+   210
+  ],
+  "ACTOR_GARET": [
+   208,
+   241
+  ],
+  "ACTOR_IVAN": [
+   180,
+   240
+  ],
+  "ACTOR_MIA": [
+   160,
+   212
+  ],
+  "ACTOR_NERETH_EMPYROR": [
+   234,
+   208
+  ]
+ }
+}

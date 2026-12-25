@@ -73075,7 +73075,7 @@ msgstr "A month in the dark, and\nhe's still mad at me about\nlunch.{end_wait}"
 
 msgctxt "MsgNerethBackWent"
 msgid "14183"
-msgstr "You went.{end_wait}"
+msgstr "You came back.{end_wait}"
 
 msgctxt "MsgNerethBackGaret"
 msgid "14184"
@@ -73083,31 +73083,31 @@ msgstr "You're still here?{end_wait}"
 
 msgctxt "MsgNerethBackBlank"
 msgid "14185"
-msgstr "I looked ahead, as I do\nevery day.{page_break}There was nothing there.{end_wait}"
+msgstr "I tried to see what you\nwould do down there.{page_break}I saw nothing.{end_wait}"
 
 msgctxt "MsgNerethBackIvan"
 msgid "14186"
-msgstr "You can't see us anymore?{end_wait}"
+msgstr "You can't see our\nfuture anymore?{end_wait}"
 
 msgctxt "MsgNerethBackQuiet"
 msgid "14187"
-msgstr "Not past this wall. You\ncannot know how quiet\nthat is.{end_wait}"
+msgstr "No. Not since you went in.{end_wait}"
 
 msgctxt "MsgNerethBackYes"
 msgid "14188"
-msgstr "You said you would change\nwhat is coming. I had\nheard that before.{page_break}I had not seen it begin.{end_wait}"
+msgstr "You said you would save\nVale. I do not know if you\ncan.{page_break}I could not say that\nbefore.{end_wait}"
 
 msgctxt "MsgNerethBackNo"
 msgid "14189"
-msgstr "You said you would make\nyour own way.{page_break}For once, it was not\nan echo.{end_wait}"
+msgstr "You said you would make\nyour own choices.{page_break}I do not know what they\nwill be. That is new to me.{end_wait}"
 
 msgctxt "MsgNerethBackMia"
 msgid "14190"
-msgstr "You sound almost happy.{end_wait}"
+msgstr "Does that scare you?{end_wait}"
 
 msgctxt "MsgNerethBackCurious"
 msgid "14191"
-msgstr "I am curious, healer.\nDo not mistake it.{page_break}Do it again.{end_wait}"
+msgstr "A little.{page_break}Go back down, healer. I\nwant to know how this ends.{end_wait}"
 
 msgctxt "MsgNerethCrystalImilGaret"
 msgid "14192"
@@ -75155,19 +75155,19 @@ msgstr "I can feel wind, too.\nIt has to be open down\nthere.{end_wait}"
 
 msgctxt "MsgStairViewGaret"
 msgid "14703"
-msgstr "Is that... the moon?{end_wait}"
+msgstr "Is that the moon?\nWe're underground!{end_wait}"
 
 msgctxt "MsgStairViewMia"
 msgid "14704"
-msgstr "It can't be. We've been\nwalking down for hours.{end_wait}"
+msgstr "That's a whole sea down\nthere. How can this be\nunder Weyard?{end_wait}"
 
 msgctxt "MsgStairViewIvan"
 msgid "14705"
-msgstr "A sea without a sun.\nShe told us the truth.{end_wait}"
+msgstr "There's no sun. She was\ntelling the truth.{end_wait}"
 
 msgctxt "MsgStairViewIsaac"
 msgid "14706"
-msgstr "Then there are people here\ntoo. Come on.{end_wait}"
+msgstr "Then there are people down\nhere too. Let's go find\nthem.{end_wait}"
 
 msgctxt "MsgStairCrystal"
 msgid "14707"
@@ -79617,3 +79617,127 @@ msgstr "And my daughter.{end_wait}"
 msgctxt "MsgGateGaretComing"
 msgid "15535"
 msgstr "All right. I'm coming.{end_wait}"
+
+msgctxt "MsgRiftGatePlans"
+msgid "15536"
+msgstr "You said your plans could\nwait. What are you doing\nhere?{end_wait}"
+
+msgctxt "MsgRiftGatePlaces"
+msgid "15537"
+msgstr "These places are from your\nworld, aren't they?{end_wait}"
+
+msgctxt "MsgRiftGateLeft"
+msgid "15538"
+msgstr "Yes. This is all that is\nleft of it.{end_wait}"
+
+msgctxt "MsgRiftGateDaughter"
+msgid "15539"
+msgstr "We found my daughter. She\ncalled me Dad.{end_wait}"
+
+msgctxt "MsgRiftGateNotForgotten"
+msgid "15540"
+msgstr "Then she has not forgotten\nyou.{end_wait}"
+
+msgctxt "MsgRiftGateHeart"
+msgid "15541"
+msgstr "I'm not Matthew, Heart.\nHe's my son.{end_wait}"
+
+msgctxt "MsgRiftGateIvanKnows"
+msgid "15542"
+msgstr "It's you. You're my\ndaughter.{end_wait}"
+
+msgctxt "MsgRiftGateWhatDid"
+msgid "15543"
+msgstr "What did I do to you?{end_wait}"
+
+msgctxt "MsgRiftGateFought"
+msgid "15544"
+msgstr "She's my daughter, and I\nfought her.{end_wait}"
+
+msgctxt "MsgRiftGateHadTo"
+msgid "15545"
+msgstr "She attacked us,\n{actor_name:3}. You had to.{end_wait}"
+
+msgctxt "MsgRiftGateDad"
+msgid "15546"
+msgstr "She said she hated me.\nThen she called me Dad.{end_wait}"
+
+msgctxt "MsgRiftGateAllRight"
+msgid "15547"
+msgstr "Are you all right?{end_wait}"
+
+msgctxt "MsgRiftGateFindAgain"
+msgid "15548"
+msgstr "No. But she said it was\ngood to see me.{page_break}I have to find her again.{end_wait}"
+
+msgctxt "MsgGateTowerWhere"
+msgid "15549"
+msgstr "Where is she?{end_wait}"
+
+msgctxt "MsgGateTower"
+msgid "15550"
+msgstr "In the black tower outside\nVale.{page_break}It leads to a place called\nthe Umbral Rift.{end_wait}"
+
+msgctxt "MsgGateTowerGaret"
+msgid "15551"
+msgstr "That's right next to our\nhome!{end_wait}"
+
+msgctxt "MsgGateTowerSeen"
+msgid "15552"
+msgstr "We saw it. It was shut.{end_wait}"
+
+msgctxt "MsgGateTowerAsk"
+msgid "15553"
+msgstr "What about the tower?{end_wait}"
+
+msgctxt "MsgGateTowerOpened"
+msgid "15554"
+msgstr "It opened when this did.{page_break}What is inside will spread\nif you leave it.{end_wait}"
+
+msgctxt "MsgGateEither"
+msgid "15555"
+msgstr "We can go through here, or\ngo back for {actor_name:3}'s\ndaughter.{page_break}Either way, we go together.{end_wait}"
+
+msgctxt "MsgGateMeetNew"
+msgid "15556"
+msgstr "It's you. What are you\ndoing here?{end_wait}"
+
+msgctxt "MsgGateMeetHerNew"
+msgid "15557"
+msgstr "I came to look at this\ncrack.{page_break}You are not supposed to be\nhere.{end_wait}"
+
+msgctxt "MsgGateNeverFought"
+msgid "15558"
+msgstr "You have never fought me.\nDo not start now.{end_wait}"
+
+msgctxt "MsgGateHeartNew"
+msgid "15559"
+msgstr "I had a commander named\nHeart. She betrayed me.{page_break}Then a boy named Matthew\nstopped her, and all my\nplans were ruined.{end_wait}"
+
+msgctxt "MsgGateWhoMatthew"
+msgid "15560"
+msgstr "Who's Matthew?{end_wait}"
+
+msgctxt "MsgGateSonNew"
+msgid "15561"
+msgstr "He has your face. He is\nyour son.{end_wait}"
+
+msgctxt "MsgRiftTowerShut"
+msgid "15562"
+msgstr "There's no way in.{end_wait}"
+
+msgctxt "MsgRiftTowerIvan"
+msgid "15563"
+msgstr "Someone is in there. I can\nfeel it, but it's very\nfaint.{end_wait}"
+
+msgctxt "MsgRiftTowerBack"
+msgid "15564"
+msgstr "Then we'll come back.{end_wait}"
+
+msgctxt "MsgRiftTowerOpen"
+msgid "15565"
+msgstr "It's open. She's in there.{end_wait}"
+
+msgctxt "MsgRiftTowerVale"
+msgid "15566"
+msgstr "Vale's just over there.\nLet's make sure nothing\ngets out.{end_wait}"
