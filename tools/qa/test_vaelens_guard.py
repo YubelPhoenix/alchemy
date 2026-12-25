@@ -33,3 +33,8 @@ def test_eleven_moves_line_up():
 def test_their_groups_can_be_met():
     """a group past FORMATION_COUNT quietly becomes a Vermin"""
     assert '#define FORMATION_COUNT (FORMATION_VAELENS_GUARD + 1)' in read('games/tbs/src/battle/battle/formation.c')
+
+def test_they_are_drawn_at_menardis_size():
+    """"they need to repsect the sizes in battle": never enlarged"""
+    c = read('games/tbs/src/battle/battle/placement.c'); i = c.index('case ENEMY_MENARDI:'); block = c[i:c.index('break;', i)]
+    assert all(f'ENEMY_ROW_{n}:' in block for n in ('LEDA', 'AZUKI', 'RHEA')) and block.count('actor->scale') == 1 and '0xe666' in block

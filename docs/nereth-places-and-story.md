@@ -577,9 +577,11 @@ Her words are to be ours alone, in the plain voice; another game has a knight of
 In the game's tables since 25 December (rows 217 to 219, animations 649 to 651, formations 456 to 458); no scene calls them yet. Azuki: Twin Cut, Red Wheel, Hamstring; she hunts whoever is nearest to falling. Rhea: Black Oath,
 Blood Price, Dark Tide, Last Rites; the heaviest hand. When one of the three falls, the others act twice a round. All face as Golden Sun's enemies do (`guard_sheets.py`; "make sure they arent back words").
 
-**Azuki and Rhea: SECOND DRAFT, not yet approved** (the author, 25 December: "azuki and rhea should be worse than leda", "in regards to personality"; of the first draft: "thye need to be more evil than leda").
+**Azuki and Rhea: APPROVED by the author, 25 December 2026 ("and i approve"), with the family who hid her and the child Rhea sends** (he asked: "azuki and rhea should be worse than leda", "in regards to personality"; of the first draft: "thye need to be more evil than leda").
 Leda believes in Vaelen, and that is why she kills. These two believe in nothing; Vaelen is only the one who lets them.
 Azuki: the party meets her early, in a Nereth town, as a frightened girl on the run. They help her and a family hides her. When they come back the family is gone: she gave them up, and had stayed for supper first. She does it
 town after town, because she likes being trusted. She tells people she can get their children out, and takes what they pay. The traitors' names she gives Leda are people who were kind to her.
 Rhea: sent to empty towns that can't pay. She leaves one person alive in each, to walk to the next town and tell them, and it is always a child, because people believe a child. She began with her own town, her family in it, unasked.
 In the fight: when Azuki falls and asks for help, Rhea finishes her, because she is in the way. Leda, who had killed innocents on Azuki's word, is told so, and decides they must have been guilty of something.
+Lines shown him with it, and approved. Azuki: "Run if you want. I'll count to twenty." "They gave me the good blanket. I felt a little bad." "No, I didn't." Rhea: "My mother was in there. I heard her." "The girl from the last town. Did she make it here?" "Good. Then you know."
+Leda: "You knew?" Rhea: "You didn't ask."

@@ -254,6 +254,10 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   case ENEMY_MYSTERY_WOMAN:
   case ENEMY_MENARDI:
   case ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS:
+  // Vaelen's guard, at Menardi's size (the author: "they need to respect the sizes in battle"); she herself stands taller.
+  case ENEMY_ID_FIRST + ENEMY_ROW_LEDA:
+  case ENEMY_ID_FIRST + ENEMY_ROW_AZUKI:
+  case ENEMY_ID_FIRST + ENEMY_ROW_RHEA:
     actor->scale = 0xe666;
     break;
   }
