@@ -57,24 +57,25 @@ def grid(a,name,k=12):
     for t in range(0,a.shape[0],5): d.text((2,20+t*k),str(t),fill='yellow')
     w.save(name)
 def idle(): return box(raw('idle'))
-def back():
+def back(cast=False):
     """from behind, the sword held up as in the standing pose. She holds it in her left hand, which is on our right from the front and on our left from behind."""
     w,i=box(raw('windup')),idle(); C=np.zeros((72,96,4),'uint8')
     b=wipe(w,P(0,0,48,0,48,14,0,14),P(40,0,48,0,48,33,40,33)); b=b[:,::-1]                         # her cape, hair and legs, without the raised arm and sword; the head's middle is at column 15
     crown=only(i,P(8,1,21,1,21,7,8,7))                                                            # the top of her head was hidden by the sword: the standing pose has it
     crown[:,:]=np.where((np.mgrid[:crown.shape[0],:crown.shape[1]][0]<=7)[...,None],crown,0)
     sword=only(i,P(23,16,30,8,40,0,43,0,43,6,28,23,24,25,19,30,19,20))[:,::-1]                     # blade, hilt, hand and forearm of the standing pose, turned round; the head's middle is at column 28
+    if cast: sword=only(box(raw('block')),P(25,16,43,12,43,21,34,27,25,27),P(0,31,5,30,8,32,8,35,0,37),P(8,30,25,23,25,28,8,34))[:,::-1]      # the author: "block can be used for cast"; the blade lies across her, before her, so her cape hides its middle
     def lay(q,x,y):
         h_,w_=q.shape[:2]; r=C[y:y+h_,x:x+w_]; m=q[...,3]>0; r[m]=q[m]
-    lay(sword,45-28,7+4); lay(b,45-15,4); lay(crown,45-15,7+4)
+    lay(sword,*((45-25,8+3) if cast else (45-28,7+4))); lay(b,45-15,4); lay(crown,45-15,7+4)
     return box(C)
 def attack_end():
     """His picture is 82 dots wide and a frame is 64. Her sword arm comes in twelve dots, behind her cape, and seven go from the middle of the blade; its hilt and point are whole."""
     a=box(raw('attack_end')); h_,w_=a.shape[:2]; arm=P(33,21,38,14,42,18,82,30,82,43,46,43,30,29); s_=only(a,arm); b=wipe(a,arm); s_=np.concatenate([s_[:,:62],s_[:,69:],np.zeros((h_,7,4),'uint8')],1)
     o=np.zeros_like(a); o[:,:w_-12]=s_[:,12:]; m=b[...,3]>0; o[m]=b[m]; return box(o)
-POSES=[('front',lambda:frame(idle(),9)),('back',lambda:frame(back(),8)),('block',lambda:frame(box(raw('block')),9)),('wind-up',lambda:frame(box(raw('windup')),6,63)),('dash',lambda:frame(box(raw('dash')),1)),('attack',lambda:frame(attack_end(),0)),('hurt',lambda:frame(box(raw('hurt')),12))]
+POSES=[('front',lambda:frame(idle(),9)),('back',lambda:frame(back(),8)),('cast, front',lambda:frame(box(raw('block')),9)),('cast, back',lambda:frame(back(True),11)),('wind-up',lambda:frame(box(raw('windup')),6,63)),('dash',lambda:frame(box(raw('dash')),1)),('attack',lambda:frame(attack_end(),0)),('hurt',lambda:frame(box(raw('hurt')),12))]
 def sheet(name):
     z=5; f_=ImageFont.load_default(24); o=Image.new('RGB',(4*330,2*370),(70,62,96)); d=ImageDraw.Draw(o)
-    for k,(n,a) in enumerate(POSES+[('Vaelen',lambda:sp('vaelen',0))]): show(o,a(),k%4*330+4,k//4*370+40,z); d.text((k%4*330+110,k//4*370+6),n,fill='white',font=f_)
+    for k,(n,a) in enumerate(POSES): show(o,a(),k%4*330+4,k//4*370+40,z); d.text((k%4*330+110,k//4*370+6),n,fill='white',font=f_)
     o.save(name)
 if __name__=='__main__': sheet(sys.argv[1])
