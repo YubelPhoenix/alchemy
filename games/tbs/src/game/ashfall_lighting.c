@@ -4,10 +4,50 @@
 #include "types.h"
 #include "save_block.h"
 #include "io_reg.h"
+#include "flags.h"
+#include "scene_ids.h"
+#include "actor.h"
+#include "event_layer.h"
+#include "scene_tables.h"
+#include "speaker.h"
+#include "heap_slots.h"
+#include "palbuf.h"
+#include "farcall/game.h"
+#include "farcall/overworld.h"
+#include "farcall/runtime.h"
 
-/* Permanent story-local darkness, even in the default clock-disabled ROM. */
-unsigned AshfallMoonlight_Update(int x, int z, unsigned previous) {
-  unsigned level = AshfallMoonlight_Darkness(x,z);
+/* The evening before the camp at the edge of the Lamakan Desert (Camp_OnArrival, field/story_scenes.c): night comes down over the world map between Lama
+ * Temple and the desert, in eight steps, to the camp's own night. The next morning it is day again. */
+static unsigned AshfallDusk_Level(int x, int z) {
+  unsigned dx = x > 6888 ? x - 6888 : 6888 - x, dz = z > 1828 ? z - 1828 : 1828 - z, d = dx > dz ? dx + dz / 2u : dz + dx / 2u;
+  if (gSaveBlock.sceneId != (s16)(s32)&SceneId_WorldMap || d >= 96u || GameFlag_GetFar(FLAG_LAMAKAN_CAMP) || GameFlag_GetFar(FLAG_KEGARE_TWIN_SEEN) ||
+      GameFlag_GetFar(FLAG_DARK_KEGARE_MET) || GameFlag_GetFar(FLAG_LAMAKAN_MANTICORE_BEATEN) || GameFlag_GetFar(FLAG_KALAY_REACHED) ||
+      !GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_MIA)) || !GameFlag_GetFar(FLAG_IN_PARTY(ACTOR_IVAN))) return 0;
+  return d <= 16u ? 8u : (96u - d) / 10u;
+}
+static void AshfallDusk_Show(unsigned dusk, unsigned before, unsigned frames) {
+  struct PaletteFade *work = gPaletteFadeWork;
+  u16 *to;
+  unsigned i, day;
+  if (!work) return;
+  if (!before) PaletteFade_SetSourceFar(PALETTE_TINT_NONE, PALETTES_ALL); /* from the day's own colours: the map holds none until now */
+  PaletteFade_SetTargetFar(PALETTE_TINT_CUSTOM | RGB(3, 4, 9), PALETTES_ALL);
+  for (i = 0, to = work->target, day = 16u - 2u * dusk; i < 448u; i++, to += 3) {
+    unsigned c = work->palette[i];
+    if (i == 224u) day = 16u - dusk; /* people and the marks of the towns: half as dark, to be seen */
+    to[0] = ((c & 0x7c00) * day + to[0] * (16u - day)) >> 4;
+    to[1] = (((c & 0x3e0) << 5) * day + to[1] * (16u - day)) >> 4;
+    to[2] = (((c & 31) << 10) * day + to[2] * (16u - day)) >> 4;
+  }
+  PaletteFade_StartInterpolationFar(frames);
+}
+
+/* Permanent story-local darkness, even in the default clock-disabled ROM.
+ * What it returns comes back as `previous`: the darkness, the dusk above it, and a mark that the map has been lit once. */
+enum { DUSK_SHIFT = 4, LIT_ONCE = 0x100 };
+unsigned AshfallMoonlight_Update(int x, int z, unsigned before) {
+  unsigned level = AshfallMoonlight_Darkness(x,z), dusk = AshfallDusk_Level(x, z), previous = before & 15u;
+  if (dusk != (before >> DUSK_SHIFT & 15u)) AshfallDusk_Show(dusk, before >> DUSK_SHIFT & 15u, before & LIT_ONCE ? 30 : 1);
 #if ASHFALL_DAY_NIGHT
   (void)previous;
   if (level > AshfallClock_Darkness(gSaveBlock.ashfallDayClock)) REG_BLDY = level;
@@ -18,7 +58,7 @@ unsigned AshfallMoonlight_Update(int x, int z, unsigned previous) {
     REG_BLDY = level;
   }
 #endif
-  return level;
+  return level | dusk << DUSK_SHIFT | LIT_ONCE;
 }
 #if ASHFALL_DAY_NIGHT
 #include "scene_ids.h"

@@ -862,9 +862,9 @@ void Camp_OnArrival(void) {
   Actor_ArmCallbackFar(G, FACING_EAST, 0);
   Actor_ArmCallbackFar(V, FACING_WEST, 0);
   Actor_ArmCallbackFar(M, FACING_SOUTH, 0);
+  Camp_Light(CAMP_NIGHT, 1); /* it is night before the picture comes up */
   Event_StartScreenTransitionFar();
   Event_WaitTransitionFramesFar();
-  Camp_Light(CAMP_NIGHT, 1);
   Story_Play(sCampWater);
   Story_Walk(M, CAMP_X - 8, CAMP_Z - 44);
   Story_Walk(M, CAMP_X - 8, CAMP_Z - 116);
