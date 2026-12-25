@@ -42,28 +42,28 @@ def judge(samples, allow=None):
             for a in still:
                 for b in still:
                     p, q = now[a], now[b]
-                    if a < b and (b < 8 or a < 8 or far.get(a) or far.get(b) or a in talks or b in talks) and abs(p['x']-q['x']) <= 16 and abs(p['z']-q['z']) <= 8 and abs(p['y']-q['y']) < 12 and not (b < 8 and p['x'] == q['x'] and p['z'] == q['z']): close.add((a, b))
+                    if 0 < a < b and (b < 8 or a < 8 or far.get(a) or far.get(b) or a in talks or b in talks) and abs(p['x']-q['x']) <= 16 and abs(p['z']-q['z']) <= 8 and abs(p['y']-q['y']) < 12 and not (b < 8 and p['x'] == q['x'] and p['z'] == q['z']): close.add((a, b))
             for k in close:
                 k = ('c', *k); runs[k] = runs.get(k, 0)+1
                 if runs[k] >= 35: say('crowded', f'{k[1]} {k[2]}', s['t'], f'people {k[1]} and {k[2]} are drawn half over each other for seven seconds')
             for i, p in now.items():
-                if i in prev and p['y']-prev[i]['y'] > 12 and abs(p['x']-prev[i]['x'])+abs(p['z']-prev[i]['z']) > 2: say('climbs', str(i), s['t'], f'person {i} rises {p["y"]-prev[i]["y"]:.0f} in one step, at ({p["x"]:.0f}, {p["z"]:.0f})')
+                if i in prev and not p.get('climbs') and not prev[i].get('climbs') and p['y']-prev[i]['y'] > 12 and abs(p['x']-prev[i]['x'])+abs(p['z']-prev[i]['z']) > 2: say('climbs', str(i), s['t'], f'person {i} rises {p["y"]-prev[i]["y"]:.0f} in one step, at ({p["x"]:.0f}, {p["z"]:.0f})')
             for k in on:
                 runs[k] = runs.get(k, 0)+1
                 if runs[k] >= 4: say('overlap', k, s['t'], f'people {k.replace(" ", " and ")} stand in the same spot')
             for k in [k for k in runs if isinstance(k, str) and k not in on]: runs[k] = 0
             for i, p in now.items():
-                if not far.get(i) or not p['wall']: runs[('w', i)] = 0; continue
+                if not far.get(i) or not p['wall'] or p.get('climbs'): runs[('w', i)] = 0; continue
                 runs[('w', i)] = runs.get(('w', i), 0)+1
                 if runs[('w', i)] >= 3: say('in wall', str(i), s['t'], f'person {i} is on a square nobody can stand on, at ({p["x"]:.0f}, {p["z"]:.0f})')
             if s['box'] and s['speaker'] in now and s['camera']:
                 p = now[s['speaker']]; x = p['x']-s['camera'][0]+120; y = p['z']-p['y']-s['camera'][1]+FEET; l, t, r, b = s['box']
                 w = max(0, min(r, x+8)-max(l, x-8)); h = max(0, min(b, y)-max(t, y-24))
                 if w*h > .5*16*24: say('covered', str(p['id']), s['t'], f'the box covers person {p["id"]}, who is speaking')
-                near = [q for i, q in now.items() if i != p['id'] and (i < 8 or far.get(i)) and 8 < math.hypot(q['x']-p['x'], q['z']-p['z']) < 88 and i in still]
+                near = [q for i, q in now.items() if i != p['id'] and 8 < math.hypot(q['x']-p['x'], q['z']-p['z']) < 88 and i in still]
                 if near and p['id'] in still and min(turn(p['facing'], bearing(p, q)) for q in near) > 100: k = ('a', p['id']); runs[k] = runs.get(k, 0)+1; runs[k] >= 4 and say('away', str(p['id']), s['t'], f'person {p["id"]} speaks with the back to everybody')
                 else: runs[('a', p['id'])] = 0
-                for q in near:
+                for q in [q for q in near if q['id'] < 8 or far.get(q['id'])]:
                     k = ('b', q['id'], p['id'])
                     if q['id'] < 8 and turn(q['facing'], bearing(q, p)) > 125 and not any(o in talks and o != q['id'] and turn(q['facing'], bearing(q, w)) < 60 and math.hypot(q['x']-w['x'], q['z']-w['z']) < 88 for o, w in now.items()): runs[k] = runs.get(k, 0)+1; runs[k] >= 8 and say('away', str(q['id']), s['t'], f'person {q["id"]} has the back to person {p["id"]}, who is speaking')
                     else: runs[k] = 0
@@ -76,7 +76,7 @@ def look(g, t):
     people = []
     for p in g.people():
         x, z = p.cell; c = g.cell(x, z) if 0 <= x < 128 and 0 <= z < 128 else b'\0\0\xff\0'
-        people.append(dict(id=p.id, x=p.x, y=p.y, z=p.z, facing=p.facing, seen=p.seen and p.scale > .1 and p.x > 0 and p.z > 0, wall=c[2] == 255))
+        people.append(dict(id=p.id, x=p.x, y=p.y, z=p.z, facing=p.facing, seen=p.seen and p.scale > .1 and p.x > 0 and p.z > 0, wall=c[2] == 255, climbs=253 in (c[2], g.cell(x, z+1)[2] if z < 127 else 0, g.cell(x, z-1)[2] if 0 < z < 128 else 0)))
     return dict(t=round(t, 1), scene=g.scene(), busy=bool(g.busy()), windows=g.windows(), box=g.box(), speaker=g.speaker(), camera=g.camera(), people=people)
 def play(spec, frames=None, limit=240):
     """start one scene and sample it to its end: talk on whenever a box has been up long enough to look at"""

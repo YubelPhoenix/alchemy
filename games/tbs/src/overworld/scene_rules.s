@@ -62,8 +62,6 @@ gScene_MusicRules:
 	scene_music VeilrestKitchen, -1, -1, 1
 	scene_music VeilrestLodging, -1, -1, 1
 	scene_music VeilrestInfirmary, -1, -1, 1
-	scene_music AqueductGallery, -1, -1, 18
-	scene_music AqueductRegulator, -1, -1, 18
 	area_music 1, -1, -1, 74
 	area_music 2, 90, -1, 19
 	area_music 2, 91, -1, 19

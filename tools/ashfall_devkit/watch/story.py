@@ -39,10 +39,11 @@ class Story(Game):
         """talk through whatever is going on until he can move again; returns when nothing has happened for a moment"""
         calm = 0; t = 0; menu = 0
         while t < limit:
-            menu = 0 if not s.windows() or s.box() else menu+1 if s.windows() >= 3 or menu > 6 else 0
+            up = s.windows(); menu = 0 if not up else menu+1 if up >= 5 or menu > 2 else 0          # a talk never has more than three windows
+            if 0 < up < 4: s.spoke = True
             if not s.free():
                 calm = 0
-                if s.field() and menu > 6: s.hold(['B'], 4); s.advance(.3)          # a menu he opened by mistake
+                if s.field() and menu > 2: s.hold(['B'], 4); s.advance(.3)          # a menu he opened by mistake
                 elif a: s.hold(['A'], 4); s.advance(.18)
                 else: s.advance(.25)
                 t += .25
@@ -57,13 +58,18 @@ class Story(Game):
         for k in ('LEFT', 'RIGHT', 'UP', 'DOWN'):
             s.hold([k], 5); b = s.me()
             if not s.free() or not b: return False
-            if abs(a.x-b.x)+abs(a.z-b.z) > 1: return True
+            if abs(a.x-b.x)+abs(a.z-b.z)+abs(a.y-b.y) > 1: return True
+        for k in ('UP', 'DOWN'):                                       # on a ladder he takes a while to begin
+            s.hold([k], 40); b = s.me()
+            if b and abs(a.z-b.z)+abs(a.y-b.y) > 1: s.advance(.5); return True
         return False
     # -- the ground, as the game holds it at this moment
     def ground(s):
         import core, struct
         f = s.scene(); row = s.rowof(f); s.steps_ = 0
-        if row not in s.maps: s.maps[row] = core.Map(str(play.ROOT), core_rows()[row][0])
+        if row not in s.maps:
+            try: s.maps[row] = core.Map(str(play.ROOT), core_rows()[row][0])
+            except SystemExit as e: raise Stuck(f'{f}: no map to walk by ({str(e)[:60]})')
         m = s.maps[row]; raw = b''.join(s.rd(play.CELLS+k*32768, 32768) for k in range(2)); shp = s.rd(0x0202c000, 1024)
         if getattr(m, 'raw', None) == raw+shp: return m
         m.raw = raw+shp
@@ -72,8 +78,8 @@ class Story(Game):
     @staticmethod
     def rowof(scene):
         import re
-        if scene in ROWS: return ROWS[scene]
-        ROWS[scene] = int(re.search(rf'^\s*scene {scene},.*?(0x[0-9a-fA-F]+)\s*$', (play.SRC/'field/scenes.s').read_text(), re.M)[1], 16); return ROWS[scene]
+        if not ROWS: ROWS.update({n: int(i, 0) for n, i in re.findall(r'^\s*scene (\w+),[^@\n]*?,\s*(0x[0-9a-fA-F]+|\d+)\s*(?:@.*)?$', (play.SRC/'field/scenes.s').read_text(), re.M)})
+        return ROWS.get(scene, 0)
     def triggers(s):
         """(kind, subject, value) of the rows whose condition holds now"""
         import struct
@@ -140,6 +146,14 @@ class Story(Game):
         steps = {sub for k, sub, v in T if k & 15 in (1, 2)}
         for b, c in cells.items():
             if b in steps: out.append(('exit' if any(k & 15 == 1 and sub == b for k, sub, v in T) and not any(k & 15 == 2 and sub == b for k, sub, v in T) else 'step', b, c))
+        look = {sub & 0xff for k, sub, v in T if k & 15 == 3}
+        if look:                                                        # what is examined stands in his way as often as not
+            spots = {}
+            for x, z in prev:
+                for a, b in ((0, -1), (-1, 0), (1, 0), (0, 1)):
+                    n = (x+a, z+b); q = m.cell(*n) if m.in_bounds(*n) else None
+                    if q and q['behavior'] in look: spots.setdefault(q['behavior'], []).append((x, z))
+            out += [('look', b, c) for b, c in spots.items()]
         me = s.leader(); talk = {sub & 0xff for k, sub, v in T if k & 15 == 0}
         for p in s.people():
             if p.id == me or p.id < 8 and p.cell == s.me().cell or not p.seen or p.id not in talk: continue
@@ -149,9 +163,21 @@ class Story(Game):
     def do(s, t):
         kind, n, cells = t
         if kind == 'talk':
-            p = s.person(n); r = s.walk(cells)
+            s.spoke = False
+            for go in range(4):                                     # people wander: go after him
+                p = s.person(n)
+                if not p or not p.seen: s.settle(); return 'gone'
+                x, z = p.cell; m = s.ground(); prev = s.paths(m, s.me().cell, s.blocked()); near = [(x+a, z+b) for a, b in ((0, 1), (1, 0), (-1, 0), (0, -1)) if (x+a, z+b) in prev] or [c for c in cells if c in prev]
+                r = s.walk(near) if near else False
+                if r == 'event': s.settle(); return True
+                if r is False: s.settle(); return r
+                p = s.person(n) or p; q = s.me(); dx, dz = p.x-q.x, p.z-q.z; s.hold([('RIGHT' if dx > 0 else 'LEFT') if abs(dx) > abs(dz) else ('DOWN' if dz > 0 else 'UP')], 3); s.hold(['A'], 5); s.advance(.35); s.settle()
+                if s.spoke: return True
+            return 'silent'
+        elif kind == 'look':
+            r = s.walk(cells)
             if r is not True: s.settle(); return r
-            p = s.person(n) or p; q = s.me(); dx, dz = p.x-q.x, p.z-q.z; s.hold([('RIGHT' if dx > 0 else 'LEFT') if abs(dx) > abs(dz) else ('DOWN' if dz > 0 else 'UP')], 3); s.press('A', .3)
+            x, z = s.me().cell; m = s.ground(); way = next((w for w, a, b in (('UP', 0, -1), ('LEFT', -1, 0), ('RIGHT', 1, 0), ('DOWN', 0, 1)) if m.in_bounds(x+a, z+b) and m.cell(x+a, z+b)['behavior'] == n), 'UP'); s.hold([way], 8); s.press('A', .3)
         else:
             face = next((k >> 12 & 15 for k, sub, v in s.triggers() if sub == n and k & 0x400), None); r = s.walk(cells); sc = s.scene()
             if r is True:
@@ -172,7 +198,7 @@ class Story(Game):
                 if wait < 4: s.advance(2); s.settle(); continue
                 s.shot('nothing-to-do'); raise Stuck(f'{sc}: nothing can be reached from {q.cell}')
             s.wait_ = 0; key = lambda t: (sc, t[0], t[1]); s.tried = getattr(s, 'tried', {})
-            rank = lambda t: (s.tried.get((*key(t), now), 0), {'step': 0, 'talk': 1, 'exit': 2}[t[0]], s.tried.get(key(t), 0), min(abs(c[0]-q.cell[0])+abs(c[1]-q.cell[1]) for c in t[2]))
+            rank = lambda t: (s.tried.get((*key(t), now), 0), {'step': 0, 'talk': 1, 'look': 2, 'exit': 3}[t[0]], s.tried.get(key(t), 0), min(abs(c[0]-q.cell[0])+abs(c[1]-q.cell[1]) for c in t[2]))
             if now not in s.known: s.known.add(now); s.since = 0
             s.since += 1
             if s.since > 90: s.shot('stuck'); raise Stuck(f'{sc}: ninety things tried and the story does not move; here there is '+', '.join(f'{t[0]} {t[1]}' for t in T))

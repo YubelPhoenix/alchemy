@@ -2102,8 +2102,11 @@ static void Lalivero_TalkToKegare(void) {
     } else {
       Event_SetMessageId(MsgDarkKegareRise);
       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-      Event_SetMessageId(MsgDarkKegareIsaac);
-      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
+      // Not when she has already walked with them as Mia, in the desert.
+      if (!GameFlag_Get(FLAG_KEGARE_TWIN_SEEN)) {
+        Event_SetMessageId(MsgDarkKegareIsaac);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
+      }
     }
     // Both earlier introduction routes can coexist with the witnessed dispute.
     if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST) &&

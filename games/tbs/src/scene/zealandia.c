@@ -59,7 +59,8 @@ static s32 KnowAlderwatch(void) {
 /* They have had to do with Kegare in Weyard. */
 static s32 KnowKegare(void) {
   return GameFlag_Get(FLAG_DARK_KEGARE_FOUGHT) || GameFlag_Get(FLAG_DARK_KEGARE_MET) || GameFlag_Get(FLAG_KEGARE_MOGALL_WON) ||
-         GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON) || GameFlag_Get(FLAG_KEGARE_TWIN_SEEN) || GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED);
+         GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON) || GameFlag_Get(FLAG_KEGARE_TWIN_SEEN) || GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED) ||
+         GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) || GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST);
 }
 
 static void Berth_TalkBerit(void) {

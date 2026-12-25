@@ -315,3 +315,5 @@ dialogue and maps unchanged. The standalone focused suite is
 Looks at the game as a player sees it. `watch/` holds one check each: `scenewatch.py` (scenes, from `scenes.json`), `beforeafter.py` (every map before and after a change of art), `cutpictures.py`,
 `places.py` (both world maps), `copycats.py`, `leaveearly.py` (`leaveearly.json`), `oldsaves.py`; what the author found is in `tools/qa/test_author_found.py`. The files ending in `_known.json` list
 what is still to be put right; they only get shorter. A new scene goes into `scenes.json`, a new optional fight into `leaveearly.json`.
+Also there: `sweep.py` plays every place we made (talks to everybody, steps on everything, examines everything, fights what it meets); `story.py` is the player it uses, and can also start a new game;
+`walktest.py`, `battlepictures.py`, `musiccheck.py`, `whoknows.py` (`whoknows.json`: every line that asks who somebody is), `balance.py`.

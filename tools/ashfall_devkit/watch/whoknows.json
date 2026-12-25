@@ -1,0 +1,106 @@
+{
+ "MsgDarkKegareIsaac": {
+  "of": "Kegare",
+  "met": [
+   "FLAG_WEYARD_KEGARE_EARLY",
+   "FLAG_KEGARE_ALTIN_GATE_WON",
+   "FLAG_WEYARD_KEGARE_LALIVERO_TRUST",
+   "FLAG_KEGARE_TWIN_SEEN"
+  ]
+ },
+ "MsgDarkLamakanIsaacWait": {
+  "of": "Ash Jenna",
+  "met": [
+   "FLAG_WEYARD_ASH_EARLY"
+  ]
+ },
+ "MsgDarkFinaleGaret": {
+  "of": "Ash Jenna",
+  "why": "she has just said that she is not their Jenna; he asks what she is, not her name"
+ },
+ "MsgDarkMystery01": {
+  "of": "???",
+  "met": [
+   "FLAG_WEYARD_PAIR_EARLY",
+   "FLAG_DARK_RIFT_BEATEN",
+   "FLAG_WEYARD_MYSTERY_ROAD_MET"
+  ]
+ },
+ "MsgDarkMystery15": {
+  "of": "???",
+  "why": "she never gives her name"
+ },
+ "MsgDarkRiftKaris018": {
+  "of": "the Wraith",
+  "met": [
+   "FLAG_RIFT_WRAITH_APPROACHED",
+   "FLAG_BLACKMERE_WRAITH_SEEN",
+   "FLAG_OBSERVATORY_FIGURES_SEEN",
+   "FLAG_RIFT_WRAITH_GLIMPSED"
+  ]
+ },
+ "MsgDarkMysteryRiftRecognition": {
+  "of": "???",
+  "why": "he knows her, and says so"
+ },
+ "MsgAlderwatchAjaAfter009": {
+  "of": "Aja",
+  "met": [
+   "FLAG_WEYARD_AJA_DOCKS_WITNESSED",
+   "FLAG_WEYARD_AJA_COMMANDER_MET",
+   "FLAG_WEYARD_AJA_XIAN_BARGAIN",
+   "FLAG_AJA_XIAN_DUEL_WON",
+   "FLAG_AJA_KALAY_DUEL_WON"
+  ]
+ },
+ "MsgWeyardKegareKalayMia": {
+  "of": "a woman of Kalay",
+  "why": "she takes Mia for Kegare; Mia has not met her"
+ },
+ "MsgRiftWraithRitualIvan": {
+  "of": "the Wraith",
+  "why": "he asks how she knew his name"
+ },
+ "MsgWeyardImilPairRefusal": {
+  "of": "Heart and ???",
+  "why": "they only come while FLAG_WEYARD_PAIR_EARLY is not set, before any other meeting"
+ },
+ "MsgSarahKegareAltinOffer": {
+  "of": "Kegare",
+  "why": "Sarah asks, and has not met her before Altin"
+ },
+ "MsgObservatoryFigureGaret": {
+  "of": "the figures at the Observatory",
+  "why": "a shape gone in a moment"
+ },
+ "MsgWayName": {
+  "of": "a traveller at the waystation",
+  "why": "met only there"
+ },
+ "MsgOrrinWho": {
+  "of": "Orrin",
+  "why": "met only there"
+ },
+ "MsgVeyraWho": {
+  "of": "Veyra",
+  "why": "her first scene"
+ },
+ "MsgWeighIsaacName": {
+  "of": "the clerk of the Weighhouse",
+  "why": "met only there"
+ },
+ "MsgSarahFoundAgain": {
+  "of": "a healer",
+  "why": "it is told of somebody else"
+ },
+ "MsgBerthMiaWho": {
+  "of": "Kegare",
+  "met": [
+   "KnowKegare()"
+  ]
+ },
+ "MsgLockIsaacWho": {
+  "of": "a voice in a crystal",
+  "why": "a voice only"
+ }
+}

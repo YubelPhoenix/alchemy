@@ -106,31 +106,31 @@ static void Alderwatch_TestAjaIntro(s32 subject) {
     Actor_SetAngleToward(ACTOR_ALDERWATCH_AJA,ACTOR_PARTY_LEADER,8);
     /* Isaac is the sole party speaker in the approved Aja encounter. */
     Event_SetMessageId(11316);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11317);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
     Event_SetMessageId(11318);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11319);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
     Event_SetMessageId(11329);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11330);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11331);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
     Event_SetMessageId(11332);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11333);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
     Event_SetMessageId(11334);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11335);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11336);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
     Event_SetMessageId(11337);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     if (!Alderwatch_RequestAjaBattle()) goto interrupted;
     goto cleanup;
 interrupted:
@@ -160,27 +160,31 @@ static void Alderwatch_TestAjaAftermath(void) {
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
     Event_SetMessageId(11348);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11349);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
     Event_SetMessageId(11350);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11351);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
     Event_SetMessageId(11352);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11353);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
     Event_SetMessageId(11354);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Event_SetMessageId(11355);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
-    Event_SetMessageId(11356);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
-    Event_SetMessageId(11357);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
+    /* "Who are you?" and her name: not when they met on the road first. */
+    if (!GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) && !GameFlag_Get(FLAG_WEYARD_AJA_COMMANDER_MET) &&
+        !GameFlag_Get(FLAG_WEYARD_AJA_XIAN_BARGAIN) && !GameFlag_Get(FLAG_AJA_XIAN_DUEL_WON) && !GameFlag_Get(FLAG_AJA_KALAY_DUEL_WON)) {
+        Event_SetMessageId(11356);
+        Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
+        Event_SetMessageId(11357);
+        Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
+    }
     Event_SetMessageId(11358);
-    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
+    Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA | SPEAKER_WINDOW_BOTTOM_BAND,0);
     Actor_SetSpeed(ACTOR_ALDERWATCH_AJA,PIXELS(2),PIXELS(1)/2);
     for(i=0;i<(s32)(sizeof(sAlderwatchDeparture)/sizeof(sAlderwatchDeparture[0]));++i)
         if(!Alderwatch_WalkTile(ACTOR_ALDERWATCH_AJA,sAlderwatchDeparture[i])) {
