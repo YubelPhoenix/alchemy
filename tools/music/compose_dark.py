@@ -30,10 +30,10 @@ def up(notes, n, vel=0): return [(a, k+n, l, v+vel) for a, k, l, v in notes]
 
 
 def every_road(slot=69):
-    """Every Road Ends Here: ???. C minor, a slow heavy twelve-eight. Minor chords that have nothing to do with each other (C, A flat, F sharp) follow one another like doors shutting; a choir, low horns
+    """Every Road Ends Here: ???. C minor, a driving twelve-eight (the author of the first try, at 104: "too slow"). Minor chords that have nothing to do with each other (C, A flat, F sharp) follow one another like doors shutting; a choir, low horns
     on one hammered note, and a figure that keeps falling back onto the half step above. It never once goes to the major."""
     H = ('Cm Abm F#m G  Cm F#m Abm Abm Cm F#m Abm G  Cm Cm Abm Abm F#m F#m Dbm G  Cm Cm F#m F#m Abm Abm Bo G  Ebm Am Bm Bm Ebm Am Abm G').split()
-    s = Song('Every Road Ends Here', 104, len(H), slot); s.chords, s.loop = H, 4; t = lambda x, b, v, g=.94: line(x, b, v, g, unit=8)
+    s = Song('Every Road Ends Here', 156, len(H), slot); s.chords, s.loop = H, 4; t = lambda x, b, v, g=.94: line(x, b, v, g, unit=8)
     horns = t('C3:12 | Ab2:12 | F#3:12 | G3:6 Ab3:3 B3:3', 0, 100, .98)
     A = t('C4:3 C4:1 C4:1 C4:1 Db4:3 C4:3 | F#4:6 F4:3 Db4:3 | Eb4:3 Eb4:1 Eb4:1 Eb4:1 D4:3 Eb4:3 | B4:6 Ab4:3 G4:3 | C5:3 B4:1 C5:1 Db5:1 C5:3 G4:3 | C#5:5 A4:1 F#4:6 | Eb5:3 D5:3 B4:3 Ab4:3 | G4:3 Ab4:3 B4:6', 4, 118)
     horns += A+t('C3:3 C3:1 C3:1 C3:1 C3:6 | r:6 Db3:3 C3:3 | Ab2:3 Ab2:1 Ab2:1 Ab2:1 Ab2:6 | r:6 A2:3 Ab2:3 | F#3:3 F#3:1 F#3:1 F#3:1 F#3:6 | r:6 G3:3 F#3:3 | Db3:3 Db3:3 E3:3 E3:3 | G3:3 G3:3 Ab3:3 B3:3', 12, 108)
@@ -46,86 +46,94 @@ def every_road(slot=69):
     choir = [n for n in choir if not 4*BAR <= n[0] < 12*BAR]+[(b*BAR, near(triad(H[b])[2], 55), BAR-2, 76) for b in range(4, 12)]
     for b, c in enumerate(H):
         R = near(triad(c)[0], 27); sec = 0 if b < 4 else (b-4)//8+1
-        bass += [(b*BAR, R, BAR-6, 108)] if sec == 0 else fig(b, R, {1: 'r.rr.rr.rn.r', 2: 'r.rr.rr.rx.n', 3: 'r.....r..n..', 4: 'rorrorrornrx'}[sec], 116)
+        bass += [(b*BAR, R, BAR-6, 112)] if b == 0 else fig(b, R, {0: 'r.rr.rr.rn.r', 1: 'rorrorrornrr', 2: 'rorrorrorxrn', 3: 'r.rr.rr.rn.n', 4: 'rorrorrornrx'}[sec], 116)
         if sec in (1, 4): low += fig(b, near(triad(c)[0], 41), 'r.rr.rr.rn.r', 92)
         elif sec == 2: low += fig(b, near(triad(c)[0], 41), 'rnrrnrrnrxnr', 78)
-        elif sec == 3: low += fig(b, near(triad(c)[0], 41), 'r..n..r..x..', 74)
+        elif sec == 3: low += fig(b, near(triad(c)[0], 41), 'rnrrxrrnrrxr', 78)
         if sec in (0, 3): timp += [(b*BAR, near(triad(c)[0], 36), 30, 108), (b*BAR+72, near(triad(c)[0], 36), 8, 70), (b*BAR+80, near(triad(c)[0], 36), 8, 84), (b*BAR+88, near(triad(c)[0], 36), 8, 98)]
         else: timp += [(b*BAR, near(triad(c)[0], 36), 20, 110), (b*BAR+48, near(triad(c)[2], 36), 16, 88)]
-    march, turn = ['K..k.KS..k.K', 'K..k.KS.sS.s'], 'K.KS.SLLLMTT'; drums = kit(['K...........', 'K.....K.....', 'K..K..K..K..', 'KKKSSSLLLMMT'], 0)
+    march, turn = ['K.hS.KK.hS.s', 'K.hS.KK.sS.S'], 'K.KS.SLLLMTT'; drums = [(0, 49, 48, 124)]+kit(['K.....K..K..', 'K..K..K..K..', 'K.KK.KK.KK.K', 'KKKSSSLLLMMT'], 0)
     for a in (4, 12, 28): drums += [(a*BAR, 49, 48, 124)]+kit([march[k % 2] if k != 7 else turn for k in range(8)], a)
-    drums += [(20*BAR, 49, 48, 112)]+kit(['K...........', 'K........K..']*3+['K..K..K..K..', 'KKKSSSSSSLMT'], 20)
+    drums += [(20*BAR, 49, 48, 112)]+kit(['K..h..S..h..', 'K..h..S..h.K']*3+['K..K..K..K..', 'KKKSSSSSSLMT'], 20)
     for q in ((BRASS, 124, 60, horns), (STRINGS, 104, 72, strings), (BASS, 112, 64, bass), (STRINGS, 78, 46, low), (CHOIR, 108, 64, choir), (BELL, 84, 92, bells), (TIMPANI, 96, 56, timp), (DRUMS, 92, 64, drums)): s.part(*q)
     s.tune = A+high+D; return s
 
 
 def nobody_left(slot=33):
-    """Nobody Left to Hear It: the Vengeful Wraith. B minor, a very fast three. A child's lullaby on a music box, then the storm that took everyone she sang it with; the lullaby comes back at the end, in
-    the choir, over all of it. She is terrible because she has a reason."""
+    """Nobody Left to Hear It: the Vengeful Wraith. B minor, a very fast three. Four bars of a child's lullaby on a music box, torn off by the scream; from there it is rage: hammered notes, brass a half
+    step apart, no bar without a blow in it. The lullaby comes back near the end, shouted by the whole choir over the storm. (The author of the first try: "could use more anger".)"""
     u = 16; t = lambda x, b, v, g=.94: line(x, b, v, g, unit=u)
-    H = ('Bm Bm G Bm C Bm C F#  Bm Bm G G Em Em F# F# Bm Bm C C G Em F# F#  Bm C Bm C Em F Em F# Bm C G F Em C F# F#  Bm Bm G Bm C Bm C F# Bm Bm G Em C C F# F#').split()
-    s = Song('Nobody Left to Hear It', 172*4/3, len(H), slot); s.chords, s.loop = H, 8
+    H = ('Bm Bm C F#  Bm C Bm C  Bm Bm C C G Em F# F# Bm Bm C C G Em F# F#  Bm C Bm C Em F Em F# Bm C G F Em C F# F#  Bm Bm G Bm C Bm C F# Bm Bm G Em C C F# F#').split()
+    s = Song('Nobody Left to Hear It', 190*4/3, len(H), slot); s.chords, s.loop = H, 4
     lull = 'F#5:2 D5:2 B4:2 | C#5:4 B4:2 | G5:2 D5:2 B4:2 | F#5:6 | G5:2 E5:2 C5:2 | D5:4 B4:2 | C5:2 B4:2 G4:2 | A#4:6'
-    box = up(t(lull, 0, 92, .6), 12); harp = [(b*BAR+k*2*u, near(triad(H[b])[k], 59+3*k), 20, 62) for b in range(8) for k in range(3)]
-    A = t('F#5:4 G5:2 | F#5:2 D5:2 B4:2 | B5:4 A5:2 | G5:2 D5:2 B4:2 | E5:4 F#5:2 | G5:4 B5:2 | A#5:4 G5:2 | F#5:6 | F#5:4 G5:2 | F#5:2 B5:2 D6:2 | E6:4 D6:2 | C6:2 G5:2 E5:2 | D6:4 B5:2 | G5:4 E5:2 | F#5:2 A#5:2 C#6:2 | E6:4 C#6:2', 8, 116, .97)
-    B = t('B3:1 B3:1 B3:1 C4:1 B3:2 | E4:2 C4:2 G3:2 | B3:1 B3:1 B3:1 D4:1 F#4:2 | G4:3 E4:1 C4:2 | E4:1 E4:1 E4:1 F4:1 E4:2 | A4:2 F4:2 C4:2 | B4:3 A4:1 G4:2 | F#4:4 A#4:2 | D5:1 D5:1 D5:1 C#5:1 B4:2 | E5:2 C5:2 G4:2 | B4:2 D5:2 G5:2 | F5:4 C5:2 | G4:2 B4:2 E5:2 | E5:3 D5:1 C5:2 | C#5:2 A#4:2 F#4:2 | F#4:6', 24, 118)
-    C1 = t(lull, 40, 112, .98); C2 = t('F#5:2 D5:2 B4:2 | C#5:4 D5:2 | G5:2 B5:2 D6:2 | B5:6 | C6:2 G5:2 E5:2 | E5:4 C5:2 | A#4:2 C#5:2 F#5:2 | E5:6', 48, 116, .98)
-    over = t('B5:6 | F#6:6 | D6:6 | B5:6 | E6:4 D6:2 | D6:4 B5:2 | C6:6 | A#5:4 C#6:2 | D6:4 B5:2 | F#6:4 E6:2 | D6:6 | E6:4 G6:2 | G6:4 E6:2 | C6:4 E6:2 | F#6:4 C#6:2 | A#5:6', 40, 100, .97)
-    bass, low, wind, choir, timp = [], [], [], [], []
+    box = up(t('F#5:2 D5:2 B4:2 | C#5:4 B4:2 | G5:2 E5:2 C5:2 | A#4:3 r:3', 0, 92, .6), 12); harp = [(b*BAR+k*2*u, near(triad(H[b])[k], 59+3*k), 20, 62) for b in range(4) for k in range(3)]
+    scream = t('B5:1 B5:1 C6:1 B5:1 r:2 | C6:1 C6:1 B5:1 C6:1 r:2 | B5:1 B5:1 C6:1 B5:1 D6:1 B5:1 | C6:1 B5:1 A5:1 G5:1 F#5:1 F5:1', 4, 122, .8)
+    A = t('F#5:1 F#5:1 F#5:1 G5:1 F#5:2 | D6:2 C#6:1 B5:1 F#5:2 | G5:1 G5:1 G5:1 A5:1 G5:2 | E6:2 D6:1 C6:1 G5:2 | B5:1 B5:1 B5:1 D6:1 B5:2 | G5:2 B5:2 E6:2 | F#6:3 E6:1 C#6:2 | A#5:2 C#6:2 F#5:2 '
+          '| F#5:1 F#5:1 F#5:1 G5:1 F#5:2 | F#6:2 D6:1 B5:1 F#5:2 | G5:1 G5:1 G5:1 A5:1 G5:2 | G6:2 E6:1 C6:1 G5:2 | D6:1 D6:1 D6:1 E6:1 D6:2 | E6:2 B5:2 G5:2 | A#5:1 A#5:1 C#6:1 C#6:1 E6:1 E6:1 | F#6:4 C#6:2', 8, 120, .86)
+    B = t('B3:1 B3:1 B3:1 C4:1 B3:2 | E4:2 C4:2 G3:2 | B3:1 B3:1 B3:1 D4:1 F#4:2 | G4:3 E4:1 C4:2 | E4:1 E4:1 E4:1 F4:1 E4:2 | A4:2 F4:2 C4:2 | B4:3 A4:1 G4:2 | F#4:4 A#4:2 | D5:1 D5:1 D5:1 C#5:1 B4:2 | E5:2 C5:2 G4:2 | B4:2 D5:2 G5:2 | F5:4 C5:2 | G4:2 B4:2 E5:2 | E5:3 D5:1 C5:2 | C#5:1 C#5:1 A#4:1 A#4:1 F#4:2 | F#4:2 A#4:2 C#5:2', 24, 124, .88)
+    C1 = t(lull, 40, 122, .98); C2 = t('F#5:2 D5:2 B4:2 | C#5:4 D5:2 | G5:2 B5:2 D6:2 | B5:6 | C6:2 G5:2 E5:2 | E5:4 C5:2 | A#4:2 C#5:2 F#5:2 | E5:6', 48, 124, .98)
+    over = t('B5:1 F#5:1 B5:1 F#5:1 B5:1 D6:1 | C#6:1 F#5:1 C#6:1 F#5:1 D6:1 B5:1 | D6:1 G5:1 D6:1 G5:1 D6:1 B5:1 | F#6:1 B5:1 F#6:1 B5:1 D6:1 B5:1 | E6:1 C6:1 E6:1 C6:1 G5:1 C6:1 | D6:1 B5:1 D6:1 B5:1 F#5:1 B5:1 | E6:1 C6:1 G5:1 C6:1 E6:1 G6:1 | F#6:2 E6:2 C#6:2 '
+             '| B5:1 F#5:1 B5:1 F#5:1 B5:1 D6:1 | F#6:1 D6:1 F#6:1 D6:1 B5:1 D6:1 | G6:1 D6:1 G6:1 D6:1 B5:1 D6:1 | G6:1 E6:1 G6:1 E6:1 B5:1 E6:1 | E6:1 C6:1 E6:1 C6:1 G5:1 C6:1 | G6:1 E6:1 G6:1 E6:1 C6:1 E6:1 | F#6:1 C#6:1 F#6:1 C#6:1 A#5:1 C#6:1 | F#6:2 E6:2 C#6:2', 40, 104, .85)
+    bass, low, choir, timp, blow = [], [], [], [], []
     for b, c in enumerate(H):
         r, th, f = triad(c); R = near(r, 27)
-        if b < 8:
-            if b >= 4: low += [(b*BAR, near(r, 43), BAR-3, 58+6*(b-4)), (b*BAR, near(f, 46), BAR-3, 52+6*(b-4))]
-            continue
-        sec = 1 if b < 24 else 2 if b < 40 else 3
-        bass += fig(b, R, {1: 'rorfor', 2: 'rrnrrx', 3: 'rorfof'}[sec] if b % 4 != 3 else 'rforxn', 116)
-        if sec != 2: wind += [(b*BAR+8*k, near((r, f, th, r, f, th, f, r, th, f, r, th)[k], (60, 65, 70, 74, 78, 81, 78, 74, 70, 65, 60, 65)[k]), 7, 62 if k % 4 else 78) for k in range(12)]
-        else: low += fig(b, near(r, 41), 'rrnrrx', 88)
-        if sec == 1: choir += [(b*BAR, near(th, 55), BAR-2, 72)]
-        elif sec == 2: choir += [(b*BAR, near(f, 59), BAR-2, 92), (b*BAR, near(th, 54), BAR-2, 84)] if b % 2 == 0 else [(b*BAR, near(f, 59), BAR-2, 92)]
-        timp += [(b*BAR, near(r, 36), 24, 106)]+([(b*BAR+64, near(r, 36), 12, 76), (b*BAR+80, near(f, 36), 12, 88)] if b % 2 else [])
-    choir += C1+C2; storm = ['K.hS.hK.KShS', 'K.hS.sK.hS.S']; drums = kit(['K.....K..KSS'], 7)
-    for a, n in ((8, 16), (24, 16), (40, 16)): drums += [(a*BAR, 49, 48, 124), ((a+8)*BAR, 49, 48, 112)]+kit([storm[k % 2] if k % 8 != 7 else 'KKSSLLMMTTSS' for k in range(n)], a)
-    strings = A+[(a, k, l, v-6) for a, k, l, v in up(B, 12)]+over
-    for q in ((BELL, 88, 72, box+up(C1, 12, -30)), (HARP, 72, 88, harp+wind), (STRINGS, 116, 56, strings), (BRASS, 118, 72, B), (BASS, 108, 64, bass), (STRINGS, 70, 44, low), (CHOIR, 104, 60, choir), (TIMPANI, 90, 56, timp), (DRUMS, 88, 64, drums)): s.part(*q)
+        if b < 4: low += [(b*BAR, near(r, 43), BAR-3, 56+10*b)]*(b > 1); continue
+        sec = 0 if b < 8 else 1 if b < 24 else 2 if b < 40 else 3
+        bass += fig(b, R, {0: 'rrrrrr', 1: 'rorror', 2: 'rrnrrx', 3: 'rorfof'}[sec] if b % 4 != 3 else 'rrnnxx', 120)
+        low += fig(b, near(r, 41), {0: 'rrrrrrnnnnnn', 1: 'rrnrrxrrnrrx', 2: 'rrnrrx', 3: 'rrnrrx'}[sec], 94 if sec != 2 else 98)
+        # the blows: two horns a half step apart, on the one and then off it
+        if sec in (0, 1, 3): blow += [(b*BAR+k*u, near(q, 50), 12, 120 if k == 0 else 108) for k in ((0, 3) if b % 2 else (0,)) for q in ((f, f+1) if sec == 0 or b % 4 == 3 else (r, f))]
+        if sec == 0: choir += [(b*BAR, near(f, 65), 40, 118), (b*BAR, near(f+1, 66), 40, 112)] if b % 2 == 0 else []
+        elif sec == 1: choir += [(b*BAR, near(th, 59), 36, 104)]
+        elif sec == 2: choir += [(b*BAR, near(f, 59), BAR-2, 100), (b*BAR, near(th, 54), BAR-2, 90)] if b % 2 == 0 else [(b*BAR, near(f, 59), 40, 100)]
+        timp += [(b*BAR, near(r, 36), 24, 114), (b*BAR+48, near(r, 36), 12, 88)]+([(b*BAR+64, near(r, 36), 12, 94), (b*BAR+80, near(f, 36), 12, 104)] if b % 2 else [])
+    choir += C1+C2; storm = ['K.KS.KK.KS.S', 'KKKS.KK.SSKS']; drums = kit(['K.....SSSSSS'], 3)
+    for a, n in ((4, 4), (8, 16), (24, 16), (40, 16)): drums += [(a*BAR, 49, 48, 126)]+([((a+8)*BAR, 49, 48, 120)] if n > 8 else [])+kit([storm[k % 2] if k % 8 != 7 and k != n-1 else 'KKSSLLMMTTSS' for k in range(n)], a)
+    strings = scream+A+[(a, k, l, v-6) for a, k, l, v in up(B, 12)]+over
+    for q in ((BELL, 88, 72, box+up(C1, 12, -30)), (HARP, 72, 88, harp), (STRINGS, 122, 56, strings), (BRASS, 124, 72, B+blow+up(A, -12, -10)), (BASS, 114, 64, bass), (STRINGS, 80, 44, low), (CHOIR, 114, 60, choir), (TIMPANI, 98, 56, timp), (DRUMS, 98, 64, drums)): s.part(*q)
     s.tune = A+B+C1+C2; return s
 
 
 def watch_it_burn(slot=57):
-    """Watch It Burn: Ash Jenna. G minor, fast, off the beat in threes and twos. She laughs first, a run of half steps down; the tune is that laugh made into a taunt. No regret in it anywhere: the quiet
-    middle is only her walking closer."""
-    H = ('Gm Gm  Gm Gm Ab Gm Gm Gm Eb D  Gm Ab Gm Ab Cm Db D D  Gm Gm Dbo Dbo Cm Cm Ab D  Gm Gm Ab Gm Bbm Gm Eb D  Cm Db D D').split()
-    s = Song('Watch It Burn', 166, len(H), slot); s.chords, s.loop = H, 2
-    laugh = 'G5:.5 F#5:.5 F5:.5 E5:.5 Eb5:1 r:1 G5:.5 F#5:.5 F5:.5 E5:.5 Eb5:.5 D5:.5 C#5:1'
-    lead = line(laugh+' | D5:.5 r:.5 D5:.5 r:.5 D5:.5 r:.5 Eb5:.5 r:.5 D5:1 C#5:1 D5:2', 0, 118, .8)
-    A = 'D5:1.5 Eb5:1.5 D5:1 C#5:1.5 D5:1.5 r:1 | G5:3 F#5:1 F5:2 D5:2 | Eb5:1.5 F5:1.5 Eb5:1 C5:1.5 Ab4:2.5 | G4:4 r:1 A4:1 Bb4:1 C5:1 | D5:1.5 Eb5:1.5 D5:1 C#5:1.5 D5:1.5 r:1 | Bb5:3 A5:1 Ab5:2 G5:2 | G5:1.5 F5:1.5 Eb5:1 Bb4:1.5 G4:2.5 | A4:2 C5:2 F#5:4'
-    A2 = 'D5:1.5 Eb5:1.5 D5:1 C#5:1.5 D5:1.5 r:1 | G5:3 F#5:1 F5:2 D5:2 | Eb5:1.5 F5:1.5 Eb5:1 C6:1.5 Ab5:2.5 | G5:5 r:1 A5:1 Bb5:1 | F5:1.5 Gb5:1.5 F5:1 Db6:2 Bb5:2 | Bb5:3 A5:1 Ab5:2 G5:2 | G5:1.5 F5:1.5 Eb5:1 Bb5:1.5 G5:2.5 | F#5:2 A5:2 D6:4'
-    a1, a2 = line(A, 2, 114), line(A2, 26, 118)
-    B = line('G3:1 G3:.5 G3:.5 Bb3:1 G3:1 Bb3:2 D4:2 | Ab3:1 Ab3:.5 Ab3:.5 C4:1 Ab3:1 Eb4:4 | D4:1 D4:.5 D4:.5 F4:1 D4:1 G4:4 | Ab4:3 G4:1 Eb4:2 C4:2 | C4:1 C4:.5 C4:.5 Eb4:1 G4:1 C5:4 | Db5:3 C5:1 Ab4:2 F4:2 | F#4:3 A4:1 D5:4 | C5:2 A4:2 F#4:4', 10, 120)
-    creep = line('r:4 D5:2 C#5:2 | D5:8 | r:4 G5:2 F#5:2 | G5:8 | r:4 G5:2 Ab5:2 | G5:4 Eb5:4 | Eb5:4 C5:4 | A4:4 F#4:4', 18, 98, .98)
-    end = line('C5:1.5 Eb5:1.5 G5:1 Eb5:1.5 C5:2.5 | Db5:1.5 F5:1.5 Ab5:1 F5:1.5 Db5:2.5 | F#5:2 A5:2 C6:4', 34, 118)+line(laugh, 37, 118, .8)
-    bass, stab, low, choir, harp, timp = [], [], [], [], [], []
+    """Watch It Burn: Ash Jenna. G minor, fast, in threes and twos. (The author: "Regular Jenna's theme is in the source for tla. we need hints of the theme".) The Lost Age gives Jenna's own battles a
+    bouncing figure; it is only hinted at here, never played through. Two quiet bars of its shape, as she was; then a laugh, and the same bounce with its second step pressed flat until it leers. The middle nearly remembers
+    it, slowly, and cannot finish: every time, the laugh cuts in."""
+    H = ('Gm Gm Gm D  Gm Gm Ab Gm Cm Eb Ab D  Gm Ab Gm Ab Cm Db D D  Gm F Eb D Gm F Ab D  Gm Gm Ab Gm Cm Eb Ab D  Cm Db D D').split()
+    s = Song('Watch It Burn', 172, len(H), slot); s.chords, s.loop = H, 4
+    was = line('Bb4:1.5 G4:1.5 Bb4:1 A4:1.5 F4:1.5 A4:1 | G4:5 r:3', 0, 96, .96)
+    laugh = 'G5:.5 F#5:.5 F5:.5 E5:.5 Eb5:1 r:1 G5:.5 F#5:.5 F5:.5 E5:.5 Eb5:.5 D5:.5 C#5:1'; jeer = 'r:4 D6:.5 C#6:.5 C6:.5 B5:.5 Bb5:.5 A5:.5 Ab5:1'
+    lead = line(laugh+' | D5:1 D5:1 Eb5:1 D5:1 F#5:2 A5:2', 2, 120, .8)
+    A = ('Bb5:1.5 G5:1.5 Bb5:1 Ab5:1.5 F#5:1.5 Ab5:1 | G5:3.5 r:.5 D5:1 Eb5:1 F#5:1 G5:1 | C6:1.5 Ab5:1.5 C6:1 Bb5:1.5 G5:1.5 Bb5:1 | Bb5:1 A5:.5 Ab5:.5 G5:2 D5:3 r:1 '
+         '| Eb6:1.5 C6:1.5 Eb6:1 D6:1.5 B5:1.5 D6:1 | C6:1 Bb5:1 Ab5:1 G5:1 Bb5:2 Eb5:2 | C6:1.5 Ab5:1.5 C6:1 Eb6:2 C6:2 | D6:2 C6:2 A5:2 F#5:2')
+    a1, a2 = line(A, 4, 116, .86), line(A, 28, 120, .86)
+    B = line('G3:1 G3:.5 G3:.5 Bb3:1 G3:1 Bb3:2 D4:2 | Ab3:1 Ab3:.5 Ab3:.5 C4:1 Ab3:1 Eb4:4 | D4:1 D4:.5 D4:.5 F4:1 D4:1 G4:4 | Ab4:3 G4:1 Eb4:2 C4:2 | C4:1 C4:.5 C4:.5 Eb4:1 G4:1 C5:4 | Db5:3 C5:1 Ab4:2 F4:2 | F#4:3 A4:1 D5:4 | C5:2 A4:2 F#4:4', 12, 122)
+    bite = line('r:4 Bb5:1.5 G5:1.5 Bb5:1 | r:8 | r:4 Bb5:1.5 G5:1.5 Bb5:1 | r:8 | r:4 G5:1.5 Eb5:1.5 G5:1 | r:4 Ab5:1.5 F5:1.5 Ab5:1 | A5:1.5 F#5:1.5 A5:1 C6:1.5 A5:1.5 C6:1 | D6:4 r:4', 12, 104, .8)
+    nearly = line('Bb4:3 G4:3 Bb4:2 | A4:3 F4:3 A4:2 | G4:7 r:1 | F#4:3 r:5 | Bb4:3 G4:3 Bb4:2 | A4:3 F4:3 C5:2 | C5:3 Ab4:3 C5:2 | A4:3 r:5', 20, 104, .98)
+    cut = line(jeer, 23, 112, .8)+line(jeer, 27, 120, .8)
+    end = line('C5:1.5 Eb5:1.5 G5:1 Eb5:1.5 C5:2.5 | Db5:1.5 F5:1.5 Ab5:1 F5:1.5 Db5:2.5 | F#5:1.5 D5:1.5 F#5:1 A5:1.5 F#5:1.5 A5:1', 36, 120, .86)+line(laugh, 39, 120, .8)
+    horns = line('G4:4 F#4:4 | G4:4 D4:4 | Ab4:4 G4:4 | G4:4 Bb4:4 | G4:4 F4:4 | Eb4:4 G4:4 | Ab4:4 C5:4 | A4:4 F#4:4', 28, 116, .95)
+    bass, stab, low, choir, harp = [], [], [], [], []
     for b, c in enumerate(H):
-        r, th, f = triad(c); R = near(r, 27); sec = 0 if b < 2 else 1 if b < 10 else 2 if b < 18 else 3 if b < 26 else 4
-        if sec == 0: bass += fig(b, R, 'r...............' if b == 0 else 'r.r.r.n.r.b.r.rr', 118); continue
-        bass += fig(b, R, {1: 'rrorrornrrorrxno', 2: 'r.rrr.rrr.rrr.nn', 3: 'r.....r...n.r...', 4: 'rrorrornrorroxno'}[sec], 118)
-        if sec in (1, 4): stab += [(b*BAR+6*k, near(n, lo), 9, 92) for k in (0, 6, 12) for n, lo in ((th, 53), (f, 57))]; low += fig(b, near(r, 41), 'r..r..r.r..r..r.', 84)
-        elif sec == 2: low += fig(b, near(r, 41), 'rrrrrrrrrrrrrrnn', 78); choir += [(b*BAR, near(f, 57), BAR-2, 88), (b*BAR, near(th, 53), BAR-2, 82)]
-        else: choir += [(b*BAR, near(th, 53), BAR-2, 78), (b*BAR, near(f, 57), BAR-2, 74)]; harp += [(b*BAR+12*k, near((r, f, th, r+6)[k % 4], (60, 64, 67, 70)[k % 4]), 10, 74 if k % 4 == 0 else 58) for k in range(8)]
-        timp += [(b*BAR, near(r, 36), 20, 104)]+([(b*BAR+36, near(r, 36), 10, 78), (b*BAR+72, near(f, 36), 12, 86)] if sec != 3 else [])
-    run = ['K.hKS.hKK.hKS.hs', 'K.hKS.hKKKhKS.SS']; drums = [(0, 49, 48, 122)]+kit(['K...........S.S.', 'K.S.K.S.KKSSLMTT'], 0)
-    for a, n in ((2, 8), (10, 8), (26, 12)): drums += [(a*BAR, 49, 48, 122)]+kit([run[k % 2] if k % 8 != 7 and k != n-1 else 'KKSSLLLLMMMMTTSS' for k in range(n)], a)
-    drums += kit(['K.....h.....K...', 'K.....h...h.K...']*3+['K...K...K...K...', 'K.K.S.S.LLMMTTSS'], 18)
-    voice = lead+a1+a2+end
-    for q in ((PULSE, 78, 60, voice), (STRINGS, 108, 50, up(voice, -12, -4)), (BRASS, 122, 70, B+up(a2, -12, -12)), (OBOE, 104, 72, creep), (BASS, 110, 64, bass), (STRINGS, 72, 82, stab+low), (CHOIR, 88, 60, choir), (HARP, 66, 92, harp), (TIMPANI, 86, 56, timp), (DRUMS, 90, 64, drums)): s.part(*q)
-    s.tune = a1+B+a2; return s
+        r, th, f = triad(c); R = near(r, 27); sec = 0 if b < 4 else 1 if b < 12 else 2 if b < 20 else 3 if b < 28 else 4
+        if b < 2: harp += [(b*BAR+12*k, near((r, f, th, f)[k % 4], (55, 62, 67, 62)[k % 4]), 11, 58) for k in range(8)]; continue
+        if sec == 0: bass += fig(b, R, 'r.....r.r.r.r.rr' if b == 2 else 'r.r.r.r.rrrrnnxx', 118); continue
+        bass += fig(b, R, {1: 'r.rr.rrrr.rr.rno', 2: 'r.rrr.rrr.rrr.nn', 3: 'r.....r.....r...', 4: 'rorr.rrorrrr.rxo'}[sec] if (sec, b) not in ((3, 23), (3, 27)) else 'r.......rrrrnnxx', 118)
+        if sec in (1, 4): stab += [(b*BAR+6*k, near(n, lo), 9, 94) for k in (0, 3, 6, 8, 11, 14)[:6 if sec == 4 else 3] for n, lo in ((th, 53), (f, 57))]; low += fig(b, near(r, 41), 'r..r..r.r..r..r.', 86)
+        elif sec == 2: low += fig(b, near(r, 41), 'rrrrrrrrrrrrrrnn', 80); choir += [(b*BAR, near(f, 57), BAR-2, 92), (b*BAR, near(th, 53), BAR-2, 86)]
+        else: choir += [(b*BAR, near(th, 53), BAR-2, 74), (b*BAR, near(f, 57), BAR-2, 70)]; harp += [(b*BAR+12*k, near((r, f, th, f)[k % 4], (55, 62, 67, 62)[k % 4]), 11, 70 if k % 4 == 0 else 56) for k in range(8 if b not in (23, 27) else 4)]
+    run = ['K.hKS.hKK.hKS.hs', 'K.hKS.hKKKhKS.SS']; drums = [(2*BAR, 49, 48, 124)]+kit(['K.....K.S...S.S.', 'K.S.K.S.KKSSLMTT'], 2)
+    for a, n in ((4, 8), (12, 8), (28, 12)): drums += [(a*BAR, 49, 48, 124)]+kit([run[k % 2] if k % 8 != 7 and k != n-1 else 'KKSSLLLLMMMMTTSS' for k in range(n)], a)
+    drums += kit(['K.....h.....K...', 'K.....h...h.K...', 'K.....h.....K...', 'K.......KKSSLMTT', 'K.....h.....K...', 'K.....h...h.K...', 'K...K...K...K...', 'K.......SSSSLMTT'], 20)
+    voice = lead+a1+bite+cut+a2+end
+    for q in ((PULSE, 80, 60, voice), (STRINGS, 112, 50, up(lead+a1+cut+a2+end, -12, -4)), (BRASS, 124, 70, B+horns), (OBOE, 112, 72, was+nearly), (BELL, 70, 84, up(was+nearly, 12, -22)), (BASS, 112, 64, bass), (STRINGS, 74, 82, stab+low), (CHOIR, 92, 60, choir), (HARP, 74, 92, harp), (DRUMS, 92, 64, drums)): s.part(*q)
+    s.tune = a1+B+nearly+a2; return s
 
 
 def long_dark_road(slot=31):
     """The Long Dark Road: walking Nereth. E minor at a march, with a tune made to be remembered: up a step, up to the fifth, and home the long way. The middle looks at the moon, then the road goes on.
     Replaced Under the Pale Moon, which only drifted."""
     H = ('Em D  Em D C B Em C Am B  Em G D Em C D Am Em  C Cm G Em F Dm Am B  Am Em F C Dm Am B B  Em D C B Em C Am B').split()
-    s = Song('The Long Dark Road', 116, len(H), slot); s.chords, s.loop = H, 2
+    s = Song('The Long Dark Road', 120, len(H), slot); s.chords, s.loop = H, 2
     A = 'E5:3 F#5:1 G5:2 B5:2 | A5:3 G5:1 F#5:2 D5:2 | E5:3 D5:1 C5:2 G5:2 | F#5:6 r:2 | E5:3 F#5:1 G5:2 B5:2 | C6:3 B5:1 A5:2 G5:2 | A5:2 B5:2 C6:3 A5:1 | B5:6 r:2'
     a1 = line(A, 2, 110, .96); a3 = line(A, 34, 116, .96)
     a2 = line('B5:3 A5:1 G5:2 E5:2 | D6:3 C6:1 B5:2 G5:2 | A5:3 B5:1 A5:2 F#5:2 | G5:6 r:2 | E5:2 G5:2 C6:3 B5:1 | A5:3 F#5:1 D5:4 | C6:2 B5:2 A5:2 C5:2 | E5:6 r:2', 10, 112, .96)
@@ -139,7 +147,7 @@ def long_dark_road(slot=31):
         r, th, f = triad(c); R = near(r, 38); sec = 0 if b < 2 else 1 if b < 10 else 2 if b < 18 else 3 if b < 26 else 4 if b < 34 else 5
         lo = near(r, 28)
         bass += [(b*BAR, lo, 44, 96), (b*BAR+48, near(f, 28), 40, 84)] if sec == 3 else fig(b, lo, 'r.ro.rfo' if b % 2 else 'r.ro.rof', 108, .8)
-        pad += [(b*BAR, near(th, 53), BAR-3, 66), (b*BAR, near(f, 57), BAR-3, 60)] if sec in (3, 4) else [(b*BAR+12*k, near(n, lw), 9, 70 if k in (0, 6) else 58) for k in (0, 3, 6) for n, lw in ((th, 53), (f, 57))]
+        pad += [] if sec in (3, 5) else [(b*BAR, near(th, 53), BAR-3, 66), (b*BAR, near(f, 57), BAR-3, 60)] if sec == 4 else [(b*BAR+12*k, near(n, lw), 9, 70 if k in (0, 6) else 58) for k in (0, 3, 6) for n, lw in ((th, 53), (f, 57))]
         ar = [near(r, 60)]; ar += [near(th, ar[0]+1), near(f, ar[0]+1), ar[0]+12, near(th, ar[0]+13)]
         if sec in (0, 2, 3, 5): harp += [(b*BAR+12*k, ar[o], 11, 72 if k % 4 == 0 else 56) for k, o in enumerate((0, 1, 2, 3, 4, 3, 2, 1))]
         if sec != 3: timp += [(b*BAR, R, 20, 96), (b*BAR+36, R, 8, 62), (b*BAR+48, near(f, 38), 18, 78)]
@@ -148,7 +156,11 @@ def long_dark_road(slot=31):
     for a in (2, 10, 26, 34): drums += [(a*BAR, 49, 48, 74)]+soft(kit([m[k % 2] if k != 7 else 'K.S.S.ssSSSSSSSS' for k in range(8)], a))
     drums += soft(kit(['K.......h.......']*7+['K...S...SSSSSSSS'], 18))
     tune = a1+a2+a3; lead = tune+sky
-    for q in ((STRINGS, 116, 58, lead), (FLUTE, 100, 70, moon+[(a, k, l, v-24) for a, k, l, v in a2+a3]), (BRASS, 104, 74, horn+up(a3, -12, -18)), (OBOE, 66, 40, answer), (BASS, 100, 64, bass), (STRINGS, 66, 80, pad), (HARP, 66, 90, harp), (TIMPANI, 84, 56, timp), (BELL, 56, 92, bell), (DRUMS, 74, 64, drums)): s.part(*q)
+    # the last time round the tune is not alone: horns under it in thirds and sixths, the choir behind, and a run of the flute into each long note
+    under = line('G4:3 A4:1 B4:2 G4:2 | F#4:3 E4:1 D4:2 A4:2 | G4:3 G4:1 E4:2 E4:2 | D#4:6 r:2 | G4:3 A4:1 B4:2 G4:2 | E4:3 G4:1 E4:2 E4:2 | E4:2 G4:2 A4:3 E4:1 | D#4:6 r:2', 34, 104, .96)
+    runs = [(a+72+6*k, pitch(n), 6, 70+3*k) for a, ns in ((5*BAR, 'F#5 G5 A5 B5'), (9*BAR, 'B5 C6 D6 D#6'), (37*BAR, 'F#5 A5 B5 D#6')) for k, n in enumerate(ns.split())]
+    choir = [(b*BAR, near(triad(H[b])[v], 55+4*i), BAR-2, 62+(12 if b >= 34 else 0)-4*i) for b in [*range(18, 26), *range(34, 42)] for i, v in enumerate((1, 2))]
+    for q in ((STRINGS, 116, 58, lead), (FLUTE, 100, 70, moon+runs+[(a, k, l, v-24) for a, k, l, v in a2+a3]), (BRASS, 104, 74, horn+under), (OBOE, 66, 40, answer), (BASS, 100, 64, bass), (STRINGS, 66, 80, pad), (HARP, 66, 90, harp+[(a, k-12, l, v) for a, k, l, v in bell]), (TIMPANI, 84, 56, timp), (CHOIR, 84, 92, choir), (DRUMS, 74, 64, drums)): s.part(*q)
     s.tune = tune+moon+horn; return s
 
 
