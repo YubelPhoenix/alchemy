@@ -115,10 +115,15 @@ def paint(a,o,k,hair,hand,face,L):
 def pose(k):
     dark=dict(blade=[(0,0,0),(8,8,8),(24,24,24),(136,136,140)],gold2=[(24,24,28),(72,72,80),(136,136,148),(216,216,224)],leather=[(24,0,0),(72,0,0),(136,8,8),(184,24,24)])   # "having a dark sword would look cool on her": black steel with a pale edge, a red grip
     old={n:VV.R[n] for n in dark}; VV.R.update(dark); s=SW.sword(*F[k][4]); VV.R.update(old); b=body(k)
-    hands=np.zeros_like(b)
-    for x0,y0,x1,y1 in F[k][5]: hands[y0:y1+1,x0:x1+1]=b[y0:y1+1,x0:x1+1]
-    hands[~np.isin(hands,(131,132,88,89,9,167,174,210,124,82))]=0         # her fingers alone lie over the grip
-    return HD.tidy(stack(s,b) if k%2 and k!=9 else stack(b,s,hands),4)
+    # "black gloves. the dark knight look": Menardi's own hands, finger for finger, in black leather with a dull shine, shut over the grip and edged in black against her coat
+    h_=np.zeros((64,64),bool)
+    for x0,y0,x1,y1 in F[k][5]: h_[y0:y1+1,x0:x1+1]=True
+    h_&=np.isin(b,(180,138,95,52)); g=np.zeros_like(b)
+    for y,x in zip(*np.nonzero(h_)): g[y,x]={180:222,138:220,95:13,52:217}[int(b[y,x])]
+    o=stack(s,b) if k%2 and k!=9 else stack(b,s); edge=np.zeros((64,64),bool)
+    for j_,i_ in ((0,1),(0,-1),(1,0),(-1,0)): edge|=np.roll(h_,(j_,i_),(0,1))
+    edge&=~h_&(b>0)&~np.isin(o,(12,18,31))&(s==0); o[edge]=1; o[h_]=g[h_]
+    return HD.tidy(o,4)
 NAMES={0:'standing',6:'wind-up',8:'attack',10:'step',12:'cast',16:'hurt'}
 def sheet(name,ks=(0,6,8,10,12,16)):
     z=6; f_=ImageFont.load_default(26); o=Image.new('RGB',(len(ks)*390,860),(70,62,96)); d=ImageDraw.Draw(o)
