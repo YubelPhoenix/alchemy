@@ -16,7 +16,9 @@ def test_each_has_art_a_name_and_a_share():
 
 def test_none_of_them_is_back_to_front():
     """from the front an enemy strikes to the right, from behind to the left: that is where the weapon reaches"""
-    for n in ('leda', 'azuki', 'rhea'):
+    a = np.array(Image.open(SRC/'graphics/monster/azuki.png')); blade = lambda k: np.nonzero(np.isin(a[k*64+40:k*64+60], (40, 88, 89, 131)))[1].mean()
+    assert blade(8) > 40 and blade(9) < 24                                 # Azuki trails a leg behind her: her red blade tells
+    for n in ('leda', 'rhea'):
         a = np.array(Image.open(SRC/f'graphics/monster/{n}.png'))
         def reach(k):
             f = a[k*64:k*64+64] > 0; low = f[42:58]; feet = np.nonzero(f[56:].any(0))[0]; x = np.nonzero(low.any(0))[0]; mid = (feet[0]+feet[-1])/2; return x[-1]-mid, mid-x[0]
