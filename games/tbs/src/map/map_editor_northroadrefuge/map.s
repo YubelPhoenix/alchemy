@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_EditorNorthroadRefuge
 Field_EditorNorthroadRefuge:
-	map_header 0, 0, 40, 32, 3, 1, 2, 0, 2, 2, 0, 0
+	map_header 0, 0, 40, 28, 3, 1, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 40, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 32, 16, 16, 0, 0, 255, 255
+	map_layer 0, 28, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorNorthroadRefuge, .LField_EditorNorthroadRefuge_METATILES
 	map_offset Field_EditorNorthroadRefuge, .LField_EditorNorthroadRefuge_SHAPES
 	map_offset Field_EditorNorthroadRefuge, .LField_EditorNorthroadRefuge_GRID

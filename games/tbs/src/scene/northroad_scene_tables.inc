@@ -48,7 +48,7 @@ static struct Trigger sNorthroadWaystationTriggers[] = {
 
 /* NorthroadRefuge */
 static struct SceneEntrance sNorthroadRefugeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 152, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 176, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadRefugeExits[] = {
@@ -69,7 +69,7 @@ static struct Trigger sNorthroadRefugeTriggers[] = {
 
 /* NorthroadStorehouse */
 static struct SceneEntrance sNorthroadStorehouseEntrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 144, 0, 280, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadStorehouseExits[] = {
@@ -78,7 +78,7 @@ SCENE_EXIT(1, NorthroadWaystation, 3),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadStorehouseActors[] = {
-    { SPRITE_NERETH_CLERK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Quartermaster */
+    { SPRITE_NERETH_CLERK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(184), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Quartermaster */
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadStorehouseTriggers[] = {
@@ -90,7 +90,7 @@ static struct Trigger sNorthroadStorehouseTriggers[] = {
 
 /* NorthroadHome */
 static struct SceneEntrance sNorthroadHomeEntrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 160, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadHomeExits[] = {
@@ -99,7 +99,7 @@ SCENE_EXIT(1, NorthroadWaystation, 4),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadHomeActors[] = {
-    { SPRITE_NERETH_GRANDFATHER, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(168), PIXELS(0), PIXELS(168), FACING_WEST, TALK_FACING_PARTY, 0 }, /* Woodkeeper */
+    { SPRITE_NERETH_GRANDFATHER, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(168), PIXELS(0), PIXELS(152), FACING_WEST, TALK_FACING_PARTY, 0 }, /* Woodkeeper */
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadHomeTriggers[] = {

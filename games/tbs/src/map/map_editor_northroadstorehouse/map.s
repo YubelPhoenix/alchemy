@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_EditorNorthroadStorehouse
 Field_EditorNorthroadStorehouse:
-	map_header 0, 0, 36, 28, 3, 1, 2, 0, 2, 2, 0, 0
+	map_header 0, 0, 40, 40, 3, 1, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 36, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 28, 16, 16, 0, 0, 255, 255
+	map_layer 40, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 40, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorNorthroadStorehouse, .LField_EditorNorthroadStorehouse_METATILES
 	map_offset Field_EditorNorthroadStorehouse, .LField_EditorNorthroadStorehouse_SHAPES
 	map_offset Field_EditorNorthroadStorehouse, .LField_EditorNorthroadStorehouse_GRID

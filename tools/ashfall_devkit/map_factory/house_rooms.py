@@ -117,8 +117,8 @@ def finish(s, size=(20, 16)):
 def write(s, folder, colour):
     from PIL import Image
     base = ROOT/'games/tbs/src/map'/(folder if '/' in folder else 'map_editor_'+folder); m = (base/'map.s').read_text(); W, H = s.W, s.H
-    m = re.sub(r'map_header [^\n]+', f'map_header 0, 0, {W*2}, {H*2}, 3, 2, 1, 0, 2, 2, 0, 0', m)
-    m = re.sub(r'(\tmap_layer [^\n]+\n)+', ''.join(f'\tmap_layer {a}, {b}, 16, 16, 0, 0, 255, 255\n' for a, b in ((0, 0), (0, H*2), (W*2, 0))), m); (base/'map.s').write_text(m)
+    m = re.sub(r'map_header [^\n]+', f'map_header 0, 0, {W*2}, {H*2}, 3, {"2, 1" if s.D.things == 1 else "1, 2"}, 0, 2, 2, 0, 0', m)
+    m = re.sub(r'(\tmap_layer [^\n]+\n)+', ''.join(f'\tmap_layer {a}, {b}, 16, 16, 0, 0, 255, 255\n' for a, b in ((0, 0),)+(((0, H*2), (W*2, 0)) if s.D.things == 1 else ((W*2, 0), (0, H*2)))), m); (base/'map.s').write_text(m)
     (base/'metatiles.tsv').write_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16\n'+''.join('\t'.join('0x%x' % v for v in q)+'\n' for q in s.mt))
     head = (base/'shapes.tsv').read_text().splitlines()[0]; (base/'shapes.tsv').write_text(head+'\n'+''.join('\t'.join(map(str, q))+'\n' for q in s.shapes))
     (base/'map.txt').write_text('grid:128x128\tat:0,0\tfill:0:ff:0\n'+''.join(' '.join('%x:%x:%x' % s.grid[x, z] if (x, z) in s.grid else '0:ff:0' for x in range(W*2))+'\n' for z in range(H*2)))
