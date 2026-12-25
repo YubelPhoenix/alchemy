@@ -585,3 +585,12 @@ Rhea: sent to empty towns that can't pay. She leaves one person alive in each, t
 In the fight: when Azuki falls and asks for help, Rhea finishes her, because she is in the way. Leda, who had killed innocents on Azuki's word, is told so, and decides they must have been guilty of something.
 Lines shown him with it, and approved. Azuki: "Run if you want. I'll count to twenty." "They gave me the good blanket. I felt a little bad." "No, I didn't." Rhea: "My mother was in there. I heard her." "The girl from the last town. Did she make it here?" "Good. Then you know."
 Leda: "You knew?" Rhea: "You didn't ask."
+
+**The guard's roles in Nereth: DRAFT, not yet approved** (the author, 25 December: "now they need roles in nereth"). People below know what each of them does long before they hear Vaelen's name; nobody says it before Namaris.
+- **Leda, the captain.** Decides who is loyal. Her notices hang on doors, with the sun and the line under it: a name, and "found guilty". It was she who had the drains of the Drowned Reach locked. When Maelis's card is taken she gets
+  Maelis's work as well. Seat: the Cathedral of the Unsetting Flame, in Namaris.
+- **Azuki, the finder.** Goes ahead of the others as somebody in trouble, and learns who helps strangers. Met in Zealandia: Shoal-Market hides her with a family. After the Lockworks their house is empty and the table still laid; a notice of
+  Leda's is on the door. Met as herself only in Namaris.
+- **Rhea, the last to come.** Empties the towns that can't pay. In Namaris the party comes to one she has been to. The child she sent on has reached Duskwatch and will not say a word until somebody asks the right thing.
+- **Order of the fights (changed: three guards, not four).** Namaris: Azuki and Rhea; Azuki falls, asks for help, Rhea finishes her and walks away. The last dungeon: Rhea, with Leda; there Leda learns that the names were made up. The last
+  battle: Leda alone beside Vaelen.
