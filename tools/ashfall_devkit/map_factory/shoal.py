@@ -165,7 +165,7 @@ def grow(k, low, high):
             out.append(q); taken[q[3], q[2]:q[2] - (-q[1].shape[1] // 16)] = True
     set_out({'open': grass & (Z > 0)}, 23, (('shrub', 12), ('shrub_b', 8), ('grass', 34), ('grass_b', 22), ('flowers', 14), ('stone', 3))); set_out({'shore': wet}, 9, (('reeds', 14), ('reeds_low', 10))); set_out({'open': beach}, 41, (('stone', 16), ('stones', 9), ('grass', 9), ('grass_b', 6)))
     set_out({'water': pool}, 3, (('weed', 3),)); set_out({'water': sea}, 8, (('rock', 22), ('rock_b', 22), ('weed', 8))); put = lambda to, q: over(to, q[1], q[2] * 16 + (-(-q[1].shape[1] // 16) * 16 - q[1].shape[1]) // 2 // 8 * 8, q[3] * 16 + 16 - q[1].shape[0])
-    stands = lambda q: q[0].startswith(('stone', 'rock', 'shrub'))
+    stands = lambda q: q[0].startswith(('stone', 'rock'))      # the shrubs look like tufts of grass: they are walked through
     for q in sorted(out, key=lambda q: q[3]):
         if stands(q): put(high, q)
     return [(put, q) for q in out if not stands(q)]

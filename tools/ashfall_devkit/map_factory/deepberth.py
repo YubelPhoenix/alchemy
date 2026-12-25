@@ -85,7 +85,7 @@ def stone(h, l, s):
 
 
 def crate(h, l, s):
-    return (.3, l * .42, .12) if .19 < h < .47 else (.08, l * .55, min(s, .6) * .45)
+    return (.075, l * .44, .24) if .19 < h < .47 else (.08, l * .55, min(s, .6) * .45)      # the green ones were taken for holes in the dock
 
 
 TEXTURE = {'grass': (160, (21, 9), .40, .285, .21), 'path': (91, (33, 35), .10, .36, .16), 'sand': (91, (33, 35), .12, .42, .2), 'river': (160, (18, 14), .72, .40, .32), 'rock': (237, (9, 31), .70, .2, .22), 'fall': (148, (23, 13), .72, .46, .34)}
@@ -172,11 +172,16 @@ HOME, SHOP, INN, LONG = (160, (23, 24, 28, 30), house), (160, (9, 30, 15, 36), h
 STALL, BOAT, POST, POST2 = (126, (11, 43, 16, 47), timber), (126, (2, 42, 7, 51), timber), (126, (22, 41, 23, 44), timber), (126, (23, 42, 24, 44), timber)
 TREE, BUSH, STONE = (160, (3, 8, 6, 12), tree), (160, (18, 26, 20, 28), tree), (160, (15, 1, 16, 2), stone)
 CRATES, CRATE, CRATE2 = (91, (7, 20, 9, 22), crate), (91, (10, 17, 11, 18), crate), (91, (11, 18, 12, 19), crate)
+BARREL, WOODPILE = (50, (16, 30, 17, 31)), (50, (15, 28, 16, 29))
 HOUSES = ((INN, 18, 6), (SHOP, 34, 7), (HOME, 21, 18), (HOME, 28, 18), (SHOP, 35, 18), (LONG, 20, 29), (HOME, 47, 5))
 TREES = ((46, 1), (49, 0), (52, 2), (48, 29), (55, 38), (56, 35), (57, 41), (23, 46), (25, 44), (35, 45), (38, 47), (53, 6), (59, 5), (46, 32))
 LAMPS = ((22, 24), (33, 26), (29, 35), (12, 20), (19, 13), (44, 24), (50, 14), (48, 19), (47, 28), (32, 45))
 THINGS = ((STALL, 32, 28), (POST, 28, 9), (POST2, 29, 10), (POST2, 25, 39), (POST, 15, 40), (POST2, 16, 41), (POST2, 39, 36), (POST, 33, 37), (POST2, 12, 17), (POST, 19, 21), (POST, 28, 38),
-          (CRATES, 40, 13), (CRATE, 33, 14), (CRATE2, 27, 26), (CRATES, 23, 25), (CRATE, 37, 34), (CRATE, 17, 21), (CRATE2, 17, 22), (CRATE, 13, 37), (CRATE, 54, 39), (CRATES, 36, 32))
+          (CRATE, 40, 13), (CRATE, 41, 13), (CRATE, 40, 14), (CRATE, 41, 14), (CRATE, 33, 14), (CRATE, 27, 26), (CRATE, 23, 25), (CRATE, 24, 25), (CRATE, 23, 26), (CRATE, 24, 26), (CRATE, 37, 34), (CRATE, 17, 21), (CRATE, 17, 22), (CRATE, 13, 37), (CRATE, 54, 39), (CRATE, 36, 32), (CRATE, 37, 32), (CRATE, 36, 33), (CRATE, 37, 33),
+          # a harbour at work (25 December 2026: the quays were bare): what is unloaded from the ship, what waits by each door, never in the way through
+          (BARREL, 12, 28), (BARREL, 12, 29), (BARREL, 13, 28), (CRATE, 12, 32), (CRATE, 12, 33), (CRATE, 13, 33), (WOODPILE, 12, 30), (BARREL, 17, 28), (BARREL, 17, 27), (CRATE, 16, 28), (CRATE, 17, 33), (BARREL, 17, 34), (WOODPILE, 16, 21), (BARREL, 14, 20), (CRATE, 13, 20),
+          (BARREL, 15, 37), (CRATE, 14, 37), (BARREL, 32, 12), (BARREL, 21, 13), (WOODPILE, 34, 15), (BARREL, 35, 15), (CRATE, 33, 15), (BARREL, 25, 26), (CRATE, 38, 26), (BARREL, 39, 26), (BARREL, 40, 26), (BARREL, 32, 32), (BARREL, 32, 34), 
+          (BARREL, 47, 9), (WOODPILE, 51, 9), (CRATE, 51, 10), (POST, 20, 38), (POST2, 34, 40), (POST, 21, 40), (POST2, 15, 9))
 BOATS = ((38, 29), (12, 3))
 
 
@@ -187,6 +192,8 @@ def lone(a):
 
 def thing(t):
     """a piece cleaned of what it stood among, in this land's colours"""
+    if t in (BARREL, WOODPILE):
+        return lone(recolour(art(*t), lambda h, l, s: None if .17 < h < .45 and s > .4 else (.62, l * .5, .2) if .5 < h < .7 else (.075, l * .55, .22)))
     raw = art(*t[:2]); z, x = np.mgrid[:raw.shape[0], :raw.shape[1]]
     if t[2] is house:
         river = {tuple(c) for c in art(160, (18, 14, 19, 15), (0,))[..., :3].reshape(-1, 3)}; wet = np.array([tuple(c) in river for c in raw[..., :3].reshape(-1, 3)]).reshape(z.shape); raw[wet & (z < 44)] = 0
@@ -200,7 +207,9 @@ def thing(t):
     a = lone(recolour(raw, t[2]))
     if t is STALL:
         a[binary_fill_holes(a[..., 3] > 0) & (a[..., 3] == 0)] = (32, 24, 40, 255)
+        if RED: a[:42] = recolour(a[:42], lambda h, l, s: (.975, .05 + l * .72, .30) if l > .14 else (h, l, s))      # an old red sail: brown on brown planks was lost
     return a
+RED = __name__ == '__main__'                                           # shoal.py dyes its own
 
 
 GLOW = np.zeros((H * 16, W * 16), bool)                              # its rings must stay round: these tiles are never given up for others
@@ -234,7 +243,30 @@ def compose():
             q = np.s_[z * 16 + y * 8:z * 16 + y * 8 + 8, x * 16 + u * 8:x * 16 + u * 8 + 8]
             if (k[q] == HOLE).all() and low[q][..., :3].any():
                 high[q] = low[q]; low[q] = (0, 0, 0, 255)
-    return k, low, high, deck
+    return k, low, high, deck, grow(k, low, high, deck)
+
+
+PEOPLE = ((54, 14), (35, 25), (34, 34), (16, 30), (29, 26), (43, 26), (36, 26), (52, 17), (30, 47), (52, 16))
+LANE = ((45, 25), (45, 30), (47, 35), (51, 38), (54, 40))             # the way round to the crate stays open
+def grow(k, low, high, deck):
+    """Undergrowth on the island and by the road in, stones on the beach, rocks and weed along the shore. As shoal.py's: what stands is drawn now, what is soft is given back."""
+    import flora
+    cell = lambda m: m.reshape(H, 16, W, 16).mean((1, 3)); share = lambda *v: cell(np.isin(k, v)); taken = cell(high[..., 3] > 0) > 0; taken |= share(PATH) > .2; taken |= np.asarray(deck[:H, :W]).astype(bool); taken[8:39, 3:12] = True
+    for x, z in PEOPLE + LAMPS + ((54, 39),): taken[max(0, z - 1):z + 2, max(0, x - 1):x + 2] = True
+    for (x0, z0), (x1, z1) in zip(LANE, LANE[1:]):
+        for t in np.linspace(0, 1, 24): x, z = round(x0 + t * (x1 - x0)), round(z0 + t * (z1 - z0)); taken[z - 1:z + 2, x - 1:x + 2] = True
+    for x, z in LADDERS: taken[z - 1:z + 4, x - 1:x + 2] = True
+    Z, X = np.mgrid[:H, :W]; grass = share(GRASS) > .97; beach = share(SAND) > .8; land = share(SEA) > .5; sea = (share(SEA) > .99) & (distance_transform_edt(land) < 4.) & (Z < H - 1) & (Z > 0); out = []
+    def set_out(where, seed, counts):
+        for q in flora.dress(where, taken, seed, counts, 'zealandia'):
+            if q[0].startswith(('stone', 'rock')) and any(p[0].startswith(('stone', 'rock')) and np.hypot(p[2] - q[2], p[3] - q[3]) < 3 for p in out): continue
+            out.append(q); taken[q[3], q[2]:q[2] - (-q[1].shape[1] // 16)] = True
+    set_out({'open': grass}, 23, (('shrub', 14), ('shrub_b', 10), ('grass', 44), ('grass_b', 30), ('flowers', 16), ('stone', 4))); set_out({'open': beach}, 41, (('stone', 8), ('stones', 8), ('grass', 8), ('grass_b', 6)))
+    set_out({'water': sea}, 8, (('rock', 16), ('rock_b', 16), ('weed', 12))); put = lambda to, q: over(to, q[1], q[2] * 16 + (-(-q[1].shape[1] // 16) * 16 - q[1].shape[1]) // 2 // 8 * 8, q[3] * 16 + 16 - q[1].shape[0])
+    stands = lambda q: q[0].startswith(('stone', 'rock'))      # the shrubs look like tufts of grass: they are walked through
+    for q in sorted(out, key=lambda q: q[3]):
+        if stands(q): put(high, q)
+    return [(put, q) for q in out if not stands(q)]
 
 
 # ---------------------------------------------------------------- where the party can walk
@@ -390,7 +422,10 @@ def overlay(im, ev, name, z=2):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); args = ap.parse_args()
-    k, low, high, deck = compose(); ev = walkable(k, high, deck); sink(low, high, ev); t = lambda a: a.reshape(H * 2, 8, W * 2, 8, -1).swapaxes(1, 2).reshape(H * W * 4, 8, 8, -1); q = low.copy(); q[q[..., 3] == 0] = 0
+    k, low, high, deck, soft = compose(); ev = walkable(k, high, deck)
+    for put, q in soft: put(low, q)
+    bad = [p for p in PEOPLE if ev[p[1], p[0]] == 255]; assert not bad, ('nobody can stand at', bad)
+    sink(low, high, ev); t = lambda a: a.reshape(H * 2, 8, W * 2, 8, -1).swapaxes(1, 2).reshape(H * W * 4, 8, 8, -1); q = low.copy(); q[q[..., 3] == 0] = 0
     low = fewer(low, keep={v.tobytes() for v, g in zip(t(q), t(GLOW)) if g.any() and not g.all() or g.any()})
     c = Canvas(W, H); c.event = ev; c.shape[39][54] = (0, 16, 0, 0); c.tiles = tiles(low, high)
     if args.png:
