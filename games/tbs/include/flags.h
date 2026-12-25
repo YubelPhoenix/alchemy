@@ -4091,3 +4091,5 @@
 /// Veyra at Deep Berth: in the fight with the king's soldiers; they are beaten, and she has said whom she is looking for.
 #define FLAG_BERTH_VEYRA_PENDING 0xd08
 #define FLAG_BERTH_VEYRA_MET 0xd09
+/// The Wraith at the stone in Mournhollow, after the Rift: Ivan has spoken to her.
+#define FLAG_MOURN_WRAITH_MET 0xd0a

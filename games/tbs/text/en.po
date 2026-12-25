@@ -80021,3 +80021,61 @@ msgstr ""
 "She was.{page_break}"
 "I want to hear why she did\n"
 "it.{end_wait}"
+
+msgctxt "MsgMournIvanAlive"
+msgid "15624"
+msgstr "You're alive.{end_wait}"
+
+msgctxt "MsgMournWraithToo"
+msgid "15625"
+msgstr "I thought I was dead, too.{end_wait}"
+
+msgctxt "MsgMournIvanHurt"
+msgid "15626"
+msgstr "Are you hurt?{end_wait}"
+
+msgctxt "MsgMournWraithDont"
+msgid "15627"
+msgstr ""
+"Don't ask me that. Not\n"
+"you.{end_wait}"
+
+msgctxt "MsgMournIsaacGo"
+msgid "15628"
+msgstr ""
+"Do you have anywhere to\n"
+"go?{end_wait}"
+
+msgctxt "MsgMournWraithNo"
+msgid "15629"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgMournMiaCome"
+msgid "15630"
+msgstr "You could come with us.{end_wait}"
+
+msgctxt "MsgMournWraithHim"
+msgid "15631"
+msgstr "With him? No.{end_wait}"
+
+msgctxt "MsgMournIvanDaughter"
+msgid "15632"
+msgstr ""
+"I know you're my daughter.\n"
+"What did I do to you?{end_wait}"
+
+msgctxt "MsgMournWraithTalk"
+msgid "15633"
+msgstr ""
+"I don't want to talk about\n"
+"it.{end_wait}"
+
+msgctxt "MsgMournGaretTalked"
+msgid "15634"
+msgstr ""
+"At least she talked to us\n"
+"this time.{end_wait}"
+
+msgctxt "MsgMournIvanHands"
+msgid "15635"
+msgstr "Her hands were shaking.{end_wait}"

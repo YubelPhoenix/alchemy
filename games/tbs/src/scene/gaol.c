@@ -890,7 +890,15 @@ static void MournhollowLoadingPoint(void) {
    MsgWeyardMournhollowLoadingRead : MsgWeyardMournhollowLoadingHint,1);
  Event_End();
 }
-static const struct Trigger MournhollowTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowMemorial)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowLoadingPoint)},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGER_EXIT,6,CONDITION_ALWAYS,6},{TRIGGERS_END}};
+/* Nobody lives here. After the Rift the Wraith stands before the stone, once (story_mournhollow.inc). */
+static const struct ActorTemplate MournhollowActors[]={
+ {SPRITE_WRAITH_UNHOODED,FLAG_MOURN_WRAITH_MET,MOVEMENT_TYPE_STAND,PIXELS(368),0,PIXELS(380),FACING_NORTH,TALK_FACING_KEEP,0},
+ {ACTOR_GARET,FLAG_MOURN_WRAITH_MET,MOVEMENT_TYPE_STAND,0,0,0,FACING_NORTH,TALK_FACING_KEEP,0},
+ {ACTOR_IVAN,FLAG_MOURN_WRAITH_MET,MOVEMENT_TYPE_STAND,0,0,0,FACING_NORTH,TALK_FACING_KEEP,0},
+ {ACTOR_MIA,FLAG_MOURN_WRAITH_MET,MOVEMENT_TYPE_STAND,0,0,0,FACING_NORTH,TALK_FACING_KEEP,0},
+ {SCENE_TABLE_END}};
+static void MournhollowWraith(void) { STORY_CALL(Mourn_TalkToWraith,(void))() STORY_CALL_END; }
+static const struct Trigger MournhollowTriggers[]={{TRIGGER_TALK,ACTOR_MOURN_WRAITH,CONDITION_ALWAYS,EVENT(MournhollowWraith)},{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowMemorial)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowLoadingPoint)},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGER_EXIT,6,CONDITION_ALWAYS,6},{TRIGGERS_END}};
 
 /* Diagnostic settlement pairs: no public world-map route until all other
  * residences have reciprocal doors and collision acceptance. */
@@ -1255,7 +1263,7 @@ static struct GaolScene sGaolScenes[] = { /* not const: agbcc breaks folding its
     GAOL_SCENE(VeilrestProvisioner, veilrestProvisionerEntrances, veilrestProvisionerExits, veilrestProvisionerActors, veilrestProvisionerTriggers),
     GAOL_SCENE(Veilrest, veilrestEntrances, veilrestExits, veilrestActors, veilrestTriggers),
     GAOL_SCENE(VeilrestInfirmary, veilrestInfirmaryEntrances, veilrestInfirmaryExits, veilrestInfirmaryActors, veilrestInfirmaryTriggers),
-    GAOL_SCENE(Mournhollow, MournhollowEntrances, MournhollowExits, noActors, MournhollowTriggers),
+    GAOL_SCENE(Mournhollow, MournhollowEntrances, MournhollowExits, MournhollowActors, MournhollowTriggers),
     GAOL_SCENE(MournhollowRecords, MournhollowRecordsEntrances, MournhollowRecordsExits, noActors, MournhollowRecordsTriggers),
     GAOL_SCENE(MournhollowCottage, MournhollowCottageEntrances, MournhollowCottageExits, noActors, MournhollowCottageTriggers),
     GAOL_SCENE(MournhollowHome, MournhollowHomeEntrances, MournhollowHomeExits, noActors, MournhollowHomeTriggers),
@@ -1301,7 +1309,7 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_EAST_SHORTCUT))GaolService_OpenEastShortcut();
  if(GAOL_IS(AqueductGallery)||GAOL_IS(AqueductRegulator))Aqueduct_Arrive();
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
- if(GAOL_IS(Mournhollow)) Gaol_SettleKeptPosition(PIXELS(360),PIXELS(648));
+ if(GAOL_IS(Mournhollow)) { Gaol_SettleKeptPosition(PIXELS(360),PIXELS(648)); STORY_CALL(Mourn_Enter,(void))() STORY_CALL_END; }
  if(GAOL_IS(ForsakenParish)) Gaol_SettleKeptPosition(PIXELS(216),PIXELS(584));
  if(GAOL_IS(ForsakenParish)&&gSaveBlock.entrance==2) STORY_CALL(Parish_OnArrival,(void))() STORY_CALL_END;
  if(GAOL_IS(Veilrest)) Gaol_SettleKeptPosition(PIXELS(328),PIXELS(600));

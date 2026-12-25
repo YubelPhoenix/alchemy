@@ -131,4 +131,9 @@ void Way_TalkToTomas(void);
 void Way_ReadTomas(void);
 s32 Letters_Waiting(void);
 void Letters_Arrive(void);
+
+/* Mournhollow, after the Rift: the Wraith at the stone. The room lends the companions. */
+#define ACTOR_MOURN_WRAITH ACTOR_FIRST_PLACED
+void Mourn_Enter(void);
+void Mourn_TalkToWraith(void);
 #endif
