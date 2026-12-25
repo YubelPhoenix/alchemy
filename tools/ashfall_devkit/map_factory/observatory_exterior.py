@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Buried Observatory exterior, native Ankohl masonry on the ground by Suhalla Gate (observatory_land.py).
+"""RETIRED 25 December 2026: observatory_front.py draws this map now and takes the walls and tables it needs from here. Do not --install.
+
+Buried Observatory exterior, native Ankohl masonry on the ground by Suhalla Gate (observatory_land.py).
 Map Factory/Composite map-local export. Round214 refines Round187’s tower and buried forecourt. Round187 builds a full roofline after studying Tundaria Tower
 (scene Ov68fRoom1, map row 206, Field_Map199) for its monumental, angled
 buttresses and recessed portal. Retain the existing desert palette and exits.

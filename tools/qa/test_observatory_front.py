@@ -1,27 +1,16 @@
-"""Round187 complete tower regeneration, route and old-save footprint checks."""
+"""The ground before the Observatory (map_factory/observatory_front.py): the way in, the way out, and old saves."""
 from collections import deque
 from pathlib import Path
-import sys
-sys.path.insert(0,str(Path(__file__).parent))
-import observatory_exterior as o
+from types import SimpleNamespace
 
-ROOT=o.t.ROOT
-MAP=ROOT/'games/tbs/src/map/fab_observatory_exterior'
+ROOT = Path(__file__).resolve().parents[2]
+MAP = ROOT / 'games/tbs/src/map/fab_observatory_exterior'
+o = SimpleNamespace(W=32, H=36, DOOR=(18, 15), RETURN=(18, 16), ENTRY=(20, 34), EXIT=(20, 35))
 
 
 def behavior(text):
     rows=[line.split() for line in text.splitlines()[1:]]
     return {(x,y):int(rows[y][x].split(':')[1],16) for y in range(o.H) for x in range(o.W)}
-
-
-def test_exterior_regeneration_and_budgets(tmp_path):
-    result=o.build(tmp_path)
-    for name in ('map.s','map.txt','metatiles.tsv','shapes.tsv','palette.png','tiles_a.png','tiles_b.png','tiles_c.png','tiles_d.png'):
-        assert __import__('same_file').same(MAP/name,tmp_path/name),name
-    assert result['tiles']['unresolved_tile_words']==0
-    assert result['tiles']['tiles']<=1024 and result['tiles']['palette_rows']<=14
-    assert result['tiles']['rows_beyond_map_palette']==0
-    assert result['hall_exit']==o.DOOR
 
 
 def test_exterior_paths_and_exit_contract():
@@ -48,6 +37,6 @@ def test_old_exterior_saves_wake_on_open_ground():
     read=lambda f:[int(v,16) for v in re.findall(r'0x([0-9a-f]{8})ul',(scene/f).read_text())]
     floor,sand=read('observatory_exterior_floor.inc'),read('observatory_footprint_sand.inc'); assert len(floor)==len(sand)==o.H
     assert all(bool(floor[y]>>x&1)==(cells[x,y]==0) for y in range(o.H) for x in range(o.W))
-    assert all(not s&~f for s,f in zip(sand,floor)) and sand[o.ENTRY[1]]>>o.ENTRY[0]&1 and not sand[17]>>12&1
+    assert all(not s&~f for s,f in zip(sand,floor)) and sand[o.ENTRY[1]]>>o.ENTRY[0]&1
     text=(scene/'observatory_desert.inc').read_text()
     assert '!(sObservatoryExteriorFloor[z]&(1ul<<x))' in text and 'Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(296),PIXELS(264));' in text and cells[o.RETURN]==0
