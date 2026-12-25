@@ -641,6 +641,8 @@ The original finale stays as it is. Three short scenes round it, built with the 
 `???`'s doubt about Vale is answered by The Lost Age's own ending.
 **The author's own idea for the last scene (25 December 2026): "Vaelin and her guards appearing in Weyard".** It sets up The Lost Age. Details and lines still to be approved, and so is the stronger version of the scenes above (Vaelen's last offer; Garet's promise to Wren; the doubt about the Wise One outside Venus Lighthouse; Wren waiting by the gate with Veyra), shown to him the same day.
 
+**An Ashfall version of The Lost Age follows when this one is done (the author, 25 December 2026).** So Vaelen in Weyard is a thread to be picked up there, not a loose end. Nothing of it is begun before Ashfall is finished. My proposal for the scene, shown to him, his yes still to come: she breaks out before the court while the party climbs Venus Lighthouse (days go by below); four sets of footprints lead out of the shut gate; last of all, after Jenna and Felix, sunrise on a cliff, Vaelen with Achlys, Lethe and Nemesis, the lit lighthouse behind them. Achlys: "You said you'd bring us here." / Lethe: "Are there people?" / Vaelen: "More than you could count." / Nemesis: "What's that light?" / Vaelen: "I don't know. Find out who lit it." All three guards must then live through the last battle; Maelis stays with Veyra.
+
 To check before it is built: the last scene against The Lost Age's real opening (`games/tla`), and that Nereth's gear and Djinn do not break the password that carries a party over.
 
 ## No demo and no wide release until it holds up (the author, 25 December 2026)

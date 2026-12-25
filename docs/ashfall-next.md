@@ -11,3 +11,9 @@ The author stopped all building until the audit is finished.
 2. **Then** the Undertow Cisterns, the rest of the Drowned Reach, Namaris and the Obsidian Expanse, balance (the Wraith's battle in the Rift looked too hard), and a full playthrough.
 
 Tools: `ASHFALL_MGBA_HOST` must be built from today's `runner/headless/mgba_host.c` (it has a `light` command).
+
+Also open (25 December, evening):
+- The scan of the original's towns (`watchall.py`, early) covered 67 of about 185 places before its time ran out; the late pass never ran (`--out` must be a new folder's name). Run the rest in smaller lots.
+- Fights to tune: the Wraith in the Rift (row 166) and Heart in the Suhalla Desert (row 169). Tolbi's Kegare and Vale's Ash Jenna are meant to be brutal. `balance.py`'s "worst blow" is all of a boss's attacks in one round on one hero, not one hit.
+- The ending in `nereth-places-and-story.md` waits for the author's yes on the stronger version and on the last scene's lines.
+- No demo (the author, 25 December).
