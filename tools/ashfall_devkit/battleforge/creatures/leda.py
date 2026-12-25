@@ -84,10 +84,23 @@ def attack_end():
     """His picture is 82 dots wide and a frame is 64. Her sword arm comes in twelve dots, behind her cape, and seven go from the middle of the blade; its hilt and point are whole."""
     a=box(raw('attack_end')); h_,w_=a.shape[:2]; arm=P(33,21,38,14,42,18,82,30,82,43,46,43,30,29); s_=only(a,arm); b=wipe(a,arm); s_=np.concatenate([s_[:,:62],s_[:,69:],np.zeros((h_,7,4),'uint8')],1)
     o=np.zeros_like(a); o[:,:w_-12]=s_[:,12:]; m=b[...,3]>0; o[m]=b[m]; return box(o)
-POSES=[('front',lambda:frame(idle(),9)),('back',lambda:frame(back(),8)),('cast, front',lambda:frame(box(raw('block')),9)),('cast, back',lambda:frame(back(True),11)),('wind-up',lambda:frame(box(raw('windup')),6,63)),('dash',lambda:frame(box(raw('dash')),1)),('attack',lambda:frame(attack_end(),0)),('hurt',lambda:frame(box(raw('hurt')),12))]
+def windup_front():
+    """his standing pose with the arm and sword of his wind-up over her head"""
+    w,i=box(raw('windup')),idle(); C=np.zeros((80,96,4),'uint8'); body=wipe(i,P(23,16,30,8,40,0,43,0,43,6,28,23,24,25,21,24,21,20))
+    arm=only(w,P(0,0,48,0,48,14,40,14,40,10,36,9,35,14,24,14,0,8),P(39,12,48,12,48,33,40,33,40,14))
+    def lay(q,x,y):
+        h_,w_=q.shape[:2]; r_=C[y:y+h_,x:x+w_]; m=q[...,3]>0; r_[m]=q[m]
+    lay(body,24,10); lay(arm,24+15-34,0+1); return box(C)
+def hurt_back():
+    """his hurt pose from behind: her back as he drew it, thrown over in whole pieces, and the sword of the hurt pose fallen to her side"""
+    b=back(); h_,w_=b.shape[:2]; x=np.nonzero(b[-1,:,3])[0]; b=wipe(b,P(0,0,17,0,24,17,24,30,0,30)); C=np.zeros((h_+4,w_+40,4),'uint8')
+    for y in range(h_): d=6 if y<17 else 4 if y<26 else 2 if y<37 else 0; C[y+4 if y<0 else y,14+d:14+d+w_]=b[y]
+    sw=only(box(raw('hurt')),P(19,36,28,36,42,48,42,52,34,51,21,41))[:,::-1]; q=np.nonzero(sw[...,3]); y0,x0=q[0].min(),q[1].min(); sw=sw[y0:q[0].max()+1,x0:q[1].max()+1]
+    H,W=sw.shape[:2]; r_=C[24:24+H,18:18+W]; m=(sw[...,3]>0)&(r_[...,3]==0); r_[m]=sw[m]; return box(C)
+POSES=[('front',lambda:frame(idle(),9)),('back',lambda:frame(back(),8)),('cast, front',lambda:frame(box(raw('block')),9)),('cast, back',lambda:frame(back(True),11)),('wind-up, front',lambda:frame(windup_front(),0)),('wind-up, back',lambda:frame(box(raw('windup')),6,63)),('attack, front',lambda:frame(box(raw('dash')),1)),('attack, back',lambda:frame(attack_end(),0)),('hurt, front',lambda:frame(box(raw('hurt')),12)),('hurt, back',lambda:frame(hurt_back(),4))]
 def sheet(name):
-    z=5; f_=ImageFont.load_default(24); o=Image.new('RGB',(4*330,2*370),(70,62,96)); d=ImageDraw.Draw(o)
-    for k,(n,a) in enumerate(POSES): show(o,a(),k%4*330+4,k//4*370+40,z); d.text((k%4*330+110,k//4*370+6),n,fill='white',font=f_)
+    z=5; f_=ImageFont.load_default(24); o=Image.new('RGB',(5*330,2*370),(70,62,96)); d=ImageDraw.Draw(o)
+    for k,(n,a) in enumerate(POSES): show(o,a(),k//2*330+4,k%2*370+40,z); d.text((k//2*330+110,k%2*370+6),n,fill='white',font=f_)
     o.save(name)
 def idles(name):
     z=6; f_=ImageFont.load_default(24); o=Image.new('RGB',(3*390,2*424),(70,62,96)); d=ImageDraw.Draw(o)
