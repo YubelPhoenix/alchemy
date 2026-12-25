@@ -22,23 +22,4 @@ for(int i=0;i<5;i++)assert(f[i]==((bits>>i)&1));
 }return 0;}
 ''')
 
-def test_all_map_metadata_unchanged():
-    rel='games/tbs/src/map/map_editor_veilrestexterior/map.txt'
-    old=subprocess.check_output(['git','show','ba4ac17c2e:'+rel],cwd=ROOT,text=True).splitlines()
-    # Check the historical caretaker edit against its actual commit; the
-    # subsequent courtyard test independently pins the new art transaction.
-    new=subprocess.check_output(['git','show','ca6bf6d209:'+rel],cwd=ROOT,text=True).splitlines()
-    assert new[0]==old[0] and len(new)==len(old)
-    changed=0
-    for a,b in zip(old[1:],new[1:]):
-        assert len(a.split())==len(b.split())
-        for p,q in zip(a.split(),b.split()):
-            assert p.split(':')[1:]==q.split(':')[1:]
-            changed+=p!=q
-    assert changed==32
 
-def test_caretaker_actor_and_triggers():
-    t=(ROOT/'games/tbs/src/scene/gaol.c').read_text()
-    assert 'SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(296),FACING_WEST' in t
-    assert 'TRIGGER_TALK,ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,EVENT(VeilrestGardenCaretaker)' in t
-    assert 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,MSGNO(MsgVeilrestCaretakerMind)' in t

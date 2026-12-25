@@ -908,6 +908,10 @@ Resource_DirectoryTable:
 	resource LetheSprites, Monster_LetheSprites
 	resource NemesisSprites, Monster_NemesisSprites
 	resource KingsSoldierSprites, Monster_KingsSoldierSprites
+	resource Tileset_EditorVeilrestExteriorTilesA, Tileset_EditorVeilrestExteriorTilesA
+	resource Tileset_EditorVeilrestExteriorTilesB, Tileset_EditorVeilrestExteriorTilesB
+	resource Tileset_EditorVeilrestExteriorTilesC, Tileset_EditorVeilrestExteriorTilesC
+	resource Tileset_EditorVeilrestExteriorTilesD, Tileset_EditorVeilrestExteriorTilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

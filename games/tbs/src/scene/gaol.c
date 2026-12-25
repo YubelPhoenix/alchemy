@@ -571,31 +571,12 @@ static const struct Trigger archiveTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(ArchiveLever)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),53,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_OPEN),EVENT(ArchiveRegister)},
  {TRIGGERS_END}};
-/* R463 save cells that remain walkable but are cut off from the town.
- * Match only the old footprint, not the surrounding occupied buildings. */
-static s32 Gaol_IsStrandedTownCell(s32 column, s32 row) {
-    if (!GAOL_IS(Veilrest))
-        return 0;
-    switch (column) {
-    case 4:  return row == 12;
-    case 14: return row == 5;
-    case 27: return row >= 15 && row <= 21;
-    case 28: return row >= 15 && row <= 19;
-    case 29: return row == 15 || row == 18;
-    case 30: return row == 18;
-    case 32: return row == 6;
-    default: return 0;
-    }
-}
-
 static void Gaol_SettleKeptPosition(s32 x,s32 z) {
  struct Actor *leader;
  if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) return;
  leader=Actor_Get(ACTOR_PARTY_LEADER);
  if (leader==NULL) return;
- if (MapGrid_GetMetatileBehaviorAt(0,leader->x.fixed,leader->z.fixed)!=255 &&
-     !Gaol_IsStrandedTownCell(leader->x.part.pixel >> 4, leader->z.part.pixel >> 4))
-     return;
+ if (MapGrid_GetMetatileBehaviorAt(0,leader->x.fixed,leader->z.fixed)!=255) return;
  Actor_SetPosition(ACTOR_PARTY_LEADER,x,z);
  Actor_FaceDirection(ACTOR_PARTY_LEADER,FACING_NORTH,0);
  MapGrid_CenterOnFollowedPoint();
@@ -1091,7 +1072,7 @@ static const struct SceneEntrance veilrestLodgingEntrances[]={{1,CONDITION_ALWAY
 static const u32 veilrestLodgingExits[]={SCENE_EXITS(VeilrestLodging),SCENE_EXIT(1,Veilrest,6),SCENE_EXITS_END};
 static const struct ActorTemplate veilrestLodgingActors[]={{SPRITE_OLD_MAN_IN_BLUE_CAP,CONDITION_ALWAYS,MOVEMENT_TYPE_WANDER_NEAR,PIXELS(104),0,PIXELS(216),FACING_WEST,TALK_FACING_PARTY,0},{SPRITE_WOMAN_IN_BLUE_DRESS,FLAG_PARISH_DARA_TOLD,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(232),FACING_SOUTH,TALK_FACING_PARTY,0},{ACTOR_GARET,FLAG_PARISH_DARA_TOLD,MOVEMENT_TYPE_STAND,0,0,0,FACING_NORTH,TALK_FACING_KEEP,0},{ACTOR_IVAN,FLAG_PARISH_DARA_TOLD,MOVEMENT_TYPE_STAND,0,0,0,FACING_NORTH,TALK_FACING_KEEP,0},{ACTOR_MIA,FLAG_PARISH_DARA_TOLD,MOVEMENT_TYPE_STAND,0,0,0,FACING_NORTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
 static const struct Trigger veilrestLodgingTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(VeilrestLodgingTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardVeilrestLodgingMind)},{TRIGGER_TALK,ACTOR_LODGING_DARA,CONDITION_ALWAYS,EVENT(Parish_TalkToDara)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_LODGING_DARA,CONDITION_ALWAYS,MSGNO(MsgParishDaraMind)},{TRIGGERS_END}};
-static const struct SceneEntrance veilrestEntrances[]={{1,CONDITION_ALWAYS,264,0,456,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,280,32,200,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,120,32,232,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,104,0,360,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,392,32,200,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,408,0,360,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance veilrestEntrances[]={{1,CONDITION_ALWAYS,328,0,600,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,200,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,152,0,408,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,552,0,392,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,488,0,184,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,504,0,552,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance veilrestInfirmaryEntrances[]={{1,CONDITION_ALWAYS,168,0,264,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 parishExits[]={SCENE_EXITS(ForsakenParish),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_FORSAKEN_PARISH),SCENE_EXIT(2,ForsakenParishHall,1),SCENE_EXIT(3,ParishReaderHome,1),SCENE_EXIT(4,ParishShelter,1),SCENE_EXIT(5,ParishMenderHome,1),SCENE_EXIT(6,ParishPantry,1),SCENE_EXITS_END};
 static const u32 parishHallExits[]={SCENE_EXITS(ForsakenParishHall),SCENE_EXIT(1,ForsakenParish,2),SCENE_EXITS_END};
@@ -1181,10 +1162,10 @@ static void VeilrestReliefAttendant(void) {
  Event_End();
 }
 static const struct ActorTemplate veilrestActors[]={
- {SPRITE_MAN_CARRYING_A_PACK,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(216),FACING_EAST,TALK_FACING_PARTY,0},
- {SPRITE_WOMAN_IN_BLUE_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_WANDER,PIXELS(376),0,PIXELS(200),FACING_WEST,TALK_FACING_PARTY,0},
- {SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(296),FACING_WEST,TALK_FACING_PARTY,0},
- {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_WANDER,PIXELS(216),0,PIXELS(392),FACING_EAST,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
+ {SPRITE_MAN_CARRYING_A_PACK,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(248),0,PIXELS(440),FACING_EAST,TALK_FACING_PARTY,0},
+ {SPRITE_WOMAN_IN_BLUE_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_WANDER,PIXELS(440),0,PIXELS(200),FACING_WEST,TALK_FACING_PARTY,0},
+ {SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(360),FACING_WEST,TALK_FACING_PARTY,0},
+ {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_WANDER,PIXELS(312),0,PIXELS(504),FACING_EAST,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
 static const struct ActorTemplate veilrestInfirmaryActors[]={
  {SPRITE_WOMAN_IN_GREEN_APRON,CONDITION_ALWAYS,MOVEMENT_TYPE_WANDER_NEAR,PIXELS(184),0,PIXELS(184),FACING_WEST,TALK_FACING_PARTY,0},
  {SPRITE_MAN_CARRYING_A_PACK,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(104),0,PIXELS(200),FACING_EAST,TALK_FACING_PARTY,0},
@@ -1323,7 +1304,7 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(Mournhollow)) Gaol_SettleKeptPosition(PIXELS(360),PIXELS(648));
  if(GAOL_IS(ForsakenParish)) Gaol_SettleKeptPosition(PIXELS(216),PIXELS(584));
  if(GAOL_IS(ForsakenParish)&&gSaveBlock.entrance==2) STORY_CALL(Parish_OnArrival,(void))() STORY_CALL_END;
- if(GAOL_IS(Veilrest)) Gaol_SettleKeptPosition(PIXELS(264),PIXELS(456));
+ if(GAOL_IS(Veilrest)) Gaol_SettleKeptPosition(PIXELS(328),PIXELS(600));
  if(GAOL_IS(Blackmere)){
   /* The depot authorizes release; show the collected stock on every exterior load. */
   if(GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED))Apply(sBlackmereRationsReleased);

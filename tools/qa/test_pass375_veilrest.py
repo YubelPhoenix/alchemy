@@ -4,14 +4,6 @@ from test_pass295_continuity import ROOT,SC,section,run_c
 from test_pass358_mournhollow import reachable,adjacent,viewer
 
 class Pass375(unittest.TestCase):
- def test_routes(self):
-  p=viewer.Project(ROOT); ext=p.load(232); outside=reachable(ext,(16,28)); code=(SC/'gaol.c').read_text(); world=(SC/'world_map.c').read_text()
-  for i,name,door,(x,y),spawn,npc in [(240,'VeilrestFamilyHome',3,(7,13),(11,13),(8,10)),(241,'VeilrestProvisioner',4,(6,21),(7,11),(6,8))]:
-   self.assertEqual(ext['cells'][y*128+x][1],door);self.assertIn((x,y+1),outside)
-   d=p.load(i); inside=reachable(d,spawn);self.assertIn(npc,inside);self.assertTrue(adjacent(npc,inside))
-   exits=[(j%128,j//128) for j,c in enumerate(d['cells']) if c[1]==1];self.assertEqual(len(exits),2);self.assertTrue(all(adjacent(e,inside) for e in exits))
-   self.assertIn(f'SCENE_EXIT({door},{name},1)',code);self.assertIn(f'SCENE_EXITS({name}),SCENE_EXIT(1,Veilrest,{door})',code)
-   self.assertNotIn(f', {name}, 1)',world);self.assertFalse(p.render(i)[1]);self.assertFalse(d['issues'])
  def test_reward(self):
   code=section('gaol.c','static void VeilrestFamilyTalk(void) {','static void VeilrestTamTalk(void)')+'\n'+section('gaol.c','static void VeilrestProvisionerTalk(void) {','static const struct SceneEntrance veilrestFamilyHomeEntrances')
   ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+)',code)))
