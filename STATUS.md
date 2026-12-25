@@ -2,7 +2,7 @@
 
 # Ashfall status
 
-The single source of assignment status is `docs/ashfall-master-tracker.json`; this page is generated from it. Read this first in a new conversation, and never rebuild status from chats, round reports or old branches.
+This report groups assignments by work area. The [master tracker](docs/ashfall-master-tracker.json) records individual assignments, contributors and full requirements.
 
 - Integration checkpoint: `86e984e79c255efbca4d077e02b9c66be3f76aec` (2026-12-21)
 - Pass: 654
@@ -44,7 +44,7 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 - **Atmosphereforge/battle-atmosphere** (blocked_renderer): After timing fix: forest, desert and coastal ordinary battle fixtures; one ambient effect each, summon/spell overlap, exit and protected special-background comparison.
 - **Atmosphereforge/performance-governor** (blocker): One capital and one Observatory stress replay at admitted capacity, plus ordinary battle after timing fix; demonstrate deferral/recovery and invariant timing/UI/audio ownership.
 - **Lightingforge/battle-rendering** (blocker): R509/R510 matched ordinary encounter: strict 600/600 held engine frames in dawn/dusk/night; active timing control and grade recovery after effect release; one summon, one Psynergy, KO, exit and fixed superboss backdrop comparison. Include heap budget and ordinary-battle regression.
-- **Lightingforge/shared-integration** (blocker): Claude-reviewed palette/linker/heap ownership contract, integrated build, ordinary-battle regression and one field-to-battle-to-field transfer; no main merge.
+- **Lightingforge/shared-integration** (blocker): World design review of the palette/linker/heap ownership contract, integrated build, ordinary-battle regression and one field-to-battle-to-field transfer; no main merge.
 
 ## Active work
 
@@ -72,67 +72,67 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 
 | Assignment | Open requirements |
 | --- | --- |
-| `aqueduct` | aqueduct-r145-01 [D] Claude: remaining complete gallery/water-animation and connected mechanism presentation review; preserve installed guardian and revised ac… |
-| `hollow-roots` | hollow-roots-r145-01 [D] Claude: remaining Growth/Reveal expansion, full Frost crossing native path and architectural polish; preserve existing combat and R562… |
-| `imported-enemies` | imported-enemies-r145-01 [D] Claude: comprehensive imported enemy depth/pivot/ground contact audit; preserve accepted formation405 alignment.; imported-enemies… |
-| `maritime-e4` | maritime-e4-r145-01 [D] Claude: preserve delivered final Lower Weyard coastlines and six registered Varethian approaches; resolve only remaining visible terrai… |
-| `maritime-e5` | maritime-e5-r145-01 [D] Claude: preserve the installed lower Namaris landmass and deliberate landing restriction; resolve future port/landing encoding and acce… |
-| `maritime-e6` | maritime-e6-r145-01 [D] Claude: resolve remaining terrain import, repetition and unknown native stacks; maintain shared Worldforge source.; maritime-e6-r145-02… |
-| `nythera` | nythera-r145-01 [D] Claude: remaining exterior fog/occlusion, Moon Pool, arrival audiovisual and connected facility review. Preserve installed architecture and… |
+| `aqueduct` | aqueduct-r145-01 [D] Remaining complete gallery/water-animation and connected mechanism presentation review; preserve installed guardian and revised action-cyc… |
+| `hollow-roots` | hollow-roots-r145-01 [D] Remaining Growth/Reveal expansion, full Frost crossing native path and architectural polish; preserve existing combat and R562 floor-t… |
+| `imported-enemies` | imported-enemies-r145-01 [D] Comprehensive imported enemy depth/pivot/ground contact audit; preserve accepted formation405 alignment.; imported-enemies-r145-02… |
+| `maritime-e4` | maritime-e4-r145-01 [D] Preserve delivered final Lower Weyard coastlines and six registered Varethian approaches; resolve only remaining visible terrain joins/… |
+| `maritime-e5` | maritime-e5-r145-01 [D] Preserve the installed lower Namaris landmass and deliberate landing restriction; resolve future port/landing encoding and access with … |
+| `maritime-e6` | maritime-e6-r145-01 [D] Resolve remaining terrain import, repetition and unknown native stacks; maintain shared Worldforge source.; maritime-e6-r145-02 [N] Ver… |
+| `nythera` | nythera-r145-01 [D] Remaining exterior fog/occlusion, Moon Pool, arrival audiovisual and connected facility review. Preserve installed architecture and passed … |
 | `ossuary` | ossuary-02 [N] Natural arrival and return to Blackmere, memorial/report consequence on earned route.; ossuary-03 [R] Approve gallery/vault burial courts and ai… |
-| `waystation` | waystation-02 [D] Claude: remaining native collision sweep (stairs, perimeter cardinal/diagonal, both exits, 22 targets and NPC footprints), old-save rescue an… |
+| `waystation` | waystation-02 [D] Remaining native collision sweep (stairs, perimeter cardinal/diagonal, both exits, 22 targets and NPC footprints), old-save rescue and curren… |
 
 ### Campaign, combat and development tools
 
 | Assignment | Open requirements |
 | --- | --- |
 | `abilities` | abilities-r145-01 [D] Finish outstanding optional combat/Psynergy/summon tactics and representative balance; no scope expansion.; abilities-r145-02 [N] Verify … |
-| `aja` | aja-r145-01 [D] Address Claude N9 and midgame absence: deepen personal voice and political arc without premature identity revelation; preserve approved battle … |
+| `aja` | aja-r145-01 [D] Address N9 and midgame absence: deepen personal voice and political arc without premature identity revelation; preserve approved battle assets.… |
 | `alderwatch` | alderwatch-r145-01 [N] Verify the remaining earned arrival/quest and persistence release checks; use accepted build and retained evidence.; alderwatch-r145-02 … |
-| `another-vale` (with Claude) | another-vale-battle-runtime [D] Regression-only remaining ordinary-battle verification and untested command/seed cases. Preserve approved player-driven shell r… |
-| `architecture` (with Claude) | architecture-r145-01 [D] Cross-cutting duty: per-location forge-based architectural and collision review only for active locations or documented regressions; n… |
+| `another-vale` (with world design) | another-vale-battle-runtime [D] Regression-only remaining ordinary-battle verification and untested command/seed cases. Preserve approved player-driven shell r… |
+| `architecture` (with world design) | architecture-r145-01 [D] Cross-cutting duty: per-location forge-based architectural and collision review only for active locations or documented regressions; n… |
 | `ash-jenna` | ash-jenna-r145-01 [D] Connect Lamakan and Tolbi motivations and address midgame absence with author-coordinated scenes; preserve optional Vale superboss.; ash-… |
-| `atmosphereforge` (with Claude) | atmosphereforge-r347-lighting [D] Author approved emissive windows and lanterns, localized shadows and clock transitions; coordinate shared renderer and actual… |
+| `atmosphereforge` (with world design) | atmosphereforge-r347-lighting [D] Author approved emissive windows and lanterns, localized shadows and clock transitions; coordinate shared renderer and actual… |
 | `caer-vareth` | caer-vareth-r233-02 [D] Remaining capital architecture, service and full hearing-to-Dunrath narrative/presentation review; preserve implemented R621 proof chai… |
-| `continuity` (with Claude) | continuity-r145-01 [D] Address Claude structural N3/N4 and remaining original findings; convergence and midgame scene planning subject to author approval, usin… |
-| `dialogue` | dialogue-r145-01 [D] Continue Claude N1/N2/N6 voice remediation using the Round144 guide; selectively restore paraphrase-only vanilla lines, preserve protected… |
+| `continuity` (with world design) | continuity-r145-01 [D] Address structural N3/N4 and remaining original findings; convergence and midgame scene planning subject to author approval, using the b… |
+| `dialogue` | dialogue-r145-01 [D] Continue N1/N2/N6 voice remediation using the Round144 guide; selectively restore paraphrase-only vanilla lines, preserve protected canon … |
 | `dunrath-citadel` | dunrath-citadel-r233-01 [D] Deepen detention and divided allegiance with physical Psynergy gates, rescues, meaningful combat, shortcuts, rich fortress-specific… |
 | `eldermere` | eldermere-r233-02 [D] Polish existing settlement, agricultural life and resident/Isaac staging; substantive petition consequences and actual port-to-capital le… |
 | `forbidden-sanctum` | forbidden-sanctum-r145-01 [D] Finish unresolved convergence architecture, furnishing/elevation and distinct environmental presentation; preserve installed four… |
-| `formations` (with Claude) | formations-r145-01 [D] Resolve outstanding optional formation tactics and balance; exclude Claude imported-enemy presentation and author mandatory campaign.; f… |
+| `formations` (with world design) | formations-r145-01 [D] Resolve outstanding optional formation tactics and balance; exclude imported-enemy presentation and author mandatory campaign.; formatio… |
 | `gaol` | gaol-r145-01 [D] Remaining prison puzzle/route and architectural completion beyond installed intake, ward, archive, service, detention and R652 rescue-gated re… |
 | `gear` | gear-r145-01 [D] Resolve remaining optional equipment acquisition/effect or balance defects; retain verified Hard Nut and superseded Mystery Blade history.; ge… |
 | `heart` | heart-r145-01 [D] Dramatize fear of ??? and preserve exact concealed name, disfigurement, canon and protected lines; Round144 partial improvement.; heart-r145-… |
 | `hollow-crown` | hollow-crown-r233-01 [D] Develop substantial interconnected ruin and physical consequences of royal collapse; regional quests connect Citadel and Sepulcher, no… |
 | `kegare` | kegare-r145-01 [D] Address remaining midgame gap and Mia agency without duplicating Round131/134 revisions or disclosing hidden lore.; kegare-r145-02 [N] Verif… |
-| `legacy-audit` (with Claude) | legacy-audit-r145-01 [D] Conditional closeout: reconcile only unique unresolved historical defects and retain prior evidence; retire when no distinct active is… |
+| `legacy-audit` (with world design) | legacy-audit-r145-01 [D] Conditional closeout: reconcile only unique unresolved historical defects and retain prior evidence; retire when no distinct active is… |
 | `map-editor` | map-editor-r145-01 [D] Verify exact editor version and disposable map export/build/play only for remaining known editor defect; preserve accepted tools.; map-e… |
 | `maritime-e2` | maritime-e2-r145-01 [D] Resolve remaining ship/marker/mooring persistence and scripted-exclusion defects; preserve Gaia Falls boundary.; maritime-e2-r145-02 [N… |
-| `maritime-e3` (with Claude) | maritime-e3-r145-01 [D] Finish Port Veylan gameplay and harbor transitions, coordinating any terrain changes with Claude.; maritime-e3-r145-02 [N] Verify multi… |
+| `maritime-e3` (with world design) | maritime-e3-r145-01 [D] Finish Port Veylan gameplay and harbor transitions, coordinating any terrain changes with world design.; maritime-e3-r145-02 [N] Verify… |
 | `mournhollow` | mournhollow-04 [N] Natural archive-to-village arrival.; mournhollow-05 [R] Approve all six maps and architecture, narrative and animation.; mournhollow-r562-fa… |
 | `mystery` | mystery-r145-01 [D] Strengthen authority and setup for protected Venus speech; preserve exact name ??? and author-approved dialogue.; mystery-r145-02 [N] Verif… |
-| `native` (with Claude) | native-r145-01 [D] Cross-cutting: exact-build QA of own optional content, collision, transitions, reward and save checks; support Claude on agreed handoff only… |
+| `native` (with world design) | native-r145-01 [D] Cross-cutting: exact-build QA of own optional content, collision, transitions, reward and save checks; support world design on agreed handof… |
 | `observatory` | observatory-r145-02 [N] Verify earned post-Heart world arrival, Suhalla bypass and actual legacy migration; retain already-passing diagnostic reciprocal tower/… |
 | `rift` | rift-r145-01 [D] Finish unresolved world-convergence architecture and gameplay beyond already-installed Nexus bridge and retreat; preserve current bridge, narr… |
 | `sarah` | sarah-r145-01 [D] Address remaining investigation gap and unresolved consequences; preserve existing spar and final Lalivero diagnostic.; sarah-r145-02 [N] Ver… |
 | `sepulcher-of-kings` | sepulcher-of-kings-r233-01 [D] Remaining deeper royal burial exploration, final two-kings disclosure and court payoff, freed-slot offering retry and connected … |
 | `side-areas` | side-areas-r145-01 [D] Finish documented optional Vault Cave/Lunpa puzzle and reward defects, coordinated with author campaign ownership.; side-areas-r145-02 [… |
-| `spectator-duel` | spectator-duel-r233-01 [D] Preserve isolated runtime 0d97924a76 and formation 421 reservation (production 419 remains live Gaol defense); await verified Claude… |
-| `sprites` | sprites-r145-01 [D] Resolve outstanding Aja/Kegare/Heart portraits, voice routing and character staging; Claude owns imported enemy alignment.; sprites-r145-02… |
+| `spectator-duel` | spectator-duel-r233-01 [D] Preserve isolated runtime 0d97924a76 and formation 421 reservation (production 419 remains live Gaol defense); await verified world … |
+| `sprites` | sprites-r145-01 [D] Resolve outstanding Aja/Kegare/Heart portraits, voice routing and character staging; world design handles imported enemy alignment.; sprite… |
 | `survey` | survey-r145-01 [D] Remaining documented connected retreat/retry, representative balance and art/collision findings only; preserve approved architecture and ver… |
-| `tracker` (with Claude) | tracker-r145-01 [D] Maintain schema-2 tracker content and regenerate STATUS.md after every round; integrate validated tracker PR with author authorization. |
+| `tracker` (with world design) | tracker-r145-01 [D] Maintain schema-2 tracker content and regenerate STATUS.md after every round; integrate validated tracker PR with author authorization. |
 | `wraith` | wraith-r145-01 [D] Finish genuinely outstanding Wraith battle/aftermath balance and presentation; preserve canon that young Ivan does not know future Karis.; w… |
 
 ## Development complete, awaiting release
 
-| Assignment | Owner | Release | Open release requirements |
+| Assignment | Work area | Release | Open release requirements |
 | --- | --- | --- | --- |
 | `altmiller` | Author | pending | altmiller-r145-01, altmiller-r145-02 |
 | `babi` | Author | pending | babi-r145-01, babi-r145-02 |
 | `bilibin` | Author | pending | bilibin-r145-01, bilibin-r145-02 |
-| `blackmere` | GPT | pending | blackmere-r145-01, blackmere-r145-02 |
-| `integration` | Claude | pending | integration-r145-01 |
-| `maritime-e1` | GPT | pending | maritime-e1-r650-natural-arrival |
+| `blackmere` | Campaign and tools | pending | blackmere-r145-01, blackmere-r145-02 |
+| `integration` | World design | pending | integration-r145-01 |
+| `maritime-e1` | Campaign and tools | pending | maritime-e1-r650-natural-arrival |
 
 ## Accepted
 
@@ -140,11 +140,11 @@ None.
 
 ## Deferred (not scheduled)
 
-| Assignment | Owner | Release | Open release requirements |
+| Assignment | Work area | Release | Open release requirements |
 | --- | --- | --- | --- |
 | `ending` | Author | pending | - |
-| `maritime-e7` | GPT | pending | - |
-| `music` | GPT | pending | - |
-| `parish` | GPT | pending | - |
+| `maritime-e7` | Campaign and tools | pending | - |
+| `music` | Campaign and tools | pending | - |
+| `parish` | Campaign and tools | pending | - |
 | `release` | Author | pending | - |
-| `veilrest` | GPT | pending | - |
+| `veilrest` | Campaign and tools | pending | - |

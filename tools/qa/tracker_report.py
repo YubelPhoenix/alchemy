@@ -33,6 +33,20 @@ def _cell(text, n=110):
     return text if len(text) <= n else text[:n - 1] + '…'
 
 
+WORK_AREAS = {'Author': 'Author', 'Claude': 'World design', 'GPT': 'Campaign and tools'}
+
+
+def _public_text(text):
+    """Keep review IDs and responsibilities in the report without changing tracker data."""
+    text = re.sub(r'^(?:Claude|GPT): +', '', text)
+    text = text[:1].upper() + text[1:]
+    text = re.sub(r'\bClaude (?=structural N|N\d|imported-enemy)', '', text)
+    text = text.replace('Claude-reviewed', 'World design review of the')
+    text = text.replace('Claude-owned', 'world design')
+    text = text.replace('Claude owns', 'world design handles')
+    return re.sub(r'\b(?:Claude|GPT)\b', lambda m: WORK_AREAS[m[0]].lower(), text)
+
+
 FORGE_STATES = ('accepted_scoped', 'candidate_partial', 'open')
 FORGE_QUEUES = ('blocker', 'blocked_renderer', 'next_location', 'scheduled', 'scoped_followup')
 
@@ -90,7 +104,7 @@ def forge_status_md(register):
             if delivery['status'] == 'open':
                 queue[delivery['queue']] += 1
                 if delivery['queue'] in ('blocker', 'blocked_renderer'):
-                    blockers.append(f'- **{forge}/{row["id"]}** ({delivery["queue"]}): {delivery["target"]}')
+                    blockers.append(f'- **{forge}/{row["id"]}** ({delivery["queue"]}): {_public_text(delivery["target"])}')
     out.append('| **Total** | ' + ' | '.join(str(total[k]) for k in FORGE_STATES) + ' |')
     out.append('\nOpen delivery queue (includes scoped follow-ups): ' +
                '; '.join(f'{k.replace("_", " ")} {queue[k]}' for k in FORGE_QUEUES) + '.\n')
@@ -105,9 +119,9 @@ def status_md(data, register=None):
     legacy = [r for r in rows if not ts.converted(r)]
     integ = data.get('integration', {})
     out = [HEADER, '# Ashfall status\n',
-           'The single source of assignment status is `docs/ashfall-master-tracker.json`; this page is '
-           'generated from it. Read this first in a new conversation, and never rebuild status from chats, round '
-           'reports or old branches.\n',
+           'This report groups assignments by work area. The '
+           '[master tracker](docs/ashfall-master-tracker.json) records individual assignments, '
+           'contributors and full requirements.\n',
            f'- Integration checkpoint: `{integ.get("commit", "not recorded")}`'
            + (f' ({integ.get("date")})' if integ.get('date') else ''),
            f'- Pass: {data.get("working_pass", data.get("checkpoint"))}',
@@ -148,8 +162,8 @@ def status_md(data, register=None):
         out.append(f'### {headings[owner]}\n\n| Assignment | Open requirements |\n| --- | --- |')
         for r in sorted(mine, key=lambda r: r['id']):
             reqs = [q for q in r['requirements'] if q['status'] == 'open']
-            text = '; '.join(f'{q["id"]} [{q["kind"]}] {q["text"]}' for q in reqs) or '(none open)'
-            contrib = f' (with {", ".join(r["contributors"])})' if r.get('contributors') else ''
+            text = '; '.join(f'{q["id"]} [{q["kind"]}] {_public_text(q["text"])}' for q in reqs) or '(none open)'
+            contrib = f' (with {", ".join(WORK_AREAS[c].lower() for c in r["contributors"])})' if r.get('contributors') else ''
             out.append(f'| `{r["id"]}`{contrib} | {_cell(text, 160)} |')
         out.append('')
     for title, pred in (('Development complete, awaiting release',
@@ -161,16 +175,16 @@ def status_md(data, register=None):
         if not sel:
             out.append('None.\n')
             continue
-        out.append('| Assignment | Owner | Release | Open release requirements |\n| --- | --- | --- | --- |')
+        out.append('| Assignment | Work area | Release | Open release requirements |\n| --- | --- | --- | --- |')
         for r in sorted(sel, key=lambda r: r['id']):
             reqs = [q['id'] for q in r['requirements'] if q['status'] == 'open']
-            out.append(f'| `{r["id"]}` | {r["owner"]} | {r["release"]["state"]} | {_cell(", ".join(reqs) or "-")} |')
+            out.append(f'| `{r["id"]}` | {WORK_AREAS[r["owner"]]} | {r["release"]["state"]} | {_cell(", ".join(reqs) or "-")} |')
         out.append('')
     if legacy:
         out.append('## Not yet converted (legacy status)\n')
-        out.append('| Assignment | Owner | Legacy status |\n| --- | --- | --- |')
+        out.append('| Assignment | Work area | Legacy status |\n| --- | --- | --- |')
         for r in sorted(legacy, key=lambda r: r['id']):
-            out.append(f'| `{r["id"]}` | {r.get("owner") or "unassigned"} | {r.get("status", "?")} |')
+            out.append(f'| `{r["id"]}` | {WORK_AREAS.get(r.get("owner"), "Unassigned")} | {r.get("status", "?")} |')
         out.append('')
     return '\n'.join(out).rstrip() + '\n'
 
