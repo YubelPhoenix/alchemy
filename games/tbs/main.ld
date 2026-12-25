@@ -45,8 +45,14 @@ SECTIONS
         . = ABSOLUTE(DEFINED(TBS_EDITION_DE) || DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x08008800 :
                                                                                                      0x08009000);
         INCLUDE "rom_main_01.ld"
+        /* 25 Dec 2026: the map tables (field/maps.c, world_map_resources.c)
+           had 432 bytes left on 21 Dec and the Last and Lower Quays used them;
+           the stand-in compiler's link now stops 4 bytes short. Borrow 0x100
+           from bank 02, which has about 170 KB free at its end (EN only).
+           The official build reports each bank's room (bank_headroom.py). */
         . = ABSOLUTE(DEFINED(TBS_EDITION_DE)                            ? 0x08013d00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x08014000 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x08015100 :
                                                                           0x08015000);
         INCLUDE "rom_main_02.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x0806d000 :

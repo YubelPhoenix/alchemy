@@ -299,6 +299,11 @@ jobs:
           python3 tools/ci/memory_report.py out/tbs-en/tbs-en.map | tee "$RUNNER_TEMP/memory-report.txt"
           cp out/tbs-en/tbs-en.map "$RUNNER_TEMP/tbs-en.map"
 
+      - name: Report free space in each ROM bank
+        continue-on-error: true
+        run: |
+          python3 tools/ci/bank_headroom.py games/tbs/main.ld out/tbs-en/tbs-en.elf --annotate | tee -a "$RUNNER_TEMP/memory-report.txt"
+
       - name: Keep the linker map and memory report
         continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
