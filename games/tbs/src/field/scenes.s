@@ -369,6 +369,9 @@ gScenes:
 @ The Drowned Reach, on an overlay of its own.
 	scene LastQuays, 0x613, 0x11, 2, 0x141
 	scene LastQuaysRooms, 0x613, 0x11, 2, 0x142
+	scene LowerQuays, 0x613, 0x11, 2, 0x143
+	scene LowerQuaysDry, 0x613, 0x11, 2, 0x144
+	scene LowerRooms, 0x613, 0x11, 2, 0x145
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

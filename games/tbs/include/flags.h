@@ -4096,3 +4096,5 @@
 /// The Drowned Reach: Cassian has said how he chose; the drains are open and the water is gone (nothing sets it yet).
 #define FLAG_REACH_CASSIAN_TOLD 0xd0b
 #define FLAG_REACH_DRAINED 0xd0c
+#define FLAG_REACH_TAMSIN_MET 0xd0d
+#define FLAG_REACH_BOY_LEFT 0xd0e ///< he ran out of Mrs. Hale's

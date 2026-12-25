@@ -1214,6 +1214,9 @@ main	rom_tail_02	games/tbs/src/map/fab_lockworks/map
 main	rom_tail_02	games/tbs/src/map/fab_trench/map
 main	rom_tail_02	games/tbs/src/map/fab_last_quays/map
 main	rom_tail_02	games/tbs/src/map/fab_quays_rooms/map
+main	rom_tail_02	games/tbs/src/map/fab_lower_quays/map
+main	rom_tail_02	games/tbs/src/map/fab_lower_quays_dry/map
+main	rom_tail_02	games/tbs/src/map/fab_lower_rooms/map
 main	rom_tail_02	games/tbs/src/map/fab_laid_table/map
 main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map

@@ -12,7 +12,7 @@ def grid(name): return [[int(c.split(':')[1], 16) for c in r.split()] for r in (
 
 def inside():
     g = grid('fab_quays_rooms'); rooms = {}
-    for n, x, z in re.findall(r'IN\((\d), (\d+), (\d+)', C[C.index('sHouseEntrances'):]):
+    for n, x, z in re.findall(r'IN\((\d), (\d+), (\d+)', C[C.index('sHouseEntrances'):C.index('sHouseExits')]):
         start = (int(x) // 16, int(z) // 16); assert g[start[1]][start[0]] == 0, n; seen, q = {start}, [start]
         while q:
             a, b = q.pop()
@@ -26,6 +26,7 @@ def test_every_door_leads_in_and_back_out():
     rooms = inside(); assert sorted(rooms) == [2, 3, 4, 5, 6, 7]
     town = grid('fab_last_quays')
     for n, x, z in re.findall(r'IN\((\d), (\d+), (\d+)', C[C.index('sQuayEntrances'):C.index('sHouseEntrances')])[1:]:
+        if n == '8': continue                                       # the pier's end, down to the Lower Quays
         assert town[int(z) // 16][int(x) // 16] == 0 and town[int(z) // 16 - 1][int(x) // 16] == int(n)
 
 

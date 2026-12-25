@@ -429,6 +429,9 @@ gArea_NameRules:
 	scene_name BattleArena, 1, 97
 	scene_name LastQuays, -1, 15637
 	scene_name LastQuaysRooms, -1, 15637
+	scene_name LowerQuays, -1, 15657
+	scene_name LowerQuaysDry, -1, 15657
+	scene_name LowerRooms, -1, 15657
 	area_name 61, -1, 98
 	area_name 62, -1, 99
 	area_name 63, -1, 100

@@ -500,7 +500,7 @@ Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Li
 - 5, after. Tamsin: "Dad? The water's going down." / Cassian: "I put your name in the bowl." / Tamsin: "I know. I was there." / Cassian: "They told me the drains were broken. I never went and looked." / Tamsin: "You can carry Mrs. Hale's bed. She can't manage the hill."
 - Why go: the people below, Hush and Hoar, new gear, the boat to Namaris. `???` is seen once at the falls and says nothing.
 
-*The people of the Last Quays, lines (shown to the author 25 December 2026: "ok i approve").* Not built yet.
+*The people of the Last Quays, lines (shown to the author 25 December 2026: "ok i approve").* Built.
 - Man at the top of the stairs: "Nobody stops them coming up. They just don't." / Fisher on the pier: "I used to tie my boat to that roof. It was the bakery."
 - Boy with a lamp: "I wave it, and my friend waves back. He lives down there." After: "He's right here now!"
 - Innkeeper: "I've got six people sleeping on the floor. You can have the mat by the fire." Mind Read: "If one of them left, I could bring my sister up." After: "I've got beds again. Everybody went home."
@@ -510,7 +510,7 @@ Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Li
 - Girl in the east house: "There's another family living with us now. Their mom cries at night."
 - Cassian, Mind Read: "I still make her bed."
 
-*The Lower Quays, lines (shown to the author the same day, who said yes).* First visit, half under water; people live upstairs and on the roofs.
+*The Lower Quays, lines (shown to the author the same day, who said yes).* First visit, half under water; people live upstairs and on the roofs. Built: the town drawn flooded and dry (map_factory/lower_quays.py), five houses, and the first visit. Still to come: the drains, and who is there once it is dry.
 - Tamsin: "Mind the third step. It isn't there anymore." / Isaac: "Are you Cassian's daughter?" / Tamsin: "Yes. He sends food down. He doesn't come with it." / Garet: "Why don't you all just go up the hill?" / Tamsin: "We drew the lots. If I go up, somebody else has to come down."
 - Mrs. Hale: "I've lived in this house for sixty years. The water can wait its turn." / Boy: "I can touch the ceiling now! I couldn't last week." / Mia, once the boy has gone: "He doesn't know what that means."
 - After the drains open, dry and muddy, the shops open. Boy: "I can't reach the ceiling anymore." / Mia: "Good." / Shopkeeper: "Everything's a bit damp. I'll knock something off the price."

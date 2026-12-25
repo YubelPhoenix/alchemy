@@ -920,6 +920,24 @@ Resource_DirectoryTable:
 	resource Field_FabQuaysRooms_TilesB, Field_FabQuaysRooms_TilesB
 	resource Field_FabQuaysRooms_TilesC, Field_FabQuaysRooms_TilesC
 	resource Field_FabQuaysRooms_TilesD, Field_FabQuaysRooms_TilesD
+	resource Field_FabLowerQuays, Field_FabLowerQuays
+	resource Field_FabLowerQuays_Palette, Field_FabLowerQuays_Palette
+	resource Field_FabLowerQuays_TilesA, Field_FabLowerQuays_TilesA
+	resource Field_FabLowerQuays_TilesB, Field_FabLowerQuays_TilesB
+	resource Field_FabLowerQuays_TilesC, Field_FabLowerQuays_TilesC
+	resource Field_FabLowerQuays_TilesD, Field_FabLowerQuays_TilesD
+	resource Field_FabLowerQuaysDry, Field_FabLowerQuaysDry
+	resource Field_FabLowerQuaysDry_Palette, Field_FabLowerQuaysDry_Palette
+	resource Field_FabLowerQuaysDry_TilesA, Field_FabLowerQuaysDry_TilesA
+	resource Field_FabLowerQuaysDry_TilesB, Field_FabLowerQuaysDry_TilesB
+	resource Field_FabLowerQuaysDry_TilesC, Field_FabLowerQuaysDry_TilesC
+	resource Field_FabLowerQuaysDry_TilesD, Field_FabLowerQuaysDry_TilesD
+	resource Field_FabLowerRooms, Field_FabLowerRooms
+	resource Field_FabLowerRooms_Palette, Field_FabLowerRooms_Palette
+	resource Field_FabLowerRooms_TilesA, Field_FabLowerRooms_TilesA
+	resource Field_FabLowerRooms_TilesB, Field_FabLowerRooms_TilesB
+	resource Field_FabLowerRooms_TilesC, Field_FabLowerRooms_TilesC
+	resource Field_FabLowerRooms_TilesD, Field_FabLowerRooms_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

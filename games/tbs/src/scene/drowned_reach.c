@@ -32,12 +32,13 @@ enum { STOCK_LAST_QUAYS = 45 };
 /* 1 is the road north, 8 the end of the pier; the doors are 2 Cassian's, 3 the inn, 4 the shop, and three homes. */
 static const struct SceneEntrance sQuayEntrances[] = {
     IN(1, 344, 40, FACING_SOUTH), IN(2, 440, 152, FACING_SOUTH), IN(3, 248, 168, FACING_SOUTH), IN(4, 536, 152, FACING_SOUTH), IN(5, 168, 184, FACING_SOUTH),
-    IN(6, 184, 504, FACING_SOUTH), IN(7, 696, 520, FACING_SOUTH), {SCENE_TABLE_END},
+    IN(6, 184, 504, FACING_SOUTH), IN(7, 696, 520, FACING_SOUTH), IN(8, 400, 712, FACING_NORTH), {SCENE_TABLE_END},
 };
-static const u32 sQuayExits[] = {
-    SCENE_EXITS(LastQuays), SCENE_EXIT(2, LastQuaysRooms, 2), SCENE_EXIT(3, LastQuaysRooms, 3), SCENE_EXIT(4, LastQuaysRooms, 4), SCENE_EXIT(5, LastQuaysRooms, 5),
-    SCENE_EXIT(6, LastQuaysRooms, 6), SCENE_EXIT(7, LastQuaysRooms, 7), SCENE_EXITS_END,
-};
+#define QUAY_EXITS(below) { \
+    SCENE_EXITS(LastQuays), SCENE_EXIT(2, LastQuaysRooms, 2), SCENE_EXIT(3, LastQuaysRooms, 3), SCENE_EXIT(4, LastQuaysRooms, 4), SCENE_EXIT(5, LastQuaysRooms, 5), \
+    SCENE_EXIT(6, LastQuaysRooms, 6), SCENE_EXIT(7, LastQuaysRooms, 7), SCENE_EXIT(8, below, 1), SCENE_EXITS_END}
+static const u32 sQuayExits[] = QUAY_EXITS(LowerQuays);
+static const u32 sQuayExitsDry[] = QUAY_EXITS(LowerQuaysDry);
 enum { QUAY_MAN = ACTOR_FIRST_PLACED, QUAY_FISHER, QUAY_BOY };
 static const struct ActorTemplate sQuayActors[] = {
     PERSON(SPRITE_NERETH_QUAY_MAN, 456, 184, FACING_SOUTH), PERSON(SPRITE_NERETH_QUAY_FISHER, 408, 696, FACING_WEST), PERSON(SPRITE_NERETH_QUAY_BOY, 344, 520, FACING_SOUTH),
@@ -46,7 +47,7 @@ static const struct ActorTemplate sQuayActors[] = {
 static const struct Trigger sQuayTriggers[] = {
     TALK(QUAY_MAN, CONDITION_ALWAYS, MSGNO(MsgQuayMan)), TALK(QUAY_FISHER, CONDITION_ALWAYS, MSGNO(MsgQuayFisher)),
     BEFORE_AFTER(QUAY_BOY, MSGNO(MsgQuayBoy), MSGNO(MsgQuayBoyAfter)),
-    OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), {TRIGGERS_END}};
+    OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), OUT(8), {TRIGGERS_END}};
 
 static const struct SceneEntrance sHouseEntrances[] = {
     IN(2, 144, 216, FACING_NORTH), IN(3, 592, 168, FACING_NORTH), IN(4, 864, 120, FACING_NORTH), IN(5, 128, 488, FACING_NORTH), IN(6, 416, 536, FACING_NORTH), IN(7, 752, 536, FACING_NORTH),
@@ -91,13 +92,55 @@ static const struct Trigger sHouseTriggers[] = {
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgQuayBowl))},
     OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), {TRIGGERS_END}};
 
+/* The Lower Quays (map_factory/lower_quays.py, lower_rooms.py): one town, drawn under water and dry. 1 is the boardwalk up; 2 Tamsin's, 3 Mrs. Hale's, 4 an
+   empty house, all by their upstairs doors while the water stands; 5 the shop and 6 the storehouse open once it is gone. */
+#define FRIENDS KEEPS_FACING(ACTOR_GARET, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_IVAN, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_MIA, 0, 0, FACING_NORTH)
+static const struct SceneEntrance sLowerEntrances[] = {
+    IN(1, 320, 40, FACING_SOUTH), IN(2, 408, 136, FACING_SOUTH), IN(3, 216, 264, FACING_SOUTH), IN(4, 472, 392, FACING_SOUTH), {SCENE_TABLE_END},
+};
+static const struct SceneEntrance sLowerEntrancesDry[] = {
+    IN(1, 320, 40, FACING_SOUTH), IN(2, 408, 168, FACING_SOUTH), IN(3, 216, 296, FACING_SOUTH), IN(4, 472, 424, FACING_SOUTH), IN(5, 440, 280, FACING_SOUTH), IN(6, 488, 568, FACING_SOUTH),
+    {SCENE_TABLE_END},
+};
+static const u32 sLowerExits[] = {
+    SCENE_EXITS(LowerQuays), SCENE_EXIT(1, LastQuays, 8), SCENE_EXIT(2, LowerRooms, 2), SCENE_EXIT(3, LowerRooms, 3), SCENE_EXIT(4, LowerRooms, 4), SCENE_EXITS_END,
+};
+static const u32 sLowerExitsDry[] = {
+    SCENE_EXITS(LowerQuaysDry), SCENE_EXIT(1, LastQuays, 8), SCENE_EXIT(2, LowerRooms, 2), SCENE_EXIT(3, LowerRooms, 3), SCENE_EXIT(4, LowerRooms, 4), SCENE_EXIT(5, LowerRooms, 5),
+    SCENE_EXIT(6, LowerRooms, 6), SCENE_EXITS_END,
+};
+static const struct ActorTemplate sLowerActors[] = {PERSON(SPRITE_NERETH_TAMSIN, 392, 136, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END}};
+static const struct ActorTemplate sLowerActorsDry[] = {{SCENE_TABLE_END}};
+static void Lower_Tamsin(void) { STORY_CALL(Reach_TalkToTamsin, (void))() STORY_CALL_END; }
+static void Lower_Boy(void) { STORY_CALL(Reach_TalkToBoy, (void))() STORY_CALL_END; }
+static const struct Trigger sLowerTriggers[] = {TALK(ACTOR_LOWER_TAMSIN, CONDITION_ALWAYS, EVENT(Lower_Tamsin)), OUT(1), OUT(2), OUT(3), OUT(4), {TRIGGERS_END}};
+static const struct Trigger sLowerTriggersDry[] = {OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
+
+static const struct SceneEntrance sLowerRoomEntrances[] = {
+    IN(2, 88, 168, FACING_NORTH), IN(3, 456, 120, FACING_NORTH), IN(4, 808, 168, FACING_NORTH), IN(5, 152, 488, FACING_NORTH), IN(6, 520, 568, FACING_NORTH), {SCENE_TABLE_END},
+};
+#define LOWER_ROOM_EXITS(outside) { \
+    SCENE_EXITS(LowerRooms), SCENE_EXIT(2, outside, 2), SCENE_EXIT(3, outside, 3), SCENE_EXIT(4, outside, 4), SCENE_EXIT(5, outside, 5), SCENE_EXIT(6, outside, 6), SCENE_EXITS_END}
+static const u32 sLowerRoomExits[] = LOWER_ROOM_EXITS(LowerQuays);
+static const u32 sLowerRoomExitsDry[] = LOWER_ROOM_EXITS(LowerQuaysDry);
+enum { LOWER_MRS_HALE = ACTOR_LOWER_BOY + 1 };
+static const struct ActorTemplate sLowerRoomActors[] = {
+    {SPRITE_NERETH_LOWER_BOY, FLAG_REACH_BOY_LEFT, MOVEMENT_TYPE_STAND, PIXELS(440), 0, PIXELS(72), FACING_EAST, TALK_FACING_PARTY, 0},
+    PERSON(SPRITE_NERETH_MRS_HALE, 504, 72, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END},
+};
+static const struct Trigger sLowerRoomTriggers[] = {
+    TALK(ACTOR_LOWER_BOY, CONDITION_ALWAYS, EVENT(Lower_Boy)), TALK(LOWER_MRS_HALE, FLAG_REACH_DRAINED, MSGNO(MsgMrsHale)), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
+
 s32 DrownedReach_Initialize(void) {
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   return 0;
 }
-#define HERE(outside, houses) (SCENE_IS(LastQuaysRooms) ? houses : outside)
-const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sQuayEntrances, sHouseEntrances); }
-const u32 *Scene_GetExits(void) { return HERE(sQuayExits, sHouseExits); }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sQuayActors, sHouseActors); }
-const struct Trigger *Scene_GetTriggers(void) { return HERE(sQuayTriggers, sHouseTriggers); }
+/* which of the five places this is, and whether the drains have been opened */
+#define HERE(quays, quaysDry, houses, lower, lowerDry, rooms, roomsDry) \
+  (SCENE_IS(LastQuaysRooms) ? houses : SCENE_IS(LowerQuays) ? lower : SCENE_IS(LowerQuaysDry) ? lowerDry : \
+   SCENE_IS(LowerRooms) ? (GameFlag_Get(FLAG_REACH_DRAINED) ? roomsDry : rooms) : GameFlag_Get(FLAG_REACH_DRAINED) ? quaysDry : quays)
+const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sQuayEntrances, sQuayEntrances, sHouseEntrances, sLowerEntrances, sLowerEntrancesDry, sLowerRoomEntrances, sLowerRoomEntrances); }
+const u32 *Scene_GetExits(void) { return HERE(sQuayExits, sQuayExitsDry, sHouseExits, sLowerExits, sLowerExitsDry, sLowerRoomExits, sLowerRoomExitsDry); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sLowerRoomActors); }
+const struct Trigger *Scene_GetTriggers(void) { return HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sLowerRoomTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }
