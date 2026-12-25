@@ -251,6 +251,7 @@ def layers():
     for z, x in np.ndindex(H, WIDE):
         if ground[z * P + 5:z * P + 13, x * P + 2:x * P + 14].all() and not FALL[0] <= x < FALL[1] and (x, z) not in stop: ev[z, x] = 0
     for x, z in BRIDGES: ev[z:z + 2, x:x + 5] = 0
+    for x, z in ((1, 57), (2, 53), (2, 58), (10, 59), (32, 58), (35, 55), (36, 55), (37, 55)): ev[z, x] = 0      # bare floor that stopped people (the collision scan, 25 December 2026)
     for n, (x, z0, z1) in enumerate(LADDERS):
         assert 0 in (ev[z0, x - 1], ev[z0, x + 1], ev[z0 - 1, x]) and 0 in (ev[z1, x - 1], ev[z1, x + 1], ev[z1 + 1, x]), (n, ev[z0 - 1:z0 + 2, x - 1:x + 2], ev[z1 - 1:z1 + 2, x - 1:x + 2]); ev[z0:z1, x] = 255; ev[z0, x] = TOP + n; ev[z1, x] = FOOT + n
     for n, (x, z) in enumerate(LAMPS): ev[z, x] = 40 + n

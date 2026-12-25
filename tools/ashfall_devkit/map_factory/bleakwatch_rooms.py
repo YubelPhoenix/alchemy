@@ -106,6 +106,7 @@ def build(N=N, ROOMS=ROOMS, colour=colour, size=(36, 34)):
                 whole.shapes.append(s)
             whole.shape[Z + i, X + j] = whole.shapes.index(s)
         spots[name] = {k: tuple(int(a + b) for a, b in zip(p.spot(v[0] * 16 + 8, v[1] * 16 + 8), (X * 16, Z * 16))) for k, v in dict(at=getattr(p, 'at', None), who=getattr(p, 'who', None), other=getattr(p, 'other', None)).items() if v}
+    for x, z in ((5, 11), (5, 25), (12, 8)): whole.event[z, x] = 0      # bare floor that stopped people (the collision scan, 25 December 2026)
     empty = int(np.bincount(Room(N, 0, 0, 64, 64).art[2].ravel()).argmax())
     whole.art[2][whole.art[2] == whole.blank] = empty
     return whole, spots
