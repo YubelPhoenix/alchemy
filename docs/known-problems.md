@@ -80,21 +80,20 @@ Everything the tools found that was let stand, in the order a player would meet 
 
 2026-12-25, 46: Mournhollow redrawn 25 December: what is left is tree trunks, graves, rocks and jars, each looked at on the picture; stones and roots were opened
 
-## Pieces of scenery that look cut off: 8671
+## Pieces of scenery that look cut off: 8434
 
-124 of 124 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+123 of 124 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - FabTrench: 532
 - FabLockworks: 507
 - AqueductGallery: 406
-- FabMoonlightVillage: 337
+- FabMoonlightVillage: 296
 - FabCaerVareth: 263
 - FabSilentThreshold: 255
-- EditorMournhollow: 230
 - FabRiftFractured: 228
 - FabAqueduct: 211
 - FabRiftArchive: 191
-- FabEndlessStair: 169
+- FabShoal: 177
 - EditorVeilrestExterior: 168
 - FabDunrathCitadelF1: 156
 - FabRiftNexus: 154
@@ -104,9 +103,9 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabPortVeylan: 143
 - FabGaolDetention: 142
 - EditorBlackmere: 139
-- FabShoal: 139
 - FabEldermere: 137
 - FabObservatoryExterior: 135
+- FabEndlessStair: 133
 - FabDunrathCitadelF2: 124
 - EditorKalaySurveyAncientChamber: 120
 - FabLastQuays: 116
@@ -117,8 +116,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - EditorKalaySurveyRiftGolemSanctuary: 98
 - FabCistern: 93
 - EditorKalaySurveyExcavationOriginal: 87
-- FabBleakwatch: 86
 - FabDeepberth: 84
+- FabBleakwatch: 83
 - EditorParishHall: 80
 - FabSepulcherF1: 80
 - FabHollowCrownF2: 80
@@ -142,6 +141,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabNytheraReflection: 40
 - FabForbiddenSanctum: 38
 - ParishShelter: 36
+- EditorMournhollow: 35
 - EditorMournhollowHome: 34
 - EditorMournhollowRecords: 34
 - EditorNorthroadStorehouse: 33
@@ -208,6 +208,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - ParishMenderHome: 1
 - VeilrestFamilyHome: 0
 - FabNytheraAccess: 0
+
+2026-12-25, 1: Shoal-Market has two more stalls and more crates, 25 December: what is marked is crates, stall walls, the ship and planks, straight by nature; looked at on the drawing
 
 ## Places walked through: people and doors: 12
 

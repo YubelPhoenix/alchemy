@@ -57,8 +57,16 @@
   "sha": "cd852c457d5c04dfc017c8cd81844e9f25b3792f"
  },
  "cutpictures_known.json": {
-  "accepted": [],
-  "sha": "64948a6a47f8c81244f659c6ddb10fd702d0c76a"
+  "accepted": [
+   {
+    "date": "2026-12-25",
+    "why": "Shoal-Market has two more stalls and more crates, 25 December: what is marked is crates, stall walls, the ship and planks, straight by nature; looked at on the drawing",
+    "items": [
+     "Field_FabShoal: 177 found"
+    ]
+   }
+  ],
+  "sha": "f439d33d9991dae08e19a6b9821d9da0bd036140"
  },
  "sweep_known.json": {
   "accepted": [],

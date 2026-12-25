@@ -30,7 +30,16 @@ def reach(h, l, s):
     return (.40 if h < .33 else .45, .06 + l * .68, .30)
 
 
-LANDS = {'reach': reach}
+def zealandia(h, l, s):
+    """Zealandia: drier, greener, its stone the brown of the flats"""
+    if .145 < h < .175 and s > .9 and l > .45:
+        return (.76, l * .74, .26)
+    if h < .19 or h > .9:
+        return (.095, l * .56, .16)
+    return (.37 if h < .33 else .42, .05 + l * .62, .24)
+
+
+LANDS = {'reach': reach, 'zealandia': zealandia}
 
 
 def grab(name):

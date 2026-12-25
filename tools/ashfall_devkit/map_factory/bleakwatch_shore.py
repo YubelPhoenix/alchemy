@@ -44,7 +44,18 @@ def thing(s, t):
             for j in (0, 1):
                 v = s.tile(0, x * 2 + i, z * 2 + j)
                 if v and v[1][1] == 7 and x > x0 + 1: d[0, (x - x0) * 2 + i, (z - z0) * 2 + j] = v
-    return draw(s, d, (x1 - x0) * 2, (z1 - z0) * 2)
+    a = draw(s, d, (x1 - x0) * 2, (z1 - z0) * 2)
+    if t is B.GABLE: a[:64, 88:] = 0                                # a neighbour's shade came along with it
+    if t not in (B.HALL, B.GABLE, B.INN, B.STORE, B.LOW): return a
+    foot = int(np.nonzero(a[..., 3].any(1))[0][-1]) - 13; a[:foot] = D.recolour(a[:foot], roof); return a
+
+
+def roof(h, l, s):
+    """Slate, with the salt lying only where the light catches: a roof as pale as the ground was lost in it (the author, 25 December 2026)."""
+    if not (.6 < h < .84 and s < .24 and l > .16): return (h, l, s)
+    return (.70, l * .98, .10) if l > .575 else (.61, .09 + (l - .16) * .56, .20)
+
+
 
 
 def compose():

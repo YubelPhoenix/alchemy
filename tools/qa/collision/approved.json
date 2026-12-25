@@ -69,7 +69,7 @@
   ]
  },
  "Bleakwatch": {
-  "map_sha256": "173124c43c6e567de7ad27b30b58dbb4b9cb1836d0db438090aad3ab8891d8f5",
+  "map_sha256": "35007c281bdff0f344684340cfdc6342c5e8c7bd3a706564520dc5accce93d08",
   "reason": "looked at on the overlay, 25 December: the map's border, roofs, and the top of the sea wall",
   "reviewed": [
    "phantom 0,10",
@@ -89,17 +89,11 @@
    "phantom 0,35",
    "phantom 0,7",
    "phantom 16,41",
-   "phantom 2,21",
    "phantom 21,40",
    "phantom 22,39",
-   "phantom 23,10",
-   "phantom 23,27",
    "phantom 23,38",
-   "phantom 24,10",
    "phantom 24,37",
-   "phantom 25,27",
    "phantom 25,37",
-   "phantom 26,27",
    "phantom 26,36",
    "phantom 27,35",
    "phantom 28,34",
@@ -109,12 +103,7 @@
    "phantom 33,30",
    "phantom 34,29",
    "phantom 35,28",
-   "phantom 36,27",
-   "phantom 5,19",
-   "phantom 6,13",
-   "phantom 6,19",
-   "phantom 7,19",
-   "phantom 9,11"
+   "phantom 36,27"
   ]
  },
  "ForsakenParish": {
@@ -711,6 +700,48 @@
    "phantom 13,12",
    "phantom 17,10",
    "phantom 17,12"
+  ]
+ },
+ "ShoalMarket": {
+  "map_sha256": "3bd370d31eb1e72283fdbb6d04eb98de5b3e1c09f0e14b5f0465468e9d26d77d",
+  "reason": "looked at on the overlay, 25 December: the map's border, posts, the edges of huts and the ship",
+  "reviewed": [
+   "phantom 12,13",
+   "phantom 12,14",
+   "phantom 16,33",
+   "phantom 23,5",
+   "phantom 23,6",
+   "phantom 25,23",
+   "phantom 28,15",
+   "phantom 30,0",
+   "phantom 30,15",
+   "phantom 30,5",
+   "phantom 32,15",
+   "phantom 32,33",
+   "phantom 34,9",
+   "phantom 36,16",
+   "phantom 38,20",
+   "phantom 4,0",
+   "phantom 45,0",
+   "phantom 46,0",
+   "phantom 5,0",
+   "phantom 51,0",
+   "phantom 52,0",
+   "phantom 53,10",
+   "phantom 53,11",
+   "phantom 53,14",
+   "phantom 53,19",
+   "phantom 53,20",
+   "phantom 53,21",
+   "phantom 53,22",
+   "phantom 53,23",
+   "phantom 53,24",
+   "phantom 53,25",
+   "phantom 53,26",
+   "phantom 53,27",
+   "phantom 53,8",
+   "phantom 53,9",
+   "phantom 6,33"
   ]
  }
 }
