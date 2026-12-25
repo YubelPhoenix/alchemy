@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features) · [Gallery](#gameplay-gallery) · [Download](#download) · [Credits](#credits)**
+**[Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features) · [Gallery](#gameplay-gallery) · [Roadmap](#roadmap) · [Download](#download) · [FAQ](#faq) · [Credits](#credits)**
 
 </div>
 
@@ -66,9 +66,16 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 ## Features
 
+| In the original Golden Sun | In Ashfall |
+| --- | --- |
+| Isaac’s party pursues the stolen Elemental Stars across Weyard. | The pursuit expands into new settlements, recurring rivalries and a second world. |
+| The crossing to Tolbi takes place aboard a passenger ship. | In Nereth you steer your own ship, choose where to land and fight on deck. |
+| Each element has seven Djinn. | The target is nine per element. Placement of the eight additions is still underway. |
+
+
 - **Field Psynergy.** Use Move to guide barges through the Sunken Lockworks. Douse dissolves the pink salt in the Salt-Vein Catacombs, but some of it holds up the roof.
 - **Battle tactics.** When the Headsman uses Verdict, your defense drops. You have a warning that Execution is coming.
-- **Classes and Djinn.** Isaac’s Page line extends to Lord Knight and Ivan’s Novice line to Archmage. Eight new Djinn are defined, including Cairn, who lowers enemy resistance. Placement and progression are still in development.
+- **Classes and Djinn.** Isaac’s Page line extends to Lord Knight and Ivan’s Novice line to Archmage. One of the new Djinn, Cairn, lowers enemy resistance.
 - **Exploration.** Visit Alderwatch and Nythera, descend into the Buried Observatory and seek out optional superbosses. Ship travel is exclusive to Nereth.
 - **Music and atmosphere.** Weyard’s lighting changes with the time of day. In Nereth, *Under the Pale Moon* accompanies your travels, and Eldermere’s music changes after its story resolves.
 
@@ -84,6 +91,16 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 ## Gameplay gallery
 
+*These screenshots come from earlier development builds. The final game may look different.*
+
+<div align="center">
+
+**Caer Vareth · The capital of Varethia**
+
+<img src="docs/round656-evidence/native-review.png" alt="Six views of Isaac exploring Caer Vareth, from the dragon fountain and white ramparts to the court and market stalls" width="724" />
+
+</div>
+
 | Alderwatch | Sepulcher of Kings |
 | :---: | :---: |
 | <img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /> | <img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /> |
@@ -96,12 +113,21 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 </div>
 
-*Authentic captures from earlier development builds, not a preview of the latest release candidate. Locations, lighting and balance continue to be refined.*
+## Roadmap
+
+*Updated December 25, 2026*
+
+| Stage | Work |
+| --- | --- |
+| **Current audit** | Revisit towns and dungeons at different points in the story. Check dialogue from multiple directions, scene triggers and music when walking through doors. New builds are paused during this review. |
+| **Next in Nereth** | Continue through the Undertow Cisterns and the rest of the Drowned Reach, then develop Namaris and the Obsidian Expanse. |
+| **Balance and playtesting** | Test later bosses against opening summons, then play through from a fresh save. Check travel, saving, retries and optional encounters along the way. |
+| **Release preparation** | Fix blocking issues, retest the patched game and document compatibility, known issues and the patch checksum. |
 
 ## Download
 
 > [!IMPORTANT]
-> Ashfall is actively in development and gameplay testing. No public demo or first release has been published. A release will be considered after the necessary audits, fixes and full playthrough testing.
+> No public patch is available yet. There are no plans for a separate demo.
 
 ### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
 
@@ -125,14 +151,27 @@ Ashfall is intended for the original **English Golden Sun (The Broken Seal)** on
 
 Reference: [rom.sha1](rom.sha1).
 
-Keep a backup of your original ROM and save files. A fresh save is recommended for final testing; compatibility across development builds is not guaranteed. The intended release download is a patch, not a complete playable ROM.
+## FAQ
 
-## Development status
+**Can I use The Lost Age as the base game?**
 
-Ashfall is in active development. Recent work includes the Last Quays and Lower Quays, where a settlement can be seen flooded and dry; location and dialogue audits; and combat balance improvements for recurring adversaries.
+No. Use the English version of the first Golden Sun and check the SHA-1 above before patching.
 
-The [official build workflow](.github/workflows/build-ashfall.yml) verifies that the project builds. A successful automated build does not establish that an uninterrupted playthrough, every optional encounter or all visual and collision checks have passed.
+**Can I keep my existing save?**
 
+Keep a backup and start a fresh file. Compatibility with original saves and saves from earlier Ashfall builds has yet to be confirmed.
+
+**Which emulator should I use?**
+
+The project uses mGBA for testing. Check the release notes for tested versions and hardware compatibility when the patch is published.
+
+**Does a successful GitHub build mean the game is ready?**
+
+A green check means the automated workflow passed. A full playthrough and checks for optional encounters, graphics and collision still require separate testing.
+
+## Development resources
+
+- [Official build workflow](.github/workflows/build-ashfall.yml)
 - [Development builds and workflow results](https://github.com/YubelPhoenix/alchemy/actions)
 - [Technical status](STATUS.md)
 - [Known problems and audit findings](docs/known-problems.md)
