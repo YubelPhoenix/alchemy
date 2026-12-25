@@ -47,6 +47,7 @@ against Vaelen; Kalay at the end. "Dad..." is said once only, and she is never n
    Wraith: "I've seen a world end. It looked like this." / Isaac: "Then help us stop it." / Ivan: "Please tell me what I did." / Wraith: "There was one way out, and you could only send one person. You sent me." / Ivan: "I saved you?" /
    Wraith: "I didn't ask you to! I wanted to stay with you. Everyone died, and I was left by myself." / Ivan: "I'm sorry." / Wraith: "Would you do it again?" / Ivan: "Yes. I think I would." / Wraith: "I know. That's why I'm still angry." /
    Isaac: "You don't have to forgive him. Just come with us." / Wraith: "All right. I'm not watching it happen again."
+   Two lines added after "You sent me." (shown to the author with all of their dialogue, 25 December 2026: "This is fine"), so that the Infirmary's "You didn't" is answered: Wraith: "You knew it was coming, and you didn't tell me until it was too late." / Ivan: "I must have been scared to." Then "I saved you?" as before.
 4. **Kalay, at the end:** approved the same day; in `nereth-places-and-story.md`, "The ending".
 
 The talks on the walk back to Vale (Gondowan Cave, Kalay, Isaac's mother) were shown the same day; he said to leave the walk for now. Not built.
