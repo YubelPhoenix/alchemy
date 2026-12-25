@@ -32,7 +32,7 @@ def test_the_statue_still_shuts_the_procession_way():
     g = grid(2); assert (19, 12) in reach(g, (18, 37), {(20, 12)}) and [z for z in range(9, 16) if g[z][20][1] == 0] == [10, 11, 12]
     west = reach(g, (19, 12), {(20, 12)} | {(x, 17) for x in range(48)}); assert (21, 12) not in west and (21, 12) in reach(g, (19, 12), {(20, 11)} | {(x, 17) for x in range(48)})
 def test_old_saves_and_colours():
-    assert re.search(r'QuestHollowCrown_OnEnter\(\);\n    if \(NORTHROAD_SCENE_IS\(NorthroadHollowCrownF1\) \|\| NORTHROAD_SCENE_IS\(NorthroadHollowCrownF2\)\)\n        Northroad_SettleOldFloor\(\);', N); assert 'for (r = 0; r < 9; r++)' in N
+    assert re.search(r'QuestHollowCrown_OnEnter\(\);\n    if \(NORTHROAD_SCENE_IS\(NorthroadHollowCrownF1\) \|\| NORTHROAD_SCENE_IS\(NorthroadHollowCrownF2\)(?: \|\|\s+NORTHROAD_SCENE_IS\(\w+\))*\)\s+Northroad_SettleOldFloor\(\);', N); assert 'for (r = 0; r < 9; r++)' in N
     for n in (1, 2):
         g = grid(n)
         assert all(any(0 <= x+a < 48 and 0 <= z+b < 40 and g[z+b][x+a][1] == 0 for a in range(-8, 9) for b in range(-8, 9)) for z in range(40) for x in range(2, 44) if n == 1 and x in (7, 8) and z < 7)

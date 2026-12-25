@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 import castle_dress as C
 from castle_dress import ROOT, viewer
+from dunrath_castle import furnish, URN
 from hollow_crown import tomb as carve, flowers, HUES, R, FLOOR
 SIZE = {1: (48, 40), 2: (64, 40)}
 def pale(c, row, i):
@@ -44,6 +45,7 @@ def f1(K, shut=('DESCENT',)):
     for x, z in ((22, 12), (31, 12), (38, 6), (41, 6), (35, 25), (39, 25), (19, 22), (22, 22), (9, 22), (18, 15), (8, 5), (14, 5)): m.lamp(x, z)
     for c in ((33, 27), (43, 27), (9, 26)): m.vase(*c)
     for c in ((25, 15), (28, 15), (39, 10), (41, 10)): flowers(m, *c)
+    furnish(m, *((URN, x, z) for x, z in ((8, 30), (43, 31), (16, 11), (7, 11), (21, 15), (32, 15), (36, 12), (44, 12), (19, 24), (22, 24))))      # what the living bring; below, nobody has for a long time
     m.B[0, 11:13] = 2
     return m
 def f2(K, shut=('BURIAL', 'GALLERY')):

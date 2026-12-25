@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image
 import castle_dress as C
 from castle_dress import ROOT, viewer
+from dunrath_castle import furnish, WIDE, STOOL, URN, BARREL, WOOD
 BASE = 'f989423c'; HUES = 0x63                                                                         # the last commit with the flat floors; the palace's second colours
 R = lambda x0, x1, z0, z1: {(x, z) for x in range(x0, x1+1) for z in range(z0, z1+1)}
 FLOOR = (.40, .35, .28, .22, .43, .33)                                                                  # the six floor colours, light to dark as the palace has them
@@ -42,6 +43,8 @@ def f1(K, open_=False):
     for c in ((4, 6), (10, 6), (21, 7), (37, 11), (41, 11), (13, 20), (20, 20), (33, 24), (36, 24)): m.lamp(*c)
     m.vase(32, 26); m.vase(41, 26)
     for c in ((38, 14), (41, 14), (5, 10), (9, 10)): flowers(m, *c)
+    furnish(m, (WIDE, 12, 21), (STOOL, 15, 23), (BARREL, 12, 25), (WOOD, 13, 25),                               # the stonecarver's bench
+            (URN, 25, 11), (URN, 32, 29), (URN, 41, 29), (URN, 2, 11), (URN, 13, 7), (URN, 35, 16), (URN, 43, 16))
     if open_: arch(m, 7, 6); m.B[6, 7] = 2
     return m
 def f2(K):
@@ -50,6 +53,7 @@ def f2(K):
     for c in ((15, 27), (21, 27), (24, 27), (27, 27), (30, 27), (5, 25), (8, 25), (21, 17), (25, 17), (30, 9), (37, 9), (10, 13)): tomb(m, *c, n=2)
     for c in ((16, 26), (20, 26), (28, 26), (6, 23), (23, 16), (31, 7), (36, 7), (15, 11), (25, 11)): m.lamp(*c)
     for c in ((32, 11), (36, 11), (17, 29), (20, 29)): flowers(m, *c)
+    furnish(m, (URN, 35, 31), (URN, 14, 28), (URN, 4, 29), (URN, 38, 12), (URN, 29, 12), (URN, 27, 21), (URN, 20, 21), (WOOD, 33, 27))
     return m
 FLOORS = {1: f1, 2: f2}
 def write(K):
