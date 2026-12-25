@@ -12,7 +12,8 @@ class CommanderCombat(unittest.TestCase):
 typedef int s32;
 #define PARTY_JOIN_ENABLED 1
 enum{ALLY_MAX=3,JOIN_ALONE=0,JOIN_MIA,JOIN_GARET,JOIN_IVAN,BRINK_STRIKING=2,ENEMY_ID_FIRST=8,ENEMY_ROW_MYSTERY_CAMPAIGN=171,ENEMY_ROW_WISE_ONE=190};
-struct Unit {int id,actionsPerRound;};
+struct Unit {int id,actionsPerRound,hpMax;};
+static struct Unit hero={0,1,600};static struct Unit *Unit_GetFar(int id){(void)id;return &hero;}
 struct BattleWork {int isLink,joinStage,joinBrink,joinEdge;};
 static struct BattleWork state,*gBattleWork=&state;
 static int mystery;
@@ -23,9 +24,10 @@ int main(void){
  for(int link=0;link<2;link++)for(int stage=0;stage<4;stage++)for(int exists=0;exists<2;exists++)for(int target=-1;target<6;target++){
   state.isLink=link;state.joinStage=stage;state.joinBrink=0;state.joinEdge=0;mystery=exists?4:-1;
   int protected=!link&&stage==JOIN_ALONE&&exists&&target>=0&&target<=ALLY_MAX;
-  assert(PartyJoin_ClampDamage(target,100,30)==30);
-  assert(PartyJoin_ClampDamage(target,100,140)==(protected?99:140));assert(state.joinEdge==protected);
-  assert(PartyJoin_ClampDamage(target,1,1)==(protected?0:1));
+  int hers=!link&&exists&&target>=0&&target<=ALLY_MAX; /* halved, and never above a third of his full HP (the author, 24 December 2026) */
+  assert(PartyJoin_ClampDamage(target,100,30)==(hers?15:30));assert(state.joinEdge==0);
+  assert(PartyJoin_ClampDamage(target,600,1000)==(hers?200:1000));
+  assert(PartyJoin_ClampDamage(target,100,300)==(protected?99:hers?150:300));assert(state.joinEdge==protected);
  }
  state.isLink=0;state.joinBrink=BRINK_STRIKING;state.joinStage=JOIN_ALONE;mystery=4;
  assert(PartyJoin_ClampDamage(0,100,1)==99);assert(PartyJoin_ClampDamage(4,100,1)==1);
