@@ -8,12 +8,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[3]; KEEP = ROOT/'tools/out/beforeafter'
-def world(root, name):
+def world(root, name, day=False):
     """a world map drawn flat, at its own colours: blocks of 16 by 16 squares, 16 by 20 of them for Weyard and 18 by 14 for Nereth"""
     s = root/'games/tbs/src'; art = s/'graphics/world_map'; low = name == 'lower_world'
     sheets = ('a', 'b', *(('lower_c', 'lower_d') if low and (art/'tiles_lower_c.png').is_file() else ('c', 'd')))
     t = np.concatenate([np.array(Image.open(art/f'tiles_{n}.png')).reshape(8, 8, 16, 8).swapaxes(1, 2).reshape(128, 8, 8) for n in sheets])
-    p = art/('palette_lower.png' if low else 'palette_a.png'); pal = np.array(Image.open(p).convert('RGB')).reshape(-1, 3)[:256]; pal = np.vstack([pal, np.zeros((256-len(pal), 3), int)]).astype(np.uint8)
+    p = art/('palette_lower.png' if low and not day else 'palette_a.png'); pal = np.array(Image.open(p).convert('RGB')).reshape(-1, 3)[:256]; pal = np.vstack([pal, np.zeros((256-len(pal), 3), int)]).astype(np.uint8)
     rows = [l.split('\t') for l in (s/'map/default/metatiles.tsv').read_text().splitlines()[1:]]; mt = np.array([[int(v, 16) for v in r] for r in rows])
     b = np.array([[0 if v == '-' else int(v, 16) & 0xffff for v in r.split()] for r in (s/f'map/{name}/blocks.tsv').read_text().splitlines() if r]); n = b.shape[0]//16; g = b.reshape(n, 16, 32, 16).swapaxes(1, 2).reshape(-1, 16, 16)
     out = None; X, Z = (18, 14) if low else (16, 20); T = X*Z

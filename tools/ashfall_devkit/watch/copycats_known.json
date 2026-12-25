@@ -1,0 +1,14 @@
+[
+ "twin    babi_palace.c sWeyardPalaceOutsideDeparted: SPRITE_SOLDIER 3 times",
+ "twin    gaol.c intakeActors: SPRITE_MAN_WITH_DARK_HAIR 5 times",
+ "twin    gaol.c intakeActors: SPRITE_WOMAN_IN_BLUE_DRESS 3 times",
+ "twin    gaol.c intakeActors: SPRITE_OLD_WOMAN 4 times",
+ "twin    gaol.c intakeActors: SPRITE_WOMAN_IN_GREEN_APRON 3 times",
+ "twin    gaol.c intakeActors: SPRITE_MAN_CARRYING_A_PACK 4 times",
+ "twin    gaol.c intakeActors: SPRITE_SOLDIER 3 times",
+ "one way gaol.c intakeActors: 5 people all look south",
+ "room    Field_Alderwatch_weapon_shop and Field_EditorBlackmereDepot are 100 in a hundred the same",
+ "room    Field_EditorBlackmereClerkHome and Field_EditorMournhollowCottage are 100 in a hundred the same",
+ "room    Field_EditorMournhollowHome and Field_EditorMournhollowEastHome are 94 in a hundred the same",
+ "room    Field_FabCaerVarethIn07 and Field_FabCaerVarethIn09 are 100 in a hundred the same"
+]

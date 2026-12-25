@@ -1,0 +1,65 @@
+"""What the author found by playing, one test for each, so that none of it comes back (24 December 2026: "ypu see the issues i found by casually loading up the game").
+Those with a test of their own elsewhere: Weyard's mountains (test_weyard_map_art), Heart and ??? in colour and the face left on the screen (test_story_people), the water (test_moving_water),
+the songs (test_nereth_music). The captain's death is played through by tools/ashfall_devkit/watch/scenewatch.py."""
+import re, sys
+from pathlib import Path
+import numpy as np
+from PIL import Image
+ROOT = Path(__file__).resolve().parents[2]; G = ROOT/'games/tbs'; S = G/'src'; sys.path.insert(0, str(ROOT/'tools/ashfall_devkit/watch'))
+read = lambda p: (S/p).read_text()
+
+
+def test_garet_knows_sarah_by_the_venus_lighthouse():
+    s = read('field/story_scenes.c'); assert 'Story_Play(Tower_KnowsSarah() ? sSarahKnown : sSarahStranger);' in s
+
+
+def test_no_place_on_the_map_crowds_another_or_stands_in_a_road():
+    import places
+    found = [l for l in places.check(ROOT) if 'Weyard' in l and 'RIFT_MONOLITH' not in l]; assert not found, found
+
+
+def test_the_nythera_elders_words_do_not_cover_him():
+    assert 'if (actor == ACTOR_FIRST_PLACED) actor |= SPEAKER_WINDOW_BOTTOM_BAND;' in read('scene/nythera_story.inc')
+
+
+def test_the_ground_by_nytheras_water_can_be_walked():
+    r = [l.split() for l in read('map/fab_moonlightvillage/map.txt').split('\n')[1:] if l]; assert r[29][31].split(':')[1] != 'ff'
+
+
+def test_the_spillway_has_falls_of_its_own():
+    m = read('map/fab_nythera_spillway/map.s'); assert 'fab_nythera_spillway' in m; assert all(len(np.unique(np.array(Image.open(S/f'map/fab_nythera_spillway/tiles_{c}.png')))) > 4 for c in 'ab')
+
+
+def test_jezeras_wings_are_as_wide_as_each_other():
+    sys.path.insert(0, str(ROOT/'tools/ashfall_devkit/sprites')); import jezera_wing as J
+    a = np.array(Image.open(J.F)); assert (a[:, J.NEW:J.OLD] > 0)[4:38].any()
+
+
+def test_she_faces_whoever_she_speaks_to():
+    f = next(S.rglob('ashfall_rear_facing.h'), None) or next((G/'include').rglob('ashfall_rear_facing.h')); assert '== 489' in f.read_text()
+
+
+def test_alone_she_hits_a_fifth_softer():
+    s = read('battle/battle/target_exec.c').split('IS_MYSTERY_SOLO_ID(actor->id)')[1][:140]; assert 'amount -= amount / 5;' in s
+
+
+def test_mia_has_falling_wind_in_time_for_her():
+    levels = [int(l) for l in re.findall(r'\{137, *(\d+)\}', read('game/game/levels.c'))]; assert levels and max(levels) <= 25
+
+
+def test_each_villain_has_a_song_and_nobody_borrows_one():
+    s = read('field/ashfall_worlds.c').split('int AshfallWorlds_VillainMusic')[1].split('\n}')[0]; songs = re.findall(r'return (MUS_\w+);', s)
+    assert len(songs) == len(set(songs)) >= 5 and 'FORMATION_VENGEFUL_WRAITH: return MUS_WRAITH_BATTLE' in s
+
+
+def test_no_two_themes_begin_alike():
+    """the author, of the first villain themes: they all "start the same". The first bars after the opening, as steps between notes and as lengths"""
+    sys.path.insert(0, str(ROOT/'tools/music')); import compose_nereth as C, compose_dark
+    def head(s):
+        for q in (0, s.loop):
+            t = sorted((n for g, v, p, part in s.parts if g not in (127, 47) for n in part if n[0] >= q*96), key=lambda n: (n[0], -n[1]))
+            tops = {}; [tops.setdefault(a, k) for a, k, l, v in t]; w = sorted(tops.items())[:7]; yield tuple((b[1]-a[1], b[0]-a[0]) for a, b in zip(w, w[1:]))
+    seen = {}
+    for n, f in C.PIECES.items():
+        if n == 'eldermere_helped': continue                       # the same town, in better days
+        for h in set(head(f())): assert h not in seen, (n, seen[h]); seen[h] = n

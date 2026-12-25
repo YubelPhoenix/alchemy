@@ -929,8 +929,8 @@ static void WorldMap_EnterObservatory(void) {
 
 /* Blackmere stands by its lake. Mournhollow is over the river, where the north loop of the road leads; the Ossuary is under the hills by the
  * coast, off the road (author, 24 December: the three stood two steps apart). */
-#define MOURNHOLLOW_ICON_X 5416
-#define MOURNHOLLOW_ICON_Z 1684
+#define MOURNHOLLOW_ICON_X 5476
+#define MOURNHOLLOW_ICON_Z 1574
 #define OSSUARY_ICON_X 5322
 #define OSSUARY_ICON_Z 2150
 static void WorldMap_EnterBlackmere(void) {
