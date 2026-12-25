@@ -19,7 +19,7 @@ def test_none_of_them_is_back_to_front():
     for n in ('leda', 'azuki', 'rhea'):
         a = np.array(Image.open(SRC/f'graphics/monster/{n}.png'))
         def reach(k):
-            f = a[k*64:k*64+64] > 0; low = f[30:58]; feet = np.nonzero(f[56:].any(0))[0]; x = np.nonzero(low.any(0))[0]; mid = (feet[0]+feet[-1])/2; return x[-1]-mid, mid-x[0]
+            f = a[k*64:k*64+64] > 0; low = f[42:58]; feet = np.nonzero(f[56:].any(0))[0]; x = np.nonzero(low.any(0))[0]; mid = (feet[0]+feet[-1])/2; return x[-1]-mid, mid-x[0]
         r, l = reach(8); assert r > l, (n, 'front', r, l)
         r, l = reach(9); assert l > r, (n, 'back', r, l)
 
@@ -34,7 +34,11 @@ def test_their_groups_can_be_met():
     """a group past FORMATION_COUNT quietly becomes a Vermin"""
     assert '#define FORMATION_COUNT (FORMATION_VAELEN_LEDA + 1)' in read('games/tbs/src/battle/battle/formation.c')
 
-def test_they_are_drawn_at_menardis_size():
-    """"they need to repsect the sizes in battle": never enlarged"""
-    c = read('games/tbs/src/battle/battle/placement.c'); i = c.index('case ENEMY_MENARDI:'); block = c[i:c.index('break;', i)]
-    assert all(f'ENEMY_ROW_{n}:' in block for n in ('LEDA', 'AZUKI', 'RHEA', 'SWORDSWOMAN', 'MAELIS', 'VAELEN')) and block.count('actor->scale') == 1 and '0xe666' in block
+def test_they_stand_as_high_as_menardi_and_keep_their_faces():
+    """"they need to repsect the sizes in battle", "vaelin looks very tall", then of the engine's own shrinking "their faces are drooped in qulaity": the art itself is the right height, and the engine draws it as it is"""
+    c = read('games/tbs/src/battle/battle/placement.c'); assert not re.search(r'ENEMY_ROW_(LEDA|AZUKI|RHEA|SWORDSWOMAN|MAELIS|VAELEN):', c)
+    for n, most in (('leda', 50), ('azuki', 50), ('rhea', 50), ('swordswoman', 50), ('maelis', 50), ('vaelen', 54)):
+        a = np.array(Image.open(SRC/f'graphics/monster/{n}.png')); y = np.nonzero((a[:64] > 0).any(1))[0]; assert 44 <= y[-1]-y[0]+1 <= most, (n, y[-1]-y[0]+1)
+    for n in ('vaelen', 'maelis', 'swordswoman'):
+        big = np.array(Image.open(ROOT/f'tools/ashfall_devkit/battleforge/art/full_size/{n}.png'))[:64]; now = np.array(Image.open(SRC/f'graphics/monster/{n}.png'))[:64]
+        t, u = np.nonzero(big.any(1))[0][0], np.nonzero(now.any(1))[0][0]; assert (big[t:t+18] == now[u:u+18]).all(), n

@@ -254,13 +254,6 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   case ENEMY_MYSTERY_WOMAN:
   case ENEMY_MENARDI:
   case ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS:
-  // Nereth's women, at Menardi's size (the author: "they need to respect the sizes in battle", "vaelen looks very tall").
-  case ENEMY_ID_FIRST + ENEMY_ROW_SWORDSWOMAN:
-  case ENEMY_ID_FIRST + ENEMY_ROW_MAELIS:
-  case ENEMY_ID_FIRST + ENEMY_ROW_VAELEN:
-  case ENEMY_ID_FIRST + ENEMY_ROW_LEDA:
-  case ENEMY_ID_FIRST + ENEMY_ROW_AZUKI:
-  case ENEMY_ID_FIRST + ENEMY_ROW_RHEA:
     actor->scale = 0xe666;
     break;
   }

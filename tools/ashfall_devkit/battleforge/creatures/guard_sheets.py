@@ -10,13 +10,10 @@ def azuki():
     return [m(f),m(b),m(A.breath(f,1)),m(A.breath(b,1)),m(A.breath(f,2)),m(A.breath(b,2)),m(p['leap']()),m(p['leap, back']()),m(p['attack']()),m(p['attack, back']()),m(cf),m(cb),m(A.breath(cf,1)),m(A.breath(cb,1)),m(A.breath(cf,2)),m(A.breath(cb,2)),p['hurt'](),p['hurt, back']()]
 def rhea(): return [R.pose(k) for k in range(18)]
 ALL=dict(leda=leda,azuki=azuki,rhea=rhea)
-def write():
-    for n,f in ALL.items():
-        im=Image.fromarray(np.vstack(f()).astype('uint8'),'P'); im.putpalette(P); im.save('games/tbs/src/graphics/monster/'+n+'.png')
 def picture(name):
     z=3; ks=(0,1,6,7,8,9,12,13,16,17); o=Image.new('RGB',(len(ks)*196,4*210),(70,62,96)); d=ImageDraw.Draw(o)
     for r,(n,f) in enumerate([('vaelen',lambda:[sp('vaelen',k) for k in range(18)])]+list(ALL.items())):
         q=f()
         for i,k in enumerate(ks): show(o,q[k],i*196,r*210+14,z); d.text((i*196+4,r*210),f'{n} {k}',fill='yellow')
     o.save(name)
-if __name__=='__main__': picture(sys.argv[1]) if len(sys.argv)>1 else write()
+if __name__=='__main__': picture(sys.argv[1]) if len(sys.argv)>1 else sys.exit('nereth_size.py writes them, at their height in battle')

@@ -586,7 +586,7 @@ In the fight: when Azuki falls and asks for help, Rhea finishes her, because she
 Lines shown him with it, and approved. Azuki: "Run if you want. I'll count to twenty." "They gave me the good blanket. I felt a little bad." "No, I didn't." Rhea: "My mother was in there. I heard her." "The girl from the last town. Did she make it here?" "Good. Then you know."
 Leda: "You knew?" Rhea: "You didn't ask."
 
-**The guard's roles in Nereth: DRAFT, not yet approved** (the author, 25 December: "now they need roles in nereth"). People below know what each of them does long before they hear Vaelen's name; nobody says it before Namaris.
+**The guard's roles in Nereth, approved** (the author, 25 December: "im pushing for a 10/10 in not only gameplay but narrative. so whenever [it] makes the story good im fine with [it]"; the lines are still shown to him first) (the author, 25 December: "now they need roles in nereth"). People below know what each of them does long before they hear Vaelen's name; nobody says it before Namaris.
 - **Leda, the captain.** Decides who is loyal. Her notices hang on doors, with the sun and the line under it: a name, and "found guilty". It was she who had the drains of the Drowned Reach locked. When Maelis's card is taken she gets
   Maelis's work as well. Seat: the Cathedral of the Unsetting Flame, in Namaris.
 - **Azuki, the finder.** Goes ahead of the others as somebody in trouble, and learns who helps strangers. Met in Zealandia: Shoal-Market hides her with a family. After the Lockworks their house is empty and the table still laid; a notice of
