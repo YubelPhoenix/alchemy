@@ -546,3 +546,12 @@ He showed Nereth on Reddit. People loved it, but not a second flat earth under W
 It is not under Weyard. The crystal at the end of the Endless Stair, which the party steps through (14707), carries them there. The crystal roof is what Nereth's people believe, and it is wrong.
 This replaces "Where Nereth lies" and the hollow inside the slab. **The scope does not grow:** no new lands. Nereth keeps its 36 places; the side with the sun is one scene near the end, seen and not explored.
 Two lines changed, with his yes: 14126 ("Another world.") and 14059 ("like the sky here"). 14050 and 14051 stay: they are what Nereth's people believe. The author authorized more of the planet for later (24 December), after Nereth is done.
+
+## Maelis and Veyra: more scenes and battles (DRAFT, shown to the author 25 December 2026; the direction is his: "more scenes and battles", "they can fight together too"; the lines are NOT approved yet and are in the chat of that night)
+1. Zealandia, Deep Berth: Veyra has left the door to find Maelis; the false king's soldiers want the steward dead. BATTLE: three soldiers.
+2. Drowned Reach: Maelis asks the party to go home. BATTLE: Maelis; she breaks it off.
+3. Namaris: Veyra asks her question; Vaelen takes Maelis's card and says she may earn it back; Veyra will not leave her alone. BATTLE: Maelis and Veyra together. Then they go home to the court.
+4. Before the last dungeon, by choice and much harder: both again, for a reward.
+5. The ending: Veyra beside Maelis at the court. The verdict is not told.
+Vaelen is neither seen by the party nor named before Namaris; Maelis calls her "she".
+**Vaelen's guard** (the author, 25 December 2026: "vaelen is lacking protection. she should have elite guards guarding her"; "yes give her female elite guards", all women, because Golden Sun underused them; four, their names and looks still to be shown): four, each promised one of her six places. Two behind her in Namaris, fought there; two on the way to her in the last dungeon, one at a time; two beside her in the last battle (My Chosen Few calls one back). Maelis commands them until her card is taken. Veyra never served Vaelen. Real battle sprites, no two alike; names and looks shown first.

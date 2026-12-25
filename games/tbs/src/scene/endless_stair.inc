@@ -26,7 +26,8 @@ static void Stair_LightTask(void) {
 /* The friends are not standing about: one portrait at a time, by the text. */
 static void Stair_Say(s32 who, s32 message) {
   Event_SetMessageId(message);
-  Event_ShowMessageThenWait(who | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 10);
+  /* At the foot he is low on the screen, and a box along its bottom would cover him. */
+  Event_ShowMessageThenWait(who | (Actor_GetById(ACTOR_PARTY_LEADER)->z.part.pixel > STAIR_VIEW_AT ? SPEAKER_WINDOW_ABOVE : SPEAKER_WINDOW_BOTTOM_BAND) | SPEAKER_PORTRAIT_LEFT, 0, 10);
   Portrait_CloseWindow(who);
 }
 static void Stair_Tremor(void) {

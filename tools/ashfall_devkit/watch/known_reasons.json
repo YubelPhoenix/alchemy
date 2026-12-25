@@ -1,7 +1,60 @@
 {
  "walktest_known.json": {
-  "accepted": [],
-  "sha": "d6dbe1c7b123b7e5369554e184fc40c9e689e36a"
+  "accepted": [
+   {
+    "date": "2026-12-25",
+    "why": "Mournhollow redrawn 25 December: what is left is tree trunks, graves, rocks and jars, each looked at on the picture; stones and roots were opened",
+    "items": [
+     "Field_EditorMournhollow: gap 27,30",
+     "Field_EditorMournhollow: gap 19,26",
+     "Field_EditorMournhollow: gap 8,35",
+     "Field_EditorMournhollow: gap 6,35",
+     "Field_EditorMournhollow: gap 42,3",
+     "Field_EditorMournhollow: gap 30,19",
+     "Field_EditorMournhollow: gap 10,35",
+     "Field_EditorMournhollow: gap 38,8",
+     "Field_EditorMournhollow: gap 8,3",
+     "Field_EditorMournhollow: gap 7,31",
+     "Field_EditorMournhollow: gap 40,28",
+     "Field_EditorMournhollow: gap 5,34",
+     "Field_EditorMournhollow: gap 12,9",
+     "Field_EditorMournhollow: gap 9,31",
+     "Field_EditorMournhollow: gap 26,3",
+     "Field_EditorMournhollow: gap 34,3",
+     "Field_EditorMournhollow: gap 18,3",
+     "Field_EditorMournhollow: gap 28,26",
+     "Field_EditorMournhollow: gap 11,30",
+     "Field_EditorMournhollow: gap 40,11",
+     "Field_EditorMournhollow: gap 6,20",
+     "Field_EditorMournhollow: gap 5,30",
+     "Field_EditorMournhollow: gap 28,7",
+     "Field_EditorMournhollow: gap 10,3",
+     "Field_EditorMournhollow: gap 33,35",
+     "Field_EditorMournhollow: gap 17,20",
+     "Field_EditorMournhollow: gap 2,3",
+     "Field_EditorMournhollow: gap 12,35",
+     "Field_EditorMournhollow: gap 39,11",
+     "Field_EditorMournhollow: gap 19,1",
+     "Field_EditorMournhollow: gap 30,1",
+     "Field_EditorMournhollow: gap 22,1",
+     "Field_EditorMournhollow: gap 38,27",
+     "Field_EditorMournhollow: gap 41,28",
+     "Field_EditorMournhollow: gap 30,9",
+     "Field_EditorMournhollow: gap 36,20",
+     "Field_EditorMournhollow: gap 14,1",
+     "Field_EditorMournhollow: gap 14,10",
+     "Field_EditorMournhollow: gap 34,18",
+     "Field_EditorMournhollow: gap 17,1",
+     "Field_EditorMournhollow: gap 6,1",
+     "Field_EditorMournhollow: gap 38,1",
+     "Field_EditorMournhollow: gap 40,3",
+     "Field_EditorMournhollow: gap 32,3",
+     "Field_EditorMournhollow: gap 24,3",
+     "Field_EditorMournhollow: gap 38,36"
+    ]
+   }
+  ],
+  "sha": "cd852c457d5c04dfc017c8cd81844e9f25b3792f"
  },
  "cutpictures_known.json": {
   "accepted": [],

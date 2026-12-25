@@ -2,15 +2,15 @@
 
 Everything the tools found that was let stand, in the order a player would meet it. Written by `tools/ashfall_devkit/watch/waived.py`; do not edit.
 
-## Ground that looks open and is not, or the other way round: 607
+## Ground that looks open and is not, or the other way round: 622
 
-607 of 607 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+576 of 622 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
+- EditorMournhollow: 46
 - FabShoal: 44
 - FabLastQuays: 41
 - EditorBlackmere: 38
 - FabEldermere: 35
-- EditorMournhollow: 31
 - FabMoonlightVillage: 30
 - Alderwatch_Exterior: 29
 - FabMirehaven: 26
@@ -77,6 +77,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabThresholdStones: gap 18,37
 - FabDeepberthShip: wall 6,37
 - FabShoalRooms: wall 3,24
+
+2026-12-25, 46: Mournhollow redrawn 25 December: what is left is tree trunks, graves, rocks and jars, each looked at on the picture; stones and roots were opened
 
 ## Pieces of scenery that look cut off: 8671
 
