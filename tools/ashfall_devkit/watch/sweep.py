@@ -39,20 +39,21 @@ def visit(scene, stage, out, limit=70, budget=70, start=0, tried=None):
         try: g = Visitor(scene, spots[0], stage); doors = {sub for k, sub, v in g.triggers() if k & 15 == 1}; g.stop(); spots = doorsteps(scene, doors) or spots
         except Exception: pass
         g = None
-        spots = spots[start:start+1]
+        if tried is not None: spots = spots[start:start+1]
     for at in spots:
         try: g = Visitor(scene, at, stage)
         except Exception as e: return [('starting', f'{type(e).__name__} {e}')], 0
         if g.scene() == scene and g.me() and g.me().x > 8:
             g.save_state(5)
-            try: g.settle(120)
-            except story.Stuck: pass
+            try: g.settle(420)                                  # Kolima talks for nearly four minutes
+            except story.Stuck:
+                if at != spots[-1]: g.stop(); g = None; continue      # beside somebody who is spoken to again and again: another door
             if g.scene() == scene: g.load_state(5); break
         g.stop(); g = None
     if g is None: return [('starting', 'no door to stand beside')], 0
     n = 0
     try:
-        g.film = []; g.settle(120); found += [('arriving', x[2]) for x in scenewatch.judge(g.film)]; g.save_state(); tried = set() if tried is None else tried
+        g.film = []; g.settle(420); found += [('arriving', x[2]) for x in scenewatch.judge(g.film)]; g.save_state(); tried = set() if tried is None else tried
         if g.scene() != scene: found.append(('arriving', 'he is taken to '+g.scene())); return found, 0
         while n < limit and time.time()-t0 < budget:
             m = g.ground(); q = g.me(); prev = g.paths(m, q.cell, g.blocked()); T = [t for t in g.things(m, prev) if t[:2] not in tried]
@@ -73,6 +74,7 @@ def visit(scene, stage, out, limit=70, budget=70, start=0, tried=None):
         import traceback
         found.append(('the check itself', f'{type(e).__name__}: {str(e)[:90]} in '+' < '.join(f.name for f in traceback.extract_tb(e.__traceback__)[::-1][:5])))
     finally: signal.alarm(0); g.stop()
+    if not n and tried is not None and start == 0 or not n and tried is None: found.append(('nothing', 'nothing was tried: this place has not been looked at'))
     return found, n
 def pic(g, out, scene, name):
     if out: g.frame(out/f'{scene}-{name.replace(" ", "")}.png')

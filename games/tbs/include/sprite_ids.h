@@ -1037,6 +1037,16 @@ enum {
   SPRITE_TRENCH_LADDER = 0x285, ///< down into the hole from Deep Berth
   SPRITE_NERETH_OSK = 0x286,
   SPRITE_NERETH_TESS = 0x28c, ///< Lethe, as the Shoal-Market knows her (0x289 to 0x28b are the guard in battle)
+  /* The Last Quays (map_factory/nereth_people.py) */
+  SPRITE_NERETH_CASSIAN = 0x28e,
+  SPRITE_NERETH_QUAY_MAN = 0x28f,
+  SPRITE_NERETH_QUAY_FISHER = 0x290,
+  SPRITE_NERETH_QUAY_BOY = 0x291,
+  SPRITE_NERETH_QUAY_INNKEEPER = 0x292,
+  SPRITE_NERETH_QUAY_SELLER = 0x293,
+  SPRITE_NERETH_QUAY_BROTHER = 0x294,
+  SPRITE_NERETH_QUAY_GRANDMOTHER = 0x295,
+  SPRITE_NERETH_QUAY_GIRL = 0x296,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

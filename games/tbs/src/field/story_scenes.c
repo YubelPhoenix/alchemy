@@ -2001,3 +2001,4 @@ void Office_Cup(void) { Office_Look(MsgOfficeCup, FLAG_OFFICE_CUP, sOfficeCup); 
 void Office_Ledger(void) { Office_Look(MsgOfficeLedger, FLAG_OFFICE_LEDGER, sOfficeLedger); }
 void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOfficeLetter); }
 #include "story_mournhollow.inc"
+#include "story_reach.inc"

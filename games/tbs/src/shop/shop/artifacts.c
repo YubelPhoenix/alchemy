@@ -122,7 +122,7 @@ enum {
   SHOP_STOCK_COLUMNS = 33,
   /// Rows, by the stock row an event passes to Shop_Run; SHOP_STOCK_ROW_EMPTY
   /// stands in for a row out of range.
-  SHOP_STOCK_ROWS = 45
+  SHOP_STOCK_ROWS = 46
 };
 
 // clang-format off
@@ -313,6 +313,7 @@ static const s16 sStockTable[SHOP_STOCK_ROWS][SHOP_STOCK_COLUMNS] = {
     { 180, 181, 182, 187, 188, 226, 227, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* Deep Berth's store */
     { 80, 79, 94, 110, 122, 131, 140, 150, 159, 169, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 }, /* Deep Berth's smith: the best armor Weyard's counters keep */
     { 180, 181, 182, 184, 187, 188, 226, 238, 236, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* the Shoal-Market: what washed up, from Alderwatch's road */
+    { 180, 181, 182, 187, 188, 226, 227, 236, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* the Last Quays: what the boats bring */
 };
 // clang-format on
 

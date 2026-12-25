@@ -30,7 +30,7 @@ def main(a):
     plain = {}; bad = 0
     with Pool(2) as p:
         for scene, flag, found, n in p.imap(run, [(s, f, out) for s, f in sorted(P, key=lambda q: q[1] is not None)], 1):
-            if flag is None: plain[scene] = set(found); print(f'ok      {scene}: {n} things', flush=True); continue
-            new = [x for x in dict.fromkeys(found) if x not in plain.get(scene, ())]; bad |= bool(new); print(f'{"LOOK AT" if new else "ok     "} {scene} {flag}: {n} things', *(f'\n     {k}: {v}' for k, v in new), flush=True)
+            if flag is None: plain[scene] = set(found); print(f'{"ok     " if n else "NOT LOOKED AT"} {scene}: {n} things', flush=True); bad |= not n; continue
+            new = [x for x in dict.fromkeys(found) if x not in plain.get(scene, ())]; bad |= bool(new); print(f'{"LOOK AT" if new else "ok     " if n else "NOT LOOKED AT"} {scene} {flag}: {n} things', *(f'\n     {k}: {v}' for k, v in new), flush=True)
     return bad
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

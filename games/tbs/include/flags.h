@@ -4093,3 +4093,6 @@
 #define FLAG_BERTH_VEYRA_MET 0xd09
 /// The Wraith at the stone in Mournhollow, after the Rift: Ivan has spoken to her.
 #define FLAG_MOURN_WRAITH_MET 0xd0a
+/// The Drowned Reach: Cassian has said how he chose; the drains are open and the water is gone (nothing sets it yet).
+#define FLAG_REACH_CASSIAN_TOLD 0xd0b
+#define FLAG_REACH_DRAINED 0xd0c

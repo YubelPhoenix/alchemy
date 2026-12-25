@@ -78,6 +78,12 @@ TRENCH_FOLK = [('OSK', s(114), s(103), (28, .55, .72), TIDE, 'MAN_1')]
 # Lethe of Vaelen's guard, as she comes to the Shoal-Market: Tess, wet, in somebody else's dress. Her hair is as fair as it is in battle.
 HIDDEN, SEVENTH = [('TESS', a(120), s(120), SALT, SALT, 'GIRL_1')], 652
 
+# The Last Quays: those who stayed up the hill, in tarred canvas and what sailcloth they had left.
+PITCH, KELP, EIGHTH = (212, .3, .62), (150, .45, .7), 654
+QUAY_FOLK = [('CASSIAN', s(164), s(166), (262, .5, .62), PITCH, 'OLD_MAN_1'), ('QUAY_MAN', a(118), s(144), KELP, PITCH, 'MAN_1'), ('QUAY_FISHER', a(113), s(119), ROPE, KELP, 'OLD_MAN_1'),
+             ('QUAY_BOY', a(126), a(106), RUST, PITCH, 'BOY_1'), ('QUAY_INNKEEPER', a(122), s(162), (8, .7, .8), PITCH, 'WOMAN_1'), ('QUAY_SELLER', s(119), s(108), KELP, ROPE, 'MAN_1'),
+             ('QUAY_BROTHER', s(133), s(103), PITCH, TIDE, 'MAN_1'), ('QUAY_GRANDMOTHER', a(125), s(120), TAR, KELP, 'WOMAN_1'), ('QUAY_GIRL', a(127), a(120), KELP, TIDE, 'GIRL_1')]
+
 def frames(k): return np.asarray(picture(k))[:32*FRAMES].reshape(FRAMES, 32, 32)
 def top(f): return np.nonzero(f.any(1))[0][0]
 
@@ -108,7 +114,7 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH)]:
         px = person(head, body, warm, cool, pal)
         if name == 'ELIN':                                            # fair hair: Cale said so
             for dark, fair in ((219, 11), (36, 11), (59, 94), (51, 59), (58, 66)): px = np.where(px == dark, fair, px).astype(np.uint8)

@@ -136,4 +136,8 @@ void Letters_Arrive(void);
 #define ACTOR_MOURN_WRAITH ACTOR_FIRST_PLACED
 void Mourn_Enter(void);
 void Mourn_TalkToWraith(void);
+
+/* The Last Quays, Cassian's house. The room lends the companions. */
+#define ACTOR_QUAY_CASSIAN ACTOR_FIRST_PLACED
+void Reach_TalkToCassian(void);
 #endif
