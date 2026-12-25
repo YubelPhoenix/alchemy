@@ -10,7 +10,7 @@ def test_wraith_slots_and_costs_match_native_tables():
     data = bf.load()
     row = data['enemies'][166]['fields']
     assert row['abilities'] == [190, 'ABILITY_ASURA', 232, 'ABILITY_HEALING_GUST', 178, 513, 102, 127]
-    assert (row['hp'], row['turns']) == (9000, 3)
+    assert (row['hp'], row['turns']) == (9000, 2)      # 25 December 2026: three actions cost a level 30 party 39% a round; the Fusion Dragon costs 17%
     assert data['formations'][390]['fields']['memberIds'] == [166]
     abilities = bf.parse_array(bf.TBS/'src/game/abilities.c', 'gAbilityDefinitions')
     assert [abilities[i]['fields'].get('ppCost', 0) for i in (190,236,232,152,178,513,102,127)] == [39,0,0,14,18,0,7,5]

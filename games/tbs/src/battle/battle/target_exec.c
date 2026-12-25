@@ -639,11 +639,6 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         if (actor->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE &&
             IS_PARTY_UNIT(targetId))
           power += power / 2;
-        // The Wraith's Jupiter spells need to threaten a full late-game party.
-        // Like Ash Jenna's bonus, this is scoped to the boss, not the ability.
-        if (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH &&
-            element == ELEMENT_JUPITER && IS_PARTY_UNIT(targetId))
-          power += power / 2;
         // Atropos's inherited Mars damage spells: scoped to her only.
         if (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS &&
             element == ELEMENT_MARS && IS_PARTY_UNIT(targetId) &&
