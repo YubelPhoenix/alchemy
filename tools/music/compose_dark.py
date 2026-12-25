@@ -165,8 +165,51 @@ def long_dark_road(slot=31):
     s.tune = tune+moon+horn; return s
 
 
+def heart_of_calamity(slot=13):
+    """The Heart of Calamity, made again: Heart. E minor with the half step above it. The first two bars are the ones the older piece opened with, which were good; that piece then never came back to them
+    ("build around it", the author, 24 December 2026). The pulse is a heartbeat, two knocks and a wait, in the drums, the timpani and the bass from the first bar to the last; in the middle it is all there is."""
+    H = ('Em Em C B  Em Em F B Em Em F B  Am Am Bb E C F Am B  Em F Gm F Em F Am B  Em Em F F Em Em B B  Em Em F B Am Am F B  F F B B').split()
+    s = Song('The Heart of Calamity', 138, len(H), slot); s.chords, s.loop = H, 4
+    first = 'B4:4.5 G5:1 E5:.5 D5:1.5 G5:.5 | F#5:2 B4:1.5 E4:2 D#4:.5 E4:2'
+    A = first+' | C5:4.5 A5:1 F5:.5 E5:1.5 A5:.5 | B5:2 F#5:1.5 D#5:2.5 F#5:2 | B4:4.5 G5:1 E5:.5 D5:1.5 G5:.5 | B5:2 G5:1.5 E5:2 D#5:.5 E5:2 | C6:3 B5:1 A5:2 F5:2 | F#5:5 D#5:1 E5:1 F#5:1'
+    A2 = 'E5:4.5 C6:1 A5:.5 G5:1.5 C6:.5 | B5:2 E5:1.5 A4:2 G#4:.5 A4:2 | F5:4.5 D6:1 Bb5:.5 A5:1.5 D6:.5 | E6:2 B5:1.5 G#5:2.5 B5:2 | E6:3 D6:1 C6:2 G5:2 | F6:3 E6:1 C6:2 A5:2 | C6:1.5 B5:1.5 A5:1 E5:4 | D#5:2 F#5:2 A5:2 B5:2'
+    A3 = first+' | C5:4.5 A5:1 F5:.5 E5:1.5 A5:.5 | B5:2 F#5:1.5 D#5:2.5 F#5:2 | E5:4.5 C6:1 A5:.5 G5:1.5 C6:.5 | E6:2 C6:1.5 A5:2 G#5:.5 A5:2 | C6:3 B5:1 A5:2 F5:2 | F#5:2 A5:2 B5:2 D#6:2'
+    a0, a1, a2, a3 = line(first+' | E4:4 G4:4 | D#4:3 F#4:3 B4:2', 0, 104, .98), line(A, 4, 116, .95), line(A2, 12, 118, .95), line(A3, 36, 122, .95)
+    end = line('F5:1.5 A5:1.5 C6:1 A5:1.5 C6:1.5 F6:1 | E6:2 C6:2 A5:2 F5:2 | D#5:1.5 F#5:1.5 B5:1 F#5:1.5 B5:1.5 D#6:1 | F#6:4 D#6:4', 44, 120, .9)
+    horns = line('r:8 | B3:1.5 B3:2.5 G3:4 | A3:4 C4:4 | B3:1.5 B3:2.5 D#4:4 | r:8 | E4:1.5 E4:2.5 B3:4 | C4:4 F4:4 | D#4:1.5 D#4:2.5 B3:4 | r:8 | A3:1.5 A3:2.5 E4:4 | F4:4 D4:4 | E4:1.5 E4:2.5 G#4:4 | G4:4 E4:4 | A4:4 F4:4 | E4:1.5 E4:2.5 C4:4 | B3:4 F#4:4', 4, 108, .95)
+    B = line('E4:3 B3:1 G4:3 E4:1 | F4:3 C4:1 A4:4 | G4:3 D4:1 Bb4:3 G4:1 | A4:4 F4:4 | E4:3 B3:1 G4:3 B4:1 | C5:3 A4:1 F4:4 | E5:3 C5:1 A4:4 | B4:4 D#5:4', 20, 124, .96)
+    alone = line('B4:8 | G5:2 E5:2 D5:4 | C5:8 | A5:2 F5:2 E5:4 | F#5:4 B4:4 | E5:8 | D#5:8 | F#5:4 A5:4', 28, 100, .98)
+    bass, low, high, choir, timp, bell = [], [], [], [], [], []
+    for b, c in enumerate(H):
+        r, th, f = triad(c); R = near(r, 27); sec = 0 if b < 4 else 1 if b < 12 else 2 if b < 20 else 3 if b < 28 else 4 if b < 36 else 5
+        knock = [(b*BAR+k, near(q, 36), 14, v) for k, q, v in ((0, r, 108), (18, r, 88), (48, r, 100), (66, r, 80))]
+        timp += knock if sec != 4 else knock[:2] if b < 34 else knock
+        if sec in (0, 4): bass += [(b*BAR+k, R, 12, v) for k, v in ((0, 118), (18, 100), (48, 110), (66, 92))][:4 if sec == 0 or b >= 34 else 2]
+        else: bass += fig(b, R, {1: 'r..r..r.r..r..o.', 2: 'r..r..o.r..r..f.', 3: 'r.rr.rr.r.rr.rnn', 5: 'r..ro.r.r..ro.nr'}[sec], 118, .85)
+        if sec in (1, 2, 5): low += fig(b, near(r, 41), 'r.rrf.r.r.rrn.r.' if b % 2 else 'r.rrf.r.r.rrf.r.', 90)
+        elif sec == 3: high += fig(b, near(r, 64), 'rfoforfnrfofvfnf', 84); low += [(b*BAR, near(r, 41), BAR-3, 80)]
+        elif sec == 4 and b >= 32: low += fig(b, near(r, 41), 'r...r...r.r.r.r.' if b < 34 else 'rrrrrrrrrrrrrrrr', 60+8*(b-32))
+        if sec in (0, 4): choir += [(b*BAR, near(th, 53), BAR-2, 80), (b*BAR, near(f, 57), BAR-2, 76)]
+        elif sec in (2, 5): choir += [(b*BAR, near(th, 59), BAR-2, 94), (b*BAR, near(f, 62), BAR-2, 88)]
+        elif sec == 3: choir += [(b*BAR, near(f, 57), BAR-2, 84)]
+        if sec in (0, 1, 5) and b % 4 == 0: bell += [(b*BAR, near(r, 76), 20, 92), (b*BAR+18, near(r, 76), 20, 70)]
+    beat = ['K..K..S.K..K..S.', 'K..K..S.K..KS.SS']; soft = lambda q: [(a, k, l, int(v*.8)) for a, k, l, v in q]
+    drums = [(0, 49, 48, 108)]+kit(['K..K....K..K....']*3+['K..K..S.KKSSLMTT'], 0)
+    for a, n in ((4, 8), (12, 8), (20, 8), (36, 12)): drums += [(a*BAR, 49, 48, 124)]+kit([beat[k % 2] if k % 8 != 7 and k != n-1 else 'KKSSLLLLMMMMTTSS' for k in range(n)], a)
+    drums += soft(kit(['K..K............']*6, 28))+kit(['K..K....K..K..S.', 'K..KS.S.KKSSLMTT'], 34)
+    lead = a0+a1+a2+alone+a3+end
+    # how loud each part of it is: hardly more than the heart to begin with, quieter still in the middle, and everything at the end
+    size = lambda b: (.5, .5, .56, .66)[b] if b < 4 else .82 if b < 12 else .9 if b < 20 else .97 if b < 28 else (.42, .42, .44, .46, .5, .54, .64, .8)[b-28] if b < 36 else 1
+    shape = lambda q, floor=0: [(a, k, l, max(24, round(v*max(floor, size(a//BAR))))) for a, k, l, v in q]
+    lead, high, horns, B, a3h, bass, low, choir, bell = map(shape, (lead, high, horns, B, up(a3, -12, -12), bass, low, choir, bell+up(alone, 12, -26))); timp, drums = shape(timp, .6), shape(drums, .6); reed = shape(up(a0+a1, -12, -14)+alone)
+    for q in ((STRINGS, 120, 56, lead+high), (BRASS, 122, 72, horns+B+a3h), (OBOE, 92, 44, reed), (BASS, 116, 64, bass), (STRINGS, 82, 84, low), (CHOIR, 106, 60, choir), (BELL, 80, 90, bell), (TIMPANI, 104, 56, timp), (DRUMS, 94, 64, drums)): s.part(*q)
+    s.tune = a1+a2+B+a3; return s
+
+
 NEW = {'overworld': long_dark_road, 'mystery_battle': every_road, 'wraith_battle': nobody_left, 'ash_jenna_battle': watch_it_burn}
 C.PIECES.update(NEW)                                # approved by the author on 24 December 2026
+
+WAITING = {'heart_battle': heart_of_calamity}        # not heard by the author yet
 
 
 def check(s):
@@ -178,4 +221,4 @@ def check(s):
 
 
 if __name__ == '__main__':
-    for n, f in NEW.items(): s = f(); print(n, s.title, len(s.bytes()), len(s.tracks), check(s))
+    for n, f in {**NEW, **WAITING}.items(): s = f(); print(n, s.title, len(s.bytes()), len(s.tracks), check(s))
