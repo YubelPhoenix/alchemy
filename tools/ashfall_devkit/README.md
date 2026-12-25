@@ -310,3 +310,8 @@ tile approaches. Unbound speaker/chronology and roof/camera review are explicit,
 not treated as successful native or author acceptance. The checker leaves
 dialogue and maps unchanged. The standalone focused suite is
 `PYTHONPATH=tools/ashfall_devkit python -m unittest test_ashfall_qa`.
+
+## Before every save: `watch/checkall.py`
+Looks at the game as a player sees it. `watch/` holds one check each: `scenewatch.py` (scenes, from `scenes.json`), `beforeafter.py` (every map before and after a change of art), `cutpictures.py`,
+`places.py` (both world maps), `copycats.py`, `leaveearly.py` (`leaveearly.json`), `oldsaves.py`; what the author found is in `tools/qa/test_author_found.py`. The files ending in `_known.json` list
+what is still to be put right; they only get shorter. A new scene goes into `scenes.json`, a new optional fight into `leaveearly.json`.
