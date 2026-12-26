@@ -39,7 +39,7 @@ When the patch is available, download it from [GitHub Releases](https://github.c
 
 ### Reporting problems
 
-[Choose a report form](https://github.com/YubelPhoenix/alchemy/issues/new/choose). Include the version or commit from the build record, your emulator or hardware, the location and the steps that reproduce the issue. Keep spoilers out of the title. Do not attach ROMs or save states.
+Use the [bug report checklist](../README.md#report-a-problem) to record what happened. The build record in the patch package identifies the version you tested.
 
 ### Credits
 

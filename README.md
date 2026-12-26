@@ -171,7 +171,19 @@ A green check means the automated workflow passed. A full playthrough and checks
 
 ## Report a problem
 
-[Open a bug report](https://github.com/YubelPhoenix/alchemy/issues/new/choose) for gameplay, dialogue or presentation issues. Include the build, location and steps to reproduce the problem. Keep spoilers out of the title and never attach a ROM.
+If the **Issues** tab is available, select **New issue** and choose the gameplay or presentation form. Otherwise, save these details until reporting opens.
+
+```text
+Build version or commit:
+Emulator version or hardware:
+Location and story progress:
+Steps to reproduce:
+Expected result:
+Actual result:
+Does it happen after reloading?
+```
+
+Keep spoilers out of the title. Screenshots can help. Never attach a ROM or save state.
 
 ## Development resources
 
