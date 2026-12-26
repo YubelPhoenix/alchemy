@@ -8,6 +8,93 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import play
 from play import HeadlessSession, Game, SCENES
 sys.path[:0] = [str(play.ROOT/'tools/qa'), str(play.ROOT/'tools/qa/collision')]
+from functools import lru_cache
+import re
+import struct
+
+
+def _number(token, names):
+    token = token.strip()
+    if re.fullmatch(r'0[xX][\da-fA-F]+|[0-9]+', token):
+        return int(token, 16 if token.lower().startswith('0x') else 10)
+    return names.get(token)
+
+
+@lru_cache(maxsize=1)
+def exit_tables(root):
+    """Read direct SCENE_EXIT declarations. Never guess a dynamic route."""
+    base = root / 'games/tbs'
+    def clean(path):
+        return re.sub(r'/\*.*?\*/|//[^\n]*', '', path.read_text(errors='replace'), flags=re.S)
+
+    def constants(text):
+        pairs = re.findall(r'\b(\w+)\s*=\s*(0[xX][\da-fA-F]+|\d+)\s*(?=[,}])', text)
+        return {key: _number(value, {}) for key, value in pairs}
+
+    header = base / 'include/scene_exits.h'
+    if not header.is_file():
+        return {}
+    names = constants(clean(header))
+    tables = {}
+    for path in (base / 'src/scene').rglob('*'):
+        if path.suffix not in ('.c', '.inc'):
+            continue
+        text = clean(path)
+        if 'SCENE_EXITS(' not in text:
+            continue
+        local = constants(text)
+        values = {**names, **local}
+        for block in re.finditer(r'SCENE_EXITS\((\w+)\)(.*?)(?=SCENE_EXITS\(|SCENE_EXITS_END|\};|\Z)', text, re.S):
+            source, body = block.groups()
+            rows = []
+            for entry in re.finditer(r'SCENE_EXIT(_UNLESS)?\(([^()]*)\)', body):
+                args = [x.strip() for x in entry[2].split(',')]
+                if len(args) != (4 if entry[1] else 3):
+                    continue
+                key, target, slot = args[:3]
+                rows.append((_number(key, values), target, _number(slot, values),
+                             args[3] if entry[1] else None))
+            if rows:
+                tables.setdefault(source, []).append(rows)
+    return tables
+
+
+def expected_exit(game, scene, behavior):
+    kinds = {v for k, sub, v in game.triggers() if k & 15 == 1 and sub == behavior}
+    if len(kinds) != 1:
+        return None
+    kind = kinds.pop()
+    tables = exit_tables(play.ROOT).get(scene, [])
+    if len(tables) != 1:
+        return None
+    for key, target, slot, unless in tables[0]:
+        if key is None:
+            return None
+        if key not in (kind, 0xff):
+            continue
+        if unless:
+            flag = _number(unless, play.FLAGS)
+            if flag is None:
+                return None
+            if game.flag(flag):
+                continue
+        if slot is not None and target in play.SCENES:
+            return target, slot
+        return None
+    return None
+
+
+def verify_exit(game, expected):
+    if expected is None:
+        return 'exit destination not resolved'
+    # Same entrance word used by runner/save_patch.py.
+    slot = struct.unpack('<H', game.rd(play.SAVEBLOCK + 0x1c2, 2))[0]
+    actual = (game.scene(), slot)
+    if actual != expected:
+        return f'wrong exit: expected {expected}, reached {actual}'
+    return True
+
+
 ROWS = {}
 class Stuck(Exception): pass
 class Story(Game):
@@ -238,40 +325,47 @@ class Story(Game):
 
         face = next((k >> 12 & 15 for k, sub, v in s.triggers()
                      if sub == n and k & 0x400), None)
+        expected = expected_exit(s, scene, n) if kind == 'exit' else None
         s.walk_target = None
-        before = s.marks()
         r = s.walk(cells)
         if r is False:
             s.settle()
             return False
         if r == 'event':
-            # A door can fire before the actor reaches the tile centre.
-            # Only credit an event on the last leg to the requested tile.
             on_target = s.walk_target in cells
-            entered = s.scene() == scene and s.field() and s.me() and s.me().cell in cells
+            actor = s.me() if s.scene() == scene and s.field() else None
+            entered = actor and actor.cell in cells
             s.settle()
             if on_target and kind == 'exit' and s.scene() != scene:
-                return True
+                return verify_exit(s, expected)
             if on_target and entered and kind == 'step':
                 return True
             return 'event'
         if r is not True or s.scene() != scene or not s.me() or s.me().cell not in cells:
             return 'target tile not reached'
-        ways = [{0: 'RIGHT', 4: 'DOWN', 8: 'LEFT', 12: 'UP'}[(face+2)//4*4 % 16]] if face is not None else ['UP', 'DOWN', 'LEFT', 'RIGHT']
+
+        # Observe the requested tile frame by frame. Never walk on to a
+        # neighbouring trigger and credit it to this one.
+        target = s.me().cell
+        ways = ['UP', 'DOWN', 'LEFT', 'RIGHT']
+        if face is not None:
+            ways = [['RIGHT', 'DOWN', 'LEFT', 'UP'][((face + 2) // 4) % 4]]
         for way in ways:
             for _ in range(6):
-                if s.busy() or s.scene() != scene or not s.field():
-                    break
-                s.hold([way], 6)
-            if s.busy() or s.scene() != scene or not s.field():
-                break
-        fired = s.busy() or not s.field() or s.scene() != scene
+                s.hold([way], 1)
+                actor = s.me() if s.scene() == scene and s.field() else None
+                if not actor or actor.cell != target:
+                    s.settle()
+                    return 'left target before trigger was confirmed'
+                if s.busy():
+                    s.settle()
+                    if kind == 'step':
+                        return True
+                    if s.scene() != scene:
+                        return verify_exit(s, expected)
+                    return 'exit did not change scene'
         s.settle()
-        if kind == 'step' and not fired and not s.message_seen and before == s.marks():
-            return 'no response to floor trigger'
-        if kind == 'exit' and s.scene() == scene:
-            return 'exit did not change scene'
-        return True
+        return 'no confirmed response on target tile'
     def explore(s, done, limit=600, avoid=(), say=None):
         """try things, the least tried first, until done(s) holds; limit in things tried"""
         s.settle()

@@ -25,6 +25,7 @@ def module(name, **imports):
 class InteractionTests(unittest.TestCase):
     def setUp(self):
         core = module('story')
+        self.core = core
         self.sweep = module('sweep', story=core, scenewatch=NS(judge=lambda film: []))
         g = self.g = core.Story.__new__(core.Story)
         g.scene = Mock(return_value='Vale')
@@ -68,13 +69,73 @@ class InteractionTests(unittest.TestCase):
             self.assertIn('incomplete', dict(self.attempt(kind)[0]))
         self.assertFalse(self.g.through)
 
+    def configure_exit(self):
+        self.core.play.SAVEBLOCK = 0x02000240
+        self.core.play.SCENES = ['Vale', 'Vault']
+        self.g.triggers = lambda: [(1, 8, 3)]
+        self.g.rd = lambda addr, size: bytes([4, 0])
+        self.core.exit_tables = lambda root: {'Vale': [[(3, 'Vault', 4, None)]]}
+
     def test_exit_on_final_approach(self):
+        self.configure_exit()
         def walk(cells):
             self.g.walk_target = cells[0]
             self.g.scene.return_value = 'Vault'
             return 'event'
         self.g.walk.side_effect = walk
         self.assertIs(self.g.do(('exit', 8, [(0, 0)])), True)
+
+    def test_neighbor_event_cannot_satisfy_target(self):
+        for kind in ('exit', 'step'):
+            self.setUp()
+            self.configure_exit()
+            def drift(*args):
+                self.g.me = lambda: NS(cell=(1, 0))
+                self.g.busy = lambda: True
+                if kind == 'exit':
+                    self.g.scene.return_value = 'Other'
+            self.g.hold = drift
+            self.assertIn('incomplete', dict(self.attempt(kind)[0]))
+            self.assertFalse(self.g.through)
+
+    def test_wrong_destination_and_entrance(self):
+        self.configure_exit()
+        for dest, slot in [('Other', 4), ('Vault', 5)]:
+            self.g.scene.return_value = 'Vale'
+            def enter(cells):
+                self.g.walk_target = cells[0]
+                self.g.scene.return_value = dest
+                self.g.rd = lambda addr, size: bytes([slot, 0])
+                return 'event'
+            self.g.walk.side_effect = enter
+            result = self.g.do(('exit', 8, [(0, 0)]))
+            self.assertIn('wrong exit', str(result))
+
+    def test_unresolved_exit_cannot_pass(self):
+        def enter(cells):
+            self.g.walk_target = cells[0]
+            self.g.scene.return_value = 'Vault'
+            return 'event'
+        self.g.walk.side_effect = enter
+        self.assertIsNot(self.g.do(('exit', 8, [(0, 0)])), True)
+
+    def test_conditional_exit_table(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / 'games/tbs'
+            (base / 'src/scene').mkdir(parents=True)
+            (base / 'include').mkdir()
+            (base / 'include/scene_exits.h').write_text('enum { DOOR = 3, FROM_VALE = 4 };')
+            (base / 'src/scene/test.inc').write_text(
+                'SCENE_EXITS(Vale), SCENE_EXIT_UNLESS(DOOR, Vault, FROM_VALE, FLAG_TEST),'
+                'SCENE_EXIT(3, Other, 2), SCENE_EXITS_END')
+            self.core.play.ROOT = Path(tmp)
+            self.core.play.SCENES = ['Vale', 'Vault', 'Other']
+            self.core.play.FLAGS = {'FLAG_TEST': 43}
+            self.g.triggers = lambda: [(1, 8, 3)]
+            self.g.flag = lambda n: False
+            self.assertEqual(self.core.expected_exit(self.g, 'Vale', 8), ('Vault', 4))
+            self.g.flag = lambda n: True
+            self.assertEqual(self.core.expected_exit(self.g, 'Vale', 8), ('Other', 2))
 
     def test_floor_event_on_requested_cell(self):
         def walk(cells):
@@ -127,6 +188,11 @@ class SaveTests(unittest.TestCase):
             self.assertTrue(self.saves.opens('moving.sav')[0])
             g.hold.side_effect = None
             self.assertFalse(self.saves.opens('stuck.sav')[0])
+            def drift(*args):
+                actor.x += 4
+                actor.z += 4
+            g.advance.side_effect = drift
+            self.assertFalse(self.saves.opens('scripted.sav')[0])
 
 
 class BalanceTests(unittest.TestCase):
@@ -157,12 +223,14 @@ class FlagTests(unittest.TestCase):
         pool.return_value.__enter__ = Mock(return_value=pool)
         pool.return_value.__exit__ = Mock(return_value=False)
         pool.imap.side_effect = lambda func, tasks, size: map(func, tasks)
+        stuck = [('talk 8', 'never ends: blocked')]
         blocked = [('talk 8', 'cannot be reached though the ground says so')]
         with patch('multiprocessing.Pool', pool), redirect_stdout(io.StringIO()):
             for results, status in [
                     ([([], 1), ([], 0)], 1),
                     ([([], 1), (blocked, 1)], 1),
                     ([(blocked, 1), (blocked, 1)], 1),
+                    ([(stuck, 1), (stuck, 1)], 1),
                     ([([], 1), ([], 1)], 0)]:
                 with self.subTest(results=results):
                     sweep.visit.side_effect = results

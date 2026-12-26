@@ -7,28 +7,36 @@ sys.path.insert(0, str(Path(__file__).parent)); import play
 def controlled(g):
     """Require input-correlated motion by the same visible party leader."""
     directions = [('LEFT', -1, 0), ('RIGHT', 1, 0), ('UP', 0, -1), ('DOWN', 0, 1)]
-    hits = set()
-    identity = None
+    def sample():
+        if not g.field() or g.busy() or g.windows():
+            return None
+        actor = next((q for q in g.people() if q.seen and 0 <= q.id < 8), None)
+        if actor:
+            return g.scene(), actor.id, actor.x, actor.z
+
     for _ in range(30):
         for key, dx, dz in directions:
-            if not g.field() or g.busy() or g.windows():
+            start = sample()
+            if not start:
                 break
-            lead = next((q for q in g.people() if q.seen and 0 <= q.id < 8), None)
-            if lead is None:
-                break
-            here = (g.scene(), lead.id)
-            if identity != here:
-                hits.clear()
-                identity = here
+            # The same actor must stand still without input, then move
+            # along one axis and reverse on command without a scene change.
+            g.advance(.25)
+            if sample() != start:
+                continue
             g.hold([key], 24)
-            g.advance(.2)
-            if not g.field() or g.busy() or g.windows() or g.scene() != here[0]:
+            mid = sample()
+            if not mid or mid[:2] != start[:2]:
                 break
-            after = g.person(lead.id)
-            if after and after.seen and (after.x-lead.x)*dx + (after.z-lead.z)*dz > 1:
-                hits.add(key)
-                if len(hits) >= 2:
-                    return True
+            if (mid[2]-start[2])*dx + (mid[3]-start[3])*dz <= 1:
+                continue
+            opposite = {'LEFT':'RIGHT', 'RIGHT':'LEFT', 'UP':'DOWN', 'DOWN':'UP'}
+            g.hold([opposite[key]], 24)
+            end = sample()
+            if not end or end[:2] != start[:2]:
+                break
+            if (mid[2]-end[2])*dx + (mid[3]-end[3])*dz > 1:
+                return True
         if g.busy() or g.windows():
             g.press('A', .5)
         else:

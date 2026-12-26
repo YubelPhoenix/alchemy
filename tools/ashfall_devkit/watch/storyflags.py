@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Our own scenes in the original's places: each place is played again (sweep.py) with one of our story flags on at a time, so that what waits for that flag happens; only what the place does not show without it is told.
+"""Our own scenes in the original's places: each place is played again (sweep.py) with one of our story flags on at a time, so that what waits for that flag happens; baseline failures are reported once, then only new failures are repeated.
 (The author, 25 December 2026: "remember all the issues i found in less than an hr".)
     storyflags.py [SCENE ...] [--out DIR] [--count]"""
 import re, sys
@@ -34,18 +34,14 @@ def main(a):
     plain = {}; bad = 0
     with Pool(2) as p:
         for scene, flag, found, n in p.imap(run, [(s, f, out) for s, f in sorted(P, key=lambda q: q[1] is not None)], 1):
-            # Never subtract a coverage failure as a shared cosmetic finding.
+            # Deduplicate diagnostics, never the failure status. A frozen
+            # baseline must fail even if every flag produces the same hang.
             unique = list(dict.fromkeys(found))
             if flag is None:
                 plain[scene] = set(unique)
-            problems = [
-                (k, v) for k, v in unique
-                if k in ('starting', 'the check itself', 'incomplete', 'nothing')
-                or v.startswith('cannot be reached')
-                or (flag is not None and (k, v) not in plain.get(scene, ()))
-            ]
-            bad |= not n or bool(problems)
-            status = 'NOT LOOKED AT' if not n else 'LOOK AT' if problems else 'ok'
+            problems = [item for item in unique if flag is None or item not in plain.get(scene, ())]
+            bad |= not n or bool(unique)
+            status = 'NOT LOOKED AT' if not n else 'LOOK AT' if unique else 'ok'
             print(f'{status} {scene} {flag or "baseline"}: {n} things',
                   *(f'\n     {k}: {v}' for k, v in problems), flush=True)
     return bad
