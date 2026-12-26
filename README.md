@@ -26,7 +26,7 @@
 
 A separate test build with every new boss in one place, fought in an arena watched over by Iris. Walk the hall, talk to whoever you want to fight, and choose your party's level. It is for trying the fights and balancing them; it is not a release of Ashfall. It gives away who some characters are.
 
-[How to play, and who is in it](https://github.com/YubelPhoenix/alchemy/blob/boss-arena/BOSS-ARENA.md)
+**[Download the Boss Arena demo](https://github.com/YubelPhoenix/alchemy/releases/tag/boss-arena-1)** · [How to play, and who is in it](https://github.com/YubelPhoenix/alchemy/blob/boss-arena/BOSS-ARENA.md)
 
 ## Return to Weyard
 
@@ -271,7 +271,7 @@ Towns and dungeons are being reviewed one by one, and the bosses are being balan
 ## Download
 
 > [!IMPORTANT]
-> Ashfall itself has no public patch yet. The [Boss Arena](#boss-arena--test-build) is a separate test build.
+> Ashfall itself has no public patch yet. The [Boss Arena demo](https://github.com/YubelPhoenix/alchemy/releases/tag/boss-arena-1) is a separate test build.
 
 ### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
 
