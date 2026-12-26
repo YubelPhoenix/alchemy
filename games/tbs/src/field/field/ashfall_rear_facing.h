@@ -6,29 +6,21 @@
  * the upper bits of the animation id. */
 static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
                             u32 fallback) {
-  /* ??? has one side only and always looks at whoever she fights: turned over
-   * whenever the camera has swung round and she stands on the right (author,
-   * 24 December 2026: she spoke to Isaac with her back to him). */
-  if ((animationId & 0xfff) == 489)
-    return ((nativeFacing >> 7) ^ nativeFacing) & 1 ? 0x80 : 0;
-  if ((nativeFacing & 1) == 0)
+  s32 rear;
+
+  animationId &= 0xfff;
+  /* Ash Jenna 477 to Menardi Atropos 492, and Aja 493. Each is drawn from one side and
+   * always looks at whoever she fights: turned over whenever the camera has
+   * swung round and she stands on the right (author, 24 and 26 December 2026:
+   * ???, then the Vengeful Wraith, stood with her back to Isaac). */
+  if (animationId - 477 > 16)
     return fallback;
-  // Approved rear artwork uses the opposite horizontal convention.
-  // Invert only the mirror bit, never the rear frame index.
-  nativeFacing ^= 0x80;
-  switch (animationId & 0xfff) {
-  case 477: /* Ash Jenna */
-  case 487: /* Kegare */
-    return frame == 4 ? nativeFacing : fallback;
-  case 484: /* Heart */
-    return (frame == 0 || frame == 10) ? nativeFacing : fallback;
-  case 491: /* Vengeful Wraith */
-    return frame == 6 ? nativeFacing : fallback;
-  case 492: /* Menardi Atropos */
-    return frame == 10 ? nativeFacing : fallback;
-  default:
-    return fallback;
-  }
+  fallback = ((nativeFacing << 7) ^ nativeFacing) & 0x80;
+  /* The poses with a drawn back, in the next frame. */
+  rear = animationId == 477 || animationId == 487 ? 4 : animationId == 491 ? 6 : animationId == 492 ? 10 : -1;
+  if ((nativeFacing & 1) && (frame == rear || (animationId == 484 && (frame == 0 || frame == 10))))
+    fallback |= 1;
+  return fallback;
 }
 
 /* Imported Jenna cells 14/15 have the native TLA kind-22 convention.
@@ -54,11 +46,9 @@ static s32 AshfallAjaFrameValid(u32 id, s32 frame) {
 static s32 AshfallAjaUseRear(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
   if (!(nativeFacing & 1) || !AshfallAjaFrameValid(id, frame))
     return 0;
-  if (frame == 4)
-    return pose == 2;
-  return (id & 0xfff) == 493 && !(frame & 1) &&
-         (frame == 0 || frame == 6 || frame == 8 ||
-          (frame >= 10 && frame <= 26));
+  /* Standing, casting and hurt she shows her front from every side: her back
+   * was a heap of hair with a sword behind it (the author, 26 December 2026). */
+  return frame == 4 && pose == 2;
 }
 /* Her backs are stored facing right, the way her other poses stand, so that no
  * pose has to be turned over when the next begins. */

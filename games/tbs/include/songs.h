@@ -452,7 +452,7 @@
 /// rising as the party leaps into its battle on the Tolbi-bound ship.
 #define SE_MONSTER_ROAR 149
 /// A woman falling in battle, for defeat-sound kind 4 (Jezera): the same
-/// native voice sample as SE_ENEMY_CRY, eight semitones up and falling.
+/// native voice sample as SE_ENEMY_CRY, fourteen semitones up and falling.
 #define SE_WOMAN_FALLS 150
 /// Altmiller Cave's lights growing in, one by one, and a Venus Djinni caught.
 #define SE_LIGHT_APPEAR 151
