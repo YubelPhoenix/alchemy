@@ -15,7 +15,7 @@ Four friends leave home to stop the lighthouses from being lit. Along the way th
 | <img src="../games/tbs/src/graphics/ui/icons/icon_00.png" alt="Isaac" width="64" /> | **Isaac** · Venus<br />In Nythera, the woman who attacks him stops of her own accord. Isaac wants to know what made her pull back. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_01.png" alt="Garet" width="64" /> | **Garet** · Mars<br />Garet has little patience for people who keep quiet while others get hurt. He’ll ask why nobody spoke up. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_02.png" alt="Ivan" width="64" /> | **Ivan** · Jupiter<br />Mind Read lets Ivan hear what people keep to themselves. Sometimes the clue he needs is right there on a piece of paper, in the name of the person who signed it. |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_03.png" alt="Mia" width="64" /> | **Mia** · Mercury<br />A boy in the Drowned Reach is delighted that he can finally touch the ceiling. Mia understands what that says about the water beneath his feet. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_03.png" alt="Mia" width="64" /> | **Mia** · Mercury<br />A boy in [the Drowned Reach](world-atlas.md#the-drowned-reach) is delighted that he can finally touch the ceiling. Mia understands what that says about the water beneath his feet. |
 
 ## Familiar faces
 
@@ -25,7 +25,7 @@ Four friends leave home to stop the lighthouses from being lit. Along the way th
 
 | Portrait | First impressions |
 | :---: | --- |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna** comes from [another Vale](world-atlas.md#weyard). She can be vicious toward the very people she’s afraid will leave her. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna** comes from [another Vale](world-atlas.md#vale). She can be vicious toward the very people she’s afraid will leave her. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | **Heart** looks at Isaac and sees someone else. Out in the Suhalla Desert, the four friends discover how dangerous a case of mistaken identity can be. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | **Sarah** is a knight searching for a missing girl. As her path crosses Isaac’s, she has to weigh each plea for help against the urgency of finding the girl. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_70.png" alt="Unknown figure" width="64" /> | **???** knows what lies ahead for the four friends. How much of that future can they still change? |

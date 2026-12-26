@@ -18,7 +18,7 @@ A black tower stands near Isaac and Garet’s home. The theft of the Elemental S
 
 ### Nythera
 
-Night never lifts over this cliffside village in Angara. Before heading for the facility, look for [the cloaked woman](characters.md#familiar-faces) in the village. She heard you coming.
+Night never lifts over this cliffside village in Angara. Before heading for the facility, look for [the cloaked woman](characters.md#in-the-village-square) in the village. She heard you coming.
 
 <details>
 <summary>Inside the facility · Archived gameplay with minor spoilers</summary>
@@ -101,7 +101,7 @@ The people of **Deep Berth** still light lamps for a town that vanished. Other l
 
 At **Last Quays**, the water keeps rising. Families draw lots for a place on the hill. Those who lose stay in the **Lower Quays**. Even [the man who organized the draw](characters.md#across-the-sunless-sea) has to live with the result.
 
-**In development.** Both quays are built. The Undertow Cisterns are next.
+**In development.** You can explore Last Quays and the flooded Lower Quays. The event that drains the streets is still in development, along with the Undertow Cisterns.
 
 ### Namaris
 

@@ -4,23 +4,17 @@
 
 <img src="./ashfall_heart_lighting_refined.png" alt="Golden Sun: Ashfall promotional banner" width="100%" />
 
-*The world you remember. A journey that no longer feels the same.*
+*A black tower stands near Vale. Beyond the Umbral Rift, another Vale burns.*
 
-**A darker reimagining of Golden Sun for the Game Boy Advance, with an expanded Weyard and a new world beyond it.**
-
-[![Release status](https://img.shields.io/badge/status-in%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
-[![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
-[![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
+**Golden Sun: Ashfall** is a story-driven Game Boy Advance ROM hack. Follow Isaac’s party across Weyard and into Nereth, a world without sunlight.
 
 **In development · No public patch yet**
 
-**[▶ Ashfall teaser · 0:26](https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4)** · [Gameplay gallery](#gameplay-gallery)
+[Release info](#download) · [FAQ](#faq) · [Roadmap](#roadmap)
 
-**[Character guide](docs/characters.md) · [World atlas](docs/world-atlas.md)**
+**[▶ Teaser · 0:26](https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4)** · [Gameplay · 6:19](#extended-gameplay) · [Screenshots](#screenshots-and-animations)
 
-[Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features)
-
-[Screenshots](#screenshots-and-animations) · [Roadmap](#roadmap) · [Download](#download) · [FAQ](#faq) · [Credits](#credits)
+[Story](#return-to-weyard) · [Character guide](docs/characters.md) · [World atlas](docs/world-atlas.md) · [Features](#features)
 
 </div>
 
@@ -28,15 +22,17 @@
 
 ## Return to Weyard
 
-A black tower stands near Vale. Strangers recognize Isaac and his friends for things they have never done. And somewhere beyond the Umbral Rift, another Vale burns.
+Isaac and Garet set out to recover the stolen Elemental Stars. Along the way, strangers recognize them for things they’ve never done.
 
 <div align="center">
 
-<img src="games/tbs/src/graphics/battle_bg/another_vale.png" alt="Battle background of Another Vale in flames" width="512" />
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4"><img src="docs/another-vale-teaser.png" alt="Jenna among the ruins of Vale. Open the 26-second Ashfall teaser." width="480" /></a>
+
+[Watch the opening teaser](https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4) · *Development footage*
 
 </div>
 
-The theft of the Elemental Stars sends Isaac, Garet, Ivan and Mia racing to stop the lighthouses from being lit. Ashfall retells that journey through the four friends’ eyes. In the towns they visit, even a child’s question can change where the party goes next.
+Ivan and Mia join the race to stop the lighthouses from being lit. Ashfall tells the story through all four friends’ eyes. Even a child’s question can change where the party goes next.
 
 ## A new cast
 
@@ -69,12 +65,12 @@ In **Bleakwatch**, a girl named Wen shows Isaac nine letters from her brother. H
 
 | Land | What awaits |
 | --- | --- |
-| **Varethia** | Two royal seals and a people paying twice. |
-| **The Hollow Lands** | A salt town where families live from one letter to the next. |
-| **Zealandia** | At Deep Berth, lamps are still lit for a missing town. |
-| **The Drowned Reach** | As the water rises, families draw lots for a place on higher ground. |
-| **Namaris** | A fractured eastern land and the promise of warmth. |
-| **The Obsidian Expanse** | Volcanic terrain at the edge of the abyss. |
+| **[Varethia](docs/world-atlas.md#varethia)** | Two royal seals and a people paying twice. |
+| **[The Hollow Lands](docs/world-atlas.md#the-hollow-lands)** | A salt town where families live from one letter to the next. |
+| **[Zealandia](docs/world-atlas.md#zealandia)** | At Deep Berth, lamps are still lit for a missing town. |
+| **[The Drowned Reach](docs/world-atlas.md#the-drowned-reach)** | As the water rises, families draw lots for a place on higher ground. |
+| **[Namaris](docs/world-atlas.md#namaris)** | A fractured eastern land and the promise of warmth. |
+| **[The Obsidian Expanse](docs/world-atlas.md#the-obsidian-expanse)** | Volcanic terrain at the edge of the abyss. |
 
 Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expanse are still planned, and the full campaign is undergoing development and testing.
 
@@ -217,7 +213,7 @@ Watch the surface of the pool while Isaac stands still. This loop comes from an 
 
 - **Nythera** · Speak to the cloaked woman in the village before entering the facility.
 - **Lamakan Desert** · Night falls on the world map before the party makes camp. The scene opens in darkness.
-- **The Lower Quays** · Visit the same street underwater and on dry ground. Listen to what the boy says about the ceiling.
+- **The Lower Quays** · The streets are flooded. Listen to what the boy says about the ceiling. Draining the district is still in development.
 - **Combat** · The first encounters with Aja and Ash Jenna now scale with the party.
 
 [Back to the gallery](#gameplay-gallery) · [World atlas](docs/world-atlas.md)
@@ -315,7 +311,7 @@ Does it happen after reloading?
 
 Keep spoilers out of the title. Screenshots can help. Never attach a ROM or save state.
 
-[Back to the story](#return-to-weyard) · [Download and installation](#download)
+[Back to the story](#return-to-weyard) · [Installation](#installation) · [Credits](#credits)
 
 ## Development resources
 
