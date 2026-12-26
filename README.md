@@ -22,7 +22,7 @@
 
 ## Return to Weyard
 
-Isaac and Garet set out to recover the stolen Elemental Stars. Along the way, strangers recognize them for things they’ve never done.
+Three years after a storm nearly destroyed Vale, Isaac and Garet set out to rescue Jenna and Kraden and recover the stolen Elemental Stars. Somewhere beyond the Umbral Rift, another Jenna is calling out for the same two friends.
 
 <div align="center">
 
@@ -32,26 +32,28 @@ Isaac and Garet set out to recover the stolen Elemental Stars. Along the way, st
 
 </div>
 
-Ivan and Mia join the race to stop the lighthouses from being lit. In Ashfall, Isaac speaks for himself. Garet, Ivan, and Mia have their own reasons to question his decisions, especially when chasing the enemy means leaving the wounded behind.
+Isaac has a voice in Ashfall. Garet has carried a question about the night of the storm for three years. When he finally works up the courage to ask it, you choose how Isaac answers.
+
+Ivan and Mia join the race to stop the lighting of the Elemental Lighthouses. Along the way, Ivan meets a stranger who remembers an older version of him. Mia discovers that someone else has been using her face to win people’s trust.
 
 ## A new cast
 
 | Portrait | Character |
 | :---: | --- |
-| <img src="games/tbs/src/graphics/ui/icons/icon_72.png" alt="Aja" width="64" /> | **Aja**<br />Aja buys grain, hires the hands that move it, and waits for the rulers of Weyard to come to her. |
-| <img src="games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna**<br />Ash Jenna knows just how far Isaac will go to bring an old friend home. She’s willing to use that against him. |
-| <img src="games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | **Sarah**<br />Sarah, a knight from the Western Continent, will describe the girl she’s searching for to anyone who’ll listen. She won’t give her name. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_72.png" alt="Aja" width="64" /> | **Aja**<br />Aja means to rule Weyard. By the time a king suspects what she’s after, his army depends on her supplies. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna**<br />Ash Jenna knows Isaac will come running if she calls for help. She knows who he’ll have to leave behind, too. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | **Sarah**<br />A knight searching for a missing girl, Sarah keeps losing precious time to a habit she can’t shake. She stops to help. |
 | <img src="games/tbs/src/graphics/ui/icons/icon_71.png" alt="Kegare" width="64" /> | **Kegare**<br />Kegare can pass for Mia. Winning the affection of Mia’s friends proves harder. |
-| <img src="games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | **Heart**<br />Heart sees an old enemy in Isaac’s face. Her orders make revenge a dangerous prospect. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | **Heart**<br />Heart would kill Isaac for a face he was born with. The woman she serves has other plans for him. |
 | <img src="games/tbs/src/graphics/ui/icons/icon_69.png" alt="Vengeful Wraith" width="64" /> | **Vengeful Wraith**<br />The Vengeful Wraith recognizes Ivan. What surprises her is how young he looks. |
-| <img src="games/tbs/src/graphics/ui/icons/icon_70.png" alt="???" width="64" /> | **???**<br />Heart’s superior speaks of the Adepts’ futures as if she were recalling her own past. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_70.png" alt="???" width="64" /> | **???**<br />To Heart’s superior, Isaac is most useful when he’s fighting her. |
 
 <details>
 <summary>Jezera · Reveal portrait and profile (Nythera spoilers)</summary>
 
 | Portrait | Character |
 | :---: | --- |
-| <img src="games/tbs/src/graphics/ui/icons/icon_73.png" alt="Jezera" width="64" /> | **Jezera**<br />Jezera can hear Isaac’s heartbeat across the square. She takes a dim view of his questions and a keen interest in his answers. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_73.png" alt="Jezera" width="64" /> | **Jezera**<br />Jezera can hear Isaac’s heart beating from across the square. She likes the sound. |
 
 </details>
 
@@ -61,7 +63,7 @@ Ivan and Mia join the race to stop the lighthouses from being lit. In Ashfall, I
 
 ## Nereth — A world without sunlight
 
-A pale moon hangs motionless over the Sunless Sea. Late in the adventure, Isaac and his friends cross into **Nereth**, a world caught in perpetual night. Here they take command of a ship, chart routes between six lands and fight on deck when danger follows them out to sea.
+Late in the adventure, Isaac and his friends cross into **Nereth**, where a pale moon hangs motionless over the Sunless Sea. Take the helm of a ship, chart a course between six lands and defend the deck when enemies board.
 
 <div align="center">
 
@@ -71,7 +73,7 @@ A pale moon hangs motionless over the Sunless Sea. Late in the adventure, Isaac 
 
 </div>
 
-In **Bleakwatch**, a girl named Wen shows Isaac nine letters from her brother. He keeps spelling her name wrong. He’s the one who taught her to write it.
+In **Eldermere**, farmers face a second tax on the same harvest. In **Last Quays**, the water is rising and there are only three hundred places on the hill for five hundred people. The man who put every name into the lottery included his own daughter’s.
 
 | Land | What awaits |
 | --- | --- |
@@ -130,7 +132,7 @@ Edited from December 2026 development recordings of Another Vale and Nythera. Th
 
 **Journey Below Gaia Falls** · 6:19 · EagleZeroOne
 
-*Post-game spoilers and Dark Dawn references*
+*Late-story spoilers and Dark Dawn references*
 
 <a href="https://www.reddit.com/r/GoldenSun/comments/1yt3c9g/journey_to_the_land_below_gaia_falls_and_dark/"><img src="games/tbs/src/graphics/battle_bg/nereth_sea_cave.png" alt="Watch Journey Below Gaia Falls on Reddit. Cover artwork shows a blue sea cave in Nereth." width="512" /></a>
 

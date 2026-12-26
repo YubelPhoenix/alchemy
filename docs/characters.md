@@ -14,10 +14,12 @@ Isaac and Garet leave Vale to rescue Jenna and Kraden. With Ivan and Mia at thei
 | :---: | --- |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_00.png" alt="Isaac" width="64" /> | **Isaac** · Venus<br />Three years after the storm that took his father, Isaac leaves Vale to bring Jenna and Kraden home. In Ashfall he speaks for himself, and his friends get to argue back. When someone he loves is just out of reach, Isaac can lose sight of the people who need him right beside him. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_01.png" alt="Garet" width="64" /> | **Garet** · Mars<br />Garet has a big family waiting for him in Vale and a promise to his little brother to come home. Yet he’s always the first to rush into danger. Behind that apparent recklessness lies a decision he made on the night of the storm, one he’s never been able to explain to Isaac. |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_02.png" alt="Ivan" width="64" /> | **Ivan** · Jupiter<br />Raised by the merchant Hammet, Ivan learned early how uneasy people feel around someone who can hear their thoughts. He puts that gift to work as an investigator. Even an honest witness can be wrong, so Ivan checks the stories he hears against letters, signatures, and the memories of people others overlook. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_02.png" alt="Ivan" width="64" /> | **Ivan** · Jupiter<br />Growing up in Hammet’s household, Ivan could tell when people were afraid of him. He could hear them thinking it. With Isaac and Garet, he finally feels safe enough to speak his own mind. He’s especially patient with those who have good reason to keep a secret. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_03.png" alt="Mia" width="64" /> | **Mia** · Mercury<br />In Imil, Mia knows her patients by name. On the road, she has to persuade her friends to stop for strangers they may never see again. Her oath to guard Mercury Lighthouse gives her every reason to hurry, and her work as a healer gives her just as many reasons to stay. |
 
 ## New encounters
+
+<a name="ash-jenna"></a>
 
 <p align="center">
   <img src="../games/tbs/src/graphics/battle_bg/another_vale.png" alt="Battle artwork of Another Vale burning" width="480" />
@@ -25,24 +27,24 @@ Isaac and Garet leave Vale to rescue Jenna and Kraden. With Ivan and Mia at thei
 
 | Portrait | Biography |
 | :---: | --- |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_72.png" alt="Aja" width="64" /> | **Aja** · Strategist<br />Aja intends to rule Weyard, and an earlier defeat has taught her patience. She buys grain from a merchant in debt, then hires the workers he can no longer pay. By the time a ruler comes looking for provisions, Aja can name her price. |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna** · Another Vale<br />In another Vale, Jenna calls out to the people she loves and hears no answer. The thought of being left alone still terrifies her. She knows exactly what it feels like to wait for help, and she’s willing to make others wait just as long. |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | **Sarah** · Knight<br />Sarah is a knight from the Western Continent searching for a missing member of her family. She’ll describe the girl’s short golden hair and green eyes to anyone who might have seen her. Earning enough of Sarah’s trust to learn the girl’s name is another matter. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna** · Another Vale<br />In another Vale, Jenna survived the end of the world she knew. She remembers how it felt to call for her friends until she had no reason to expect an answer. Now she knows exactly how to hurt them. When Isaac runs after her, at least she knows he hasn’t left her behind. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_72.png" alt="Aja" width="64" /> | **Aja** · Strategist<br />Aja once tried to seize power and lost. This time she means to conquer Weyard one agreement at a time. She learns which roads a ruler depends on, who supplies his soldiers and how long they can march without her help. Her most dangerous offer is usually a reasonable one. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | **Sarah** · Knight<br />Sarah is a knight from the Western Continent searching for a missing girl in her family. She has little patience for secondhand accounts and insists on speaking to witnesses herself. Even when a lead takes her to the wrong girl, Sarah stays to help. Somebody else is waiting for that child to come home. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_71.png" alt="Kegare" width="64" /> | **Kegare** · Mia’s double<br />Kegare wears Mia’s face and enjoys the trust that comes with it. What she envies most is the ease with which Mia belongs among her friends. She wants a place in their company, and she’s already decided whose it should be. |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | **Heart** · Commander<br />Heart has orders to follow and a deeply personal reason to disobey them. Isaac bears an uncanny resemblance to someone she despises. He has never met her, yet she can barely stand to look at him. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | **Heart** · Commander<br />Heart has led soldiers into battle, yet a few words from her superior can still make her hold her tongue. Then she meets Isaac. He has the face of the man she hates most, and she would gladly kill him for the resemblance alone. |
 | <img src="../games/tbs/src/graphics/ui/icons/icon_69.png" alt="Vengeful Wraith" width="64" /> | **Vengeful Wraith** · Umbral Rift<br />The Wraith singles Ivan out among the four Adepts. She seems startled by his youth, yet speaks to him with the bitter familiarity of someone who has waited years for an explanation. Ivan begins to wonder how old he was when she knew him. |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_70.png" alt="???" width="64" /> | **???** · Heart’s superior<br />The woman Heart answers to takes a particular interest in Isaac’s Psynergy. She speaks of the Adepts’ futures with the confidence of an eyewitness. Even she can be caught off guard by what the four of them do together. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_70.png" alt="???" width="64" /> | **???** · Heart’s superior<br />The woman who commands Heart speaks of the Adepts’ futures with the confidence of an eyewitness. She wants to know why Isaac’s Psynergy reaches beyond the limits of his world. When Heart threatens to spoil her plans, a quiet reminder of who spared her life usually suffices. |
 
 ### Jezera of Nythera
 
-A woman in a burgundy cloak takes an unusual interest in Isaac. Her portrait below reveals what she keeps hidden during his first visit to [Nythera](world-atlas.md#nythera).
+In [Nythera](world-atlas.md#nythera), a woman in a burgundy cloak can hear Isaac’s heartbeat from across the square. She likes the sound.
 
 <details>
 <summary>Jezera · Reveal portrait and profile (Nythera spoilers)</summary>
 
 | Portrait | Biography |
 | :---: | --- |
-| <img src="../games/tbs/src/graphics/ui/icons/icon_73.png" alt="Jezera" width="64" /> | **Jezera** · Nythera<br />In a village where the sun never rises, Jezera can pick out Isaac’s heartbeat across the village square. Proud and accustomed to keeping her distance, she treats his curiosity as an impertinence. Her own curiosity about him is proving considerably harder to dismiss. |
+| <img src="../games/tbs/src/graphics/ui/icons/icon_73.png" alt="Jezera" width="64" /> | **Jezera** · Nythera<br />Jezera has little more interest in a crowd of people than she would in a trail of ants. Isaac is the exception. She finds his concern for strangers absurd and his willingness to stand up to her fascinating. When he asks whether he should be afraid of her, she leaves the question open. |
 
 </details>
 

@@ -18,7 +18,7 @@ A black tower stands near Isaac and Garet’s home. The theft of the Elemental S
 
 ### Nythera
 
-Night never lifts over this cliffside village in Angara. Before heading for the facility, look for [the cloaked woman](characters.md#in-the-village-square) in the village. She heard you coming.
+Night never lifts over this cliffside village in Angara. Before heading for the facility, speak to [the woman in the burgundy cloak](characters.md#jezera-of-nythera). She heard you coming.
 
 <details>
 <summary>Inside the facility · Archived gameplay with minor spoilers</summary>
@@ -33,7 +33,7 @@ Night never lifts over this cliffside village in Angara. Before heading for the 
   <img src="../games/tbs/src/graphics/battle_bg/umbral_rift.png" alt="Battle background for the Umbral Rift" width="480" />
 </p>
 
-Somewhere beyond the Rift lies the other Vale. What happened there follows [Ash Jenna](characters.md#familiar-faces) into the lives of Isaac and his friends.
+Somewhere beyond the Rift lies the other Vale. What happened there follows [Ash Jenna](characters.md#ash-jenna) into the lives of Isaac and his friends.
 
 ## Nereth
 
@@ -41,7 +41,7 @@ Somewhere beyond the Rift lies the other Vale. What happened there follows [Ash 
   <img src="../games/tbs/src/graphics/world_map/picture_lower.png" alt="Map of the six lands surrounding the Sunless Sea" width="480" />
 </p>
 
-**[▶ Journey Below Gaia Falls](https://www.reddit.com/r/GoldenSun/comments/1yt3c9g/journey_to_the_land_below_gaia_falls_and_dark/)** · 6:19 on Reddit · Post-game spoilers
+**[▶ Journey Below Gaia Falls](https://www.reddit.com/r/GoldenSun/comments/1yt3c9g/journey_to_the_land_below_gaia_falls_and_dark/)** · 6:19 on Reddit · Late-story spoilers
 
 Watch how Isaac’s party reaches Nereth, then explore [the six lands](#the-six-lands) below.
 
