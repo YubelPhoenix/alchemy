@@ -189,3 +189,10 @@ for i in range(0, len(palette), 3):
 icon.putpalette(palette)
 icon.save(portrait_target)
 print(f"Rebuilt {portrait_target.relative_to(ROOT)} from the Heart mugshot")
+
+# Her two breathing frames as mended by hand (the author, 26 December 2026: "heart loses pixel on her legs when her dress sways", "it doesnt look natural"):
+# the skirt hangs from the waist and joins the leg. Laid in last, or this script would put the old ones back.
+_sheet = Image.open(DEST); _mended = Image.open(ROOT / "assets/heart/breathing_fixed.png")
+if _sheet.getpalette()[:672] != _mended.getpalette()[:672]:
+    raise SystemExit("breathing_fixed.png is not on the shared palette")
+_sheet.paste(_mended.crop((0, 0, 64, 64)), (0, 640)); _sheet.paste(_mended.crop((0, 64, 64, 128)), (0, 768)); _sheet.save(DEST)
