@@ -57,7 +57,7 @@ def visit(scene, stage, out, limit=70, budget=70, start=0, tried=None):
 
 
 def _visit(scene, stage, out, limit, budget, start, tried):
-    t0 = time.time()
+    t0 = time.monotonic()
     spots = doorsteps(scene)
     if not spots and start:
         raise NoMoreEntrances
@@ -93,16 +93,37 @@ def interact(g, scene, out, limit, budget, t0, tried):
     try:
         g.film = []; g.settle(420); found += [('arriving', x[2]) for x in scenewatch.judge(g.film)]; g.save_state(); tried = set() if tried is None else tried
         if g.scene() != scene: found.append(('arriving', 'he is taken to '+g.scene())); return found, 0
-        while n < limit and time.time()-t0 < budget:
-            m = g.ground(); q = g.me(); prev = g.paths(m, q.cell, g.blocked()); T = [t for t in g.things(m, prev) if t[:2] not in tried]
-            if not T: break
-            t = min(T, key=lambda t: ({'talk': 0, 'look': 1, 'step': 2, 'exit': 3}[t[0]], min(abs(c[0]-q.cell[0])+abs(c[1]-q.cell[1]) for c in t[2]))); tried.add(t[:2]); n += 1; g.film = []; name = f'{t[0]} {t[1]}'
+        while True:
+            # Inspect the remaining work before deciding whether a limit
+            # interrupted coverage. Finishing exactly at the limit is fine.
+            m = g.ground()
+            q = g.me()
+            prev = g.paths(m, q.cell, g.blocked())
+            pending = [t for t in g.things(m, prev) if t[:2] not in tried]
+            if not pending:
+                break
+            if n >= limit or time.monotonic() - t0 >= budget:
+                reason = (f'interaction limit ({limit})' if n >= limit
+                          else f'time budget ({budget}s)')
+                sample = ', '.join(f'{kind} {num}' for kind, num, _ in pending[:5])
+                found.append(('incomplete', f'{reason} reached with {len(pending)} pending: {sample}'))
+                break
+            order = {'talk': 0, 'look': 1, 'step': 2, 'exit': 3}
+            t = min(pending, key=lambda item: (
+                order[item[0]],
+                min(abs(x-q.cell[0]) + abs(z-q.cell[1]) for x, z in item[2])))
+            tried.add(t[:2])
+            n += 1
+            g.film = []
+            name = f'{t[0]} {t[1]}'
             try: r = g.do(t)
             except story.Stuck as e: found.append((name, 'never ends: '+str(e))); pic(g, out, scene, name); g.load_state(); continue
             bad = scenewatch.judge(g.film) if g.scene() == scene else [b for b in scenewatch.judge([f for f in g.film if f['scene'] == scene]) if b[0] != 'no end']
             for b in bad: found.append((name, b[2]))
             if bad: pic(g, out, scene, name)
             if r is False: found.append((name, 'cannot be reached though the ground says so'))
+            if r == 'gone':
+                found.append(('incomplete', f'{name}: NPC disappeared before conversation'))
             if r == 'silent': found.append((name, 'he is spoken to and says nothing'))
             if t[0] == 'step' and r is True and g.scene() == scene: g.through.add((scene, t[1]))
             if g.scene() != scene or not g.field(): g.load_state()
@@ -127,7 +148,7 @@ def visit_all(scene, stage, out):
             f, m = [('the check itself', f'{type(error).__name__}: {error}')], 0
         n += m
         for name, what in f:
-            if name in ('starting', 'the check itself'):
+            if name in ('starting', 'the check itself', 'incomplete'):
                 found.append((name, f'entrance {k+1}: {what}'))
                 continue
             if what.startswith('cannot be reached'): shut[name] = what; done.discard((name.split()[0], int(name.split()[1])))
@@ -157,7 +178,7 @@ def main(a):
                 seen.append(('nothing', 'no interactions tested in this scene'))
             for k, v in dict.fromkeys(found):
                 entry = f'{scene} {k}: {v}'
-                if not n or k in ('starting', 'the check itself', 'nothing'):
+                if not n or k in ('starting', 'the check itself', 'nothing', 'incomplete'):
                     seen.append((k, v))
                 else:
                     every.append(entry)

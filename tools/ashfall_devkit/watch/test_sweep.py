@@ -40,6 +40,49 @@ class SweepTests(unittest.TestCase):
             result = self.s.main(['LaidTable', '--accept'])
         return result, output.getvalue()
 
+    def simulate(self, size, result=True, **options):
+        g = self.s.Visitor.return_value
+        g.scene.return_value = 'LaidTable'
+        g.me.return_value = SimpleNamespace(cell=(0, 0), x=24)
+        g.things.return_value = [('talk', i, [(1, 0)]) for i in range(8, 8 + size)]
+        g.do.return_value = result
+        self.s.scenewatch.judge.return_value = []
+        return self.s.visit('LaidTable', 'below', None, **options)
+
+    def test_exact_limit_can_pass(self):
+        self.assertEqual(self.simulate(70), ([], 70))
+
+    def test_pending_interaction_at_limit_cannot_be_waived(self):
+        findings, count = self.simulate(71)
+        self.assertEqual(count, 70)
+        status, text = self.report(findings, count)
+        self.assertEqual(status, 1)
+        self.assertIn('talk 78', text)
+        self.s.waived.save.assert_not_called()
+
+    def test_budget_expires_after_first_interaction(self):
+        with patch.object(self.s, 'time') as clock:
+            clock.monotonic.side_effect = [0, 0, 71]
+            findings, count = self.simulate(2)
+        self.assertEqual(count, 1)
+        status, text = self.report(findings, count)
+        self.assertEqual(status, 1)
+        self.assertIn('time budget', text)
+
+    def test_disappearing_npc_is_incomplete_even_after_a_success(self):
+        self.s.Visitor.return_value.do.side_effect = [True, 'gone']
+        findings, count = self.simulate(2)
+        self.assertEqual(count, 2)
+        status, text = self.report(findings, count)
+        self.assertEqual(status, 1)
+        self.assertIn('talk 9', text)
+        self.assertIn('disappeared', text)
+        self.s.waived.save.assert_not_called()
+
+    def test_preexisting_waiver_cannot_hide_incomplete_coverage(self):
+        self.s.KNOWN.read_text.return_value = '["LaidTable incomplete: missing"]'
+        self.assertEqual(self.report([('incomplete', 'missing')], 1)[0], 1)
+
     def test_waived_no_door_still_fails(self):
         self.s.KNOWN.read_text.return_value = '["LaidTable starting: no door to stand beside"]'
         result, text = self.report([('starting', 'no door to stand beside')], 0)

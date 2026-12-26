@@ -1,0 +1,23 @@
+name: Ashfall playthrough checker tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sweep-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: /tools/ashfall_devkit/watch/
+          sparse-checkout-cone-mode: false
+      - name: Run checker regression tests without a ROM
+        working-directory: tools/ashfall_devkit/watch
+        run: python3 -m unittest -v test_sweep
