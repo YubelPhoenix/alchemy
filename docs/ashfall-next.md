@@ -32,8 +32,8 @@ Its long lists are a reference, not a second schedule.
 - Then run the whole audit again with the mended tools: what passed before may have passed wrongly.
 
 **From the author's play of the boss arena, 26 December 2026 (to do):**
-- Nemesis has a man's battle sounds. All of Vaelen's guard are women: check Achlys, Lethe and Nemesis, then every other woman among the bosses, when hit, when striking and when falling.
+- Done: every woman among the bosses falls with a woman's voice (Nemesis had a man's).
 - Weyard's bosses still need eight moves each at their own levels in the campaign; the arena has them already (Nereth's are done).
-- Ossuary Guards and Dune Sentinel fall in one round to a blow that kills outright.
-- ??? and Heart together still beat a level 45 party in five rounds.
+- Done: a blow that kills outright does nothing to a boss.
+- ??? and Heart together act once a round each until one falls; play them again at level 36.
 - "Woman in Ash" or "Ash Jenna" in the campaign's battles: the author to say.
