@@ -14,11 +14,11 @@
 
 **In development · No public patch yet**
 
-**[Character guide](docs/characters.md) · [World atlas](docs/world-atlas.md)**
+**[▶ Gameplay video](#gameplay-gallery) · [Character guide](docs/characters.md) · [World atlas](docs/world-atlas.md)**
 
 [Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features)
 
-[Gallery](#gameplay-gallery) · [Roadmap](#roadmap) · [Download](#download) · [FAQ](#faq) · [Credits](#credits)
+[Screenshots](#screenshots-and-animations) · [Roadmap](#roadmap) · [Download](#download) · [FAQ](#faq) · [Credits](#credits)
 
 </div>
 
@@ -108,9 +108,21 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 ## Gameplay gallery
 
-**[▶ Watch Journey Below Gaia Falls on Reddit](https://www.reddit.com/r/GoldenSun/comments/1yt3c9g/journey_to_the_land_below_gaia_falls_and_dark/)** · 6:19 · EagleZeroOne
+<div align="center">
 
-*Post-game spoilers and Dark Dawn references.* Follow Isaac and his friends below Gaia Falls and see how their journey into [Nereth](docs/world-atlas.md#nereth) begins.
+**Journey Below Gaia Falls** · 6:19 · EagleZeroOne
+
+*Post-game spoilers and Dark Dawn references*
+
+<a href="https://www.reddit.com/r/GoldenSun/comments/1yt3c9g/journey_to_the_land_below_gaia_falls_and_dark/"><img src="games/tbs/src/graphics/battle_bg/nereth_sea_cave.png" alt="Watch Journey Below Gaia Falls on Reddit. Cover artwork shows a blue sea cave in Nereth." width="512" /></a>
+
+*Cover art · Nereth sea cave*
+
+**[▶ Watch on Reddit](https://www.reddit.com/r/GoldenSun/comments/1yt3c9g/journey_to_the_land_below_gaia_falls_and_dark/)** · [Explore Nereth in the atlas](docs/world-atlas.md#nereth)
+
+</div>
+
+Follow Isaac and his friends below Gaia Falls to see how their journey into Nereth begins.
 
 ### Screenshots and animations
 

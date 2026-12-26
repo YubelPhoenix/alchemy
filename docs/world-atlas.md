@@ -41,6 +41,10 @@ Somewhere beyond the Rift lies the other Vale. What happened there follows [Ash 
   <img src="../games/tbs/src/graphics/world_map/picture_lower.png" alt="Map of the six lands surrounding the Sunless Sea" width="480" />
 </p>
 
+**[▶ Journey Below Gaia Falls](https://www.reddit.com/r/GoldenSun/comments/1yt3c9g/journey_to_the_land_below_gaia_falls_and_dark/)** · 6:19 on Reddit · Post-game spoilers
+
+Watch how Isaac’s party reaches Nereth, then explore [the six lands](#the-six-lands) below.
+
 ### The Sunless Sea
 
 A pale moon hangs still above the water. Here the party takes the helm of a ship. Choose a coast to explore and keep the party ready for a fight, even out of sight of land.
