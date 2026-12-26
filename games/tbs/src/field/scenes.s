@@ -338,7 +338,7 @@ gScenes:
 	scene NorthroadSepulcherF2, 0x44f, 0x11, 2, 0x128
 	scene GaolDetention, 0x468, 0x2e, 1, 0x129
 @ The playable prologue: the plaza of Vale in another world.
-	scene AnotherVale, 0x55a, 0x03, 2, 0x04
+	scene AnotherVale, 0x55a, 0x3c, 2, 0xff
 @ PROTOTYPE: the world beneath Weyard.
 	scene LowerWorld, 0x55c, 0x02, 1, MapIndex_World
 @ Nereth's island stop; it shares LowerWorld's overlay.

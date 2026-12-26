@@ -480,4 +480,5 @@ extern char ResourceId_RedPaletteC;
 extern char ResourceId_StagedParticlePath;
 extern char ResourceId_DualStreamPath; ///< The path of Dragon Cloud's streams.
 extern char ResourceId_AjaBackdrop;
+extern char ResourceId_IrisArenaBackdrop;
 #endif

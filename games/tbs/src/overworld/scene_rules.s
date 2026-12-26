@@ -43,7 +43,7 @@ gScene_MusicRules:
 	@ Another Vale only: quiet aerial approach; Walk starts Prox, Watch retains it.
 	scene_music AnotherVale, 5, -1, 72
 	scene_music AnotherVale, 9, -1, 72
-	scene_music AnotherVale, -1, -1, 19
+	scene_music AnotherVale, -1, -1, 8
 	scene_music Mournhollow, -1, -1, 22
 	scene_music MournhollowRecords, -1, -1, 22
 	scene_music MournhollowCottage, -1, -1, 22

@@ -1995,6 +1995,9 @@ const struct Formation gFormations[] = {
         .minimumCounts = {3},
         .maximumCounts = {3},
     },
+    [462] = {.layout = 2, .memberIds = {208}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [463] = {.layout = 2, .memberIds = {209}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [464] = {.layout = 2, .memberIds = {217}, .minimumCounts = {1}, .maximumCounts = {1}},
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

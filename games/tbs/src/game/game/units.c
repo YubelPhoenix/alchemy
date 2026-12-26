@@ -626,19 +626,38 @@ void SaveBlock_InitializeDefaults(void) {
   gSaveBlock.prizeWeights[14] = 64;
 }
 
-/// Sets FLAG_CHILDHOOD and recomputes Isaac, Garet and Jenna, whose classes
-/// then take their childhood forms. Called by the File Screen when a
-/// new game starts the prologue.
+/* The arena's party: level, Djinn and gear by unusedAfterPrizes[61]. */
 void Party_StartChildhood(void) {
-  GameFlag_Set(FLAG_CHILDHOOD);
-  Unit_UpdateClass(ISAAC);
-  Unit_UpdateClass(GARET);
-  Unit_UpdateClass(JENNA);
-  Unit_Calculate(ISAAC);
-  Unit_Calculate(GARET);
-  Unit_Calculate(JENNA);
+  static const u8 elements[4] = {0, 2, 3, 1}, levels[3] = {30, 36, 45}, djinn[3] = {5, 7, 9};
+  static const u16 stats[4][3][6] = {{{264, 93, 136, 52, 119, 3}, {312, 106, 162, 61, 142, 3}, {384, 124, 200, 75, 177, 3}}, {{304, 91, 115, 68, 93, 2}, {359, 104, 136, 80, 111, 2}, {442, 122, 169, 99, 137, 2}}, {{209, 139, 95, 45, 148, 4}, {247, 160, 113, 53, 176, 4}, {304, 186, 140, 66, 218, 4}}, {{249, 130, 99, 53, 113, 5}, {294, 150, 118, 63, 135, 5}, {362, 175, 146, 78, 168, 5}}};
+  static const u16 gear[4][9] = {{521, 596, 636, 663, 30, 28, 8374, 4282, 4285}, {518, 594, 635, 664, 39, 8374, 4282, 4285, 0}, {575, 624, 654, 682, 8374, 4282, 4285, 0, 0}, {576, 625, 653, 683, 51, 8374, 4282, 4285, 0}};
+  s32 set = gSaveBlock.unusedAfterPrizes[61], id, i;
+  if (!gSaveBlock.unusedAfterPrizes[62]) set = gSaveBlock.unusedAfterPrizes[61] = 1;
+  GameFlag_Clear(FLAG_CHILDHOOD);
+  GameFlag_Clear(FLAG_ISAAC_WEARS_TUNIC);
+  gSaveBlock.leaderActorId = ISAAC;
+  for (i = 0; i < sizeof(gSaveBlock.djinnRecovery); ++i) gSaveBlock.djinnRecovery[i] = 0;
+  for (id = 0; id < 4; ++id) {
+    struct Unit *u = Unit_Get(id);
+    s32 fresh = u->level != levels[set];
+    Party_AddMember(id);
+    u->level = levels[set];
+    u->experience = Unit_GetExperienceForLevel(id, levels[set]);
+    u->baseHp = stats[id][set][0]; u->basePp = stats[id][set][1]; u->baseAttack = stats[id][set][2];
+    u->baseDefense = stats[id][set][3]; u->baseAgility = stats[id][set][4]; u->baseLuck = stats[id][set][5];
+    if (fresh || !u->inventory[0]) for (i = 0; i < INVENTORY_SLOTS; ++i) u->inventory[i] = i < 9 ? gear[id][i] : 0;
+    if (fresh) for (i = 0; i < 4; ++i) {
+      u->djinnHeld[i] = i == elements[id] ? (1 << djinn[set]) - 1 : 0;
+      u->djinnHeldCounts[i] = i == elements[id] ? djinn[set] : 0;
+    }
+    /* all of them set again after each fight */
+    for (i = 0; i < 4; ++i) { u->djinnSet[i] = u->djinnHeld[i]; u->djinnSetCounts[i] = u->djinnHeldCounts[i]; }
+    for (i = 0; i < djinn[set]; ++i) GameFlag_Set(FLAG_DJINNI(elements[id] * 20 + i));
+    Unit_UpdateClass(id);
+    Unit_Calculate(id);
+  }
+  Party_RestoreHpPp(1);
 }
-
 /// The party set-up after the prologue: flags, Jenna recomputed, Isaac and
 /// Garet healed with the Machete in their inventories replaced by the Short
 /// Sword and equipped, Move and Retreat taught to Isaac, Move to Garet, Mind

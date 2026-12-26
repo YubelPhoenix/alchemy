@@ -55,3 +55,8 @@ Battle_NerethTrenchBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_trench.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_trench.bitmap.d7"
 	.balign 4, 0
+	.global Battle_IrisArenaBackdrop
+Battle_IrisArenaBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/iris_arena.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/iris_arena.bitmap.d7"
+	.balign 4, 0

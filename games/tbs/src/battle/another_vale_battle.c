@@ -311,44 +311,7 @@ void AnotherVale_RunRoundEnd(void) {
   BattleMessage_CloseFar();
 }
 
-/// The prologue's party: Jenna alone, grown, with her own Fire and enough Mars
-/// Djinn for one great summon. Everything changed here is undone by
-/// AnotherVale_RestoreNewGame.
-void AnotherVale_PrepareParty(void) {
-  struct Unit *jenna = Unit_GetFar(JENNA);
-  s32 weaponSlot;
-  s32 i;
-
-  GameFlag_ClearFar(FLAG_CHILDHOOD);
-  for (i = 0; i < JENNA; i++)
-    Party_RemoveMemberFar(i);
-  Party_AddMemberFar(JENNA);
-  gSaveBlock.leaderActorId = JENNA;
-  Unit_LevelUpToFar(JENNA, 30);
-  // Temporary native light blade; the new-game restore clears this inventory.
-  weaponSlot = Inventory_AddItemFar(JENNA, ITEM_TISIPHONE_EDGE);
-  if (weaponSlot >= 0)
-    Inventory_EquipFar(JENNA, weaponSlot);
-  for (i = 0; i < 4; i++)
-    Djinn_GiveFar(JENNA, 2, i);
-  Unit_CalculateFar(JENNA);
-  // These permanent-list entries survive Djinn class changes in this battle
-  // only. RestoreNewGame rebuilds the normal campaign from scratch.
-  Unit_LearnPsynergyFar(JENNA, ABILITY_AURA);
-  Unit_LearnPsynergyFar(JENNA, ABILITY_HEALING_AURA);
-  Unit_LearnPsynergyFar(JENNA, ABILITY_COOL_AURA);
-  jenna->hp = jenna->hpMax;
-  jenna->pp = jenna->ppMax;
-  // Name the alternate-world protagonist only during this prologue. The player's
-  // name for Jenna waits in the unused last unit, then is restored unchanged.
-  for (i = 0; i < 15; i++) {
-    static const u8 she[] = "???";
-
-    ((struct Unit *)Unit_GetFar(UNIT_NAME_KEPT_IN))->name[i] = jenna->name[i];
-    jenna->name[i] = i < sizeof(she) ? she[i] : 0;
-  }
-}
-
+void AnotherVale_PrepareParty(void) { Party_StartChildhood(); }
 /// Puts back exactly the game the File Screen had made: a new save block with
 /// the names and window colours the player chose, in childhood. No part of the
 /// prologue's party, Djinn, flags or steps survives it.

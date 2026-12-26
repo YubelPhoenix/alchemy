@@ -42,801 +42,511 @@
 #include "another_vale_film.h"
 #include "eventforge_walk.h"
 
-/// His own field sprite at its own size, as in Sol Sanctum.
-#define POND_REFLECTION_X 264
-#define POND_REFLECTION_Z 712
-enum {
-  WISE_ONE_FLOATS = 1,    ///< and blinks
-  WISE_ONE_LOOKS_DOWN = 2
+#include "menu_list.h"
+
+/* The boss arena, a test build for the author alone. */
+struct ArenaFight { s16 formation, song; s32 name; s16 first, second; };
+enum { ARENA_CAST = ACTOR_FIRST_PLACED + 2, ARENA_FIRST = 100, ARENA_SECOND = 101, ARENA_GUARD = ACTOR_FIRST_PLACED };
+enum { ARENA_STAGE_X = 312, ARENA_STAGE_Z = 252 };
+static s16 sX, sZ; /* where the one who is talked to stands */
+static const s16 sHomes[][2] = {
+    {104, 216},
+    {136, 152},
+    {168, 216},
+    {248, 392},
+    {136, 280},
+    {280, 136},
+    {264, 440},
+    {408, 168},
+    {472, 216},
+    {424, 264},
+    {504, 264},
+    {632, 408},
+    {600, 136},
+    {648, 136},
+    {696, 136},
+    {696, 264},
+    {632, 264},
+    {312, 392}
 };
-
-enum {
-  ACTOR_WISE_ONE = ACTOR_FIRST_PLACED,
-  ACTOR_FIRST_FIRE,
-  FIRE_COUNT = 12,
-  ACTOR_FIRST_ASH = ACTOR_FIRST_FIRE + FIRE_COUNT,
-  ASH_COUNT = 6,
-  ASH_ROUTE_MAX = 128
+static const struct ArenaFight sFights[] = {
+    {420, 68, MsgArenaAja0, ARENA_CAST + 0, -1},
+    {386, 57, MsgArenaAshJenna0, ARENA_CAST + 1, -1},
+    {384, 65, MsgArenaKegare0, ARENA_CAST + 2, -1},
+    {383, 36, MsgArenaSarah0, ARENA_CAST + 3, -1},
+    {430, 66, MsgArenaJezera0, ARENA_CAST + 4, -1},
+    {390, 33, MsgArenaWraith0, ARENA_CAST + 5, -1},
+    {391, 36, MsgArenaAtropos0, ARENA_CAST + 6, -1},
+    {385, 13, MsgArenaHeart0, ARENA_CAST + 7, -1},
+    {388, 69, MsgArenaMystery0, ARENA_CAST + 8, -1},
+    {389, 36, MsgArenaMystery1, ARENA_CAST + 8, ARENA_CAST + 7},
+    {438, 49, MsgArenaVeyra0, ARENA_CAST + 9, -1},
+    {446, 36, MsgArenaCorvus0, ARENA_CAST + 10, -1},
+    {451, 36, MsgArenaDresk0, ARENA_CAST + 11, -1},
+    {462, 48, MsgArenaMaelis0, ARENA_CAST + 12, -1},
+    {463, 47, MsgArenaVaelen0, ARENA_CAST + 13, -1},
+    {460, 47, MsgArenaVaelen1, ARENA_CAST + 13, ARENA_CAST + 14},
+    {456, 36, MsgArenaLethe0, ARENA_CAST + 15, -1},
+    {458, 36, MsgArenaLethe1, ARENA_CAST + 15, ARENA_CAST + 16},
+    {457, 36, MsgArenaNemesis0, ARENA_CAST + 16, -1},
+    {459, 36, MsgArenaNemesis1, ARENA_CAST + 16, ARENA_CAST + 14},
+    {464, 36, MsgArenaAchlys0, ARENA_CAST + 14, -1},
+    {447, 36, MsgArenaSaltmaw0, -1, -1},
+    {453, 36, MsgArenaMoth0, -1, -1},
+    {429, 36, MsgArenaSentinel0, -1, -1},
+    {431, 36, MsgArenaRusk0, ARENA_CAST + 17, -1},
+    {396, 36, MsgArenaGolem0, -1, -1},
+    {404, 36, MsgArenaDune0, -1, -1},
+    {409, 36, MsgArenaLens0, -1, -1},
+    {410, 36, MsgArenaRite0, -1, -1},
+    {427, 36, MsgArenaBeast0, -1, -1},
+    {450, 36, MsgArenaOssuary0, -1, -1},
 };
-struct AshLeg { const struct EventforgeWalk *points; s32 count; };
-#include "another_vale_ash_route.inc"
-static struct EventforgeWalk sAshRoute[ASH_ROUTE_MAX];
-static s32 (*const sWalkRoute)(const struct EventforgeWalk *, s32, s32 (*)(void)) =
-    Eventforge_WalkRoutesWithTick;
-
-#define POND_X 216
-/* Scene-local new entrance; film close destroys field VRAM. Reload the field
- * before the first strike (the prologue cannot save at this entrance). */
-enum { ANOTHER_VALE_FIRST_STRIKE = ANOTHER_VALE_WATCH_FALLBACK + 1 };
-#define WISE_ONE_WATCH_X (POND_X - 36)
-#define WISE_ONE_WATCH_Z 714
-#define WISE_ONE_WATCH_HEIGHT 18
-/// Three distinct doors remain an alternate route to the pond.
-#define DOORS_TO_TRY 3
-
-struct AnotherVale {
-  s16 doorsTried; ///< how many
-  s16 doorBits;   ///< which, by metatile behavior
-  s8 walking; ///< the player has control
-  s8 leaving;
-  s8 dark; ///< the screen is black: nothing glows
-  u8 glowCount;
-  u8 crumbled;
-  u8 glow[24]; ///< the thatch's colours, which burn
-};
-static struct AnotherVale sVale;
-
-/* The main image's own routines, reached by address: too far for a call from
- * an overlay. */
-static void (*const sPrepareParty)(void) = AnotherVale_PrepareParty;
-static void (*const sRestoreNewGame)(void) = AnotherVale_RestoreNewGame;
-static void (*const sFilmOpen)(void) = AnotherValeFilm_Open;
-static s32 (*const sFilmPlay)(s32) = AnotherValeFilm_Play;
-static void (*const sFilmClose)(s32) = AnotherValeFilm_Close;
-
-static const struct SceneEntrance sEntrances[] = {
-    {ANOTHER_VALE_FROM_FILE_SCREEN, CONDITION_ALWAYS, 217, 0, 776, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_AFTER_BATTLE, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_WALK, CONDITION_ALWAYS, 217, 0, 776, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_WALK_ASK, CONDITION_ALWAYS, 217, 0, 776, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_WATCH, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_WATCH_ASK, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_SILENCE, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_SILENCE_ASK, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_WATCH_FALLBACK, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {ANOTHER_VALE_FIRST_STRIKE, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
-    {SCENE_TABLE_END},
-};
-static const u32 sExits[] = {
-    SCENE_EXITS(AnotherVale),
-    SCENE_EXITS_END,
-};
-
-#define ASH_FIGURE                                                            \
-  { SPRITE_ANOTHER_VALE_ASH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,             \
-    PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 }
-#define FIRE(x, z)                                                             \
-  { SPRITE_FIRE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(x), 0,          \
-    PIXELS(z), FACING_SOUTH, TALK_FACING_KEEP,                                 \
-    ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE }
-static const struct ActorTemplate sActors[] = {
-    {SPRITE_ANOTHER_VALE_REFLECTION, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_FIRE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(92), 0, PIXELS(560), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    FIRE(112, 545), FIRE(190, 505), FIRE(236, 500), FIRE(312, 590), FIRE(336, 606),
-    FIRE(392, 600), FIRE(212, 232), FIRE(262, 226), FIRE(368, 262), FIRE(356, 290), FIRE(104, 590),
-    ASH_FIGURE, ASH_FIGURE, ASH_FIGURE, ASH_FIGURE, ASH_FIGURE, ASH_FIGURE,
-    {SCENE_TABLE_END},
-};
-
-/// Ash over everything. The thatch keeps its colour and burns.
-static void BurnPalette(s32 dead) {
-  struct PaletteFade *work = gPaletteFadeWork;
+enum { ARENA_FIGHTS = 31, ARENA_ROWS = 8, ARENA_RETURN = 10 };
+#define ARENA_BEATEN (gSaveBlock.unusedAfterPrizes)          /* one a fight */
+#define ARENA_PENDING (gSaveBlock.unusedAfterPrizes[60])     /* 1 + the fight */
+#define ARENA_LEVEL (gSaveBlock.unusedAfterPrizes[61])
+#define ARENA_GREETED (gSaveBlock.unusedAfterPrizes[62])
+#define ARENA_AT_HOME (gSaveBlock.unusedAfterPrizes[59])     /* she was talked to where she stands */
+#define ARENA_LAST (gSaveBlock.unusedAfterPrizes[63])        /* where the list stood */
+static void (*const sSetParty)(void) = AnotherVale_PrepareParty;
+static void Arena_Line(s32 message) { FieldMessage_Show(message, FIELD_MESSAGE_ZOOM); }
+static struct Window *Arena_DrawList(s32 page) {
+  struct Window *window = Window_Create(4, 0, 22, ARENA_ROWS * 2 + 3, WINDOW_FLAG_INSTANT);
   s32 i;
-
-  if (work == NULL)
-    return;
-  sVale.glowCount = 0;
-  for (i = 1; i < 224; i++) {
-    s32 c = work->palette[i];
-    s32 r = c & 31, g = (c >> 5) & 31, b = (c >> 10) & 31;
-    s32 grey = (2 * r + 4 * g + b) / 7;
-    s32 thatch = r > 21 && g > 14 && b < 13 && r > g + 2;
-
-    if (dead) {
-      r = g = b = grey * 9 / 16 + 3;
-      r++;
-    } else if (thatch) {
-      if (sVale.glowCount < 24)
-        sVale.glow[sVale.glowCount++] = i;
-      g = g * 5 / 8;
-      b = b / 4;
-    } else {
-      r = (grey * 6 + r * 2) / 16 + 1;
-      g = (grey * 5 + g) / 16 + 1;
-      b = (grey * 5 + b) / 16 + 1;
-    }
-    work->palette[i] = r | (g << 5) | (b << 10);
+  for (i = 0; i < ARENA_ROWS && page * ARENA_ROWS + i < ARENA_FIGHTS; i++) {
+    Text_DrawMessage(sFights[page * ARENA_ROWS + i].name, window, 14, i * 15 + 2);
+    if (ARENA_BEATEN[page * ARENA_ROWS + i]) Text_DrawMessage(MsgArenaStar, window, 148, i * 15 + 2);
   }
+  Text_DrawMessageAsTiles(MsgArenaPageUp, window, 8, ARENA_ROWS * 15 + 6);
+  return window;
 }
-
-/// Every few frames the burning colours rise and fall.
-static void FlickerTask(void) {
-  struct PaletteFade *work = gPaletteFadeWork;
-  s32 i, level;
-  static const s8 levels[8] = {0, 2, 1, 2, 0, 3, 1, 2};
-
-  if (work == NULL || sVale.dark || work->duration != 0 || (gFrameCount & 7) != 0)
-    return;
-  level = levels[(gFrameCount >> 3) & 7];
-  for (i = 0; i < sVale.glowCount; i++) {
-    s32 index = sVale.glow[i];
-    s32 c = work->palette[index];
-    s32 g = ((c >> 5) & 31) + level;
-
-    if (g > 28)
-      g = 28;
-    ((volatile u16 *)0x05000000)[index] = (c & ~0x3e0) | (g << 5);
-  }
-}
-
-/// "Skip the prologue?" Yes sets leaving. Returns it.
-static s32 AskSkip(void) {
-  FieldMessage_Show(MsgAnotherValeSkip, FIELD_MESSAGE_ZOOM | FIELD_MESSAGE_KEEP_OPEN);
-  if (FieldYesNo_Ask(1) == 0)
-    sVale.leaving = 1;
-  TextPrinter_CloseFinishedWindows();
-  return sVale.leaving;
-}
-
-/// Waits, unless START asks to skip and the player says yes. Returns 1 once
-/// that has happened.
-static s32 Pause(s32 frames) {
-  while (frames-- > 0 && !sVale.leaving) {
-    WaitFrames(1);
-    if (gKeysPressed & KEY_START)
-      AskSkip();
-  }
-  return sVale.leaving;
-}
-
-static void FadeAll(s32 colour, s32 frames) {
-  PaletteFade_SetTarget(colour, PALETTES_ALL);
-  PaletteFade_StartInterpolation(frames);
-}
-
-/// To the title, and from there to Isaac's bedroom, with the new game as the
-/// File Screen made it.
-static void Leave(s32 whiteFrames) {
-  sVale.walking = 0;
-  sVale.dark = 1;
-  Sound_PlaySong(SONG_FADE_OUT_ACTION_SE);
-  Sound_PlaySong(SONG_FADE_OUT_BGM);
-  FadeAll(RGB(31, 31, 31), whiteFrames);
-  WaitFrames(whiteFrames + 1);
-  sRestoreNewGame();
-  Event_SetDestination((s32)&SceneId_Title, TITLE_AFTER_ANOTHER_VALE);
-}
-
-static void MenuButton(void) {
-  Event_Start();
-  if (sVale.leaving || AskSkip())
-    Leave(30);
-  Event_End();
-}
-
-/// Plays the shots from `first` to `last` on the whole screen. Returns 1 if
-/// the player confirmed skipping in the film. The next entrance leaves
-/// without asking a second time.
-static s32 Film(s32 first, s32 last, s32 colourAfter) {
-  s32 stopped = 0;
-
-  sVale.dark = 1;
-  sFilmOpen();
-  while (first <= last && !(stopped = sFilmPlay(first)))
-    first++;
-  sFilmClose(colourAfter);
-  return stopped;
-}
-
-/* The figures exist on native terrain, not a second painted map. They share
- * an asset ID, but NOT a live VRAM cache slot: each has its own dissolve. */
-static void PrepareAsh(s32 visible) {
-  s32 i;
-  for (i = 0; i < ASH_COUNT; i++) {
-    s32 id = ACTOR_FIRST_ASH + i;
-    struct Actor *actor = Actor_Get(id);
-    if (actor == NULL)
-      continue;
-    Actor_SetSpriteFlags(actor, 0); /* no living shadow */
-    actor->collisionFlags = visible ? ACTOR_SOLID : 0;
-    if (visible) {
-      Actor_SetPosition(id, PIXELS(sAshPositions[i][0]), PIXELS(sAshPositions[i][1]));
-      Actor_ConfigureSpriteColor(id, SPRITE_COLOR_NORMAL);
-      Import_ActorSetAnimation(id, 1 + i * 2);
-    } else {
-      Actor_ConfigureSpriteColor(id, SPRITE_COLOR_HIDDEN);
-    }
-  }
-}
-
-/* The normal field skip remains available even during a routed walk. */
-static s32 AshWalkTick(void) {
-  if (gKeysPressed & KEY_START) {
-    struct Actor *jenna = Actor_Get(ACTOR_JENNA);
-    if (jenna != NULL) {
-      jenna->paused = 1;
-      Actor_SetAnimationSpeedById(ACTOR_JENNA, 0);
-    }
-    AskSkip();
-    if (jenna != NULL) {
-      jenna->paused = 0;
-      Actor_SetAnimationSpeedById(ACTOR_JENNA, 16);
-    }
-  }
-  return sVale.leaving;
-}
-
-/* Connect the actual player position to the reviewed lattice. No placement
- * call ever moves Jenna. Reject solid cells, pond jumps and abrupt heights
- * on this short connection; the compiled route uses the same native map. */
-static s32 AshConnectionClear(struct Actor *jenna, s32 x, s32 z) {
-  s32 ox = jenna->x.part.pixel, oz = jenna->z.part.pixel;
-  s32 dx = x - ox, dz = z - oz, step;
-  s32 height = jenna->groundHeight;
-  for (step = 1; step <= 8; step++) {
-    s32 xx = PIXELS(ox) + dx * (Q16_ONE / 8) * step;
-    s32 zz = PIXELS(oz) + dz * (Q16_ONE / 8) * step;
-    s32 next;
-    if (MapGrid_GetMetatileBehaviorAt(0, xx, zz) >= 242)
-      return 0;
-    next = MapGrid_GetTerrainHeight(0, xx, zz);
-    if (next - height > PIXELS(8) || height - next > PIXELS(8))
-      return 0;
-    height = next;
-  }
-  return 1;
-}
-
-static s32 AshRouteAdd(s32 count, s32 x, s32 z) {
-  if (count >= ASH_ROUTE_MAX)
-    return -1;
-  if (count != 0)
-    sAshRoute[count - 1].then = 1;
-  sAshRoute[count].actor = ACTOR_JENNA;
-  sAshRoute[count].speed = 1;
-  sAshRoute[count].then = 0;
-  sAshRoute[count].unused = 0;
-  sAshRoute[count].x = x;
-  sAshRoute[count].z = z;
-  return count + 1;
-}
-
-static s32 ApproachAsh(void) {
-  struct Actor *jenna = Actor_Get(ACTOR_JENNA);
-  s32 bx = -1, bz = -1, best = 325, x, z, ix, iz, count = 0, dir, prior = 0;
-  s32 steps = 0;
-  if (jenna == NULL)
-    return 0;
-  x = jenna->x.part.pixel;
-  z = jenna->z.part.pixel;
-  /* A free player may have come from any of the doors, not just the gate. */
-  for (iz = z / 8 - 2; iz <= z / 8 + 2; iz++) {
-    for (ix = x / 8 - 2; ix <= x / 8 + 2; ix++) {
-      s32 xx = ix * 8 + 4, zz = iz * 8 + 4;
-      s32 distance = (xx - x) * (xx - x) + (zz - z) * (zz - z);
-      if (ix < 0 || iz < 0 || ix >= ASH_ROUTE_WIDTH || iz >= ASH_ROUTE_HEIGHT ||
-          distance >= best || !sAshApproachMap[iz * ASH_ROUTE_WIDTH + ix] ||
-          !AshConnectionClear(jenna, xx, zz))
-        continue;
-      best = distance;
-      bx = ix;
-      bz = iz;
-    }
-  }
-  if (bx < 0)
-    return 0;
-  count = AshRouteAdd(count, bx * 8 + 4, bz * 8 + 4);
+/* The fight he wants, or -1. */
+static s32 Arena_Choose(void) {
+  struct MenuSprite cursor;
+  struct Window *window;
+  s32 slot, at = ARENA_LAST, page = at / ARENA_ROWS, row = at % ARENA_ROWS, pages = (ARENA_FIGHTS + ARENA_ROWS - 1) / ARENA_ROWS, turned, rows;
+  window = Arena_DrawList(page);
+  MenuArrow_Create(&cursor, &slot);
+  WaitFrames(4);
   for (;;) {
-    dir = sAshApproachMap[bz * ASH_ROUTE_WIDTH + bx];
-    if (dir == 5) {
-      if (steps)
-        count = AshRouteAdd(count, bx * 8 + 4, bz * 8 + 4);
-      break;
-    }
-    if (dir < 1 || dir > 4 || count < 0)
-      return 0;
-    if (steps && (dir != prior || steps == 8)) {
-      count = AshRouteAdd(count, bx * 8 + 4, bz * 8 + 4);
-      steps = 0;
-    }
-    if (dir == 1) bx++;
-    if (dir == 2) bx--;
-    if (dir == 3) bz++;
-    if (dir == 4) bz--;
-    prior = dir;
-    steps++;
-    if (bx < 0 || bz < 0 || bx >= ASH_ROUTE_WIDTH || bz >= ASH_ROUTE_HEIGHT)
-      return 0;
-  }
-  return count > 0 && sWalkRoute(sAshRoute, count, AshWalkTick);
-}
-
-#define ALL_ASH ((1 << ASH_COUNT) - 1)
-
-/// Talk targets are paused by Scene_TalkToActor. Resume the one-shot
-/// animation before waiting for the final transparent frame.
-static s32 CrumbleAsh(s32 i) {
-  s32 id = ACTOR_FIRST_ASH + i;
-  struct Actor *folk = Actor_Get(id);
-  struct Actor *jenna = Actor_Get(ACTOR_JENNA);
-  s32 dx, dz;
-  if (!folk || !jenna || (sVale.crumbled & (1 << i)))
-    return 0;
-  dx = jenna->x.part.pixel - folk->x.part.pixel;
-  dz = jenna->z.part.pixel - folk->z.part.pixel;
-  if (dx * dx + dz * dz > 28 * 28)
-    return 0;
-  folk->paused = 0;
-  Actor_SetAnimationSpeedById(id, 16);
-  Event_PlaySong(SE_DUST_PUFF);
-  Import_ActorSetAnimation(id, 2 + i * 2);
-  folk->collisionFlags = ACTOR_NOT_TARGETED;
-  if (Pause(42))
-    return 0;
-  Actor_ConfigureSpriteColor(id, SPRITE_COLOR_HIDDEN);
-  sVale.crumbled |= 1 << i;
-  if (sVale.crumbled == ALL_ASH)
-    Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
-  return 1;
-}
-
-static s32 AshPeople(void) {
-  static const u16 facing[ASH_COUNT] = {
-      FACING_WEST, FACING_SOUTH, FACING_EAST, FACING_EAST, FACING_EAST, FACING_EAST};
-  s32 i;
-  if (!ApproachAsh())
-    return 0;
-  for (i = 0; i < ASH_COUNT; i++) {
-    if (!sWalkRoute(sAshLegs[i].points, sAshLegs[i].count, AshWalkTick))
-      return 0;
-    if (sVale.crumbled & (1 << i))
-      continue;
-    Actor_FaceDirection(ACTOR_JENNA, facing[i], 8);
-    if (Pause(i == 0 ? 20 : 10) || !CrumbleAsh(i))
-      return 0;
-    if (i == 0 || i == ASH_COUNT - 1) {
-      Import_ActorSetAnimation(ACTOR_JENNA, ANIM_SHAKE_HEAD);
-      if (Pause(i == 0 ? 26 : 40))
-        return 0;
-      Import_ActorSetAnimation(ACTOR_JENNA, ANIM_STAND);
-    } else if (Pause(12)) {
-      return 0;
+    rows = ARENA_FIGHTS - page * ARENA_ROWS;
+    if (rows > ARENA_ROWS) rows = ARENA_ROWS;
+    if (row >= rows) row = rows - 1;
+    MenuArrow_SetPosition(&cursor, 38, 8 + row * 15);
+    WaitFrames(1);
+    if (gKeysPressed & KEY_A) { Event_PlaySong(SE_MENU_CONFIRM); at = page * ARENA_ROWS + row; ARENA_LAST = at; break; }
+    if (gKeysPressed & KEY_B) { Event_PlaySong(SE_MENU_CANCEL); at = -1; break; }
+    if (gKeysRepeat & KEY_DOWN) { Event_PlaySong(SE_MENU_CURSOR_MOVE); row = row + 1 < rows ? row + 1 : 0; }
+    if (gKeysRepeat & KEY_UP) { Event_PlaySong(SE_MENU_CURSOR_MOVE); row = row ? row - 1 : rows - 1; }
+    turned = gKeysRepeat & KEY_RIGHT ? 1 : gKeysRepeat & KEY_LEFT ? -1 : 0;
+    if (turned) {
+      Event_PlaySong(SE_MENU_CURSOR_MOVE);
+      page = (page + turned + pages) % pages;
+      Window_Close(window, 1);
+      WaitFrames(2);
+      window = Arena_DrawList(page);
     }
   }
-  if (!sWalkRoute(sAshLegs[ASH_COUNT].points, sAshLegs[ASH_COUNT].count, AshWalkTick))
-    return 0;
-  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 8);
-  Pause(24);
-  return !sVale.leaving;
+  MenuArrow_Release(slot);
+  Window_Close(window, 2);
+  WaitFrames(8);
+  return at;
 }
-
-/* His reflection is on the existing water surface, with no camera or map
- * reload. The actor is a visual effect, not a solid person in the pond. */
-static void PondReflection(void) {
-  struct Actor *reflection = Actor_Get(ACTOR_WISE_ONE);
-  if (reflection == NULL)
-    return;
-  reflection->collisionFlags = 0;
-  Actor_SetSpriteFlags(reflection, 0);
-  Actor_SetPosition(ACTOR_WISE_ONE, PIXELS(POND_REFLECTION_X), PIXELS(POND_REFLECTION_Z));
-  reflection->motionFlags = 0;
-  reflection->frozen = 1;
-  reflection->y.fixed = 0;
-  Actor_SetSpritePriority(ACTOR_WISE_ONE, 1);
-  if (Pause(60))
-    return;
-  Event_PlaySong(SE_DRIP); /* the first disturbance on the water */
-  Import_ActorSetAnimation(ACTOR_WISE_ONE, 1);
-  if (Pause(48))
-    return;
-  Import_ActorSetAnimation(ACTOR_WISE_ONE, 2);
-  if (Pause(132))
-    return;
-  Import_ActorSetAnimation(ACTOR_WISE_ONE, 3);
-  if (Pause(60))
-    return;
-  Import_ActorSetAnimation(ACTOR_JENNA, ANIM_SHAKE_HEAD);
-  if (Pause(24))
-    return;
-  Import_ActorSetAnimation(ACTOR_JENNA, ANIM_STAND);
-  Pause(180);
+/* Who says what, before a fight (0), after a win (1) or a loss (2). */
+static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[] = {
+    {420, 0, ARENA_FIRST, MsgArenaSaid000},
+    {420, 0, ACTOR_MIA, MsgArenaSaid001},
+    {420, 0, ARENA_FIRST, MsgArenaSaid002},
+    {420, 0, ACTOR_PARTY_LEADER, MsgArenaSaid003},
+    {386, 0, ARENA_FIRST, MsgArenaSaid004},
+    {386, 0, ACTOR_IVAN, MsgArenaSaid005},
+    {386, 0, ARENA_FIRST, MsgArenaSaid006},
+    {386, 0, ACTOR_PARTY_LEADER, MsgArenaSaid007},
+    {384, 0, ARENA_FIRST, MsgArenaSaid008},
+    {384, 0, ACTOR_MIA, MsgArenaSaid009},
+    {384, 0, ARENA_FIRST, MsgArenaSaid010},
+    {384, 0, ACTOR_PARTY_LEADER, MsgArenaSaid011},
+    {383, 0, ARENA_FIRST, MsgArenaSaid012},
+    {383, 0, ACTOR_IVAN, MsgArenaSaid013},
+    {383, 0, ARENA_FIRST, MsgArenaSaid014},
+    {383, 0, ACTOR_PARTY_LEADER, MsgArenaSaid015},
+    {430, 0, ARENA_FIRST, MsgArenaSaid016},
+    {430, 0, ACTOR_MIA, MsgArenaSaid017},
+    {430, 0, ARENA_FIRST, MsgArenaSaid018},
+    {430, 0, ACTOR_PARTY_LEADER, MsgArenaSaid019},
+    {390, 0, ARENA_FIRST, MsgArenaSaid020},
+    {390, 0, ACTOR_GARET, MsgArenaSaid021},
+    {390, 0, ACTOR_IVAN, MsgArenaSaid022},
+    {390, 0, ARENA_FIRST, MsgArenaSaid023},
+    {390, 0, ACTOR_IVAN, MsgArenaSaid024},
+    {390, 0, ARENA_FIRST, MsgArenaSaid025},
+    {390, 0, ACTOR_PARTY_LEADER, MsgArenaSaid026},
+    {391, 0, ARENA_FIRST, MsgArenaSaid027},
+    {391, 0, ACTOR_GARET, MsgArenaSaid028},
+    {391, 0, ARENA_FIRST, MsgArenaSaid029},
+    {391, 0, ACTOR_PARTY_LEADER, MsgArenaSaid030},
+    {385, 0, ARENA_FIRST, MsgArenaSaid031},
+    {385, 0, ACTOR_PARTY_LEADER, MsgArenaSaid032},
+    {385, 0, ARENA_FIRST, MsgArenaSaid033},
+    {385, 0, ACTOR_MIA, MsgArenaSaid034},
+    {385, 0, ARENA_FIRST, MsgArenaSaid035},
+    {388, 0, ARENA_FIRST, MsgArenaSaid036},
+    {388, 0, ACTOR_IVAN, MsgArenaSaid037},
+    {388, 0, ARENA_FIRST, MsgArenaSaid038},
+    {388, 0, ACTOR_PARTY_LEADER, MsgArenaSaid039},
+    {388, 0, ARENA_FIRST, MsgArenaSaid040},
+    {389, 0, ARENA_FIRST, MsgArenaSaid041},
+    {389, 0, ARENA_SECOND, MsgArenaSaid042},
+    {389, 0, ARENA_FIRST, MsgArenaSaid043},
+    {389, 0, ACTOR_GARET, MsgArenaSaid044},
+    {389, 0, ACTOR_PARTY_LEADER, MsgArenaSaid045},
+    {438, 0, ARENA_FIRST, MsgArenaSaid046},
+    {438, 0, ACTOR_PARTY_LEADER, MsgArenaSaid047},
+    {438, 0, ARENA_FIRST, MsgArenaSaid048},
+    {438, 0, ACTOR_GARET, MsgArenaSaid049},
+    {446, 0, ARENA_FIRST, MsgArenaSaid050},
+    {446, 0, ACTOR_MIA, MsgArenaSaid051},
+    {446, 0, ARENA_FIRST, MsgArenaSaid052},
+    {446, 0, ACTOR_PARTY_LEADER, MsgArenaSaid053},
+    {451, 0, ARENA_FIRST, MsgArenaSaid054},
+    {451, 0, ACTOR_GARET, MsgArenaSaid055},
+    {451, 0, ARENA_FIRST, MsgArenaSaid056},
+    {451, 0, ACTOR_PARTY_LEADER, MsgArenaSaid057},
+    {462, 0, ACTOR_IVAN, MsgArenaSaid058},
+    {462, 0, ARENA_FIRST, MsgArenaSaid059},
+    {462, 0, ACTOR_PARTY_LEADER, MsgArenaSaid060},
+    {462, 0, ARENA_FIRST, MsgArenaSaid061},
+    {463, 0, ARENA_FIRST, MsgArenaSaid062},
+    {463, 0, ACTOR_GARET, MsgArenaSaid063},
+    {463, 0, ARENA_FIRST, MsgArenaSaid064},
+    {463, 0, ACTOR_PARTY_LEADER, MsgArenaSaid065},
+    {460, 0, ARENA_FIRST, MsgArenaSaid066},
+    {460, 0, ARENA_SECOND, MsgArenaSaid067},
+    {460, 0, ACTOR_IVAN, MsgArenaSaid068},
+    {460, 0, ACTOR_PARTY_LEADER, MsgArenaSaid069},
+    {456, 0, ARENA_FIRST, MsgArenaSaid070},
+    {456, 0, ACTOR_MIA, MsgArenaSaid071},
+    {456, 0, ARENA_FIRST, MsgArenaSaid072},
+    {456, 0, ACTOR_GARET, MsgArenaSaid073},
+    {456, 0, ACTOR_PARTY_LEADER, MsgArenaSaid074},
+    {458, 0, ARENA_FIRST, MsgArenaSaid075},
+    {458, 0, ARENA_SECOND, MsgArenaSaid076},
+    {458, 0, ACTOR_IVAN, MsgArenaSaid077},
+    {458, 0, ARENA_FIRST, MsgArenaSaid078},
+    {458, 0, ACTOR_PARTY_LEADER, MsgArenaSaid079},
+    {457, 0, ARENA_FIRST, MsgArenaSaid080},
+    {457, 0, ACTOR_MIA, MsgArenaSaid081},
+    {457, 0, ARENA_FIRST, MsgArenaSaid082},
+    {457, 0, ACTOR_PARTY_LEADER, MsgArenaSaid083},
+    {459, 0, ARENA_SECOND, MsgArenaSaid084},
+    {459, 0, ARENA_FIRST, MsgArenaSaid085},
+    {459, 0, ACTOR_GARET, MsgArenaSaid086},
+    {459, 0, ACTOR_PARTY_LEADER, MsgArenaSaid087},
+    {431, 0, ARENA_FIRST, MsgArenaSaid088},
+    {431, 0, ACTOR_GARET, MsgArenaSaid089},
+    {431, 0, ARENA_FIRST, MsgArenaSaid090},
+    {431, 0, ACTOR_MIA, MsgArenaSaid091},
+    {431, 0, ACTOR_IVAN, MsgArenaSaid092},
+    {431, 0, ACTOR_PARTY_LEADER, MsgArenaSaid093},
+    {464, 0, ARENA_FIRST, MsgArenaSaid094},
+    {464, 0, ACTOR_MIA, MsgArenaSaid095},
+    {464, 0, ARENA_FIRST, MsgArenaSaid096},
+    {464, 0, ACTOR_PARTY_LEADER, MsgArenaSaid097},
+    {431, 1, ARENA_FIRST, MsgArenaSaid098},
+    {420, 1, ARENA_FIRST, MsgArenaSaid099},
+    {386, 1, ARENA_FIRST, MsgArenaSaid100},
+    {384, 1, ARENA_FIRST, MsgArenaSaid101},
+    {383, 1, ARENA_FIRST, MsgArenaSaid102},
+    {430, 1, ARENA_FIRST, MsgArenaSaid103},
+    {390, 1, ACTOR_IVAN, MsgArenaSaid104},
+    {390, 1, ARENA_FIRST, MsgArenaSaid105},
+    {391, 1, ARENA_FIRST, MsgArenaSaid106},
+    {385, 1, ARENA_FIRST, MsgArenaSaid107},
+    {388, 1, ARENA_FIRST, MsgArenaSaid108},
+    {389, 1, ARENA_FIRST, MsgArenaSaid109},
+    {438, 1, ARENA_FIRST, MsgArenaSaid110},
+    {446, 1, ARENA_FIRST, MsgArenaSaid111},
+    {451, 1, ARENA_FIRST, MsgArenaSaid112},
+    {462, 1, ARENA_FIRST, MsgArenaSaid113},
+    {463, 1, ARENA_FIRST, MsgArenaSaid114},
+    {460, 1, ARENA_FIRST, MsgArenaSaid114},
+    {456, 1, ARENA_FIRST, MsgArenaSaid115},
+    {458, 1, ARENA_FIRST, MsgArenaSaid115},
+    {457, 1, ARENA_FIRST, MsgArenaSaid116},
+    {459, 1, ARENA_FIRST, MsgArenaSaid116},
+    {464, 1, ARENA_FIRST, MsgArenaSaid117},
+    {390, 2, ARENA_FIRST, MsgArenaSaid118},
+};
+static s32 Arena_HasWords(s32 fight, s32 when) {
+  u32 i;
+  for (i = 0; i < sizeof(sSaid) / sizeof(sSaid[0]); i++)
+    if (sSaid[i].formation == sFights[fight].formation && sSaid[i].when == when) return 1;
+  return 0;
 }
-
-static void TheWiseOneIsWatching(void) {
-  s32 complete;
-  sVale.walking = 0;
-  Event_Start();
-  if (sVale.crumbled == ALL_ASH) {
-    // The player can finish on either bank. Frame the reflection from here.
-    FieldCamera_MoveWithinMapBounds(PIXELS(POND_REFLECTION_X), -1, PIXELS(748), 1);
-    FieldCamera_WaitForArrival();
-    complete = 1;
+static void Arena_Talk(s32 fight, s32 when) {
+  u32 i;
+  for (i = 0; i < sizeof(sSaid) / sizeof(sSaid[0]); i++) {
+    s32 who = sSaid[i].who;
+    if (sSaid[i].formation != sFights[fight].formation || sSaid[i].when != when) continue;
+    Event_SetMessageId(sSaid[i].message);
+    if (who >= ARENA_FIRST) {
+      Event_ShowMessageThenWait((who == ARENA_FIRST ? sFights[fight].first : sFights[fight].second) | SPEAKER_WINDOW_ABOVE, 0, 10);
+    } else {
+      Event_ShowMessageThenWait(who | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 10);
+      Portrait_CloseWindow(who);
+    }
+  }
+}
+static void Arena_Stand(s32 who, s32 x, s32 z, s32 facing) {
+  Actor_SetPosition(who, PIXELS(x), PIXELS(z));
+  Actor_ConfigureSpriteColor(who, SPRITE_COLOR_NORMAL);
+  Actor_FaceDirection(who, facing, 0);
+}
+/* Where a fight is talked over: a pair, or a fight picked from the list, in the middle of the hall; otherwise where she stands. */
+static void Arena_FindPlace(s32 fight, s32 home) {
+  if (home && sFights[fight].second < 0) {
+    sX = sHomes[sFights[fight].first - ARENA_CAST][0];
+    sZ = sHomes[sFights[fight].first - ARENA_CAST][1];
   } else {
-    complete = AshPeople();
+    sX = ARENA_STAGE_X;
+    sZ = ARENA_STAGE_Z;
   }
-  if (complete)
-    PondReflection();
-  if (sVale.leaving) {
-    Leave(30);
-  } else {
-    /* Cut to the wide arrival only after the native pond beat. If a route
-     * is obstructed, never snap Jenna into position to force the reflection. */
-    Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
-    Event_PlaySong(SE_RUMBLE);
-    MapGrid_SetShake(PIXELS(1), PIXELS(1), 15 * Q16_ONE / 16);
-    Pause(18);
-    sVale.dark = 1;
-    FadeAll(0, 16);
-    Pause(18);
-    if (sVale.leaving)
-      Leave(30);
-    else
-      Event_SetDestination((s32)&SceneId_AnotherVale,
-                           complete ? ANOTHER_VALE_WATCH : ANOTHER_VALE_WATCH_FALLBACK);
-  }
-  Event_End();
 }
-
-static void BeginBattle(void) {
-  gSaveBlock.special = (u16)(s32)&ResourceId_AnotherValeBackdrop;
-  gSaveBlock.battleMusic = MUS_ANOTHER_VALE_DOOM;
+static const s16 sLine[4][2] = {{-12, 28}, {12, 28}, {-36, 32}, {36, 32}}; /* the four of them, before her */
+static void Arena_Places(s32 fight) {
+  s32 two = sFights[fight].second >= 0, i;
+  for (i = ACTOR_PARTY_LEADER; i <= ACTOR_MIA; i++) Arena_Stand(i, sX + sLine[i][0], sZ + sLine[i][1], FACING_NORTH);
+  Arena_Stand(sFights[fight].first, two ? sX - 14 : sX, sZ, FACING_SOUTH);
+  if (two) Arena_Stand(sFights[fight].second, sX + 14, sZ, FACING_SOUTH);
+}
+static void Arena_Dark(s32 dark) {
+  PaletteFade_SetTarget(dark ? RGB(0, 0, 0) : PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(20);
+  Event_WaitFrames(24);
+}
+/* She is talked to where she stands: the other three step out beside him. */
+static void Arena_StepUp(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 i, x = leader->x.fixed, z = leader->z.fixed;
+  for (i = ACTOR_GARET; i <= ACTOR_MIA; i++) {
+    Actor_SetPosition(i, x, z);
+    Actor_ConfigureSpriteColor(i, SPRITE_COLOR_NORMAL);
+  }
+  for (i = ACTOR_MIA; i >= ACTOR_PARTY_LEADER; i--) Actor_WalkTo(i, sX + sLine[i][0], sZ + sLine[i][1]);
+  for (i = ACTOR_PARTY_LEADER; i <= ACTOR_MIA; i++) {
+    Actor_WaitForMoveById(i);
+    Actor_FaceDirection(i, FACING_NORTH, 0);
+  }
+  Event_WaitFrames(10);
+}
+/* And back into him; whoever left her place goes home. */
+static void Arena_StepBack(s32 fight) {
+  s32 i, one = sFights[fight].first, two = sFights[fight].second;
+  if (sX == ARENA_STAGE_X) {
+    Arena_Dark(1);
+    Actor_SetPosition(one, PIXELS(sHomes[one - ARENA_CAST][0]), PIXELS(sHomes[one - ARENA_CAST][1]));
+    if (two >= 0) Actor_SetPosition(two, PIXELS(sHomes[two - ARENA_CAST][0]), PIXELS(sHomes[two - ARENA_CAST][1]));
+    for (i = ACTOR_GARET; i <= ACTOR_MIA; i++) Actor_SetPosition(i, 0, 0);
+    Arena_Dark(0);
+    return;
+  }
+  for (i = ACTOR_GARET; i <= ACTOR_MIA; i++) Actor_WalkTo(i, sX + sLine[0][0], sZ + sLine[0][1]);
+  for (i = ACTOR_GARET; i <= ACTOR_MIA; i++) {
+    Actor_WaitForMoveById(i);
+    Actor_SetPosition(i, 0, 0);
+  }
+}
+static void Arena_Fight(s32 fight) {
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
+  if (!gFieldWork->encounter) return;
+  gFieldWork->encounter = sFights[fight].formation;
+  gSaveBlock.special = (u16)(s32)&ResourceId_IrisArenaBackdrop;
+  gSaveBlock.battleMusic = sFights[fight].song;
   gSaveBlock.sequenceResult = 0;
-  gSaveBlock.battleType = BATTLE_TYPE_SCRIPTED;
-  Event_SetAfterBattleDestination((s32)&SceneId_AnotherVale, ANOTHER_VALE_AFTER_BATTLE);
-  Event_SetDefeatDestination((s32)&SceneId_AnotherVale, ANOTHER_VALE_AFTER_BATTLE);
-  gFieldWork->encounter = FORMATION_ANOTHER_VALE;
-}
-
-/// A door. She knocks; nobody answers. Each has its own small sound.
-static void TryDoor(s32 door, s32 sound) {
-  Event_Start();
-  // She knocks, waits, and knocks again.
-  Event_PlaySong(sound);
-  Pause(34);
-  if (!sVale.leaving)
-    Event_PlaySong(sound);
-  Pause(56);
-  if (!(sVale.doorBits & (1 << door))) {
-    sVale.doorBits |= 1 << door;
-    sVale.doorsTried++;
-    Import_ActorSetAnimation(ACTOR_JENNA, ANIM_SHAKE_HEAD);
-    Pause(50);
-    Import_ActorSetAnimation(ACTOR_JENNA, ANIM_STAND);
+  if (sFights[fight].formation == 383) {
+    GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT0);
+    GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT1);
   }
-  Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTH, 8);
-  Event_End();
-  if (sVale.leaving)
-    MenuButton();
-  else if (sVale.doorsTried >= DOORS_TO_TRY)
-    TheWiseOneIsWatching();
+  ARENA_PENDING = 1 + fight;
+  Event_SetAfterBattleDestination((s32)&SceneId_AnotherVale, ARENA_RETURN);
+  Event_SetDefeatDestination((s32)&SceneId_AnotherVale, ARENA_RETURN);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
 }
-static void DoorNorthwest(void) { TryDoor(1, SE_RATTLE); }
-static void DoorCentralWest(void) { TryDoor(3, SE_THUMP); }
-static void DoorCentralEast(void) { TryDoor(4, SE_CLATTER); }
-static void DoorSouthwest(void) { TryDoor(5, SE_CRACK); }
-static void DoorWestEdge(void) { TryDoor(6, SE_RATTLE); }
-static void DoorSoutheast(void) { TryDoor(7, SE_THUMP); }
-
-/// The ways out of the plaza are fire and fallen stone: she turns back.
-static void TurnBack(void) {
-  struct Actor *jenna = Actor_Get(ACTOR_JENNA);
-  s32 x = jenna->x.part.pixel, z = jenna->z.part.pixel;
-
+static void Arena_Keeper(void) {
+  s32 fight;
   Event_Start();
-  if (z > 780)
-    Actor_WalkToAndWait(ACTOR_JENNA, x, z - 24);
-  else if (x < 60)
-    Actor_WalkToAndWait(ACTOR_JENNA, x + 24, z);
-  else
-    Actor_WalkToAndWait(ACTOR_JENNA, x, z + 24);
+  Arena_Line(MsgArenaAsk);
+  fight = Arena_Choose();
+  if (fight >= 0) {
+    if (sFights[fight].first >= 0) {
+      Arena_FindPlace(fight, 0);
+      Arena_Dark(1);
+      Arena_Places(fight);
+      MapGrid_CenterOnFollowedPoint();
+      WaitFrames(1);
+      Arena_Dark(0);
+      Arena_Talk(fight, 0);
+    }
+    ARENA_AT_HOME = 0;
+    Arena_Fight(fight);
+  }
   Event_End();
 }
-
-static void TouchAsh(s32 id) {
-  s32 i = id - ACTOR_FIRST_ASH;
-  if (!sVale.walking || (u32)i >= ASH_COUNT || (sVale.crumbled & (1 << i)))
-    return;
+/* Whoever stands about the hall: talk to her, and it is her fight. */
+static void Arena_Meet(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 who = ARENA_CAST, i, best = 0x7fffffff;
+  for (i = 0; i < (s32)(sizeof(sHomes) / sizeof(sHomes[0])); i++) { /* the nearest one is the one he spoke to */
+    s32 dx = (leader->x.fixed >> 16) - sHomes[i][0], dz = (leader->z.fixed >> 16) - sHomes[i][1];
+    if (dx * dx + dz * dz < best) {
+      best = dx * dx + dz * dz;
+      who = ARENA_CAST + i;
+    }
+  }
+  for (i = 0; i < ARENA_FIGHTS && (sFights[i].first != who || sFights[i].second >= 0); i++) {}
+  if (i == ARENA_FIGHTS) return;
   Event_Start();
-  CrumbleAsh(i);
+  ARENA_LAST = i;
+  Arena_FindPlace(i, 1);
+  Actor_FaceDirection(who, FACING_SOUTH, 0);
+  Arena_StepUp();
+  Arena_Talk(i, 0);
+  ARENA_AT_HOME = 1;
+  Arena_Fight(i);
   Event_End();
-  if (sVale.leaving)
-    MenuButton();
-  else if (sVale.crumbled == ALL_ASH)
-    TheWiseOneIsWatching();
 }
-
+static void Arena_Trainer(void) {
+  static const s32 names[3] = {MsgArenaLv30, MsgArenaLv36, MsgArenaLv45};
+  struct MenuSprite cursor;
+  struct Window *window;
+  s32 slot, row = ARENA_LEVEL, i;
+  Event_Start();
+  Arena_Line(MsgArenaHow);
+  window = Window_Create(6, 5, 20, 8, WINDOW_FLAG_INSTANT);
+  for (i = 0; i < 3; i++) Text_DrawMessage(names[i], window, 14, i * 15 + 2);
+  MenuArrow_Create(&cursor, &slot);
+  WaitFrames(4);
+  for (;;) {
+    MenuArrow_SetPosition(&cursor, 54, 48 + row * 15);
+    WaitFrames(1);
+    if (gKeysPressed & KEY_A) { Event_PlaySong(SE_MENU_CONFIRM); break; }
+    if (gKeysPressed & KEY_B) { Event_PlaySong(SE_MENU_CANCEL); row = -1; break; }
+    if (gKeysRepeat & KEY_DOWN) { Event_PlaySong(SE_MENU_CURSOR_MOVE); row = row < 2 ? row + 1 : 0; }
+    if (gKeysRepeat & KEY_UP) { Event_PlaySong(SE_MENU_CURSOR_MOVE); row = row ? row - 1 : 2; }
+  }
+  MenuArrow_Release(slot);
+  Window_Close(window, 2);
+  WaitFrames(8);
+  if (row >= 0) {
+    ARENA_LEVEL = row;
+    sSetParty();
+    Arena_Line(MsgArenaLevelSet);
+  }
+  Event_End();
+}
+static struct SceneEntrance sEntrances[] = {
+    {ANOTHER_VALE_FROM_FILE_SCREEN, CONDITION_ALWAYS, 312, 0, 296, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {ARENA_RETURN, CONDITION_ALWAYS, 300, 0, 280, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {SCENE_TABLE_END},
+};
+static const u32 sExits[] = {SCENE_EXITS(AnotherVale), SCENE_EXITS_END};
+static const struct ActorTemplate sActors[] = {
+    {SPRITE_WARRIOR_IN_GOLDEN_HELMET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(280), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_MAN_WITH_DARK_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(344), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_ALDERWATCH_AJA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(104), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_ASH_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), 0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_KEGARE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_SARAH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(248), 0, PIXELS(392), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_JEZERA_UNVEILED, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_WRAITH_UNHOODED, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(280), 0, PIXELS(136), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MENARDI_ATROPOS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(264), 0, PIXELS(440), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_HEART, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(408), 0, PIXELS(168), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MYSTERY_SEEN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(472), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_VEYRA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(424), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_NERETH_CORVUS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(504), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_NERETH_DRESK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(632), 0, PIXELS(408), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MAELIS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(600), 0, PIXELS(136), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_VAELEN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(648), 0, PIXELS(136), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_ACHLYS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(696), 0, PIXELS(136), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_LETHE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(696), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_NEMESIS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(632), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_WARRIOR_IN_GOLDEN_HELMET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(312), 0, PIXELS(392), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
+    {ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
+    {ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
 static const struct Trigger sTriggers[] = {
-    {TRIGGER_TALK, ACTOR_FIRST_ASH + 0, CONDITION_ALWAYS, EVENT(TouchAsh)},
-    {TRIGGER_TALK, ACTOR_FIRST_ASH + 1, CONDITION_ALWAYS, EVENT(TouchAsh)},
-    {TRIGGER_TALK, ACTOR_FIRST_ASH + 2, CONDITION_ALWAYS, EVENT(TouchAsh)},
-    {TRIGGER_TALK, ACTOR_FIRST_ASH + 3, CONDITION_ALWAYS, EVENT(TouchAsh)},
-    {TRIGGER_TALK, ACTOR_FIRST_ASH + 4, CONDITION_ALWAYS, EVENT(TouchAsh)},
-    {TRIGGER_TALK, ACTOR_FIRST_ASH + 5, CONDITION_ALWAYS, EVENT(TouchAsh)},
-    {STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 1, CONDITION_ALWAYS, EVENT(DoorNorthwest)},
-    {STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 3, CONDITION_ALWAYS, EVENT(DoorCentralWest)},
-    {STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 4, CONDITION_ALWAYS, EVENT(DoorCentralEast)},
-    {STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 5, CONDITION_ALWAYS, EVENT(DoorSouthwest)},
-    {STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 6, CONDITION_ALWAYS, EVENT(DoorWestEdge)},
-    {STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 7, CONDITION_ALWAYS, EVENT(DoorSoutheast)},
-    {TRIGGER_STEP, 8, CONDITION_ALWAYS, EVENT(TurnBack)},
-    {TRIGGER_STEP, 9, CONDITION_ALWAYS, EVENT(TurnBack)},
-    {TRIGGER_STEP, 11, CONDITION_ALWAYS, EVENT(TurnBack)},
-    {TRIGGER_RAISED, ANOTHER_VALE_SKIP_REQUEST, CONDITION_ALWAYS, EVENT(MenuButton)},
+    {TRIGGER_TALK, ACTOR_FIRST_PLACED, CONDITION_ALWAYS, EVENT(Arena_Keeper)},
+    {TRIGGER_TALK, ACTOR_FIRST_PLACED + 1, CONDITION_ALWAYS, EVENT(Arena_Trainer)},
+    {TRIGGER_TALK, ARENA_CAST + 0, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 1, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 2, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 3, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 4, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 5, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 6, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 7, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 8, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 9, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 10, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 11, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 12, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 13, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 14, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 15, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 16, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 17, CONDITION_ALWAYS, EVENT(Arena_Meet)},
     {TRIGGERS_END},
 };
-
-/// Black, one line, and the flight over the village.
-static void Opening(void) {
-  s32 stopped = 1;
-
-  Event_Start();
-  Event_PlaySong(SONG_FADE_OUT_ACTION_SE); /* no sustained noise-channel wind */
-  // The hint and the line on black: the letters are sprites, so only the
-  // ground goes dark, and she is left out.
-  Actor_ConfigureSpriteColor(ACTOR_JENNA, SPRITE_COLOR_HIDDEN);
-  PaletteFade_SetSource(0, PALETTES_BG);
-  PaletteFade_SetTarget(0, PALETTES_BG);
-  PaletteFade_StartInterpolation(1);
-  sVale.dark = 1;
-  Event_StartScreenTransition();
-  Event_WaitTransitionFrames();
-  Pause(20);
-  if (!sVale.leaving) {
-    FieldMessage_Show(MsgAnotherValeHint, FIELD_MESSAGE_ZOOM | FIELD_MESSAGE_KEEP_OPEN);
-    Pause(100);
-    TextPrinter_CloseFinishedWindows();
-    Pause(40);
+s32 AnotherVale_Initialize(void) {
+  s32 pending = ARENA_PENDING, won = gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999, line = 0;
+  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  if (pending && gSaveBlock.entrance == ARENA_RETURN) {
+    ARENA_PENDING = 0;
+    Party_RestoreHpPp(1);
+    if (won) ARENA_BEATEN[pending - 1] = 1;
+    line = won ? MsgArenaWon : MsgArenaLost;
+  } else if (!ARENA_GREETED) {
+    ARENA_GREETED = 1;
+    line = MsgArenaWelcome;
   }
-  if (!sVale.leaving) {
-    Message_SetVoiceFromActor(ACTOR_JENNA);
-    FieldMessage_ShowCentered(MsgAnotherValeCounted, CENTERED_MESSAGE_WINDOW, 0);
+  if (line == MsgArenaWon || line == MsgArenaLost) {
+    s32 fight = pending - 1, when = won ? 1 : 2;
+    if (sFights[fight].first >= 0 && Arena_HasWords(fight, when)) {
+      Event_Start();
+      Arena_FindPlace(fight, ARENA_AT_HOME);
+      Arena_Places(fight);
+      MapGrid_CenterOnFollowedPoint();
+      WaitFrames(1);
+      Event_StartScreenTransition();
+      Event_WaitTransitionFrames();
+      Arena_Talk(fight, when);
+      Arena_StepBack(fight);
+      Arena_Line(line);
+      Event_End();
+      return 0;
+    }
   }
-  PaletteFade_SetSource(0, PALETTES_ALL);
-  PaletteFade_SetTarget(0, PALETTES_ALL);
-  PaletteFade_StartInterpolation(1);
-  Pause(30);
-  Event_End();
-  if (sVale.leaving) {
-    Leave(30);
-    return;
-  }
-  stopped = Film(FILM_CLOUDS, FILM_FLIGHT, 0);
-  Event_SetDestination((s32)&SceneId_AnotherVale, stopped ? ANOTHER_VALE_WALK_ASK : ANOTHER_VALE_WALK);
-}
-
-/// The player has her.
-static void Say(s32 message, s32 pause);
-
-static void Walk(s32 ask) {
-  s32 i;
-
-  Event_Start();
-  PrepareAsh(1);
-  sVale.dark = 0;
-  for (i = 0; i < FIRE_COUNT; i++) {
-    struct Actor *fire = Actor_Get(ACTOR_FIRST_FIRE + i);
-
-    if (fire == NULL)
-      continue;
-    fire->scaleX = fire->scaleY = (i & 1) ? 2 * Q16_ONE - 0x1000 : 3 * Q16_ONE / 2;
-    Actor_SetSpritePriority(ACTOR_FIRST_FIRE + i, 1);
-    // A flame on a roof has no shadow: it fell on the ground beside the house.
-    Actor_SetSpriteFlags(fire, 0);
-    // The upper houses stand on the terrace: bring their fires down to the roofs.
-    if (fire->z.part.pixel < 400)
-      fire->y.fixed -= PIXELS(88);
-  }
-  Event_StartScreenTransition();
-  Event_WaitTransitionFrames();
-  if (ask)
-    sVale.leaving = 1;
-  if (!sVale.leaving) {
-    /* Music enters on the ruined village reveal, after the expensive flight. */
-    Event_PlaySong(MUS_FELIX_LEAPS_AFTER_SHEBA | SONG_FLAG_FADE_IN);
-    // She takes it in before she can speak.
-    Pause(50);
-    Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 45);
-    Actor_FaceDirection(ACTOR_JENNA, FACING_EAST, 45);
-    Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTH, 30);
-    Say(MsgAnotherValeArrival, 30);
-    if (!sVale.leaving)
-      Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 12);
-    Say(MsgAnotherValeArrivalNames, 30);
-  }
-  Event_End();
-  if (sVale.leaving) {
-    MenuButton();
-    return;
-  }
-  sVale.walking = 1;
-}
-
-/// The people of ash, the pond, and him: then the battle.
-static void Watch(s32 ask) {
-  if (ask) {
+  if (line) {
     Event_Start();
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
-    Leave(30);
+    Arena_Line(line);
     Event_End();
-    return;
-  }
-  if (Film(FILM_WATCH, FILM_WATCH, 0)) {
-    Event_SetDestination((s32)&SceneId_AnotherVale, ANOTHER_VALE_WATCH_ASK);
-    return;
-  }
-  // Film_Close clears VRAM and leaves the display blank. A normal field
-  // entrance restores its backgrounds, sprites and palettes before animation.
-  Event_SetDestination((s32)&SceneId_AnotherVale, ANOTHER_VALE_FIRST_STRIKE);
-}
-
-/// Jenna initiates the confrontation, then the player gets the normal battle.
-static void FirstStrike(void) {
-  Event_Start();
-  sVale.dark = 0;
-  Event_StartScreenTransition();
-  Event_WaitTransitionFrames();
-  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 0);
-  Actor_SetSpeed(ACTOR_JENNA, PIXELS(2), PIXELS(1));
-  Actor_WalkToAndWait(ACTOR_JENNA, POND_X, 744);
-  Actor_Jump(ACTOR_JENNA, 4, 0);
-  Actor_RunRepeatedMotion(ACTOR_JENNA, 1);
-  Event_PlaySong(SE_FLAME_FLARE);
-  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
-  PaletteFade_StartInterpolation(4);
-  Event_WaitFrames(4);
-  // The existing scripted encounter takes over on the strike flash.
-  BeginBattle();
-  Event_End();
-}
-
-/// Native actor-bound window, portrait and original dialogue voice, without labels.
-static void Say(s32 message, s32 pause) {
-  if (!sVale.leaving) {
-    Event_SetMessageId(message);
-    Event_ShowMessage(ACTOR_JENNA, 0);
-  }
-  Pause(pause);
-}
-
-/// She won. The fires are out, and so is everything else. Her world ends on
-/// the words Isaac's begins with; nothing says how she could hear them.
-static void Silence(s32 ask) {
-  s32 i;
-
-  Event_Start();
-  for (i = 0; i < FIRE_COUNT; i++)
-    Actor_SetPosition(ACTOR_FIRST_FIRE + i, PIXELS(-64), PIXELS(-64));
-  Import_ActorSetAnimation(ACTOR_JENNA, ANIM_STAND);
-  Event_StartScreenTransition();
-  Event_WaitTransitionFrames();
-  if (ask) {
-    Leave(30);
-    Event_End();
-    return;
-  }
-  Pause(45);
-  // The echoes interacted with before the fight stay gone.
-  Say(MsgAnotherValeComeOut, 50);
-  if (!sVale.leaving) {
-    Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 35);
-    Actor_FaceDirection(ACTOR_JENNA, FACING_EAST, 35);
-  }
-  Say(MsgAnotherValeComeOutAgain, 40);
-  if (!sVale.leaving)
-    Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
-  Say(MsgAnotherValeLeavePlea, 50);
-  Say(MsgAnotherValeAbandoned, 70);
-  if (!sVale.leaving)
-    Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 0);
-  Pause(110);
-  // Hold her bowed head; do not invent a kneeling pose the native sprite lacks.
-  Import_ActorSetAnimation(ACTOR_JENNA, ANIM_NOD);
-  Pause(4);
-  Actor_SetAnimationSpeedById(ACTOR_JENNA, 0);
-  Pause(70);
-  if (!sVale.leaving)
-    Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_SWEAT_DROP, 0);
-  Pause(40);
-  Say(MsgAnotherValeAlone, 105);
-  // Rain, where there should be none. Then a voice that is not here.
-  if (!sVale.leaving) {
-    Weather_StartRain();
-    Event_PlaySong(SE_AMBIENT_WATER);
-  }
-  Pause(150);
-  // She looks up at the first drops.
-  Actor_SetAnimationSpeedById(ACTOR_JENNA, 16);
-  Import_ActorSetAnimation(ACTOR_JENNA, ANIM_STAND);
-  Pause(30);
-  // High above her, so that it cannot be read as hers.
-  if (!sVale.leaving)
-    FieldMessage_ShowCentered(MsgAnotherValeVoice, CENTERED_MESSAGE_WINDOW, -4);
-  Pause(30);
-  Import_ActorSetAnimation(ACTOR_JENNA, ANIM_STAND);
-  if (!sVale.leaving)
-    Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 30);
-  Say(MsgAnotherValeIsaac, 20);
-  Say(MsgAnotherValeResentment, 40);
-  // Up and away from the empty village, through the rain, to the title.
-  if (sVale.leaving) {
-    Leave(30);
-    Event_End();
-    return;
-  }
-  Pause(30);
-  sVale.dark = 1;
-  FadeAll(RGB(31, 31, 31), 24);
-  WaitFrames(26);
-  Event_End();
-  Film(FILM_RISE, FILM_TITLE, 0);
-  // The title has been shown: on to the game's own opening.
-  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
-  Event_PlaySong(SONG_FADE_OUT_BGM);
-  WaitFrames(60);
-  Event_PlaySong(MUS_SILENCE);
-  sRestoreNewGame();
-  GameFlag_Set(FLAG_AREA_VISITED(0)); // as the Title scene leaves it
-  Event_SetDestination((s32)&SceneId_CottageRoomsB, COTTAGE_ROOMS_B_FROM_VALE_PLAZA_SOUTHEAST);
-}
-
-s32 AnotherVale_Initialize(void) {
-  sVale.crumbled = 0;
-  sVale.doorsTried = sVale.doorBits = 0;
-  sVale.walking = sVale.leaving = 0;
-  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
-  GameFlag_Set(FLAG_MENUS_RAISE_TRIGGER);
-  BurnPalette(gSaveBlock.entrance == ANOTHER_VALE_SILENCE ||
-              gSaveBlock.entrance == ANOTHER_VALE_SILENCE_ASK);
-  PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
-  if (gSaveBlock.entrance != ANOTHER_VALE_WALK &&
-      gSaveBlock.entrance != ANOTHER_VALE_WALK_ASK)
-    PrepareAsh(0);
-  switch (gSaveBlock.entrance) {
-  case ANOTHER_VALE_AFTER_BATTLE:
-    sVale.glowCount = 0;
-    Event_SetDestination((s32)&SceneId_AnotherVale,
-                         Film(FILM_FIRES, FILM_FIRES, 0) ? ANOTHER_VALE_SILENCE_ASK : ANOTHER_VALE_SILENCE);
-    break;
-  case ANOTHER_VALE_SILENCE:
-  case ANOTHER_VALE_SILENCE_ASK:
-    sVale.glowCount = 0;
-    Silence(gSaveBlock.entrance == ANOTHER_VALE_SILENCE_ASK);
-    break;
-  case ANOTHER_VALE_WALK:
-  case ANOTHER_VALE_WALK_ASK:
-    Task_Add(FlickerTask, TASK_PASS_FRAME + 16);
-    Walk(gSaveBlock.entrance == ANOTHER_VALE_WALK_ASK);
-    break;
-  case ANOTHER_VALE_WATCH:
-  case ANOTHER_VALE_WATCH_FALLBACK:
-  case ANOTHER_VALE_WATCH_ASK:
-    Watch(gSaveBlock.entrance == ANOTHER_VALE_WATCH_ASK);
-    break;
-  case ANOTHER_VALE_FIRST_STRIKE:
-    FirstStrike();
-    break;
-  default:
-    Opening();
   }
   return 0;
 }
-
-/// The engine asks for the entrances before it places anyone: the moment to
-/// make the party hers.
 const struct SceneEntrance *Scene_GetEntrances(void) {
-  if (gSaveBlock.leaderActorId != JENNA)
-    sPrepareParty();
+  if (ARENA_PENDING) {
+    sSetParty();
+    if (sFights[ARENA_PENDING - 1].first >= 0) {
+      Arena_FindPlace(ARENA_PENDING - 1, ARENA_AT_HOME);
+      sEntrances[1].x = sX - 12;
+      sEntrances[1].z = sZ + 28;
+    }
+  }
   return sEntrances;
 }
 const u32 *Scene_GetExits(void) { return sExits; }

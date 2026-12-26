@@ -938,6 +938,7 @@ Resource_DirectoryTable:
 	resource Field_FabLowerRooms_TilesB, Field_FabLowerRooms_TilesB
 	resource Field_FabLowerRooms_TilesC, Field_FabLowerRooms_TilesC
 	resource Field_FabLowerRooms_TilesD, Field_FabLowerRooms_TilesD
+	resource IrisArenaBackdrop, Battle_IrisArenaBackdrop
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

@@ -380,7 +380,7 @@ s32 SceneManager_Run(s32 entrance) {
           work->aButton = 0;
         } else if (work->fieldMenu != 0) {
           // SELECT and an empty A press have no menu in the prologue.
-          if ((s16)gSaveBlock.sceneId == (s32)&SceneId_AnotherVale) {
+          if (0) {
             work->fieldMenu = 0;
             continue;
           }
@@ -443,7 +443,7 @@ s32 SceneManager_Run(s32 entrance) {
             PaletteEditor_Run();
           } else if (GameFlag_GetFar(FLAG_MENUS_RAISE_TRIGGER) != 0) {
             // As for the File Screen above.
-            work->raisedTrigger = (s16)gSaveBlock.sceneId == (s32)&SceneId_AnotherVale
+            work->raisedTrigger = 0
                                       ? ANOTHER_VALE_SKIP_REQUEST
                                       : FIELD_RAISED_TRIGGER_MENUS;
           } else {
