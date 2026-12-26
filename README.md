@@ -22,7 +22,7 @@
 
 </div>
 
----
+<img src="docs/ashfall-sun.svg" width="100%" alt="" />
 
 ## Return to Weyard
 
@@ -48,6 +48,8 @@ The theft of the Elemental Stars sends Isaac, Garet, Ivan and Mia racing to stop
 **Aja** sees an opportunity in the upheaval sweeping Weyard. **Kegare** wears a face the party already trusts. In Nythera, a cloaked woman can hear Isaac’s heartbeat from across the square.
 
 [Character guide](docs/characters.md)
+
+<img src="docs/ashfall-moon.svg" width="100%" alt="" />
 
 ## Nereth — A world without sunlight
 
@@ -118,9 +120,14 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 <div align="center">
 
-**Alderwatch and the Sepulcher of Kings**
+**Alderwatch · Village and inn**
 
 <a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /></a>
+<a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png" alt="Isaac at the inn counter in Alderwatch" width="360" /></a>
+
+**Varethia · Hollow Crown and the Sepulcher of Kings**
+
+<a href="docs/round596-evidence/candidate/HollowCrown-gate/inside.png"><img src="docs/round596-evidence/candidate/HollowCrown-gate/inside.png" alt="The dark stone entrance to Hollow Crown" width="360" /></a>
 <a href="docs/round596-evidence/candidate/Sepulcher-gate/inside.png"><img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /></a>
 
 **Battle atmosphere — dusk and night**
@@ -129,16 +136,36 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 </div>
 
+<details>
+<summary><strong>Nythera in motion</strong> · Animated fog design preview</summary>
+
+<p align="center">
+  <a href="docs/ashfall-nythera-fog-preview.gif"><img src="docs/ashfall-nythera-fog-preview.gif" alt="Mist drifting over the Moon Pool in Nythera" width="360" /></a>
+</p>
+
+This early animation shows the intended movement of the fog. The [world atlas](docs/world-atlas.md#nythera) also includes emulator captures from the village and facility.
+
+</details>
+
 ## Roadmap
 
-*Updated December 25, 2026*
+*December 25, 2026 · [Known issues](docs/known-problems.md) · [Release checklist](docs/ashfall-release-readiness.md)*
 
-| Stage | Work |
-| --- | --- |
-| **Current audit** | Revisit towns and dungeons at different points in the story. Check dialogue from multiple directions, scene triggers and music when walking through doors. New builds are paused during this review. |
-| **Next in Nereth** | Continue through the Undertow Cisterns and the rest of the Drowned Reach, then develop Namaris and the Obsidian Expanse. |
-| **Balance and playtesting** | Test later bosses against opening summons, then play through from a fresh save. Check travel, saving, retries and optional encounters along the way. |
-| **Release preparation** | Fix blocking issues, retest the patched game and document compatibility, known issues and the patch checksum. |
+### In the development build
+
+- Sail the Sunless Sea, stop at Harbour Mercy and fight on deck.
+- Explore Varethia, the Hollow Lands and Zealandia. The first two areas of the Drowned Reach, Last Quays and the Lower Quays, are in place.
+- In Nythera, the facility now opens only after the village conversation.
+
+### Being tested
+
+New builds are paused for a review of towns and dungeons. The team is checking how dialogue changes with story progress, whether scenes trigger from each approach and which music plays when you walk through a door.
+
+### Still ahead
+
+1. Finish the Drowned Reach, beginning with the Undertow Cisterns. Develop the stories of Namaris and the Obsidian Expanse.
+2. Test later bosses against opening summons and play through from a fresh save, including travel, saving, retries and optional encounters.
+3. Fix blocking issues, test the patched game and publish compatibility notes, known issues and a patch checksum.
 
 ## Download
 

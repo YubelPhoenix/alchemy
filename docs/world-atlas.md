@@ -1,5 +1,7 @@
 [Ashfall](../README.md) · [Character guide](characters.md)
 
+<img src="ashfall-moon.svg" width="100%" alt="" />
+
 # World atlas
 
 [Weyard](#weyard) · [Nereth](#nereth) · [The six lands](#the-six-lands)
@@ -17,6 +19,13 @@ A black tower stands near Isaac and Garet’s home. The theft of the Elemental S
 ### Nythera
 
 Night never lifts over this cliffside village in Angara. Before heading for the facility, look for [the cloaked woman](characters.md#familiar-faces) in the village. She heard you coming.
+
+<details>
+<summary>Inside the facility · Archived gameplay with minor spoilers</summary>
+
+<a href="nythera-facility-redesign-native.png"><img src="nythera-facility-redesign-native.png" alt="Emulator captures of the entry hall, orb chamber, battle and return to the village" width="720" /></a>
+
+</details>
 
 ### The Umbral Rift
 
@@ -54,6 +63,13 @@ At **Port Veylan**, the sea gives way to a kingdom with two royal seals. In **El
 
 Other landmarks include **Caer Vareth**, **Dunrath Citadel**, the **Hollow Crown** and the **Sepulcher of Kings**.
 
+<p align="center">
+  <a href="round596-evidence/candidate/Sepulcher-gate/outside.png"><img src="round596-evidence/candidate/Sepulcher-gate/outside.png" alt="Isaac beside the white stone entrance to the Sepulcher of Kings" width="320" /></a>
+  <a href="round596-evidence/candidate/Sepulcher-gate/inside.png"><img src="round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Inside the Sepulcher of Kings" width="320" /></a>
+</p>
+
+*The Sepulcher of Kings, outside and in · Archived gameplay*
+
 ### The Hollow Lands
 
 <p align="center">
@@ -71,7 +87,7 @@ Check the door frames before using Douse. The pink salt around a cracked frame i
 
 ### Zealandia
 
-The people of **Deep Berth** still light lamps for a town that vanished. Other landmarks include the **Shoal-Market** and the barges in the **Sunken Lockworks**. Beyond the harbour lies the **Rift-Scar Trench**.
+The people of **Deep Berth** still light lamps for a town that vanished. Other landmarks include the **Shoal-Market** and the barges in the **Sunken Lockworks**. Use Move to steer the barges through the locks. Beyond the harbour lies the **Rift-Scar Trench**.
 
 <p align="center">
   <img src="../games/tbs/src/graphics/battle_bg/nereth_trench.png" alt="Battle artwork for the Rift-Scar Trench" width="480" />
@@ -81,7 +97,7 @@ The people of **Deep Berth** still light lamps for a town that vanished. Other l
 
 At **Last Quays**, the water keeps rising. Families draw lots for a place on the hill. Those who lose stay in the **Lower Quays**. Even [the man who organized the draw](characters.md#across-the-sunless-sea) has to live with the result.
 
-**In development.** The two quays are in the project. The Undertow Cisterns are planned next.
+**In development.** Both quays are built. The Undertow Cisterns are next.
 
 ### Namaris
 
@@ -93,6 +109,6 @@ Volcanic ground marks the edge of the abyss. Its story is planned.
 
 ---
 
-*Illustrations are in-game map and battle artwork. The maps show geography, including areas still in development.*
+*Maps and battle backgrounds use in-game artwork. The maps show geography, including areas still in development.*
 
 [Character guide](characters.md) · [Back to Weyard](#weyard)
