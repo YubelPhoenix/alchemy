@@ -24,3 +24,9 @@ Ayre's review (given by the author, 25 December, evening; main d4fce244). Its cl
 - Elin and Sarah: the orders asked about are handled in the code read (Sarah comes only after the tower and Cale; Elin's talk differs if Sarah was not met). Still to be played in odd orders.
 - `STATUS.md`'s checkpoint is of 21 December: bring the tracker up to date.
 Its long lists are a reference, not a second schedule.
+
+**After the boss arena (the author, 26 December): GPT's report on the checking tools.** All of it is about the tools, none of it a proven fault in the game. To do: read its fixes on main and prove each by making the tool fail on purpose.
+- Fixed by it, to be proved: a scene with nothing tried passed; faults met through a second door were lost; a timer left running; 70 of 71 things tried passed; a person who vanished counted as spoken to; talks and looks cut short, unreachable exits and floor triggers passed; an empty save folder passed; a walking person taken for Isaac; a town's name taken for speech; half a battle estimate passed (3fa6128d, c8c710b6, 88ceb2f2).
+- Last four, fixed in 0a8fb2cf by its title, to be proved: a neighbouring square's event passing for the right one; a door to the wrong place passing; scripted walking taken for control given back; a talk frozen in both runs passing.
+- Not looked at yet: 622 collision differences on record, and warnings waived with no reason written down.
+- Then run the whole audit again with the mended tools: what passed before may have passed wrongly.
