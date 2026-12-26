@@ -38,6 +38,7 @@ static void BattleSprites_VisitSide(s32 sideMask, s32 *cycles, s32 hold) {
       if (cycles == 0) {
         sprite->holdSize = hold;
       } else {
+        cycles[2] |= sprite->holdSize;
         cycles[0] += SCALED_LINE_CYCLES(sprite->width);
         cycles[1] += ENLARGED_LINE_CYCLES(sprite->width);
       }
@@ -50,15 +51,20 @@ static void BattleSprites_VisitSide(s32 sideMask, s32 *cycles, s32 hold) {
 /// the camera, drawn above full size, takes twice as long: four of the party
 /// and three broad enemies lost one of the far row whenever the camera turned.
 /// When either side in front could pass the limit, nobody grows beyond full
-/// size. Counted for both views, so that no one changes size as it turns.
+/// size. Counted for both views, so that no one changes size as it turns, and
+/// once held it stays held: a wider pose or someone falling changed the count,
+/// and ??? and Heart grew and shrank in the middle of a fight (the author, 26
+/// December 2026).
 static void BattleSprites_HoldSize(void) {
-  s32 party[2] = {0, 0};
-  s32 enemies[2] = {0, 0};
+  s32 party[3];
+  s32 enemies[3];
   s32 hold;
 
+  party[0] = party[1] = party[2] = 0;
+  enemies[0] = enemies[1] = enemies[2] = 0;
   BattleSprites_VisitSide(BATTLE_SIDE_MASK_PARTY, party, 0);
   BattleSprites_VisitSide(BATTLE_SIDE_MASK_ENEMIES, enemies, 0);
-  hold = party[1] + enemies[0] > LINE_DRAW_CYCLES ||
+  hold = party[2] || enemies[2] || party[1] + enemies[0] > LINE_DRAW_CYCLES ||
          enemies[1] + party[0] > LINE_DRAW_CYCLES;
   BattleSprites_VisitSide(BATTLE_SIDE_MASK_BOTH, 0, hold);
 }
