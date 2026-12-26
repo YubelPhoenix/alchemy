@@ -32,20 +32,30 @@ Isaac and Garet set out to recover the stolen Elemental Stars. Along the way, st
 
 </div>
 
-Ivan and Mia join the race to stop the lighthouses from being lit. Ashfall tells the story through all four friends’ eyes. Even a child’s question can change where the party goes next.
+Ivan and Mia join the race to stop the lighthouses from being lit. In Ashfall, Isaac speaks for himself. Garet, Ivan, and Mia have their own reasons to question his decisions, especially when chasing the enemy means leaving the wounded behind.
 
 ## A new cast
 
 | Portrait | Character |
 | :---: | --- |
-| <img src="games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna** lashes out at the people around her, yet she’s terrified of being left alone. |
-| <img src="games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | **Heart** looks at Isaac and sees someone else. |
-| <img src="games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | **Sarah** is a knight following a trail of clues in search of a missing girl. |
-| <img src="games/tbs/src/graphics/ui/icons/icon_70.png" alt="Unknown figure" width="64" /> | **???** knows what lies ahead for the party. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_72.png" alt="Aja" width="64" /> | **Aja**<br />Aja buys grain, hires the hands that move it, and waits for the rulers of Weyard to come to her. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna**<br />Ash Jenna knows just how far Isaac will go to bring an old friend home. She’s willing to use that against him. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | **Sarah**<br />Sarah, a knight from the Western Continent, will describe the girl she’s searching for to anyone who’ll listen. She won’t give her name. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_71.png" alt="Kegare" width="64" /> | **Kegare**<br />Kegare can pass for Mia. Winning the affection of Mia’s friends proves harder. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | **Heart**<br />Heart sees an old enemy in Isaac’s face. Her orders make revenge a dangerous prospect. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_69.png" alt="Vengeful Wraith" width="64" /> | **Vengeful Wraith**<br />The Vengeful Wraith recognizes Ivan. What surprises her is how young he looks. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_70.png" alt="???" width="64" /> | **???**<br />Heart’s superior speaks of the Adepts’ futures as if she were recalling her own past. |
 
-**Aja** sees an opportunity in the upheaval sweeping Weyard. **Kegare** wears a face the party already trusts. In Nythera, a cloaked woman can hear Isaac’s heartbeat from across the square.
+<details>
+<summary>Jezera · Reveal portrait and profile (Nythera spoilers)</summary>
 
-[Character guide](docs/characters.md)
+| Portrait | Character |
+| :---: | --- |
+| <img src="games/tbs/src/graphics/ui/icons/icon_73.png" alt="Jezera" width="64" /> | **Jezera**<br />Jezera can hear Isaac’s heartbeat across the square. She takes a dim view of his questions and a keen interest in his answers. |
+
+</details>
+
+[Meet the four Adepts and explore the full character guide](docs/characters.md)
 
 <img src="docs/ashfall-moon.svg" width="100%" alt="" />
 
