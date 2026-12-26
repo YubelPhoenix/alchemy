@@ -12,7 +12,11 @@
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features) · [Gallery](#gameplay-gallery) · [Roadmap](#roadmap) · [Download](#download) · [FAQ](#faq) · [Credits](#credits)**
+**In development · No public patch yet**
+
+[Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features)
+
+[Gallery](#gameplay-gallery) · [Roadmap](#roadmap) · [Download](#download) · [FAQ](#faq) · [Credits](#credits)
 
 </div>
 
@@ -32,10 +36,12 @@ The theft of the Elemental Stars sends Isaac, Garet, Ivan and Mia racing to stop
 
 ## A new cast
 
-| <img src="games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | <img src="games/tbs/src/graphics/ui/icons/icon_70.png" alt="Unknown figure" width="64" /> |
-| :---: | :---: | :---: | :---: |
-| **Ash Jenna** | **Heart** | **Sarah** | **???** |
-| Cruel to the people around her, terrified of being left alone. | Looks at Isaac and sees someone else. | A knight piecing together the trail of someone missing. | Knows what lies ahead of the party. |
+| Portrait | Character |
+| :---: | --- |
+| <img src="games/tbs/src/graphics/ui/icons/icon_67.png" alt="Ash Jenna" width="64" /> | **Ash Jenna** lashes out at the people around her, yet she’s terrified of being left alone. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_66.png" alt="Heart" width="64" /> | **Heart** looks at Isaac and sees someone else. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_68.png" alt="Sarah" width="64" /> | **Sarah** is a knight following a trail of clues in search of a missing girl. |
+| <img src="games/tbs/src/graphics/ui/icons/icon_70.png" alt="Unknown figure" width="64" /> | **???** knows what lies ahead for the party. |
 
 **Aja** sees an opportunity in the upheaval sweeping Weyard. **Kegare** wears a face the party already trusts. In Nythera, a cloaked woman can hear Isaac’s heartbeat from across the square.
 
@@ -81,35 +87,39 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 ### Battle backgrounds
 
-| Aboard ship | On land |
-| :---: | :---: |
-| <img src="games/tbs/src/graphics/battle_bg/nereth_deck.png" alt="Ship deck on the Sunless Sea" width="360" /> | <img src="games/tbs/src/graphics/battle_bg/nereth_ground.png" alt="Nereth landscape under moonlight" width="360" /> |
-| **Shore** | **Trench** |
-| <img src="games/tbs/src/graphics/battle_bg/nereth_shore.png" alt="Shoreline in Nereth" width="360" /> | <img src="games/tbs/src/graphics/battle_bg/nereth_trench.png" alt="Trench in Nereth" width="360" /> |
+*The deck, inland paths, shoreline and trench of Nereth. Select an image for the original artwork.*
 
-*Background artwork from the game, shown without combatants or menus.*
+<div align="center">
+
+<a href="games/tbs/src/graphics/battle_bg/nereth_deck.png"><img src="games/tbs/src/graphics/battle_bg/nereth_deck.png" alt="Ship deck on the Sunless Sea" width="360" /></a>
+<a href="games/tbs/src/graphics/battle_bg/nereth_ground.png"><img src="games/tbs/src/graphics/battle_bg/nereth_ground.png" alt="Nereth landscape under moonlight" width="360" /></a>
+<a href="games/tbs/src/graphics/battle_bg/nereth_shore.png"><img src="games/tbs/src/graphics/battle_bg/nereth_shore.png" alt="Shoreline in Nereth" width="360" /></a>
+<a href="games/tbs/src/graphics/battle_bg/nereth_trench.png"><img src="games/tbs/src/graphics/battle_bg/nereth_trench.png" alt="Trench in Nereth" width="360" /></a>
+
+</div>
 
 ## Gameplay gallery
 
-*Archived gameplay, rounds 492–656. These scenes may have changed since capture.*
+*Archived gameplay, rounds 492–656. Select a screenshot to view it at full size. These scenes may have changed since capture.*
 
 <div align="center">
 
 **Caer Vareth · The capital of Varethia**
 
-<img src="docs/round656-evidence/native-review.png" alt="Six views of Isaac exploring Caer Vareth, from the dragon fountain and white ramparts to the court and market stalls" width="724" />
+<a href="docs/round656-evidence/native-review.png"><img src="docs/round656-evidence/native-review.png" alt="Six views of Isaac exploring Caer Vareth, from the dragon fountain and white ramparts to the court and market stalls" width="724" /></a>
 
 </div>
 
-| Alderwatch | Sepulcher of Kings |
-| :---: | :---: |
-| <img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /> | <img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /> |
-
 <div align="center">
+
+**Alderwatch and the Sepulcher of Kings**
+
+<a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /></a>
+<a href="docs/round596-evidence/candidate/Sepulcher-gate/inside.png"><img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /></a>
 
 **Battle atmosphere — dusk and night**
 
-<img src="docs/round509-evidence/native-screenshots.png" alt="In-game battle and lighting development captures" width="720" />
+<a href="docs/round509-evidence/native-screenshots.png"><img src="docs/round509-evidence/native-screenshots.png" alt="In-game battle and lighting development captures" width="720" /></a>
 
 </div>
 
@@ -153,21 +163,33 @@ Reference: [rom.sha1](rom.sha1).
 
 ## FAQ
 
-**Can I use The Lost Age as the base game?**
+<details>
+<summary><strong>Can I use The Lost Age as the base game?</strong></summary>
 
 No. Use the English version of the first Golden Sun and check the SHA-1 above before patching.
 
-**Can I keep my existing save?**
+</details>
+
+<details>
+<summary><strong>Can I keep my existing save?</strong></summary>
 
 Keep a backup and start a fresh file. Compatibility with original saves and saves from earlier Ashfall builds has yet to be confirmed.
 
-**Which emulator should I use?**
+</details>
+
+<details>
+<summary><strong>Which emulator should I use?</strong></summary>
 
 The project uses mGBA for testing. Check the release notes for tested versions and hardware compatibility when the patch is published.
 
-**Does a successful GitHub build mean the game is ready?**
+</details>
+
+<details>
+<summary><strong>Does a successful GitHub build mean the game is ready?</strong></summary>
 
 A green check means the automated workflow passed. A full playthrough and checks for optional encounters, graphics and collision still require separate testing.
+
+</details>
 
 ## Report a problem
 
@@ -184,6 +206,8 @@ Does it happen after reloading?
 ```
 
 Keep spoilers out of the title. Screenshots can help. Never attach a ROM or save state.
+
+[Back to the story](#return-to-weyard) · [Download and installation](#download)
 
 ## Development resources
 
