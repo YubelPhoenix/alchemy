@@ -154,9 +154,19 @@ Follow Isaac and his friends below Gaia Falls to see how their journey into Nere
 
 ### Screenshots and animations
 
-[Nythera](#nythera) · [Towns](#towns) · [Dungeons](#dungeons) · [Battles](#battles) · [Water effects](#water-effects) · [What’s changed](#since-these-captures)
+[Nereth](#nereth) · [Nythera](#nythera) · [Towns](#towns) · [Dungeons](#dungeons) · [Battles](#battles) · [Water effects](#water-effects) · [What’s changed](#since-these-captures)
 
-*The screenshots and gameplay loop below were added December 16–19, 2026. Tap any image to open the original and zoom in.*
+*The other screenshots and the gameplay loop were added December 16–19, 2026. Tap any image to open the original and zoom in.*
+
+### Nereth
+
+*Captured December 25, 2026.*
+
+<table>
+<tr><td align="center"><img src="docs/gallery/bleakwatch.png" alt="Isaac under the lamps of snowbound Bleakwatch" width="360" /><br /><strong>Bleakwatch</strong></td><td align="center"><img src="docs/gallery/harbour-mercy.png" alt="Villagers outside the house at Harbour Mercy" width="360" /><br /><strong>Harbour Mercy</strong></td></tr>
+<tr><td align="center"><img src="docs/gallery/last-quays.png" alt="Drowned houses beside the walkway at Last Quays" width="360" /><br /><strong>Last Quays</strong></td><td align="center"><img src="docs/gallery/shoal-market.png" alt="A lamplit stall at the Shoal-Market" width="360" /><br /><strong>Shoal-Market</strong></td></tr>
+<tr><td align="center"><img src="docs/gallery/sunken-lockworks.png" alt="A barge moored in the Sunken Lockworks" width="360" /><br /><strong>Sunken Lockworks</strong></td><td align="center"><img src="docs/gallery/rift-scar-trench.png" alt="A bridge over the falls in the Rift-Scar Trench" width="360" /><br /><strong>Rift-Scar Trench</strong></td></tr>
+</table>
 
 ### Nythera
 
