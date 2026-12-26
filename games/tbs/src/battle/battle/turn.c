@@ -440,6 +440,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     // line follows beneath it, as a weapon's howl and its unleash do.
     if (abilityId == ABILITY_HEART_OUTER_SPACE) {
       BattleMessage_ShowAndWaitFar(MsgHeartScreamsMatthew);
+      WaitFrames(45); /* long enough to be read; the message itself must not end the window, or the next one is lost */
       BattlePlayback_MarkMessage();
     }
     if (abilityId == ABILITY_GOTTERKANONE) {
