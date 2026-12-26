@@ -51,7 +51,7 @@
 #include "battle_internal.h"
 
 /// Set to 0 to give the "???" battle back its plain solo fight.
-#define PARTY_JOIN_ENABLED 0
+#define PARTY_JOIN_ENABLED 1
 
 /// The round at whose end she brings Isaac to 1 HP and Mia arrives.
 #define RESCUE_ROUND 3
@@ -157,6 +157,8 @@ static s32 PartyJoin_FindMystery(void) {
   s32 count;
   s32 i;
 
+  if (gSaveBlock.unusedAfterPrizes[60] != 0)
+    return -1; /* the boss arena: ??? fights as anyone does, with no rescue */
   count = BattleEnemy_List(enemyIds);
   for (i = 0; i < count; i++) {
     struct Unit *unit = Unit_GetFar(enemyIds[i]);
