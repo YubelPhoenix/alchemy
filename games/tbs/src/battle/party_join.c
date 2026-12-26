@@ -51,7 +51,7 @@
 #include "battle_internal.h"
 
 /// Set to 0 to give the "???" battle back its plain solo fight.
-#define PARTY_JOIN_ENABLED 1
+#define PARTY_JOIN_ENABLED 0
 
 /// The round at whose end she brings Isaac to 1 HP and Mia arrives.
 #define RESCUE_ROUND 3
