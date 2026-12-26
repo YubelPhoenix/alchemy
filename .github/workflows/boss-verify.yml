@@ -1,0 +1,195 @@
+name: Boss branch compile check
+on:
+  push:
+    branches: [ashfall-boss-verify]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPILERCHECK: content
+    steps:
+      - name: Check out source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          submodules: false
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Initialize pinned compiler submodule only
+        run: git submodule update --init --recursive -- alchemy-gcc
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential git curl patch binutils-arm-none-eabi \
+            pkg-config libpng-dev libutf8proc-dev ccache
+
+      - name: Audit source-referenced town dialogue before rewrite
+        run: python3 tools/dark_story/audit_live_dialogue.py --json "$RUNNER_TEMP/ashfall-live-dialogue.json" --inventory "$RUNNER_TEMP/ashfall-campaign-inventory.json"
+
+      - name: Validate materialized dark-story catalogue (raw rewrite is disabled)
+        run: |
+          test -f tools/dark_story/effective_catalogue.json
+          python3 tools/dark_story/verify_effective_catalogue.py
+
+      - name: Verify Gotterkanone text IDs after dialogue rewrite
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          text = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          ids = [int(value) for value in re.findall(r'^msgid "([0-9]{5})"$', text, re.MULTILINE)]
+          if ids != list(range(len(ids))):
+              raise SystemExit("Gotterkanone text: duplicate or skipped message ID")
+          for context in ("MsgGotterkanoneAttack", "MsgGotterkanoneName", "MsgMysteryUnleashesAbility"):
+              if text.count('msgctxt "' + context + '"') != 1:
+                  raise SystemExit("Gotterkanone text: missing or duplicate " + context)
+          # Pass 239-254 append real messages after the null entry (ID 10738), so it is no
+          # longer the final entry; require exactly one null message entry instead.
+          if len(re.findall(r'#, alchemy-null\nmsgctxt "message"\nmsgid "[0-9]{5}"\nmsgstr ""', text)) != 1:
+              raise SystemExit("Gotterkanone text: expected exactly one null message entry")
+          # The Mystery Leader's other attacks are named in order after Gotterkanone.
+          names = re.findall(r'msgstr "([^"]*)"', text.split('msgstr "Gotterkanone"\n', 1)[1])[:7]
+          if names != ["EX Gotterkanone", "Ransnetz", "Explosion", "P-Vortex", "Glepnir",
+                       "EX Sternbrecher", "Kaiserdammerung"]:
+              raise SystemExit("Mystery Leader attack names out of order: " + repr(names))
+          print("Gotterkanone message IDs contiguous and unique:", len(ids))
+          PY
+
+      - name: Confirm town dialogue overlays reached the build input
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          catalogue = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          for line in (
+              "Hey! You're new here,",
+              "Lunpa's closed. You still",
+              "All right. We leave now.",
+          ):
+              if line not in catalogue:
+                  raise SystemExit("Missing Ashfall dialogue fingerprint: " + line)
+          print("Imil and Lunpa rewrite fingerprints confirmed in patched catalogue")
+          PY
+
+      - name: Verify corrected Tret question and beacon dialogue entered the ROM text
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          catalog = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          expected = {
+              "05340": ("Do you still need", "my help?"),
+              "05343": ("The people of Kolima...", "I turned them into trees?"),
+              "05349": ("How? He's fading right", "in front of us."),
+              "05350": ("Laurel might know.", "Let's ask her."),
+              "05532": ("The beacon's lit!", "We're too late!"),
+              "05726": ("lit! What happened?",),
+              "05553": ("Saturos, we can\u0027t", "waste time here."),
+              "05556": ("You should have stayed", "in Vale."),
+              "05562": ("And if they defeat you?",),
+              "05563": ("They won\u0027t.", "I\u0027ll catch up."),
+              "05573": ("Enough. We\u0027re leaving.",),
+              "05576": ("You want to follow them?", "Get past me first."),
+              "05580": ("Then we stay together.", "Don\u0027t give him an opening."),
+              "05586": ("The", "Mercury beacon is", "draining my strength!"),
+              "05590": ("Mercury's light hurt you.", "Why stay here to fight?"),
+          }
+          for msg_id, fragments in expected.items():
+              match = re.search(r'msgid "' + msg_id + r'"\nmsgstr ([\s\S]*?)(?=\n\n|$)', catalog)
+              if not match or not all(fragment in match.group(1) for fragment in fragments):
+                  raise SystemExit(f"Corrected Ashfall dialogue missing from build: {msg_id}")
+          # The Mia/Isaac handoff uses newly allocated dialogue IDs.
+          # Validate their named contexts, not guessed numeric IDs.
+          # The canonical dialogue now lives in the TSV inputs, not in this
+          # workflow. Read its approved first line for each 12-step scene
+          # message so an intentional wording revision cannot leave behind
+          # a stale hardcoded canary that stops the ROM build.
+          custom = {}
+          for row in Path("tools/dark_story/phase24_mia_duel.tsv").read_text(
+                  encoding="utf-8").splitlines():
+              parts = row.split("\t")
+              if len(parts) == 3 and parts[0].startswith("N") and (
+                      parts[1].startswith("MsgDarkDuel")):
+                  context, message = parts[1], parts[2]
+                  if context in custom:
+                      raise SystemExit("Duplicate Mercury dialogue: " + context)
+                  custom[context] = message.split(r"\n", 1)[0]
+          if len(custom) != 12:
+              raise SystemExit(f"Expected 12 Mercury duel messages; found {len(custom)}")
+          # Kraden's warning changed speaker and context during the audit.
+          for row in Path("tools/dark_story/phase14_aerie.tsv").read_text(
+                  encoding="utf-8").splitlines():
+              parts = row.split("\t")
+              if len(parts) == 3 and parts[0] == "N48":
+                  if parts[1] != "MsgDarkAerieKradenWarn":
+                      raise SystemExit("Unexpected Mercury Kraden warning context")
+                  custom[parts[1]] = parts[2].split(r"\n", 1)[0]
+          if len(custom) != 13:
+              raise SystemExit("Kraden's Mercury warning is missing from TSV")
+          for context, fragment in sorted(custom.items()):
+              match = re.search(r'^msgctxt "' + re.escape(context) + r'"\nmsgid "[0-9]+"\nmsgstr ([\s\S]*?)(?=\n\n|\Z)', catalog, re.MULTILINE)
+              if not match or not fragment or fragment not in match.group(1):
+                  raise SystemExit(f"Mercury Aerie exchange missing from build: {context}")
+          scene = Path("games/tbs/src/scene/mercury_lighthouse_aerie.c").read_text(encoding="utf-8")
+          for anchor in ("Event_SetMessageId(MsgMercuryLighthouseAlreadyLit)",
+                         "Event_SetMessageId(MsgDarkDuelMiaStops)",
+                         "Event_SetMessageId(MsgDarkDuelMiaLost)",
+                         "Event_SetMessageId(MsgDarkDuelSaturosResumes)"):
+              if anchor not in scene:
+                  raise SystemExit(f"Missing live Mercury Aerie scene entry point: {anchor}")
+          print("Mercury Aerie confrontation and Mia exchange validated against live message contexts")
+          PY
+
+      - name: Check Ashfall story character, choice, and optional-encounter contracts
+        run: |
+          python3 -m pip install --break-system-packages Pillow numpy   # the contract reads pictures
+          python3 tools/dark_story/check_story_contract.py
+
+      - name: Restore Heart battle artwork without distortion
+        run: |
+          python3 -m pip install --break-system-packages Pillow numpy opencv-python-headless
+          python3 tools/dark_story/build_heart_art.py
+          python3 tools/dark_story/build_ash_jenna_art.py
+          python3 tools/dark_story/build_ash_jenna_overworld.py
+          test -s games/tbs/src/graphics/sprite/spr_094.png
+          test -s games/tbs/src/graphics/sprite/spr_094.tsv
+          python3 tools/dark_story/build_kegare_art.py
+          python3 tools/dark_story/build_sarah_art.py
+          python3 tools/dark_story/build_sarah_overworld.py
+          python3 tools/dark_story/build_wraith_art.py --portrait-only
+          test -s games/tbs/src/graphics/ui/icons/icon_69.png
+
+      - name: Stamp this build so older saves resume at their restart point
+        run: |
+          # A save stores absolute ROM addresses (actor scripts); a build that
+          # moves data would break them. The game resumes a save from another
+          # build at its restart point, which needs a different stamp per build.
+          stamp="$(date -u +%y%m%d%H%M%S)"
+          sed -i "/TBS_EDITION_EN/{n;s/\"[0-9]\{12\}/\"$stamp/}" games/tbs/src/system/resource/directory.s
+          grep -n -A1 TBS_EDITION_EN games/tbs/src/system/resource/directory.s | tail -2
+
+      - name: Reconstruct and verify Gotterkanone battle frames
+        run: python3 tools/dark_story/build_gotterkanone_asset.py
+
+      - name: Fetch GNU sources with mirror fallback
+        run: bash tools/ci/fetch_gnu_sources.sh
+      - name: Build pinned toolchain and host tools
+        run: make bootstrap CARGO=false
+
+      - name: Check battle art is consistent before compiling
+        run: python3 tools/ci/check_battle_art.py
+
+      - name: Compile the modified English edition
+        run: |
+          make -j"$(nproc)" tbs-en CARGO=false \
+            XGCC="ccache $PWD/tools/out/compilers/xgcc -B$PWD/tools/out/compilers/"
+
+      - name: Confirm the modified ROM was built
+        run: test -s out/tbs-en/tbs-en.gba
