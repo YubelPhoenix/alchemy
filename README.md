@@ -14,7 +14,9 @@
 
 **In development · No public patch yet**
 
-**[▶ Gameplay video](#gameplay-gallery) · [Character guide](docs/characters.md) · [World atlas](docs/world-atlas.md)**
+**[▶ Ashfall teaser · 0:26](https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4)** · [Gameplay gallery](#gameplay-gallery)
+
+**[Character guide](docs/characters.md) · [World atlas](docs/world-atlas.md)**
 
 [Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features)
 
@@ -107,6 +109,16 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 </div>
 
 ## Gameplay gallery
+
+### Ashfall teaser
+
+**[Watch or download the teaser](https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4)** · 26 seconds · MP4 · 1.7 MB
+
+Jenna calls for help in the ruins of Vale. In Nythera, someone hears Isaac coming.
+
+Edited from December 2026 development recordings of Another Vale and Nythera. The sound effects were added for this preview.
+
+### Extended gameplay
 
 <div align="center">
 
