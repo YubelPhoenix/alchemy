@@ -108,9 +108,9 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 ## Gameplay gallery
 
-[Nythera](#nythera) · [Towns](#towns) · [Dungeons](#dungeons) · [Battles](#battles) · [Water effects](#water-effects)
+[Nythera](#nythera) · [Towns](#towns) · [Dungeons](#dungeons) · [Battles](#battles) · [Water effects](#water-effects) · [What’s changed](#since-these-captures)
 
-*Archived development footage. Tap an image for the full-size view. Scenes may have changed since capture.*
+*These gameplay captures were added December 16–19, 2026. Tap any image to open the original and zoom in.*
 
 ### Nythera
 
@@ -120,10 +120,10 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 Follow Isaac from the entry hall to the orb chamber and back to the village. The sequence includes a glimpse of the guardian battle.
 
 <p align="center">
-<a href="docs/nythera-facility-redesign-native.png"><img src="docs/nythera-facility-redesign-native.png" alt="Nine emulator captures showing the facility, the guardian and the return to Nythera" width="720" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/nythera-facility-redesign-native.png"><img src="docs/nythera-facility-redesign-native.png" alt="Nine emulator captures showing the facility, the guardian and the return to Nythera" width="720" /></a>
 </p>
 
-[Open the capture at full size](docs/nythera-facility-redesign-native.png) · [Find Nythera in the atlas](docs/world-atlas.md#nythera)
+[Find Nythera in the atlas](docs/world-atlas.md#nythera)
 
 </details>
 
@@ -131,7 +131,7 @@ Follow Isaac from the entry hall to the orb chamber and back to the village. The
 <summary><strong>Mist over the Moon Pool</strong> · Animated design preview</summary>
 
 <p align="center">
-<a href="docs/ashfall-nythera-fog-preview.gif"><img src="docs/ashfall-nythera-fog-preview.gif" alt="Mist drifting over the Moon Pool in Nythera" width="360" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/ashfall-nythera-fog-preview.gif"><img src="docs/ashfall-nythera-fog-preview.gif" alt="Mist drifting over the Moon Pool in Nythera" width="360" /></a>
 </p>
 
 This early animation shows how the fog was designed to drift across the village.
@@ -143,14 +143,14 @@ This early animation shows how the fog was designed to drift across the village.
 **Caer Vareth** · From the dragon fountain to the royal court
 
 <p align="center">
-<a href="docs/round656-evidence/native-review.png"><img src="docs/round656-evidence/native-review.png" alt="Six views of Isaac exploring Caer Vareth, from the dragon fountain and white ramparts to the court and market stalls" width="724" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/round656-evidence/native-review.png"><img src="docs/round656-evidence/native-review.png" alt="Six views of Isaac exploring Caer Vareth, from the dragon fountain and white ramparts to the court and market stalls" width="724" /></a>
 </p>
 
 **Alderwatch** · The village and its inn
 
 <p align="center">
-<a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /></a>
-<a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png" alt="Isaac at the inn counter in Alderwatch" width="360" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png" alt="Isaac at the inn counter in Alderwatch" width="360" /></a>
 </p>
 
 ### Dungeons
@@ -158,8 +158,8 @@ This early animation shows how the fog was designed to drift across the village.
 **Varethia** · Hollow Crown and the Sepulcher of Kings
 
 <p align="center">
-<a href="docs/round596-evidence/candidate/HollowCrown-gate/inside.png"><img src="docs/round596-evidence/candidate/HollowCrown-gate/inside.png" alt="The dark stone entrance to Hollow Crown" width="360" /></a>
-<a href="docs/round596-evidence/candidate/Sepulcher-gate/inside.png"><img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/round596-evidence/candidate/HollowCrown-gate/inside.png"><img src="docs/round596-evidence/candidate/HollowCrown-gate/inside.png" alt="The dark stone entrance to Hollow Crown" width="360" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/round596-evidence/candidate/Sepulcher-gate/inside.png"><img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /></a>
 </p>
 
 ### Battles
@@ -167,7 +167,7 @@ This early animation shows how the fog was designed to drift across the village.
 **Dusk and night** · How the light changes on the battlefield
 
 <p align="center">
-<a href="docs/round509-evidence/native-screenshots.png"><img src="docs/round509-evidence/native-screenshots.png" alt="In-game battle and lighting development captures" width="720" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/round509-evidence/native-screenshots.png"><img src="docs/round509-evidence/native-screenshots.png" alt="In-game battle and lighting development captures" width="720" /></a>
 </p>
 
 ### Water effects
@@ -176,12 +176,19 @@ This early animation shows how the fog was designed to drift across the village.
 <summary><strong>Fountain ripples</strong> · Animated gameplay capture</summary>
 
 <p align="center">
-<a href="docs/round439-evidence/R439-native-ripple.gif"><img src="docs/round439-evidence/R439-native-ripple.gif" alt="Isaac standing beside a fountain as ripples cross the water" width="480" /></a>
+<a href="https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/round439-evidence/R439-native-ripple.gif"><img src="docs/round439-evidence/R439-native-ripple.gif" alt="Isaac standing beside a fountain as ripples cross the water" width="480" /></a>
 </p>
 
 Watch the surface of the pool while Isaac stands still. This loop comes from an earlier in-game test.
 
 </details>
+
+### Since these captures
+
+- **Nythera** · Speak to the cloaked woman in the village before entering the facility.
+- **Lamakan Desert** · Night falls on the world map before the party makes camp. The scene opens in darkness.
+- **The Lower Quays** · Visit the same street underwater and on dry ground. Listen to what the boy says about the ceiling.
+- **Combat** · The first encounters with Aja and Ash Jenna now scale with the party.
 
 [Back to the gallery](#gameplay-gallery) · [World atlas](docs/world-atlas.md)
 
@@ -193,7 +200,7 @@ Watch the surface of the pool while Isaac stands still. This loop comes from an 
 
 - Sail the Sunless Sea, stop at Harbour Mercy and fight on deck.
 - Explore Varethia, the Hollow Lands and Zealandia. The first two areas of the Drowned Reach, Last Quays and the Lower Quays, are in place.
-- In Nythera, the facility now opens only after the village conversation.
+- [See what changed since the gallery captures](#since-these-captures), including the Nythera entrance and early boss fights.
 
 ### Being tested
 
@@ -282,6 +289,7 @@ Keep spoilers out of the title. Screenshots can help. Never attach a ROM or save
 
 ## Development resources
 
+- [December 25, 2026 build (ET) · Passed · 17236ed0](https://github.com/YubelPhoenix/alchemy/actions/runs/51868575245)
 - [Official build workflow](.github/workflows/build-ashfall.yml)
 - [Development builds and workflow results](https://github.com/YubelPhoenix/alchemy/actions)
 - [Technical status](STATUS.md)
