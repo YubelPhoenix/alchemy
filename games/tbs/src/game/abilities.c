@@ -4239,7 +4239,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
         .element = ELEMENT_JUPITER,
         .range = 1,
-        .power = 370,
+        .power = 214,
     },
     // The Mystery Leader's other attacks (abilities 520 to 526). Their
     // fixed damage is tuned for an endgame party instead of the weaker
@@ -4259,7 +4259,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
         .element = ELEMENT_VENUS,
         .range = 3,
-        .power = 380,
+        .power = 220,
     },
     // Explosion, for Grand Gaia.
     {
@@ -4267,7 +4267,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
         .element = ELEMENT_VENUS,
         .range = 3,
-        .power = 450,
+        .power = 261,
     },
     // P-Vortex, for Break: undoes raised stats.
     {
@@ -4292,7 +4292,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
         .element = ELEMENT_VENUS,
         .range = 3,
-        .power = 410,
+        .power = 237,
     },
     // Kaiserdammerung, her finisher below half HP, in Demon Night's slot: strong
     // spread damage, but no lingering status or arbitrary instant defeat.
@@ -4301,7 +4301,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
         .element = ELEMENT_VENUS,
         .range = 3,
-        .power = 440,
+        .power = 255,
     },
     // Sarah's pike techniques (abilities 527 to 531): a human's weapon work,
     // with no element and no PP, each a blow times power / 10.
