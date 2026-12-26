@@ -2,7 +2,8 @@
 """Plays only what we made: stands at the door of each of our places, talks to everybody, steps on everything, goes through every door once, and looks at each scene as scenewatch.py does.
 (The author, 24 December 2026, of playing the whole game by machine: "because this is going to take a very long time and we have alot of things we have to do".)
     sweep.py [SCENE ...] [--at STAGE] [--out DIR]      STAGE is one of STAGES, late by default; exit 1 when something is found"""
-import json, sys, time
+import json, signal, sys, time
+from contextlib import contextmanager
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import waived
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import play, story, scenewatch
@@ -29,28 +30,65 @@ class Visitor(story.Story):
         r = super().free()
         if s.film is not None and (not s.film or s.frames-s.film[-1]['f'] >= 10): q = scenewatch.look(s, s.frames/60); q['f'] = s.frames; s.film.append(q)
         return r
+@contextmanager
+def closing_visitor(scene, at, stage):
+    visitor = Visitor(scene, at, stage)
+    try:
+        yield visitor
+    finally:
+        visitor.stop()
+
+
+class NoMoreEntrances(Exception):
+    """A valid door list has fewer than four entries."""
+
+
 def visit(scene, stage, out, limit=70, budget=70, start=0, tried=None):
-    """[(what was tried, what looked wrong)]"""
-    import signal
-    def late(*_): raise TimeoutError(f'gave up after {budget+40} s')
-    signal.signal(signal.SIGALRM, late); signal.alarm(budget+40); found = []; t0 = time.time(); g = None
+    def late(*_):
+        raise TimeoutError(f'gave up after {budget+40} s')
+
+    previous = signal.signal(signal.SIGALRM, late)
+    try:
+        signal.alarm(budget+40)
+        return _visit(scene, stage, out, limit, budget, start, tried)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def _visit(scene, stage, out, limit, budget, start, tried):
+    t0 = time.time()
     spots = doorsteps(scene)
-    if story.Story.rowof(scene) < FIRST_OURS and spots:                  # the original's maps have ground nobody can get to, and squares that begin a scene: come in by a way out
-        try: g = Visitor(scene, spots[0], stage); doors = {sub for k, sub, v in g.triggers() if k & 15 == 1}; g.stop(); spots = doorsteps(scene, doors) or spots
-        except Exception: pass
-        g = None
-        if tried is not None: spots = spots[start:start+1]
+    if not spots and start:
+        raise NoMoreEntrances
+    if story.Story.rowof(scene) < FIRST_OURS and spots:
+        # Some original maps include isolated event tiles. Prefer actual exits.
+        with closing_visitor(scene, spots[0], stage) as probe:
+            doors = {sub for k, sub, v in probe.triggers() if k & 15 == 1}
+        spots = doorsteps(scene, doors) or spots
+        if tried is not None:
+            if start >= len(spots):
+                raise NoMoreEntrances
+            spots = spots[start:start+1]
+
     for at in spots:
-        try: g = Visitor(scene, at, stage)
-        except Exception as e: return [('starting', f'{type(e).__name__} {e}')], 0
-        if g.scene() == scene and g.me() and g.me().x > 8:
+        with closing_visitor(scene, at, stage) as g:
+            if g.scene() != scene or not g.me() or g.me().x <= 8:
+                continue
             g.save_state(5)
-            try: g.settle(420)                                  # Kolima talks for nearly four minutes
+            try:
+                g.settle(420)
             except story.Stuck:
-                if at != spots[-1]: g.stop(); g = None; continue      # beside somebody who is spoken to again and again: another door
-            if g.scene() == scene: g.load_state(5); break
-        g.stop(); g = None
-    if g is None: return [('starting', 'no door to stand beside')], 0
+                if at != spots[-1]:
+                    continue
+            if g.scene() == scene:
+                g.load_state(5)
+                return interact(g, scene, out, limit, budget, t0, tried)
+    return [('starting', 'no door to stand beside')], 0
+
+
+def interact(g, scene, out, limit, budget, t0, tried):
+    found = []
     n = 0
     try:
         g.film = []; g.settle(420); found += [('arriving', x[2]) for x in scenewatch.judge(g.film)]; g.save_state(); tried = set() if tried is None else tried
@@ -73,8 +111,6 @@ def visit(scene, stage, out, limit=70, budget=70, start=0, tried=None):
     except Exception as e:
         import traceback
         found.append(('the check itself', f'{type(e).__name__}: {str(e)[:90]} in '+' < '.join(f.name for f in traceback.extract_tb(e.__traceback__)[::-1][:5])))
-    finally: signal.alarm(0); g.stop()
-    if not n and tried is not None and start == 0 or not n and tried is None: found.append(('nothing', 'nothing was tried: this place has not been looked at'))
     return found, n
 def pic(g, out, scene, name):
     if out: g.frame(out/f'{scene}-{name.replace(" ", "")}.png')
@@ -83,9 +119,17 @@ def visit_all(scene, stage, out):
     if story.Story.rowof(scene) >= FIRST_OURS: return visit(scene, stage, out)
     done, shut, found, n = set(), {}, [], 0
     for k in range(4):
-        f, m = visit(scene, stage, out, start=k, tried=done); n += m
-        if f and f[0][0] == 'starting': found += f if not k else []; break
+        try:
+            f, m = visit(scene, stage, out, start=k, tried=done)
+        except NoMoreEntrances:
+            break
+        except (Exception, SystemExit) as error:
+            f, m = [('the check itself', f'{type(error).__name__}: {error}')], 0
+        n += m
         for name, what in f:
+            if name in ('starting', 'the check itself'):
+                found.append((name, f'entrance {k+1}: {what}'))
+                continue
             if what.startswith('cannot be reached'): shut[name] = what; done.discard((name.split()[0], int(name.split()[1])))
             else: found.append((name, what))
     return found+[(k, v) for k, v in shut.items() if (k.split()[0], int(k.split()[1])) not in done], n
@@ -100,9 +144,29 @@ def main(a):
     BELOW = ('NorthroadPortVeylan', 'NorthroadVeylan', 'NorthroadEldermere', 'NorthroadDunrath', 'NorthroadCaer', 'NorthroadHollow', 'NorthroadSepulcher', 'HarbourMercy', 'Bleak', 'Weigh', 'Mire', 'Silent', 'Threshold', 'LaidTable', 'SaltVein', 'DeepBerth', 'Shoal', 'Lockworks', 'RiftScar', 'LastQuays')
     both = '--all' in a; a = [q for q in a if q != '--all']          # Weyard after Colosso, Nereth once they are below
     bad = 0; known = json.loads(KNOWN.read_text()) if KNOWN.is_file() else []; keep = '--accept' in a; a = [q for q in a if q != '--accept']; every = []
+    scenes = a or ours()
+    if not scenes:
+        print('LOOK AT: no scenes selected', flush=True)
+        return 1
     with Pool(2) as p:
-        for scene, (found, n) in p.imap(job, [(s, 'below' if both and s.startswith(BELOW) else stage, out) for s in ([q for q in a if q != '--accept'] or ours())], 1):
-            every += [f'{scene} {k}: {v}' for k, v in dict.fromkeys(found)]; seen = [(k, v) for k, v in dict.fromkeys(found) if f'{scene} {k}: {v}' not in known]; bad |= bool(seen); print(f'{"LOOK AT" if seen else "ok     "} {scene}: {n} things tried', *(f'\n     {k}: {v}' for k, v in seen), flush=True)
-    if keep: waived.save(KNOWN, sorted(set(known+every)))
+        for scene, (found, n) in p.imap(job, [(s, 'below' if both and s.startswith(BELOW) else stage, out) for s in scenes], 1):
+            # Only completed checks can be waived. An empty second entrance
+            # is fine if another entrance allowed interactions in this scene.
+            seen = []
+            if not n:
+                seen.append(('nothing', 'no interactions tested in this scene'))
+            for k, v in dict.fromkeys(found):
+                entry = f'{scene} {k}: {v}'
+                if not n or k in ('starting', 'the check itself', 'nothing'):
+                    seen.append((k, v))
+                else:
+                    every.append(entry)
+                    if entry not in known:
+                        seen.append((k, v))
+            bad |= bool(seen)
+            print(f'{"LOOK AT" if seen else "ok     "} {scene}: {n} things tried',
+                  *(f'\n     {k}: {v}' for k, v in seen), flush=True)
+    if keep and every:
+        waived.save(KNOWN, sorted(set(known+every)))
     return bad
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
