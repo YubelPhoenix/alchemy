@@ -1190,6 +1190,9 @@ static void BossAI_MothNoteTurn(struct Unit *unit, struct BattleAction *request)
     unit->aiActionIndex |= 3u << MOTH_OUT_WAIT_SHIFT;
 }
 
+/// One of the moves from slot `first` to the eighth.
+static s32 BossAI_Spread(s32 first) { return first + (Battle_RandomFar() & 0xff) % (8 - first); }
+
 static s32 BossAI_MothChooseSlot(struct Unit *unit, s32 firstPick) {
   struct BossPartyView view;
   u32 memory = unit->aiActionIndex;
@@ -1206,7 +1209,7 @@ static s32 BossAI_MothChooseSlot(struct Unit *unit, s32 firstPick) {
     return MOTH_LAMP_DIVE;
   if (!(memory & MOTH_DUSTED) && roll < 224)
     return MOTH_WING_DUST;
-  return MOTH_ATTACK;
+  return BossAI_Spread(MOTH_ATTACK);
 }
 
 /// The dive finds the fire, wherever its maker stands.
@@ -1307,14 +1310,14 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
       return ACHLYS_FEET;
     if (plain && GUARD_READY(ACHLYS_RANKS) && roll2 < 110)
       return ACHLYS_RANKS;
-    return GUARD_READY(ACHLYS_CULL) ? ACHLYS_CULL : GUARD_ATTACK;
+    return GUARD_READY(ACHLYS_CULL) && roll2 < 128 ? ACHLYS_CULL : BossAI_Spread(4);
   }
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LETHE) {
     if (GUARD_READY(LETHE_HAMSTRING) && roll < 90)
       return LETHE_HAMSTRING;
     if (GUARD_READY(LETHE_WHEEL) && roll < 170)
       return LETHE_WHEEL;
-    return GUARD_READY(LETHE_TWIN) && roll2 < 220 ? LETHE_TWIN : GUARD_ATTACK;
+    return GUARD_READY(LETHE_TWIN) && roll2 < 150 ? LETHE_TWIN : BossAI_Spread(3);
   }
   BossAI_GuardSide(&hurt, &plain, 2);
   if (unit->hp * 100 < unit->hpMax * 60 && GUARD_READY(NEMESIS_PRICE) && roll < 150)
@@ -1323,7 +1326,7 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
     return NEMESIS_OATH;
   if (GUARD_READY(NEMESIS_RITES) && roll2 < (unit->hp * 2 < unit->hpMax ? 170 : 100))
     return NEMESIS_RITES;
-  return GUARD_READY(NEMESIS_TIDE) && roll2 < 215 ? NEMESIS_TIDE : GUARD_ATTACK;
+  return GUARD_READY(NEMESIS_TIDE) && roll2 < 170 ? NEMESIS_TIDE : BossAI_Spread(4);
 #undef GUARD_READY
 }
 
