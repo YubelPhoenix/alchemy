@@ -10,7 +10,7 @@
 
 **In development · No public patch yet**
 
-[Release info](#download) · [FAQ](#faq) · [Roadmap](#roadmap)
+[Boss Arena test build](#boss-arena--test-build) · [Release info](#download) · [Roadmap](#roadmap) · [FAQ](#faq)
 
 **[▶ Teaser · 0:26](https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4)** · [Gameplay · 6:19](#extended-gameplay) · [Screenshots](#screenshots-and-animations)
 
@@ -240,7 +240,7 @@ Watch the surface of the pool while Isaac stands still. This loop comes from an 
 
 ## Roadmap
 
-*December 25, 2026 · [Known issues](docs/known-problems.md) · [Release checklist](docs/ashfall-release-readiness.md)*
+*December 26, 2026 · [Known issues](docs/known-problems.md) · [Release checklist](docs/ashfall-release-readiness.md)*
 
 ### In the development build
 
@@ -250,7 +250,7 @@ Watch the surface of the pool while Isaac stands still. This loop comes from an 
 
 ### Being tested
 
-New builds are paused for a review of towns and dungeons. The team is checking how dialogue changes with story progress, whether scenes trigger from each approach and which music plays when you walk through a door.
+Towns and dungeons are being reviewed one by one, and the bosses are being balanced in the [Boss Arena](#boss-arena--test-build). Later bosses are now tougher, and a boss met late in the game keeps up with a stronger party.
 
 ### Still ahead
 
@@ -317,7 +317,7 @@ A green check means the automated workflow passed. A full playthrough and checks
 
 ## Report a problem
 
-If the **Issues** tab is available, select **New issue** and choose the gameplay or presentation form. Otherwise, save these details until reporting opens.
+Public bug reports open with the first release. If you find something before then, please note these details:
 
 ```text
 Build version or commit:
@@ -335,11 +335,10 @@ Keep spoilers out of the title. Screenshots can help. Never attach a ROM or save
 
 ## Development resources
 
-- [December 25, 2026 build (ET) · Passed · 17236ed0](https://github.com/YubelPhoenix/alchemy/actions/runs/51868575245)
 - [Official build workflow](.github/workflows/build-ashfall.yml)
 - [Development builds and workflow results](https://github.com/YubelPhoenix/alchemy/actions)
 - [Technical status](STATUS.md)
-- [Development archive by round and pass](docs/archive/README.md)
+- [Development archive](docs/archive/README.md)
 - [Known problems and audit findings](docs/known-problems.md)
 - [First-release readiness checklist](docs/ashfall-release-readiness.md)
 - [Build instructions](INSTALL.md)
