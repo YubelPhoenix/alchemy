@@ -242,6 +242,14 @@ select_again:
   useItem = (*itemActionMask >> selection) & 1;
   useItem &= itemsAllowed;
   abilityId = enemy->abilities[selection];
+  if (unit->id == ENEMY_MENARDI && !gBattleWork->isLink &&
+      gBattleWork->formation == FORMATION_VENUS_PAIR) {
+    static const u16 venusMoves[8] = {512, 53, ABILITY_ATTACK, 127, 50, 2, 232, 49};
+    abilityId = failedChoices ? ABILITY_ATTACK : venusMoves[selection & 7];
+  }
+  // The guards now fill all eight slots. A refused action still retries plain Attack.
+  if (failedChoices && IS_GUARD_ID(unit->id))
+    abilityId = ABILITY_ATTACK;
   // Jezera stops holding back below 35 percent: Demon Night for the wings.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA && abilityId == 443 &&
       unit->hp * 100 < unit->hpMax * 35 && unit->pp >= 12)
@@ -358,10 +366,17 @@ select_again:
       case COMMAND_DEFEND:
       case COMMAND_TOTAL_DEFENSE:
         // A guard kept here is already committed and is not re-picked on
-        // dispatch. Consume that slot once, or the Survey Golem never
-        // progresses beyond the guard in its authored cycle.
-        if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM &&
-            *actionStrategy == ACTION_STRATEGY_IN_ORDER)
+        // dispatch. Advance the ordered cycle exactly once so Stand Ready
+        // can lead into Last Light and other guards cannot repeat forever.
+        if (strategyKind == ACTION_STRATEGY_IN_ORDER &&
+            (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM ||
+             unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_KALAY ||
+             unit->id == ENEMY_ID_FIRST + ENEMY_ROW_NYTHERA_SENTINEL ||
+             unit->id == ENEMY_ID_FIRST + ENEMY_ROW_GAOL_CAPTAIN ||
+             unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SWORDSWOMAN ||
+             unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH ||
+             (unit->id == ENEMY_MENARDI && !gBattleWork->isLink &&
+              gBattleWork->formation == FORMATION_VENUS_PAIR)))
           selectionMemory->selection = selection + 1;
         break;
       default:

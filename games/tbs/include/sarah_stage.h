@@ -62,8 +62,8 @@ static const struct SarahStage gSarahStages[4] = {
     // near level 33. Three actions a round; about ten rounds.
     {34, 3, 7000, 500, 180, 200, 40, 1500, 900,
      {ABILITY_PIERCING_THRUST, ABILITY_SWEEPING_ARC, ABILITY_HAFT_STRIKE,
-      ABILITY_DISARM, ABILITY_VAULTING_STRIKE, ABILITY_SWEEPING_ARC,
-      ABILITY_PIERCING_THRUST, ABILITY_VAULTING_STRIKE},
+      ABILITY_DISARM, ABILITY_VAULTING_STRIKE, 507,
+      484, 452},
      3},
 };
 #endif

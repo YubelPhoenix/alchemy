@@ -636,7 +636,20 @@ s32 BattleFormation_BuildEnemyList(s32 recordId) {
         BattleEnemy_LetterFirstOfKind(enemyKinds[memberOrEnemyIndex]);
       BattleUnit_SetFar(memberOrEnemyIndex + FIRST_ENEMY_UNIT,
                         enemyKinds[memberOrEnemyIndex], suffixCode & 0x7fff);
-      Unit_GetFar(memberOrEnemyIndex + FIRST_ENEMY_UNIT);
+      // Row 118 also serves the opening duel. Only adjust the live Venus unit.
+      if (recordId == FORMATION_VENUS_PAIR && !battle->isLink &&
+          enemyKinds[memberOrEnemyIndex] == ENEMY_MENARDI) {
+        s32 unitId = memberOrEnemyIndex + FIRST_ENEMY_UNIT;
+        struct Unit *unit = Unit_GetFar(unitId);
+        unit->level = 38;
+        unit->baseHp = unit->hpMax = unit->hp = 2600;
+        unit->basePp = unit->ppMax = unit->pp = 230;
+        unit->baseAttack = 365;
+        unit->baseDefense = 130;
+        unit->baseAgility = 172;
+        unit->baseLuck = 45;
+        Unit_CalculateFar(unitId);
+      }
       if (levelAdjustment != 0)
         BattleEnemy_AdjustLevel(memberOrEnemyIndex + FIRST_ENEMY_UNIT,
                                 levelAdjustment);

@@ -3316,13 +3316,13 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
         // Four paired beats: weaken the strongest attacker and spread Delusion, strike and
-        // Avalanche, Death Plunge and Dark Blessing, strike and Dark Blessing.
+        // Avalanche, Death Plunge and Dark Blessing, Cyclone Slash and Break.
         // A refused scheduled move becomes an ordinary strike; the next
         // scheduled move is retained. Direct attacks prefer Isaac; area
         // attacks keep the stock aim.
         // Keep the campaign list separate from the protected superboss.
         .abilities = {ABILITY_HEARTRENDER, 429, ABILITY_ATTACK, 166,
-                      176, 429, ABILITY_ATTACK, 429},
+                      176, 429, 232, 127},
         .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 1800,
         .item = ITEM_ELIXIR,
@@ -3344,10 +3344,11 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
         // Alternating pressure and restraint: open with Hail Prism and Bind,
-        // then Freeze Prism and Attack, Ice Blessing and Psy Drain, and
-        // Hail Prism and Attack. Denial seeks Mia when eligible; no
+        // then Freeze Prism and Ply, Ice Blessing and Psy Drain, and
+        // Break and Attack. Denial seeks Mia when eligible; no
         // Annihilation or new abilities. Native retries remain in charge.
-        .abilities = {31, 121, 32, ABILITY_ATTACK, 427, 126, 31, ABILITY_ATTACK},
+        .abilities = {31, 121, 32, 93,
+                      427, 126, 127, ABILITY_ATTACK},
         .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 2200,
         .item = ITEM_MURAMASA,
@@ -3665,7 +3666,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 0,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {0xe8, ABILITY_ATTACK, 0x1d7, ABILITY_ATTACK, 0xd2, 0x1c8, ABILITY_ATTACK, 0xe8},
+        .abilities = {0xe8, 507, 0x1d7, 225,
+                      0xd2, 0x1c8, ABILITY_ATTACK, 468},
         .coins = 360,
         .experience = 400,
     },
@@ -3684,7 +3686,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 19,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {30, ABILITY_ATTACK, 121, ABILITY_ATTACK, 28, ABILITY_PSY_DRAIN, 30, ABILITY_ATTACK},
+        .abilities = {30, ABILITY_ATTACK, 121, ABILITY_ATTACK,
+                      28, ABILITY_PSY_DRAIN, 110, ABILITY_ATTACK},
         .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 320,
         .experience = 330,
@@ -3703,8 +3706,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 45,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_HEARTRENDER, ABILITY_ATTACK, 166, ABILITY_ATTACK,
-                      429, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_HEARTRENDER, ABILITY_ATTACK, 166, 232,
+                      429, ABILITY_ATTACK, 471, ABILITY_ATTACK},
         .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 440,
         .experience = 520,
@@ -3725,7 +3728,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 24,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_ATTACK, 424, 490, 35, ABILITY_ATTACK, ABILITY_ATTACK, 490, 35},
+        .abilities = {ABILITY_ATTACK, 424, 490, 35,
+                      457, 482, 490, 35},
         .coins = 900,
         .experience = 350,
     },
@@ -3748,7 +3752,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
                       ABILITY_EARTHQUAKE, ABILITY_GAIA, ABILITY_QUAKE, ABILITY_EARTHQUAKE},
     },
     // Row 191: Royal Sentinel, optional Sepulcher trial. Provisional balance.
-    // Guard + attack, quake + attack, Break + Rockfall, attack + quake.
+    // Tomb Gate and Decree stay in slots 2 and 4. Retry with slot 1.
     {
         .name = "              ",
         .level = 32,
@@ -3762,7 +3766,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 23,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {106, ABILITY_ATTACK, ABILITY_SENTINEL_TOMB_GATE, ABILITY_ATTACK, ABILITY_SENTINEL_DECREE, ABILITY_SENTINEL_TOMB_GATE, ABILITY_ATTACK, 127},
+        .abilities = {106, ABILITY_ATTACK, ABILITY_SENTINEL_TOMB_GATE, 453,
+                      ABILITY_SENTINEL_DECREE, 473, ABILITY_ATTACK, 127},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN, ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 1800,
         .experience = 1200,
@@ -3784,7 +3789,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 33,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_ATTACK, 443, 233, ABILITY_ATTACK, 443, ABILITY_ATTACK, ABILITY_ATTACK, 233},
+        .abilities = {ABILITY_ATTACK, 443, 233, 461,
+                      126, 505, 469, 127},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN, ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 1000,
         .item = ITEM_WATER_OF_LIFE,
@@ -3806,7 +3812,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 25,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_ATTACK, ABILITY_QUAKE, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_QUAKE, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_ATTACK, ABILITY_QUAKE, 502, ABILITY_ATTACK,
+                      450, ABILITY_QUAKE, 500, 453},
         .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 95,
         .itemChance = 0,
@@ -3827,7 +3834,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 2,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_ATTACK, ABILITY_DISARM, ABILITY_ATTACK, ABILITY_SWEEPING_ARC, ABILITY_ATTACK, 452, ABILITY_ATTACK, 507},
+        .abilities = {ABILITY_ATTACK, ABILITY_DISARM, 528, ABILITY_SWEEPING_ARC,
+                      ABILITY_ATTACK, 452, 500, 507},
         .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 1200,
         .item = ITEM_PSY_CRYSTAL,
@@ -3927,8 +3935,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 380,
         .experience = 690,
     },
-    // Row 200: Veyra, a swordswoman of Nereth. Two moves a round, always in this
-    // order, so she can be read: she marks a guard, cuts, disarms, and saves her heaviest blow for last.
+    // Row 200: Veyra, a swordswoman of Nereth. Two moves a round. Stand Ready
+    // warns of Last Light. Below half HP she uses Swift Strike in place of Counterstrike.
     {
         .name = "              ",
         .level = 30,
@@ -3942,7 +3950,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 2,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_VEYRA_MOON_CUT, ABILITY_VEYRA_SILENCE, ABILITY_VEYRA_CRESCENT, ABILITY_VEYRA_MOON_CUT, ABILITY_ATTACK, 507, ABILITY_VEYRA_LAST_LIGHT, ABILITY_VEYRA_MOON_CUT},
+        .abilities = {ABILITY_VEYRA_MOON_CUT, ABILITY_VEYRA_SILENCE, ABILITY_VEYRA_CRESCENT, 484,
+                      452, 507, ABILITY_VEYRA_LAST_LIGHT, 471},
         .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2000,
         .experience = 2200,
@@ -4047,7 +4056,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_CORVUS_KIND_LETTER, ABILITY_CORVUS_TAKE_A_NAME, ABILITY_CORVUS_ONE_GOES, ABILITY_CORVUS_SALT_AND_SEA, ABILITY_CORVUS_TAKE_A_NAME, ABILITY_CORVUS_ONE_GOES, ABILITY_ATTACK, ABILITY_CORVUS_SALT_AND_SEA},
+        .abilities = {ABILITY_CORVUS_KIND_LETTER, ABILITY_CORVUS_TAKE_A_NAME, ABILITY_CORVUS_ONE_GOES, ABILITY_CORVUS_SALT_AND_SEA,
+                      500, 232, ABILITY_ATTACK, ABILITY_CORVUS_SALT_AND_SEA},
         .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 1800,
         .experience = 1900,
@@ -4069,7 +4079,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 380,
         .experience = 480,
     },
-    // Row 208: Maelis, always in this order: she shuts the gates before anything else.
+    // Row 208: Maelis. She shuts the gates before anything else.
     {
         .name = "              ",
         .level = 32,
@@ -4082,12 +4092,13 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_MAELIS_SHUT_THE_GATES, ABILITY_ATTACK, ABILITY_MAELIS_SEALED_ORDER, ABILITY_MAELIS_QUIET_KNIFE, ABILITY_ATTACK, ABILITY_MAELIS_WINTER_TAX, ABILITY_MAELIS_QUIET_KNIFE, ABILITY_ATTACK},
+        .abilities = {ABILITY_MAELIS_SHUT_THE_GATES, 452, ABILITY_MAELIS_SEALED_ORDER, ABILITY_MAELIS_QUIET_KNIFE,
+                      487, ABILITY_MAELIS_WINTER_TAX, 471, 499},
         .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2400,
         .experience = 2600,
     },
-    // Row 209: Vaelen, always in this order: she leaves one unprotected and strikes there next.
+    // Row 209: Vaelen. She leaves one unprotected and strikes there next.
     {
         .name = "              ",
         .level = 36,
@@ -4100,7 +4111,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_VAELEN_CROWN_OF_RAYS, ABILITY_ATTACK, ABILITY_VAELEN_LEFT_BEHIND, ABILITY_VAELEN_NO_ROOM_FOR_YOU, ABILITY_ATTACK, ABILITY_VAELEN_MY_CHOSEN_FEW, ABILITY_VAELEN_CROWN_OF_RAYS, ABILITY_VAELEN_NO_ROOM_FOR_YOU},
+        .abilities = {ABILITY_VAELEN_CROWN_OF_RAYS, 454, ABILITY_VAELEN_LEFT_BEHIND, ABILITY_VAELEN_NO_ROOM_FOR_YOU,
+                      232, ABILITY_VAELEN_MY_CHOSEN_FEW, 429, 511},
         .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 4000,
         .experience = 5200,
@@ -4118,7 +4130,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_SALTMAW_BEAR_DOWN, ABILITY_ATTACK, ABILITY_SALTMAW_BRINE_BREATH, ABILITY_ATTACK, ABILITY_SALTMAW_SALT_OVER, ABILITY_SALTMAW_BRINE_BREATH, ABILITY_ATTACK, ABILITY_SALTMAW_BEAR_DOWN},
+        .abilities = {ABILITY_SALTMAW_BEAR_DOWN, 457, ABILITY_SALTMAW_BRINE_BREATH, 473,
+                      ABILITY_SALTMAW_SALT_OVER, ABILITY_SALTMAW_BRINE_BREATH, ABILITY_ATTACK, 450},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN, ABILITY_EFFECT_DEFENSE_DOWN_2},
         .coins = 1900,
         .experience = 2100,
@@ -4153,7 +4166,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_DRESK_BACK_TO_WORK, ABILITY_DRESK_OPEN_THE_SLUICE, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_DRESK_OPEN_THE_SLUICE, ABILITY_ATTACK, ABILITY_DRESK_BACK_TO_WORK, ABILITY_DRESK_OPEN_THE_SLUICE},
+        .abilities = {ABILITY_DRESK_BACK_TO_WORK, ABILITY_DRESK_OPEN_THE_SLUICE, 500, 453,
+                      ABILITY_DRESK_OPEN_THE_SLUICE, 473, 487, ABILITY_DRESK_OPEN_THE_SLUICE},
         .weakEffects = {ABILITY_EFFECT_DELUSION, ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2100,
         .experience = 2200,
@@ -4204,7 +4218,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 19,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .abilities = {ABILITY_MOTH_LAMP_DIVE, ABILITY_MOTH_WING_DUST, ABILITY_MOTH_LIGHTS_OUT, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_MOTH_LAMP_DIVE, ABILITY_MOTH_WING_DUST, ABILITY_MOTH_LIGHTS_OUT, ABILITY_ATTACK,
+                      442, 461, 451, ABILITY_ATTACK},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2600,
         .experience = 2700,
@@ -4238,7 +4253,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .abilities = {ABILITY_ACHLYS_CLOSE_RANKS, ABILITY_ACHLYS_TREASON, ABILITY_ACHLYS_CULL, ABILITY_ACHLYS_ON_YOUR_FEET, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_ACHLYS_CLOSE_RANKS, ABILITY_ACHLYS_TREASON, ABILITY_ACHLYS_CULL, ABILITY_ACHLYS_ON_YOUR_FEET,
+                      452, 500, 232, 484},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2200,
         .experience = 2600,
@@ -4255,7 +4271,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .abilities = {ABILITY_LETHE_TWIN_CUT, ABILITY_LETHE_RED_WHEEL, ABILITY_LETHE_HAMSTRING, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_LETHE_TWIN_CUT, ABILITY_LETHE_RED_WHEEL, ABILITY_LETHE_HAMSTRING, 505,
+                      452, 461, 471, 232},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2200,
         .experience = 2600,
@@ -4272,7 +4289,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 28,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .abilities = {ABILITY_NEMESIS_BLACK_OATH, ABILITY_NEMESIS_BLOOD_PRICE, ABILITY_NEMESIS_DARK_TIDE, ABILITY_NEMESIS_LAST_RITES, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_NEMESIS_BLACK_OATH, ABILITY_NEMESIS_BLOOD_PRICE, ABILITY_NEMESIS_DARK_TIDE, ABILITY_NEMESIS_LAST_RITES,
+                      453, 469, 473, 511},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 2200,
         .experience = 2600,

@@ -85,6 +85,7 @@
 /* R659: Jezera's optional duel at Nythera, after her reveal. */
 #define ENEMY_ROW_JEZERA 192
 #define FORMATION_JEZERA 430
+#define FORMATION_VENUS_PAIR 346
 #define SPRITE_JEZERA_BATTLE 518
 #define ENEMY_ROW_NYTHERA_SENTINEL 193
 /* R664: Captain Rusk, who runs Blackmere's depot, before the Gaol's archive.

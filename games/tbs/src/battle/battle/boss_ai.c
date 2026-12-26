@@ -1204,6 +1204,9 @@ static s32 BossAI_MothChooseSlot(struct Unit *unit, s32 firstPick) {
   roll = Battle_RandomFar() & 0xff;
   if ((memory & MOTH_LIT_BITS) && !(memory & MOTH_DIVED) && roll < 184)
     return MOTH_LAMP_DIVE;
+  // Preserve reactions to fire and buffs before adding late aerial attacks.
+  if (unit->hp * 2 < unit->hpMax && roll < 96)
+    return 4 + (roll >> 5);
   if (!(memory & MOTH_DUSTED) && roll < 224)
     return MOTH_WING_DUST;
   return MOTH_ATTACK;
@@ -1299,6 +1302,12 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
 
   if (!firstPick)
     return GUARD_ATTACK;
+  // Keep the signature cooldowns intact. The extra moves need no wait bits.
+  if (unit->hp * 2 < unit->hpMax && (roll2 & 7) < 3) {
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LETHE && roll2 < 64)
+      return 3; // Sidestep
+    return 4 + (roll & 3);
+  }
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_ACHLYS) {
     BossAI_GuardSide(&hurt, &plain, 1);
     if (GUARD_READY(ACHLYS_TREASON) && roll < 180)
@@ -1476,12 +1485,12 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
 /// BattleAI_ChooseAction at an enemy's turn; firstPick is 0 on a re-pick after
 /// a refused move.
 s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
-  // Suhalla Heart pursues Isaac personally. Later Dark Blessing slots
-  // become a normal strike if Isaac is alive and at or below one third HP.
+  // Suhalla Heart pursues Isaac personally. The later Dark Blessing
+  // becomes a normal strike if Isaac is alive and at or below one third HP.
   // Keep the opening debuff pair and all retry picks unchanged; never
   // pressure a downed or absent Isaac. No extra actions or new abilities.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN &&
-      firstPick && (slot == 5 || slot == 7)) {
+      firstPick && slot == 5) {
     s32 index;
     for (index = 0; gBattleWork->partyUnits[index] != BATTLE_UNIT_LIST_END;
          index++) {
@@ -1515,6 +1524,24 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_GuardChooseSlot(unit, firstPick);
   if (IS_KINGS_SOLDIER(unit))
     return BossAI_SoldierChooseSlot(unit);
+  if (firstPick && unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA &&
+      (slot == 4 || slot == 7)) {
+    struct BossPartyView view;
+    BossAI_ViewParty(&view);
+    if (slot == 7 && !view.buffed)
+      return 3; // Flying Attack when there is nothing to dispel.
+    if (slot == 4 && !view.pp)
+      return 0;
+  }
+  // Vary one beat late in each cycle. Leave Stand Ready -> Last Light intact.
+  if (firstPick && unit->hp * 2 < unit->hpMax) {
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VAELEN && slot == 1)
+      return 4; // lower resistance before the next volley
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && slot == 1)
+      return 4; // lower defense before issuing orders
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SWORDSWOMAN && slot == 3)
+      return 7; // Swift Strike
+  }
   return slot;
 }
 
