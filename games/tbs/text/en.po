@@ -60997,7 +60997,7 @@ msgstr "We've met before.\nWhat are you doing here?{end_wait}"
 
 msgctxt "MsgHeartScreamsMatthew"
 msgid "11197"
-msgstr "MATTHEW!!{end_wait}"
+msgstr "MATTHEW!!! "
 
 msgctxt "MsgEnemyVengefulWraith"
 msgid "11198"
