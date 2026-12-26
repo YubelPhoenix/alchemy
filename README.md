@@ -22,9 +22,9 @@
 
 ## Boss Arena — test build
 
-<div align="center"><img src="docs/boss-arena.png" alt="Isaac's party faces Vaelen in the arena held by Iris" width="640" /></div>
+<div align="center"><img src="docs/boss-arena.png" alt="Isaac's party faces Vaelen in the arena, watched over by Iris" width="640" /></div>
 
-A separate test build with every new boss in one place, fought in an arena held by Iris. Walk the hall, talk to whoever you want to fight, and choose your party's level. It is for trying the fights and balancing them; it is not a release of Ashfall. It gives away who some characters are.
+A separate test build with every new boss in one place, fought in an arena watched over by Iris. Walk the hall, talk to whoever you want to fight, and choose your party's level. It is for trying the fights and balancing them; it is not a release of Ashfall. It gives away who some characters are.
 
 [How to play, and who is in it](https://github.com/YubelPhoenix/alchemy/blob/boss-arena/BOSS-ARENA.md)
 
