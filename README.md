@@ -261,7 +261,7 @@ New builds are paused for a review of towns and dungeons. The team is checking h
 ## Download
 
 > [!IMPORTANT]
-> No public patch is available yet. There are no plans for a separate demo.
+> Ashfall itself has no public patch yet. The [Boss Arena](#boss-arena--test-build) is a separate test build.
 
 ### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
 
