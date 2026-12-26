@@ -45,7 +45,7 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         // Ash Jenna at Suhalla Gate: the same art as the super boss.
         .animation = 477,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     {
@@ -585,7 +585,7 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         // Wise Gryphon's class.
         .animation = 477,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     {
@@ -637,7 +637,7 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         // in games/tbs/src/graphics/monster/purple_beast.png).
         .animation = 484,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     {
@@ -657,7 +657,7 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         // Ondra, who has Mia's own battle sprite (BATTLE_CHARACTER(MIA)).
         .animation = 487,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     {
@@ -827,7 +827,7 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         // She leaps up and comes down on her target (the hop is 27 pixels at
         // its top, landing as her 18-frame POSE_LEAP ends).
         .attackHop = 6,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     {
@@ -922,7 +922,7 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         // Enemy id 160: Umbral Rift "???" (row 152), her own art.
         .animation = 489,
         .attackAnim = 1,
-        .defeatSound = 0, // the human foes' fall (Saturos, Menardi), not a beast's cry
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     {
@@ -986,14 +986,14 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
     {
         .animation = 489,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 173: Umbral Rift Heart (row 165), her own art.
     {
         .animation = 484,
         .attackAnim = 1,
-        .defeatSound = 0, // the human foes' fall, not a beast's cry
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 174: the Vengeful Wraith (row 166), Dark Dawn's Karis in the
@@ -1001,14 +1001,14 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
     {
         .animation = 491,
         .attackAnim = 1,
-        .defeatSound = 0, // the human foes' fall, not a beast's cry
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 175 (row 167): independent Menardi Atropos battle art.
     {
         .animation = 492,
         .attackAnim = 1,
-        .defeatSound = 0,
+        .defeatSound = 4, // a woman's fall
         .heavyImpact = 1,
         .effectHeight = 58,
     },
@@ -1016,28 +1016,28 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
     {
         .animation = AJA_BATTLE_SPRITE,
         .attackAnim = 1,
-        .defeatSound = 0,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 177: campaign Heart, exact existing row 109 visual settings.
     {
         .animation = 484,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 178: exact original Kegare sprite settings (row 112).
     {
         .animation = 487,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 179: original solo-test sprite settings (id 172).
     {
         .animation = 489,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Pass 53: temporary Earth Golem native art, not approved final artwork.
@@ -1111,42 +1111,42 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
     {
         .animation = AJA_BATTLE_SPRITE,
         .attackAnim = 1,
-        .defeatSound = 0,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 192: Mogall Kegare, existing independent battle sprite.
     {
         .animation = 487,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 193: early Ash Jenna, unchanged approved sword art.
     {
         .animation = 477,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 194: Kalay Aja, the approved existing sword art.
     {
         .animation = AJA_BATTLE_SPRITE,
         .attackAnim = 1,
-        .defeatSound = 0,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 195: Altin Kegare, same approved battle artwork.
     {
         .animation = 487,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 196: Gondowan Heart, existing approved artwork.
     {
         .animation = 484,
         .attackAnim = 1,
-        .defeatSound = 1,
+        .defeatSound = 4, // a woman's fall
         .effectHeight = 42,
     },
     // Enemy id 197: the Cistern Beast, Toadonpa's artwork with its broken chains.
@@ -1283,14 +1283,14 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
     {
         .animation = 588,
         .attackAnim = 5,
-        .defeatSound = 4,
+        .defeatSound = 4, // a woman's fall
     },
     // Enemy id 217: Vaelen, who leaps (creatures/vaelen.py).
     {
         .animation = 589,
         .attackHop = 6,
         .attackAnim = 5,
-        .defeatSound = 4,
+        .defeatSound = 4, // a woman's fall
     },
     // Enemy id 218: Saltmaw. The Lost Age's sea beast, blind and under a crust of salt (creatures/brine.py).
     {
@@ -1348,21 +1348,21 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
     {
         .animation = 649,
         .attackAnim = 5,
-        .defeatSound = 4,
+        .defeatSound = 4, // a woman's fall
     },
     // Enemy id 226: Lethe, of Vaelen's guard (creatures/lethe.py, who leaps).
     {
         .animation = 650,
         .attackAnim = 5,
         .attackHop = 6,
-        .defeatSound = 4,
+        .defeatSound = 4, // a woman's fall
     },
     // Enemy id 227: Nemesis, of Vaelen's guard (creatures/nemesis.py).
     {
         .animation = 651,
         .attackAnim = 5,
         .heavyImpact = 1,
-        .defeatSound = 4,
+        .defeatSound = 4, // a woman's fall
     },
     // Enemy id 228: one of the king's soldiers (creatures/kings_soldier.py).
     {

@@ -1211,6 +1211,9 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
     // Instant death: "X goes down!" on the party, Drown's "X suffocates!"
     // or "X's spirit has been drained!" on an enemy.
     case ABILITY_EFFECT_INSTANT_DEATH:
+      /* No boss that learns goes down to a lucky blow (the author, 26 December 2026). */
+      if (target->side != BATTLE_SIDE_PARTY && IS_LEARNING_BOSS(target))
+        break;
       BattlePlayback_Push(PLAYBACK_DEFEAT, targetId);
       if (target->side == BATTLE_SIDE_PARTY)
         PUSH_MESSAGE(MsgKoDown);

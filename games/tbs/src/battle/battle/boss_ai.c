@@ -1480,6 +1480,22 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
 /// BattleAI_ChooseAction at an enemy's turn; firstPick is 0 on a re-pick after
 /// a refused move.
 s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
+  struct Unit *other;
+
+  /* ??? and Heart together act once a round each; whoever is left acts twice. */
+  if (unit->id == ENEMY_RIFT_MYSTERY_LEADER || unit->id == ENEMY_ID_FIRST + 165) {
+    other = BossAI_FindRow(unit->id == ENEMY_RIFT_MYSTERY_LEADER ? 165 : ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST);
+    if (other == 0 || other->hp <= 0)
+      unit->actionsPerRound = 2;
+    else if (unit->id == ENEMY_ID_FIRST + 165) {
+      /* She keeps her two greatest blows until she stands alone. */
+      slot = BossAI_HeartChooseSlot(unit, slot, firstPick);
+      return slot == HEART_OUTER_SPACE || slot == 2 ? HEART_DEATH_PLUNGE : slot;
+    }
+  }
+  /* Vaelen, the last enemy of Nereth: below half she stops being patient. */
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VAELEN && unit->hp * 2 <= unit->hpMax)
+    unit->actionsPerRound = 3;
   // Suhalla Heart pursues Isaac personally. Later Dark Blessing slots
   // become a normal strike if Isaac is alive and at or below one third HP.
   // Keep the opening debuff pair and all retry picks unchanged; never
