@@ -108,44 +108,82 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 ## Gameplay gallery
 
-*Archived gameplay, rounds 492–656. Select a screenshot to view it at full size. These scenes may have changed since capture.*
+[Nythera](#nythera) · [Towns](#towns) · [Dungeons](#dungeons) · [Battles](#battles) · [Water effects](#water-effects)
 
-<div align="center">
+*Archived development footage. Tap an image for the full-size view. Scenes may have changed since capture.*
 
-**Caer Vareth · The capital of Varethia**
-
-<a href="docs/round656-evidence/native-review.png"><img src="docs/round656-evidence/native-review.png" alt="Six views of Isaac exploring Caer Vareth, from the dragon fountain and white ramparts to the court and market stalls" width="724" /></a>
-
-</div>
-
-<div align="center">
-
-**Alderwatch · Village and inn**
-
-<a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /></a>
-<a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png" alt="Isaac at the inn counter in Alderwatch" width="360" /></a>
-
-**Varethia · Hollow Crown and the Sepulcher of Kings**
-
-<a href="docs/round596-evidence/candidate/HollowCrown-gate/inside.png"><img src="docs/round596-evidence/candidate/HollowCrown-gate/inside.png" alt="The dark stone entrance to Hollow Crown" width="360" /></a>
-<a href="docs/round596-evidence/candidate/Sepulcher-gate/inside.png"><img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /></a>
-
-**Battle atmosphere — dusk and night**
-
-<a href="docs/round509-evidence/native-screenshots.png"><img src="docs/round509-evidence/native-screenshots.png" alt="In-game battle and lighting development captures" width="720" /></a>
-
-</div>
+### Nythera
 
 <details>
-<summary><strong>Nythera in motion</strong> · Animated fog design preview</summary>
+<summary><strong>Inside the facility</strong> · December 19, 2026 · Minor spoilers</summary>
+
+Follow Isaac from the entry hall to the orb chamber and back to the village. The sequence includes a glimpse of the guardian battle.
 
 <p align="center">
-  <a href="docs/ashfall-nythera-fog-preview.gif"><img src="docs/ashfall-nythera-fog-preview.gif" alt="Mist drifting over the Moon Pool in Nythera" width="360" /></a>
+<a href="docs/nythera-facility-redesign-native.png"><img src="docs/nythera-facility-redesign-native.png" alt="Nine emulator captures showing the facility, the guardian and the return to Nythera" width="720" /></a>
 </p>
 
-This early animation shows the intended movement of the fog. The [world atlas](docs/world-atlas.md#nythera) also includes emulator captures from the village and facility.
+[Open the capture at full size](docs/nythera-facility-redesign-native.png) · [Find Nythera in the atlas](docs/world-atlas.md#nythera)
 
 </details>
+
+<details>
+<summary><strong>Mist over the Moon Pool</strong> · Animated design preview</summary>
+
+<p align="center">
+<a href="docs/ashfall-nythera-fog-preview.gif"><img src="docs/ashfall-nythera-fog-preview.gif" alt="Mist drifting over the Moon Pool in Nythera" width="360" /></a>
+</p>
+
+This early animation shows how the fog was designed to drift across the village.
+
+</details>
+
+### Towns
+
+**Caer Vareth** · From the dragon fountain to the royal court
+
+<p align="center">
+<a href="docs/round656-evidence/native-review.png"><img src="docs/round656-evidence/native-review.png" alt="Six views of Isaac exploring Caer Vareth, from the dragon fountain and white ramparts to the court and market stalls" width="724" /></a>
+</p>
+
+**Alderwatch** · The village and its inn
+
+<p align="center">
+<a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/hall-back.png" alt="Alderwatch village" width="360" /></a>
+<a href="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png"><img src="docs/round492-evidence/native/alderwatch-doors-roundtrip/inn-inside.png" alt="Isaac at the inn counter in Alderwatch" width="360" /></a>
+</p>
+
+### Dungeons
+
+**Varethia** · Hollow Crown and the Sepulcher of Kings
+
+<p align="center">
+<a href="docs/round596-evidence/candidate/HollowCrown-gate/inside.png"><img src="docs/round596-evidence/candidate/HollowCrown-gate/inside.png" alt="The dark stone entrance to Hollow Crown" width="360" /></a>
+<a href="docs/round596-evidence/candidate/Sepulcher-gate/inside.png"><img src="docs/round596-evidence/candidate/Sepulcher-gate/inside.png" alt="Entrance to the Sepulcher of Kings" width="360" /></a>
+</p>
+
+### Battles
+
+**Dusk and night** · How the light changes on the battlefield
+
+<p align="center">
+<a href="docs/round509-evidence/native-screenshots.png"><img src="docs/round509-evidence/native-screenshots.png" alt="In-game battle and lighting development captures" width="720" /></a>
+</p>
+
+### Water effects
+
+<details>
+<summary><strong>Fountain ripples</strong> · Animated gameplay capture</summary>
+
+<p align="center">
+<a href="docs/round439-evidence/R439-native-ripple.gif"><img src="docs/round439-evidence/R439-native-ripple.gif" alt="Isaac standing beside a fountain as ripples cross the water" width="480" /></a>
+</p>
+
+Watch the surface of the pool while Isaac stands still. This loop comes from an earlier in-game test.
+
+</details>
+
+[Back to the gallery](#gameplay-gallery) · [World atlas](docs/world-atlas.md)
 
 ## Roadmap
 
