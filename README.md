@@ -108,9 +108,15 @@ Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expa
 
 ## Gameplay gallery
 
+**[▶ Watch Journey Below Gaia Falls on Reddit](https://www.reddit.com/r/GoldenSun/comments/1yt3c9g/journey_to_the_land_below_gaia_falls_and_dark/)** · 6:19 · EagleZeroOne
+
+*Post-game spoilers and Dark Dawn references.* Follow Isaac and his friends below Gaia Falls and see how their journey into [Nereth](docs/world-atlas.md#nereth) begins.
+
+### Screenshots and animations
+
 [Nythera](#nythera) · [Towns](#towns) · [Dungeons](#dungeons) · [Battles](#battles) · [Water effects](#water-effects) · [What’s changed](#since-these-captures)
 
-*These gameplay captures were added December 16–19, 2026. Tap any image to open the original and zoom in.*
+*The screenshots and gameplay loop below were added December 16–19, 2026. Tap any image to open the original and zoom in.*
 
 ### Nythera
 
