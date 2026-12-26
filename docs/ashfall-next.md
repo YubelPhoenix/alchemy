@@ -30,3 +30,10 @@ Its long lists are a reference, not a second schedule.
 - Last four, fixed in 0a8fb2cf by its title, to be proved: a neighbouring square's event passing for the right one; a door to the wrong place passing; scripted walking taken for control given back; a talk frozen in both runs passing.
 - Not looked at yet: 622 collision differences on record, and warnings waived with no reason written down.
 - Then run the whole audit again with the mended tools: what passed before may have passed wrongly.
+
+**From the author's play of the boss arena, 26 December 2026 (to do):**
+- Nemesis has a man's battle sounds. All of Vaelen's guard are women: check Achlys, Lethe and Nemesis, then every other woman among the bosses, when hit, when striking and when falling.
+- Weyard's bosses still need eight moves each at their own levels in the campaign; the arena has them already (Nereth's are done).
+- Ossuary Guards and Dune Sentinel fall in one round to a blow that kills outright.
+- ??? and Heart together still beat a level 45 party in five rounds.
+- "Woman in Ash" or "Ash Jenna" in the campaign's battles: the author to say.
