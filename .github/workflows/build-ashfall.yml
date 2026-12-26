@@ -325,52 +325,22 @@ jobs:
       - name: Check no resource lost word alignment
         run: python3 tools/ci/check_resource_alignment.py "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba" out/tbs-en/tbs-en.gba
 
-      - name: Create an IPS patch (not a redistributable ROM)
+      - name: Create a BPS patch (not a redistributable ROM)
         run: |
-          python3 - "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba" "out/tbs-en/tbs-en.gba" "$RUNNER_TEMP/Golden-Sun-Ashfall.ips" <<'PY'
-          import sys
-          from pathlib import Path
-
-          original = Path(sys.argv[1]).read_bytes()
-          modified = Path(sys.argv[2]).read_bytes()
-          output = Path(sys.argv[3])
-
-          # The hack's ROM may be longer than the original (more room for the new
-          # title music): treat the original as zero-padded, and let the patch
-          # grow the file.
-          if len(modified) < len(original):
-              raise SystemExit(f"modified ROM is shorter: {len(original)} vs {len(modified)}")
-          original = original + bytes(len(modified) - len(original))
-
-          patch = bytearray(b"PATCH")
-          i = 0
-          changes = 0
-          while i < len(original):
-              if original[i] == modified[i]:
-                  i += 1
-                  continue
-              start = i
-              # An offset of 0x454F46 spells "EOF" and ends every IPS reader:
-              # begin that record one byte earlier instead.
-              data = bytearray()
-              if start == 0x454F46:
-                  start -= 1
-                  data.append(modified[start])
-              while i < len(original) and original[i] != modified[i] and len(data) < 65535:
-                  data.append(modified[i])
-                  i += 1
-              if start > 0xFFFFFF:
-                  raise SystemExit("IPS offset limit exceeded")
-              patch.extend(start.to_bytes(3, "big"))
-              patch.extend(len(data).to_bytes(2, "big"))
-              patch.extend(data)
-              changes += len(data)
-          patch.extend(b"EOF")
-          output.write_bytes(patch)
-          if changes == 0:
-              raise SystemExit("No differences found; refusing to create an empty patch")
-          print(f"Created {output.name}: {changes} changed bytes across {len(patch)} patch bytes")
-          PY
+          # BPS copies what moved out of the player's own ROM, so the patch holds
+          # little of the original game; an IPS held nearly all of it. It also
+          # refuses the wrong ROM. Flips makes it, at a pinned commit.
+          git init -q "$RUNNER_TEMP/flips"
+          git -C "$RUNNER_TEMP/flips" fetch -q --depth 1 https://github.com/Alcaro/Flips.git ff216a75df0987047a67d7923567dc4482ce07ac
+          git -C "$RUNNER_TEMP/flips" checkout -q FETCH_HEAD
+          (cd "$RUNNER_TEMP/flips" && g++ -O2 -DFLIPS_CLI *.cpp divsufsort.c -fpermissive -w -o flips-cli)
+          BASE="$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba"
+          PATCH="$RUNNER_TEMP/Golden-Sun-Ashfall.bps"
+          "$RUNNER_TEMP/flips/flips-cli" --create --bps-delta "$BASE" out/tbs-en/tbs-en.gba "$PATCH"
+          "$RUNNER_TEMP/flips/flips-cli" --apply "$PATCH" "$BASE" "$RUNNER_TEMP/patched.gba"
+          cmp "$RUNNER_TEMP/patched.gba" out/tbs-en/tbs-en.gba
+          rm -f "$RUNNER_TEMP/patched.gba"
+          ls -l "$PATCH"
 
       - name: Record source version of this patch
         run: |
@@ -387,15 +357,13 @@ jobs:
         with:
           name: Golden-Sun-Ashfall-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/Golden-Sun-Ashfall.ips
+            ${{ runner.temp }}/Golden-Sun-Ashfall.bps
             ${{ runner.temp }}/ashfall-build.txt
-            ${{ runner.temp }}/ashfall-live-dialogue.json
-            ${{ runner.temp }}/ashfall-campaign-inventory.json
           if-no-files-found: error
           retention-days: 14
 
   prune-old-build-artifacts:
-    # Run only after a successful, newly published IPS. Isolate the
+    # Run only after a successful, newly published patch. Isolate the
     # elevated actions:write permission from the compile/publish job.
     needs: build-and-patch
     runs-on: ubuntu-24.04
