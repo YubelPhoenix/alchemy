@@ -20,4 +20,4 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Run checker regression tests without a ROM
         working-directory: tools/ashfall_devkit/watch
-        run: python3 -m unittest -v test_sweep
+        run: python3 -m unittest -v test_sweep test_watch_checks

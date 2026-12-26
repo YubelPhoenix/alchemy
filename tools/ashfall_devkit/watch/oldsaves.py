@@ -4,6 +4,38 @@
 import os, struct, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); import play
+def controlled(g):
+    """Require input-correlated motion by the same visible party leader."""
+    directions = [('LEFT', -1, 0), ('RIGHT', 1, 0), ('UP', 0, -1), ('DOWN', 0, 1)]
+    hits = set()
+    identity = None
+    for _ in range(30):
+        for key, dx, dz in directions:
+            if not g.field() or g.busy() or g.windows():
+                break
+            lead = next((q for q in g.people() if q.seen and 0 <= q.id < 8), None)
+            if lead is None:
+                break
+            here = (g.scene(), lead.id)
+            if identity != here:
+                hits.clear()
+                identity = here
+            g.hold([key], 24)
+            g.advance(.2)
+            if not g.field() or g.busy() or g.windows() or g.scene() != here[0]:
+                break
+            after = g.person(lead.id)
+            if after and after.seen and (after.x-lead.x)*dx + (after.z-lead.z)*dz > 1:
+                hits.add(key)
+                if len(hits) >= 2:
+                    return True
+        if g.busy() or g.windows():
+            g.press('A', .5)
+        else:
+            g.advance(.5)
+    return False
+
+
 def opens(sav):
     g = play.Game.__new__(play.Game); g.tmp = tempfile.TemporaryDirectory(); play.HeadlessSession.__init__(g, play.ROM, Path(g.tmp.name)/'run', sav); g.start()
     try:
@@ -14,19 +46,14 @@ def opens(sav):
         g.advance(4); where = g.scene()
         if where in ('Title', 'FileScreen'): return False, 'it stays on the title'
         if not g.field(): return False, f'{where}: nothing is loaded'
-        lead = lambda: next((q for q in g.people() if q.seen), None); a = lead(); at = {(round(a.x), round(a.z))} if a else set()
-        if not a: return False, f'{where}: nobody is there'
-        for wait in range(30):                                          # a save may open on a scene that has to play out first
-            for k in ('LEFT', 'RIGHT', 'UP', 'DOWN'):
-                g.hold([k], 24); g.advance(.2); p = lead() or a
-                if not g.busy(): at.add((round(p.x), round(p.z)))
-            if len(at) > 2: break
-            [g.press('A', .5) for _ in range(6)]
-        return (len(at) > 2, f'{where}, '+('and he walks' if len(at) > 2 else 'but he cannot move'))
+        moved = controlled(g)
+        return moved, f'{where}, ' + ('party control verified' if moved else 'party control unconfirmed')
     finally: g.stop()
 def main(a):
     saves = [Path(p) for p in a] or sorted(Path(os.environ.get('ASHFALL_SAVES', '/nowhere')).glob('*.sav')); bad = 0
     for p in saves: ok, why = opens(p); bad |= not ok; print('ok     ' if ok else 'LOOK AT', p.name, '-', why)
-    if not saves: print('no saves were given')
+    if not saves:
+        print('no saves were given')
+        return 1
     return bad
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

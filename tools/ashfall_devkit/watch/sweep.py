@@ -124,6 +124,8 @@ def interact(g, scene, out, limit, budget, t0, tried):
             if r is False: found.append((name, 'cannot be reached though the ground says so'))
             if r == 'gone':
                 found.append(('incomplete', f'{name}: NPC disappeared before conversation'))
+            elif r is not True and r is not False and r != 'silent':
+                found.append(('incomplete', f'{name}: {r}'))
             if r == 'silent': found.append((name, 'he is spoken to and says nothing'))
             if t[0] == 'step' and r is True and g.scene() == scene: g.through.add((scene, t[1]))
             if g.scene() != scene or not g.field(): g.load_state()

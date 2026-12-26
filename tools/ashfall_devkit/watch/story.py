@@ -40,7 +40,12 @@ class Story(Game):
         calm = 0; t = 0; menu = 0; sign = 0
         while t < limit:
             up = s.windows(); menu = 0 if not up else menu+1 if up >= 5 or menu > 2 else 0          # a talk never has more than three windows
-            if 0 < up < 4: s.spoke = True
+            # Menus and area titles also open windows. Only a message from
+            # the requested actor proves that a conversation happened.
+            if s.box():
+                s.message_seen = True
+                if s.speaker() == getattr(s, 'talk_target', None):
+                    s.spoke = True
             if not s.free():
                 calm = 0
                 if s.field() and menu > 2: s.hold(['B'], 4); s.advance(.3)          # a menu he opened by mistake
@@ -131,6 +136,7 @@ class Story(Game):
             c = want[0]; way = []
             while c is not None: way.append(c); c = prev[c]
             for c in way[::-1][1:]:
+                s.walk_target = c
                 r = s.step_to(c)
                 if r == 'event': return 'event'
                 if r is False: bad.add(c); break
@@ -162,32 +168,110 @@ class Story(Game):
             if c: out.append(('talk', p.id, c))
         return out
     def do(s, t):
+        """True requires an observed outcome. False means blocked.
+        Strings describe attempts that could not confirm the target.
+        """
         kind, n, cells = t
+        scene = s.scene()
+        s.spoke = s.message_seen = False
+        s.talk_target = None
         if kind == 'talk':
-            s.spoke = False
-            for go in range(4):                                     # people wander: go after him
+            for _ in range(4):
                 p = s.person(n)
-                if not p or not p.seen: s.settle(); return 'gone'
-                x, z = p.cell; m = s.ground(); prev = s.paths(m, s.me().cell, s.blocked()); near = [(x+a, z+b) for a, b in ((0, 1), (1, 0), (-1, 0), (0, -1)) if (x+a, z+b) in prev] or [c for c in cells if c in prev]
+                if not p or not p.seen:
+                    s.settle()
+                    return 'gone'
+                x, z = p.cell
+                prev = s.paths(s.ground(), s.me().cell, s.blocked())
+                near = [(x+a, z+b) for a, b in ((0, 1), (1, 0), (-1, 0), (0, -1))
+                        if (x+a, z+b) in prev] or [c for c in cells if c in prev]
                 r = s.walk(near) if near else False
-                if r == 'event': s.settle(); return True
-                if r is False: s.settle(); return r
-                p = s.person(n) or p; q = s.me(); dx, dz = p.x-q.x, p.z-q.z; s.hold([('RIGHT' if dx > 0 else 'LEFT') if abs(dx) > abs(dz) else ('DOWN' if dz > 0 else 'UP')], 3); s.hold(['A'], 5); s.advance(.35); s.settle()
-                if s.spoke: return True
+                if r is not True:
+                    s.settle()
+                    return r
+                p = s.person(n)
+                if not p or not p.seen:
+                    return 'gone'
+                q = s.me()
+                dx, dz = p.x-q.x, p.z-q.z
+                way = ('RIGHT' if dx > 0 else 'LEFT') if abs(dx) > abs(dz) else ('DOWN' if dz > 0 else 'UP')
+                s.hold([way], 3)
+                if s.busy() or s.scene() != scene:
+                    s.settle()
+                    return 'event'
+                s.talk_target = n
+                try:
+                    s.hold(['A'], 5)
+                    s.advance(.35)
+                    s.settle()
+                finally:
+                    s.talk_target = None
+                if s.spoke:
+                    return True
+                if s.message_seen or s.scene() != scene:
+                    return 'other speaker or event'
             return 'silent'
-        elif kind == 'look':
+
+        if kind == 'look':
             r = s.walk(cells)
-            if r is not True: s.settle(); return r
-            x, z = s.me().cell; m = s.ground(); way = next((w for w, a, b in (('UP', 0, -1), ('LEFT', -1, 0), ('RIGHT', 1, 0), ('DOWN', 0, 1)) if m.in_bounds(x+a, z+b) and m.cell(x+a, z+b)['behavior'] == n), 'UP'); s.hold([way], 8); s.press('A', .3)
-        else:
-            face = next((k >> 12 & 15 for k, sub, v in s.triggers() if sub == n and k & 0x400), None); r = s.walk(cells); sc = s.scene()
-            if r is True:
-                ways = [{0: 'RIGHT', 4: 'DOWN', 8: 'LEFT', 12: 'UP'}[(face+2)//4*4 % 16]] if face is not None else ['UP', 'DOWN', 'LEFT', 'RIGHT']
-                for w in ways:
-                    for _ in range(6):
-                        if s.busy() or s.scene() != sc or not s.field(): break
-                        s.hold([w], 6)
-        s.settle(); return True
+            if r is not True:
+                s.settle()
+                return r
+            x, z = s.me().cell
+            m = s.ground()
+            way = next((w for w, a, b in (('UP', 0, -1), ('LEFT', -1, 0),
+                                         ('RIGHT', 1, 0), ('DOWN', 0, 1))
+                        if m.in_bounds(x+a, z+b) and m.cell(x+a, z+b)['behavior'] == n), None)
+            if not way:
+                return False
+            s.hold([way], 8)
+            if s.busy() or s.scene() != scene:
+                s.settle()
+                return 'event'
+            before = s.marks()
+            s.press('A', .3)
+            started = s.busy()
+            s.settle()
+            if started or s.message_seen or s.marks() != before or s.scene() != scene:
+                return True
+            return 'no response to examination'
+
+        face = next((k >> 12 & 15 for k, sub, v in s.triggers()
+                     if sub == n and k & 0x400), None)
+        s.walk_target = None
+        before = s.marks()
+        r = s.walk(cells)
+        if r is False:
+            s.settle()
+            return False
+        if r == 'event':
+            # A door can fire before the actor reaches the tile centre.
+            # Only credit an event on the last leg to the requested tile.
+            on_target = s.walk_target in cells
+            entered = s.scene() == scene and s.field() and s.me() and s.me().cell in cells
+            s.settle()
+            if on_target and kind == 'exit' and s.scene() != scene:
+                return True
+            if on_target and entered and kind == 'step':
+                return True
+            return 'event'
+        if r is not True or s.scene() != scene or not s.me() or s.me().cell not in cells:
+            return 'target tile not reached'
+        ways = [{0: 'RIGHT', 4: 'DOWN', 8: 'LEFT', 12: 'UP'}[(face+2)//4*4 % 16]] if face is not None else ['UP', 'DOWN', 'LEFT', 'RIGHT']
+        for way in ways:
+            for _ in range(6):
+                if s.busy() or s.scene() != scene or not s.field():
+                    break
+                s.hold([way], 6)
+            if s.busy() or s.scene() != scene or not s.field():
+                break
+        fired = s.busy() or not s.field() or s.scene() != scene
+        s.settle()
+        if kind == 'step' and not fired and not s.message_seen and before == s.marks():
+            return 'no response to floor trigger'
+        if kind == 'exit' and s.scene() == scene:
+            return 'exit did not change scene'
+        return True
     def explore(s, done, limit=600, avoid=(), say=None):
         """try things, the least tried first, until done(s) holds; limit in things tried"""
         s.settle()

@@ -40,7 +40,7 @@ class Eye(sweep.Visitor):
             if not s.film or s.frames-s.film[-1]['f'] >= 10:
                 q = scenewatch.look(s, s.frames/60); q['f'] = s.frames; q['song'] = Eye.songs.get(s.word(Eye.sym['gMPlayInfo_BGM'])); q['looks'] = {p.id: p.look for p in s.people() if p.seen and p.look}; s.film.append(q)
                 n, = struct.unpack('<H', s.rd(f+MESSAGE, 2))
-                if q['box'] or q['windows']: s.lines.add(n)
+                if q['box']: s.lines.add(n)
                 if s.last is None or (q['box'], n) != s.last[0] or s.frames-s.last[1] > 90 and q['busy']: s.last = ((q['box'], n), s.frames); s.keep.append((s.frames, s.frame()))
         return r
 
@@ -86,14 +86,18 @@ def visit(scene, stage, out, full, limit=60):
         c = [tuple(bytes.fromhex(v)) for v in g._cmd('light').split()]; film = [q for q in g.film if q['scene'] == scene]; bad = [b for b in scenewatch.judge(film) if b[0] != 'no end' or g.scene() == scene]+more(film)
         for b in bad: found.append((name, b[0]+': '+b[2]))
         for i, k, col in jumps(c): found.append((name, f'flash: {k} frames of {col} after {i/60:.1f} s of {len(c)/60:.1f}'))
-        if r == 'silent': found.append((name, 'says nothing'))
+        if r is not None and r is not True:
+            found.append((name, 'cannot be reached' if r is False else str(r)))
         if len(g.keep) > 1: rows.append((name, [p for _, p in g.keep]))
         g.keep = []; g.last = None
     try:
         close('arriving'); found = [f for f in found if 'flash' not in f[1] or 'of (0, 0, 0)' not in f[1]]; g.save_state()
-        while n < limit and g.scene() == scene:
+        while g.scene() == scene:
             m = g.ground(); q = g.me(); prev = g.paths(m, q.cell, g.blocked()); T = [t for t in g.things(m, prev) if t[:2] not in tried and t[0] != 'exit']
             if not T: break
+            if n >= limit:
+                found.append(('incomplete', f'{len(T)} interactions pending at limit {limit}'))
+                break
             t = min(T, key=lambda t: ({'talk': 0, 'look': 1, 'step': 2}[t[0]], min(abs(c[0]-q.cell[0])+abs(c[1]-q.cell[1]) for c in t[2]))); tried.add(t[:2]); n += 1; g.film = []; r = None
             try: r = g.do(t)
             except story.Stuck as e: found.append((f'{t[0]} {t[1]}', 'never ends: '+str(e)[:90])); close(f'{t[0]} {t[1]}'); g.load_state(); continue
@@ -103,6 +107,8 @@ def visit(scene, stage, out, full, limit=60):
             else: g.save_state()
     except Exception as e: found.append(('the check itself', repr(e)[:110]))
     finally: lines = g.lines; g.stop()
+    if not n:
+        found.append(('incomplete', 'no interactions tested in this scene'))
     if rows and out:
         W = 8; flat = [(name if not i else '', p) for name, P in rows for i, p in enumerate(P[:32])]
         for part in range(0, len(flat), 64):

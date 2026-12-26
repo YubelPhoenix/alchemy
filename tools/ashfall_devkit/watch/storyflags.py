@@ -20,17 +20,33 @@ def run(a):
     if d: d.mkdir(parents=True, exist_ok=True)
     try: f, n = sweep.visit(scene, stage, d, limit=45, budget=45)
     except (Exception, SystemExit) as e: f, n = [('the check itself', f'{type(e).__name__}: {str(e)[:90]}')], 0
-    return scene, flag, [(k, re.sub(r', at \(.*', '', v)) for k, v in f if not v.startswith('cannot be reached')], n
+    return scene, flag, [(k, re.sub(r', at \(.*', '', v)) for k, v in f], n
 def main(a):
     out = None
     if '--out' in a: i = a.index('--out'); out = a[i+1]; del a[i:i+2]
     P = plan(); count = '--count' in a; a = [q for q in a if q != '--count']; P = [p for p in P if not a or p[0] in a]
     if count: print(len(P), 'runs in', len({p[0] for p in P}), 'places'); return 0
+    missing = set(a) - {scene for scene, _ in P}
+    if not P or missing:
+        print('No test plan for:', sorted(missing) or 'any scene')
+        return 1
     from multiprocessing import Pool
     plain = {}; bad = 0
     with Pool(2) as p:
         for scene, flag, found, n in p.imap(run, [(s, f, out) for s, f in sorted(P, key=lambda q: q[1] is not None)], 1):
-            if flag is None: plain[scene] = set(found); print(f'{"ok     " if n else "NOT LOOKED AT"} {scene}: {n} things', flush=True); bad |= not n; continue
-            new = [x for x in dict.fromkeys(found) if x not in plain.get(scene, ())]; bad |= bool(new); print(f'{"LOOK AT" if new else "ok     " if n else "NOT LOOKED AT"} {scene} {flag}: {n} things', *(f'\n     {k}: {v}' for k, v in new), flush=True)
+            # Never subtract a coverage failure as a shared cosmetic finding.
+            unique = list(dict.fromkeys(found))
+            if flag is None:
+                plain[scene] = set(unique)
+            problems = [
+                (k, v) for k, v in unique
+                if k in ('starting', 'the check itself', 'incomplete', 'nothing')
+                or v.startswith('cannot be reached')
+                or (flag is not None and (k, v) not in plain.get(scene, ()))
+            ]
+            bad |= not n or bool(problems)
+            status = 'NOT LOOKED AT' if not n else 'LOOK AT' if problems else 'ok'
+            print(f'{status} {scene} {flag or "baseline"}: {n} things',
+                  *(f'\n     {k}: {v}' for k, v in problems), flush=True)
     return bad
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
