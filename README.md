@@ -14,6 +14,8 @@
 
 **In development · No public patch yet**
 
+**[Character guide](docs/characters.md) · [World atlas](docs/world-atlas.md)**
+
 [Story](#return-to-weyard) · [Characters](#a-new-cast) · [Nereth](#nereth--a-world-without-sunlight) · [Features](#features)
 
 [Gallery](#gameplay-gallery) · [Roadmap](#roadmap) · [Download](#download) · [FAQ](#faq) · [Credits](#credits)
@@ -45,6 +47,8 @@ The theft of the Elemental Stars sends Isaac, Garet, Ivan and Mia racing to stop
 
 **Aja** sees an opportunity in the upheaval sweeping Weyard. **Kegare** wears a face the party already trusts. In Nythera, a cloaked woman can hear Isaac’s heartbeat from across the square.
 
+[Character guide](docs/characters.md)
+
 ## Nereth — A world without sunlight
 
 A pale moon hangs motionless over the Sunless Sea. Late in the adventure, Isaac and his friends cross into **Nereth**, a world caught in perpetual night. Here they take command of a ship, chart routes between six lands and fight on deck when danger follows them out to sea.
@@ -69,6 +73,8 @@ In **Bleakwatch**, a girl named Wen shows Isaac nine letters from her brother. H
 | **The Obsidian Expanse** | Volcanic terrain at the edge of the abyss. |
 
 Work has reached the Drowned Reach. The stories of Namaris and the Obsidian Expanse are still planned, and the full campaign is undergoing development and testing.
+
+[World atlas](docs/world-atlas.md)
 
 ## Features
 
