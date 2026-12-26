@@ -1050,6 +1050,9 @@ enum {
   SPRITE_NERETH_TAMSIN = 0x297,
   SPRITE_NERETH_MRS_HALE = 0x298,
   SPRITE_NERETH_LOWER_BOY = 0x299,
+  SPRITE_ACHLYS = 0x29a, ///< Vaelen's guard as they are in battle (story_people/guards_map.py)
+  SPRITE_NEMESIS = 0x29b,
+  SPRITE_LETHE = 0x29c,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

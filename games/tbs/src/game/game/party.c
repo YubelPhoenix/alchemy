@@ -122,27 +122,27 @@ static const u16 sNerethShare[][4] = {
     {95, 100, 95, 130},   // Little Death
     {120, 108, 112, 90}, // Soul Army
     {165, 116, 138, 70}, // Crown Armor
-    {800, 112, 136, 125}, // Veyra
+    {1100, 122, 140, 128}, // Veyra
     {160, 112, 106, 95}, // Headsman
     {105, 102, 92, 125}, // Horn Raptor
     {108, 104, 98, 98}, // Wrecker
     {340, 106, 120, 84}, // Reefback
     {60, 94, 74, 92}, // Lamp Jelly
-    {620, 106, 133, 108}, // Corvus
+    {950, 118, 137, 112}, // Corvus
     {190, 104, 116, 92}, // Salt-Warden
-    {850, 112, 138, 122}, // Maelis
-    {1250, 118, 143, 118}, // Vaelen
-    {900, 114, 141, 72}, // Saltmaw
+    {1000, 114, 140, 122}, // Maelis
+    {1500, 122, 145, 120}, // Vaelen
+    {1300, 130, 143, 84}, // Saltmaw
     {95, 100, 112, 78}, // Salt Louse
-    {760, 110, 138, 104}, // Dresk
+    {950, 114, 140, 106}, // Dresk
     {170, 106, 116, 94}, // Drill-Keeper
     {200, 108, 118, 98}, // a soldier of the king's
-    {740, 108, 142, 108}, // Achlys
-    {590, 110, 120, 134}, // Lethe
-    {780, 118, 134, 98}, // Nemesis
+    {900, 118, 143, 110}, // Achlys
+    {720, 118, 124, 136}, // Lethe
+    {950, 130, 138, 100}, // Nemesis
     {1150, 112, 133, 126}, // Lamp Moth
     {90, 104, 84, 134}, // Soot Moth
-    {1100, 98, 118, 94}, // the Sepulcher's Royal Sentinel
+    {1450, 118, 128, 98}, // the Sepulcher's Royal Sentinel
 };
 
 static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
@@ -220,7 +220,7 @@ static s32 Lead_Grow(s32 value, s32 percent, s32 most) {
 /// party that has only kept up meets every enemy as its row has it.
 static void Enemy_KeepPace(struct Unit *unit, s32 index) {
   s32 lead = Party_Lead(unit->level);
-  s32 boss = unit->baseHp >= BOSS_LEARN_HP;
+  s32 boss = unit->baseHp >= BOSS_LEARN_HP, late;
 
   /* Aja in Alderwatch, beside Vault, and Ash Jenna in Bilibin: met at level 5
    * or at 15. Each grows from level 7 (8) on, and from 12 (11) has the HP of
@@ -241,11 +241,14 @@ static void Enemy_KeepPace(struct Unit *unit, s32 index) {
 
   if (lead == 0)
     return;
-  unit->baseHp = Lead_Grow(unit->baseHp, lead * (boss ? 4 : 3), 9999);
+  /* A boss met long after its time: past twelve levels it gains faster, or a
+   * late party would walk over it (the author, 26 December 2026). */
+  late = boss && lead > 12 ? lead - 12 : 0;
+  unit->baseHp = Lead_Grow(unit->baseHp, lead * (boss ? 4 : 3) + late * 12, 9999);
   unit->hp = unit->baseHp;
   unit->hpMax = unit->baseHp;
-  unit->baseAttack = Lead_Grow(unit->baseAttack, lead * (boss ? 2 : 1), 999);
-  unit->baseDefense = Lead_Grow(unit->baseDefense, lead * (boss ? 2 : 1), 999);
+  unit->baseAttack = Lead_Grow(unit->baseAttack, lead * (boss ? 2 : 1) + late * 7, 999);
+  unit->baseDefense = Lead_Grow(unit->baseDefense, lead * (boss ? 2 : 1) + late * 4, 999);
   unit->baseAgility = Lead_Grow(unit->baseAgility, lead, 999);
 }
 

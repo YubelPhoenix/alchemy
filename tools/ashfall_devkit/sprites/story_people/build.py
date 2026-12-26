@@ -17,6 +17,19 @@ MOVES = ['frame 0 6, hold', 'frame 0 110, frame 3 6, frame 0 60, frame 3 5, fram
          'frame 30 8, frame 15 8, frame 18 8, frame 21 8, frame 24 8, frame 27 8, loop', 'frame 6 16, play 1',
          'frame 9 7, frame 0 6, frame 12 7, frame 0 6, frame 9 7, frame 0 6, frame 12 7, frame 0 10, play 1']
 
+def eyes_in(w):
+    """???'s eyes one dot nearer each other, open and shut (the author, 26 December 2026: "eyes are too far apart in her overworld sprite")"""
+    w = np.array(w); SKIN, EYE, LASH, LID = 174, 41, 217, 1
+    for f in range(0, len(w), 3):
+        for y in range(8, 18):
+            r = w[f, y]; face = r[12:20].copy()
+            if (face == EYE).sum() == 2 and (face == SKIN).sum() >= 4: marks, up = EYE, w[f, y-1]
+            elif (face == LID).sum() == 4 and (face == SKIN).sum() == 4: marks, up = LID, None
+            else: continue
+            for row, c in ((r, marks), (up, LASH)):
+                if row is None: continue
+                x = np.nonzero(row[12:20] == c)[0]+12; l, q = x[:len(x)//2], x[len(x)//2:]; row[l] = SKIN; row[q] = SKIN; row[l+1] = c; row[q-1] = c
+    return w
 def left_sides(h):
     """Her left side: no horn, and the lock of hair falling over her face. Drawn facing right; the game mirrors it."""
     out = []
@@ -57,4 +70,4 @@ def save(n, px, moves=None):
 
 if __name__ == '__main__':
     h, w = rich.heart_(), empyror.empyror()                                       # from the originals' own shading (the author, 24 December: the drawn ones looked flat)
-    save(558, np.concatenate([h, rich.left_sides()])); save(559, rich.cloaked(wr.wraith())); save(560, w); save(561, at.atropos()); save(562, veyra.veyra()); save(563, sacks.sacks(), ['frame 0 6, hold']+['frame 0 90, loop']*10); save(490, (w > 0).astype('uint8'))
+    save(558, np.concatenate([h, rich.left_sides()])); save(559, rich.cloaked(wr.wraith())); save(560, eyes_in(w)); save(561, at.atropos()); save(562, veyra.veyra()); save(563, sacks.sacks(), ['frame 0 6, hold']+['frame 0 90, loop']*10); save(490, (w > 0).astype('uint8'))
