@@ -1,21 +1,56 @@
-# Ashfall — first-release readiness
+# Golden Sun: Ashfall — first release
 
-Status: development / release candidate. The planned first public release is `v0.9.0-rc.1`. This document is a proposed release-note summary and a checklist, not a certification that gameplay testing or distribution clearance is complete.
+> [!IMPORTANT]
+> The first release candidate, `v0.9.0-rc.1`, is in preparation. The project is under audit. No public patch or separate demo is available.
 
-## Planned release notes (spoiler-free)
+[Release notes](#release-notes) · [Installation](#installation) · [Testing checklist](#test-and-packaging-checklist) · [Candidate record](#candidate-record)
 
-Golden Sun: Ashfall reimagines the original GBA adventure while retaining the original campaign's foundation.
+## Release notes
 
-- Rewritten campaign dialogue and additional character encounters.
-- Optional superbosses and custom battle artwork and animations.
-- Expanded Psynergy and tactical combat mechanics.
-- The Umbral Rift, an additional area built around familiar places made unfamiliar.
-- Narrative continuity, dialogue and encounter refinements during development.
+A black tower rises near Vale. Strangers recognize Isaac for things he has never done. Beyond the Umbral Rift, another Vale burns.
 
-These are project features, not changes since a previous public release. Update the notes with the exact fixes and known issues for the tested candidate before publication.
+Golden Sun: Ashfall reimagines the original Game Boy Advance adventure. Isaac, Garet, Ivan and Mia pursue the stolen Elemental Stars through an expanded Weyard and beyond, to a world where the moon never moves.
+
+### What to expect
+
+- Meet recurring rivals whose motives emerge over several encounters.
+- Explore new settlements and dungeons, from Nythera to the Buried Observatory.
+- Sail the Sunless Sea in Nereth, visit isolated ports and fight on deck.
+- Use familiar Psynergy in new ways. In the Salt-Vein Catacombs, Douse can dissolve the salt holding up the roof.
+- Take on optional superbosses and explore the Umbral Rift.
+
+These highlights describe the project in development. The final feature list and known issues will reflect the build tested for release.
+
+## Installation
+
+When the patch is available, download it from [GitHub Releases](https://github.com/YubelPhoenix/alchemy/releases). The patch package should include `Golden-Sun-Ashfall.ips` and the build record `ashfall-build.txt`. No ROM is included.
+
+1. Back up your saves and make a working copy of your clean English **Golden Sun** cartridge dump. The Lost Age is incompatible.
+2. Compare the clean ROM’s SHA-1 with the value below. If it differs, stop before patching.
+3. Compare the IPS file’s SHA-256 with the published release checksum. Check the extracted patch itself.
+4. Apply the IPS once to the working copy using an IPS patcher. Keep the original ROM unchanged.
+5. Start a new game. Compatibility with original saves and earlier development builds remains unverified.
+
+**Clean ROM SHA-1** ([source](../rom.sha1))
+
+```text
+5c4695205413df7db52b9a184815a07783999971
+```
+
+### Reporting problems
+
+[Choose a report form](https://github.com/YubelPhoenix/alchemy/issues/new/choose). Include the version or commit from the build record, your emulator or hardware, the location and the steps that reproduce the issue. Keep spoilers out of the title. Do not attach ROMs or save states.
+
+### Credits
+
+Ashfall is an unofficial, non-commercial fan project by YubelPhoenix, built on [Alchemy](https://github.com/PascalPixel/alchemy) by Pascal Pixel and contributors. Camelot developed the original Golden Sun and Nintendo published it. See the [project credits](../README.md#credits).
+
+---
 
 ## Test and packaging checklist
 
+- [ ] Confirm every advertised feature against the selected candidate and list any unavailable content.
+- [ ] Verify Nereth ship travel, disembarking, deck encounters, saving and returning to Weyard.
 - [ ] Identify the exact candidate source commit and successful workflow run. Record both here or in the draft release.
 - [ ] Download and preserve the corresponding versioned patch artifact before it expires. The package includes `Golden-Sun-Ashfall.ips` and `ashfall-build.txt`.
 - [ ] Verify the clean English Golden Sun base ROM against SHA-1 `5c4695205413df7db52b9a184815a07783999971` (see [rom.sha1](../rom.sha1)).
