@@ -51,7 +51,7 @@ enum { ARENA_STAGE_X = 312, ARENA_STAGE_Z = 252 };
 static s16 sX, sZ; /* where the one who is talked to stands */
 static const s16 sHomes[][2] = {
     {104, 216},
-    {136, 152},
+    {376, 344},
     {168, 216},
     {248, 392},
     {136, 280},
@@ -278,6 +278,7 @@ static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[]
     {464, 1, ARENA_FIRST, MsgArenaSaid117},
     {390, 2, ARENA_FIRST, MsgArenaSaid118},
 };
+extern const struct ActorTemplate sActors[];
 static s32 Arena_HasWords(s32 fight, s32 when) {
   u32 i;
   for (i = 0; i < sizeof(sSaid) / sizeof(sSaid[0]); i++)
@@ -291,7 +292,14 @@ static void Arena_Talk(s32 fight, s32 when) {
     if (sSaid[i].formation != sFights[fight].formation || sSaid[i].when != when) continue;
     Event_SetMessageId(sSaid[i].message);
     if (who >= ARENA_FIRST) {
-      Event_ShowMessageThenWait((who == ARENA_FIRST ? sFights[fight].first : sFights[fight].second) | SPEAKER_WINDOW_ABOVE, 0, 10);
+      s32 actor = who == ARENA_FIRST ? sFights[fight].first : sFights[fight].second, sprite = sActors[actor - ACTOR_FIRST_PLACED].sprite;
+      s32 face = sprite == SPRITE_ALDERWATCH_AJA || sprite == SPRITE_ASH_JENNA || sprite == SPRITE_KEGARE || sprite == SPRITE_SARAH || sprite == SPRITE_JEZERA_UNVEILED ||
+                 sprite == SPRITE_HEART || sprite == SPRITE_MYSTERY_SEEN || sprite == SPRITE_MENARDI_ATROPOS;
+      s32 flag = sprite == SPRITE_ASH_JENNA ? FLAG_DARK_ASH_JENNA_SPEAKING : sprite == SPRITE_SARAH ? FLAG_DARK_SARAH_SPEAKING : 0;
+      if (flag) GameFlag_Set(flag); /* their faces are asked for by a flag */
+      Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_ABOVE | (face ? SPEAKER_PORTRAIT_LEFT : 0), 0, 10);
+      if (face) Portrait_CloseWindow(actor);
+      if (flag) GameFlag_Clear(flag);
     } else {
       Event_ShowMessageThenWait(who | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 10);
       Portrait_CloseWindow(who);
@@ -451,11 +459,11 @@ static struct SceneEntrance sEntrances[] = {
     {SCENE_TABLE_END},
 };
 static const u32 sExits[] = {SCENE_EXITS(AnotherVale), SCENE_EXITS_END};
-static const struct ActorTemplate sActors[] = {
+const struct ActorTemplate sActors[] = {
     {SPRITE_WARRIOR_IN_GOLDEN_HELMET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(280), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {SPRITE_MAN_WITH_DARK_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(344), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY, 0},
     {SPRITE_ALDERWATCH_AJA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(104), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_ASH_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), 0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_ASH_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(376), 0, PIXELS(344), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_KEGARE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_SARAH, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(248), 0, PIXELS(392), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_JEZERA_UNVEILED, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0},
@@ -503,6 +511,7 @@ static const struct Trigger sTriggers[] = {
 s32 AnotherVale_Initialize(void) {
   s32 pending = ARENA_PENDING, won = gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999, line = 0;
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  GameFlag_Set(FLAG_NYTHERA_CONTAINED); /* Jezera's face is known */
   if (pending && gSaveBlock.entrance == ARENA_RETURN) {
     ARENA_PENDING = 0;
     Party_RestoreHpPp(1);

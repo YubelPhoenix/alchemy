@@ -11,11 +11,11 @@ A test build with every new boss in one place, so the fights can be played and b
 
 In the hall, walk up to anyone and talk to them to fight them. The guard in the middle keeps a list of every fight, including the monsters and the fights against two at once. The man beside him sets the party's level: 30, 36 or 45, with Djinn to match. Everyone is healed after each fight, win or lose.
 
-The fights take place in an arena held by Iris, the summon from *The Lost Age*.
+The fights take place in an arena watched over by Iris, the summon from *The Lost Age*.
 
 ## Who is here
 
-**Weyard:** Aja, Ash Jenna (called "Woman in Ash" in battle), Kegare, Sarah, Jezera, the Vengeful Wraith, Menardi Atropos, Heart, ???, Captain Rusk
+**Weyard:** Aja, Ash Jenna, Kegare, Sarah, Jezera, the Vengeful Wraith, Menardi Atropos, Heart, ???, Captain Rusk
 
 **Nereth:** Veyra, Corvus, Dresk, Maelis, Vaelen, Achlys, Lethe, Nemesis
 

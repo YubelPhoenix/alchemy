@@ -2656,7 +2656,7 @@ msgstr "{article_class:2}Cleric's Ring"
 
 msgctxt "MsgEnemyName"
 msgid "00655"
-msgstr "Woman in Ash"
+msgstr "Ash Jenna"
 
 msgctxt "message"
 msgid "00656"
@@ -3024,7 +3024,7 @@ msgstr "Wild Gryphon"
 
 msgctxt "message"
 msgid "00747"
-msgstr "Woman in Ash"
+msgstr "Ash Jenna"
 
 msgctxt "message"
 msgid "00748"
