@@ -1,0 +1,50 @@
+name: "Fingerprints of the original game"
+
+# Builds the untouched original from the pinned upstream source, checks it, and keeps only a short hash of every
+# 64 bytes: enough to make an exact patch elsewhere, and no game data. Runs only when this file changes, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/r664]
+    paths: ['.github/workflows/original-fingerprints.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  fingerprints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          submodules: false
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential git curl patch binutils-arm-none-eabi \
+            pkg-config libpng-dev libutf8proc-dev
+      - name: Build and verify the original
+        run: |
+          git fetch https://github.com/PascalPixel/alchemy.git c93e52be8410b59e1c236b8c4d7c57b4ea665779
+          git worktree add --detach "$RUNNER_TEMP/alchemy-base" FETCH_HEAD
+          git -C "$RUNNER_TEMP/alchemy-base" submodule update --init --recursive -- alchemy-gcc
+          bash tools/ci/fetch_gnu_sources.sh "$RUNNER_TEMP/alchemy-base"
+          make -C "$RUNNER_TEMP/alchemy-base" bootstrap CARGO=false
+          make -C "$RUNNER_TEMP/alchemy-base" compare-tbs-en CARGO=false
+      - name: Hash every 64 bytes
+        run: |
+          python3 - "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba" "$RUNNER_TEMP/original.fp" <<'PY'
+          import hashlib, sys
+          b = open(sys.argv[1], 'rb').read()
+          open(sys.argv[2], 'wb').write(b''.join(hashlib.sha256(b[i:i + 64]).digest()[:6] for i in range(0, len(b), 64)))
+          print(len(b), hashlib.sha1(b).hexdigest())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-fingerprints
+          path: ${{ runner.temp }}/original.fp
+          retention-days: 1
