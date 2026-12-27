@@ -508,14 +508,39 @@ static const struct Trigger sTriggers[] = {
     {TRIGGER_TALK, ARENA_CAST + 17, CONDITION_ALWAYS, EVENT(Arena_Meet)},
     {TRIGGERS_END},
 };
+// The keeper and direct challenges share one completion list. Leave only
+// when the last previously unbeaten encounter is won, after its dialogue.
+static s32 Arena_RecordVictory(s32 fight) {
+  s32 i;
+  if (ARENA_BEATEN[fight])
+    return 0;
+  ARENA_BEATEN[fight] = 1;
+  for (i = 0; i < ARENA_FIGHTS; i++)
+    if (!ARENA_BEATEN[i])
+      return 0;
+  return 1;
+}
+
+static void Arena_Result(s32 line, s32 finished) {
+  if (!finished) {
+    Arena_Line(line);
+    return;
+  }
+  Arena_Line(MsgArenaComplete);
+  Sound_PlaySong(SONG_FADE_OUT_BGM);
+  Arena_Dark(1);
+  Event_SetDestination((s32)&SceneId_FileScreen, FILE_SCREEN_FROM_SANCTUM);
+}
+
 s32 AnotherVale_Initialize(void) {
+  s32 finished = 0;
   s32 pending = ARENA_PENDING, won = gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999, line = 0;
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   GameFlag_Set(FLAG_NYTHERA_CONTAINED); /* Jezera's face is known */
   if (pending && gSaveBlock.entrance == ARENA_RETURN) {
     ARENA_PENDING = 0;
     Party_RestoreHpPp(1);
-    if (won) ARENA_BEATEN[pending - 1] = 1;
+    if (won) finished = Arena_RecordVictory(pending - 1);
     line = won ? MsgArenaWon : MsgArenaLost;
   } else if (!ARENA_GREETED) {
     ARENA_GREETED = 1;
@@ -533,7 +558,7 @@ s32 AnotherVale_Initialize(void) {
       Event_WaitTransitionFrames();
       Arena_Talk(fight, when);
       Arena_StepBack(fight);
-      Arena_Line(line);
+      Arena_Result(line, finished);
       Event_End();
       return 0;
     }
@@ -542,7 +567,7 @@ s32 AnotherVale_Initialize(void) {
     Event_Start();
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
-    Arena_Line(line);
+    Arena_Result(line, finished);
     Event_End();
   }
   return 0;

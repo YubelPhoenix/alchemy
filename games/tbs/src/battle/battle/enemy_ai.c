@@ -218,10 +218,17 @@ select_again:
   useItem = (*itemActionMask >> selection) & 1;
   useItem &= itemsAllowed;
   abilityId = enemy->abilities[selection];
+  // Keep the ordered cycle moving when the healing window is closed.
+  if (unit->hp * 5 >= unit->hpMax * 2 || (unit->aiActionIndex & ARENA_HEAL_USED)) {
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN && abilityId == ARENA_RECOVERY)
+      abilityId = enemy->abilities[5];
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL)
+      abilityId = enemy->abilities[4];
+  }
   // Veyra can trade Slice for a single self-heal without delaying Last Light.
   if (unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW && selection == 6 &&
-      unit->hp * 5 < unit->hpMax * 2 && !(unit->aiActionIndex & VEYRA_RECOVERED))
-    abilityId = ARENA_VEYRA_RECOVERY;
+      unit->hp * 5 < unit->hpMax * 2 && !(unit->aiActionIndex & ARENA_HEAL_USED))
+    abilityId = ARENA_RECOVERY;
   // Corvus's relief pair: one breaks armor, the other uses water attacks.
   // Both retain their usual attacks in the other slots.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN &&
@@ -397,8 +404,24 @@ select_again:
     case ABILITY_TARGET_SELF:
       // Spasm is the Beast's warning, not merely a useful self-heal.
       // Preserve the warning even when the party has dealt no damage.
-      if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST &&
-          abilityId == ABILITY_SPASM)
+      if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART ||
+           unit->id == ENEMY_ID_FIRST + 165) && abilityId == ARENA_POTENT_CURE) {
+        struct Unit *patient = BossAI_HeartPatient(unit);
+        s32 i;
+        allyTarget = TARGET_PICK_NONE;
+        for (i = 0; gBattleWork->enemyIds[i] != BATTLE_UNIT_LIST_END; i++) {
+          s32 id = gBattleWork->enemyIds[i];
+          if (id != BATTLE_UNIT_REMOVED && Unit_GetFar(id) == patient) {
+            allyTarget = Battle_FindTaggedSlotByValue(id);
+            break;
+          }
+        }
+      } else if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST &&
+                  abilityId == ABILITY_SPASM) ||
+                 (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE && abilityId == ARENA_HEALING_AURA) ||
+                 (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL) ||
+                 ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN ||
+                   unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW) && abilityId == ARENA_RECOVERY))
         allyTarget = Battle_FindTaggedSlotByValue(request->unitId);
       else
         allyTarget = BattleAI_ChooseTarget(request->unitId, ability);

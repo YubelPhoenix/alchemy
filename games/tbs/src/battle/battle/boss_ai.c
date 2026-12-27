@@ -14,6 +14,7 @@
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
+#include "heart_campaign.h"
 
 /// Set a switch to 0 to give that boss back the stock AI.
 #define BOSS_AI_KEGARE 1
@@ -205,7 +206,9 @@ enum KegareSlot {
   KEGARE_PURE_PLY = 7
 };
 
-/// Kegare only needs a heal cooldown and one Annihilation-per-round bit.
+// Bits 18-19 count successful healing turns separately for each boss.
+#define ARENA_HEAL_COUNT_SHIFT 18
+#define ARENA_CAN_HEAL(m) ((((m) >> ARENA_HEAL_COUNT_SHIFT) & 3) < 2)
 /// The old heavy-attack streak was recorded but never used to choose a move.
 #define KEGARE_HEAL_WAIT_SHIFT 10
 #define KEGARE_ANNIHILATION_THIS_ROUND_BIT (1u << 13)
@@ -219,10 +222,10 @@ STATIC_ASSERT((KEGARE_BITS & BOSS_LAST_AIM_BITS) == 0);
 /// She may heal (Pure Ply) only below this
 /// percent of her HP, and then not again for this many of her actions after a
 /// heal that was really cast.
-#define KEGARE_HEAL_BELOW_PERCENT 60
+#define KEGARE_HEAL_BELOW_PERCENT 40
 #define KEGARE_HEAL_WAIT 3
 /// Out of 256: how often a turn of hers is Annihilation when one is allowed.
-#define KEGARE_ANNIHILATION_CHANCE 170
+#define KEGARE_ANNIHILATION_CHANCE 48
 /// Out of 256: how often she keeps the stock choice instead of her own plan.
 #define KEGARE_MISTAKE_CHANCE 51
 /// Out of 256: how often she aims at the member who is most open.
@@ -266,8 +269,10 @@ static void BossAI_KegareNoteTurn(struct BattleAction *request, s32 result) {
   wait = (memory >> KEGARE_HEAL_WAIT_SHIFT) & 7;
   if (wait != 0)
     wait--;
-  if (slot == KEGARE_PURE_PLY)
+  if (slot == KEGARE_PURE_PLY) {
+    memory += 1u << ARENA_HEAL_COUNT_SHIFT;
     wait = KEGARE_HEAL_WAIT;
+  }
   if (slot == KEGARE_ANNIHILATION)
     memory |= KEGARE_ANNIHILATION_THIS_ROUND_BIT;
   if (slot == KEGARE_PSY_DRAIN)
@@ -291,7 +296,7 @@ static s32 BossAI_KegareChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
   u32 memory = unit->aiActionIndex;
   s32 roll = Battle_RandomFar() & 0xff;
   s32 roll2 = Battle_RandomFar() & 0xff;
-  s32 mayHeal = ((memory >> KEGARE_HEAL_WAIT_SHIFT) & 7) == 0 &&
+  s32 mayHeal = ARENA_CAN_HEAL(memory) && ((memory >> KEGARE_HEAL_WAIT_SHIFT) & 7) == 0 &&
                 unit->hp * 100 < unit->hpMax * KEGARE_HEAL_BELOW_PERCENT;
   if (firstPick) {
     if (mayHeal && (unit->hp * 100 < unit->hpMax * 35 || roll2 < 116))
@@ -460,23 +465,23 @@ static u32 BossAI_RememberAim(u32 memory, struct BattleAction *request) {
   return memory;
 }
 
-/// Vale Ash Jenna: destructive fire, a dangerous physical finish and PP theft.
+/// Vale Ash Jenna: destructive fire, a dangerous physical finish and one late heal.
 enum AshSlot {
   ASH_MELTDOWN = 0,
-  ASH_ACID_BLESSING = 1,
+  ASH_HEAT_FLASH = 1,
   ASH_PYROCLASM = 2,
   ASH_SUPERNOVA = 3,
   ASH_ANNIHILATION = 4,
   ASH_SEVERE_BLOW = 5,
   ASH_DEMON_FIRE = 6,
-  ASH_PSY_DRAIN = 7
+  ASH_HEALING_AURA = 7
 };
 #define ASH_STARTED_BIT (1u << 4)
 #define ASH_MELTDOWN_THIS_ROUND_BIT (1u << 5)
 #define ASH_ANNIHILATION_SHIFT 6
 #define ASH_BREAK_SHIFT 8
 #define ASH_TURNS_SHIFT 10
-#define ASH_DRAIN_USED_BIT (1u << 12)
+#define ASH_HEAL_USED_BIT (1u << 12)
 #define ASH_SEVERE_USED_BIT (1u << 13)
 #define ASH_BITS (0x3ff0u)
 STATIC_ASSERT((ASH_BITS & BOSS_RESERVED_BITS) == 0);
@@ -499,7 +504,7 @@ static void BossAI_AshBeginRound(void) {
     since++;
   memory &= ~(ASH_MELTDOWN_THIS_ROUND_BIT | (3u << ASH_ANNIHILATION_SHIFT) |
               (3u << ASH_BREAK_SHIFT) | (3u << ASH_TURNS_SHIFT) |
-              ASH_DRAIN_USED_BIT | ASH_SEVERE_USED_BIT);
+              ASH_SEVERE_USED_BIT);
   wait = (ash->aiActionIndex >> ASH_ANNIHILATION_SHIFT) & 3;
   if (wait)
     memory |= (wait - 1) << ASH_ANNIHILATION_SHIFT;
@@ -523,7 +528,7 @@ static void BossAI_AshNoteTurn(struct Unit *unit,
     count++;
   memory &= ~(3u << ASH_TURNS_SHIFT);
   memory |= count << ASH_TURNS_SHIFT;
-  if (slot == ASH_MELTDOWN || slot == ASH_ACID_BLESSING) {
+  if (slot == ASH_MELTDOWN || slot == ASH_HEAT_FLASH) {
     memory &= ~(3u << ASH_BREAK_SHIFT);
     if (slot == ASH_MELTDOWN)
       memory |= ASH_MELTDOWN_THIS_ROUND_BIT;
@@ -534,8 +539,8 @@ static void BossAI_AshNoteTurn(struct Unit *unit,
   }
   if (slot == ASH_SEVERE_BLOW || request->parameter == ABILITY_VENGEANCE)
     memory |= ASH_SEVERE_USED_BIT;
-  if (slot == ASH_PSY_DRAIN)
-    memory |= ASH_DRAIN_USED_BIT;
+  if (slot == ASH_HEALING_AURA)
+    memory |= ASH_HEAL_USED_BIT;
   unit->aiActionIndex = BossAI_RememberAim(memory, request);
 #endif
 }
@@ -543,7 +548,7 @@ static void BossAI_AshNoteTurn(struct Unit *unit,
 /// Attack from the opening turn, with a deadlier second phase.
 static s32 BossAI_AshChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
 #if BOSS_AI_ASH_JENNA
-  static const u8 pressure[4] = {ASH_PYROCLASM, ASH_ACID_BLESSING,
+  static const u8 pressure[4] = {ASH_PYROCLASM, ASH_HEAT_FLASH,
                                  ASH_SUPERNOVA, ASH_PYROCLASM};
   u32 memory = unit->aiActionIndex;
   u32 turns = (memory >> ASH_TURNS_SHIFT) & 3;
@@ -555,7 +560,10 @@ static s32 BossAI_AshChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
   s32 late = unit->hp * 2 < unit->hpMax;
   BossAI_ViewParty(&view);
   if (!firstPick)
-    return ASH_ACID_BLESSING;
+    return ASH_HEAT_FLASH;
+  if (!(memory & ASH_HEAL_USED_BIT) && unit->hp * 5 < unit->hpMax * 2 &&
+      unit->pp >= 11 && !unit->psySeal)
+    return ASH_HEALING_AURA;
   if (view.alive > 1 && done == 0 &&
       roll < (late ? 56 : ASH_ANNIHILATION_CHANCE))
     return ASH_ANNIHILATION;
@@ -568,8 +576,6 @@ static s32 BossAI_AshChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return ASH_SEVERE_BLOW;
   if (view.alive > 0 && view.haunted * 2 < view.alive && roll2 < 132)
     return ASH_DEMON_FIRE;
-  if (view.pp > 0 && (memory & ASH_DRAIN_USED_BIT) == 0 && roll2 > 239)
-    return ASH_PSY_DRAIN;
   slot = pressure[roll2 & 3];
 #endif
   return slot;
@@ -651,7 +657,7 @@ static s32 BossAI_AshGateChooseTarget(struct AbilityDefinition *action,
 
 /// Heart: immediate pressure, no warning or payoff rounds.
 enum HeartSlot {
- HEART_DARK_BLESSING=0, HEART_AVALANCHE=1, HEART_DRAGON_DRIVER=2,
+ HEART_DARK_BLESSING=0, HEART_POTENT_CURE=1, HEART_DRAGON_DRIVER=2,
  HEART_DEATH_PLUNGE=3, HEART_HEARTRENDER=4, HEART_OUTER_SPACE=5,
  HEART_ANNIHILATION=6, HEART_SEVERE_BLOW=7
 };
@@ -660,16 +666,38 @@ enum HeartSlot {
 #define HEART_BITS (HEART_ANNIHILATION_USED_BIT | HEART_HEARTRENDER_USED_BIT)
 STATIC_ASSERT((HEART_BITS & BOSS_RESERVED_BITS) == 0);
 STATIC_ASSERT((HEART_BITS & BOSS_LAST_AIM_BITS) == 0);
+#define HEART_WAIT_SHIFT 20
+#define HEART_WAIT_MASK (7u << HEART_WAIT_SHIFT)
+
+// Only a living partner with a lower HP fraction takes priority.
+static struct Unit *BossAI_HeartPatient(struct Unit *heart) {
+  struct Unit *other = 0;
+  if (heart->id == ENEMY_ID_FIRST + 165)
+    other = BossAI_FindRow(ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST);
+  if (other && other->hp > 0 && other->hp * heart->hpMax < heart->hp * other->hpMax)
+    return other;
+  return heart;
+}
+
 static void BossAI_HeartBeginRound(void) {
 #if BOSS_AI_HEART
  struct Unit *heart=BossAI_FindRow(ENEMY_ROW_HEART);
- if (heart != 0) heart->aiActionIndex &= ~HEART_BITS;
+ if (heart != 0) {
+   heart->aiActionIndex &= ~HEART_BITS;
+   if (heart->aiActionIndex & HEART_WAIT_MASK)
+     heart->aiActionIndex -= 1u << HEART_WAIT_SHIFT;
+ }
 #endif
 }
 static void BossAI_HeartNoteTurn(struct Unit *unit, struct BattleAction *request) {
 #if BOSS_AI_HEART
  s32 slot=BossAI_RequestSlot(unit,request);
  u32 memory=unit->aiActionIndex;
+ if (slot == HEART_POTENT_CURE) {
+   memory += 1u << ARENA_HEAL_COUNT_SHIFT;
+   // Block the rest of this round and three complete rounds.
+   memory |= 4u << HEART_WAIT_SHIFT;
+ }
  if (slot==HEART_ANNIHILATION) memory |= HEART_ANNIHILATION_USED_BIT;
  if (slot==HEART_HEARTRENDER) memory |= HEART_HEARTRENDER_USED_BIT;
  unit->aiActionIndex=BossAI_RememberAim(memory,request);
@@ -682,13 +710,19 @@ static s32 BossAI_HeartChooseSlot(struct Unit *unit,s32 slot,s32 firstPick) {
  s32 roll=Battle_RandomFar() & 0xff;
  s32 late=unit->hp*2<=unit->hpMax;
  BossAI_ViewParty(&view);
- if (!firstPick) return HEART_AVALANCHE;
+ if (!firstPick) return HEART_DEATH_PLUNGE;
+ if (ARENA_CAN_HEAL(memory) && !(memory & HEART_WAIT_MASK) &&
+     unit->pp >= 10 && !unit->psySeal) {
+   struct Unit *patient = BossAI_HeartPatient(unit);
+   if (patient->hp * 5 < patient->hpMax * 2)
+     return HEART_POTENT_CURE;
+ }
  if (view.alive>1 && !(memory & HEART_ANNIHILATION_USED_BIT) &&
      roll<(late?43:32)) return HEART_ANNIHILATION;
  if (roll<(late?112:99)) return HEART_OUTER_SPACE;
  if (roll<(late?161:148)) return HEART_DEATH_PLUNGE;
  if (roll<189) return HEART_DRAGON_DRIVER;
- if (roll<220) return HEART_AVALANCHE;
+ if (roll<220) return HEART_DARK_BLESSING;
  if (!(memory & HEART_HEARTRENDER_USED_BIT) && roll<233) return HEART_HEARTRENDER;
  if (roll<245) return HEART_SEVERE_BLOW;
  return HEART_DARK_BLESSING;
@@ -1467,9 +1501,11 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
     return;
   BossAI_MothWatch(request);
   unit = Unit_GetFar(request->unitId);
-  if (unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW &&
-      request->command == COMMAND_ENEMY_ABILITY && request->parameter == ARENA_VEYRA_RECOVERY)
-    unit->aiActionIndex |= VEYRA_RECOVERED;
+  if (((unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW ||
+        unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN) &&
+       request->parameter == ARENA_RECOVERY) ||
+      (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && request->parameter == ARENA_PLY_WELL))
+    unit->aiActionIndex |= ARENA_HEAL_USED;
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)
     BossAI_MothNoteTurn(unit, request);
   else if (IS_GUARD_ID(unit->id))

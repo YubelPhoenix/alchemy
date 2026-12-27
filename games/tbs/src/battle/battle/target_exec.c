@@ -572,6 +572,13 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       if (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH &&
           plan->command == COMMAND_ITEM)
         amount = target->hpMax * 15 / 100;
+      // The arena's large HP pools make unscaled recovery negligible.
+      if (actor == target &&
+          (((actor->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW ||
+             actor->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN) && abilityId == ARENA_RECOVERY) ||
+           (actor->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE && abilityId == ARENA_HEALING_AURA) ||
+           (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL)))
+        amount = target->hpMax * 12 / 100;
       amount += Battle_RandomFar() & 3;
       newHp += amount;
       if (newHp > target->hpMax) {

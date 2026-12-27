@@ -427,6 +427,8 @@ gArea_NameRules:
 	area_name 58, -1, 95
 	area_name 59, -1, 96
 	scene_name BattleArena, 1, 97
+	@ The Crucible. Area names are offsets from MsgDebugEntryName.
+	scene_name AnotherVale, -1, (15829 - 2459)
 	scene_name LastQuays, -1, 15637
 	scene_name LastQuaysRooms, -1, 15637
 	scene_name LowerQuays, -1, 15657

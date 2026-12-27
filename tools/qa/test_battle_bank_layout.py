@@ -16,9 +16,13 @@ class BattleBankLayout(unittest.TestCase):
         for obj in ('games/tbs/src/battle/formations', 'games/tbs/src/battle/debug_presets'):
             self.assertEqual(place.get(obj), 'rom_tail_02', obj)
 
-    def test_they_come_after_everything_else_in_rom_tail_02(self):
+    def test_battle_tables_precede_the_new_scene_assets(self):
         tail = [r[2] for r in self.rows() if r[1] == 'rom_tail_02']
-        self.assertEqual(tail[-2:], ['games/tbs/src/battle/formations', 'games/tbs/src/battle/debug_presets'])
+        battle = ['games/tbs/src/battle/formations', 'games/tbs/src/battle/debug_presets']
+        start = tail.index(battle[0])
+        self.assertEqual(tail[start:start + 3], battle + ['games/tbs/src/scene/nythera_fog_bank'])
+        for obj in battle:
+            self.assertEqual(tail.count(obj), 1)
 
     def test_no_assembly_refers_to_them(self):
         for s in (ROOT / 'games/tbs/src').rglob('*.s'):

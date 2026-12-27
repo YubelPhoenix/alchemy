@@ -44,6 +44,11 @@ def test_roster():
     assert rows[152][1] == rows[164][1] == ids['ABILITY_P_STORM_SUMMON']
     assert 'if (stage != 3)' in ENEMY
     assert rows[209][2:4] == [576, 575]
+    assert rows[101][1] == rows[165][1] == 92
+    assert rows[92][1::6] == [512, 88]
+    assert rows[183][4] == 497 and rows[208][5] == 94
+    assert rows[218][5] == 484
+    assert len(set(rows[172]) & set(rows[173])) <= 4
 
 
 def test_ordered_defense():
@@ -94,19 +99,19 @@ typedef unsigned char u8;
 #define BOSS_AI_ASH_JENNA 1
 #define BOSS_AI_HEART 1
 #define BOSS_AI_KEGARE 1
-enum {ENEMY_ID_FIRST=8, ENEMY_ASH_JENNA_VALE=92, COMMAND_ENEMY_ABILITY,
+enum {ENEMY_ROW_HEART=101, ENEMY_RIFT_MYSTERY_LEADER=160, ENEMY_ID_FIRST=8, ENEMY_ASH_JENNA_VALE=92, COMMAND_ENEMY_ABILITY,
       COMMAND_PSYNERGY, COMMAND_ATTACK, ABILITY_VENGEANCE, MsgMysteryEnraged,
       MsgMysteryEnragedContinuation};
 struct Unit {u32 aiActionIndex; int hp,hpMax,id,actionsPerRound,pp,psySeal,attackStage;};
 struct BattleAction {int command,parameter;};
 struct BossPartyView {int alive,down,haunted,pp,buffed;};
 static struct BossPartyView party = {4,0,0,100,1};
-static struct Unit u;
+static struct Unit u, partner;
 static int rolls[3], pos, allies;
 static int Battle_RandomFar(void) { return rolls[pos++ % 3]; }
 static void BossAI_ViewParty(struct BossPartyView *view) { *view = party; }
 static void BossAI_GuardSide(int *hurt,int *plain,int mode) { *hurt = allies & 1; *plain = allies & 2; }
-static struct Unit *BossAI_FindRow(int row) { return &u; }
+static struct Unit *BossAI_FindRow(int row) { return row==152 ? &partner : &u; }
 static int BossAI_RequestSlot(struct Unit *a, struct BattleAction *r) {return r->parameter;}
 static unsigned BossAI_RememberAim(unsigned m, struct BattleAction *r) {return m;}
 static int PartyJoin_TakeBrinkTurn(void) {return 0;}
@@ -121,7 +126,7 @@ static void BossAI_MysteryAwaken(struct Unit *a) {a->aiActionIndex |= MYSTERY_EN
           + part(BOSS, 'enum MothSlot', 'STATIC_ASSERT(((MOTH_LIT_BITS')
           + part(BOSS, 'enum AtroposSlot', 'static void BossAI_AtroposBeginRound')
           + part(BOSS, 'static s32 BossAI_Spread', 'static s32 BossAI_MothChooseSlot')
-          + ''.join(function('void BossAI_' + n) for n in ('AshBeginRound','AshNoteTurn','MysteryNoteTurn'))
+          + ''.join(function('void BossAI_' + n) for n in ('AshBeginRound','AshNoteTurn','MysteryNoteTurn','HeartBeginRound','HeartNoteTurn'))
           + ''.join(function('s32 BossAI_' + n + 'ChooseSlot') for n in
                     ('Ash','Mystery','RiftCommander','Guard','Moth','Atropos','Kegare','Heart')) + """
 #define SEE(i, expr) do { pos = 0; int s = (expr); assert(s>=0 && s<8); seen[i] |= 1u<<s; } while(0)
@@ -130,7 +135,7 @@ int main(void) {
   u.hpMax = 100;
   u.pp = 999;
   for (int stage=0; stage<4; stage++) {
-    u.hp = stage & 1 ? 49 : 100;
+    u.hp = stage & 1 ? 38 : 100;
     u.aiActionIndex = stage & 2 ? MYSTERY_SUMMON_USED : 0;
     party.buffed = stage & 2;
     for (int x=0; x<256; ++x) for (int y=0; y<256; ++y) {
@@ -156,6 +161,38 @@ int main(void) {
     }
   }
   for(int i=0;i<10;i++) assert(seen[i]==255);
+  u.hp=50;
+  u.id=ENEMY_ID_FIRST+165;
+  u.aiActionIndex=0;
+  partner.hpMax=200;
+  partner.hp=80;
+  assert(BossAI_HeartChooseSlot(&u,0,1)!=HEART_POTENT_CURE);
+  partner.hp=79;
+  assert(BossAI_HeartPatient(&u)==&partner);
+  assert(BossAI_HeartChooseSlot(&u,0,1)==HEART_POTENT_CURE);
+  struct BattleAction cure={COMMAND_PSYNERGY,HEART_POTENT_CURE};
+  BossAI_HeartNoteTurn(&u,&cure);
+  for(int i=0;i<3;i++){
+    BossAI_HeartBeginRound();
+    assert(BossAI_HeartChooseSlot(&u,0,1)!=HEART_POTENT_CURE);
+  }
+  BossAI_HeartBeginRound();
+  u.hp=25;
+  assert(BossAI_HeartPatient(&u)==&u);
+  assert(BossAI_HeartChooseSlot(&u,0,1)==HEART_POTENT_CURE);
+  BossAI_HeartNoteTurn(&u,&cure);
+  for(int i=0;i<5;i++) BossAI_HeartBeginRound();
+  assert(BossAI_HeartChooseSlot(&u,0,1)!=HEART_POTENT_CURE);
+  partner.hp=0;
+  assert(BossAI_HeartPatient(&u)==&u);
+  u.aiActionIndex=0;
+  assert(BossAI_AshChooseSlot(&u,0,1)==ASH_HEALING_AURA);
+  struct BattleAction aura={COMMAND_PSYNERGY,ASH_HEALING_AURA};
+  BossAI_AshNoteTurn(&u,&aura);
+  BossAI_AshBeginRound();
+  assert(BossAI_AshChooseSlot(&u,0,1)!=ASH_HEALING_AURA);
+  u.aiActionIndex=2u << ARENA_HEAL_COUNT_SHIFT;
+  assert(BossAI_KegareChooseSlot(&u,7,1)!=KEGARE_PURE_PLY);
   u.hp=50;
   u.aiActionIndex=0;
   struct BattleAction summon={COMMAND_ENEMY_ABILITY,MYSTERY_P_STORM};
@@ -200,7 +237,32 @@ int main(void) {
   assert(choose(unit,6)==452);
   v.hp--;
   for(int i=0;i<8;i++) assert(choose(unit,i)==(i==6?497:452));
-""" + part(BOSS, '  if (unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW', '  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)') + """
+""" + part(BOSS, '  if (((unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW', '  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)') + """
   assert(choose(unit,6)==452 && (v.aiActionIndex & 15)==13);
+}
+""")
+
+
+def test_last_arena_win():
+    scene = (SRC / 'scene/another_vale.c').read_text()
+    assert scene.count('Arena_Result(line, finished);') == 2
+    assert 'if (won) finished = Arena_RecordVictory(pending - 1);' in scene
+    run_c("""
+#include <assert.h>
+#include <string.h>
+typedef int s32;
+enum {ARENA_FIGHTS=31};
+static unsigned char ARENA_BEATEN[ARENA_FIGHTS];
+""" + part(scene, 'static s32 Arena_RecordVictory', 'static void Arena_Result') + """
+int main(void) {
+  for(int last=0;last<ARENA_FIGHTS;last++) {
+    memset(ARENA_BEATEN,0,sizeof ARENA_BEATEN);
+    for(int i=0;i<ARENA_FIGHTS;i++) if(i!=last) {
+      assert(!Arena_RecordVictory(i));
+      assert(!Arena_RecordVictory(i));
+    }
+    assert(Arena_RecordVictory(last));
+    assert(!Arena_RecordVictory(last));
+  }
 }
 """)
