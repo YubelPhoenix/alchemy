@@ -5,6 +5,7 @@
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
+#include "heart_campaign.h"
 #include "another_vale.h"
 
 /// Returns 1 for an effect that still applies when the ability's damage has
@@ -100,6 +101,38 @@ s32 Ability_EffectAppliesToDowned(s32 effect) {
     if (IS_LEARNING_BOSS(unit))                                                \
       BOSS_WARY(unit) = 6;                                                     \
   }
+
+/// Percent of a blow that lands in the arena. Atropos and Veyra are the
+/// measure (the author, 27 December 2026): those who fell too easily alone hit
+/// harder, and two of Vaelen's side at once hit less and take more.
+static s32 Arena_Share(struct Unit *actor, struct Unit *target) {
+  s32 row, foe = actor->id >= ENEMY_ID_FIRST;
+  s32 index, bosses = 0;
+
+  row = (foe ? actor->id : target->id) - ENEMY_ID_FIRST;
+  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++)
+    if (gBattleWork->enemyIds[index] != BATTLE_UNIT_REMOVED && Unit_GetFar(gBattleWork->enemyIds[index])->hp > 0)
+      bosses++;
+  if (row == ENEMY_ROW_MYSTERY_LEADER)
+    return foe ? 150 : 100;
+  if (row == ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST || row == 165)
+    return foe ? 135 : 100;
+  /* His wardens stand in front of him: Corvus takes less while one is left. */
+  if (row == ENEMY_ROW_CORVUS)
+    return foe ? 124 : bosses > 1 ? 60 : 100;
+  if (row == ENEMY_ROW_HEART || row == ENEMY_ROW_AJA_XIAN)
+    return foe ? 135 : 100;
+  if (row == ENEMY_ROW_SURVEY_GOLEM || row == ENEMY_ROW_DUNE_SENTINEL || row == ENEMY_ROW_LENS_SENTINEL ||
+      row == ENEMY_ROW_CISTERN_BEAST || row == ENEMY_ROW_OSSUARY_GHOST_GUARD || row == ENEMY_ROW_OSSUARY_GHOST_MAGE)
+    return foe ? (row == ENEMY_ROW_CISTERN_BEAST ? 175 : 145) : 100;
+  if (row == ENEMY_ROW_VAELEN || row == ENEMY_ROW_ACHLYS || row == ENEMY_ROW_LETHE || row == ENEMY_ROW_NEMESIS) {
+    if (bosses > 1)
+      return foe ? 72 : 140;
+    if (index == 1 && row != ENEMY_ROW_VAELEN && foe)
+      return row == ENEMY_ROW_ACHLYS ? 135 : row == ENEMY_ROW_LETHE ? 130 : 112;
+  }
+  return 100;
+}
 
 /// Applies the turn's ability to one of its targets: first its damage or
 /// healing, then its added effect (a status, a stat change, a revival...).
@@ -469,6 +502,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           amount = hp - 1;
         }
       }
+      if (multiplier > 0)
+        amount = amount * Arena_Share(actor, target) / 100;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
       amount = BossLearn_HoldOn(target, hp, amount);
@@ -574,8 +609,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         amount = target->hpMax * 15 / 100;
       // The arena's large HP pools make unscaled recovery negligible.
       if (actor == target &&
-          (((actor->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW ||
-             actor->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN) && abilityId == ARENA_RECOVERY) ||
+          ((actor->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN && abilityId == ARENA_RECOVERY) ||
            (actor->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE && abilityId == ARENA_HEALING_AURA) ||
            (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL)))
         amount = target->hpMax * 12 / 100;
@@ -740,6 +774,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           amount = newHp;
         }
       }
+      if (multiplier > 0)
+        amount = amount * Arena_Share(actor, target) / 100;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, newHp, amount);
       amount = BossLearn_HoldOn(target, newHp, amount);

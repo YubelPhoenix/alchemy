@@ -199,6 +199,7 @@ enum BattleCastKind {
 void BossAI_BeginRound(void);
 void BossAI_NoteTurn(struct BattleAction *request, s32 result);
 s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick);
+s32 BossAI_Unused(struct Unit *unit, s32 unitId, s32 slot);
 s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                         const s32 *unitIds, const s32 *targetPositions,
                         s32 count);

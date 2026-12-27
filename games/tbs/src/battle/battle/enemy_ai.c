@@ -198,6 +198,8 @@ select_again:
     if (failedChoices == 0)
       BossAI_WraithAwaken(unit, request->unitId);
     selection = BossAI_ChooseSlot(unit, selection, failedChoices == 0);
+    if (failedChoices == 0)
+      selection = BossAI_Unused(unit, request->unitId, selection);
   }
 
 #ifdef ASHFALL_DIAG_BATTLE
@@ -225,15 +227,14 @@ select_again:
     if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL)
       abilityId = enemy->abilities[4];
   }
-  // Veyra can trade Slice for a single self-heal without delaying Last Light.
-  if (unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW && selection == 6 &&
-      unit->hp * 5 < unit->hpMax * 2 && !(unit->aiActionIndex & ARENA_HEAL_USED))
-    abilityId = ARENA_RECOVERY;
-  // Corvus's relief pair: one breaks armor, the other uses water attacks.
+  // Corvus's relief: first one breaks armor and the other uses water; the
+  // last pair heal and shield him (a player's wish, 27 December 2026).
   // Both retain their usual attacks in the other slots.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN &&
       (BOSS_WIND(unit) & BOSS_RELIEVED) && (selection & 1))
-    abilityId = (request->unitId & 1) ? 457 : 424;
+    abilityId = (BOSS_WIND(unit) & BOSS_RELIEVED_TWICE)
+                    ? ((request->unitId & 1) ? ARENA_PLY_WELL : 107)
+                    : ((request->unitId & 1) ? 457 : 424);
   // Jezera stops holding back below 35 percent: Demon Night for the wings.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA && abilityId == 443 &&
       unit->hp * 100 < unit->hpMax * 35 && unit->pp >= 12)
@@ -377,6 +378,14 @@ select_again:
            enemy->targetStrategy == TARGET_STRATEGY_RANDOM))
         goto next_candidate;
     }
+    // A sealed boss has only its weapon: spells it casts without PP are
+    // refused as well (players' report, 26 December 2026).
+    if (unit->psySeal != 0 && IS_LEARNING_BOSS(unit) &&
+        request->command == COMMAND_ENEMY_ABILITY && abilityId != ABILITY_ATTACK) {
+      u32 formula = ability->flags & ABILITY_FORMULA_MASK;
+      if (formula != ABILITY_FORMULA_ATTACK && formula != ABILITY_FORMULA_ATTACK_MULTIPLIED)
+        goto next_candidate;
+    }
     // A challenged enemy won't flee, and at its turn it no longer chooses a
     // guard (guards are settled as the round is built): both pick again.
     command = request->command;
@@ -420,8 +429,7 @@ select_again:
                   abilityId == ABILITY_SPASM) ||
                  (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE && abilityId == ARENA_HEALING_AURA) ||
                  (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL) ||
-                 ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN ||
-                   unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW) && abilityId == ARENA_RECOVERY))
+                 (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN && abilityId == ARENA_RECOVERY))
         allyTarget = Battle_FindTaggedSlotByValue(request->unitId);
       else
         allyTarget = BattleAI_ChooseTarget(request->unitId, ability);

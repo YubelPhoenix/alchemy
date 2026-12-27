@@ -101,18 +101,19 @@ s32 BossLearn_HoldOn(struct Unit *boss, s32 hp, s32 amount) {
   return hp > left ? hp - left : 1;
 }
 
-/// One replacement per escort while its commander is still standing.
+/// One replacement per escort while its commander is still standing, and two
+/// for Corvus's wardens.
 /// Use the same unit slot so formations cannot grow past their sprite budget.
 s32 BossLearn_Relief(struct Unit *unit) {
   struct Unit *leader;
   s32 warden = unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN;
   if ((!warden && unit->id != ENEMY_ID_FIRST + ENEMY_ROW_DRILL_KEEPER) ||
-      (BOSS_WIND(unit) & BOSS_RELIEVED))
+      (BOSS_WIND(unit) & (warden ? BOSS_RELIEVED_TWICE : BOSS_RELIEVED)))
     return 0;
   leader = BossAI_FindRow(warden ? ENEMY_ROW_CORVUS : ENEMY_ROW_DRESK);
   if (leader == 0 || leader->hp <= 0)
     return 0;
-  BOSS_WIND(unit) |= BOSS_RELIEVED;
+  BOSS_WIND(unit) |= BOSS_WIND(unit) & BOSS_RELIEVED ? BOSS_RELIEVED_TWICE : BOSS_RELIEVED;
   return warden ? unit->hpMax / 2 : unit->hpMax * 7 / 10;
 }
 
@@ -161,7 +162,7 @@ static void BossLearn_BeginRound(void) {
     if (BOSS_WARY(unit) != 0)
       BOSS_WARY(unit)--;
     if (BOSS_WIND(unit) & BOSS_HELD_ON)
-      BOSS_WIND(unit) = BOSS_WIND_SPENT | (BOSS_WIND(unit) & BOSS_RELIEVED);
+      BOSS_WIND(unit) = BOSS_WIND_SPENT | (BOSS_WIND(unit) & (BOSS_RELIEVED | BOSS_RELIEVED_TWICE));
     BOSS_WIND(unit) &= ~BOSS_STOOD_TALL;
     if (unit->hp > unit->hpMax / 2)
       BOSS_WIND(unit) |= BOSS_STOOD_TALL;
@@ -1501,8 +1502,7 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
     return;
   BossAI_MothWatch(request);
   unit = Unit_GetFar(request->unitId);
-  if (((unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW ||
-        unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN) &&
+  if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN &&
        request->parameter == ARENA_RECOVERY) ||
       (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && request->parameter == ARENA_PLY_WELL))
     unit->aiActionIndex |= ARENA_HEAL_USED;
@@ -1530,6 +1530,38 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
 /// every other enemy, without drawing a random number. Called by
 /// BattleAI_ChooseAction at an enemy's turn; firstPick is 0 on a re-pick after
 /// a refused move.
+/// A boss who has just picked something she has already shown tries a move
+/// nobody has seen instead, more often than not, until all of them are out.
+/// `fresh` leaves out what has a moment of its own: heals, dispels, the
+/// summon, and what is kept until a partner has fallen. The arena clears the
+/// bytes before each fight.
+s32 BossAI_Unused(struct Unit *unit, s32 unitId, s32 slot) {
+  u8 *shown = &gSaveBlock.unusedAfterPrizes[ARENA_SHOWN + (unitId & 7)];
+  s32 row = unit->id - ENEMY_ID_FIRST, fresh, i;
+
+  if (row == ENEMY_ROW_VENGEFUL_WRAITH)
+    fresh = unit->hp * 2 <= unit->hpMax ? 0x4f : 0x47;
+  else if (row == ENEMY_ROW_HEART)
+    fresh = 0xfd;
+  else if (unit->id == ENEMY_RIFT_MYSTERY_LEADER || row == ENEMY_ROW_MYSTERY_LEADER)
+    fresh = 0xfd;
+  else if (row == ENEMY_ROW_LETHE)
+    fresh = 0xff;
+  else if (row == ENEMY_ROW_ACHLYS)
+    fresh = 0xf6;
+  else
+    return slot;
+  fresh &= ~*shown;
+  if ((*shown >> slot) & 1 && fresh != 0 && (Battle_RandomFar() & 0xff) < 176) {
+    i = Battle_RandomFar() & 7;
+    while (!((fresh >> i) & 1))
+      i = (i + 1) & 7;
+    slot = i;
+  }
+  *shown |= 1 << slot;
+  return slot;
+}
+
 s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
   struct Unit *other;
 

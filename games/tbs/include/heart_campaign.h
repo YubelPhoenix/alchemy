@@ -162,7 +162,8 @@
 /* Three of Varethia's, sent to Deep Berth for the steward. */
 #define ENEMY_ROW_KINGS_SOLDIER 220
 #define FORMATION_KINGS_SOLDIERS 461
-#define ARENA_VEYRA_ROW 200
+/* Bytes of gSaveBlock.unusedAfterPrizes: the moves each enemy has shown. */
+#define ARENA_SHOWN 48
 #define ARENA_RECOVERY 497
 #define ARENA_PLY_WELL 94
 #define ARENA_POTENT_CURE 92

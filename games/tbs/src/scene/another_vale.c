@@ -376,6 +376,11 @@ static void Arena_Fight(s32 fight) {
     GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT0);
     GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT1);
   }
+  {
+    s32 i;
+    for (i = 0; i < 8; i++)
+      gSaveBlock.unusedAfterPrizes[ARENA_SHOWN + i] = 0;
+  }
   ARENA_PENDING = 1 + fight;
   Event_SetAfterBattleDestination((s32)&SceneId_AnotherVale, ARENA_RETURN);
   Event_SetDefeatDestination((s32)&SceneId_AnotherVale, ARENA_RETURN);
@@ -508,8 +513,8 @@ static const struct Trigger sTriggers[] = {
     {TRIGGER_TALK, ARENA_CAST + 17, CONDITION_ALWAYS, EVENT(Arena_Meet)},
     {TRIGGERS_END},
 };
-// The keeper and direct challenges share one completion list. Leave only
-// when the last previously unbeaten encounter is won, after its dialogue.
+// The keeper and direct challenges share one completion list. It says so
+// once, when the last previously unbeaten encounter is won.
 static s32 Arena_RecordVictory(s32 fight) {
   s32 i;
   if (ARENA_BEATEN[fight])
@@ -522,14 +527,8 @@ static s32 Arena_RecordVictory(s32 fight) {
 }
 
 static void Arena_Result(s32 line, s32 finished) {
-  if (!finished) {
-    Arena_Line(line);
-    return;
-  }
-  Arena_Line(MsgArenaComplete);
-  Sound_PlaySong(SONG_FADE_OUT_BGM);
-  Arena_Dark(1);
-  Event_SetDestination((s32)&SceneId_FileScreen, FILE_SCREEN_FROM_SANCTUM);
+  /* The hall stays open: anyone may be fought again. */
+  Arena_Line(finished ? MsgArenaComplete : line);
 }
 
 s32 AnotherVale_Initialize(void) {

@@ -138,7 +138,7 @@ static const u16 sNerethShare[][4] = {
     {170, 106, 116, 94}, // Drill-Keeper
     {200, 108, 118, 98}, // a soldier of the king's
     {1650, 164, 143, 132}, // Achlys
-    {720, 133, 124, 142}, // Lethe
+    {950, 133, 124, 142}, // Lethe
     {950, 143, 138, 120}, // Nemesis
     {1100, 106, 133, 126}, // Lamp Moth
     {90, 104, 84, 134}, // Soot Moth
@@ -220,14 +220,14 @@ static s32 Lead_Grow(s32 value, s32 percent, s32 most) {
 /// extra power and three possible hits of Swift Strike, or a second guard.
 static s32 Arena_AttackLimit(s32 index) {
   s32 i, hp = 0, defense = 0, count = Party_CountMembers();
-  s32 percent = 48;
+  s32 percent = index == ENEMY_ROW_GAOL_CAPTAIN ? 48 : 68;
   if (count <= 0)
     return 999;
   if (index == ENEMY_ROW_AJA_XIAN || index == ENEMY_ROW_JEZERA)
-    percent = 36;
+    percent = 64;
   else if (index == ENEMY_ROW_OSSUARY_GHOST_GUARD ||
            index == ENEMY_ROW_OSSUARY_GHOST_MAGE)
-    percent = 32;
+    percent = 50;
   for (i = 0; i < count; ++i) {
     struct Unit *member = Unit_Get(gSaveBlock.party[i]);
     hp += member->hpMax;
