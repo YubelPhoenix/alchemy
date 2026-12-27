@@ -37,3 +37,15 @@ Its long lists are a reference, not a second schedule.
 - Done: a blow that kills outright does nothing to a boss.
 - ??? and Heart together act once a round each until one falls; play them again at level 36.
 - "Woman in Ash" or "Ash Jenna" in the campaign's battles: the author to say.
+
+**Balance: what players of the boss arena said (26 and 27 December 2026). The author wants the main game balanced by it.**
+- The standard is Menardi Atropos and Veyra. Players enjoyed those two most. Measure other bosses against them; leave Atropos as she is.
+- Veyra hits right but fell too soon: more HP and Defense, no more Attack.
+- ??? posed little threat; Vaelen felt the easiest. Both must be among the hardest.
+- Ash Jenna used Annihilation almost every turn: rare, and never two rounds running.
+- A Psynergy seal did nothing they could see: a sealed boss must keep to weapon moves.
+- Heart: Outer Space is great, Dragon Driver was too tame.
+- Corvus should call more Salt-Wardens of different kinds, like Star Magician of The Lost Age.
+- Mia's Agility-lowering Psynergy was praised: keep bosses open to it.
+- Bosses must use all eight of their moves, and never get stuck guarding.
+- The arena's answers are on branch `boss-arena` (`boss_ai.c`, `enemy_ai.c`, `target_exec.c`, `party.c`). Carry over the ideas, not the numbers: the arena is set for levels 30 to 45 and the campaign meets each boss at its own level.
