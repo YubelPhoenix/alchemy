@@ -194,3 +194,5 @@ jobs:
       - name: Confirm the modified ROM was built
         run: test -s out/tbs-en/tbs-en.gba
 
+      - name: Confirm arena output fits the cartridge
+        run: test "$(stat -c %s out/tbs-en/tbs-en.gba)" -le 33554432
