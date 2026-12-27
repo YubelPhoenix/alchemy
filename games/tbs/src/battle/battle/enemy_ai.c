@@ -174,34 +174,10 @@ select_again:
     // bits.
     selection = selectionMemory->selection;
     if (retry != 0) {
-      // These optional bosses have authored eight-action cycles.
-      // A sealed/unaffordable spell or a pointless buff must not consume
-      // the next scheduled technique too. Re-picks use their existing Attack
-      // slot without advancing the cycle a second time; all other rows keep
-      // the stock re-pick policy.
-      if (failedChoices != 0 &&
-          unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LENS_SENTINEL)
-        selection = 5;
-      else if (failedChoices != 0 &&
-               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_RITE_WARDEN)
-        selection = 6;
-      else if (failedChoices != 0 &&
-               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM)
-        selection = 3;
-      else if (failedChoices != 0 &&
-               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN)
-        selection = 2;
-      else if (failedChoices != 0 &&
-               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST)
-        selection = 0; // Attack without consuming another warning-cycle slot.
-      else if (failedChoices != 0 &&
-               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_ROYAL_SENTINEL)
-        selection = 1; // Preserve the defensive cycle when a buff cannot be used.
-      else if (failedChoices != 0 &&
-               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA)
-        selection = 0; // Out of PP or sealed: she kicks and keeps her rhythm.
-      else if (failedChoices != 0 && sarahVault)
-        selection = 0; // Legal basic attack; keep the announced rhythm.
+      // The arena lists no longer reserve a basic attack slot. A rejected
+      // move gets a plain strike below, without eating another cycle slot.
+      if (failedChoices != 0)
+        selection = 0;
       else
         selectionMemory->selection = selection + 1;
     }
@@ -242,20 +218,31 @@ select_again:
   useItem = (*itemActionMask >> selection) & 1;
   useItem &= itemsAllowed;
   abilityId = enemy->abilities[selection];
+  // Corvus's relief pair: one breaks armor, the other uses water attacks.
+  // Both retain their usual attacks in the other slots.
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN &&
+      (BOSS_WIND(unit) & BOSS_RELIEVED) && (selection & 1))
+    abilityId = (request->unitId & 1) ? 457 : 424;
   // Jezera stops holding back below 35 percent: Demon Night for the wings.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA && abilityId == 443 &&
       unit->hp * 100 < unit->hpMax * 35 && unit->pp >= 12)
     abilityId = 161;
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH) {
-    // Sarah's moves grow with her fights (gSarahStages).
-    abilityId =
-        gSarahStages[(GameFlag_GetFar(FLAG_DARK_SARAH_STAGE_BIT0) != 0) |
-                     ((GameFlag_GetFar(FLAG_DARK_SARAH_STAGE_BIT1) != 0) << 1)]
-            .abilities[selection & 7];
+    // The last stage uses all eight techniques in the arena enemy row.
+    s32 stage = (GameFlag_GetFar(FLAG_DARK_SARAH_STAGE_BIT0) != 0) |
+                ((GameFlag_GetFar(FLAG_DARK_SARAH_STAGE_BIT1) != 0) << 1);
+    if (stage != 3)
+      abilityId = gSarahStages[stage].abilities[selection & 7];
     // A Potion only when badly hurt (below 40 percent), half the time;
     // never otherwise, whatever the place.
     useItem = itemsAllowed && unit->hp * 100 < unit->hpMax * 40 &&
               (Battle_RandomFar() & 1);
+  }
+  if (failedChoices && (strategyKind == ACTION_STRATEGY_IN_ORDER ||
+                        strategyKind == ACTION_STRATEGY_RANDOM_START ||
+                        failedChoices >= 2)) {
+    abilityId = ABILITY_ATTACK;
+    useItem = 0;
   }
   if (punish != 0) {
     abilityId = ABILITY_ANNIHILATION;
@@ -357,11 +344,9 @@ select_again:
       switch (request->command) {
       case COMMAND_DEFEND:
       case COMMAND_TOTAL_DEFENSE:
-        // A guard kept here is already committed and is not re-picked on
-        // dispatch. Consume that slot once, or the Survey Golem never
-        // progresses beyond the guard in its authored cycle.
-        if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM &&
-            *actionStrategy == ACTION_STRATEGY_IN_ORDER)
+        // Dispatch skips a committed guard. Advance here exactly once.
+        if (strategyKind == ACTION_STRATEGY_IN_ORDER ||
+            strategyKind == ACTION_STRATEGY_RANDOM_START)
           selectionMemory->selection = selection + 1;
         break;
       default:

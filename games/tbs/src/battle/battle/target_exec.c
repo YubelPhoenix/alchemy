@@ -634,6 +634,13 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         if (pass == 0)
           elementBonus = 0;
         power = ability->power;
+        // Arena Kaiserdammerung is a guaranteed phase action. Keep its
+        // splash and elemental modifiers, with a survivable neutral base.
+        if (abilityId == ABILITY_P_STORM_SUMMON && IS_PARTY_UNIT(targetId) &&
+            (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER ||
+             actor->id == ENEMY_RIFT_MYSTERY_LEADER) &&
+            power > target->hpMax * 55 / 100)
+          power = target->hpMax * 55 / 100;
         // Ash Jenna's Mars spells must threaten a fully developed party.
         // This affects only her elemental damage, not any other unit.
         if (actor->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE &&
@@ -643,6 +650,11 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
         if (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS &&
             element == ELEMENT_MARS && IS_PARTY_UNIT(targetId) &&
             (abilityId == 53 || abilityId == 59))
+          power += power / 2;
+        // Dragon Driver is shared with Atropos. Raise only Heart's version.
+        if (abilityId == 515 && IS_PARTY_UNIT(targetId) &&
+            (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART ||
+             actor->id == ENEMY_ID_FIRST + 165))
           power += power / 2;
         // Heart's Outer Space, her revenge on Matthew, must hurt a fully grown
         // party: a fifth of the target's max HP on top, and Isaac, who has

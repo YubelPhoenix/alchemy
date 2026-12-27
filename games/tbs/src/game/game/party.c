@@ -122,7 +122,7 @@ static const u16 sNerethShare[][4] = {
     {95, 100, 95, 130},   // Little Death
     {120, 108, 112, 90}, // Soul Army
     {165, 116, 138, 70}, // Crown Armor
-    {950, 110, 140, 130}, // Veyra
+    {1100, 110, 150, 130}, // Veyra
     {160, 112, 106, 95}, // Headsman
     {105, 102, 92, 125}, // Horn Raptor
     {108, 104, 98, 98}, // Wrecker
@@ -131,7 +131,7 @@ static const u16 sNerethShare[][4] = {
     {850, 112, 137, 120}, // Corvus
     {190, 104, 116, 92}, // Salt-Warden
     {1000, 126, 140, 132}, // Maelis
-    {1850, 140, 148, 142}, // Vaelen
+    {1950, 140, 155, 142}, // Vaelen
     {1250, 134, 143, 104}, // Saltmaw
     {95, 100, 112, 78}, // Salt Louse
     {900, 120, 140, 116}, // Dresk
@@ -215,12 +215,33 @@ static s32 Lead_Grow(s32 value, s32 percent, s32 most) {
   return value >= most ? value : grown > most ? most : grown;
 }
 
+/// Match the physical threat of a scaled arena boss to the starting party.
+/// A neutral blow does half of Attack minus Defense. Leave room for the
+/// extra power and three possible hits of Swift Strike, or a second guard.
+static s32 Arena_AttackLimit(s32 index) {
+  s32 i, hp = 0, defense = 0, count = Party_CountMembers();
+  s32 percent = 48;
+  if (count <= 0)
+    return 999;
+  if (index == ENEMY_ROW_AJA_XIAN || index == ENEMY_ROW_JEZERA)
+    percent = 36;
+  else if (index == ENEMY_ROW_OSSUARY_GHOST_GUARD ||
+           index == ENEMY_ROW_OSSUARY_GHOST_MAGE)
+    percent = 32;
+  for (i = 0; i < count; ++i) {
+    struct Unit *member = Unit_Get(gSaveBlock.party[i]);
+    hp += member->hpMax;
+    defense += member->def;
+  }
+  return (defense + hp * percent / 100) / count;
+}
+
 /// Enemies keep pace with a party that has outgrown them, so that levels,
 /// Djinn and classes make it stronger without making the fight nothing. A
 /// party that has only kept up meets every enemy as its row has it.
 static void Enemy_KeepPace(struct Unit *unit, s32 index) {
   s32 lead = Party_Lead(unit->level);
-  s32 boss = unit->baseHp >= BOSS_LEARN_HP, late;
+  s32 boss = unit->baseHp >= BOSS_LEARN_HP, late, limit;
 
   /* Aja in Alderwatch, beside Vault, and Ash Jenna in Bilibin: met at level 5
    * or at 15. Each grows from level 7 (8) on, and from 12 (11) has the HP of
@@ -247,7 +268,12 @@ static void Enemy_KeepPace(struct Unit *unit, s32 index) {
   unit->baseHp = Lead_Grow(unit->baseHp, lead * (boss ? 4 : 3) + late * 12, 9999);
   unit->hp = unit->baseHp;
   unit->hpMax = unit->baseHp;
-  unit->baseAttack = Lead_Grow(unit->baseAttack, lead * (boss ? 2 : 1) + late * 18, 999);
+  unit->baseAttack = Lead_Grow(unit->baseAttack, lead * (boss ? 2 : 1), 999);
+  if (boss) {
+    limit = Arena_AttackLimit(index);
+    if (unit->baseAttack > limit)
+      unit->baseAttack = limit;
+  }
   unit->baseDefense = Lead_Grow(unit->baseDefense, lead * (boss ? 2 : 1) + late * 4, 999);
   unit->baseAgility = Lead_Grow(unit->baseAgility, lead + late * 6, 999);
 }

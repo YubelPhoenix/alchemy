@@ -100,19 +100,19 @@ s32 BossLearn_HoldOn(struct Unit *boss, s32 hp, s32 amount) {
   return hp > left ? hp - left : 1;
 }
 
-/// "I can get more people." While Dresk stands, a drill-keeper who would fall
-/// is carried off and another steps into his place, once for each of the two.
-/// The new man's HP, or 0 when nobody comes.
+/// One replacement per escort while its commander is still standing.
+/// Use the same unit slot so formations cannot grow past their sprite budget.
 s32 BossLearn_Relief(struct Unit *unit) {
-  struct Unit *dresk;
-
-  if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_DRILL_KEEPER || (BOSS_WIND(unit) & BOSS_RELIEVED))
+  struct Unit *leader;
+  s32 warden = unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN;
+  if ((!warden && unit->id != ENEMY_ID_FIRST + ENEMY_ROW_DRILL_KEEPER) ||
+      (BOSS_WIND(unit) & BOSS_RELIEVED))
     return 0;
-  dresk = BossAI_FindRow(ENEMY_ROW_DRESK);
-  if (dresk == 0 || dresk->hp <= 0)
+  leader = BossAI_FindRow(warden ? ENEMY_ROW_CORVUS : ENEMY_ROW_DRESK);
+  if (leader == 0 || leader->hp <= 0)
     return 0;
   BOSS_WIND(unit) |= BOSS_RELIEVED;
-  return unit->hpMax * 7 / 10;
+  return warden ? unit->hpMax / 2 : unit->hpMax * 7 / 10;
 }
 
 /// What Total Defense divides damage by: a tenth gets through at first, a
@@ -481,7 +481,7 @@ enum AshSlot {
 #define ASH_BITS (0x3ff0u)
 STATIC_ASSERT((ASH_BITS & BOSS_RESERVED_BITS) == 0);
 STATIC_ASSERT((ASH_BITS & BOSS_LAST_AIM_BITS) == 0);
-#define ASH_ANNIHILATION_CHANCE 156
+#define ASH_ANNIHILATION_CHANCE 40
 #define ASH_BREAK_AFTER_ROUNDS 2
 
 /// Ash Jenna's memory brought up to date at the start of a round.
@@ -489,7 +489,7 @@ static void BossAI_AshBeginRound(void) {
 #if BOSS_AI_ASH_JENNA
   struct Unit *ash = BossAI_FindRow(ENEMY_ASH_JENNA_VALE);
   u32 memory;
-  u32 since;
+  u32 since, wait;
 
   if (ash == 0)
     return;
@@ -500,6 +500,9 @@ static void BossAI_AshBeginRound(void) {
   memory &= ~(ASH_MELTDOWN_THIS_ROUND_BIT | (3u << ASH_ANNIHILATION_SHIFT) |
               (3u << ASH_BREAK_SHIFT) | (3u << ASH_TURNS_SHIFT) |
               ASH_DRAIN_USED_BIT | ASH_SEVERE_USED_BIT);
+  wait = (ash->aiActionIndex >> ASH_ANNIHILATION_SHIFT) & 3;
+  if (wait)
+    memory |= (wait - 1) << ASH_ANNIHILATION_SHIFT;
   memory |= ASH_STARTED_BIT | (since << ASH_BREAK_SHIFT);
   ash->aiActionIndex = memory;
 #endif
@@ -525,11 +528,9 @@ static void BossAI_AshNoteTurn(struct Unit *unit,
     if (slot == ASH_MELTDOWN)
       memory |= ASH_MELTDOWN_THIS_ROUND_BIT;
   } else if (slot == ASH_ANNIHILATION) {
-    count = (memory >> ASH_ANNIHILATION_SHIFT) & 3;
-    if (count < 3)
-      count++;
+    // No second execution this round or the next, even below half HP.
     memory &= ~(3u << ASH_ANNIHILATION_SHIFT);
-    memory |= count << ASH_ANNIHILATION_SHIFT;
+    memory |= 2u << ASH_ANNIHILATION_SHIFT;
   }
   if (slot == ASH_SEVERE_BLOW || request->parameter == ABILITY_VENGEANCE)
     memory |= ASH_SEVERE_USED_BIT;
@@ -552,12 +553,11 @@ static s32 BossAI_AshChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
   s32 roll2 = Battle_RandomFar() & 0xff;
   struct BossPartyView view;
   s32 late = unit->hp * 2 < unit->hpMax;
-  s32 limit = late ? 2 : 1;
   BossAI_ViewParty(&view);
   if (!firstPick)
     return ASH_ACID_BLESSING;
-  if (view.alive > 1 && (s32)done < limit &&
-      roll < (late ? 196 : ASH_ANNIHILATION_CHANCE))
+  if (view.alive > 1 && done == 0 &&
+      roll < (late ? 56 : ASH_ANNIHILATION_CHANCE))
     return ASH_ANNIHILATION;
   if (turns == 0 && (memory & ASH_MELTDOWN_THIS_ROUND_BIT) == 0 &&
       (!(memory & ASH_STARTED_BIT) || since >= ASH_BREAK_AFTER_ROUNDS) &&
@@ -766,6 +766,7 @@ enum MysterySlot {
 /// Two turns must pass between Glepnir's drains; P-Vortex also has a short
 /// cooldown.
 /// These bits are independent of the stock action cycle and other boss memory.
+#define MYSTERY_SUMMON_USED (1u << 10)
 #define MYSTERY_GLEPNIR_WAIT_SHIFT 4
 #define MYSTERY_VORTEX_WAIT_SHIFT 6
 #define MYSTERY_BITS ((3u << MYSTERY_GLEPNIR_WAIT_SHIFT) | \
@@ -774,6 +775,9 @@ STATIC_ASSERT((MYSTERY_BITS & BOSS_RESERVED_BITS) == 0);
 STATIC_ASSERT((MYSTERY_BITS & BOSS_LAST_AIM_BITS) == 0);
 STATIC_ASSERT((MYSTERY_ENRAGED & (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS |
                                   MYSTERY_BITS)) == 0);
+
+STATIC_ASSERT((MYSTERY_SUMMON_USED & (MYSTERY_ENRAGED | MYSTERY_BITS |
+               BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
 
 /// Count down tactical-move cooldowns once per round, not once per re-pick.
 static void BossAI_MysteryTickCooldowns(struct Unit *unit) {
@@ -809,6 +813,8 @@ static void BossAI_MysteryNoteTurn(struct Unit *unit,
   if (slot < 0 && request->command != COMMAND_ENEMY_ABILITY &&
       request->command != COMMAND_PSYNERGY && request->command != COMMAND_ATTACK)
     return;
+  if (slot == MYSTERY_P_STORM)
+    memory |= MYSTERY_SUMMON_USED;
   if (slot == MYSTERY_GLEPNIR) {
     memory &= ~(3u << MYSTERY_GLEPNIR_WAIT_SHIFT);
     memory |= 3u << MYSTERY_GLEPNIR_WAIT_SHIFT;
@@ -889,6 +895,8 @@ static s32 BossAI_MysteryChooseSlot(struct Unit *unit,s32 slot,s32 firstPick) {
    MessageArgument_ClearAllFar();
  }
  if (!firstPick) return MYSTERY_RANSNETZ;
+ if (late && !(memory & MYSTERY_SUMMON_USED))
+   return MYSTERY_P_STORM;
  if (view.buffed && ((memory>>MYSTERY_VORTEX_WAIT_SHIFT)&3)==0 && roll<24)
    return MYSTERY_P_VORTEX;
  if (view.pp>=16 && ((memory>>MYSTERY_GLEPNIR_WAIT_SHIFT)&3)==0 &&
@@ -898,7 +906,7 @@ static s32 BossAI_MysteryChooseSlot(struct Unit *unit,s32 slot,s32 firstPick) {
    if (roll<169) return MYSTERY_STERNBRECHER;
    if (roll<210) return MYSTERY_GOTTERKANONE;
    if (roll<237) return MYSTERY_EX_GOTTERKANONE;
-   return MYSTERY_P_STORM;
+   return MYSTERY_RANSNETZ;
  }
  if (roll<75) return MYSTERY_EXPLOSION;
  if (roll<132) return MYSTERY_STERNBRECHER;
@@ -920,6 +928,10 @@ static s32 BossAI_RiftCommanderChooseSlot(struct Unit *unit, s32 slot, s32 first
   if (!firstPick)
     return MYSTERY_RANSNETZ;
   BossAI_ViewParty(&view);
+  if (unit->hp * 2 <= unit->hpMax && !(memory & MYSTERY_SUMMON_USED))
+    return MYSTERY_P_STORM;
+  if (slot == MYSTERY_P_STORM)
+    return MYSTERY_RANSNETZ;
   heart = BossAI_FindRow(165);
   if (heart != 0 && heart->hp > 0 && view.buffed >= 2 && vortexReady)
     return MYSTERY_P_VORTEX;
@@ -1208,7 +1220,7 @@ static s32 BossAI_MothChooseSlot(struct Unit *unit, s32 firstPick) {
   roll = Battle_RandomFar() & 0xff;
   if ((memory & MOTH_LIT_BITS) && !(memory & MOTH_DIVED) && roll < 184)
     return MOTH_LAMP_DIVE;
-  if (!(memory & MOTH_DUSTED) && roll < 224)
+  if (!(memory & MOTH_DUSTED) && roll < 128)
     return MOTH_WING_DUST;
   return BossAI_Spread(MOTH_ATTACK);
 }
@@ -1305,7 +1317,7 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
     return GUARD_ATTACK;
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_ACHLYS) {
     BossAI_GuardSide(&hurt, &plain, 1);
-    if (GUARD_READY(ACHLYS_TREASON) && roll < 180)
+    if (GUARD_READY(ACHLYS_TREASON) && roll < 116)
       return ACHLYS_TREASON;
     if (hurt && GUARD_READY(ACHLYS_FEET) && roll2 < 150)
       return ACHLYS_FEET;
@@ -1314,20 +1326,20 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
     return GUARD_READY(ACHLYS_CULL) && roll2 < 128 ? ACHLYS_CULL : BossAI_Spread(4);
   }
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LETHE) {
-    if (GUARD_READY(LETHE_HAMSTRING) && roll < 90)
+    if (GUARD_READY(LETHE_HAMSTRING) && roll < 64)
       return LETHE_HAMSTRING;
-    if (GUARD_READY(LETHE_WHEEL) && roll < 170)
+    if (GUARD_READY(LETHE_WHEEL) && roll < 128)
       return LETHE_WHEEL;
-    return GUARD_READY(LETHE_TWIN) && roll2 < 150 ? LETHE_TWIN : BossAI_Spread(3);
+    return GUARD_READY(LETHE_TWIN) && roll2 < 112 ? LETHE_TWIN : BossAI_Spread(3);
   }
   BossAI_GuardSide(&hurt, &plain, 2);
-  if (unit->hp * 100 < unit->hpMax * 60 && GUARD_READY(NEMESIS_PRICE) && roll < 150)
+  if (unit->hp * 100 < unit->hpMax * 60 && GUARD_READY(NEMESIS_PRICE) && roll < 96)
     return NEMESIS_PRICE;
-  if (plain && GUARD_READY(NEMESIS_OATH) && roll < 140)
+  if (plain && GUARD_READY(NEMESIS_OATH) && roll < 128)
     return NEMESIS_OATH;
   if (GUARD_READY(NEMESIS_RITES) && roll2 < (unit->hp * 2 < unit->hpMax ? 170 : 100))
     return NEMESIS_RITES;
-  return GUARD_READY(NEMESIS_TIDE) && roll2 < 170 ? NEMESIS_TIDE : BossAI_Spread(4);
+  return GUARD_READY(NEMESIS_TIDE) && roll2 < 200 ? NEMESIS_TIDE : BossAI_Spread(4);
 #undef GUARD_READY
 }
 
