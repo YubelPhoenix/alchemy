@@ -1,4 +1,4 @@
-# Game text: \n starts a display line; {page_break} starts a page.
+﻿# Game text: \n starts a display line; {page_break} starts a page.
 # Presentation commands, including endings, remain inside the text.
 # Boundary fragments retain {line_break} for gettext numeric-key compatibility.
 msgid ""
@@ -2656,7 +2656,7 @@ msgstr "{article_class:2}Cleric's Ring"
 
 msgctxt "MsgEnemyName"
 msgid "00655"
-msgstr "Woman in Ash"
+msgstr "Ash Jenna"
 
 msgctxt "message"
 msgid "00656"
@@ -3024,7 +3024,7 @@ msgstr "Wild Gryphon"
 
 msgctxt "message"
 msgid "00747"
-msgstr "Woman in Ash"
+msgstr "Ash Jenna"
 
 msgctxt "message"
 msgid "00748"

@@ -49,3 +49,9 @@ Its long lists are a reference, not a second schedule.
 - Mia's Agility-lowering Psynergy was praised: keep bosses open to it.
 - Bosses must use all eight of their moves, and never get stuck guarding.
 - The arena's answers are on branch `boss-arena` (`boss_ai.c`, `enemy_ai.c`, `target_exec.c`, `party.c`). Carry over the ideas, not the numbers: the arena is set for levels 30 to 45 and the campaign meets each boss at its own level.
+
+**Decided by the author (27 December 2026)**
+- Her name is Ash Jenna, in battles too (not "Woman in Ash"). People may call her Jenna when they speak to her or about her.
+- The ending's newer lines are approved (Vaelen's last offer, Garet's promise, the doubt outside the lighthouse, the sunrise scene), and may be reworded where the tension and drama need it.
+- The boss arena stays as the testing hub: new bosses and balance are tried on `boss-arena` first.
+- Order for the 10/10: main brought up to date with the arena's lessons; the story to its end; the audit; the weak spots; polish; a full playthrough.
