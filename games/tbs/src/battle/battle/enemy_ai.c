@@ -218,6 +218,10 @@ select_again:
   useItem = (*itemActionMask >> selection) & 1;
   useItem &= itemsAllowed;
   abilityId = enemy->abilities[selection];
+  // Veyra can trade Slice for a single self-heal without delaying Last Light.
+  if (unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW && selection == 6 &&
+      unit->hp * 5 < unit->hpMax * 2 && !(unit->aiActionIndex & VEYRA_RECOVERED))
+    abilityId = ARENA_VEYRA_RECOVERY;
   // Corvus's relief pair: one breaks armor, the other uses water attacks.
   // Both retain their usual attacks in the other slots.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN &&

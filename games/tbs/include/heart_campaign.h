@@ -162,5 +162,8 @@
 /* Three of Varethia's, sent to Deep Berth for the steward. */
 #define ENEMY_ROW_KINGS_SOLDIER 220
 #define FORMATION_KINGS_SOLDIERS 461
+#define ARENA_VEYRA_ROW 200
+#define ARENA_VEYRA_RECOVERY 497
+#define VEYRA_RECOVERED (1u << 4)
 #define ENEMY_ROW_LAST ENEMY_ROW_KINGS_SOLDIER
 #endif

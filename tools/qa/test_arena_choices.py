@@ -179,3 +179,28 @@ int main(void) {
   assert(BossAI_AshChooseSlot(&u,0,1)==ASH_ANNIHILATION);
 }
 """)
+
+
+def test_veyra_recovery():
+    abilities = bf.parse_array(SRC / 'game/abilities.c', 'gAbilityDefinitions')
+    assert abilities[497]['comment'].strip() == 'Recovery'
+    assert bf.load()['enemies'][200]['fields']['abilities'][6] == 452
+    run_c(HEADER + """
+#include <assert.h>
+enum { ENEMY_ID_FIRST=1000, COMMAND_ENEMY_ABILITY=5 };
+struct TestUnit {int id, hp, hpMax; unsigned aiActionIndex;};
+static int choose(struct TestUnit *unit, int selection) {
+  int abilityId = 452;
+""" + part(ENEMY, '  // Veyra can trade', "  // Corvus's relief") + """
+  return abilityId;
+}
+int main(void) {
+  struct TestUnit v = {1200,400,1000,13}, *unit = &v;
+  struct Action {int command, parameter;} action = {5,497}, *request = &action;
+  assert(choose(unit,6)==452);
+  v.hp--;
+  for(int i=0;i<8;i++) assert(choose(unit,i)==(i==6?497:452));
+""" + part(BOSS, '  if (unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW', '  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)') + """
+  assert(choose(unit,6)==452 && (v.aiActionIndex & 15)==13);
+}
+""")

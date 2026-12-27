@@ -1467,6 +1467,9 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
     return;
   BossAI_MothWatch(request);
   unit = Unit_GetFar(request->unitId);
+  if (unit->id == ENEMY_ID_FIRST + ARENA_VEYRA_ROW &&
+      request->command == COMMAND_ENEMY_ABILITY && request->parameter == ARENA_VEYRA_RECOVERY)
+    unit->aiActionIndex |= VEYRA_RECOVERED;
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)
     BossAI_MothNoteTurn(unit, request);
   else if (IS_GUARD_ID(unit->id))
