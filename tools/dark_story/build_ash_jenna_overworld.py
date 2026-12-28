@@ -21,6 +21,7 @@ head, hair, outfit and palette remain the source of every frame.
 """
 from pathlib import Path
 import re
+import sys
 
 import numpy as np
 from PIL import Image
@@ -149,3 +150,7 @@ facing = [step * 4 + direction for step in range(STEPS)
 (SPRITES / "spr_094.tsv").write_text(script + "\nlist\t" + " ".join(map(str, facing)) + "\n")
 print(f"Rebuilt spr_094.png: 44 frames, "
       f"{len(set(indices[visible].tolist()))} colours from the shared palette")
+# She breathes while she stands, like the party.
+sys.path.insert(0, str(ROOT / "tools/ashfall_devkit/sprites/story_people"))
+from breathe import breathe  # noqa: E402
+breathe(94)
