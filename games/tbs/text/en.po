@@ -1,4 +1,4 @@
-﻿# Game text: \n starts a display line; {page_break} starts a page.
+# Game text: \n starts a display line; {page_break} starts a page.
 # Presentation commands, including endings, remain inside the text.
 # Boundary fragments retain {line_break} for gettext numeric-key compatibility.
 msgid ""
