@@ -60,3 +60,8 @@ Its long lists are a reference, not a second schedule.
 - Corvus calls new wardens on his own turn, up to six, each named for his trade (`boss-arena` 70afec216d: `BossAI_CorvusPlaces`, `Corvus_CallWardens`). Asked for by players and the author, after the Star Magician.
 - Tess and Lethe are the same person in two lives. Lethe now has long hair on the map; decide whether Tess should match.
 - GPT and Ayre are working through `Ashfall-local-work-order.md` on `local-ollama-work`; read their hand-back first.
+
+**The author, 28 December 2026, evening: Nereth first.** "prioritize nereth. we havent been doing much. we still have alot ground to cover." Nereth's unbuilt places come before Weyard's polish, the audit and the tools.
+- Every ordinary and dungeon enemy needs real moves: "they currently dont". Counted in `enemies.c`: Salt-Louse has none (7 plain Attacks); Lamp Jelly, Drill Keeper, Stray Wolf and Nythera's Sentinel have one; Wolf, Wyvern, Soul Army, Crown Armor, Raptor, Wrecker, Reefback, Salt-Warden, Soot Moth and King's Soldier two; Little Death and Headsman three. Bosses in Nereth already have eight.
+- The author's PowerShell hung: the local work order falls to Claude, after Nereth.
+
