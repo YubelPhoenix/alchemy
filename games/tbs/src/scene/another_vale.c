@@ -109,6 +109,7 @@ enum { ARENA_FIGHTS = 31, ARENA_ROWS = 8, ARENA_RETURN = 10 };
 #define ARENA_GREETED (gSaveBlock.unusedAfterPrizes[62])
 #define ARENA_AT_HOME (gSaveBlock.unusedAfterPrizes[59])     /* she was talked to where she stands */
 #define ARENA_LAST (gSaveBlock.unusedAfterPrizes[63])        /* where the list stood */
+#define ARENA_SORRY (gSaveBlock.unusedAfterPrizes[58])       /* Heart has said it */
 static void (*const sSetParty)(void) = AnotherVale_PrepareParty;
 static void Arena_Line(s32 message) { FieldMessage_Show(message, FIELD_MESSAGE_ZOOM); }
 static struct Window *Arena_DrawList(s32 page) {
@@ -154,142 +155,417 @@ static s32 Arena_Choose(void) {
   return at;
 }
 /* Who says what, before a fight (0), after a win (1) or a loss (2). */
+/* What is said, and what is done between: a row whose message is below ACT_LAST is acting. When: 0 before, 1 won, 2 lost; 3 and 4
+ * before and won once Heart has said she is sorry. (The author, 28 December 2026: "the player should feel emotion".) */
+enum { ARENA_ALL = 102, ARENA_ALL_AND_FIRST = 103 };
+enum { ACT_START, ACT_ASK, ACT_DOTS, ACT_WINCE, ACT_ANGER, ACT_NOD, ACT_SHAKE, ACT_AWAY, ACT_BACK, ACT_TOWARD, ACT_NEAR, ACT_WAIT, ACT_SHOCK, ACT_LAST };
 static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[] = {
-    {420, 0, ARENA_FIRST, MsgArenaSaid000},
-    {420, 0, ACTOR_MIA, MsgArenaSaid001},
-    {420, 0, ARENA_FIRST, MsgArenaSaid002},
-    {420, 0, ACTOR_PARTY_LEADER, MsgArenaSaid003},
-    {386, 0, ARENA_FIRST, MsgArenaSaid004},
-    {386, 0, ACTOR_IVAN, MsgArenaSaid005},
-    {386, 0, ARENA_FIRST, MsgArenaSaid006},
-    {386, 0, ACTOR_PARTY_LEADER, MsgArenaSaid007},
-    {384, 0, ARENA_FIRST, MsgArenaSaid008},
-    {384, 0, ACTOR_MIA, MsgArenaSaid009},
-    {384, 0, ARENA_FIRST, MsgArenaSaid010},
-    {384, 0, ACTOR_PARTY_LEADER, MsgArenaSaid011},
-    {383, 0, ARENA_FIRST, MsgArenaSaid012},
-    {383, 0, ACTOR_IVAN, MsgArenaSaid013},
-    {383, 0, ARENA_FIRST, MsgArenaSaid014},
-    {383, 0, ACTOR_PARTY_LEADER, MsgArenaSaid015},
-    {430, 0, ARENA_FIRST, MsgArenaSaid016},
-    {430, 0, ACTOR_MIA, MsgArenaSaid017},
-    {430, 0, ARENA_FIRST, MsgArenaSaid018},
-    {430, 0, ACTOR_PARTY_LEADER, MsgArenaSaid019},
-    {390, 0, ARENA_FIRST, MsgArenaSaid020},
-    {390, 0, ACTOR_GARET, MsgArenaSaid021},
-    {390, 0, ACTOR_IVAN, MsgArenaSaid022},
-    {390, 0, ARENA_FIRST, MsgArenaSaid023},
-    {390, 0, ACTOR_IVAN, MsgArenaSaid024},
-    {390, 0, ARENA_FIRST, MsgArenaSaid025},
-    {390, 0, ACTOR_PARTY_LEADER, MsgArenaSaid026},
-    {391, 0, ARENA_FIRST, MsgArenaSaid027},
-    {391, 0, ACTOR_GARET, MsgArenaSaid028},
-    {391, 0, ARENA_FIRST, MsgArenaSaid029},
-    {391, 0, ACTOR_PARTY_LEADER, MsgArenaSaid030},
-    {385, 0, ARENA_FIRST, MsgArenaSaid031},
-    {385, 0, ACTOR_PARTY_LEADER, MsgArenaSaid032},
-    {385, 0, ARENA_FIRST, MsgArenaSaid033},
-    {385, 0, ACTOR_MIA, MsgArenaSaid034},
-    {385, 0, ARENA_FIRST, MsgArenaSaid035},
-    {388, 0, ARENA_FIRST, MsgArenaSaid036},
-    {388, 0, ACTOR_IVAN, MsgArenaSaid037},
-    {388, 0, ARENA_FIRST, MsgArenaSaid038},
-    {388, 0, ACTOR_PARTY_LEADER, MsgArenaSaid039},
-    {388, 0, ARENA_FIRST, MsgArenaSaid040},
-    {389, 0, ARENA_FIRST, MsgArenaSaid041},
-    {389, 0, ARENA_SECOND, MsgArenaSaid042},
-    {389, 0, ARENA_FIRST, MsgArenaSaid043},
-    {389, 0, ACTOR_GARET, MsgArenaSaid044},
-    {389, 0, ACTOR_PARTY_LEADER, MsgArenaSaid045},
-    {438, 0, ARENA_FIRST, MsgArenaSaid046},
-    {438, 0, ACTOR_PARTY_LEADER, MsgArenaSaid047},
-    {438, 0, ARENA_FIRST, MsgArenaSaid048},
-    {438, 0, ACTOR_GARET, MsgArenaSaid049},
-    {446, 0, ARENA_FIRST, MsgArenaSaid050},
-    {446, 0, ACTOR_MIA, MsgArenaSaid051},
-    {446, 0, ARENA_FIRST, MsgArenaSaid052},
-    {446, 0, ACTOR_PARTY_LEADER, MsgArenaSaid053},
-    {451, 0, ARENA_FIRST, MsgArenaSaid054},
-    {451, 0, ACTOR_GARET, MsgArenaSaid055},
-    {451, 0, ARENA_FIRST, MsgArenaSaid056},
-    {451, 0, ACTOR_PARTY_LEADER, MsgArenaSaid057},
-    {462, 0, ACTOR_IVAN, MsgArenaSaid058},
+    {385, 0, ARENA_FIRST, MsgArenaSaid000},
+    {385, 0, ACTOR_PARTY_LEADER, MsgArenaSaid001},
+    {385, 0, ARENA_FIRST, ACT_AWAY},
+    {385, 0, ARENA_FIRST, MsgArenaSaid002},
+    {385, 0, ACTOR_MIA, MsgArenaSaid003},
+    {385, 0, ARENA_FIRST, ACT_BACK},
+    {385, 0, ARENA_FIRST, MsgArenaSaid004},
+    {388, 0, ARENA_FIRST, MsgArenaSaid005},
+    {388, 0, ACTOR_PARTY_LEADER, MsgArenaSaid006},
+    {388, 0, ARENA_FIRST, ACT_DOTS},
+    {388, 0, ARENA_FIRST, MsgArenaSaid007},
+    {388, 0, ACTOR_IVAN, MsgArenaSaid008},
+    {388, 0, ARENA_FIRST, MsgArenaSaid009},
+    {389, 0, ARENA_SECOND, MsgArenaSaid010},
+    {389, 0, ARENA_FIRST, MsgArenaSaid011},
+    {389, 0, ARENA_SECOND, ACT_ANGER},
+    {389, 0, ARENA_SECOND, MsgArenaSaid012},
+    {389, 0, ACTOR_GARET, ACT_START},
+    {389, 0, ACTOR_GARET, MsgArenaSaid013},
+    {389, 0, ARENA_FIRST, MsgArenaSaid014},
+    {390, 0, ARENA_FIRST, MsgArenaSaid015},
+    {390, 0, ACTOR_IVAN, ACT_ASK},
+    {390, 0, ACTOR_IVAN, MsgArenaSaid016},
+    {390, 0, ARENA_FIRST, MsgArenaSaid017},
+    {390, 0, ACTOR_IVAN, MsgArenaSaid018},
+    {390, 0, ARENA_FIRST, MsgArenaSaid019},
+    {390, 0, ACTOR_GARET, MsgArenaSaid020},
+    {390, 0, ARENA_FIRST, ACT_ANGER},
+    {390, 0, ARENA_FIRST, MsgArenaSaid021},
+    {390, 0, ACTOR_IVAN, ACT_START},
+    {390, 0, ACTOR_MIA, MsgArenaSaid022},
+    {386, 0, ARENA_FIRST, MsgArenaSaid023},
+    {386, 0, ACTOR_PARTY_LEADER, MsgArenaSaid024},
+    {386, 0, ARENA_FIRST, MsgArenaSaid025},
+    {386, 0, ACTOR_MIA, MsgArenaSaid026},
+    {386, 0, ARENA_FIRST, ACT_AWAY},
+    {386, 0, ARENA_FIRST, MsgArenaSaid027},
+    {386, 0, ARENA_FIRST, ACT_BACK},
+    {420, 0, ARENA_FIRST, MsgArenaSaid028},
+    {420, 0, ACTOR_PARTY_LEADER, MsgArenaSaid029},
+    {420, 0, ARENA_FIRST, MsgArenaSaid030},
+    {420, 0, ACTOR_GARET, MsgArenaSaid031},
+    {420, 0, ARENA_FIRST, MsgArenaSaid032},
+    {384, 0, ARENA_FIRST, MsgArenaSaid033},
+    {384, 0, ACTOR_MIA, ACT_START},
+    {384, 0, ACTOR_MIA, MsgArenaSaid034},
+    {384, 0, ACTOR_IVAN, MsgArenaSaid035},
+    {384, 0, ARENA_FIRST, MsgArenaSaid036},
+    {384, 0, ARENA_FIRST, ACT_DOTS},
+    {384, 0, ARENA_FIRST, MsgArenaSaid037},
+    {383, 0, ARENA_FIRST, MsgArenaSaid038},
+    {383, 0, ACTOR_PARTY_LEADER, MsgArenaSaid039},
+    {383, 0, ARENA_FIRST, MsgArenaSaid040},
+    {383, 0, ACTOR_MIA, MsgArenaSaid041},
+    {383, 0, ARENA_FIRST, ACT_DOTS},
+    {383, 0, ARENA_FIRST, MsgArenaSaid042},
+    {430, 0, ARENA_FIRST, MsgArenaSaid043},
+    {430, 0, ACTOR_PARTY_LEADER, MsgArenaSaid044},
+    {430, 0, ARENA_FIRST, MsgArenaSaid045},
+    {430, 0, ACTOR_GARET, ACT_ASK},
+    {430, 0, ACTOR_GARET, MsgArenaSaid046},
+    {430, 0, ARENA_FIRST, MsgArenaSaid047},
+    {391, 0, ARENA_FIRST, MsgArenaSaid048},
+    {391, 0, ACTOR_MIA, MsgArenaSaid049},
+    {391, 0, ARENA_FIRST, MsgArenaSaid050},
+    {391, 0, ACTOR_GARET, MsgArenaSaid051},
+    {391, 0, ARENA_FIRST, MsgArenaSaid052},
+    {438, 0, ARENA_FIRST, MsgArenaSaid053},
+    {438, 0, ACTOR_PARTY_LEADER, MsgArenaSaid054},
+    {438, 0, ARENA_FIRST, ACT_DOTS},
+    {438, 0, ARENA_FIRST, MsgArenaSaid055},
+    {438, 0, ACTOR_GARET, MsgArenaSaid056},
+    {438, 0, ARENA_FIRST, MsgArenaSaid057},
+    {438, 0, ACTOR_PARTY_LEADER, MsgArenaSaid058},
     {462, 0, ARENA_FIRST, MsgArenaSaid059},
     {462, 0, ACTOR_PARTY_LEADER, MsgArenaSaid060},
     {462, 0, ARENA_FIRST, MsgArenaSaid061},
-    {463, 0, ARENA_FIRST, MsgArenaSaid062},
-    {463, 0, ACTOR_GARET, MsgArenaSaid063},
-    {463, 0, ARENA_FIRST, MsgArenaSaid064},
-    {463, 0, ACTOR_PARTY_LEADER, MsgArenaSaid065},
-    {460, 0, ARENA_FIRST, MsgArenaSaid066},
-    {460, 0, ARENA_SECOND, MsgArenaSaid067},
-    {460, 0, ACTOR_IVAN, MsgArenaSaid068},
-    {460, 0, ACTOR_PARTY_LEADER, MsgArenaSaid069},
-    {456, 0, ARENA_FIRST, MsgArenaSaid070},
-    {456, 0, ACTOR_MIA, MsgArenaSaid071},
-    {456, 0, ARENA_FIRST, MsgArenaSaid072},
-    {456, 0, ACTOR_GARET, MsgArenaSaid073},
-    {456, 0, ACTOR_PARTY_LEADER, MsgArenaSaid074},
-    {458, 0, ARENA_FIRST, MsgArenaSaid075},
-    {458, 0, ARENA_SECOND, MsgArenaSaid076},
-    {458, 0, ACTOR_IVAN, MsgArenaSaid077},
-    {458, 0, ARENA_FIRST, MsgArenaSaid078},
-    {458, 0, ACTOR_PARTY_LEADER, MsgArenaSaid079},
-    {457, 0, ARENA_FIRST, MsgArenaSaid080},
-    {457, 0, ACTOR_MIA, MsgArenaSaid081},
-    {457, 0, ARENA_FIRST, MsgArenaSaid082},
-    {457, 0, ACTOR_PARTY_LEADER, MsgArenaSaid083},
-    {459, 0, ARENA_SECOND, MsgArenaSaid084},
-    {459, 0, ARENA_FIRST, MsgArenaSaid085},
-    {459, 0, ACTOR_GARET, MsgArenaSaid086},
-    {459, 0, ACTOR_PARTY_LEADER, MsgArenaSaid087},
-    {431, 0, ARENA_FIRST, MsgArenaSaid088},
-    {431, 0, ACTOR_GARET, MsgArenaSaid089},
-    {431, 0, ARENA_FIRST, MsgArenaSaid090},
-    {431, 0, ACTOR_MIA, MsgArenaSaid091},
-    {431, 0, ACTOR_IVAN, MsgArenaSaid092},
-    {431, 0, ACTOR_PARTY_LEADER, MsgArenaSaid093},
-    {464, 0, ARENA_FIRST, MsgArenaSaid094},
-    {464, 0, ACTOR_MIA, MsgArenaSaid095},
-    {464, 0, ARENA_FIRST, MsgArenaSaid096},
-    {464, 0, ACTOR_PARTY_LEADER, MsgArenaSaid097},
-    {431, 1, ARENA_FIRST, MsgArenaSaid098},
-    {420, 1, ARENA_FIRST, MsgArenaSaid099},
-    {386, 1, ARENA_FIRST, MsgArenaSaid100},
-    {384, 1, ARENA_FIRST, MsgArenaSaid101},
-    {383, 1, ARENA_FIRST, MsgArenaSaid102},
-    {430, 1, ARENA_FIRST, MsgArenaSaid103},
-    {390, 1, ACTOR_IVAN, MsgArenaSaid104},
-    {390, 1, ARENA_FIRST, MsgArenaSaid105},
-    {391, 1, ARENA_FIRST, MsgArenaSaid106},
-    {385, 1, ARENA_FIRST, MsgArenaSaid107},
-    {388, 1, ARENA_FIRST, MsgArenaSaid108},
-    {389, 1, ARENA_FIRST, MsgArenaSaid109},
-    {438, 1, ARENA_FIRST, MsgArenaSaid110},
-    {446, 1, ARENA_FIRST, MsgArenaSaid111},
-    {451, 1, ARENA_FIRST, MsgArenaSaid112},
-    {462, 1, ARENA_FIRST, MsgArenaSaid113},
-    {463, 1, ARENA_FIRST, MsgArenaSaid114},
-    {460, 1, ARENA_FIRST, MsgArenaSaid114},
-    {456, 1, ARENA_FIRST, MsgArenaSaid115},
-    {458, 1, ARENA_FIRST, MsgArenaSaid115},
-    {457, 1, ARENA_FIRST, MsgArenaSaid116},
-    {459, 1, ARENA_FIRST, MsgArenaSaid116},
-    {464, 1, ARENA_FIRST, MsgArenaSaid117},
-    {390, 2, ARENA_FIRST, MsgArenaSaid118},
+    {462, 0, ACTOR_GARET, MsgArenaSaid062},
+    {462, 0, ARENA_FIRST, ACT_ANGER},
+    {462, 0, ARENA_FIRST, MsgArenaSaid063},
+    {446, 0, ARENA_FIRST, MsgArenaSaid064},
+    {446, 0, ACTOR_IVAN, MsgArenaSaid065},
+    {446, 0, ARENA_FIRST, MsgArenaSaid066},
+    {446, 0, ACTOR_MIA, MsgArenaSaid067},
+    {446, 0, ARENA_FIRST, MsgArenaSaid068},
+    {451, 0, ARENA_FIRST, ACT_ANGER},
+    {451, 0, ARENA_FIRST, MsgArenaSaid069},
+    {451, 0, ACTOR_GARET, MsgArenaSaid070},
+    {451, 0, ARENA_FIRST, MsgArenaSaid071},
+    {451, 0, ACTOR_PARTY_LEADER, MsgArenaSaid072},
+    {463, 0, ARENA_FIRST, MsgArenaSaid073},
+    {463, 0, ACTOR_PARTY_LEADER, MsgArenaSaid074},
+    {463, 0, ARENA_FIRST, MsgArenaSaid075},
+    {463, 0, ACTOR_IVAN, MsgArenaSaid076},
+    {463, 0, ARENA_FIRST, MsgArenaSaid077},
+    {463, 0, ACTOR_GARET, MsgArenaSaid078},
+    {463, 0, ARENA_FIRST, ACT_DOTS},
+    {463, 0, ARENA_FIRST, MsgArenaSaid079},
+    {463, 0, ACTOR_PARTY_LEADER, MsgArenaSaid080},
+    {460, 0, ARENA_SECOND, MsgArenaSaid081},
+    {460, 0, ARENA_FIRST, ACT_TOWARD},
+    {460, 0, ARENA_FIRST, MsgArenaSaid082},
+    {460, 0, ARENA_FIRST, ACT_BACK},
+    {460, 0, ACTOR_IVAN, MsgArenaSaid083},
+    {460, 0, ACTOR_PARTY_LEADER, MsgArenaSaid084},
+    {464, 0, ARENA_FIRST, MsgArenaSaid085},
+    {464, 0, ACTOR_MIA, MsgArenaSaid086},
+    {464, 0, ARENA_FIRST, MsgArenaSaid087},
+    {464, 0, ACTOR_GARET, MsgArenaSaid088},
+    {464, 0, ARENA_FIRST, MsgArenaSaid089},
+    {456, 0, ARENA_FIRST, ACT_WINCE},
+    {456, 0, ARENA_FIRST, MsgArenaSaid090},
+    {456, 0, ACTOR_MIA, MsgArenaSaid091},
+    {456, 0, ACTOR_IVAN, MsgArenaSaid092},
+    {456, 0, ARENA_FIRST, ACT_DOTS},
+    {456, 0, ARENA_FIRST, MsgArenaSaid093},
+    {458, 0, ARENA_SECOND, ACT_TOWARD},
+    {458, 0, ARENA_SECOND, MsgArenaSaid094},
+    {458, 0, ARENA_FIRST, MsgArenaSaid095},
+    {458, 0, ACTOR_GARET, MsgArenaSaid096},
+    {458, 0, ARENA_SECOND, ACT_BACK},
+    {458, 0, ACTOR_IVAN, MsgArenaSaid097},
+    {457, 0, ARENA_FIRST, MsgArenaSaid098},
+    {457, 0, ACTOR_IVAN, MsgArenaSaid099},
+    {457, 0, ARENA_FIRST, MsgArenaSaid100},
+    {457, 0, ACTOR_MIA, ACT_WINCE},
+    {457, 0, ACTOR_GARET, MsgArenaSaid101},
+    {457, 0, ARENA_FIRST, MsgArenaSaid102},
+    {459, 0, ARENA_SECOND, MsgArenaSaid103},
+    {459, 0, ARENA_FIRST, MsgArenaSaid104},
+    {459, 0, ARENA_SECOND, ACT_TOWARD},
+    {459, 0, ARENA_SECOND, MsgArenaSaid105},
+    {459, 0, ARENA_FIRST, MsgArenaSaid106},
+    {459, 0, ACTOR_IVAN, MsgArenaSaid107},
+    {459, 0, ARENA_FIRST, MsgArenaSaid108},
+    {459, 0, ARENA_SECOND, ACT_BACK},
+    {431, 0, ARENA_FIRST, ACT_ANGER},
+    {431, 0, ARENA_FIRST, MsgArenaSaid109},
+    {431, 0, ACTOR_IVAN, MsgArenaSaid110},
+    {431, 0, ARENA_FIRST, MsgArenaSaid111},
+    {431, 0, ACTOR_MIA, MsgArenaSaid112},
+    {389, 1, ARENA_SECOND, ACT_DOTS},
+    {389, 1, ARENA_SECOND, MsgArenaSaid113},
+    {389, 1, ACTOR_PARTY_LEADER, MsgArenaSaid114},
+    {389, 1, ARENA_SECOND, MsgArenaSaid115},
+    {389, 1, ARENA_ALL_AND_FIRST, ACT_SHOCK},
+    {389, 1, ACTOR_MIA, MsgArenaSaid116},
+    {389, 1, ACTOR_GARET, MsgArenaSaid117},
+    {389, 1, ACTOR_IVAN, MsgArenaSaid118},
+    {389, 1, ARENA_FIRST, ACT_BACK},
+    {389, 1, ARENA_SECOND, MsgArenaSaid119},
+    {389, 1, ACTOR_PARTY_LEADER, MsgArenaSaid120},
+    {389, 1, ARENA_SECOND, ACT_DOTS},
+    {389, 1, ARENA_SECOND, MsgArenaSaid121},
+    {389, 1, ARENA_SECOND, ACT_NEAR},
+    {389, 1, ARENA_SECOND, MsgArenaSaid122},
+    {389, 1, 0, ACT_WAIT},
+    {389, 1, ARENA_FIRST, MsgArenaSaid123},
+    {389, 1, ARENA_SECOND, ACT_WINCE},
+    {389, 1, ACTOR_PARTY_LEADER, MsgArenaSaid124},
+    {389, 1, ARENA_FIRST, MsgArenaSaid125},
+    {389, 1, ARENA_SECOND, ACT_TOWARD},
+    {389, 1, ARENA_SECOND, MsgArenaSaid126},
+    {389, 1, ARENA_FIRST, ACT_AWAY},
+    {389, 1, ARENA_FIRST, ACT_DOTS},
+    {389, 1, ACTOR_PARTY_LEADER, MsgArenaSaid127},
+    {389, 1, ARENA_SECOND, ACT_BACK},
+    {389, 1, ACTOR_PARTY_LEADER, MsgArenaSaid128},
+    {389, 1, 0, ACT_WAIT},
+    {389, 1, ARENA_SECOND, ACT_AWAY},
+    {389, 1, 0, ACT_WAIT},
+    {389, 1, ARENA_SECOND, MsgArenaSaid129},
+    {389, 1, ARENA_FIRST, ACT_TOWARD},
+    {389, 1, ARENA_FIRST, MsgArenaSaid130},
+    {389, 1, ARENA_SECOND, ACT_START},
+    {389, 1, ARENA_SECOND, ACT_TOWARD},
+    {389, 1, ARENA_SECOND, MsgArenaSaid131},
+    {389, 1, ARENA_FIRST, MsgArenaSaid132},
+    {389, 1, 0, ACT_WAIT},
+    {389, 1, ARENA_SECOND, ACT_BACK},
+    {389, 1, ARENA_FIRST, ACT_BACK},
+    {389, 1, ARENA_SECOND, MsgArenaSaid133},
+    {389, 1, ACTOR_PARTY_LEADER, ACT_NOD},
+    {389, 1, ACTOR_PARTY_LEADER, MsgArenaSaid134},
+    {385, 1, ARENA_FIRST, ACT_WINCE},
+    {385, 1, ARENA_FIRST, MsgArenaSaid135},
+    {385, 1, ACTOR_PARTY_LEADER, MsgArenaSaid136},
+    {385, 1, ARENA_FIRST, ACT_DOTS},
+    {385, 1, ARENA_FIRST, MsgArenaSaid137},
+    {385, 1, ACTOR_GARET, MsgArenaSaid138},
+    {388, 1, ARENA_FIRST, MsgArenaSaid139},
+    {388, 1, ACTOR_PARTY_LEADER, MsgArenaSaid140},
+    {388, 1, ARENA_FIRST, ACT_AWAY},
+    {388, 1, ARENA_FIRST, MsgArenaSaid141},
+    {390, 1, ACTOR_IVAN, MsgArenaSaid142},
+    {390, 1, ARENA_FIRST, ACT_ANGER},
+    {390, 1, ARENA_FIRST, MsgArenaSaid143},
+    {390, 1, ACTOR_IVAN, MsgArenaSaid144},
+    {390, 1, ARENA_FIRST, ACT_DOTS},
+    {390, 1, ARENA_FIRST, MsgArenaSaid145},
+    {390, 1, ACTOR_IVAN, MsgArenaSaid146},
+    {390, 1, ARENA_FIRST, MsgArenaSaid147},
+    {390, 1, ARENA_FIRST, ACT_AWAY},
+    {390, 1, 0, ACT_WAIT},
+    {390, 1, ARENA_FIRST, MsgArenaSaid148},
+    {390, 1, ACTOR_IVAN, MsgArenaSaid149},
+    {390, 1, ARENA_FIRST, MsgArenaSaid150},
+    {390, 1, 0, ACT_WAIT},
+    {390, 1, ACTOR_GARET, MsgArenaSaid151},
+    {390, 1, ACTOR_IVAN, ACT_SHAKE},
+    {390, 1, ACTOR_IVAN, MsgArenaSaid152},
+    {386, 1, ACTOR_PARTY_LEADER, MsgArenaSaid153},
+    {386, 1, ARENA_FIRST, MsgArenaSaid154},
+    {386, 1, ACTOR_PARTY_LEADER, ACT_WINCE},
+    {386, 1, ACTOR_GARET, MsgArenaSaid155},
+    {386, 1, ARENA_FIRST, ACT_AWAY},
+    {386, 1, ARENA_FIRST, MsgArenaSaid156},
+    {420, 1, ACTOR_MIA, ACT_NEAR},
+    {420, 1, ACTOR_MIA, MsgArenaSaid157},
+    {420, 1, ARENA_FIRST, ACT_ANGER},
+    {420, 1, ARENA_FIRST, MsgArenaSaid158},
+    {420, 1, ACTOR_PARTY_LEADER, MsgArenaSaid159},
+    {420, 1, ARENA_FIRST, ACT_DOTS},
+    {420, 1, ARENA_FIRST, MsgArenaSaid160},
+    {384, 1, ACTOR_MIA, ACT_NEAR},
+    {384, 1, ACTOR_MIA, MsgArenaSaid161},
+    {384, 1, ARENA_FIRST, ACT_ASK},
+    {384, 1, ARENA_FIRST, MsgArenaSaid162},
+    {384, 1, ACTOR_MIA, MsgArenaSaid163},
+    {384, 1, 0, ACT_WAIT},
+    {384, 1, ARENA_FIRST, MsgArenaSaid164},
+    {384, 1, ACTOR_MIA, ACT_DOTS},
+    {384, 1, ACTOR_MIA, MsgArenaSaid165},
+    {384, 1, ARENA_FIRST, ACT_DOTS},
+    {384, 1, ARENA_FIRST, MsgArenaSaid166},
+    {384, 1, ACTOR_PARTY_LEADER, MsgArenaSaid167},
+    {383, 1, ACTOR_GARET, MsgArenaSaid168},
+    {383, 1, ARENA_FIRST, ACT_DOTS},
+    {383, 1, ARENA_FIRST, MsgArenaSaid169},
+    {383, 1, ACTOR_IVAN, MsgArenaSaid170},
+    {383, 1, ARENA_FIRST, MsgArenaSaid171},
+    {430, 1, ARENA_FIRST, MsgArenaSaid172},
+    {430, 1, ACTOR_PARTY_LEADER, MsgArenaSaid173},
+    {430, 1, ARENA_FIRST, MsgArenaSaid174},
+    {430, 1, ACTOR_IVAN, MsgArenaSaid175},
+    {430, 1, ARENA_FIRST, ACT_DOTS},
+    {430, 1, ARENA_FIRST, MsgArenaSaid176},
+    {391, 1, ACTOR_IVAN, MsgArenaSaid177},
+    {391, 1, ARENA_FIRST, MsgArenaSaid178},
+    {391, 1, ACTOR_IVAN, ACT_WINCE},
+    {391, 1, ACTOR_MIA, MsgArenaSaid179},
+    {391, 1, ARENA_FIRST, ACT_DOTS},
+    {391, 1, ARENA_FIRST, MsgArenaSaid180},
+    {438, 1, ACTOR_GARET, MsgArenaSaid181},
+    {438, 1, ARENA_FIRST, MsgArenaSaid182},
+    {438, 1, ACTOR_MIA, MsgArenaSaid183},
+    {438, 1, ARENA_FIRST, ACT_DOTS},
+    {438, 1, ARENA_FIRST, MsgArenaSaid184},
+    {462, 1, ARENA_FIRST, MsgArenaSaid185},
+    {462, 1, ACTOR_MIA, MsgArenaSaid186},
+    {462, 1, ARENA_FIRST, ACT_AWAY},
+    {462, 1, ARENA_FIRST, MsgArenaSaid187},
+    {462, 1, 0, ACT_WAIT},
+    {462, 1, ACTOR_IVAN, MsgArenaSaid188},
+    {462, 1, ARENA_FIRST, MsgArenaSaid189},
+    {446, 1, ARENA_FIRST, MsgArenaSaid190},
+    {446, 1, ACTOR_GARET, MsgArenaSaid191},
+    {446, 1, ARENA_FIRST, ACT_DOTS},
+    {446, 1, ARENA_FIRST, MsgArenaSaid192},
+    {451, 1, ARENA_FIRST, MsgArenaSaid193},
+    {451, 1, ACTOR_MIA, MsgArenaSaid194},
+    {451, 1, ARENA_FIRST, MsgArenaSaid195},
+    {451, 1, ACTOR_IVAN, MsgArenaSaid196},
+    {463, 1, ARENA_FIRST, MsgArenaSaid197},
+    {463, 1, ACTOR_MIA, MsgArenaSaid198},
+    {463, 1, ARENA_FIRST, MsgArenaSaid199},
+    {463, 1, ACTOR_PARTY_LEADER, MsgArenaSaid200},
+    {463, 1, ARENA_FIRST, ACT_AWAY},
+    {463, 1, ARENA_FIRST, ACT_DOTS},
+    {463, 1, ARENA_FIRST, MsgArenaSaid201},
+    {460, 1, ARENA_SECOND, ACT_WINCE},
+    {460, 1, ARENA_SECOND, MsgArenaSaid202},
+    {460, 1, ARENA_FIRST, ACT_TOWARD},
+    {460, 1, ARENA_FIRST, MsgArenaSaid203},
+    {460, 1, ACTOR_GARET, MsgArenaSaid204},
+    {460, 1, ARENA_FIRST, ACT_BACK},
+    {460, 1, ARENA_FIRST, MsgArenaSaid205},
+    {464, 1, ARENA_FIRST, MsgArenaSaid206},
+    {464, 1, ACTOR_PARTY_LEADER, MsgArenaSaid207},
+    {464, 1, ARENA_FIRST, ACT_DOTS},
+    {464, 1, ARENA_FIRST, MsgArenaSaid208},
+    {456, 1, ARENA_FIRST, ACT_WINCE},
+    {456, 1, ARENA_FIRST, MsgArenaSaid209},
+    {456, 1, ACTOR_GARET, MsgArenaSaid210},
+    {456, 1, ARENA_FIRST, MsgArenaSaid211},
+    {458, 1, ARENA_FIRST, ACT_WINCE},
+    {458, 1, ARENA_FIRST, MsgArenaSaid212},
+    {458, 1, ARENA_SECOND, ACT_TOWARD},
+    {458, 1, ARENA_SECOND, MsgArenaSaid213},
+    {458, 1, ACTOR_MIA, ACT_ANGER},
+    {458, 1, ACTOR_MIA, MsgArenaSaid214},
+    {458, 1, ARENA_SECOND, ACT_BACK},
+    {458, 1, ARENA_SECOND, MsgArenaSaid215},
+    {458, 1, ACTOR_MIA, MsgArenaSaid216},
+    {458, 1, ARENA_SECOND, MsgArenaSaid217},
+    {457, 1, ARENA_FIRST, MsgArenaSaid218},
+    {457, 1, ACTOR_PARTY_LEADER, MsgArenaSaid219},
+    {457, 1, ARENA_FIRST, MsgArenaSaid220},
+    {457, 1, ACTOR_GARET, ACT_ANGER},
+    {459, 1, ARENA_SECOND, MsgArenaSaid221},
+    {459, 1, ARENA_FIRST, MsgArenaSaid106},
+    {459, 1, ARENA_SECOND, ACT_DOTS},
+    {459, 1, ARENA_SECOND, MsgArenaSaid222},
+    {459, 1, ACTOR_IVAN, MsgArenaSaid223},
+    {459, 1, ARENA_SECOND, ACT_ANGER},
+    {459, 1, ARENA_SECOND, MsgArenaSaid224},
+    {431, 1, ARENA_FIRST, MsgArenaSaid225},
+    {431, 1, ACTOR_GARET, MsgArenaSaid226},
+    {431, 1, ARENA_FIRST, ACT_DOTS},
+    {390, 2, ARENA_FIRST, MsgArenaSaid227},
+    {385, 3, ARENA_FIRST, MsgArenaSaid228},
+    {385, 3, ACTOR_PARTY_LEADER, MsgArenaSaid229},
+    {385, 3, ACTOR_MIA, MsgArenaSaid230},
+    {385, 3, ARENA_FIRST, MsgArenaSaid231},
+    {389, 3, ARENA_SECOND, MsgArenaSaid232},
+    {389, 3, ARENA_FIRST, MsgArenaSaid233},
+    {389, 3, ACTOR_IVAN, MsgArenaSaid234},
+    {389, 3, ARENA_SECOND, ACT_TOWARD},
+    {389, 3, ARENA_SECOND, MsgArenaSaid235},
+    {389, 3, ARENA_SECOND, ACT_BACK},
+    {389, 3, ACTOR_PARTY_LEADER, MsgArenaSaid236},
+    {385, 4, ARENA_FIRST, MsgArenaSaid237},
+    {385, 4, ACTOR_PARTY_LEADER, MsgArenaSaid238},
+    {385, 4, ARENA_FIRST, MsgArenaSaid129},
+    {389, 4, ARENA_FIRST, MsgArenaSaid239},
+    {389, 4, ARENA_SECOND, MsgArenaSaid240},
+    {389, 4, ACTOR_GARET, MsgArenaSaid241},
 };
 extern const struct ActorTemplate sActors[];
+/* Heart, alone or with ???, knows whom she is talking to from then on. */
+static s32 Arena_When(s32 fight, s32 when) {
+  s32 formation = sFights[fight].formation;
+  return ARENA_SORRY && when < 2 && (formation == 385 || formation == 389) ? when + 3 : when;
+}
 static s32 Arena_HasWords(s32 fight, s32 when) {
   u32 i;
   for (i = 0; i < sizeof(sSaid) / sizeof(sSaid[0]); i++)
     if (sSaid[i].formation == sFights[fight].formation && sSaid[i].when == when) return 1;
   return 0;
 }
+static void Arena_Emote(s32 actor, s32 emote) {
+  Actor_ShowEmote(actor, EMOTE_IN_FRONT | emote, 0);
+  Event_WaitFrames(40);
+}
+static void Arena_Act(s32 fight, s32 who, s32 act) {
+  s32 first = sFights[fight].first, second = sFights[fight].second, i;
+  s32 actor = who == ARENA_FIRST || who == ARENA_ALL_AND_FIRST ? first : who == ARENA_SECOND ? second : who;
+  switch (act) {
+  case ACT_START:
+    Actor_Jump(actor, 2, 0);
+    Arena_Emote(actor, EMOTE_EXCLAMATION);
+    break;
+  case ACT_ASK: Arena_Emote(actor, EMOTE_QUESTION); break;
+  case ACT_DOTS: Arena_Emote(actor, EMOTE_ELLIPSIS); Event_WaitFrames(20); break;
+  case ACT_WINCE: Arena_Emote(actor, EMOTE_WINCE); break;
+  case ACT_ANGER: Arena_Emote(actor, EMOTE_ANGER_VEIN); break;
+  case ACT_NOD: Actor_SetAnimationAndWait(actor, ANIM_NOD); break;
+  case ACT_SHAKE: Actor_SetAnimationAndWait(actor, ANIM_SHAKE_HEAD); break;
+  case ACT_AWAY: Actor_FaceDirection(actor, FACING_NORTH, 0); Event_WaitFrames(30); break;
+  case ACT_BACK: Actor_FaceDirection(actor, FACING_SOUTH, 0); Event_WaitFrames(20); break;
+  case ACT_TOWARD: Actor_FaceDirection(actor, actor == first ? FACING_EAST : FACING_WEST, 0); Event_WaitFrames(20); break;
+  case ACT_NEAR: { /* one step nearer */
+    struct Actor *a = Actor_GetById(actor);
+    if (actor == ACTOR_MIA) { /* round the others, to her side; Jezera stands at Aja's right */
+      s32 side = sFights[fight].formation == 420 ? -24 : 24;
+      Actor_WalkToAndWait(actor, sX + side, sZ + 36);
+      Actor_WalkToAndWait(actor, sX + side, sZ + 8);
+      Actor_FaceDirection(actor, side < 0 ? FACING_EAST : FACING_WEST, 0);
+    } else {
+      Actor_WalkToAndWait(actor, a->x.fixed >> 16, (a->z.fixed >> 16) + 5);
+      Actor_FaceDirection(actor, FACING_SOUTH, 0);
+    }
+    Event_WaitFrames(10);
+    break;
+  }
+  case ACT_WAIT: Event_WaitFrames(60); break;
+  case ACT_SHOCK: /* all of them at once, and whoever stands beside her */
+    for (i = ACTOR_PARTY_LEADER; i <= ACTOR_MIA; i++) {
+      Actor_Jump(i, 4, 0);
+      Actor_ShowEmote(i, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+    }
+    Actor_ShowEmote(first, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+    Actor_FaceDirection(first, FACING_EAST, 0);
+    Event_WaitFrames(90);
+    break;
+  }
+}
 static void Arena_Talk(s32 fight, s32 when) {
   u32 i;
   for (i = 0; i < sizeof(sSaid) / sizeof(sSaid[0]); i++) {
     s32 who = sSaid[i].who;
     if (sSaid[i].formation != sFights[fight].formation || sSaid[i].when != when) continue;
+    if (sSaid[i].message < ACT_LAST) {
+      Arena_Act(fight, who, sSaid[i].message);
+      continue;
+    }
     Event_SetMessageId(sSaid[i].message);
     if (who >= ARENA_FIRST) {
       s32 actor = who == ARENA_FIRST ? sFights[fight].first : sFights[fight].second, sprite = sActors[actor - ACTOR_FIRST_PLACED].sprite;
@@ -297,7 +573,7 @@ static void Arena_Talk(s32 fight, s32 when) {
                  sprite == SPRITE_HEART || sprite == SPRITE_MYSTERY_SEEN || sprite == SPRITE_MENARDI_ATROPOS;
       s32 flag = sprite == SPRITE_ASH_JENNA ? FLAG_DARK_ASH_JENNA_SPEAKING : sprite == SPRITE_SARAH ? FLAG_DARK_SARAH_SPEAKING : 0;
       if (flag) GameFlag_Set(flag); /* their faces are asked for by a flag */
-      Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_ABOVE | (face ? SPEAKER_PORTRAIT_LEFT : 0), 0, 10);
+      Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_ABOVE | (!face ? 0 : who == ARENA_SECOND ? SPEAKER_PORTRAIT_RIGHT : SPEAKER_PORTRAIT_LEFT), 0, 10); /* never over whoever is beside her */
       if (face) Portrait_CloseWindow(actor);
       if (flag) GameFlag_Clear(flag);
     } else {
@@ -399,7 +675,7 @@ static void Arena_Keeper(void) {
       MapGrid_CenterOnFollowedPoint();
       WaitFrames(1);
       Arena_Dark(0);
-      Arena_Talk(fight, 0);
+      Arena_Talk(fight, Arena_When(fight, 0));
     }
     ARENA_AT_HOME = 0;
     Arena_Fight(fight);
@@ -424,7 +700,7 @@ static void Arena_Meet(void) {
   Arena_FindPlace(i, 1);
   Actor_FaceDirection(who, FACING_SOUTH, 0);
   Arena_StepUp();
-  Arena_Talk(i, 0);
+  Arena_Talk(i, Arena_When(i, 0));
   ARENA_AT_HOME = 1;
   Arena_Fight(i);
   Event_End();
@@ -555,7 +831,8 @@ s32 AnotherVale_Initialize(void) {
       WaitFrames(1);
       Event_StartScreenTransition();
       Event_WaitTransitionFrames();
-      Arena_Talk(fight, when);
+      Arena_Talk(fight, Arena_When(fight, when));
+      if (sFights[fight].formation == 389 && when == 1) ARENA_SORRY = 1;
       Arena_StepBack(fight);
       Arena_Result(line, finished);
       Event_End();
