@@ -222,6 +222,8 @@ select_again:
     if (failedChoices == 0)
       BossAI_WraithAwaken(unit, request->unitId);
     selection = BossAI_ChooseSlot(unit, selection, failedChoices == 0);
+    if (failedChoices == 0)
+      selection = BossAI_Unused(unit, request->unitId, selection);
   }
 
 #ifdef ASHFALL_DIAG_BATTLE
