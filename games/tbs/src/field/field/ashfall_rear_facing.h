@@ -46,9 +46,13 @@ static s32 AshfallAjaFrameValid(u32 id, s32 frame) {
 static s32 AshfallAjaUseRear(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
   if (!(nativeFacing & 1) || !AshfallAjaFrameValid(id, frame))
     return 0;
-  /* Standing, casting and hurt she shows her front from every side: her back
-   * was a heap of hair with a sword behind it (the author, 26 December 2026). */
-  return frame == 4 && pose == 2;
+  if (frame == 4)
+    return pose == 2;
+  /* Her standing, cast and damage backs, redrawn 28 December 2026: they had
+   * the legs of her front. */
+  return (id & 0xfff) == 493 && !(frame & 1) &&
+         (frame == 0 || frame == 6 || frame == 8 ||
+          (frame >= 10 && frame <= 26));
 }
 /* Her backs are stored facing right, the way her other poses stand, so that no
  * pose has to be turned over when the next begins. */
