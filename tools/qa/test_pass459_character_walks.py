@@ -16,7 +16,7 @@ def test_aja_front_swing_is_reciprocal():
 
 def test_ash_jenna_native_walk_frame_order():
     s=Image.open(GFX/'spr_094.png')
-    assert s.size==(32,1408) and s.mode=='P'
+    assert s.size==(32,1536) and s.mode=='P'
     for direction in range(4):
         steps=[frame(s,i+direction) for i in (40,20,24,28,32,36)]
         assert len({f.tobytes() for f in steps})==6
@@ -38,4 +38,4 @@ def test_ash_jenna_left_eye_only():
     row=next(l for l in (GFX/'sprites.tsv').read_text().splitlines() if l.startswith('SPR_094\t'))
     assert row.split('\t')[4]=='8'
     table=(GFX/'spr_094.tsv').read_text().splitlines()[-1].split('\t')[1]
-    assert list(map(int,table.split())) == [s*4+d for s in range(11) for d in (0,1,1,1,2,3,3,3)]
+    assert list(map(int,table.split())) == [s*4+d for s in range(12) for d in (0,1,1,1,2,3,3,3)]

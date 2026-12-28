@@ -40,7 +40,7 @@ def build():
 EYE = {}
 # Her head by hand, turned to our right as the party's are drawn. Her eye is made as Mia's is (the author, 24 December), in three upright lines: the
 # colour, from middling to bright to pale; its dark half, a deep violet and not black; and a soft grey. A glint over it, white under, no lid, open in
-# every pose; the far eye at the edge of the face. 0 to 5 the green of her hair, R r her band, S m s skin, g her earring.
+# every pose (smaller, darker and under a lower fringe since 28 December 2026: the author, "her face looks weird in contrast to everyone else's"); the far eye at the edge of the face. 0 to 5 the green of her hair, R r her band, S m s skin, g her earring.
 HEAD = ('.........1221......',
         '.......12233432.1...',
         '......13rR234432....',
@@ -48,14 +48,14 @@ HEAD = ('.........1221......',
         '........123455544321',
         '.......0123455544331',
         '.......0122344544332',
-        '.......01122343S4332',
-        '.......0112mkkSSkk31',
-        '........1msEDhSSEDs',
-        '........0msBDhSSBDs',
-        '........0gmPDiSSPDs',
-        '.........0msSSSSSs.',
-        '..........0msSSss..',
-        '...........0mss....',
+        '.......0112234323432',
+        '.......0112m333S3321',
+        '........1mskkkSSkk..',
+        '........0mswBDSSBD..',
+        '........0gmwEDSSED..',
+        '.........0mssSSSSs..',
+        '..........0msSLs....',
+        '...........0mss.....',
         '...........0ms.....')
 # Her tail, in separate strands as Jenna's and Mia's are drawn (the author, 26 December 2026: "her ponytail isnt good. mia and jenna have ponytails you could reference"):
 # hanging, streaming behind a leap, lifted by a spell, and down her back; where each starts from the corner of HEAD (of BACK)

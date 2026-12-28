@@ -55,3 +55,8 @@ Its long lists are a reference, not a second schedule.
 - The ending's newer lines are approved (Vaelen's last offer, Garet's promise, the doubt outside the lighthouse, the sunrise scene), and may be reworded where the tension and drama need it.
 - The boss arena stays as the testing hub: new bosses and balance are tried on `boss-arena` first.
 - Order for the 10/10: main brought up to date with the arena's lessons; the story to its end; the audit; the weak spots; polish; a full playthrough.
+
+## From the boss arena, 28 December 2026 (carry into the main game)
+- Corvus calls new wardens on his own turn, up to six, each named for his trade (`boss-arena` 70afec216d: `BossAI_CorvusPlaces`, `Corvus_CallWardens`). Asked for by players and the author, after the Star Magician.
+- Tess and Lethe are the same person in two lives. Lethe now has long hair on the map; decide whether Tess should match.
+- GPT and Ayre are working through `Ashfall-local-work-order.md` on `local-ollama-work`; read their hand-back first.
