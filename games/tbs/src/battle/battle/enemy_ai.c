@@ -74,6 +74,7 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
   struct ItemDefinition *item;
   s32 useItem;
   s8 strategyKind;
+  s32 corvusCalls;
   struct AbilityDefinition *itemAction;
   struct AbilityDefinition *ability;
   struct Unit *unit;
@@ -148,6 +149,7 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
   // A place in the action list, by the enemy's strategy.
 select_again:
   // Only the introductory spar teaches an ordered, announced rhythm.
+  corvusCalls = retry != 0 && failedChoices == 0 && BossAI_CorvusPlaces(unit) != 0;
   strategyKind = sarahVault ? ACTION_STRATEGY_IN_ORDER : *actionStrategy;
   switch (strategyKind) {
   // The three weight tables are in battle_data.s.
@@ -179,7 +181,7 @@ select_again:
       if (failedChoices != 0)
         selection = 0;
       else
-        selectionMemory->selection = selection + 1;
+        selectionMemory->selection = selection + !corvusCalls;
     }
     break;
   case ACTION_STRATEGY_NEXT_PICK:
@@ -227,14 +229,15 @@ select_again:
     if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL)
       abilityId = enemy->abilities[4];
   }
-  // Corvus's relief: first one breaks armor and the other uses water; the
-  // last pair heal and shield him (a player's wish, 27 December 2026).
+  // The wardens who answer Corvus: one breaks armor, one uses water, one
+  // heals him and one shields him (a player's wish, 27 December 2026).
   // Both retain their usual attacks in the other slots.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN &&
-      (BOSS_WIND(unit) & BOSS_RELIEVED) && (selection & 1))
-    abilityId = (BOSS_WIND(unit) & BOSS_RELIEVED_TWICE)
-                    ? ((request->unitId & 1) ? ARENA_PLY_WELL : 107)
-                    : ((request->unitId & 1) ? 457 : 424);
+      BOSS_WARDENS(unit) != 0 && (selection & 1)) {
+    static const u16 sWardenMoves[] = {109, 34, ARENA_PLY_WELL, 107};
+
+    abilityId = sWardenMoves[(BOSS_WARDENS(unit) - 1) & 3];
+  }
   // Jezera stops holding back below 35 percent: Demon Night for the wings.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA && abilityId == 443 &&
       unit->hp * 100 < unit->hpMax * 35 && unit->pp >= 12)
@@ -254,6 +257,11 @@ select_again:
                         strategyKind == ACTION_STRATEGY_RANDOM_START ||
                         failedChoices >= 2)) {
     abilityId = ABILITY_ATTACK;
+    useItem = 0;
+  }
+  // An empty place beside Corvus: he spends his turn filling it.
+  if (corvusCalls) {
+    abilityId = ABILITY_ALLY_SEARCH;
     useItem = 0;
   }
   if (punish != 0) {
@@ -381,7 +389,8 @@ select_again:
     // A sealed boss has only its weapon: spells it casts without PP are
     // refused as well (players' report, 26 December 2026).
     if (unit->psySeal != 0 && IS_LEARNING_BOSS(unit) &&
-        request->command == COMMAND_ENEMY_ABILITY && abilityId != ABILITY_ATTACK) {
+        request->command == COMMAND_ENEMY_ABILITY && abilityId != ABILITY_ATTACK &&
+        !corvusCalls) {
       u32 formula = ability->flags & ABILITY_FORMULA_MASK;
       if (formula != ABILITY_FORMULA_ATTACK && formula != ABILITY_FORMULA_ATTACK_MULTIPLIED)
         goto next_candidate;
