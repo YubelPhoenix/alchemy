@@ -1,0 +1,18 @@
+name: Boss request for The Crucible
+description: Ask for a boss you'd like to fight.
+title: "[boss request] "
+body:
+  - type: markdown
+    attributes:
+      value: Keep spoilers out of the title.
+  - type: input
+    id: boss
+    attributes:
+      label: Who would you like to fight?
+    validations:
+      required: true
+  - type: textarea
+    id: fight
+    attributes:
+      label: What would make the fight memorable?
+      description: Moves, tactics, allies, or anything you remember from the original games.

@@ -1,7 +1,7 @@
 # Golden Sun: Ashfall — first release
 
 > [!IMPORTANT]
-> The first release candidate, `v0.9.0-rc.1`, is in preparation. The project is under audit. No public patch or separate demo is available.
+> The first release candidate, `v0.9.0-rc.1`, is in preparation. The project is under audit. The campaign has no public patch yet. [The Crucible](https://github.com/YubelPhoenix/alchemy/releases/tag/boss-arena-1), where the bosses can be fought, is a separate download.
 
 [Release notes](#release-notes) · [Installation](#installation) · [Testing checklist](#test-and-packaging-checklist) · [Candidate record](#candidate-record)
 
