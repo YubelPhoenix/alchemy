@@ -29,11 +29,16 @@ The four are people who did wrong for a reason. The evil is Vaelen and her guard
 
 ### The three early scenes' lines (shown to the author 29 December 2026, 11:20; his answer awaited; not built)
 
-Alecto, Shoal-Market. Trader: That's all my oil. What do you need it for? / Alecto: Sick people. / Garet: That's kind of you. / Alecto: Don't. / Garet: What did I say? / Alecto: You were about to like me. / Isaac: Where are they? We can help. / Alecto: I helped already. That's why they need oil.
+The first draft was too clever; the author, 11:20: "Remember plain voice". No sayings, no neat last lines: people say what they mean. This is the second.
 
-Melinoe, the Last Quays' hill. Melinoe: Two fingers lower than yesterday. / Ivan: The mark's under water. / Melinoe: They sleep better when I say it. / Ivan: And when it reaches them? / Melinoe: Then I'll say it quieter. / Isaac: How long do they have? / (She closes her book.) / Melinoe: You're the first one who asked.
+Alecto, Shoal-Market. Trader: That's all my oil. What do you need it for? / Alecto: Sick people. They're cold. / Garet: That's nice of you. / Alecto: No, it isn't. It's my fault they're cold. / Isaac: Where are they? We can help. / Alecto: I don't want help.
 
-Achlys and Pell, a young guard at the drain door, who lets the party in. Pell: They told me nobody was down there. Then somebody sang. / After the drains, Achlys beyond the gate: Who opened it? / Isaac: I did. / Achlys: I know. I asked who let you in. / Isaac: Nobody. I forced the door. / Pell: ...I did, Captain. / Achlys: Thank you for being honest. (She kills her.) / Garet: She was a kid! / Achlys: She was a door. Now it's shut. Later the boy asks when Pell is coming back: she taught him the song. Who pays is the author's choice: Pell (proposed), Bram, or nobody yet (she is taken away).
+Melinoe, the Last Quays' hill. Melinoe: The water went down today! / Ivan: No, it didn't. It's higher. / Melinoe: I know. Please don't tell them. / Ivan: Why not? / Melinoe: They're scared. They can't sleep unless I say it. / Isaac: How long do they have? / Melinoe: Nine days.
+
+Pell, a young guard at the drain door: I'm not supposed to let anyone in. / Isaac: There are people down there. / Pell: They told me it was empty. Last night I heard somebody singing. / Pell: Go. Hurry, before my captain comes back.
+After the drains, Achlys beyond the gate: Who opened the drains? / Isaac: I did. / Achlys: Who let you in? / Isaac: Nobody. I broke the door. / Pell: I let them in, Captain. / Achlys: Thank you for telling me. (She kills her.) / Garet: She was just a kid! / Achlys: She had orders. (She leaves; the gate is shut.) / Isaac: Mia, help her! / Mia: I can't. She's gone.
+Later, the boy: When is Pell coming back? She said she'd teach me the rest of the song. (Nobody answers him.)
+Who pays is the author's choice: Pell (proposed), Bram, or nobody yet (she is taken away).
 
 ## Before Namaris
 

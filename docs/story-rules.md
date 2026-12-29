@@ -12,3 +12,5 @@ The author, 29 December 2026: "Ok we need to make sure we don't slip up", about 
 8. **Every person met has a before and an after.** Whoever is helped, failed or left is seen again.
 
 Before a land is called finished, go through it with this list and write down, for each rule, the scene that keeps it, or what is missing.
+
+**Plain voice, every time** (the author, again 29 December 2026: "Remember plain voice"). Before he sees a line, say it out loud as a tired person would. If it sounds like a saying, a riddle or the end of a trailer, write what the person means instead. Out: "She was a door. Now it's shut." In: "She had orders."
