@@ -237,6 +237,7 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell);
 void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 abilityId, s32 damageDealt, s32 spell);
 void Added_RunRoundEnd(s32 unitId);
 s32 Added_Icons(s32 unitId);
+s32 Blow_Lucky(struct Unit *actor, s32 targetId, s32 amount, s32 multiplier);
 s32 Added_Frozen(s32 unitId);
 s32 Added_LosesTurn(s32 unitId);
 s32 Added_ShownFrozen(struct BattleObject *object);

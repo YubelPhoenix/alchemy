@@ -117,6 +117,18 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell) {
   return amount;
 }
 
+/// A foe's lucky double or triple blow (Swift Strike's took 677 of Isaac's 696):
+/// however it falls, it takes no more than seven tenths of a hero's HP
+/// (docs/battle-rules.md: nobody whole falls to a blow nobody warned of).
+s32 Blow_Lucky(struct Unit *actor, s32 targetId, s32 amount, s32 multiplier) {
+  s32 most;
+
+  if (multiplier <= 1 || actor->classId != CLASS_NONE || !IS_PARTY_UNIT(targetId))
+    return amount;
+  most = Unit_GetFar(targetId)->hpMax * 7 / 10;
+  return amount > most ? most : amount;
+}
+
 static void Added_TakeShare(s32 unitId) {
   struct Unit *unit;
   s32 share = gBattleWork->addedShare, partner = Added_Partner(unitId);

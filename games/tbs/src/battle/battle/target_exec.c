@@ -572,7 +572,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       if (multiplier > 0)
         amount = amount * Arena_Share(actor, target) / 100;
       if (multiplier > 0)
-        amount = Added_Damage(targetId, Four_Damage(actor, target, plan, targetId, amount, 0), 0);
+        amount = Added_Damage(targetId, Four_Damage(actor, target, plan, targetId, Blow_Lucky(actor, targetId, amount, multiplier), 0), 0);
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
       amount = BossLearn_HoldOn(target, hp, amount);
