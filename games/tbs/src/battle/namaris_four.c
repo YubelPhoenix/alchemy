@@ -487,6 +487,15 @@ void Four_After(struct Unit *actor, struct Unit *target, struct BattleTurn *plan
   }
 }
 
+/// Jezera's wings and her Demon Night have a power that fits a party of level
+/// 19 and up; she is met beside Vault, at level 8 at most (the author,
+/// 29 December 2026). Until then she strikes with as much as fits.
+s32 Boss_YoungPower(struct Unit *unit, s32 power) {
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA && unit->level < 19)
+    return power * unit->level / 22;
+  return power;
+}
+
 /// Bosses who don't fight alone (the author, 29 December 2026: "All our fights
 /// are generally 4vs1"). When a place beside one is empty, and it did not call
 /// last round, it spends a turn filling it, until `most` have come.

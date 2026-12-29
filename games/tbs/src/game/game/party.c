@@ -161,6 +161,13 @@ static const u16 sDrainShare[][4] = {
     {138, 98, 118, 72}, // Pipe Snail
 };
 
+/// Jezera's duel at Nythera is open from early on and stays open: "she is too
+/// strong for an early game party" (the author, 29 December 2026). It is
+/// beside Vault, met at level 8 at most and often by Isaac and Garet alone,
+/// and one kick took more than a hero had. She is as hard whenever they come,
+/// and has less HP for fewer of them.
+static const u16 sJezeraShare[4] = {690, 96, 106, 112};
+
 static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
   s32 count = Party_CountMembers();
   s32 i, hp = 0, def = 0, atk = 0, agi = 0, level = 0, value;
@@ -195,6 +202,17 @@ static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
     unit->baseHp = value;
     unit->hp = value;
     unit->hpMax = value;
+  }
+}
+
+static void Jezera_MatchParty(struct Unit *unit) {
+  s32 count = Party_CountMembers();
+
+  Nereth_MatchParty(unit, sJezeraShare);
+  if (count > 0 && count < 4) {
+    unit->baseHp = unit->baseHp * count / 5;
+    unit->hp = unit->baseHp;
+    unit->hpMax = unit->baseHp;
   }
 }
 
@@ -271,7 +289,7 @@ static void Enemy_KeepPace(struct Unit *unit, s32 index) {
 /// The enemies Enemy_KeepPace leaves alone: those with a match of their own,
 /// and the figures of scripted fights.
 static s32 Enemy_HasOwnMatch(s32 index) {
-  return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
+  return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_JEZERA || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
          (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_LAST) || index == 0 || index == 114 || index == 117 || index == 190;
 }
 
@@ -340,6 +358,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNamarisShare[index - ENEMY_ROW_MAKARIA]);
   if (index >= ENEMY_ROW_UNDERTOW && index <= ENEMY_ROW_PIPE_SNAIL)
     Nereth_MatchParty(unit, sDrainShare[index - ENEMY_ROW_UNDERTOW]);
+  if (index == ENEMY_ROW_JEZERA)
+    Jezera_MatchParty(unit);
   if (index == ENEMY_ROW_KINGS_SOLDIER)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 7]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)

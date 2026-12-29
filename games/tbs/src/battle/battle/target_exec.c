@@ -699,7 +699,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           elementBonus = elementPower - target->element[element].resistance;
         if (pass == 0)
           elementBonus = 0;
-        power = ability->power;
+        power = Boss_YoungPower(actor, ability->power);
         // Ash Jenna's Mars spells must threaten a fully developed party.
         // This affects only her elemental damage, not any other unit.
         if (actor->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE &&

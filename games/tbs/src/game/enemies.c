@@ -3767,18 +3767,20 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 1800,
         .experience = 1200,
     },
-    // Row 192: Jezera, optional Nythera duel. Estimated balance. Her plain
+    // Row 192: Jezera, optional Nythera duel. She meets the party where
+    // it is (sJezeraShare, party.c); these are her least, for one of level 5.
+    // Her plain
     // attack is the kick; Wing Flutter strikes everyone; Psyphon Seal closes
     // one Adept's Psynergy. Badly hurt, Demon Night replaces the wings
     // (enemy_ai.c). Always leaves one Water of Life; fought until won once.
     {
         .name = "              ",
-        .level = 21,
-        .hp = 2000,
+        .level = 5,
+        .hp = 170,
         .pp = 120,
-        .atk = 205,
-        .def = 58,
-        .agi = 98,
+        .atk = 45,
+        .def = 10,
+        .agi = 20,
         .luck = 18,
         .turns = 2,
         .elementPreset = 33,

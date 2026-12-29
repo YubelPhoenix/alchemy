@@ -220,6 +220,7 @@ s32 BossLearn_Relief(struct Unit *unit);
 s32 BossHelp_Row(struct Unit *unit);
 s32 BossHelp_Places(struct Unit *unit);
 s32 BossHelp_Share(struct Unit *unit);
+s32 Boss_YoungPower(struct Unit *unit, s32 power);
 // namaris_four.c
 void Four_BeginRound(void);
 void Four_NoteTurn(struct BattleAction *request);
