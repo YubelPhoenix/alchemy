@@ -559,14 +559,15 @@ It is not under Weyard. The crystal at the end of the Endless Stair, which the p
 This replaces "Where Nereth lies" and the hollow inside the slab. **The scope does not grow:** no new lands. Nereth keeps its 36 places; the side with the sun is one scene near the end, seen and not explored.
 Two lines changed, with his yes: 14126 ("Another world.") and 14059 ("like the sky here"). 14050 and 14051 stay: they are what Nereth's people believe. The author authorized more of the planet for later (24 December), after Nereth is done.
 
-### How the two worlds move, and where the water goes: PROPOSED to the author, 29 December 2026, his yes still to come
+### How the two worlds move, and where the water goes: shown to the author, 29 December 2026; his answer: "Ok continue with 10/10"
 Picture: `docs/nereth-reference/weyard-and-nereth.jpg`. He asked for it: "someone is bound to ask me eventually", "alchemy is sealed away so we need a better way for the water to return", "if we want to expand the world later we don't have room".
 - The planet keeps one side to the sun. Nereth is part of the other. The rest of the dark side and the whole sunlit side are unexplored: room for later, none of it promised.
 - Weyard circles above Nereth. In the planet's shadow it is night there; outside it, it tips its face to the sun and it is day. What Nereth takes for a crystal roof is Weyard's underside, which is why it brightens and dims.
 - The moon hangs on the side away from the sun, so from Nereth it never moves and is always full.
 - The water: Gaia Falls comes down on the Drowned Reach; the seas carry it round to the sun; it boils off into a wall of cloud; Weyard sails through that cloud every time round, and it rains. No Alchemy in it. Weyard's water is the planet's sea.
 - Why Weyard still shrinks (The Lost Age): Alchemy never made the rain; it held the edge together. Sealed, the edge crumbles, and more goes over than comes back.
-This would change "It is not under Weyard" above. The people below, the Endless Stair and every line already in the game stand as they are.
+- Where Weyard's water came from (the author, 29 December 2026: "No amount of rain can replace that water lost. Weyard probably has another source somewhere"; this answer sent to him the same morning): Mercury. The springs under its lighthouse made new water, the Water of Hermes, as fast as the falls took it. Sealed, they are a trickle ("Hermes' Water" has not been seen "in years" in Bilibin; it runs in Imil once the lighthouse is lit). So it is not a balance: Weyard is running out, slowly, and rain only slows it. What it loses is what drowns the Drowned Reach, a little worse every year.
+This replaces "It is not under Weyard" above. The people below, the Endless Stair and every line already in the game stand as they are.
 
 ## Maelis and Veyra: more scenes and battles (shown to the author and approved, 25 December 2026: "every thing else we came up with i approve"; not built yet)
 1. Zealandia, Deep Berth: Veyra has left the door to find Maelis; the false king's soldiers want the steward dead. BATTLE: three soldiers.
