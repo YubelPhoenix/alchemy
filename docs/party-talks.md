@@ -12,3 +12,5 @@ Ours:
 - One talk, one subject. Anyone may start it, not always Garet. Garet is not the only one who is laughed at.
 - Each comes up where it belongs, waits, and goes away when the story has moved past it.
 - Titles are plain: a name or a thing.
+
+Built: each kind has its own round mark on the prompt, the title and the list (serious blue, light yellow, on the road green). One waiting talk starts at once with Select; with several, Select opens a list, newest first (Up and Down, A or Select plays, B or Start leaves).

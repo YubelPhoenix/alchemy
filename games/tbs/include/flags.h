@@ -4124,3 +4124,6 @@
 /// Party talks that have been seen (field/party_talk.c).
 #define FLAG_TALK_BOOTS 0xd21
 #define FLAG_TALK_LINNA 0xd22
+#define FLAG_TALK_SUN 0xd23
+#define FLAG_TALK_MAP 0xd24
+#define FLAG_TALK_HUTS 0xd25

@@ -81452,3 +81452,95 @@ msgstr "So what do we do?{end_wait}"
 msgctxt "MsgTalkLinna10"
 msgid "15916"
 msgstr "Find out who gave the\norder.{end_wait}"
+
+msgctxt "MsgTalkSun"
+msgid "15917"
+msgstr "No Sun"
+
+msgctxt "MsgTalkSun1"
+msgid "15918"
+msgstr "What time is it?{end_wait}"
+
+msgctxt "MsgTalkSun2"
+msgid "15919"
+msgstr "I can't tell down here.{end_wait}"
+
+msgctxt "MsgTalkSun3"
+msgid "15920"
+msgstr "I'm hungry, so it's\nlunch.{end_wait}"
+
+msgctxt "MsgTalkSun4"
+msgid "15921"
+msgstr "You were hungry an hour\nago.{end_wait}"
+
+msgctxt "MsgTalkSun5"
+msgid "15922"
+msgstr "Then that was breakfast.{end_wait}"
+
+msgctxt "MsgTalkSun6"
+msgid "15923"
+msgstr "I miss mornings.{end_wait}"
+
+msgctxt "MsgTalkSun7"
+msgid "15924"
+msgstr "We'll see one again.{end_wait}"
+
+msgctxt "MsgTalkMap"
+msgid "15925"
+msgstr "The Map"
+
+msgctxt "MsgTalkMap1"
+msgid "15926"
+msgstr "It's left. I'm sure of it.{end_wait}"
+
+msgctxt "MsgTalkMap2"
+msgid "15927"
+msgstr "You're holding it upside\ndown.{end_wait}"
+
+msgctxt "MsgTalkMap3"
+msgid "15928"
+msgstr "I know that. I read it\nbetter this way.{end_wait}"
+
+msgctxt "MsgTalkMap4"
+msgid "15929"
+msgstr "How long has it been\nupside down?{end_wait}"
+
+msgctxt "MsgTalkMap5"
+msgid "15930"
+msgstr "...Since yesterday.{end_wait}"
+
+msgctxt "MsgTalkMap6"
+msgid "15931"
+msgstr "Give me the map.{end_wait}"
+
+msgctxt "MsgTalkHuts"
+msgid "15932"
+msgstr "The Huts"
+
+msgctxt "MsgTalkHuts1"
+msgid "15933"
+msgstr "She took his house for a\nbag of grain!{end_wait}"
+
+msgctxt "MsgTalkHuts2"
+msgid "15934"
+msgstr "He'd have starved without\nit.{end_wait}"
+
+msgctxt "MsgTalkHuts3"
+msgid "15935"
+msgstr "So she should've just\ngiven it to him!{end_wait}"
+
+msgctxt "MsgTalkHuts4"
+msgid "15936"
+msgstr "Nobody else gave him\nanything either.{end_wait}"
+
+msgctxt "MsgTalkHuts5"
+msgid "15937"
+msgstr "That doesn't make it\nright.{end_wait}"
+
+msgctxt "MsgTalkHuts6"
+msgid "15938"
+msgstr "I didn't say it did.{end_wait}"
+
+msgctxt "MsgTalkHuts7"
+msgid "15939"
+msgstr "He has it back. Let's make\nsure he can go home, too.{end_wait}"

@@ -6,6 +6,7 @@
 /// forward. docs/party-talks.md says how one is written. In the ROM tail.
 #include "../overworld/overworld_internal.h"
 #include "affine.h"
+#include "ashfall_lower_world.h"
 #include "graphics/render_input.h"
 #include "unit/window/screens.h"
 #include "unit/window/window.h"
@@ -63,8 +64,47 @@ static const struct TalkLine sBoots[] = {
     {MsgTalkBoots9, ISAAC, STILL},
     {0, NOBODY, 0},
 };
+static const struct TalkLine sSun[] = {
+    {MsgTalkSun1, MIA, STILL},
+    {MsgTalkSun2, IVAN, STILL},
+    {MsgTalkSun3, GARET, STILL},
+    {MsgTalkSun4, MIA, STILL},
+    {MsgTalkSun5, GARET, BOUNCE},
+    {0, NOBODY, 40},
+    {MsgTalkSun6, IVAN, DROOP},
+    {0, ISAAC, 0},
+    {0, NOBODY, 30},
+    {MsgTalkSun7, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sMap[] = {
+    {MsgTalkMap1, GARET, STILL},
+    {MsgTalkMap2, IVAN, STILL},
+    {MsgTalkMap3, GARET, BOUNCE},
+    {MsgTalkMap4, MIA, LEAN},
+    {0, NOBODY, 45},
+    {MsgTalkMap5, GARET, DROOP},
+    {MsgTalkMap6, ISAAC, LEAN},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sHuts[] = {
+    {MsgTalkHuts1, GARET, SHAKE},
+    {MsgTalkHuts2, IVAN, STILL},
+    {MsgTalkHuts3, GARET, LEAN},
+    {MsgTalkHuts4, MIA, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkHuts5, GARET, STILL},
+    {MsgTalkHuts6, MIA, DROOP},
+    {0, NOBODY, 60},
+    {MsgTalkHuts7, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
+/// The oldest first: of those waiting the last is offered.
 static const struct Talk sTalks[] = {
+    {MsgTalkSun, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_LOWER_WORLD_PARTY_BELOW, FLAG_THRESH_WON, FLAG_TALK_SUN, sSun},
+    {MsgTalkMap, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, LOWER_WORLD_FOUND_FLAG(LOWER_ELDERMERE), FLAG_LOCK_DROWNED, FLAG_TALK_MAP, sMap},
     {MsgTalkBoots, TALK_LIGHT, {IVAN, GARET, ISAAC, MIA}, FLAG_REACH_TAMSIN_MET, FLAG_REACH_DRAINED, FLAG_TALK_BOOTS, sBoots},
+    {MsgTalkHuts, TALK_SERIOUS, {IVAN, GARET, MIA, ISAAC}, FLAG_ROOST_PAID, FLAG_REACH_DRAINED, FLAG_TALK_HUTS, sHuts},
     {MsgTalkLinna, TALK_SERIOUS, {IVAN, MIA, GARET, ISAAC}, FLAG_LINNA_DEAD, 0, FLAG_TALK_LINNA, sLinna},
 };
 #define TALKS ((s32)(sizeof(sTalks) / sizeof(sTalks[0])))
@@ -111,6 +151,28 @@ static void Talk_HidePrompt(void) {
   }
 }
 
+/// A round mark in the colour of its kind: blue, yellow or green.
+static void Talk_Mark(s32 kind, struct Window *window, s32 x, s32 y) {
+  static const u32 round[8] = {0x00011100, 0x00122210, 0x01222221, 0x01222221, 0x01222221, 0x00122210, 0x00011100, 0};
+  static const u8 colour[] = {8, 4, 5}; /* in the first of the sprites' palettes; 15 is white */
+  struct WindowSprite *sprite;
+  u32 tiles[32];
+  s32 row, i, slot = VramCache_FindFreeEntry();
+
+  for (i = 0; i < 32; i++)
+    tiles[i] = 0;
+  for (row = 0; row < 8; row++)
+    for (i = 0; i < 32; i += 4) {
+      s32 dot = round[row] >> i & 15;
+
+      tiles[row] |= (dot == 1 ? 15 : dot == 2 ? colour[kind] : 0) << i;
+    }
+  VramCache_Load(slot, 128, tiles);
+  sprite = WindowSprite_Create(slot, OUTPUT_SIZE_16X16, window, x, y);
+  if (sprite != 0)
+    sprite->oam.palette = 0;
+}
+
 /// Each frame that the leader is the player's.
 void Talk_Watch(void) {
   struct Waiting *waiting = WAITING;
@@ -133,11 +195,12 @@ void Talk_Watch(void) {
   if (which < 0)
     return;
   Text_GetMessageSize(sTalks[which].title, &x, &y, &width, &height);
-  waiting->window = Window_Create(0, 17, width + 2, 3, WINDOW_FLAG_INSTANT);
+  waiting->window = Window_Create(0, 17, width + 3, 3, WINDOW_FLAG_INSTANT);
   if (waiting->window == 0)
     return;
   Text_DrawMessageAsTiles(MsgTalkSelect, waiting->window, 0, 0);
-  Text_DrawMessageAsTiles(sTalks[which].title, waiting->window, 18, 0);
+  Talk_Mark(sTalks[which].kind, waiting->window, 17, 0);
+  Text_DrawMessageAsTiles(sTalks[which].title, waiting->window, 28, 0);
   waiting->shown = which + 1;
 }
 
@@ -315,8 +378,9 @@ static void Talk_Run(const struct Talk *talk) {
   actors->suspended = 1;
   WaitFrames(2);
   Text_GetMessageSize(talk->title, &x, &y, &width, &height);
-  holder = Window_Create(0, 0, width, 3, WINDOW_FLAG_INSTANT);
-  Text_DrawMessageAsTiles(talk->title, holder, 0, 0);
+  holder = Window_Create(0, 0, width + 1, 3, WINDOW_FLAG_INSTANT);
+  Talk_Mark(talk->kind, holder, 0, 0);
+  Text_DrawMessageAsTiles(talk->title, holder, 11, 0);
   Task_Add(Stage_Task, TASK_PASS_FRAME);
   WaitFrames(20);
   for (line = talk->lines; line->message != 0 || line->who != NOBODY || line->act != 0; line++) {
@@ -353,6 +417,53 @@ static void Talk_Run(const struct Talk *talk) {
   actors->suspended = keptSuspended;
 }
 
+/// Several are waiting: which of them, or -1 for none after all.
+static s32 Talk_Choose(void) {
+  struct Window *window;
+  struct WindowSprite *hand;
+  s32 found[6], count = 0, at = 0, i, slot, x = 0, y = 0;
+  u32 width, height, most = 0;
+
+  for (i = Talk_Next(TALKS); i >= 0 && count < 6; i = Talk_Next(i)) {
+    found[count++] = i;
+    Text_GetMessageSize(sTalks[i].title, &x, &y, &width, &height);
+    if (width > most)
+      most = width;
+  }
+  if (count < 2)
+    return count ? found[0] : -1;
+  window = Window_Create(1, 18 - count * 2, most + 1, count * 2 + 1, WINDOW_FLAG_INSTANT);
+  for (i = 0; i < count; i++) {
+    Talk_Mark(sTalks[found[i]].kind, window, 2, i * 16);
+    Text_DrawMessageAsTiles(sTalks[found[i]].title, window, 13, i * 16);
+  }
+  slot = VramCache_FindFreeEntry();
+  VramCache_Load(slot, 128, gPointingHandTiles);
+  hand = WindowSprite_Create(slot, OUTPUT_SIZE_16X16, window, -18, 0);
+  for (;;) {
+    if (hand != 0)
+      hand->oam.y = hand->y + at * 16;
+    WaitFrames(1);
+    if (gKeysPressed & (KEY_A | KEY_SELECT))
+      break;
+    if (gKeysPressed & (KEY_B | KEY_START)) {
+      at = -1;
+      break;
+    }
+    if (gKeysRepeat & KEY_UP)
+      at = at == 0 ? count - 1 : at - 1;
+    else if (gKeysRepeat & KEY_DOWN)
+      at = at == count - 1 ? 0 : at + 1;
+    else
+      continue;
+    Sound_PlaySongFar(SE_MENU_CURSOR_MOVE);
+  }
+  Sound_PlaySongFar(at < 0 ? SE_MENU_CANCEL : SE_MENU_CONFIRM);
+  Window_Close(window, 2);
+  WaitFrames(3);
+  return at < 0 ? -1 : found[at];
+}
+
 #define SELECTED 2 ///< FieldWork.fieldMenu, from Field_CheckConfiguredKeys
 /// Something is asked of the field: the title goes, unless it is Select.
 void Talk_Interrupt(void) {
@@ -373,8 +484,11 @@ s32 Talk_Play(void) {
   Sound_PlaySongFar(SE_MENU_CONFIRM);
   WorldMap_Freeze();
   GameFlag_SetFar(FLAG_MENU_OPEN);
-  GameFlag_SetFar(sTalks[which].seen);
-  Talk_Run(&sTalks[which]);
+  which = Talk_Choose();
+  if (which >= 0) {
+    GameFlag_SetFar(sTalks[which].seen);
+    Talk_Run(&sTalks[which]);
+  }
   WorldMap_Unfreeze();
   GameFlag_ClearFar(FLAG_MENU_OPEN);
   gFieldWork->fieldMenu = 0;
