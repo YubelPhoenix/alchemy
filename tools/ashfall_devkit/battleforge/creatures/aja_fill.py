@@ -22,15 +22,6 @@ def broader(a,k):
     e=eyes(a); x,waist,leg=AT[0 if k in IDLE or k-1 in IDLE else k if k==5 else k//2*2]; ys=np.nonzero(a.any(1))[0]; neck=ys.min()+11
     if k not in (5,28,29,30,31,32,33): a=let_in(a,x if e is None else e-2,ys.min(),neck,1)
     return let_in(let_in(a,x,neck+1,waist,2),leg,waist+1,63,1)
-def back_legs(a,F,x):
-    """the old back stood on her front legs; these are the leg she stands on in her attack, seen from behind (frame 30), once as it is and once turned round. x: between the two"""
-    b=a.copy(); L=F[30][36:62,21:27].copy(); L[:,:1][np.isin(L[:,:1],[45,88,94,59,51])]=0; L[np.isin(L,[88,94,59,51,138,131])]=222; L=np.concatenate([L[:,:3],L[:,2:]],1)
-    t=L[4:16,:3]; t[np.isin(t,[217,218,13,1,45])]=0                          # the other foot, which was in the way
-    L[6:14,2]=np.where(L[6:14,2]==0,219,L[6:14,2]); L[25]=np.where(L[24]>0,45,0)
-    keep=np.isin(b[36:62],[59,94,51,86,138]); keep[:,:x+4]=False; keep|=np.mgrid[:26,:64][1]<x-10; b[36:62]=np.where(keep,b[36:62],0)
-    b[62:]=0
-    for q,at in ((L[:,::-1],x-7),(L,x)): r=b[36:62,at:at+7]; b[36:62,at:at+7]=np.where(r>0,r,q)
-    return b
 def sheet(F,OLD):
     G=[]
     for k,f in enumerate(F):
@@ -39,8 +30,6 @@ def sheet(F,OLD):
         if k in IDLE[1:]:                                                    # the sword and the hand that holds it: as they are in the first frame
             z=np.zeros((64,64),bool); z[30:,:31]=True; z[36:,31:]=False; a[z]=F[0][z]
         a=broader(a,k)
-        if k%2 and k-1 in IDLE: a=back_legs(a,F,39)
-        if k==7: a=back_legs(a,F,36)
         G.append(a)
     return G
 def walk(A):
