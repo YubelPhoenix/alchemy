@@ -40,4 +40,6 @@ Base rules to change so that new bosses are not trivialised: repeated group heal
 - **A lost fight can be fought again at once** (`battle_retry.c`), with everything as it was when it began, and the Djinn and gear changed first if wanted. Not where the story goes on from a loss.
 - **Normal and Hard** in the settings menu, where auto-sleep was: on Hard foes hit a quarter harder and take a sixth less.
 - **The first game's own bosses have about half as much HP again**, for a test party with no Djinn and no healing went through Saturos in four rounds. Now 7 to 13 rounds, Saturos and the Hydros Statue the closest.
-- **Next:** two-person attacks; then the enemy book, a journal, party talks, hunts; and the opening from Vale played as a stranger would. No official promotional art in the talks: our own mugshots.
+- **Two together** (`duo.c`): six attacks, one for each pair, in one hero's Psynergy list (Isaac: Twin Blades with Garet 14, Frozen Earth with Mia 20; Garet: Firestorm with Ivan 18; Ivan: Dust Storm with Isaac 17; Mia: Ice Storm with Ivan 22, Steam Burst with Garet 24). It takes both turns; each part is of its own element, so together they answer two weaknesses.
+- **A boss with company counts as beaten however many fell** (tools/qa/test_boss_company_results.py).
+- **Next:** a journal, the enemy book, party talks, hunts. No official promotional art in the talks: our own mugshots.

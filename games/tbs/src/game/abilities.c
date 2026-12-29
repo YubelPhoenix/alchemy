@@ -1446,35 +1446,65 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .ppCost = 6,
     },
-    // ?
+    // Twin Blades: Isaac and Garet (battle/duo.c)
     {
-        .targetMode = ABILITY_TARGET_ONE,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
         .element = ELEMENT_VENUS,
+        .icon = 137,
+        .range = 1,
+        .ppCost = 12,
+        .power = 55,
     },
-    // ?
+    // Frozen Earth: Isaac and Mia
     {
-        .targetMode = ABILITY_TARGET_ONE,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
         .element = ELEMENT_VENUS,
+        .icon = 6,
+        .range = 2,
+        .ppCost = 14,
+        .power = 110,
     },
-    // ?
+    // Firestorm: Garet and Ivan
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MARS,
+        .icon = 44,
+        .range = 3,
+        .ppCost = 16,
+        .power = 95,
     },
-    // ?
+    // Ice Storm: Mia and Ivan
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .icon = 23,
+        .range = 3,
+        .ppCost = 18,
+        .power = 95,
     },
-    // ?
+    // Steam Burst: Mia and Garet
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .icon = 26,
+        .range = 3,
+        .ppCost = 18,
+        .power = 95,
     },
-    // ?
+    // Dust Storm: Ivan and Isaac
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_JUPITER,
+        .icon = 59,
+        .range = 2,
+        .ppCost = 14,
+        .power = 110,
     },
     // Dragon Cloud
     {
@@ -1851,35 +1881,59 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .ppCost = 7,
         .power = 36,
     },
-    // ?
+    // Twin Blades, Garet's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .icon = 138,
+        .range = 1,
+        .power = 55,
     },
-    // ?
+    // Frozen Earth, Mia's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .icon = 21,
+        .range = 2,
+        .power = 110,
     },
-    // ?
+    // Firestorm, Ivan's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_JUPITER,
+        .icon = 59,
+        .range = 3,
+        .power = 95,
     },
-    // ?
+    // Ice Storm, Ivan's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_JUPITER,
+        .icon = 53,
+        .range = 3,
+        .power = 95,
     },
-    // ?
+    // Steam Burst, Garet's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MARS,
+        .icon = 42,
+        .range = 3,
+        .power = 95,
     },
-    // ?
+    // Dust Storm, Isaac's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
         .element = ELEMENT_VENUS,
+        .icon = 13,
+        .range = 2,
+        .power = 110,
     },
     // ?
     {

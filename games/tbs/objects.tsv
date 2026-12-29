@@ -1241,3 +1241,4 @@ main	rom_tail_02	games/tbs/src/battle_anim/parts/vengeance
 main	rom_tail_02	games/tbs/src/battle/added_effects
 main	rom_tail_02	games/tbs/src/battle/boss_halfway
 main	rom_tail_02	games/tbs/src/battle/battle_retry
+main	rom_tail_02	games/tbs/src/battle/duo

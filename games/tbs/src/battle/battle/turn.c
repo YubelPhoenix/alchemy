@@ -351,6 +351,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     BattleMessage_ShowAndWaitFar(
         request->unitId > ALLY_MAX && gBattleWork->formation == FORMATION_ANOTHER_VALE
             ? MsgAnotherValeEnemyCasts
+        : Duo_IsSecond(abilityId) ? MsgDuoJoins
         : abilityId == ABILITY_FALLING_WIND ? MsgFallingWindRemembered
         : abilityId == ABILITY_FALLING_WIND_REVIVE ? MsgFallingWindSettles
                                                    : MsgActorCasts);

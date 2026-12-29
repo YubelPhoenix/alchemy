@@ -163,12 +163,12 @@ const u8 gAbilityStaging[] = {
     0, // Outer Space (Heart, Ashfall)
     0, // Healing Gust
     0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    0, // Twin Blades
+    0, // Frozen Earth
+    0, // Firestorm
+    0, // Ice Storm
+    0, // Steam Burst
+    0, // Dust Storm
     0, // Dragon Cloud
     0, // Demon Night
     0, // Helm Splitter
@@ -206,12 +206,12 @@ const u8 gAbilityStaging[] = {
     0, // Heat Wave
     0, // Astral Blast
     0, // Planet Diver
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    0, // Twin Blades Garet's part
+    0, // Frozen Earth Mia's part
+    0, // Firestorm Ivan's part
+    0, // Ice Storm Ivan's part
+    0, // Steam Burst Garet's part
+    STAGING_FULL_SCREEN, // Dust Storm Isaac's part
     0, // ?
     0, // ?
     0, // ?
@@ -685,12 +685,12 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_OUTER_SPACE | ANIM_VIEW_REVERSED, // Outer Space (Heart, Ashfall)
     BATTLE_ANIM_GUST | (ANIM_VARIANT_HEALING_GUST << ANIM_VARIANT_SHIFT), // Healing Gust
     BATTLE_ANIM_GUARD, // Bond
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    BATTLE_ANIM_RAGNAROK, // Twin Blades
+    BATTLE_ANIM_SPIRE | (2 << ANIM_VARIANT_SHIFT), // Frozen Earth
+    BATTLE_ANIM_NOVA | (1 << ANIM_VARIANT_SHIFT), // Firestorm
+    BATTLE_ANIM_PRISM | (1 << ANIM_VARIANT_SHIFT), // Ice Storm
+    BATTLE_ANIM_FROTH | (1 << ANIM_VARIANT_SHIFT), // Steam Burst
+    BATTLE_ANIM_WHIRLWIND | (1 << ANIM_VARIANT_SHIFT), // Dust Storm
     BATTLE_ANIM_DRAGON_CLOUD, // Dragon Cloud
     BATTLE_ANIM_DEMON_NIGHT, // Demon Night
     BATTLE_ANIM_HELM_SPLITTER, // Helm Splitter
@@ -728,12 +728,12 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_HEAT_WAVE, // Heat Wave
     BATTLE_ANIM_ASTRAL_BLAST | (1 << ANIM_VARIANT_SHIFT) | ANIM_VIEW_REVERSED, // Astral Blast
     BATTLE_ANIM_PLANET_DIVER, // Planet Diver
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    BATTLE_ANIM_HEAT_WAVE, // Twin Blades Garet's part
+    BATTLE_ANIM_ICE | (2 << ANIM_VARIANT_SHIFT), // Frozen Earth Mia's part
+    BATTLE_ANIM_WHIRLWIND | (1 << ANIM_VARIANT_SHIFT), // Firestorm Ivan's part
+    BATTLE_ANIM_PLASMA | (1 << ANIM_VARIANT_SHIFT), // Ice Storm Ivan's part
+    BATTLE_ANIM_BLAST | (2 << ANIM_VARIANT_SHIFT), // Steam Burst Garet's part
+    BATTLE_ANIM_GAIA | (1 << ANIM_VARIANT_SHIFT), // Dust Storm Isaac's part
     0, // ?
     0, // ?
     0, // ?

@@ -248,6 +248,10 @@ s32 Added_Frozen(s32 unitId);
 void Four_Broken(struct Unit *unit);
 s32 Battle_RunUntilDone(s32 formation);
 void Retry_Ask(void); // battle_retry.c
+// duo.c
+s32 Duo_IsSecond(s32 abilityId);
+void Duo_PairUp(struct BattleAction *entries, s32 count);
+s32 Duo_Power(struct Unit *unit, s32 abilityId, s32 power);
 // boss_halfway.c
 s32 Half_TakesTurn(s32 unitId);
 void Half_BeginRound(void);

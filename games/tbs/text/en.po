@@ -3948,27 +3948,27 @@ msgstr "Bond"
 
 msgctxt "message"
 msgid "00973"
-msgstr "?"
+msgstr "Twin Blades"
 
 msgctxt "message"
 msgid "00974"
-msgstr "?"
+msgstr "Frozen Earth"
 
 msgctxt "message"
 msgid "00975"
-msgstr "?"
+msgstr "Firestorm"
 
 msgctxt "message"
 msgid "00976"
-msgstr "?"
+msgstr "Ice Storm"
 
 msgctxt "message"
 msgid "00977"
-msgstr "?"
+msgstr "Steam Burst"
 
 msgctxt "message"
 msgid "00978"
-msgstr "?"
+msgstr "Dust Storm"
 
 msgctxt "message"
 msgid "00979"
@@ -4120,27 +4120,27 @@ msgstr "Planet Diver"
 
 msgctxt "message"
 msgid "01016"
-msgstr "?"
+msgstr "Twin Blades"
 
 msgctxt "message"
 msgid "01017"
-msgstr "?"
+msgstr "Frozen Earth"
 
 msgctxt "message"
 msgid "01018"
-msgstr "?"
+msgstr "Firestorm"
 
 msgctxt "message"
 msgid "01019"
-msgstr "?"
+msgstr "Ice Storm"
 
 msgctxt "message"
 msgid "01020"
-msgstr "?"
+msgstr "Steam Burst"
 
 msgctxt "message"
 msgid "01021"
-msgstr "?"
+msgstr "Dust Storm"
 
 msgctxt "message"
 msgid "01022"
@@ -6071,27 +6071,27 @@ msgstr "Share damage with one ally."
 
 msgctxt "message"
 msgid "01492"
-msgstr "?"
+msgstr "With Garet. Takes both turns."
 
 msgctxt "message"
 msgid "01493"
-msgstr "?"
+msgstr "With Mia. Takes both turns."
 
 msgctxt "message"
 msgid "01494"
-msgstr "?"
+msgstr "With Ivan. Takes both turns."
 
 msgctxt "message"
 msgid "01495"
-msgstr "?"
+msgstr "With Ivan. Takes both turns."
 
 msgctxt "message"
 msgid "01496"
-msgstr "?"
+msgstr "With Garet. Takes both turns."
 
 msgctxt "message"
 msgid "01497"
-msgstr "?"
+msgstr "With Isaac. Takes both turns."
 
 msgctxt "message"
 msgid "01498"
@@ -81360,3 +81360,7 @@ msgstr "Change your gear or Djinn first?"
 msgctxt "MsgHalfBraces"
 msgid "15893"
 msgstr "{argument_actor_name:1} sets its feet and draws back."
+
+msgctxt "MsgDuoJoins"
+msgid "15894"
+msgstr "{argument_actor_name:1} joins in!"
