@@ -97,7 +97,7 @@ void Added_Clear(s32 unitId) {
 
   if (unitId > ALLY_MAX) {
     i = unitId - FIRST_ENEMY_UNIT;
-    gBattleWork->breakLeft[i] = gBattleWork->breakFull[i] = gBattleWork->breakDown[i] = 0;
+    gBattleWork->breakLeft[i] = gBattleWork->breakFull[i] = gBattleWork->breakDown[i] = gBattleWork->half[i] = 0;
   }
 
   Added_Unbind(unitId);
@@ -185,12 +185,12 @@ static void Break_Hit(struct Unit *boss, s32 unitId, s32 element) {
   if (--*left != 0) {
     BattlePlayback_Push(PLAYBACK_CLEAR_ARGUMENTS, 0);
     BattlePlayback_Push(PLAYBACK_UNIT_NAME, unitId);
-    BattlePlayback_Push(PLAYBACK_NUMBER, *left);
     BattlePlayback_Push(PLAYBACK_MESSAGE, *left == 1 ? MsgBreakOne : MsgBreakMore);
     return;
   }
   gBattleWork->breakDown[place] = 3; /* 3: it has yet to lose its turn */
   Four_Broken(boss);
+  Half_Stop(unitId);
   Added_Tell(unitId, MsgBreakDown);
 }
 
@@ -200,6 +200,7 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell) {
   gBattleWork->addedShare = 0;
   if (amount <= 0)
     return amount;
+  amount = Half_Damage(&gBattleWork->turn, targetId, amount);
   if (targetId > ALLY_MAX && gBattleWork->breakDown[targetId - FIRST_ENEMY_UNIT] != 0)
     amount = amount * 4 / 3;
   if (!spell && ADDED(targetId)[BRITTLE] != 0) {
@@ -260,6 +261,7 @@ void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32
 
   if (damageDealt > 0)
     Added_TakeShare(targetId);
+  Half_After(target, plan, targetId, ability->element, damageDealt, spell);
   if (target->hp <= 0) {
     Added_Clear(targetId);
     return;

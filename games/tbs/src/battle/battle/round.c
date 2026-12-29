@@ -366,6 +366,9 @@ void BattleTurnOrder_Sort(struct BattleAction *entries, s32 count) {
   for (actionIndex = 0; actionIndex < count; actionIndex++) {
     struct BattleAction *entry = &entries[actionIndex];
 
+    // Ashfall: a warned blow comes last, so that everyone can answer it.
+    if (Half_GoesLast(entry->unitId))
+      entry->priority = -1000;
     if (entry->command == COMMAND_DJINN) {
       struct AbilityDefinition *action;
 

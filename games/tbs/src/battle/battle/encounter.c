@@ -454,6 +454,7 @@ party_lost:
   else
     BattleMessage_ShowAndWaitFar(MsgPartyDefeated);
   BattleMessage_WaitForAdvance();
+  Retry_Ask(); // Ashfall: battle_retry.c
   Sound_PlaySongFar(SONG_FADE_OUT_BGM);
   ScreenFade_ToBlack(30);
   result = BATTLE_OUTCOME_LOST;

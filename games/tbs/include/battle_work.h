@@ -145,7 +145,8 @@ struct BattleWork {
   /// Break: for each enemy place, the hits of its weak element it can still
   /// take, how many it had, and the rounds it is still down.
   u8 breakLeft[6], breakFull[6], breakDown[6];
-  u8 unusedAfterActions[0x104 - 0x34 - 116]; ///< no code names it
+  u8 half[6]; ///< each enemy place: what it did at half its HP (boss_halfway.c)
+  u8 unusedAfterActions[0x104 - 0x34 - 122]; ///< no code names it
   /// The Mystery Leader's idle afterimages (battle/mystery_backdrop.c,
   /// struct MysteryGhosts): taken from the unused bytes above, zeroed with
   /// the rest of the battle's work.

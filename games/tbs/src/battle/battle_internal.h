@@ -246,6 +246,16 @@ s32 Added_Icons(s32 unitId);
 s32 Blow_Lucky(struct Unit *actor, s32 targetId, s32 amount, s32 multiplier);
 s32 Added_Frozen(s32 unitId);
 void Four_Broken(struct Unit *unit);
+s32 Battle_RunUntilDone(s32 formation);
+void Retry_Ask(void); // battle_retry.c
+// boss_halfway.c
+s32 Half_TakesTurn(s32 unitId);
+void Half_BeginRound(void);
+s32 Half_GoesLast(s32 unitId);
+s32 Half_Release(struct Unit *unit, s32 unitId);
+s32 Half_Damage(struct BattleTurn *plan, s32 targetId, s32 amount);
+void Half_Stop(s32 unitId);
+void Half_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 element, s32 damageDealt, s32 spell);
 s32 Added_LosesTurn(s32 unitId);
 void Added_BossHeld(s32 unitId);
 s32 Added_ShownFrozen(struct BattleObject *object);

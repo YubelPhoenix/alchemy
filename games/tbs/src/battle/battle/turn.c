@@ -276,7 +276,8 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     Added_BossHeld(request->unitId);
     return TURN_REPORTED;
   }
-  if (Added_LosesTurn(request->unitId)) // Ashfall: frozen (added_effects.c)
+  if (Added_LosesTurn(request->unitId) || // Ashfall: frozen (added_effects.c)
+      Half_TakesTurn(request->unitId))    // or getting ready (boss_halfway.c)
     return TURN_REPORTED;
   // A bound unit (curse bit 0) loses one action in four,
   // except Defend.

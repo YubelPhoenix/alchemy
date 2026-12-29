@@ -79,6 +79,7 @@ static s32 Four_Raised(struct Unit *member) {
 void Four_BeginRound(void) {
   s32 row, slot;
 
+  Half_BeginRound();
   for (row = ENEMY_ROW_MAKARIA; row <= ENEMY_ROW_UNDERTOW; row++) {
     struct Unit *unit = Four_FindRow(row);
 

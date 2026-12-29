@@ -81223,11 +81223,11 @@ msgstr "Healing {argument_actor_name:1} again helps less!"
 
 msgctxt "MsgBreakMore"
 msgid "15859"
-msgstr "{argument_actor_name:1}'s weak spot! {argument_signed_number} more!"
+msgstr "{argument_actor_name:1} flinches!"
 
 msgctxt "MsgBreakOne"
 msgid "15860"
-msgstr "{argument_actor_name:1}'s weak spot! One more!"
+msgstr "{argument_actor_name:1} is barely standing!"
 
 msgctxt "MsgBreakDown"
 msgid "15861"
@@ -81240,3 +81240,123 @@ msgstr "{argument_actor_name:1} can't get up!"
 msgctxt "MsgBreakUp"
 msgid "15863"
 msgstr "{argument_actor_name:1} is back up."
+
+msgctxt "MsgHalfAshJenna"
+msgid "15864"
+msgstr "Fire gathers in Ash Jenna's hands."
+
+msgctxt "MsgHalfApe"
+msgid "15865"
+msgstr "Rocks jump as {argument_actor_name:1} pounds the ground."
+
+msgctxt "MsgHalfManticore"
+msgid "15866"
+msgstr "Fire fills {argument_actor_name:1}'s throat."
+
+msgctxt "MsgHalfKraken"
+msgid "15867"
+msgstr "The water rises behind {argument_actor_name:1}."
+
+msgctxt "MsgHalfSaturosMercury"
+msgid "15868"
+msgstr "Fire builds over {argument_actor_name:1}'s head."
+
+msgctxt "MsgHalfHydros"
+msgid "15869"
+msgstr "{argument_actor_name:1} pulls the water in."
+
+msgctxt "MsgHalfToadonpa"
+msgid "15870"
+msgstr "{argument_actor_name:1} swells up."
+
+msgctxt "MsgHalfLizard"
+msgid "15871"
+msgstr "The wind turns round {argument_actor_name:1}."
+
+msgctxt "MsgHalfDragon"
+msgid "15872"
+msgstr "{argument_actor_name:1} gathers all its power."
+
+msgctxt "MsgHalfIce"
+msgid "15873"
+msgstr "Ice forms round {argument_actor_name:1}."
+
+msgctxt "MsgHalfSarah"
+msgid "15874"
+msgstr "{argument_actor_name:1} swings the pike far back."
+
+msgctxt "MsgHalfRocks"
+msgid "15875"
+msgstr "Rocks lift off the ground round {argument_actor_name:1}."
+
+msgctxt "MsgHalfLight"
+msgid "15876"
+msgstr "Sparks jump in {argument_actor_name:1}'s eye."
+
+msgctxt "MsgHalfSparks"
+msgid "15877"
+msgstr "Sparks run over {argument_actor_name:1}."
+
+msgctxt "MsgHalfBeast"
+msgid "15878"
+msgstr "{argument_actor_name:1} swallows the pool."
+
+msgctxt "MsgHalfJezera"
+msgid "15879"
+msgstr "{argument_actor_name:1} opens her wings wide."
+
+msgctxt "MsgHalfRusk"
+msgid "15880"
+msgstr "{argument_actor_name:1} lifts his sword high."
+
+msgctxt "MsgHalfReefback"
+msgid "15881"
+msgstr "Water runs up {argument_actor_name:1}'s shell."
+
+msgctxt "MsgHalfVaelen"
+msgid "15882"
+msgstr "{argument_actor_name:1}'s crown starts to burn."
+
+msgctxt "MsgHalfSaltmaw"
+msgid "15883"
+msgstr "{argument_actor_name:1} breathes in the brine."
+
+msgctxt "MsgHalfDresk"
+msgid "15884"
+msgstr "{argument_actor_name:1} runs for the sluice wheel."
+
+msgctxt "MsgHalfMoth"
+msgid "15885"
+msgstr "The wind picks up under {argument_actor_name:1}'s wings."
+
+msgctxt "MsgHalfLethe"
+msgid "15886"
+msgstr "{argument_actor_name:1}'s blade catches fire."
+
+msgctxt "MsgHalfNemesis"
+msgid "15887"
+msgstr "Black water climbs round {argument_actor_name:1}."
+
+msgctxt "MsgHalfStaggers"
+msgid "15888"
+msgstr "{argument_actor_name:1} staggers!"
+
+msgctxt "MsgHalfStopped"
+msgid "15889"
+msgstr "{argument_actor_name:1} loses hold of it!"
+
+msgctxt "MsgHalfStronger"
+msgid "15890"
+msgstr "{argument_actor_name:1} won't hold back now!"
+
+msgctxt "MsgRetryAsk"
+msgid "15891"
+msgstr "Fight this battle again?"
+
+msgctxt "MsgRetryGear"
+msgid "15892"
+msgstr "Change your gear or Djinn first?"
+
+msgctxt "MsgHalfBraces"
+msgid "15893"
+msgstr "{argument_actor_name:1} sets its feet and draws back."

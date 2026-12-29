@@ -1239,3 +1239,5 @@ main	rom_tail_02	games/tbs/src/field/another_vale_film
 main	rom_tail_02	games/tbs/src/graphics/another_vale_film
 main	rom_tail_02	games/tbs/src/battle_anim/parts/vengeance
 main	rom_tail_02	games/tbs/src/battle/added_effects
+main	rom_tail_02	games/tbs/src/battle/boss_halfway
+main	rom_tail_02	games/tbs/src/battle/battle_retry

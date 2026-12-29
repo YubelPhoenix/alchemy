@@ -286,6 +286,15 @@ select_again:
     abilityId = Four_Release(unit);
     useItem = 0;
   }
+  // What it has been getting ready for since it fell to half (boss_halfway.c).
+  if (retry != 0 && failedChoices == 0) {
+    s32 half = Half_Release(unit, request->unitId);
+
+    if (half != 0) {
+      abilityId = half;
+      useItem = 0;
+    }
+  }
   if (punish != 0) {
     abilityId = ABILITY_ANNIHILATION;
     useItem = 0;
