@@ -159,6 +159,13 @@ void Haven_TalkToBram(void);
 void Haven_TalkToChild(void);
 void Haven_ReadLetter(void);
 void Reach_LinnaAtTheDoor(void);
+/* The Cascade Grotto: a Djinni stands before the two across the water. At the bridge, Keres and the family. */
+enum { ACTOR_GROTTO_EMPYROR = ACTOR_FIRST_PLACED + 1, ACTOR_GROTTO_HEART };
+enum { ACTOR_BRIDGE_KERES = ACTOR_FIRST_PLACED, ACTOR_BRIDGE_MOTHER, ACTOR_BRIDGE_GIRL, ACTOR_BRIDGE_MAN };
+void Grotto_AcrossTheWater(void);
+void Grotto_IvanTooHeavy(void);
+void Grotto_AtTheBridge(void);
+void Grotto_LeaveItUp(void);
 #define ACTOR_QUAY_MELINOE (ACTOR_FIRST_PLACED + 3) /* after the three of the town */
 void Reach_Melinoe(void);
 void Reach_LinnaDies(void);

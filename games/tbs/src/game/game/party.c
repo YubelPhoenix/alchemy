@@ -161,6 +161,12 @@ static const u16 sDrainShare[][4] = {
     {138, 98, 118, 72}, // Pipe Snail
 };
 
+/// The Cascade Grotto's, the same way.
+static const u16 sFallsShare[][4] = {
+    {78, 84, 96, 130}, // Falls Heron
+    {205, 112, 112, 78}, // Grotto Maw
+};
+
 /// Jezera's duel at Nythera is open from early on and stays open: "she is too
 /// strong for an early game party" (the author, 29 December 2026). It is
 /// beside Vault, met at level 8 at most and often by Isaac and Garet alone,
@@ -366,6 +372,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNamarisShare[index - ENEMY_ROW_MAKARIA]);
   if (index >= ENEMY_ROW_UNDERTOW && index <= ENEMY_ROW_PIPE_SNAIL)
     Nereth_MatchParty(unit, sDrainShare[index - ENEMY_ROW_UNDERTOW]);
+  if (index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW)
+    Nereth_MatchParty(unit, sFallsShare[index - ENEMY_ROW_FALLS_HERON]);
   if (index == ENEMY_ROW_JEZERA)
     Jezera_MatchParty(unit);
   if (index == ENEMY_ROW_KINGS_SOLDIER)
@@ -401,6 +409,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_SOOT_MOTH ? MsgEnemySootMoth
                            : index == ENEMY_ROW_KINGS_SOLDIER ? MsgEnemyKingsSoldier
                            : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
+                           : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
                            : index >= ENEMY_ROW_UNDERTOW && index <= ENEMY_ROW_PIPE_SNAIL ? MsgEnemyUndertow + index - ENEMY_ROW_UNDERTOW
                            : index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_NEMESIS ? MsgEnemyAchlys + index - ENEMY_ROW_ACHLYS
                            : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF

@@ -299,7 +299,9 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .flags = ITEM_RARE,
         .equipMask = 0x37,
         .icon = 22,
-        .primaryBonus = 135,
+        .primaryBonus = 150, // Ashfall: behind a waterfall in Nereth
+        .unleashChance = 7,
+        .unleashAbility = 232, // Cyclone Slash
         .element = ELEMENT_NONE,
     },
     // Bandit's Sword

@@ -193,3 +193,13 @@ Monster_KrakenRightSprites:
 	.global Monster_FusionDragonRightSprites
 Monster_FusionDragonRightSprites:
 	.incbin "games/tbs/src/graphics/monster/fusion_dragon_right.frames.lz"
+
+	.balign 4, 0
+	.global Monster_FallsHeronSprites
+Monster_FallsHeronSprites:
+	.incbin "games/tbs/src/graphics/monster/falls_heron.frames.lz"
+
+	.balign 4, 0
+	.global Monster_GrottoMawSprites
+Monster_GrottoMawSprites:
+	.incbin "games/tbs/src/graphics/monster/grotto_maw.frames.lz"

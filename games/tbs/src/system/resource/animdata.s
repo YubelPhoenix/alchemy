@@ -112,4 +112,6 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_PipeSnailSprites, 680
 	.2byte ResourceId_KrakenRightSprites, 708
 	.2byte ResourceId_FusionDragonRightSprites, 709
+	.2byte ResourceId_FallsHeronSprites, 721
+	.2byte ResourceId_GrottoMawSprites, 722
 	.2byte 0, 0

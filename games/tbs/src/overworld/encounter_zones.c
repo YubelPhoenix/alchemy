@@ -925,5 +925,12 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_DRAIN_URCHINS, FORMATION_SLUICE_CRAB_SNAILS, FORMATION_DRAIN_SNAIL_URCHINS, FORMATION_SLUICE_CRABS},
         .weights = {4, 4, 4, 2},
     },
+    // 142: the Cascade Grotto.
+    {
+        .rate = 40,
+        .level = 33,
+        .enemies = {FORMATION_FALLS_HERONS, FORMATION_GROTTO_MAW_HERONS, FORMATION_GROTTO_LAMPS, FORMATION_GROTTO_MAWS},
+        .weights = {4, 4, 3, 2},
+    },
 };
 // clang-format on

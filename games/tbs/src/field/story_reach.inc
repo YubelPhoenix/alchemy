@@ -555,3 +555,154 @@ void Infirm_TalkToWraith(void) {
 }
 #undef K
 #undef O
+
+/* The Cascade Grotto (docs/namaris-story.md; the lines shown to the author, 29 December 2026). ??? and Heart stand across the water, where nobody can reach them.
+ * ??? says nothing. */
+#define E ACTOR_GROTTO_EMPYROR
+#define H ACTOR_GROTTO_HEART
+void Grotto_AcrossTheWater(void) {
+  static const s16 onTheShore[3][2] = {{484, 916}, {548, 912}, {568, 896}}; /* Garet, Ivan, Mia */
+  Event_StartFar();
+  Story_Place(E, 520, 668);
+  Story_Place(H, 548, 660);
+  Actor_ArmCallbackFar(E, FACING_NORTH, 0);
+  Actor_ArmCallbackFar(H, FACING_SOUTH, 0);
+  Story_Walk(I, 516, 896);
+  Lamp_Friends(onTheShore, E);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(520), -1, PIXELS(700), 1);
+  Event_WaitFramesFar(50);
+  Actor_ArmCallbackFar(E, FACING_SOUTH, 90); /* she turns, and sees them */
+  Actor_SetAngleTowardFar(H, E, 40);
+  Actor_ArmCallbackFar(E, FACING_NORTHEAST, 10);
+  Story_Walk(E, 536, 652);
+  Story_Walk(E, 536, 632);
+  Story_Place(E, -64, -64);
+  Actor_ArmCallbackFar(H, FACING_SOUTH, 40);
+  Story_Walk(H, 536, 652);
+  Story_Walk(H, 536, 632);
+  Story_Place(H, -64, -64);
+  Event_WaitFramesFar(30);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(520), -1, PIXELS(890), 1);
+  Event_WaitFramesFar(30);
+  Story_Speak(G, MsgGrottoGaretHer, 0);
+  Story_Speak(V, MsgGrottoIvanLooked, 0);
+  Event_WaitFramesFar(30);
+  Actor_SetAngleTowardFar(I, G, 20);
+  Story_Speak(I, MsgGrottoIsaacMove, 0);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_GROTTO_SEEN);
+  Event_EndFar();
+}
+#undef H
+#undef E
+void Grotto_IvanTooHeavy(void) {
+  struct Actor *leader = Actor_GetByIdFar(I);
+  s32 x = leader->x.part.pixel, z = leader->z.part.pixel;
+  Actor_SetHorizontalPositionWithTerrainFar(V, leader->x.fixed, leader->z.fixed);
+  Story_Walk(V, x + 20, z + 12);
+  Actor_ArmCallbackFar(V, FACING_NORTH, 20);
+  Story_Speak(V, MsgGrottoIvanHeavy, 0);
+  Story_Walk(V, x, z);
+  Story_Place(V, 0, 0);
+}
+
+/* The rope bridge. The far side is hers; the man is still on ours. The room starts and ends the event, and the fight. */
+#define K ACTOR_BRIDGE_KERES
+#define W ACTOR_BRIDGE_MOTHER
+#define C ACTOR_BRIDGE_GIRL
+#define N ACTOR_BRIDGE_MAN
+void Grotto_AtTheBridge(void) {
+  static const s16 onTheRope[3][2] = {{264, 300}, {280, 320}, {264, 344}}; /* Garet, Ivan, Mia, one behind the other */
+  static const s16 atItsFoot[3][2] = {{240, 500}, {304, 500}, {304, 524}};
+  Story_Walk(I, 272, 484);
+  Lamp_Friends(atItsFoot, K);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(256), -1, PIXELS(216), 1);
+  Event_WaitFramesFar(40);
+  Actor_SetAngleTowardFar(K, W, 0);
+  Story_Speak(W, MsgBridgeMother, 0);
+  Story_Speak(K, MsgBridgeRope, 0);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(272), -1, PIXELS(520), 1);
+  Story_Place(N, 272, 640);
+  Actor_SetSpeedParametersFar(N, Q16_ONE * 3, Q16_ONE);
+  Story_Walk(N, 272, 548);
+  Story_Speak(N, MsgBridgeWait, 0);
+  Actor_SetAngleTowardFar(G, N, 0);
+  Actor_SetAngleTowardFar(I, N, 20);
+  Actor_ArmCallbackFar(G, FACING_NORTH, 10);
+  Story_Speak(G, MsgBridgeGaret, 0);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(272), -1, PIXELS(240), 1);
+  Actor_ArmCallbackFar(K, FACING_SOUTH, 20);
+  Story_Speak(K, MsgBridgeAlways, 0);
+  Event_WaitFramesFar(20);
+  Actor_SetSpeedParametersFar(I, Q16_ONE * 3, Q16_ONE);
+  Story_Walk(I, 272, 228);
+  Lamp_Friends(onTheRope, K);
+  Story_Speak(I, MsgBridgeSpear, 0);
+  Story_Speak(K, MsgBridgeSnaps, 0);
+  Event_WaitFramesFar(30);
+  Story_Speak(I, MsgBridgeHold, 0);
+  Event_WaitFramesFar(50);
+  Story_Speak(K, MsgBridgeMoving, 0);
+  Story_Speak(I, MsgBridgeNo, 0);
+  Event_WaitFramesFar(20);
+}
+void Grotto_LeaveItUp(void) {
+  static const s16 onHerSide[3][2] = {{324, 206}, {346, 204}, {318, 186}}; /* Garet, Ivan, Mia, clear of the bridge */
+  s32 i;
+  Event_StartFar();
+  GameFlag_ClearFar(FLAG_GROTTO_PENDING);
+  Story_Place(K, 256, 172);
+  Story_Place(W, 228, 184);
+  Story_Place(C, 208, 176);
+  Story_Place(N, 272, 548);
+  Actor_ArmCallbackFar(N, FACING_NORTH, 0);
+  Story_Walk(I, 304, 196);
+  Lamp_Friends(onHerSide, K);
+  Actor_SetAngleTowardFar(I, K, 0);
+  Actor_SetAngleTowardFar(K, I, 30);
+  Story_Speak(K, MsgBridgeOw, 0);
+  Actor_SetSpeedParametersFar(N, Q16_ONE * 3, Q16_ONE);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(272), -1, PIXELS(300), 1);
+  Story_Walk(N, 272, 420);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(272), -1, PIXELS(200), 1);
+  Story_Walk(N, 272, 204);
+  Story_Walk(N, 252, 194);
+  Actor_SetAngleTowardFar(W, N, 0);
+  Actor_SetAngleTowardFar(C, N, 0);
+  Actor_SetAngleTowardFar(N, W, 20);
+  Story_Speak(W, MsgBridgeLate, 0);
+  Story_Speak(N, MsgBridgeShoe, 0);
+  Event_WaitFramesFar(40);
+  Story_Speak(M, MsgBridgeWhere, 0);
+  Actor_SetAngleTowardFar(K, M, 20);
+  Story_Speak(K, MsgBridgeNamaris, 0);
+  Event_WaitFramesFar(20);
+  Story_Speak(M, MsgBridgeBeds, 0);
+  Event_WaitFramesFar(70);
+  Actor_ArmCallbackFar(K, FACING_SOUTH, 30);
+  Story_Speak(K, MsgBridgeGoing, 0);
+  Story_Walk(K, 268, 156);
+  Story_Walk(K, 344, 150);
+  Story_Walk(K, 344, 128);
+  Story_Place(K, -64, -64);
+  Actor_SetSpeedParametersFar(N, Q16_ONE * 3 / 2, Q16_ONE);
+  Actor_ResetAndSetPositionInMode2Far(N, 280, 158); /* the three of them together, and out by the way she went */
+  Actor_ResetAndSetPositionInMode2Far(W, 256, 158);
+  Actor_ResetAndSetPositionInMode2Far(C, 236, 160);
+  for (i = W; i <= N; i++) Actor_WaitForMoveByIdFar(i);
+  for (i = N; i >= W; i--) {
+    s32 n;
+    for (n = W; n <= i; n++) Actor_ResetAndSetPositionInMode2Far(n, 344 - (i - n) * 22, 150);
+    for (n = W; n <= i; n++) Actor_WaitForMoveByIdFar(n);
+    Story_Walk(i, 344, 128);
+    Story_Place(i, -64, -64);
+  }
+  Event_WaitFramesFar(30);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_GROTTO_DONE);
+  Event_EndFar();
+}
+#undef N
+#undef C
+#undef W
+#undef K

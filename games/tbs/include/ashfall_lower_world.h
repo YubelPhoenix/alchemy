@@ -45,7 +45,7 @@ enum LowerWorldPlace {
   LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_HARBOUR_MERCY,
   LOWER_BLEAKWATCH, LOWER_MIREHAVEN, LOWER_THRESHOLD,
   LOWER_DEEP_BERTH, LOWER_SHOAL_MARKET, LOWER_LOCKWORKS,
-  LOWER_LAST_QUAYS, LOWER_UNDERTOW, LOWER_INFIRMARY, LOWER_HIGH_ROOST, LOWER_REEDHAVEN, LOWER_PLACE_COUNT
+  LOWER_LAST_QUAYS, LOWER_UNDERTOW, LOWER_INFIRMARY, LOWER_HIGH_ROOST, LOWER_REEDHAVEN, LOWER_GROTTO, LOWER_PLACE_COUNT
 };
 /* Eight flags stand together; the four places after them have a second row, the rest a third. */
 #define LOWER_WORLD_FOUND_FLAG(place) ((place) < 8 ? FLAG_LOWER_WORLD_FOUND_FIRST + (place) : \
@@ -74,6 +74,9 @@ enum LowerWorldPlace {
 /* Reedhaven, on the long western beach. */
 #define REEDHAVEN_X 9312
 #define REEDHAVEN_Z 1248
+/* The Cascade Grotto, under the eastern mountains. */
+#define GROTTO_X 11660
+#define GROTTO_Z 1204
 /* Saves already hold 207 for the recovery entrance, so it stays there and the
  * places after the first seven come back one number later. */
 #define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + 7)

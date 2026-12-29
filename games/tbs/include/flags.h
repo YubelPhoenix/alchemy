@@ -4138,3 +4138,13 @@
 #define FLAG_HAVEN_NAILS 0xd2d
 #define FLAG_HAVEN_DONE 0xd2e
 #define FLAG_TALK_HEART 0xd2f
+/// The Cascade Grotto: ??? and Heart have been seen across the water; the fight at the bridge is on; Keres has let the last man over; the two chests;
+/// Ivan has said the great fall is too heavy.
+#define FLAG_GROTTO_SEEN 0xd30
+#define FLAG_GROTTO_PENDING 0xd31
+#define FLAG_GROTTO_DONE 0xd32
+#define FLAG_GROTTO_BLADE 0xd33
+#define FLAG_GROTTO_CRYSTAL 0xd34
+#define FLAG_GROTTO_HEAVY 0xd35
+/// The man at High-Roost has said where the woman took his brother.
+#define FLAG_GROTTO_HEARD 0xd36

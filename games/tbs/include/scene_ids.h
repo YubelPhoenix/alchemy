@@ -699,6 +699,8 @@ extern char SceneId_HighRoost;
 extern char SceneId_HighRoostHuts;
 extern char SceneId_Reedhaven;
 extern char SceneId_ReedhavenHut;
+extern char SceneId_CascadeGrotto;
+extern char SceneId_RopeBridge;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;

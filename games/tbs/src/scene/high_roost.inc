@@ -30,6 +30,8 @@ static void Roost_HushJoins(void) { Djinn_JoinParty(ROOST_HUSH, ELEMENT_JUPITER,
 static void Roost_Woman(s32 who) {
   Say(who, MsgRoostManWoman);
   Say(who, MsgRoostManBrother);
+  Say(who, MsgRoostManFalls);
+  GameFlag_Set(FLAG_GROTTO_HEARD);
 }
 static void Roost_Man(void) {
   Event_Start();

@@ -185,5 +185,12 @@
 #define FORMATION_SLUICE_CRABS 475
 /* 229: one of Captain Rusk's men, who fight beside him. */
 #define ENEMY_ROW_GAOL_GUARD 229
-#define ENEMY_ROW_LAST ENEMY_ROW_GAOL_GUARD
+/* The Cascade Grotto's own (creatures/falls.py). */
+#define ENEMY_ROW_FALLS_HERON 230
+#define ENEMY_ROW_GROTTO_MAW 231
+#define FORMATION_FALLS_HERONS 476
+#define FORMATION_GROTTO_MAW_HERONS 477
+#define FORMATION_GROTTO_MAWS 478
+#define FORMATION_GROTTO_LAMPS 479
+#define ENEMY_ROW_LAST ENEMY_ROW_GROTTO_MAW
 #endif

@@ -1434,5 +1434,18 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 5,
         .defeatSound = 4,
     },
+    // Enemy id 238: Falls Heron (creatures/falls.py).
+    {
+        .animation = 721,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 239: Grotto Maw, the same way.
+    {
+        .animation = 722,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

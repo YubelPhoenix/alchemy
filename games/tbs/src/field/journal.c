@@ -74,6 +74,8 @@ static const struct Goal sNereth[] = {
     {FLAG_TRENCH_TALIA_TELLS, 0, 0, MsgJournalPlace42, MsgJournalGoal42},
     {FLAG_REACH_CASSIAN_TOLD, 0, 0, MsgJournalPlace43, MsgJournalGoal43},
     {FLAG_REACH_DRAINED, 0, 0, MsgJournalPlace44, MsgJournalGoal44},
+    {FLAG_GROTTO_HEARD, FLAG_REACH_DRAINED, FLAG_GROTTO_DONE, MsgGrottoName, MsgJournalGoalFalls},
+    {FLAG_GROTTO_DONE, 0, FLAG_HAVEN_DONE, MsgJournalPlace44, MsgJournalGoalKeres},
     {FLAG_HAVEN_DONE, 0, 0, MsgHavenName, MsgJournalGoalBoat},
 };
 static const struct Request sRequests[] = {

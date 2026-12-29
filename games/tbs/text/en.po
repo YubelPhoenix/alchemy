@@ -82564,3 +82564,119 @@ msgstr "She can't even look at you,\n{actor_name:1}. I can't heal that.{end_wait
 msgctxt "MsgTalkHeart12"
 msgid "16194"
 msgstr "...Then I'll keep telling\nher my name.{end_wait}"
+
+msgctxt "MsgGrottoName"
+msgid "16195"
+msgstr "Cascade Grotto"
+
+msgctxt "MsgGrottoGaretHer"
+msgid "16196"
+msgstr "Was that her?{end_wait}"
+
+msgctxt "MsgGrottoIvanLooked"
+msgid "16197"
+msgstr "She looked right at us.{end_wait}"
+
+msgctxt "MsgGrottoIsaacMove"
+msgid "16198"
+msgstr "Let's keep moving.{end_wait}"
+
+msgctxt "MsgGrottoIvanHeavy"
+msgid "16199"
+msgstr "I can't move this one.\nThere's too much water.{end_wait}"
+
+msgctxt "MsgBridgeMother"
+msgid "16200"
+msgstr "My husband's still back\nthere!{end_wait}"
+
+msgctxt "MsgBridgeRope"
+msgid "16201"
+msgstr "The rope won't take\nanother.{end_wait}"
+
+msgctxt "MsgBridgeWait"
+msgid "16202"
+msgstr "Wait! Wait for me!{end_wait}"
+
+msgctxt "MsgBridgeGaret"
+msgid "16203"
+msgstr "Hey! There's one more!{end_wait}"
+
+msgctxt "MsgBridgeAlways"
+msgid "16204"
+msgstr "There's always one more.{end_wait}"
+
+msgctxt "MsgBridgeSpear"
+msgid "16205"
+msgstr "Put the spear down.{end_wait}"
+
+msgctxt "MsgBridgeSnaps"
+msgid "16206"
+msgstr "If it snaps, all of them\nfall. Do you want that?{end_wait}"
+
+msgctxt "MsgBridgeHold"
+msgid "16207"
+msgstr "We'll hold the rope.{end_wait}"
+
+msgctxt "MsgBridgeMoving"
+msgid "16208"
+msgstr "You're not going to move,\nare you?{end_wait}"
+
+msgctxt "MsgBridgeNo"
+msgid "16209"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgBridgeOw"
+msgid "16210"
+msgstr "Ow. All right, all right!\nLeave it up.{end_wait}"
+
+msgctxt "MsgBridgeLate"
+msgid "16211"
+msgstr "You're late!{end_wait}"
+
+msgctxt "MsgBridgeShoe"
+msgid "16212"
+msgstr "I lost a shoe.{end_wait}"
+
+msgctxt "MsgBridgeWhere"
+msgid "16213"
+msgstr "Where are you taking them?{end_wait}"
+
+msgctxt "MsgBridgeNamaris"
+msgid "16214"
+msgstr "Namaris. I bring them over,\nand a friend finds them a\nbed.{end_wait}"
+
+msgctxt "MsgBridgeBeds"
+msgid "16215"
+msgstr "Are there enough beds?{end_wait}"
+
+msgctxt "MsgBridgeGoing"
+msgid "16216"
+msgstr "...I should get going.{end_wait}"
+
+msgctxt "MsgAbilityHeronSkim"
+msgid "16217"
+msgstr "Skim"
+
+msgctxt "MsgAbilityMawGulp"
+msgid "16218"
+msgstr "Gulp"
+
+msgctxt "MsgEnemyFallsHeron"
+msgid "16219"
+msgstr "Falls Heron"
+
+msgctxt "MsgEnemyGrottoMaw"
+msgid "16220"
+msgstr "Grotto Maw"
+
+msgctxt "MsgRoostManFalls"
+msgid "16221"
+msgstr "They went east, to a cave\nwith waterfalls in it.{end_wait}"
+
+msgctxt "MsgJournalGoalFalls"
+msgid "16222"
+msgstr "A woman takes people away, and nobody\nhears from them again. She went east\nwith the last ones, to a cave with\nwaterfalls in it."
+
+msgctxt "MsgJournalGoalKeres"
+msgid "16223"
+msgstr "Keres takes families over the bridge\nand on to Namaris. We'll need a boat\nto follow them. Somebody might be\nbuilding one on the western beach."

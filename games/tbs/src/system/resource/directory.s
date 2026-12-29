@@ -984,6 +984,21 @@ Resource_DirectoryTable:
 	resource Field_FabReedhavenHut_TilesB, Field_FabReedhavenHut_TilesB
 	resource Field_FabReedhavenHut_TilesC, Field_FabReedhavenHut_TilesC
 	resource Field_FabReedhavenHut_TilesD, Field_FabReedhavenHut_TilesD
+	resource Field_FabCascadeGrotto, Field_FabCascadeGrotto
+	resource Field_FabCascadeGrotto_Palette, Field_FabCascadeGrotto_Palette
+	resource Field_FabCascadeGrotto_TilesA, Field_FabCascadeGrotto_TilesA
+	resource Field_FabCascadeGrotto_TilesB, Field_FabCascadeGrotto_TilesB
+	resource Field_FabCascadeGrotto_TilesC, Field_FabCascadeGrotto_TilesC
+	resource Field_FabCascadeGrotto_TilesD, Field_FabCascadeGrotto_TilesD
+	resource Field_FabRopeBridge, Field_FabRopeBridge
+	resource Field_FabRopeBridge_Palette, Field_FabRopeBridge_Palette
+	resource Field_FabRopeBridge_TilesA, Field_FabRopeBridge_TilesA
+	resource Field_FabRopeBridge_TilesB, Field_FabRopeBridge_TilesB
+	resource Field_FabRopeBridge_TilesC, Field_FabRopeBridge_TilesC
+	resource Field_FabRopeBridge_TilesD, Field_FabRopeBridge_TilesD
+	resource Overlay678, Resource_Overlay678 @ the Cascade Grotto (scene/cascade_grotto.c)
+	resource FallsHeronSprites, Monster_FallsHeronSprites
+	resource GrottoMawSprites, Monster_GrottoMawSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

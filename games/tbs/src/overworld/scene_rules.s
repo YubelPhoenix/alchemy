@@ -438,6 +438,8 @@ gArea_NameRules:
 	scene_name HighRoostHuts, -1, 13343
 	scene_name Reedhaven, -1, 13690
 	scene_name ReedhavenHut, -1, 13690
+	scene_name CascadeGrotto, -1, 13736
+	scene_name RopeBridge, -1, 13736
 	area_name 61, -1, 98
 	area_name 62, -1, 99
 	area_name 63, -1, 100
@@ -525,7 +527,7 @@ gScene_BattleBackgroundRules:
 	@ Golden Sun: Ashfall: the Umbral Rift's own backdrops (graphics/battle_bg/umbral_rift.s).
 	backdrop UmbralRiftBackdrop, UmbralFountain, UmbralMaze, UmbralBeacon, UmbralCrossbone, UmbralNexus, UmbralFractured, UmbralArchive, ForbiddenSanctum
 	backdrop UmbralThroneBackdrop, UmbralThrone
-	backdrop NerethSeaCaveBackdrop, SilentThreshold
+	backdrop NerethSeaCaveBackdrop, SilentThreshold, CascadeGrotto, RopeBridge
 	backdrop NerethSaltBackdrop, SaltVein
 	backdrop NerethDrillBackdrop, Lockworks, UndertowCisterns
 	backdrop NerethTrenchBackdrop, RiftScarTrench

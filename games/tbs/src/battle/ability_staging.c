@@ -1161,5 +1161,7 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_CUTTING_EDGE, // Spine Burst
     BATTLE_ANIM_IMPACT, // Sluice Grip
     BATTLE_ANIM_DEMON_NIGHT, // Pipe Water
+    BATTLE_ANIM_WHIRLWIND, // Skim
+    BATTLE_ANIM_IMPACT, // Gulp
 };
 // clang-format on

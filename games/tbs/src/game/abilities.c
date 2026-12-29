@@ -5222,6 +5222,24 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 3,
         .power = 70,
     },
+    // Skim. Falls Heron: low over the water, with both wings, and the spray goes in three faces.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 3,
+        .power = 7,
+    },
+    // Gulp. Grotto Maw: half of what it takes, it keeps.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 12,
+    },
 };
 // clang-format on
 

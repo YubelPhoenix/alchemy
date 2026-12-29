@@ -1085,6 +1085,11 @@ enum {
   SPRITE_NERETH_HAVEN_HELPER = 0x2ca,
   SPRITE_NERETH_HAVEN_OLD_WOMAN = 0x2cb,
   SPRITE_NERETH_REEDHAVEN = 0x2cc,
+  /* the family at the Cascade Grotto's bridge, and the grotto's picture on the map */
+  SPRITE_NERETH_BRIDGE_MOTHER = 0x2cd,
+  SPRITE_NERETH_BRIDGE_GIRL = 0x2ce,
+  SPRITE_NERETH_BRIDGE_MAN = 0x2cf,
+  SPRITE_NERETH_CASCADE_GROTTO = 0x2d0,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 
