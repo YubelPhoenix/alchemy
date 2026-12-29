@@ -58,6 +58,10 @@ These fill places in the Drowned Reach that had little in them.
 
 *Battle: Keres alone.* She loses, laughs, and leaves the bridge standing. The man gets across.
 
+Drafted 29 December 2026, shown to the author, his answer awaited. The Grotto's own idea: Ivan's Whirlwind blows a waterfall aside for a few seconds, and the way on is behind it. First room, the falls: `???` stands across the water with Heart, looks at the party, says nothing and goes. Garet: "Was that her?" / Ivan: "She looked right at us." / Isaac: "Let's keep moving."
+At the bridge. Mother: "My husband's still back there!" / Keres: "The rope won't take another." / Man: "Wait! Wait for me!" / Garet: "Hey! There's one more!" / Keres: "There's always one more." / Isaac: "Put the spear down." / Keres: "If it snaps, all of them fall. Do you want that?" / Isaac: "We'll hold the rope." / Keres: "You're not going to move, are you?" / Isaac: "No." Battle.
+After. Keres, laughing: "Ow. All right, all right! Leave it up." / Mother: "You're late!" / Man: "I lost a shoe." / Mia: "Where are you taking them?" / Keres: "Namaris. I bring them over, and a friend finds them a bed." / Mia: "Are there enough beds?" / Keres: "...I should get going."
+
 ## Namaris
 
 **1. Duskwatch, the warm room.** The party comes in from the cold. Two coats are drying by a vent. One of them is still stiff with frost.

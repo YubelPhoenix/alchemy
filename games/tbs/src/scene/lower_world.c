@@ -80,7 +80,7 @@ static void GlowLava(void) {
 static void LightTask(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
   const u16 *want;
-  s32 i, x, z, light;
+  s32 i, x, z, light, first;
 
   if (leader == NULL || (REG_DISPCNT & 7) != 2) { // a menu, or the R map
     sSettled = 0;
@@ -91,15 +91,19 @@ static void LightTask(void) {
   if (x < 0 || z < 0 || x >= LIGHT_COLUMNS || z >= LIGHT_ROWS)
     return;
   light = sLightAt[z][x];
+  first = sLight == 0xff; // coming in from a town it is dark already, not first a day in Weyard
   if (light != sLight) {
     sLight = light;
     sSettled = 0;
   }
   if (sSettled && light == LIGHT_OBSIDIAN && gFrameCount % 16 == 0)
     GlowLava();
-  if (sSettled || gFrameCount % 3)
+  if (sSettled || (gFrameCount % 3 && !first))
     return;
   want = sLights[light];
+  if (first)
+    for (i = 1; i < 224; i++)
+      sColours[i] = want[i];
   sSettled = 1;
   for (i = 1; i < 224; i++) {
     s32 a = sColours[i], b = want[i], r = a & 31, g = a >> 5 & 31, l = a >> 10 & 31;
@@ -133,11 +137,11 @@ static const s32 sAlignScript[] = {SC_CALL(AlignToMap), SC_END};
 /// {its picture, where that is, where the party comes back to}
 static const struct SceneEntrance sEntrances[] = {
     {WORLD_MAP_FROM_LALIVERO_EAST, CONDITION_ALWAYS, PASSAGE_X, 0, PASSAGE_Z + 28, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
-    {WORLD_MAP_FROM_PORT_VEYLAN, CONDITION_ALWAYS, 7912, 0, 3928, FACING_EAST, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_PORT_VEYLAN, CONDITION_ALWAYS, 7928, 0, 3936, FACING_EAST, 0, -1, -1, -1, -1, 0},
 #define BACK(place, ...) BACK_AT(place, __VA_ARGS__)
 #define BACK_AT(place, x, z) {LOWER_WORLD_FROM(place), CONDITION_ALWAYS, x, 0, z, FACING_SOUTH, 0, -1, -1, -1, -1, 0}
     BACK(LOWER_PASSAGE, PASSAGE_X, PASSAGE_Z + 28),
-    BACK(LOWER_PORT_VEYLAN, 7912, 3928),
+    BACK(LOWER_PORT_VEYLAN, 7928, 3936),
     BACK(LOWER_ELDERMERE, ELDERMERE_BACK),
     BACK(LOWER_CAER_VARETH, CAER_VARETH_BACK),
     BACK(LOWER_DUNRATH, DUNRATH_BACK),

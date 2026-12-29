@@ -152,7 +152,7 @@ void Roost_TalkToAja(void) {
 #undef O
 
 /* Reedhaven, on the western beach: Bram and the families who would not draw lots, and the boat they are building out of their houses (lines approved 25
- * and 29 December 2026). The woman they speak of is Vaelen, and M is Maelis; nobody here can say either. */
+ * and 29 December 2026). The woman they speak of is Vaelen, and M is Makaria (docs/namaris-story.md); nobody here can say either. */
 #define B ACTOR_HAVEN_BRAM
 #define K ACTOR_HAVEN_CHILD
 static const s16 sByTheBoat[3][2] = {{300, 284}, {308, 262}, {328, 256}}; /* Garet, Ivan, Mia */
