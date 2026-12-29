@@ -1572,8 +1572,17 @@ s32 BossAI_Unused(struct Unit *unit, s32 unitId, s32 slot) {
     fresh = 0xff;
   else if (row == ENEMY_ROW_ACHLYS)
     fresh = 0xf6;
+  else if (row == ENEMY_ROW_NEMESIS)
+    fresh = 0xff;
+  else if (row == 165) {
+    /* Beside ??? she keeps her two greatest blows until she stands alone. */
+    struct Unit *other = BossAI_FindRow(ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST);
+    fresh = other == 0 || other->hp <= 0 ? 0xfd : 0xd9;
+  }
   else
     return slot;
+  if ((fresh & ~*shown) == 0)
+    *shown = 0; /* all of them seen: round again, so that no move is forgotten late in a long fight */
   fresh &= ~*shown;
   if ((*shown >> slot) & 1 && fresh != 0 && (Battle_RandomFar() & 0xff) < 176) {
     i = Battle_RandomFar() & 7;

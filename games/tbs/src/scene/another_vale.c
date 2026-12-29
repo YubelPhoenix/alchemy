@@ -120,6 +120,7 @@ enum { ARENA_FIGHTS = 37, ARENA_ROWS = 8, ARENA_RETURN = 10 };
 #define ARENA_AT_HOME (gSaveBlock.unusedAfterPrizes[59])     /* she was talked to where she stands */
 #define ARENA_LAST (gSaveBlock.unusedAfterPrizes[63])        /* where the list stood */
 #define ARENA_SORRY (gSaveBlock.unusedAfterPrizes[58])       /* Heart has said it */
+#define ARENA_SORRY_SAID 0xA5 /* older builds wrote 1 after the fight; those hear it again */
 static void (*const sSetParty)(void) = AnotherVale_PrepareParty;
 static void Arena_Line(s32 message) { FieldMessage_Show(message, FIELD_MESSAGE_ZOOM); }
 static struct Window *Arena_DrawList(s32 page) {
@@ -170,26 +171,12 @@ static s32 Arena_Choose(void) {
 enum { ARENA_ALL = 102, ARENA_ALL_AND_FIRST = 103 };
 enum { ACT_START, ACT_ASK, ACT_DOTS, ACT_WINCE, ACT_ANGER, ACT_NOD, ACT_SHAKE, ACT_AWAY, ACT_BACK, ACT_TOWARD, ACT_NEAR, ACT_WAIT, ACT_SHOCK, ACT_LAST };
 static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[] = {
-    {385, 0, ARENA_FIRST, MsgArenaSaid000},
-    {385, 0, ACTOR_PARTY_LEADER, MsgArenaSaid001},
-    {385, 0, ARENA_FIRST, ACT_AWAY},
-    {385, 0, ARENA_FIRST, MsgArenaSaid002},
-    {385, 0, ACTOR_MIA, MsgArenaSaid003},
-    {385, 0, ARENA_FIRST, ACT_BACK},
-    {385, 0, ARENA_FIRST, MsgArenaSaid004},
     {388, 0, ARENA_FIRST, MsgArenaSaid005},
     {388, 0, ACTOR_PARTY_LEADER, MsgArenaSaid006},
     {388, 0, ARENA_FIRST, ACT_DOTS},
     {388, 0, ARENA_FIRST, MsgArenaSaid007},
     {388, 0, ACTOR_IVAN, MsgArenaSaid008},
     {388, 0, ARENA_FIRST, MsgArenaSaid009},
-    {389, 0, ARENA_SECOND, MsgArenaSaid010},
-    {389, 0, ARENA_FIRST, MsgArenaSaid011},
-    {389, 0, ARENA_SECOND, ACT_ANGER},
-    {389, 0, ARENA_SECOND, MsgArenaSaid012},
-    {389, 0, ACTOR_GARET, ACT_START},
-    {389, 0, ACTOR_GARET, MsgArenaSaid013},
-    {389, 0, ARENA_FIRST, MsgArenaSaid014},
     {390, 0, ARENA_FIRST, MsgArenaSaid015},
     {390, 0, ACTOR_IVAN, ACT_ASK},
     {390, 0, ACTOR_IVAN, MsgArenaSaid016},
@@ -284,14 +271,18 @@ static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[]
     {456, 0, ARENA_FIRST, MsgArenaSaid090},
     {456, 0, ACTOR_MIA, MsgArenaSaid091},
     {456, 0, ACTOR_IVAN, MsgArenaSaid092},
+    {456, 0, ACTOR_MIA, ACT_START},
     {456, 0, ARENA_FIRST, ACT_DOTS},
     {456, 0, ARENA_FIRST, MsgArenaSaid093},
+    {456, 0, ACTOR_PARTY_LEADER, MsgFourSaid50},
+    {456, 0, ARENA_FIRST, MsgFourSaid51},
     {458, 0, ARENA_SECOND, ACT_TOWARD},
     {458, 0, ARENA_SECOND, MsgArenaSaid094},
     {458, 0, ARENA_FIRST, MsgArenaSaid095},
-    {458, 0, ACTOR_GARET, MsgArenaSaid096},
     {458, 0, ARENA_SECOND, ACT_BACK},
-    {458, 0, ACTOR_IVAN, MsgArenaSaid097},
+    {458, 0, ACTOR_GARET, MsgArenaSaid096},
+    {458, 0, ARENA_FIRST, MsgArenaSaid097},
+    {458, 0, ACTOR_IVAN, MsgFourSaid54},
     {457, 0, ARENA_FIRST, MsgArenaSaid098},
     {457, 0, ACTOR_IVAN, MsgArenaSaid099},
     {457, 0, ARENA_FIRST, MsgArenaSaid100},
@@ -311,15 +302,6 @@ static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[]
     {431, 0, ACTOR_IVAN, MsgArenaSaid110},
     {431, 0, ARENA_FIRST, MsgArenaSaid111},
     {431, 0, ACTOR_MIA, MsgArenaSaid112},
-    {389, 1, ARENA_SECOND, ACT_WINCE},
-    {389, 1, ARENA_SECOND, MsgArenaSaid113},
-    {389, 1, ACTOR_PARTY_LEADER, MsgArenaSaid114},
-    {389, 1, ARENA_SECOND, ACT_DOTS},
-    {389, 1, ARENA_SECOND, MsgArenaSaid115},
-    {389, 1, ARENA_FIRST, ACT_TOWARD},
-    {389, 1, ARENA_FIRST, MsgArenaSaid116},
-    {389, 1, ARENA_FIRST, ACT_BACK},
-    {389, 1, ACTOR_GARET, MsgArenaSaid117},
     {388, 1, ARENA_FIRST, MsgArenaSaid118},
     {388, 1, ACTOR_PARTY_LEADER, MsgArenaSaid119},
     {388, 1, ARENA_FIRST, ACT_AWAY},
@@ -425,16 +407,15 @@ static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[]
     {456, 1, ARENA_FIRST, MsgArenaSaid188},
     {456, 1, ACTOR_GARET, MsgArenaSaid189},
     {456, 1, ARENA_FIRST, MsgArenaSaid190},
-    {458, 1, ARENA_FIRST, ACT_WINCE},
-    {458, 1, ARENA_FIRST, MsgArenaSaid191},
-    {458, 1, ARENA_SECOND, ACT_TOWARD},
-    {458, 1, ARENA_SECOND, MsgArenaSaid192},
-    {458, 1, ACTOR_MIA, ACT_ANGER},
-    {458, 1, ACTOR_MIA, MsgArenaSaid193},
-    {458, 1, ARENA_SECOND, ACT_BACK},
+    {456, 1, ACTOR_MIA, MsgFourSaid52},
+    {456, 1, ARENA_FIRST, ACT_DOTS},
+    {456, 1, ARENA_FIRST, MsgFourSaid53},
+    {458, 1, ARENA_SECOND, MsgArenaSaid191},
+    {458, 1, ARENA_FIRST, MsgArenaSaid192},
+    {458, 1, ACTOR_MIA, ACT_WINCE},
+    {458, 1, ACTOR_GARET, MsgArenaSaid193},
     {458, 1, ARENA_SECOND, MsgArenaSaid194},
-    {458, 1, ACTOR_MIA, MsgArenaSaid195},
-    {458, 1, ARENA_SECOND, MsgArenaSaid196},
+    {458, 1, ARENA_FIRST, MsgArenaSaid195},
     {457, 1, ARENA_FIRST, MsgArenaSaid197},
     {457, 1, ACTOR_PARTY_LEADER, MsgArenaSaid198},
     {457, 1, ARENA_FIRST, MsgArenaSaid199},
@@ -580,13 +561,13 @@ static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[]
 extern const struct ActorTemplate sActors[];
 enum { ARENA_PAIR = 9 }; /* sFights: ??? and Heart */
 /* The first time Heart is beaten on her own: ??? comes to stand beside her, in the middle of the hall. */
+/* Before the first fight with Heart, alone or with ???, she says she is sorry (the author: "from the beginning and not after defeat"). */
 static s32 Arena_IsSorry(s32 fight) {
-  return sFights[fight].formation == 385 && !ARENA_SORRY && gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999;
+  return (sFights[fight].formation == 385 || sFights[fight].formation == 389) && ARENA_SORRY != ARENA_SORRY_SAID;
 }
-/* Heart, alone or with ???, knows whom she is talking to from then on. */
 static s32 Arena_When(s32 fight, s32 when) {
   s32 formation = sFights[fight].formation;
-  return ARENA_SORRY && when < 2 && (formation == 385 || formation == 389) ? when + 3 : when;
+  return when < 2 && (formation == 385 || formation == 389) ? when + 3 : when;
 }
 static s32 Arena_HasWords(s32 fight, s32 when) {
   u32 i;
@@ -749,13 +730,25 @@ static void Arena_Fight(s32 fight) {
   Event_SetDefeatDestination((s32)&SceneId_AnotherVale, ARENA_RETURN);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
 }
+/* In the middle of the hall, ??? beside her, whichever way the fight was chosen. */
+static void Arena_Sorry(void) {
+  Arena_FindPlace(ARENA_PAIR, 0);
+  Arena_Dark(1);
+  Arena_Places(ARENA_PAIR);
+  MapGrid_CenterOnFollowedPoint();
+  WaitFrames(1);
+  Arena_Dark(0);
+  Arena_Talk(ARENA_PAIR, 5);
+  ARENA_SORRY = ARENA_SORRY_SAID;
+}
 static void Arena_Keeper(void) {
   s32 fight;
   Event_Start();
   Arena_Line(MsgArenaAsk);
   fight = Arena_Choose();
   if (fight >= 0) {
-    if (sFights[fight].first >= 0) {
+    if (Arena_IsSorry(fight)) Arena_Sorry();
+    else if (sFights[fight].first >= 0) {
       Arena_FindPlace(fight, 0);
       Arena_Dark(1);
       Arena_Places(fight);
@@ -786,8 +779,11 @@ static void Arena_Meet(void) {
   ARENA_LAST = i;
   Arena_FindPlace(i, 1);
   Actor_FaceDirection(who, FACING_SOUTH, 0);
-  Arena_StepUp();
-  Arena_Talk(i, Arena_When(i, 0));
+  if (Arena_IsSorry(i)) Arena_Sorry();
+  else {
+    Arena_StepUp();
+    Arena_Talk(i, Arena_When(i, 0));
+  }
   ARENA_AT_HOME = 1;
   Arena_Fight(i);
   Event_End();
@@ -917,9 +913,8 @@ s32 AnotherVale_Initialize(void) {
     line = MsgArenaWelcome;
   }
   if (line == MsgArenaWon || line == MsgArenaLost) {
-    s32 sorry = Arena_IsSorry(pending - 1), fight = sorry ? ARENA_PAIR : pending - 1, when = won ? 1 : 2;
-    if (sorry) ARENA_AT_HOME = 0;
-    if (sFights[fight].first >= 0 && Arena_HasWords(fight, sorry ? 5 : Arena_When(fight, when))) {
+    s32 fight = pending - 1, when = won ? 1 : 2;
+    if (sFights[fight].first >= 0 && Arena_HasWords(fight, Arena_When(fight, when))) {
       Event_Start();
       Arena_FindPlace(fight, ARENA_AT_HOME);
       Arena_Places(fight);
@@ -927,8 +922,7 @@ s32 AnotherVale_Initialize(void) {
       WaitFrames(1);
       Event_StartScreenTransition();
       Event_WaitTransitionFrames();
-      Arena_Talk(fight, sorry ? 5 : Arena_When(fight, when));
-      if (sorry) ARENA_SORRY = 1;
+      Arena_Talk(fight, Arena_When(fight, when));
       Arena_StepBack(fight);
       Arena_Result(line, finished);
       Event_End();
@@ -948,8 +942,7 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
   if (ARENA_PENDING) {
     sSetParty();
     if (sFights[ARENA_PENDING - 1].first >= 0) {
-      if (Arena_IsSorry(ARENA_PENDING - 1)) Arena_FindPlace(ARENA_PAIR, 0);
-      else Arena_FindPlace(ARENA_PENDING - 1, ARENA_AT_HOME);
+      Arena_FindPlace(ARENA_PENDING - 1, ARENA_AT_HOME);
       sEntrances[1].x = sX - 12;
       sEntrances[1].z = sZ + 28;
     }

@@ -132,7 +132,9 @@ static s32 Arena_Share(struct Unit *actor, struct Unit *target) {
     if (bosses > 1)
       return foe ? 72 : 140;
     if (index == 1 && row != ENEMY_ROW_VAELEN && foe)
-      return row == ENEMY_ROW_ACHLYS ? 135 : row == ENEMY_ROW_LETHE ? 130 : 112;
+      return row == ENEMY_ROW_ACHLYS ? 135 : row == ENEMY_ROW_LETHE ? 130 : 165;
+    if (index == 1 && row == ENEMY_ROW_NEMESIS)
+      return 86;
   }
   return 100;
 }
