@@ -103,6 +103,7 @@ void BattleObject_UpdateSpritePriorities(void) {
         actor = slot->actor;
 
         BattleStatusIcon_Cycle(slot);
+        Added_Show(slot);
         // The Wraith's phase aura is a body layer, independent of status icons.
         if (actor != 0 && Unit_GetFar(unitIds[unitIndex])->id ==
             ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH) {
@@ -438,7 +439,7 @@ s32 BattleObject_UpdatePose(s32 unitId) {
 
   Actor_SelectAnimationFar(BattleObject_Get(unitId)->actor, pose);
   Actor_SetAnimationSpeedFar(BattleObject_Get(unitId)->actor,
-                             (unitId & 3) + 14);
+                             Added_ShownFrozen(BattleObject_Get(unitId)) ? 0 : (unitId & 3) + 14);
 }
 
 /// Releases every sprite unitId's actor holds and leaves it with none,

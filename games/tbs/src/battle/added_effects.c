@@ -4,8 +4,11 @@
 /// can lay them and suffer them, and each has its answer:
 ///
 ///   Wither   healing done to the unit is halved. 3 rounds. Restore or Tonic.
-///   Brittle  frozen through: the next weapon blow does half as much again and
-///            shatters it. 2 rounds. Fire thaws it.
+///   Brittle  frozen through: blue, still, and it cannot act. The next weapon
+///            blow does half as much again and shatters it; after that it
+///            moves. Any other hurt leaves it frozen, but fire thaws it, and it
+///            thaws by itself at the end of the next round. A boss that learns
+///            breaks out when its turn comes.
 ///   Kindled  it burns at the end of each round, more each time, for 4 rounds.
 ///            Any Mercury, a blow or a cure, puts it out. It fells nobody.
 ///   Bond     two allies share what either is dealt, half each, for 4 rounds.
@@ -22,7 +25,7 @@
 #define ADDED(unitId) (gBattleWork->added[SLOT(unitId)])
 enum { WITHER, BRITTLE, KINDLED, BOND };
 #define WITHER_ROUNDS 3
-#define BRITTLE_ROUNDS 2
+#define BRITTLE_ROUNDS 1
 #define KINDLED_ROUNDS 4
 #define BOND_ROUNDS 4
 /// Added[BOND]: the partner's slot plus one in the low four bits, the rounds
@@ -33,16 +36,16 @@ enum { WITHER, BRITTLE, KINDLED, BOND };
 struct Added {
   u16 first, last; ///< abilities
   u8 effect;
-  u8 chance; ///< of 100; two thirds of it on a boss that learns
+  u8 chance; ///< of 100; two thirds of it on a boss that learns, but for Brittle
 };
 static const struct Added sAdded[] = {
-    {24, 32, BRITTLE, 35},   // Frost, Ice and Prism, and what they grow into
+    {24, 32, BRITTLE, 25},   // Frost, Ice and Prism, and what they grow into
     {48, 53, KINDLED, 35},   // Fire and Volcano
     {167, 169, KINDLED, 35}, // Lava Shower
     {177, 177, WITHER, 60},  // Shuriken, Ivan's
     {547, 547, KINDLED, 40}, // Ember Rush, the Horn Raptor's
-    {551, 551, BRITTLE, 40}, // Pale Breath, the Wyvern's
-    {572, 572, BRITTLE, 40}, // Winter Tax, Maelis's
+    {551, 551, BRITTLE, 25}, // Pale Breath, the Wyvern's
+    {572, 572, BRITTLE, 25}, // Winter Tax, Maelis's
     {574, 574, KINDLED, 40}, // Crown of Rays, Vaelen's
     {576, 576, WITHER, 100}, // Left Behind, Vaelen's
     {596, 596, KINDLED, 40}, // Red Wheel, Lethe's
@@ -98,8 +101,15 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell) {
   gBattleWork->addedShare = 0;
   if (amount <= 0)
     return amount;
-  if (!spell && ADDED(targetId)[BRITTLE] != 0)
-    amount = amount * 3 / 2;
+  if (!spell && ADDED(targetId)[BRITTLE] != 0) {
+    s32 most = Unit_GetFar(targetId)->hpMax * 7 / 10;
+
+    /* The ice alone never makes a blow one that a whole hero falls to. */
+    if (!IS_PARTY_UNIT(targetId) || amount * 3 / 2 <= most)
+      amount = amount * 3 / 2;
+    else if (amount < most)
+      amount = most;
+  }
   if (amount > 1 && Added_Partner(targetId) >= 0) {
     gBattleWork->addedShare = amount / 2;
     amount -= amount / 2;
@@ -179,7 +189,7 @@ void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32
     if (damageDealt <= 0 && sAdded[i].chance < 100)
       return;
     chance = sAdded[i].chance;
-    if (IS_LEARNING_BOSS(target))
+    if (IS_LEARNING_BOSS(target) && sAdded[i].effect != BRITTLE)
       chance = chance * 2 / 3;
     if (added[sAdded[i].effect] != 0 || (Battle_RandomFar() & 0xffff) % 100 >= chance)
       return;
@@ -193,6 +203,7 @@ void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32
 
 static void Added_RoundTell(s32 unitId, s32 message) {
   BattleUnit_BuildStatusFlags(unitId, BattleObject_Get(unitId));
+  BattleObject_UpdatePose(unitId);
   MessageArgument_PushFar(unitId, MESSAGE_ARGUMENT_ACTOR);
   BattleMessage_ShowAndWaitFar(message);
   BattleMessage_WaitForAdvance();
@@ -245,6 +256,63 @@ void Added_RunRoundEnd(s32 unitId) {
       Added_RoundTell(unitId, MsgAddedBondEnd);
     }
   }
+}
+
+s32 Added_Frozen(s32 unitId) { return ADDED(unitId)[BRITTLE] != 0; }
+
+/// A frozen unit's turn has come. 1 when it is lost.
+s32 Added_LosesTurn(s32 unitId) {
+  if (!Added_Frozen(unitId))
+    return 0;
+  if (!IS_LEARNING_BOSS(Unit_GetFar(unitId))) {
+    MessageArgument_PushFar(unitId, MESSAGE_ARGUMENT_ACTOR);
+    BattleMessage_ShowAndWaitFar(MsgAddedFrozen);
+    return 1;
+  }
+  ADDED(unitId)[BRITTLE] = 0;
+  Added_RoundTell(unitId, MsgAddedBreaksOut);
+  return 0;
+}
+
+/// What a unit looks like (the author, 29 December 2026: "Like Mia turns blue
+/// when frozen and doesn't move until after the hit"). It goes by the icons,
+/// not by what the unit suffers: those change when the blow has been seen.
+#define SHOWN(object) (gBattleWork->addedIcons[(object) - gBattleWork->objects])
+
+s32 Added_ShownFrozen(struct BattleObject *object) { return SHOWN(object) >> BRITTLE & 1; }
+
+s32 Added_Colour(struct BattleObject *object, s32 own) {
+  s32 shown = SHOWN(object);
+
+  if (shown & 1 << BRITTLE)
+    return SPRITE_COLOR_BLUE_TINT;
+  if (shown & 1 << KINDLED && (gFrameCount & 31) < 12)
+    return SPRITE_COLOR_RED_TINT;
+  if (shown & 1 << WITHER && (gFrameCount & 127) >= 48)
+    return SPRITE_COLOR_GREY;
+  return own;
+}
+
+/// Each frame, for each unit: puts its colour on, unless something else (a
+/// flash, a spell) has it coloured now.
+void Added_Show(struct BattleObject *object) {
+  struct Sprite *body = GetMotionRecord(object->actor, 0);
+  s32 now, wanted;
+
+  if (body == 0 || body->entries[0] == 0)
+    return;
+  now = body->entries[0]->colorMode;
+  if (now != object->palette && now != SPRITE_COLOR_BLUE_TINT && now != SPRITE_COLOR_RED_TINT && now != SPRITE_COLOR_GREY)
+    return;
+  wanted = Added_Colour(object, object->palette);
+  if (now == wanted)
+    return;
+  BattleObject_SetColorMode(object->actor, wanted);
+  /* However the ice went, it moves again, and in its own colours. */
+  if (wanted == SPRITE_COLOR_BLUE_TINT)
+    Actor_SetAnimationSpeedFar(object->actor, 0);
+  else if (now == SPRITE_COLOR_BLUE_TINT)
+    Actor_SetAnimationSpeedFar(object->actor, 15);
 }
 
 /// A bit for each effect, for the icons (objects.c).

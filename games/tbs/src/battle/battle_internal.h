@@ -237,6 +237,11 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell);
 void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 abilityId, s32 damageDealt, s32 spell);
 void Added_RunRoundEnd(s32 unitId);
 s32 Added_Icons(s32 unitId);
+s32 Added_Frozen(s32 unitId);
+s32 Added_LosesTurn(s32 unitId);
+s32 Added_ShownFrozen(struct BattleObject *object);
+s32 Added_Colour(struct BattleObject *object, s32 own);
+void Added_Show(struct BattleObject *object);
 
 /// BattleAI_ChooseTarget's results when it picks no one: the side it
 /// may target lists no one, or no one there is worth the ability.

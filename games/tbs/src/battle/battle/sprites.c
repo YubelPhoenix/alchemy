@@ -32,7 +32,11 @@ void BattleUnit_ListAllAndSubmit(void) {
 /// Returns the palette of unit id's battle object. Called by
 /// BattlePlayback_Run and BattleMotion_FlashHit, and through its far stub
 /// by the battle animation dispatcher (battle_anim/parts/dispatch.c).
-s32 BattleObject_GetPalette(s32 id) { return BattleObject_Get(id)->palette; }
+s32 BattleObject_GetPalette(s32 id) {
+  struct BattleObject *object = BattleObject_Get(id);
+
+  return Added_Colour(object, object->palette); // Ashfall: added_effects.c
+}
 
 /// The battle has six enemy sprite slots; a large enemy takes two side by
 /// side, a small one (BattleSprite_IsSmall) one.
