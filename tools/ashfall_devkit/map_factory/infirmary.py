@@ -26,7 +26,7 @@ def ward():
     for x, z, w, h in ((29, 4, 1, 2), (31, 4, 2, 2), (29, 8, 1, 2), (31, 8, 1, 2), (28, 4, 1, 1)): p.clear(x, z, w, h)
     for x, z in ((31, 4), (31, 7), (28, 8)): p.put(*BED, x, z)
     p.door(2, (30, 14))
-    p.read = {40: [(20, 5)], 41: [(21, 5), (22, 5)]}
+    p.read = {40: [(20, 5)], 41: [(21, 5), (22, 5)], 42: [(28, 8), (29, 8), (28, 9), (29, 9), (28, 10), (29, 10)]}
     p.at, p.who, p.other = (30, 12), (22, 7), (18, 7)
     return p
 
@@ -34,5 +34,9 @@ def ward():
 ROOMS = {'ward': (ward, 0, 0)}
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); args = ap.parse_args()
-    p, spots = R.build(191, ROOMS, cold, (32, 24)); print(spots)
+    p, spots = R.build(191, ROOMS, cold, (34, 26)); print(spots)
     if args.png: R.picture(p, args.png)
+    if args.write:
+        from tla_import import MAPS
+        (MAPS / 'fab_infirmary').mkdir(exist_ok=True)
+        print(p.write('fab_infirmary', 'Field_FabInfirmary', 'Our own rooms from Lost Age pieces: tools/ashfall_devkit/map_factory/infirmary.py', own_art=True, blend='games/tbs/src/map/fab_veylan_storehouse/blend.script.lz'))

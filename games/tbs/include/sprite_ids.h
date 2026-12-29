@@ -1060,6 +1060,12 @@ enum {
   SPRITE_UNDERTOW = 0x2a9, ///< on the map, before its fight (0x2a5 to 0x2a8 are battle sheets: creatures/drains.py)
   SPRITE_NERETH_LAST_QUAYS = 0x2aa, ///< their pictures on Nereth's map (sprites/nereth_icons.py)
   SPRITE_NERETH_UNDERTOW_DRAIN = 0x2ab,
+  SPRITE_SICK_OLD_WOMAN = 0x2ac, ///< heads on the pillows (sprites/infirmary_people.py)
+  SPRITE_SICK_OLD_MAN = 0x2ad,
+  SPRITE_SICK_WOMAN = 0x2ae,
+  SPRITE_SICK_MAN = 0x2af,
+  SPRITE_SICK_CHILD = 0x2b0,
+  SPRITE_NERETH_INFIRMARY = 0x2b1,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

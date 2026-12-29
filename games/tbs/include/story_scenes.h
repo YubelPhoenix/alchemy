@@ -153,4 +153,10 @@ void Reach_DrainAgain(void);
 #define ACTOR_DRY_CASSIAN (ACTOR_FIRST_PLACED + 1) /* on the dry street, beside Tamsin */
 void Reach_TownDries(void);
 void Reach_TalkToDryBoy(void);
+/* The Sealed Infirmary. The room lends the companions; the Wraith has two rows, hooded for those who never beat her in the Rift. */
+enum { ACTOR_INFIRM_KEGARE = ACTOR_FIRST_PLACED, ACTOR_INFIRM_OLD_WOMAN, ACTOR_INFIRM_OLD_MAN, ACTOR_INFIRM_WOMAN, ACTOR_INFIRM_MAN, ACTOR_INFIRM_CHILD, ACTOR_INFIRM_WRAITH, ACTOR_INFIRM_HOODED };
+void Infirm_Enter(void);
+void Infirm_DoorOpened(void);
+void Infirm_TalkToKegare(void);
+void Infirm_TalkToWraith(void);
 #endif

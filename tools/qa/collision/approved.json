@@ -932,6 +932,27 @@
    "phantom 17,12"
   ]
  },
+ "SealedInfirmary": {
+  "map_sha256": "b631af9db949b1a50876a139f1ab3bcac48d581ae8a97f5b554186e53c840640",
+  "reason": "Seen by eye in the game, 29 December 2026: the black outside the lower walls of the two wards, nothing inside them",
+  "reviewed": [
+   "phantom 0,9",
+   "phantom 1,10",
+   "phantom 10,7",
+   "phantom 11,10",
+   "phantom 12,11",
+   "phantom 16,11",
+   "phantom 17,10",
+   "phantom 2,10",
+   "phantom 3,10",
+   "phantom 4,10",
+   "phantom 5,10",
+   "phantom 6,10",
+   "phantom 7,9",
+   "phantom 8,7",
+   "phantom 9,7"
+  ]
+ },
  "ShoalMarket": {
   "map_sha256": "3bd370d31eb1e72283fdbb6d04eb98de5b3e1c09f0e14b5f0465468e9d26d77d",
   "reason": "looked at on the overlay, 25 December: the map's border, posts, the edges of huts and the ship",

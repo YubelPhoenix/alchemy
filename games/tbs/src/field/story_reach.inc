@@ -177,3 +177,104 @@ void Reach_TalkToDryBoy(void) {
   Event_EndFar();
 }
 #undef B
+
+/* The Sealed Infirmary: the sick of the hill were barred in and left. Kegare wears Mia's face still, and stayed when nobody else did (lines approved 24
+ * December 2026; the stove's, 29 December). */
+#define K ACTOR_INFIRM_KEGARE
+#define O ACTOR_INFIRM_OLD_WOMAN
+static const s16 sAtTheDoor[3][2] = {{216, 186}, {248, 186}, {232, 202}}; /* Garet, Ivan, Mia */
+static const s16 sInTheWard[3][2] = {{104, 92}, {124, 88}, {56, 86}};
+/* The Wraith stands under the window of the front ward from the time Kegare has said her name until Ivan has answered. */
+static s32 Infirm_WraithRow(void) { return GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN) ? ACTOR_INFIRM_WRAITH : ACTOR_INFIRM_HOODED; }
+void Infirm_Enter(void) {
+  if (GameFlag_GetFar(FLAG_INFIRM_KEGARE) && !GameFlag_GetFar(FLAG_INFIRM_WRAITH)) Story_Place(Infirm_WraithRow(), 216, 72);
+}
+void Infirm_DoorOpened(void) {
+  Event_StartFar();
+  Story_Walk(I, 232, 168);
+  Lamp_Friends(sAtTheDoor, I);
+  Actor_ArmCallbackFar(G, FACING_SOUTH, 30); /* back at the door */
+  Story_Speak(G, MsgInfirmGaretBar, 0);
+  Actor_ArmCallbackFar(I, FACING_NORTH, 30);
+  Story_Speak(I, MsgInfirmIsaacOpen, 0);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_INFIRM_OPENED);
+  Event_EndFar();
+}
+void Infirm_TalkToKegare(void) {
+  Event_StartFar();
+  if (GameFlag_GetFar(FLAG_INFIRM_KEGARE)) {
+    Actor_SetAngleTowardFar(K, I, 6);
+    Story_Speak(K, GameFlag_GetFar(FLAG_REACH_DRAINED) ? MsgInfirmKegareAfter : MsgInfirmKegare, 0);
+    Event_EndFar();
+    return;
+  }
+  if (Actor_GetByIdFar(I)->z.part.pixel > 96) Story_Walk(I, 56, 88);
+  Story_Walk(I, 80, 88);
+  Story_Walk(K, 56, 108); /* up between the beds */
+  Lamp_Friends(sInTheWard, K);
+  Actor_SetAngleTowardFar(I, K, 0);
+  Actor_SetAngleTowardFar(K, M, 30);
+  Story_Speak(M, MsgInfirmMiaStayed, 0);
+  Event_WaitFramesFar(20);
+  Story_Speak(K, MsgInfirmKegareNobody, 0);
+  Event_WaitFramesFar(30);
+  Story_Speak(M, MsgInfirmMiaWorst, 0);
+  Actor_SetAngleTowardFar(K, O, 20);
+  Actor_SetAngleTowardFar(M, O, 40);
+  Story_Speak(O, MsgInfirmWomanTwo, 0);
+  Event_WaitFramesFar(30);
+  Story_Speak(K, MsgInfirmKegareMe, 0);
+  Story_Speak(O, MsgInfirmWomanName, 0);
+  Actor_SetAngleTowardFar(K, M, 60);
+  Actor_SetAngleTowardFar(K, O, 40);
+  Story_Speak(K, MsgInfirmKegareName, 0);
+  Event_WaitFramesFar(40);
+  Story_Speak(O, MsgInfirmWomanThanks, 0);
+  Event_WaitFramesFar(60);
+  Actor_ArmCallbackFar(G, FACING_NORTH, 40); /* the stove */
+  Story_Speak(G, MsgInfirmGaretCold, 0);
+  Actor_SetAngleTowardFar(K, G, 20);
+  Story_Speak(K, MsgInfirmKegareSword, 0);
+  Actor_SetAngleTowardFar(M, K, 20);
+  Story_Speak(M, MsgInfirmMiaSorry, 0);
+  Actor_SetAngleTowardFar(K, M, 30);
+  Story_Speak(K, MsgInfirmKegareTook, 0);
+  Event_WaitFramesFar(40);
+  Story_Walk(K, 56, 136);
+  Actor_ArmCallbackFar(K, FACING_WEST, 10);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_INFIRM_KEGARE);
+  Infirm_Enter();
+  Event_EndFar();
+}
+/* She asks Ivan one thing, and is gone before he can answer what she says to it. */
+void Infirm_TalkToWraith(void) {
+  static const s16 byTheWindow[3][2] = {{232, 138}, {204, 96}, {232, 120}};
+  s32 w = Infirm_WraithRow();
+  Event_StartFar();
+  Story_Walk(I, 232, 104);
+  Lamp_Friends(byTheWindow, w);
+  Actor_SetAngleTowardFar(I, w, 30);
+  Actor_SetAngleTowardFar(w, V, 40); /* only at him */
+  Story_Speak(w, MsgInfirmWraithAsk, 0);
+  Event_WaitFramesFar(30);
+  Story_Speak(V, MsgInfirmIvanCourse, 0);
+  Event_WaitFramesFar(50);
+  Story_Speak(w, MsgInfirmWraithDidnt, 0);
+  Event_WaitFramesFar(20);
+  Actor_ConfigureSpriteColorFar(w, SPRITE_COLOR_HIDDEN);
+  Event_WaitFramesFar(5);
+  Actor_ConfigureSpriteColorFar(w, SPRITE_COLOR_NORMAL);
+  Event_WaitFramesFar(3);
+  Actor_ConfigureSpriteColorFar(w, SPRITE_COLOR_HIDDEN);
+  Story_Place(w, 520, 400);
+  Story_Walk(V, 212, 84);
+  Actor_ArmCallbackFar(V, FACING_EAST, 30);
+  Actor_ArmCallbackFar(V, FACING_WEST, 50);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_INFIRM_WRAITH);
+  Event_EndFar();
+}
+#undef K
+#undef O

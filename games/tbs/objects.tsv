@@ -1223,6 +1223,7 @@ main	rom_tail_02	games/tbs/src/map/fab_lower_quays_dry/map
 main	rom_tail_02	games/tbs/src/map/fab_lower_rooms/map
 main	rom_tail_02	games/tbs/src/field/maps
 main	rom_tail_02	games/tbs/src/map/fab_undertow/map
+main	rom_tail_02	games/tbs/src/map/fab_infirmary/map
 main	rom_tail_02	games/tbs/src/map/fab_laid_table/map
 main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map

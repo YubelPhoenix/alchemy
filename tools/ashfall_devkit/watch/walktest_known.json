@@ -795,5 +795,8 @@
   "gap 10,29",
   "gap 34,34",
   "gap 3,28"
+ ],
+ "Field_FabInfirmary": [
+  "solid 14,14"
  ]
 }

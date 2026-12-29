@@ -4104,3 +4104,8 @@
 #define FLAG_UNDER_JACKET 0xd11
 #define FLAG_UNDER_CRYSTAL 0xd12
 #define FLAG_REACH_TOWN_DRY_SEEN 0xd13
+/// The Sealed Infirmary: the door has been opened; Kegare has told her name; the Wraith has asked Ivan her question; the old man has given his ring.
+#define FLAG_INFIRM_OPENED 0xd14
+#define FLAG_INFIRM_KEGARE 0xd15
+#define FLAG_INFIRM_WRAITH 0xd16
+#define FLAG_INFIRM_RING 0xd17

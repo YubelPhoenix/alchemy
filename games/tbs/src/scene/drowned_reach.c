@@ -97,7 +97,7 @@ static const struct Trigger sHouseTriggers[] = {
     TALK(HOUSE_INNKEEPER, CONDITION_ALWAYS, EVENT(House_Inn)), MIND(HOUSE_INNKEEPER, FLAG_REACH_DRAINED, MSGNO(MsgQuayInnMind)),
     TALK(HOUSE_SELLER, CONDITION_ALWAYS, EVENT(House_Shop)),
     BEFORE_AFTER(HOUSE_BROTHER, MSGNO(MsgQuayBrother), MSGNO(MsgQuayBrotherAfter)),
-    TALK(HOUSE_GRANDMOTHER, CONDITION_ALWAYS, MSGNO(MsgQuayGrandmother)), TALK(HOUSE_GIRL, CONDITION_ALWAYS, MSGNO(MsgQuayGirl)),
+    TALK(HOUSE_GRANDMOTHER, CONDITION_ALWAYS, MSGNO(MsgQuayGrandmother)), MIND(HOUSE_GRANDMOTHER, FLAG_INFIRM_KEGARE, MSGNO(MsgInfirmQuayGranMind)), TALK(HOUSE_GIRL, CONDITION_ALWAYS, MSGNO(MsgQuayGirl)),
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgQuayBowl))},
     OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), {TRIGGERS_END}};
 
@@ -150,6 +150,7 @@ static const struct Trigger sLowerRoomTriggers[] = {
     TALK(ACTOR_LOWER_BOY, CONDITION_ALWAYS, EVENT(Lower_Boy)), TALK(LOWER_MRS_HALE, FLAG_REACH_DRAINED, MSGNO(MsgMrsHale)), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
 
 #include "undertow.inc"
+#include "infirmary.inc"
 
 /* The same houses with the water gone: Mrs. Hale has been carried up the hill, the boy has come back, and somebody keeps the shop. */
 enum { DRY_SELLER = ACTOR_LOWER_BOY + 1, STOCK_LOWER_QUAYS = 46 };
@@ -172,6 +173,7 @@ s32 DrownedReach_Initialize(void) {
     return 0;
   }
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  if (SCENE_IS(SealedInfirmary)) Infirm_Initialize();
   if (SCENE_IS(LowerQuaysDry)) {
     if (!GameFlag_Get(FLAG_REACH_TOWN_DRY_SEEN)) Actor_SetPosition(ACTOR_DRY_CASSIAN, PIXELS(336), PIXELS(56)); /* he is still on his way down */
     Task_Add(Dry_Task, TASK_PASS_FRAME - 10);
@@ -183,8 +185,8 @@ s32 DrownedReach_Initialize(void) {
 #define HERE(quays, quaysDry, houses, lower, lowerDry, rooms, roomsDry) \
   (SCENE_IS(LastQuaysRooms) ? houses : SCENE_IS(LowerQuays) ? lower : SCENE_IS(LowerQuaysDry) ? lowerDry : \
    SCENE_IS(LowerRooms) ? (GameFlag_Get(FLAG_REACH_DRAINED) ? roomsDry : rooms) : GameFlag_Get(FLAG_REACH_DRAINED) ? quaysDry : quays)
-const struct SceneEntrance *Scene_GetEntrances(void) { return UNDER_HERE ? sUnderEntrances : HERE(sQuayEntrances, sQuayEntrances, sHouseEntrances, sLowerEntrances, sLowerEntrancesDry, sLowerRoomEntrances, sLowerRoomEntrances); }
-const u32 *Scene_GetExits(void) { return UNDER_HERE ? sUnderExits : HERE(sQuayExits, sQuayExitsDry, sHouseExits, sLowerExits, sLowerExitsDry, sLowerRoomExits, sLowerRoomExitsDry); }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return UNDER_HERE ? sUnderActors : HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sDryRoomActors); }
-const struct Trigger *Scene_GetTriggers(void) { return UNDER_HERE ? sUnderTriggers : HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sDryRoomTriggers); }
+const struct SceneEntrance *Scene_GetEntrances(void) { return UNDER_HERE ? sUnderEntrances : SCENE_IS(SealedInfirmary) ? sInfirmEntrances : HERE(sQuayEntrances, sQuayEntrances, sHouseEntrances, sLowerEntrances, sLowerEntrancesDry, sLowerRoomEntrances, sLowerRoomEntrances); }
+const u32 *Scene_GetExits(void) { return UNDER_HERE ? sUnderExits : SCENE_IS(SealedInfirmary) ? sInfirmExits : HERE(sQuayExits, sQuayExitsDry, sHouseExits, sLowerExits, sLowerExitsDry, sLowerRoomExits, sLowerRoomExitsDry); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return UNDER_HERE ? sUnderActors : SCENE_IS(SealedInfirmary) ? sInfirmActors : HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sDryRoomActors); }
+const struct Trigger *Scene_GetTriggers(void) { return UNDER_HERE ? sUnderTriggers : SCENE_IS(SealedInfirmary) ? sInfirmTriggers : HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sDryRoomTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

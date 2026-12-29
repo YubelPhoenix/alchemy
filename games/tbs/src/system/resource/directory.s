@@ -952,6 +952,12 @@ Resource_DirectoryTable:
 	resource DrainUrchinSprites, Monster_DrainUrchinSprites
 	resource SluiceCrabSprites, Monster_SluiceCrabSprites
 	resource PipeSnailSprites, Monster_PipeSnailSprites
+	resource Field_FabInfirmary, Field_FabInfirmary
+	resource Field_FabInfirmary_Palette, Field_FabInfirmary_Palette
+	resource Field_FabInfirmary_TilesA, Field_FabInfirmary_TilesA
+	resource Field_FabInfirmary_TilesB, Field_FabInfirmary_TilesB
+	resource Field_FabInfirmary_TilesC, Field_FabInfirmary_TilesC
+	resource Field_FabInfirmary_TilesD, Field_FabInfirmary_TilesD
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

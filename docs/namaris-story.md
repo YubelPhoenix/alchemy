@@ -35,10 +35,10 @@ Alecto, Shoal-Market. Trader: That's all my oil. What do you need it for? / Alec
 
 Melinoe, the Last Quays' hill. Melinoe: The water went down today! / Ivan: No, it didn't. It's higher. / Melinoe: I know. Please don't tell them. / Ivan: Why not? / Melinoe: They're scared. They can't sleep unless I say it. / Isaac: How long do they have? / Melinoe: Nine days.
 
-Pell, a young guard at the drain door: I'm not supposed to let anyone in. / Isaac: There are people down there. / Pell: They told me it was empty. Last night I heard somebody singing. / Pell: Go. Hurry, before my captain comes back.
-After the drains, Achlys beyond the gate: Who opened the drains? / Isaac: I did. / Achlys: Who let you in? / Isaac: Nobody. I broke the door. / Pell: I let them in, Captain. / Achlys: Thank you for telling me. (She kills her.) / Garet: She was just a kid! / Achlys: She had orders. (She leaves; the gate is shut.) / Isaac: Mia, help her! / Mia: I can't. She's gone.
-Later, the boy: When is Pell coming back? She said she'd teach me the rest of the song. (Nobody answers him.)
-Decided 29 December 2026 (the author: "I'll let you decide"): Pell pays. She stays dead, and nothing explains it away later. She is met at the drain door before the Cisterns, and again on the way back up. The three scenes may be built.
+Linna, a young guard at the drain door: I'm not supposed to let anyone in. / Isaac: There are people down there. / Linna: They told me it was empty. Last night I heard somebody singing. / Linna: Go. Hurry, before my captain comes back.
+After the drains, Achlys beyond the gate: Who opened the drains? / Isaac: I did. / Achlys: Who let you in? / Isaac: Nobody. I broke the door. / Linna: I let them in, Captain. / Achlys: Thank you for telling me. (She kills her.) / Garet: She was just a kid! / Achlys: She had orders. (She leaves; the gate is shut.) / Isaac: Mia, help her! / Mia: I can't. She's gone.
+Later, the boy: When is Linna coming back? She said she'd teach me the rest of the song. (Nobody answers him.)
+Decided 29 December 2026 (the author: "I'll let you decide"): Linna pays (shown to him as Pell, a name Bleakwatch already has). She stays dead, and nothing explains it away later. She is met at the drain door before the Cisterns, and again on the way back up. The three scenes may be built.
 
 ## Before Namaris
 

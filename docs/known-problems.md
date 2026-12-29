@@ -2,9 +2,9 @@
 
 Everything the tools found that was let stand, in the order a player would meet it. Written by `tools/ashfall_devkit/watch/waived.py`; do not edit.
 
-## Ground that looks open and is not, or the other way round: 655
+## Ground that looks open and is not, or the other way round: 656
 
-501 of 655 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+501 of 656 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - EditorMournhollow: 46
 - FabShoal: 41
@@ -77,10 +77,13 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabThresholdStones: gap 18,37
 - FabDeepberthShip: wall 6,37
 - FabShoalRooms: wall 3,24
+- FabInfirmary: solid 14,14
 
 2026-12-25, 46: Mournhollow redrawn 25 December: what is left is tree trunks, graves, rocks and jars, each looked at on the picture; stones and roots were opened
 
 2026-12-29, 108: looked at one by one, 29 December 2026: lamps, crates, planks, stumps, trunks, hearth stones, benches and the maps' own edges; each has a thing drawn on it
+
+2026-12-29, 1: the Sealed Infirmary's own doorway, which is the way out
 
 ## Pieces of scenery that look cut off: 8776
 
