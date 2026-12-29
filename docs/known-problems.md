@@ -270,10 +270,10 @@ Everything the tools found that was let stand, in the order a player would meet 
 
 ## Enemy pictures: cut off or jumping: 112
 
-108 of 112 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+107 of 112 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - jumps   aja: from the front, the feet move 6 across and 21 up or down
-- jumps   aja: from the back, the feet move 6 across and 21 up or down
+- jumps   aja: from the back, the feet move 7 across and 21 up or down
 - clipped blue_mage: frame 8 is cut off on the top
 - clipped blue_wisp: frame 10 is cut off on the left
 - clipped crawler: frame 0 is cut off on the right
@@ -388,6 +388,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 2026-12-25, 2: Lethe's twin blade reaches down beside her boots, so its tip is counted as a foot; her boots stay where they are
 
 2026-12-29, 4: the Lost Age's own movement (the hydra sways, the snail creeps), and Makaria's step is evened out by Battle_FeetOffsetX
+
+2026-12-29, 1: Aja's lunge from behind is her crouch, as in the original art; her feet are where they stand
 
 ## People who look alike in one room, and rooms that are copies: 12
 

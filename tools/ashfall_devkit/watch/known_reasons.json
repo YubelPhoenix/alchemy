@@ -231,9 +231,16 @@
      "jumps   undertow: from the front, the feet move 6 across and 0 up or down",
      "jumps   undertow: from the back, the feet move 4 across and 2 up or down"
     ]
+   },
+   {
+    "date": "2026-12-29",
+    "why": "Aja's lunge from behind is her crouch, as in the original art; her feet are where they stand",
+    "items": [
+     "jumps   aja: from the back, the feet move 7 across and 21 up or down"
+    ]
    }
   ],
-  "sha": "734cc6ca306827a92d1145a78358a72affc13ef3"
+  "sha": "69756e89f4ada32be1aef1e3837f694d1a37fca2"
  },
  "copycats_known.json": {
   "accepted": [],
