@@ -2039,16 +2039,6 @@
       "tsv": "Hama and Feizhi\\nmight need our help.{end_wait}",
       "effective": "Hama and Feizhi can't\\nmanage on their own.{end_wait}"
     },
-    "00747": {
-      "context": "message",
-      "tsv": "Ash Jenna",
-      "effective": "Woman in Ash"
-    },
-    "00655": {
-      "context": "MsgEnemyName",
-      "tsv": "Ash Jenna",
-      "effective": "Woman in Ash"
-    },
     "05748": {
       "context": "MsgImilImSorryMiaButICant",
       "tsv": "I wish {actor_name:4} would rest.\\nShe's always helping us.{end_wait}",

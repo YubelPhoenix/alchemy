@@ -1811,3 +1811,32 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                                     count);
   return BOSS_AIM_STOCK;
 }
+
+/// A boss who has just picked something she has already shown tries a move
+/// nobody has seen instead, more often than not, until all of them are out.
+s32 BossAI_Unused(struct Unit *unit, s32 unitId, s32 slot) {
+  u8 *shown = &gBattleWork->bossShownMoves[unitId & 7];
+  s32 row = unit->id - ENEMY_ID_FIRST, fresh, i;
+
+  if (row == ENEMY_ROW_VENGEFUL_WRAITH)
+    fresh = unit->hp * 2 <= unit->hpMax ? 0x4f : 0x47;
+  else if (row == ENEMY_ROW_HEART)
+    fresh = 0xfd;
+  else if (unit->id == ENEMY_RIFT_MYSTERY_LEADER || row == ENEMY_ROW_MYSTERY_LEADER)
+    fresh = 0xfd;
+  else if (row == ENEMY_ROW_LETHE)
+    fresh = 0xff;
+  else if (row == ENEMY_ROW_ACHLYS)
+    fresh = 0xf6;
+  else
+    return slot;
+  fresh &= ~*shown;
+  if ((*shown >> slot) & 1 && fresh != 0 && (Battle_RandomFar() & 0xff) < 176) {
+    i = Battle_RandomFar() & 7;
+    while (!((fresh >> i) & 1))
+      i = (i + 1) & 7;
+    slot = i;
+  }
+  *shown |= 1 << slot;
+  return slot;
+}

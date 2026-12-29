@@ -222,6 +222,8 @@ select_again:
     if (failedChoices == 0)
       BossAI_WraithAwaken(unit, request->unitId);
     selection = BossAI_ChooseSlot(unit, selection, failedChoices == 0);
+    if (failedChoices == 0)
+      selection = BossAI_Unused(unit, request->unitId, selection);
   }
 
 #ifdef ASHFALL_DIAG_BATTLE
@@ -256,6 +258,12 @@ select_again:
     // never otherwise, whatever the place.
     useItem = itemsAllowed && unit->hp * 100 < unit->hpMax * 40 &&
               (Battle_RandomFar() & 1);
+  }
+  // Refused twice, a boss strikes with what it holds: sealed, with one weapon
+  // move of eight, it mostly stood and guarded.
+  if (failedChoices >= 2 && IS_LEARNING_BOSS(unit)) {
+    abilityId = ABILITY_ATTACK;
+    useItem = 0;
   }
   // The four of Namaris: what she prepared last turn (namaris_four.c).
   if (retry != 0 && failedChoices == 0 && Four_Release(unit) != 0) {
@@ -365,8 +373,8 @@ select_again:
         // A guard kept here is already committed and is not re-picked on
         // dispatch. Consume that slot once, or the Survey Golem never
         // progresses beyond the guard in its authored cycle.
-        if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM &&
-            *actionStrategy == ACTION_STRATEGY_IN_ORDER)
+        if (strategyKind == ACTION_STRATEGY_IN_ORDER ||
+            strategyKind == ACTION_STRATEGY_RANDOM_START)
           selectionMemory->selection = selection + 1;
         break;
       default:
@@ -386,6 +394,15 @@ select_again:
            enemy->targetStrategy == TARGET_STRATEGY_RANDOM))
         goto next_candidate;
     }
+    // A sealed boss has only its weapon: spells it casts without PP are
+    // refused as well (players' report, 26 December 2026).
+    if (unit->psySeal != 0 && IS_LEARNING_BOSS(unit) &&
+        request->command == COMMAND_ENEMY_ABILITY && abilityId != ABILITY_ATTACK) {
+      u32 formula = ability->flags & ABILITY_FORMULA_MASK;
+      if (formula != ABILITY_FORMULA_ATTACK && formula != ABILITY_FORMULA_ATTACK_MULTIPLIED)
+        goto next_candidate;
+    }
+
     // A challenged enemy won't flee, and at its turn it no longer chooses a
     // guard (guards are settled as the round is built): both pick again.
     command = request->command;
