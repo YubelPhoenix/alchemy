@@ -323,6 +323,20 @@ static void Book_DrawElement(struct Window *facts, s32 message, s32 element, s32
   Text_DrawMessageAsTiles(element < 0 ? MsgBookNothing : MsgBookVenus + element, facts, 48, y);
 }
 
+/// One number for a move's name: some of the original moves are several, all called
+/// the same, and one line is enough for them.
+static u32 Book_NameSum(s32 message) {
+  struct WindowWork *work = (struct WindowWork *)gWindowWork[0];
+  u32 sum = 0;
+  s32 i;
+
+  work->textBufferEnd = 0;
+  Message_Decode(message, 1);
+  for (i = 0; i < work->textBufferEnd; i++)
+    sum = sum * 33 + work->textBuffer[i];
+  return sum;
+}
+
 /// `page` 0 is its HP and elements, 1 its first four moves, 2 the others.
 /// Returns 0, drawing nothing, for a page that it does not have.
 static s32 Book_DrawFacts(struct Window *facts, s32 id, s32 page) {
@@ -330,14 +344,21 @@ static s32 Book_DrawFacts(struct Window *facts, s32 id, s32 page) {
   const struct EnemyDefinition *enemy = (const struct EnemyDefinition *)Enemy_GetDefinitionFar(id);
   s32 i, j, count = 0, weak = 0, strong = 0;
   s16 moves[MOVES];
+  u32 names[MOVES];
 
   for (i = 0; i < MOVES; i++) {
     s32 ability = enemy->abilities[i] & 0x3ff;
+    u32 name;
 
-    for (j = 0; j < count && moves[j] != ability; j++)
+    if (ability <= 2 || ability == FLEES)
+      continue;
+    name = Book_NameSum(MsgAbilityName + ability);
+    for (j = 0; j < count && names[j] != name; j++)
       ;
-    if (j == count && ability > 2 && ability != FLEES)
+    if (j == count) {
+      names[count] = name;
       moves[count++] = ability;
+    }
   }
   if (page == 2 && count <= MOVES_SHOWN)
     return 0;

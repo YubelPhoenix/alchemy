@@ -68,4 +68,7 @@ class Game(HeadlessSession):
     def cell(s, x, z): return s.rd(CELLS+(z*128+x)*4, 4)
     def windows(s):
         """how many windows are up at all: a face or a box left behind shows here"""
-        w = s.word(0x03001e50+15*4); return sum(struct.unpack('<H', s.rd(w+1280+0x24*i+0x16, 2))[0] != 0 for i in range(8)) if 0x02000000 <= w < 0x04000000 else 0
+        w = s.word(0x03001e50+15*4)
+        if not 0x02000000 <= w < 0x04000000: return 0
+        up = [struct.unpack('<8H', s.rd(w+1280+0x24*i+8, 16)) for i in range(8)]                    # width, height, x, y, opened, animation, state, flags
+        return sum(a[7] != 0 and not (a[1] == 3 and a[2] == 0 and a[3] == 17) for a in up)          # the last is the Select talk waiting (party_talk.c), which belongs there
