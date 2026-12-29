@@ -155,7 +155,7 @@ static const u16 sNamarisShare[][4] = {
 
 /// What lives in the Undertow Cisterns, the same way.
 static const u16 sDrainShare[][4] = {
-    {650, 70, 108, 106}, // Undertow
+    {560, 70, 108, 106}, // Undertow
     {80, 74, 104, 100}, // Drain Urchin
     {160, 110, 124, 86}, // Sluice Crab
     {138, 98, 118, 72}, // Pipe Snail

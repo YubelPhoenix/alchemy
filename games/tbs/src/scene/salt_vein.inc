@@ -159,7 +159,7 @@ static void Salt_Task(void) {
 static void Salt_Initialize(void) {
   s32 i;
   GameFlag_Clear(FLAG_NO_ENCOUNTERS_IN_AREA); /* Mirehaven's, and this is the same area */
-  if (gSaveBlock.entrance != SALT_FROM_FIGHT || gSaveBlock.sequenceResult != 1) { /* the result counts the beaten */
+  if (gSaveBlock.entrance != SALT_FROM_FIGHT || (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99)) { /* the result counts the beaten, called helpers too */
     if (GameFlag_Get(FLAG_SALT_PENDING)) GameFlag_Clear(FLAG_SALT_LAST); /* not beaten: the wall has grown back */
     GameFlag_Clear(FLAG_SALT_PENDING);
   }

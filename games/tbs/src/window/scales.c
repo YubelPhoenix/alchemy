@@ -58,7 +58,7 @@ const s8 gSettingsMenu_SpeechFrames[2] = {
 };
 
 const s8 gSettingsMenu_SleepFrames[2] = {
-    0x27, 0x28,
+    3, 14, // Ashfall: Normal and Hard, a shield and a sword
 };
 
 /// The window colour presets SELECT cycles through on the settings menu: the

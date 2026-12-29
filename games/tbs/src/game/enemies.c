@@ -15,7 +15,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 33,
-        .hp = 2800,
+        .hp = 4000,
         .pp = 300,
         .atk = 250,
         .def = 130,
@@ -1337,7 +1337,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 18,
-        .hp = 1000,
+        .hp = 1600,
         .pp = 45,
         .atk = 156,
         .def = 49,
@@ -1552,7 +1552,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 20,
-        .hp = 1700,
+        .hp = 2600,
         .pp = 83,
         .atk = 168,
         .def = 48,
@@ -2182,7 +2182,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 25,
-        .hp = 2400,
+        .hp = 3600,
         .pp = 46,
         .atk = 216,
         .def = 60,
@@ -2219,7 +2219,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 18,
-        .hp = 1200,
+        .hp = 1850,
         .pp = 160,
         .atk = 113,
         .def = 35,
@@ -2240,7 +2240,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 38,
-        .hp = 3000,
+        .hp = 4200,
         .pp = 260,
         .atk = 409,
         .def = 140,
@@ -2372,7 +2372,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 19,
-        .hp = 1300,
+        .hp = 1900,
         .pp = 80,
         .atk = 156,
         .def = 53,
@@ -2563,7 +2563,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 27,
-        .hp = 2800,
+        .hp = 3800,
         .atk = 266,
         .def = 52,
         .agi = 82,
@@ -2655,7 +2655,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 28,
-        .hp = 2900,
+        .hp = 3800,
         .pp = 42,
         .atk = 291,
         .def = 86,
@@ -2676,7 +2676,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 28,
-        .hp = 3000,
+        .hp = 3800,
         .pp = 45,
         .atk = 295,
         .def = 94,
@@ -3333,7 +3333,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 34,
-        .hp = 5600,
+        .hp = 5000,
         .pp = 180,
         .atk = 350,
         .def = 100,
@@ -3615,7 +3615,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 13,
-        .hp = 1050,
+        .hp = 1300,
         .pp = 48,
         .atk = 108,
         .def = 42,
@@ -3655,7 +3655,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 19,
-        .hp = 1450,
+        .hp = 2200,
         .pp = 0,
         .atk = 128,
         .def = 50,
@@ -3674,7 +3674,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 16,
-        .hp = 1100,
+        .hp = 1500,
         .pp = 48,
         .atk = 102,
         .def = 42,
@@ -3693,7 +3693,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 23,
-        .hp = 1350,
+        .hp = 2300,
         .pp = 48,
         .atk = 128,
         .def = 48,

@@ -86,6 +86,16 @@ static const struct HalfTurn *Half_Of(struct Unit *unit) {
   return 0;
 }
 
+/// Whether it fights with no company; with it, a boss keeps to one turn a round.
+static s32 Half_Alone(void) {
+  s32 i, standing = 0;
+
+  for (i = 0; gBattleWork->enemyIds[i] != BATTLE_UNIT_LIST_END; i++)
+    if (gBattleWork->enemyIds[i] != BATTLE_UNIT_REMOVED && Unit_GetFar(gBattleWork->enemyIds[i])->hp > 0)
+      standing++;
+  return standing == 1;
+}
+
 static void Half_Flash(void) {
   u16 blend = REG_BLDCNT;
   s32 frame;
@@ -111,6 +121,8 @@ s32 Half_TakesTurn(s32 unitId) {
   if (unit->hp <= 0 || unit->hp * 2 > unit->hpMax || (half = Half_Of(unit)) == 0)
     return 0;
   HALF(unitId) = HALF_DONE | HALF_READY | HALF_FRESH;
+  if (unit->baseActionCount < 2 && Half_Alone())
+    unit->baseActionCount = unit->actionsPerRound = 2; /* no more waiting its turn */
   Half_Flash();
   MessageArgument_PushFar(unitId, MESSAGE_ARGUMENT_ACTOR);
   BattleMessage_ShowAndWaitFar(half->message);

@@ -194,7 +194,7 @@ static void Thresh_Initialize(void) {
   s32 i;
   if (THRESHOLD_STONES_ARE_HERE) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
-    if (gSaveBlock.entrance != THRESH_FROM_FIGHT || gSaveBlock.sequenceResult != 3) GameFlag_Clear(FLAG_THRESH_PENDING);
+    if (gSaveBlock.entrance != THRESH_FROM_FIGHT || (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99)) GameFlag_Clear(FLAG_THRESH_PENDING);
     if (GameFlag_Get(FLAG_THRESH_MET)) Actor_SetPosition(THRESH_ATROPOS, PIXELS(-32), PIXELS(256));
     if (GameFlag_Get(FLAG_THRESH_FOLLOWED) && !GameFlag_Get(FLAG_THRESH_WON)) Task_Add(Thresh_StonesTask, TASK_PASS_FRAME);
     else for (i = THRESH_CORVUS; i < THRESH_PEOPLE_END; i++) Actor_SetPosition(i, PIXELS(-32), PIXELS(256));

@@ -325,7 +325,7 @@ void SettingsMenu_InitializeWork(void) {
   work->optionCount[2] = 3;
   work->option[3] = gSaveBlock.speech;
   work->optionCount[3] = 2;
-  work->option[4] = gSaveBlock.idleSleepEnabled;
+  work->option[4] = GameFlag_GetFar(FLAG_ASHFALL_HARD) != 0;
   work->optionCount[4] = 2;
   Task_Add(SettingsMenu_AnimateCursors, TASK_PASS_FRAME);
 }
@@ -508,8 +508,6 @@ s32 SettingsMenu_Run(void) {
           (work->option[selectedOption] + work->optionCount[selectedOption]) %
           work->optionCount[selectedOption];
       work->page = selectedOption;
-      if (gSleepDisabled != 0)
-        work->option[4] = 0;
 
       // Redraw each choice's icon at depth slot 0xfb, dimmed unless it is
       // the row's setting.
@@ -634,7 +632,12 @@ s32 SettingsMenu_Run(void) {
     gSaveBlock.windowColor[1] = work->option[1];
     gSaveBlock.messageSpeed = work->option[2];
     gSaveBlock.speech = work->option[3];
-    gSaveBlock.idleSleepEnabled = work->option[4];
+    /* Ashfall: the last row is the difficulty now, and auto-sleep is off. */
+    if (work->option[4] != 0)
+      GameFlag_SetFar(FLAG_ASHFALL_HARD);
+    else
+      GameFlag_ClearFar(FLAG_ASHFALL_HARD);
+    gSaveBlock.idleSleepEnabled = 0;
     gIdleSleepEnabled = gSaveBlock.idleSleepEnabled;
   } else {
     WindowColor_Apply(gSaveBlock.windowColor[0], gSaveBlock.windowColor[1]);

@@ -201,6 +201,9 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell) {
   if (amount <= 0)
     return amount;
   amount = Half_Damage(&gBattleWork->turn, targetId, amount);
+  /* Hard (the settings menu): foes hit a quarter harder and take a sixth less. */
+  if (gBattleWork->isLink == 0 && GameFlag_GetFar(FLAG_ASHFALL_HARD))
+    amount = IS_PARTY_UNIT(targetId) ? amount * 5 / 4 : amount * 5 / 6 + 1;
   if (targetId > ALLY_MAX && gBattleWork->breakDown[targetId - FIRST_ENEMY_UNIT] != 0)
     amount = amount * 4 / 3;
   if (!spell && ADDED(targetId)[BRITTLE] != 0) {

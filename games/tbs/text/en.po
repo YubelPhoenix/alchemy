@@ -12812,15 +12812,15 @@ msgstr "On"
 
 msgctxt "MsgAutoSleepLabel"
 msgid "03090"
-msgstr "Auto-Sleep"
+msgstr "Difficulty"
 
 msgctxt "MsgAutoSleepSetting"
 msgid "03091"
-msgstr "Off"
+msgstr "Normal"
 
 msgctxt "message"
 msgid "03092"
-msgstr "On"
+msgstr "Hard"
 
 msgctxt "MsgOptionHelp"
 msgid "03093"
@@ -12840,7 +12840,7 @@ msgstr "Turn voice sounds on or off."
 
 msgctxt "message"
 msgid "03097"
-msgstr "Turn auto-sleep on or off."
+msgstr "Set how hard the battles are."
 
 msgctxt "MsgDebugWentLevel"
 msgid "03098"
@@ -81271,7 +81271,7 @@ msgstr "{argument_actor_name:1} swells up."
 
 msgctxt "MsgHalfLizard"
 msgid "15871"
-msgstr "The wind turns round {argument_actor_name:1}."
+msgstr "The wind turns around {argument_actor_name:1}."
 
 msgctxt "MsgHalfDragon"
 msgid "15872"
@@ -81279,7 +81279,7 @@ msgstr "{argument_actor_name:1} gathers all its power."
 
 msgctxt "MsgHalfIce"
 msgid "15873"
-msgstr "Ice forms round {argument_actor_name:1}."
+msgstr "Ice forms around {argument_actor_name:1}."
 
 msgctxt "MsgHalfSarah"
 msgid "15874"
@@ -81287,7 +81287,7 @@ msgstr "{argument_actor_name:1} swings the pike far back."
 
 msgctxt "MsgHalfRocks"
 msgid "15875"
-msgstr "Rocks lift off the ground round {argument_actor_name:1}."
+msgstr "Rocks lift off the ground around {argument_actor_name:1}."
 
 msgctxt "MsgHalfLight"
 msgid "15876"
@@ -81335,7 +81335,7 @@ msgstr "{argument_actor_name:1}'s blade catches fire."
 
 msgctxt "MsgHalfNemesis"
 msgid "15887"
-msgstr "Black water climbs round {argument_actor_name:1}."
+msgstr "Black water climbs around {argument_actor_name:1}."
 
 msgctxt "MsgHalfStaggers"
 msgid "15888"

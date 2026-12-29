@@ -142,7 +142,7 @@ static void QuestSepulcher_RestoreGuardian(void) {
     s32 pending=GameFlag_Get(FLAG_SEPULCHER_GUARD_PENDING);
     GameFlag_Clear(FLAG_SEPULCHER_GUARD_PENDING);
     if (pending && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
-        gSaveBlock.entrance==SEPULCHER_GUARD_RETURN && gSaveBlock.sequenceResult==1 &&
+        gSaveBlock.entrance==SEPULCHER_GUARD_RETURN && (gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult < 99) &&
         GameFlag_Get(FLAG_SEPULCHER_PROOF) && GameFlag_Get(FLAG_SEPULCHER_WEST_SOCKET) &&
         GameFlag_Get(FLAG_SEPULCHER_EAST_SOCKET)) {
         GameFlag_Set(FLAG_SEPULCHER_GUARD_WON);

@@ -144,12 +144,12 @@ static void AqueductGuardian(void) {
  Event_OpenMessage(ACTOR_PARTY_LEADER,0);
  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) AqueductGuardianBattle();
 }
-/* Only the one-enemy victory on the scripted return entrance clears it. An escape puts the party back at the way in. */
+/* Only a victory on the scripted return entrance clears it. An escape puts the party back at the way in. */
 static void AqueductGuardianReturn(void) {
  s32 pending=GameFlag_Get(FLAG_AQUEDUCT_GUARDIAN_PENDING);
  GameFlag_Clear(FLAG_AQUEDUCT_GUARDIAN_PENDING);
  if (!pending || GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.entrance!=2) return;
- if (gSaveBlock.sequenceResult!=1) {
+ if (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99) {
    Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(136),PIXELS(296));
    Actor_FaceDirection(ACTOR_PARTY_LEADER,FACING_NORTH,0);
    MapGrid_CenterOnFollowedPoint();

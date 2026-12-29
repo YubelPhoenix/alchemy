@@ -4120,3 +4120,4 @@
 #define FLAG_ROOST_MET 0xd1d
 #define FLAG_ROOST_PAID 0xd1e
 #define FLAG_ROOST_JAR 0xd1f
+#define FLAG_ASHFALL_HARD 0xd20 ///< the difficulty in the settings menu: Hard
