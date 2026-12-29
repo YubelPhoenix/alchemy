@@ -617,6 +617,11 @@ s32 Message_Decode(s32 script, s32 clear) {
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
                                 name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgUnderThreeJaws +
+                                    (argument - ABILITY_UNDERTOW_THREE_JAWS),
+                                name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_MAKARIA_STILL_HEART &&
                      argument <= ABILITY_LAST)
               Message_DecodeRaw(MsgFourStillHeart +
@@ -1148,6 +1153,11 @@ s32 Message_Decode(s32 script, s32 clear) {
                      argument <= ABILITY_AJA_FLARE_COMBO)
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
+                                name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(MsgUnderThreeJaws +
+                                    (argument - ABILITY_UNDERTOW_THREE_JAWS),
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_MAKARIA_STILL_HEART &&
                      argument <= ABILITY_LAST)

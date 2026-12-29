@@ -908,10 +908,6 @@ Resource_DirectoryTable:
 	resource LetheSprites, Monster_LetheSprites
 	resource NemesisSprites, Monster_NemesisSprites
 	resource KingsSoldierSprites, Monster_KingsSoldierSprites
-	resource MakariaSprites, Monster_MakariaSprites
-	resource KeresSprites, Monster_KeresSprites
-	resource MelinoeSprites, Monster_MelinoeSprites
-	resource AlectoSprites, Monster_AlectoSprites
 	resource Tileset_EditorVeilrestExteriorTilesA, Tileset_EditorVeilrestExteriorTilesA
 	resource Tileset_EditorVeilrestExteriorTilesB, Tileset_EditorVeilrestExteriorTilesB
 	resource Tileset_EditorVeilrestExteriorTilesC, Tileset_EditorVeilrestExteriorTilesC
@@ -942,6 +938,21 @@ Resource_DirectoryTable:
 	resource Field_FabLowerRooms_TilesB, Field_FabLowerRooms_TilesB
 	resource Field_FabLowerRooms_TilesC, Field_FabLowerRooms_TilesC
 	resource Field_FabLowerRooms_TilesD, Field_FabLowerRooms_TilesD
+	resource Field_FabUndertow, Field_FabUndertow
+	resource Field_FabUndertow_Palette, Field_FabUndertow_Palette
+	resource Field_FabUndertow_TilesA, Field_FabUndertow_TilesA
+	resource Field_FabUndertow_TilesB, Field_FabUndertow_TilesB
+	resource Field_FabUndertow_TilesC, Field_FabUndertow_TilesC
+	resource Field_FabUndertow_TilesD, Field_FabUndertow_TilesD
+	resource MakariaSprites, Monster_MakariaSprites
+	resource KeresSprites, Monster_KeresSprites
+	resource MelinoeSprites, Monster_MelinoeSprites
+	resource AlectoSprites, Monster_AlectoSprites
+	resource UndertowSprites, Monster_UndertowSprites
+	resource DrainUrchinSprites, Monster_DrainUrchinSprites
+	resource SluiceCrabSprites, Monster_SluiceCrabSprites
+	resource PipeSnailSprites, Monster_PipeSnailSprites
+@ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

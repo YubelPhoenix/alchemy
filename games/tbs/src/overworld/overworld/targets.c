@@ -189,7 +189,9 @@ s32 Field_FindNearbyPsynergyTarget(s32 id, s32 kind) {
     if (kind == FIELD_PSYNERGY_MIND_READ)
       coneHalfAngle = 0x2000;
 
-    if (distance > 11) {
+    // Ashfall: Frost on a spot in the Undertow Cisterns always goes where the
+    // caster faces; between two of them the one behind could be nearer.
+    if (distance > 11 || (kind == FIELD_PSYNERGY_FROST && (candidate->collisionFlags & ACTOR_NEAR_PSYNERGY) != 0)) {
       s32 angleDifference = (s16)(angle - facingQuadrant);
       if (angleDifference < 0)
         angleDifference = -angleDifference;

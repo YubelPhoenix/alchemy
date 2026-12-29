@@ -918,5 +918,12 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_NERETH_SOOT_MOTHS, FORMATION_NERETH_RAPTORS, FORMATION_NERETH_WYVERN, FORMATION_NERETH_SOOT_MOTH_DEATHS, FORMATION_NERETH_HEADSMAN_PACK},
         .weights = {4, 4, 3, 2, 1},
     },
+    // 141: the Undertow Cisterns.
+    {
+        .rate = 40,
+        .level = 32,
+        .enemies = {FORMATION_DRAIN_URCHINS, FORMATION_SLUICE_CRAB_SNAILS, FORMATION_DRAIN_SNAIL_URCHINS, FORMATION_SLUICE_CRABS},
+        .weights = {4, 4, 4, 2},
+    },
 };
 // clang-format on

@@ -693,6 +693,7 @@ extern char SceneId_LastQuaysRooms;
 extern char SceneId_LowerQuays;
 extern char SceneId_LowerQuaysDry;
 extern char SceneId_LowerRooms;
+extern char SceneId_UndertowCisterns;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;

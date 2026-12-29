@@ -432,6 +432,7 @@ gArea_NameRules:
 	scene_name LowerQuays, -1, 15657
 	scene_name LowerQuaysDry, -1, 15657
 	scene_name LowerRooms, -1, 15657
+	scene_name UndertowCisterns, -1, 15700
 	area_name 61, -1, 98
 	area_name 62, -1, 99
 	area_name 63, -1, 100
@@ -521,7 +522,7 @@ gScene_BattleBackgroundRules:
 	backdrop UmbralThroneBackdrop, UmbralThrone
 	backdrop NerethSeaCaveBackdrop, SilentThreshold
 	backdrop NerethSaltBackdrop, SaltVein
-	backdrop NerethDrillBackdrop, Lockworks
+	backdrop NerethDrillBackdrop, Lockworks, UndertowCisterns
 	backdrop NerethTrenchBackdrop, RiftScarTrench
 	backdrop SolSanctumBackdrop, OssuaryGallery
 	backdrop SolSanctumBackdrop, OssuaryVault

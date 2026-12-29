@@ -163,3 +163,23 @@ Monster_MelinoeSprites:
 	.global Monster_AlectoSprites
 Monster_AlectoSprites:
 	.incbin "games/tbs/src/graphics/monster/alecto.frames.lz"
+
+	.balign 4, 0
+	.global Monster_UndertowSprites
+Monster_UndertowSprites:
+	.incbin "games/tbs/src/graphics/monster/undertow.frames.lz"
+
+	.balign 4, 0
+	.global Monster_DrainUrchinSprites
+Monster_DrainUrchinSprites:
+	.incbin "games/tbs/src/graphics/monster/drain_urchin.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SluiceCrabSprites
+Monster_SluiceCrabSprites:
+	.incbin "games/tbs/src/graphics/monster/sluice_crab.frames.lz"
+
+	.balign 4, 0
+	.global Monster_PipeSnailSprites
+Monster_PipeSnailSprites:
+	.incbin "games/tbs/src/graphics/monster/pipe_snail.frames.lz"

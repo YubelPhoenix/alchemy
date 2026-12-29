@@ -62,9 +62,15 @@ class Place:
         # Tall ground is stood on further down than it is drawn, hence `below`.
         self.event = take(plane(folder / 'grid_collision.tsv'), rows=h + below)
         self.shape = take(plane(folder / 'shape_grid.tsv'), rows=h + below)
-        self.shapes = [tuple(int(v, 0) for v in l.split('\t')) for l in (folder / 'shapes.tsv').read_text().split('\n')[1:] if l]
+        self.shapes = [tuple(int(v, 0) for v in l.split('\t')) for l in self.shape_file(folder, s).read_text().split('\n')[1:] if l]
         self.files = sheets(n)
         self.colours = np.array(Image.open(self.files[0]).convert('RGB').getdata())[:224].reshape(14, 16, 3)
+
+    @staticmethod
+    def shape_file(folder, s):
+        """Some maps read their shapes from a neighbour's folder."""
+        own = folder / 'shapes.tsv'
+        return own if own.exists() else TLA / 'map' / re.search(r'map/(map_\d+)/shapes', s)[1] / 'shapes.tsv'
 
     def seal(self):
         """Close every square that cannot be reached from a door, so that no old save can stand inside a wall."""

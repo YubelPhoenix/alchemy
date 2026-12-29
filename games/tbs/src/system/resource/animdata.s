@@ -106,4 +106,8 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_KeresSprites, 670
 	.2byte ResourceId_MelinoeSprites, 671
 	.2byte ResourceId_AlectoSprites, 672
+	.2byte ResourceId_UndertowSprites, 677
+	.2byte ResourceId_DrainUrchinSprites, 678
+	.2byte ResourceId_SluiceCrabSprites, 679
+	.2byte ResourceId_PipeSnailSprites, 680
 	.2byte 0, 0

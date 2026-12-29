@@ -1400,5 +1400,32 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 4, // a woman's fall
     },
+    // Enemy id 233: Undertow (creatures/drains.py).
+    {
+        .animation = 677,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 2,
+        .effectHeight = 60,
+    },
+    // Enemy id 234: Drain Urchin, the same way.
+    {
+        .animation = 678,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 235: Sluice Crab, the same way.
+    {
+        .animation = 679,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 236: Pipe Snail, the same way.
+    {
+        .animation = 680,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

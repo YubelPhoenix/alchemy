@@ -372,6 +372,7 @@ gScenes:
 	scene LowerQuays, 0x613, 0x11, 2, 0x143
 	scene LowerQuaysDry, 0x613, 0x11, 2, 0x144
 	scene LowerRooms, 0x613, 0x11, 2, 0x145
+	scene UndertowCisterns, 0x613, 0x11, 2, 0x146
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

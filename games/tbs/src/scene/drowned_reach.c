@@ -19,6 +19,13 @@
 #include "unit/shop/shop.h"
 #include "text/msg_ids.h"
 #include "story_scenes.h"
+#include "actor_script.h"
+#include "save_block.h"
+#include "task.h"
+#include "songs.h"
+#include "script_operands.h"
+#include "io_reg.h"
+#include "item_ids.h"
 
 #define IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
 #define OUT(n) {TRIGGER_EXIT, n, CONDITION_ALWAYS, n}
@@ -131,16 +138,23 @@ static const struct ActorTemplate sLowerRoomActors[] = {
 static const struct Trigger sLowerRoomTriggers[] = {
     TALK(ACTOR_LOWER_BOY, CONDITION_ALWAYS, EVENT(Lower_Boy)), TALK(LOWER_MRS_HALE, FLAG_REACH_DRAINED, MSGNO(MsgMrsHale)), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
 
+#include "undertow.inc"
+
 s32 DrownedReach_Initialize(void) {
+  if (SCENE_IS(UndertowCisterns)) {
+    Under_Initialize();
+    return 0;
+  }
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   return 0;
 }
+#define UNDER_HERE SCENE_IS(UndertowCisterns)
 /* which of the five places this is, and whether the drains have been opened */
 #define HERE(quays, quaysDry, houses, lower, lowerDry, rooms, roomsDry) \
   (SCENE_IS(LastQuaysRooms) ? houses : SCENE_IS(LowerQuays) ? lower : SCENE_IS(LowerQuaysDry) ? lowerDry : \
    SCENE_IS(LowerRooms) ? (GameFlag_Get(FLAG_REACH_DRAINED) ? roomsDry : rooms) : GameFlag_Get(FLAG_REACH_DRAINED) ? quaysDry : quays)
-const struct SceneEntrance *Scene_GetEntrances(void) { return HERE(sQuayEntrances, sQuayEntrances, sHouseEntrances, sLowerEntrances, sLowerEntrancesDry, sLowerRoomEntrances, sLowerRoomEntrances); }
-const u32 *Scene_GetExits(void) { return HERE(sQuayExits, sQuayExitsDry, sHouseExits, sLowerExits, sLowerExitsDry, sLowerRoomExits, sLowerRoomExitsDry); }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sLowerRoomActors); }
-const struct Trigger *Scene_GetTriggers(void) { return HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sLowerRoomTriggers); }
+const struct SceneEntrance *Scene_GetEntrances(void) { return UNDER_HERE ? sUnderEntrances : HERE(sQuayEntrances, sQuayEntrances, sHouseEntrances, sLowerEntrances, sLowerEntrancesDry, sLowerRoomEntrances, sLowerRoomEntrances); }
+const u32 *Scene_GetExits(void) { return UNDER_HERE ? sUnderExits : HERE(sQuayExits, sQuayExitsDry, sHouseExits, sLowerExits, sLowerExitsDry, sLowerRoomExits, sLowerRoomExitsDry); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return UNDER_HERE ? sUnderActors : HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sLowerRoomActors); }
+const struct Trigger *Scene_GetTriggers(void) { return UNDER_HERE ? sUnderTriggers : HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sLowerRoomTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

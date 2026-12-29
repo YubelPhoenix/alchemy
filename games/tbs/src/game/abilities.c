@@ -5081,6 +5081,89 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 5,
         .power = 235,
     },
+    // Three Jaws. Undertow: one head each, on three.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .range = 3,
+        .power = 11,
+    },
+    // Drag Under. Undertow: it pulls one of them down, and he is slow to rise.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 1,
+        .power = 16,
+    },
+    // Black Spray. Undertow: what lay at the bottom of the drain, in everybody's eyes.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 95,
+    },
+    // Coil. Undertow: it winds itself round its own heads.
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_DEFENSE_UP_2,
+        .range = 1,
+    },
+    // Grow Back. Undertow: a hurt head heals (namaris_four.c says how much).
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MERCURY,
+        .range = 1,
+    },
+    // Rising Water. Undertow: the drain fills; what comes of it is next turn, unless somebody freezes it.
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MERCURY,
+        .range = 1,
+    },
+    // Undertow. Undertow: all that water, going out at once.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 5,
+        .power = 240,
+    },
+    // Spine Burst. Drain Urchin: its spines, on three.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 3,
+        .power = 8,
+    },
+    // Sluice Grip. Sluice Crab: it takes hold and does not let go.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 12,
+    },
+    // Pipe Water. Pipe Snail: foul water, over three.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_POISON,
+        .range = 3,
+        .power = 70,
+    },
 };
 // clang-format on
 

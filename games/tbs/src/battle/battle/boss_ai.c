@@ -1566,7 +1566,7 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_MothChooseSlot(unit, firstPick);
   if (IS_GUARD_ID(unit->id))
     return BossAI_GuardChooseSlot(unit, firstPick);
-  if ((unit)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (unit)->id <= ENEMY_ID_FIRST + ENEMY_ROW_ALECTO)
+  if ((unit)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (unit)->id <= ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW)
     return Four_ChooseSlot(unit, firstPick);
   if (IS_KINGS_SOLDIER(unit))
     return BossAI_SoldierChooseSlot(unit);
@@ -1626,7 +1626,7 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
     return BossAI_MothChooseTarget(user, action, unitIds, count);
   if (IS_GUARD_ID(user->id) && userId > ALLY_MAX)
     return BossAI_GuardChooseTarget(user, action, unitIds, targetPositions, count);
-  if (((user)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (user)->id <= ENEMY_ID_FIRST + ENEMY_ROW_ALECTO) && userId > ALLY_MAX)
+  if (((user)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (user)->id <= ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW) && userId > ALLY_MAX)
     return Four_ChooseTarget(user, action, unitIds, count);
   if (IS_KINGS_SOLDIER(user) && userId > ALLY_MAX)
     return BossAI_SoldierChooseTarget(action, unitIds, count);

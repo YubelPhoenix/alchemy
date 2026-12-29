@@ -1151,5 +1151,15 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_DEMON_FIRE, // Blood Spark
     BATTLE_ANIM_IMPACT, // Raise Blade
     BATTLE_ANIM_RAGNAROK, // Crimson Judgment
+    BATTLE_ANIM_RAPID_SMASH, // Three Jaws
+    BATTLE_ANIM_IMPACT, // Drag Under
+    BATTLE_ANIM_DEMON_NIGHT, // Black Spray
+    BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Coil
+    BATTLE_ANIM_WISH, // Grow Back
+    BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Rising Water
+    BATTLE_ANIM_DEMON_NIGHT, // Undertow
+    BATTLE_ANIM_CUTTING_EDGE, // Spine Burst
+    BATTLE_ANIM_IMPACT, // Sluice Grip
+    BATTLE_ANIM_DEMON_NIGHT, // Pipe Water
 };
 // clang-format on

@@ -80402,3 +80402,107 @@ msgstr "The echo takes {argument_signed_number} PP from {argument_actor_name:1}!
 msgctxt "MsgFourCost"
 msgid "15699"
 msgstr "Her own blood lights the blade!"
+
+msgctxt "MsgUnderTitle"
+msgid "15700"
+msgstr "Undertow Cisterns"
+
+msgctxt "MsgUnderIvanLocked"
+msgid "15701"
+msgstr ""
+"These drains aren't broken.\n"
+"Somebody locked them.{end_wait}"
+
+msgctxt "MsgUnderIsaacLeft"
+msgid "15702"
+msgstr ""
+"Then nobody had to be left\n"
+"down there.{end_wait}"
+
+msgctxt "MsgUnderHeartSlow"
+msgid "15703"
+msgstr "You will be slower now.{end_wait}"
+
+msgctxt "MsgUnderMiaPeople"
+msgid "15704"
+msgstr ""
+"There are people down\n"
+"there!{end_wait}"
+
+msgctxt "MsgUnderHeartKnow"
+msgid "15705"
+msgstr ""
+"I know. Go to them, or\n"
+"follow me.{page_break}You cannot do both.{end_wait}"
+
+msgctxt "MsgUnderIsaacGo"
+msgid "15706"
+msgstr "We're going to them.{end_wait}"
+
+msgctxt "MsgUnderThreeJaws"
+msgid "15707"
+msgstr "Three Jaws"
+
+msgctxt "MsgAbilityDragUnderDrain"
+msgid "15708"
+msgstr "Drag Under"
+
+msgctxt "MsgAbilityBlackSprayDrain"
+msgid "15709"
+msgstr "Black Spray"
+
+msgctxt "MsgAbilityCoilDrain"
+msgid "15710"
+msgstr "Coil"
+
+msgctxt "MsgAbilityGrowBackDrain"
+msgid "15711"
+msgstr "Grow Back"
+
+msgctxt "MsgAbilityRisingWaterDrain"
+msgid "15712"
+msgstr "Rising Water"
+
+msgctxt "MsgAbilityUndertowDrain"
+msgid "15713"
+msgstr "Undertow"
+
+msgctxt "MsgAbilitySpineBurstDrain"
+msgid "15714"
+msgstr "Spine Burst"
+
+msgctxt "MsgAbilitySluiceGripDrain"
+msgid "15715"
+msgstr "Sluice Grip"
+
+msgctxt "MsgAbilityPipeWaterDrain"
+msgid "15716"
+msgstr "Pipe Water"
+
+msgctxt "MsgEnemyUndertow"
+msgid "15717"
+msgstr "Undertow"
+
+msgctxt "MsgEnemyDrainUrchin"
+msgid "15718"
+msgstr "Drain Urchin"
+
+msgctxt "MsgEnemySluiceCrab"
+msgid "15719"
+msgstr "Sluice Crab"
+
+msgctxt "MsgEnemyPipeSnail"
+msgid "15720"
+msgstr "Pipe Snail"
+
+msgctxt "MsgUnderTellRising"
+msgid "15721"
+msgstr "The water is rising!"
+
+msgctxt "MsgUnderFroze"
+msgid "15722"
+msgstr "The water freezes over!"
+
+msgctxt "MsgUnderGrew"
+msgid "15723"
+msgstr "A head grows back!"

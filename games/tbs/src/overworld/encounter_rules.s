@@ -224,4 +224,5 @@ gScene_EncounterRules:
 	encounter_rule SilentThreshold, -1, -1, 1, 136
 	encounter_rule SaltVein, -1, -1, 1, 137
 	encounter_rule RiftScarTrench, -1, -1, 1, 139
+	encounter_rule UndertowCisterns, -1, -1, 1, 141
 	.2byte -1, -1, 0, 0	@ end

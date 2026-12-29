@@ -173,5 +173,15 @@
 #define FORMATION_ALECTO 468
 #define FORMATION_KERES_MELINOE 469
 #define FORMATION_MAKARIA_ALECTO 470
-#define ENEMY_ROW_LAST ENEMY_ROW_ALECTO
+/* The Undertow Cisterns: what lives in the shut drain (namaris_four.c fights it the way the four fight), and the small things in the water. */
+#define ENEMY_ROW_UNDERTOW 225
+#define ENEMY_ROW_DRAIN_URCHIN 226
+#define ENEMY_ROW_SLUICE_CRAB 227
+#define ENEMY_ROW_PIPE_SNAIL 228
+#define FORMATION_UNDERTOW 471
+#define FORMATION_DRAIN_URCHINS 472
+#define FORMATION_SLUICE_CRAB_SNAILS 473
+#define FORMATION_DRAIN_SNAIL_URCHINS 474
+#define FORMATION_SLUICE_CRABS 475
+#define ENEMY_ROW_LAST ENEMY_ROW_PIPE_SNAIL
 #endif
