@@ -1,0 +1,115 @@
+# Namaris: the story, with Makaria, Keres, Melinoe and Alecto
+
+## What it is about
+
+Vaelen chose six people to save, and put herself first.
+These four chose a whole city center to save, and put themselves outside in the cold.
+Both of them decided who gets to live. Namaris asks whether that makes them different.
+
+**The lie underneath it.** Namaris's false sun is dying, because Ash Jenna is draining it. Nobody in Namaris knows why. A kind woman told Makaria that if the outer streets were cut off, she would take those people somewhere warm. So Makaria sent them. The woman was Vaelen. The one who came for them was Nemesis.
+
+Makaria still counts them every night. She thinks they're alive.
+
+## Who they are
+
+- **Makaria** gave the order. She lives on the cold side herself, because she thinks that makes it fair. Under it all, she's frightened somebody will ask her for a name.
+- **Keres** holds the bridges. She brought people in until there was no more room, then she cut the ropes behind them. She's proud, quick and funny, and she can't stand still, because she'd start thinking.
+- **Melinoe** reads the heat out loud in the square and says it's getting warmer. It isn't. She writes the true numbers in a book and hides it.
+- **Alecto** took the heat out of a sickroom with her own hands. She keeps picking fights because she wants to lose one.
+
+## Before Namaris
+
+These fill places in the Drowned Reach that had little in them.
+
+**Reedhaven.** Bram's families are leaving for Namaris because of a letter nailed to his door. It says there's room and it's warm. It's signed with an M.
+
+**The Sealed Infirmary.** The sick have a stove with a hole where its heart was.
+> **Mia:** Who took it?
+> **Kegare:** A woman with a sword. She said other people needed it more.
+> **Mia:** Did she say she was sorry?
+> **Kegare:** Yes. Then she took it.
+
+**The Cascade Grotto.** Keres walks a family over a rope bridge, then lifts her spear to cut it. A man is still running for it on the other side.
+> **Garet:** Wait! There's one more!
+> **Keres:** There's always one more.
+
+*Battle: Keres alone.* She loses, laughs, and leaves the bridge standing. The man gets across.
+
+## Namaris
+
+**1. Duskwatch, the warm room.** The party comes in from the cold. Two coats are drying by a vent. One of them is still stiff with frost.
+> **Woman:** That one's my son's. He's just across the street.
+> **Garet:** Should we bring it to him?
+> **Woman:** They closed the street.
+
+**2. The square.** Melinoe reads the gauge.
+> **Melinoe:** Warmer than yesterday.
+> **Ivan:** There's ice on it.
+> **Melinoe:** Please keep your voice down.
+
+*Battle: Melinoe alone.* She drops her book. Ivan reads the last page. It isn't numbers. It's how many days are left.
+
+**3. The violet forest.** Lethe hunts the party, as planned.
+
+**4. The emptied town.** Beds made, bowls on the tables, nobody there. The names of the outer streets are written on the doors, in Makaria's hand. She sent them here to be safe. Nemesis is still inside.
+> **Mia:** They all brought blankets.
+
+*Battle: Nemesis alone.* The party leaves knowing something Makaria doesn't.
+
+**5. The canyon.** *Battle: Keres and Melinoe.*
+> **Isaac:** The people you sent south. When did you last hear from them?
+> **Keres:** They're busy. They're building.
+> **Melinoe:** Keres.
+> **Keres:** What?
+> **Melinoe:** I wrote to them eleven times.
+
+Keres lets the party cross.
+
+**6. The Cathedral.** The false sun, and Ash Jenna under it, taking what's left. *Battle: Lethe and Nemesis.* As planned.
+
+**7. The Mirror-Foundry.** Alecto is going to burn the outer line shut for good, so that nobody can ever open it again. Makaria stands in the way to buy her time.
+
+*Battle: Makaria and Alecto.*
+> **Makaria:** Hate me if you want. They're warm.
+> **Isaac:** No. They aren't.
+> **Makaria:** I sent them to a town in the south. I counted them.
+> **Garet:** We were there.
+> **Makaria:** Then you saw them.
+> *Nobody answers.*
+> **Makaria:** You saw them.
+> **Mia:** The beds were made.
+
+Alecto puts the stove's heart down on the floor. She doesn't pick up her sword again.
+
+**8. The fire comes back.** Jezera breaks Ash Jenna's machine, because she wants the fire for herself. The sun steadies. There's enough for both sides if both sides are a little cold. In the first room, the woman needs a blanket now. Her son's coat has thawed. He comes in to get it.
+
+**9. Vaelen.** She is exactly as kind as everyone said.
+> **Makaria:** You told me you'd take them in.
+> **Vaelen:** I told you I'd take care of them.
+
+Then Veyra's question, the offer to Isaac, and Maelis's card, as already approved.
+
+## What becomes of them
+
+None of them is forgiven, and they don't all do the same thing.
+
+- **Makaria** goes to the square and reads out every name. It takes all night. People listen, or they leave. She keeps reading.
+- **Keres** goes back and ties up every bridge she cut. She's waiting at one in the Obsidian Expanse, and she holds it while the miners cross.
+- **Melinoe** nails her book to the gauge. Now anyone can read it. Nobody talks to her.
+- **Alecto** carries the stove's heart back to the Infirmary by herself. Then she goes looking for Nemesis.
+
+## What stays with the player
+
+- The coat.
+- The made beds.
+- The first room, a little colder than you left it, with two people in it.
+
+## The fights
+
+| Where | Who |
+|---|---|
+| Cascade Grotto | Keres |
+| Duskwatch | Melinoe |
+| Canyon | Keres and Melinoe |
+| Mirror-Foundry | Makaria and Alecto |
+| By choice, after Namaris | Makaria alone, Alecto alone, much harder |

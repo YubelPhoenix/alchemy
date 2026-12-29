@@ -523,6 +523,8 @@ Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Li
 
 **Namaris.** *A people is freezing because somebody is taking their false sun.* Ash Jenna drains it, to call to her own world once more. Solon helps the party. The cathedral, then the Mirror-Foundry. Jezera breaks what Ash Jenna built, for herself. Then Vaelen, calm and kind: Veyra asks her about the king and hears the truth; Vaelen offers Isaac a place among the saved. Sarah is not here.
 
+**The four of Namaris** (the author, 29 December 2026, gave GPT's sheets and "full authority to change story for Namaris"): `docs/namaris-story.md`. It takes in what was approved above; Solon's part goes to Makaria.
+
 **Obsidian Expanse.** *The last climb, where Vaelen means to break the seal.* The Warning Galleries show what Nereth is. At the Broken Pillar: the trapped miners first, or Vaelen first; `???` watches which, and leaves with Heart. The Wraith returns. Maelis, then Vaelen. Then the side of the planet that has the sun.
 
 **A moment for each of the four.** Mia works beside Kegare in the infirmary, after all Kegare did with her face. Ivan reads what is left in the walls of the Galleries. Garet goes in after the miners when everyone says it is too late. Isaac answers Vaelen when her offer takes in everyone he loves, so that his no costs him something.
