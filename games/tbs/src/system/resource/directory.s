@@ -958,6 +958,18 @@ Resource_DirectoryTable:
 	resource Field_FabInfirmary_TilesB, Field_FabInfirmary_TilesB
 	resource Field_FabInfirmary_TilesC, Field_FabInfirmary_TilesC
 	resource Field_FabInfirmary_TilesD, Field_FabInfirmary_TilesD
+	resource Field_FabHighRoost, Field_FabHighRoost
+	resource Field_FabHighRoost_Palette, Field_FabHighRoost_Palette
+	resource Field_FabHighRoost_TilesA, Field_FabHighRoost_TilesA
+	resource Field_FabHighRoost_TilesB, Field_FabHighRoost_TilesB
+	resource Field_FabHighRoost_TilesC, Field_FabHighRoost_TilesC
+	resource Field_FabHighRoost_TilesD, Field_FabHighRoost_TilesD
+	resource Field_FabHighRoostHuts, Field_FabHighRoostHuts
+	resource Field_FabHighRoostHuts_Palette, Field_FabHighRoostHuts_Palette
+	resource Field_FabHighRoostHuts_TilesA, Field_FabHighRoostHuts_TilesA
+	resource Field_FabHighRoostHuts_TilesB, Field_FabHighRoostHuts_TilesB
+	resource Field_FabHighRoostHuts_TilesC, Field_FabHighRoostHuts_TilesC
+	resource Field_FabHighRoostHuts_TilesD, Field_FabHighRoostHuts_TilesD
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

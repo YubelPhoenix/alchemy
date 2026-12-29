@@ -149,6 +149,10 @@ void Reach_TalkToBoy(void);
 #define ACTOR_UNDER_LINNA (ACTOR_UNDER_HEART + 2) /* after the creature */
 #define ACTOR_UNDER_ACHLYS (ACTOR_UNDER_HEART + 3)
 #define ACTOR_UNDER_FALLEN (ACTOR_UNDER_HEART + 4)
+/* High-Roost: Aja and the man who sold his hut; he has a second row in it, with his daughter. The place lends the companions. */
+enum { ACTOR_ROOST_AJA = ACTOR_FIRST_PLACED, ACTOR_ROOST_MAN };
+void Roost_AjaAndTheMan(void);
+void Roost_TalkToAja(void);
 void Reach_LinnaAtTheDoor(void);
 #define ACTOR_QUAY_MELINOE (ACTOR_FIRST_PLACED + 3) /* after the three of the town */
 void Reach_Melinoe(void);

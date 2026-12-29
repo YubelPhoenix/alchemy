@@ -695,6 +695,8 @@ extern char SceneId_LowerQuaysDry;
 extern char SceneId_LowerRooms;
 extern char SceneId_UndertowCisterns;
 extern char SceneId_SealedInfirmary;
+extern char SceneId_HighRoost;
+extern char SceneId_HighRoostHuts;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;

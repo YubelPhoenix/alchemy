@@ -9,6 +9,7 @@
 	.set import.Inn_CheckIn, 1
 	.set import.Shop_Run, 1
 	.set import.PartyInventory_GiveItem, 1
+	.set import.Djinn_JoinParty, 1
 	.set import.Task_Add, 1
 	.set import.GameFlag_Clear, 1
 	.set import.Event_WaitFrames, 1

@@ -86,6 +86,10 @@ QUAY_FOLK = [('CASSIAN', s(164), s(166), (262, .5, .62), PITCH, 'OLD_MAN_1'), ('
              # the Lower Quays: Cassian's daughter, Mrs. Hale and the boy who can touch the ceiling
              ('TAMSIN', a(217), s(115), (262, .5, .8), TAR, 'WOMAN_1'), ('MRS_HALE', a(125), s(148), (12, .6, .8), KELP, 'WOMAN_1'), ('LOWER_BOY', a(106), s(107), KELP, ROPE, 'BOY_1')]
 
+# High-Roost: those who bought a dry place, and one who sold his.
+NINTH = 692
+ROOST_FOLK = [('ROOST_MAN', s(114), s(124), KELP, PITCH, 'MAN_1'), ('ROOST_GIRL', a(127), s(107), (28, .5, .8), KELP, 'GIRL_1'), ('ROOST_BUYER', a(128), s(162), (262, .5, .8), ROPE, 'WOMAN_1'), ('ROOST_BIRD_MAN', a(112), s(156), ROPE, SAIL, 'OLD_MAN_1'), ('ROOST_RING_WOMAN', a(116), s(148), PITCH, (8, .6, .8), 'WOMAN_1'), ('ROOST_WATCHER', s(156), s(144), TAR, TIDE, 'YOUNG_MAN_1'), ('ROOST_BOY', a(126), s(168), SAIL, KELP, 'BOY_1')]
+
 def frames(k): return np.asarray(picture(k))[:32*FRAMES].reshape(FRAMES, 32, 32)
 def top(f): return np.nonzero(f.any(1))[0][0]
 
@@ -116,7 +120,7 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH), *enumerate(ROOST_FOLK, NINTH)]:
         px = person(head, body, warm, cool, pal)
         if name == 'ELIN':                                            # fair hair: Cale said so
             for dark, fair in ((219, 11), (36, 11), (59, 94), (51, 59), (58, 66)): px = np.where(px == dark, fair, px).astype(np.uint8)

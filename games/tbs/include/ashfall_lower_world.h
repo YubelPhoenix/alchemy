@@ -45,7 +45,7 @@ enum LowerWorldPlace {
   LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_HARBOUR_MERCY,
   LOWER_BLEAKWATCH, LOWER_MIREHAVEN, LOWER_THRESHOLD,
   LOWER_DEEP_BERTH, LOWER_SHOAL_MARKET, LOWER_LOCKWORKS,
-  LOWER_LAST_QUAYS, LOWER_UNDERTOW, LOWER_INFIRMARY, LOWER_PLACE_COUNT
+  LOWER_LAST_QUAYS, LOWER_UNDERTOW, LOWER_INFIRMARY, LOWER_HIGH_ROOST, LOWER_PLACE_COUNT
 };
 /* Eight flags stand together; the four places after them have a second row, the rest a third. */
 #define LOWER_WORLD_FOUND_FLAG(place) ((place) < 8 ? FLAG_LOWER_WORLD_FOUND_FIRST + (place) : \
@@ -68,6 +68,9 @@ enum LowerWorldPlace {
 /* The Sealed Infirmary, on the shore where nobody has to pass it. */
 #define INFIRMARY_X 10560
 #define INFIRMARY_Z 1268
+/* High-Roost, under the mountains east of the bridges. */
+#define HIGH_ROOST_X 10716
+#define HIGH_ROOST_Z 1352
 /* Saves already hold 207 for the recovery entrance, so it stays there and the
  * places after the first seven come back one number later. */
 #define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + 7)

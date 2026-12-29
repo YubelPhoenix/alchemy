@@ -4116,3 +4116,7 @@
 /// Two of the four of Namaris, met before it: Melinoe at the Last Quays, Alecto at the Shoal-Market.
 #define FLAG_MELINOE_MET 0xd1b
 #define FLAG_ALECTO_MET 0xd1c
+/// High-Roost: Aja and the man who sold his hut have been met; Isaac has bought it back; what was in the jar has been taken.
+#define FLAG_ROOST_MET 0xd1d
+#define FLAG_ROOST_PAID 0xd1e
+#define FLAG_ROOST_JAR 0xd1f

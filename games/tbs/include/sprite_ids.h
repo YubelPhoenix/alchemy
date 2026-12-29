@@ -1068,6 +1068,15 @@ enum {
   SPRITE_NERETH_INFIRMARY = 0x2b1,
   SPRITE_LINNA = 0x2b2, ///< the young guard at the Undertow's door (sprites/linna.py), and on the ground
   SPRITE_LINNA_FALLEN = 0x2b3,
+  /* High-Roost (map_factory/nereth_people.py), and its picture on the map */
+  SPRITE_NERETH_ROOST_MAN = 0x2b4,
+  SPRITE_NERETH_ROOST_GIRL = 0x2b5,
+  SPRITE_NERETH_ROOST_BUYER = 0x2b6,
+  SPRITE_NERETH_ROOST_BIRD_MAN = 0x2b7,
+  SPRITE_NERETH_ROOST_RING_WOMAN = 0x2b8,
+  SPRITE_NERETH_ROOST_WATCHER = 0x2b9,
+  SPRITE_NERETH_ROOST_BOY = 0x2ba,
+  SPRITE_NERETH_HIGH_ROOST = 0x2bb,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

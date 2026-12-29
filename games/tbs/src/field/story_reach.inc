@@ -83,6 +83,74 @@ void Reach_TalkToBoy(void) {
 }
 #undef B
 
+/* High-Roost, the highest dry ground in the Reach, where Aja sells places for food (lines approved 24 December 2026; the buying back, 29 December). The hut
+ * can be bought back until the drains are open; after that nobody wants one, and he has it again. */
+#define A ACTOR_ROOST_AJA
+#define O ACTOR_ROOST_MAN
+#define ROOST_PRICE 1000
+static void Roost_Offer(void) {
+  if (!Story_Ask(A, MsgRoostAjaPrice)) {
+    Story_Speak(A, MsgRoostAjaMine, 0);
+    return;
+  }
+  if (gSaveBlock.coins < ROOST_PRICE) {
+    Story_Speak(A, MsgRoostAjaShort, 0);
+    return;
+  }
+  Party_AdjustCoinsFar(-ROOST_PRICE);
+  GameFlag_SetFar(FLAG_ROOST_PAID);
+  Actor_SetAngleTowardFar(O, I, 0);
+  Actor_SetAngleTowardFar(I, O, 20);
+  Story_Speak(O, MsgRoostCantPay, 0);
+  Story_Speak(I, MsgRoostIsaacKnow, 0);
+  Story_Speak(A, MsgRoostAjaHis, 0);
+  Story_Walk(O, 376, 184);
+  Story_Walk(O, 376, 216);
+  Story_Walk(O, 376, 264);
+  Story_Place(O, -64, -64); /* home, to tell his girl */
+}
+void Roost_AjaAndTheMan(void) {
+  static const s16 atTheStairs[3][2] = {{340, 188}, {332, 160}, {356, 208}}; /* Garet, Ivan, Mia */
+  Event_StartFar();
+  Story_Walk(I, 368, 180);
+  Lamp_Friends(atTheStairs, A);
+  Actor_SetAngleTowardFar(I, A, 0);
+  Actor_SetAngleTowardFar(A, O, 20);
+  Story_Speak(A, MsgRoostCount, 0);
+  Story_Speak(O, MsgRoostDid, 0);
+  Story_Speak(G, MsgRoostGaretWhat, 0);
+  Actor_SetAngleTowardFar(A, G, 20);
+  Story_Speak(A, MsgRoostAjaGave, 0);
+  Story_Speak(G, MsgRoostGaretHungry, 0);
+  Story_Speak(A, MsgRoostAjaYes, 0);
+  Event_WaitFramesFar(30);
+  Actor_SetAngleTowardFar(I, O, 40);
+  Actor_SetAngleTowardFar(I, A, 10);
+  Story_Speak(I, MsgRoostIsaacBack, 0);
+  Actor_SetAngleTowardFar(A, I, 20);
+  Roost_Offer();
+  if (!GameFlag_GetFar(FLAG_ROOST_PAID)) {
+    Event_WaitFramesFar(20);
+    Story_Speak(M, MsgRoostMiaWhere, 0);
+    Story_Speak(A, MsgRoostAjaDown, 0);
+  }
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_ROOST_MET);
+  Event_EndFar();
+}
+void Roost_TalkToAja(void) {
+  Event_StartFar();
+  Actor_SetAngleTowardFar(A, I, 6);
+  if (GameFlag_GetFar(FLAG_REACH_DRAINED)) {
+    Story_Speak(A, MsgRoostAjaDry, 0);
+    Story_Speak(G, MsgRoostGaretGood, 0);
+  } else if (GameFlag_GetFar(FLAG_ROOST_PAID)) Story_Speak(A, MsgRoostAjaNext, 0);
+  else Roost_Offer();
+  Event_EndFar();
+}
+#undef A
+#undef O
+
 /* Melinoe of Namaris on the Last Quays' hill, with the book she writes the true numbers in. She is not named (docs/namaris-story.md). */
 #define N ACTOR_QUAY_MELINOE
 #define Q ACTOR_FIRST_PLACED /* the man at the top of the stairs */
