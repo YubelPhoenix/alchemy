@@ -4093,8 +4093,14 @@
 #define FLAG_BERTH_VEYRA_MET 0xd09
 /// The Wraith at the stone in Mournhollow, after the Rift: Ivan has spoken to her.
 #define FLAG_MOURN_WRAITH_MET 0xd0a
-/// The Drowned Reach: Cassian has said how he chose; the drains are open and the water is gone (nothing sets it yet).
+/// The Drowned Reach: Cassian has said how he chose; the drains are open and the water is gone (scene/undertow.inc).
 #define FLAG_REACH_CASSIAN_TOLD 0xd0b
 #define FLAG_REACH_DRAINED 0xd0c
 #define FLAG_REACH_TAMSIN_MET 0xd0d
 #define FLAG_REACH_BOY_LEFT 0xd0e ///< he ran out of Mrs. Hale's
+/// The Undertow Cisterns: Heart has shut what Isaac opened; in the fight in the drain; the two chests. Then the town below, seen dry.
+#define FLAG_UNDER_SHUT 0xd0f
+#define FLAG_UNDER_PENDING 0xd10
+#define FLAG_UNDER_JACKET 0xd11
+#define FLAG_UNDER_CRYSTAL 0xd12
+#define FLAG_REACH_TOWN_DRY_SEEN 0xd13

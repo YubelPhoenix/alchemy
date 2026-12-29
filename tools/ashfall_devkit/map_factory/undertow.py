@@ -154,7 +154,7 @@ def write():
     for i in range(8): im[(Z + 1 + i // 4) * 16:(Z + 2 + i // 4) * 16, (X + i % 4) * 16:(X + i % 4 + 1) * 16] = wet(i % 4, i // 4)
     ev[:, P.W:] = 255; ev[Z + 1:Z + 3, X:X + 4] = 0; ev[Z, X:X + 4] = 0
     im[(im[..., :3] == 0).all(-1)] = 0; water = {(int(x), int(z)): (current(way[x, z][0]), 0) if (x, z) in way else (still(), 1) for z, x in np.argwhere(g == DEEP)}
-    water.update({(X + i, Z): (current(d), 0) for i, d in enumerate(WAYS)})
+    water.update({(X + i, Z): (current(d), 0) for i, d in enumerate(WAYS)}); water[X + 4, Z] = (still(), 1)
     for x, z in water: im[z * 16:z * 16 + 16, x * 16:x * 16 + 16] = 0
     c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(im, np.zeros_like(im), rows=11)
     for (x, z), (a, row) in water.items():

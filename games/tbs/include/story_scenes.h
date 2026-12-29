@@ -144,4 +144,13 @@ void Reach_TalkToCassian(void);
 #define ACTOR_LOWER_BOY ACTOR_FIRST_PLACED /* in the houses */
 void Reach_TalkToTamsin(void);
 void Reach_TalkToBoy(void);
+/* The Undertow Cisterns, at the great wheel: the room draws the water between the parts. */
+#define ACTOR_UNDER_HEART (ACTOR_FIRST_PLACED + 18) /* after the still spots */
+void Reach_DrainFound(void);
+void Reach_DrainShuts(void);
+void Reach_DrainChoice(void);
+void Reach_DrainAgain(void);
+#define ACTOR_DRY_CASSIAN (ACTOR_FIRST_PLACED + 1) /* on the dry street, beside Tamsin */
+void Reach_TownDries(void);
+void Reach_TalkToDryBoy(void);
 #endif

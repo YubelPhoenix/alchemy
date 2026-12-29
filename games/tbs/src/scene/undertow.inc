@@ -8,8 +8,10 @@ enum { UNDER_WEST, UNDER_EAST, UNDER_NORTH, UNDER_SOUTH };
 #define UNDER_STREAMS 7
 #define UNDER_FROZEN(spot) (FLAG_SCENE_TEMP_FIRST + (spot))
 #define UNDER_TURNED(wheel) (FLAG_SCENE_TEMP_FIRST + UNDER_SPOTS + (wheel))
-enum { UNDER_FIRST_SPOT = ACTOR_FIRST_PLACED };
-enum { UNDER_SWEPT = 90 };
+enum { UNDER_FIRST_SPOT = ACTOR_FIRST_PLACED, UNDER_HEART = UNDER_FIRST_SPOT + UNDER_SPOTS, UNDER_CREATURE };
+enum { UNDER_SWEPT = 90, UNDER_CREATURE_BEATEN };
+#define UNDER_FROM_FIGHT 2
+#define UNDER_LEAVES 70
 #define UNDER_CENTRE(n) PIXELS((n) * 16 + 8)
 #define UNDER_SPEED PIXELS(3)
 #define UNDER_SOLID 255
@@ -121,10 +123,130 @@ static void Under_Turn(s32 wheel) {
 }
 static void Under_TurnFirst(void) { Under_Turn(0); }
 static void Under_TurnSecond(void) { Under_Turn(1); }
+/* ---- The great drain. Its water goes down a row at a time, from the wall toward us, and comes back the other way. */
+static const struct UnderStream sUnderPit[] = {{10, 51, 24, 54, 0, 0}, {10, 54, 14, 62, 0, 0}, {14, 57, 46, 62, 0, 0}, {38, 51, 41, 57, 0, 0}};
+#define UNDER_PIT_TOP 51
+#define UNDER_PIT_FOOT 62
+static void Under_DrawRow(s32 z, s32 dry) {
+  s32 i, x;
+  for (i = 0; i < 4; i++)
+    if (z >= sUnderPit[i].top && z < sUnderPit[i].bottom)
+      for (x = sUnderPit[i].left; x < sUnderPit[i].right; x++) MapGrid_CopyMetatileCellsRect(UNDER_SPARE_X + (dry ? x & 3 : 4), dry ? 1 + (z & 1) : 0, 1, 1, x, z);
+}
+static void Under_PitFalls(void) {
+  s32 z;
+  Sound_PlaySong(SE_WATER_DRAIN);
+  MapGrid_SetShake(PIXELS(1), 0, Q16_ONE);
+  for (z = UNDER_PIT_TOP; z < UNDER_PIT_FOOT; z++) {
+    Under_DrawRow(z, 1);
+    Event_WaitFrames(9);
+  }
+  MapGrid_SetShake(0, 0, 0);
+}
+static void Under_PitRises(void) {
+  s32 z;
+  Sound_PlaySong(SE_WATER_LEVEL);
+  for (z = UNDER_PIT_FOOT - 1; z >= UNDER_PIT_TOP; z--) {
+    Under_DrawRow(z, 0);
+    Event_WaitFrames(5);
+  }
+}
+/* Once the drains are open there is no water anywhere, and all of the floor under it can be walked on. */
+static void Under_DryAll(void) {
+  static const struct UnderStream sDeeps[] = {{9, 37, 37, 47, 0, 0}};
+  s32 i, x, z;
+  for (i = 0; i < UNDER_STREAMS + 1; i++) {
+    const struct UnderStream *area = i < UNDER_STREAMS ? &sUnderStreams[i] : sDeeps;
+    for (z = area->top; z < area->bottom; z++)
+      for (x = area->left; x < area->right; x++) {
+        s32 is = MapGrid_GetMetatileBehaviorAt(0, UNDER_CENTRE(x), UNDER_CENTRE(z));
+        if (i < UNDER_STREAMS ? is != 0 : is != UNDER_SOLID || (x == 25 && z == 42)) continue;
+        MapGrid_CopyMetatileCellsRect(UNDER_SPARE_X + (x & 3), 1 + (z & 1), 1, 1, x, z);
+        Under_CopySolid(UNDER_SPARE_X, x, z);
+      }
+  }
+  for (z = UNDER_PIT_TOP; z < UNDER_PIT_FOOT; z++) Under_DrawRow(z, 1);
+  for (i = 0; i < UNDER_SPOTS; i++) Actor_SetPosition(UNDER_FIRST_SPOT + i, PIXELS(-64), PIXELS(-64));
+}
+static void Under_Surface(void) {
+  struct Actor *it = Actor_GetById(UNDER_CREATURE);
+  s32 up;
+  Sound_PlaySong(SE_SPLASH);
+  MapGrid_SetShake(PIXELS(2), 0, Q16_ONE);
+  Actor_SetPosition(UNDER_CREATURE, UNDER_CENTRE(21), UNDER_CENTRE(58));
+  Actor_ConfigureSpriteColor(UNDER_CREATURE, SPRITE_COLOR_WHITE);
+  for (up = -24; up <= 0; up += 2) {
+    it->y.fixed = PIXELS(up);
+    Event_WaitFrames(2);
+  }
+  Actor_ConfigureSpriteColor(UNDER_CREATURE, SPRITE_COLOR_NORMAL);
+  MapGrid_SetShake(0, 0, 0);
+}
+static void Under_MainWheel(void) {
+  s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
+  if (GameFlag_Get(FLAG_REACH_DRAINED)) return;
+  Event_Start();
+  FieldCamera_MoveWithinMapBounds(UNDER_CENTRE(29), -1, UNDER_CENTRE(54), 1);
+  if (!GameFlag_Get(FLAG_UNDER_SHUT)) {
+    STORY_CALL(Reach_DrainFound, (void))() STORY_CALL_END;
+    Sound_PlaySong(SE_STONE_GRIND);
+    Event_WaitFrames(40);
+    Under_PitFalls();
+    Event_WaitFrames(40);
+    FieldCamera_MoveWithinMapBounds(PIXELS(612), -1, UNDER_CENTRE(53), 1);
+    STORY_CALL(Reach_DrainShuts, (void))() STORY_CALL_END;
+    Sound_PlaySong(SE_STONE_GRIND);
+    Event_WaitFrames(30);
+    Under_PitRises();
+    STORY_CALL(Reach_DrainChoice, (void))() STORY_CALL_END;
+    GameFlag_Set(FLAG_UNDER_SHUT);
+  }
+  FieldCamera_MoveWithinMapBounds(UNDER_CENTRE(24), -1, UNDER_CENTRE(56), 1);
+  STORY_CALL(Reach_DrainAgain, (void))() STORY_CALL_END;
+  Sound_PlaySong(SE_STONE_GRIND);
+  Event_WaitFrames(60);
+  Under_Surface();
+  Actor_FaceActor(ACTOR_PARTY_LEADER, UNDER_CREATURE, 20);
+  Sound_PlaySong(SE_VOICE_ANIMAL_3);
+  Event_WaitFrames(50);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
+  if (gFieldWork->encounter) {
+    gFieldWork->encounter = FORMATION_UNDERTOW; /* a room's own fight: the table only opens the way */
+    gSaveBlock.special = (u16)(s32)&ResourceId_NerethDrillBackdrop;
+    gSaveBlock.battleMusic = MUS_NERETH_BOSS;
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_UNDER_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_UndertowCisterns, UNDER_FROM_FIGHT);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
+  Event_End();
+}
+/* It is dead; the drain runs, and it runs out under the Lower Quays, which is where they come up. */
+static void Under_DrainsRun(void) {
+  Event_Start();
+  GameFlag_Clear(FLAG_UNDER_PENDING);
+  GameFlag_Set(FLAG_REACH_DRAINED);
+  Event_WaitFrames(40);
+  Sound_PlaySong(SE_STONE_GRIND);
+  Event_WaitFrames(30);
+  Under_PitFalls();
+  Under_DryAll();
+  Event_WaitFrames(70);
+  Event_End();
+  gFieldWork->stepTrigger = UNDER_LEAVES;
+}
 static void Under_Task(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
   s32 x, z, way;
   if (leader == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  if (GameFlag_Get(FLAG_UNDER_PENDING)) {
+    gFieldWork->raisedTrigger = UNDER_CREATURE_BEATEN;
+    return;
+  }
   x = leader->x.fixed >> 20;
   z = leader->z.fixed >> 20;
   way = Under_Way(x, z);
@@ -143,20 +265,30 @@ static void Under_Initialize(void) {
   }
   Under_DrawStreams(0);
   Under_DrawStreams(1);
+  if (gSaveBlock.entrance != UNDER_FROM_FIGHT || gSaveBlock.sequenceResult != 1) GameFlag_Clear(FLAG_UNDER_PENDING); /* the result counts the beaten */
+  if (GameFlag_Get(FLAG_REACH_DRAINED)) Under_DryAll();
+  Actor_GetById(UNDER_CREATURE)->collisionFlags &= ~ACTOR_SOLID;
+  Actor_GetById(UNDER_CREATURE)->motionFlags = 0;
+  GameFlag_Clear(FLAG_NO_ENCOUNTERS_IN_AREA);
   Task_Add(Under_Task, TASK_PASS_FRAME - 10);
 }
 
 static const struct SceneEntrance sUnderEntrances[] = {
-    {1, CONDITION_ALWAYS, 120, 0, 88, FACING_SOUTH, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0}, {SCENE_TABLE_END},
+    {1, CONDITION_ALWAYS, 120, 0, 88, FACING_SOUTH, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0},
+    {UNDER_FROM_FIGHT, CONDITION_ALWAYS, 424, 0, 904, FACING_SOUTH, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0}, {SCENE_TABLE_END},
 };
-static const u32 sUnderExits[] = {SCENE_EXITS(UndertowCisterns), SCENE_EXIT(1, LastQuays, 1), SCENE_EXITS_END};
+static const u32 sUnderExits[] = {SCENE_EXITS(UndertowCisterns), SCENE_EXIT(1, LastQuays, 1), SCENE_EXIT(2, LowerQuaysDry, 7), SCENE_EXITS_END};
 #define SPOT(at, down) {SPRITE_PUDDLE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS((at) * 16 + 8), 0, PIXELS((down) * 16 + 10), FACING_SOUTH, TALK_FACING_KEEP, 0}
-static const struct ActorTemplate sUnderActors[] = {UNDER_SPOT_ACTORS, {SCENE_TABLE_END}};
+static const struct ActorTemplate sUnderActors[] = {
+    UNDER_SPOT_ACTORS, KEEPS_FACING(SPRITE_HEART, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_UNDERTOW, -64, -64, FACING_SOUTH),
+    KEEPS_FACING(ACTOR_GARET, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_IVAN, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_MIA, 0, 0, FACING_NORTH), {SCENE_TABLE_END}};
 #define FREEZES(n) {PSYNERGY_ON_ACTOR(ABILITY_FROST), UNDER_FIRST_SPOT + n, UNDER_FROZEN(n), EVENT(Under_Freeze##n)}
 #define UNDER_WHEEL(n, event) {EXAMINE_TRIGGER(EXAMINE_SILENT), n, CONDITION_ALWAYS, EVENT(event)}
 static const struct Trigger sUnderTriggers[] = {
     OUT(1), {TRIGGER_RAISED, UNDER_SWEPT, CONDITION_ALWAYS, EVENT(Under_Ride)},
-    UNDER_WHEEL(40, Under_TurnFirst), UNDER_WHEEL(41, Under_TurnSecond), UNDER_WHEEL(42, Under_TurnSecond),
+    UNDER_WHEEL(40, Under_TurnFirst), UNDER_WHEEL(41, Under_TurnSecond), UNDER_WHEEL(42, Under_TurnSecond), UNDER_WHEEL(43, Under_MainWheel),
+    {TRIGGER_RAISED, UNDER_CREATURE_BEATEN, CONDITION_ALWAYS, EVENT(Under_DrainsRun)}, {TRIGGER_EXIT, UNDER_LEAVES, CONDITION_ALWAYS, 2},
+    {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_UNDER_CRYSTAL, FIND_ITEM(ITEM_PSY_CRYSTAL)}, {EXAMINE_TRIGGER(EXAMINE_CHEST), 101, FLAG_UNDER_JACKET, FIND_ITEM(ITEM_WATER_JACKET)},
     FREEZES(0), FREEZES(1), FREEZES(2), FREEZES(3), FREEZES(4), FREEZES(5), FREEZES(6), FREEZES(7), FREEZES(8), FREEZES(9), FREEZES(10), FREEZES(11), FREEZES(12),
     FREEZES(13), FREEZES(14), FREEZES(15), FREEZES(16), FREEZES(17), {TRIGGERS_END},
 };

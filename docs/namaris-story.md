@@ -17,6 +17,16 @@ Makaria still counts them every night. She thinks they're alive.
 - **Melinoe** reads the heat out loud in the square and says it's getting warmer. It isn't. She writes the true numbers in a book and hides it.
 - **Alecto** took the heat out of a sickroom with her own hands. She keeps picking fights because she wants to lose one.
 
+## Met earlier (the author, 29 December 2026: "we can use the alot earlier need be"; this spread proposed to him the same morning, the two new scenes' lines still to be shown)
+
+So that Namaris has nobody left to introduce: **Alecto** at the Shoal-Market in Zealandia, buying lamp oil and fighting whoever asks why; **Melinoe** on the Last Quays' hill, reading a gauge and saying it gets better; **Keres** at the Cascade Grotto, as below; **Makaria** only by name (the letter in Reedhaven, the order in the Infirmary) until Namaris. In Namaris Makaria and Keres carry the story; Melinoe and Alecto have one strong scene each; never two new faces in one scene.
+
+## Somebody to hate, early (the author, 29 December 2026: the games never "truly have evil characters", Alex "was super late game in TLA"; proposed to him, his answer awaited)
+
+The four are people who did wrong for a reason. The evil is Vaelen and her guard, shown early and not explained away: **Nemesis** seen taking the family from the Shoal-Market, not only heard of; **Lethe**, found out as Tess, enjoys it; **Achlys** kills her own for doubting; **Vaelen**'s kind voice is known and dreaded by the middle of Nereth (her name and face still wait for Namaris), and there is no secret good reason at the end. Lines shown before they are built.
+
+**Somebody plainly evil, and early** (the author, 29 December 2026: "one of big issue of the games is they didnt truly have evil characters. Sure Alex was revealed as the main antagonist but that was super late game in TLA"). The four are not evil. Proposed to him: Achlys, with no sad story behind her, in every land from Zealandia on, always ahead, somebody we have met paying for it each time; she wins once in front of the player. Nemesis takes and hardly speaks; Vaelen stays unseen and unnamed until Namaris. Her early scenes' lines, and who pays in the Reach, are shown to him first.
+
 ## Before Namaris
 
 These fill places in the Drowned Reach that had little in them.

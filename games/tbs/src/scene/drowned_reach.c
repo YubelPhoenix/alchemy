@@ -26,6 +26,8 @@
 #include "script_operands.h"
 #include "io_reg.h"
 #include "item_ids.h"
+#include "resource_ids.h"
+#include "heart_campaign.h"
 
 #define IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
 #define OUT(n) {TRIGGER_EXIT, n, CONDITION_ALWAYS, n}
@@ -106,7 +108,7 @@ static const struct SceneEntrance sLowerEntrances[] = {
     IN(1, 320, 40, FACING_SOUTH), IN(2, 408, 136, FACING_SOUTH), IN(3, 216, 264, FACING_SOUTH), IN(4, 472, 392, FACING_SOUTH), {SCENE_TABLE_END},
 };
 static const struct SceneEntrance sLowerEntrancesDry[] = {
-    IN(1, 320, 40, FACING_SOUTH), IN(2, 408, 168, FACING_SOUTH), IN(3, 216, 296, FACING_SOUTH), IN(4, 472, 424, FACING_SOUTH), IN(5, 440, 280, FACING_SOUTH), IN(6, 488, 568, FACING_SOUTH),
+    IN(1, 320, 40, FACING_SOUTH), IN(2, 408, 168, FACING_SOUTH), IN(3, 216, 296, FACING_SOUTH), IN(4, 472, 424, FACING_SOUTH), IN(5, 440, 280, FACING_SOUTH), IN(6, 488, 568, FACING_SOUTH), IN(7, 356, 216, FACING_NORTH),
     {SCENE_TABLE_END},
 };
 static const u32 sLowerExits[] = {
@@ -117,11 +119,20 @@ static const u32 sLowerExitsDry[] = {
     SCENE_EXIT(6, LowerRooms, 6), SCENE_EXITS_END,
 };
 static const struct ActorTemplate sLowerActors[] = {PERSON(SPRITE_NERETH_TAMSIN, 392, 136, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END}};
-static const struct ActorTemplate sLowerActorsDry[] = {{SCENE_TABLE_END}};
+/* Tamsin and Cassian, and then, when they have talked, the two of them on their way to Mrs. Hale's. */
+static const struct ActorTemplate sLowerActorsDry[] = {PERSON(SPRITE_NERETH_TAMSIN, 408, 168, FACING_SOUTH), PERSON(SPRITE_NERETH_CASSIAN, 376, 168, FACING_EAST), FRIENDS, {SCENE_TABLE_END}};
+enum { DRY_TOWN = 90 };
+static void Dry_Town(void) { STORY_CALL(Reach_TownDries, (void))() STORY_CALL_END; }
+static void Dry_Boy(void) { STORY_CALL(Reach_TalkToDryBoy, (void))() STORY_CALL_END; }
+static void Dry_Task(void) {
+  if (GameFlag_Get(FLAG_REACH_TOWN_DRY_SEEN) || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  gFieldWork->raisedTrigger = DRY_TOWN;
+}
 static void Lower_Tamsin(void) { STORY_CALL(Reach_TalkToTamsin, (void))() STORY_CALL_END; }
 static void Lower_Boy(void) { STORY_CALL(Reach_TalkToBoy, (void))() STORY_CALL_END; }
 static const struct Trigger sLowerTriggers[] = {TALK(ACTOR_LOWER_TAMSIN, CONDITION_ALWAYS, EVENT(Lower_Tamsin)), OUT(1), OUT(2), OUT(3), OUT(4), {TRIGGERS_END}};
-static const struct Trigger sLowerTriggersDry[] = {OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
+static const struct Trigger sLowerTriggersDry[] = {{TRIGGER_RAISED, DRY_TOWN, CONDITION_ALWAYS, EVENT(Dry_Town)}, TALK(ACTOR_LOWER_TAMSIN, CONDITION_ALWAYS, MSGNO(MsgDryTamsinBed)),
+    TALK(ACTOR_DRY_CASSIAN, CONDITION_ALWAYS, MSGNO(MsgDryCassianDrains)), OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
 
 static const struct SceneEntrance sLowerRoomEntrances[] = {
     IN(2, 88, 168, FACING_NORTH), IN(3, 456, 120, FACING_NORTH), IN(4, 808, 168, FACING_NORTH), IN(5, 152, 488, FACING_NORTH), IN(6, 520, 568, FACING_NORTH), {SCENE_TABLE_END},
@@ -140,12 +151,31 @@ static const struct Trigger sLowerRoomTriggers[] = {
 
 #include "undertow.inc"
 
+/* The same houses with the water gone: Mrs. Hale has been carried up the hill, the boy has come back, and somebody keeps the shop. */
+enum { DRY_SELLER = ACTOR_LOWER_BOY + 1, STOCK_LOWER_QUAYS = 46 };
+static const struct ActorTemplate sDryRoomActors[] = {
+    PERSON(SPRITE_NERETH_LOWER_BOY, 456, 72, FACING_SOUTH), PERSON(SPRITE_NERETH_QUAY_SELLER, 56, 440, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END},
+};
+static void Dry_Shop(void) {
+  Event_Start();
+  Actor_FaceActor(DRY_SELLER, ACTOR_PARTY_LEADER, 4);
+  Say(DRY_SELLER, MsgDrySeller);
+  Shop_Run(STOCK_LOWER_QUAYS, DRY_SELLER); /* a quarter off: shop/buy.c */
+  Event_End();
+}
+static const struct Trigger sDryRoomTriggers[] = {
+    TALK(ACTOR_LOWER_BOY, CONDITION_ALWAYS, EVENT(Dry_Boy)), TALK(DRY_SELLER, CONDITION_ALWAYS, EVENT(Dry_Shop)), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
+
 s32 DrownedReach_Initialize(void) {
   if (SCENE_IS(UndertowCisterns)) {
     Under_Initialize();
     return 0;
   }
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  if (SCENE_IS(LowerQuaysDry)) {
+    if (!GameFlag_Get(FLAG_REACH_TOWN_DRY_SEEN)) Actor_SetPosition(ACTOR_DRY_CASSIAN, PIXELS(336), PIXELS(56)); /* he is still on his way down */
+    Task_Add(Dry_Task, TASK_PASS_FRAME - 10);
+  }
   return 0;
 }
 #define UNDER_HERE SCENE_IS(UndertowCisterns)
@@ -155,6 +185,6 @@ s32 DrownedReach_Initialize(void) {
    SCENE_IS(LowerRooms) ? (GameFlag_Get(FLAG_REACH_DRAINED) ? roomsDry : rooms) : GameFlag_Get(FLAG_REACH_DRAINED) ? quaysDry : quays)
 const struct SceneEntrance *Scene_GetEntrances(void) { return UNDER_HERE ? sUnderEntrances : HERE(sQuayEntrances, sQuayEntrances, sHouseEntrances, sLowerEntrances, sLowerEntrancesDry, sLowerRoomEntrances, sLowerRoomEntrances); }
 const u32 *Scene_GetExits(void) { return UNDER_HERE ? sUnderExits : HERE(sQuayExits, sQuayExitsDry, sHouseExits, sLowerExits, sLowerExitsDry, sLowerRoomExits, sLowerRoomExitsDry); }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return UNDER_HERE ? sUnderActors : HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sLowerRoomActors); }
-const struct Trigger *Scene_GetTriggers(void) { return UNDER_HERE ? sUnderTriggers : HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sLowerRoomTriggers); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return UNDER_HERE ? sUnderActors : HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sDryRoomActors); }
+const struct Trigger *Scene_GetTriggers(void) { return UNDER_HERE ? sUnderTriggers : HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sDryRoomTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

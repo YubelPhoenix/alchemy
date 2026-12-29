@@ -9,6 +9,7 @@ The author stopped all building until the audit is finished.
    - The text boxes flagged at the Waystation (talk 12), Port Veylan (talk 10) and Alderwatch (talk 8): only from some sides.
    - `watch/checkall.py` once, with `watchall.py` and `offmap.py` added to it.
 2. **Then** the Undertow Cisterns, the rest of the Drowned Reach, Namaris and the Obsidian Expanse, balance (the Wraith's battle in the Rift looked too hard), and a full playthrough.
+   - Right after the Cisterns: **Jezera at Nythera is too strong for an early party** (the author, 29 December 2026). Measure her at the level players really arrive with, bring her down, keep all her moves, tell him the numbers before and after.
 
 Tools: `ASHFALL_MGBA_HOST` must be built from today's `runner/headless/mgba_host.c` (it has a `light` command).
 

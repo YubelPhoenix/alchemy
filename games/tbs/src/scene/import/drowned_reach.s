@@ -19,4 +19,6 @@
 	.set import.MapGrid_CopyCellAttributeRect, 1
 	.set import.MapGrid_SetScreenShake, 1
 	.set import.MapGrid_GetMetatileBehaviorAt, 1
+	.set import.FieldCamera_MoveWithinMapBounds, 1
+	.set import.Actor_ConfigureSpriteColor, 1
 	.include "games/tbs/src/system/overlay.inc"

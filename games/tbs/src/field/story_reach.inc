@@ -82,3 +82,98 @@ void Reach_TalkToBoy(void) {
   Event_EndFar();
 }
 #undef B
+
+/* The Undertow Cisterns, at the great wheel (the lines approved 24 December 2026). The room starts and ends the event. */
+#define H ACTOR_UNDER_HEART
+static const s16 sAtTheWheel[3][2] = {{376, 904}, {472, 892}, {456, 908}}; /* Garet, Ivan, Mia */
+void Reach_DrainFound(void) {
+  Story_Walk(I, 424, 904);
+  Lamp_Friends(sAtTheWheel, I);
+  Actor_ArmCallbackFar(V, FACING_NORTHWEST, 40); /* the three mouths, and the bars across them */
+  Story_Speak(V, MsgUnderIvanLocked, 0);
+  Actor_ArmCallbackFar(I, FACING_NORTHWEST, 50);
+  Story_Speak(I, MsgUnderIsaacLeft, 0);
+  Actor_ArmCallbackFar(I, FACING_NORTH, 20);
+}
+/* She has come in on the ledge across the water, where nobody can reach her, and there is a wheel there too. */
+void Reach_DrainShuts(void) {
+  static const s16 atTheEdge[3][2] = {{536, 856}, {560, 832}, {556, 872}}; /* so that all of them are seen, with her across from them */
+  s32 i;
+  Story_Place(H, 696, 824);
+  Story_Walk(H, 672, 840);
+  Story_Walk(H, 672, 860);
+  Actor_ResetAndSetPositionInMode2Far(I, 584, 852);
+  for (i = 0; i < 3; i++) Actor_ResetAndSetPositionInMode2Far(G + i, atTheEdge[i][0], atTheEdge[i][1]);
+  Actor_WaitForMoveByIdFar(I);
+  for (i = 0; i < 3; i++) Actor_WaitForMoveByIdFar(G + i);
+  Actor_SetAngleTowardFar(I, H, 0);
+  for (i = 0; i < 3; i++) Actor_SetAngleTowardFar(G + i, H, 0);
+  Actor_ArmCallbackFar(H, FACING_NORTHEAST, 30);
+}
+void Reach_DrainChoice(void) {
+  Actor_SetAngleTowardFar(H, I, 20);
+  Story_Speak(H, MsgUnderHeartSlow, 0);
+  Event_WaitFramesFar(20);
+  Story_Speak(M, MsgUnderMiaPeople, 0);
+  Event_WaitFramesFar(40);
+  Story_Speak(H, MsgUnderHeartKnow, 0);
+  Event_WaitFramesFar(30);
+  Story_Walk(H, 672, 840);
+  Story_Walk(H, 696, 820);
+  Story_Place(H, 0, 0);
+  Event_WaitFramesFar(60);
+  Actor_SetAngleTowardFar(I, M, 20);
+  Story_Speak(I, MsgUnderIsaacGo, 0);
+}
+/* Back at the wheel, the four of them where they stood. */
+void Reach_DrainAgain(void) {
+  s32 i;
+  Actor_ResetAndSetPositionInMode2Far(I, 424, 904);
+  if (Actor_GetByIdFar(G)->x.part.pixel > 0)
+    for (i = 0; i < 3; i++) Actor_ResetAndSetPositionInMode2Far(G + i, sAtTheWheel[i][0], sAtTheWheel[i][1]);
+  Actor_WaitForMoveByIdFar(I);
+  if (Actor_GetByIdFar(G)->x.part.pixel > 0)
+    for (i = 0; i < 3; i++) Actor_WaitForMoveByIdFar(G + i);
+  Actor_ArmCallbackFar(I, FACING_NORTH, 20);
+}
+#undef H
+
+/* The Lower Quays, the water gone: Tamsin comes out by the door at the foot of her house, and her father has come down the hill. */
+#define T ACTOR_LOWER_TAMSIN
+#define C ACTOR_DRY_CASSIAN
+static const s16 sOnTheStreet[3][2] = {{388, 214}, {336, 204}, {368, 236}}; /* Garet, Ivan, Mia */
+void Reach_TownDries(void) {
+  Event_StartFar();
+  Lamp_Friends(sOnTheStreet, T);
+  Actor_SetAngleTowardFar(I, T, 30);
+  Story_Place(C, 336, 72);
+  Actor_ArmCallbackFar(T, FACING_SOUTH, 40);
+  Story_Walk(C, 336, 152);
+  Story_Walk(C, 376, 168);
+  Actor_SetAngleTowardFar(C, T, 20);
+  Actor_SetAngleTowardFar(T, C, 20);
+  Story_Speak(T, MsgDryTamsinDad, 0);
+  Event_WaitFramesFar(40);
+  Story_Speak(C, MsgDryCassianName, 0);
+  Story_Speak(T, MsgDryTamsinThere, 0);
+  Event_WaitFramesFar(50);
+  Story_Speak(C, MsgDryCassianDrains, 0);
+  Event_WaitFramesFar(50);
+  Story_Speak(T, MsgDryTamsinBed, 0);
+  Event_WaitFramesFar(30);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_REACH_TOWN_DRY_SEEN);
+  Event_EndFar();
+}
+#undef C
+#undef T
+
+#define B ACTOR_LOWER_BOY
+void Reach_TalkToDryBoy(void) {
+  Event_StartFar();
+  Actor_SetAngleTowardFar(B, I, 6);
+  Story_Speak(B, MsgDryBoy, 0);
+  Story_Speak(M, MsgDryMiaGood, 0);
+  Event_EndFar();
+}
+#undef B
