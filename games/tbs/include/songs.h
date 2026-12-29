@@ -139,6 +139,10 @@
 #define MUS_KEGARE_BATTLE 65
 #define MUS_WRAITH_BATTLE 33
 #define MUS_JEZERA_BATTLE 66
+#define MUS_LETHE_BATTLE 78
+#define MUS_ACHLYS_BATTLE 77
+#define MUS_ATROPOS_BATTLE 73
+#define MUS_NAMARIS_FOUR_BATTLE 34
 /// Unused: nothing in ☀️ plays it; TRACKS_ALL names it among the songs of
 /// nine or more tracks.
 #define MUS_UNUSED 40
