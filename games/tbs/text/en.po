@@ -82288,7 +82288,7 @@ msgstr "She isn't lying.{end_wait}"
 
 msgctxt "MsgAddedWither"
 msgid "16048"
-msgstr "{argument_actor_name:1}'s wounds refuse to close!"
+msgstr "{argument_actor_name:1}'s wounds won't close!"
 
 msgctxt "MsgAddedWitherEnd"
 msgid "16049"
