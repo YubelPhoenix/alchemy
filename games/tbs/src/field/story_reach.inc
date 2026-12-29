@@ -83,6 +83,41 @@ void Reach_TalkToBoy(void) {
 }
 #undef B
 
+/* Melinoe of Namaris on the Last Quays' hill, with the book she writes the true numbers in. She is not named (docs/namaris-story.md). */
+#define N ACTOR_QUAY_MELINOE
+#define Q ACTOR_FIRST_PLACED /* the man at the top of the stairs */
+void Reach_Melinoe(void) {
+  static const s16 onTheRoad[3][2] = {{332, 156}, {400, 156}, {340, 176}}; /* Garet, Ivan, Mia */
+  Event_StartFar();
+  Story_Walk(I, 364, 156);
+  Lamp_Friends(onTheRoad, N);
+  Actor_SetAngleTowardFar(I, N, 0);
+  Actor_SetAngleTowardFar(N, Q, 0);
+  Actor_SetAngleTowardFar(Q, N, 20);
+  Story_Speak(N, MsgMelinoeDown, 0);
+  Story_Speak(Q, MsgMelinoeMan, 0);
+  Story_Walk(Q, 540, 184);
+  Actor_ArmCallbackFar(Q, FACING_SOUTH, 0);
+  Event_WaitFramesFar(30);
+  Actor_ArmCallbackFar(N, FACING_SOUTH, 40); /* out at the water, and down at her book */
+  Story_Speak(V, MsgMelinoeBook, 0);
+  Actor_SetAngleTowardFar(N, V, 40);
+  Story_Speak(N, MsgMelinoePlease, 0);
+  Story_Speak(V, MsgMelinoeWhy, 0);
+  Story_Speak(N, MsgMelinoeScared, 0);
+  Actor_SetAngleTowardFar(N, I, 0);
+  Story_Speak(I, MsgMelinoeHow, 0);
+  Event_WaitFramesFar(40);
+  Story_Speak(N, MsgMelinoeNine, 0);
+  Event_WaitFramesFar(50);
+  Actor_ArmCallbackFar(N, FACING_SOUTH, 20);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_MELINOE_MET);
+  Event_EndFar();
+}
+#undef N
+#undef Q
+
 /* Linna, who guards the Undertow's door for people who lied to her, and lets the party in (docs/namaris-story.md; the author, 29 December 2026: "I'll let you decide"). */
 #define L ACTOR_UNDER_LINNA
 #define A ACTOR_UNDER_ACHLYS

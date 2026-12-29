@@ -51,10 +51,20 @@ static const u32 sQuayExitsDry[] = QUAY_EXITS(LowerQuaysDry);
 enum { QUAY_MAN = ACTOR_FIRST_PLACED, QUAY_FISHER, QUAY_BOY };
 static const struct ActorTemplate sQuayActors[] = {
     PERSON(SPRITE_NERETH_QUAY_MAN, 456, 184, FACING_SOUTH), PERSON(SPRITE_NERETH_QUAY_FISHER, 408, 696, FACING_WEST), PERSON(SPRITE_NERETH_QUAY_BOY, 344, 520, FACING_SOUTH),
+    KEEPS_FACING(SPRITE_MELINOE, 396, 180, FACING_SOUTH), KEEPS_FACING(ACTOR_GARET, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_IVAN, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_MIA, 0, 0, FACING_NORTH),
     {SCENE_TABLE_END},
 };
+enum { QUAY_MELINOE = 90 };
+static void Quay_Melinoe(void) { STORY_CALL(Reach_Melinoe, (void))() STORY_CALL_END; }
+/* She calls out as they come down the road into the town. */
+static void Quay_Task(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  if (leader == NULL || GameFlag_Get(FLAG_MELINOE_MET) || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  if (leader->z.fixed > PIXELS(136) && leader->z.fixed < PIXELS(192) && leader->x.fixed > PIXELS(300) && leader->x.fixed < PIXELS(430)) gFieldWork->raisedTrigger = QUAY_MELINOE;
+}
 static const struct Trigger sQuayTriggers[] = {
-    TALK(QUAY_MAN, CONDITION_ALWAYS, MSGNO(MsgQuayMan)), TALK(QUAY_FISHER, CONDITION_ALWAYS, MSGNO(MsgQuayFisher)),
+    {TRIGGER_RAISED, QUAY_MELINOE, CONDITION_ALWAYS, EVENT(Quay_Melinoe)}, TALK(ACTOR_QUAY_MELINOE, CONDITION_ALWAYS, MSGNO(MsgMelinoeTalk)), MIND(ACTOR_QUAY_MELINOE, CONDITION_ALWAYS, MSGNO(MsgMelinoeMind)),
+    BEFORE_AFTER(QUAY_MAN, MSGNO(MsgQuayMan), MSGNO(MsgMelinoeLeft)), TALK(QUAY_FISHER, CONDITION_ALWAYS, MSGNO(MsgQuayFisher)),
     BEFORE_AFTER(QUAY_BOY, MSGNO(MsgQuayBoy), MSGNO(MsgQuayBoyAfter)),
     OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), OUT(8), {TRIGGERS_END}};
 
@@ -174,6 +184,10 @@ s32 DrownedReach_Initialize(void) {
   }
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   if (SCENE_IS(SealedInfirmary)) Infirm_Initialize();
+  if (SCENE_IS(LastQuays)) {
+    if (GameFlag_Get(FLAG_REACH_DRAINED)) Actor_SetPosition(ACTOR_QUAY_MELINOE, PIXELS(-64), PIXELS(-64));
+    else Task_Add(Quay_Task, TASK_PASS_FRAME - 10);
+  }
   if (SCENE_IS(LowerQuaysDry)) {
     if (!GameFlag_Get(FLAG_REACH_TOWN_DRY_SEEN)) Actor_SetPosition(ACTOR_DRY_CASSIAN, PIXELS(336), PIXELS(56)); /* he is still on his way down */
     Task_Add(Dry_Task, TASK_PASS_FRAME - 10);

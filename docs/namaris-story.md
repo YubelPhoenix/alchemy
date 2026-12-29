@@ -27,13 +27,13 @@ The four are people who did wrong for a reason. The evil is Vaelen and her guard
 
 **Somebody plainly evil, and early** (the author, 29 December 2026: "one of big issue of the games is they didnt truly have evil characters. Sure Alex was revealed as the main antagonist but that was super late game in TLA"). The four are not evil. Proposed to him: Achlys, with no sad story behind her, in every land from Zealandia on, always ahead, somebody we have met paying for it each time; she wins once in front of the player. Nemesis takes and hardly speaks; Vaelen stays unseen and unnamed until Namaris. Her early scenes' lines, and who pays in the Reach, are shown to him first.
 
-### The three early scenes' lines (shown to the author 29 December 2026, 11:20; approved by leave to decide, 11:21; not built)
+### The three early scenes' lines (shown to the author 29 December 2026, 11:20; approved by leave to decide, 11:21; all three built the same day)
 
 The first draft was too clever; the author, 11:20: "Remember plain voice". No sayings, no neat last lines: people say what they mean. This is the second.
 
 Alecto, Shoal-Market. Trader: That's all my oil. What do you need it for? / Alecto: Sick people. They're cold. / Garet: That's nice of you. / Alecto: No, it isn't. It's my fault they're cold. / Isaac: Where are they? We can help. / Alecto: I don't want help.
 
-Melinoe, the Last Quays' hill. Melinoe: The water went down today! / Ivan: No, it didn't. It's higher. / Melinoe: I know. Please don't tell them. / Ivan: Why not? / Melinoe: They're scared. They can't sleep unless I say it. / Isaac: How long do they have? / Melinoe: Nine days.
+Melinoe, the Last Quays' hill. Melinoe: The water went down today! / Ivan: That's not what your book says. It says it's higher. (He sees it over her shoulder; it is the book of Namaris.) / Melinoe: I know. Please don't tell them. / Ivan: Why not? / Melinoe: They're scared. They can't sleep unless I say it. / Isaac: How long do they have? / Melinoe: Nine days.
 
 Linna, a young guard at the drain door: I'm not supposed to let anyone in. / Isaac: There are people down there. / Linna: They told me it was empty. Last night I heard somebody singing. / Linna: Go. Hurry, before my captain comes back.
 After the drains, Achlys beyond the gate: Who opened the drains? / Isaac: I did. / Achlys: Who let you in? / Isaac: Nobody. I broke the door. / Linna: I let them in, Captain. / Achlys: Thank you for telling me. (She kills her.) / Garet: She was just a kid! / Achlys: She had orders. (She leaves; the gate is shut.) / Isaac: Mia, help her! / Mia: I can't. She's gone.

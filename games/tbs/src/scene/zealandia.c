@@ -39,9 +39,9 @@ enum { BERTH_GOES_DOWN = 92, BERTH_VEYRA_MEETS = 96, BERTH_VEYRA_AFTER };
 #define BERTH_INTO_HOLE 70
 enum { ROOM_INNKEEPER = ACTOR_FIRST_PLACED, ROOM_SELLER, ROOM_SMITH, ROOM_MOTHER, ROOM_KEGARE, ROOM_OLD, ROOM_WORKER };
 enum { SHIP_TALIA = ACTOR_FIRST_PLACED, SHIP_PUMP_MAN };
-enum { SHOAL_SELLER = ACTOR_FIRST_PLACED, SHOAL_CART_MAN, SHOAL_WOMAN, SHOAL_BOY, SHOAL_OLD_MAN, SHOAL_SARAH, SHOAL_SIGN, SHOAL_ELIN, SHOAL_TESS };
+enum { SHOAL_SELLER = ACTOR_FIRST_PLACED, SHOAL_CART_MAN, SHOAL_WOMAN, SHOAL_BOY, SHOAL_OLD_MAN, SHOAL_SARAH, SHOAL_SIGN, SHOAL_ELIN, SHOAL_TESS, SHOAL_ALECTO };
 enum { HUT_TESS = ACTOR_FIRST_PLACED };
-enum { SHOAL_ELIN_COMES = 91, SHOAL_TESS_HIDES = 93, SHOAL_NOTICE = 94, HUT_TABLE_LAID = 95 };
+enum { SHOAL_ELIN_COMES = 91, SHOAL_TESS_HIDES = 93, SHOAL_NOTICE = 94, HUT_TABLE_LAID = 95, SHOAL_ALECTO_BUYS = 96 };
 enum { STOCK_DEEP_BERTH = 42, STOCK_DEEP_BERTH_SMITH, STOCK_SHOAL_MARKET };
 
 static void Say(s32 actor, s32 message) {
@@ -259,6 +259,36 @@ static void Shoal_Task(void) {
   if (leader->x.fixed < PIXELS(330) && leader->z.fixed > PIXELS(470)) gFieldWork->raisedTrigger = SHOAL_ELIN_COMES;
 }
 #include "shoal_tess.inc"
+/* Alecto of Namaris, buying the seller's oil for people she froze herself. She is not named (docs/namaris-story.md). */
+static void Shoal_Alecto(void) {
+  Event_Start();
+  Actor_SetSpeed(SHOAL_ALECTO, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 452, 344);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, SHOAL_ALECTO, 0);
+  Actor_FaceActor(SHOAL_SELLER, SHOAL_ALECTO, 20);
+  Say(SHOAL_SELLER, MsgAlectoOil);
+  Say(SHOAL_ALECTO, MsgAlectoSick);
+  PartySay(ACTOR_GARET, MsgAlectoGaret);
+  Actor_FaceActor(SHOAL_ALECTO, ACTOR_PARTY_LEADER, 40);
+  Say(SHOAL_ALECTO, MsgAlectoFault);
+  Event_WaitFrames(20);
+  PartySay(ACTOR_PARTY_LEADER, MsgAlectoWhere);
+  Say(SHOAL_ALECTO, MsgAlectoNo);
+  Actor_WalkToAndWait(SHOAL_ALECTO, 488, 372);
+  Actor_WalkToAndWait(SHOAL_ALECTO, 488, 396);
+  PutAway(SHOAL_ALECTO);
+  Event_WaitFrames(30);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, SHOAL_SELLER, 0);
+  Actor_FaceActor(SHOAL_SELLER, ACTOR_PARTY_LEADER, 20);
+  Say(SHOAL_SELLER, MsgAlectoSeller);
+  GameFlag_Set(FLAG_ALECTO_MET);
+  Event_End();
+}
+static void Shoal_AlectoTask(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  if (leader == NULL || GameFlag_Get(FLAG_ALECTO_MET) || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  if (leader->x.fixed > PIXELS(384) && leader->x.fixed < PIXELS(530) && leader->z.fixed > PIXELS(300) && leader->z.fixed < PIXELS(376)) gFieldWork->raisedTrigger = SHOAL_ALECTO_BUYS;
+}
 
 static void Shoal_TalkOldMan(void) {
   Event_Start();
@@ -410,6 +440,7 @@ static const struct ActorTemplate sShoalActors[] = {
     {SPRITE_ALDERWATCH_SIGN, FLAG_SHOAL_SIGN_GIVEN, MOVEMENT_TYPE_STAND, PIXELS(392), 0, PIXELS(488), FACING_SOUTH, TALK_FACING_KEEP, 0},
     BACK_HOME(SPRITE_NERETH_ELIN, 168, 552, FACING_EAST),
     PERSON(SPRITE_NERETH_TESS, -64, -64, FACING_WEST),
+    PERSON(SPRITE_ALECTO, 488, 336, FACING_NORTH),
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sHutActors[] = {
@@ -423,7 +454,7 @@ static const struct Trigger sShoalTriggers[] = {
     TALK(SHOAL_CART_MAN, IF_FLAG_SET(FLAG_SHOAL_TAKEN_SEEN), MSGNO(MsgTakenCartLamps)), MIND(SHOAL_CART_MAN, IF_FLAG_SET(FLAG_SHOAL_TAKEN_SEEN), MSGNO(MsgTakenCartMind)),
     TALK(SHOAL_WOMAN, FLAG_SHOAL_TESS_MET, MSGNO(MsgShoalWoman)), TALK(SHOAL_WOMAN, IF_FLAG_SET(FLAG_SHOAL_TESS_MET), MSGNO(MsgTessWomanLamps)), MIND(SHOAL_WOMAN, CONDITION_ALWAYS, MSGNO(MsgShoalWomanMind)),
     TALK(SHOAL_BOY, FLAG_SHOAL_TESS_MET, MSGNO(MsgShoalBoy)), TALK(SHOAL_BOY, IF_FLAG_SET(FLAG_SHOAL_TESS_MET), MSGNO(MsgTessPimDoll)), MIND(SHOAL_BOY, CONDITION_ALWAYS, MSGNO(MsgShoalBoyMind)),
-    {TRIGGER_RAISED, SHOAL_TESS_HIDES, CONDITION_ALWAYS, EVENT(Shoal_TessHides)}, {TRIGGER_RAISED, SHOAL_NOTICE, CONDITION_ALWAYS, EVENT(Shoal_Notice)},
+    {TRIGGER_RAISED, SHOAL_TESS_HIDES, CONDITION_ALWAYS, EVENT(Shoal_TessHides)}, {TRIGGER_RAISED, SHOAL_NOTICE, CONDITION_ALWAYS, EVENT(Shoal_Notice)}, {TRIGGER_RAISED, SHOAL_ALECTO_BUYS, CONDITION_ALWAYS, EVENT(Shoal_Alecto)},
     TALK(SHOAL_OLD_MAN, CONDITION_ALWAYS, EVENT(Shoal_TalkOldMan)),
     MIND(SHOAL_OLD_MAN, FLAG_SHOAL_SIGN_GIVEN, MSGNO(MsgShoalOldMind)), MIND(SHOAL_OLD_MAN, IF_FLAG_SET(FLAG_SHOAL_SIGN_GIVEN), MSGNO(MsgShoalOldMindAfter)),
     TALK(SHOAL_SARAH, CONDITION_ALWAYS, EVENT(Shoal_TalkSarah)), {TRIGGER_RAISED, SHOAL_ELIN_COMES, CONDITION_ALWAYS, EVENT(Shoal_ElinAndSarah)}, TALK(SHOAL_SIGN, CONDITION_ALWAYS, MSGNO(MsgShoalSign)),
@@ -490,6 +521,8 @@ s32 Zealandia_Initialize(void) {
       Actor_SetPosition(SHOAL_SARAH, PIXELS(-64), PIXELS(-64));
       if (Actor_GetById(SHOAL_ELIN) != NULL) Actor_SetPosition(SHOAL_ELIN, PIXELS(-64), PIXELS(-64));
     } else if (GameFlag_Get(FLAG_LOCK_DROWNED)) Task_Add(Shoal_Task, TASK_PASS_FRAME - 10);
+    if (GameFlag_Get(FLAG_ALECTO_MET)) Actor_SetPosition(SHOAL_ALECTO, PIXELS(-64), PIXELS(-64));
+    else Task_Add(Shoal_AlectoTask, TASK_PASS_FRAME - 12);
     Shoal_TessInitialize(sarah && !GameFlag_Get(FLAG_SHOAL_ELIN_HOME));
   }
   if (SCENE_IS(ShoalMarketRooms)) Hut_TessInitialize();

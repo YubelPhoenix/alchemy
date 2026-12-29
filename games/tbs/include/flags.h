@@ -4113,3 +4113,6 @@
 #define FLAG_LINNA_MET 0xd18
 #define FLAG_LINNA_DEAD 0xd19
 #define FLAG_LINNA_ASKED_FOR 0xd1a
+/// Two of the four of Namaris, met before it: Melinoe at the Last Quays, Alecto at the Shoal-Market.
+#define FLAG_MELINOE_MET 0xd1b
+#define FLAG_ALECTO_MET 0xd1c

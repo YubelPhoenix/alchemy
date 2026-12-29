@@ -150,6 +150,8 @@ void Reach_TalkToBoy(void);
 #define ACTOR_UNDER_ACHLYS (ACTOR_UNDER_HEART + 3)
 #define ACTOR_UNDER_FALLEN (ACTOR_UNDER_HEART + 4)
 void Reach_LinnaAtTheDoor(void);
+#define ACTOR_QUAY_MELINOE (ACTOR_FIRST_PLACED + 3) /* after the three of the town */
+void Reach_Melinoe(void);
 void Reach_LinnaDies(void);
 void Reach_DrainFound(void);
 void Reach_DrainShuts(void);
