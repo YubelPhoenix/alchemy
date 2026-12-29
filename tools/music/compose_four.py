@@ -2,7 +2,7 @@
 """Battle themes the author asked for on 29 December 2026: the four of Namaris, Menardi Atropos, the Vengeful Wraith (a new one), Achlys, Lethe. Third try. The first five were turned down: "There not evil sounding enough and lacks
 what you did with the nereth battle and nereth boss themes". What those two do (compose_nereth.battle, boss) and the first five did not: the drums run in sixteenths from the first bar of the tune to the last; the bass is locked to them in
 threes and leans on the flat second; tunes are made of short, pushed cells (1 1 1 3, 3 3 2), never of even halves; horns and strings have the tune together with an edge of pulse on top; the choir answers a tritone off; and something
-hits before anything sings. All five are built on that here, each with its own key, bass, drums, tune and opening. Original music; the game's own instruments. Not in the game until the author has heard them."""
+hits before anything sings. All five are built on that here, each with its own key, bass, drums, tune and opening. Original music; the game's own instruments. Approved by the author, 29 December 2026, once the drop was in; slots 34 (the four), 73, 33 (in place of Nobody Left to Hear It), 77 and 78."""
 from compose_nereth import (BAR, BASS, BELL, BRASS, CHOIR, DRUMS, FLUTE, HARP, OBOE, PIZZ, PLUCK, PULSE, STRINGS, TIMPANI, Song, beat, gallop, line, near, pitch)
 from compose_dark import triad, up, check
 
@@ -41,7 +41,7 @@ def dread(title, bpm, slot, H, horns, strings, choir, drop, lead, bass, runs, fi
     s.tune = A+B+C+E+D; return s
 
 
-def one_more(slot=70):
+def one_more(slot=34):
     """There's Always One More: the four of Namaris, C sharp minor. Makaria counts first: one stroke, two, three, four, each lower and harder."""
     s = dread("There's Always One More", 148, slot, 'C#m C#m D G#  C#m C#m D C#m  C#m A D G#  F#m C#m D C#m  F#m C#m D G#  C#m C#m G G  C#m C#m D G#  Em C D Em  Em C F B  A B C#m C#m  A D G# G#',
         'C#4:1 C#4:1 r:1 C#4:1 D4:1 C#4:3 | G#4:3 G4:3 E4:2 | F#4:1 F#4:1 r:1 F#4:1 A4:1 F#4:3 | E4:3 D4:3 C#4:2 | C#4:1 C#4:1 r:1 E4:1 G#4:1 E4:3 | A4:3 G#4:3 E4:2 | D4:1 F#4:1 A4:1 D5:3 A4:2 | C5:3 G#4:3 D#4:2',
@@ -54,7 +54,7 @@ def one_more(slot=70):
     return s.reopen(4, 'C#m C#m C#m G#', [(BELL, n), (BRASS, hit(n, 45)), (CHOIR, [(a, 56, 18, 108) for a, q, l, v in n]), (BASS, [(a, 25, 18, 120) for a, q, l, v in n]), (DRUMS, beat(['X...............', 'L.......L.......', 'L...L...L.......', 'LLLLMMMMSSSSSSSS']))])
 
 
-def cut_short(slot=71):
+def cut_short(slot=73):
     """Cut Short: Menardi Atropos, F sharp minor. The bass slinks and the tune smiles; and at the end of every eight bars it is cut off in the middle, drums and all, with two snips of the shears."""
     s = dread('Cut Short', 144, slot, 'F#m F#m G C#  F#m F#m G C#  F#m D G C#  Bm F#m G F#m  Bm F#o G C#  F#m F#m C C  F#m F#m G C#  Am F G Am  Am F Bb E  D E F#m F#m  D G C# C#',
         'F#3:1 r:1 F#3:1 G3:1 F#3:1 A3:3 | C4:3 A3:3 F#3:2 | G3:1 r:1 G3:1 A3:1 B3:1 D4:3 | C#4:3 B3:1 G#3:1 F3:3 | F#3:1 r:1 F#3:1 A3:1 C#4:1 F#4:3 | F#4:3 D4:3 A3:2 | G4:3 F#4:1 D4:1 B3:3 | C#4:1 G#3:1 C#4:2 r:4',
@@ -80,7 +80,7 @@ def you_let_go(slot=33):
     return s.reopen(3, 'Bbm Bbm F', [(FLUTE, line('Bb5:3 E6:4 Eb6:1 | Bb5:2 Db6:1 E6:5 | r:8', 0, 112, .98)), (STRINGS, [(BAR+6*k, 46+(k % 2), 5, 60+4*k) for k in range(16)]+line('F5:.5 Gb5:.5 A5:.5 Bb5:.5 C6:.5 Bb5:.5 A5:.5 Gb5:.5 F5:.5 Gb5:.5 A5:.5 C6:.5 Eb6:1 F6:1', 2, 122)), (CHOIR, [(BAR, 58, BAR-2, 84), (BAR, 64, BAR-2, 84), (2*BAR, 60, BAR-2, 116), (2*BAR, 66, BAR-2, 116)]), (BASS, [(0, 34, BAR-2, 90), (BAR, 34, BAR-2, 104)]+gallop(2, 29, 'rrrrrrrrrrrrnnnn', 124)), (DRUMS, beat(['................', 'L.......L...L.L.', 'XKKSKKSKKKSSSSSS']))])
 
 
-def on_the_list(slot=72):
+def on_the_list(slot=77):
     """On the List: Achlys, E flat minor. A march for an execution: a choir that shouts on the beat, a stiff low brass tune that leans on the half step above, and Vaelen's own tune sung in the middle by people who believe it."""
     s = dread('On the List', 138, slot, 'Ebm Ebm E Bb  Ebm Ebm E Ebm  Ebm B E Bb  Abm Ebm E Ebm  Abm Abm E Bb  Ebm Ebm A A  Ebm Ebm E Bb  F#m D E F#m  F#m D G C#  B Db Ebm Ebm  B E Bb Bb',
         'Eb4:2 Eb4:1 Eb4:1 E4:2 Eb4:2 | Gb4:3 F4:1 Eb4:1 Bb3:3 | E4:2 E4:1 E4:1 G#4:2 E4:2 | Eb4:3 D4:3 Eb4:2 | Bb4:2 Bb4:1 Bb4:1 B4:2 Bb4:2 | B4:3 A#4:1 F#4:1 D#4:3 | G#4:3 E4:3 B3:2 | D4:2 F4:2 Bb4:4',
@@ -93,7 +93,7 @@ def on_the_list(slot=72):
     return s.reopen(4, 'Ebm Ebm E Bb', [(CHOIR, chant(0, 51)+chant(1, 51)+chant(2, 52)+chant(3, 50)), (BRASS, line('r:8 | Eb3:2 Eb3:1 Eb3:1 E3:2 Eb3:2 | E3:2 E3:1 E3:1 G#3:4 | Bb3:4 D4:4', 0, 122)), (BASS, [(b*BAR+24*k, p, 18, 122) for b, p in enumerate((27, 27, 28, 34)) for k in range(4)]), (BELL, [(b*BAR, near(p, 76), 20, 112) for b, p in enumerate((3, 9, 4, 10))]), (DRUMS, [(0, 49, 48, 122)]+beat(['K...K...K...K...', 'K...K...K...KsKs', 'KsssKsssKsssKsss', 'KSSSKSSSSSSSSSSS']))])
 
 
-def count_to_twenty(slot=73):
+def count_to_twenty(slot=78):
     """Count to Twenty: Lethe, B minor. She hums on a music box, and the hum is wrong by one note. Something counts, quicker and quicker; there are exactly twenty of them; then she is there. She counts again in the middle."""
     s = dread('Count to Twenty', 156, slot, 'Bm Bm C F#  Bm Bm C F#  Bm G C F#  Em Bm C Bm  Em Em C F#  Bm Bm F F  Bm Bm C F#  Dm Bb C Dm  Dm Bb Eb A  G A Bm Bm  G C F# F#',
         'F#4:1 B4:.5 F#4:.5 D4:1 F#4:1 B4:3 A#4:1 | B4:1 F#4:1 D4:1 F#4:3 B3:2 | G4:1 C5:.5 G4:.5 E4:1 G4:1 C5:3 B4:1 | A#4:3 F#4:3 C#4:2 | F#4:1 B4:.5 F#4:.5 D5:1 B4:1 F#5:3 F5:1 | D5:3 B4:3 G4:2 | E5:1 C5:1 G4:1 C5:3 E5:2 | C#5:3 A#4:3 F#4:2',
@@ -109,6 +109,10 @@ def count_to_twenty(slot=73):
     return s.reopen(4, 'Bm Bm C F#', [(BELL, line('B5:2 D6:1 F#6:1 F6:4 | B5:2 D6:1 F#6:1 B6:4 | C6:2 E6:1 G6:1 F#6:4 | r:8', 0, 112, .96)), (BASS, [(b*BAR, p, BAR-3, 96) for b, p in enumerate((35, 34, 36))]), (CHOIR, [(BAR, 54, BAR-2, 76), (BAR, 59, BAR-2, 76), (2*BAR, 54, BAR-2, 92), (2*BAR, 60, BAR-2, 92)]), (PIZZ, twenty(3)), (DRUMS, beat(['................']*3+['............SSSS']))])
 
 
-WAITING = {'namaris_four_battle': one_more, 'atropos_battle': cut_short, 'wraith_battle_2': you_let_go, 'achlys_battle': on_the_list, 'lethe_battle': count_to_twenty}       # not heard by the author yet
+PIECES = {'four_battle': one_more, 'atropos_battle': cut_short, 'wraith_battle': you_let_go, 'achlys_battle': on_the_list, 'lethe_battle': count_to_twenty}
+def install():
+    from compose_umbral_rift import ROOT
+    for n, f in PIECES.items(): (ROOT/f'games/tbs/sound/songs/mus_nereth_{n}.mid').write_bytes(f().bytes())
 if __name__ == '__main__':
-    for n, f in WAITING.items(): s = f(); print(n, s.title, len(s.bytes()), len(s.tracks), check(s))
+    install()
+    for n, f in PIECES.items(): s = f(); print(n, s.title, len(s.bytes()), len(s.tracks), check(s))

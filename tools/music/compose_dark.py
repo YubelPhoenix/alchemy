@@ -207,6 +207,7 @@ def heart_of_calamity(slot=13):
 
 
 NEW = {'overworld': long_dark_road, 'mystery_battle': every_road, 'wraith_battle': nobody_left, 'ash_jenna_battle': watch_it_burn, 'heart_battle': heart_of_calamity}
+NEW.pop('wraith_battle')                            # You Let Go took its place (compose_four.py, 29 December 2026)
 C.PIECES.update(NEW)                                # approved by the author on 24 December 2026
 
 WAITING = {}                                       # written, not heard by the author yet

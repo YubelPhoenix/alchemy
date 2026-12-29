@@ -41,7 +41,7 @@ gSongTable:
 	song sound_031, 1
 	song sound_032, 1
 	song sound_033, 1
-	song dummy_song_header, 0
+	song sound_034, 1
 	song sound_035, 1
 	song sound_036, 1
 	song sound_037, 1
@@ -80,12 +80,12 @@ gSongTable:
 	song sound_070, 1
 	song dummy_song_header, 0
 	song sound_072, 1
-	song dummy_song_header, 0
+	song sound_073, 1
 	song sound_074, 1
 	song sound_075, 1
 	song sound_076, 1
-	song dummy_song_header, 0
-	song dummy_song_header, 0
+	song sound_077, 1
+	song sound_078, 1
 	song dummy_song_header, 0
 	song sound_080, 0
 	song sound_081, 0
