@@ -8,9 +8,9 @@
 
 **Golden Sun: Ashfall** is a story-driven Game Boy Advance ROM hack. Follow Isaac’s party across Weyard and into Nereth, a world without sunlight.
 
-**In development · No public patch yet**
+**The Crucible is out now · The full campaign is in development**
 
-[Release info](#download) · [FAQ](#faq) · [Roadmap](#roadmap)
+[The Crucible](#the-crucible) · [Download](#download) · [Roadmap](#roadmap) · [FAQ](#faq)
 
 **[▶ Teaser · 0:26](https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4)** · [Gameplay · 6:19](#extended-gameplay) · [Screenshots](#screenshots-and-animations)
 
@@ -19,6 +19,23 @@
 </div>
 
 <img src="docs/ashfall-sun.svg" width="100%" alt="" />
+
+## The Crucible
+
+<div align="center"><img src="docs/boss-arena.png" alt="Isaac's party faces Vaelen in The Crucible, watched over by Iris" width="640" /></div>
+
+The Crucible is where you can try out Ashfall's bosses. Walk the hall, talk to whoever you want to fight, and choose your party's level: 30, 36 or 45. There are 37 fights, all watched over by Iris. They're meant to be hard, so bring your Djinn and summons.
+
+It's a separate game from the campaign, and it will grow as new characters are added to Ashfall.
+
+**[Download The Crucible](https://github.com/YubelPhoenix/alchemy/releases/tag/boss-arena-1)** · [How to play, and who is in it](https://github.com/YubelPhoenix/alchemy/blob/boss-arena/CRUCIBLE.md)
+
+> [!NOTE]
+> The Crucible gives away who some characters are.
+
+**Want to fight someone who isn't here?** Boss requests are open. Tell us who you'd like to see and what would make the fight memorable.
+
+**Found a bug?** You may run into some. Please [report it](#report-a-problem) so it can be fixed.
 
 ## Return to Weyard
 
@@ -146,9 +163,19 @@ Follow Isaac and his friends below Gaia Falls to see how their journey into Nere
 
 ### Screenshots and animations
 
-[Nythera](#nythera) · [Towns](#towns) · [Dungeons](#dungeons) · [Battles](#battles) · [Water effects](#water-effects) · [What’s changed](#since-these-captures)
+[Nereth](#nereth) · [Nythera](#nythera) · [Towns](#towns) · [Dungeons](#dungeons) · [Battles](#battles) · [Water effects](#water-effects) · [What’s changed](#since-these-captures)
 
-*The screenshots and gameplay loop below were added December 16–19, 2026. Tap any image to open the original and zoom in.*
+*The other screenshots and the gameplay loop were added December 16–19, 2026. Tap any image to open the original and zoom in.*
+
+### Nereth
+
+*Captured December 25, 2026.*
+
+<table>
+<tr><td align="center"><img src="docs/gallery/bleakwatch.png" alt="Isaac under the lamps of snowbound Bleakwatch" width="360" /><br /><strong>Bleakwatch</strong></td><td align="center"><img src="docs/gallery/harbour-mercy.png" alt="Villagers outside the house at Harbour Mercy" width="360" /><br /><strong>Harbour Mercy</strong></td></tr>
+<tr><td align="center"><img src="docs/gallery/last-quays.png" alt="Drowned houses beside the walkway at Last Quays" width="360" /><br /><strong>Last Quays</strong></td><td align="center"><img src="docs/gallery/shoal-market.png" alt="A lamplit stall at the Shoal-Market" width="360" /><br /><strong>Shoal-Market</strong></td></tr>
+<tr><td align="center"><img src="docs/gallery/sunken-lockworks.png" alt="A barge moored in the Sunken Lockworks" width="360" /><br /><strong>Sunken Lockworks</strong></td><td align="center"><img src="docs/gallery/rift-scar-trench.png" alt="A bridge over the falls in the Rift-Scar Trench" width="360" /><br /><strong>Rift-Scar Trench</strong></td></tr>
+</table>
 
 ### Nythera
 
@@ -232,7 +259,7 @@ Watch the surface of the pool while Isaac stands still. This loop comes from an 
 
 ## Roadmap
 
-*December 25, 2026 · [Known issues](docs/known-problems.md) · [Release checklist](docs/ashfall-release-readiness.md)*
+*December 28, 2026 · [Known issues](docs/known-problems.md) · [Release checklist](docs/ashfall-release-readiness.md)*
 
 ### In the development build
 
@@ -242,9 +269,11 @@ Watch the surface of the pool while Isaac stands still. This loop comes from an 
 
 ### Being tested
 
-New builds are paused for a review of towns and dungeons. The team is checking how dialogue changes with story progress, whether scenes trigger from each approach and which music plays when you walk through a door.
+Towns and dungeons are being reviewed one by one, and the bosses are being balanced in [The Crucible](#the-crucible), with help from player feedback. Later bosses are now tougher, and a boss met late in the game keeps up with a stronger party.
 
 ### Still ahead
+
+The Crucible will gain new fights as characters are added, along with bosses players ask for. For the campaign:
 
 1. Finish the Drowned Reach, beginning with the Undertow Cisterns. Develop the stories of Namaris and the Obsidian Expanse.
 2. Test later bosses against opening summons and play through from a fresh save, including travel, saving, retries and optional encounters.
@@ -253,21 +282,22 @@ New builds are paused for a review of towns and dungeons. The team is checking h
 ## Download
 
 > [!IMPORTANT]
-> No public patch is available yet. There are no plans for a separate demo.
+> **[The Crucible](https://github.com/YubelPhoenix/alchemy/releases/tag/boss-arena-1)** is available now. The full Ashfall campaign has no public patch yet.
 
 ### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
 
-Published versions will be available here as IPS patch packages with release notes. See the [release notes and readiness checklist](docs/ashfall-release-readiness.md) for the planned first release. Temporary development artifacts may be available through [GitHub Actions](https://github.com/YubelPhoenix/alchemy/actions). They are not a substitute for a tested public release and may expire.
+Each release has a patch in BPS format and its own notes. See the [release notes and readiness checklist](docs/ashfall-release-readiness.md) for the campaign's planned first release. Temporary development artifacts may be available through [GitHub Actions](https://github.com/YubelPhoenix/alchemy/actions). They are not a substitute for a tested public release and may expire.
 
 ## Installation
 
-Ashfall is intended for the original **English Golden Sun (The Broken Seal)** on Game Boy Advance, not Golden Sun: The Lost Age.
+The Crucible and Ashfall are both made for the original **English Golden Sun (The Broken Seal)** on Game Boy Advance, not Golden Sun: The Lost Age.
 
 1. Obtain a clean, lawfully sourced dump of your original game cartridge.
 2. Verify that its SHA-1 matches the supported base ROM below.
-3. Download the IPS patch from the Releases page once a release is available.
-4. Apply the patch to a copy of your clean ROM using an IPS-compatible patcher, such as Floating IPS.
-5. Open the patched ROM in a compatible GBA emulator or on compatible hardware.
+3. Download the patch from the Releases page and unzip it.
+4. Apply the `.bps` file to a copy of your clean ROM with [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) or [Flips](https://github.com/Alcaro/Flips). If the tool says the file doesn't match, your copy is a different version.
+5. Give the patched game its own file name, so The Crucible and the campaign never share a save.
+6. Open the patched ROM in a compatible GBA emulator or on compatible hardware.
 
 **Supported base ROM SHA-1**
 
@@ -309,17 +339,22 @@ A green check means the automated workflow passed. A full playthrough and checks
 
 ## Report a problem
 
-If the **Issues** tab is available, select **New issue** and choose the gameplay or presentation form. Otherwise, save these details until reporting opens.
+Bugs may be present, and every report helps. Send bug reports, balance feedback and boss requests to [u/EagleZeroOne on Reddit](https://www.reddit.com/user/EagleZeroOne).
+
+For a bug, please include:
 
 ```text
-Build version or commit:
+The Crucible or the campaign:
+Release version or download date:
 Emulator version or hardware:
-Location and story progress:
+Boss and party level, or location and story progress:
 Steps to reproduce:
 Expected result:
 Actual result:
 Does it happen after reloading?
 ```
+
+For balance feedback, tell us your party's level, whether you used summons, and whether the fight felt easy, fair or cheap.
 
 Keep spoilers out of the title. Screenshots can help. Never attach a ROM or save state.
 
@@ -327,11 +362,10 @@ Keep spoilers out of the title. Screenshots can help. Never attach a ROM or save
 
 ## Development resources
 
-- [December 25, 2026 build (ET) · Passed · 17236ed0](https://github.com/YubelPhoenix/alchemy/actions/runs/51868575245)
 - [Official build workflow](.github/workflows/build-ashfall.yml)
 - [Development builds and workflow results](https://github.com/YubelPhoenix/alchemy/actions)
 - [Technical status](STATUS.md)
-- [Development archive by round and pass](docs/archive/README.md)
+- [Development archive](docs/archive/README.md)
 - [Known problems and audit findings](docs/known-problems.md)
 - [First-release readiness checklist](docs/ashfall-release-readiness.md)
 - [Build instructions](INSTALL.md)
