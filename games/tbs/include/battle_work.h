@@ -131,7 +131,21 @@ struct BattleWork {
   /// The actions chosen for the turn.
   struct BattleAction actions[BATTLE_ACTION_CAPACITY];
   u8 bossShownMoves[8];                 ///< per-slot moves already shown in battle
-  u8 unusedAfterActions[0x104 - 0x34 - 8]; ///< no code names it
+  /// Ashfall (battle/added_effects.c): Wither, Brittle, Kindled and Bond on each
+  /// unit, the party's eight places and the enemies' six; the icons each battle
+  /// object shows of them; and what a bound partner is about to take.
+  u8 added[14][4];
+  u8 addedIcons[14];
+  s16 addedShare;
+  /// Ashfall, against a boss only: how used to being healed each of the party is
+  /// (added_effects.c), and the rounds since each one's weapon last howled.
+  u8 healed[8];
+  u8 howled[8];
+  u8 howlsAgain, healTold;
+  /// Break: for each enemy place, the hits of its weak element it can still
+  /// take, how many it had, and the rounds it is still down.
+  u8 breakLeft[6], breakFull[6], breakDown[6];
+  u8 unusedAfterActions[0x104 - 0x34 - 116]; ///< no code names it
   /// The Mystery Leader's idle afterimages (battle/mystery_backdrop.c,
   /// struct MysteryGhosts): taken from the unused bytes above, zeroed with
   /// the rest of the battle's work.

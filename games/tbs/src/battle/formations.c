@@ -1808,9 +1808,10 @@ const struct Formation gFormations[] = {
     },
     // 427: the Sunken Aqueduct's guardian (scripted only, once).
     [FORMATION_CISTERN_BEAST] = {
-        .memberIds = {ENEMY_ROW_CISTERN_BEAST},
-        .minimumCounts = {1},
-        .maximumCounts = {1},
+        .layout = 2, // as written, not shuffled: the first stands in the middle
+        .memberIds = {ENEMY_ROW_CISTERN_BEAST, 56},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
     },
     // 428: the playable prologue (scripted only).
     [FORMATION_ANOTHER_VALE] = {
@@ -1820,9 +1821,10 @@ const struct Formation gFormations[] = {
     },
     // 429: Royal Sentinel, scripted Sepulcher trial only.
     [FORMATION_ROYAL_SENTINEL] = {
-        .memberIds = {ENEMY_ROW_ROYAL_SENTINEL},
-        .minimumCounts = {1},
-        .maximumCounts = {1},
+        .layout = 2, // as written, not shuffled: the first stands in the middle
+        .memberIds = {ENEMY_ROW_ROYAL_SENTINEL, ENEMY_ROW_NERETH_CROWN_ARMOR},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
     },
     // 430: Jezera, scripted Nythera duel only.
     [FORMATION_JEZERA] = {
@@ -1832,9 +1834,10 @@ const struct Formation gFormations[] = {
     },
     // 431: Captain Rusk, scripted in the Forgotten Gaol only.
     [FORMATION_GAOL_CAPTAIN] = {
-        .memberIds = {ENEMY_ROW_GAOL_CAPTAIN},
-        .minimumCounts = {1},
-        .maximumCounts = {1},
+        .layout = 2, // as written, not shuffled: the first stands in the middle
+        .memberIds = {ENEMY_ROW_GAOL_CAPTAIN, ENEMY_ROW_GAOL_GUARD},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
     },
     // 432 to 437: Nereth
     [FORMATION_NERETH_WOLVES] = {
@@ -1844,7 +1847,7 @@ const struct Formation gFormations[] = {
     },
     [FORMATION_NERETH_WYVERN] = {
         .memberIds = {ENEMY_ROW_NERETH_WYVERN},
-        .minimumCounts = {1},
+        .minimumCounts = {2},
         .maximumCounts = {2},
     },
     [FORMATION_NERETH_LITTLE_DEATHS] = {
@@ -1896,9 +1899,10 @@ const struct Formation gFormations[] = {
         .maximumCounts = {3},
     },
     [FORMATION_NERETH_REEFBACK] = {
-        .memberIds = {ENEMY_ROW_NERETH_REEFBACK},
-        .minimumCounts = {1},
-        .maximumCounts = {1},
+        .layout = 2, // as written, not shuffled: the first stands in the middle
+        .memberIds = {ENEMY_ROW_NERETH_REEFBACK, ENEMY_ROW_NERETH_LAMP_JELLY},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 2},
     },
     [FORMATION_NERETH_LAMP_JELLIES] = {
         .memberIds = {ENEMY_ROW_NERETH_LAMP_JELLY},
@@ -1917,9 +1921,10 @@ const struct Formation gFormations[] = {
         .maximumCounts = {1, 2},
     },
     [FORMATION_SALTMAW] = {
-        .memberIds = {ENEMY_ROW_SALTMAW},
-        .minimumCounts = {1},
-        .maximumCounts = {1},
+        .layout = 2, // as written, not shuffled: the first stands in the middle
+        .memberIds = {ENEMY_ROW_SALTMAW, ENEMY_ROW_SALT_LOUSE},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
     },
     [FORMATION_NERETH_SALT_LICE] = {
         .memberIds = {ENEMY_ROW_SALT_LOUSE},
@@ -1948,9 +1953,10 @@ const struct Formation gFormations[] = {
         .maximumCounts = {3},
     },
     [FORMATION_LAMP_MOTH] = {
-        .memberIds = {ENEMY_ROW_LAMP_MOTH},
-        .minimumCounts = {1},
-        .maximumCounts = {1},
+        .layout = 2, // as written, not shuffled: the first stands in the middle
+        .memberIds = {ENEMY_ROW_LAMP_MOTH, ENEMY_ROW_SOOT_MOTH},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
     },
     [FORMATION_NERETH_SOOT_MOTHS] = {
         .memberIds = {ENEMY_ROW_SOOT_MOTH},

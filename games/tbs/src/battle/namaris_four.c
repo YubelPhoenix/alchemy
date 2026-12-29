@@ -487,6 +487,12 @@ void Four_After(struct Unit *actor, struct Unit *target, struct BattleTurn *plan
   }
 }
 
+/// Its guard is broken: whatever it was getting ready for does not come.
+void Four_Broken(struct Unit *unit) {
+  if (IS_FOUR_ID(unit->id))
+    FOUR_STATE(unit) &= ~(FOUR_CHARGE | FOUR_FRESH | FOUR_STANCE);
+}
+
 /// Jezera's wings and her Demon Night have a power that fits a party of level
 /// 19 and up; she is met beside Vault, at level 8 at most (the author,
 /// 29 December 2026). Until then she strikes with as much as fits.
@@ -507,6 +513,11 @@ struct BossHelp {
 static const struct BossHelp sBossHelp[] = {
     {ENEMY_ROW_CORVUS, ENEMY_ROW_SALT_WARDEN, 2, CORVUS_WARDENS_MAX, 60},
     {ENEMY_ROW_UNDERTOW, ENEMY_ROW_DRAIN_URCHIN, 2, 3, 80},
+    {ENEMY_ROW_CISTERN_BEAST, 56, 2, 2, 100}, /* Man o' War */
+    {ENEMY_ROW_GAOL_CAPTAIN, ENEMY_ROW_GAOL_GUARD, 2, 2, 80},
+    {ENEMY_ROW_ROYAL_SENTINEL, ENEMY_ROW_NERETH_CROWN_ARMOR, 2, 2, 80},
+    {ENEMY_ROW_SALTMAW, ENEMY_ROW_SALT_LOUSE, 2, 3, 80},
+    {ENEMY_ROW_LAMP_MOTH, ENEMY_ROW_SOOT_MOTH, 2, 4, 80},
 };
 
 static const struct BossHelp *BossHelp_Of(struct Unit *unit) {

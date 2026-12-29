@@ -28,3 +28,12 @@ In this order. Battle parts go in the Crucible first. Party talks are shown to t
 7. Team attacks (Chrono Trigger): two characters, one move, both turns. Last, for each needs its own animation.
 
 Base rules to change so that new bosses are not trivialised: repeated group healing weakens and recovers; a second weapon howl in a round is weaker; walking PP is slower in dungeons; statuses land on a boss once, then it is wary.
+
+## Built 29 December 2026 (the author: "Ok I like that"; "I did give you permission to take stuff from other jrpgs")
+
+- **Break** (`battle/added_effects.c`): four hits of the element a boss resists least put it down: it loses its next turn, forgets what it was getting ready for and takes a third more. Each time it needs one more hit, seven at most.
+- **Company** (`namaris_four.c`, `sBossHelp`): with helpers beside it a boss acts once a round; alone, twice.
+- **Against a boss only:** healing one hero round after round gives 100, 84, 67, then 50 of 100, and comes back when it is left; a weapon that howled last round too does 70 of 100.
+- **A boss loses one turn to a stun or sleep**, never more.
+- **Test party** (it hits the weak element and casts Wish Well, no Djinn, no summons; the healing before this day's afternoon picked the wrong spell, so older numbers from it are too gloomy): Cistern Beast won, 7 rounds; Rusk won with one standing; Saltmaw won, 12; Undertow won with three standing, 20; Corvus won, 14; Dresk won, 15; Jezera at level 8 won, 6; Lamp Moth lost with it at a tenth; Royal Sentinel lost at an eighth; Veyra lost with 28 HP left of 4199.
+- **Next:** a change halfway for every boss, a retry after a loss, two-person attacks; then the enemy book, party talks, hunts. No official promotional art in the talks: our own mugshots.

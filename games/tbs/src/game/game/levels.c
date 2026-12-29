@@ -67,7 +67,7 @@ static const struct ClassAbility sSignatureMoves[4][10] = {
     // Isaac: earth and steel
     {{179, 5, {180}}, {164, 10, {165}}, {180, 22, {181}}, {165, 26, {166}},
      {181, 40}, {166, 50},
-     {133, 15}}, // Rune Strike
+     {133, 15}, {153, 13}}, // Rune Strike, Bond
     // Garet: fire and bombs
     {{182, 6, {183}}, {167, 12, {168}}, {160, 16}, {183, 20, {184}},
      {168, 28, {169}}, {184, 44}, {169, 50},

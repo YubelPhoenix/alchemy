@@ -684,7 +684,7 @@ const u32 gAbilityAnimations[] = {
     0, // Avoid
     BATTLE_ANIM_OUTER_SPACE | ANIM_VIEW_REVERSED, // Outer Space (Heart, Ashfall)
     BATTLE_ANIM_GUST | (ANIM_VARIANT_HEALING_GUST << ANIM_VARIANT_SHIFT), // Healing Gust
-    0, // ?
+    BATTLE_ANIM_GUARD, // Bond
     0, // ?
     0, // ?
     0, // ?

@@ -267,13 +267,17 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
   if (actor->sleep) {
     MessageArgument_PushFar(request->unitId, MESSAGE_ARGUMENT_ACTOR);
     BattleMessage_ShowAndWaitFar(MsgIsAsleep);
+    Added_BossHeld(request->unitId);
     return TURN_REPORTED;
   }
   if (actor->stun) {
     MessageArgument_PushFar(request->unitId, MESSAGE_ARGUMENT_ACTOR);
     BattleMessage_ShowAndWaitFar(MsgIsParalyzed);
+    Added_BossHeld(request->unitId);
     return TURN_REPORTED;
   }
+  if (Added_LosesTurn(request->unitId)) // Ashfall: frozen (added_effects.c)
+    return TURN_REPORTED;
   // A bound unit (curse bit 0) loses one action in four,
   // except Defend.
   if ((actor->curse & CURSE_BOUND) && request->command != COMMAND_DEFEND &&
@@ -315,6 +319,9 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
   case COMMAND_ATTACK:
     // A weapon unleash replaces the action with its ability.
     abilityId = RollWeaponUnleashFar(actor);
+    gBattleWork->howlsAgain = 0;
+    if (abilityId != ABILITY_ATTACK)
+      Added_Howl(request->unitId);
     if (BattleTurn_SetTargets(abilityId) == TURN_REPORTED)
       return TURN_REPORTED;
     if (abilityId != ABILITY_ATTACK) {
@@ -682,7 +689,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
      * of 1393 instructions differ in tbs-en. */
     do {
       if (target->hp == 0 || target->sleep != 0 || target->stun != 0 ||
-          target->immobile != 0 || target->charm != 0)
+          target->immobile != 0 || target->charm != 0 || Added_Frozen(plan->targetIds[0]))
         break;
       if (actor->delusion != 0 && (Battle_RandomFar() & 255) <= 152)
         plan->targetMultiplier[0] = 0;

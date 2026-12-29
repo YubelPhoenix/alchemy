@@ -51,6 +51,7 @@ s32 BattleObject_ResetRuntimeFields(s32 unitId) {
   unit->agilityTurns = 0;
   unit->agilityStage = 0;
   unit->challenge = 0;
+  Added_Clear(unitId);
 
   Unit_CalculateFar(unitId);
   BattleUnit_BuildStatusFlags(unitId, BattleObject_Get(unitId));

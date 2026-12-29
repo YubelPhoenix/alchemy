@@ -1496,7 +1496,7 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     }
   }
   /* A grown boss left alone against four doesn't stand and take it: twice a round. */
-  if (unit->level >= 28 && unit->actionsPerRound < 2 && IS_LEARNING_BOSS(unit) && !IS_MYSTERY_SOLO_ID(unit->id)) {
+  if (IS_LEARNING_BOSS(unit) && !IS_MYSTERY_SOLO_ID(unit->id) && (BossHelp_Row(unit) >= 0 ? unit->level >= 17 : unit->level >= 28 && unit->actionsPerRound < 2)) {
     s32 index, left = 0;
 
     for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++)
@@ -1504,6 +1504,8 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
         left++;
     if (left == 1)
       unit->actionsPerRound = 2;
+    else if (BossHelp_Row(unit) >= 0 && unit->id != ENEMY_ID_FIRST + ENEMY_ROW_CORVUS && unit->id != ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW)
+      unit->actionsPerRound = 1; /* its company makes up the turns */
   }
   /* Vaelen, the last enemy of Nereth: below half she stops being patient. */
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VAELEN && unit->hp * 2 <= unit->hpMax)

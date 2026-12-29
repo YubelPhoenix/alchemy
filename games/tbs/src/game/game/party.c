@@ -132,17 +132,17 @@ static const u16 sNerethShare[][4] = {
     {190, 104, 116, 92}, // Salt-Warden
     {1000, 126, 140, 132}, // Maelis
     {1850, 140, 148, 142}, // Vaelen
-    {1250, 134, 143, 104}, // Saltmaw
-    {95, 100, 112, 78}, // Salt Louse
+    {880, 122, 143, 104}, // Saltmaw
+    {95, 90, 112, 78}, // Salt Louse
     {900, 120, 140, 116}, // Dresk
     {170, 106, 116, 94}, // Drill-Keeper
     {200, 108, 118, 98}, // a soldier of the king's
     {1650, 164, 143, 132}, // Achlys
     {720, 133, 124, 142}, // Lethe
     {950, 143, 138, 120}, // Nemesis
-    {1100, 106, 133, 126}, // Lamp Moth
-    {90, 104, 84, 134}, // Soot Moth
-    {1300, 124, 128, 108}, // the Sepulcher's Royal Sentinel
+    {590, 88, 128, 122}, // Lamp Moth
+    {90, 92, 84, 134}, // Soot Moth
+    {600, 94, 124, 104}, // the Sepulcher's Royal Sentinel
 };
 
 /// Makaria, Keres, Melinoe and Alecto, the same way.
@@ -155,7 +155,7 @@ static const u16 sNamarisShare[][4] = {
 
 /// What lives in the Undertow Cisterns, the same way.
 static const u16 sDrainShare[][4] = {
-    {820, 76, 108, 106}, // Undertow
+    {650, 70, 108, 106}, // Undertow
     {80, 74, 104, 100}, // Drain Urchin
     {160, 110, 124, 86}, // Sluice Crab
     {138, 98, 118, 72}, // Pipe Snail
@@ -346,8 +346,16 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     if (stage != &gSarahStages[0])
       Sarah_MatchParty(unit, stage);
   }
-  if (index == ENEMY_ROW_GAOL_CAPTAIN)
+  if (index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_GAOL_GUARD)
     Captain_MatchParty(unit);
+  if (index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_GAOL_GUARD) { /* three of them share out what was his alone */
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_GAOL_GUARD ? 14 : 55) / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+    if (index == ENEMY_ROW_GAOL_GUARD) {
+      unit->baseAttack = unit->baseAttack * 62 / 100;
+      unit->level--;
+    }
+  }
   if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER)
     Nereth_MatchParty(unit, sNerethShare[index - ENEMY_ROW_NERETH_WOLF]);
   if (index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH)
@@ -387,6 +395,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_NYTHERA_SENTINEL ? 122 + MsgEnemyName
                            : index == ENEMY_ROW_JEZERA ? MsgEnemyJezera
                            : index == ENEMY_ROW_GAOL_CAPTAIN ? MsgEnemyGaolCaptain
+                           : index == ENEMY_ROW_GAOL_GUARD ? MsgEnemyGaolGuard
                            : index == ENEMY_ROW_STRAY_WOLF ? MsgEnemyNerethWolf
                            : index == ENEMY_ROW_LAMP_MOTH ? MsgEnemyLampMoth
                            : index == ENEMY_ROW_SOOT_MOTH ? MsgEnemySootMoth

@@ -3944,7 +3944,7 @@ msgstr "Healing Gust"
 
 msgctxt "message"
 msgid "00972"
-msgstr "?"
+msgstr "Bond"
 
 msgctxt "message"
 msgid "00973"
@@ -6067,7 +6067,7 @@ msgstr "Restore HP to all allies."
 
 msgctxt "message"
 msgid "01491"
-msgstr "?"
+msgstr "Share damage with one ally."
 
 msgctxt "message"
 msgid "01492"
@@ -6163,7 +6163,7 @@ msgstr "Plunge your weapon into a foe."
 
 msgctxt "message"
 msgid "01515"
-msgstr "Attack with huge throwing knife."
+msgstr "Knife wounds that heal poorly."
 
 msgctxt "message"
 msgid "01516"
@@ -81160,3 +81160,83 @@ msgid "15843"
 msgstr ""
 "The bed's made. There's a\n"
 "price on the pillow.{end_wait}"
+
+msgctxt "MsgAddedWither"
+msgid "15844"
+msgstr "{argument_actor_name:1}'s wounds won't close!"
+
+msgctxt "MsgAddedWitherEnd"
+msgid "15845"
+msgstr "{argument_actor_name:1}'s wounds can heal again."
+
+msgctxt "MsgAddedBrittle"
+msgid "15846"
+msgstr "{argument_actor_name:1} is frozen!"
+
+msgctxt "MsgAddedBrittleEnd"
+msgid "15847"
+msgstr "{argument_actor_name:1} thaws."
+
+msgctxt "MsgAddedShatter"
+msgid "15848"
+msgstr "The ice on {argument_actor_name:1} shatters!"
+
+msgctxt "MsgAddedKindled"
+msgid "15849"
+msgstr "{argument_actor_name:1} catches fire!"
+
+msgctxt "MsgAddedKindledEnd"
+msgid "15850"
+msgstr "The fire on {argument_actor_name:1} goes out."
+
+msgctxt "MsgAddedBurns"
+msgid "15851"
+msgstr "{argument_actor_name:1} burns for {argument_signed_number} damage!"
+
+msgctxt "MsgAddedBond"
+msgid "15852"
+msgstr "{argument_actor_name:1} will share the pain!"
+
+msgctxt "MsgAddedBondEnd"
+msgid "15853"
+msgstr "{argument_actor_name:1} stands alone again."
+
+msgctxt "MsgAddedShare"
+msgid "15854"
+msgstr "{argument_actor_name:1} takes {argument_signed_number} of it!"
+
+msgctxt "MsgAddedFrozen"
+msgid "15855"
+msgstr "{argument_actor_name:1} is frozen solid!"
+
+msgctxt "MsgAddedBreaksOut"
+msgid "15856"
+msgstr "{argument_actor_name:1} breaks out of the ice!"
+
+msgctxt "MsgEnemyGaolGuard"
+msgid "15857"
+msgstr "Gaol Guard"
+
+msgctxt "MsgAddedHealLess"
+msgid "15858"
+msgstr "Healing {argument_actor_name:1} again helps less!"
+
+msgctxt "MsgBreakMore"
+msgid "15859"
+msgstr "{argument_actor_name:1}'s weak spot! {argument_signed_number} more!"
+
+msgctxt "MsgBreakOne"
+msgid "15860"
+msgstr "{argument_actor_name:1}'s weak spot! One more!"
+
+msgctxt "MsgBreakDown"
+msgid "15861"
+msgstr "{argument_actor_name:1} is down!"
+
+msgctxt "MsgBreakTurn"
+msgid "15862"
+msgstr "{argument_actor_name:1} can't get up!"
+
+msgctxt "MsgBreakUp"
+msgid "15863"
+msgstr "{argument_actor_name:1} is back up."

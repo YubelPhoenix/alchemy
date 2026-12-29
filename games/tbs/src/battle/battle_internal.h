@@ -234,6 +234,23 @@ void FallingWind_KeepFallen(struct BattleTurn *plan);
 s32 PartyJoin_StepGloom(s32 *repaint);
 /// Ashfall's finished Regenerate (regenerate.c).
 void Regenerate_RunRoundEnd(s32 unitId);
+void Added_Clear(s32 unitId);
+s32 Added_Heal(s32 unitId, s32 amount);
+s32 Added_HealAgain(s32 unitId, s32 amount);
+void Added_Howl(s32 unitId);
+s32 Added_HowlShare(s32 unitId, s32 amount);
+s32 Added_Damage(s32 targetId, s32 amount, s32 spell);
+void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 abilityId, s32 damageDealt, s32 spell);
+void Added_RunRoundEnd(s32 unitId);
+s32 Added_Icons(s32 unitId);
+s32 Blow_Lucky(struct Unit *actor, s32 targetId, s32 amount, s32 multiplier);
+s32 Added_Frozen(s32 unitId);
+void Four_Broken(struct Unit *unit);
+s32 Added_LosesTurn(s32 unitId);
+void Added_BossHeld(s32 unitId);
+s32 Added_ShownFrozen(struct BattleObject *object);
+s32 Added_Colour(struct BattleObject *object, s32 own);
+void Added_Show(struct BattleObject *object);
 
 /// BattleAI_ChooseTarget's results when it picks no one: the side it
 /// may target lists no one, or no one there is worth the ability.

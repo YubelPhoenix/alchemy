@@ -103,6 +103,7 @@ void BattleObject_UpdateSpritePriorities(void) {
         actor = slot->actor;
 
         BattleStatusIcon_Cycle(slot);
+        Added_Show(slot);
         // The Wraith's phase aura is a body layer, independent of status icons.
         if (actor != 0 && Unit_GetFar(unitIds[unitIndex])->id ==
             ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH) {
@@ -245,7 +246,12 @@ void BattleObject_UpdateSpritePriorities(void) {
 /// sprites 354 and 369, which the original left empty after its icons.
 #define ICON_REGENERATE 0x4000
 
-#define ICON_MAX 15 ///< the kinds of icon
+#define ICON_MAX 19 ///< the kinds of icon
+/// Ashfall: the last four are Added_Icons' (added_effects.c), for which
+/// activeStatuses has no room; their pictures are sprites 700 to 707.
+#define ICON_OWN 15
+#define ICONS(object) \
+  (((object)->activeStatuses & 0x7fff) | (u32)(gBattleWork->addedIcons[(object) - gBattleWork->objects] & 15) << ICON_OWN)
 
 /// Builds the status icon bits of unit id's statuses into its battle
 /// object's activeStatuses, which BattleStatusIcon_Cycle shows. Called
@@ -288,6 +294,7 @@ s32 BattleUnit_BuildStatusFlags(s32 unitId, struct BattleObject *battleObject) {
   if (unit->regenerate != 0)
     flags |= ICON_REGENERATE;
   battleObject->activeStatuses = flags;
+  gBattleWork->addedIcons[battleObject - gBattleWork->objects] = Added_Icons(unitId);
 }
 
 /// The frames each status icon shows before the next one's turn.
@@ -326,19 +333,19 @@ s32 BattleStatusIcon_Cycle(struct BattleObject *battleObject) {
   // status appears with no icon shown.
   shownIcon = (struct SpriteAnim *)battleObject->animationEntry;
   if ((shownIcon == 0
-           ? (s16)battleObject->activeStatuses != 0
-           : (((s16)battleObject->activeStatuses >> battleObject->shownStatus) &
+           ? ICONS(battleObject) != 0
+           : ((ICONS(battleObject) >> battleObject->shownStatus) &
               1) == 0) ||
       battleObject->cycleTimer == 0) {
     iconAnimation = -1;
     actor = battleObject->actor;
-    if ((s16)battleObject->activeStatuses != 0) {
+    if (ICONS(battleObject) != 0) {
       // The next status after the shown one, wrapping around.
       previousCondition = battleObject->shownStatus;
       for (iconAnimation = previousCondition + 1;; iconAnimation++) {
         if (iconAnimation > ICON_MAX - 1)
           iconAnimation = 0;
-        if ((((s16)battleObject->activeStatuses >> iconAnimation) & 1) != 0)
+        if (((ICONS(battleObject) >> iconAnimation) & 1) != 0)
           break;
       }
 
@@ -358,9 +365,9 @@ s32 BattleStatusIcon_Cycle(struct BattleObject *battleObject) {
       // Units 32 pixels wide take their own set of icon animations.
       if (iconAnimation >= 0) {
         if (record->width == 32)
-          iconAnimation += ICON_ANIMATION_NARROW;
+          iconAnimation += iconAnimation < ICON_OWN ? ICON_ANIMATION_NARROW : 700 - ICON_OWN;
         else
-          iconAnimation += ICON_ANIMATION_WIDE;
+          iconAnimation += iconAnimation < ICON_OWN ? ICON_ANIMATION_WIDE : 704 - ICON_OWN;
       }
 
       if (battleObject->animationEntry != 0 && changed != 0) {
@@ -432,7 +439,7 @@ s32 BattleObject_UpdatePose(s32 unitId) {
 
   Actor_SelectAnimationFar(BattleObject_Get(unitId)->actor, pose);
   Actor_SetAnimationSpeedFar(BattleObject_Get(unitId)->actor,
-                             (unitId & 3) + 14);
+                             Added_ShownFrozen(BattleObject_Get(unitId)) ? 0 : (unitId & 3) + 14);
 }
 
 /// Releases every sprite unitId's actor holds and leaves it with none,

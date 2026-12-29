@@ -1427,5 +1427,12 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 3,
         .defeatSound = 1,
     },
+    // Enemy id 237: a gaol guard: the soldier's drawing in plain grey.
+    {
+        .animation = 653,
+        .palette = 6, // SPRITE_COLOR_GREY
+        .attackAnim = 5,
+        .defeatSound = 4,
+    },
 };
 // clang-format on

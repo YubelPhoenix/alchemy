@@ -229,6 +229,7 @@ enum AbilityId {
   ABILITY_ALECTO_BLOOD_SPARK = 0x269,
   ABILITY_ALECTO_RAISE_BLADE = 0x26a,
   ABILITY_ALECTO_CRIMSON_JUDGMENT = 0x26b,
+  ABILITY_BOND = 153, ///< Isaac's; in an empty row, for a learned move's number is below 512
   ABILITY_UNDERTOW_THREE_JAWS = 0x26c, ///< the Undertow Cisterns: Undertow seven, and one each (namaris_four.c)
   ABILITY_UNDERTOW_DRAG_UNDER = 0x26d,
   ABILITY_UNDERTOW_BLACK_SPRAY = 0x26e,

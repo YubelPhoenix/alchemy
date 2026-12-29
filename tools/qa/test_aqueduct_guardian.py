@@ -9,10 +9,10 @@ import battleforge as b
 def test_slots_and_rhythm():
     d = b.load(TBS) if b.load.__code__.co_argcount else b.load()
     e = d['enemies'][189]['fields']
-    assert e['hp'] == 1700 and e['turns'] == 1 and e['elementPreset'] == 24
+    assert e['hp'] == 1300 and e['turns'] == 1 and e['elementPreset'] == 24
     a = e['abilities']; assert a == ['ABILITY_ATTACK', 424, 490, 35, 'ABILITY_ATTACK', 'ABILITY_ATTACK', 490, 35]
     assert [i for i, v in enumerate(a) if v == 35] == [i + 1 for i, v in enumerate(a) if v == 490] == [3, 7]      # every Deluge follows its warning
-    assert d['formations'][427]['fields']['memberIds'] == [189] or 'CISTERN' in str(d['formations'][427])
+    assert d['formations'][427]['fields']['memberIds'][0] == 189 or 'CISTERN' in str(d['formations'][427])
     assert 'formations' in d and not d['formations'][421].get('fields')                                                          # still the duel's
     assert re.search(r'ENCOUNTER_ZONE_AQUEDUCT_GUARDIAN = 128', (TBS / 'include/unit/overworld/overworld.h').read_text())
 
