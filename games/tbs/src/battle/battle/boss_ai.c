@@ -1431,7 +1431,7 @@ static s32 BossAI_SoldierChooseSlot(struct Unit *unit) {
     return SOLDIER_SURROUND;
   if (plain && (unit->aiActionIndex >> GUARD_WAIT_SHIFT(SOLDIER_ORDER) & 3) == 0 && roll >= 216)
     return SOLDIER_ORDER;
-  return SOLDIER_ATTACK;
+  return SOLDIER_ATTACK + (Battle_RandomFar() & 0xff) % 6; // his blade, one way or another
 }
 
 /// Whoever has been shut in, three times in four; not one who is guarding.
