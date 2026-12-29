@@ -13,6 +13,11 @@
 #include "scene_exits.h"
 #endif
 
+// field/party_talk.c
+void Talk_Watch(void);
+void Talk_Interrupt(void);
+s32 Talk_Play(void);
+
 
 /// The actor system's work (struct ActorSystemWork, gActorSystemWork in
 /// HEAP_SLOT_ACTOR_SYSTEM), seen as the flag that suspends sprite projection
@@ -261,6 +266,7 @@ s32 SceneManager_Run(s32 entrance) {
       gSaveBlock.layer = actor->layer;
 
       // Handle the pending requests, most urgent first.
+      Talk_Interrupt();
       while (Field_CountRequests() != 0) {
         s32 next = work->exit;
 
@@ -387,6 +393,9 @@ s32 SceneManager_Run(s32 entrance) {
           // The File Screen (B + Select in debug mode opens the debug menu).
           AreaNameWindow_HideFar();
           Leader_StopMoving();
+          // Ashfall: Select plays what the party has to talk about.
+          if (Talk_Play())
+            continue;
           Sound_PlaySongFar(SE_MENU_CURSOR_MOVE);
           WorldMap_Freeze();
           GameFlag_SetFar(FLAG_MENU_OPEN);
@@ -513,6 +522,7 @@ s32 SceneManager_Run(s32 entrance) {
             localDarkness = AshfallMoonlight_Update(actor->x.fixed >> 16,
                                  actor->z.fixed >> 16, localDarkness);
         }
+        Talk_Watch();
         if (gDebugMode == 0 || GameFlag_GetFar(FLAG_DEBUG_STEPS_OFF) == 0)
           Field_UpdateWalking(actor->layer, actor->x.fixed, actor->y.fixed,
                               actor->z.fixed);

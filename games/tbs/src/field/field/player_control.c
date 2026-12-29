@@ -103,7 +103,7 @@ s32 Field_CheckConfiguredKeys(void) {
   if (work == NULL)
     return 0;
   if (gKeysPressed & gSaveBlock.selectKeys) {
-    work->fieldMenu = 1;
+    work->fieldMenu = 2; // Ashfall: Select, and not A (party_talk.c)
     result = 1;
   } else if (gKeysPressed & gSaveBlock.aKeys) {
     work->aButton = 1;

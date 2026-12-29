@@ -81364,3 +81364,91 @@ msgstr "{argument_actor_name:1} sets its feet and draws back."
 msgctxt "MsgDuoJoins"
 msgid "15894"
 msgstr "{argument_actor_name:1} joins in!"
+
+msgctxt "MsgTalkSelect"
+msgid "15895"
+msgstr "{button_icon:6}"
+
+msgctxt "MsgTalkBoots"
+msgid "15896"
+msgstr "Wet Boots"
+
+msgctxt "MsgTalkLinna"
+msgid "15897"
+msgstr "Linna"
+
+msgctxt "MsgTalkBoots1"
+msgid "15898"
+msgstr "What is that smell?{end_wait}"
+
+msgctxt "MsgTalkBoots2"
+msgid "15899"
+msgstr "What smell?{end_wait}"
+
+msgctxt "MsgTalkBoots3"
+msgid "15900"
+msgstr "It's your boots, Garet.{end_wait}"
+
+msgctxt "MsgTalkBoots4"
+msgid "15901"
+msgstr "They got wet. They'll dry.{end_wait}"
+
+msgctxt "MsgTalkBoots5"
+msgid "15902"
+msgstr "They got wet four days\nago.{end_wait}"
+
+msgctxt "MsgTalkBoots6"
+msgid "15903"
+msgstr "So they're nearly dry!{end_wait}"
+
+msgctxt "MsgTalkBoots7"
+msgid "15904"
+msgstr "Leave them outside\ntonight.{end_wait}"
+
+msgctxt "MsgTalkBoots8"
+msgid "15905"
+msgstr "Somebody'll take them!{end_wait}"
+
+msgctxt "MsgTalkBoots9"
+msgid "15906"
+msgstr "Nobody's going to take\nthem.{end_wait}"
+
+msgctxt "MsgTalkLinna1"
+msgid "15907"
+msgstr "You haven't said anything\nsince the drain.{end_wait}"
+
+msgctxt "MsgTalkLinna2"
+msgid "15908"
+msgstr "I've healed people who\nwere worse off.{end_wait}"
+
+msgctxt "MsgTalkLinna3"
+msgid "15909"
+msgstr "She was gone before you\ngot to her.{end_wait}"
+
+msgctxt "MsgTalkLinna4"
+msgid "15910"
+msgstr "You don't know that.{end_wait}"
+
+msgctxt "MsgTalkLinna5"
+msgid "15911"
+msgstr "I could hear her. Then I\ncouldn't.{end_wait}"
+
+msgctxt "MsgTalkLinna6"
+msgid "15912"
+msgstr "Isaac covered for her.\nWhy'd she go and tell?{end_wait}"
+
+msgctxt "MsgTalkLinna7"
+msgid "15913"
+msgstr "I don't know.{end_wait}"
+
+msgctxt "MsgTalkLinna8"
+msgid "15914"
+msgstr "She thought her captain\nwas a good person.{end_wait}"
+
+msgctxt "MsgTalkLinna9"
+msgid "15915"
+msgstr "So what do we do?{end_wait}"
+
+msgctxt "MsgTalkLinna10"
+msgid "15916"
+msgstr "Find out who gave the\norder.{end_wait}"

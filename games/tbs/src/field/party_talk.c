@@ -1,0 +1,382 @@
+/// @file
+/// Party talks (Ashfall; the author, 29 December 2026, after the skits of the
+/// Tales games). When the four have something to say to one another its title
+/// waits at the bottom left of the field, and Select plays it. The map goes dark,
+/// their portraits come in from the sides, and whoever is speaking stands
+/// forward. docs/party-talks.md says how one is written. In the ROM tail.
+#include "../overworld/overworld_internal.h"
+#include "affine.h"
+#include "graphics/render_input.h"
+#include "unit/window/screens.h"
+#include "unit/window/window.h"
+#include "window.h"
+
+extern struct ActorSystemWork *gActorSystemWork;
+
+enum { FACES = 4, NOBODY = 0xff };
+/// What a face does as its line begins.
+enum { STILL, BOUNCE, SHAKE, LEAN, DROOP, TALL };
+enum { TALK_SERIOUS, TALK_LIGHT, TALK_ROAD };
+/// A message, who says it (the party's own unit ids) and how. With no message:
+/// `who` comes in and says nothing, or with NOBODY everybody waits `act` frames.
+struct TalkLine {
+  s32 message;
+  u8 who, act;
+};
+struct Talk {
+  s32 title;
+  u8 kind;
+  u8 cast[FACES]; ///< from left to right
+  s16 from;       ///< the flag that brings it
+  s16 gone;       ///< and the one that takes it away again; 0 for none
+  s16 seen;
+  const struct TalkLine *lines;
+};
+
+static const struct TalkLine sLinna[] = {
+    {0, MIA, 0},
+    {0, NOBODY, 60},
+    {MsgTalkLinna1, GARET, STILL},
+    {MsgTalkLinna2, MIA, STILL},
+    {MsgTalkLinna3, IVAN, STILL},
+    {MsgTalkLinna4, MIA, LEAN},
+    {MsgTalkLinna5, IVAN, DROOP},
+    {0, NOBODY, 90},
+    {MsgTalkLinna6, GARET, STILL},
+    {MsgTalkLinna7, ISAAC, STILL},
+    {MsgTalkLinna8, IVAN, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkLinna9, GARET, STILL},
+    {MsgTalkLinna10, ISAAC, LEAN},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sBoots[] = {
+    {MsgTalkBoots1, IVAN, TALL},
+    {MsgTalkBoots2, GARET, STILL},
+    {MsgTalkBoots3, MIA, STILL},
+    {MsgTalkBoots4, GARET, BOUNCE},
+    {MsgTalkBoots5, IVAN, LEAN},
+    {MsgTalkBoots6, GARET, BOUNCE},
+    {MsgTalkBoots7, MIA, STILL},
+    {MsgTalkBoots8, GARET, SHAKE},
+    {0, NOBODY, 60},
+    {MsgTalkBoots9, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
+static const struct Talk sTalks[] = {
+    {MsgTalkBoots, TALK_LIGHT, {IVAN, GARET, ISAAC, MIA}, FLAG_REACH_TAMSIN_MET, FLAG_REACH_DRAINED, FLAG_TALK_BOOTS, sBoots},
+    {MsgTalkLinna, TALK_SERIOUS, {IVAN, MIA, GARET, ISAAC}, FLAG_LINNA_DEAD, 0, FLAG_TALK_LINNA, sLinna},
+};
+#define TALKS ((s32)(sizeof(sTalks) / sizeof(sTalks[0])))
+
+/// What the field keeps between frames, at the end of its work's spare bytes.
+struct Waiting {
+  struct Window *window;
+  u16 calm; ///< frames with nothing going on
+  s16 shown; ///< which title the window has, plus one
+};
+#define WAITING ((struct Waiting *)(((u32)gFieldWork->unusedAfterTemplates + 0xa03) & ~3u))
+#define CALM_FRAMES 50
+
+static s32 Talk_Waits(const struct Talk *talk) {
+  s32 i;
+
+  if (!GameFlag_GetFar(talk->from) || GameFlag_GetFar(talk->seen) || (talk->gone != 0 && GameFlag_GetFar(talk->gone)))
+    return 0;
+  for (i = 0; i < FACES; i++)
+    if (!GameFlag_GetFar(talk->cast[i])) /* the first flags are who is in the party */
+      return 0;
+  return 1;
+}
+
+/// The one that came last of those waiting, before `before`; or -1.
+static s32 Talk_Next(s32 before) {
+  s32 i;
+
+  for (i = before - 1; i >= 0; i--)
+    if (Talk_Waits(&sTalks[i]))
+      return i;
+  return -1;
+}
+
+static void Talk_HidePrompt(void) {
+  struct Waiting *waiting = WAITING;
+
+  waiting->calm = 0;
+  if (waiting->shown != 0) {
+    waiting->shown = 0;
+    if (waiting->window != 0 && waiting->window->flags != 0)
+      Window_Close(waiting->window, 2);
+    waiting->window = 0;
+  }
+}
+
+/// Each frame that the leader is the player's.
+void Talk_Watch(void) {
+  struct Waiting *waiting = WAITING;
+  s32 which, x = 0, y = 0;
+  u32 width, height;
+
+  if (Field_CountRequests() != 0)
+    return; /* Talk_Interrupt has a look at it */
+  if (gFieldWork->busy || gFieldWork->revealActive || GameFlag_GetFar(FLAG_MENU_OPEN) || gScreenFadeFrames || gScreenFadeTargetLevel) {
+    if (waiting->shown != 0)
+      Talk_HidePrompt();
+    waiting->calm = 0;
+    return;
+  }
+  if (waiting->shown != 0 || waiting->calm > CALM_FRAMES)
+    return;
+  if (++waiting->calm <= CALM_FRAMES)
+    return;
+  which = Talk_Next(TALKS);
+  if (which < 0)
+    return;
+  Text_GetMessageSize(sTalks[which].title, &x, &y, &width, &height);
+  waiting->window = Window_Create(0, 17, width + 2, 3, WINDOW_FLAG_INSTANT);
+  if (waiting->window == 0)
+    return;
+  Text_DrawMessageAsTiles(MsgTalkSelect, waiting->window, 0, 0);
+  Text_DrawMessageAsTiles(sTalks[which].title, waiting->window, 18, 0);
+  waiting->shown = which + 1;
+}
+
+struct Face {
+  struct WindowSprite *sprite;
+  u16 colours[16];
+  s16 x, wantedX; ///< of its middle
+  s16 lift;       ///< pixels
+  s16 size, wantedSize; ///< 8.8
+  s16 light, wantedLight; ///< of 32
+  u8 act, clock, here;
+};
+struct Stage {
+  struct Face faces[FACES];
+  s16 dark, wantedDark;
+};
+#define STAGE ((struct Stage *)gHeapSlots[HEAP_SLOT_SETTINGS_MENU])
+#define SIZE_AT_REST 0x160
+#define SIZE_SPEAKING 0x1b0
+#define LIGHT_AT_REST 17
+#define LIGHT_SPEAKING 32
+#define FACES_Y 66
+
+/// The palettes the four take: the portraits' own two, and two of the field's,
+/// whose sprites are not drawn meanwhile.
+static s32 Face_Palette(s32 place) { return 15 - place; }
+
+static s32 Ease(s32 now, s32 wanted, s32 part) {
+  s32 step = (wanted - now) / part;
+
+  if (step == 0 && now != wanted)
+    step = wanted > now ? 1 : -1;
+  return now + step;
+}
+
+static void Stage_Task(void) {
+  struct Stage *stage = STAGE;
+  s32 i, c;
+
+  stage->dark = Ease(stage->dark, stage->wantedDark, 6);
+  REG_BLDCNT = BLDCNT_EFFECT_DARKEN | 0x2e; /* every layer but the windows' and the sprites */
+  REG_BLDY = stage->dark;
+  for (i = 0; i < FACES; i++) {
+    struct Face *face = &stage->faces[i];
+    struct AffineTransform shape;
+    s32 x, y = FACES_Y, size;
+
+    if (face->sprite == 0 || !face->here)
+      continue;
+    face->x = Ease(face->x, face->wantedX, 5);
+    face->size = Ease(face->size, face->wantedSize, 4);
+    c = Ease(face->light, face->wantedLight, 4);
+    if (c != face->light || face->clock == 0) {
+      s32 k;
+
+      face->light = c;
+      for (k = 1; k < 16; k++) {
+        u16 colour = face->colours[k];
+
+        OBJ_PLTT_COLOR(Face_Palette(i), k) = ((colour & 31) * c >> 5) | ((colour >> 5 & 31) * c >> 5) << 5 | ((colour >> 10 & 31) * c >> 5) << 10;
+      }
+    }
+    if (face->clock < 200)
+      face->clock++;
+    x = face->x;
+    size = face->size;
+    switch (face->act) {
+    case BOUNCE: /* twice */
+      if (face->clock < 32)
+        y -= (face->clock & 15) * (16 - (face->clock & 15)) / 6;
+      break;
+    case SHAKE:
+      if (face->clock < 28)
+        x += face->clock & 2 ? 3 : -3;
+      break;
+    case LEAN:
+      y += face->clock < 12 ? face->clock / 2 : 6;
+      size += face->clock < 12 ? face->clock * 3 : 36;
+      break;
+    case DROOP:
+      y += face->clock < 40 ? face->clock / 5 : 8;
+      break;
+    case TALL:
+      if (face->clock < 24)
+        y -= 6;
+      break;
+    }
+    shape.scaleX = shape.scaleY = size;
+    shape.angle = 0;
+    face->sprite->oam.matrix = OamMatrix_AllocFromTransform(&shape);
+    face->sprite->oam.affineMode = 3;
+    face->sprite->oam.x = x - 32;
+    face->sprite->oam.y = y - 32;
+    face->sprite->sentinel = 0xfc;
+  }
+}
+
+/// Where each who is here stands: evenly across, in the order of the cast.
+static void Stage_Spread(void) {
+  struct Stage *stage = STAGE;
+  s32 i, here = 0, at = 0;
+
+  for (i = 0; i < FACES; i++)
+    here += stage->faces[i].here;
+  for (i = 0; i < FACES; i++)
+    if (stage->faces[i].here)
+      stage->faces[i].wantedX = 120 - (here - 1) * 28 + at++ * 56;
+}
+
+/// Loads a portrait and lets it in from the nearer side.
+static void Face_Enter(struct Window *holder, s32 place, s32 who) {
+  struct Face *face = &STAGE->faces[place];
+  s32 slot = 0, tile, k;
+
+  if (face->here)
+    return;
+  Icon_LoadWithPalette(Portrait_GetForSpeaker(who), 0, &slot, &tile, Face_Palette(place), 0);
+  for (k = 0; k < 16; k++)
+    face->colours[k] = OBJ_PLTT_COLOR(Face_Palette(place), k);
+  face->x = place < 2 ? -40 : 280;
+  face->size = face->wantedSize = SIZE_AT_REST;
+  face->light = face->wantedLight = LIGHT_AT_REST;
+  face->sprite = WindowSprite_Create(slot, OUTPUT_SIZE_32X32, holder, 240, 0);
+  if (face->sprite == 0)
+    return;
+  face->sprite->oam.palette = Face_Palette(place);
+  face->here = 1;
+  Stage_Spread();
+}
+
+static void Stage_Speaker(s32 place, s32 act) {
+  s32 i;
+
+  for (i = 0; i < FACES; i++) {
+    struct Face *face = &STAGE->faces[i];
+
+    face->wantedSize = i == place ? SIZE_SPEAKING : SIZE_AT_REST;
+    face->wantedLight = i == place ? LIGHT_SPEAKING : LIGHT_AT_REST;
+    if (i == place) {
+      face->act = act;
+      face->clock = 0;
+    } else if (face->act != DROOP)
+      face->act = STILL;
+  }
+}
+
+static void Talk_Say(s32 who, s32 message) {
+  struct Window *window;
+  s32 x = 0, y = 0;
+  u32 width, height;
+
+  Text_GetMessageSize(message, &x, &y, &width, &height);
+  window = Message_OpenWindow(message, (30 - (s32)width) / 2, 19 - height, 1 | (gSaveBlock.speech != 0 ? Speaker_GetVoiceFar(who) << 16 : 0));
+  if (window == 0)
+    return;
+  while (!TextPrinter_AllFinished())
+    WaitFrames(1);
+  Window_Close(window, 1);
+  while (!Window_IsClosed(window))
+    WaitFrames(1);
+  WaitFrames(3); /* its printer lets go of the window, which the next one takes */
+}
+
+static void Talk_Run(const struct Talk *talk) {
+  struct ActorSystemWork *actors = gActorSystemWork;
+  const struct TalkLine *line;
+  struct Window *holder;
+  u16 blend = REG_BLDCNT;
+  s32 i, x = 0, y = 0, keptSuspended = actors->suspended;
+  u32 width, height;
+
+  AllocHeapSlotEwram(HEAP_SLOT_SETTINGS_MENU, sizeof(struct Stage));
+  Iwram_ClearWords(STAGE, sizeof(struct Stage));
+  STAGE->wantedDark = 10;
+  actors->suspended = 1;
+  WaitFrames(2);
+  Text_GetMessageSize(talk->title, &x, &y, &width, &height);
+  holder = Window_Create(0, 0, width, 3, WINDOW_FLAG_INSTANT);
+  Text_DrawMessageAsTiles(talk->title, holder, 0, 0);
+  Task_Add(Stage_Task, TASK_PASS_FRAME);
+  WaitFrames(20);
+  for (line = talk->lines; line->message != 0 || line->who != NOBODY || line->act != 0; line++) {
+    if (line->who == NOBODY) {
+      Stage_Speaker(-1, STILL);
+      WaitFrames(line->act);
+      continue;
+    }
+    for (i = 0; i < FACES; i++)
+      if (talk->cast[i] == line->who)
+        break;
+    if (!STAGE->faces[i].here) {
+      Face_Enter(holder, i, line->who);
+      WaitFrames(talk->kind == TALK_LIGHT ? 10 : 22);
+    }
+    Stage_Speaker(i, line->act);
+    if (line->message != 0)
+      Talk_Say(line->who, line->message);
+    if (gKeysHeld & KEY_START)
+      break; /* enough of it */
+  }
+  Stage_Speaker(-1, STILL);
+  for (i = 0; i < FACES; i++)
+    STAGE->faces[i].wantedX = STAGE->faces[i].wantedX < 120 ? -48 : 288;
+  STAGE->wantedDark = 0;
+  WaitFrames(24);
+  Task_Remove(Stage_Task);
+  Window_Close(holder, 2);
+  WaitFrames(2);
+  FreeHeapSlot(HEAP_SLOT_SETTINGS_MENU);
+  Palette_LoadBasicSpriteColors();
+  REG_BLDY = 0;
+  REG_BLDCNT = blend;
+  actors->suspended = keptSuspended;
+}
+
+#define SELECTED 2 ///< FieldWork.fieldMenu, from Field_CheckConfiguredKeys
+/// Something is asked of the field: the title goes, unless it is Select.
+void Talk_Interrupt(void) {
+  if (gFieldWork->fieldMenu != SELECTED)
+    Talk_HidePrompt();
+}
+
+/// The field menu is asked for. With Select, and a title shown, that is played
+/// instead: 1.
+s32 Talk_Play(void) {
+  s32 which = WAITING->shown - 1;
+
+  if (which < 0)
+    return 0;
+  Talk_HidePrompt();
+  if (gFieldWork->fieldMenu != SELECTED)
+    return 0;
+  Sound_PlaySongFar(SE_MENU_CONFIRM);
+  WorldMap_Freeze();
+  GameFlag_SetFar(FLAG_MENU_OPEN);
+  GameFlag_SetFar(sTalks[which].seen);
+  Talk_Run(&sTalks[which]);
+  WorldMap_Unfreeze();
+  GameFlag_ClearFar(FLAG_MENU_OPEN);
+  gFieldWork->fieldMenu = 0;
+  return 1;
+}
