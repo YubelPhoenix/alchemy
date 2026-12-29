@@ -264,6 +264,11 @@ select_again:
     abilityId = ABILITY_ALLY_SEARCH;
     useItem = 0;
   }
+  // The four of Namaris: what she prepared last turn (namaris_four.c).
+  if (retry != 0 && failedChoices == 0 && Four_Release(unit) != 0) {
+    abilityId = Four_Release(unit);
+    useItem = 0;
+  }
   if (punish != 0) {
     abilityId = ABILITY_ANNIHILATION;
     useItem = 0;
@@ -438,7 +443,8 @@ select_again:
                   abilityId == ABILITY_SPASM) ||
                  (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE && abilityId == ARENA_HEALING_AURA) ||
                  (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL) ||
-                 (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN && abilityId == ARENA_RECOVERY))
+                 (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA_XIAN && abilityId == ARENA_RECOVERY) ||
+                 abilityId >= ABILITY_MAKARIA_STILL_HEART)
         allyTarget = Battle_FindTaggedSlotByValue(request->unitId);
       else
         allyTarget = BattleAI_ChooseTarget(request->unitId, ability);

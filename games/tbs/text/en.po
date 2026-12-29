@@ -81171,7 +81171,7 @@ msgstr "The Crucible"
 msgctxt "MsgArenaComplete"
 msgid "15830"
 msgstr ""
-"You've won all 31 fights\n"
+"You've won all 37 fights\n"
 "in The Crucible!{page_break}"
 "Thank you for playing.\n"
 "Stay and fight as long\n"
@@ -81864,3 +81864,434 @@ msgctxt "MsgArenaSaid242"
 msgid "15954"
 msgstr ""
 "Any time.{end_wait}"
+
+msgctxt "MsgEnemyMakaria"
+msgid "15955"
+msgstr "Makaria"
+
+msgctxt "MsgEnemyKeres"
+msgid "15956"
+msgstr "Keres"
+
+msgctxt "MsgEnemyMelinoe"
+msgid "15957"
+msgstr "Melinoe"
+
+msgctxt "MsgEnemyAlecto"
+msgid "15958"
+msgstr "Alecto"
+
+msgctxt "MsgFourStillHeart"
+msgid "15959"
+msgstr "Still Heart"
+
+msgctxt "MsgFourLastMeasure"
+msgid "15960"
+msgstr "Last Measure"
+
+msgctxt "MsgFourMercysMark"
+msgid "15961"
+msgstr "Mercy's Mark"
+
+msgctxt "MsgFourFinalMercy"
+msgid "15962"
+msgstr "Final Mercy"
+
+msgctxt "MsgFourFirstLight"
+msgid "15963"
+msgstr "First Light"
+
+msgctxt "MsgFourCrosswind"
+msgid "15964"
+msgstr "Crosswind"
+
+msgctxt "MsgFourSetSpear"
+msgid "15965"
+msgstr "Set Spear"
+
+msgctxt "MsgFourFatalPursuit"
+msgid "15966"
+msgstr "Fatal Pursuit"
+
+msgctxt "MsgFourBorrowedLight"
+msgid "15967"
+msgstr "Borrowed Light"
+
+msgctxt "MsgFourFalseDawn"
+msgid "15968"
+msgstr "False Dawn"
+
+msgctxt "MsgFourEcho"
+msgid "15969"
+msgstr "Echo"
+
+msgctxt "MsgFourPhantomRequiem"
+msgid "15970"
+msgstr "Phantom Requiem"
+
+msgctxt "MsgFourRedReprisal"
+msgid "15971"
+msgstr "Red Reprisal"
+
+msgctxt "MsgFourBloodSpark"
+msgid "15972"
+msgstr "Blood Spark"
+
+msgctxt "MsgFourRaiseBlade"
+msgid "15973"
+msgstr "Raise Blade"
+
+msgctxt "MsgFourCrimsonJudgment"
+msgid "15974"
+msgstr "Crimson Judgment"
+
+msgctxt "MsgFourTellMercy"
+msgid "15975"
+msgstr "{argument_actor_name:1} is marked for mercy!"
+
+msgctxt "MsgFourTellPursuit"
+msgid "15976"
+msgstr "Keres sets her spear at {argument_actor_name:1}!"
+
+msgctxt "MsgFourTellEcho"
+msgid "15977"
+msgstr "An echo closes around {argument_actor_name:1}!"
+
+msgctxt "MsgFourTellJudgment"
+msgid "15978"
+msgstr "Alecto raises her blade!"
+
+msgctxt "MsgFourTellStill"
+msgid "15979"
+msgstr "Makaria waits for a spell!"
+
+msgctxt "MsgFourDrinks"
+msgid "15980"
+msgstr "Makaria drinks in the magic!"
+
+msgctxt "MsgFourTellReprisal"
+msgid "15981"
+msgstr "Alecto waits for a blow!"
+
+msgctxt "MsgFourReprisal"
+msgid "15982"
+msgstr "Alecto strikes back!"
+
+msgctxt "MsgFourBorrowed"
+msgid "15983"
+msgstr "Melinoe takes {argument_actor_name:1}'s strength!"
+
+msgctxt "MsgFourDawn"
+msgid "15984"
+msgstr "The Djinn rest a turn longer!"
+
+msgctxt "MsgFourEchoTakes"
+msgid "15985"
+msgstr "The echo takes {argument_signed_number} PP from {argument_actor_name:1}!"
+
+msgctxt "MsgFourCost"
+msgid "15986"
+msgstr "Her own blood lights the blade!"
+
+msgctxt "MsgFourSaid00"
+msgid "15987"
+msgstr ""
+"You look cold.{end_wait}"
+
+msgctxt "MsgFourSaid01"
+msgid "15988"
+msgstr ""
+"We're fine.{end_wait}"
+
+msgctxt "MsgFourSaid02"
+msgid "15989"
+msgstr ""
+"So did the others.\n"
+"Then they lay down.{end_wait}"
+
+msgctxt "MsgFourSaid03"
+msgid "15990"
+msgstr ""
+"Why didn't you wake them?{end_wait}"
+
+msgctxt "MsgFourSaid04"
+msgid "15991"
+msgstr ""
+"I was holding the door.{page_break}"
+"Draw your sword.\n"
+"I'd rather be hated by\n"
+"someone still standing.{end_wait}"
+
+msgctxt "MsgFourSaid05"
+msgid "15992"
+msgstr ""
+"Which one of\n"
+"you is fastest?{end_wait}"
+
+msgctxt "MsgFourSaid06"
+msgid "15993"
+msgstr ""
+"Me!{end_wait}"
+
+msgctxt "MsgFourSaid07"
+msgid "15994"
+msgstr ""
+"It's me, {actor_name:2}.{end_wait}"
+
+msgctxt "MsgFourSaid08"
+msgid "15995"
+msgstr ""
+"Thank you.\n"
+"I'll start with him.{end_wait}"
+
+msgctxt "MsgFourSaid09"
+msgid "15996"
+msgstr ""
+"You all look very\n"
+"strong today.{end_wait}"
+
+msgctxt "MsgFourSaid10"
+msgid "15997"
+msgstr ""
+"You don't mean that.{end_wait}"
+
+msgctxt "MsgFourSaid11"
+msgid "15998"
+msgstr ""
+"No. But people stand\n"
+"still when I say it.{end_wait}"
+
+msgctxt "MsgFourSaid12"
+msgid "15999"
+msgstr ""
+"Do you ever\n"
+"tell the truth?{end_wait}"
+
+msgctxt "MsgFourSaid13"
+msgid "16000"
+msgstr ""
+"I write it down.\n"
+"Nobody asks to read it.{end_wait}"
+
+msgctxt "MsgFourSaid14"
+msgid "16001"
+msgstr ""
+"Hit me first.{end_wait}"
+
+msgctxt "MsgFourSaid15"
+msgid "16002"
+msgstr ""
+"Go on. Everyone wants to.\n"
+"We'll both feel better.{end_wait}"
+
+msgctxt "MsgFourSaid16"
+msgid "16003"
+msgstr ""
+"I don't hit people\n"
+"because they ask.{end_wait}"
+
+msgctxt "MsgFourSaid17"
+msgid "16004"
+msgstr ""
+"Then I'll give\n"
+"you a reason.{end_wait}"
+
+msgctxt "MsgFourSaid18"
+msgid "16005"
+msgstr ""
+"Take your time.\n"
+"We're in no hurry.{end_wait}"
+
+msgctxt "MsgFourSaid19"
+msgid "16006"
+msgstr ""
+"I am.{end_wait}"
+
+msgctxt "MsgFourSaid20"
+msgid "16007"
+msgstr ""
+"She is.\n"
+"I'm sorry about her.{end_wait}"
+
+msgctxt "MsgFourSaid21"
+msgid "16008"
+msgstr ""
+"That's the first true\n"
+"thing you've said.{end_wait}"
+
+msgctxt "MsgFourSaid22"
+msgid "16009"
+msgstr ""
+"Let me go first.{end_wait}"
+
+msgctxt "MsgFourSaid23"
+msgid "16010"
+msgstr ""
+"No. You go first\n"
+"every time.{end_wait}"
+
+msgctxt "MsgFourSaid24"
+msgid "16011"
+msgstr ""
+"Somebody has to get hurt.{end_wait}"
+
+msgctxt "MsgFourSaid25"
+msgid "16012"
+msgstr ""
+"It doesn't have to be you.{end_wait}"
+
+msgctxt "MsgFourSaid26"
+msgid "16013"
+msgstr ""
+"I counted them.\n"
+"Every night. I still do.{end_wait}"
+
+msgctxt "MsgFourSaid27"
+msgid "16014"
+msgstr ""
+"How many?{end_wait}"
+
+msgctxt "MsgFourSaid28"
+msgid "16015"
+msgstr ""
+"I stopped learning\n"
+"their names, so I\n"
+"could keep counting.{end_wait}"
+
+msgctxt "MsgFourSaid29"
+msgid "16016"
+msgstr ""
+"Tell us one you remember.{end_wait}"
+
+msgctxt "MsgFourSaid30"
+msgid "16017"
+msgstr ""
+"Nobody ever asked me that.{end_wait}"
+
+msgctxt "MsgFourSaid31"
+msgid "16018"
+msgstr ""
+"You kept up.{end_wait}"
+
+msgctxt "MsgFourSaid32"
+msgid "16019"
+msgstr ""
+"You knocked me\n"
+"down four times!{end_wait}"
+
+msgctxt "MsgFourSaid33"
+msgid "16020"
+msgstr ""
+"And you got up five.{end_wait}"
+
+msgctxt "MsgFourSaid34"
+msgid "16021"
+msgstr ""
+"I told them it was\n"
+"getting warmer.{end_wait}"
+
+msgctxt "MsgFourSaid35"
+msgid "16022"
+msgstr ""
+"Was it?{end_wait}"
+
+msgctxt "MsgFourSaid36"
+msgid "16023"
+msgstr ""
+"They smiled.\n"
+"I'd say it again.{end_wait}"
+
+msgctxt "MsgFourSaid37"
+msgid "16024"
+msgstr ""
+"I've said that\n"
+"to people too.{end_wait}"
+
+msgctxt "MsgFourSaid38"
+msgid "16025"
+msgstr ""
+"That's all?{end_wait}"
+
+msgctxt "MsgFourSaid39"
+msgid "16026"
+msgstr ""
+"That's all.{end_wait}"
+
+msgctxt "MsgFourSaid40"
+msgid "16027"
+msgstr ""
+"I took the last fire\n"
+"out of a sickroom.{page_break}"
+"Somebody should hit\n"
+"me harder than that.{end_wait}"
+
+msgctxt "MsgFourSaid41"
+msgid "16028"
+msgstr ""
+"Hitting you won't\n"
+"keep them warm.{end_wait}"
+
+msgctxt "MsgFourSaid42"
+msgid "16029"
+msgstr ""
+"No. It won't.{end_wait}"
+
+msgctxt "MsgFourSaid43"
+msgid "16030"
+msgstr ""
+"You said they were tired!{end_wait}"
+
+msgctxt "MsgFourSaid44"
+msgid "16031"
+msgstr ""
+"I said they looked tired.{end_wait}"
+
+msgctxt "MsgFourSaid45"
+msgid "16032"
+msgstr ""
+"Are you hurt?{end_wait}"
+
+msgctxt "MsgFourSaid46"
+msgid "16033"
+msgstr ""
+"I'm fine.{end_wait}"
+
+msgctxt "MsgFourSaid47"
+msgid "16034"
+msgstr ""
+"I didn't ask if\n"
+"you were fine.{end_wait}"
+
+msgctxt "MsgFourSaid48"
+msgid "16035"
+msgstr ""
+"My arm.{end_wait}"
+
+msgctxt "MsgFourSaid49"
+msgid "16036"
+msgstr ""
+"Let me see it.{end_wait}"
+
+msgctxt "MsgArenaMakaria"
+msgid "16037"
+msgstr "Makaria"
+
+msgctxt "MsgArenaKeres"
+msgid "16038"
+msgstr "Keres"
+
+msgctxt "MsgArenaMelinoe"
+msgid "16039"
+msgstr "Melinoe"
+
+msgctxt "MsgArenaAlecto"
+msgid "16040"
+msgstr "Alecto"
+
+msgctxt "MsgArenaKeresPair"
+msgid "16041"
+msgstr "Keres, Melinoe"
+
+msgctxt "MsgArenaMakariaPair"
+msgid "16042"
+msgstr "Makaria, Alecto"

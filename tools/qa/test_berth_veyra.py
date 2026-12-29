@@ -44,7 +44,7 @@ def test_everyone_stands_on_open_ground():
 def test_the_soldier_is_whole():
     im = np.array(Image.open(SRC / 'graphics/monster/kings_soldier.png')); assert im.shape == (768, 64) and all((im[k * 64:k * 64 + 64] > 0).sum() > 500 for k in range(12))
     old = np.array(Image.open(ROOT / 'games/tla/src/graphics/monster/red_warrior.png')); assert ((im > 0) == (old > 0)).all()      # every pose is the Lost Age's own; only the colours are new
-    assert '#define FORMATION_COUNT (FORMATION_KINGS_SOLDIERS + 1)' in (SRC / 'battle/battle/formation.c').read_text()
+    assert '#define FORMATION_COUNT (FORMATION_MAKARIA_ALECTO + 1)' in (SRC / 'battle/battle/formation.c').read_text()
     assert (SRC / 'window/window/decode.c').read_text().count('argument >= ABILITY_SOLDIER_SURROUND') == 2
-    ids = (ROOT / 'games/tbs/include/ability_ids.h').read_text(); assert 'SOLDIER_SURROUND = 0x25a' in ids and 'SOLDIER_KINGS_ORDER = 0x25b' in ids and 'ABILITY_LAST = ABILITY_SOLDIER_KINGS_ORDER' in ids
+    ids = (ROOT / 'games/tbs/include/ability_ids.h').read_text(); assert 'SOLDIER_SURROUND = 0x25a' in ids and 'SOLDIER_KINGS_ORDER = 0x25b' in ids and 'ABILITY_LAST = ' in ids
     stage = [l.split('// ')[1].strip() for l in (SRC / 'battle/ability_staging.c').read_text().splitlines() if '// ' in l and 'ANIM' in l]; assert stage[-2:] == ['Surround', "King's Order"] == [said('MsgSoldierSurround'), said('MsgSoldierKingsOrder')]

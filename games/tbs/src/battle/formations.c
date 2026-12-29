@@ -1998,6 +1998,12 @@ const struct Formation gFormations[] = {
     [462] = {.layout = 2, .memberIds = {208}, .minimumCounts = {1}, .maximumCounts = {1}},
     [463] = {.layout = 2, .memberIds = {209}, .minimumCounts = {1}, .maximumCounts = {1}},
     [464] = {.layout = 2, .memberIds = {217}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_MAKARIA] = {.layout = 2, .memberIds = {ENEMY_ROW_MAKARIA}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_KERES] = {.layout = 2, .memberIds = {ENEMY_ROW_KERES}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_MELINOE] = {.layout = 2, .memberIds = {ENEMY_ROW_MELINOE}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_ALECTO] = {.layout = 2, .memberIds = {ENEMY_ROW_ALECTO}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_KERES_MELINOE] = {.layout = 2, .memberIds = {ENEMY_ROW_KERES, ENEMY_ROW_MELINOE}, .minimumCounts = {1, 1}, .maximumCounts = {1, 1}},
+    [FORMATION_MAKARIA_ALECTO] = {.layout = 2, .memberIds = {ENEMY_ROW_MAKARIA, ENEMY_ROW_ALECTO}, .minimumCounts = {1, 1}, .maximumCounts = {1, 1}},
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

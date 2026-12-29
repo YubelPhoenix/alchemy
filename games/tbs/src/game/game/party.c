@@ -145,6 +145,14 @@ static const u16 sNerethShare[][4] = {
     {1300, 124, 128, 108}, // the Sepulcher's Royal Sentinel
 };
 
+/// Makaria, Keres, Melinoe and Alecto, the same way.
+static const u16 sNamarisShare[][4] = {
+    {1300, 140, 140, 118}, // Makaria
+    {1050, 136, 122, 150}, // Keres
+    {1120, 134, 128, 126}, // Melinoe
+    {1150, 146, 124, 132}, // Alecto
+};
+
 static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
   s32 count = Party_CountMembers();
   s32 i, hp = 0, def = 0, atk = 0, agi = 0, level = 0, value;
@@ -282,7 +290,7 @@ static void Enemy_KeepPace(struct Unit *unit, s32 index) {
 /// and the figures of scripted fights.
 static s32 Enemy_HasOwnMatch(s32 index) {
   return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
-         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_KINGS_SOLDIER) || index == 0 || index == 114 || index == 117 || index == 190;
+         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_ALECTO) || index == 0 || index == 114 || index == 117 || index == 190;
 }
 
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
@@ -346,6 +354,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 3 + index - ENEMY_ROW_LAMP_MOTH]);
   if (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_NEMESIS)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 6 + index - ENEMY_ROW_ACHLYS]);
+  if (index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO)
+    Nereth_MatchParty(unit, sNamarisShare[index - ENEMY_ROW_MAKARIA]);
   if (index == ENEMY_ROW_KINGS_SOLDIER)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 7]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
@@ -377,6 +387,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_LAMP_MOTH ? MsgEnemyLampMoth
                            : index == ENEMY_ROW_SOOT_MOTH ? MsgEnemySootMoth
                            : index == ENEMY_ROW_KINGS_SOLDIER ? MsgEnemyKingsSoldier
+                           : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
                            : index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_NEMESIS ? MsgEnemyAchlys + index - ENEMY_ROW_ACHLYS
                            : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF
                            : index >= ENEMY_ROW_NERETH_WRECKER && index <= ENEMY_ROW_NERETH_LAMP_JELLY ? MsgEnemyBelowWrecker + index - ENEMY_ROW_NERETH_WRECKER

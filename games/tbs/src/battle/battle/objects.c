@@ -604,7 +604,12 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
              (battleObject->resource & SPRITE_ID_MASK) == 493) ||
             (battleObject->resource & SPRITE_ID_MASK) == SPRITE_BATTLE_ASH_JENNA ||
             (battleObject->resource & SPRITE_ID_MASK) == SPRITE_BATTLE_KEGARE ||
-            (battleObject->resource & SPRITE_ID_MASK) == SPRITE_BATTLE_MYSTERY) {
+            (battleObject->resource & SPRITE_ID_MASK) == SPRITE_BATTLE_MYSTERY ||
+            // Achlys and Lethe, and the four of Namaris (AshfallFeetOffsetX).
+            (battleObject->resource & SPRITE_ID_MASK) == 649 ||
+            (battleObject->resource & SPRITE_ID_MASK) == 650 ||
+            ((battleObject->resource & SPRITE_ID_MASK) >= 669 &&
+             (battleObject->resource & SPRITE_ID_MASK) <= 672)) {
           // Body pose offsets must never move the ground shadow. Use the
           // existing independent projected shadow (also visible mid-leap).
           // Ash Jenna's and Kegare's rear slashes slide the body 18 and 8

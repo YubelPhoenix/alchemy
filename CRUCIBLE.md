@@ -11,7 +11,7 @@ The Crucible is where you can try out the bosses of *Golden Sun: Ashfall*, all i
 3. Give the patched game its own file name, so that it does not share a save with Ashfall.
 4. Choose **New Game**. It opens in the arena hall.
 
-Walk up to anyone and talk to them to fight them. The guard in the middle keeps a list of every fight, including the monsters and the fights against two at once. The man beside him sets the party's level: 30, 36 or 45, with Djinn to match. Everyone is healed after each fight, win or lose. Win all 31 and The Crucible will tell you so, and you can keep fighting after that.
+Walk up to anyone and talk to them to fight them. The guard in the middle keeps a list of every fight, including the monsters and the fights against two at once. The man beside him sets the party's level: 30, 36 or 45, with Djinn to match. Everyone is healed after each fight, win or lose. Win all 37 and The Crucible will tell you so, and you can keep fighting after that.
 
 The fights are watched over by Iris, the summon from *The Lost Age*.
 
@@ -21,7 +21,9 @@ The fights are watched over by Iris, the summon from *The Lost Age*.
 
 **Nereth:** Veyra, Corvus, Dresk, Maelis, Vaelen, Achlys, Lethe, Nemesis
 
-**Two at once:** ??? and Heart, Vaelen and Achlys, Lethe and Nemesis, Nemesis and Achlys
+**Namaris:** Makaria, Keres, Melinoe, Alecto
+
+**Two at once:** ??? and Heart, Vaelen and Achlys, Lethe and Nemesis, Nemesis and Achlys, Keres and Melinoe, Makaria and Alecto
 
 **Monsters and guardians:** Saltmaw, Lamp Moth, Royal Sentinel, Rift Golem, Dune Sentinel, Lens Sentinel, Rite Warden, Cistern Beast, the Ossuary Guards
 

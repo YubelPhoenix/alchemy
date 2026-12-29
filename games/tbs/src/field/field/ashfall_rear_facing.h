@@ -123,6 +123,9 @@ static s32 AshfallSwordPoseOffsetX(u32 animationId, s32 frame) {
   }
   return 0;
 }
+/* Achlys, Lethe and the four of Namaris (battle/battle/feet.c). */
+s32 Battle_FeetOffsetX(u32 animationId, s32 frame);
+#define AshfallStandsOverShadow(id) ((u32)(id) - 649 < 2 || (u32)(id) - 669 < 4)
 /* Poses shown an eighth smaller, from the feet up, so that nobody grows as she
  * attacks: Ash Jenna's leap (cells 14 and 15), drawn at full stretch, and Aja's
  * strike (4 and 5), where she stands upright right in front of the party. */
@@ -141,6 +144,7 @@ static s32 AshfallShadowOffsetX(u32 id, s32 frame) {
  * the one they had, so it is drawn twice as wide. */
 static s32 AshfallWideGroundShadow(u32 id, u32 matrices) {
   id &= 0xfff;
-  return (id == 477 || id == 487 || id == 489 || id == 493) && matrices < 24;
+  return (id == 477 || id == 487 || id == 489 || id == 493 ||
+          AshfallStandsOverShadow(id)) && matrices < 24;
 }
 #endif

@@ -908,6 +908,10 @@ Resource_DirectoryTable:
 	resource LetheSprites, Monster_LetheSprites
 	resource NemesisSprites, Monster_NemesisSprites
 	resource KingsSoldierSprites, Monster_KingsSoldierSprites
+	resource MakariaSprites, Monster_MakariaSprites
+	resource KeresSprites, Monster_KeresSprites
+	resource MelinoeSprites, Monster_MelinoeSprites
+	resource AlectoSprites, Monster_AlectoSprites
 	resource Tileset_EditorVeilrestExteriorTilesA, Tileset_EditorVeilrestExteriorTilesA
 	resource Tileset_EditorVeilrestExteriorTilesB, Tileset_EditorVeilrestExteriorTilesB
 	resource Tileset_EditorVeilrestExteriorTilesC, Tileset_EditorVeilrestExteriorTilesC

@@ -125,6 +125,9 @@ static s32 Arena_Share(struct Unit *actor, struct Unit *target) {
   if (row == ENEMY_ROW_SURVEY_GOLEM || row == ENEMY_ROW_DUNE_SENTINEL || row == ENEMY_ROW_LENS_SENTINEL ||
       row == ENEMY_ROW_CISTERN_BEAST || row == ENEMY_ROW_OSSUARY_GHOST_GUARD || row == ENEMY_ROW_OSSUARY_GHOST_MAGE)
     return foe ? (row == ENEMY_ROW_CISTERN_BEAST ? 175 : 145) : 100;
+  if (row >= ENEMY_ROW_MAKARIA && row <= ENEMY_ROW_ALECTO)
+    return bosses > 1 ? (foe ? 80 : 130) : index != 1 || row == ENEMY_ROW_KERES ? (foe ? 115 : 100)
+           : row == ENEMY_ROW_MAKARIA ? (foe ? 188 : 96) : row == ENEMY_ROW_MELINOE ? (foe ? 220 : 80) : foe ? 205 : 78;
   if (row == ENEMY_ROW_VAELEN || row == ENEMY_ROW_ACHLYS || row == ENEMY_ROW_LETHE || row == ENEMY_ROW_NEMESIS) {
     if (bosses > 1)
       return foe ? 72 : 140;
@@ -566,6 +569,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       }
       if (multiplier > 0)
         amount = amount * Arena_Share(actor, target) / 100;
+      if (multiplier > 0)
+        amount = Four_Damage(actor, target, plan, targetId, amount, 0);
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
       amount = BossLearn_HoldOn(target, hp, amount);
@@ -838,6 +843,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       }
       if (multiplier > 0)
         amount = amount * Arena_Share(actor, target) / 100;
+      if (multiplier > 0)
+        amount = Four_Damage(actor, target, plan, targetId, amount, 1);
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, newHp, amount);
       amount = BossLearn_HoldOn(target, newHp, amount);
@@ -1523,6 +1530,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
   //------------------------------------------------------------------
   // 7. Waking from damage, and the recalculated stats
   //------------------------------------------------------------------
+  Four_After(actor, target, plan, targetId, damageDealt,
+             kind != ABILITY_FORMULA_ATTACK && kind != ABILITY_FORMULA_ATTACK_MULTIPLIED);
   BattlePlayback_Push(PLAYBACK_CLEAR_ARGUMENTS, 0);
 
   // Losing HP or PP wakes a sleeping target still standing one time in four,

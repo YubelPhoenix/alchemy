@@ -27,7 +27,7 @@ def test_roster():
     ids = {k: int(v, 0) for k, v in re.findall(r'(ABILITY_\w+)\s*=\s*(0x\w+|\d+)',
            (bf.TBS / 'include/ability_ids.h').read_text())}
     fights = re.findall(r'\{(\d+), \d+, MsgArena\w+,', (SRC / 'scene/another_vale.c').read_text())
-    assert len(set(fights)) == len(fights) == 31
+    assert len(set(fights)) == len(fights) == 37
     rows = {}
     for number in fights:
         for row in data['formations'][int(number)]['fields']['memberIds']:
@@ -39,7 +39,7 @@ def test_roster():
                 action = abilities[move]['fields']
                 assert action.get('ppCost', 0) <= entry.get('pp', 0), (row, move)
                 assert 'ABILITY_USABLE_IN_BATTLE' in action['flags'], (row, move)
-    assert len(rows) == 32
+    assert len(rows) == 36
     assert rows[183][2] == rows[194][2] == 507
     assert rows[152][1] == rows[164][1] == ids['ABILITY_P_STORM_SUMMON']
     assert 'if (stage != 3)' in ENEMY
@@ -251,7 +251,7 @@ def test_last_arena_win():
 #include <assert.h>
 #include <string.h>
 typedef int s32;
-enum {ARENA_FIGHTS=31};
+enum {ARENA_FIGHTS=37};
 static unsigned char ARENA_BEATEN[ARENA_FIGHTS];
 """ + part(scene, 'static s32 Arena_RecordVictory', 'static void Arena_Result') + """
 int main(void) {
