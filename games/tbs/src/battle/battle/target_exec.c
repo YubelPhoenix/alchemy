@@ -101,6 +101,65 @@ s32 Ability_EffectAppliesToDowned(s32 effect) {
       BOSS_WARY(unit) = 6;                                                     \
   }
 
+/// The wardens who answer Corvus, in the order they come. Each keeps to one
+/// trade (enemy_ai.c): armor, water, healing, shields.
+static const char sWardenNames[4][14] = {
+    "Salt-Breaker", "Salt-Drowner", "Salt-Mender", "Salt-Shield"};
+
+/// Corvus fills the empty places beside him, the way the Star Magician does:
+/// it takes his turn, and each newcomer is laid out, drawn and announced.
+static void Corvus_CallWardens(struct Unit *corvus) {
+  struct BattleWork *battle = gBattleWork;
+  s32 places = BossAI_CorvusPlaces(corvus);
+  s32 classId = ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN;
+  s32 came = 0;
+
+  while (places-- > 0) {
+    s32 unitId = Enemy_GetFreeUnitId();
+    s32 kind = BOSS_WARDENS(corvus) & 3;
+    struct Unit *warden;
+    struct BattleObject *object;
+    s16 enemyIds[8];
+    s32 count, i;
+
+    if (unitId < 0 || Enemy_HasSpriteRoom(classId) == 0)
+      break;
+    BattleUnit_SetFar(unitId, classId, 0x7fff);
+    warden = Unit_GetFar(unitId);
+    for (i = 0; i < 14; i++)
+      warden->name[i] = sWardenNames[kind][i];
+    warden->hp = warden->hpMax * 6 / 10;
+    BOSS_WIND(warden) = (kind + 1) << BOSS_WARDENS_SHIFT;
+    BOSS_WIND(corvus) += 1 << BOSS_WARDENS_SHIFT;
+    Unit_RecalculateGaugesFar(unitId);
+    for (i = 0; i < BATTLE_ENEMY_CAPACITY; i++) {
+      if (battle->enemyIds[i] == BATTLE_UNIT_REMOVED) {
+        battle->enemyIds[i] = unitId;
+        break;
+      }
+      if (battle->enemyIds[i] == BATTLE_UNIT_LIST_END) {
+        battle->enemyIds[i] = unitId;
+        battle->enemyIds[i + 1] = BATTLE_UNIT_LIST_END;
+        break;
+      }
+    }
+    BattlePlacement_RelayoutEnemies();
+    object = BattleObject_Get(unitId);
+    BattleObject_Make(object, unitId, object->anchorX / Q16_ONE,
+                      object->anchorZ / Q16_ONE);
+    BattleObject_Put();
+    count = BattleEnemy_List(enemyIds);
+    for (i = 0; i < count; i++)
+      BattleMotion_ReturnToSpot((u16)enemyIds[i]);
+    BattlePlayback_Push(PLAYBACK_UNIT_NAME, unitId);
+    PUSH_MESSAGE(MsgAppears);
+    came++;
+  }
+  BOSS_WIND(corvus) |= BOSS_CALLED | BOSS_CALLED_NOW;
+  if (came == 0)
+    PUSH_MESSAGE(MsgNoOneCame);
+}
+
 /// Applies the turn's ability to one of its targets: first its damage or
 /// healing, then its added effect (a status, a stat change, a revival...).
 /// Nothing is shown here: each step queues playback commands (the names and
@@ -284,7 +343,10 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
   // of its formation, into an empty enemy slot. Speed Surge is an enemy
   // splitting itself in two. It needs the roll, room among the enemy
   // sprite slots (Enemy_HasSpriteRoom) and a free unit id.
-  if (ability->effect == ABILITY_EFFECT_CALL_ALLY ||
+  if (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_CORVUS &&
+      ability->effect == ABILITY_EFFECT_CALL_ALLY) {
+    Corvus_CallWardens(actor);
+  } else if (ability->effect == ABILITY_EFFECT_CALL_ALLY ||
       ability->effect == ABILITY_EFFECT_CALL_HELP) {
     s32 classId;
     s32 newUnitId;

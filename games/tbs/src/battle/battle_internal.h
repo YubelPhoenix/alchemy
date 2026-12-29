@@ -217,6 +217,7 @@ s32 PartyJoin_ClampDamage(s32 targetId, s32 hp, s32 amount);
 s32 BossLearn_SummonDamage(struct Unit *boss, s32 amount);
 s32 BossLearn_HoldOn(struct Unit *boss, s32 hp, s32 amount);
 s32 BossLearn_Relief(struct Unit *unit);
+s32 BossAI_CorvusPlaces(struct Unit *unit);
 // namaris_four.c
 void Four_BeginRound(void);
 void Four_NoteTurn(struct BattleAction *request);

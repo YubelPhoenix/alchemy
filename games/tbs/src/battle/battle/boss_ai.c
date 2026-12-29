@@ -100,19 +100,39 @@ s32 BossLearn_HoldOn(struct Unit *boss, s32 hp, s32 amount) {
   return hp > left ? hp - left : 1;
 }
 
-/// "I can get more people." While Dresk stands, a drill-keeper who would fall
-/// is carried off and another steps into his place, once for each of the two.
-/// The new man's HP, or 0 when nobody comes.
+/// One replacement per escort while its commander is still standing.
+/// Use the same unit slot so formations cannot grow past their sprite budget.
 s32 BossLearn_Relief(struct Unit *unit) {
-  struct Unit *dresk;
-
-  if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_DRILL_KEEPER || (BOSS_WIND(unit) & BOSS_RELIEVED))
+  struct Unit *leader;
+  if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_DRILL_KEEPER ||
+      (BOSS_WIND(unit) & BOSS_RELIEVED))
     return 0;
-  dresk = BossAI_FindRow(ENEMY_ROW_DRESK);
-  if (dresk == 0 || dresk->hp <= 0)
+  leader = BossAI_FindRow(ENEMY_ROW_DRESK);
+  if (leader == 0 || leader->hp <= 0)
     return 0;
   BOSS_WIND(unit) |= BOSS_RELIEVED;
   return unit->hpMax * 7 / 10;
+}
+
+/// How many places beside Corvus he can fill now: none while two wardens
+/// stand, once six have answered, or the round after he last called.
+s32 BossAI_CorvusPlaces(struct Unit *unit) {
+  s32 index, places = 2;
+
+  if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_CORVUS)
+    return 0;
+  if (BOSS_WIND(unit) & BOSS_CALLED)
+    return 0;
+  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
+    if (gBattleWork->enemyIds[index] == BATTLE_UNIT_REMOVED)
+      continue;
+    if (Unit_GetFar(gBattleWork->enemyIds[index])->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN &&
+        Unit_GetFar(gBattleWork->enemyIds[index])->hp > 0)
+      places--;
+  }
+  if (places > CORVUS_WARDENS_MAX - BOSS_WARDENS(unit))
+    places = CORVUS_WARDENS_MAX - BOSS_WARDENS(unit);
+  return places > 0 ? places : 0;
 }
 
 /// What Total Defense divides damage by: a tenth gets through at first, a
@@ -159,8 +179,10 @@ static void BossLearn_BeginRound(void) {
       BOSS_SUMMONS(unit)--;
     if (BOSS_WARY(unit) != 0)
       BOSS_WARY(unit)--;
+    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CORVUS)
+      BOSS_WIND(unit) &= BOSS_WIND(unit) & BOSS_CALLED_NOW ? ~BOSS_CALLED_NOW : ~BOSS_CALLED;
     if (BOSS_WIND(unit) & BOSS_HELD_ON)
-      BOSS_WIND(unit) = BOSS_WIND_SPENT | (BOSS_WIND(unit) & BOSS_RELIEVED);
+      BOSS_WIND(unit) = BOSS_WIND_SPENT | (BOSS_WIND(unit) & ~7);
     BOSS_WIND(unit) &= ~BOSS_STOOD_TALL;
     if (unit->hp > unit->hpMax / 2)
       BOSS_WIND(unit) |= BOSS_STOOD_TALL;
