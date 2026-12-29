@@ -1,5 +1,5 @@
 """Linna, the young guard at the Undertow's door: the guard's uniform as Lethe's map sheet has it (spr_668), her hair chestnut and what was gold on it plain grey (690);
-and Linna on the ground (691), from the same sheet. linna.py [--png F] [--write]"""
+and Linna on the ground (691), from the same sheet, at the size she stands (scale 0x100 in sprites.tsv). linna.py [--png F] [--write]"""
 import argparse, colorsys, shutil
 from pathlib import Path
 import numpy as np
@@ -19,6 +19,7 @@ if __name__ == '__main__':
                 if skin: continue
                 B[k*32+y, x] = near(np.array((150, 92, 56))*(g/150)) if y < rows[0]+16 else near((g*.8, g*.8, g*.86))
     side = B[96:128]; fallen = np.zeros((32, 32), np.uint8); r = np.rot90(side, 1); q = np.nonzero((r > 0).any(1))[0]; fallen[24-(q[-1]-q[0]+1)+2:26] = r[q[0]:q[-1]+1]
+    fallen[[15, 16, 19, 20], 13] = near((176, 112, 112))  # her eyes are closed
     for q, f in ((B, 690), (fallen, 691)):
         o = Image.fromarray(q, 'P'); o.putpalette(im.getpalette())
         if a.write: o.save(S/f'spr_{f}.png', transparency=0)

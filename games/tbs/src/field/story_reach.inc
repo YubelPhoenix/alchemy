@@ -201,8 +201,8 @@ void Reach_LinnaDies(void) {
   Story_Walk(I, 172, 122);
   Actor_SetAngleTowardFar(I, ACTOR_UNDER_FALLEN, 10);
   Story_Speak(I, MsgLinnaHelp, 0);
-  Story_Walk(M, 172, 142);
-  Story_Walk(M, 150, 136);
+  Story_Walk(M, 172, 146);
+  Story_Walk(M, 148, 146);
   Actor_SetAngleTowardFar(M, ACTOR_UNDER_FALLEN, 90);
   Story_Speak(M, MsgLinnaGone, 0);
   Actor_SetAngleTowardFar(G, ACTOR_UNDER_FALLEN, 0);
