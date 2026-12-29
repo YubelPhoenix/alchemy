@@ -83,6 +83,38 @@ def symbol(elf, name):
         p = l.split()
         if len(p) == 3 and p[2] == name: return int(p[0], 16)
     raise KeyError(name)
+def diagnostic_battle_seed(buf, start):
+    """Seed an explicit diagnostic result and/or injury before native Continue.
+
+    Existing injury scenarios default to unit 0. Explicit units must be
+    distinct, recruited characters; never touch the caller's cartridge.
+    """
+    result = start.get('sequence_result')
+    if 'sequence_result' in start and (type(result) is not int or
+                                       result not in (-1, 0, 1, 2, 3, 4, 5, 6, 999)):
+        raise ValueError('invalid diagnostic battle result')
+    injury = start.get('injure')
+    if injury is not None:
+        units = injury.get('units', [0])
+        if (not isinstance(units, list) or not units or
+                any(type(u) is not int or not 0 <= u < 8 for u in units) or
+                len(set(units)) != len(units)):
+            raise ValueError('invalid diagnostic injury units')
+        if 'units' in injury and any(not flag_get(buf, u) for u in units):
+            raise ValueError('diagnostic injury requires recruited units')
+        values = (injury['hp'], injury['pp'], injury.get('gauge_hp', 0x1800),
+                  injury.get('gauge_pp', 0x1000))
+        if any(type(v) is not int or not 0 <= v <= 0x7fff for v in values):
+            raise ValueError('invalid diagnostic injury values')
+    if result is not None:
+        struct.pack_into('<h', buf, SAVEBLOCK_OFF + 0x236, result)
+    if injury is not None:
+        for u in units:
+            off = SAVEBLOCK_OFF + 0x2c0 + 0x14c * u
+            struct.pack_into('<hh', buf, off + 0x14, *values[2:])
+            struct.pack_into('<hh', buf, off + 0x38, *values[:2])
+
+
 def rom_build_stamp(rom, resource_address):
     """Replicate native BuildStamp_GetTime for a non-debug ROM.
 
