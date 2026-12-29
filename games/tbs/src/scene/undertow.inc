@@ -277,7 +277,7 @@ static const struct SceneEntrance sUnderEntrances[] = {
     {1, CONDITION_ALWAYS, 120, 0, 88, FACING_SOUTH, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0},
     {UNDER_FROM_FIGHT, CONDITION_ALWAYS, 424, 0, 904, FACING_SOUTH, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0}, {SCENE_TABLE_END},
 };
-static const u32 sUnderExits[] = {SCENE_EXITS(UndertowCisterns), SCENE_EXIT(1, LastQuays, 1), SCENE_EXIT(2, LowerQuaysDry, 7), SCENE_EXITS_END};
+static const u32 sUnderExits[] = {SCENE_EXITS(UndertowCisterns), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_UNDERTOW)), SCENE_EXIT(2, LowerQuaysDry, 7), SCENE_EXITS_END};
 #define SPOT(at, down) {SPRITE_PUDDLE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS((at) * 16 + 8), 0, PIXELS((down) * 16 + 10), FACING_SOUTH, TALK_FACING_KEEP, 0}
 static const struct ActorTemplate sUnderActors[] = {
     UNDER_SPOT_ACTORS, KEEPS_FACING(SPRITE_HEART, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_UNDERTOW, -64, -64, FACING_SOUTH),

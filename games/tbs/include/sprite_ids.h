@@ -1058,6 +1058,8 @@ enum {
   SPRITE_MELINOE = 0x2a3,
   SPRITE_ALECTO = 0x2a4,
   SPRITE_UNDERTOW = 0x2a9, ///< on the map, before its fight (0x2a5 to 0x2a8 are battle sheets: creatures/drains.py)
+  SPRITE_NERETH_LAST_QUAYS = 0x2aa, ///< their pictures on Nereth's map (sprites/nereth_icons.py)
+  SPRITE_NERETH_UNDERTOW_DRAIN = 0x2ab,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

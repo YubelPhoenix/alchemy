@@ -59,6 +59,16 @@ def shoal(p):
     p.lamps((9, 9), (10, 9), (22, 12), (13, 19), (23, 20), (24, 20))
 def sign(p): pass
 def lockworks(p): p.lamps((8, 9), (23, 9), (11, 20), (20, 20))
+def last_quays(p):
+    for y, x in np.argwhere(p.on):                                                                # driftwood roofs where they were blue, and the falls behind them
+        r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
+        if b > r+30 and x < 20: p.out[y, x] = ramp(l, (0, (20, 20, 32)), (120, (74, 84, 100)), (255, (150, 160, 170)))
+    p.lamps((8, 22), (14, 22), (4, 27))
+def undertow_drain(p):
+    for y, x in np.argwhere(p.on):                                                                # its foot stands in what it cannot let out
+        if y >= 26: p.out[y, x] = ramp(.3*p.src[y, x][0]+.59*p.src[y, x][1]+40*((x+2*y) % 5 == 0), *WATER)
+    p.put([(x, y) for y in range(19, 28) for x in range(11, 21) if (x-15.5)**2+(y-23.5)**2*(.9 if y < 24 else .3) < 19], (10, 8, 20))                    # the mouth of the drain, and the bars across it
+    p.put([(x, y) for y in range(20, 27) for x in (13, 16, 18)], (70, 110, 96)); p.lamps((9, 20), (22, 20))
 def threshold(p):
     for y, x in np.argwhere(p.on):                                                                # two stumps on a green: stones in the sea
         r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
@@ -70,7 +80,8 @@ ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': 
          'SEPULCHER': (0x134, 444, dict(all_=STONE), sepulcher), 'HARBOUR_MERCY': (0x135, 458, dict(keep=.55), harbour_mercy), 'WAY_UP': (0x136, 444, dict(all_=VIOLET), way_up), 'HOLLOW_CROWN': (0x63, 456, dict(all_=STONE), hollow_crown), 'BLEAKWATCH': (0x137, 486, dict(keep=.1, dim=.86), bleakwatch),
          'MIREHAVEN': (0x138, 474, dict(keep=.5, dim=.86), mirehaven),
          'THRESHOLD': (0x139, 440, dict(), threshold), 'DEEP_BERTH': (0x13a, 468, dict(keep=.45), deep_berth),
-         'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'LOCKWORKS': (0x13f, 454, dict(keep=.35, dim=.78), lockworks), 'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
+         'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'LOCKWORKS': (0x13f, 454, dict(keep=.35, dim=.78), lockworks), 'LAST_QUAYS': (0x2aa, 443, dict(keep=.35), last_quays), 'UNDERTOW_DRAIN': (0x2ab, 448, dict(all_=STONE), undertow_drain),
+         'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
 class Icon:
     def __init__(s, n, light):
         im = Image.open(T/f'spr_{n:03d}.png').crop((0, 0, 32, 32)); a = np.array(im); s.on = a > 0; s.src = np.array(im.convert('RGB')).astype(int); s.out = np.zeros((32, 32, 3))

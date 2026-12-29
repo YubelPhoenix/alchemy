@@ -4,7 +4,7 @@
 /// ring round a cove whose streets are already under water. The map is drawn by
 /// map_factory/last_quays.py. The six houses are map_factory/quays_rooms.py.
 /// Cassian's scene is field/story_reach.inc.
-/// Nothing leads there yet.
+/// The Undertow Cisterns are undertow.inc. Both stand on Nereth's map.
 #include "event_layer.h"
 #include "actor.h"
 #include "scene_tables.h"
@@ -44,7 +44,7 @@ static const struct SceneEntrance sQuayEntrances[] = {
     IN(6, 184, 504, FACING_SOUTH), IN(7, 696, 520, FACING_SOUTH), IN(8, 400, 712, FACING_NORTH), {SCENE_TABLE_END},
 };
 #define QUAY_EXITS(below) { \
-    SCENE_EXITS(LastQuays), SCENE_EXIT(2, LastQuaysRooms, 2), SCENE_EXIT(3, LastQuaysRooms, 3), SCENE_EXIT(4, LastQuaysRooms, 4), SCENE_EXIT(5, LastQuaysRooms, 5), \
+    SCENE_EXITS(LastQuays), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_LAST_QUAYS)), SCENE_EXIT(2, LastQuaysRooms, 2), SCENE_EXIT(3, LastQuaysRooms, 3), SCENE_EXIT(4, LastQuaysRooms, 4), SCENE_EXIT(5, LastQuaysRooms, 5), \
     SCENE_EXIT(6, LastQuaysRooms, 6), SCENE_EXIT(7, LastQuaysRooms, 7), SCENE_EXIT(8, below, 1), SCENE_EXITS_END}
 static const u32 sQuayExits[] = QUAY_EXITS(LowerQuays);
 static const u32 sQuayExitsDry[] = QUAY_EXITS(LowerQuaysDry);
@@ -56,7 +56,7 @@ static const struct ActorTemplate sQuayActors[] = {
 static const struct Trigger sQuayTriggers[] = {
     TALK(QUAY_MAN, CONDITION_ALWAYS, MSGNO(MsgQuayMan)), TALK(QUAY_FISHER, CONDITION_ALWAYS, MSGNO(MsgQuayFisher)),
     BEFORE_AFTER(QUAY_BOY, MSGNO(MsgQuayBoy), MSGNO(MsgQuayBoyAfter)),
-    OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), OUT(8), {TRIGGERS_END}};
+    OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), OUT(8), {TRIGGERS_END}};
 
 static const struct SceneEntrance sHouseEntrances[] = {
     IN(2, 144, 216, FACING_NORTH), IN(3, 592, 168, FACING_NORTH), IN(4, 864, 120, FACING_NORTH), IN(5, 128, 488, FACING_NORTH), IN(6, 416, 536, FACING_NORTH), IN(7, 752, 536, FACING_NORTH),
