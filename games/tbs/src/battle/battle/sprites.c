@@ -136,7 +136,7 @@ s32 EnemySprite_LoadIntoSlots(s32 unitId) {
       s32 spriteBuffer = (slot << 14) + (s32)Ram_EnemySpriteSlots;
 
       if (SpriteFrameCache_LoadFar(slot, (u32 *)spriteBuffer,
-                                   sprite + spritePart, palette) == 0)
+                                   spritePart ? SPRITE_RIGHT_HALF(sprite) : sprite, palette) == 0)
         return 0;
     }
 

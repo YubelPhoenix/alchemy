@@ -4127,3 +4127,9 @@
 #define FLAG_TALK_SUN 0xd23
 #define FLAG_TALK_MAP 0xd24
 #define FLAG_TALK_HUTS 0xd25
+#define FLAG_TALK_ROAD 0xd26
+#define FLAG_TALK_READ 0xd27
+#define FLAG_TALK_TREES 0xd28
+#define FLAG_TALK_IMIL 0xd29
+#define FLAG_TALK_HEAT 0xd2a
+#define FLAG_TALK_COLOSSO 0xd2b

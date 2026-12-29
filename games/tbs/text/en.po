@@ -82104,3 +82104,279 @@ msgstr "High-Roost"
 msgctxt "MsgJournalAsk29"
 msgid "16079"
 msgstr "A man sold Aja his hut for grain.\nHe has nowhere to go."
+
+msgctxt "MsgBookTitle"
+msgid "16080"
+msgstr "Enemies"
+
+msgctxt "MsgBookEmpty"
+msgid "16081"
+msgstr "We haven't beaten anything\nyet.{end_wait}"
+
+msgctxt "MsgBookHp"
+msgid "16082"
+msgstr "HP: {argument_signed_number}"
+
+msgctxt "MsgBookWeak"
+msgid "16083"
+msgstr "Weak to"
+
+msgctxt "MsgBookStrong"
+msgid "16084"
+msgstr "Resists"
+
+msgctxt "MsgBookNothing"
+msgid "16085"
+msgstr "Nothing"
+
+msgctxt "MsgBookMoves"
+msgid "16086"
+msgstr "{button_icon:1}: Moves"
+
+msgctxt "MsgBookOnlyAttacks"
+msgid "16087"
+msgstr "It only attacks."
+
+msgctxt "MsgBookVenus"
+msgid "16088"
+msgstr "Venus"
+
+msgctxt "MsgBookMercury"
+msgid "16089"
+msgstr "Mercury"
+
+msgctxt "MsgBookMars"
+msgid "16090"
+msgstr "Mars"
+
+msgctxt "MsgBookJupiter"
+msgid "16091"
+msgstr "Jupiter"
+
+msgctxt "MsgTalkRoad"
+msgid "16092"
+msgstr "The Road"
+
+msgctxt "MsgTalkRoad1"
+msgid "16093"
+msgstr "Did you pack bread?{end_wait}"
+
+msgctxt "MsgTalkRoad2"
+msgid "16094"
+msgstr "No. Did you?{end_wait}"
+
+msgctxt "MsgTalkRoad3"
+msgid "16095"
+msgstr "I packed a blanket.{end_wait}"
+
+msgctxt "MsgTalkRoad4"
+msgid "16096"
+msgstr "My mom cried.{end_wait}"
+
+msgctxt "MsgTalkRoad5"
+msgid "16097"
+msgstr "Mine waited until I'd\nturned around.{end_wait}"
+
+msgctxt "MsgTalkRoad6"
+msgid "16098"
+msgstr "Do you think Jenna's all\nright?{end_wait}"
+
+msgctxt "MsgTalkRoad7"
+msgid "16099"
+msgstr "I don't know. Let's walk\nfaster.{end_wait}"
+
+msgctxt "MsgTalkRead"
+msgid "16100"
+msgstr "Mind Read"
+
+msgctxt "MsgTalkRead1"
+msgid "16101"
+msgstr "You're doing it again!{end_wait}"
+
+msgctxt "MsgTalkRead2"
+msgid "16102"
+msgstr "Doing what?{end_wait}"
+
+msgctxt "MsgTalkRead3"
+msgid "16103"
+msgstr "Reading my mind!{end_wait}"
+
+msgctxt "MsgTalkRead4"
+msgid "16104"
+msgstr "I'm not. You'd see me do\nit.{end_wait}"
+
+msgctxt "MsgTalkRead5"
+msgid "16105"
+msgstr "Then how'd you know I was\nhungry?{end_wait}"
+
+msgctxt "MsgTalkRead6"
+msgid "16106"
+msgstr "I heard your stomach.{end_wait}"
+
+msgctxt "MsgTalkRead7"
+msgid "16107"
+msgstr "What am I thinking now,\nthen?{end_wait}"
+
+msgctxt "MsgTalkRead8"
+msgid "16108"
+msgstr "That you're still hungry.{end_wait}"
+
+msgctxt "MsgTalkRead9"
+msgid "16109"
+msgstr "I knew that one, too.{end_wait}"
+
+msgctxt "MsgTalkTrees"
+msgid "16110"
+msgstr "The Trees"
+
+msgctxt "MsgTalkTrees1"
+msgid "16111"
+msgstr "I leaned on one of those\ntrees. Before we knew.{end_wait}"
+
+msgctxt "MsgTalkTrees2"
+msgid "16112"
+msgstr "You couldn't have known.{end_wait}"
+
+msgctxt "MsgTalkTrees3"
+msgid "16113"
+msgstr "What if he felt it?{end_wait}"
+
+msgctxt "MsgTalkTrees4"
+msgid "16114"
+msgstr "They cut Tret first. He\nwas angry.{end_wait}"
+
+msgctxt "MsgTalkTrees5"
+msgid "16115"
+msgstr "There were kids in that\nvillage, Ivan.{end_wait}"
+
+msgctxt "MsgTalkTrees6"
+msgid "16116"
+msgstr "I know. I'm not saying he\nwas right.{end_wait}"
+
+msgctxt "MsgTalkTrees7"
+msgid "16117"
+msgstr "The stones that did this\ncame from Mt. Aleph.{end_wait}"
+
+msgctxt "MsgTalkTrees8"
+msgid "16118"
+msgstr "And we were there.{end_wait}"
+
+msgctxt "MsgTalkTrees9"
+msgid "16119"
+msgstr "Yeah. Let's go find that\nwater.{end_wait}"
+
+msgctxt "MsgTalkImil"
+msgid "16120"
+msgstr "Imil"
+
+msgctxt "MsgTalkImil1"
+msgid "16121"
+msgstr "I keep thinking about\nMegan and Justin.{end_wait}"
+
+msgctxt "MsgTalkImil2"
+msgid "16122"
+msgstr "You taught them well.{end_wait}"
+
+msgctxt "MsgTalkImil3"
+msgid "16123"
+msgstr "I taught them cuts and\ncolds.{end_wait}"
+
+msgctxt "MsgTalkImil4"
+msgid "16124"
+msgstr "We could go back for a\nday.{end_wait}"
+
+msgctxt "MsgTalkImil5"
+msgid "16125"
+msgstr "If I go back, I'll stay.{end_wait}"
+
+msgctxt "MsgTalkImil6"
+msgid "16126"
+msgstr "Do you want to?{end_wait}"
+
+msgctxt "MsgTalkImil7"
+msgid "16127"
+msgstr "Yes.{end_wait}"
+
+msgctxt "MsgTalkImil8"
+msgid "16128"
+msgstr "But I was supposed to\nguard that lighthouse, and\nit's lit.{end_wait}"
+
+msgctxt "MsgTalkImil9"
+msgid "16129"
+msgstr "Then we'll stop them at\nthe next one.{end_wait}"
+
+msgctxt "MsgTalkHeat"
+msgid "16130"
+msgstr "The Heat"
+
+msgctxt "MsgTalkHeat1"
+msgid "16131"
+msgstr "Your face is really red,\nMia.{end_wait}"
+
+msgctxt "MsgTalkHeat2"
+msgid "16132"
+msgstr "I'm fine.{end_wait}"
+
+msgctxt "MsgTalkHeat3"
+msgid "16133"
+msgstr "Have you ever been\nanywhere warm?{end_wait}"
+
+msgctxt "MsgTalkHeat4"
+msgid "16134"
+msgstr "Imil has a summer.{end_wait}"
+
+msgctxt "MsgTalkHeat5"
+msgid "16135"
+msgstr "Is it hot?{end_wait}"
+
+msgctxt "MsgTalkHeat6"
+msgid "16136"
+msgstr "The snow gets softer.{end_wait}"
+
+msgctxt "MsgTalkHeat7"
+msgid "16137"
+msgstr "Take the cloak off, then!{end_wait}"
+
+msgctxt "MsgTalkHeat8"
+msgid "16138"
+msgstr "I'm fine.{end_wait}"
+
+msgctxt "MsgTalkHeat9"
+msgid "16139"
+msgstr "Somebody give her some\nwater.{end_wait}"
+
+msgctxt "MsgTalkColosso"
+msgid "16140"
+msgstr "Colosso"
+
+msgctxt "MsgTalkColosso1"
+msgid "16141"
+msgstr "You won Colosso! Why\naren't you happy?{end_wait}"
+
+msgctxt "MsgTalkColosso2"
+msgid "16142"
+msgstr "They cheered when he fell\ndown.{end_wait}"
+
+msgctxt "MsgTalkColosso3"
+msgid "16143"
+msgstr "They'd have cheered if\nyou had, too.{end_wait}"
+
+msgctxt "MsgTalkColosso4"
+msgid "16144"
+msgstr "I wouldn't have.{end_wait}"
+
+msgctxt "MsgTalkColosso5"
+msgid "16145"
+msgstr "I know. I heard you.{end_wait}"
+
+msgctxt "MsgTalkColosso6"
+msgid "16146"
+msgstr "Are you hurt?{end_wait}"
+
+msgctxt "MsgTalkColosso7"
+msgid "16147"
+msgstr "No. I'm tired of being\nhere.{end_wait}"
+
+msgctxt "MsgTalkColosso8"
+msgid "16148"
+msgstr "Saturos didn't stop to\nwatch. We should go.{end_wait}"

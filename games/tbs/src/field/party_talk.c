@@ -27,7 +27,7 @@ struct TalkLine {
 struct Talk {
   s32 title;
   u8 kind;
-  u8 cast[FACES]; ///< from left to right
+  u8 cast[FACES]; ///< from left to right; NOBODY for the rest
   s16 from;       ///< the flag that brings it
   s16 gone;       ///< and the one that takes it away again; 0 for none
   s16 seen;
@@ -99,8 +99,97 @@ static const struct TalkLine sHuts[] = {
     {MsgTalkHuts7, ISAAC, STILL},
     {0, NOBODY, 0},
 };
+static const struct TalkLine sRoad[] = {
+    {MsgTalkRoad1, GARET, STILL},
+    {MsgTalkRoad2, ISAAC, STILL},
+    {MsgTalkRoad3, GARET, DROOP},
+    {0, NOBODY, 50},
+    {MsgTalkRoad4, GARET, STILL},
+    {MsgTalkRoad5, ISAAC, STILL},
+    {0, NOBODY, 60},
+    {MsgTalkRoad6, GARET, STILL},
+    {MsgTalkRoad7, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sRead[] = {
+    {MsgTalkRead1, GARET, SHAKE},
+    {MsgTalkRead2, IVAN, STILL},
+    {MsgTalkRead3, GARET, LEAN},
+    {MsgTalkRead4, IVAN, STILL},
+    {MsgTalkRead5, GARET, STILL},
+    {MsgTalkRead6, IVAN, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkRead7, GARET, TALL},
+    {MsgTalkRead8, IVAN, STILL},
+    {MsgTalkRead9, ISAAC, BOUNCE},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sTrees[] = {
+    {0, GARET, 0},
+    {0, NOBODY, 60},
+    {MsgTalkTrees1, GARET, STILL},
+    {MsgTalkTrees2, IVAN, STILL},
+    {MsgTalkTrees3, GARET, DROOP},
+    {0, NOBODY, 50},
+    {MsgTalkTrees4, IVAN, STILL},
+    {MsgTalkTrees5, GARET, STILL},
+    {MsgTalkTrees6, IVAN, STILL},
+    {0, NOBODY, 60},
+    {MsgTalkTrees7, ISAAC, STILL},
+    {MsgTalkTrees8, GARET, STILL},
+    {MsgTalkTrees9, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sImil[] = {
+    {MsgTalkImil1, MIA, STILL},
+    {MsgTalkImil2, IVAN, STILL},
+    {MsgTalkImil3, MIA, DROOP},
+    {MsgTalkImil4, GARET, STILL},
+    {MsgTalkImil5, MIA, STILL},
+    {MsgTalkImil6, ISAAC, STILL},
+    {0, NOBODY, 50},
+    {MsgTalkImil7, MIA, STILL},
+    {0, NOBODY, 50},
+    {MsgTalkImil8, MIA, STILL},
+    {MsgTalkImil9, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sHeat[] = {
+    {MsgTalkHeat1, GARET, STILL},
+    {MsgTalkHeat2, MIA, STILL},
+    {MsgTalkHeat3, IVAN, STILL},
+    {MsgTalkHeat4, MIA, STILL},
+    {MsgTalkHeat5, GARET, LEAN},
+    {MsgTalkHeat6, MIA, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkHeat7, GARET, BOUNCE},
+    {MsgTalkHeat8, MIA, DROOP},
+    {MsgTalkHeat9, ISAAC, LEAN},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sColosso[] = {
+    {0, ISAAC, 0},
+    {0, NOBODY, 50},
+    {MsgTalkColosso1, GARET, STILL},
+    {MsgTalkColosso2, ISAAC, STILL},
+    {MsgTalkColosso3, IVAN, STILL},
+    {MsgTalkColosso4, GARET, STILL},
+    {MsgTalkColosso5, ISAAC, STILL},
+    {0, NOBODY, 50},
+    {MsgTalkColosso6, MIA, STILL},
+    {MsgTalkColosso7, ISAAC, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkColosso8, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
 /// The oldest first: of those waiting the last is offered.
 static const struct Talk sTalks[] = {
+    {MsgTalkRoad, TALK_ROAD, {GARET, ISAAC, NOBODY, NOBODY}, FLAG_SANCTUM_QUEST_ACCEPTED, FLAG_VAULT_MET_IVAN, FLAG_TALK_ROAD, sRoad},
+    {MsgTalkRead, TALK_LIGHT, {IVAN, GARET, ISAAC, NOBODY}, FLAG_GOMA_CAVE_IVAN_JOINED, FLAG_MIA_JOINED_PARTY, FLAG_TALK_READ, sRead},
+    {MsgTalkTrees, TALK_SERIOUS, {IVAN, GARET, ISAAC, NOBODY}, FLAG_TRET_DEFEATED, FLAG_SATUROS_BEATEN_AT_MERCURY, FLAG_TALK_TREES, sTrees},
+    {MsgTalkImil, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_SATUROS_BEATEN_AT_MERCURY, FLAG_KALAY_REACHED, FLAG_TALK_IMIL, sImil},
+    {MsgTalkHeat, TALK_LIGHT, {IVAN, MIA, GARET, ISAAC}, FLAG_LAMAKAN_CAMP, FLAG_KALAY_REACHED, FLAG_TALK_HEAT, sHeat},
+    {MsgTalkColosso, TALK_SERIOUS, {GARET, ISAAC, IVAN, MIA}, FLAG_WON_COLOSSO, FLAG_IODEM_MET_WOUNDED_SOLDIERS, FLAG_TALK_COLOSSO, sColosso},
     {MsgTalkSun, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_LOWER_WORLD_PARTY_BELOW, FLAG_THRESH_WON, FLAG_TALK_SUN, sSun},
     {MsgTalkMap, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, LOWER_WORLD_FOUND_FLAG(LOWER_ELDERMERE), FLAG_LOCK_DROWNED, FLAG_TALK_MAP, sMap},
     {MsgTalkBoots, TALK_LIGHT, {IVAN, GARET, ISAAC, MIA}, FLAG_REACH_TAMSIN_MET, FLAG_REACH_DRAINED, FLAG_TALK_BOOTS, sBoots},
@@ -124,7 +213,7 @@ static s32 Talk_Waits(const struct Talk *talk) {
   if (!GameFlag_GetFar(talk->from) || GameFlag_GetFar(talk->seen) || (talk->gone != 0 && GameFlag_GetFar(talk->gone)))
     return 0;
   for (i = 0; i < FACES; i++)
-    if (!GameFlag_GetFar(talk->cast[i])) /* the first flags are who is in the party */
+    if (talk->cast[i] != NOBODY && !GameFlag_GetFar(talk->cast[i])) /* the first flags are who is in the party */
       return 0;
   return 1;
 }
@@ -195,7 +284,7 @@ void Talk_Watch(void) {
   if (which < 0)
     return;
   Text_GetMessageSize(sTalks[which].title, &x, &y, &width, &height);
-  waiting->window = Window_Create(0, 17, width + 3, 3, WINDOW_FLAG_INSTANT);
+  waiting->window = Window_Create(0, 17, width + 4, 3, WINDOW_FLAG_INSTANT);
   if (waiting->window == 0)
     return;
   Text_DrawMessageAsTiles(MsgTalkSelect, waiting->window, 0, 0);
@@ -378,7 +467,7 @@ static void Talk_Run(const struct Talk *talk) {
   actors->suspended = 1;
   WaitFrames(2);
   Text_GetMessageSize(talk->title, &x, &y, &width, &height);
-  holder = Window_Create(0, 0, width + 1, 3, WINDOW_FLAG_INSTANT);
+  holder = Window_Create(0, 0, width + 2, 3, WINDOW_FLAG_INSTANT);
   Talk_Mark(talk->kind, holder, 0, 0);
   Text_DrawMessageAsTiles(talk->title, holder, 11, 0);
   Task_Add(Stage_Task, TASK_PASS_FRAME);

@@ -332,6 +332,7 @@ void Djinn_SetFoundFlagAndAdd(s32 member, s32 element, s32 index) {
 
 /// Ashfall: field/journal.c.
 void Journal_Run(void);
+void EnemyBook_Run(void);
 
 /// Handles Save, Journal and Options from the Pause menu. A cancelled save
 /// or settings menu reopens the Pause menu; cancelling the Pause menu returns
@@ -349,6 +350,9 @@ s32 PauseMenu_Run(void) {
     }
   } else if (result == PAUSE_MENU_JOURNAL) {
     Journal_Run();
+    return PauseMenu_Run();
+  } else if (result == PAUSE_MENU_ENEMY_BOOK) {
+    EnemyBook_Run();
     return PauseMenu_Run();
   } else if (result == PAUSE_MENU_CHANGE_SETTINGS) {
     if (SettingsMenu_Run() == -1) {

@@ -576,7 +576,7 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
         records++;
       }
       record->flags = 0;
-      record = Sprite_CreateFar(spriteId + SPRITE_SECOND_PART);
+      record = Sprite_CreateFar(SPRITE_SECOND_PART(spriteId));
       if (record != 0) {
         record->scale = Iwram_MulQ16(record->scale, battleObject->scale);
         *records = record;

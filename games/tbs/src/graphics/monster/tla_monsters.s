@@ -183,3 +183,13 @@ Monster_SluiceCrabSprites:
 	.global Monster_PipeSnailSprites
 Monster_PipeSnailSprites:
 	.incbin "games/tbs/src/graphics/monster/pipe_snail.frames.lz"
+
+	.balign 4, 0
+	.global Monster_KrakenRightSprites
+Monster_KrakenRightSprites:
+	.incbin "games/tbs/src/graphics/monster/kraken_right.frames.lz"
+
+	.balign 4, 0
+	.global Monster_FusionDragonRightSprites
+Monster_FusionDragonRightSprites:
+	.incbin "games/tbs/src/graphics/monster/fusion_dragon_right.frames.lz"

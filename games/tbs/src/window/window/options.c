@@ -647,7 +647,7 @@ s32 SettingsMenu_Run(void) {
   return result;
 }
 
-#define PAUSE_MENU_ROWS 3        ///< Save your quest, Sleep and Change settings
+#define PAUSE_MENU_ROWS 4        ///< Save your quest, Journal, Enemy book and Change settings
 #define PAUSE_MENU_DEBUG_ROWS 3  ///< the entries added in debug mode
 #define PAUSE_MENU_ROW_HEIGHT 24 ///< pixels, 3 tiles
 #define PAUSE_MENU_TEXT_X 48     ///< pixels into the window, after the icons
@@ -728,7 +728,9 @@ struct Window *PauseMenu_Open(void) {
     labelMessage++;
     Text_DrawMessage(labelMessage, window, PAUSE_MENU_TEXT_X,
                      4 + PAUSE_MENU_ROW_HEIGHT);
-    y = 4 + 2 * PAUSE_MENU_ROW_HEIGHT;
+    Text_DrawMessage(MsgBookTitle, window, PAUSE_MENU_TEXT_X,
+                     4 + 2 * PAUSE_MENU_ROW_HEIGHT);
+    y = 4 + 3 * PAUSE_MENU_ROW_HEIGHT;
   }
   Text_DrawMessage(MsgWorkspaceChangeSettings, window, PAUSE_MENU_TEXT_X, y);
   y += PAUSE_MENU_ROW_HEIGHT;

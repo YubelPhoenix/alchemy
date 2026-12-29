@@ -970,6 +970,8 @@ Resource_DirectoryTable:
 	resource Field_FabHighRoostHuts_TilesB, Field_FabHighRoostHuts_TilesB
 	resource Field_FabHighRoostHuts_TilesC, Field_FabHighRoostHuts_TilesC
 	resource Field_FabHighRoostHuts_TilesD, Field_FabHighRoostHuts_TilesD
+	resource KrakenRightSprites, Monster_KrakenRightSprites
+	resource FusionDragonRightSprites, Monster_FusionDragonRightSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

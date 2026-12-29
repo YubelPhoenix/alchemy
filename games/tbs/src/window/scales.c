@@ -75,7 +75,7 @@ const u8 gSettingsMenu_BrightnessPresets[6] = {
 /// Journal, Change settings, and the debug entries after them). The menu shows
 /// at most six; nothing reads the last two.
 const s8 gPauseMenu_IconFrames[8] = {
-    0x29, 0x2d, 0x2b, 0x0b, 0x0b, 0x0b, 0x00, 0x00,
+    0x29, 0x2d, 0x0f, 0x2b, 0x0b, 0x0b, 0x0b, 0x00,
 };
 
 /// {character, portrait} pairs of the playable characters, ending in -1, which
