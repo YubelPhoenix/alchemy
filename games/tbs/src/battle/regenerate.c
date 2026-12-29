@@ -51,6 +51,7 @@ void Regenerate_RunRoundEnd(s32 unitId) {
   if (luck > REGEN_LUCK_CAP)
     luck = REGEN_LUCK_CAP;
   heal = unit->hpMax * (REGEN_BASE + luck) / REGEN_SCALE;
+  heal = Added_Heal(unitId, heal);
   if (heal < 1)
     heal = 1;
   if (heal > unit->hpMax - unit->hp)

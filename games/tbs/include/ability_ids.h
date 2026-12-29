@@ -229,6 +229,7 @@ enum AbilityId {
   ABILITY_ALECTO_BLOOD_SPARK = 0x269,
   ABILITY_ALECTO_RAISE_BLADE = 0x26a,
   ABILITY_ALECTO_CRIMSON_JUDGMENT = 0x26b,
+  ABILITY_BOND = 153, ///< Isaac's; in an empty row, for a learned move's number is below 512
   ABILITY_LAST = ABILITY_ALECTO_CRIMSON_JUDGMENT
 };
 

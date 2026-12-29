@@ -1437,10 +1437,14 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .ppCost = 14,
         .power = 160,
     },
-    // ?
+    // Bond: Isaac's (battle/added_effects.c).
     {
-        .targetMode = ABILITY_TARGET_ONE,
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
         .element = ELEMENT_VENUS,
+        .icon = 77,
+        .range = 1,
+        .ppCost = 6,
     },
     // ?
     {

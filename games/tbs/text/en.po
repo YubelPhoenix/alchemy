@@ -3944,7 +3944,7 @@ msgstr "Healing Gust"
 
 msgctxt "message"
 msgid "00972"
-msgstr "?"
+msgstr "Bond"
 
 msgctxt "message"
 msgid "00973"
@@ -6067,7 +6067,7 @@ msgstr "Restore HP to all allies."
 
 msgctxt "message"
 msgid "01491"
-msgstr "?"
+msgstr "Share damage with one ally."
 
 msgctxt "message"
 msgid "01492"
@@ -6163,7 +6163,7 @@ msgstr "Plunge your weapon into a foe."
 
 msgctxt "message"
 msgid "01515"
-msgstr "Attack with huge throwing knife."
+msgstr "Knife wounds that heal poorly."
 
 msgctxt "message"
 msgid "01516"
@@ -82285,3 +82285,47 @@ msgstr "Once. I was little.{end_wait}"
 msgctxt "MsgFourSaid54"
 msgid "16047"
 msgstr "She isn't lying.{end_wait}"
+
+msgctxt "MsgAddedWither"
+msgid "16048"
+msgstr "{argument_actor_name:1}'s wounds refuse to close!"
+
+msgctxt "MsgAddedWitherEnd"
+msgid "16049"
+msgstr "{argument_actor_name:1}'s wounds can heal again."
+
+msgctxt "MsgAddedBrittle"
+msgid "16050"
+msgstr "{argument_actor_name:1} is frozen brittle!"
+
+msgctxt "MsgAddedBrittleEnd"
+msgid "16051"
+msgstr "{argument_actor_name:1} thaws."
+
+msgctxt "MsgAddedShatter"
+msgid "16052"
+msgstr "The ice on {argument_actor_name:1} shatters!"
+
+msgctxt "MsgAddedKindled"
+msgid "16053"
+msgstr "{argument_actor_name:1} catches fire!"
+
+msgctxt "MsgAddedKindledEnd"
+msgid "16054"
+msgstr "The fire on {argument_actor_name:1} goes out."
+
+msgctxt "MsgAddedBurns"
+msgid "16055"
+msgstr "{argument_actor_name:1} burns for {argument_signed_number} damage!"
+
+msgctxt "MsgAddedBond"
+msgid "16056"
+msgstr "{argument_actor_name:1} will share the pain!"
+
+msgctxt "MsgAddedBondEnd"
+msgid "16057"
+msgstr "{argument_actor_name:1} stands alone again."
+
+msgctxt "MsgAddedShare"
+msgid "16058"
+msgstr "{argument_actor_name:1} takes {argument_signed_number} of it!"

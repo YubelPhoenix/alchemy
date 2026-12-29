@@ -572,7 +572,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       if (multiplier > 0)
         amount = amount * Arena_Share(actor, target) / 100;
       if (multiplier > 0)
-        amount = Four_Damage(actor, target, plan, targetId, amount, 0);
+        amount = Added_Damage(targetId, Four_Damage(actor, target, plan, targetId, amount, 0), 0);
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
       amount = BossLearn_HoldOn(target, hp, amount);
@@ -683,6 +683,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
            (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL)))
         amount = target->hpMax * 12 / 100;
       amount += Battle_RandomFar() & 3;
+      amount = Added_Heal(targetId, amount);
       newHp += amount;
       if (newHp > target->hpMax) {
         newHp = target->hpMax;
@@ -846,7 +847,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       if (multiplier > 0)
         amount = amount * Arena_Share(actor, target) / 100;
       if (multiplier > 0)
-        amount = Four_Damage(actor, target, plan, targetId, amount, 1);
+        amount = Added_Damage(targetId, Four_Damage(actor, target, plan, targetId, amount, 1), 1);
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, newHp, amount);
       amount = BossLearn_HoldOn(target, newHp, amount);
@@ -1065,9 +1066,9 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       hpMax = *(s16 *)(stat + 1);
 #endif
       if (ability->effect == ABILITY_EFFECT_HEAL_HP_60)
-        newHp += hpMax * 60 / 100;
+        newHp += Added_Heal(targetId, hpMax * 60 / 100);
       else
-        newHp += hpMax * 30 / 100;
+        newHp += Added_Heal(targetId, hpMax * 30 / 100);
       if (newHp > (s16)maxHpBits)
         newHp = (s16)maxHpBits;
       restored = newHp - (s16)oldHp;
@@ -1534,6 +1535,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
   //------------------------------------------------------------------
   Four_After(actor, target, plan, targetId, damageDealt,
              kind != ABILITY_FORMULA_ATTACK && kind != ABILITY_FORMULA_ATTACK_MULTIPLIED);
+  Added_After(target, plan, targetId, abilityId, damageDealt,
+              kind != ABILITY_FORMULA_ATTACK && kind != ABILITY_FORMULA_ATTACK_MULTIPLIED);
   BattlePlayback_Push(PLAYBACK_CLEAR_ARGUMENTS, 0);
 
   // Losing HP or PP wakes a sleeping target still standing one time in four,

@@ -408,7 +408,7 @@ s32 Battle_ProcessRoundEnd(void) {
         // Regeneration, capped at the maximum, for a unit still standing.
         if (unit->hp != 0) {
           if (unit->hpRegen != 0 && unit->hp != unit->hpMax) {
-            hpAmount = unit->hpRegen;
+            hpAmount = Added_Heal(unitId, unit->hpRegen);
             if (unit->hp + hpAmount > unit->hpMax) {
               hpAmount = unit->hpMax - unit->hp;
             }
@@ -504,6 +504,8 @@ s32 Battle_ProcessRoundEnd(void) {
           BattleMessage_ShowAndWaitFar(MsgCureSeal);
           BattleMessage_WaitForAdvance();
         }
+        // Ashfall: Wither, Brittle, Kindled and Bond (added_effects.c).
+        Added_RunRoundEnd(unitId);
         // Ashfall: Regenerate's healing waters (regenerate.c).
         Regenerate_RunRoundEnd(unitId);
         if (BattleUnit_TickRegenerate(unitId) != 0) {

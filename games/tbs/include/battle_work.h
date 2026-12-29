@@ -130,7 +130,13 @@ struct BattleWork {
   u8 unusedAfterPlacement[2]; ///< no code names it
   /// The actions chosen for the turn.
   struct BattleAction actions[BATTLE_ACTION_CAPACITY];
-  u8 unusedAfterActions[0x104 - 0x34]; ///< no code names it
+  /// Ashfall (battle/added_effects.c): Wither, Brittle, Kindled and Bond on each
+  /// unit, the party's eight places and the enemies' six; the icons each battle
+  /// object shows of them; and what a bound partner is about to take.
+  u8 added[14][4];
+  u8 addedIcons[14];
+  s16 addedShare;
+  u8 unusedAfterActions[0x104 - 0x34 - 72]; ///< no code names it
   /// The Mystery Leader's idle afterimages (battle/mystery_backdrop.c,
   /// struct MysteryGhosts): taken from the unused bytes above, zeroed with
   /// the rest of the battle's work.
