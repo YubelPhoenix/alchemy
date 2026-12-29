@@ -27,7 +27,7 @@ The four are people who did wrong for a reason. The evil is Vaelen and her guard
 
 **Somebody plainly evil, and early** (the author, 29 December 2026: "one of big issue of the games is they didnt truly have evil characters. Sure Alex was revealed as the main antagonist but that was super late game in TLA"). The four are not evil. Proposed to him: Achlys, with no sad story behind her, in every land from Zealandia on, always ahead, somebody we have met paying for it each time; she wins once in front of the player. Nemesis takes and hardly speaks; Vaelen stays unseen and unnamed until Namaris. Her early scenes' lines, and who pays in the Reach, are shown to him first.
 
-### The three early scenes' lines (shown to the author 29 December 2026, 11:20; his answer awaited; not built)
+### The three early scenes' lines (shown to the author 29 December 2026, 11:20; approved by leave to decide, 11:21; not built)
 
 The first draft was too clever; the author, 11:20: "Remember plain voice". No sayings, no neat last lines: people say what they mean. This is the second.
 
@@ -38,7 +38,7 @@ Melinoe, the Last Quays' hill. Melinoe: The water went down today! / Ivan: No, i
 Pell, a young guard at the drain door: I'm not supposed to let anyone in. / Isaac: There are people down there. / Pell: They told me it was empty. Last night I heard somebody singing. / Pell: Go. Hurry, before my captain comes back.
 After the drains, Achlys beyond the gate: Who opened the drains? / Isaac: I did. / Achlys: Who let you in? / Isaac: Nobody. I broke the door. / Pell: I let them in, Captain. / Achlys: Thank you for telling me. (She kills her.) / Garet: She was just a kid! / Achlys: She had orders. (She leaves; the gate is shut.) / Isaac: Mia, help her! / Mia: I can't. She's gone.
 Later, the boy: When is Pell coming back? She said she'd teach me the rest of the song. (Nobody answers him.)
-Who pays is the author's choice: Pell (proposed), Bram, or nobody yet (she is taken away).
+Decided 29 December 2026 (the author: "I'll let you decide"): Pell pays. She stays dead, and nothing explains it away later. She is met at the drain door before the Cisterns, and again on the way back up. The three scenes may be built.
 
 ## Before Namaris
 
