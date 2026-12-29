@@ -1,12 +1,12 @@
 """The five hunted creatures, each on a real sheet with every pose of its own and something of its own built onto it: Wheelback (a crab that wears a grain cart),
-the Dikeworm (eats the salt wall), the False Lamp (a deep fish with a harbour lamp on its brow), Old Thatch (a huge bird with torn roofs in its feathers) and
+the Digger (a blind mole as big as a bear, tunnelling through the salt wall), the False Lamp (a deep fish with a harbour lamp on its brow), Old Thatch (a huge bird with torn roofs in its feathers) and
 the one in the bakery (a mud newt with flour on its back). Run with `write` to save the sheets; the picture goes to /tmp/play/hunts.png."""
 import sys; sys.path.insert(0, __import__('os').path.dirname(__file__)); from palettes import *
 from drains import M, frames
 VV.R.update(wood=[(40, 20, 16), (104, 60, 36), (168, 112, 64), (232, 192, 128)], iron=[(16, 16, 32), (56, 56, 80), (112, 116, 144), (208, 212, 224)], straw=[(72, 44, 16), (152, 104, 40), (216, 176, 80), (255, 240, 168)],
             shellred=[(48, 8, 24), (128, 32, 40), (208, 88, 64), (255, 192, 144)], pale=[(64, 56, 80), (144, 132, 144), (208, 200, 196), (255, 252, 240)], salt=[(72, 96, 136), (152, 176, 208), (216, 232, 248), (255, 255, 255)],
             abyss=[(8, 12, 32), (32, 40, 80), (64, 84, 128), (136, 164, 192)], fin=[(56, 8, 40), (136, 32, 72), (208, 88, 112), (255, 184, 176)], bellyf=[(72, 48, 64), (152, 112, 112), (216, 184, 160), (255, 240, 216)],
-            worm=[(56, 40, 72), (140, 108, 128), (212, 184, 180), (255, 244, 224)], soot=[(24, 16, 32), (72, 56, 80), (136, 112, 136), (208, 192, 208)], mud=[(40, 24, 24), (96, 64, 48), (152, 112, 80), (216, 184, 144)], gill=[(80, 16, 56), (168, 48, 96), (232, 112, 144), (255, 200, 208)], cream=[(96, 72, 64), (176, 144, 120), (232, 208, 176), (255, 248, 232)])
+            worm=[(56, 40, 72), (140, 108, 128), (212, 184, 180), (255, 244, 224)], velvet=[(20, 16, 36), (60, 52, 88), (112, 100, 144), (196, 184, 216)], horn=[(56, 40, 40), (152, 128, 104), (224, 208, 176), (255, 252, 236)], soot=[(24, 16, 32), (72, 56, 80), (136, 112, 136), (208, 192, 208)], mud=[(40, 24, 24), (96, 64, 48), (152, 112, 80), (216, 184, 144)], gill=[(80, 16, 56), (168, 48, 96), (232, 112, 144), (255, 200, 208)], cream=[(96, 72, 64), (176, 144, 120), (232, 208, 176), (255, 248, 232)])
 Y, X = np.mgrid[0:64, 0:64]
 
 
@@ -64,48 +64,49 @@ def wheelback(k, a):
     return np.where(c > 0, c, b)
 
 
-def big(a):
-    """A 32-pixel sheet at twice the size, its steps rounded (Scale2x)."""
-    p = np.pad(a, 1, mode='constant'); c = p[1:-1, 1:-1]; u, d, l, r = p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]; o = np.zeros((64, 64), 'uint8'); ok = (u != d) & (l != r)
-    o[::2, ::2] = np.where(ok & (l == u), l, c); o[::2, 1::2] = np.where(ok & (u == r), r, c); o[1::2, ::2] = np.where(ok & (l == d), l, c); o[1::2, 1::2] = np.where(ok & (d == r), r, c); return o
+# where its snout and its hands are in each pose: (x, y, which way it points in degrees)
+SNOUT = {0: (50, 24, 10), 2: (50, 25, 10), 4: (52, 25, 10), 6: (48, 22, 0), 8: (57, 34, 20), 10: (28, 17, 90), 1: (13, 25, 170), 3: (13, 26, 170), 5: (12, 25, 170), 9: (6, 34, 160)}
+HANDS = {0: ((29, 41, 95), (50, 42, 70)), 2: ((26, 44, 95), (51, 43, 70)), 4: ((23, 46, 95), (50, 43, 70)), 6: ((8, 11, 200), (51, 44, 75)), 8: ((51, 41, 25),), 10: ((20, 12, 240), (38, 13, 300)),
+         1: ((13, 42, 110),), 3: ((13, 43, 110),), 5: ((12, 43, 110),), 7: ((54, 11, -15), (11, 44, 105)), 9: ((12, 41, 150),), 11: ((37, 12, 265),)}
 
 
-def dikeworm(k, a):
-    a = big(a); m = a > 0; o = np.zeros((64, 64), 'uint8'); H = np.array([VV.PH[i] if i < 224 else (0, 0, 0) for i in range(256)])[a]; red = m & ((H[..., 0] < 20) | (H[..., 0] > 235)) & (H[..., 1] > 90)
-    x0, x1, y0, y1 = bbox(red); back, ball = k % 2, k in (8, 9, 10, 11); body = np.zeros_like(m); E = []
-    for y in range(y0, y1 + 1):                                                         # its body whole, without the eyes and the horns
-        xs = np.nonzero(red[y])[0]; E.append((xs.min(), xs.max()) if len(xs) else E[-1])
-    E = np.array(E, float); wide = np.array([np.max(E[max(0, i - 3):i + 4, 1]) for i in range(len(E))]); thin = np.array([np.min(E[max(0, i - 3):i + 4, 0]) for i in range(len(E))])
-    sm = lambda v: np.convolve(np.pad(v, 3, mode='edge'), np.ones(7) / 7, 'valid')
-    if not ball: E = np.stack([sm(thin), sm(wide)], 1); E[0] += (4, -4); E[1] += (2, -2)
-    if ball: E = np.array([((x0 + x1) / 2 - w, (x0 + x1) / 2 + w) for w in ((x1 - x0) / 2 * np.sqrt(np.clip(1 - ((np.arange(len(E)) - (len(E) - 1) / 2) / (len(E) / 2)) ** 2, .02, 1)))])
-    for i, (l, r) in enumerate(E): body[y0 + i, max(0, int(round(l))):min(64, int(round(r)) + 1)] = True
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    for y, x in zip(*np.nonzero(body)):
-        l0, r0 = E[y - y0]; u = (x - l0) / max(1, r0 - l0); r = ((x - cx) ** 2 + (y - cy) ** 2) ** .5
-        ring = (r + 1.2 * np.arctan2(y - cy, x - cx)) % 7 if ball else (y + int(4 * (1 - (2 * u - 1) ** 2))) % 7
-        light = 250 - 330 * abs(u - .36) ** 1.6 - (95 if int(ring) == 6 else 35 if int(ring) == 5 else 0) - (0 if ball else (y - y0) * .6)
-        o[y, x] = rc('worm', light)
-    o = outline(o, 'worm', 0)
-
-    def salt(px, py, g, L, w):                                                          # a crystal grown out of it at (px, py), pointing along g
-        c, s = np.cos(g), np.sin(g); t = [(px - w * s, py + w * c), (px + L * .7 * c - w * s, py + L * .7 * s + w * c), (px + L * c, py + L * s), (px + L * .6 * c + w * s, py + L * .6 * s - w * c), (px + w * s, py - w * c)]
-        return outline(poly(t, lambda x, y: ('salt', 255 if (x - px) * s - (y - py) * c > 0 else 150)), 'salt', 40)
-    if ball:
-        for t in range(5): g = np.radians(t * 72 + k * 31); q = salt(cx + 14 * np.cos(g), cy + 14 * np.sin(g), g, 12, 3); o = np.where(o > 0, o, q)
-        return o
-    d = -1 if back else 1; at = lambda y, side: E[y - y0][1 if side * d > 0 else 0]
-    for dy, g, L, w in ((5, -115, 12, 3), (11, -140, 13, 3), (19, -155, 9, 2.5), (27, -150, 11, 3), (35, -160, 7, 2)):
-        y = y0 + dy
-        if y < y1 - 4: g = np.radians(g if d > 0 else -180 - g); o = np.where(o > 0, o, salt(at(y, -1) + 2 * d, y, g, L, w))
-    if not back:                                                                        # a round mouth with teeth all the way round
-        my = y0 + (20 if k == 6 else 11); l0, r0 = E[my - y0]; mx = r0 - 8
-        for y in range(64):
-            for x in range(64):
-                r = (((x - mx) / 8.5) ** 2 + ((y - my) / 9) ** 2) ** .5
-                if r < 1: o[y, x] = rc('gill', 225 if y < my else 150) if r > .84 else rc('salt', 255) if r > .5 and int(np.degrees(np.arctan2(y - my, x - mx)) // 20) % 2 else rc('gill', 25)
-    for q, (p, L, w) in enumerate(((-15, 7, 4), (-9, 5, 4), (12, 5, 4), (17, 8, 4), (4, 4, 5), (-3, 3, 5))):  # the broken wall where it comes up
-        c = salt(cx + p, 63, np.radians(-90 + p * 1.6), L + 3, w); o = np.where(c > 0, c, o)
+def digger(k, a):
+    """A blind mole as big as a bear: velvet fur, shovels for hands, a star of feelers for a nose, and the salt it digs through in its back."""
+    def f(x, y, h, s, v, l):
+        if s < 60 and v > 150 and (y > 54 or x < 60): return 'horn', l                   # its feet's claws
+        return 'velvet', l * 1.25
+    ey = next(((x, y) for y, x in zip(*np.nonzero(a)) if a[y, x] < 224 and 60 < VV.PH[a[y, x]][0] < 150 and VV.PH[a[y, x]][1] > 60 and VV.pal[a[y, x]][1] > 150), None)
+    b = recol(a, f); m = a > 0
+    x0, x1, y0, y1 = bbox(m); r = np.random.RandomState(3); o = b.copy(); back = k % 2
+    for q in range(7):                                                                   # salt grown into the fur of its back and shoulders
+        x = int(x0 + (x1 - x0) * ((.3 if back else .12) + .085 * q)); c = np.nonzero(m[:, min(63, x)])[0]
+        if not len(c) or c[0] > y0 + 22 or k in SNOUT and abs(x - SNOUT[k][0]) < 12: continue
+        y, h = c[0] + 1 + (q * 5) % 3, 3 + (q * 7) % 4
+        for t in range(h + 3):
+            for e in range(-2, 3):
+                if abs(e) * 2 <= min(t, h + 3 - t) + 1 and 0 <= x + e < 64 and 0 <= y - h + t < 64: o[y - h + t, x + e] = rc('salt', 90 if abs(e) * 2 >= min(t, h + 3 - t) else 255 if e < 1 else 170)
+    L = np.zeros((64, 64), 'uint8')
+    for hx, hy, g in HANDS.get(k, ()):                                                   # shovels: a broad palm and four long claws
+        P = np.zeros((64, 64), 'uint8'); g0 = np.radians(g); c0, s0 = np.cos(g0), np.sin(g0); u, v = (X - hx) * c0 + (Y - hy) * s0, -(X - hx) * s0 + (Y - hy) * c0
+        for q in (-1, 0, 1):                                                            # claws first, the palm over their roots
+            w = v - q * (2.6 + np.clip(u, 0, 9) * .22) + .035 * u * u * (1 if c0 * 1 >= 0 else -1) * .5; thick = np.where(u < 6, 1.5, 1.5 - (u - 6) * .28)
+            inside = (np.abs(w) <= thick) & (u > 0) & (u < 11 - abs(q)); edge = (np.abs(w) <= thick + .8) & (u > 0) & (u < 11.6 - abs(q)) & ~inside
+            P[edge & (P == 0)] = rc('velvet', 0); P[inside] = rc('horn', 250); P[inside & (w * (1 if c0 >= 0 else -1) > .3)] = rc('horn', 165)
+        r2 = (u / 3.2) ** 2 + (v / 4) ** 2; P[(r2 < 1.35)] = rc('flesh', 20); P[r2 < 1] = rc('flesh', 110); P[(r2 < .6) & (X + Y < hx + hy + 1)] = rc('flesh', 175)
+        L = np.where(P > 0, P, L)
+    o = np.where(L > 0, L, o)
+    if ey is not None:                                                                   # next to no eyes
+        for y in range(ey[1] - 3, ey[1] + 5):
+            for x in range(ey[0] - 3, ey[0] + 5):
+                if 0 <= x < 64 and m[y, x] and a[y, x] < 224 and VV.PH[a[y, x]][0] > 40 and VV.PH[a[y, x]][1] > 30 and VV.pal[a[y, x]][1] > 110: o[y, x] = rc('velvet', 120)
+        o[ey[1] + 1, ey[0] + 1] = rc('ink', 0); o[ey[1] + 1, ey[0]] = rc('ink', 0); o[ey[1], ey[0]] = rc('velvet', 210)
+    if k in SNOUT:                                                                       # the star
+        nx, ny, g = SNOUT[k]; n = 10 if k == 10 else 7; im = Image.new('L', (64, 64)); d = ImageDraw.Draw(im)
+        for q in range(n):
+            t = np.radians(q * 360 / n + 12); R = 5 if k == 10 else 4; sx = .75 if k != 10 else 1; d.line([(nx, ny), (nx + R * sx * np.cos(t), ny + R * np.sin(t))], fill=1 if q % 2 else 2, width=1)
+            ex, ez = int(round(nx + R * sx * np.cos(t))), int(round(ny + R * np.sin(t))); d.point([(ex, ez)], fill=3)
+        d.ellipse([nx - 2, ny - 2, nx + 2, ny + 2], fill=2); d.point([(nx, ny - 1), (nx, ny + 1)], fill=4); q = np.asarray(im)
+        for v, c in ((1, rc('gill', 150)), (2, rc('gill', 200)), (3, rc('gill', 245)), (4, rc('gill', 10))): o[q == v] = c
     return o
 
 
@@ -159,7 +160,7 @@ def baker(k, a):
     return o
 
 
-HUNTS = (('crawler', wheelback, 'wheelback'), ('red_worm', dikeworm, 'dikeworm'), ('winged_dragon', false_lamp, 'false_lamp'), ('vulture', thatch, 'old_thatch'), ('serpent', baker, 'baker'))
+HUNTS = (('crawler', wheelback, 'wheelback'), ('bear', digger, 'digger'), ('winged_dragon', false_lamp, 'false_lamp'), ('vulture', thatch, 'old_thatch'), ('serpent', baker, 'baker'))
 if __name__ == '__main__':
     o = Image.new('RGB', (12 * 130, len(HUNTS) * 130), (70, 62, 96))
     for r, (n, f, out) in enumerate(HUNTS):
