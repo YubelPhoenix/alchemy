@@ -82512,3 +82512,55 @@ msgstr "Bring him the box of nails from the\nstorehouse in the Lower Quays."
 msgctxt "MsgJournalGoalBoat"
 msgid "16181"
 msgstr "Bram is giving us the boat to\nNamaris. The tar has to dry first."
+
+msgctxt "MsgTalkHeart"
+msgid "16182"
+msgstr "Heart"
+
+msgctxt "MsgTalkHeart1"
+msgid "16183"
+msgstr "She said you ruined her\nface.{end_wait}"
+
+msgctxt "MsgTalkHeart2"
+msgid "16184"
+msgstr "I heard her.{end_wait}"
+
+msgctxt "MsgTalkHeart3"
+msgid "16185"
+msgstr "Had you ever met her\nbefore?{end_wait}"
+
+msgctxt "MsgTalkHeart4"
+msgid "16186"
+msgstr "No. I'd remember.{end_wait}"
+
+msgctxt "MsgTalkHeart5"
+msgid "16187"
+msgstr "Then who's Matthew?{end_wait}"
+
+msgctxt "MsgTalkHeart6"
+msgid "16188"
+msgstr "I don't know. Somebody who\nlooks like me.{end_wait}"
+
+msgctxt "MsgTalkHeart7"
+msgid "16189"
+msgstr "She wasn't lying. She\nreally thinks it was you.{end_wait}"
+
+msgctxt "MsgTalkHeart8"
+msgid "16190"
+msgstr "{actor_name:4}, could you heal her\nface?{end_wait}"
+
+msgctxt "MsgTalkHeart9"
+msgid "16191"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgTalkHeart10"
+msgid "16192"
+msgstr "I could close the wound.\nThat isn't what hurts her\nmost.{end_wait}"
+
+msgctxt "MsgTalkHeart11"
+msgid "16193"
+msgstr "She can't even look at you,\n{actor_name:1}. I can't heal that.{end_wait}"
+
+msgctxt "MsgTalkHeart12"
+msgid "16194"
+msgstr "...Then I'll keep telling\nher my name.{end_wait}"

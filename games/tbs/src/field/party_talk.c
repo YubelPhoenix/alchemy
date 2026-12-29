@@ -182,6 +182,28 @@ static const struct TalkLine sColosso[] = {
     {MsgTalkColosso8, ISAAC, STILL},
     {0, NOBODY, 0},
 };
+static const struct TalkLine sHeart[] = {
+    {0, ISAAC, 0},
+    {0, NOBODY, 70},
+    {MsgTalkHeart1, GARET, STILL},
+    {MsgTalkHeart2, ISAAC, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkHeart3, IVAN, STILL},
+    {MsgTalkHeart4, ISAAC, STILL},
+    {MsgTalkHeart5, GARET, STILL},
+    {MsgTalkHeart6, ISAAC, STILL},
+    {MsgTalkHeart7, IVAN, DROOP},
+    {0, NOBODY, 60},
+    {MsgTalkHeart8, ISAAC, STILL},
+    {0, NOBODY, 50},
+    {MsgTalkHeart9, MIA, STILL},
+    {0, NOBODY, 60},
+    {MsgTalkHeart10, MIA, STILL},
+    {MsgTalkHeart11, MIA, DROOP},
+    {0, NOBODY, 90},
+    {MsgTalkHeart12, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
 /// The oldest first: of those waiting the last is offered.
 static const struct Talk sTalks[] = {
     {MsgTalkRoad, TALK_ROAD, {GARET, ISAAC, NOBODY, NOBODY}, FLAG_SANCTUM_QUEST_ACCEPTED, FLAG_VAULT_MET_IVAN, FLAG_TALK_ROAD, sRoad},
@@ -190,6 +212,7 @@ static const struct Talk sTalks[] = {
     {MsgTalkImil, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_SATUROS_BEATEN_AT_MERCURY, FLAG_KALAY_REACHED, FLAG_TALK_IMIL, sImil},
     {MsgTalkHeat, TALK_LIGHT, {IVAN, MIA, GARET, ISAAC}, FLAG_LAMAKAN_CAMP, FLAG_KALAY_REACHED, FLAG_TALK_HEAT, sHeat},
     {MsgTalkColosso, TALK_SERIOUS, {GARET, ISAAC, IVAN, MIA}, FLAG_WON_COLOSSO, FLAG_IODEM_MET_WOUNDED_SOLDIERS, FLAG_TALK_COLOSSO, sColosso},
+    {MsgTalkHeart, TALK_SERIOUS, {IVAN, GARET, MIA, ISAAC}, FLAG_DARK_HEART_MET, FLAG_NERETH_DOOR_SEEN, FLAG_TALK_HEART, sHeart}, /* before anybody knows who Matthew is */
     {MsgTalkSun, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_LOWER_WORLD_PARTY_BELOW, FLAG_THRESH_WON, FLAG_TALK_SUN, sSun},
     {MsgTalkMap, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, LOWER_WORLD_FOUND_FLAG(LOWER_ELDERMERE), FLAG_LOCK_DROWNED, FLAG_TALK_MAP, sMap},
     {MsgTalkBoots, TALK_LIGHT, {IVAN, GARET, ISAAC, MIA}, FLAG_REACH_TAMSIN_MET, FLAG_REACH_DRAINED, FLAG_TALK_BOOTS, sBoots},

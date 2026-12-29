@@ -4137,3 +4137,4 @@
 #define FLAG_HAVEN_MET 0xd2c
 #define FLAG_HAVEN_NAILS 0xd2d
 #define FLAG_HAVEN_DONE 0xd2e
+#define FLAG_TALK_HEART 0xd2f

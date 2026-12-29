@@ -80,3 +80,6 @@ Its long lists are a reference, not a second schedule.
 - Heart knows Isaac is Isaac from the start in the Crucible. The campaign's own Matthew scenes are unchanged.
 - Changing a sprite: do only what he asks for. "You just need to increase the width a bit" means the pose, the idle and the drawing stay.
 - Aja's backs are stored facing right on purpose: the game turns her toward the party.
+
+**The Cascade Grotto, plan (29 December 2026, 15:40).** Look: the Lost Age's blue and violet cave (map 140) for rock and floor, the great falls (maps 202, 145) for water; not the green caves (Aqueduct) nor brick (Undertow). Idea: Ivan's Whirlwind blows one fall aside for about three seconds; behind it is a way to the next ledge; later two falls in a row, one gap to be reached before the first closes. No wheels, no Frost footholds. Rooms: the great falls (`???` and Heart across the water, silent), the ways behind, Hoar (Mercury) on a side ledge, the rope bridge with Keres (formation FORMATION_KERES, sprite 670). Lines: docs/namaris-story.md. Next free: message 16195, flag 0xd30, sprite 717, map row 0x14c, resource 1348, LOWER_WORLD place after LOWER_REEDHAVEN.
+**The Heart talk** (the author's idea, 15:29): serious; from FLAG_DARK_HEART_MET until FLAG_NERETH_DOOR_SEEN; approved 15:31 and built.
