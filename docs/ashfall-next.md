@@ -65,3 +65,12 @@ Its long lists are a reference, not a second schedule.
 - Every ordinary and dungeon enemy needs real moves: "they currently dont". Counted in `enemies.c`: Salt-Louse has none (7 plain Attacks); Lamp Jelly, Drill Keeper, Stray Wolf and Nythera's Sentinel have one; Wolf, Wyvern, Soul Army, Crown Armor, Raptor, Wrecker, Reefback, Salt-Warden, Soot Moth and King's Soldier two; Little Death and Headsman three. Bosses in Nereth already have eight.
 - The author's PowerShell hung: the local work order falls to Claude, after Nereth.
 
+
+## From the author's Crucible session, 29 December 2026
+
+- Order agreed: the Crucible list first, then the five themes, then the 10/10 work, Nereth first (Undertow Cisterns, Lower Quays, Sealed Infirmary, Cascade Grotto, Namaris).
+- Themes written and sent, waiting for his ear (`tools/music/compose_four.py`): the four of Namaris, Menardi Atropos, a new one for the Wraith, Achlys, Lethe. None is installed.
+- Lethe must never come across as a joke: her lines keep her frightening and make sense by themselves. No blankets. Bring the same care to her Namaris scenes.
+- Heart knows Isaac is Isaac from the start in the Crucible. The campaign's own Matthew scenes are unchanged.
+- Changing a sprite: do only what he asks for. "You just need to increase the width a bit" means the pose, the idle and the drawing stay.
+- Aja's backs are stored facing right on purpose: the game turns her toward the party.
