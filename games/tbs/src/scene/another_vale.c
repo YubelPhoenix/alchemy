@@ -68,10 +68,10 @@ static const s16 sHomes[][2] = {
     {680, 264},
     {632, 264},
     {312, 392},
-    {88, 296},
-    {120, 296},
-    {152, 296},
-    {184, 296}
+    {80, 284},
+    {110, 284},
+    {140, 284},
+    {170, 284}
 };
 static const struct ArenaFight sFights[] = {
     {420, 68, MsgArenaAja0, ARENA_CAST + 0, -1},
@@ -682,9 +682,12 @@ static void Arena_FindPlace(s32 fight, s32 home) {
   }
 }
 static const s16 sLine[4][2] = {{-12, 28}, {12, 28}, {-14, 48}, {14, 48}}; /* the four of them, two and two: clear of walls and of her portrait */
+/* The four of Namaris stand where the floor is shallow: before them the party stands in one row. */
+#define ARENA_LINE_X(i) (sZ == 284 ? (i) * 18 - 27 : sLine[i][0])
+#define ARENA_LINE_Z(i) (sZ == 284 ? 27 : sLine[i][1])
 static void Arena_Places(s32 fight) {
   s32 two = sFights[fight].second >= 0, i;
-  for (i = ACTOR_PARTY_LEADER; i <= ACTOR_MIA; i++) Arena_Stand(i, sX + sLine[i][0], sZ + sLine[i][1], FACING_NORTH);
+  for (i = ACTOR_PARTY_LEADER; i <= ACTOR_MIA; i++) Arena_Stand(i, sX + ARENA_LINE_X(i), sZ + ARENA_LINE_Z(i), FACING_NORTH);
   Arena_Stand(sFights[fight].first, two ? sX - 14 : sX, sZ, FACING_SOUTH);
   if (two) Arena_Stand(sFights[fight].second, sX + 14, sZ, FACING_SOUTH);
 }
@@ -701,7 +704,7 @@ static void Arena_StepUp(void) {
     Actor_SetPosition(i, x, z);
     Actor_ConfigureSpriteColor(i, SPRITE_COLOR_NORMAL);
   }
-  for (i = ACTOR_MIA; i >= ACTOR_PARTY_LEADER; i--) Actor_WalkTo(i, sX + sLine[i][0], sZ + sLine[i][1]);
+  for (i = ACTOR_MIA; i >= ACTOR_PARTY_LEADER; i--) Actor_WalkTo(i, sX + ARENA_LINE_X(i), sZ + ARENA_LINE_Z(i));
   for (i = ACTOR_PARTY_LEADER; i <= ACTOR_MIA; i++) {
     Actor_WaitForMoveById(i);
     Actor_FaceDirection(i, FACING_NORTH, 0);
@@ -719,7 +722,7 @@ static void Arena_StepBack(s32 fight) {
     Arena_Dark(0);
     return;
   }
-  for (i = ACTOR_GARET; i <= ACTOR_MIA; i++) Actor_WalkTo(i, sX + sLine[0][0], sZ + sLine[0][1]);
+  for (i = ACTOR_GARET; i <= ACTOR_MIA; i++) Actor_WalkTo(i, sX + ARENA_LINE_X(0), sZ + ARENA_LINE_Z(0));
   for (i = ACTOR_GARET; i <= ACTOR_MIA; i++) {
     Actor_WaitForMoveById(i);
     Actor_SetPosition(i, 0, 0);
@@ -845,10 +848,10 @@ const struct ActorTemplate sActors[] = {
     {SPRITE_LETHE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(680), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_NEMESIS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(632), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_WARRIOR_IN_GOLDEN_HELMET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(312), 0, PIXELS(392), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_MAKARIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), 0, PIXELS(296), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_KERES, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), 0, PIXELS(296), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_MELINOE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), 0, PIXELS(296), FACING_SOUTH, TALK_FACING_KEEP, 0},
-    {SPRITE_ALECTO, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), 0, PIXELS(296), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MAKARIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(80), 0, PIXELS(284), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_KERES, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(110), 0, PIXELS(284), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_MELINOE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(140), 0, PIXELS(284), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_ALECTO, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(170), 0, PIXELS(284), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
     {ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
     {ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
