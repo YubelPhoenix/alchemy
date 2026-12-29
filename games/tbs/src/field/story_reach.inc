@@ -459,7 +459,7 @@ void Reach_TalkToDryBoy(void) {
  * December 2026; the stove's, 29 December). */
 #define K ACTOR_INFIRM_KEGARE
 #define O ACTOR_INFIRM_OLD_WOMAN
-static const s16 sAtTheDoor[3][2] = {{216, 186}, {248, 186}, {232, 202}}; /* Garet, Ivan, Mia */
+static const s16 sAtTheDoor[3][2] = {{208, 168}, {256, 168}, {232, 188}}; /* Garet, Ivan, Mia */
 static const s16 sInTheWard[3][2] = {{104, 92}, {124, 88}, {56, 86}};
 /* The Wraith stands under the window of the front ward from the time Kegare has said her name until Ivan has answered. */
 static s32 Infirm_WraithRow(void) { return GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN) ? ACTOR_INFIRM_WRAITH : ACTOR_INFIRM_HOODED; }
