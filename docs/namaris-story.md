@@ -27,6 +27,14 @@ The four are people who did wrong for a reason. The evil is Vaelen and her guard
 
 **Somebody plainly evil, and early** (the author, 29 December 2026: "one of big issue of the games is they didnt truly have evil characters. Sure Alex was revealed as the main antagonist but that was super late game in TLA"). The four are not evil. Proposed to him: Achlys, with no sad story behind her, in every land from Zealandia on, always ahead, somebody we have met paying for it each time; she wins once in front of the player. Nemesis takes and hardly speaks; Vaelen stays unseen and unnamed until Namaris. Her early scenes' lines, and who pays in the Reach, are shown to him first.
 
+### The three early scenes' lines (shown to the author 29 December 2026, 11:20; his answer awaited; not built)
+
+Alecto, Shoal-Market. Trader: That's all my oil. What do you need it for? / Alecto: Sick people. / Garet: That's kind of you. / Alecto: Don't. / Garet: What did I say? / Alecto: You were about to like me. / Isaac: Where are they? We can help. / Alecto: I helped already. That's why they need oil.
+
+Melinoe, the Last Quays' hill. Melinoe: Two fingers lower than yesterday. / Ivan: The mark's under water. / Melinoe: They sleep better when I say it. / Ivan: And when it reaches them? / Melinoe: Then I'll say it quieter. / Isaac: How long do they have? / (She closes her book.) / Melinoe: You're the first one who asked.
+
+Achlys and Pell, a young guard at the drain door, who lets the party in. Pell: They told me nobody was down there. Then somebody sang. / After the drains, Achlys beyond the gate: Who opened it? / Isaac: I did. / Achlys: I know. I asked who let you in. / Isaac: Nobody. I forced the door. / Pell: ...I did, Captain. / Achlys: Thank you for being honest. (She kills her.) / Garet: She was a kid! / Achlys: She was a door. Now it's shut. Later the boy asks when Pell is coming back: she taught him the song. Who pays is the author's choice: Pell (proposed), Bram, or nobody yet (she is taken away).
+
 ## Before Namaris
 
 These fill places in the Drowned Reach that had little in them.
