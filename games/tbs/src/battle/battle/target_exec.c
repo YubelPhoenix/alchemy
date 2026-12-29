@@ -469,6 +469,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           amount = hp - 1;
         }
       }
+      if (multiplier > 0)
+        amount = Four_Damage(actor, target, plan, targetId, amount, 0);
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
       amount = BossLearn_HoldOn(target, hp, amount);
@@ -721,6 +723,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           amount = newHp;
         }
       }
+      if (multiplier > 0)
+        amount = Four_Damage(actor, target, plan, targetId, amount, 1);
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, newHp, amount);
       amount = BossLearn_HoldOn(target, newHp, amount);
@@ -1406,6 +1410,8 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
   //------------------------------------------------------------------
   // 7. Waking from damage, and the recalculated stats
   //------------------------------------------------------------------
+  Four_After(actor, target, plan, targetId, damageDealt,
+             kind != ABILITY_FORMULA_ATTACK && kind != ABILITY_FORMULA_ATTACK_MULTIPLIED);
   BattlePlayback_Push(PLAYBACK_CLEAR_ARGUMENTS, 0);
 
   // Losing HP or PP wakes a sleeping target still standing one time in four,

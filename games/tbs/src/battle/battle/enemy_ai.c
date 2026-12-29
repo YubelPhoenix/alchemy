@@ -257,6 +257,11 @@ select_again:
     useItem = itemsAllowed && unit->hp * 100 < unit->hpMax * 40 &&
               (Battle_RandomFar() & 1);
   }
+  // The four of Namaris: what she prepared last turn (namaris_four.c).
+  if (retry != 0 && failedChoices == 0 && Four_Release(unit) != 0) {
+    abilityId = Four_Release(unit);
+    useItem = 0;
+  }
   if (punish != 0) {
     abilityId = ABILITY_ANNIHILATION;
     useItem = 0;
@@ -408,8 +413,9 @@ select_again:
     case ABILITY_TARGET_SELF:
       // Spasm is the Beast's warning, not merely a useful self-heal.
       // Preserve the warning even when the party has dealt no damage.
-      if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST &&
-          abilityId == ABILITY_SPASM)
+      if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST &&
+           abilityId == ABILITY_SPASM) ||
+          abilityId >= ABILITY_MAKARIA_STILL_HEART)
         allyTarget = Battle_FindTaggedSlotByValue(request->unitId);
       else
         allyTarget = BattleAI_ChooseTarget(request->unitId, ability);

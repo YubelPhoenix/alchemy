@@ -1441,6 +1441,7 @@ void BossAI_BeginRound(void) {
   BossAI_MothBeginRound();
   BossAI_GuardBeginRound();
   BossAI_SoldiersBeginRound();
+  Four_BeginRound();
 }
 
 /// Records a turn that was really staged (result 0). Called by
@@ -1453,6 +1454,7 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
   if (result != 0 || request->unitId == BATTLE_UNIT_LIST_END)
     return;
   BossAI_MothWatch(request);
+  Four_NoteTurn(request);
   unit = Unit_GetFar(request->unitId);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH)
     BossAI_MothNoteTurn(unit, request);
@@ -1542,6 +1544,8 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_MothChooseSlot(unit, firstPick);
   if (IS_GUARD_ID(unit->id))
     return BossAI_GuardChooseSlot(unit, firstPick);
+  if ((unit)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (unit)->id <= ENEMY_ID_FIRST + ENEMY_ROW_ALECTO)
+    return Four_ChooseSlot(unit, firstPick);
   if (IS_KINGS_SOLDIER(unit))
     return BossAI_SoldierChooseSlot(unit);
   return slot;
@@ -1600,6 +1604,8 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
     return BossAI_MothChooseTarget(user, action, unitIds, count);
   if (IS_GUARD_ID(user->id) && userId > ALLY_MAX)
     return BossAI_GuardChooseTarget(user, action, unitIds, targetPositions, count);
+  if (((user)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (user)->id <= ENEMY_ID_FIRST + ENEMY_ROW_ALECTO) && userId > ALLY_MAX)
+    return Four_ChooseTarget(user, action, unitIds, count);
   if (IS_KINGS_SOLDIER(user) && userId > ALLY_MAX)
     return BossAI_SoldierChooseTarget(action, unitIds, count);
 

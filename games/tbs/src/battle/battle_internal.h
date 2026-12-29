@@ -216,6 +216,14 @@ s32 PartyJoin_ClampDamage(s32 targetId, s32 hp, s32 amount);
 s32 BossLearn_SummonDamage(struct Unit *boss, s32 amount);
 s32 BossLearn_HoldOn(struct Unit *boss, s32 hp, s32 amount);
 s32 BossLearn_Relief(struct Unit *unit);
+// namaris_four.c
+void Four_BeginRound(void);
+void Four_NoteTurn(struct BattleAction *request);
+s32 Four_Release(struct Unit *unit);
+s32 Four_ChooseSlot(struct Unit *unit, s32 firstPick);
+s32 Four_ChooseTarget(struct Unit *user, struct AbilityDefinition *action, const s32 *unitIds, s32 count);
+s32 Four_Damage(struct Unit *actor, struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 amount, s32 spell);
+void Four_After(struct Unit *actor, struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt, s32 spell);
 s32 BossLearn_GuardDivisor(void);
 void FallingWind_KeepFallen(struct BattleTurn *plan);
 s32 PartyJoin_StepGloom(s32 *repaint);

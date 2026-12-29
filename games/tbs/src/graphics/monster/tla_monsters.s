@@ -143,3 +143,23 @@ Monster_NemesisSprites:
 	.global Monster_KingsSoldierSprites
 Monster_KingsSoldierSprites:
 	.incbin "games/tbs/src/graphics/monster/kings_soldier.frames.lz"
+
+	.balign 4, 0
+	.global Monster_MakariaSprites
+Monster_MakariaSprites:
+	.incbin "games/tbs/src/graphics/monster/makaria.frames.lz"
+
+	.balign 4, 0
+	.global Monster_KeresSprites
+Monster_KeresSprites:
+	.incbin "games/tbs/src/graphics/monster/keres.frames.lz"
+
+	.balign 4, 0
+	.global Monster_MelinoeSprites
+Monster_MelinoeSprites:
+	.incbin "games/tbs/src/graphics/monster/melinoe.frames.lz"
+
+	.balign 4, 0
+	.global Monster_AlectoSprites
+Monster_AlectoSprites:
+	.incbin "games/tbs/src/graphics/monster/alecto.frames.lz"

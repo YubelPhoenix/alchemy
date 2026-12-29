@@ -4954,6 +4954,133 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_ATTACK_UP,
         .range = ABILITY_RANGE_ALL,
     },
+    // Still Heart. Makaria: the next Psynergy, Djinni or summon that strikes her heals her.
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .range = 1,
+    },
+    // Last Measure. Makaria: half of what the healthiest has; never fells.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_VENUS,
+        .range = 1,
+        .power = 1,
+    },
+    // Mercy's Mark. Makaria: the blow is next turn.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+    },
+    // Final Mercy. Makaria: more the more is missing.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 1,
+        .power = 20,
+    },
+    // First Light. Keres: the quickest; and she is quicker.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .range = 1,
+        .power = 15,
+    },
+    // Crosswind. Keres.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 3,
+        .power = 12,
+    },
+    // Set Spear. Keres: the chase is next turn.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 1,
+    },
+    // Fatal Pursuit. Keres: whoever is marked, then the rest, unless that one defends.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .range = 5,
+        .power = 16,
+    },
+    // Borrowed Light. Melinoe: takes what was raised.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_ATTACK_DOWN,
+        .range = 1,
+    },
+    // False Dawn. Melinoe: and the Djinn who are recovering take a turn longer.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .range = 3,
+        .power = 120,
+    },
+    // Echo. Melinoe: whoever last cast; the song is next turn.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_RESISTANCE_DOWN,
+        .range = 1,
+    },
+    // Phantom Requiem. Melinoe: and a third of the PP of whoever carries the echo, unless that one defends.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .range = 5,
+        .power = 215,
+    },
+    // Red Reprisal. Alecto: the next blow struck at her is struck back.
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MARS,
+        .range = 1,
+    },
+    // Blood Spark. Alecto: costs her a twelfth of her HP; no guard helps.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_HALVE_DEFENSE,
+        .range = 1,
+        .power = 21,
+    },
+    // Raise Blade. Alecto: Crimson Judgment is next turn.
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MARS,
+        .range = 1,
+    },
+    // Crimson Judgment. Alecto: more the more she has lost.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MARS,
+        .range = 5,
+        .power = 235,
+    },
 };
 // clang-format on
 

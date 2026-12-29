@@ -80274,3 +80274,131 @@ msgid "15667"
 msgstr ""
 "She does. Let's find her\n"
 "first.{end_wait}"
+
+msgctxt "MsgEnemyMakaria"
+msgid "15668"
+msgstr "Makaria"
+
+msgctxt "MsgEnemyKeres"
+msgid "15669"
+msgstr "Keres"
+
+msgctxt "MsgEnemyMelinoe"
+msgid "15670"
+msgstr "Melinoe"
+
+msgctxt "MsgEnemyAlecto"
+msgid "15671"
+msgstr "Alecto"
+
+msgctxt "MsgFourStillHeart"
+msgid "15672"
+msgstr "Still Heart"
+
+msgctxt "MsgFourLastMeasure"
+msgid "15673"
+msgstr "Last Measure"
+
+msgctxt "MsgFourMercysMark"
+msgid "15674"
+msgstr "Mercy's Mark"
+
+msgctxt "MsgFourFinalMercy"
+msgid "15675"
+msgstr "Final Mercy"
+
+msgctxt "MsgFourFirstLight"
+msgid "15676"
+msgstr "First Light"
+
+msgctxt "MsgFourCrosswind"
+msgid "15677"
+msgstr "Crosswind"
+
+msgctxt "MsgFourSetSpear"
+msgid "15678"
+msgstr "Set Spear"
+
+msgctxt "MsgFourFatalPursuit"
+msgid "15679"
+msgstr "Fatal Pursuit"
+
+msgctxt "MsgFourBorrowedLight"
+msgid "15680"
+msgstr "Borrowed Light"
+
+msgctxt "MsgFourFalseDawn"
+msgid "15681"
+msgstr "False Dawn"
+
+msgctxt "MsgFourEcho"
+msgid "15682"
+msgstr "Echo"
+
+msgctxt "MsgFourPhantomRequiem"
+msgid "15683"
+msgstr "Phantom Requiem"
+
+msgctxt "MsgFourRedReprisal"
+msgid "15684"
+msgstr "Red Reprisal"
+
+msgctxt "MsgFourBloodSpark"
+msgid "15685"
+msgstr "Blood Spark"
+
+msgctxt "MsgFourRaiseBlade"
+msgid "15686"
+msgstr "Raise Blade"
+
+msgctxt "MsgFourCrimsonJudgment"
+msgid "15687"
+msgstr "Crimson Judgment"
+
+msgctxt "MsgFourTellMercy"
+msgid "15688"
+msgstr "{argument_actor_name:1} is marked for mercy!"
+
+msgctxt "MsgFourTellPursuit"
+msgid "15689"
+msgstr "Keres sets her spear at {argument_actor_name:1}!"
+
+msgctxt "MsgFourTellEcho"
+msgid "15690"
+msgstr "An echo closes around {argument_actor_name:1}!"
+
+msgctxt "MsgFourTellJudgment"
+msgid "15691"
+msgstr "Alecto raises her blade!"
+
+msgctxt "MsgFourTellStill"
+msgid "15692"
+msgstr "Makaria waits for a spell!"
+
+msgctxt "MsgFourDrinks"
+msgid "15693"
+msgstr "Makaria drinks in the magic!"
+
+msgctxt "MsgFourTellReprisal"
+msgid "15694"
+msgstr "Alecto waits for a blow!"
+
+msgctxt "MsgFourReprisal"
+msgid "15695"
+msgstr "Alecto strikes back!"
+
+msgctxt "MsgFourBorrowed"
+msgid "15696"
+msgstr "Melinoe takes {argument_actor_name:1}'s strength!"
+
+msgctxt "MsgFourDawn"
+msgid "15697"
+msgstr "The Djinn rest a turn longer!"
+
+msgctxt "MsgFourEchoTakes"
+msgid "15698"
+msgstr "The echo takes {argument_signed_number} PP from {argument_actor_name:1}!"
+
+msgctxt "MsgFourCost"
+msgid "15699"
+msgstr "Her own blood lights the blade!"

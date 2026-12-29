@@ -1370,5 +1370,35 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 5,
         .defeatSound = 4,
     },
+    // Enemy id 229: Makaria, of Namaris (creatures/namaris_four.py).
+    {
+        .animation = 669,
+        .attackAnim = 5,
+        .attackHop = 0,
+        .heavyImpact = 1,
+        .defeatSound = 4, // a woman's fall
+    },
+    // Enemy id 230: Keres, of Namaris (creatures/namaris_four.py).
+    {
+        .animation = 670,
+        .attackAnim = 5,
+        .attackHop = 6,
+        .defeatSound = 4, // a woman's fall
+    },
+    // Enemy id 231: Melinoe, of Namaris (creatures/namaris_four.py).
+    {
+        .animation = 671,
+        .attackAnim = 5,
+        .attackHop = 0,
+        .defeatSound = 4, // a woman's fall
+    },
+    // Enemy id 232: Alecto, of Namaris (creatures/namaris_four.py).
+    {
+        .animation = 672,
+        .attackAnim = 5,
+        .attackHop = 4,
+        .heavyImpact = 1,
+        .defeatSound = 4, // a woman's fall
+    },
 };
 // clang-format on

@@ -1135,5 +1135,21 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_RAGNAROK, // Last Rites
     BATTLE_ANIM_QUICK_STRIKE, // Surround
     BATTLE_ANIM_IMPACT, // King's Order
+    BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Still Heart
+    BATTLE_ANIM_DEMON_NIGHT, // Last Measure
+    BATTLE_ANIM_CONDEMN, // Mercy's Mark
+    BATTLE_ANIM_VENGEANCE, // Final Mercy
+    BATTLE_ANIM_QUICK_STRIKE, // First Light
+    BATTLE_ANIM_CUTTING_EDGE, // Crosswind
+    BATTLE_ANIM_IMPACT, // Set Spear
+    BATTLE_ANIM_RAPID_SMASH, // Fatal Pursuit
+    BATTLE_ANIM_BREAK, // Borrowed Light
+    BATTLE_ANIM_SHINING_STAR, // False Dawn
+    BATTLE_ANIM_HAUNT, // Echo
+    BATTLE_ANIM_DEMON_NIGHT, // Phantom Requiem
+    BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Red Reprisal
+    BATTLE_ANIM_DEMON_FIRE, // Blood Spark
+    BATTLE_ANIM_IMPACT, // Raise Blade
+    BATTLE_ANIM_RAGNAROK, // Crimson Judgment
 };
 // clang-format on

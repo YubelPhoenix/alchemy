@@ -597,12 +597,14 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
           scaleY = Q16_ONE;
       }
       offsetX = sprite->offsetX;
-      if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
-          sprite->entries[0]->kind == 44) {
-        offsetX += AshfallRearOffsetX(sprite->entries[0]->animationId,
-                                    sprite->entries[0]->frame);
-        offsetX += AshfallSwordPoseOffsetX(sprite->entries[0]->animationId,
-                                          sprite->entries[0]->frame);
+      if (gBattleCamera != 0 && sprite->entries[0] != 0) {
+        struct SpriteAnim *body = (struct SpriteAnim *)sprite->entries[0];
+
+        if (body->kind == 44)
+          offsetX += AshfallRearOffsetX(body->animationId, body->frame) +
+                     AshfallSwordPoseOffsetX(body->animationId, body->frame);
+        else
+          offsetX += Battle_FeetOffsetX(body->animationId, body->frame);
       }
       offsetX = Iwram_MulQ16(offsetX, scaleX);
       offsetY = (sprite->height >> 1) - sprite->offsetY;
@@ -665,7 +667,6 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
         Transform_ProjectPoint(ground, screen);
         shadow = &sprite->shadow;
         if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
-            sprite->entries[0]->kind == 44 &&
             AshfallWideGroundShadow(sprite->entries[0]->animationId,
                                     gOamMatrixCount)) {
           // A double-size box holds a picture of up to twice its size.
