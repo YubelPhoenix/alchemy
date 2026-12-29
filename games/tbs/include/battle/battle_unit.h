@@ -412,10 +412,10 @@ struct Unit {
 #define BOSS_STOOD_TALL 1 ///< above half its HP when the round began
 #define BOSS_HELD_ON 2    ///< a blow that would have felled it did not
 #define BOSS_WIND_SPENT 4 ///< and that happens once
-/// Corvus: he called for wardens this round (both bits) or the last (the first).
+/// A boss with helpers (Corvus): it called for them this round (both bits) or the last (the first).
 #define BOSS_CALLED 8
 #define BOSS_CALLED_NOW 16
-/// Corvus: how many wardens have answered him. A warden: which kind he is
+/// How many have answered it. A warden: which kind he is
 /// (sWardenNames, target_exec.c), plus one; 0 for the two who began with him.
 #define BOSS_WARDENS_SHIFT 5
 #define BOSS_WARDENS(unit) (BOSS_WIND(unit) >> BOSS_WARDENS_SHIFT)

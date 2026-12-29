@@ -2,33 +2,37 @@
 
 Everything the tools found that was let stand, in the order a player would meet it. Written by `tools/ashfall_devkit/watch/waived.py`; do not edit.
 
-## Ground that looks open and is not, or the other way round: 622
+## Ground that looks open and is not, or the other way round: 655
 
-576 of 622 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+501 of 655 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - EditorMournhollow: 46
-- FabShoal: 44
+- FabShoal: 41
 - FabLastQuays: 41
 - EditorBlackmere: 38
+- FabLowerQuaysDry: 37
 - FabEldermere: 35
-- FabMoonlightVillage: 30
 - Alderwatch_Exterior: 29
 - FabMirehaven: 26
-- EditorVeilrestExterior: 24
 - FabTrench: 24
+- FabMoonlightVillage: 23
+- FabDeepberth: 22
 - FabCaerVareth: 21
 - FabDeepberthRooms: 19
-- FabDeepberth: 18
-- FabEldermereIn02: 17
 - FabCaerVarethIn01: 14
 - FabCaerVarethIn07: 14
 - FabCaerVarethIn08: 14
 - FabCaerVarethIn04: 13
+- FabQuaysRooms: 13
+- FabLowerRooms: 13
 - FabSepulcherF2: 11
 - FabOssuary: 11
 - EditorOssuaryVault: 10
+- FabLowerQuays: 10
 - EditorNorthroadWaystation: 8
 - FabRiftFractured: 7
+- EditorVeilrestExterior: 6
+- FabObservatoryExterior: 6
 - EditorParishExterior: 5
 - FabPortVeylan: 5
 - FabObservatoryDesertSummit: 5
@@ -36,18 +40,16 @@ Everything the tools found that was let stand, in the order a player would meet 
 - EditorOssuaryGallery: wall 7,16, gap 5,16, wall 22,16, gap 20,16
 - EditorMournhollowProvisioner: gap 17,12, gap 17,5, wall 8,14, wall 11,14
 - FabNytheraSpillway: wall 13,9, gap 13,11, wall 15,9, gap 15,11
-- FabObservatoryExterior: gap 29,33, gap 28,33, gap 5,9, gap 27,17
+- FabBleakwatch: gap 14,18, gap 28,24, gap 30,26, gap 11,29
+- FabBleakwatchRooms: gap 9,7, gap 11,8, gap 21,5, gap 4,11
 - FabSaltVein: wall 10,53, wall 18,53, wall 30,53, wall 20,53
 - EditorMournhollowHome: wall 8,14, gap 4,4, wall 11,14
 - EditorMournhollowEastHome: wall 8,14, gap 4,4, wall 11,14
 - FabRiftArchive: gap 5,18, gap 9,14, gap 5,14
 - FabMoonlightEastHome: wall 7,14, wall 5,7, wall 7,10
-- FabEldermereIn04: gap 15,7, wall 17,9, gap 18,10
+- FabEldermereIn04: wall 8,17, wall 17,9, wall 12,17
 - FabSilentThreshold: gap 53,46, solid 21,13, solid 21,14
 - Alderwatch_weapon_shop: wall 14,11, gap 6,7
-- EditorNorthroadRefuge: wall 8,14, wall 11,14
-- EditorNorthroadStorehouse: wall 10,12, wall 7,12
-- EditorNorthroadHome: wall 10,12, wall 7,12
 - EditorGaolIntake: gap 8,11, wall 6,11
 - EditorBlackmereFamilyHome: wall 10,13, gap 11,11
 - EditorMournhollowRecords: wall 4,12, wall 7,12
@@ -58,7 +60,6 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabMoonlightKeeperHome: wall 9,12, wall 12,12
 - FabMoonlightWestHome: gap 8,6, wall 10,12
 - FabNytheraReceiver: gap 17,9, gap 15,9
-- FabBleakwatchRooms: gap 9,7, gap 21,5
 - FabMirehavenRooms: gap 23,5, solid 5,8
 - FabLaidTable: gap 4,12, gap 13,12
 - Alderwatch_inn: gap 12,7
@@ -73,89 +74,92 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabEldermereIn05: gap 13,6
 - FabCaerVarethIn09: gap 6,9
 - FabCaerVarethIn10: solid 8,12
-- FabBleakwatch: gap 19,30
 - FabThresholdStones: gap 18,37
 - FabDeepberthShip: wall 6,37
 - FabShoalRooms: wall 3,24
 
 2026-12-25, 46: Mournhollow redrawn 25 December: what is left is tree trunks, graves, rocks and jars, each looked at on the picture; stones and roots were opened
 
-## Pieces of scenery that look cut off: 8434
+2026-12-29, 108: looked at one by one, 29 December 2026: lamps, crates, planks, stumps, trunks, hearth stones, benches and the maps' own edges; each has a thing drawn on it
 
-123 of 124 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+## Pieces of scenery that look cut off: 8776
+
+117 of 129 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - FabTrench: 532
 - FabLockworks: 507
 - AqueductGallery: 406
+- FabUndertow: 381
 - FabMoonlightVillage: 296
 - FabCaerVareth: 263
 - FabSilentThreshold: 255
-- FabRiftFractured: 228
 - FabAqueduct: 211
 - FabRiftArchive: 191
-- FabShoal: 177
-- EditorVeilrestExterior: 168
-- FabDunrathCitadelF1: 156
-- FabRiftNexus: 154
+- FabShoal: 171
+- FabDunrathCitadelF1: 169
+- FabRiftNexus: 159
+- FabRiftFractured: 155
 - FabGaolServiceLower: 152
 - Alderwatch_Exterior: 148
+- FabObservatoryExterior: 147
 - FabSurvey: 144
 - FabPortVeylan: 143
 - FabGaolDetention: 142
 - EditorBlackmere: 139
 - FabEldermere: 137
-- FabObservatoryExterior: 135
 - FabEndlessStair: 133
-- FabDunrathCitadelF2: 124
+- FabDunrathCitadelF2: 130
 - EditorKalaySurveyAncientChamber: 120
+- FabDunrathCitadelF3: 118
 - FabLastQuays: 116
 - FabObservatoryDesertHall: 113
 - FabOssuary: 113
-- FabDunrathCitadelF3: 108
 - EditorGaolWard: 103
 - EditorKalaySurveyRiftGolemSanctuary: 98
 - FabCistern: 93
 - EditorKalaySurveyExcavationOriginal: 87
-- FabDeepberth: 84
+- FabDeepberth: 86
 - FabBleakwatch: 83
 - EditorParishHall: 80
 - FabSepulcherF1: 80
-- FabHollowCrownF2: 80
 - FabSaltVein: 80
+- FabQuaysRooms: 79
+- FabHollowCrownF2: 78
+- FabHollowCrownF1: 78
 - FabDeepberthRooms: 78
-- FabHollowCrownF1: 77
 - AqueductRegulator: 76
 - FabSepulcherF2: 75
 - EditorOssuaryVault: 65
+- FabLowerQuaysDry: 64
 - EditorKalaySurveyCavern: 62
 - EditorOssuaryGallery: 61
 - FabDeepberthShip: 58
 - FabObservatoryDesertSummit: 51
 - FabObservatoryAscent: 49
+- FabLowerQuays: 48
+- FabLowerRooms: 47
 - FabCaerVarethIn08: 45
 - EditorVeilrestInfirmary: 44
 - EditorNorthroadWaystation: 44
 - FabMirehaven: 42
 - HarmelChapel: 41
-- EditorNorthroadRefuge: 40
 - FabNytheraReflection: 40
 - FabForbiddenSanctum: 38
 - ParishShelter: 36
 - EditorMournhollow: 35
 - EditorMournhollowHome: 34
 - EditorMournhollowRecords: 34
-- EditorNorthroadStorehouse: 33
 - EditorMournhollowEastHome: 33
 - FabCaerVarethIn05: 32
 - EditorGaolArchive: 32
 - EditorGaolIntake: 32
-- EditorNorthroadHome: 31
 - FabCaerVarethIn06: 31
 - FabMoonlightMeeting: 31
 - EditorMournhollowProvisioner: 31
 - FabNytheraReceiver: 31
 - FabWeighhouse: 30
 - FabBleakwatchRooms: 29
+- EditorVeilrestExterior: 27
 - EditorParishExterior: 26
 - FabVeylanPilotHome: 23
 - FabLaidTable: 22
@@ -206,10 +210,15 @@ Everything the tools found that was let stand, in the order a player would meet 
 - EditorBlackmereDepot: 2
 - FabMoonlightInn: 2
 - ParishMenderHome: 1
+- EditorNorthroadStorehouse: 0
+- EditorNorthroadRefuge: 0
+- EditorNorthroadHome: 0
 - VeilrestFamilyHome: 0
 - FabNytheraAccess: 0
 
 2026-12-25, 1: Shoal-Market has two more stalls and more crates, 25 December: what is marked is crates, stall walls, the ship and planks, straight by nature; looked at on the drawing
+
+2026-12-29, 12: looked at 29 December 2026: straight edges by nature (basins, docks, rooms, citadel masonry), nothing cut through a thing
 
 ## Places walked through: people and doors: 12
 
@@ -261,12 +270,10 @@ Everything the tools found that was let stand, in the order a player would meet 
 
 ## Enemy pictures: cut off or jumping: 112
 
-110 of 112 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+108 of 112 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - jumps   aja: from the front, the feet move 6 across and 21 up or down
 - jumps   aja: from the back, the feet move 6 across and 21 up or down
-- jumps   lethe: from the front, the feet move 14 across and 0 up or down
-- jumps   lethe: from the back, the feet move 14 across and 0 up or down
 - clipped blue_mage: frame 8 is cut off on the top
 - clipped blue_wisp: frame 10 is cut off on the left
 - clipped crawler: frame 0 is cut off on the right
@@ -329,6 +336,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - jumps   little_death: from the front, the feet move 5 across and 1 up or down
 - jumps   little_death: from the back, the feet move 4 across and 1 up or down
 - clipped lizard_man: frame 7 is cut off on the top
+- jumps   makaria: from the front, the feet move 4 across and 0 up or down
 - jumps   moth: from the front, the feet move 4 across and 3 up or down
 - jumps   moth: from the back, the feet move 4 across and 1 up or down
 - clipped nereth_wyvern: frame 12 is cut off on the left
@@ -338,6 +346,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - jumps   nereth_wyvern: from the front, the feet move 1 across and 4 up or down
 - jumps   nereth_wyvern: from the back, the feet move 10 across and 1 up or down
 - clipped ogre: frame 7 is cut off on the top
+- jumps   pipe_snail: from the back, the feet move 5 across and 1 up or down
 - jumps   purple_beast: from the front, the feet move 10 across and 0 up or down
 - jumps   purple_beast: from the back, the feet move 8 across and 0 up or down
 - clipped salt_louse: frame 0 is cut off on the right
@@ -363,9 +372,9 @@ Everything the tools found that was let stand, in the order a player would meet 
 - clipped soul_army: frame 15 is cut off on the top
 - jumps   soul_army: from the front, the feet move 10 across and 1 up or down
 - jumps   soul_army: from the back, the feet move 8 across and 1 up or down
-- clipped swordswoman: frame 13 is cut off on the top
-- clipped swordswoman: frame 15 is cut off on the top
 - clipped tla_green_knight: frame 6 is cut off on the top
+- jumps   undertow: from the front, the feet move 6 across and 0 up or down
+- jumps   undertow: from the back, the feet move 4 across and 2 up or down
 - clipped wise_one: frame 10 is cut off on the top
 - clipped wise_one: frame 11 is cut off on the top
 - clipped wise_one: frame 12 is cut off on the top
@@ -377,6 +386,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - jumps   wrecker: from the back, the feet move 4 across and 0 up or down
 
 2026-12-25, 2: Lethe's twin blade reaches down beside her boots, so its tip is counted as a foot; her boots stay where they are
+
+2026-12-29, 4: the Lost Age's own movement (the hydra sways, the snail creeps), and Makaria's step is evened out by Battle_FeetOffsetX
 
 ## People who look alike in one room, and rooms that are copies: 12
 
@@ -394,7 +405,3 @@ Everything the tools found that was let stand, in the order a player would meet 
 - room    Field_EditorBlackmereClerkHome and Field_EditorMournhollowCottage are 100 in a hundred the same
 - room    Field_EditorMournhollowHome and Field_EditorMournhollowEastHome are 94 in a hundred the same
 - room    Field_FabCaerVarethIn07 and Field_FabCaerVarethIn09 are 100 in a hundred the same
-
-## To pick up: the straight playthrough (25 December 2026)
-`watch/sweep.py` has only ever been run on our own places. Run on the original's scenes it hangs: `doorsteps()` hands `core.Map` a map label, several original rows share one (Field_Map002, Field_Map042 ...), core exits, and the pool waits for a dead worker.
-First: let core.Map take a row number, and time Vale alone. Then every scene in story order: Vale to Mercury, Fuchin to Tolbi, Colosso to Venus (`--at early` or `late`), our places in Weyard, Nereth (`below`). Original maps are untouched art; look at pictures only where we changed something.

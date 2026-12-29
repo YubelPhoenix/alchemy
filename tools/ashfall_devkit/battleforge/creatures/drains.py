@@ -22,11 +22,15 @@ def snail(x, y, h, s, v, l):
     if 10 <= h < 45 and s > 110: return 'slime', l * 1.05
     if v > 200: return 'stone', 225
     return 'spine', l * .9
+def room(a, at):
+    """One row less of its neck, so that the feelers end below the picture's edge."""
+    b = a.copy(); b[1:at + 1] = a[:at]; b[0] = 0; return b
 DRAINS = (('hydra', undertow, 'undertow'), ('urchin', urchin, 'drain_urchin'), ('blue_crab', crab, 'sluice_crab'), ('larva', snail, 'pipe_snail'))
 if __name__ == '__main__':
     o = Image.new('RGB', (8 * 200, 4 * 200), (70, 62, 96))
     for r, (n, f, out) in enumerate(DRAINS):
         w, F = frames(n); G = [recol(a, f) for a in F]
+        if out == 'pipe_snail': G = [room(a, 11) if k in (0, 4) else a for k, a in enumerate(G)]
         for k in range(8):
             a = G[k % len(G)]; q = np.array([VV.pal[i] if i < 224 else (0, 0, 0) for i in range(256)], np.uint8)[a]; z = 192 // w
             o.paste(Image.fromarray(q).resize((192, 192), 0), (k * 200, r * 200), Image.fromarray(((a > 0) * 255).astype('uint8')).resize((192, 192), 0))

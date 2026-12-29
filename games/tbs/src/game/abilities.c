@@ -5087,7 +5087,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
         .element = ELEMENT_MERCURY,
         .range = 3,
-        .power = 11,
+        .power = 8,
     },
     // Drag Under. Undertow: it pulls one of them down, and he is slow to rise.
     {
@@ -5096,7 +5096,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .element = ELEMENT_MERCURY,
         .effect = ABILITY_EFFECT_AGILITY_DOWN,
         .range = 1,
-        .power = 16,
+        .power = 13,
     },
     // Black Spray. Undertow: what lay at the bottom of the drain, in everybody's eyes.
     {
@@ -5105,7 +5105,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .element = ELEMENT_MERCURY,
         .effect = ABILITY_EFFECT_DELUSION,
         .range = 5,
-        .power = 95,
+        .power = 55,
     },
     // Coil. Undertow: it winds itself round its own heads.
     {
@@ -5136,7 +5136,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .element = ELEMENT_MERCURY,
         .effect = ABILITY_EFFECT_AGILITY_DOWN,
         .range = 5,
-        .power = 240,
+        .power = 160,
     },
     // Spine Burst. Drain Urchin: its spines, on three.
     {
@@ -5144,7 +5144,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
         .element = ELEMENT_VENUS,
         .range = 3,
-        .power = 8,
+        .power = 7,
     },
     // Sluice Grip. Sluice Crab: it takes hold and does not let go.
     {

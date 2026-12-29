@@ -265,7 +265,7 @@ static void Under_Initialize(void) {
   }
   Under_DrawStreams(0);
   Under_DrawStreams(1);
-  if (gSaveBlock.entrance != UNDER_FROM_FIGHT || gSaveBlock.sequenceResult != 1) GameFlag_Clear(FLAG_UNDER_PENDING); /* the result counts the beaten */
+  if (gSaveBlock.entrance != UNDER_FROM_FIGHT || gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult > 7) GameFlag_Clear(FLAG_UNDER_PENDING); /* the result counts the beaten */
   if (GameFlag_Get(FLAG_REACH_DRAINED)) Under_DryAll();
   Actor_GetById(UNDER_CREATURE)->collisionFlags &= ~ACTOR_SOLID;
   Actor_GetById(UNDER_CREATURE)->motionFlags = 0;

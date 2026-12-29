@@ -149,7 +149,7 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
   // A place in the action list, by the enemy's strategy.
 select_again:
   // Only the introductory spar teaches an ordered, announced rhythm.
-  corvusCalls = retry != 0 && failedChoices == 0 && BossAI_CorvusPlaces(unit) != 0;
+  corvusCalls = retry != 0 && failedChoices == 0 && BossHelp_Places(unit) != 0;
   strategyKind = sarahVault ? ACTION_STRATEGY_IN_ORDER : *actionStrategy;
   switch (strategyKind) {
   // The three weight tables are in battle_data.s.
@@ -276,7 +276,7 @@ select_again:
     abilityId = ABILITY_ATTACK;
     useItem = 0;
   }
-  // An empty place beside Corvus: he spends his turn filling it.
+  // An empty place beside a boss who has helpers: it spends its turn filling it.
   if (corvusCalls) {
     abilityId = ABILITY_ALLY_SEARCH;
     useItem = 0;

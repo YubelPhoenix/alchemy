@@ -114,27 +114,6 @@ s32 BossLearn_Relief(struct Unit *unit) {
   return unit->hpMax * 7 / 10;
 }
 
-/// How many places beside Corvus he can fill now: none while two wardens
-/// stand, once six have answered, or the round after he last called.
-s32 BossAI_CorvusPlaces(struct Unit *unit) {
-  s32 index, places = 2;
-
-  if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_CORVUS)
-    return 0;
-  if (BOSS_WIND(unit) & BOSS_CALLED)
-    return 0;
-  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
-    if (gBattleWork->enemyIds[index] == BATTLE_UNIT_REMOVED)
-      continue;
-    if (Unit_GetFar(gBattleWork->enemyIds[index])->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN &&
-        Unit_GetFar(gBattleWork->enemyIds[index])->hp > 0)
-      places--;
-  }
-  if (places > CORVUS_WARDENS_MAX - BOSS_WARDENS(unit))
-    places = CORVUS_WARDENS_MAX - BOSS_WARDENS(unit);
-  return places > 0 ? places : 0;
-}
-
 /// What Total Defense divides damage by: a tenth gets through at first, a
 /// quarter the second round running, then half.
 s32 BossLearn_GuardDivisor(void) {
@@ -179,7 +158,7 @@ static void BossLearn_BeginRound(void) {
       BOSS_SUMMONS(unit)--;
     if (BOSS_WARY(unit) != 0)
       BOSS_WARY(unit)--;
-    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CORVUS)
+    if (BossHelp_Row(unit) >= 0)
       BOSS_WIND(unit) &= BOSS_WIND(unit) & BOSS_CALLED_NOW ? ~BOSS_CALLED_NOW : ~BOSS_CALLED;
     if (BOSS_WIND(unit) & BOSS_HELD_ON)
       BOSS_WIND(unit) = BOSS_WIND_SPENT | (BOSS_WIND(unit) & ~7);

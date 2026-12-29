@@ -487,6 +487,56 @@ void Four_After(struct Unit *actor, struct Unit *target, struct BattleTurn *plan
   }
 }
 
+/// Bosses who don't fight alone (the author, 29 December 2026: "All our fights
+/// are generally 4vs1"). When a place beside one is empty, and it did not call
+/// last round, it spends a turn filling it, until `most` have come.
+struct BossHelp {
+  s16 boss, helper;
+  u8 places, most; ///< most: 7 at the very most, the bits BOSS_WARDENS has
+  u8 share;        ///< the percent of its HP a newcomer comes with
+};
+static const struct BossHelp sBossHelp[] = {
+    {ENEMY_ROW_CORVUS, ENEMY_ROW_SALT_WARDEN, 2, CORVUS_WARDENS_MAX, 60},
+    {ENEMY_ROW_UNDERTOW, ENEMY_ROW_DRAIN_URCHIN, 2, 3, 80},
+};
+
+static const struct BossHelp *BossHelp_Of(struct Unit *unit) {
+  s32 i;
+
+  for (i = 0; i < (s32)(sizeof(sBossHelp) / sizeof(sBossHelp[0])); i++)
+    if (unit->id == ENEMY_ID_FIRST + sBossHelp[i].boss)
+      return &sBossHelp[i];
+  return 0;
+}
+
+/// The enemies.c row of what comes when it calls, or -1.
+s32 BossHelp_Row(struct Unit *unit) {
+  const struct BossHelp *help = BossHelp_Of(unit);
+
+  return help == 0 ? -1 : help->helper;
+}
+s32 BossHelp_Share(struct Unit *unit) { return BossHelp_Of(unit)->share; }
+
+/// How many places beside it can be filled now.
+s32 BossHelp_Places(struct Unit *unit) {
+  const struct BossHelp *help = BossHelp_Of(unit);
+  s32 index, places;
+
+  if (help == 0 || (BOSS_WIND(unit) & BOSS_CALLED))
+    return 0;
+  places = help->places;
+  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
+    if (gBattleWork->enemyIds[index] == BATTLE_UNIT_REMOVED)
+      continue;
+    if (Unit_GetFar(gBattleWork->enemyIds[index])->id == ENEMY_ID_FIRST + help->helper &&
+        Unit_GetFar(gBattleWork->enemyIds[index])->hp > 0)
+      places--;
+  }
+  if (places > help->most - BOSS_WARDENS(unit))
+    places = help->most - BOSS_WARDENS(unit);
+  return places > 0 ? places : 0;
+}
+
 /* Where the feet are in each cell of Achlys, Lethe and the four of Namaris,
  * from the middle: each pose is moved so that she stands over her shadow (the
  * author, 29 December 2026: "Lethe and Achlys arent centered on their shadow").

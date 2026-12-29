@@ -52,9 +52,123 @@
      "Field_EditorMournhollow: gap 24,3",
      "Field_EditorMournhollow: gap 38,36"
     ]
+   },
+   {
+    "date": "2026-12-29",
+    "why": "looked at one by one, 29 December 2026: lamps, crates, planks, stumps, trunks, hearth stones, benches and the maps' own edges; each has a thing drawn on it",
+    "items": [
+     "Field_EditorVeilrestExterior: gap 26,31",
+     "Field_EditorVeilrestExterior: gap 3,9",
+     "Field_EditorVeilrestExterior: gap 25,20",
+     "Field_EditorVeilrestExterior: wall 17,39",
+     "Field_EditorVeilrestExterior: gap 7,19",
+     "Field_EditorVeilrestExterior: gap 5,9",
+     "Field_FabMoonlightVillage: gap 26,35",
+     "Field_FabMoonlightVillage: wall 4,35",
+     "Field_FabObservatoryExterior: gap 23,18",
+     "Field_FabObservatoryExterior: wall 31,35",
+     "Field_FabObservatoryExterior: wall 31,28",
+     "Field_FabObservatoryExterior: gap 23,28",
+     "Field_FabObservatoryExterior: wall 0,35",
+     "Field_FabEldermereIn04: wall 8,17",
+     "Field_FabEldermereIn04: wall 12,17",
+     "Field_FabBleakwatch: gap 14,18",
+     "Field_FabBleakwatch: gap 28,24",
+     "Field_FabBleakwatch: gap 30,26",
+     "Field_FabBleakwatch: gap 11,29",
+     "Field_FabBleakwatchRooms: gap 11,8",
+     "Field_FabBleakwatchRooms: gap 4,11",
+     "Field_FabDeepberth: gap 16,21",
+     "Field_FabDeepberth: gap 46,12",
+     "Field_FabDeepberth: gap 13,33",
+     "Field_FabDeepberth: gap 51,10",
+     "Field_FabDeepberth: gap 48,19",
+     "Field_FabDeepberth: gap 16,28",
+     "Field_FabDeepberth: gap 50,16",
+     "Field_FabShoal: gap 25,30",
+     "Field_FabShoal: gap 36,34",
+     "Field_FabShoal: gap 9,11",
+     "Field_FabShoal: gap 50,19",
+     "Field_FabShoal: gap 20,38",
+     "Field_FabShoal: solid 4,1",
+     "Field_FabTrench: gap 9,59",
+     "Field_FabQuaysRooms: gap 9,9",
+     "Field_FabQuaysRooms: gap 53,6",
+     "Field_FabQuaysRooms: gap 6,12",
+     "Field_FabQuaysRooms: gap 7,29",
+     "Field_FabQuaysRooms: gap 48,30",
+     "Field_FabQuaysRooms: gap 30,13",
+     "Field_FabQuaysRooms: gap 52,6",
+     "Field_FabQuaysRooms: gap 60,5",
+     "Field_FabQuaysRooms: gap 6,9",
+     "Field_FabQuaysRooms: gap 24,29",
+     "Field_FabQuaysRooms: gap 58,5",
+     "Field_FabQuaysRooms: gap 59,5",
+     "Field_FabQuaysRooms: solid 37,13",
+     "Field_FabLowerQuays: gap 29,33",
+     "Field_FabLowerQuays: gap 12,8",
+     "Field_FabLowerQuays: gap 18,14",
+     "Field_FabLowerQuays: gap 23,21",
+     "Field_FabLowerQuays: gap 13,17",
+     "Field_FabLowerQuays: gap 20,6",
+     "Field_FabLowerQuays: gap 15,32",
+     "Field_FabLowerQuays: gap 15,25",
+     "Field_FabLowerQuays: gap 19,29",
+     "Field_FabLowerQuays: gap 25,38",
+     "Field_FabLowerQuaysDry: wall 18,0",
+     "Field_FabLowerQuaysDry: gap 9,18",
+     "Field_FabLowerQuaysDry: gap 30,17",
+     "Field_FabLowerQuaysDry: gap 21,36",
+     "Field_FabLowerQuaysDry: gap 10,28",
+     "Field_FabLowerQuaysDry: gap 24,25",
+     "Field_FabLowerQuaysDry: gap 2,33",
+     "Field_FabLowerQuaysDry: gap 18,11",
+     "Field_FabLowerQuaysDry: gap 30,27",
+     "Field_FabLowerQuaysDry: gap 22,6",
+     "Field_FabLowerQuaysDry: gap 13,10",
+     "Field_FabLowerQuaysDry: gap 22,26",
+     "Field_FabLowerQuaysDry: gap 28,26",
+     "Field_FabLowerQuaysDry: gap 3,35",
+     "Field_FabLowerQuaysDry: gap 7,28",
+     "Field_FabLowerQuaysDry: gap 23,8",
+     "Field_FabLowerQuaysDry: gap 17,34",
+     "Field_FabLowerQuaysDry: gap 9,28",
+     "Field_FabLowerQuaysDry: gap 16,35",
+     "Field_FabLowerQuaysDry: gap 28,9",
+     "Field_FabLowerQuaysDry: gap 26,41",
+     "Field_FabLowerQuaysDry: gap 19,20",
+     "Field_FabLowerQuaysDry: gap 12,17",
+     "Field_FabLowerQuaysDry: gap 10,19",
+     "Field_FabLowerQuaysDry: gap 3,34",
+     "Field_FabLowerQuaysDry: gap 17,8",
+     "Field_FabLowerQuaysDry: gap 8,28",
+     "Field_FabLowerQuaysDry: gap 24,15",
+     "Field_FabLowerQuaysDry: gap 15,35",
+     "Field_FabLowerQuaysDry: gap 27,36",
+     "Field_FabLowerQuaysDry: gap 11,35",
+     "Field_FabLowerQuaysDry: gap 18,7",
+     "Field_FabLowerQuaysDry: gap 18,35",
+     "Field_FabLowerQuaysDry: gap 31,19",
+     "Field_FabLowerQuaysDry: wall 33,1",
+     "Field_FabLowerQuaysDry: wall 38,42",
+     "Field_FabLowerQuaysDry: gap 17,31",
+     "Field_FabLowerRooms: gap 50,7",
+     "Field_FabLowerRooms: gap 51,6",
+     "Field_FabLowerRooms: gap 4,28",
+     "Field_FabLowerRooms: gap 28,29",
+     "Field_FabLowerRooms: gap 28,6",
+     "Field_FabLowerRooms: gap 3,7",
+     "Field_FabLowerRooms: gap 34,31",
+     "Field_FabLowerRooms: gap 9,29",
+     "Field_FabLowerRooms: gap 2,28",
+     "Field_FabLowerRooms: gap 31,31",
+     "Field_FabLowerRooms: gap 10,29",
+     "Field_FabLowerRooms: gap 34,34",
+     "Field_FabLowerRooms: gap 3,28"
+    ]
    }
   ],
-  "sha": "cd852c457d5c04dfc017c8cd81844e9f25b3792f"
+  "sha": "8ff68b552cea14251c9da377f9c0ef57656d4366"
  },
  "cutpictures_known.json": {
   "accepted": [
@@ -64,9 +178,27 @@
     "items": [
      "Field_FabShoal: 177 found"
     ]
+   },
+   {
+    "date": "2026-12-29",
+    "why": "looked at 29 December 2026: straight edges by nature (basins, docks, rooms, citadel masonry), nothing cut through a thing",
+    "items": [
+     "Field_FabObservatoryExterior: 147 found",
+     "Field_FabRiftNexus: 159 found",
+     "Field_FabDunrathCitadelF1: 169 found",
+     "Field_FabDunrathCitadelF2: 130 found",
+     "Field_FabDunrathCitadelF3: 118 found",
+     "Field_FabHollowCrownF1: 78 found",
+     "Field_FabDeepberth: 86 found",
+     "Field_FabQuaysRooms: 79 found",
+     "Field_FabLowerQuays: 48 found",
+     "Field_FabLowerQuaysDry: 64 found",
+     "Field_FabLowerRooms: 47 found",
+     "Field_FabUndertow: 381 found"
+    ]
    }
   ],
-  "sha": "f439d33d9991dae08e19a6b9821d9da0bd036140"
+  "sha": "fdb8e645abaaec2d3ddd877e369a92fc643df744"
  },
  "sweep_known.json": {
   "accepted": [],
@@ -89,9 +221,19 @@
      "jumps   lethe: from the front, the feet move 14 across and 0 up or down",
      "jumps   lethe: from the back, the feet move 14 across and 0 up or down"
     ]
+   },
+   {
+    "date": "2026-12-29",
+    "why": "the Lost Age's own movement (the hydra sways, the snail creeps), and Makaria's step is evened out by Battle_FeetOffsetX",
+    "items": [
+     "jumps   makaria: from the front, the feet move 4 across and 0 up or down",
+     "jumps   pipe_snail: from the back, the feet move 5 across and 1 up or down",
+     "jumps   undertow: from the front, the feet move 6 across and 0 up or down",
+     "jumps   undertow: from the back, the feet move 4 across and 2 up or down"
+    ]
    }
   ],
-  "sha": "68b82201705e51933e6809da3cd2eac29bb9e1da"
+  "sha": "734cc6ca306827a92d1145a78358a72affc13ef3"
  },
  "copycats_known.json": {
   "accepted": [],

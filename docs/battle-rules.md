@@ -1,0 +1,30 @@
+# What makes a fight tense here
+
+The author, 29 December 2026: "I think making battles more tense would help us greatly overall. Isaac's party is so overwhelming powerful that they can trivialize fights easy"; "All our fights are generally 4vs1"; "I give full authority to do as you see fit. It would benefit you to research other turn based jrpgs".
+
+Taken from elsewhere, and what it means for us:
+- **Stakes, and an easy retry.** Metaphor: ReFantazio's battle lead wants a careless player to lose, and in the same breath asks for easy retries and quick filler fights (GamesRadar). Ours: a loss puts the party back near the fight; ordinary fights are few and short.
+- **Turns are the real currency.** Shin Megami Tensei's Press Turn and Octopath's Break are both about winning or losing turns. Ours: enemies together take at least three turns to the party's four, by helpers (`sBossHelp`, namaris_four.c) or by a duel's boss acting twice; a warned move can be broken, which is our Break.
+- **Say it before it happens, and let it be answered.** A stun of one round can't be answered; a warned blow can. Every boss has one warned move, and at least two ways to meet it (guard, and one element or status).
+- **Statuses must work.** Bosses immune to everything throw away half the player's kit (Game Developer; Etrian Odyssey is the good example). Ours: a boss can be held once, then is wary for some rounds (`BOSS_WARY`), and its raised or lowered stats always move.
+- **Small things at full strength beat a long trickle.** Chained Echoes heals after every fight and balances each one to use the whole kit. We keep Golden Sun's walking PP, so ordinary fights are balanced against a full party too.
+- **What reviewers said of Golden Sun itself:** too easy, too much healing, summons that end a boss in a couple of hits. Ours: repeated summons do less to a boss (`sBossSummonShare`), and Wither and Kindled press on healing.
+
+Numbers to hold a fight to (`/tmp/play/cb.py` style runs, the party at the level players arrive with):
+- a party that only swings loses, with the boss under half;
+- a party that heals and answers the warned move wins with somebody hurt, in six to twelve rounds;
+- nobody whole falls to one unwarned blow (seven tenths of HP at most);
+- no random instant deaths.
+
+## Worth building, from other games (told to the author 29 December 2026; he asked "Is there anything else we can build from other jrpgs?")
+
+In this order. Battle parts go in the Crucible first. Party talks are shown to the author before they are built.
+1. Retry a lost fight from its start; a difficulty choice at a new game (The Lost Age gave hard mode only after an ending).
+2. Break (Octopath): enough hits of the right element cost a boss its next turn.
+3. Party talks (Tales): short, optional, at inns, about what just happened; Garet, Ivan and Mia about equal.
+4. Hunts (Final Fantasy XII): a board asks for one named monster; a home for our own creatures.
+5. Every major boss changes at half (moves, a line, a plan).
+6. Towns that remember (Suikoden, Trails): lines change after great events.
+7. Team attacks (Chrono Trigger): two characters, one move, both turns. Last, for each needs its own animation.
+
+Base rules to change so that new bosses are not trivialised: repeated group healing weakens and recovers; a second weapon howl in a round is weaker; walking PP is slower in dungeons; statuses land on a boss once, then it is wary.

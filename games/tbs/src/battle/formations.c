@@ -2001,11 +2001,11 @@ const struct Formation gFormations[] = {
     [FORMATION_ALECTO] = {.layout = 2, .memberIds = {ENEMY_ROW_ALECTO}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_KERES_MELINOE] = {.layout = 2, .memberIds = {ENEMY_ROW_KERES, ENEMY_ROW_MELINOE}, .minimumCounts = {1, 1}, .maximumCounts = {1, 1}},
     [FORMATION_MAKARIA_ALECTO] = {.layout = 2, .memberIds = {ENEMY_ROW_MAKARIA, ENEMY_ROW_ALECTO}, .minimumCounts = {1, 1}, .maximumCounts = {1, 1}},
-    [FORMATION_UNDERTOW] = {.memberIds = {ENEMY_ROW_UNDERTOW}, .minimumCounts = {1}, .maximumCounts = {1}},
-    [FORMATION_DRAIN_URCHINS] = {.memberIds = {ENEMY_ROW_DRAIN_URCHIN}, .minimumCounts = {2}, .maximumCounts = {4}},
-    [FORMATION_SLUICE_CRAB_SNAILS] = {.memberIds = {ENEMY_ROW_SLUICE_CRAB, ENEMY_ROW_PIPE_SNAIL}, .minimumCounts = {1, 1}, .maximumCounts = {1, 2}},
-    [FORMATION_DRAIN_SNAIL_URCHINS] = {.memberIds = {ENEMY_ROW_PIPE_SNAIL, ENEMY_ROW_DRAIN_URCHIN}, .minimumCounts = {1, 1}, .maximumCounts = {2, 2}},
-    [FORMATION_SLUICE_CRABS] = {.memberIds = {ENEMY_ROW_SLUICE_CRAB}, .minimumCounts = {2}, .maximumCounts = {2}},
+    [FORMATION_UNDERTOW] = {.memberIds = {ENEMY_ROW_UNDERTOW, ENEMY_ROW_DRAIN_URCHIN}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
+    [FORMATION_DRAIN_URCHINS] = {.memberIds = {ENEMY_ROW_DRAIN_URCHIN}, .minimumCounts = {3}, .maximumCounts = {4}},
+    [FORMATION_SLUICE_CRAB_SNAILS] = {.memberIds = {ENEMY_ROW_SLUICE_CRAB, ENEMY_ROW_PIPE_SNAIL}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
+    [FORMATION_DRAIN_SNAIL_URCHINS] = {.memberIds = {ENEMY_ROW_PIPE_SNAIL, ENEMY_ROW_DRAIN_URCHIN}, .minimumCounts = {1, 2}, .maximumCounts = {1, 3}},
+    [FORMATION_SLUICE_CRABS] = {.memberIds = {ENEMY_ROW_SLUICE_CRAB, ENEMY_ROW_PIPE_SNAIL}, .minimumCounts = {2, 1}, .maximumCounts = {2, 1}},
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

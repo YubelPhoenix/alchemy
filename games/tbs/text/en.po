@@ -80465,7 +80465,7 @@ msgstr "Rising Water"
 
 msgctxt "MsgAbilityUndertowDrain"
 msgid "15713"
-msgstr "Undertow"
+msgstr "Flood Tide"
 
 msgctxt "MsgAbilitySpineBurstDrain"
 msgid "15714"

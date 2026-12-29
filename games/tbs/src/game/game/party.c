@@ -155,10 +155,10 @@ static const u16 sNamarisShare[][4] = {
 
 /// What lives in the Undertow Cisterns, the same way.
 static const u16 sDrainShare[][4] = {
-    {1400, 132, 130, 114}, // Undertow
-    {85, 102, 116, 100}, // Drain Urchin
-    {150, 112, 126, 86}, // Sluice Crab
-    {112, 98, 120, 72}, // Pipe Snail
+    {820, 76, 108, 106}, // Undertow
+    {80, 74, 104, 100}, // Drain Urchin
+    {160, 110, 124, 86}, // Sluice Crab
+    {138, 98, 118, 72}, // Pipe Snail
 };
 
 static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
