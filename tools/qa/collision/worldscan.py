@@ -21,7 +21,8 @@ def tables(root):
     named = {'HarmelChapel': 'sHarmelChapelEntrances', 'GaolIntake': 'intakeEntrances', 'KalaySurveyCavern': 'sSurveyEntrances', 'ForsakenParish': 'parishEntrances', 'ForsakenParishHall': 'parishHallEntrances',
              'EndlessStair': 'sStairEntrances', 'Bleakwatch': 'sBleakEntrances', 'BleakwatchRooms': 'sBleakRoomEntrances', 'Weighhouse': 'sWeighEntrances', 'Mirehaven': 'sMireEntrances', 'MirehavenRooms': 'sMireRoomEntrances', 'SilentThreshold': 'sThreshEntrances',
              'ThresholdStones': 'sThreshStonesEntrances', 'LaidTable': 'sLaidEntrances', 'SaltVein': 'sSaltEntrances', 'DeepBerth': 'sBerthEntrances', 'DeepBerthRooms': 'sRoomEntrances', 'DeepBerthShip': 'sShipEntrances', 'ShoalMarket': 'sShoalEntrances',
-             'ShoalMarketRooms': 'sHutEntrances', 'Lockworks': 'sLockEntrances', 'RiftScarTrench': 'sTrenchEntrances', 'LastQuays': 'sQuayEntrances'}
+             'ShoalMarketRooms': 'sHutEntrances', 'Lockworks': 'sLockEntrances', 'RiftScarTrench': 'sTrenchEntrances', 'LastQuays': 'sQuayEntrances', 'LastQuaysRooms': 'sHouseEntrances',
+             'LowerQuays': 'sLowerEntrances', 'LowerQuaysDry': 'sLowerEntrancesDry', 'LowerRooms': 'sLowerRoomEntrances', 'UndertowCisterns': 'sUnderEntrances'}
     out = {}
     for n, i in rows:
         if i < FIRST_ADDED_MAP: continue

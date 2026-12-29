@@ -60,11 +60,11 @@ enum LowerWorldPlace {
 /* The Sunken Lockworks, where the river bends between the two. */
 #define LOCKWORKS_X 10940
 #define LOCKWORKS_Z 4236
-/* The Drowned Reach: the Last Quays above the southern beach, where the ship lands, and the drain in the hills behind them. */
+/* The Drowned Reach: the Last Quays above the southern beach, where the ship lands, and the drain at the foot of the mountain behind them. */
 #define LAST_QUAYS_X 10378
 #define LAST_QUAYS_Z 1526
-#define UNDERTOW_X 9910
-#define UNDERTOW_Z 1250
+#define UNDERTOW_X 10096
+#define UNDERTOW_Z 1332
 /* Saves already hold 207 for the recovery entrance, so it stays there and the
  * places after the first seven come back one number later. */
 #define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + 7)

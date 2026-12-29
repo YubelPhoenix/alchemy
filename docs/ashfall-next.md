@@ -10,6 +10,8 @@ The author stopped all building until the audit is finished.
    - `watch/checkall.py` once, with `watchall.py` and `offmap.py` added to it.
 2. **Then** the Undertow Cisterns, the rest of the Drowned Reach, Namaris and the Obsidian Expanse, balance (the Wraith's battle in the Rift looked too hard), and a full playthrough.
    - Right after the Cisterns: **Jezera at Nythera is too strong for an early party** (the author, 29 December 2026). Measure her at the level players really arrive with, bring her down, keep all her moves, tell him the numbers before and after.
+   - After Jezera: **hold every built land against `docs/story-rules.md`** (Hollow Lands, Varethia, Zealandia, the Drowned Reach) and give the author a list of what is missing.
+   - The Drowned Reach's coast on the map has straight cuts in the water (about 9790, 1240 and 10020, 1380): draw them as Zealandia's shore was.
 
 Tools: `ASHFALL_MGBA_HOST` must be built from today's `runner/headless/mgba_host.c` (it has a `light` command).
 

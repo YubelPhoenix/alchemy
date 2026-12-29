@@ -1,0 +1,14 @@
+# What the story must not slip on
+
+The author, 29 December 2026: "Ok we need to make sure we don't slip up", about what Golden Sun got wrong as a story. Read before writing any line; every new scene is held to these before the author sees it.
+
+1. **Isaac wants something.** In every scene he is in, he decides, asks or refuses. Never only listens.
+2. **A loss stays lost.** Nobody who died comes back, and no loss is explained away later. (Who is lost: the author's word first.)
+3. **Doubt starts early.** In every land, before Namaris, the player hears one honest reason to take the kind woman's offer, and sees one thing it cost. She is not named and not seen.
+4. **Somebody is always a step ahead, but the party changes something every time.** No land ends as "they had already left".
+5. **Nobody goes quiet.** Garet, Ivan and Mia each have about the same share, and each land gives one of them something of their own at stake.
+6. **Say it once.** No line repeats what the player has just seen or heard. If a line can go and the scene still makes sense, it goes. Leave the strongest thing unsaid.
+7. **Somebody to hate, early.** At least one of them has no excuse, and is on screen long before the end.
+8. **Every person met has a before and an after.** Whoever is helped, failed or left is seen again.
+
+Before a land is called finished, go through it with this list and write down, for each rule, the scene that keeps it, or what is missing.
