@@ -83,6 +83,101 @@ void Reach_TalkToBoy(void) {
 }
 #undef B
 
+/* Linna, who guards the Undertow's door for people who lied to her, and lets the party in (docs/namaris-story.md; the author, 29 December 2026: "I'll let you decide"). */
+#define L ACTOR_UNDER_LINNA
+#define A ACTOR_UNDER_ACHLYS
+void Reach_LinnaAtTheDoor(void) {
+  static const s16 behind[3][2] = {{92, 100}, {92, 124}, {116, 136}}; /* Garet, Ivan, Mia */
+  Event_StartFar();
+  Story_Walk(I, 116, 112);
+  Lamp_Friends(behind, L);
+  Actor_SetAngleTowardFar(I, L, 0);
+  Actor_SetAngleTowardFar(L, I, 20);
+  Story_Speak(L, MsgLinnaStop, 0);
+  Story_Speak(I, MsgLinnaPeople, 0);
+  Actor_ArmCallbackFar(L, FACING_EAST, 50); /* out over the water */
+  Actor_SetAngleTowardFar(L, I, 10);
+  Story_Speak(L, MsgLinnaEmpty, 0);
+  Event_WaitFramesFar(30);
+  Story_Speak(I, MsgLinnaName, 0);
+  Story_Speak(L, MsgLinnaLinna, 0);
+  Story_Walk(L, 152, 100); /* out of the way */
+  Actor_ArmCallbackFar(L, FACING_SOUTHWEST, 10);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_LINNA_MET);
+  Event_EndFar();
+}
+/* The drains are open. Her captain has come back, and stands between her and the door. Nobody can get there in time, and nothing brings her back. */
+void Reach_LinnaDies(void) {
+  static const s16 inTheDrain[3][2] = {{190, 156}, {236, 136}, {240, 160}}; /* Garet, Ivan, Mia */
+  s32 i;
+  Event_StartFar();
+  Story_Place(A, 120, 104);
+  Story_Place(L, 144, 112);
+  Actor_SetAngleTowardFar(L, A, 0);
+  Actor_SetAngleTowardFar(A, L, 0);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(168), -1, PIXELS(140), 1);
+  Lamp_Friends(inTheDrain, A);
+  Story_Walk(I, 204, 136);
+  Actor_SetAngleTowardFar(I, A, 30);
+  Actor_SetAngleTowardFar(A, I, 30);
+  Actor_SetAngleTowardFar(L, I, 0);
+  Story_Speak(A, MsgLinnaDrains, 0);
+  Story_Speak(I, MsgLinnaIsaacDid, 0);
+  Event_WaitFramesFar(20);
+  Story_Speak(A, MsgLinnaLetIn, 0);
+  Event_WaitFramesFar(30);
+  Story_Speak(I, MsgLinnaNobody, 0);
+  Event_WaitFramesFar(50);
+  Actor_SetAngleTowardFar(L, A, 30);
+  Story_Speak(L, MsgLinnaTold, 0);
+  Actor_SetAngleTowardFar(A, L, 40);
+  Story_Speak(A, MsgLinnaThank, 0);
+  Event_WaitFramesFar(30);
+  Story_Walk(A, 130, 107);
+  Sound_PlaySongFar(SE_HEAVY_IMPACT);
+  for (i = 0; i < 2; i++) {
+    Actor_ConfigureSpriteColorFar(L, SPRITE_COLOR_WHITE);
+    Event_WaitFramesFar(3);
+    Actor_ConfigureSpriteColorFar(L, SPRITE_COLOR_NORMAL);
+    Event_WaitFramesFar(3);
+  }
+  Story_Place(L, 520, -64);
+  Story_Place(ACTOR_UNDER_FALLEN, 148, 118);
+  Sound_PlaySongFar(SE_THUMP);
+  Event_WaitFramesFar(80);
+  Actor_SetSpeedParametersFar(G, Q16_ONE * 3, Q16_ONE);
+  Story_Walk(G, 180, 138);
+  Actor_SetAngleTowardFar(G, A, 0);
+  Story_Speak(G, MsgLinnaKid, 0);
+  Actor_SetAngleTowardFar(A, G, 30);
+  Story_Speak(A, MsgLinnaOrders, 0);
+  Story_Walk(A, 120, 96);
+  Story_Walk(A, 120, 76);
+  Story_Place(A, 520, -64);
+  Sound_PlaySongFar(SE_GATE_MOVE);
+  Event_WaitFramesFar(30);
+  Story_Walk(G, 170, 104);
+  Story_Walk(G, 124, 92);
+  Actor_ArmCallbackFar(G, FACING_NORTH, 20);
+  Sound_PlaySongFar(SE_THUMP);
+  Event_WaitFramesFar(30);
+  Story_Speak(G, MsgLinnaShut, 0);
+  Story_Walk(I, 172, 122);
+  Actor_SetAngleTowardFar(I, ACTOR_UNDER_FALLEN, 10);
+  Story_Speak(I, MsgLinnaHelp, 0);
+  Story_Walk(M, 172, 142);
+  Story_Walk(M, 150, 136);
+  Actor_SetAngleTowardFar(M, ACTOR_UNDER_FALLEN, 90);
+  Story_Speak(M, MsgLinnaGone, 0);
+  Actor_SetAngleTowardFar(G, ACTOR_UNDER_FALLEN, 0);
+  Event_WaitFramesFar(120);
+  GameFlag_SetFar(FLAG_LINNA_DEAD);
+  Event_EndFar();
+}
+#undef L
+#undef A
+
 /* The Undertow Cisterns, at the great wheel (the lines approved 24 December 2026). The room starts and ends the event. */
 #define H ACTOR_UNDER_HEART
 static const s16 sAtTheWheel[3][2] = {{376, 904}, {472, 892}, {456, 908}}; /* Garet, Ivan, Mia */
@@ -172,8 +267,15 @@ void Reach_TownDries(void) {
 void Reach_TalkToDryBoy(void) {
   Event_StartFar();
   Actor_SetAngleTowardFar(B, I, 6);
+  if (GameFlag_GetFar(FLAG_LINNA_DEAD) && GameFlag_GetFar(FLAG_LINNA_ASKED_FOR)) {
+    Story_Speak(B, MsgLinnaBoy, 0);
+    Actor_ArmCallbackFar(I, FACING_SOUTH, 90); /* nobody answers him */
+    Event_EndFar();
+    return;
+  }
   Story_Speak(B, MsgDryBoy, 0);
   Story_Speak(M, MsgDryMiaGood, 0);
+  GameFlag_SetFar(FLAG_LINNA_ASKED_FOR); /* the next time, he asks */
   Event_EndFar();
 }
 #undef B

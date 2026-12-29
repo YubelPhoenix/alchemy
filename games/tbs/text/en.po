@@ -80733,3 +80733,97 @@ msgstr ""
 "My sister is in the\n"
 "infirmary up the shore.\n"
 "They barred the door.{end_wait}"
+
+msgctxt "MsgLinnaStop"
+msgid "15765"
+msgstr ""
+"I'm not supposed to let\n"
+"anyone in.{end_wait}"
+
+msgctxt "MsgLinnaPeople"
+msgid "15766"
+msgstr ""
+"There are people down\n"
+"there.{end_wait}"
+
+msgctxt "MsgLinnaEmpty"
+msgid "15767"
+msgstr ""
+"They told me it was\n"
+"empty. But at night I hear\n"
+"someone singing. I sing\n"
+"back.{end_wait}"
+
+msgctxt "MsgLinnaName"
+msgid "15768"
+msgstr "What's your name?{end_wait}"
+
+msgctxt "MsgLinnaLinna"
+msgid "15769"
+msgstr ""
+"Linna. Go. Hurry, before\n"
+"my captain comes back.{end_wait}"
+
+msgctxt "MsgLinnaWait"
+msgid "15770"
+msgstr ""
+"I can keep the door open\n"
+"a little longer.{end_wait}"
+
+msgctxt "MsgLinnaMind"
+msgid "15771"
+msgstr ""
+"If there are people down\n"
+"there, she lied to us.{end_wait}"
+
+msgctxt "MsgLinnaDrains"
+msgid "15772"
+msgstr "Who opened the drains?{end_wait}"
+
+msgctxt "MsgLinnaIsaacDid"
+msgid "15773"
+msgstr "I did.{end_wait}"
+
+msgctxt "MsgLinnaLetIn"
+msgid "15774"
+msgstr "Who let you in?{end_wait}"
+
+msgctxt "MsgLinnaNobody"
+msgid "15775"
+msgstr "Nobody. I broke the door.{end_wait}"
+
+msgctxt "MsgLinnaTold"
+msgid "15776"
+msgstr "I let them in, Captain.{end_wait}"
+
+msgctxt "MsgLinnaThank"
+msgid "15777"
+msgstr "Thank you for telling me.{end_wait}"
+
+msgctxt "MsgLinnaKid"
+msgid "15778"
+msgstr "She was just a kid!{end_wait}"
+
+msgctxt "MsgLinnaOrders"
+msgid "15779"
+msgstr "She had orders.{end_wait}"
+
+msgctxt "MsgLinnaShut"
+msgid "15780"
+msgstr "The door's barred.{end_wait}"
+
+msgctxt "MsgLinnaHelp"
+msgid "15781"
+msgstr "Mia, help her!{end_wait}"
+
+msgctxt "MsgLinnaGone"
+msgid "15782"
+msgstr "I can't. Linna's gone.{end_wait}"
+
+msgctxt "MsgLinnaBoy"
+msgid "15783"
+msgstr ""
+"Where's the lady at the\n"
+"drain? We sing at night.\n"
+"She said she'd teach me\n"
+"the rest of the song.{end_wait}"

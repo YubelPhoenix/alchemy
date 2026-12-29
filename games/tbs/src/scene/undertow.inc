@@ -9,9 +9,11 @@ enum { UNDER_WEST, UNDER_EAST, UNDER_NORTH, UNDER_SOUTH };
 #define UNDER_FROZEN(spot) (FLAG_SCENE_TEMP_FIRST + (spot))
 #define UNDER_TURNED(wheel) (FLAG_SCENE_TEMP_FIRST + UNDER_SPOTS + (wheel))
 enum { UNDER_FIRST_SPOT = ACTOR_FIRST_PLACED, UNDER_HEART = UNDER_FIRST_SPOT + UNDER_SPOTS, UNDER_CREATURE };
-enum { UNDER_SWEPT = 90, UNDER_CREATURE_BEATEN };
+enum { UNDER_SWEPT = 90, UNDER_CREATURE_BEATEN, UNDER_LINNA_STOPS, UNDER_LINNA_LOST };
 #define UNDER_FROM_FIGHT 2
 #define UNDER_LEAVES 70
+#define UNDER_TO_THE_DOOR 71
+#define UNDER_FROM_BELOW 3 /* back at the first room, through the drain */
 #define UNDER_CENTRE(n) PIXELS((n) * 16 + 8)
 #define UNDER_SPEED PIXELS(3)
 #define UNDER_SOLID 255
@@ -237,6 +239,12 @@ static void Under_DrainsRun(void) {
   Under_DryAll();
   Event_WaitFrames(70);
   Event_End();
+  gFieldWork->stepTrigger = GameFlag_Get(FLAG_LINNA_MET) && !GameFlag_Get(FLAG_LINNA_DEAD) ? UNDER_TO_THE_DOOR : UNDER_LEAVES;
+}
+static void Under_LinnaStops(void) { STORY_CALL(Reach_LinnaAtTheDoor, (void))() STORY_CALL_END; }
+/* The door is barred behind her captain: the way out is the drain, and the town it ran out of. */
+static void Under_LinnaLost(void) {
+  STORY_CALL(Reach_LinnaDies, (void))() STORY_CALL_END;
   gFieldWork->stepTrigger = UNDER_LEAVES;
 }
 static void Under_Task(void) {
@@ -245,6 +253,14 @@ static void Under_Task(void) {
   if (leader == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
   if (GameFlag_Get(FLAG_UNDER_PENDING)) {
     gFieldWork->raisedTrigger = UNDER_CREATURE_BEATEN;
+    return;
+  }
+  if (gSaveBlock.entrance == 1 && !GameFlag_Get(FLAG_LINNA_MET) && !GameFlag_Get(FLAG_REACH_DRAINED)) {
+    gFieldWork->raisedTrigger = UNDER_LINNA_STOPS;
+    return;
+  }
+  if (gSaveBlock.entrance == UNDER_FROM_BELOW && !GameFlag_Get(FLAG_LINNA_DEAD)) {
+    gFieldWork->raisedTrigger = UNDER_LINNA_LOST;
     return;
   }
   x = leader->x.fixed >> 20;
@@ -269,25 +285,31 @@ static void Under_Initialize(void) {
   if (GameFlag_Get(FLAG_REACH_DRAINED)) Under_DryAll();
   Actor_GetById(UNDER_CREATURE)->collisionFlags &= ~ACTOR_SOLID;
   Actor_GetById(UNDER_CREATURE)->motionFlags = 0;
+  if (!GameFlag_Get(FLAG_REACH_DRAINED)) Actor_SetPosition(ACTOR_UNDER_LINNA, GameFlag_Get(FLAG_LINNA_MET) ? PIXELS(152) : PIXELS(144), GameFlag_Get(FLAG_LINNA_MET) ? PIXELS(100) : PIXELS(116));
+  Actor_GetById(ACTOR_UNDER_FALLEN)->sprite->flags = 0;
   GameFlag_Clear(FLAG_NO_ENCOUNTERS_IN_AREA);
   Task_Add(Under_Task, TASK_PASS_FRAME - 10);
 }
 
 static const struct SceneEntrance sUnderEntrances[] = {
     {1, CONDITION_ALWAYS, 120, 0, 88, FACING_SOUTH, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0},
-    {UNDER_FROM_FIGHT, CONDITION_ALWAYS, 424, 0, 904, FACING_SOUTH, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0}, {SCENE_TABLE_END},
+    {UNDER_FROM_FIGHT, CONDITION_ALWAYS, 424, 0, 904, FACING_SOUTH, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0},
+    {UNDER_FROM_BELOW, CONDITION_ALWAYS, 232, 0, 144, FACING_WEST, 0, 0, 0, UNDER_MAP_WIDTH * 16, UNDER_MAP_HEIGHT * 16, 0}, {SCENE_TABLE_END},
 };
-static const u32 sUnderExits[] = {SCENE_EXITS(UndertowCisterns), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_UNDERTOW)), SCENE_EXIT(2, LowerQuaysDry, 7), SCENE_EXITS_END};
+static const u32 sUnderExits[] = {SCENE_EXITS(UndertowCisterns), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_UNDERTOW)), SCENE_EXIT(2, LowerQuaysDry, 7), SCENE_EXIT(3, UndertowCisterns, UNDER_FROM_BELOW), SCENE_EXITS_END};
 #define SPOT(at, down) {SPRITE_PUDDLE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS((at) * 16 + 8), 0, PIXELS((down) * 16 + 10), FACING_SOUTH, TALK_FACING_KEEP, 0}
 static const struct ActorTemplate sUnderActors[] = {
     UNDER_SPOT_ACTORS, KEEPS_FACING(SPRITE_HEART, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_UNDERTOW, -64, -64, FACING_SOUTH),
+    KEEPS_FACING(SPRITE_LINNA, 520, -64, FACING_WEST), KEEPS_FACING(SPRITE_ACHLYS, 520, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_LINNA_FALLEN, 520, -64, FACING_SOUTH),
     KEEPS_FACING(ACTOR_GARET, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_IVAN, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_MIA, 0, 0, FACING_NORTH), {SCENE_TABLE_END}};
 #define FREEZES(n) {PSYNERGY_ON_ACTOR(ABILITY_FROST), UNDER_FIRST_SPOT + n, UNDER_FROZEN(n), EVENT(Under_Freeze##n)}
 #define UNDER_WHEEL(n, event) {EXAMINE_TRIGGER(EXAMINE_SILENT), n, CONDITION_ALWAYS, EVENT(event)}
 static const struct Trigger sUnderTriggers[] = {
     OUT(1), {TRIGGER_RAISED, UNDER_SWEPT, CONDITION_ALWAYS, EVENT(Under_Ride)},
     UNDER_WHEEL(40, Under_TurnFirst), UNDER_WHEEL(41, Under_TurnSecond), UNDER_WHEEL(42, Under_TurnSecond), UNDER_WHEEL(43, Under_MainWheel),
-    {TRIGGER_RAISED, UNDER_CREATURE_BEATEN, CONDITION_ALWAYS, EVENT(Under_DrainsRun)}, {TRIGGER_EXIT, UNDER_LEAVES, CONDITION_ALWAYS, 2},
+    {TRIGGER_RAISED, UNDER_CREATURE_BEATEN, CONDITION_ALWAYS, EVENT(Under_DrainsRun)}, {TRIGGER_EXIT, UNDER_LEAVES, CONDITION_ALWAYS, 2}, {TRIGGER_EXIT, UNDER_TO_THE_DOOR, CONDITION_ALWAYS, 3},
+    {TRIGGER_RAISED, UNDER_LINNA_STOPS, CONDITION_ALWAYS, EVENT(Under_LinnaStops)}, {TRIGGER_RAISED, UNDER_LINNA_LOST, CONDITION_ALWAYS, EVENT(Under_LinnaLost)},
+    TALK(ACTOR_UNDER_LINNA, CONDITION_ALWAYS, MSGNO(MsgLinnaWait)), MIND(ACTOR_UNDER_LINNA, CONDITION_ALWAYS, MSGNO(MsgLinnaMind)),
     {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_UNDER_CRYSTAL, FIND_ITEM(ITEM_PSY_CRYSTAL)}, {EXAMINE_TRIGGER(EXAMINE_CHEST), 101, FLAG_UNDER_JACKET, FIND_ITEM(ITEM_WATER_JACKET)},
     FREEZES(0), FREEZES(1), FREEZES(2), FREEZES(3), FREEZES(4), FREEZES(5), FREEZES(6), FREEZES(7), FREEZES(8), FREEZES(9), FREEZES(10), FREEZES(11), FREEZES(12),
     FREEZES(13), FREEZES(14), FREEZES(15), FREEZES(16), FREEZES(17), {TRIGGERS_END},

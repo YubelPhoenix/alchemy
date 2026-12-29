@@ -4109,3 +4109,7 @@
 #define FLAG_INFIRM_KEGARE 0xd15
 #define FLAG_INFIRM_WRAITH 0xd16
 #define FLAG_INFIRM_RING 0xd17
+/// Linna, the guard at the Undertow's door, has let the party in; Achlys has killed her for it; the boy has asked where she is.
+#define FLAG_LINNA_MET 0xd18
+#define FLAG_LINNA_DEAD 0xd19
+#define FLAG_LINNA_ASKED_FOR 0xd1a

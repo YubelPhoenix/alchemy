@@ -1066,6 +1066,8 @@ enum {
   SPRITE_SICK_MAN = 0x2af,
   SPRITE_SICK_CHILD = 0x2b0,
   SPRITE_NERETH_INFIRMARY = 0x2b1,
+  SPRITE_LINNA = 0x2b2, ///< the young guard at the Undertow's door (sprites/linna.py), and on the ground
+  SPRITE_LINNA_FALLEN = 0x2b3,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

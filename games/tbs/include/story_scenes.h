@@ -146,6 +146,11 @@ void Reach_TalkToTamsin(void);
 void Reach_TalkToBoy(void);
 /* The Undertow Cisterns, at the great wheel: the room draws the water between the parts. */
 #define ACTOR_UNDER_HEART (ACTOR_FIRST_PLACED + 18) /* after the still spots */
+#define ACTOR_UNDER_LINNA (ACTOR_UNDER_HEART + 2) /* after the creature */
+#define ACTOR_UNDER_ACHLYS (ACTOR_UNDER_HEART + 3)
+#define ACTOR_UNDER_FALLEN (ACTOR_UNDER_HEART + 4)
+void Reach_LinnaAtTheDoor(void);
+void Reach_LinnaDies(void);
 void Reach_DrainFound(void);
 void Reach_DrainShuts(void);
 void Reach_DrainChoice(void);
