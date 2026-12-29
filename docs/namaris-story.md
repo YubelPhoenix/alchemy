@@ -141,7 +141,7 @@ None of them is forgiven, and they don't all do the same thing.
 | Mirror-Foundry | Makaria and Alecto |
 | By choice, after Namaris | Makaria alone, Alecto alone, much harder |
 
-## The end of the Drowned Reach: Maelis at the boat (drafted 29 December 2026, shown to the author, his answer awaited)
+## The end of the Drowned Reach: Maelis at the boat (the author's yes and built, 29 December 2026)
 Reedhaven, once Bram's boat is ready and Keres has been met. Maelis was told to let the party come (the laid table). She doesn't want them to: there are six places, and one of them is hers. She brings two of the king's soldiers. Nobody says who told her.
 Maelis: "Don't get in that boat." / Garet: "Who are you?" / Maelis: "Maelis. I was the king's steward." / Mia: "We read your letter." / Isaac: "The one you didn't finish." / Maelis: "I was told to let you come. I'm not going to." / Ivan: "Why not?" / Maelis: "There are six places. One of them is mine." / Garet: "Six places where?" / Maelis: "Burn the boat." / Isaac: "Leave it alone!" Battle: Maelis and two of the king's soldiers.
 After. Maelis: "Go on, then. Take it." / Isaac: "The registrar's still looking for you." / Maelis: "...Tell him to stop." / Isaac: "You tell him." She walks away along the beach.

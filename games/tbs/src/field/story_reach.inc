@@ -706,3 +706,78 @@ void Grotto_LeaveItUp(void) {
 #undef C
 #undef W
 #undef K
+
+/* The end of the Drowned Reach: Maelis, the king's steward, at Bram's boat (docs/namaris-story.md; the author's yes, 29 December 2026). She was told to let them
+ * come. There are six places, and she is afraid for hers. The room begins and ends the event, and the fight. */
+#define S ACTOR_HAVEN_STEWARD
+#define D ACTOR_HAVEN_SOLDIER
+void Haven_StewardAtTheBoat(void) {
+  static const s16 beforeHer[3][2] = {{312, 364}, {376, 358}, {408, 350}}; /* Garet, Ivan, Mia */
+  Story_Walk(I, 344, 356);
+  Lamp_Friends(beforeHer, S);
+  Actor_SetAngleTowardFar(I, S, 0);
+  Actor_SetAngleTowardFar(S, I, 20);
+  Story_Speak(S, MsgStewardBoat, 0);
+  Story_Speak(G, MsgStewardWho, 0);
+  Event_WaitFramesFar(20);
+  Story_Speak(S, MsgStewardMaelis, 0);
+  if (GameFlag_GetFar(FLAG_OFFICE_LETTER)) {
+    Story_Speak(M, MsgStewardLetter, 0);
+    Story_Speak(I, MsgStewardFinish, 0);
+  }
+  Actor_ArmCallbackFar(S, FACING_EAST, 60); /* she can't look at them */
+  Actor_SetAngleTowardFar(S, I, 10);
+  Story_Speak(S, MsgStewardTold, 0);
+  Story_Speak(V, MsgStewardWhy, 0);
+  Story_Speak(S, MsgStewardSix, 0);
+  Story_Speak(G, MsgStewardWhere, 0);
+  Actor_SetAngleTowardFar(S, D, 30);
+  Story_Speak(S, MsgStewardBurn, 0);
+  Actor_ArmCallbackFar(D, FACING_NORTHEAST, 0);
+  Actor_ArmCallbackFar(D + 1, FACING_NORTH, 20);
+  Story_Speak(I, MsgStewardLeave, 0);
+  Actor_SetAngleTowardFar(D, I, 0);
+  Actor_SetAngleTowardFar(D + 1, I, 0);
+  Actor_SetAngleTowardFar(S, I, 30);
+}
+void Haven_StewardGoes(void) {
+  static const s16 beforeHer[3][2] = {{312, 364}, {376, 358}, {408, 350}};
+  s32 i;
+  Event_StartFar();
+  GameFlag_ClearFar(FLAG_HAVEN_STEWARD_PENDING);
+  Lamp_Friends(beforeHer, S);
+  Sound_PlaySongFar(MUS_NERETH_MAELIS);
+  for (i = 0; i < 2; i++) { /* the soldiers don't wait for her */
+    Actor_SetSpeedParametersFar(D + i, Q16_ONE * 3, Q16_ONE);
+    Actor_ResetAndSetPositionInMode2Far(D + i, 280, 336 + i * 14);
+  }
+  for (i = 0; i < 2; i++) Actor_WaitForMoveByIdFar(D + i);
+  for (i = 0; i < 2; i++) Actor_ResetAndSetPositionInMode2Far(D + i, 296, 540 + i * 14);
+  for (i = 0; i < 2; i++) Actor_WaitForMoveByIdFar(D + i);
+  for (i = 0; i < 2; i++) Story_Place(D + i, -64, -64);
+  Event_WaitFramesFar(20);
+  Actor_SetAngleTowardFar(I, S, 0);
+  Actor_SetAngleTowardFar(S, I, 20);
+  Story_Speak(S, MsgStewardTake, 0);
+  if (GameFlag_GetFar(FLAG_OFFICE_LETTER)) {
+    Story_Speak(I, MsgStewardLooking, 0);
+    Event_WaitFramesFar(60);
+    Actor_ArmCallbackFar(S, FACING_WEST, 20);
+    Story_Speak(S, MsgStewardStop, 0);
+    Story_Speak(I, MsgStewardYou, 0);
+  }
+  Event_WaitFramesFar(30);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(300), -1, PIXELS(240), 1);
+  Story_Walk(S, 324, 300);
+  Story_Walk(S, 300, 210);
+  Story_Walk(S, 300, 150);
+  Story_Walk(S, 190, 142); /* away along the water */
+  Story_Place(S, -64, -64);
+  Event_WaitFramesFar(40);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(344), -1, PIXELS(344), 1);
+  Lamp_Friends(0, 0);
+  GameFlag_SetFar(FLAG_HAVEN_STEWARD_GONE);
+  Event_EndFar();
+}
+#undef D
+#undef S

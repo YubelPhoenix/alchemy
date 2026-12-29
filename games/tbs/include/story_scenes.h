@@ -154,8 +154,10 @@ enum { ACTOR_ROOST_AJA = ACTOR_FIRST_PLACED, ACTOR_ROOST_MAN };
 void Roost_AjaAndTheMan(void);
 void Roost_TalkToAja(void);
 /* Reedhaven; the companions come after the five of the camp. */
-enum { ACTOR_HAVEN_BRAM = ACTOR_FIRST_PLACED, ACTOR_HAVEN_CHILD };
+enum { ACTOR_HAVEN_BRAM = ACTOR_FIRST_PLACED, ACTOR_HAVEN_CHILD, ACTOR_HAVEN_STEWARD = ACTOR_FIRST_PLACED + 5, ACTOR_HAVEN_SOLDIER };
 void Haven_TalkToBram(void);
+void Haven_StewardAtTheBoat(void);
+void Haven_StewardGoes(void);
 void Haven_TalkToChild(void);
 void Haven_ReadLetter(void);
 void Reach_LinnaAtTheDoor(void);

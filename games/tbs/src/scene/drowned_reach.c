@@ -199,6 +199,7 @@ s32 DrownedReach_Initialize(void) {
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   if (SCENE_IS(SealedInfirmary)) Infirm_Initialize();
   if (SCENE_IS(HighRoost) || SCENE_IS(HighRoostHuts)) Roost_Initialize();
+  if (SCENE_IS(Reedhaven)) Haven_Initialize();
   if (SCENE_IS(LastQuays)) {
     if (GameFlag_Get(FLAG_REACH_DRAINED)) Actor_SetPosition(ACTOR_QUAY_MELINOE, PIXELS(-64), PIXELS(-64));
     else Task_Add(Quay_Task, TASK_PASS_FRAME - 10);

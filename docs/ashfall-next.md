@@ -81,5 +81,5 @@ Its long lists are a reference, not a second schedule.
 - Changing a sprite: do only what he asks for. "You just need to increase the width a bit" means the pose, the idle and the drawing stay.
 - Aja's backs are stored facing right on purpose: the game turns her toward the party.
 
-**The Cascade Grotto** is built (29 December 2026). Next free: message 16224, flag 0xd37, sprite 723, map row 0x14e, resource 1363, enemy row 232, formation 480, ability 0x278, encounter zone 143. The next place on Nereth's map needs a new row of FOUND flags (LOWER_WORLD_FOUND_FLAG: eight are used up).
+**The Cascade Grotto** is built (29 December 2026). Next free: message 16249, flag 0xd3a, sprite 723, map row 0x14e, resource 1363, enemy row 232, formation 481, ability 0x278, encounter zone 143. The next place on Nereth's map needs a new row of FOUND flags (LOWER_WORLD_FOUND_FLAG: eight are used up).
 **The Heart talk** (the author's idea, 15:29): serious; from FLAG_DARK_HEART_MET until FLAG_NERETH_DOOR_SEEN; approved 15:31 and built.

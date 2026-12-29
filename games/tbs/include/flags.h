@@ -4148,3 +4148,7 @@
 #define FLAG_GROTTO_HEAVY 0xd35
 /// The man at High-Roost has said where the woman took his brother.
 #define FLAG_GROTTO_HEARD 0xd36
+/// Maelis at Bram's boat: the fight is on; she has let them have it. Then the talk about the shoe.
+#define FLAG_HAVEN_STEWARD_PENDING 0xd37
+#define FLAG_HAVEN_STEWARD_GONE 0xd38
+#define FLAG_TALK_SHOE 0xd39

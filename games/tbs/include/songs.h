@@ -132,6 +132,9 @@
 #define MUS_NERETH_BOSS 36
 /// Chosen: Vaelen, where she is seen (laid_table.inc).
 #define MUS_NERETH_VAELEN 37
+/// What I Signed, and Nobody Else Can Know: Maelis, at Reedhaven (reedhaven.inc).
+#define MUS_NERETH_MAELIS 38
+#define MUS_NERETH_MAELIS_BATTLE 48
 #define MUS_NERETH_VEYRA 39
 #define MUS_NERETH_VEYRA_BATTLE 49
 /// Weyard's own villains, in every fight they have (AshfallWorlds_VillainMusic).

@@ -82680,3 +82680,103 @@ msgstr "A woman takes people away, and nobody\nhears from them again. She went e
 msgctxt "MsgJournalGoalKeres"
 msgid "16223"
 msgstr "Keres takes families over the bridge\nand on to Namaris. We'll need a boat\nto follow them. Somebody might be\nbuilding one on the western beach."
+
+msgctxt "MsgStewardBoat"
+msgid "16224"
+msgstr "Don't get in that boat.{end_wait}"
+
+msgctxt "MsgStewardWho"
+msgid "16225"
+msgstr "Who are you?{end_wait}"
+
+msgctxt "MsgStewardMaelis"
+msgid "16226"
+msgstr "Maelis. I was the king's\nsteward.{end_wait}"
+
+msgctxt "MsgStewardLetter"
+msgid "16227"
+msgstr "We read your letter.{end_wait}"
+
+msgctxt "MsgStewardFinish"
+msgid "16228"
+msgstr "The one you didn't finish.{end_wait}"
+
+msgctxt "MsgStewardTold"
+msgid "16229"
+msgstr "I was told to let you\ncome. I'm not going to.{end_wait}"
+
+msgctxt "MsgStewardWhy"
+msgid "16230"
+msgstr "Why not?{end_wait}"
+
+msgctxt "MsgStewardSix"
+msgid "16231"
+msgstr "There are six places. One\nof them is mine.{end_wait}"
+
+msgctxt "MsgStewardWhere"
+msgid "16232"
+msgstr "Six places where?{end_wait}"
+
+msgctxt "MsgStewardBurn"
+msgid "16233"
+msgstr "Burn the boat.{end_wait}"
+
+msgctxt "MsgStewardLeave"
+msgid "16234"
+msgstr "Leave it alone!{end_wait}"
+
+msgctxt "MsgStewardTake"
+msgid "16235"
+msgstr "Go on, then. Take it.{end_wait}"
+
+msgctxt "MsgStewardLooking"
+msgid "16236"
+msgstr "The registrar's still\nlooking for you.{end_wait}"
+
+msgctxt "MsgStewardStop"
+msgid "16237"
+msgstr "...Tell him to stop.{end_wait}"
+
+msgctxt "MsgStewardYou"
+msgid "16238"
+msgstr "You tell him.{end_wait}"
+
+msgctxt "MsgJournalGoalSteward"
+msgid "16239"
+msgstr "Maelis was the king's steward. She\ntried to burn Bram's boat so we\ncouldn't get to Namaris. We can\nleave when the tar's dry."
+
+msgctxt "MsgTalkShoe"
+msgid "16240"
+msgstr "One Shoe"
+
+msgctxt "MsgTalkShoe1"
+msgid "16241"
+msgstr "How do you lose one shoe?{end_wait}"
+
+msgctxt "MsgTalkShoe2"
+msgid "16242"
+msgstr "He was running.{end_wait}"
+
+msgctxt "MsgTalkShoe3"
+msgid "16243"
+msgstr "I run all the time. I've\nstill got both.{end_wait}"
+
+msgctxt "MsgTalkShoe4"
+msgid "16244"
+msgstr "You lost a boot in Imil.{end_wait}"
+
+msgctxt "MsgTalkShoe5"
+msgid "16245"
+msgstr "That was snow!{end_wait}"
+
+msgctxt "MsgTalkShoe6"
+msgid "16246"
+msgstr "We should've given him a\npair.{end_wait}"
+
+msgctxt "MsgTalkShoe7"
+msgid "16247"
+msgstr "He's gone, {actor_name:1}.{end_wait}"
+
+msgctxt "MsgTalkShoe8"
+msgid "16248"
+msgstr "I know.{end_wait}"

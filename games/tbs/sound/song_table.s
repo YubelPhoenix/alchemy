@@ -45,7 +45,7 @@ gSongTable:
 	song sound_035, 1
 	song sound_036, 1
 	song sound_037, 1
-	song dummy_song_header, 0
+	song sound_038, 1
 	song sound_039, 1
 	song sound_040, 1
 	song sound_041, 1
@@ -55,7 +55,7 @@ gSongTable:
 	song sound_045, 1
 	song sound_046, 1
 	song dummy_song_header, 0
-	song dummy_song_header, 0
+	song sound_048, 1
 	song sound_049, 1
 	song sound_050, 1
 	song sound_051, 1

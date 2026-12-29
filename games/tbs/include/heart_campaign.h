@@ -125,7 +125,7 @@
 #define ENEMY_ROW_CORVUS 206
 #define ENEMY_ROW_SALT_WARDEN 207
 #define FORMATION_CORVUS 446
-/* Varethia's steward and the Archon. Complete, but no scene calls them yet. */
+/* Varethia's steward, and the Archon, whom no scene calls yet. */
 #define ENEMY_ROW_MAELIS 208
 #define ENEMY_ROW_VAELEN 209
 /* The Salt-Vein Catacombs. */
@@ -192,5 +192,7 @@
 #define FORMATION_GROTTO_MAW_HERONS 477
 #define FORMATION_GROTTO_MAWS 478
 #define FORMATION_GROTTO_LAMPS 479
+/* The steward and two of the soldiers, by the boat at Reedhaven. */
+#define FORMATION_MAELIS_SOLDIERS 480
 #define ENEMY_ROW_LAST ENEMY_ROW_GROTTO_MAW
 #endif

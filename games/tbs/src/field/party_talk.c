@@ -204,6 +204,18 @@ static const struct TalkLine sHeart[] = {
     {MsgTalkHeart12, ISAAC, STILL},
     {0, NOBODY, 0},
 };
+static const struct TalkLine sShoe[] = {
+    {MsgTalkShoe1, GARET, LEAN},
+    {MsgTalkShoe2, IVAN, STILL},
+    {MsgTalkShoe3, GARET, BOUNCE},
+    {MsgTalkShoe4, MIA, STILL},
+    {MsgTalkShoe5, GARET, SHAKE},
+    {0, NOBODY, 40},
+    {MsgTalkShoe6, ISAAC, STILL},
+    {MsgTalkShoe7, MIA, STILL},
+    {MsgTalkShoe8, ISAAC, DROOP},
+    {0, NOBODY, 0},
+};
 /// The oldest first: of those waiting the last is offered.
 static const struct Talk sTalks[] = {
     {MsgTalkRoad, TALK_ROAD, {GARET, ISAAC, NOBODY, NOBODY}, FLAG_SANCTUM_QUEST_ACCEPTED, FLAG_VAULT_MET_IVAN, FLAG_TALK_ROAD, sRoad},
@@ -218,6 +230,7 @@ static const struct Talk sTalks[] = {
     {MsgTalkBoots, TALK_LIGHT, {IVAN, GARET, ISAAC, MIA}, FLAG_REACH_TAMSIN_MET, FLAG_REACH_DRAINED, FLAG_TALK_BOOTS, sBoots},
     {MsgTalkHuts, TALK_SERIOUS, {IVAN, GARET, MIA, ISAAC}, FLAG_ROOST_PAID, FLAG_REACH_DRAINED, FLAG_TALK_HUTS, sHuts},
     {MsgTalkLinna, TALK_SERIOUS, {IVAN, MIA, GARET, ISAAC}, FLAG_LINNA_DEAD, 0, FLAG_TALK_LINNA, sLinna},
+    {MsgTalkShoe, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, FLAG_GROTTO_DONE, FLAG_HAVEN_STEWARD_GONE, FLAG_TALK_SHOE, sShoe},
 };
 #define TALKS ((s32)(sizeof(sTalks) / sizeof(sTalks[0])))
 

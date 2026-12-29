@@ -380,6 +380,11 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 7]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
+  /* By the boat at Reedhaven there are three of them. */
+  if (GameFlag_Get(FLAG_HAVEN_STEWARD_PENDING) && (index == ENEMY_ROW_MAELIS || index == ENEMY_ROW_KINGS_SOLDIER)) {
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_MAELIS ? 56 : 44) / 100;
+    unit->baseAttack = unit->baseAttack * (index == ENEMY_ROW_MAELIS ? 76 : 70) / 100;
+  }
   if (!Enemy_HasOwnMatch(index))
     Enemy_KeepPace(unit, index);
   unit->baseHpRegen = enemy->hpRegen;
