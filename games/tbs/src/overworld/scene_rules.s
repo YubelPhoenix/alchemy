@@ -436,6 +436,8 @@ gArea_NameRules:
 	scene_name SealedInfirmary, -1, 13273
 	scene_name HighRoost, -1, 13343
 	scene_name HighRoostHuts, -1, 13343
+	scene_name Reedhaven, -1, 13690
+	scene_name ReedhavenHut, -1, 13690
 	area_name 61, -1, 98
 	area_name 62, -1, 99
 	area_name 63, -1, 100

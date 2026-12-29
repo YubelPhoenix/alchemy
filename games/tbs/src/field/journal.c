@@ -74,6 +74,7 @@ static const struct Goal sNereth[] = {
     {FLAG_TRENCH_TALIA_TELLS, 0, 0, MsgJournalPlace42, MsgJournalGoal42},
     {FLAG_REACH_CASSIAN_TOLD, 0, 0, MsgJournalPlace43, MsgJournalGoal43},
     {FLAG_REACH_DRAINED, 0, 0, MsgJournalPlace44, MsgJournalGoal44},
+    {FLAG_HAVEN_DONE, 0, 0, MsgHavenName, MsgJournalGoalBoat},
 };
 static const struct Request sRequests[] = {
     {FLAG_KALAY_DOCKS_CARRYING_MESSAGE, FLAG_TOLBI_DOCKS_MESSAGE_DELIVERED, 0, 0, MsgJournalWho0, MsgJournalAsk0},
@@ -106,6 +107,7 @@ static const struct Request sRequests[] = {
     {FLAG_SHOAL_SIGN_CARRIED, FLAG_ALDERWATCH_SIGN_HUNG, 0, 0, MsgJournalWho27, MsgJournalAsk27},
     {FLAG_TRENCH_LETTER, FLAG_TRENCH_LETTER_SENT, 0, 0, MsgJournalWho28, MsgJournalAsk28},
     {FLAG_ROOST_MET, FLAG_ROOST_PAID, 0, FLAG_REACH_DRAINED, MsgJournalWho29, MsgJournalAsk29},
+    {FLAG_HAVEN_MET, FLAG_HAVEN_DONE, 0, 0, MsgJournalWhoBram, MsgJournalAskBram},
 };
 
 #define COUNT(table) ((s32)(sizeof(table) / sizeof((table)[0])))

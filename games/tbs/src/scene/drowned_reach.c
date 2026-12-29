@@ -163,6 +163,7 @@ static const struct Trigger sLowerRoomTriggers[] = {
 #include "undertow.inc"
 #include "infirmary.inc"
 #include "high_roost.inc"
+#include "reedhaven.inc"
 
 /* The same houses with the water gone: Mrs. Hale has been carried up the hill, the boy has come back, and somebody keeps the shop. */
 enum { DRY_SELLER = ACTOR_LOWER_BOY + 1, STOCK_LOWER_QUAYS = 46 };
@@ -176,7 +177,18 @@ static void Dry_Shop(void) {
   Shop_Run(STOCK_LOWER_QUAYS, DRY_SELLER); /* a quarter off: shop/buy.c */
   Event_End();
 }
+/* The nails Bram of Reedhaven has asked for. */
+static void Lower_Nails(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_HAVEN_MET)) {
+    Sound_PlaySong(MUS_FANFARE_SMALL);
+    GameFlag_Set(FLAG_HAVEN_NAILS);
+    Say(-1, MsgHavenNailTake);
+  } else Say(-1, MsgHavenNailBox);
+  Event_End();
+}
 static const struct Trigger sDryRoomTriggers[] = {
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 44, FLAG_HAVEN_NAILS, EVENT(Lower_Nails)},
     TALK(ACTOR_LOWER_BOY, CONDITION_ALWAYS, EVENT(Dry_Boy)), TALK(DRY_SELLER, CONDITION_ALWAYS, EVENT(Dry_Shop)), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
 
 s32 DrownedReach_Initialize(void) {
@@ -202,8 +214,8 @@ s32 DrownedReach_Initialize(void) {
 #define HERE(quays, quaysDry, houses, lower, lowerDry, rooms, roomsDry) \
   (SCENE_IS(LastQuaysRooms) ? houses : SCENE_IS(LowerQuays) ? lower : SCENE_IS(LowerQuaysDry) ? lowerDry : \
    SCENE_IS(LowerRooms) ? (GameFlag_Get(FLAG_REACH_DRAINED) ? roomsDry : rooms) : GameFlag_Get(FLAG_REACH_DRAINED) ? quaysDry : quays)
-const struct SceneEntrance *Scene_GetEntrances(void) { return UNDER_HERE ? sUnderEntrances : SCENE_IS(SealedInfirmary) ? sInfirmEntrances : SCENE_IS(HighRoost) ? sRoostEntrances : SCENE_IS(HighRoostHuts) ? sNestEntrances : HERE(sQuayEntrances, sQuayEntrances, sHouseEntrances, sLowerEntrances, sLowerEntrancesDry, sLowerRoomEntrances, sLowerRoomEntrances); }
-const u32 *Scene_GetExits(void) { return UNDER_HERE ? sUnderExits : SCENE_IS(SealedInfirmary) ? sInfirmExits : SCENE_IS(HighRoost) ? sRoostExits : SCENE_IS(HighRoostHuts) ? sNestExits : HERE(sQuayExits, sQuayExitsDry, sHouseExits, sLowerExits, sLowerExitsDry, sLowerRoomExits, sLowerRoomExitsDry); }
-const struct ActorTemplate *Scene_GetActorTemplates(void) { return UNDER_HERE ? sUnderActors : SCENE_IS(SealedInfirmary) ? sInfirmActors : SCENE_IS(HighRoost) ? sRoostActors : SCENE_IS(HighRoostHuts) ? sNestActors : HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sDryRoomActors); }
-const struct Trigger *Scene_GetTriggers(void) { return UNDER_HERE ? sUnderTriggers : SCENE_IS(SealedInfirmary) ? sInfirmTriggers : SCENE_IS(HighRoost) ? sRoostTriggers : SCENE_IS(HighRoostHuts) ? sNestTriggers : HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sDryRoomTriggers); }
+const struct SceneEntrance *Scene_GetEntrances(void) { return UNDER_HERE ? sUnderEntrances : SCENE_IS(SealedInfirmary) ? sInfirmEntrances : SCENE_IS(HighRoost) ? sRoostEntrances : SCENE_IS(HighRoostHuts) ? sNestEntrances : SCENE_IS(Reedhaven) ? sHavenEntrances : SCENE_IS(ReedhavenHut) ? sHavenHutEntrances : HERE(sQuayEntrances, sQuayEntrances, sHouseEntrances, sLowerEntrances, sLowerEntrancesDry, sLowerRoomEntrances, sLowerRoomEntrances); }
+const u32 *Scene_GetExits(void) { return UNDER_HERE ? sUnderExits : SCENE_IS(SealedInfirmary) ? sInfirmExits : SCENE_IS(HighRoost) ? sRoostExits : SCENE_IS(HighRoostHuts) ? sNestExits : SCENE_IS(Reedhaven) ? sHavenExits : SCENE_IS(ReedhavenHut) ? sHavenHutExits : HERE(sQuayExits, sQuayExitsDry, sHouseExits, sLowerExits, sLowerExitsDry, sLowerRoomExits, sLowerRoomExitsDry); }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return UNDER_HERE ? sUnderActors : SCENE_IS(SealedInfirmary) ? sInfirmActors : SCENE_IS(HighRoost) ? sRoostActors : SCENE_IS(HighRoostHuts) ? sNestActors : SCENE_IS(Reedhaven) ? sHavenActors : SCENE_IS(ReedhavenHut) ? sHavenHutActors : HERE(sQuayActors, sQuayActors, sHouseActors, sLowerActors, sLowerActorsDry, sLowerRoomActors, sDryRoomActors); }
+const struct Trigger *Scene_GetTriggers(void) { return UNDER_HERE ? sUnderTriggers : SCENE_IS(SealedInfirmary) ? sInfirmTriggers : SCENE_IS(HighRoost) ? sRoostTriggers : SCENE_IS(HighRoostHuts) ? sNestTriggers : SCENE_IS(Reedhaven) ? sHavenTriggers : SCENE_IS(ReedhavenHut) ? sHavenHutTriggers : HERE(sQuayTriggers, sQuayTriggers, sHouseTriggers, sLowerTriggers, sLowerTriggersDry, sLowerRoomTriggers, sDryRoomTriggers); }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

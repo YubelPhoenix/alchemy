@@ -77,6 +77,12 @@ def high_roost(p):
                 r, g, b = a[y, x]; l = .3*r+.59*g+.11*b
                 if on[y, x] and not (g > r*1.05 or b > r): p.put([(X+x-x0, Y+y-y0)], ramp(l, (20, (20, 16, 24)), (110, (92, 74, 48)), (190, (172, 146, 92))))
     p.lamps((13, 9), (24, 25))
+def reedhaven(p):
+    for y, x in np.argwhere(p.on):                                                                # its yellow domes are tents of pale canvas, its fields sand
+        r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
+        if y < 18 and r > b+40 and r > g-10: p.out[y, x] = ramp(l, (60, (56, 52, 60)), (150, (120, 114, 118)), (240, (196, 188, 184)))
+        elif y >= 18: p.out[y, x] = ramp(l, (40, (48, 44, 44)), (150, (104, 94, 78)), (240, (146, 134, 110))) if y < 27 else ramp(l, *WATER)
+    p.lamps((8, 14), (21, 14), (15, 21))
 def infirmary(p):
     p.put([(x, y) for y in range(17, 23) for x in (14, 15, 16)], (22, 18, 34)); p.put([(x, 19) for x in range(12, 19)], (150, 96, 60)); p.put([(x, 20) for x in range(12, 19)], (92, 54, 44)); p.lamps((9, 11))   # its door, and the bar across it
 def threshold(p):
@@ -90,7 +96,7 @@ ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': 
          'SEPULCHER': (0x134, 444, dict(all_=STONE), sepulcher), 'HARBOUR_MERCY': (0x135, 458, dict(keep=.55), harbour_mercy), 'WAY_UP': (0x136, 444, dict(all_=VIOLET), way_up), 'HOLLOW_CROWN': (0x63, 456, dict(all_=STONE), hollow_crown), 'BLEAKWATCH': (0x137, 486, dict(keep=.1, dim=.86), bleakwatch),
          'MIREHAVEN': (0x138, 474, dict(keep=.5, dim=.86), mirehaven),
          'THRESHOLD': (0x139, 440, dict(), threshold), 'DEEP_BERTH': (0x13a, 468, dict(keep=.45), deep_berth),
-         'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'LOCKWORKS': (0x13f, 454, dict(keep=.35, dim=.78), lockworks), 'LAST_QUAYS': (0x2aa, 443, dict(keep=.35), last_quays), 'UNDERTOW_DRAIN': (0x2ab, 448, dict(all_=STONE), undertow_drain), 'INFIRMARY': (0x2b1, 439, dict(keep=.3, dim=.72), infirmary), 'HIGH_ROOST': (0x2bb, 476, dict(keep=.12, dim=.62), high_roost),
+         'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'LOCKWORKS': (0x13f, 454, dict(keep=.35, dim=.78), lockworks), 'LAST_QUAYS': (0x2aa, 443, dict(keep=.35), last_quays), 'UNDERTOW_DRAIN': (0x2ab, 448, dict(all_=STONE), undertow_drain), 'INFIRMARY': (0x2b1, 439, dict(keep=.3, dim=.72), infirmary), 'HIGH_ROOST': (0x2bb, 476, dict(keep=.12, dim=.62), high_roost), 'REEDHAVEN': (0x2cc, 484, dict(keep=.35, dim=.8), reedhaven),
          'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
 class Icon:
     def __init__(s, n, light):

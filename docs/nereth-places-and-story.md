@@ -520,6 +520,7 @@ Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Li
 *Reedhaven, lines (the same day, yes).* Bram, a boatbuilder, leads the families who left.
 - Bram: "Cassian asked for our names. We gave him the bowl back and left." / Isaac: "Where will you go?" / Bram: "Namaris. They say it's warm there." / Ivan: "Who says that?" / Bram: "The woman who came about the drains. She was very kind." / Garet, quietly: "I bet she was." (Vaelen; nobody names her.)
 - He needs iron nails and fittings from a flooded storehouse in the Lower Quays, reached only once the water is gone. Bram: "That's all of it! She'll be ready by morning." / Isaac: "Will you still leave?" / Bram: "The water's down. Half of them want to go home now. You take the boat."
+  Built 29 December 2026 (`map_factory/reedhaven.py`, `reedhaven_room.py`, `scene/reedhaven.inc`), with lines the author approved the same day for the man whose front door is in the boat, the old woman who has packed, the child who asks about the sun, the cook, the helper, and the letter on the hut's door, signed M. (Maelis). After the nails the tar is wet until Namaris is built.
 
 *Zealandia's small stop (the same day, yes).* A fishing hut past the bridge, by the lake. Fisher: "You came over the bridge? Nobody does that." / Garet: "What do you catch here?" / Fisher: "Nothing, since the drill started. I keep trying." After the drill is flooded: "I got one! Look at the size of it! Here, take this. I found it in the mud." He gives the item the chest was to hold.
 

@@ -376,6 +376,8 @@ gScenes:
 	scene SealedInfirmary, 0x613, 0x11, 2, 0x147
 	scene HighRoost, 0x613, 0x11, 2, 0x148
 	scene HighRoostHuts, 0x613, 0x11, 2, 0x149
+	scene Reedhaven, 0x613, 0x11, 2, 0x14a
+	scene ReedhavenHut, 0x613, 0x11, 2, 0x14b
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

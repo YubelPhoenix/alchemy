@@ -151,6 +151,78 @@ void Roost_TalkToAja(void) {
 #undef A
 #undef O
 
+/* Reedhaven, on the western beach: Bram and the families who would not draw lots, and the boat they are building out of their houses (lines approved 25
+ * and 29 December 2026). The woman they speak of is Vaelen, and M is Maelis; nobody here can say either. */
+#define B ACTOR_HAVEN_BRAM
+#define K ACTOR_HAVEN_CHILD
+static const s16 sByTheBoat[3][2] = {{300, 284}, {308, 262}, {328, 256}}; /* Garet, Ivan, Mia */
+void Haven_TalkToBram(void) {
+  Event_StartFar();
+  Actor_SetAngleTowardFar(B, I, 6);
+  if (GameFlag_GetFar(FLAG_HAVEN_DONE)) Story_Speak(B, MsgHavenBramTar, 0);
+  else if (GameFlag_GetFar(FLAG_HAVEN_NAILS)) {
+    Story_Speak(B, MsgHavenBramAll, 0);
+    Story_Speak(I, MsgHavenIsaacLeave, 0);
+    Event_WaitFramesFar(20);
+    Actor_ArmCallbackFar(B, FACING_SOUTHWEST, 40); /* the camp */
+    Actor_SetAngleTowardFar(B, I, 10);
+    Story_Speak(B, MsgHavenBramTake, 0);
+    GameFlag_SetFar(FLAG_HAVEN_DONE);
+  } else if (GameFlag_GetFar(FLAG_HAVEN_MET)) Story_Speak(B, GameFlag_GetFar(FLAG_REACH_DRAINED) ? MsgHavenBramNailsDry : MsgHavenBramNails, 0);
+  else {
+    Story_Walk(I, 324, 282);
+    Lamp_Friends(sByTheBoat, B);
+    Actor_SetAngleTowardFar(I, B, 0);
+    Actor_SetAngleTowardFar(B, I, 20);
+    Story_Speak(B, MsgHavenBramNames, 0);
+    Story_Speak(I, MsgHavenIsaacWhere, 0);
+    Actor_ArmCallbackFar(B, FACING_NORTH, 40); /* out over the water */
+    Story_Speak(B, MsgHavenBramNamaris, 0);
+    Story_Say(V, B, MsgHavenIvanWho);
+    Story_Speak(B, MsgHavenBramWoman, 0);
+    Event_WaitFramesFar(30);
+    Actor_SetAngleTowardFar(G, I, 10);
+    Story_Speak(G, MsgHavenGaretBet, 0);
+    Event_WaitFramesFar(30);
+    Actor_SetAngleTowardFar(B, I, 20);
+    Story_Speak(B, GameFlag_GetFar(FLAG_REACH_DRAINED) ? MsgHavenBramNailsDry : MsgHavenBramNails, 0);
+    Lamp_Friends(0, 0);
+    GameFlag_SetFar(FLAG_HAVEN_MET);
+  }
+  Event_EndFar();
+}
+static const s16 sByTheChild[3][2] = {{256, 208}, {272, 224}, {296, 196}};
+void Haven_TalkToChild(void) {
+  Event_StartFar();
+  Story_Walk(I, 274, 194);
+  Lamp_Friends(sByTheChild, K);
+  Actor_SetAngleTowardFar(I, K, 0);
+  Actor_SetAngleTowardFar(K, I, 10);
+  Story_Speak(K, MsgHavenChildSun, 0);
+  Story_Say(M, K, MsgHavenMiaSun);
+  Event_WaitFramesFar(20);
+  Story_Speak(K, MsgHavenChildHurt, 0);
+  Story_Speak(M, MsgHavenMiaLong, 0);
+  Event_WaitFramesFar(30);
+  Lamp_Friends(0, 0);
+  Event_EndFar();
+}
+static const s16 sAtTheLetter[3][2] = {{216, 344}, {252, 344}, {200, 332}};
+void Haven_ReadLetter(void) {
+  Event_StartFar();
+  Event_SetMessageIdFar(MsgHavenLetter);
+  Event_ShowMessageAndWaitFar(-1, 0);
+  Lamp_Friends(sAtTheLetter, I);
+  Story_Say(G, V, MsgHavenGaretM);
+  Event_WaitFramesFar(20);
+  Story_Speak(V, MsgHavenIvanM, 0);
+  Event_WaitFramesFar(30);
+  Lamp_Friends(0, 0);
+  Event_EndFar();
+}
+#undef B
+#undef K
+
 /* Melinoe of Namaris on the Last Quays' hill, with the book she writes the true numbers in. She is not named (docs/namaris-story.md). */
 #define N ACTOR_QUAY_MELINOE
 #define Q ACTOR_FIRST_PLACED /* the man at the top of the stairs */

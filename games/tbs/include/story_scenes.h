@@ -153,6 +153,11 @@ void Reach_TalkToBoy(void);
 enum { ACTOR_ROOST_AJA = ACTOR_FIRST_PLACED, ACTOR_ROOST_MAN };
 void Roost_AjaAndTheMan(void);
 void Roost_TalkToAja(void);
+/* Reedhaven; the companions come after the five of the camp. */
+enum { ACTOR_HAVEN_BRAM = ACTOR_FIRST_PLACED, ACTOR_HAVEN_CHILD };
+void Haven_TalkToBram(void);
+void Haven_TalkToChild(void);
+void Haven_ReadLetter(void);
 void Reach_LinnaAtTheDoor(void);
 #define ACTOR_QUAY_MELINOE (ACTOR_FIRST_PLACED + 3) /* after the three of the town */
 void Reach_Melinoe(void);

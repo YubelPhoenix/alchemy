@@ -972,6 +972,18 @@ Resource_DirectoryTable:
 	resource Field_FabHighRoostHuts_TilesD, Field_FabHighRoostHuts_TilesD
 	resource KrakenRightSprites, Monster_KrakenRightSprites
 	resource FusionDragonRightSprites, Monster_FusionDragonRightSprites
+	resource Field_FabReedhaven, Field_FabReedhaven
+	resource Field_FabReedhaven_Palette, Field_FabReedhaven_Palette
+	resource Field_FabReedhaven_TilesA, Field_FabReedhaven_TilesA
+	resource Field_FabReedhaven_TilesB, Field_FabReedhaven_TilesB
+	resource Field_FabReedhaven_TilesC, Field_FabReedhaven_TilesC
+	resource Field_FabReedhaven_TilesD, Field_FabReedhaven_TilesD
+	resource Field_FabReedhavenHut, Field_FabReedhavenHut
+	resource Field_FabReedhavenHut_Palette, Field_FabReedhavenHut_Palette
+	resource Field_FabReedhavenHut_TilesA, Field_FabReedhavenHut_TilesA
+	resource Field_FabReedhavenHut_TilesB, Field_FabReedhavenHut_TilesB
+	resource Field_FabReedhavenHut_TilesC, Field_FabReedhavenHut_TilesC
+	resource Field_FabReedhavenHut_TilesD, Field_FabReedhavenHut_TilesD
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

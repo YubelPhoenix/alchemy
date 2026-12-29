@@ -37,6 +37,7 @@ ROOMS = {'tamsin': (room(31, 1, 14, 13, 2, ((39, 13), (40, 13)), (39, 11), (38, 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); args = ap.parse_args()
     p, spots = R.build(10, ROOMS, soaked, (60, 39)); print(spots)
+    p.event[29, 38] = 44                                             # the box of nails that Bram of Reedhaven wants
     if args.png: R.picture(p, args.png)
     if args.write:
         from tla_import import MAPS, TLA

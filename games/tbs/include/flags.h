@@ -4133,3 +4133,7 @@
 #define FLAG_TALK_IMIL 0xd29
 #define FLAG_TALK_HEAT 0xd2a
 #define FLAG_TALK_COLOSSO 0xd2b
+/// Reedhaven: Bram has told where they are going; the box of nails from the Lower Quays has been taken; he has it.
+#define FLAG_HAVEN_MET 0xd2c
+#define FLAG_HAVEN_NAILS 0xd2d
+#define FLAG_HAVEN_DONE 0xd2e

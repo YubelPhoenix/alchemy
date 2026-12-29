@@ -82380,3 +82380,135 @@ msgstr "No. I'm tired of being\nhere.{end_wait}"
 msgctxt "MsgTalkColosso8"
 msgid "16148"
 msgstr "Saturos didn't stop to\nwatch. We should go.{end_wait}"
+
+msgctxt "MsgHavenName"
+msgid "16149"
+msgstr "Reedhaven"
+
+msgctxt "MsgHavenBramNames"
+msgid "16150"
+msgstr "Cassian asked for our\nnames. We gave him the\nbowl back and left.{end_wait}"
+
+msgctxt "MsgHavenIsaacWhere"
+msgid "16151"
+msgstr "Where will you go?{end_wait}"
+
+msgctxt "MsgHavenBramNamaris"
+msgid "16152"
+msgstr "Namaris. They say it's\nwarm there.{end_wait}"
+
+msgctxt "MsgHavenIvanWho"
+msgid "16153"
+msgstr "Who says that?{end_wait}"
+
+msgctxt "MsgHavenBramWoman"
+msgid "16154"
+msgstr "The woman who came about\nthe drains. She was very\nkind.{end_wait}"
+
+msgctxt "MsgHavenGaretBet"
+msgid "16155"
+msgstr "I bet she was.{end_wait}"
+
+msgctxt "MsgHavenBramNails"
+msgid "16156"
+msgstr "I'm out of nails. There's\na box in the storehouse in\nthe Lower Quays, but it's\nunder water.{end_wait}"
+
+msgctxt "MsgHavenBramNailsDry"
+msgid "16157"
+msgstr "I'm out of nails. There's\na box in the storehouse in\nthe Lower Quays.{page_break}Can you bring it to me?{end_wait}"
+
+msgctxt "MsgHavenBramAll"
+msgid "16158"
+msgstr "That's all of it! She'll\nbe ready by morning.{end_wait}"
+
+msgctxt "MsgHavenIsaacLeave"
+msgid "16159"
+msgstr "Will you still leave?{end_wait}"
+
+msgctxt "MsgHavenBramTake"
+msgid "16160"
+msgstr "The water's down. Half of\nthem want to go home now.{page_break}You take the boat.{end_wait}"
+
+msgctxt "MsgHavenBramTar"
+msgid "16161"
+msgstr "The tar's still wet. Don't\nlean on her.{end_wait}"
+
+msgctxt "MsgHavenMan"
+msgid "16162"
+msgstr "That red board's my front\ndoor. I still knock on it.{end_wait}"
+
+msgctxt "MsgHavenManAfter"
+msgid "16163"
+msgstr "I guess I don't have a\nfront door now.{end_wait}"
+
+msgctxt "MsgHavenOldWoman"
+msgid "16164"
+msgstr "I packed the first day.\nI've been sitting on this\nbag ever since.{end_wait}"
+
+msgctxt "MsgHavenOldWomanAfter"
+msgid "16165"
+msgstr "I'm going home. Somebody\ncan carry the bag.{end_wait}"
+
+msgctxt "MsgHavenChildSun"
+msgid "16166"
+msgstr "Bram says there's a sun in\nNamaris. What does it do?{end_wait}"
+
+msgctxt "MsgHavenMiaSun"
+msgid "16167"
+msgstr "It keeps you warm. It's\nnice to sit in.{end_wait}"
+
+msgctxt "MsgHavenChildHurt"
+msgid "16168"
+msgstr "Does it hurt?{end_wait}"
+
+msgctxt "MsgHavenMiaLong"
+msgid "16169"
+msgstr "Only if you stay out too\nlong.{end_wait}"
+
+msgctxt "MsgHavenCook"
+msgid "16170"
+msgstr "Fish again. If you find\nanything that isn't fish,\nI'll trade you for it.{end_wait}"
+
+msgctxt "MsgHavenCookAfter"
+msgid "16171"
+msgstr "I'm cooking for the trip\nhome. It's fish.{end_wait}"
+
+msgctxt "MsgHavenHelper"
+msgid "16172"
+msgstr "We're out of nails. We\npulled these out of my\nmom's roof.{end_wait}"
+
+msgctxt "MsgHavenHelperAfter"
+msgid "16173"
+msgstr "Bram checks every nail\ntwice. He says you don't\nget to swim back.{end_wait}"
+
+msgctxt "MsgHavenLetter"
+msgid "16174"
+msgstr "\"There's room for you in\nNamaris. It's warm. Bring\nthe children. M.\"{end_wait}"
+
+msgctxt "MsgHavenGaretM"
+msgid "16175"
+msgstr "Who's M?{end_wait}"
+
+msgctxt "MsgHavenIvanM"
+msgid "16176"
+msgstr "It doesn't say.{end_wait}"
+
+msgctxt "MsgHavenNailBox"
+msgid "16177"
+msgstr "A box of iron nails.{end_wait}"
+
+msgctxt "MsgHavenNailTake"
+msgid "16178"
+msgstr "{protagonist_name} takes the box\nof nails.{end_wait}"
+
+msgctxt "MsgJournalWhoBram"
+msgid "16179"
+msgstr "Bram, Reedhaven"
+
+msgctxt "MsgJournalAskBram"
+msgid "16180"
+msgstr "Bring him the box of nails from the\nstorehouse in the Lower Quays."
+
+msgctxt "MsgJournalGoalBoat"
+msgid "16181"
+msgstr "Bram is giving us the boat to\nNamaris. The tar has to dry first."

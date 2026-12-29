@@ -89,6 +89,8 @@ def compose():
     from weighhouse import Room, alone, piece as bit
     lamp = alone(bit(Room(252, 0, 0, 60, 60, None), 26, 21, 1, 1))
     for x, z in LAMPS: D.lit(low, x * 16 + 8, z * 16 + 8); D.lit(high, x * 16 + 8, z * 16 + 8); over(high, lamp, x * 16 + 8 - lamp.shape[1] // 2, z * 16 + 14 - lamp.shape[0])
+    note = np.zeros((9, 7, 4), np.uint8); note[:] = (216, 208, 184, 255); note[-1] = note[:, -1] = (136, 128, 120, 255); note[2, 1:5] = note[4, 1:6] = note[6, 1:4] = (88, 80, 96, 255); note[0, 3] = (176, 48, 48, 255)
+    over(high, note, 14 * 16 + 4, 18 * 16 + 14)      # nailed up beside the hut's door
     return k, low, high
 
 
@@ -112,6 +114,7 @@ def walkable(k, high):
     ev[[0, H - 1]] = 255; ev[:, [0, W - 1]] = 255
     for x, z in LAMPS: ev[z, x] = 255
     for n, (x, z) in DOOR.items(): ev[z, x] = n; ev[z, x - 1] = ev[z, x + 1] = 255; ev[z + 1, x] = 0
+    ev[DOOR[2][1], DOOR[2][0] + 1] = 40                              # the letter
     for x in range(16, 20): ev[H - 1, x] = 1; ev[H - 2, x] = 0
     seen, todo = {START}, [START]
     while todo:
