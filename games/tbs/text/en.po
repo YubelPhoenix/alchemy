@@ -12884,7 +12884,7 @@ msgstr "Save your quest"
 
 msgctxt "message"
 msgid "03108"
-msgstr "Sleep"
+msgstr "Journal"
 
 msgctxt "MsgWorkspaceChangeSettings"
 msgid "03109"
@@ -81544,3 +81544,563 @@ msgstr "I didn't say it did.{end_wait}"
 msgctxt "MsgTalkHuts7"
 msgid "15939"
 msgstr "He has it back. Let's make\nsure he can go home, too.{end_wait}"
+
+msgctxt "MsgJournalGoal"
+msgid "15940"
+msgstr "Where to go"
+
+msgctxt "MsgJournalAsked"
+msgid "15941"
+msgstr "Who asked for help"
+
+msgctxt "MsgJournalNobody"
+msgid "15942"
+msgstr "Nobody right now."
+
+msgctxt "MsgJournalTurn"
+msgid "15943"
+msgstr "{button_icon:3}{button_icon:4}"
+
+msgctxt "MsgJournalPlace0"
+msgid "15944"
+msgstr "Vale"
+
+msgctxt "MsgJournalGoal0"
+msgid "15945"
+msgstr "The boulder on Mt. Aleph is\ncoming down. Everyone has to\nget to the plaza."
+
+msgctxt "MsgJournalPlace1"
+msgid "15946"
+msgstr "Kraden's cottage"
+
+msgctxt "MsgJournalGoal1"
+msgid "15947"
+msgstr "Garet, Jenna and I are going to\nsee Kraden. He knows more about\nAlchemy than anyone in Vale."
+
+msgctxt "MsgJournalPlace2"
+msgid "15948"
+msgstr "Sol Sanctum"
+
+msgctxt "MsgJournalGoal2"
+msgid "15949"
+msgstr "Kraden wants to see what's inside\nSol Sanctum. We aren't supposed\nto go in, but we said we'd help."
+
+msgctxt "MsgJournalGoal3"
+msgid "15950"
+msgstr "Saturos and Menardi took the\nStars. They took Jenna and Kraden,\ntoo. Mt. Aleph is erupting, and we\nhave to get home."
+
+msgctxt "MsgJournalPlace4"
+msgid "15951"
+msgstr "Vault"
+
+msgctxt "MsgJournalGoal4"
+msgid "15952"
+msgstr "Saturos and Menardi have Jenna,\nKraden and three of the Stars.\nThey want to light the lighthouses.\nGaret and I are going after them.\nVault is the first town on the way."
+
+msgctxt "MsgJournalGoal5"
+msgid "15953"
+msgstr "Ivan's rod was stolen here. It\nbelongs to Master Hammet, and Ivan\nwon't go home without it."
+
+msgctxt "MsgJournalPlace6"
+msgid "15954"
+msgstr "Goma Cave"
+
+msgctxt "MsgJournalGoal6"
+msgid "15955"
+msgstr "The thieves are locked up and Ivan\nhas his rod back. The road north to\nBilibin goes through Goma Cave."
+
+msgctxt "MsgJournalPlace7"
+msgid "15956"
+msgstr "Kolima"
+
+msgctxt "MsgJournalGoal7"
+msgid "15957"
+msgstr "Everyone in Kolima has turned into\ntrees. Something in the forest did\nit, and nobody else can go in."
+
+msgctxt "MsgJournalPlace9"
+msgid "15958"
+msgstr "Imil"
+
+msgctxt "MsgJournalGoal9"
+msgid "15959"
+msgstr "Tret is himself again, but he's\ndying. The water of Hermes could\nheal him. It comes from Mercury\nLighthouse, up north by Imil."
+
+msgctxt "MsgJournalPlace10"
+msgid "15960"
+msgstr "Mercury Lighthouse"
+
+msgctxt "MsgJournalGoal10"
+msgid "15961"
+msgstr "Mia's family guards the lighthouse.\nSomebody has gone in, and it could\nbe Saturos. We can't let him light\nit."
+
+msgctxt "MsgJournalPlace11"
+msgid "15962"
+msgstr "The road to Kalay"
+
+msgctxt "MsgJournalGoal11"
+msgid "15963"
+msgstr "Mercury Lighthouse is lit, and\nSaturos got away. We're following\nhim east, past Fuchin, Xian and\nAltin, and then across the desert."
+
+msgctxt "MsgJournalPlace12"
+msgid "15964"
+msgstr "Kolima Forest"
+
+msgctxt "MsgJournalGoal12"
+msgid "15965"
+msgstr "Mercury Lighthouse is lit, and\nSaturos got away. The water of\nHermes is running again. Tret needs\nit before we go on."
+
+msgctxt "MsgJournalPlace13"
+msgid "15966"
+msgstr "Kalay Docks"
+
+msgctxt "MsgJournalGoal13"
+msgid "15967"
+msgstr "Saturos went across the Karagol\nSea with Jenna and Kraden. The ship\nto Tolbi leaves from the docks."
+
+msgctxt "MsgJournalPlace14"
+msgid "15968"
+msgstr "The Karagol Sea"
+
+msgctxt "MsgJournalGoal14"
+msgid "15969"
+msgstr "We have our tickets to Tolbi. The\nship will leave when the captain\nsays it can."
+
+msgctxt "MsgJournalPlace15"
+msgid "15970"
+msgstr "Tolbi"
+
+msgctxt "MsgJournalGoal15"
+msgid "15971"
+msgstr "Lord Babi rules Tolbi, and he's\nmissing. His soldiers are looking\nfor him everywhere."
+
+msgctxt "MsgJournalPlace16"
+msgid "15972"
+msgstr "Altmiller Cave"
+
+msgctxt "MsgJournalGoal16"
+msgid "15973"
+msgstr "There's a man in the cave who\ncan't move, and we can't see him.\nHe needs the draught he left\ndeeper inside."
+
+msgctxt "MsgJournalGoal17"
+msgid "15974"
+msgstr "Lord Babi is safe. The Colosso\nfinals are being held in Tolbi."
+
+msgctxt "MsgJournalPlace18"
+msgid "15975"
+msgstr "Babi's Palace"
+
+msgctxt "MsgJournalGoal18"
+msgid "15976"
+msgstr "Colosso is over. Lord Babi wants to\ntalk to us at the palace."
+
+msgctxt "MsgJournalPlace19"
+msgid "15977"
+msgstr "The road to Lalivero"
+
+msgctxt "MsgJournalGoal19"
+msgid "15978"
+msgstr "Babi sent Iodem with us to the\nlighthouse his men are building.\nSheba's on the same road, and so is\nSaturos. It goes south through\nGondowan and Suhalla."
+
+msgctxt "MsgJournalPlace20"
+msgid "15979"
+msgstr "Suhalla Desert"
+
+msgctxt "MsgJournalGoal20"
+msgid "15980"
+msgstr "The soldiers lost Sheba in a\nsandstorm. We have to cross the\ndesert to look for her."
+
+msgctxt "MsgJournalPlace21"
+msgid "15981"
+msgstr "Lalivero"
+
+msgctxt "MsgJournalGoal21"
+msgid "15982"
+msgstr "Somebody beat all the guards at\nSuhalla Gate. It has to be Saturos.\nThey went on toward Lalivero."
+
+msgctxt "MsgJournalPlace22"
+msgid "15983"
+msgstr "Venus Lighthouse"
+
+msgctxt "MsgJournalGoal22"
+msgid "15984"
+msgstr "They have Sheba. They went into the\nruins under Babi Lighthouse to get\nto Venus Lighthouse. We have to\nreach her before they light it."
+
+msgctxt "MsgJournalPlace23"
+msgid "15985"
+msgstr "Nereth or Venus Lighthouse"
+
+msgctxt "MsgJournalGoal23"
+msgid "15986"
+msgstr "There's a way down to Nereth in the\nTunnel Ruins. An hour up here is\ndays down there. Sheba and Venus\nLighthouse are still ahead of us."
+
+msgctxt "MsgJournalPlace24"
+msgid "15987"
+msgstr "Faran's house, Lalivero"
+
+msgctxt "MsgJournalGoal24"
+msgid "15988"
+msgstr "Venus Lighthouse is lit, and Sheba\nis gone. Her father should hear it\nfrom us."
+
+msgctxt "MsgJournalGoal25"
+msgid "15989"
+msgstr "Iodem asked us to meet him outside\nFaran's house."
+
+msgctxt "MsgJournalPlace26"
+msgid "15990"
+msgstr "Lalivero's wharf"
+
+msgctxt "MsgJournalGoal26"
+msgid "15991"
+msgstr "Babi's ship is waiting at the\nwharf. We're going to find Sheba,\nJenna and the others."
+
+msgctxt "MsgJournalPlace27"
+msgid "15992"
+msgstr "Port Veylan"
+
+msgctxt "MsgJournalGoal27"
+msgid "15993"
+msgstr "There's another world down here, and\nno sun. The violet crystal that\nhums in the graves at home comes\nfrom here. We want to know why.\nPort Veylan is the first town."
+
+msgctxt "MsgJournalPlace28"
+msgid "15994"
+msgstr "Caer Vareth"
+
+msgctxt "MsgJournalGoal28"
+msgid "15995"
+msgstr "The king of Varethia is dead, and\nthe court can't agree who rules\nnow. The royal tombs are at Hollow\nCrown."
+
+msgctxt "MsgJournalPlace29"
+msgid "15996"
+msgstr "The Sepulcher of Kings"
+
+msgctxt "MsgJournalGoal29"
+msgid "15997"
+msgstr "There's no king in the second\ncoffin. There's only violet\ncrystal. The oldest kings are in\nthe Sepulcher of Kings."
+
+msgctxt "MsgJournalGoal30"
+msgid "15998"
+msgstr "The first kings guarded a way\nbetween lands, and somebody has\nopened it. The court has to hear\nabout this."
+
+msgctxt "MsgJournalPlace31"
+msgid "15999"
+msgstr "Bleakwatch"
+
+msgctxt "MsgJournalGoal31"
+msgid "16000"
+msgstr "Maelis is gone. Her letter has a\nmark on it, a sun with a line under\nit. The same mark is on salt sacks\nfrom Bleakwatch, across the water."
+
+msgctxt "MsgJournalGoal32"
+msgid "16001"
+msgstr "Wen's brother Cale went away to\nwork, and his letters spell her\nname wrong. We told her we'd find\nout where he is."
+
+msgctxt "MsgJournalPlace33"
+msgid "16002"
+msgstr "The Weighhouse"
+
+msgctxt "MsgJournalGoal33"
+msgid "16003"
+msgstr "Corvus writes all the letters in\nBleakwatch. The people who are sent\naway go to the Weighhouse first."
+
+msgctxt "MsgJournalPlace34"
+msgid "16004"
+msgstr "The Silent Threshold"
+
+msgctxt "MsgJournalGoal34"
+msgid "16005"
+msgstr "Nine people got out of the\nWeighhouse. Cale isn't one of them.\nHe was taken to the Silent\nThreshold in spring. Mirehaven is\nout that way, too."
+
+msgctxt "MsgJournalGoal35"
+msgid "16006"
+msgstr "We stopped Corvus. The town still\ndoesn't know what he did."
+
+msgctxt "MsgJournalPlace36"
+msgid "16007"
+msgstr "Zealandia"
+
+msgctxt "MsgJournalGoal36"
+msgid "16008"
+msgstr "Everyone in Bleakwatch knows now.\nThe Weighhouse book says their salt\nwent to Zealandia. We'll need the\nship."
+
+msgctxt "MsgJournalPlace37"
+msgid "16009"
+msgstr "The Sunken Lockworks"
+
+msgctxt "MsgJournalGoal37"
+msgid "16010"
+msgstr "Talia makes everyone in Deep Berth\npay to keep the harbor dry. We want\nto see where the money goes. The\nlocks are up the river."
+
+msgctxt "MsgJournalGoal38"
+msgid "16011"
+msgstr "Nine people are shut in down there.\nDresk won't open the gates, because\nhe'd lose his drill."
+
+msgctxt "MsgJournalPlace39"
+msgid "16012"
+msgstr "The Rift-Scar Trench"
+
+msgctxt "MsgJournalGoal39"
+msgid "16013"
+msgstr "The drill has stopped and the\nworkers are out. There's a hole by\nDeep Berth where a town used to be.\nWe can climb down there now."
+
+msgctxt "MsgJournalGoal40"
+msgid "16014"
+msgstr "The order for the drill says 214\npeople lived on that hill. Talia's\ncopy says it was empty."
+
+msgctxt "MsgJournalPlace41"
+msgid "16015"
+msgstr "Deep Berth"
+
+msgctxt "MsgJournalGoal41"
+msgid "16016"
+msgstr "Talia signed for an empty hill, and\n214 people lived there. She has to\nsee the real order."
+
+msgctxt "MsgJournalPlace42"
+msgid "16017"
+msgstr "The Last Quays"
+
+msgctxt "MsgJournalGoal42"
+msgid "16018"
+msgstr "Talia told everyone the truth. The\nnext land is the Drowned Reach. We\ncan take the ship to the Last\nQuays."
+
+msgctxt "MsgJournalPlace43"
+msgid "16019"
+msgstr "The Undertow Cisterns"
+
+msgctxt "MsgJournalGoal43"
+msgid "16020"
+msgstr "There isn't room on the hill for\neveryone, so Cassian drew names.\nThe rest live where the water is\nrising. The drains are in the\nmountain behind the town."
+
+msgctxt "MsgJournalPlace44"
+msgid "16021"
+msgstr "The Drowned Reach"
+
+msgctxt "MsgJournalGoal44"
+msgid "16022"
+msgstr "The drains weren't broken. Somebody\nlocked them. The water is gone now,\nand people are going home."
+
+msgctxt "MsgJournalWho0"
+msgid "16023"
+msgstr "Woman, Kalay Docks"
+
+msgctxt "MsgJournalAsk0"
+msgid "16024"
+msgstr "Tell her daughter in Tolbi that\nthe tickets cost too much."
+
+msgctxt "MsgJournalAsk1"
+msgid "16025"
+msgstr "Ask the innkeeper to keep messages\nfor missing travelers."
+
+msgctxt "MsgJournalAsk2"
+msgid "16026"
+msgstr "Ask the bridge keeper about the\nfallen timber."
+
+msgctxt "MsgJournalWho3"
+msgid "16027"
+msgstr "Woodcutter, the north road"
+
+msgctxt "MsgJournalAsk3"
+msgid "16028"
+msgstr "Carry his wood to the refuge."
+
+msgctxt "MsgJournalWho4"
+msgid "16029"
+msgstr "Lunpa"
+
+msgctxt "MsgJournalAsk4"
+msgid "16030"
+msgstr "Find out if the food can go back to\nthe families."
+
+msgctxt "MsgJournalWho5"
+msgid "16031"
+msgstr "Altin"
+
+msgctxt "MsgJournalAsk5"
+msgid "16032"
+msgstr "Take food to the old woman and the\nminers."
+
+msgctxt "MsgJournalWho6"
+msgid "16033"
+msgstr "Mender, Alderwatch"
+
+msgctxt "MsgJournalAsk6"
+msgid "16034"
+msgstr "Take the blanket to the inn."
+
+msgctxt "MsgJournalWho7"
+msgid "16035"
+msgstr "Alderwatch"
+
+msgctxt "MsgJournalAsk7"
+msgid "16036"
+msgstr "Ask the scout, the inn and the gate\nabout the old roads."
+
+msgctxt "MsgJournalWho8"
+msgid "16037"
+msgstr "Tunnel guard, Kalay"
+
+msgctxt "MsgJournalAsk8"
+msgid "16038"
+msgstr "Take his report to the second\npalace guard."
+
+msgctxt "MsgJournalWho9"
+msgid "16039"
+msgstr "Kalay"
+
+msgctxt "MsgJournalAsk9"
+msgid "16040"
+msgstr "Warn the woman who's waiting for\nHammet."
+
+msgctxt "MsgJournalWho10"
+msgid "16041"
+msgstr "Sarah, Tolbi"
+
+msgctxt "MsgJournalAsk10"
+msgid "16042"
+msgstr "Find out if the passenger list is\nreal."
+
+msgctxt "MsgJournalWho11"
+msgid "16043"
+msgstr "A girl, Babi's Palace"
+
+msgctxt "MsgJournalAsk11"
+msgid "16044"
+msgstr "Tell someone who looks for missing\npeople."
+
+msgctxt "MsgJournalWho12"
+msgid "16045"
+msgstr "Soldier, Suhalla Gate"
+
+msgctxt "MsgJournalAsk12"
+msgid "16046"
+msgstr "Bring clean cloth for the wounded."
+
+msgctxt "MsgJournalWho13"
+msgid "16047"
+msgstr "Guard, Suhalla Gate"
+
+msgctxt "MsgJournalAsk13"
+msgid "16048"
+msgstr "Warn the workers by the lighthouse\nabout strangers."
+
+msgctxt "MsgJournalWho14"
+msgid "16049"
+msgstr "Guards, Lalivero"
+
+msgctxt "MsgJournalAsk14"
+msgid "16050"
+msgstr "Find out if the grain order is\nreal."
+
+msgctxt "MsgJournalWho15"
+msgid "16051"
+msgstr "Merchant, Kalay"
+
+msgctxt "MsgJournalAsk15"
+msgid "16052"
+msgstr "Take the lamp oil to the boatmen in\nLalivero."
+
+msgctxt "MsgJournalWho16"
+msgid "16053"
+msgstr "Boatmen, Lalivero"
+
+msgctxt "MsgJournalAsk16"
+msgid "16054"
+msgstr "Take the list of the missing to the\nmerchant in Kalay."
+
+msgctxt "MsgJournalWho17"
+msgid "16055"
+msgstr "Cook, Veilrest"
+
+msgctxt "MsgJournalAsk17"
+msgid "16056"
+msgstr "Fetch water for the kitchen."
+
+msgctxt "MsgJournalWho18"
+msgid "16057"
+msgstr "Register keeper, Port Veylan"
+
+msgctxt "MsgJournalAsk18"
+msgid "16058"
+msgstr "Ask the dockhand when the boat\nsailed."
+
+msgctxt "MsgJournalAsk19"
+msgid "16059"
+msgstr "Tell the families by the pier about\nthe boat."
+
+msgctxt "MsgJournalWho20"
+msgid "16060"
+msgstr "Dockhand, Port Veylan"
+
+msgctxt "MsgJournalAsk20"
+msgid "16061"
+msgstr "Warn Harbour Mercy that the shoals\nhave moved."
+
+msgctxt "MsgJournalWho21"
+msgid "16062"
+msgstr "Woman, Forsaken Parish"
+
+msgctxt "MsgJournalAsk21"
+msgid "16063"
+msgstr "Her sister Dara left last winter\nand never came back."
+
+msgctxt "MsgJournalWho22"
+msgid "16064"
+msgstr "Eldermere"
+
+msgctxt "MsgJournalAsk22"
+msgid "16065"
+msgstr "Ask the miller and the clerk about\nthe second levy."
+
+msgctxt "MsgJournalWho23"
+msgid "16066"
+msgstr "Nell, Caer Vareth"
+
+msgctxt "MsgJournalAsk23"
+msgid "16067"
+msgstr "Look for her father, Orrin. He\nwears a blue hat."
+
+msgctxt "MsgJournalWho24"
+msgid "16068"
+msgstr "Harbour Mercy"
+
+msgctxt "MsgJournalAsk24"
+msgid "16069"
+msgstr "The man from the sea has a mother\nsomewhere."
+
+msgctxt "MsgJournalWho25"
+msgid "16070"
+msgstr "Nan, Mirehaven"
+
+msgctxt "MsgJournalAsk25"
+msgid "16071"
+msgstr "Take her letter to her father in\nBleakwatch."
+
+msgctxt "MsgJournalWho26"
+msgid "16072"
+msgstr "Tilly, Mirehaven"
+
+msgctxt "MsgJournalAsk26"
+msgid "16073"
+msgstr "Find out what happened to the six\npeople in the salt mine."
+
+msgctxt "MsgJournalWho27"
+msgid "16074"
+msgstr "Old man, Shoal-Market"
+
+msgctxt "MsgJournalAsk27"
+msgid "16075"
+msgstr "Take the gate sign home to\nAlderwatch."
+
+msgctxt "MsgJournalWho28"
+msgid "16076"
+msgstr "Berit, Deep Berth"
+
+msgctxt "MsgJournalAsk28"
+msgid "16077"
+msgstr "Take her letter to the river at the\nbottom."
+
+msgctxt "MsgJournalWho29"
+msgid "16078"
+msgstr "High-Roost"
+
+msgctxt "MsgJournalAsk29"
+msgid "16079"
+msgstr "A man sold Aja his hut for grain.\nHe has nowhere to go."

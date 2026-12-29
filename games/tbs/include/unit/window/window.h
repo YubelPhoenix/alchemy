@@ -263,7 +263,7 @@ enum FieldMessageFlag {
 /// (counted from Save your quest even when only Change settings shows).
 enum PauseMenuEntry {
   PAUSE_MENU_SAVE_QUEST = 0,
-  PAUSE_MENU_SLEEP = 1,
+  PAUSE_MENU_JOURNAL = 1, ///< Ashfall: in the place of Sleep
   PAUSE_MENU_CHANGE_SETTINGS = 2,
   // The debug entries.
   PAUSE_MENU_ROUGH_MENU = 3,

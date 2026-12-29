@@ -1243,3 +1243,4 @@ main	rom_tail_02	games/tbs/src/battle/boss_halfway
 main	rom_tail_02	games/tbs/src/battle/battle_retry
 main	rom_tail_02	games/tbs/src/battle/duo
 main	rom_tail_02	games/tbs/src/field/party_talk
+main	rom_tail_02	games/tbs/src/field/journal

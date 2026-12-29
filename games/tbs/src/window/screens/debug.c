@@ -330,10 +330,12 @@ void Djinn_SetFoundFlagAndAdd(s32 member, s32 element, s32 index) {
   Djinn_GiveFar(member, element, index);
 }
 
-/// Handles Save, Sleep and Options from the Pause menu. A cancelled save
+/// Ashfall: field/journal.c.
+void Journal_Run(void);
+
+/// Handles Save, Journal and Options from the Pause menu. A cancelled save
 /// or settings menu reopens the Pause menu; cancelling the Pause menu returns
-/// -1. Sleep shows its message and sets gSleepRequested. Otherwise returns
-/// 0. The field reaches it by far call (overworld/overworld/scene_manager.c).
+/// -1, and so does leaving the journal, which reopens it. Otherwise returns 0. The field reaches it by far call (overworld/overworld/scene_manager.c).
 s32 PauseMenu_Run(void) {
   s32 result;
 
@@ -345,9 +347,9 @@ s32 PauseMenu_Run(void) {
     if (Save_ToChosenFile() == -1) {
       return PauseMenu_Run();
     }
-  } else if (result == PAUSE_MENU_SLEEP) {
-    FieldMessage_Show(MsgSleepMode, FIELD_MESSAGE_ZOOM);
-    gSleepRequested = result;
+  } else if (result == PAUSE_MENU_JOURNAL) {
+    Journal_Run();
+    return PauseMenu_Run();
   } else if (result == PAUSE_MENU_CHANGE_SETTINGS) {
     if (SettingsMenu_Run() == -1) {
       return PauseMenu_Run();
