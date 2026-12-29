@@ -24,7 +24,7 @@
 
 <div align="center"><img src="docs/boss-arena.png" alt="Isaac's party faces Vaelen in The Crucible, watched over by Iris" width="640" /></div>
 
-The Crucible is where you can try out Ashfall's bosses. Walk the hall, talk to whoever you want to fight, and choose your party's level: 30, 36 or 45. There are 31 fights, all watched over by Iris. They're meant to be hard, so bring your Djinn and summons.
+The Crucible is where you can try out Ashfall's bosses. Walk the hall, talk to whoever you want to fight, and choose your party's level: 30, 36 or 45. There are 37 fights, all watched over by Iris. They're meant to be hard, so bring your Djinn and summons.
 
 It's a separate game from the campaign, and it will grow as new characters are added to Ashfall.
 
