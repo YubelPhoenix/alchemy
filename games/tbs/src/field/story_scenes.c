@@ -2002,3 +2002,4 @@ void Office_Ledger(void) { Office_Look(MsgOfficeLedger, FLAG_OFFICE_LEDGER, sOff
 void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOfficeLetter); }
 #include "story_mournhollow.inc"
 #include "story_reach.inc"
+#include "story_hunts.inc"

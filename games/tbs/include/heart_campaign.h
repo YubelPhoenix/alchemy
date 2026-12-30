@@ -194,5 +194,8 @@
 #define FORMATION_GROTTO_LAMPS 479
 /* The steward and two of the soldiers, by the boat at Reedhaven. */
 #define FORMATION_MAELIS_SOLDIERS 480
-#define ENEMY_ROW_LAST ENEMY_ROW_GROTTO_MAW
+/* The hunts (creatures/hunts.py, battle/hunts.c). */
+#define ENEMY_ROW_WHEELBACK 232
+#define FORMATION_WHEELBACK 481
+#define ENEMY_ROW_LAST ENEMY_ROW_WHEELBACK
 #endif

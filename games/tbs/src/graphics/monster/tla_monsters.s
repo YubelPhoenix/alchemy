@@ -203,3 +203,8 @@ Monster_FallsHeronSprites:
 	.global Monster_GrottoMawSprites
 Monster_GrottoMawSprites:
 	.incbin "games/tbs/src/graphics/monster/grotto_maw.frames.lz"
+
+	.balign 4, 0
+	.global Monster_WheelbackSprites
+Monster_WheelbackSprites:
+	.incbin "games/tbs/src/graphics/monster/wheelback.frames.lz"

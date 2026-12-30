@@ -1163,5 +1163,10 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_DEMON_NIGHT, // Pipe Water
     BATTLE_ANIM_WHIRLWIND, // Skim
     BATTLE_ANIM_IMPACT, // Gulp
+    BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Cart Slam
+    BATTLE_ANIM_SMOKE_BOMB, // Spilt Grain
+    BATTLE_ANIM_CUTTING_EDGE, // Claw Snap
+    BATTLE_ANIM_MAD_DASH, // Sidelong
+    BATTLE_ANIM_QUAKE, // Trample
 };
 // clang-format on

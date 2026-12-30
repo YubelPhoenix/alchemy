@@ -1127,6 +1127,7 @@ void BattleMotion_ShowDowned(s32 unitId) {
       records[recordCount] = record;
       entry->colorMode = SPRITE_COLOR_GREY;
       entry->frame = 0xff;
+      record->flags &= ~SPRITE_FLAG_SHADOW; // as in PLAY_FELLED
       recordCount++;
     }
     WaitFrames(4);

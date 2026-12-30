@@ -201,6 +201,7 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell) {
   if (amount <= 0)
     return amount;
   amount = Half_Damage(&gBattleWork->turn, targetId, amount);
+  amount = Hunt_Damage(Unit_GetFar(targetId), targetId, amount, spell);
   /* Hard (the settings menu): foes hit a quarter harder and take a sixth less. */
   if (gBattleWork->isLink == 0 && GameFlag_GetFar(FLAG_ASHFALL_HARD))
     amount = IS_PARTY_UNIT(targetId) ? amount * 5 / 4 : amount * 5 / 6 + 1;
@@ -265,6 +266,7 @@ void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32
   if (damageDealt > 0)
     Added_TakeShare(targetId);
   Half_After(target, plan, targetId, ability->element, damageDealt, spell);
+  Hunt_After(target, plan, targetId, damageDealt, spell);
   if (target->hp <= 0) {
     Added_Clear(targetId);
     return;
@@ -480,5 +482,5 @@ void Added_Show(struct BattleObject *object) {
 s32 Added_Icons(s32 unitId) {
   u8 *added = ADDED(unitId);
 
-  return (unitId > ALLY_MAX && gBattleWork->breakDown[unitId - FIRST_ENEMY_UNIT] != 0 ? SHOWN_DOWN : 0) | (added[WITHER] != 0) | (added[BRITTLE] != 0) << 1 | (added[KINDLED] != 0) << 2 | (added[BOND] != 0) << 3;
+  return Hunt_Icons(Unit_GetFar(unitId)) | (unitId > ALLY_MAX && gBattleWork->breakDown[unitId - FIRST_ENEMY_UNIT] != 0 ? SHOWN_DOWN : 0) | (added[WITHER] != 0) | (added[BRITTLE] != 0) << 1 | (added[KINDLED] != 0) << 2 | (added[BOND] != 0) << 3;
 }

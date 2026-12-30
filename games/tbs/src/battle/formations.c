@@ -2012,6 +2012,7 @@ const struct Formation gFormations[] = {
     [FORMATION_SLUICE_CRAB_SNAILS] = {.memberIds = {ENEMY_ROW_SLUICE_CRAB, ENEMY_ROW_PIPE_SNAIL}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
     [FORMATION_DRAIN_SNAIL_URCHINS] = {.memberIds = {ENEMY_ROW_PIPE_SNAIL, ENEMY_ROW_DRAIN_URCHIN}, .minimumCounts = {1, 2}, .maximumCounts = {1, 3}},
     [FORMATION_SLUICE_CRABS] = {.memberIds = {ENEMY_ROW_SLUICE_CRAB, ENEMY_ROW_PIPE_SNAIL}, .minimumCounts = {2, 1}, .maximumCounts = {2, 1}},
+    [FORMATION_WHEELBACK] = {.memberIds = {ENEMY_ROW_WHEELBACK}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_FALLS_HERONS] = {.memberIds = {ENEMY_ROW_FALLS_HERON}, .minimumCounts = {3}, .maximumCounts = {4}},
     [FORMATION_GROTTO_MAW_HERONS] = {.memberIds = {ENEMY_ROW_GROTTO_MAW, ENEMY_ROW_FALLS_HERON}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
     [FORMATION_GROTTO_MAWS] = {.memberIds = {ENEMY_ROW_GROTTO_MAW}, .minimumCounts = {2}, .maximumCounts = {2}},

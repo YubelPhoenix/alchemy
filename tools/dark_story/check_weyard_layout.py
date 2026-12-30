@@ -29,6 +29,10 @@ def audit(catalogue):
             for page_no, kind in issues(body) + named_dialogue_issues(body):
                 if kind in ("short_continuation", "short_named_continuation"):
                     errors.append(f"{ctx} ({msgid}) page {page_no}: short continuation page; reflow at a sentence or clause boundary")
+        # Nobody's box is more than three lines high (the author, 29 December 2026: "too many words in a textbox that makes it huge").
+        if '{end_wait}' in body:
+            for pn, page in enumerate(body.split('{page_break}'), 1):
+                if page.count(r'\n')>2 and not CONTEXT.search(entry): errors.append(f'{ctx} ({msgid}) page {pn}: {page.count(chr(92)+"n")+1} rows > 3')
         if not CONTEXT.search(entry): continue
         count+=1
         for pn, page in enumerate(body.split('{page_break}'), 1):

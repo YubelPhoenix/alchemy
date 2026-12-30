@@ -5240,6 +5240,50 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 12,
     },
+    // Cart Slam. Wheelback: it swings the whole cart round into somebody.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 14,
+    },
+    // Spilt Grain. Wheelback: a sack bursts over everyone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 7,
+        .power = 6,
+    },
+    // Claw Snap. Wheelback: through whatever they have on.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 13,
+    },
+    // Sidelong. Wheelback without its cart: sideways through three of them.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 3,
+        .power = 8,
+    },
+    // Trample. Wheelback: what it gets ready for at half its HP.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 7,
+        .power = 10,
+    },
 };
 // clang-format on
 

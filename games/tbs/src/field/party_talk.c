@@ -234,13 +234,13 @@ static const struct Talk sTalks[] = {
 };
 #define TALKS ((s32)(sizeof(sTalks) / sizeof(sTalks[0])))
 
-/// What the field keeps between frames, at the end of its work's spare bytes.
+/// What the field keeps between frames.
 struct Waiting {
   struct Window *window;
   u16 calm; ///< frames with nothing going on
   s16 shown; ///< which title the window has, plus one
 };
-#define WAITING ((struct Waiting *)(((u32)gFieldWork->unusedAfterTemplates + 0xa03) & ~3u))
+#define WAITING ((struct Waiting *)gFieldWork->waitingTalk)
 #define CALM_FRAMES 50
 
 static s32 Talk_Waits(const struct Talk *talk) {

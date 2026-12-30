@@ -1090,6 +1090,10 @@ enum {
   SPRITE_NERETH_BRIDGE_GIRL = 0x2ce,
   SPRITE_NERETH_BRIDGE_MAN = 0x2cf,
   SPRITE_NERETH_CASCADE_GROTTO = 0x2d0,
+  /* the hunts: 0x2d3 is Wheelback's battle sheet; the grain cart as it lies on the road; Odda, who pays, and the carter */
+  SPRITE_NERETH_GRAIN_CART = 0x2d4,
+  SPRITE_NERETH_ODDA = 0x2d5,
+  SPRITE_NERETH_CARTER = 0x2d6,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

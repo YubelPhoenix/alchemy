@@ -541,6 +541,7 @@ void BattleMotion_PlayFall(s32 unitId) {
     actorData = animation->entries[0];
     actorData->colorMode = SPRITE_COLOR_GREY;
     actorData->frame = 0xFF;
+    animation->flags &= ~SPRITE_FLAG_SHADOW; // as in PLAY_FELLED
     WaitFrames(4);
     SpriteDissolve_RunFar((u8 *)animation);
     BattleObject_MarkForRelease(unitId);

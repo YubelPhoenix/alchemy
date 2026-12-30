@@ -606,6 +606,30 @@ static void Northroad_VeyraTalk(void) {
     }
     Event_End();
 }
+/* The hunts (story_hunts.inc). */
+static void Northroad_HuntNotice(void) { STORY_CALL(Hunt_Notice, (void))() STORY_CALL_END; }
+static void Northroad_HuntOdda(void) { STORY_CALL(Hunt_Odda, (void))() STORY_CALL_END; }
+static void Northroad_HuntCarter(void) { STORY_CALL(Hunt_Carter, (void))() STORY_CALL_END; }
+static void Northroad_HuntWheelback(void) {
+    s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
+    Event_Start();
+    STORY_CALL(Hunt_CartOnTheRoad, (void))() STORY_CALL_END;
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
+    if (gFieldWork->encounter) {
+        gFieldWork->encounter = FORMATION_WHEELBACK; /* a hunt's own fight: the table only opens the way */
+        gSaveBlock.special = (u16)(s32)&ResourceId_NerethGroundBackdrop;
+        gSaveBlock.battleMusic = MUS_NERETH_BOSS;
+        gSaveBlock.sequenceResult = 0;
+        GameFlag_Set(FLAG_HUNT_WHEELBACK_PENDING);
+        Event_SetAfterBattleDestination((s32)&SceneId_NorthroadEldermere, ELDERMERE_FROM_HUNT);
+        Event_SetDefeatDestination(-1, -1);
+        Battle_SetType(BATTLE_TYPE_SCRIPTED);
+    } else {
+        gSaveBlock.special = oldSpecial;
+        gSaveBlock.battleMusic = oldMusic;
+    }
+    Event_End();
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"
@@ -774,6 +798,7 @@ s32 Northroad_Initialize(void) {
         }
         Northroad_SettleInWall(PIXELS(328), PIXELS(488), FACING_NORTH);
         Northroad_EldermereRestoreConsequence();
+        STORY_CALL(Hunt_EnterEldermere, (void))() STORY_CALL_END;
         Task_AddFrame(Eldermere_UpdateAmbient, TASK_PASS_FRAME);
     }
     if (NORTHROAD_SCENE_IS(NorthroadCaerVareth)) {

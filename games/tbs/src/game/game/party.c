@@ -167,6 +167,11 @@ static const u16 sFallsShare[][4] = {
     {205, 112, 112, 78}, // Grotto Maw
 };
 
+/// The hunts, the same way.
+static const u16 sHuntShare[][4] = {
+    {820, 118, 150, 96}, // Wheelback
+};
+
 /// Jezera's duel at Nythera is open from early on and stays open: "she is too
 /// strong for an early game party" (the author, 29 December 2026). It is
 /// beside Vault, met at level 8 at most and often by Isaac and Garet alone,
@@ -374,6 +379,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sDrainShare[index - ENEMY_ROW_UNDERTOW]);
   if (index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW)
     Nereth_MatchParty(unit, sFallsShare[index - ENEMY_ROW_FALLS_HERON]);
+  if (index >= ENEMY_ROW_WHEELBACK && index <= ENEMY_ROW_LAST)
+    Nereth_MatchParty(unit, sHuntShare[index - ENEMY_ROW_WHEELBACK]);
   if (index == ENEMY_ROW_JEZERA)
     Jezera_MatchParty(unit);
   if (index == ENEMY_ROW_KINGS_SOLDIER)
@@ -415,6 +422,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_KINGS_SOLDIER ? MsgEnemyKingsSoldier
                            : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
                            : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
+                           : index >= ENEMY_ROW_WHEELBACK && index <= ENEMY_ROW_LAST ? MsgEnemyWheelback + index - ENEMY_ROW_WHEELBACK
                            : index >= ENEMY_ROW_UNDERTOW && index <= ENEMY_ROW_PIPE_SNAIL ? MsgEnemyUndertow + index - ENEMY_ROW_UNDERTOW
                            : index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_NEMESIS ? MsgEnemyAchlys + index - ENEMY_ROW_ACHLYS
                            : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF

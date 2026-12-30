@@ -104,7 +104,9 @@ def strip(step=0):
     return np.roll(a, step * 4, 0).astype(np.uint8)
 
 
-def still(step=0): a = levels(art(202, (8, 17, 9, 18)), (42, 84, 97)); return np.roll(a, ((step + 1) // 2 % 4 if step < 5 else (8 - step + 1) // 2), 1).astype(np.uint8)
+def still(step=0):
+    """Standing water, two squares by two: the Lost Age's river (map 202), its ripples rocking a little. One square repeated read as rows of dashes."""
+    a = np.roll(levels(art(202, (26, 22, 28, 24)), (30, 74, 95)), (13, 10), (0, 1)); return np.roll(a, ((step + 1) // 2 % 4 if step < 5 else (8 - step + 1) // 2), 1).astype(np.uint8)
 
 
 def white(a, least=150):
@@ -139,18 +141,13 @@ def noise(seed=3):
     n = gaussian_filter(np.random.RandomState(seed).randn(H * 16, W * 16), 5); return n / n.std()
 
 
-def turn(z, x): return (z * 7 + x * 13 + z * x) % 5 < 2
-
-
 def water(im, t, bare):
     """The lake and the basin: moving squares where it is all water, painted ones along its edge. Returns the picture and the squares that move (of 8 pixels)."""
     from scipy.ndimage import distance_transform_edt, binary_erosion, binary_dilation, binary_opening
     by = binary_dilation(t == WATER, np.ones((3, 3))) & (t == WALL) & ~binary_dilation(t == FLOOR, np.ones((3, 3)))
     w = np.kron(t == WATER, np.ones((16, 16), bool)) | np.kron(by, np.ones((16, 16), bool)) & binary_opening(bare, np.ones((6, 6))); shore = np.kron(t == FLOOR, np.ones((16, 16), bool)); rough = noise()
     d = np.where(w, distance_transform_edt(~shore), -distance_transform_edt(~w)); wet = (w | shore) & (d + rough * 3.2 > .5) & (d > -14); wet &= ~(w & ~bare & (distance_transform_edt(~shore) > 18))
-    flat = STILL[np.tile(still(), (H, W))]
-    for z, x in np.ndindex(H, W):
-        if turn(z, x): flat[z * 16:z * 16 + 16, x * 16:x * 16 + 16] = flat[z * 16:z * 16 + 16, x * 16:x * 16 + 16][:, ::-1]
+    flat = STILL[np.tile(still(), (H // 2 + 1, W // 2 + 1))[:H * 16, :W * 16]]
     out = im.copy(); out[wet, :3] = flat[wet]
     for k in range(1, 7): out[wet & np.roll(~wet & ~shore, k, 0), :3] = STILL[0] * .75 if k > 3 else (72, 64, 152) if k < 2 else STILL[0]        # under the rock
     edge = wet & ~binary_erosion(wet, np.ones((3, 3)), border_value=1); dry = ~wet & (shore | w)
@@ -211,7 +208,7 @@ def falling():
 
 
 def animate(folder):
-    """tiles_d: eight pictures of the falls' tiles and eight of the lake's four, and the script that shows them"""
+    """tiles_d: eight pictures of the falls' tiles and eight of the lake's sixteen, and the script that shows them"""
     a = np.zeros((256, 8, 8), np.uint8); at = 0; rows = []
     for n, (name, to) in enumerate((('fall', 0x600 - len(falling())), ('still', 1))):
         rows.append(f'channel\t0x{n:x}')
@@ -246,9 +243,7 @@ def write():
     for z, x in water_: im[z * 8:z * 8 + 8, x * 8:x * 8 + 8] = 0
     c.tiles = D.tiles(im, np.zeros_like(im), rows=11); s = cut(still() + 1, 1)
     for z, x in water_:
-        i = z % 2 * 2 + (x % 2 ^ int(turn(z // 2, x // 2))); q = s[i]
-        if turn(z // 2, x // 2): q = (np.ascontiguousarray(np.frombuffer(q[0], np.uint8).reshape(8, 8)[:, ::-1]).tobytes(), q[1])
-        c.tiles[0][z, x] = q
+        c.tiles[0][z, x] = s[z % 4 * 4 + x % 4]
     a = overlay(); q = np.zeros((H * 16, W * 16), np.uint8)
     for i, v in enumerate(SHADES): q[(a[..., :3] == v).all(-1) & (a[..., 3] > 0)] = i + 1
     for i, tile in enumerate(cut(q, 0)):

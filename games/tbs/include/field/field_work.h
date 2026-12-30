@@ -137,9 +137,12 @@ struct FieldWork {
   s8 psynergyActing; ///< set while Psynergy takes effect
   s8 castStarted;    ///< set once a cast has been announced
   s16 queuedSound;   ///< a sound Scene_PlayQueuedMusic plays; -1 for none
+  /// The party talk that waits (party_talk.c). Its own words: the bytes that no
+  /// code names are written over while Frost takes effect.
+  u32 waitingTalk[2];
 };
 
-STATIC_ASSERT(sizeof(struct FieldWork) == 0xccc);
+STATIC_ASSERT(sizeof(struct FieldWork) == 0xcd4);
 STATIC_ASSERT(offsetof(struct FieldWork, tables) == 0);
 STATIC_ASSERT(offsetof(struct FieldWork, triggers) == 0x10);
 STATIC_ASSERT(offsetof(struct FieldWork, actors) == 0x14);

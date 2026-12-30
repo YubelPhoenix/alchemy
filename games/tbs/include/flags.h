@@ -4152,3 +4152,10 @@
 #define FLAG_HAVEN_STEWARD_PENDING 0xd37
 #define FLAG_HAVEN_STEWARD_GONE 0xd38
 #define FLAG_TALK_SHOE 0xd39
+/// The hunts: Odda has said what she does. Then for Wheelback: the notice has been read; the carter has said what it has on; the fight is on; it is dead; Odda has paid.
+#define FLAG_HUNT_ODDA_MET 0xd3a
+#define FLAG_HUNT_WHEELBACK_TAKEN 0xd3b
+#define FLAG_HUNT_WHEELBACK_CARTER 0xd3c
+#define FLAG_HUNT_WHEELBACK_PENDING 0xd3d
+#define FLAG_HUNT_WHEELBACK_WON 0xd3e
+#define FLAG_HUNT_WHEELBACK_PAID 0xd3f

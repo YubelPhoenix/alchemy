@@ -33,6 +33,13 @@ void Orrin_Speaks(void);
 void Orrin_Talk(void);
 enum { ACTOR_CAER_SELLER = 19, ACTOR_CAER_NELL, ACTOR_CAER_VEYRA, ACTOR_CAER_GUARD, ACTOR_CAER_CART, CAER_FROM_VEYRA = 11 };
 void Veyra_Enter(void);
+/* The hunts: the notice, Odda and the carter in Caer Vareth, and the cart by the road at Eldermere (story_hunts.inc). */
+enum { ACTOR_CAER_NOTICE = ACTOR_CAER_CART + 1, ACTOR_CAER_ODDA, ACTOR_CAER_CARTER, ACTOR_ELDERMERE_CART = 14, ELDERMERE_FROM_HUNT = 8, HUNT_CART_X = 212, HUNT_CART_Z = 504 };
+void Hunt_Notice(void);
+void Hunt_Odda(void);
+void Hunt_Carter(void);
+void Hunt_CartOnTheRoad(void);
+void Hunt_EnterEldermere(void);
 /* Leaves FLAG_VEYRA_PENDING set when her fight comes next; the room asks for it. */
 void Veyra_Talk(void);
 /* The steward's office behind the hearing house. */

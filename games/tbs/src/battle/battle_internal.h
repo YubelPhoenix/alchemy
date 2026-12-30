@@ -260,6 +260,12 @@ s32 Half_Release(struct Unit *unit, s32 unitId);
 s32 Half_Damage(struct BattleTurn *plan, s32 targetId, s32 amount);
 void Half_Stop(s32 unitId);
 void Half_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 element, s32 damageDealt, s32 spell);
+/* The hunts (hunts.c). */
+s32 Hunt_ChooseSlot(struct Unit *unit);
+s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell);
+void Hunt_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt, s32 spell);
+s32 Hunt_Icons(struct Unit *unit);
+#define SHOWN_BARE 0x40 ///< in addedIcons: Wheelback's cart is gone
 s32 Added_LosesTurn(s32 unitId);
 void Added_BossHeld(s32 unitId);
 s32 Added_ShownFrozen(struct BattleObject *object);

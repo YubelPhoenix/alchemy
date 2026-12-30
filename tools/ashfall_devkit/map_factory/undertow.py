@@ -12,7 +12,7 @@ from tla_pieces import Canvas, pack
 
 W, H = 64, 64
 D.W, D.H = W, H; D.GLOW = np.zeros((H * 16, W * 16), bool)
-SHADES = np.array([(64, 40, 112), (80, 56, 128), (96, 72, 152), (136, 112, 192)], np.uint8)     # a current
+SHADES = np.array([(56, 40, 104), (72, 48, 128), (88, 72, 152), (112, 88, 176)], np.uint8)     # a current
 STILL = np.array([(24, 16, 56), (32, 24, 72), (48, 32, 88), (64, 48, 112)], np.uint8)            # deep and still
 DARK, LIP = (24, 16, 40, 255), (176, 176, 184, 255)
 STEPS = 8
@@ -36,16 +36,28 @@ def shaded(a, q, colours):
     a = a[..., :3].astype(float) @ (.3, .59, .11); return colours[np.digitize(a, np.percentile(a, q))]
 
 
+# Two squares by two of the river above the great falls (202): water as the Lost Age draws it from above, never the falls' own streaks (the author, 29 December
+# 2026: "the water isnt looking like water. It looks like lines"). Two moving tiles may not be alike.
+RIVER = {S: (0, 0), E: (3, 5), None: (13, 10)}                      # one drawing, begun elsewhere each time
+
+
+def river(way, colours, cut):
+    return np.roll(shaded(art(202, (26, 22, 28, 24)), cut, colours), RIVER[way], (0, 1))
+
+
 def current(way, step=0):
-    """One square of moving water: the falls' own streaks, laid along the way it runs."""
-    a = np.roll(shaded(art(202, (3, 20, 4, 21)), (34, 72, 94), SHADES), step * 2, 0)
-    a = {S: a, N: a[::-1], E: a.transpose(1, 0, 2), West: a.transpose(1, 0, 2)[:, ::-1]}[way]
-    return np.dstack([a, np.full((16, 16), 255, np.uint8)])
+    """Two squares by two of moving water. The ripples lie flat whichever way it runs; the whole of it slides four pixels a picture."""
+    a = river(S if way in (N, S) else E, SHADES, (28, 74, 95)); a = np.roll(a, step * 4, 0 if way in (N, S) else 1)
+    a = a[::-1] if way == N else a[:, ::-1] if way == West else a
+    return np.dstack([a, np.full((32, 32), 255, np.uint8)])
 
 
 def still(step=0):
-    a = shaded(art(144, (31, 6, 32, 7)), (35, 75, 95), STILL); a = np.roll(a, ((step + 1) // 2 % 4 if step < 5 else (8 - step + 1) // 2), 1)
-    return np.dstack([a, np.full((16, 16), 255, np.uint8)])
+    a = np.roll(river(None, STILL, (30, 74, 95)), ((step + 1) // 2 % 4 if step < 5 else (8 - step + 1) // 2), 1)
+    return np.dstack([a, np.full((32, 32), 255, np.uint8)])
+
+
+def square(a, x, z): return a[z % 2 * 16:z % 2 * 16 + 16, x % 2 * 16:x % 2 * 16 + 16]
 
 
 def block():
@@ -69,8 +81,8 @@ def compose(turned=(0, 0)):
     put = lambda a, x, z: over(im, a, x * 16, z * 16); solid = g > 0; s = lambda x, z: 0 <= x < W and 0 <= z < H and solid[z, x]
     for z, x in np.argwhere(solid):
         if g[z, x] == FLOOR and (x, z) not in P.STONES: put(cell(4 + x % 4, 30 + z % 2), x, z)
-        elif (x, z) in way: d, k = way[x, z]; put(current((-d[0], -d[1]) if k is not None and turned[k] else d), x, z)
-        else: put(still(), x, z)
+        elif (x, z) in way: d, k = way[x, z]; put(square(current((-d[0], -d[1]) if k is not None and turned[k] else d), x, z), x, z)
+        else: put(square(still(), x, z), x, z)
         if g[z, x] == POST: put(block(), x, z)
     for x, z in P.STONES: put(cell(4 + x % 4, 30), x, z)
     for z, x in np.argwhere(g == FLOOR):                               # the stone's edge over the water: a pale lip, and its shadow
@@ -125,22 +137,22 @@ class Flow:
 
 
 def coded(a, row):
-    """a square of water as four tiles in its own four colours"""
-    q = np.zeros((16, 16), np.uint8)
+    """water as tiles in its own four colours"""
+    q = np.zeros(a.shape[:2], np.uint8)
     for i, c in enumerate((SHADES, STILL)[row]): q[(a[..., :3] == c).all(-1)] = i + 1
-    return [(np.ascontiguousarray(q[z:z + 8, x:x + 8]).tobytes(), ('flow', row)) for z in (0, 8) for x in (0, 8)]
+    return [(np.ascontiguousarray(q[z:z + 8, x:x + 8]).tobytes(), ('flow', row)) for z in range(0, len(q), 8) for x in range(0, len(q), 8)]
 
 
 def moving(step): return coded(current(S, step), 0) + coded(current(E, step), 0) + coded(still(step), 1)
 
 
 def animate(folder, count):
-    """The water's eight pictures in tiles_d, twelve tiles each, and the script that shows them. The other ways are the same tiles turned over."""
+    """The water's eight pictures in tiles_d, forty-eight tiles each, and the script that shows them. The other ways are the same tiles turned over."""
     a = np.zeros((128, 256), np.uint8); rows = ['channel\t0x0']
     for k in range(STEPS):
-        at = k // 2 * 32 + k % 2 * 16
+        at = k * count
         for i, (t, _) in enumerate(moving(k)): j = at + i; a[j // 32 * 8:j // 32 * 8 + 8, j % 32 * 8:j % 32 * 8 + 8] = np.frombuffer(t, np.uint8).reshape(8, 8)
-        rows.append(f'frame\t0x{0x600 + at:x}\t{count}\t0x1\t4')
+        rows.append(f'frame\t0x{0x600 + at:x}\t{count}\t0x1\t6')
     im = Image.open(folder / 'tiles_d.png'); assert im.size == (256, 128); out = Image.fromarray(a, 'P'); out.putpalette(im.getpalette()); out.save(folder / 'tiles_d.png')
     old = (folder.parent / 'fab_last_quays/tileset_anims.tsv').read_text().split('\n'); head = old[:old.index(next(r for r in old if r.startswith('channel')))]
     (folder / 'tileset_anims.tsv').write_text('\n'.join(head + rows + ['jump\t0', 'end']) + '\n')
@@ -151,18 +163,19 @@ def write():
     from tla_import import ROOT, MAPS
     im, g, way = compose(); ev = layers(g, way); X, Z = SPARE
     ev[P.START[1] - 1, P.START[0]] = 1
-    for i in range(8): im[(Z + 1 + i // 4) * 16:(Z + 2 + i // 4) * 16, (X + i % 4) * 16:(X + i % 4 + 1) * 16] = wet(i % 4, i // 4)
-    ev[:, P.W:] = 255; ev[Z + 1:Z + 3, X:X + 4] = 0; ev[Z, X:X + 4] = 0
-    im[(im[..., :3] == 0).all(-1)] = 0; water = {(int(x), int(z)): (current(way[x, z][0]), 0) if (x, z) in way else (still(), 1) for z, x in np.argwhere(g == DEEP)}
-    water.update({(X + i, Z): (current(d), 0) for i, d in enumerate(WAYS)}); water[X + 4, Z] = (still(), 1)
+    for i in range(8): im[(Z + 2 + i // 4) * 16:(Z + 3 + i // 4) * 16, (X + i % 4) * 16:(X + i % 4 + 1) * 16] = wet(i % 4, i // 4)
+    ev[:, P.W:] = 255; ev[Z + 2:Z + 4, X:X + 4] = 0; ev[Z:Z + 2, X:X + 8] = 0                 # the four ways, two squares by two; then still water, which nobody stands on
+    im[(im[..., :3] == 0).all(-1)] = 0; water = {(int(x), int(z)): (square(current(way[x, z][0]), x, z), 0) if (x, z) in way else (square(still(), x, z), 1) for z, x in np.argwhere(g == DEEP)}
+    for j in (0, 1):
+        for i in range(10): water[X + i, Z + j] = (square(current(WAYS[i // 2]), i, j), 0) if i < 8 else (square(still(), i, j), 1)
     for x, z in water: im[z * 16:z * 16 + 16, x * 16:x * 16 + 16] = 0
     c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(im, np.zeros_like(im), rows=11)
     for (x, z), (a, row) in water.items():
         for i, t in enumerate(coded(a, row)): c.tiles[0][z * 2 + i // 2, x * 2 + i % 2] = t
     for z, x in np.argwhere((ev >= 40) & (ev < 100)): c.shape[z][x] = (0, 16, 0, 0)
-    first = moving(0); assert len({min(np.frombuffer(t, np.uint8).reshape(8, 8)[::a, ::b].tobytes() for a in (1, -1) for b in (1, -1)) for t, _ in first}) == 12, 'two moving tiles alike'
+    first = moving(0); assert len({min(np.frombuffer(t, np.uint8).reshape(8, 8)[::a, ::b].tobytes() for a in (1, -1) for b in (1, -1)) for t, _ in first}) == 48, 'two moving tiles alike'
     print(pack(c, 'fab_undertow', 'Field_FabUndertow', 'Our own drains, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/undertow.py', (D.Mixed, Flow, D.source(91)), anims='games/tbs/src/map/fab_undertow/tileset_anims.script.lz', split=True, first=first))
-    f = MAPS / 'fab_undertow'; animate(f, 12); m = f / 'map.s'
+    f = MAPS / 'fab_undertow'; animate(f, 48); m = f / 'map.s'
     m.write_text(m.read_text().replace('\ttreasure_spots_end', ''.join(f'\ttreasure_spot {x}, {z}, {100 + n}\n' for n, (x, z) in enumerate(P.CHESTS)) + '\ttreasure_spots_end', 1))
     d = {West: 'FACING_WEST', E: 'FACING_EAST', N: 'FACING_NORTH', S: 'FACING_SOUTH'}; t = '/* Written by tools/ashfall_devkit/map_factory/undertow.py from undertow_plan.py. */\n'
     t += 'static const struct UnderStream sUnderStreams[] = {' + ', '.join('{%d, %d, %d, %d, %d, %d}' % (*r[:4], WAYS.index(r[4]), -1 if r[5] is None else r[5]) for r in P.STREAMS) + '};\n'

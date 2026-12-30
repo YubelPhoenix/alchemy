@@ -4489,6 +4489,23 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 300,
         .experience = 480,
     },
+    // Row 232: Wheelback, the first hunt. A crab in a grain cart: weapons break the cart, and then it is soft and quick (battle/hunts.c).
+    {
+        .name = "              ",
+        .level = 30,
+        .hp = 3400, .pp = 999,
+        .atk = 270,
+        .def = 120,
+        .agi = 90,
+        .luck = 30,
+        .turns = 1,
+        .elementPreset = 31,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .abilities = {ABILITY_CART_SLAM, ABILITY_SPILT_GRAIN, ABILITY_CLAW_SNAP, ABILITY_ATTACK, ABILITY_CLAW_SNAP, ABILITY_SIDELONG, ABILITY_ATTACK, ABILITY_SIDELONG},
+        .weakEffects = {ABILITY_EFFECT_AGILITY_DOWN, ABILITY_EFFECT_ATTACK_DOWN},
+        .coins = 600,
+        .experience = 5200,
+    },
     {
         .name = "\xff",
     },

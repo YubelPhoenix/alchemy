@@ -1447,5 +1447,12 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 240: Wheelback (creatures/hunts.py); frames 12 to 23 are without the cart.
+    {
+        .animation = 723,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

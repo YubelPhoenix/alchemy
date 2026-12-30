@@ -959,7 +959,7 @@ msgstr "Robe: Resists Water; boosts HP recovery"
 
 msgctxt "message"
 msgid "00231"
-msgstr "?"
+msgstr "Made from a giant crab's shell"
 
 msgctxt "message"
 msgid "00232"
@@ -2036,7 +2036,7 @@ msgstr "{article_class:3}Oracle's Robe"
 
 msgctxt "message"
 msgid "00500"
-msgstr "?"
+msgstr "{article_class:2}Crabshell Shield"
 
 msgctxt "message"
 msgid "00501"
@@ -77624,13 +77624,7 @@ msgstr ""
 
 msgctxt "MsgAqTablet"
 msgid "15173"
-msgstr "Water to Altin is shut\n"
-"off in the cistern, past\n"
-"the stone door in the\n"
-"north east.{page_break}"
-"One wheel turns the west\n"
-"fall. Two wheels turn\n"
-"the east fall.{end_wait}"
+msgstr "Water to Altin is shut off\nin the cistern.{page_break}It is past the stone door\nin the north east.{page_break}One wheel turns the west\nfall. Two wheels turn\nthe east fall.{end_wait}"
 
 msgctxt "MsgAqWheelStuck"
 msgid "15174"
@@ -80613,11 +80607,7 @@ msgstr ""
 
 msgctxt "MsgInfirmKegareSword"
 msgid "15744"
-msgstr ""
-"A woman with a sword.\n"
-"She took the fire from it.\n"
-"She said other people\n"
-"needed it more.{end_wait}"
+msgstr "A woman with a sword.\nShe took the fire from it.{page_break}She said other people\nneeded it more.{end_wait}"
 
 msgctxt "MsgInfirmMiaSorry"
 msgid "15745"
@@ -80748,11 +80738,7 @@ msgstr ""
 
 msgctxt "MsgLinnaEmpty"
 msgid "15767"
-msgstr ""
-"They told me it was\n"
-"empty. But at night I hear\n"
-"someone singing. I sing\n"
-"back.{end_wait}"
+msgstr "They told me it was empty.{page_break}But at night I hear\nsomeone singing.\nI sing back.{end_wait}"
 
 msgctxt "MsgLinnaName"
 msgid "15768"
@@ -80822,11 +80808,7 @@ msgstr "I can't. Linna's gone.{end_wait}"
 
 msgctxt "MsgLinnaBoy"
 msgid "15783"
-msgstr ""
-"Where's the lady at the\n"
-"drain? We sing at night.\n"
-"She said she'd teach me\n"
-"the rest of the song.{end_wait}"
+msgstr "Where's the lady at the\ndrain? We sing at night.{page_break}She said she'd teach me\nthe rest of the song.{end_wait}"
 
 msgctxt "MsgMelinoeDown"
 msgid "15784"
@@ -81021,19 +81003,11 @@ msgstr ""
 
 msgctxt "MsgRoostManWait"
 msgid "15822"
-msgstr ""
-"I gave my girl the first\n"
-"bowl. She asked where\n"
-"we're going. I didn't\n"
-"know what to say.{end_wait}"
+msgstr "I gave my girl the first\nbowl.{page_break}She asked where we're\ngoing. I didn't know what\nto say.{end_wait}"
 
 msgctxt "MsgRoostManWoman"
 msgid "15823"
-msgstr ""
-"A woman came up here last\n"
-"month. She said she'd take\n"
-"us somewhere warm. She\n"
-"didn't want any money.{end_wait}"
+msgstr "A woman came up here last\nmonth.{page_break}She said she'd take us\nsomewhere warm. She didn't\nwant any money.{end_wait}"
 
 msgctxt "MsgRoostManBrother"
 msgid "15824"
@@ -81090,11 +81064,7 @@ msgstr ""
 
 msgctxt "MsgRoostBirds"
 msgid "15833"
-msgstr ""
-"There used to be hundreds\n"
-"of birds up here. They\n"
-"left before the water\n"
-"came.{end_wait}"
+msgstr "There used to be hundreds\nof birds up here.{page_break}They left before the water\ncame.{end_wait}"
 
 msgctxt "MsgRoostBirdsDry"
 msgid "15834"
@@ -81118,11 +81088,7 @@ msgstr ""
 
 msgctxt "MsgRoostWatcher"
 msgid "15837"
-msgstr ""
-"I count the roofs down\n"
-"there for her. When one\n"
-"goes under, she puts the\n"
-"price up.{end_wait}"
+msgstr "I count the roofs down\nthere for her.{page_break}When one goes under, she\nputs the price up.{end_wait}"
 
 msgctxt "MsgRoostWatcherDry"
 msgid "15838"
@@ -82411,7 +82377,7 @@ msgstr "I bet she was.{end_wait}"
 
 msgctxt "MsgHavenBramNails"
 msgid "16156"
-msgstr "I'm out of nails. There's\na box in the storehouse in\nthe Lower Quays, but it's\nunder water.{end_wait}"
+msgstr "I'm out of nails.{page_break}There's a box in the Lower\nQuays' storehouse, but\nit's under water.{end_wait}"
 
 msgctxt "MsgHavenBramNailsDry"
 msgid "16157"
@@ -82780,3 +82746,151 @@ msgstr "He's gone, {actor_name:1}.{end_wait}"
 msgctxt "MsgTalkShoe8"
 msgid "16248"
 msgstr "I know.{end_wait}"
+
+msgctxt "MsgAbilityCartSlam"
+msgid "16249"
+msgstr "Cart Slam"
+
+msgctxt "MsgAbilitySpiltGrain"
+msgid "16250"
+msgstr "Spilt Grain"
+
+msgctxt "MsgAbilityClawSnap"
+msgid "16251"
+msgstr "Claw Snap"
+
+msgctxt "MsgAbilitySidelong"
+msgid "16252"
+msgstr "Sidelong"
+
+msgctxt "MsgAbilityTrample"
+msgid "16253"
+msgstr "Trample"
+
+msgctxt "MsgEnemyWheelback"
+msgid "16254"
+msgstr "Wheelback"
+
+msgctxt "MsgHalfWheelback"
+msgid "16255"
+msgstr "{argument_actor_name:1} pulls its legs in and rocks back."
+
+msgctxt "MsgHuntCartSplits"
+msgid "16256"
+msgstr "The cart is splitting!"
+
+msgctxt "MsgHuntCartBreaks"
+msgid "16257"
+msgstr "The cart falls to pieces!"
+
+msgctxt "MsgHuntNotice"
+msgid "16258"
+msgstr "WHEELBACK{page_break}It took a grain cart off\nthe Eldermere road.{page_break}3000 coins. Ask the carter.\nOdda.{end_wait}"
+
+msgctxt "MsgHuntNoticeDone"
+msgid "16259"
+msgstr "WHEELBACK{page_break}Somebody has drawn a line\nthrough it.{end_wait}"
+
+msgctxt "MsgHuntOddaFight"
+msgid "16260"
+msgstr "Can you fight?{end_wait}"
+
+msgctxt "MsgHuntIsaacYes"
+msgid "16261"
+msgstr "Yes.{end_wait}"
+
+msgctxt "MsgHuntOddaPay"
+msgid "16262"
+msgstr "I put up the board. I pay\nfor whatever's on it.{end_wait}"
+
+msgctxt "MsgHuntGaretWhy"
+msgid "16263"
+msgstr "Why you?{end_wait}"
+
+msgctxt "MsgHuntOddaHusband"
+msgid "16264"
+msgstr "My husband did this work.\nHe didn't come home from\nthe last one.{end_wait}"
+
+msgctxt "MsgHuntGaretSorry"
+msgid "16265"
+msgstr "I'm sorry.{end_wait}"
+
+msgctxt "MsgHuntOddaBoard"
+msgid "16266"
+msgstr "Read the board. Say no if\nit's too much for you.{end_wait}"
+
+msgctxt "MsgHuntOddaCarter"
+msgid "16267"
+msgstr "Talk to the carter first.\nHe's seen it.{end_wait}"
+
+msgctxt "MsgHuntOddaDead"
+msgid "16268"
+msgstr "Is it dead?{end_wait}"
+
+msgctxt "MsgHuntGaretDead"
+msgid "16269"
+msgstr "Yeah.{end_wait}"
+
+msgctxt "MsgHuntOddaAll"
+msgid "16270"
+msgstr "All four of you came back?{end_wait}"
+
+msgctxt "MsgHuntMiaAll"
+msgid "16271"
+msgstr "All four.{end_wait}"
+
+msgctxt "MsgHuntOddaGood"
+msgid "16272"
+msgstr "Good. Good. Here's your\nmoney.{end_wait}"
+
+msgctxt "MsgHuntOddaShield"
+msgid "16273"
+msgstr "And this. My husband made\nit from the shell of\nanother one.{end_wait}"
+
+msgctxt "MsgHuntOddaAfter"
+msgid "16274"
+msgstr "I count everyone who comes\nback now.{end_wait}"
+
+msgctxt "MsgHuntCarterCart"
+msgid "16275"
+msgstr "It's wearing my cart.{end_wait}"
+
+msgctxt "MsgHuntGaretWearing"
+msgid "16276"
+msgstr "Wearing it?{end_wait}"
+
+msgctxt "MsgHuntCarterBack"
+msgid "16277"
+msgstr "I'd like it back, if\nthere's any left.{end_wait}"
+
+msgctxt "MsgHuntCarterWhere"
+msgid "16278"
+msgstr "It was lying by the road\nat Eldermere. It looked\nlike I'd tipped it over.{end_wait}"
+
+msgctxt "MsgHuntCarterAfter"
+msgid "16279"
+msgstr "You brought me a wheel!\nI only need three more.{end_wait}"
+
+msgctxt "MsgHuntIvanCart"
+msgid "16280"
+msgstr "That's the carter's cart.{end_wait}"
+
+msgctxt "MsgHuntGaretMoved"
+msgid "16281"
+msgstr "It moved!{end_wait}"
+
+msgctxt "MsgHuntGaretCart"
+msgid "16282"
+msgstr "So much for the cart.{end_wait}"
+
+msgctxt "MsgHuntMiaWheel"
+msgid "16283"
+msgstr "There's one good wheel.\nWe'll take him that.{end_wait}"
+
+msgctxt "MsgJournalWhoOdda"
+msgid "16284"
+msgstr "Odda, Caer Vareth"
+
+msgctxt "MsgJournalAskWheelback"
+msgid "16285"
+msgstr "Kill Wheelback. It wears a grain\ncart, by the road at Eldermere."

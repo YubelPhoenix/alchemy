@@ -53,12 +53,24 @@ def cart(cx, top, back, tilt=0):
 def bbox(m): ys, xs = np.nonzero(m); return xs.min(), xs.max(), ys.min(), ys.max()
 
 
-def wheelback(k, a):
+def soft(k, a, b):
+    """What the cart hid: a pale soft back in rings, a splinter or two still in it."""
+    o = b.copy(); m = a > 0; H = np.array([VV.PH[i] if i < 224 else (0, 0, 0) for i in range(256)])[a]; x0, x1, y0, y1 = bbox(m)
+    red = (((H[..., 0] > 225) | (H[..., 0] < 12)) & (H[..., 1] > 90)) | ((H[..., 0] > 100) & (H[..., 0] < 190) & (H[..., 1] > 90))
+    w, h = x1 - x0, y1 - y0; cx = x0 + w * (.42 if k % 2 == 0 else .55); r = ((X - cx) / (w * .39)) ** 2 + ((Y - y0 - h * .3) / (h * .4)) ** 2
+    for y, x in zip(*np.nonzero(m & ~red & (r < 1.12))):
+        c = VV.pal[a[y, x]] if a[y, x] < 224 else (0, 0, 0); l = .3 * c[0] + .59 * c[1] + .11 * c[2]; o[y, x] = rc('flesh', 30 if r[y, x] > 1 else l * (1.3 - .45 * r[y, x]) + 14)
+    return o
+
+
+def wheelback(k, a, bare=False):
     def f(x, y, h, s, v, l):
         if (h > 225 or h < 12) and s > 90: return 'shellred', l * 1.15
         if 100 < h < 190 and s > 90: return 'straw', 230                                # its eyes
         return 'shellred', l * .8
-    b = recol(a, f); x0, x1, y0, y1 = bbox(a); cx, back = (x0 + x1) / 2, k % 2
+    b = recol(a, f)
+    if bare: return soft(k, a, b)
+    x0, x1, y0, y1 = bbox(a); cx, back = (x0 + x1) / 2, k % 2
     top = {0: 24, 1: 24, 2: 25, 3: 25, 4: 25, 5: 25, 6: 27, 7: 27, 8: 26, 9: 26, 10: 21, 11: 21}[k]
     c = cart(cx + (3 if back else -3), top - (2 if k in (10, 11) else 4), back, 3 if k in (8, 9) else -2 if k in (6, 7) else 0)
     return np.where(c > 0, c, b)
@@ -161,11 +173,23 @@ def baker(k, a):
 
 
 HUNTS = (('crawler', wheelback, 'wheelback'), ('bear', digger, 'digger'), ('winged_dragon', false_lamp, 'false_lamp'), ('vulture', thatch, 'old_thatch'), ('serpent', baker, 'baker'))
+IN_GAME = ('wheelback',)
+
+
+def road_cart():
+    """The cart as it lies upside down by the Eldermere road: 32 pixels, for the field."""
+    c = cart(31, 24, False); o = np.zeros((32, 32), 'uint8')
+    for y in range(32):
+        for x in range(32): o[y, x] = c[min(63, 10 + int(y * 1.55)), min(63, 6 + int(x * 1.6))]
+    return o
+
+
 if __name__ == '__main__':
     o = Image.new('RGB', (12 * 130, len(HUNTS) * 130), (70, 62, 96))
     for r, (n, f, out) in enumerate(HUNTS):
         w, F = frames(n); G = [f(k, a) for k, a in enumerate(F)]
+        if out == 'wheelback': G = G[:12] + [f(k, a, True) for k, a in enumerate(F[:12])]
         for k, a in enumerate(G[:12]): o.paste(Image.fromarray(np.array([VV.pal[i] if i < 224 else (0, 0, 0) for i in range(256)], np.uint8)[a]).resize((128, 128), 0), (k * 130, r * 130), Image.fromarray(((a > 0) * 255).astype('uint8')).resize((128, 128), 0))
-        if sys.argv[1:] == ['write']:
+        if sys.argv[1:] == ['write'] and out in IN_GAME:
             im = Image.fromarray(np.vstack(G), 'P'); im.putpalette(Image.open(M + n + '.png').getpalette()); im.save(f'games/tbs/src/graphics/monster/{out}.png')
     o.save('/tmp/play/hunts.png')

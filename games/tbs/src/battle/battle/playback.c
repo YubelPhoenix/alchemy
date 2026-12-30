@@ -419,8 +419,10 @@ void BattlePlayback_Run(void) {
         slot = BattleObject_Get(events->unitId);
         slot->fading = 1;
         for (count = 0; (record = GetMotionRecord(slot->actor, count)) != 0;
-             count++)
+             count++) {
           records[count] = record;
+          record->flags &= ~SPRITE_FLAG_SHADOW; // one cast on the ground is no part of the picture that dissolves
+        }
         base = events->timer * 4;
         step = base - 20;
         if (step > 127) {

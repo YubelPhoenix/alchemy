@@ -619,7 +619,8 @@ s32 Message_Decode(s32 script, s32 clear) {
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
                      argument <= ABILITY_LAST)
-              Message_DecodeRaw(argument >= ABILITY_HERON_SKIM ? MsgAbilityHeronSkim + (argument - ABILITY_HERON_SKIM) :
+              Message_DecodeRaw(argument >= ABILITY_CART_SLAM ? MsgAbilityCartSlam + (argument - ABILITY_CART_SLAM) :
+                                argument >= ABILITY_HERON_SKIM ? MsgAbilityHeronSkim + (argument - ABILITY_HERON_SKIM) :
                                 MsgUnderThreeJaws +
                                     (argument - ABILITY_UNDERTOW_THREE_JAWS),
                                 name, MESSAGE_NAME_HALFWORDS);
@@ -1157,7 +1158,8 @@ s32 Message_Decode(s32 script, s32 clear) {
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
                      argument <= ABILITY_LAST)
-              Message_DecodeRaw(argument >= ABILITY_HERON_SKIM ? MsgAbilityHeronSkim + (argument - ABILITY_HERON_SKIM) :
+              Message_DecodeRaw(argument >= ABILITY_CART_SLAM ? MsgAbilityCartSlam + (argument - ABILITY_CART_SLAM) :
+                                argument >= ABILITY_HERON_SKIM ? MsgAbilityHeronSkim + (argument - ABILITY_HERON_SKIM) :
                                 MsgUnderThreeJaws +
                                     (argument - ABILITY_UNDERTOW_THREE_JAWS),
                                 name, MESSAGE_NAME_HALFWORDS);

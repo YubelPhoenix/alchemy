@@ -70,7 +70,7 @@ static void Under_Stand(s32 spot, s32 frozen) {
     ice->priorityFlags |= ACTOR_PRIORITY_UNDERFOOT;
     ice->collisionFlags &= ~ACTOR_NOT_TARGETED;
   }
-  Under_CopySolid(frozen ? UNDER_SPARE_X + 5 : UNDER_SPARE_X, sUnderSpots[spot].x, sUnderSpots[spot].z);
+  Under_CopySolid(frozen ? UNDER_SPARE_X + 8 : UNDER_SPARE_X, sUnderSpots[spot].x, sUnderSpots[spot].z);
 }
 static void Under_Freeze(s32 spot) {
   GameFlag_Set(UNDER_FROZEN(spot));
@@ -80,7 +80,7 @@ static void Under_Freeze(s32 spot) {
 UNDER_FREEZES(0) UNDER_FREEZES(1) UNDER_FREEZES(2) UNDER_FREEZES(3) UNDER_FREEZES(4) UNDER_FREEZES(5) UNDER_FREEZES(6) UNDER_FREEZES(7)
 UNDER_FREEZES(8) UNDER_FREEZES(9) UNDER_FREEZES(10) UNDER_FREEZES(11) UNDER_FREEZES(12) UNDER_FREEZES(13) UNDER_FREEZES(14) UNDER_FREEZES(15)
 UNDER_FREEZES(16) UNDER_FREEZES(17)
-/* The water of one wheel's streams, drawn the way it runs now. The four ways stand beside the map. */
+/* The water of one wheel's streams, drawn the way it runs now. The four ways stand beside the map, two squares by two. */
 static void Under_DrawStreams(s32 wheel) {
   s32 i, x, z;
   for (i = 0; i < UNDER_STREAMS; i++) {
@@ -89,7 +89,7 @@ static void Under_DrawStreams(s32 wheel) {
     for (z = stream->top; z < stream->bottom; z++)
       for (x = stream->left; x < stream->right; x++)
         if (MapGrid_GetMetatileBehaviorAt(0, UNDER_CENTRE(x), UNDER_CENTRE(z)) == 0)
-          MapGrid_CopyMetatileCellsRect(UNDER_SPARE_X + (stream->way ^ (GameFlag_Get(UNDER_TURNED(wheel)) != 0)), 0, 1, 1, x, z);
+          MapGrid_CopyMetatileCellsRect(UNDER_SPARE_X + (stream->way ^ (GameFlag_Get(UNDER_TURNED(wheel)) != 0)) * 2 + (x & 1), z & 1, 1, 1, x, z);
   }
 }
 static s32 Under_WheelOf(s32 spot) {
@@ -133,7 +133,7 @@ static void Under_DrawRow(s32 z, s32 dry) {
   s32 i, x;
   for (i = 0; i < 4; i++)
     if (z >= sUnderPit[i].top && z < sUnderPit[i].bottom)
-      for (x = sUnderPit[i].left; x < sUnderPit[i].right; x++) MapGrid_CopyMetatileCellsRect(UNDER_SPARE_X + (dry ? x & 3 : 4), dry ? 1 + (z & 1) : 0, 1, 1, x, z);
+      for (x = sUnderPit[i].left; x < sUnderPit[i].right; x++) MapGrid_CopyMetatileCellsRect(UNDER_SPARE_X + (dry ? x & 3 : 8 + (x & 1)), dry ? 2 + (z & 1) : z & 1, 1, 1, x, z);
 }
 static void Under_PitFalls(void) {
   s32 z;
@@ -163,7 +163,7 @@ static void Under_DryAll(void) {
       for (x = area->left; x < area->right; x++) {
         s32 is = MapGrid_GetMetatileBehaviorAt(0, UNDER_CENTRE(x), UNDER_CENTRE(z));
         if (i < UNDER_STREAMS ? is != 0 : is != UNDER_SOLID || (x == 25 && z == 42)) continue;
-        MapGrid_CopyMetatileCellsRect(UNDER_SPARE_X + (x & 3), 1 + (z & 1), 1, 1, x, z);
+        MapGrid_CopyMetatileCellsRect(UNDER_SPARE_X + (x & 3), 2 + (z & 1), 1, 1, x, z);
         Under_CopySolid(UNDER_SPARE_X, x, z);
       }
   }

@@ -1073,7 +1073,17 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         },
     },
     // ?
-    {0},
+    // Crabshell Shield (Ashfall), Odda's pay for Wheelback
+    {
+        .price = 14000,
+        .type = ITEM_TYPE_SHIELD,
+        .flags = ITEM_RARE,
+        .equipMask = 0x13,
+        .icon = 166,
+        .secondaryBonus = 46,
+        .element = ELEMENT_NONE,
+        .effects = {{.kind = EQUIP_EFFECT_ADD_HP, .amount = 40}, {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 30}},
+    },
     // ?
     {0},
     // ?

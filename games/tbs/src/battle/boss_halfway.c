@@ -65,6 +65,7 @@ static const struct HalfTurn sHalf[] = {
     {ENEMY_ROW_LETHE, 596, 35, ELEMENT_MERCURY, MsgHalfLethe},
     {ENEMY_ROW_NEMESIS, 600, 38, ELEMENT_MARS, MsgHalfNemesis},
     {ENEMY_ROW_UNDERTOW, 31, 45, ELEMENT_MARS, MsgHalfIce},
+    {ENEMY_ROW_WHEELBACK, ABILITY_TRAMPLE, 40, STOP_BLOWS, MsgHalfWheelback},
 };
 
 /// BattleWork.half, for each enemy place.

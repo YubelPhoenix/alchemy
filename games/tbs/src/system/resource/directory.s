@@ -999,6 +999,7 @@ Resource_DirectoryTable:
 	resource Overlay678, Resource_Overlay678 @ the Cascade Grotto (scene/cascade_grotto.c)
 	resource FallsHeronSprites, Monster_FallsHeronSprites
 	resource GrottoMawSprites, Monster_GrottoMawSprites
+	resource WheelbackSprites, Monster_WheelbackSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

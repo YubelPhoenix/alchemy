@@ -110,6 +110,7 @@ static const struct Request sRequests[] = {
     {FLAG_SHOAL_SIGN_CARRIED, FLAG_ALDERWATCH_SIGN_HUNG, 0, 0, MsgJournalWho27, MsgJournalAsk27},
     {FLAG_TRENCH_LETTER, FLAG_TRENCH_LETTER_SENT, 0, 0, MsgJournalWho28, MsgJournalAsk28},
     {FLAG_ROOST_MET, FLAG_ROOST_PAID, 0, FLAG_REACH_DRAINED, MsgJournalWho29, MsgJournalAsk29},
+    {FLAG_HUNT_WHEELBACK_TAKEN, FLAG_HUNT_WHEELBACK_PAID, 0, 0, MsgJournalWhoOdda, MsgJournalAskWheelback},
     {FLAG_HAVEN_MET, FLAG_HAVEN_DONE, 0, 0, MsgJournalWhoBram, MsgJournalAskBram},
 };
 

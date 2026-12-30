@@ -98,6 +98,10 @@ HAVEN_FOLK = [('BRAM', a(115), s(113), TAR, (28, .5, .7), 'MAN_1'), ('HAVEN_MAN'
 ELEVENTH = 717
 BRIDGE_FOLK = [('BRIDGE_MOTHER', a(117), s(162), (28, .5, .8), (262, .5, .8), 'WOMAN_1'), ('BRIDGE_GIRL', a(127), s(168), TIDE, ROPE, 'GIRL_1'), ('BRIDGE_MAN', s(133), s(119), (28, .55, .72), TIDE, 'YOUNG_MAN_1')]
 
+# The hunts: Odda, who pays for them, in her husband's coat; and the carter of the Eldermere road.
+TWELFTH = 725
+HUNT_FOLK = [('ODDA', a(120), s(156), MOSS, TAR, 'WOMAN_1'), ('CARTER', a(118), s(133), RUST, DRIFT, 'MAN_1')]
+
 def frames(k): return np.asarray(picture(k))[:32*FRAMES].reshape(FRAMES, 32, 32)
 def top(f): return np.nonzero(f.any(1))[0][0]
 
@@ -116,6 +120,7 @@ def dye(px, pal, warm, cool):
 def person(head, body, warm, cool, pal):
     H, B = frames(head), dye(frames(body), pal, warm, cool)
     if head == body: return B.reshape(-1, 32)
+    for f in (3, 4, 5, 12, 13, 14): B[f] = B[f % 3]                  # a blink and a look aside are the head's: the body stands still
     tall, drop = CHIN.get(head, 17)-top(H[0]), CHIN.get(body, 17)-top(B[0]); out = B.copy()
     for f in range(FRAMES):
         neck = top(B[f])+drop; o = out[f]; o[:neck] = 0
@@ -128,7 +133,7 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH), *enumerate(ROOST_FOLK, NINTH), *enumerate(HAVEN_FOLK, TENTH), *enumerate(BRIDGE_FOLK, ELEVENTH)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH), *enumerate(ROOST_FOLK, NINTH), *enumerate(HAVEN_FOLK, TENTH), *enumerate(BRIDGE_FOLK, ELEVENTH), *enumerate(HUNT_FOLK, TWELFTH)]:
         px = person(head, body, warm, cool, pal)
         if name == 'ELIN':                                            # fair hair: Cale said so
             for dark, fair in ((219, 11), (36, 11), (59, 94), (51, 59), (58, 66)): px = np.where(px == dark, fair, px).astype(np.uint8)

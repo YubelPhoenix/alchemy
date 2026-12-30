@@ -125,6 +125,8 @@ static s32 AshfallSwordPoseOffsetX(u32 animationId, s32 frame) {
 }
 /* Achlys, Lethe and the four of Namaris (battle/battle/feet.c). */
 s32 Battle_FeetOffsetX(u32 animationId, s32 frame);
+/* Wheelback, once its cart is broken (battle/hunts.c). */
+s32 Hunt_Frame(u32 animationId, s32 frame);
 #define AshfallStandsOverShadow(id) ((u32)(id) - 649 < 2 || (u32)(id) - 669 < 4)
 /* Poses shown an eighth smaller, from the feet up, so that nobody grows as she
  * attacks: Ash Jenna's leap (cells 14 and 15), drawn at full stretch, and Aja's
