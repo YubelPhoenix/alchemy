@@ -543,7 +543,8 @@ s32 Portrait_GetForSpeaker(u32 value) {
    * install_sheet.py). The two at the laid table are not to be known yet. */
   {
     static const u16 below[] = {SPRITE_ACHLYS, SPRITE_LETHE,   SPRITE_NEMESIS, SPRITE_VAELEN,         SPRITE_MAKARIA, SPRITE_KERES,
-                                SPRITE_MELINOE, SPRITE_ALECTO, SPRITE_WRAITH_UNHOODED, SPRITE_MAELIS, SPRITE_VEYRA,   SPRITE_PERSEPHONE};
+                                SPRITE_MELINOE, SPRITE_ALECTO, SPRITE_WRAITH_UNHOODED, SPRITE_MAELIS, SPRITE_VEYRA,   SPRITE_PERSEPHONE,
+                                SPRITE_KAELEN};
     s32 i;
 
     for (i = 0; i < (s32)(sizeof(below) / sizeof(below[0])); i++)
