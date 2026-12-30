@@ -2007,6 +2007,10 @@ const struct Formation gFormations[] = {
     [FORMATION_ALECTO] = {.layout = 2, .memberIds = {ENEMY_ROW_ALECTO}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_KERES_MELINOE] = {.layout = 2, .memberIds = {ENEMY_ROW_KERES, ENEMY_ROW_MELINOE}, .minimumCounts = {1, 1}, .maximumCounts = {1, 1}},
     [FORMATION_MAKARIA_ALECTO] = {.layout = 2, .memberIds = {ENEMY_ROW_MAKARIA, ENEMY_ROW_ALECTO}, .minimumCounts = {1, 1}, .maximumCounts = {1, 1}},
+    /* The Crucible's own: Maelis, Vaelen and Achlys, each alone. */
+    [462] = {.layout = 2, .memberIds = {208}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [463] = {.layout = 2, .memberIds = {209}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [464] = {.layout = 2, .memberIds = {217}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_UNDERTOW] = {.memberIds = {ENEMY_ROW_UNDERTOW, ENEMY_ROW_DRAIN_URCHIN}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
     [FORMATION_DRAIN_URCHINS] = {.memberIds = {ENEMY_ROW_DRAIN_URCHIN}, .minimumCounts = {3}, .maximumCounts = {4}},
     [FORMATION_SLUICE_CRAB_SNAILS] = {.memberIds = {ENEMY_ROW_SLUICE_CRAB, ENEMY_ROW_PIPE_SNAIL}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
