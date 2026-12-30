@@ -1756,3 +1756,8 @@ Resource_Overlay678:
 Resource_Overlay688:
 	.incbin "overlays/resource_688.lz"
 	.balign 4, 0
+
+	.global Resource_Overlay68F
+Resource_Overlay68F:
+	.incbin "overlays/resource_68f.lz"
+	.balign 4, 0

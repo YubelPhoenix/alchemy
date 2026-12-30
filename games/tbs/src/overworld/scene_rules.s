@@ -364,6 +364,7 @@ gArea_NameRules:
 	scene_name RopeBridge, -1, 13736
 	scene_name Duskwatch, -1, 13827
 	scene_name DuskwatchRooms, -1, 13827
+	scene_name VioletForest, -1, 13882
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33

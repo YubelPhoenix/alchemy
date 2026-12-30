@@ -4254,8 +4254,8 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 37,
-        .hp = 4200, .pp = 999,
-        .atk = 404,
+        .hp = 3450, .pp = 999,
+        .atk = 368,
         .def = 120,
         .agi = 196,
         .luck = 28,

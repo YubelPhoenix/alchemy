@@ -163,3 +163,13 @@ After; her book is on the ground. Ivan: "She's been counting days. There are fou
 **5. Pim.** Guard: "He walked in by himself. He won't talk to anybody." Isaac gives him the doll. Pim: "She said she'd remember my name." / Ivan: "Tess." / Isaac: "We remember it. You're Pim." / Garet: "Is he staying here on his own?" / Woman: "He can have my son's bed."
 
 Added in building, told to the author: Bram: "The tar's dry. Do you want to go now?" / "Get in, then. We'll tow your ship behind us." The guard, if they come before Melinoe is met or the steward has gone: "Nobody comes in tonight. Go back to your boat." After the four days are known, the guard: "They knocked for two nights. I was told not to open."; the woman: "Four days. Do they have more than that, where he is?"; the man: "Four days. What do I tell my girls?"; Pim, in the warm room: "Her other eye came off. The lady sewed it back on."; the innkeeper: "The beds are warm. That's all I can promise."
+
+## Part two, built: the violet forest (lines approved by the author, 29 December 2026)
+
+Reached by Duskwatch's north gate. Lethe finds the party in the first clearing. **Lethe:** "It's me! Tess!" / **Garet:** "Stay right there." / **Ivan:** "You ate with them. Then you gave them up." / **Lethe:** "They gave me the good blanket. I felt a little bad." / "No, I didn't." / **Mia:** "Where's Pim's mother?" / **Lethe:** "I don't know. I only find them." / **Isaac:** "Get out of our way." / **Lethe:** "Run if you want. I'll count to twenty."
+
+She walks a round in each of two stretches of trees. Whoever she sees goes back to the clearing before. Trunks, ferns and stones stop her eyes. `map_factory/violet_plan.py` proves that there is always a way across at a walk.
+
+Where the trees end she is waiting. **Isaac:** "We're not running." *Battle: Lethe alone.* **Lethe:** "Ow! All right, you win this one." She runs off. **Garet:** "She's getting away!" / **Isaac:** "Let her go. We've got four days."
+
+Until the emptied town is built, the way north comes out at Duskwatch on the world map.

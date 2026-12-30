@@ -4170,3 +4170,9 @@
 #define FLAG_HAVEN_SAILED 0xd46
 /// The lower world's places from the twenty-first on; eight flags, to 0xd4f.
 #define FLAG_LOWER_WORLD_FOUND_TWENTY_FIRST 0xd48
+/// The violet forest: Lethe has said she will count; the fight with her is on; it is won; the two chests.
+#define FLAG_VIOLET_COUNTING 0xd50
+#define FLAG_VIOLET_PENDING 0xd51
+#define FLAG_VIOLET_WON 0xd52
+#define FLAG_VIOLET_CHEST_NEAR 0xd53
+#define FLAG_VIOLET_CHEST_FAR 0xd54

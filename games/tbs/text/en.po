@@ -83114,3 +83114,59 @@ msgstr "There are four days of heat left. It\ncomes from the cathedral, past the
 msgctxt "MsgJournalGoalLanded"
 msgid "16340"
 msgstr "Bram has put us ashore in Namaris.\nThere's a light in the west, above\nthe beach."
+
+msgctxt "MsgVioletName"
+msgid "16341"
+msgstr "Violet Forest"
+
+msgctxt "MsgVioletTess"
+msgid "16342"
+msgstr "It's me! Tess!{end_wait}"
+
+msgctxt "MsgVioletGaretStay"
+msgid "16343"
+msgstr "Stay right there.{end_wait}"
+
+msgctxt "MsgVioletIvanAte"
+msgid "16344"
+msgstr "You ate with them. Then you\ngave them up.{end_wait}"
+
+msgctxt "MsgVioletBlanket"
+msgid "16345"
+msgstr "They gave me the good\nblanket. I felt a little\nbad.{end_wait}"
+
+msgctxt "MsgVioletNo"
+msgid "16346"
+msgstr "No, I didn't.{end_wait}"
+
+msgctxt "MsgVioletMiaPim"
+msgid "16347"
+msgstr "Where's Pim's mother?{end_wait}"
+
+msgctxt "MsgVioletFind"
+msgid "16348"
+msgstr "I don't know. I only find\nthem.{end_wait}"
+
+msgctxt "MsgVioletIsaacWay"
+msgid "16349"
+msgstr "Get out of our way.{end_wait}"
+
+msgctxt "MsgVioletCount"
+msgid "16350"
+msgstr "Run if you want. I'll count\nto twenty.{end_wait}"
+
+msgctxt "MsgVioletIsaacNot"
+msgid "16351"
+msgstr "We're not running.{end_wait}"
+
+msgctxt "MsgVioletOw"
+msgid "16352"
+msgstr "Ow! All right, you win this\none.{end_wait}"
+
+msgctxt "MsgVioletGaretAway"
+msgid "16353"
+msgstr "She's getting away!{end_wait}"
+
+msgctxt "MsgVioletIsaacLet"
+msgid "16354"
+msgstr "Let her go. We've got four\ndays.{end_wait}"

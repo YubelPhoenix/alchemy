@@ -703,6 +703,7 @@ extern char SceneId_CascadeGrotto;
 extern char SceneId_RopeBridge;
 extern char SceneId_Duskwatch;
 extern char SceneId_DuskwatchRooms;
+extern char SceneId_VioletForest;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;

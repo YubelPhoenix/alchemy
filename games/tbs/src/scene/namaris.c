@@ -104,7 +104,7 @@ static const struct SceneEntrance sTownEntrances[] = {
 static const struct SceneEntrance sRoomEntrances[] = {IN(2, 112, 152, FACING_NORTH), IN(3, 400, 152, FACING_NORTH), {SCENE_TABLE_END}};
 static const u32 sTownExits[] = {
     SCENE_EXITS(Duskwatch), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_DUSKWATCH)), SCENE_EXIT(2, DuskwatchRooms, 2), SCENE_EXIT(3, DuskwatchRooms, 3),
-    SCENE_EXIT(4, LowerWorld, LOWER_WORLD_FROM(LOWER_DUSKWATCH)), SCENE_EXITS_END,
+    SCENE_EXIT(4, VioletForest, 1), SCENE_EXITS_END,
 };
 static const u32 sRoomExits[] = {SCENE_EXITS(DuskwatchRooms), SCENE_EXIT(2, Duskwatch, 2), SCENE_EXIT(3, Duskwatch, 3), SCENE_EXITS_END};
 static const struct ActorTemplate sTownActors[] = {

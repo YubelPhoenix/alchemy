@@ -201,4 +201,10 @@ void Dusk_TalkToMan(void);
 void Dusk_AtTheGauge(void);
 void Dusk_FourDays(void);
 void Dusk_TalkToPim(void);
+/* The violet forest. */
+enum { ACTOR_VIOLET_LETHE = ACTOR_FIRST_PLACED };
+void Violet_ItsMe(void);
+void Violet_Found(void);
+void Violet_NotRunning(void);
+void Violet_Won(void);
 #endif

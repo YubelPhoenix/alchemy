@@ -2005,3 +2005,4 @@ void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOff
 #include "story_reach.inc"
 #include "story_hunts.inc"
 #include "story_namaris.inc"
+#include "story_violet.inc"

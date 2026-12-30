@@ -1013,6 +1013,13 @@ Resource_DirectoryTable:
 	resource Field_FabDuskwatchRooms_TilesC, Field_FabDuskwatchRooms_TilesC
 	resource Field_FabDuskwatchRooms_TilesD, Field_FabDuskwatchRooms_TilesD
 	resource Overlay688, Resource_Overlay688 @ Namaris (scene/namaris.c)
+	resource Field_FabVioletForest, Field_FabVioletForest
+	resource Field_FabVioletForest_Palette, Field_FabVioletForest_Palette
+	resource Field_FabVioletForest_TilesA, Field_FabVioletForest_TilesA
+	resource Field_FabVioletForest_TilesB, Field_FabVioletForest_TilesB
+	resource Field_FabVioletForest_TilesC, Field_FabVioletForest_TilesC
+	resource Field_FabVioletForest_TilesD, Field_FabVioletForest_TilesD
+	resource Overlay68F, Resource_Overlay68F @ the violet forest (scene/violet_forest.c)
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
