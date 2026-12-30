@@ -197,3 +197,11 @@ The canyon's north end leads into the cathedral.
 Under the false sun. **Isaac:** "Stop that. People are freezing." / **Ash Jenna:** "I know." / **Mia:** "Then why are you doing it?" / **Ash Jenna:** "I need the heat to open the way home." / **Garet:** "Nobody answered you last time." / **Ash Jenna:** "I'm going to call once more." / **Lethe:** "Found you!" / **Nemesis:** "Leave her. She isn't finished." *Battle: Lethe and Nemesis.* When Lethe falls: "Nemesis! Help me up!" / **Nemesis:** "No."
 
 After, Nemesis has walked out and Lethe is on the floor. **Lethe:** "She'll come back for me." / **Ivan:** "She won't." / **Isaac:** "The boy at the market. What was his name?" / **Lethe:** "What boy?" / **Isaac:** "You said you'd remember it." / **Lethe:** "...I don't know." / **Garet:** "It's Pim." They leave her sitting there. **Isaac:** "Did they answer?" / **Ash Jenna:** "...No." She leaves. **Mia:** "It's still getting colder." / **Isaac:** "Something else is still pulling the heat out."
+
+## Part six, the Mirror-Foundry: the lines (shown to the author 30 December 2026, 00:43; "yes")
+
+The place: dark, and Isaac carries a lamp. With it lit the mirrors throw it back and hide what is there; with it out only the warm pipes in the floor glow, and they show the way. No beam to turn: that was the cathedral.
+
+**Alecto:** "Don't come any closer." / **Isaac:** "You're taking the heat from the outer streets." / **Makaria:** "There isn't enough for everyone." / **Mia:** "So you picked." / **Makaria:** "Somebody had to." / **Ivan:** "What's she doing?" / **Alecto:** "Closing the outer line. For good." / **Garet:** "People still live out there!" / **Makaria:** "I'll send them south, with the others." / **Isaac:** "Don't send anyone else." / **Makaria:** "Keep going, Alecto. I'll hold them." *Battle: Makaria and Alecto.*
+
+After. **Makaria:** "Hate me if you want. They're warm." / **Isaac:** "No. They aren't." / **Makaria:** "I sent them to a town in the south. I counted them." / **Garet:** "We were there." / **Makaria:** "Then you saw them." Nobody answers. **Makaria:** "You saw them." / **Mia:** "The beds were made." / **Ivan:** "Who told you it was safe?" / **Makaria:** "...Vaelen did." Alecto puts the stove's heart down on the floor. **Alecto:** "I'll open the line."

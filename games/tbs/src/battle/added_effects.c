@@ -43,6 +43,8 @@ enum { WITHER, BRITTLE, KINDLED, BOND };
 #define BOND_WITH(bond) ((bond) & 15)
 #define BOND_LEFT(bond) ((bond) >> 4)
 
+#define RIFT_PAIR_SHARE 55
+
 struct Added {
   u16 first, last; ///< abilities
   u8 effect;
@@ -202,6 +204,9 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell) {
     return amount;
   amount = Half_Damage(&gBattleWork->turn, targetId, amount);
   amount = Hunt_Damage(Unit_GetFar(targetId), targetId, amount, spell);
+  /* "???" and Heart in the Umbral Rift strike with the arts of the Crucible, whose power is fixed: a party just come from the gate fell in four rounds. */
+  if (IS_PARTY_UNIT(targetId) && gBattleWork->isLink == 0 && gBattleWork->formation == FORMATION_RIFT_PAIR)
+    amount = amount * RIFT_PAIR_SHARE / 100;
   /* Hard (the settings menu): foes hit a quarter harder and take a sixth less. */
   if (gBattleWork->isLink == 0 && GameFlag_GetFar(FLAG_ASHFALL_HARD))
     amount = IS_PARTY_UNIT(targetId) ? amount * 5 / 4 : amount * 5 / 6 + 1;
@@ -495,4 +500,45 @@ s32 Added_Icons(s32 unitId) {
   u8 *added = ADDED(unitId);
 
   return Hunt_Icons(Unit_GetFar(unitId)) | (unitId > ALLY_MAX && gBattleWork->breakDown[unitId - FIRST_ENEMY_UNIT] != 0 ? SHOWN_DOWN : 0) | (added[WITHER] != 0) | (added[BRITTLE] != 0) << 1 | (added[KINDLED] != 0) << 2 | (added[BOND] != 0) << 3;
+}
+
+/// Bosses who fight side by side keep the same size beside each other while the
+/// camera swings round: whoever stood nearer to it was drawn up to a third
+/// larger (the author, 30 December 2026, of "???" and Heart: "look at the
+/// difference"). Each takes three quarters of the way to what they would all be
+/// at the middle of their line. Every frame of a battle, before the sprites are
+/// projected.
+void Battle_StepEvenSizes(void) {
+  struct BattleWork *battle = gBattleWork;
+  struct Sprite *record[ENEMY_BATTLE_SIZE];
+  s32 own[ENEMY_BATTLE_SIZE], near[ENEMY_BATTLE_SIZE], screen[4];
+  s32 i, id, count = 0, middle = 0;
+
+  if (battle == NULL)
+    return;
+  for (i = 0; i < ENEMY_BATTLE_SIZE && battle->enemyIds[i] != BATTLE_UNIT_LIST_END; i++) {
+    struct BattleObject *object;
+    struct AnimationMetadata *metadata;
+
+    id = battle->enemyIds[i];
+    if (id == BATTLE_UNIT_REMOVED || !IS_LEARNING_BOSS(Unit_GetFar(id)))
+      continue;
+    object = BattleObject_Get(id);
+    if (object == NULL || object->actor == NULL || ((struct BattleActor *)object->actor)->spriteStorageKind != ACTOR_SPRITE_ONE ||
+        (record[count] = GetMotionRecord(object->actor, 0)) == NULL)
+      continue;
+    metadata = Resource_GetMetadataRecordFar(object->resource);
+    own[count] = Iwram_MulQ16(metadata->scale << 8, object->scale);
+    if (count == 0)
+      BattleCamera_ApplyTransform();
+    near[count] = Transform_ProjectPoint(&object->actor->x.fixed, screen);
+    if (near[count] < 0x1000)
+      return; /* behind the camera, or nearly */
+    middle += near[count++];
+  }
+  if (count == 0)
+    return;
+  middle /= count;
+  for (i = 0; i < count; i++)
+    record[i]->scale = own[i] * (((near[i] + 3 * middle) << 8) / near[i]) >> 10;
 }

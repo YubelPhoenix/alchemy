@@ -69,7 +69,7 @@ static struct Trigger sNorthroadRefugeTriggers[] = {
 
 /* NorthroadStorehouse */
 static struct SceneEntrance sNorthroadStorehouseEntrances[] = {
-{ 1, CONDITION_ALWAYS, 144, 0, 280, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 144, 0, 344, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadStorehouseExits[] = {
@@ -78,7 +78,7 @@ SCENE_EXIT(1, NorthroadWaystation, 3),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadStorehouseActors[] = {
-    { SPRITE_NERETH_CLERK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(184), PIXELS(0), PIXELS(184), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Quartermaster */
+    { SPRITE_NERETH_CLERK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(264), FACING_SOUTH, TALK_FACING_PARTY, 0 }, /* Quartermaster */
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadStorehouseTriggers[] = {

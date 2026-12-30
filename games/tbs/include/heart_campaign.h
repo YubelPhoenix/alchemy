@@ -2,6 +2,7 @@
 #define ALCHEMY_HEART_CAMPAIGN_H
 /* Distinct campaign variant. Do not repurpose rows 101 or 165. */
 #define ENEMY_ROW_HEART_CAMPAIGN 169
+#define FORMATION_RIFT_PAIR 389
 #define FORMATION_HEART_CAMPAIGN 393
 /* Separate Lalivero campaign variant; original Kegare row 104 stays intact. */
 #define ENEMY_ROW_KEGARE_CAMPAIGN 170

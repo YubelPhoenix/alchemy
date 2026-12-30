@@ -50,23 +50,22 @@ def refuge(D):
     return s, dict(door=(9, 11), who=[(6, 4), (11, 6)])
 
 
+COUNTER = (26, 15, 4, 3)
+
+
 def storehouse(D):
-    """A cave with a wooden front: the cold keeps the stores, and a clerk counts them."""
-    s = Room(D, 20, 3, 12, 19, (2, 11))
-    keep = [(23, 13), (26, 15), (27, 16)]; s.clear(3, 5, 6, 5); s.clear(2, 9, 8, 2); s.clear(2, 10, 8, 7); s.clear(3, 17, 7, 1)
-    s.put((20, 3, 12, 11), 0, 0)      # the front edges of the ice, the hearth, and what the cave already held on its left
-    for q in ((25, 9, 5, 4),):
-        for j in range(q[3]):
-            for i in range(q[2]):
-                x, z = q[0] - 20 + i, q[1] - 3 + j
-                if int(D.lay[0][q[1] + j, q[0] + i, 1]) in (0, 255) and 5 <= x <= 9 and z <= 9 and not (x == 9 and z < 9): s.art[2][z, x] = D.blank[2]; s.ground[z, x] = (0, 0)
-    s.put((31, 53, 2, 3), 6, 12)      # the clerk's table, with the lamp
-    for x, z in ((9, 12), (9, 13), (9, 11)): s.put(KEG if z == 12 else SACK, x, z)
-    for x, z in ((8, 6), (8, 7), (7, 5), (3, 11), (2, 12)): s.put(KEG, x, z)
-    for x, z in ((7, 6), (8, 8), (2, 11), (8, 9)): s.put(SACK, x, z)
-    s.put(FOOD, 2, 14); s.put(JAR, 9, 16); s.put(LOGS, 9, 17 - 2)
-    s.light((24, 5, 4, 4, 4, 2), (24, 19, 2, 3, 4, 16), (30, 53, 4, 3, 5, 12))
-    return s, dict(door=(4, 18), who=[(7, 11)], crates=[(4, 6), (6, 8)])
+    """A cave with a wooden front: no fire, for the cold keeps the stores. They stand in rows, and a clerk counts them at the counter."""
+    s = Room(D, 20, 3, 12, 19, (2, 11)); s.put((20, 3, 12, 11), 0, 0)
+    for z in range(1, 10):                                            # what the shopkeeper of Imil had in his cave
+        for x in range(12):
+            if (4 <= x <= 7 and z <= 5) or (3 <= x <= 8 and z >= 4) or (x in (2, 9) and 5 <= z <= 9): s.art[2][z, x] = D.blank[2]
+    s.art[0][1:5, 5] = s.art[0][1:5, 4]; s.art[0][1:5, 6] = s.art[0][1:5, 7]
+    s.clear(3, 5, 6, 5); s.clear(2, 9, 8, 2); s.deeper(5, 4); s.phase = (2, 15); s.boards((2, 15, 8, 6)); s.clear(2, 11, 8, 11); s.clear(3, 21, 7, 1)
+    for z, row in ((6, (4, 5, 7)), (8, (3, 4, 6, 7, 8)), (10, (3, 4, 5, 7, 8)), (12, (3, 4, 6, 7, 8))):
+        for x in row: s.put(SACK if (x * 3 + z) % 4 == 0 else KEG, x, z)
+    s.put(COUNTER, 6, 16); s.put(FOOD, 2, 16); s.put(JAR, 9, 20); s.put(KEG, 2, 19); s.put(SACK, 2, 20); s.put(KEG, 8, 20)
+    s.solid((2, 16), (3, 16), (2, 17), (3, 17), *((x, z) for z in (16, 17) for x in (6, 7)), *((x, 18) for x in range(6, 10)), (8, 17), (9, 17)); s.light((24, 19, 2, 3, 4, 20))
+    return s, dict(door=(4, 22), who=[(5, 16)], crates=[(5, 9), (5, 11)])
 
 
 def home(D):

@@ -151,7 +151,29 @@ def load(name):
         raise ValueError(f"{name} is {img.size}, expected {FRAME}x{FRAME}")
     if name.startswith("idle"):
         img = sway_cape(img, int(name[4:]))
-    return add_eye_shine(img)
+    img = add_eye_shine(img)
+    return grown(img, *SMALL[name]) if name in SMALL else img
+
+
+# Three of the drawings have her four rows shorter than she stands, so she shrank as she struck or was struck (the author, 30 December 2026: "???'s
+# sprite changes sizes"). A few rows and columns are doubled, those most like their neighbour, so every other dot stays as it was drawn.
+SMALL = {"attack": (4, 2), "damage": (4, 3), "dash1": (4, 3)}
+
+
+def grown(img, rows, cols):
+    a = np.asarray(img).copy(); on = np.nonzero(a[..., 3] >= 128); a[a[..., 3] < 128] = 0
+    x0, x1, y0, y1 = on[1].min(), on[1].max(), on[0].min(), on[0].max(); a = a[y0:y1 + 1, x0:x1 + 1].astype(int)
+
+    def double(a, n, lo, hi, gap):
+        cost = np.abs(np.diff(a, axis=0)).sum(axis=(1, 2)); take = []
+        for k in sorted(range(lo, hi), key=lambda k: cost[k]):
+            if all(abs(k - q) >= gap for q in take): take.append(k)
+            if len(take) == n: break
+        return a[[k for k in range(a.shape[0]) for _ in range(2 if k in take else 1)]]
+    h = a.shape[0]; a = double(a, rows, h - 40, h - 3, 7)
+    a = double(a.transpose(1, 0, 2), cols, 4, a.shape[1] - 5, 6).transpose(1, 0, 2)
+    out = np.zeros((FRAME, FRAME, 4), np.uint8); h, w = a.shape[:2]; bottom = y1 + 1 if h <= y1 + 1 else h; left = max(0, min(FRAME - w, x0 - cols // 2)); out[bottom - h:bottom, left:left + w] = a
+    return Image.fromarray(out, "RGBA")
 
 
 def feet_x(img):

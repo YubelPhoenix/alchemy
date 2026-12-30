@@ -270,6 +270,7 @@ void BattleBackground_Free(void) {
   Task_Remove(Heart_StepBackdropGlow);
   Task_Remove(Mystery_StepBackdropGlow);
   Task_Remove(Mystery_StepIdleGhosts);
+  Task_Remove(Battle_StepEvenSizes);
   FreeHeapSlot(HEAP_SLOT_BATTLE_SCANLINES);
 }
 
@@ -354,6 +355,8 @@ void BattleBackground_Load(s32 mode, s32 resourceId, s32 level) {
   // The Mystery Leader's beacons and stars (battle/mystery_backdrop.c).
   Task_Remove(Mystery_StepBackdropGlow);
   Task_Remove(Mystery_StepIdleGhosts);
+  Task_Remove(Battle_StepEvenSizes);
+  Task_Add(Battle_StepEvenSizes, TASK_PASS_FRAME + 2); // before the sprites are projected
   if ((u16)resourceId == (u16)(s32)&ResourceId_MysteryBackdrop) {
     Task_Add(Mystery_StepBackdropGlow, TASK_PASS_VBLANK);
     // After the sprites are projected (TASK_PASS_FRAME), in the same frame.

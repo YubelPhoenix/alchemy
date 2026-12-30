@@ -83,6 +83,7 @@ void AshfallWorlds_Enter(void) {
 #define SCENES(first, last) \
   (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
 static int IsBelowScene(s32 scene) {
+  if (scene == (s32)&SceneId_MournhollowEastHome) return 0; /* it stands in Weyard, though its number lies among Port Veylan's houses */
   if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, SunRoom)) return 1;
   /* Older saves may stand in these towns by way of the surface, from before
    * the ship was kept below: the flag says so, and they leave to Lalivero. */
