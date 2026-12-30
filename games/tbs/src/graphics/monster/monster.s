@@ -217,6 +217,7 @@ Monster_SarahSprites:
 	.global Monster_MysterySprites
 Monster_MysterySprites:
 	.incbin "games/tbs/src/graphics/monster/mystery.frames.lz"
+	.balign 4, 0	@ Ashfall: re-align after art whose size differs from the original
 	.global Monster_WraithSprites
 Monster_WraithSprites:
 	.incbin "games/tbs/src/graphics/monster/wraith.frames.lz"
