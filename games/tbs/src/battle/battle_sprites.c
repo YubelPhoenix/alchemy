@@ -1510,5 +1510,68 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 249: Night Orb (creatures/weyard_beasts.py).
+    {
+        .animation = 746,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 250: Grave Sprite (creatures/weyard_beasts.py).
+    {
+        .animation = 747,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 251: Rust Beetle (creatures/weyard_beasts.py).
+    {
+        .animation = 748,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 252: Cistern Drake (creatures/weyard_beasts.py).
+    {
+        .animation = 749,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 253: Lantern Mole (creatures/weyard_beasts.py).
+    {
+        .animation = 750,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 254: Dust Scorpion (creatures/weyard_beasts.py).
+    {
+        .animation = 751,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 255: Sundial Hawk (creatures/weyard_beasts.py).
+    {
+        .animation = 752,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 256: Rite Keeper (creatures/weyard_beasts.py).
+    {
+        .animation = 753,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 257: Sanctum Fiend (creatures/weyard_beasts.py).
+    {
+        .animation = 754,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

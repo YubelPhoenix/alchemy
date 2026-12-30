@@ -503,9 +503,23 @@
      "clipped wheelback: frame 18 is cut off on the left",
      "clipped wheelback: frame 19 is cut off on the right"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "looked at frame by frame, 30 December 2026: the drake, the sprite and the hawk fly and never stand; the fiend shifts its weight, all of it the Lost Age's own movement",
+    "items": [
+     "jumps   cistern_drake: from the front, the feet move 2 across and 4 up or down",
+     "jumps   cistern_drake: from the back, the feet move 8 across and 5 up or down",
+     "jumps   grave_sprite: from the front, the feet move 6 across and 4 up or down",
+     "jumps   grave_sprite: from the back, the feet move 6 across and 5 up or down",
+     "jumps   sanctum_fiend: from the front, the feet move 5 across and 0 up or down",
+     "jumps   sanctum_fiend: from the back, the feet move 5 across and 1 up or down",
+     "jumps   sundial_hawk: from the front, the feet move 8 across and 1 up or down",
+     "jumps   sundial_hawk: from the back, the feet move 8 across and 2 up or down"
+    ]
    }
   ],
-  "sha": "9475154ab343894e93ac50451cdc17037b74db4b"
+  "sha": "02a545bf133d56660794d26f2dbbb9fbcb7c8c75"
  },
  "copycats_known.json": {
   "accepted": [],

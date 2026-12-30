@@ -511,7 +511,7 @@ static void Berth_GoDown(void) {
 
 s32 Zealandia_Initialize(void) {
   s32 sarah;
-  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  if (!SCENE_IS(Lockworks)) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   if (SCENE_IS(Lockworks)) Lockworks_Initialize();
   if (SCENE_IS(RiftScarTrench)) Trench_Initialize();
   /* Sarah comes down for the girl Cale told her of, and only then. Without her Elin stays with the lamp girl's mother. */

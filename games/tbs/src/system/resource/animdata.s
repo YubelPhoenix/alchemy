@@ -123,4 +123,13 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_ChoirKnightSprites, 743
 	.2byte ResourceId_SlagScorpionSprites, 744
 	.2byte ResourceId_StokerSprites, 745
+	.2byte ResourceId_NightOrbSprites, 746
+	.2byte ResourceId_GraveSpriteSprites, 747
+	.2byte ResourceId_RustBeetleSprites, 748
+	.2byte ResourceId_CisternDrakeSprites, 749
+	.2byte ResourceId_LanternMoleSprites, 750
+	.2byte ResourceId_DustScorpionSprites, 751
+	.2byte ResourceId_SundialHawkSprites, 752
+	.2byte ResourceId_RiteKeeperSprites, 753
+	.2byte ResourceId_SanctumFiendSprites, 754
 	.2byte 0, 0

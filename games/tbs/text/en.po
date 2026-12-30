@@ -83738,3 +83738,111 @@ msgstr "Claw Lock"
 msgctxt "MsgAbilityStokerStoke"
 msgid "16496"
 msgstr "Stoke"
+
+msgctxt "MsgEnemyNightOrb"
+msgid "16497"
+msgstr "Night Orb"
+
+msgctxt "MsgEnemyGraveSprite"
+msgid "16498"
+msgstr "Grave Sprite"
+
+msgctxt "MsgEnemyRustBeetle"
+msgid "16499"
+msgstr "Rust Beetle"
+
+msgctxt "MsgEnemyCisternDrake"
+msgid "16500"
+msgstr "Cistern Drake"
+
+msgctxt "MsgEnemyLanternMole"
+msgid "16501"
+msgstr "Lantern Mole"
+
+msgctxt "MsgEnemyDustScorpion"
+msgid "16502"
+msgstr "Dust Scorpion"
+
+msgctxt "MsgEnemySundialHawk"
+msgid "16503"
+msgstr "Sundial Hawk"
+
+msgctxt "MsgEnemyRiteKeeper"
+msgid "16504"
+msgstr "Rite Keeper"
+
+msgctxt "MsgEnemySanctumFiend"
+msgid "16505"
+msgstr "Sanctum Fiend"
+
+msgctxt "MsgAbilityOrbDim"
+msgid "16506"
+msgstr "Dim"
+
+msgctxt "MsgAbilityOrbColdSpark"
+msgid "16507"
+msgstr "Cold Spark"
+
+msgctxt "MsgAbilitySpriteLullaby"
+msgid "16508"
+msgstr "Lullaby"
+
+msgctxt "MsgAbilitySpritePinprick"
+msgid "16509"
+msgstr "Pinprick"
+
+msgctxt "MsgAbilityBeetleRust"
+msgid "16510"
+msgstr "Rust"
+
+msgctxt "MsgAbilityBeetleScuttle"
+msgid "16511"
+msgstr "Scuttle"
+
+msgctxt "MsgAbilityDrakeFoulSpray"
+msgid "16512"
+msgstr "Foul Spray"
+
+msgctxt "MsgAbilityDrakeDive"
+msgid "16513"
+msgstr "Dive"
+
+msgctxt "MsgAbilityMoleLamp"
+msgid "16514"
+msgstr "Lamp Swing"
+
+msgctxt "MsgAbilityMoleCaveIn"
+msgid "16515"
+msgstr "Cave-In"
+
+msgctxt "MsgAbilityDustSting"
+msgid "16516"
+msgstr "Dry Sting"
+
+msgctxt "MsgAbilityDustDigIn"
+msgid "16517"
+msgstr "Dig In"
+
+msgctxt "MsgAbilityHawkNoon"
+msgid "16518"
+msgstr "Noon"
+
+msgctxt "MsgAbilityHawkStoop"
+msgid "16519"
+msgstr "Stoop"
+
+msgctxt "MsgAbilityKeeperKneel"
+msgid "16520"
+msgstr "Kneel"
+
+msgctxt "MsgAbilityKeeperFourKnives"
+msgid "16521"
+msgstr "Four Knives"
+
+msgctxt "MsgAbilityFiendOldFire"
+msgid "16522"
+msgstr "Old Fire"
+
+msgctxt "MsgAbilityFiendBrokenOath"
+msgid "16523"
+msgstr "Broken Oath"

@@ -296,14 +296,16 @@ Everything the tools found that was let stand, in the order a player would meet 
 - Ossuary, waked: over too soon
 - Ash Jenna, Vale (superboss): hits too hard
 
-## Enemy pictures: cut off or jumping: 153
+## Enemy pictures: cut off or jumping: 161
 
-107 of 153 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+107 of 161 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - jumps   aja: from the front, the feet move 6 across and 21 up or down
 - jumps   aja: from the back, the feet move 7 across and 21 up or down
 - clipped blue_mage: frame 8 is cut off on the top
 - clipped blue_wisp: frame 10 is cut off on the left
+- jumps   cistern_drake: from the front, the feet move 2 across and 4 up or down
+- jumps   cistern_drake: from the back, the feet move 8 across and 5 up or down
 - clipped crawler: frame 0 is cut off on the right
 - clipped crawler: frame 6 is cut off on the left
 - clipped crawler: frame 7 is cut off on the right
@@ -352,6 +354,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - clipped gargoyle: frame 1 is cut off on the top
 - jumps   gargoyle: from the front, the feet move 9 across and 5 up or down
 - jumps   gargoyle: from the back, the feet move 8 across and 5 up or down
+- jumps   grave_sprite: from the front, the feet move 6 across and 4 up or down
+- jumps   grave_sprite: from the back, the feet move 6 across and 5 up or down
 - jumps   griffin: from the front, the feet move 6 across and 3 up or down
 - jumps   griffin: from the back, the feet move 5 across and 3 up or down
 - jumps   grotto_maw: from the back, the feet move 4 across and 0 up or down
@@ -416,6 +420,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - clipped salt_louse: frame 6 is cut off on the left
 - clipped salt_louse: frame 7 is cut off on the right
 - jumps   saltmaw: from the back, the feet move 4 across and 0 up or down
+- jumps   sanctum_fiend: from the front, the feet move 5 across and 0 up or down
+- jumps   sanctum_fiend: from the back, the feet move 5 across and 1 up or down
 - jumps   sarah: from the front, the feet move 16 across and 0 up or down
 - jumps   sarah: from the back, the feet move 16 across and 0 up or down
 - jumps   sea_beast: from the back, the feet move 4 across and 0 up or down
@@ -435,6 +441,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - clipped soul_army: frame 15 is cut off on the top
 - jumps   soul_army: from the front, the feet move 10 across and 1 up or down
 - jumps   soul_army: from the back, the feet move 8 across and 1 up or down
+- jumps   sundial_hawk: from the front, the feet move 8 across and 1 up or down
+- jumps   sundial_hawk: from the back, the feet move 8 across and 2 up or down
 - clipped tla_green_knight: frame 6 is cut off on the top
 - jumps   undertow: from the front, the feet move 6 across and 0 up or down
 - jumps   undertow: from the back, the feet move 4 across and 2 up or down
@@ -461,6 +469,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 2026-12-29, 1: Aja's lunge from behind is her crouch, as in the original art; her feet are where they stand
 
 2026-12-30, 41: looked at frame by frame, 30 December 2026: the kraken and the dragon are the right halves of pictures drawn in two parts; the crab fills its frame and nothing of it is missing; the heron flies
+
+2026-12-30, 8: looked at frame by frame, 30 December 2026: the drake, the sprite and the hawk fly and never stand; the fiend shifts its weight, all of it the Lost Age's own movement
 
 ## People who look alike in one room, and rooms that are copies: 12
 

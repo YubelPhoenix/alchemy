@@ -94,7 +94,6 @@ main	rom_main_04	games/tbs/src/system/far_call/OVERWORLD
 main	rom_main_04	games/tbs/src/overworld/overworld
 main	rom_main_04	games/tbs/src/overworld/event_commands
 main	rom_main_04	games/tbs/src/overworld/arcspark
-main	rom_main_04	games/tbs/src/overworld/encounter_zones
 main	rom_main_04	games/tbs/src/overworld/encounter_rules
 main	rom_main_04	games/tbs/src/overworld/zonedata
 main	rom_main_04	games/tbs/src/overworld/scene_rules
@@ -464,6 +463,7 @@ main	rom_tail_02	games/tbs/src/battle/mystery_backdrop
 main	rom_tail_02	games/tbs/src/battle/party_join
 main	rom_tail_02	games/tbs/src/battle/namaris_four
 main	rom_tail_02	games/tbs/src/battle/retarget
+main	rom_tail_02	games/tbs/src/overworld/encounter_zones
 main	rom_tail_02	games/tbs/src/battle/battle/boss_ai
 main	rom_tail_02	games/tbs/src/battle/regenerate
 main	rom_tail_02	games/tbs/sound/songs/mus_fight_together	.rodata

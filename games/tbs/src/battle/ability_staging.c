@@ -1182,5 +1182,23 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_GUARD, // Shield Wall
     BATTLE_ANIM_CUTTING_EDGE, // Claw Lock
     BATTLE_ANIM_IMPACT, // Stoke
+    BATTLE_ANIM_DELUDE, // Dim
+    BATTLE_ANIM_FROST, // Cold Spark
+    BATTLE_ANIM_SLEEP, // Lullaby
+    BATTLE_ANIM_CUTTING_EDGE, // Pinprick
+    BATTLE_ANIM_STICKY_GOO, // Rust
+    BATTLE_ANIM_MAD_DASH, // Scuttle
+    BATTLE_ANIM_DOUSE, // Foul Spray
+    BATTLE_ANIM_FLYING_ATTACK, // Dive
+    BATTLE_ANIM_IMPACT, // Lamp Swing
+    BATTLE_ANIM_QUAKE, // Cave-In
+    BATTLE_ANIM_NUMBING_STING, // Dry Sting
+    BATTLE_ANIM_GUARD, // Dig In
+    BATTLE_ANIM_FLARE, // Noon
+    BATTLE_ANIM_FLYING_ATTACK, // Stoop
+    BATTLE_ANIM_BIND, // Kneel
+    BATTLE_ANIM_CUTTING_EDGE, // Four Knives
+    BATTLE_ANIM_DEMON_FIRE, // Old Fire
+    BATTLE_ANIM_CURSE, // Broken Oath
 };
 // clang-format on

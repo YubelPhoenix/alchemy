@@ -248,3 +248,48 @@ Monster_SlagScorpionSprites:
 	.global Monster_StokerSprites
 Monster_StokerSprites:
 	.incbin "games/tbs/src/graphics/monster/stoker.frames.lz"
+
+	.balign 4, 0
+	.global Monster_NightOrbSprites
+Monster_NightOrbSprites:
+	.incbin "games/tbs/src/graphics/monster/night_orb.frames.lz"
+
+	.balign 4, 0
+	.global Monster_GraveSpriteSprites
+Monster_GraveSpriteSprites:
+	.incbin "games/tbs/src/graphics/monster/grave_sprite.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RustBeetleSprites
+Monster_RustBeetleSprites:
+	.incbin "games/tbs/src/graphics/monster/rust_beetle.frames.lz"
+
+	.balign 4, 0
+	.global Monster_CisternDrakeSprites
+Monster_CisternDrakeSprites:
+	.incbin "games/tbs/src/graphics/monster/cistern_drake.frames.lz"
+
+	.balign 4, 0
+	.global Monster_LanternMoleSprites
+Monster_LanternMoleSprites:
+	.incbin "games/tbs/src/graphics/monster/lantern_mole.frames.lz"
+
+	.balign 4, 0
+	.global Monster_DustScorpionSprites
+Monster_DustScorpionSprites:
+	.incbin "games/tbs/src/graphics/monster/dust_scorpion.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SundialHawkSprites
+Monster_SundialHawkSprites:
+	.incbin "games/tbs/src/graphics/monster/sundial_hawk.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RiteKeeperSprites
+Monster_RiteKeeperSprites:
+	.incbin "games/tbs/src/graphics/monster/rite_keeper.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SanctumFiendSprites
+Monster_SanctumFiendSprites:
+	.incbin "games/tbs/src/graphics/monster/sanctum_fiend.frames.lz"

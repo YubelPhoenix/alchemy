@@ -967,5 +967,75 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_SLAG_SCORPIONS, FORMATION_STOKER_SCORPION, FORMATION_STOKERS, FORMATION_SCORPION_MOTHS, FORMATION_STOKER_MOTHS, FORMATION_KNIGHT_SCORPIONS, FORMATION_STOKER_SCORPION_MOTH},
         .weights = {4, 4, 2, 4, 3, 2, 3},
     },
+    // 148: the Rift's last rooms: the memory, the broken hall, the archive and the crossing.
+    {
+        .rate = 38,
+        .level = 28,
+        .enemies = {FORMATION_SANCTUM_FIEND_KEEPERS, FORMATION_RITE_KEEPERS, 333, 339, 334, 343, FORMATION_SANCTUM_FIENDS},
+        .weights = {4, 4, 3, 3, 2, 2, 1},
+    },
+    // 149: the Forbidden Sanctum.
+    {
+        .rate = 34,
+        .level = 32,
+        .enemies = {FORMATION_RITE_KEEPERS, FORMATION_SANCTUM_FIEND_KEEPERS, FORMATION_SANCTUM_FIENDS, 342, 343, 337},
+        .weights = {4, 4, 2, 2, 3, 2},
+    },
+    // 150: the Observatory.
+    {
+        .rate = 40,
+        .level = 29,
+        .enemies = {FORMATION_DUST_SCORPIONS, FORMATION_HAWK_SCORPIONS, FORMATION_SUNDIAL_HAWKS, 341, 344, 337},
+        .weights = {4, 4, 2, 3, 2, 2},
+    },
+    // 151: the Survey Cavern.
+    {
+        .rate = 40,
+        .level = 20,
+        .enemies = {FORMATION_LANTERN_MOLES, 313, 316, 257, 235, 320},
+        .weights = {4, 3, 3, 3, 2, 2},
+    },
+    // 152: the Sunken Aqueduct.
+    {
+        .rate = 40,
+        .level = 18,
+        .enemies = {FORMATION_CISTERN_DRAKES, 212, 211, FORMATION_DRAKE_MANOWARS, 274, 235, 210},
+        .weights = {4, 3, 3, 3, 2, 2, 2},
+    },
+    // 153: the Forgotten Gaol, past the room where the captives are brought in.
+    {
+        .rate = 38,
+        .level = 17,
+        .enemies = {FORMATION_RUST_BEETLES, FORMATION_GUARD_BEETLES, FORMATION_GAOL_GUARDS, 235, 250, 270, 187},
+        .weights = {4, 3, 2, 3, 3, 3, 2},
+    },
+    // 154: the Ossuary.
+    {
+        .rate = 38,
+        .level = 15,
+        .enemies = {FORMATION_GRAVE_SPRITES, FORMATION_GHOST_SPRITES, FORMATION_GHOSTS, 186, 231, 232, 204},
+        .weights = {4, 4, 3, 2, 3, 2, 3},
+    },
+    // 155: Nythera's works. Isaac and Garet may come here by themselves.
+    {
+        .rate = 32,
+        .level = 6,
+        .enemies = {FORMATION_NIGHT_ORB_PAIR, FORMATION_NIGHT_ORBS, 63, 26, 35, 72},
+        .weights = {4, 3, 3, 3, 2, 2},
+    },
+    // 156: the Endless Stair.
+    {
+        .rate = 42,
+        .level = 28,
+        .enemies = {434, 435, FORMATION_NERETH_SOUL_DEATHS, 433, 439, 333},
+        .weights = {4, 3, 4, 2, 3, 2},
+    },
+    // 157: the Lockworks, between the gates.
+    {
+        .rate = 32,
+        .level = 30,
+        .enemies = {FORMATION_LOCK_CRAB_MOTHS, FORMATION_LOCK_SNAIL_MOTHS, FORMATION_SLUICE_CRAB_SNAILS, 454, FORMATION_SNAIL_LIGHTS, FORMATION_CRAB_URCHINS},
+        .weights = {4, 4, 3, 3, 2, 2},
+    },
 };
 // clang-format on

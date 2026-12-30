@@ -1308,7 +1308,9 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_ESCORTED))GaolService_OpenSupplyWing();
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_EAST_SHORTCUT))GaolService_OpenEastShortcut();
  if(GAOL_IS(AqueductGallery)||GAOL_IS(AqueductRegulator))Aqueduct_Arrive();
- GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+ /* The towns and the first room of the Gaol are quiet; the rest is encounter_rules.s's (watch/encounters.py). */
+ if(!(GAOL_IS(GaolWard)||GAOL_IS(GaolArchive)||GAOL_IS(GaolServiceLower)||GAOL_IS(GaolDetention)||GAOL_IS(AqueductGallery)||GAOL_IS(AqueductRegulator)||GAOL_IS(OssuaryGallery)||GAOL_IS(OssuaryVault)))
+  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
  if(GAOL_IS(Mournhollow)) { Gaol_SettleKeptPosition(PIXELS(360),PIXELS(648)); STORY_CALL(Mourn_Enter,(void))() STORY_CALL_END; }
  if(GAOL_IS(ForsakenParish)) Gaol_SettleKeptPosition(PIXELS(216),PIXELS(584));
  if(GAOL_IS(ForsakenParish)&&gSaveBlock.entrance==2) STORY_CALL(Parish_OnArrival,(void))() STORY_CALL_END;

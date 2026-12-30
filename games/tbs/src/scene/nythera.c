@@ -323,7 +323,10 @@ static void Northroad_MoonlightFirstArrival(void) {
 #include "nythera_dispatch.inc"
 
 s32 Nythera_Initialize(void) {
-    if (Nythera_FindScene()) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+    /* The village is quiet; its works are not. */
+    if (Nythera_FindScene() && !NYTHERA_SCENE_IS(NorthroadNytheraAccess) && !NYTHERA_SCENE_IS(NorthroadNytheraReflection) &&
+        !NYTHERA_SCENE_IS(NorthroadNytheraSpillway) && !NYTHERA_SCENE_IS(NorthroadNytheraReceiver))
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     if (NYTHERA_SCENE_IS(NorthroadMoonlightVillage)) {
         /* a finished facility stays open to a save that never heard her */
         if (GameFlag_Get(FLAG_NYTHERA_CONTAINED)) GameFlag_Set(FLAG_NYTHERA_JEZERA_TALKED);

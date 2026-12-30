@@ -546,6 +546,11 @@ gScene_BattleBackgroundRules:
 	backdrop SolSanctumBackdrop, OssuaryGallery
 	backdrop SolSanctumBackdrop, OssuaryVault
 	backdrop SolSanctumBackdrop, Cathedral, Foundry
+	backdrop SolSanctumBackdrop, GaolWard, GaolArchive, GaolServiceLower, GaolDetention, ObservatoryAscent, ObservatoryHall
+	backdrop SuhallaDesertBackdrop, ObservatoryExterior
+	backdrop MercuryLighthouseBackdrop, NorthroadNytheraAccess, NorthroadNytheraReflection, NorthroadNytheraSpillway, NorthroadNytheraReceiver
+	backdrop NerethSeaCaveBackdrop, EndlessStair
+	backdrop UmbralRiftBackdrop, UmbralMemory
 	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop

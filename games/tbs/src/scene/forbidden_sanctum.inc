@@ -35,6 +35,11 @@ static s32 Twin_Free(s32 room, s32 right, s32 x, s32 z) {
   return x >= left && x < left + 6 && z >= sTwinRooms[room].top && z < sTwinRooms[room].top + 6 &&
          MapGrid_GetMetatileBehaviorAt(0, TWIN_CENTRE(x), TWIN_CENTRE(z)) == 0;
 }
+/* Is this one of the pair on a square it can stand on, as the engine put it back? */
+static s32 Twin_Standing(s32 room, s32 right) {
+  struct Actor *stone = Actor_GetById(TWIN_FIRST + room * 2 + right);
+  return Twin_Free(room, right, stone->x.fixed >> 20, stone->z.fixed >> 20);
+}
 static s32 Twin_Ahead(s32 *stepX, s32 *stepZ) {
   struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
   s32 facing = (leader->facing + 0x2000) & 0xc000, i;
@@ -118,19 +123,22 @@ static void Twin_Ask(void) {
 }
 static void ForbiddenSanctum_Initialize(void) {
   struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
-  s32 room, row;
-  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  s32 room, row, back = 0;
   GameFlag_Set(FLAG_RETREAT_BLOCKED);
   Sound_PlaySong(MUS_UMBRAL_RIFT);
   if (GameFlag_Get(FLAG_FORBIDDEN_OPEN)) GameFlag_Set(FLAG_FORBIDDEN_FROST);
   for (room = 0; room < 2; room++) {
-    Twin_Place(room, Twin_Solved(room));
+    /* A fight, or a save, leaves the statues where they were pushed to. */
+    if (Twin_Solved(room) || !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || !Twin_Standing(room, 0) || !Twin_Standing(room, 1)) {
+      Twin_Place(room, Twin_Solved(room));
+      if (!Twin_Solved(room)) back = 1;
+    }
     if (Twin_Solved(room))
       for (row = 0; row < sTwinRooms[room].length; row++) Twin_BridgeRow(room, row);
   }
   /* A save made in the old rooms, or before the statues went back. */
   if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION) && leader != NULL &&
-      (!GameFlag_Get(FLAG_FORBIDDEN_OPEN) || MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 0)) {
+      (back || MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 0)) {
     Actor_SetPosition(ACTOR_PARTY_LEADER, TWIN_CENTRE(TWIN_MIDDLE), TWIN_CENTRE(39));
     MapGrid_CenterOnFollowedPoint();
   }

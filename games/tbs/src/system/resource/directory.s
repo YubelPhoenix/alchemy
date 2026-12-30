@@ -1074,6 +1074,15 @@ Resource_DirectoryTable:
 	resource ChoirKnightSprites, Monster_ChoirKnightSprites
 	resource SlagScorpionSprites, Monster_SlagScorpionSprites
 	resource StokerSprites, Monster_StokerSprites
+	resource NightOrbSprites, Monster_NightOrbSprites
+	resource GraveSpriteSprites, Monster_GraveSpriteSprites
+	resource RustBeetleSprites, Monster_RustBeetleSprites
+	resource CisternDrakeSprites, Monster_CisternDrakeSprites
+	resource LanternMoleSprites, Monster_LanternMoleSprites
+	resource DustScorpionSprites, Monster_DustScorpionSprites
+	resource SundialHawkSprites, Monster_SundialHawkSprites
+	resource RiteKeeperSprites, Monster_RiteKeeperSprites
+	resource SanctumFiendSprites, Monster_SanctumFiendSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
