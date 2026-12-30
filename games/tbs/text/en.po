@@ -84462,3 +84462,39 @@ msgstr "{argument_actor_name:1} plants her feet."
 msgctxt "MsgHalfPersephone"
 msgid "16677"
 msgstr "Claws scratch at the ground on every side."
+
+msgctxt "MsgPersephoneOneOfMine"
+msgid "16678"
+msgstr "You killed one of mine.{end_wait}"
+
+msgctxt "MsgPersephoneGaretEating"
+msgid "16679"
+msgstr "It was eating people!{end_wait}"
+
+msgctxt "MsgPersephoneFeed"
+msgid "16680"
+msgstr "I know. That's what I\nfeed them.{end_wait}"
+
+msgctxt "MsgPersephoneMiaWhere"
+msgid "16681"
+msgstr "Where do you get them?{end_wait}"
+
+msgctxt "MsgPersephoneWoman"
+msgid "16682"
+msgstr "A woman sends them to me.\nShe's very polite.{end_wait}"
+
+msgctxt "MsgPersephoneIsaacWho"
+msgid "16683"
+msgstr "Who is she?{end_wait}"
+
+msgctxt "MsgPersephoneAskHer"
+msgid "16684"
+msgstr "Ask her when you meet her.{page_break}How many of mine have you\nkilled?{end_wait}"
+
+msgctxt "MsgPersephoneIvanCount"
+msgid "16685"
+msgstr "I don't know.{end_wait}"
+
+msgctxt "MsgPersephoneKeepCount"
+msgid "16686"
+msgstr "Keep count. I will.{end_wait}"

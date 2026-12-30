@@ -67,17 +67,12 @@ static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
 
 /* "???" from behind (the author's sheet, 30 December 2026): she stands (0 to 7),
  * casts (16) and is hurt (17); her backs are 18, 19 and 20. -1 when a pose has
- * none. Casting she is drawn with her arm out to the right; standing and hurt she
- * looks to the left, and is turned over ("make sure they are facing the right
- * direction", the author, the same day). */
+ * none. They look to the right, as Aja's do, the scythe in the same hand in all
+ * three (creatures/mystery_backs.py). */
 static s32 AshfallMysteryBack(u32 id, s32 frame, u32 nativeFacing) {
   if ((id & 0xfff) != 489 || !(nativeFacing & 1))
     return -1;
   return frame >= 0 && frame < 8 ? 18 : frame == 16 || frame == 17 ? frame + 3 : -1;
-}
-
-static u32 AshfallMysteryBackMirror(s32 back, u32 nativeFacing) {
-  return (back == 19 ? nativeFacing ^ 0x80 : nativeFacing) & 0x80;
 }
 
 /* Align the rear slash's feet with the original pose without shortening
