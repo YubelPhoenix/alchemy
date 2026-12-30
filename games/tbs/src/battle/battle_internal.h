@@ -273,6 +273,8 @@ void Half_Stop(s32 unitId);
 void Half_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 element, s32 damageDealt, s32 spell);
 /* The hunts (hunts.c). */
 s32 Hunt_ChooseSlot(struct Unit *unit);
+s32 Hunt_Aim(s32 abilityId, s32 target);
+void Hunt_RoundStart(void);
 s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell);
 void Hunt_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt, s32 spell);
 s32 Hunt_Icons(struct Unit *unit);

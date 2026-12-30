@@ -5903,6 +5903,115 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 7,
         .power = 9,
     },
+    // Salt Shower, Saltpaw.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 8,
+    },
+    // Rake, Saltpaw.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 14,
+    },
+    // Dig Under, Saltpaw: nothing reaches it down there (battle/hunts.c).
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .range = 1,
+    },
+    // Come Up, Saltpaw: beneath whoever stood still.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 3,
+        .power = 14,
+    },
+    // Beckon, False Lamp.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SLEEP,
+        .range = 3,
+        .power = 6,
+    },
+    // Harbor Light, False Lamp.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 7,
+        .power = 8,
+    },
+    // Deep Bite, False Lamp.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 16,
+    },
+    // Swoop, Old Thatch.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 15,
+    },
+    // Roof Drop, Old Thatch: it lets go of somebody's house.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 5,
+        .power = 9,
+    },
+    // Loose Straw, Old Thatch.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 7,
+        .power = 7,
+    },
+    // Flour Cloud, the Baker: and then no fire (battle/hunts.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 7,
+        .power = 5,
+    },
+    // Oven Spit, the Baker.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 3,
+        .power = 8,
+    },
+    // Knead, the Baker.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 15,
+    },
 };
 // clang-format on
 

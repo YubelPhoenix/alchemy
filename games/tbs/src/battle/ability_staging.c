@@ -1240,5 +1240,18 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_DEMON_FIRE, // Gilded Breath
     BATTLE_ANIM_CUTTING_EDGE, // Tithe
     BATTLE_ANIM_QUAKE, // Dead Weight
+    BATTLE_ANIM_DELUDE, // Salt Shower
+    BATTLE_ANIM_CUTTING_EDGE, // Rake
+    BATTLE_ANIM_QUAKE, // Dig Under
+    BATTLE_ANIM_QUAKE, // Come Up
+    BATTLE_ANIM_SLEEP, // Beckon
+    BATTLE_ANIM_FLARE, // Harbor Light
+    BATTLE_ANIM_IMPACT, // Deep Bite
+    BATTLE_ANIM_FLYING_ATTACK, // Swoop
+    BATTLE_ANIM_QUAKE, // Roof Drop
+    BATTLE_ANIM_WING_FLUTTER, // Loose Straw
+    BATTLE_ANIM_DELUDE, // Flour Cloud
+    BATTLE_ANIM_FLARE, // Oven Spit
+    BATTLE_ANIM_IMPACT, // Knead
 };
 // clang-format on

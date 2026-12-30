@@ -84118,3 +84118,107 @@ msgstr "Tithe"
 msgctxt "MsgAbilityOldGoldWeight"
 msgid "16591"
 msgstr "Dead Weight"
+
+msgctxt "MsgEnemySaltpaw"
+msgid "16592"
+msgstr "Saltpaw"
+
+msgctxt "MsgEnemyFalseLamp"
+msgid "16593"
+msgstr "False Lamp"
+
+msgctxt "MsgEnemyOldThatch"
+msgid "16594"
+msgstr "Old Thatch"
+
+msgctxt "MsgEnemyBaker"
+msgid "16595"
+msgstr "The Baker"
+
+msgctxt "MsgAbilitySaltpawShower"
+msgid "16596"
+msgstr "Salt Shower"
+
+msgctxt "MsgAbilitySaltpawRake"
+msgid "16597"
+msgstr "Rake"
+
+msgctxt "MsgAbilitySaltpawDig"
+msgid "16598"
+msgstr "Dig Under"
+
+msgctxt "MsgAbilitySaltpawComeUp"
+msgid "16599"
+msgstr "Come Up"
+
+msgctxt "MsgAbilityLampBeckon"
+msgid "16600"
+msgstr "Beckon"
+
+msgctxt "MsgAbilityLampHarborLight"
+msgid "16601"
+msgstr "Harbor Light"
+
+msgctxt "MsgAbilityLampDeepBite"
+msgid "16602"
+msgstr "Deep Bite"
+
+msgctxt "MsgAbilityThatchSwoop"
+msgid "16603"
+msgstr "Swoop"
+
+msgctxt "MsgAbilityThatchRoofDrop"
+msgid "16604"
+msgstr "Roof Drop"
+
+msgctxt "MsgAbilityThatchStraw"
+msgid "16605"
+msgstr "Loose Straw"
+
+msgctxt "MsgAbilityBakerFlour"
+msgid "16606"
+msgstr "Flour Cloud"
+
+msgctxt "MsgAbilityBakerOvenSpit"
+msgid "16607"
+msgstr "Oven Spit"
+
+msgctxt "MsgAbilityBakerKnead"
+msgid "16608"
+msgstr "Knead"
+
+msgctxt "MsgHuntUnder"
+msgid "16609"
+msgstr "It goes under the salt!"
+
+msgctxt "MsgHuntLampOut"
+msgid "16610"
+msgstr "The lamp goes out!"
+
+msgctxt "MsgHuntLampLit"
+msgid "16611"
+msgstr "The lamp is lit again!"
+
+msgctxt "MsgHuntDown"
+msgid "16612"
+msgstr "It comes down!"
+
+msgctxt "MsgHuntUp"
+msgid "16613"
+msgstr "It is in the air again!"
+
+msgctxt "MsgHuntFlour"
+msgid "16614"
+msgstr "Flour hangs in the air."
+
+msgctxt "MsgHuntFlourUp"
+msgid "16615"
+msgstr "The flour goes up!"
+
+msgctxt "MsgHuntFlourDown"
+msgid "16616"
+msgstr "The flour settles."
+
+msgctxt "MsgHuntBurned"
+msgid "16617"
+msgstr "{argument_actor_name:1} takes {argument_signed_number} damage!"

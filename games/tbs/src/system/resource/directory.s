@@ -1110,6 +1110,10 @@ Resource_DirectoryTable:
 	resource RareDeepwingSprites, Monster_RareDeepwingSprites
 	resource RareBurrtailSprites, Monster_RareBurrtailSprites
 	resource RareOldGoldSprites, Monster_RareOldGoldSprites
+	resource SaltpawSprites, Monster_SaltpawSprites
+	resource FalseLampSprites, Monster_FalseLampSprites
+	resource OldThatchSprites, Monster_OldThatchSprites
+	resource BakerSprites, Monster_BakerSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

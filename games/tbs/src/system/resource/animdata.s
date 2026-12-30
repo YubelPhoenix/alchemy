@@ -144,4 +144,8 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_RareDeepwingSprites, 764
 	.2byte ResourceId_RareBurrtailSprites, 765
 	.2byte ResourceId_RareOldGoldSprites, 766
+	.2byte ResourceId_SaltpawSprites, 767
+	.2byte ResourceId_FalseLampSprites, 768
+	.2byte ResourceId_OldThatchSprites, 769
+	.2byte ResourceId_BakerSprites, 770
 	.2byte 0, 0

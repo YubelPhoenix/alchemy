@@ -122,8 +122,32 @@ def digger(k, a):
     return o
 
 
+def under(k):
+    """While it is down there: a heap of broken salt, the star and two claws of it showing, or nothing but the salt from behind."""
+    back = k % 2; p = k // 2; r = np.random.RandomState(40 + p % 3); o = np.zeros((64, 64), 'uint8'); cx = 31 + (0, 1, 0, 2, 4, 0)[p]; H = (13, 14, 15, 18, 17, 10)[p]
+    for x in range(64):                                                                  # the heap
+        u = abs(x - cx) / 24
+        if u >= 1: continue
+        t = int(61 - H * (1 - u ** 1.7) + (x * 7) % 3 - 1)
+        for y in range(max(0, t), 62): o[y, x] = rc('velvet', 60) if (x * 3 + y * 5) % 17 == 0 else rc('salt', 235 - 7 * (y - t) - 60 * u * (x > cx))
+    for q in range(11):                                                                  # and the blocks lying in it
+        bx, by, w = int(cx + r.uniform(-20, 20)), 0, r.randint(3, 6); by = int(61 - H * (1 - min(1, abs(bx - cx) / 24) ** 1.7) * r.uniform(.35, 1.05))
+        b = poly([(bx - w, by), (bx - 1, by - w), (bx + w, by - 1), (bx + w - 1, by + w - 1), (bx - w + 1, by + w)], lambda x, y: ('salt', 255 if x + y < bx + by - 1 else 170 if x < bx + 2 else 95))
+        b = outline(b, 'salt', 30); b[62:] = 0; o = np.where(b > 0, b, o)
+    if not back and p != 5:
+        nx, ny = cx + 12, 61 - H + 3
+        for hx in (nx - 13, nx + 8):
+            for e in (-3, 0, 3):
+                for t in range(6): o[ny + 6 - t, hx + e + (t > 3)] = rc('horn', 250 - 22 * (5 - t)); o[ny + 6 - t, hx + e + (t > 3) + 1] = rc('velvet', 0)
+        for q in range(7):
+            t = np.radians(q * 360 / 7 + 12)
+            for R in (2, 3, 4): o[int(round(ny + R * np.sin(t))), int(round(nx + .8 * R * np.cos(t)))] = rc('gill', 150 + 25 * R)
+        o[ny - 1:ny + 2, nx - 1:nx + 2] = rc('gill', 200); o[ny, nx] = rc('gill', 10)
+    return o
+
+
 LAMP = {0: (41, 7), 2: (39, 9), 4: (40, 9), 6: (32, 16), 8: (54, 6), 10: (46, 3), 1: (20, 7), 3: (21, 9), 5: (20, 9), 7: (30, 16), 9: (8, 7), 11: (18, 4)}
-def false_lamp(k, a):
+def false_lamp(k, a, out=False):
     def f(x, y, h, s, v, l):
         if (h > 195 or h < 12) and s > 60: return 'fin', l * 1.05
         if 105 <= h < 140 and s > 60: return 'bellyf', l * .95                          # its belly
@@ -135,7 +159,7 @@ def false_lamp(k, a):
     lx, ly = P[-1][0], max(2, P[-1][1]) + 4; lx = min(58, max(5, lx)); g = np.zeros((64, 64), 'uint8')
     for y in range(64):
         for x in range(64):
-            if abs(x - lx) <= 4 and abs(y - ly) <= 5: g[y, x] = rc('iron', 60) if abs(x - lx) == 4 or abs(y - ly) == 5 else rc('straw', 255 if (x - lx) ** 2 + (y - ly) ** 2 < 6 else 205)
+            if abs(x - lx) <= 4 and abs(y - ly) <= 5: g[y, x] = rc('iron', 60) if abs(x - lx) == 4 or abs(y - ly) == 5 else rc('abyss', 190 if x - lx == y - ly - 1 else 70) if out else rc('straw', 255 if (x - lx) ** 2 + (y - ly) ** 2 < 6 else 205)
             elif abs(x - lx) <= 2 and y == ly - 6: g[y, x] = rc('iron', 120)
     return stack(b, o, g)
 
@@ -173,7 +197,7 @@ def baker(k, a):
 
 
 HUNTS = (('crawler', wheelback, 'wheelback'), ('bear', digger, 'digger'), ('winged_dragon', false_lamp, 'false_lamp'), ('vulture', thatch, 'old_thatch'), ('serpent', baker, 'baker'))
-IN_GAME = ('wheelback',)
+IN_GAME = ('wheelback', 'digger', 'false_lamp', 'old_thatch', 'baker')
 
 
 def road_cart():
@@ -185,11 +209,12 @@ def road_cart():
 
 
 if __name__ == '__main__':
-    o = Image.new('RGB', (12 * 130, len(HUNTS) * 130), (70, 62, 96))
+    o = Image.new('RGB', (24 * 130, len(HUNTS) * 130), (70, 62, 96))
     for r, (n, f, out) in enumerate(HUNTS):
         w, F = frames(n); G = [f(k, a) for k, a in enumerate(F)]
-        if out == 'wheelback': G = G[:12] + [f(k, a, True) for k, a in enumerate(F[:12])]
-        for k, a in enumerate(G[:12]): o.paste(Image.fromarray(np.array([VV.pal[i] if i < 224 else (0, 0, 0) for i in range(256)], np.uint8)[a]).resize((128, 128), 0), (k * 130, r * 130), Image.fromarray(((a > 0) * 255).astype('uint8')).resize((128, 128), 0))
+        if out in ('wheelback', 'false_lamp'): G = G[:12] + [f(k, a, True) for k, a in enumerate(F[:12])]
+        if out == 'digger': G = G[:12] + [under(k) for k in range(12)]
+        for k, a in enumerate(G[:24]): o.paste(Image.fromarray(np.array([VV.pal[i] if i < 224 else (0, 0, 0) for i in range(256)], np.uint8)[a]).resize((128, 128), 0), (k * 130, r * 130), Image.fromarray(((a > 0) * 255).astype('uint8')).resize((128, 128), 0))
         if sys.argv[1:] == ['write'] and out in IN_GAME:
             im = Image.fromarray(np.vstack(G), 'P'); im.putpalette(Image.open(M + n + '.png').getpalette()); im.save(f'games/tbs/src/graphics/monster/{out}.png')
     o.save('/tmp/play/hunts.png')

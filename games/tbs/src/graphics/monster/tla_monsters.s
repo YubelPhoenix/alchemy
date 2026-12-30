@@ -353,3 +353,23 @@ Monster_RareBurrtailSprites:
 	.global Monster_RareOldGoldSprites
 Monster_RareOldGoldSprites:
 	.incbin "games/tbs/src/graphics/monster/rare_old_gold.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SaltpawSprites
+Monster_SaltpawSprites:
+	.incbin "games/tbs/src/graphics/monster/digger.frames.lz"
+
+	.balign 4, 0
+	.global Monster_FalseLampSprites
+Monster_FalseLampSprites:
+	.incbin "games/tbs/src/graphics/monster/false_lamp.frames.lz"
+
+	.balign 4, 0
+	.global Monster_OldThatchSprites
+Monster_OldThatchSprites:
+	.incbin "games/tbs/src/graphics/monster/old_thatch.frames.lz"
+
+	.balign 4, 0
+	.global Monster_BakerSprites
+Monster_BakerSprites:
+	.incbin "games/tbs/src/graphics/monster/baker.frames.lz"

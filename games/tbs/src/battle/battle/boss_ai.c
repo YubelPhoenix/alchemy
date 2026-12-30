@@ -1549,7 +1549,7 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_GuardChooseSlot(unit, firstPick);
   if ((unit)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (unit)->id <= ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW)
     return Four_ChooseSlot(unit, firstPick);
-  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WHEELBACK)
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WHEELBACK || (unit->id == ENEMY_ID_WIDE && unit->enemyId >= ENEMY_ID_FIRST + ENEMY_ROW_SALTPAW && unit->enemyId <= ENEMY_ID_FIRST + ENEMY_ROW_BAKER))
     return Hunt_ChooseSlot(unit);
   if (IS_KINGS_SOLDIER(unit))
     return BossAI_SoldierChooseSlot(unit);

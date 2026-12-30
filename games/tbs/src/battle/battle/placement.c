@@ -94,7 +94,7 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   // matching EN function by 148 bytes, so each case keeps its own store.
   // Bandit and Orc Captain are set to 1.0 again.
   actor->scale = Q16_ONE;
-  switch (unit->id) {
+  switch (UNIT_KIND(unit)) {
   // "???" (the author, 22 December 2026): alone outside Venus Lighthouse 1.15 was
   // too large and 1.06 a tad too small; in the Rift she stands level with Heart.
   case ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER:
@@ -114,6 +114,10 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_REEFBACK:
   case ENEMY_ID_FIRST + ENEMY_ROW_ROYAL_SENTINEL:
   case ENEMY_ID_FIRST + ENEMY_ROW_WHEELBACK:
+  case ENEMY_ID_FIRST + ENEMY_ROW_SALTPAW:
+  case ENEMY_ID_FIRST + ENEMY_ROW_FALSE_LAMP:
+  case ENEMY_ID_FIRST + ENEMY_ROW_OLD_THATCH:
+  case ENEMY_ID_FIRST + ENEMY_ROW_BAKER:
     actor->scale = 0x14ccc;
     break;
   case ENEMY_ID_FIRST + ENEMY_ROW_SALTMAW:

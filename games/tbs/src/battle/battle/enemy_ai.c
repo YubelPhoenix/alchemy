@@ -489,7 +489,7 @@ select_again:
         opponentTarget = BattleAI_ChooseRandomTarget(opponentIsParty);
       }
       if (opponentTarget != TARGET_PICK_NONE) {
-        request->target = Pressure_Aim(request->unitId, abilityId, opponentTarget);
+        request->target = Hunt_Aim(abilityId, Pressure_Aim(request->unitId, abilityId, opponentTarget));
         needsChoice = 0;
       }
       break;

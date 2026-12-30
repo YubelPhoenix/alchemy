@@ -1657,5 +1657,33 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 270: Saltpaw (creatures/hunts.py).
+    {
+        .animation = 767,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 271: False Lamp (creatures/hunts.py).
+    {
+        .animation = 768,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 272: Old Thatch (creatures/hunts.py).
+    {
+        .animation = 769,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 273: The Baker (creatures/hunts.py).
+    {
+        .animation = 770,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

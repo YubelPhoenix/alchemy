@@ -184,6 +184,10 @@ static const u16 sFallsShare[][4] = {
 /// The hunts, the same way.
 static const u16 sHuntShare[][4] = {
     {820, 118, 150, 96}, // Wheelback
+    {820, 112, 140, 80}, // Saltpaw
+    {840, 112, 140, 88}, // False Lamp
+    {780, 112, 130, 118}, // Old Thatch
+    {880, 114, 140, 100}, // the Baker
 };
 
 /// Jezera's duel at Nythera is open from early on and stays open: "she is too
@@ -315,7 +319,7 @@ static void Enemy_KeepPace(struct Unit *unit, s32 index) {
 /// and the figures of scripted fights.
 static s32 Enemy_HasOwnMatch(s32 index) {
   return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_JEZERA || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
-         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_STOKER) || index == 0 || index == 114 || index == 117 || index == 190;
+         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_STOKER) || (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_BAKER) || index == 0 || index == 114 || index == 117 || index == 190;
 }
 
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
@@ -396,7 +400,9 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   if (index >= ENEMY_ROW_SNOW_JACKAL && index <= ENEMY_ROW_STOKER)
     Nereth_MatchParty(unit, sBeastShare[index - ENEMY_ROW_SNOW_JACKAL]);
   if (index == ENEMY_ROW_WHEELBACK)
-    Nereth_MatchParty(unit, sHuntShare[index - ENEMY_ROW_WHEELBACK]);
+    Nereth_MatchParty(unit, sHuntShare[0]);
+  if (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_BAKER)
+    Nereth_MatchParty(unit, sHuntShare[1 + index - ENEMY_ROW_SALTPAW]);
   if (index == ENEMY_ROW_JEZERA)
     Jezera_MatchParty(unit);
   if (index == ENEMY_ROW_KINGS_SOLDIER)
@@ -457,6 +463,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
                            : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
                            : index == ENEMY_ROW_WHEELBACK ? MsgEnemyWheelback
+                           : index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_BAKER ? MsgEnemySaltpaw + index - ENEMY_ROW_SALTPAW
                            : index >= ENEMY_ROW_LONGLEGS && index <= ENEMY_ROW_OLD_GOLD ? MsgEnemyLonglegs + index - ENEMY_ROW_LONGLEGS
                            : index >= ENEMY_ROW_NIGHT_ORB && index <= ENEMY_ROW_SANCTUM_FIEND ? MsgEnemyNightOrb + index - ENEMY_ROW_NIGHT_ORB
                            : index >= ENEMY_ROW_SNOW_JACKAL && index <= ENEMY_ROW_STOKER ? MsgEnemySnowJackal + index - ENEMY_ROW_SNOW_JACKAL

@@ -153,6 +153,7 @@ void Half_BeginRound(void) {
 
   for (i = 0; i < BATTLE_ENEMY_CAPACITY; i++)
     gBattleWork->half[i] &= ~HALF_FRESH;
+  Hunt_RoundStart();
 }
 
 /// Whether what a unit warned of comes this round: then it waits for the rest.
