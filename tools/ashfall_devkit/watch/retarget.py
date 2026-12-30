@@ -14,9 +14,9 @@ def symbols():
     return {x[2]: int(x[0], 16) for l in out.splitlines() if len(x := l.split()) == 3}
 class Fight:
     def __init__(s):
-        s.sym = symbols(); b = bytearray(Path(play.ROM).read_bytes()); z = s.sym['gEncounterZones']-0x8000000; f = s.sym['gFormations']-0x8000000+16
-        for n in range(144): struct.pack_into('<8H', b, z+28*n+4, *[1]*8)                                       # every encounter is formation 1, and that is five of one kind
-        b[f:f+16] = bytes([2, 1, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 0, 0, 0, 0]); s.tmp = tempfile.TemporaryDirectory(); rom = Path(s.tmp.name)/'retarget.gba'; rom.write_bytes(b)
+        s.sym = symbols(); b = bytearray(Path(play.ROM).read_bytes()); z = s.sym['gEncounterZones']-0x8000000; f = s.sym['gFormations']-0x8000000+24                  # struct Formation: a layout, five halfword rows, five fewest, five most, and two of padding
+        for n in range(148): struct.pack_into('<8H', b, z+28*n+4, *[1]*8)                                       # every encounter is formation 1, and that is five of one kind
+        b[f:f+22] = bytes([2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 0, 0, 0, 0]); s.tmp = tempfile.TemporaryDirectory(); rom = Path(s.tmp.name)/'retarget.gba'; rom.write_bytes(b)
         s.g = g = Game('LowerWorld', 1, (7972, 4148), off=[0x160], rom=str(rom))
         for n in range(260):
             g.hold([('LEFT', 'RIGHT')[n % 2]], 24)

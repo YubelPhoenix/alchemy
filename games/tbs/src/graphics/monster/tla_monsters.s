@@ -218,3 +218,33 @@ Monster_CliffApeSprites:
 	.global Monster_FrostTrunkSprites
 Monster_FrostTrunkSprites:
 	.incbin "games/tbs/src/graphics/monster/frost_trunk.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SnowJackalSprites
+Monster_SnowJackalSprites:
+	.incbin "games/tbs/src/graphics/monster/snow_jackal.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RimeVultureSprites
+Monster_RimeVultureSprites:
+	.incbin "games/tbs/src/graphics/monster/rime_vulture.frames.lz"
+
+	.balign 4, 0
+	.global Monster_ThicketImpSprites
+Monster_ThicketImpSprites:
+	.incbin "games/tbs/src/graphics/monster/thicket_imp.frames.lz"
+
+	.balign 4, 0
+	.global Monster_ChoirKnightSprites
+Monster_ChoirKnightSprites:
+	.incbin "games/tbs/src/graphics/monster/choir_knight.frames.lz"
+
+	.balign 4, 0
+	.global Monster_SlagScorpionSprites
+Monster_SlagScorpionSprites:
+	.incbin "games/tbs/src/graphics/monster/slag_scorpion.frames.lz"
+
+	.balign 4, 0
+	.global Monster_StokerSprites
+Monster_StokerSprites:
+	.incbin "games/tbs/src/graphics/monster/stoker.frames.lz"

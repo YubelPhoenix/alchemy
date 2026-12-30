@@ -1468,5 +1468,47 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 243: Snow Jackal (creatures/namaris_beasts.py).
+    {
+        .animation = 740,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 244: Rime Vulture (creatures/namaris_beasts.py).
+    {
+        .animation = 741,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 245: Thicket Imp (creatures/namaris_beasts.py).
+    {
+        .animation = 742,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 246: Choir Knight (creatures/namaris_beasts.py).
+    {
+        .animation = 743,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 247: Slag Scorpion (creatures/namaris_beasts.py).
+    {
+        .animation = 744,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 248: Stoker (creatures/namaris_beasts.py).
+    {
+        .animation = 745,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

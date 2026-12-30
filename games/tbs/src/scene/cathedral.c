@@ -182,7 +182,7 @@ static void Sun_Task(void) {
 }
 s32 Cathedral_Initialize(void) {
   s32 i;
-  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  if (IN_SUN_ROOM) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); /* only the two of them */
   if (!IN_SUN_ROOM) {
     for (i = 0; i < NAVE_W * NAVE_H; i++) sShown[0][i] = -1;
     Nave_Follow();

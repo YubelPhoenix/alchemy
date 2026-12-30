@@ -32,7 +32,7 @@
 #define ROUND_STOPS (sizeof(sVioletRounds[0]) / sizeof(sVioletRounds[0][0]))
 enum { VIOLET_FROM_DUSKWATCH = 1, VIOLET_FROM_NORTH, VIOLET_BACK_TO_FIRST, VIOLET_BACK_TO_SECOND, VIOLET_FROM_FIGHT };
 enum { VIOLET_ITS_ME = 90, VIOLET_FOUND, VIOLET_FIGHT, VIOLET_WON };
-static s8 sPart, sStop; /* which stretch she walks, and the stop she is on her way to */
+static s8 sPart, sStop, sFought; /* which stretch she walks, the stop she is on her way to, and whether they are just out of a fight with something else */
 
 static void Violet_Start(void) { STORY_CALL(Violet_ItsMe, (void))() STORY_CALL_END; }
 static void Violet_After(void) { STORY_CALL(Violet_Won, (void))() STORY_CALL_END; }
@@ -85,10 +85,20 @@ static void Violet_Task(void) {
   if (z < 176) { gFieldWork->raisedTrigger = VIOLET_FIGHT; return; }
   part = z < 592;
   if (part != sPart) { /* she is always ahead of them */
-    sPart = part, sStop = 1;
-    Actor_SetPosition(ACTOR_VIOLET_LETHE, PIXELS(sVioletRounds[part][0][0]), PIXELS(sVioletRounds[part][0][1]));
+    s32 from = 0;
+    if (sFought) { /* a fight does not put her on top of them: she is at the far end of her round */
+      s32 i, best = -1;
+      for (i = 0; i < (s32)ROUND_STOPS; i++) {
+        s32 far;
+        dx = sVioletRounds[part][i][0] - x, dz = sVioletRounds[part][i][1] - z, far = dx * dx + dz * dz;
+        if (far > best) best = far, from = i;
+      }
+      sFought = 0;
+    }
+    sPart = part, sStop = from + 1 < (s32)ROUND_STOPS ? from + 1 : 0;
+    Actor_SetPosition(ACTOR_VIOLET_LETHE, PIXELS(sVioletRounds[part][from][0]), PIXELS(sVioletRounds[part][from][1]));
     Actor_SetSpeed(ACTOR_VIOLET_LETHE, 0x10000, 0x8000);
-    Actor_ResetAndSetPositionInMode2(ACTOR_VIOLET_LETHE, sVioletRounds[part][1][0], sVioletRounds[part][1][1]);
+    Actor_ResetAndSetPositionInMode2(ACTOR_VIOLET_LETHE, sVioletRounds[part][sStop][0], sVioletRounds[part][sStop][1]);
     return;
   }
   hx = lethe->x.part.pixel, hz = lethe->z.part.pixel;
@@ -102,8 +112,7 @@ static void Violet_Task(void) {
   }
 }
 s32 VioletForest_Initialize(void) {
-  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
-  sPart = -1;
+  sPart = -1, sFought = GameFlag_Get(FLAG_KEEP_PARTY_POSITION) != 0;
   if (gSaveBlock.entrance != VIOLET_FROM_FIGHT || gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99) GameFlag_Clear(FLAG_VIOLET_PENDING); /* the result counts the beaten */
   if (GameFlag_Get(FLAG_VIOLET_PENDING)) Actor_SetPosition(ACTOR_VIOLET_LETHE, PIXELS(512), PIXELS(192));
   if (!GameFlag_Get(FLAG_VIOLET_WON)) Task_Add(Violet_Task, TASK_PASS_FRAME - 10);

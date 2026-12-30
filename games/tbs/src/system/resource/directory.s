@@ -1068,6 +1068,12 @@ Resource_DirectoryTable:
 	resource Field_FabFoundryHeart_TilesC, Field_FabFoundryHeart_TilesC
 	resource Field_FabFoundryHeart_TilesD, Field_FabFoundryHeart_TilesD
 	resource Overlay6BF, Resource_Overlay6BF @ the Mirror-Foundry (scene/foundry.c)
+	resource SnowJackalSprites, Monster_SnowJackalSprites
+	resource RimeVultureSprites, Monster_RimeVultureSprites
+	resource ThicketImpSprites, Monster_ThicketImpSprites
+	resource ChoirKnightSprites, Monster_ChoirKnightSprites
+	resource SlagScorpionSprites, Monster_SlagScorpionSprites
+	resource StokerSprites, Monster_StokerSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

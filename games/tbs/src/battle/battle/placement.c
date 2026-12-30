@@ -59,9 +59,9 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   // character fighting on the enemy side (a link opponent, a unit id above
   // ALLY_MAX) takes palette 1.
   if (unit->classId == CLASS_NONE) {
-    sprite = BattleSprite_GetSprite(unit->id);
+    sprite = BattleSprite_GetSprite(UNIT_KIND(unit));
     if (registeredSprite == 0)
-      palette = BattleSprite_GetPalette(unit->id);
+      palette = BattleSprite_GetPalette(UNIT_KIND(unit));
     else
       sprite = registeredSprite;
   } else {
@@ -272,7 +272,7 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   actor->active = 0;
   actor->fading = 0;
   actor->shadow = BATTLE_SHADOW_SPRITE;
-  classId = unit->id;
+  classId = UNIT_KIND(unit);
   actor->overlay = weaponSprite;
 
   // Isaac and Garet draw a Machete as part of their own sprite, with no
@@ -375,7 +375,7 @@ void BattlePlacement_LayoutEnemies(u16 *actorIds, s32 count, s32 *xPositions,
       spacing = 25;
       if (!IS_PLACEHOLDER_ID(actorIds[index])) {
         actor = Unit_GetFar(actorIds[index]);
-        spacing = BattleSprite_IsSmall(actor->id) ? 27 : 38;
+        spacing = BattleSprite_IsSmall(UNIT_KIND(actor)) ? 27 : 38;
         // The first place keeps -80 whatever its class.
         if (actor->id == ENEMY_FUSION_DRAGON || actor->id == ENEMY_KRAKEN) {
           xPositions[index] = -50;
@@ -388,7 +388,7 @@ void BattlePlacement_LayoutEnemies(u16 *actorIds, s32 count, s32 *xPositions,
     if (!IS_PLACEHOLDER_ID(actorIds[index])) {
       struct Unit *actor = Unit_GetFar(actorIds[index]);
 
-      spacing = BattleSprite_IsSmall(actor->id) ? 27 : 38;
+      spacing = BattleSprite_IsSmall(UNIT_KIND(actor)) ? 27 : 38;
     }
     z -= spacing / 2;
   }

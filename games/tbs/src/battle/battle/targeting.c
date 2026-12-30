@@ -423,7 +423,7 @@ s32 BattleAI_ChooseTarget(s32 userId, struct AbilityDefinition *action) {
 
   if (action->targetMode == ABILITY_TARGET_FOES && action->range == 1 &&
       ((struct EnemyDefinition *)Enemy_GetDefinitionFar(
-           Unit_GetFar(userId)->id))
+           UNIT_KIND(Unit_GetFar(userId))))
               ->targetStrategy != TARGET_STRATEGY_RANDOM &&
       (u32)((action->flags & ABILITY_FORMULA_MASK) - ABILITY_FORMULA_ATTACK) <=
           ABILITY_FORMULA_DAMAGE - ABILITY_FORMULA_ATTACK) {
@@ -439,7 +439,7 @@ s32 BattleAI_ChooseTarget(s32 userId, struct AbilityDefinition *action) {
         thisUnit = Unit_GetFar(unitIds[innerIndex]);
         nextUnit = Unit_GetFar(unitIds[innerIndex + 1]);
         if (((struct EnemyDefinition *)Enemy_GetDefinitionFar(
-                 Unit_GetFar(userId)->id))
+                 UNIT_KIND(Unit_GetFar(userId))))
                 ->targetStrategy == TARGET_STRATEGY_MOST_HP) {
           value = thisUnit->hp;
           nextValue = nextUnit->hp;

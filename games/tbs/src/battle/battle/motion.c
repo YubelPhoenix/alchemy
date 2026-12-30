@@ -468,7 +468,7 @@ s32 BattleMotion_ProjectConditionalPosition(s32 unitId, s32 *projected) {
   spriteScale = Iwram_MulQ16(projectedHeight, record->scale);
   if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS)
     projectedHeight = Iwram_MulQ16(spriteScale, BattleUnit_GetEffectHeight(unitId) >> 16);
-  else if (BattleSprite_IsSmall(Unit_GetFar(unitId)->id) != 0)
+  else if (BattleSprite_IsSmall(UNIT_KIND(Unit_GetFar(unitId))) != 0)
     projectedHeight = Iwram_MulQ16(spriteScale, 24);
   else
     projectedHeight = Iwram_MulQ16(spriteScale, 48);
@@ -484,10 +484,10 @@ s32 BattleUnit_GetEffectHeight(s32 unitId) {
   u32 height;
   u8 classId;
 
-  classId = Unit_GetFar(unitId)->id;
+  classId = UNIT_KIND(Unit_GetFar(unitId));
   height = (u8)BattleSprite_GetAnimHeight(classId) << 16;
   if (height == 0) {
-    classId = Unit_GetFar(unitId)->id;
+    classId = UNIT_KIND(Unit_GetFar(unitId));
     if (BattleSprite_IsSmall(classId) != 0) {
       height = 0x180000;
     } else {

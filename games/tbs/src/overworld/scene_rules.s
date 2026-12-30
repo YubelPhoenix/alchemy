@@ -545,6 +545,7 @@ gScene_BattleBackgroundRules:
 	backdrop NerethTrenchBackdrop, RiftScarTrench
 	backdrop SolSanctumBackdrop, OssuaryGallery
 	backdrop SolSanctumBackdrop, OssuaryVault
+	backdrop SolSanctumBackdrop, Cathedral, Foundry
 	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop

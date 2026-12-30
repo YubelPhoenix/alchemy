@@ -178,7 +178,7 @@ void BattleAnim_RunBeamSequence(struct BattleAnimArgs *args) {
     // user's class is flagged in the summon table and SE_IMPACT otherwise. On
     // frame 4 the target takes KNOCKBACK_NUDGE.
     if (frame == 5) {
-      if (BattleSprite_HasHeavyImpactFar(unit->id))
+      if (BattleSprite_HasHeavyImpactFar(UNIT_KIND(unit)))
         ANIM_SHOW_DAMAGE(SE_HEAVY_IMPACT);
       else
         ANIM_SHOW_DAMAGE(SE_IMPACT);

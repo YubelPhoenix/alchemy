@@ -18,13 +18,13 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix);
 s32 BattleSprite_GetSprite(s32 index);
 s32 BattleSprite_GetPalette(s32 index);
 
-#define BEATEN_FLAG(id) (0x600 + (id)) /* ENEMY_DEFEATED_FLAG of battle/battle_internal.h */
+#define BEATEN_FLAG(id) ((id) < 256 ? 0x600 + (id) : (id) - 256 + FLAG_ENEMY_WIDE_BEATEN) /* ENEMY_DEFEATED_FLAG of battle/battle_internal.h */
 #define ENEMY_UNIT 0x80
 #define NO_LETTER 99 ///< past the last of the letters that tell two of a kind apart
 #define FLEES 498    ///< the ability of the small ones that run away
 #define MOVES_SHOWN 4
 #define ROWS 7       ///< names on the screen at once: the letters are 128 tiles in all
-#define KNOWN 240    ///< at most
+#define KNOWN (ENEMY_ID_FIRST + ENEMY_ROW_LAST + 1)
 #define MOVES 8
 #define PICTURE_X 183
 #define PICTURE_Y 74
@@ -42,7 +42,7 @@ extern const struct BookSheet gSpriteFrameCache_Sources[];
 extern struct ActorSystemWork *gActorSystemWork;
 
 struct Book {
-  u8 ids[KNOWN];
+  u16 ids[KNOWN];
   s32 count;
   struct Sprite *picture[2];
   u8 *frames;

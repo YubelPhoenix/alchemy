@@ -353,7 +353,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
     s32 classId;
     s32 newUnitId;
 
-    classId = actor->id;
+    classId = UNIT_KIND(actor);
     newUnitId = Enemy_GetFreeUnitId();
     if (ability->effect == ABILITY_EFFECT_CALL_HELP)
       classId = BattleFormation_GetRandomMember(battle->formation);

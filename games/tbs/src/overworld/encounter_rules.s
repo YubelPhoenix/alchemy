@@ -227,4 +227,7 @@ gScene_EncounterRules:
 	encounter_rule UndertowCisterns, -1, -1, 1, 141
 	encounter_rule CascadeGrotto, -1, -1, 1, 142
 	encounter_rule Canyon, -1, -1, 1, 143
+	encounter_rule VioletForest, -1, -1, 1, 145
+	encounter_rule Cathedral, -1, -1, 1, 146
+	encounter_rule Foundry, -1, -1, 1, 147
 	.2byte -1, -1, 0, 0	@ end

@@ -662,7 +662,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     // none. Each is played by id range (ANIM_BY_ID_RANGE).
     if (actor->classId == CLASS_NONE) {
       plan->animation =
-          BattleSprite_GetAttackAnim(actor->id) | ANIM_BY_ID_RANGE;
+          BattleSprite_GetAttackAnim(UNIT_KIND(actor)) | ANIM_BY_ID_RANGE;
     } else {
       plan->animation = 0;
       switch (actor->id) {

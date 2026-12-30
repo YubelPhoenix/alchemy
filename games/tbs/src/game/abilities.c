@@ -5302,6 +5302,113 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 12,
     },
+    // Hamstring. Snow Jackal: one of them low, at the back of the leg.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 1,
+        .power = 13,
+    },
+    // Cold Feathers. Rime Vulture: a wing full of frost over three of them.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_ATTACK_DOWN,
+        .range = 3,
+        .power = 9,
+    },
+    // Barbed Snare. Thicket Imp: a loop of thorn, and then the knife.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 12,
+    },
+    // Hush. Choir Knight: whoever it strikes cannot call their Psynergy.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SEAL,
+        .range = 3,
+        .power = 8,
+    },
+    // Slag Sting. Slag Scorpion: what is in the tail is still molten.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_VENOM,
+        .range = 1,
+        .power = 13,
+    },
+    // Open Furnace. Stoker: it opens its mouth.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 7,
+        .power = 8,
+    },
+    // Howl. Snow Jackal: the whole pack hits harder.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_ATTACK_UP,
+        .range = ABILITY_RANGE_ALL,
+        .power = 0,
+    },
+    // Pick Clean. Rime Vulture: it eats half of what it takes.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 12,
+    },
+    // Thorn Dust. Thicket Imp: thrown in three faces.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 3,
+        .power = 8,
+    },
+    // Shield Wall. Choir Knight: its whole side is harder to hurt.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = ABILITY_RANGE_ALL,
+        .power = 0,
+    },
+    // Claw Lock. Slag Scorpion: it holds on and crushes what they wear.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 14,
+    },
+    // Stoke. Stoker: its whole side burns hotter.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_ATTACK_UP,
+        .range = ABILITY_RANGE_ALL,
+        .power = 0,
+    },
 };
 // clang-format on
 

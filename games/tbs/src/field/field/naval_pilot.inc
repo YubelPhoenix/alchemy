@@ -35,27 +35,36 @@ static s32 NavalPilot_Near(struct Actor *actor, s32 x, s32 z, s32 tolerance) {
 }
 
 #if ASHFALL_NAVAL_EASTERN && ASHFALL_NAVAL_CAMPAIGN_DRAFT
-/* A walking player boards from anywhere on the shore beside the hull, not
- * from one spot he has to find (the author, 24 December 2026). The straight
- * way to the jump's land anchor must be dry: nobody boards across a creek. */
-#define NAVAL_PILOT_BOARD_RADIUS 24
+/* A walking player boards from anywhere beside the hull, as in The Lost Age
+ * (its world map's boarding event: within sixteen pixels of the ship, or
+ * touching it), not from one spot he has to find (the author, 24 and
+ * 30 December 2026). (x, z) is the hull. The straight way to it is dry until the
+ * water it lies in: nobody boards across a creek or off a cliff. */
+#define NAVAL_PILOT_BOARD_RADIUS 44
 static s32 NavalPilot_CanBoardFromLand(struct Actor *actor, s32 x, s32 z) {
-  s32 fromX = actor->x.fixed, fromZ = actor->z.fixed, i;
-  s32 stepX = (x * Q16_ONE - fromX) / 8, stepZ = (z * Q16_ONE - fromZ) / 8;
-  if (!NavalPilot_Near(actor, x, z, NAVAL_PILOT_BOARD_RADIUS)) return 0;
-  for (i = 2; i <= 8; i++)
-    if (!NavalPilot_Clear(fromX + stepX * i, fromZ + stepZ * i, 0, 0)) return 0;
-  return 1;
+  struct WorldPosition p;
+  s32 dx = x - actor->x.part.pixel, dz = z - actor->z.part.pixel, i, value, wet = 0;
+  if (dx * dx + dz * dz > NAVAL_PILOT_BOARD_RADIUS * NAVAL_PILOT_BOARD_RADIUS) return 0;
+  p.height = 0;
+  for (i = 0; i <= 12; i++) {
+    p.x = actor->x.fixed + dx * i * Q16_ONE / 12;
+    p.y = actor->z.fixed + dz * i * Q16_ONE / 12;
+    value = WorldMap_GetCollision(&p);
+    if (value < 1 || value > 12) return 0;
+    if (value <= 4) wet++;                    /* the wave line on a beach is wet and dry by turns */
+    else if (value != 6 && wet > 2) return 0; /* dry again behind real water: that is the other bank */
+  }
+  return wet;
 }
 #endif
 
 #if ASHFALL_NAVAL_EASTERN
-/* A registered berth may capture a hull within twelve pixels, but never
+/* A registered berth may capture a hull within twenty pixels, but never
  * across an obstruction or the canonical ocean boundary. The movement
  * engine and ocean mask use four-pixel cells; conservatively check EVERY
  * cell in the rectangle between the current hull and the berth. This
  * includes both orthogonal approaches at a diagonal corner. */
-#define NAVAL_PILOT_APPROACH_RADIUS 12
+#define NAVAL_PILOT_APPROACH_RADIUS 20
 static s32 NavalPilot_CanApproachBerth(struct Actor *actor, s32 x, s32 z) {
   s32 ax, az, bx, bz, minX, maxX, minZ, maxZ, col, row;
   if (!NavalPilot_Near(actor, x, z, NAVAL_PILOT_APPROACH_RADIUS)) return 0;
@@ -78,7 +87,8 @@ static s32 NavalPilot_CanApproachBerth(struct Actor *actor, s32 x, s32 z) {
   return 1;
 }
 
-/* A beach lane must consist of one continuous water-to-sand transition.
+/* A beach lane runs from the water over the wave line (wet and dry by turns,
+ * 3 6 3 5 6 5 on every beach of the terrain) to sand or the grass behind it.
  * Both the party's landing pad and the next inland step are clear; no
  * jumping over reefs, cliffs, holes, or a narrow islet back into water. */
 static s32 NavalPilot_BeachLane(s32 x, s32 z, s32 dir) {
@@ -97,31 +107,45 @@ static s32 NavalPilot_BeachLane(s32 x, s32 z, s32 dir) {
       !NavalPilot_Clear((x + 24 * dx) * Q16_ONE, (z + 24 * dz) * Q16_ONE, 0, 4) ||
       !NavalPilot_Clear((x + 32 * dx) * Q16_ONE, (z + 32 * dz) * Q16_ONE, 0, 4)) return 0;
   p.height = 0;
+  sand = 0;
   for (side = -4; side <= 4; side += 4) {
-    sand = 0;
     for (i = 0; i <= 24; i += 4) {
       p.x = (x + i * dx - side * dz) * Q16_ONE;
       p.y = (z + i * dz + side * dx) * Q16_ONE;
       value = WorldMap_GetCollision(&p);
       if (value == 5) sand = 1;
-      else if (sand || !((value >= 1 && value <= 4) || value == 6)) return 0;
+      else if (value < 1 || value > 12 || (value >= 7 && !sand)) return 0;
     }
-    if (!sand || value != 5) return 0;
+    if (value <= 4) return 0; /* the wave line itself will do: it is walked on */
   }
-  return 1;
+  return sand;
 }
 
+/* The nearest beach the hull is beside: the way the bow points first, then the
+ * other three; the hull itself may be a little off the lane and glides in. */
 static s32 NavalPilot_FindBeach(struct Actor *actor) {
+  static const s8 near[] = {0, 4, -4, 8, -8, 12, -12, 16, -16, 20, -20};
   s32 x = (actor->x.fixed >> 18) * 4;
   s32 z = (actor->z.fixed >> 18) * 4;
-  s32 dir, first, n;
-  if (!NavalPilot_CanApproachBerth(actor, x, z)) return -1;
-  first = ((actor->facing + 0x1000) >> 14) & 3;
+  s32 dir, first, n, i, j, bx, bz, dx, dz, value;
+  struct WorldPosition sand;
+  sand.height = 0;
+  first = ((actor->facing + 0x2000) >> 14) & 3;
   for (n = 0; n < 4; n++) {
-    dir = (first + n) & 3;
-    if (NavalPilot_BeachLane(x, z, dir))
-      return ASHFALL_IN_LOWER_WORLD ? NerethBeach_Encode(x, z, dir) :
-          ((x - NAVAL_BEACH_X0) >> 2) | (((z - NAVAL_BEACH_Z0) >> 2) << 9) | (dir << 18);
+    dir = (first + (n == 1 ? 1 : n == 2 ? 3 : n == 3 ? 2 : 0)) & 3;
+    dx = NAVAL_BEACH_DX(dir) / 24, dz = NAVAL_BEACH_DZ(dir) / 24;
+    for (i = 0; i < 11; i++)     /* along the shore */
+      for (j = 0; j < 11; j++) { /* toward it, or back from it */
+        bx = x + near[i] * dz + near[j] * dx;
+        bz = z + near[i] * dx + near[j] * dz;
+        sand.x = (bx + 24 * dx) * Q16_ONE;
+        sand.y = (bz + 24 * dz) * Q16_ONE;
+        value = WorldMap_GetCollision(&sand);
+        if (value < 5 || value > 12) continue; /* the one cheap question: the whole search would take a quarter of a second */
+        if (NavalPilot_BeachLane(bx, bz, dir) && NavalPilot_CanApproachBerth(actor, bx, bz))
+          return ASHFALL_IN_LOWER_WORLD ? NerethBeach_Encode(bx, bz, dir) :
+              ((bx - NAVAL_BEACH_X0) >> 2) | (((bz - NAVAL_BEACH_Z0) >> 2) << 9) | (dir << 18);
+      }
   }
   return -1;
 }
@@ -193,55 +217,125 @@ static s32 NavalPilot_ReplaceSprite(struct Actor *actor, s32 id) {
   return 1;
 }
 
-/* Fixed diagnostic dock lane; lock inputs until the transition ends.
- * Allocation failure returns the leader to the stable land endpoint. */
+/* The jump aboard and the jump ashore, from wherever he stands: sixteen frames
+ * to the other end, up and down again (riseCounter counts them). Going ashore,
+ * the hull first glides the few pixels to its berth. Inputs are locked until the
+ * end; if no sprite can be made he is put back on land. */
+#define NAVAL_PILOT_JUMP 16
+static s32 NavalPilot_Toward(s32 from, s32 to) {
+  s32 step = to - from;
+  if (step > Q16_ONE * 3 / 2) step = Q16_ONE * 3 / 2;
+  if (step < -Q16_ONE * 3 / 2) step = -Q16_ONE * 3 / 2;
+  return from + step;
+}
 static s32 NavalPilot_Transit(struct Actor *actor, s32 boarding) {
-  s32 x = actor->x.fixed, z = actor->z.fixed;
-  s32 dx = NAVAL_PILOT_DX / 24, dz = NAVAL_PILOT_DZ / 24;
-  s32 distance = ((x - NAVAL_PILOT_LAND_X * Q16_ONE) * dx +
-                  (z - NAVAL_PILOT_LAND_Z * Q16_ONE) * dz) / Q16_ONE;
-  s32 height;
-  distance += boarding ? 1 : -1;
-  if (distance < 0) distance = 0;
-  if (distance > 24) distance = 24;
-  x = (NAVAL_PILOT_LAND_X + dx * distance) * Q16_ONE;
-  z = (NAVAL_PILOT_LAND_Z + dz * distance) * Q16_ONE;
-  height = distance < 12 ? distance : 24 - distance;
-  actor->facing = (u16)(NAVAL_PILOT_DOCK_HEADING + (boarding ? 0 : 0x8000));
-  actor->motionFlags = 0;
-  Actor_SetPositionAndResetMotion(actor, x, height * Q16_ONE / 2, z);
-  /* Native Isaac spring/leap poses, not a walk cycle across the water.
-   * Keep the existing 24-pixel lane and all ownership/collision gates. */
-  Actor_SelectAnimation(actor, (distance <= 4 || distance >= 20)
-                                 ? ANIM_LEADER_SPRING : ANIM_LEADER_LEAP);
-  if (distance == (boarding ? 24 : 0)) {
-    if (boarding && !NavalPilot_ReplaceSprite(actor, SPRITE_SHIP)) {
-      x = NAVAL_PILOT_LAND_X * Q16_ONE;
-      z = NAVAL_PILOT_LAND_Z * Q16_ONE;
-      gSaveBlock.movementMode = 0;
-    } else {
-      gSaveBlock.movementMode = boarding ? NAVAL_PILOT_MODE : 0;
-      if (boarding) Actor_Release(NavalPilot_ParkedHull());
+  s32 toX = (boarding ? NAVAL_PILOT_WATER_X : NAVAL_PILOT_LAND_X) * Q16_ONE;
+  s32 toZ = (boarding ? NAVAL_PILOT_WATER_Z : NAVAL_PILOT_LAND_Z) * Q16_ONE;
+  s32 x = actor->x.fixed, z = actor->z.fixed, left = actor->riseCounter;
+  if (!boarding && actor->sprite->entries[0]->animationId == SPRITE_SHIP) {
+    s32 berthX = NAVAL_PILOT_WATER_X * Q16_ONE, berthZ = NAVAL_PILOT_WATER_Z * Q16_ONE;
+    if (x != berthX || z != berthZ) {
+      Actor_SetPositionAndResetMotion(actor, NavalPilot_Toward(x, berthX), 0, NavalPilot_Toward(z, berthZ));
+      return 1;
     }
-    Actor_SetPositionAndResetMotion(actor, x, 0, z);
-    actor->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
-    Actor_SelectAnimation(actor, 1);
+    if (NavalPilot_EnsureHull() == NULL || !NavalPilot_ReplaceSprite(actor, 0)) {
+      Actor_Release(NavalPilot_ParkedHull());
+      gSaveBlock.movementMode = NAVAL_PILOT_MODE;
+      return 1;
+    }
+    actor->riseCounter = NAVAL_PILOT_JUMP;
+    actor->facing = (u16)(NAVAL_PILOT_DOCK_HEADING + 0x8000);
+    actor->motionFlags = 0;
+    Sound_PlaySongFar(SE_JUMP);
+    return 1;
   }
+  if (left > NAVAL_PILOT_JUMP) left = NAVAL_PILOT_JUMP;
+  actor->motionFlags = 0;
+  if (left > 1) {
+    x += (toX - x) / left;
+    z += (toZ - z) / left;
+    left--;
+    actor->riseCounter = left;
+    Actor_SetPositionAndResetMotion(actor, x, left * (NAVAL_PILOT_JUMP - left) * (Q16_ONE / 4), z);
+    Actor_SelectAnimation(actor, (left <= 2 || left >= NAVAL_PILOT_JUMP - 2) ? ANIM_LEADER_SPRING : ANIM_LEADER_LEAP);
+    return 1;
+  }
+  actor->riseCounter = 0;
+  if (boarding && !NavalPilot_ReplaceSprite(actor, SPRITE_SHIP)) {
+    toX = NAVAL_PILOT_LAND_X * Q16_ONE;
+    toZ = NAVAL_PILOT_LAND_Z * Q16_ONE;
+    gSaveBlock.movementMode = 0;
+  } else {
+    gSaveBlock.movementMode = boarding ? NAVAL_PILOT_MODE : 0;
+    if (boarding) {
+      struct Actor *hull = NavalPilot_ParkedHull();
+      if (hull != NULL) actor->facing = hull->facing;
+      Actor_Release(hull);
+    }
+  }
+  Actor_SetPositionAndResetMotion(actor, toX, 0, toZ);
+  actor->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+  Actor_SelectAnimation(actor, 1);
   return 1;
 }
 
-/* Interior-ocean pilot; no acceleration or alternate headings. */
-NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
-  /* Opposite directions must cancel exactly. Native trig rounds negative
-   * diagonals down by one fixed-point unit; that can put the hull on the
-   * wrong side of a 4-pixel collision boundary on the return to this dock. */
-  static const s32 step[8][2] = {
-      {81920, 0}, {57926, 57926}, {0, 81920}, {-57926, 57926},
-      {-81920, 0}, {-57926, -57926}, {0, -81920}, {57926, -57926}
-  };
+/* Sails as The Lost Age's ship does (its script command 0x20): a pixel and a
+ * quarter a frame, gathered over three; a bow that comes round instead of
+ * jumping; along a coast instead of stopping against it; a wake every ten
+ * frames; and the camera swings with the pad. */
+static void NavalPilot_Sail(struct Actor *actor) {
+  static const s16 off[] = {0, 0x1000, -0x1000, 0x2000, -0x2000, 0x3000, -0x3000};
   struct FieldPosition target;
-  u16 heading;
-  s32 move = 0;
+  struct WorldMapView *view = gMapGridWork[0];
+  struct Actor *ripple;
+  struct Sprite *water;
+  u16 heading = gWorldMap_KeyHeadings[(gKeysHeld >> 4) & 15];
+  s32 speed = 0, turn, i;
+  if (heading != 0xffff) {
+    speed = actor->speedLimit + 0x8000;
+    if (speed > 0x14000) speed = 0x14000;
+    for (i = 0; i < 7; i++) {
+      target.x = actor->x.fixed;
+      target.y = 0;
+      target.z = actor->z.fixed;
+      Vector_AddPolarOffset(speed, (u16)(heading + off[i]), &target);
+      if (NavalPilot_Clear(target.x, target.z, 1, 8)) break;
+    }
+    if (i < 7) {
+      heading += off[i];
+      Actor_SetPositionAndResetMotion(actor, target.x, 0, target.z);
+    } else speed = 0;
+    turn = (s16)(heading - actor->facing);
+    actor->facing += turn > 0x1000 ? 0x400 : turn < -0x1000 ? -0x400 : turn;
+  }
+  turn = (s16)(gWorldMap_KeyYaws[(gKeysHeld >> 4) & 15] - view->yaw) / 8;
+  if (turn > 0x200) turn = 0x200;
+  if (turn < -0x200) turn = -0x200;
+  if (turn > -16 && turn < 16) turn = gWorldMap_KeyYaws[(gKeysHeld >> 4) & 15] - view->yaw;
+  view->yaw += turn;
+  if (actor->timer > 0) actor->timer--;
+  if (speed != 0 && actor->timer <= 0) {
+    actor->timer = 10;
+    ripple = Actor_Create(FIELD_SPRITE_RIPPLE, actor->x.fixed, 0, actor->z.fixed);
+    if (ripple != 0) {
+      water = ripple->sprite;
+      Actor_StartScript(ripple, gWorldMap_FootprintActions + 3);
+      ripple->motionFlags = 0;
+      ripple->layer = 1;
+      if (water != 0) {
+        Sprite_StartAnim(water, 1);
+        water->flags = 0;
+        water->image.objectMode = OBJ_MODE_SEMI_TRANSPARENT;
+        water->image.priority = 2;
+      }
+    }
+  }
+  Actor_SelectAnimation(actor, speed ? 2 : 1);
+  actor->speedLimit = speed; /* what Field_UpdateWalking counts towards a battle */
+}
+
+/* The ship: boarding, landing, and between them NavalPilot_Sail. */
+NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   struct Actor *hull;
 #if ASHFALL_NAVAL_EASTERN
   s32 priorDock, landingDock, priorBeach, beachData, priorBeachData;
@@ -267,7 +361,7 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     }
 #endif
     if (gSaveBlock.movementMode == 0 && (gKeysPressed & KEY_A) &&
-        NavalPilot_CanBoardFromLand(actor, NAVAL_MAIN_LAND_X, NAVAL_MAIN_LAND_Z) &&
+        NavalPilot_CanBoardFromLand(actor, NAVAL_MAIN_WATER_X, NAVAL_MAIN_WATER_Z) &&
         NavalPilot_Clear(NAVAL_MAIN_WATER_X * Q16_ONE, NAVAL_MAIN_WATER_Z * Q16_ONE, 1, 8) &&
         NavalPilot_Clear(NAVAL_MAIN_LAND_X * Q16_ONE, NAVAL_MAIN_LAND_Z * Q16_ONE, 0, 4) &&
         NavalPilot_EnsureHull() != NULL) {
@@ -297,7 +391,7 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     }
     if (hull == NULL || !(gKeysPressed & KEY_A)) return 0;
 #if ASHFALL_NAVAL_EASTERN && ASHFALL_NAVAL_CAMPAIGN_DRAFT
-    if (!NavalPilot_CanBoardFromLand(actor, NAVAL_PILOT_LAND_X, NAVAL_PILOT_LAND_Z))
+    if (!NavalPilot_CanBoardFromLand(actor, NAVAL_PILOT_WATER_X, NAVAL_PILOT_WATER_Z))
       return 0;
 #else
     if (!NavalPilot_Near(actor, NAVAL_PILOT_LAND_X, NAVAL_PILOT_LAND_Z, 2))
@@ -307,8 +401,9 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
                          NAVAL_PILOT_WATER_Z * Q16_ONE, 1, 8) &&
         NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
                          NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4)) {
-      Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_LAND_X * Q16_ONE,
-                                     0, NAVAL_PILOT_LAND_Z * Q16_ONE);
+      actor->facing = ArcTan2(hull->z.fixed - actor->z.fixed, hull->x.fixed - actor->x.fixed);
+      actor->riseCounter = NAVAL_PILOT_JUMP;
+      Sound_PlaySongFar(SE_JUMP);
       gSaveBlock.movementMode = NAVAL_PILOT_BOARDING;
     }
     return 1;
@@ -363,31 +458,15 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     }
   }
 #endif
-  if ((gKeysPressed & KEY_A) &&
+  /* The interrupt may have read the keys again since: do not ask twice. */
+  if (
 #if ASHFALL_NAVAL_EASTERN
       landingDock >= 0 &&
 #else
-      NavalPilot_Near(actor, NAVAL_PILOT_WATER_X, NAVAL_PILOT_WATER_Z, 4) &&
+      (gKeysPressed & KEY_A) && NavalPilot_Near(actor, NAVAL_PILOT_WATER_X, NAVAL_PILOT_WATER_Z, 4) &&
 #endif
       NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
-                       NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4) &&
-      (hull = NavalPilot_EnsureHull()) != NULL) {
-    if (!NavalPilot_ReplaceSprite(actor, 0)) {
-      Actor_Release(hull);
-#if ASHFALL_NAVAL_EASTERN
-      if (priorDock) GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
-      else GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK));
-      if (priorBeach) {
-        GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA0), priorBeachData & 255);
-        GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA1), (priorBeachData >> 8) & 255);
-        GameFlag_SetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA2), (priorBeachData >> 16) & 255);
-        GameFlag_SetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
-      } else GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
-#endif
-      return 1;
-    }
-    Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_WATER_X * Q16_ONE,
-                                   0, NAVAL_PILOT_WATER_Z * Q16_ONE);
+                       NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4)) {
     gSaveBlock.movementMode = NAVAL_PILOT_LANDING;
     return 1;
   }
@@ -403,20 +482,6 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     } else GameFlag_ClearFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH));
   }
 #endif
-  heading = gWorldMap_KeyHeadings[(gKeysHeld >> 4) & 15];
-  if (heading != 0xffff) {
-    target.x = actor->x.fixed;
-    target.y = 0;
-    target.z = actor->z.fixed;
-    target.x += step[heading >> 13][0];
-    target.z += step[heading >> 13][1];
-    actor->facing = heading;
-    if (NavalPilot_Clear(target.x, target.z, 1, 8)) {
-      Actor_SetPositionAndResetMotion(actor, target.x, 0, target.z);
-      move = 1;
-    }
-  }
-  Actor_SelectAnimation(actor, move ? 2 : 1);
-  actor->speedLimit = move ? step[0][0] : 0; /* what Field_UpdateWalking counts towards a battle */
+  NavalPilot_Sail(actor);
   return 1;
 }

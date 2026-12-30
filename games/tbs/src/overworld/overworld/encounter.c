@@ -120,6 +120,7 @@ s32 Encounter_ResolveWorldMapZoneAndBackdrop(void *pos) {
         (u32)(((s32 *)pos)[2] - 2304 * Q16_ONE) < 3072u * Q16_ONE) {
       return ENCOUNTER_ZONE_ZEALANDIA_GROUND;
     }
+    if (((s32 *)pos)[0] >= 12200 * Q16_ONE) return ENCOUNTER_ZONE_NAMARIS_GROUND; /* nothing else lies so far east */
     return ENCOUNTER_ZONE_NERETH_GROUND;
   }
   while (rule->kind != -1) {

@@ -4211,3 +4211,6 @@
 #define FLAG_FIRE_COAT 0xd81
 #define FLAG_FIRE_NAMES 0xd82
 #define FLAG_FIRE_ALECTO 0xd83
+
+/// The enemies past the 256th (UNIT_KIND, battle_unit.h) that have been beaten, one flag each, to 0xe97.
+#define FLAG_ENEMY_WIDE_BEATEN 0xe58

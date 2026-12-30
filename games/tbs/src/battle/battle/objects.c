@@ -278,7 +278,7 @@ s32 BattleUnit_BuildStatusFlags(s32 unitId, struct BattleObject *battleObject) {
   if (unit->stun != 0) {
     s32 classId;
     flags |= ICON_STUN;
-    classId = unit->id;
+    classId = UNIT_KIND(unit);
     // BattlePlacement_LayoutEnemies also tests these two classes.
     if (classId == ENEMY_KRAKEN || classId == ENEMY_FUSION_DRAGON)
       flags &= ~ICON_STUN;

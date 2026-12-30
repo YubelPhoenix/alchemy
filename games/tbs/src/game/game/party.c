@@ -166,6 +166,15 @@ static const u16 sCanyonShare[][4] = {
     {150, 116, 98, 96}, // Cliff Ape
     {190, 100, 128, 66}, // Frost Trunk
 };
+/// What lives in Namaris, the same way.
+static const u16 sBeastShare[][4] = {
+    {112, 108, 90, 132}, // Snow Jackal
+    {165, 112, 98, 118}, // Rime Vulture
+    {118, 106, 100, 112}, // Thicket Imp
+    {185, 114, 142, 88}, // Choir Knight
+    {158, 112, 136, 84}, // Slag Scorpion
+    {225, 122, 112, 74}, // Stoker
+};
 /// The Cascade Grotto's, the same way.
 static const u16 sFallsShare[][4] = {
     {78, 84, 96, 130}, // Falls Heron
@@ -323,8 +332,6 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     return 0;
   if (unitId > 134)
     return 0;
-  if (index > 242)
-    return 0;
   unit = Unit_Get(unitId);
   Iwram_ClearWords(unit, BATTLE_UNIT_SIZE);
   if (index > ENEMY_ROW_LAST)
@@ -386,6 +393,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sFallsShare[index - ENEMY_ROW_FALLS_HERON]);
   if (index >= ENEMY_ROW_CLIFF_APE && index <= ENEMY_ROW_FROST_TRUNK)
     Nereth_MatchParty(unit, sCanyonShare[index - ENEMY_ROW_CLIFF_APE]);
+  if (index >= ENEMY_ROW_SNOW_JACKAL && index <= ENEMY_ROW_STOKER)
+    Nereth_MatchParty(unit, sBeastShare[index - ENEMY_ROW_SNOW_JACKAL]);
   if (index == ENEMY_ROW_WHEELBACK)
     Nereth_MatchParty(unit, sHuntShare[index - ENEMY_ROW_WHEELBACK]);
   if (index == ENEMY_ROW_JEZERA)
@@ -448,6 +457,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
                            : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
                            : index == ENEMY_ROW_WHEELBACK ? MsgEnemyWheelback
+                           : index >= ENEMY_ROW_SNOW_JACKAL && index <= ENEMY_ROW_STOKER ? MsgEnemySnowJackal + index - ENEMY_ROW_SNOW_JACKAL
                            : index >= ENEMY_ROW_CLIFF_APE && index <= ENEMY_ROW_FROST_TRUNK ? MsgEnemyCliffApe + index - ENEMY_ROW_CLIFF_APE
                            : index >= ENEMY_ROW_UNDERTOW && index <= ENEMY_ROW_PIPE_SNAIL ? MsgEnemyUndertow + index - ENEMY_ROW_UNDERTOW
                            : index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_NEMESIS ? MsgEnemyAchlys + index - ENEMY_ROW_ACHLYS
@@ -506,7 +516,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   }
   unit->aiActionIndex = enemy->aiActionIndex;
   unit->classId = 0;
-  unit->id = enemyId;
+  unit->id = enemyId < ENEMY_ID_WIDE ? enemyId : ENEMY_ID_WIDE;
+  unit->enemyId = enemyId;
 #ifdef UBFIX
   Unit_CalculateBaseElements(unitId, unit->baseElement);
 #else

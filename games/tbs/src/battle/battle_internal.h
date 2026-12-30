@@ -137,10 +137,20 @@
 #define DEFEAT_SEVERAL 1
 #define DEFEAT_BY_PARTY_MEMBER 3
 
+/// Rows of enemies.c that more than one part names (a unit's id is ENEMY_ID_FIRST more); the bits of Unit.aiActionIndex for Ash Jenna having given her
+/// answer, and for a rush seen this round; and the first of the six places of the enemy side.
+#define ENEMY_UNITS_SIZE 0x7c8
+#define ENEMY_ASH_JENNA_VALE 92
+#define ENEMY_ROW_KEGARE 104
+#define ENEMY_ROW_HEART 101
+#define AI_PUNISHED 0x80000000u
+#define AI_RUSH 0x40000000u
+#define ENEMY_UNIT_FIRST 0x80
+
 /// The game flag of an enemy the party has defeated, set by
 /// BattleEnemy_RecordDefeat outside the monster battles; the monster battles
 /// choose only formations of defeated enemies (BattleFormation_AverageLevel).
-#define ENEMY_DEFEATED_FLAG(classId) ((classId) + 0x600)
+#define ENEMY_DEFEATED_FLAG(classId) ((classId) < 256 ? (classId) + 0x600 : (classId) - 256 + FLAG_ENEMY_WIDE_BEATEN)
 
 /// The length of a unit's name, its terminator excluded.
 #define UNIT_NAME_LENGTH 14

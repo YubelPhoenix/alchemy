@@ -90,9 +90,9 @@ static void Heart_Task(void) {
 }
 s32 Foundry_Initialize(void) {
   s32 i;
-  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  if (IN_HEART) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); /* only the two of them */
   if (!IN_HEART) {
-    if (gSaveBlock.entrance == 1) GameFlag_Clear(FLAG_FOUNDRY_DARK); /* they come in with it lit */
+    if (gSaveBlock.entrance == 1 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) GameFlag_Clear(FLAG_FOUNDRY_DARK); /* they come in with it lit */
     for (i = 0; i < BRAZIERS; i++) Import_ActorSetAnimation(ACTOR_FIRST_PLACED + i, TORCH_ANIMATION_LIT);
     Foundry_Show();
     return 0;

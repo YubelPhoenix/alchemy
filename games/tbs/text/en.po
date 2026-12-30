@@ -83666,3 +83666,75 @@ msgstr "They might not let you in.{end_wait}"
 msgctxt "MsgFireDoor"
 msgid "16478"
 msgstr "Then I'll leave it at the\ndoor.{end_wait}"
+
+msgctxt "MsgEnemySnowJackal"
+msgid "16479"
+msgstr "Snow Jackal"
+
+msgctxt "MsgEnemyRimeVulture"
+msgid "16480"
+msgstr "Rime Vulture"
+
+msgctxt "MsgEnemyThicketImp"
+msgid "16481"
+msgstr "Thicket Imp"
+
+msgctxt "MsgEnemyChoirKnight"
+msgid "16482"
+msgstr "Choir Knight"
+
+msgctxt "MsgEnemySlagScorpion"
+msgid "16483"
+msgstr "Slag Scorpion"
+
+msgctxt "MsgEnemyStoker"
+msgid "16484"
+msgstr "Stoker"
+
+msgctxt "MsgAbilityJackalHamstring"
+msgid "16485"
+msgstr "Hamstring"
+
+msgctxt "MsgAbilityVultureColdFeathers"
+msgid "16486"
+msgstr "Cold Feathers"
+
+msgctxt "MsgAbilityImpBarbedSnare"
+msgid "16487"
+msgstr "Barbed Snare"
+
+msgctxt "MsgAbilityKnightHush"
+msgid "16488"
+msgstr "Hush"
+
+msgctxt "MsgAbilityScorpionSlagSting"
+msgid "16489"
+msgstr "Slag Sting"
+
+msgctxt "MsgAbilityStokerOpenFurnace"
+msgid "16490"
+msgstr "Open Furnace"
+
+msgctxt "MsgAbilityJackalHowl"
+msgid "16491"
+msgstr "Howl"
+
+msgctxt "MsgAbilityVulturePickClean"
+msgid "16492"
+msgstr "Pick Clean"
+
+msgctxt "MsgAbilityImpThornDust"
+msgid "16493"
+msgstr "Thorn Dust"
+
+msgctxt "MsgAbilityKnightShieldWall"
+msgid "16494"
+msgstr "Shield Wall"
+
+msgctxt "MsgAbilityScorpionClawLock"
+msgid "16495"
+msgstr "Claw Lock"
+
+msgctxt "MsgAbilityStokerStoke"
+msgid "16496"
+msgstr "Stoke"

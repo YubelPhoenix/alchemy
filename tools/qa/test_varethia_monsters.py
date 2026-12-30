@@ -7,7 +7,7 @@ ZONES = re.findall(r'\n    \{(0\}|\n.*?\n    \}),', (SRC / 'overworld/encounter_
 
 
 def test_nereth_meets_only_its_own_monsters():
-    assert 'FORMATION_GAOL_CAPTAIN' in ZONES[131] and len(ZONES) == 144
+    assert 'FORMATION_GAOL_CAPTAIN' in ZONES[131] and len(ZONES) == 148
     for n in (132, 133, 134, 135, 136, 137, 139, 140):
         assert int(re.search(r'\.level = (\d+)', ZONES[n])[1]) >= 28
         groups = re.search(r'\.enemies = \{([^}]*)\}', ZONES[n])[1].split(', ')
@@ -77,6 +77,6 @@ def test_the_sea_is_sailed_and_fought_on():
     zone = (SRC / 'overworld/overworld/encounter.c').read_text()
     assert zone.index('NAVAL_PILOT_ACTIVE') < zone.index('ResourceId_NerethDeckBackdrop') < zone.index('return ENCOUNTER_ZONE_NERETH_SEA;')
     assert 'leader->speedLimit != 0' in (SRC / 'overworld/overworld/walking.c').read_text()
-    assert 'actor->speedLimit = move ? step[0][0] : 0;' in (SRC / 'field/field/naval_pilot.inc').read_text()
+    assert 'actor->speedLimit = speed;' in (SRC / 'field/field/naval_pilot.inc').read_text()
     contact = (SRC / 'scene/lower_world.c').read_text().split('static void ContactTask', 1)[1].split('\n}\n', 1)[0]
     assert 'GameFlag_Set(FLAG_NO_ENCOUNTERS' not in contact

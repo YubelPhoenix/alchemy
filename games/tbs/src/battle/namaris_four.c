@@ -19,7 +19,7 @@ static struct Unit *Four_FindRow(s32 row) {
 
 /// Where a move is in her list, or -1.
 static s32 Four_RequestSlot(struct Unit *unit, struct BattleAction *request) {
-  struct EnemyDefinition *enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(unit->id);
+  struct EnemyDefinition *enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(UNIT_KIND(unit));
   s32 slot;
 
   if (request->command != COMMAND_ENEMY_ABILITY && request->command != COMMAND_PSYNERGY)

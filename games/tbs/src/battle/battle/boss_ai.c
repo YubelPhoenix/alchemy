@@ -10,7 +10,7 @@
 ///    the stock action cycle's and 30..31 Ash Jenna's rush (AI_RUSH,
 ///    AI_PUNISHED), which nothing here touches.
 ///  - The per-round bits are cleared by BossAI_BeginRound, once a round.
-// Part of battle.c.
+// Its own object, in the open end of the ROM: the battle's bank is full.
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
@@ -178,7 +178,7 @@ static void BossLearn_BeginRound(void) {
 /// not a move of its list. A plain Attack is looked up as ABILITY_ATTACK.
 static s32 BossAI_RequestSlot(struct Unit *unit, struct BattleAction *request) {
   struct EnemyDefinition *enemy =
-      (struct EnemyDefinition *)Enemy_GetDefinitionFar(unit->id);
+      (struct EnemyDefinition *)Enemy_GetDefinitionFar(UNIT_KIND(unit));
   s32 abilityId = request->parameter;
   s32 slot;
 
@@ -1112,7 +1112,7 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
 
 /// One-way phase transition, on the Wraith's next actual action selection.
 /// Keep the same HP pool and action count, and leave all other enemies alone.
-static void BossAI_WraithAwaken(struct Unit *unit, s32 unitId) {
+void BossAI_WraithAwaken(struct Unit *unit, s32 unitId) {
   u16 blend;
   s32 frame;
   if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH ||
@@ -1821,7 +1821,7 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
 /// nobody has seen instead, more often than not, until all of them are out.
 s32 BossAI_Unused(struct Unit *unit, s32 unitId, s32 slot) {
   u8 *shown = &gBattleWork->bossShownMoves[unitId & 7];
-  s32 row = unit->id - ENEMY_ID_FIRST, fresh, i;
+  s32 row = UNIT_KIND(unit) - ENEMY_ID_FIRST, fresh, i;
 
   if (row == ENEMY_ROW_VENGEFUL_WRAITH)
     fresh = unit->hp * 2 <= unit->hpMax ? 0x4f : 0x47;

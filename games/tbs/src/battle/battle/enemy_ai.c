@@ -122,7 +122,7 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
   if (retry != 0 && request->command != COMMAND_ENEMY_ABILITY)
     return;
 
-  enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(unit->id);
+  enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(UNIT_KIND(unit));
   selectionMemory = (struct BattleAIState *)&unit->aiActionIndex;
   actionStrategy = &enemy->actionStrategy;
   itemActionMask = &enemy->itemActions;

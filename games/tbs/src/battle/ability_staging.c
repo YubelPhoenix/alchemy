@@ -1170,5 +1170,17 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_QUAKE, // Trample
     BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Rockfall
     BATTLE_ANIM_THORN, // Root Grip
+    BATTLE_ANIM_BEAR_CLAW, // Hamstring
+    BATTLE_ANIM_WING_FLUTTER, // Cold Feathers
+    BATTLE_ANIM_THORN, // Barbed Snare
+    BATTLE_ANIM_SONIC_WAVE, // Hush
+    BATTLE_ANIM_POISONOUS_BITE, // Slag Sting
+    BATTLE_ANIM_HEAT_WAVE, // Open Furnace
+    BATTLE_ANIM_WICKED_HOWL, // Howl
+    BATTLE_ANIM_CANNIBAL_FANG, // Pick Clean
+    BATTLE_ANIM_SMOKE_BOMB, // Thorn Dust
+    BATTLE_ANIM_GUARD, // Shield Wall
+    BATTLE_ANIM_CUTTING_EDGE, // Claw Lock
+    BATTLE_ANIM_IMPACT, // Stoke
 };
 // clang-format on

@@ -138,6 +138,7 @@ enum EncounterZoneId {
   ENCOUNTER_ZONE_GAOL_CAPTAIN = 131, ///< scripted only, slot 0
   ENCOUNTER_ZONE_NERETH_GROUND = 132, ///< random, wherever the lower world is walked
   ENCOUNTER_ZONE_ZEALANDIA_GROUND = 140, ///< random, on Zealandia's roads
+  ENCOUNTER_ZONE_NAMARIS_GROUND = 144, ///< random, on Namaris's shore
   ENCOUNTER_ZONE_OSSUARY_WAKED = 138, ///< the wrong grave in the Ossuary
   ENCOUNTER_ZONE_NERETH_SEA = 135 ///< Nereth's sea, from the ship
 };
