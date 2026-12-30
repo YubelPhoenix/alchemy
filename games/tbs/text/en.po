@@ -83458,3 +83458,103 @@ msgstr "Nemesis: No."
 msgctxt "MsgJournalGoalHeat"
 msgid "16426"
 msgstr "The false sun is still dimming.\nFind out where the heat is going."
+
+msgctxt "MsgFoundryName"
+msgid "16427"
+msgstr "Mirror-Foundry"
+
+msgctxt "MsgFoundryGlare"
+msgid "16428"
+msgstr "The light comes back off\nthe mirrors. You can't see\na thing.{end_wait}"
+
+msgctxt "MsgFoundryDark"
+msgid "16429"
+msgstr "It's too dark to see the\nfloor.{end_wait}"
+
+msgctxt "MsgFoundryCloser"
+msgid "16430"
+msgstr "Don't come any closer.{end_wait}"
+
+msgctxt "MsgFoundryTaking"
+msgid "16431"
+msgstr "You're taking the heat from\nthe outer streets.{end_wait}"
+
+msgctxt "MsgFoundryNotEnough"
+msgid "16432"
+msgstr "There isn't enough for\neveryone.{end_wait}"
+
+msgctxt "MsgFoundryPicked"
+msgid "16433"
+msgstr "So you picked.{end_wait}"
+
+msgctxt "MsgFoundrySomebody"
+msgid "16434"
+msgstr "Somebody had to.{end_wait}"
+
+msgctxt "MsgFoundryDoing"
+msgid "16435"
+msgstr "What's she doing?{end_wait}"
+
+msgctxt "MsgFoundryClosing"
+msgid "16436"
+msgstr "Closing the outer line.\nFor good.{end_wait}"
+
+msgctxt "MsgFoundryPeople"
+msgid "16437"
+msgstr "People still live out\nthere!{end_wait}"
+
+msgctxt "MsgFoundrySouth"
+msgid "16438"
+msgstr "I'll send them south, with\nthe others.{end_wait}"
+
+msgctxt "MsgFoundryDont"
+msgid "16439"
+msgstr "Don't send anyone else.{end_wait}"
+
+msgctxt "MsgFoundryHold"
+msgid "16440"
+msgstr "Keep going, Alecto. I'll\nhold them.{end_wait}"
+
+msgctxt "MsgFoundryWarm"
+msgid "16441"
+msgstr "Hate me if you want.\nThey're warm.{end_wait}"
+
+msgctxt "MsgFoundryArent"
+msgid "16442"
+msgstr "No. They aren't.{end_wait}"
+
+msgctxt "MsgFoundryCounted"
+msgid "16443"
+msgstr "I sent them to a town in\nthe south. I counted them.{end_wait}"
+
+msgctxt "MsgFoundryThere"
+msgid "16444"
+msgstr "We were there.{end_wait}"
+
+msgctxt "MsgFoundrySaw"
+msgid "16445"
+msgstr "Then you saw them.{end_wait}"
+
+msgctxt "MsgFoundrySawAgain"
+msgid "16446"
+msgstr "You saw them.{end_wait}"
+
+msgctxt "MsgFoundryBeds"
+msgid "16447"
+msgstr "The beds were made.{end_wait}"
+
+msgctxt "MsgFoundryWho"
+msgid "16448"
+msgstr "Who told you it was safe?{end_wait}"
+
+msgctxt "MsgFoundryVaelen"
+msgid "16449"
+msgstr "...Vaelen did.{end_wait}"
+
+msgctxt "MsgFoundryOpen"
+msgid "16450"
+msgstr "I'll open the line.{end_wait}"
+
+msgctxt "MsgJournalGoalVaelen"
+msgid "16451"
+msgstr "The line to the outer streets\nis open again. See how\nDuskwatch is doing."

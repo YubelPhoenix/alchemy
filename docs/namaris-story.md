@@ -198,7 +198,7 @@ Under the false sun. **Isaac:** "Stop that. People are freezing." / **Ash Jenna:
 
 After, Nemesis has walked out and Lethe is on the floor. **Lethe:** "She'll come back for me." / **Ivan:** "She won't." / **Isaac:** "The boy at the market. What was his name?" / **Lethe:** "What boy?" / **Isaac:** "You said you'd remember it." / **Lethe:** "...I don't know." / **Garet:** "It's Pim." They leave her sitting there. **Isaac:** "Did they answer?" / **Ash Jenna:** "...No." She leaves. **Mia:** "It's still getting colder." / **Isaac:** "Something else is still pulling the heat out."
 
-## Part six, the Mirror-Foundry: the lines (shown to the author 30 December 2026, 00:43; "yes")
+## Part six, the Mirror-Foundry: the lines (shown to the author 30 December 2026, 00:43; "yes"; built)
 
 The place: dark, and Isaac carries a lamp. With it lit the mirrors throw it back and hide what is there; with it out only the warm pipes in the floor glow, and they show the way. No beam to turn: that was the cathedral.
 

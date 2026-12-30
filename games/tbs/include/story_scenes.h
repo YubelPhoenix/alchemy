@@ -222,4 +222,8 @@ void Dusk_TalkToWoman(void);
 enum { ACTOR_SUN_ASH = ACTOR_FIRST_PLACED, ACTOR_SUN_LETHE, ACTOR_SUN_NEMESIS, ACTOR_SUN_SITTING };
 void Sun_OnceMore(void);
 void Sun_HisName(void);
+/* The Mirror-Foundry, by the works. */
+enum { ACTOR_FOUNDRY_MAKARIA = ACTOR_FIRST_PLACED, ACTOR_FOUNDRY_ALECTO, ACTOR_FOUNDRY_HEART };
+void Foundry_NotEnough(void);
+void Foundry_TheBeds(void);
 #endif

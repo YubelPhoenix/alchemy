@@ -394,6 +394,12 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 7]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
+  /* By the works of the Mirror-Foundry they are two. */
+  if (GameFlag_Get(FLAG_FOUNDRY_PENDING) && (index == ENEMY_ROW_MAKARIA || index == ENEMY_ROW_ALECTO)) {
+    unit->baseHp = unit->baseHp * 38 / 100;
+    unit->baseAttack = unit->baseAttack * 76 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
   /* Under the false sun too. */
   if (GameFlag_Get(FLAG_SUN_PENDING) && (index == ENEMY_ROW_LETHE || index == ENEMY_ROW_NEMESIS)) {
     unit->baseHp = unit->baseHp * (index == ENEMY_ROW_LETHE ? 43 : 39) / 100;

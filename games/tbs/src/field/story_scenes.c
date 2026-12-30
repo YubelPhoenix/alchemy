@@ -2010,3 +2010,4 @@ void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOff
 #include "story_solace.inc"
 #include "story_canyon.inc"
 #include "story_cathedral.inc"
+#include "story_foundry.inc"

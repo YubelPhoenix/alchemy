@@ -102,6 +102,7 @@ def canyon(p):
     p.put([(x, y) for y in range(12, 30) for x in range(13, 19) if abs(x-15.6-np.sin(y*.7)) < 1.6+(y-12)*.05], (14, 10, 32))                     # split down the middle, with a rope over it
     p.put([(x, 17+(x in (13, 14, 15, 16, 17))) for x in range(10, 21)], (208, 176, 120))
 def cathedral(p): p.lamps((15, 14), (16, 14), (15, 15), (16, 15), (15, 16), (16, 16), (8, 17), (23, 17))                                 # the light in its middle
+def foundry(p): p.lamps((15, 18), (16, 18), (15, 19), (16, 19), (10, 20), (21, 20))                                          # the works, through the door
 def infirmary(p):
     p.put([(x, y) for y in range(17, 23) for x in (14, 15, 16)], (22, 18, 34)); p.put([(x, 19) for x in range(12, 19)], (150, 96, 60)); p.put([(x, 20) for x in range(12, 19)], (92, 54, 44)); p.lamps((9, 11))   # its door, and the bar across it
 def threshold(p):
@@ -120,6 +121,7 @@ ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': 
          'SOLACE': (0x2dd, 459, dict(keep=.7, dim=.9, blue=None), solace),
          'CANYON': (0x2e0, 447, dict(all_=VIOLET), canyon),
          'CATHEDRAL': (0x2e2, 456, dict(keep=.3, dim=.8), cathedral),
+         'FOUNDRY': (0x2e3, 454, dict(keep=.25, dim=.62), foundry),
          'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
 class Icon:
     def __init__(s, n, light):

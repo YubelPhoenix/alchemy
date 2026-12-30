@@ -370,6 +370,8 @@ gArea_NameRules:
 	scene_name Canyon, -1, 13917
 	scene_name Cathedral, -1, 13945
 	scene_name SunRoom, -1, 13945
+	scene_name Foundry, -1, 13968
+	scene_name FoundryHeart, -1, 13968
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33

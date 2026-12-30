@@ -1055,6 +1055,19 @@ Resource_DirectoryTable:
 	resource Field_FabSunRoom_TilesC, Field_FabSunRoom_TilesC
 	resource Field_FabSunRoom_TilesD, Field_FabSunRoom_TilesD
 	resource Overlay6B2, Resource_Overlay6B2 @ the Cathedral of the Unsetting Flame (scene/cathedral.c)
+	resource Field_FabFoundry, Field_FabFoundry
+	resource Field_FabFoundry_Palette, Field_FabFoundry_Palette
+	resource Field_FabFoundry_TilesA, Field_FabFoundry_TilesA
+	resource Field_FabFoundry_TilesB, Field_FabFoundry_TilesB
+	resource Field_FabFoundry_TilesC, Field_FabFoundry_TilesC
+	resource Field_FabFoundry_TilesD, Field_FabFoundry_TilesD
+	resource Field_FabFoundryHeart, Field_FabFoundryHeart
+	resource Field_FabFoundryHeart_Palette, Field_FabFoundryHeart_Palette
+	resource Field_FabFoundryHeart_TilesA, Field_FabFoundryHeart_TilesA
+	resource Field_FabFoundryHeart_TilesB, Field_FabFoundryHeart_TilesB
+	resource Field_FabFoundryHeart_TilesC, Field_FabFoundryHeart_TilesC
+	resource Field_FabFoundryHeart_TilesD, Field_FabFoundryHeart_TilesD
+	resource Overlay6BF, Resource_Overlay6BF @ the Mirror-Foundry (scene/foundry.c)
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

@@ -4199,3 +4199,8 @@
 #define FLAG_NAVE_CHEST 0xd78
 #define FLAG_SUN_PENDING 0xd79
 #define FLAG_SUN_WON 0xd7a
+/// The Mirror-Foundry: Isaac's lamp is out; the chest; the fight with Makaria and Alecto is on; it is won.
+#define FLAG_FOUNDRY_DARK 0xd7b
+#define FLAG_FOUNDRY_CHEST 0xd7c
+#define FLAG_FOUNDRY_PENDING 0xd7d
+#define FLAG_FOUNDRY_WON 0xd7e

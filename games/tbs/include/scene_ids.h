@@ -709,6 +709,8 @@ extern char SceneId_SolaceHut;
 extern char SceneId_Canyon;
 extern char SceneId_Cathedral;
 extern char SceneId_SunRoom;
+extern char SceneId_Foundry;
+extern char SceneId_FoundryHeart;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;
