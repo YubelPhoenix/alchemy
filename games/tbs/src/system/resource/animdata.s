@@ -148,4 +148,6 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_FalseLampSprites, 768
 	.2byte ResourceId_OldThatchSprites, 769
 	.2byte ResourceId_BakerSprites, 770
+	.2byte ResourceId_KaelenSprites, 775
+	.2byte ResourceId_PersephoneSprites, 776
 	.2byte 0, 0

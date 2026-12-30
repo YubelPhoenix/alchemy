@@ -14,6 +14,13 @@
 ///   the Baker  fills the air with flour. Any fire then hurts everybody, itself
 ///              as well; a spell of Mercury or Jupiter lays the flour.
 ///
+/// Two more fight by rules of this kind:
+///   Kaelen     on guard, she turns most of a weapon aside and answers it. A
+///              spell breaks her guard, and until her next turn all does more.
+///   Persephone has no rule and no weak moment (the author, 30 December 2026:
+///              "gimmicks like that will hurt her too much"). She only chooses
+///              well: the weakest to dive on, and blood when she needs it.
+///
 /// In the ROM tail, for the battle bank is full.
 #include "battle_internal.h"
 #include "heart_campaign.h"
@@ -41,6 +48,64 @@ static s32 Hunt_WheelbackSlot(struct Unit *unit) {
 /// or the bird stays down; whether the mole is under, the flour in the air.
 #define STATE(unit) ((unit)->paddingBeforeDjinn[0])
 
+/// Kaelen's STATE: her sword is up, and since which round; or her guard is broken.
+enum { KAELEN_GUARD = 1, KAELEN_GUARD_OLD, KAELEN_OPEN };
+
+static s32 Hunt_KaelenSlot(struct Unit *unit) {
+  static const u8 slots[] = {1, 2, 3, 4, 5, 6, 0, 0};
+  s32 slot = slots[Battle_RandomFar() & 7];
+
+  if (STATE(unit) != KAELEN_GUARD) { /* she has her turn: the sword comes down, or she has her feet again */
+    STATE(unit) = 0;
+    if (slot == LAST_SLOT(unit) - 1)
+      slot = slot == 0 ? 1 : 0;
+  } else if (slot == 0)
+    slot = 3;
+  LAST_SLOT(unit) = slot + 1;
+  return slot;
+}
+
+/// Persephone's moves, by their place in her row.
+enum { PERSE_FEEDING, PERSE_TEAR, PERSE_WINGBEAT, PERSE_DROP, PERSE_STARE, PERSE_PACK, PERSE_SWALLOW, PERSE_NIGHTFALL };
+
+/// The lowest share of its HP anybody in the party has, in hundredths, and who.
+static s32 Hunt_Weakest(s32 *who) {
+  s32 i, least = 101;
+
+  *who = -1;
+  for (i = 0; gBattleWork->partyUnits[i] != BATTLE_UNIT_LIST_END; i++) {
+    struct Unit *member;
+
+    if (gBattleWork->partyUnits[i] == BATTLE_UNIT_REMOVED)
+      continue;
+    member = Unit_GetFar(gBattleWork->partyUnits[i]);
+    if (member->hp > 0 && member->hp * 100 / member->hpMax < least) {
+      least = member->hp * 100 / member->hpMax;
+      *who = gBattleWork->partyUnits[i];
+    }
+  }
+  return least;
+}
+
+/// Never the same twice running, and Nightfall once in a round. Hurt, she feeds; and she sees who is nearly down.
+static s32 Hunt_PersephoneSlot(struct Unit *unit) {
+  static const u8 slots[] = {PERSE_TEAR, PERSE_WINGBEAT, PERSE_NIGHTFALL, PERSE_STARE, PERSE_PACK, PERSE_SWALLOW, PERSE_TEAR, PERSE_NIGHTFALL};
+  s32 roll = Battle_RandomFar() & 0xff, who, slot = slots[roll & 7], last = LAST_SLOT(unit) - 1;
+
+  if (roll < 80 && unit->hp * 100 / unit->hpMax < 70)
+    slot = PERSE_FEEDING;
+  else if (roll < 176 && Hunt_Weakest(&who) < 40)
+    slot = PERSE_DROP;
+  if (slot == PERSE_NIGHTFALL && STATE(unit))
+    slot = PERSE_TEAR;
+  if (slot == last)
+    slot = last == PERSE_TEAR ? PERSE_WINGBEAT : PERSE_TEAR;
+  if (slot == PERSE_NIGHTFALL)
+    STATE(unit) = 1;
+  LAST_SLOT(unit) = slot + 1;
+  return slot;
+}
+
 /// As a round begins: a mole that went under in the last one may come up now.
 void Hunt_RoundStart(void) {
   s32 i;
@@ -50,6 +115,10 @@ void Hunt_RoundStart(void) {
 
     if (UNIT_KIND(unit) == ENEMY_ID_FIRST + ENEMY_ROW_SALTPAW && STATE(unit) == 1)
       STATE(unit) = 2;
+    else if (UNIT_KIND(unit) == ENEMY_ID_FIRST + ENEMY_ROW_KAELEN && STATE(unit) == KAELEN_GUARD)
+      STATE(unit) = KAELEN_GUARD_OLD;
+    else if (UNIT_KIND(unit) == ENEMY_ID_FIRST + ENEMY_ROW_PERSEPHONE)
+      STATE(unit) = 0;
   }
 }
 
@@ -83,6 +152,10 @@ static s32 Hunt_Later(struct Unit *unit, s32 row) {
 s32 Hunt_ChooseSlot(struct Unit *unit) {
   s32 row = UNIT_KIND(unit) - ENEMY_ID_FIRST;
 
+  if (row == ENEMY_ROW_KAELEN)
+    return Hunt_KaelenSlot(unit);
+  if (row == ENEMY_ROW_PERSEPHONE)
+    return Hunt_PersephoneSlot(unit);
   if (row >= ENEMY_ROW_SALTPAW)
     return Hunt_Later(unit, row);
   return Hunt_WheelbackSlot(unit);
@@ -90,6 +163,15 @@ s32 Hunt_ChooseSlot(struct Unit *unit) {
 s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell) {
   s32 row = UNIT_KIND(target) - ENEMY_ID_FIRST, share = 100;
 
+  /* Nightfall leaves whoever was unhurt standing, whatever else has been done to them. */
+  if (targetId <= ALLY_MAX && gBattleWork->turn.unitId > ALLY_MAX && gBattleWork->turn.abilityId == ABILITY_PERSEPHONE_NIGHTFALL && amount > target->hpMax * 4 / 5)
+    return target->hpMax * 4 / 5;
+
+  if (targetId > ALLY_MAX && amount > 0 && row == ENEMY_ROW_KAELEN) {
+    share = STATE(target) == KAELEN_OPEN ? 130 : STATE(target) != 0 && !spell ? 30 : 100;
+    amount = amount * share / 100;
+    return amount < 1 ? 1 : amount;
+  }
   if (targetId > ALLY_MAX && amount > 0 && row >= ENEMY_ROW_SALTPAW && row <= ENEMY_ROW_OLD_THATCH) {
     if (row == ENEMY_ROW_SALTPAW)
       share = STATE(target) ? 10 : 115;
@@ -141,6 +223,46 @@ static void Hunt_FlourUp(struct Unit *baker, s32 bakerId) {
   }
 }
 
+/// Kaelen's sword was up when somebody came at her with a weapon. It fells nobody.
+static void Hunt_Answer(s32 kaelenId, s32 actorId) {
+  struct Unit *actor = Unit_GetFar(actorId);
+  s32 damage = actor->hpMax * 14 / 100;
+
+  Hunt_Tell(kaelenId, MsgKaelenAnswer);
+  if (damage >= actor->hp)
+    damage = actor->hp - 1;
+  if (damage <= 0)
+    return;
+  Unit_AddHpFar(actorId, -damage);
+  BattlePlayback_Push(PLAYBACK_CLEAR_ARGUMENTS, 0);
+  BattlePlayback_Push(PLAYBACK_HIT, actorId);
+  BattlePlayback_Push(PLAYBACK_UNIT_NAME, actorId);
+  BattlePlayback_Push(PLAYBACK_NUMBER, damage);
+  BattlePlayback_Push(PLAYBACK_MESSAGE, MsgHuntBurned);
+  BattlePlayback_Push(PLAYBACK_REFRESH_UNIT, actorId);
+}
+
+/// Kaelen, after each target of each move.
+static void Hunt_KaelenAfter(struct Unit *boss, s32 bossId, struct BattleTurn *plan, s32 element, s32 damageDealt, s32 spell) {
+  s32 state = STATE(boss);
+
+  {
+    if (bossId == plan->unitId) {
+      if (plan->abilityId == ABILITY_KAELEN_ON_GUARD) {
+        STATE(boss) = KAELEN_GUARD;
+        Hunt_Tell(bossId, MsgKaelenGuard);
+      }
+    } else if (state != KAELEN_GUARD && state != KAELEN_GUARD_OLD)
+      return;
+    else if (spell) {
+      STATE(boss) = KAELEN_OPEN;
+      Hunt_Tell(bossId, MsgKaelenOpen);
+    } else if (damageDealt > 0)
+      Hunt_Answer(bossId, plan->unitId);
+    return;
+  }
+}
+
 /// The later four, after each target of each move.
 static void Hunt_LaterAfter(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt, s32 spell) {
   s32 actorId = plan->unitId, element = Ability_Get(plan->abilityId)->element, bossId = actorId > ALLY_MAX ? actorId : targetId, row;
@@ -150,8 +272,12 @@ static void Hunt_LaterAfter(struct Unit *target, struct BattleTurn *plan, s32 ta
     return;
   boss = Unit_GetFar(bossId);
   row = UNIT_KIND(boss) - ENEMY_ID_FIRST;
-  if (row < ENEMY_ROW_SALTPAW || row > ENEMY_ROW_BAKER || boss->hp <= 0)
+  if (row < ENEMY_ROW_SALTPAW || row > ENEMY_ROW_KAELEN || boss->hp <= 0)
     return;
+  if (row == ENEMY_ROW_KAELEN) {
+    Hunt_KaelenAfter(boss, bossId, plan, element, damageDealt, spell);
+    return;
+  }
   if (bossId == actorId) {
     if (plan->abilityId == ABILITY_SALTPAW_DIG) {
       STATE(boss) = 1;
@@ -193,6 +319,8 @@ static void Hunt_LaterAfter(struct Unit *target, struct BattleTurn *plan, s32 ta
 s32 Hunt_Aim(s32 abilityId, s32 target) {
   s32 i;
 
+  if ((abilityId == ABILITY_KAELEN_FALLING_BLADE || abilityId == ABILITY_PERSEPHONE_STOOP) && Hunt_Weakest(&i) <= 100)
+    return Battle_FindTaggedSlotByValue(i);
   if (abilityId == ABILITY_SALTPAW_COME_UP)
     for (i = 0; gBattleWork->partyUnits[i] != BATTLE_UNIT_LIST_END; i++)
       if (gBattleWork->partyUnits[i] != BATTLE_UNIT_REMOVED && Unit_GetFar(gBattleWork->partyUnits[i])->hp > 0 && Unit_GetFar(gBattleWork->partyUnits[i])->defendLevel != 0)

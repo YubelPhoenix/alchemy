@@ -2094,6 +2094,8 @@ const struct Formation gFormations[] = {
     [FORMATION_FALSE_LAMP] = {.memberIds = {ENEMY_ROW_FALSE_LAMP}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_OLD_THATCH] = {.memberIds = {ENEMY_ROW_OLD_THATCH}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_BAKER] = {.memberIds = {ENEMY_ROW_BAKER}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_KAELEN] = {.memberIds = {ENEMY_ROW_KAELEN}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_PERSEPHONE] = {.memberIds = {ENEMY_ROW_PERSEPHONE}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_LANTERN_MOLES] = {.memberIds = {ENEMY_ROW_LANTERN_MOLE}, .minimumCounts = {2}, .maximumCounts = {4}},
     [FORMATION_CISTERN_DRAKES] = {.memberIds = {ENEMY_ROW_CISTERN_DRAKE}, .minimumCounts = {1}, .maximumCounts = {2}},
     [FORMATION_DRAKE_MANOWARS] = {.memberIds = {ENEMY_ROW_CISTERN_DRAKE, 56}, .minimumCounts = {1, 1}, .maximumCounts = {1, 2}},

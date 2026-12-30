@@ -212,6 +212,9 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
             frame = AshfallAjaRearFrame(layer->animationId, frame, nativeFacing,
                                         animation->lastNo);
             facing = AshfallAjaRearMirror(nativeFacing);
+          } else if (AshfallMysteryBack(layer->animationId, frame, nativeFacing) >= 0) {
+            frame = AshfallMysteryBack(layer->animationId, frame, nativeFacing);
+            facing = AshfallAjaRearMirror(nativeFacing);
           } else {
             facing = AshfallRearFacing(layer->animationId, frame, nativeFacing,
                                        facing);

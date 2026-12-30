@@ -96,7 +96,7 @@ def write_map():
         face=[f.copy() for f in stand]                       # a blink: the row under the lashes closes
         src=strip(n,'map',32)
         for d,k in ((0,1),(1,7)):
-            r=src[k].astype(int); eye=(r[...,3]>0)&((r[...,0]>190)&(r[...,1]<90)&(r[...,2]<90) if n in('makaria','alecto') else (r[...,1]>90)&(r[...,0]<60) if n=='keres' else (r[...,:3].sum(-1)>560)&(np.arange(32)[:,None]>13)&(np.arange(32)[:,None]<19)); eye&=(np.arange(32)[:,None]<20)
+            r=src[k].astype(int); eye=(r[...,3]>0)&((r[...,0]>190)&(r[...,1]<90)&(r[...,2]<90) if n in('makaria','alecto','persephone') else (r[...,1]>90)&(r[...,0]<60) if n in('keres','kaelen') else (r[...,:3].sum(-1)>560)&(np.arange(32)[:,None]>13)&(np.arange(32)[:,None]<19)); eye&=(np.arange(32)[:,None]<20)
             eye=eye&(np.arange(32)[:,None]<16)          # not what is red or white further down
             skin=paletted(np.array([[[232,184,144,255]]],'uint8'),pal)[0,0]; ys=np.where(eye.any(1))[0]
             if len(ys): f=face[d]; f[eye]=skin; dark=paletted(np.array([[[72,40,40,255]]],'uint8'),pal)[0,0]; f[ys.max()][eye[ys.max()]]=dark

@@ -677,3 +677,14 @@ Vaelen's most trusted knight: fair hair, dark armor, a long pale coat, a longswo
 5. The lava creature: if the party goes back, she stands in front of whoever is about to be hit; she is no fifth member.
 6. Before Vaelen, if she was saved: she asks why.
 7. The ending: saved, she takes the miners home. Not saved, she got them out by herself, is hurt, and won't speak to the party.
+
+Battle (built 30 December 2026, row 266, formation 576; no scene calls it yet): On Guard turns most of a weapon aside and answers it, and a spell breaks it; Long Thrust, Coat Sweep, Falling Blade on whoever is weakest, Pommel, and Last Order at half her HP.
+
+## Persephone (the author's sheets, 30 December 2026: "i'll let you find something for her. this took a very long time to make")
+
+"you can have [her] show up in the story at times. we need to make her evil to fit the name"; the part below and the first meeting: "sure". She breeds the monsters of Nereth and lets them loose on people because she enjoys it. There is no sad reason. She is older than Vaelen and nobody's servant; Vaelen pays her to keep the monsters off her towns, in people. Some of those sent "somewhere warm" went to her.
+
+1. Zealandia, after the Trench: she is waiting. **Persephone:** "You killed one of mine." / **Garet:** "It was eating people!" / **Persephone:** "I know. That's what I feed them." / **Mia:** "Where do you get them?" / **Persephone:** "A woman sends them to me. She's very polite." / **Isaac:** "Who is she?" / **Persephone:** "Ask her when you meet her. How many of mine have you killed?" / **Ivan:** "I don't know." / **Persephone:** "Keep count. I will."
+2. Namaris, the emptied town: on a roof, looking for whoever was left behind. 3. Obsidian: the lava creature is hers, and she watches the fight. 4. The ending: she is still out there. 5. The Monsterpedia full: one of everything she made is dead, she isn't smiling, and she comes for them. The secret boss.
+
+Battle (row 267, formation 577): no trick and no weak moment ("she should be hard but gimmicks like that will hurt her too much"); three moves a round; Dead Drop on the weakest, Tear, Wingbeat, Red Stare, Swallow (she holds on), Feeding Time, Call the Pack, Nightfall ("she doesnt have a hard hitting move like rangarok": the hardest single blow there is, once a round at most, never more than four fifths of somebody's HP), and Let Them Out at half her HP, which nothing stops.

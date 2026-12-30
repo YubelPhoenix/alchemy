@@ -1096,6 +1096,8 @@ enum {
   SPRITE_HUNT_LAMP = 0x304,
   SPRITE_HUNT_THATCH = 0x305,
   SPRITE_HUNT_BAKER = 0x306,
+  SPRITE_KAELEN = 0x309, ///< on the map; 0x307 and 0x308 are the battle sheets (creatures/kaelen_persephone.py)
+  SPRITE_PERSEPHONE = 0x30a,
   SPRITE_NERETH_ODDA = 0x2d5,
   SPRITE_NERETH_CARTER = 0x2d6,
   /* Duskwatch: the woman whose son was across the street, the man with the girls, the guard at the gate, the innkeeper; the two coats over the grate; its picture on the map */

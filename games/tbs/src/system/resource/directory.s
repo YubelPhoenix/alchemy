@@ -1115,6 +1115,8 @@ Resource_DirectoryTable:
 	resource OldThatchSprites, Monster_OldThatchSprites
 	resource BakerSprites, Monster_BakerSprites
 	resource NerethHouseBackdrop, Battle_NerethHouseBackdrop
+	resource KaelenSprites, Monster_KaelenSprites
+	resource PersephoneSprites, Monster_PersephoneSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

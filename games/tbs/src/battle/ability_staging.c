@@ -1253,5 +1253,20 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_DELUDE, // Flour Cloud
     BATTLE_ANIM_FLARE, // Oven Spit
     BATTLE_ANIM_IMPACT, // Knead
+    BATTLE_ANIM_GUARD, // On Guard
+    BATTLE_ANIM_SWIFT_STRIKE, // Long Thrust
+    BATTLE_ANIM_CUTTING_EDGE, // Coat Sweep
+    BATTLE_ANIM_FLYING_ATTACK, // Falling Blade
+    BATTLE_ANIM_IMPACT, // Pommel
+    BATTLE_ANIM_RAGNAROK, // Last Order
+    BATTLE_ANIM_DRAIN, // Feeding Time
+    BATTLE_ANIM_CUTTING_EDGE, // Tear
+    BATTLE_ANIM_WING_FLUTTER, // Wingbeat
+    BATTLE_ANIM_FLYING_ATTACK, // Dead Drop
+    BATTLE_ANIM_SLEEP, // Red Stare
+    BATTLE_ANIM_QUAKE, // Call the Pack
+    BATTLE_ANIM_IMPACT, // Swallow
+    BATTLE_ANIM_PLANET_DIVER, // Nightfall
+    BATTLE_ANIM_DEMON_FIRE, // Let Them Out
 };
 // clang-format on

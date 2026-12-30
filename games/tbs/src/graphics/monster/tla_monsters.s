@@ -373,3 +373,13 @@ Monster_OldThatchSprites:
 	.global Monster_BakerSprites
 Monster_BakerSprites:
 	.incbin "games/tbs/src/graphics/monster/baker.frames.lz"
+
+	.balign 4, 0
+	.global Monster_KaelenSprites
+Monster_KaelenSprites:
+	.incbin "games/tbs/src/graphics/monster/kaelen.frames.lz"
+
+	.balign 4, 0
+	.global Monster_PersephoneSprites
+Monster_PersephoneSprites:
+	.incbin "games/tbs/src/graphics/monster/persephone.frames.lz"

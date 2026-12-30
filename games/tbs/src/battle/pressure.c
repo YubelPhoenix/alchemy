@@ -35,7 +35,7 @@ static void Pressure_Tell(s32 unitId, s32 message) {
 }
 
 static s32 Pressure_Grabs(s32 abilityId) {
-  return abilityId == ABILITY_TRUNK_ROOT_GRIP || abilityId == ABILITY_MAW_GULP || abilityId == ABILITY_DRAKE_DIVE || abilityId == ABILITY_BRIAR_SWALLOW || abilityId == ABILITY_DEEPWING_CARRY;
+  return abilityId == ABILITY_TRUNK_ROOT_GRIP || abilityId == ABILITY_MAW_GULP || abilityId == ABILITY_DRAKE_DIVE || abilityId == ABILITY_BRIAR_SWALLOW || abilityId == ABILITY_PERSEPHONE_SWALLOW || abilityId == ABILITY_DEEPWING_CARRY;
 }
 static s32 Pressure_Guards(struct Unit *unit) {
   s32 row = UNIT_KIND(unit) - ENEMY_ID_FIRST;

@@ -66,6 +66,8 @@ static const struct HalfTurn sHalf[] = {
     {ENEMY_ROW_NEMESIS, 600, 38, ELEMENT_MARS, MsgHalfNemesis},
     {ENEMY_ROW_UNDERTOW, 31, 45, ELEMENT_MARS, MsgHalfIce},
     {ENEMY_ROW_WHEELBACK, ABILITY_TRAMPLE, 40, STOP_BLOWS, MsgHalfWheelback},
+    {ENEMY_ROW_KAELEN, ABILITY_KAELEN_LAST_ORDER, 45, STOP_BLOWS, MsgHalfKaelen},
+    {ENEMY_ROW_PERSEPHONE, ABILITY_PERSEPHONE_LET_THEM_OUT, 55, STOP_NOTHING, MsgHalfPersephone},
 };
 
 /// BattleWork.half, for each enemy place.
@@ -83,7 +85,7 @@ static const struct HalfTurn *Half_Of(struct Unit *unit) {
   if (unit->classId != CLASS_NONE || gBattleWork->isLink != 0)
     return 0;
   for (i = 0; i < (s32)(sizeof(sHalf) / sizeof(sHalf[0])); i++)
-    if (unit->id == ENEMY_ID_FIRST + sHalf[i].row)
+    if (UNIT_KIND(unit) == ENEMY_ID_FIRST + sHalf[i].row)
       return &sHalf[i];
   return 0;
 }

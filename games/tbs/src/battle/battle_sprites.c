@@ -1685,5 +1685,21 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 274: Kaelen (creatures/kaelen_persephone.py).
+    {
+        .animation = 775,
+        .attackAnim = 5,
+        .attackHop = 0,
+        .heavyImpact = 1,
+        .defeatSound = 4, // a woman's fall
+    },
+    // Enemy id 275: Persephone (creatures/kaelen_persephone.py).
+    {
+        .animation = 776,
+        .attackAnim = 5,
+        .attackHop = 6,
+        .heavyImpact = 1,
+        .defeatSound = 4, // a woman's fall
+    },
 };
 // clang-format on

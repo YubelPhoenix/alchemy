@@ -84374,3 +84374,91 @@ msgstr "Shopkeeper, the Lower Quays"
 msgctxt "MsgJournalAskBaker"
 msgid "16655"
 msgstr "Get the creature out of the\nbakery in the Lower Quays."
+
+msgctxt "MsgEnemyKaelen"
+msgid "16656"
+msgstr "Kaelen"
+
+msgctxt "MsgEnemyPersephone"
+msgid "16657"
+msgstr "Persephone"
+
+msgctxt "MsgAbilityKaelenOnGuard"
+msgid "16658"
+msgstr "On Guard"
+
+msgctxt "MsgAbilityKaelenLongThrust"
+msgid "16659"
+msgstr "Long Thrust"
+
+msgctxt "MsgAbilityKaelenCoatSweep"
+msgid "16660"
+msgstr "Coat Sweep"
+
+msgctxt "MsgAbilityKaelenFallingBlade"
+msgid "16661"
+msgstr "Falling Blade"
+
+msgctxt "MsgAbilityKaelenPommel"
+msgid "16662"
+msgstr "Pommel"
+
+msgctxt "MsgAbilityKaelenLastOrder"
+msgid "16663"
+msgstr "Last Order"
+
+msgctxt "MsgAbilityPersephoneFeeding"
+msgid "16664"
+msgstr "Feeding Time"
+
+msgctxt "MsgAbilityPersephoneTear"
+msgid "16665"
+msgstr "Tear"
+
+msgctxt "MsgAbilityPersephoneWingbeat"
+msgid "16666"
+msgstr "Wingbeat"
+
+msgctxt "MsgAbilityPersephoneStoop"
+msgid "16667"
+msgstr "Dead Drop"
+
+msgctxt "MsgAbilityPersephoneRedStare"
+msgid "16668"
+msgstr "Red Stare"
+
+msgctxt "MsgAbilityPersephonePack"
+msgid "16669"
+msgstr "Call the Pack"
+
+msgctxt "MsgAbilityPersephoneSwallow"
+msgid "16670"
+msgstr "Swallow"
+
+msgctxt "MsgAbilityPersephoneNightfall"
+msgid "16671"
+msgstr "Nightfall"
+
+msgctxt "MsgAbilityPersephoneLetThemOut"
+msgid "16672"
+msgstr "Let Them Out"
+
+msgctxt "MsgKaelenGuard"
+msgid "16673"
+msgstr "{argument_actor_name:1} raises her sword and waits."
+
+msgctxt "MsgKaelenAnswer"
+msgid "16674"
+msgstr "{argument_actor_name:1} hits back!"
+
+msgctxt "MsgKaelenOpen"
+msgid "16675"
+msgstr "Her guard breaks!"
+
+msgctxt "MsgHalfKaelen"
+msgid "16676"
+msgstr "{argument_actor_name:1} plants her feet."
+
+msgctxt "MsgHalfPersephone"
+msgid "16677"
+msgstr "Claws scratch at the ground on every side."
