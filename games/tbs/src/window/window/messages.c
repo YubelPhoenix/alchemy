@@ -2,6 +2,8 @@
 /// Message strings and arguments, symbol decoding and portrait windows.
 // Part of window.c.
 
+#include "save_block.h"
+#include "scene_ids.h"
 #include "../window_internal.h"
 #include "sprite_ids.h"
 
@@ -537,8 +539,22 @@ s32 Portrait_GetForSpeaker(u32 value) {
   if (value == SPRITE_ALDERWATCH_AJA)
     return 128 + 56;
 
-  // The Vengeful Wraith's mugshot is icon 69, numbered 128 + 53 here.
-  if (GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0)
+  /* The people of Nereth, icons 74 on (tools/ashfall_devkit/sprites/portraits/
+   * install_sheet.py). The two at the laid table are not to be known yet. */
+  {
+    static const u16 below[] = {SPRITE_ACHLYS, SPRITE_LETHE,   SPRITE_NEMESIS, SPRITE_VAELEN,         SPRITE_MAKARIA, SPRITE_KERES,
+                                SPRITE_MELINOE, SPRITE_ALECTO, SPRITE_WRAITH_UNHOODED, SPRITE_MAELIS, SPRITE_VEYRA,   SPRITE_PERSEPHONE};
+    s32 i;
+
+    for (i = 0; i < (s32)(sizeof(below) / sizeof(below[0])); i++)
+      if (value == below[i])
+        return gSaveBlock.sceneId == (s32)&SceneId_LaidTable ? -1 : 128 + 58 + i;
+  }
+
+  // The Vengeful Wraith's mugshot with her hood up is icon 69, numbered
+  // 128 + 53 here; with it down (SPRITE_WRAITH_UNHOODED, above) she is Karis.
+  if (value == SPRITE_VENGEFUL_WRAITH ||
+      GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0)
     return 128 + 53;
 
   // Heart's dark mugshot is the next icon (66, numbered 128 + 50 here).
