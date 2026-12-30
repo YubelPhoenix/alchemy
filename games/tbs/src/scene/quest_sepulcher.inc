@@ -122,7 +122,7 @@ static void QuestSepulcher_Guardian(s32 actor) {
             oldMusic=gSaveBlock.battleMusic;
             Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN,0);
             if (gFieldWork->encounter==FORMATION_ROYAL_SENTINEL) {
-                gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
+                gSaveBlock.special=(u16)(s32)&ResourceId_SepulcherBackdrop;
                 gSaveBlock.sequenceResult=0;
                 GameFlag_Set(FLAG_SEPULCHER_GUARD_PENDING);
                 Event_SetAfterBattleDestination((s32)&SceneId_NorthroadSepulcherF2,SEPULCHER_GUARD_RETURN);

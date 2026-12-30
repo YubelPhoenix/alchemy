@@ -47,7 +47,7 @@ static void Violet_Fight(void) {
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
   if (gFieldWork->encounter) {
     gFieldWork->encounter = FORMATION_LETHE; /* a scene's own fight: the table only opens the way */
-    gSaveBlock.special = (u16)(s32)&ResourceId_NerethGroundBackdrop;
+    gSaveBlock.special = (u16)(s32)&ResourceId_NerethForestBackdrop;
     gSaveBlock.battleMusic = MUS_LETHE_BATTLE;
     gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_VIOLET_PENDING);

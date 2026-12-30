@@ -126,7 +126,7 @@ static void AqueductGuardianBattle(void) {
  if (gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_AQUEDUCT_GUARDIAN,0);
  if (gFieldWork->encounter == FORMATION_CISTERN_BEAST) {
-   gSaveBlock.special=(u16)(s32)&ResourceId_MercuryLighthouseBackdrop;
+   gSaveBlock.special=(u16)(s32)&ResourceId_AqueductBackdrop;
    gSaveBlock.sequenceResult=0;
    GameFlag_Set(FLAG_AQUEDUCT_GUARDIAN_PENDING);
    Event_SetAfterBattleDestination((s32)&SceneId_AqueductRegulator,2);

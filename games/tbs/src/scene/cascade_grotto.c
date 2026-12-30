@@ -220,7 +220,7 @@ static void Bridge_Fight(void) {
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
   if (gFieldWork->encounter) {
     gFieldWork->encounter = FORMATION_KERES;
-    gSaveBlock.special = (u16)(s32)&ResourceId_NerethSeaCaveBackdrop;
+    gSaveBlock.special = (u16)(s32)&ResourceId_NerethGrottoBackdrop;
     gSaveBlock.battleMusic = MUS_NAMARIS_FOUR_BATTLE;
     gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_GROTTO_PENDING);

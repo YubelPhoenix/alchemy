@@ -303,7 +303,7 @@ static void OssuaryGuardian(void) {
      oldSpecial=gSaveBlock.special; oldMusic=gSaveBlock.battleMusic;
      Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_OSSUARY_GUARDIAN,0);
      if (gFieldWork->encounter == FORMATION_OSSUARY_GUARDIAN) {
-       gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
+       gSaveBlock.special=(u16)(s32)&ResourceId_OssuaryBackdrop;
        gSaveBlock.sequenceResult=0;
        GameFlag_Set(FLAG_OSSUARY_GUARDIAN_PENDING);
        Event_SetAfterBattleDestination((s32)&SceneId_OssuaryVault,2);

@@ -1083,6 +1083,21 @@ Resource_DirectoryTable:
 	resource SundialHawkSprites, Monster_SundialHawkSprites
 	resource RiteKeeperSprites, Monster_RiteKeeperSprites
 	resource SanctumFiendSprites, Monster_SanctumFiendSprites
+	resource NerethCathedralBackdrop, Battle_NerethCathedralBackdrop
+	resource NerethFoundryBackdrop, Battle_NerethFoundryBackdrop
+	resource NerethCanyonBackdrop, Battle_NerethCanyonBackdrop
+	resource NerethForestBackdrop, Battle_NerethForestBackdrop
+	resource NerethGrottoBackdrop, Battle_NerethGrottoBackdrop
+	resource NerethNamarisBackdrop, Battle_NerethNamarisBackdrop
+	resource NerethZealandiaBackdrop, Battle_NerethZealandiaBackdrop
+	resource OssuaryBackdrop, Battle_OssuaryBackdrop
+	resource NytheraBackdrop, Battle_NytheraBackdrop
+	resource ObservatoryBackdrop, Battle_ObservatoryBackdrop
+	resource HollowCrownBackdrop, Battle_HollowCrownBackdrop
+	resource SepulcherBackdrop, Battle_SepulcherBackdrop
+	resource AqueductBackdrop, Battle_AqueductBackdrop
+	resource SurveyCavernBackdrop, Battle_SurveyCavernBackdrop
+	resource ObservatoryCliffsBackdrop, Battle_ObservatoryCliffsBackdrop
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

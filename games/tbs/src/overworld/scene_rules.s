@@ -538,20 +538,26 @@ gScene_BattleBackgroundRules:
 	@ Golden Sun: Ashfall: the Umbral Rift's own backdrops (graphics/battle_bg/umbral_rift.s).
 	backdrop UmbralRiftBackdrop, UmbralFountain, UmbralMaze, UmbralBeacon, UmbralCrossbone, UmbralNexus, UmbralFractured, UmbralArchive, ForbiddenSanctum
 	backdrop UmbralThroneBackdrop, UmbralThrone
-	backdrop NerethSeaCaveBackdrop, SilentThreshold, CascadeGrotto, RopeBridge
+	backdrop NerethSeaCaveBackdrop, SilentThreshold, EndlessStair
+	backdrop NerethGrottoBackdrop, CascadeGrotto, RopeBridge
 	backdrop NerethSaltBackdrop, SaltVein
-	backdrop NerethGroundBackdrop, VioletForest, Solace, Canyon
+	backdrop NerethGroundBackdrop, Solace
+	backdrop NerethForestBackdrop, VioletForest
+	backdrop NerethCanyonBackdrop, Canyon
+	backdrop NerethCathedralBackdrop, Cathedral
+	backdrop NerethFoundryBackdrop, Foundry
 	backdrop NerethDrillBackdrop, Lockworks, UndertowCisterns
 	backdrop NerethTrenchBackdrop, RiftScarTrench
-	backdrop SolSanctumBackdrop, OssuaryGallery
-	backdrop SolSanctumBackdrop, OssuaryVault
-	backdrop SolSanctumBackdrop, Cathedral, Foundry
-	backdrop SolSanctumBackdrop, GaolWard, GaolArchive, GaolServiceLower, GaolDetention, ObservatoryAscent, ObservatoryHall
-	backdrop SuhallaDesertBackdrop, ObservatoryExterior
-	backdrop MercuryLighthouseBackdrop, NorthroadNytheraAccess, NorthroadNytheraReflection, NorthroadNytheraSpillway, NorthroadNytheraReceiver
-	backdrop NerethSeaCaveBackdrop, EndlessStair
+	backdrop OssuaryBackdrop, OssuaryGallery, OssuaryVault
+	backdrop SolSanctumBackdrop, GaolWard, GaolArchive, GaolServiceLower, GaolDetention
+	backdrop ObservatoryBackdrop, ObservatoryAscent, ObservatoryHall
+	backdrop ObservatoryCliffsBackdrop, ObservatoryExterior
+	backdrop NytheraBackdrop, NorthroadNytheraAccess, NorthroadNytheraReflection, NorthroadNytheraSpillway, NorthroadNytheraReceiver
+	backdrop AqueductBackdrop, AqueductGallery, AqueductRegulator
+	backdrop SurveyCavernBackdrop, KalaySurveyCavern, SurveyCavernEntrance, SurveyCavernFlooded, SurveyCavernExcavation, SurveyCavernAncient
 	backdrop UmbralRiftBackdrop, UmbralMemory
-	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2
+	backdrop HollowCrownBackdrop, NorthroadHollowCrownF2
+	backdrop SepulcherBackdrop, NorthroadSepulcherF1, NorthroadSepulcherF2
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop
 	.4byte 0	@ end

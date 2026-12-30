@@ -160,7 +160,7 @@ static void Sun_Fight(void) {
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
   if (gFieldWork->encounter) {
     gFieldWork->encounter = FORMATION_LETHE_NEMESIS; /* a scene's own fight: the table only opens the way */
-    gSaveBlock.special = (u16)(s32)&ResourceId_SolSanctumBackdrop;
+    gSaveBlock.special = (u16)(s32)&ResourceId_NerethCathedralBackdrop;
     gSaveBlock.battleMusic = MUS_LETHE_BATTLE;
     gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_SUN_PENDING);

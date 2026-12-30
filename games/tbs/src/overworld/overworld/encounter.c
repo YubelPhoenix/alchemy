@@ -118,9 +118,13 @@ s32 Encounter_ResolveWorldMapZoneAndBackdrop(void *pos) {
     // Zealandia, between Varethia and Namaris: x 9536 to 11711, z 2304 to 5375.
     if ((u32)(((s32 *)pos)[0] - 9536 * Q16_ONE) < 2176u * Q16_ONE &&
         (u32)(((s32 *)pos)[2] - 2304 * Q16_ONE) < 3072u * Q16_ONE) {
+      gSaveBlock.special = (u16)(s32)&ResourceId_NerethZealandiaBackdrop;
       return ENCOUNTER_ZONE_ZEALANDIA_GROUND;
     }
-    if (((s32 *)pos)[0] >= 12200 * Q16_ONE) return ENCOUNTER_ZONE_NAMARIS_GROUND; /* nothing else lies so far east */
+    if (((s32 *)pos)[0] >= 12200 * Q16_ONE) { /* nothing else lies so far east */
+      gSaveBlock.special = (u16)(s32)&ResourceId_NerethNamarisBackdrop;
+      return ENCOUNTER_ZONE_NAMARIS_GROUND;
+    }
     return ENCOUNTER_ZONE_NERETH_GROUND;
   }
   while (rule->kind != -1) {
