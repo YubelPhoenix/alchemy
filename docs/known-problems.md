@@ -22,7 +22,6 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabDeepberth: 22
 - FabCaerVareth: 21
 - FabDeepberthRooms: 19
-- FabCanyon: 15
 - FabCaerVarethIn01: 14
 - FabCaerVarethIn07: 14
 - FabCaerVarethIn08: 14
@@ -34,6 +33,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabDuskwatch: 11
 - EditorOssuaryVault: 10
 - FabLowerQuays: 10
+- FabCanyon: 10
 - EditorNorthroadWaystation: 8
 - FabRiftFractured: 7
 - EditorVeilrestExterior: 6
@@ -41,6 +41,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - EditorParishExterior: 5
 - FabObservatoryDesertSummit: 5
 - FabLockworks: 5
+- FabFoundryHeart: 5
 - EditorOssuaryGallery: wall 7,16, gap 5,16, wall 22,16, gap 20,16
 - FabPortVeylan: gap 44,36, gap 31,39, gap 44,39, gap 38,39
 - FabNytheraSpillway: wall 13,9, gap 13,11, wall 15,9, gap 15,11
@@ -87,7 +88,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabShoalRooms: wall 3,24
 - FabInfirmary: solid 14,14
 - FabSolaceHut: gap 9,9
-- FabFoundryHeart: gap 10,8
+- FabBrennaForge: gap 6,7
 
 2026-12-25, 46: Mournhollow redrawn 25 December: what is left is tree trunks, graves, rocks and jars, each looked at on the picture; stones and roots were opened
 
@@ -97,16 +98,18 @@ Everything the tools found that was let stand, in the order a player would meet 
 
 2026-12-30, 186: looked at on the drawn pictures, 30 December 2026: ferns and trunks in the violet forest, rocks and rope posts in the canyon, lamps, crates, posts, door jambs, the feet of firs and blocks of ice; Reedhaven's posts were too faint and have been redrawn
 
-## Pieces of scenery that look cut off: 9755
+2026-12-30, 5: looked at on the overlay: the foot of a barrel in the foundry and the stone under Brenna's anvil, drawn small on their squares
 
-117 of 140 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+## Pieces of scenery that look cut off: 9787
+
+118 of 141 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - FabTrench: 532
 - FabLockworks: 507
 - AqueductGallery: 406
 - FabUndertow: 378
 - FabMoonlightVillage: 296
-- FabCaerVareth: 263
+- FabCaerVareth: 266
 - FabSilentThreshold: 255
 - FabCascadeGrotto: 221
 - FabAqueduct: 211
@@ -118,6 +121,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabRiftFractured: 155
 - FabRiftNexus: 154
 - FabGaolServiceLower: 152
+- FabCathedral: 149
 - Alderwatch_Exterior: 148
 - FabObservatoryExterior: 147
 - FabSurvey: 144
@@ -128,7 +132,6 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabEndlessStair: 133
 - FabVioletForest: 132
 - FabDunrathCitadelF2: 130
-- FabCathedral: 130
 - EditorKalaySurveyAncientChamber: 120
 - FabDunrathCitadelF3: 118
 - FabLastQuays: 116
@@ -191,6 +194,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabCaerVarethIn02: 20
 - FabEldermereIn05: 20
 - FabCaerVarethIn10: 19
+- FabFoundryHeart: 19
 - FabCaerVarethIn03: 18
 - FabCaerVarethIn01: 18
 - Alderwatch_item_shop: 17
@@ -201,7 +205,6 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabEldermereIn02: 14
 - EditorNorthroadStorehouse: 13
 - FabMoonlightEastHome: 13
-- FabFoundryHeart: 13
 - FabEldermereIn03: 12
 - FabCaerVarethIn09: 12
 - VeilrestProvisioner: 12
@@ -227,10 +230,11 @@ Everything the tools found that was let stand, in the order a player would meet 
 - Alderwatch_hall: 5
 - EditorKalaySurveyEntranceStudy: 5
 - FabThresholdStones: 5
+- FabBrennaForge: 5
 - EditorMournhollowHome: 4
-- FabVeylanStorehouse: 4
 - EditorBlackmereWorkshop: 4
 - FabHarbourMercy: 4
+- FabVeylanStorehouse: 3
 - FabVeylanQuayHome: 3
 - Alderwatch_south_home: 3
 - Alderwatch_inn: 3
@@ -247,6 +251,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 2026-12-29, 12: looked at 29 December 2026: straight edges by nature (basins, docks, rooms, citadel masonry), nothing cut through a thing
 
 2026-12-30, 13: looked at on the drawn pictures, 30 December 2026: walls, doors, roofs, pools and paving that end in a straight line because they are built so; stands of trees where one crown meets the next
+
+2026-12-30, 2: the statues, candles and flower pots of the cathedral and the crates of the foundry stand on their own square; looked at on the overlay
 
 ## Places walked through: people and doors: 12
 

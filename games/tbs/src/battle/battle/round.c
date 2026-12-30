@@ -322,7 +322,7 @@ s32 Battle_BuildOpponentActions(struct BattleAction *entries) {
 /// the guarding and grounding Djinn to the front. Called by
 /// Battle_GatherActions. Raises those Djinn actions' priority
 /// and reorders entries in place.
-void BattleTurnOrder_Sort(struct BattleAction *entries, s32 count) {
+s32 BattleTurnOrder_Sort(struct BattleAction *entries, s32 count) {
   s32 actionIndex;
   s32 sortIndex;
   s32 swapCount;
@@ -403,7 +403,7 @@ void BattleTurnOrder_Sort(struct BattleAction *entries, s32 count) {
       }
     }
   } while (swapCount != 0);
-  Duo_PairUp(entries, count); // Ashfall: duo.c
+  count = Duo_PairUp(entries, count); // Ashfall: duo.c, which may add to them
 
   // A rush: Ash Jenna moves up to just behind the first action, ahead of the
   // rest of the party (her line cannot be the very first thing of a round).
@@ -445,6 +445,7 @@ void BattleTurnOrder_Sort(struct BattleAction *entries, s32 count) {
       }
     }
   }
+  return count;
 }
 
 /// The header a link battle sends before its actions: how many there are,
@@ -767,7 +768,7 @@ s32 Battle_GatherActions(struct BattleAction *actions) {
 
   // Sort by priority, and raise the guards of Defend and Total Defense at
   // once, before anyone acts.
-  BattleTurnOrder_Sort(actions, count);
+  count = BattleTurnOrder_Sort(actions, count);
   if (count > 0) {
     struct BattleAction *action = actions;
 

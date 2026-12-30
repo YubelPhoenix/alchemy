@@ -495,6 +495,7 @@ static struct SceneEntrance sNorthroadCaerVarethEntrances[] = {
 { 8, CONDITION_ALWAYS, 248, 0, 536, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 9, CONDITION_ALWAYS, 472, 0, 552, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 10, CONDITION_ALWAYS, 744, 0, 520, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ CAER_FROM_FORGE, CONDITION_ALWAYS, 584, 0, 552, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { CAER_FROM_VEYRA, CONDITION_ALWAYS, 472, 0, 584, FACING_NORTH, 0, -1, -1, -1, -1, 0 }, /* after her fight */
 { SCENE_TABLE_END },
 };
@@ -509,6 +510,7 @@ SCENE_EXIT(7, NorthroadCaerVarethIn06, 1),
 SCENE_EXIT(8, NorthroadCaerVarethIn07, 1),
 SCENE_EXIT(9, NorthroadCaerVarethIn08, 1),
 SCENE_EXIT(10, NorthroadCaerVarethIn09, 1),
+SCENE_EXIT(11, NorthroadCaerVarethForge, 1),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadCaerVarethActors[] = {
@@ -534,12 +536,14 @@ static struct ActorTemplate sNorthroadCaerVarethActors[] = {
     { SPRITE_ALDERWATCH_SIGN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(304), PIXELS(0), PIXELS(612), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_NERETH_ODDA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(336), PIXELS(0), PIXELS(616), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_NERETH_CARTER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(272), PIXELS(0), PIXELS(620), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_RUNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(324), PIXELS(0), PIXELS(512), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadCaerVarethTriggers[] = {
-    { TRIGGER_TALK, ACTOR_CAER_NOTICE, CONDITION_ALWAYS, EVENT(Northroad_HuntNotice) },
-    { TRIGGER_TALK, ACTOR_CAER_ODDA, CONDITION_ALWAYS, EVENT(Northroad_HuntOdda) },
-    { TRIGGER_TALK, ACTOR_CAER_CARTER, CONDITION_ALWAYS, EVENT(Northroad_HuntCarter) },
+    { TRIGGER_TALK, ACTOR_CAER_NOTICE, CONDITION_ALWAYS, EVENT(Hunt_Notice) },
+    { TRIGGER_TALK, ACTOR_CAER_ODDA, CONDITION_ALWAYS, EVENT(Hunt_Odda) },
+    { TRIGGER_TALK, ACTOR_CAER_CARTER, CONDITION_ALWAYS, EVENT(Hunt_Carter) },
+    { TRIGGER_TALK, ACTOR_CAER_RUNA, CONDITION_ALWAYS, EVENT(Runa_Talk) },
     { TRIGGER_TALK, ACTOR_CAER_NELL, CONDITION_ALWAYS, EVENT(Nell_Talk) },
     { TRIGGER_TALK, ACTOR_CAER_VEYRA, CONDITION_ALWAYS, EVENT(Northroad_VeyraTalk) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_CAER_VEYRA, IF_FLAG_SET(FLAG_VEYRA_WON), MSGNO(MsgVeyraMind) },
@@ -552,6 +556,7 @@ static struct Trigger sNorthroadCaerVarethTriggers[] = {
     { TRIGGER_EXIT, 8, CONDITION_ALWAYS, 8 },
     { TRIGGER_EXIT, 9, CONDITION_ALWAYS, 9 },
     { TRIGGER_EXIT, 10, CONDITION_ALWAYS, 10 },
+    { TRIGGER_EXIT, 11, CONDITION_ALWAYS, 11 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethResidential0) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethResidential1) },
     { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethResidential2) },
@@ -787,6 +792,26 @@ static struct Trigger sNorthroadCaerVarethIn10Triggers[] = {
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 11, CONDITION_ALWAYS, EVENT(Office_Cup) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 12, CONDITION_ALWAYS, EVENT(Office_Ledger) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 13, CONDITION_ALWAYS, EVENT(Office_Letter) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadCaerVarethForge: Brenna's forge (Brenna_* in src/field/story_scenes.c; map_factory/brenna_forge.py) */
+static struct SceneEntrance sNorthroadCaerVarethForgeEntrances[] = {
+{ 1, CONDITION_ALWAYS, 224, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadCaerVarethForgeExits[] = {
+SCENE_EXITS(NorthroadCaerVarethForge),
+SCENE_EXIT(1, NorthroadCaerVareth, CAER_FROM_FORGE),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadCaerVarethForgeActors[] = {
+    { SPRITE_BRENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), PIXELS(0), PIXELS(92), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadCaerVarethForgeTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Brenna_Talk) },
     { TRIGGERS_END },
 };
 

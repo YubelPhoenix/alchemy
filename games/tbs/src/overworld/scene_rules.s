@@ -200,7 +200,7 @@ gScene_MusicRules:
 gArea_NameRules:
 	.ifdef TBS_EDITION_EN
 	@ The Crucible. Area names are offsets from MsgDebugEntryName.
-	scene_name AnotherVale, -1, (16848 - 2459)
+	scene_name AnotherVale, -1, (16901 - 2459)
 	scene_name Mournhollow, -1, 9921
 	scene_name MournhollowRecords, -1, 9921
 	scene_name MournhollowCottage, -1, 9921
@@ -248,6 +248,7 @@ gArea_NameRules:
 	scene_name Lockworks, -1, 12858
 	scene_name RiftScarTrench, -1, 12971
 	scene_name NorthroadCaerVarethIn10, -1, 11389
+	scene_name NorthroadCaerVarethForge, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877
 	scene_name OssuaryVault, -1, 9877

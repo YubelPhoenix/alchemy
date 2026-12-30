@@ -11,8 +11,8 @@ MOUTHS = {'out': (21, 7)}
 COMES_OUT, CHESTS = {}, []
 BRIDGE = (15, 12, 28)                       # its left square, the row of its far posts, the row of its near ones; it is walked on the two squares in the middle
 WAY_IN = (16, 41)
-STONES = [(10, 31), (24, 33), (12, 9), (23, 12)]
-CRYSTALS = [(9, 34), (24, 30), (10, 11), (24, 9), (13, 35)]
+STONES = [(10, 31), (24, 33), (12, 9), (23, 12), (9, 31), (23, 34), (12, 35), (22, 31), (6, 12), (28, 11), (10, 34)]
+CRYSTALS = [(9, 34), (24, 30), (10, 11), (24, 9), (13, 35), (11, 30), (25, 31), (20, 35), (22, 34), (11, 34), (9, 10), (22, 9)]
 
 
 def plan():

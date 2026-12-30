@@ -167,9 +167,23 @@ def depth(im, t):
     f = np.floor(f * 5) / 4; v = np.clip(im[..., :3] * (np.minimum(f, 1)[..., None]), 0, 248); out[p, :3] = (np.round(v / 8) * 8)[p]; low = max(z for z, _ in np.argwhere(t == PIT)) + 1; a = [x for _, x in np.argwhere(t == PIT)]; out[low * 16:low * 16 + 32, min(a) * 16:max(a) * 16 + 32, :3] = 0; return out
 
 
+def rim(im, t):
+    """where the floor ends over the drop: worn away unevenly, light along the edge and dark under it, never a ruled line"""
+    from scipy.ndimage import gaussian_filter1d
+    f = (im[..., 0] > 80) & (im[..., 0] > im[..., 1]) & (im[..., 2] > 130); pit = np.kron(np.isin(t, (PIT, WALL)), np.ones((16, 16), bool)); w = gaussian_filter1d(np.random.default_rng(4).standard_normal(im.shape[1]), 2.4); w = np.round(w / np.abs(w).max() * 5).astype(int)
+    for x in range(im.shape[1]):
+        for z in range(24, im.shape[0] - 24):
+            if not (f[z - 6:z, x].all() and not f[z:z + 8, x].any() and pit[z:z + 8, x].all() and (t[z // 16:z // 16 + 6, x // 16] == PIT).any()): continue
+            d = w[x]; up = im[z - 1, x, :3].astype(int)
+            if d > 0: im[z:z + d, x, :3] = im[z - 1 - d:z - 1, x, :3]
+            elif d < 0: im[z + d:z, x, :3] = im[z:z - d, x, :3]
+            e = z + d; im[e - 1, x, :3] = (168, 152, 208); im[e - 2, x, :3] = (136, 120, 184); im[e, x, :3] = (72, 72, 144); im[e + 1:e + 3, x, :3] = (24, 32, 96)
+    return im
+
+
 def compose():
     m, t = P.kinds(); raw = rock(t); im, move = water(depth(dusk(raw), t), t, is_floor(raw)); put = lambda a, x, z: D.over(im, a, x, z)
-    hole = dusk(mouth())
+    im = rim(im, t); hole = dusk(mouth())
     for x, z in P.MOUTHS.values(): put(hole, x * 16, (z - 1) * 16)
     for n, (x, z) in enumerate(P.STONES): assert m[z, x], (x, z); put(stones()[n % 3], x * 16, z * 16)
     for n, (x, z) in enumerate(P.CRYSTALS): assert m[z, x], (x, z); put(sprigs()[n * 7 % 5], x * 16, z * 16)

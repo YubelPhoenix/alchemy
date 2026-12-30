@@ -4,7 +4,7 @@ Icons 74 on, in this order; who speaks with which: Portrait_GetForSpeaker (windo
 import sys; from pathlib import Path
 import numpy as np; from PIL import Image
 H=Path(__file__).resolve().parent; ICONS=H.parents[3]/'games/tbs/src/graphics/ui/icons'; FIRST=74
-ORDER=('achlys','lethe','nemesis','vaelen','makaria','keres','melinoe','alecto','wraith','maelis','veyra','persephone','kaelen')
+ORDER=('achlys','lethe','nemesis','vaelen','makaria','keres','melinoe','alecto','wraith','maelis','veyra','persephone','kaelen','brenna')
 def write():
     names=[n for n in ORDER if (H/'sheet'/f'{n}.png').is_file()]; rows=(ICONS/'icons.tsv').read_text().split('\n')
     while rows and not rows[-1]: rows.pop()

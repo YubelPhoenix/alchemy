@@ -971,18 +971,13 @@
   "gap 9,9"
  ],
  "Field_FabCanyon": [
-  "gap 6,30",
-  "gap 36,30",
   "gap 20,22",
   "gap 33,45",
   "gap 15,50",
   "gap 38,47",
-  "gap 22,16",
-  "gap 36,44",
   "gap 31,7",
   "gap 8,46",
   "gap 16,4",
-  "wall 8,23",
   "gap 27,36",
   "gap 7,35",
   "gap 18,7"
@@ -992,6 +987,13 @@
   "wall 5,8"
  ],
  "Field_FabFoundryHeart": [
-  "gap 10,8"
+  "gap 10,8",
+  "gap 2,12",
+  "gap 1,4",
+  "gap 18,4",
+  "gap 19,4"
+ ],
+ "Field_FabBrennaForge": [
+  "gap 6,7"
  ]
 }

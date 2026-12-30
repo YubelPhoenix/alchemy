@@ -338,7 +338,7 @@ gScenes:
 	scene NorthroadSepulcherF2, 0x44f, 0x11, 2, 0x128
 	scene GaolDetention, 0x468, 0x2e, 1, 0x129
 @ The playable prologue: the plaza of Vale in another world.
-	scene AnotherVale, 0x55a, 0x11, 2, 0x158
+	scene AnotherVale, 0x55a, 0x11, 2, 0x159
 @ PROTOTYPE: the world beneath Weyard.
 	scene LowerWorld, 0x55c, 0x02, 1, MapIndex_World
 @ Nereth's island stop; it shares LowerWorld's overlay.
@@ -390,6 +390,7 @@ gScenes:
 	scene SunRoom, 0x6b2, 0x11, 2, 0x155
 	scene Foundry, 0x6bf, 0x11, 2, 0x156
 	scene FoundryHeart, 0x6bf, 0x11, 2, 0x157
+	scene NorthroadCaerVarethForge, 0x44f, 0x11, 2, 0x158
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

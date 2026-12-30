@@ -4357,9 +4357,6 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 2600,
         .experience = 3000,
     },
-    {
-        .name = "\xff",
-    },
     // Row 225: Undertow, in the shut drain: Froth Sphere, Hail Prism, and six of its own (namaris_four.c).
     {
         .name = "              ",

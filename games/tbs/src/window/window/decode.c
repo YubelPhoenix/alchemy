@@ -619,7 +619,8 @@ s32 Message_Decode(s32 script, s32 clear) {
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
                      argument <= ABILITY_LAST)
-              Message_DecodeRaw(argument >= ABILITY_KAELEN_ON_GUARD ? MsgAbilityKaelenOnGuard + (argument - ABILITY_KAELEN_ON_GUARD) :
+              Message_DecodeRaw(argument >= ABILITY_LONG_KICK ? MsgUnleashLongKick + (argument - ABILITY_LONG_KICK) :
+                                argument >= ABILITY_KAELEN_ON_GUARD ? MsgAbilityKaelenOnGuard + (argument - ABILITY_KAELEN_ON_GUARD) :
                                 argument >= ABILITY_SALTPAW_SHOWER ? MsgAbilitySaltpawShower + (argument - ABILITY_SALTPAW_SHOWER) :
                                 argument >= ABILITY_LONGLEGS_BOLT ? MsgAbilityLonglegsBolt + (argument - ABILITY_LONGLEGS_BOLT) :
                                 argument >= ABILITY_IMP_SNATCH ? MsgAbilityImpSnatch + (argument - ABILITY_IMP_SNATCH) :
@@ -1165,7 +1166,8 @@ s32 Message_Decode(s32 script, s32 clear) {
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
                      argument <= ABILITY_LAST)
-              Message_DecodeRaw(argument >= ABILITY_KAELEN_ON_GUARD ? MsgAbilityKaelenOnGuard + (argument - ABILITY_KAELEN_ON_GUARD) :
+              Message_DecodeRaw(argument >= ABILITY_LONG_KICK ? MsgUnleashLongKick + (argument - ABILITY_LONG_KICK) :
+                                argument >= ABILITY_KAELEN_ON_GUARD ? MsgAbilityKaelenOnGuard + (argument - ABILITY_KAELEN_ON_GUARD) :
                                 argument >= ABILITY_SALTPAW_SHOWER ? MsgAbilitySaltpawShower + (argument - ABILITY_SALTPAW_SHOWER) :
                                 argument >= ABILITY_LONGLEGS_BOLT ? MsgAbilityLonglegsBolt + (argument - ABILITY_LONGLEGS_BOLT) :
                                 argument >= ABILITY_IMP_SNATCH ? MsgAbilityImpSnatch + (argument - ABILITY_IMP_SNATCH) :

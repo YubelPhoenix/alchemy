@@ -160,6 +160,20 @@ s32 Hunt_ChooseSlot(struct Unit *unit) {
     return Hunt_Later(unit, row);
   return Hunt_WheelbackSlot(unit);
 }
+/// An enemy's HP stops at 9999, and theirs should be more against a party past
+/// level 46 (Achlys, 56): a blow takes less, by what the limit cut off.
+static s32 Hunt_PastLimit(struct Unit *target, s32 amount) {
+  s32 row = UNIT_KIND(target) - ENEMY_ID_FIRST, over;
+
+  if (row == ENEMY_ROW_VAELEN || row == ENEMY_ROW_PERSEPHONE)
+    over = (target->level - 46) * 5 / 4;
+  else if (row == ENEMY_ROW_ACHLYS)
+    over = target->level - 56;
+  else
+    return amount;
+  return over > 0 && target->hpMax >= UNIT_HP_MAX && amount > 1 ? amount * 100 / (100 + over) : amount;
+}
+
 s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell) {
   s32 row = UNIT_KIND(target) - ENEMY_ID_FIRST, share = 100;
 
@@ -167,6 +181,8 @@ s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell) {
   if (targetId <= ALLY_MAX && gBattleWork->turn.unitId > ALLY_MAX && gBattleWork->turn.abilityId == ABILITY_PERSEPHONE_NIGHTFALL && amount > target->hpMax * 4 / 5)
     return target->hpMax * 4 / 5;
 
+  if (targetId > ALLY_MAX)
+    amount = Hunt_PastLimit(target, amount);
   if (targetId > ALLY_MAX && amount > 0 && row == ENEMY_ROW_KAELEN) {
     share = STATE(target) == KAELEN_OPEN ? 130 : STATE(target) != 0 && !spell ? 30 : 100;
     amount = amount * share / 100;

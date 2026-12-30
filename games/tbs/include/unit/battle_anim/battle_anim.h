@@ -229,7 +229,19 @@ enum BattleAnimId {
   BATTLE_ANIM_UNDYING_GRUDGE = 425, ///< Ashfall: Megaera's blade calls her
   BATTLE_ANIM_WEIGHT_OF_GUILT = 426, ///< Ashfall: called_spirits.c
   BATTLE_ANIM_LAST_FARE = 427, ///< Ashfall: called_spirits.c
-  BATTLE_ANIM_COUNT = 428 ///< one more than the last kind
+  BATTLE_ANIM_LONG_KICK = 428, ///< Ashfall: parts/forged_beasts.inc, these twelve
+  BATTLE_ANIM_FULL_BLOOM = 429,
+  BATTLE_ANIM_GRUMMS_CLUB = 430,
+  BATTLE_ANIM_WRAPPED_UP = 431,
+  BATTLE_ANIM_MARROW_LIGHTS = 432,
+  BATTLE_ANIM_RED_RUSH = 433,
+  BATTLE_ANIM_GREEN_ROT = 434,
+  BATTLE_ANIM_KINGS_ROAR = 435,
+  BATTLE_ANIM_HOOK_AND_HAMMER = 436,
+  BATTLE_ANIM_LOW_TIDE = 437,
+  BATTLE_ANIM_BURR_SWING = 438,
+  BATTLE_ANIM_OLD_GOLD_FIRE = 439,
+  BATTLE_ANIM_COUNT = 440 ///< one more than the last kind
 };
 
 /// An animation's variant: the strength of the ability that plays it, from bits
@@ -391,6 +403,7 @@ void BattleAnim_RunDjinnBeams(struct BattleAnimArgs *args, s32 element);
 void BattleAnim_RunUndyingGrudge(struct BattleAnimArgs *args);
 void BattleAnim_RunWeightOfGuilt(struct BattleAnimArgs *args);
 void BattleAnim_RunLastFare(struct BattleAnimArgs *args);
+void BattleAnim_RunForgedBeast(struct BattleAnimArgs *args);
 void BattleAnim_RunFallingWind(struct BattleAnimArgs *args);
 void BattleAnim_RunFallingWindRevive(struct BattleAnimArgs *args);
 

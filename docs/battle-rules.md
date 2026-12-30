@@ -43,7 +43,7 @@ Base rules to change so that new bosses are not trivialised: repeated group heal
 - **A lost fight can be fought again at once** (`battle_retry.c`), with everything as it was when it began, and the Djinn and gear changed first if wanted. Not where the story goes on from a loss.
 - **Normal and Hard** in the settings menu, where auto-sleep was: on Hard foes hit a quarter harder and take a sixth less.
 - **The first game's own bosses have about half as much HP again**, for a test party with no Djinn and no healing went through Saturos in four rounds. Now 7 to 13 rounds, Saturos and the Hydros Statue the closest.
-- **Two together** (`duo.c`): six attacks, one for each pair, in one hero's Psynergy list (Isaac: Twin Blades with Garet 14, Frozen Earth with Mia 20; Garet: Firestorm with Ivan 18; Ivan: Dust Storm with Isaac 17; Mia: Ice Storm with Ivan 22, Steam Burst with Garet 24). It takes both turns; each part is of its own element, so together they answer two weaknesses.
+- **Two together** (`duo.c`): six attacks, one for each pair, in one hero's Psynergy list (Isaac: Twin Blades with Garet 14, Frozen Earth with Mia 20; Garet: Firestorm with Ivan 18; Ivan: Dust Storm with Isaac 17; Mia: Ice Storm with Ivan 22, Steam Burst with Garet 24). It takes the turn of the one who calls it, and the other joins in and keeps theirs (the author, 30 December 2026: losing it was annoying), for which it costs more PP and the second part does three fifths; each hero joins once a round, and nobody who is asleep or stunned does; each part is of its own element, so together they answer two weaknesses.
 - **Nobody of the party wastes a turn on a foe who has already fallen** (`retarget.c`; a player's comment, 30 December 2026). As the turn begins, before anything is paid, the aim moves to the nearest foe who stands; of two as near, the one with more foes in reach. The range and its falloff are counted from there, so an area attack is a little stronger than when it was left on the empty place. Only abilities against foes: heals, revivals and potions stay on the party. Enemies choose at their own turn and never needed it. Not in link battles, where both consoles must play the same round. Checked by `watch/retarget.py`.
 - **More enemies than a byte can count** (`UNIT_KIND`, `battle/battle_unit.h`): an enemy past the 247th has ENEMY_ID_WIDE for its id and its own in `enemyId`; code that wants to know which enemy a unit is asks UNIT_KIND. `Formation.memberIds` are halfwords (24 bytes a formation), and the wide ones' "beaten" flags start at FLAG_ENEMY_WIDE_BEATEN. The boss AI is its own object now: the battle's bank was full.
 - **Namaris has its own enemies** (30 December 2026; `creatures/namaris_beasts.py`): Snow Jackal, Rime Vulture, Thicket Imp, Choir Knight, Slag Scorpion, Stoker, two moves of their own each. Every place in Nereth has five to eight mixed groups.
@@ -53,6 +53,29 @@ Base rules to change so that new bosses are not trivialised: repeated group heal
 - **A boss with company counts as beaten however many fell** (tools/qa/test_boss_company_results.py).
 - **Next:** a journal, the enemy book, party talks, hunts. No official promotional art in the talks: our own mugshots.
 
+## Brenna's twelve weapons (built 30 December 2026)
+
+In the domed house by Caer Vareth's gate (`Brenna_Talk` in `field/story_scenes.c`, room `map_factory/brenna_forge.py`). She takes what a rare monster leaves, and it has cooled once a battle has been won. Each weapon's Unleash calls the monster it came from (`battle_anim/parts/forged_beasts.inc`), drawn as large as when it is fought and never larger (the author). Another of the same material makes another of the same weapon.
+
+| Material | Weapon | Attack | Unleash |
+|---|---|---|---|
+| Long Plume | Plume Rapier | 136 | Long Kick: one enemy, may stun |
+| Briar Heart | Briar Staff | 126 | Full Bloom: three, may put to sleep |
+| Grumm's Tusk | Tusk Mace | 146 | Grumm's Club: one, defense down |
+| Grave Linen | Linen Ankh | 132 | Wrapped Up: one, seals Psynergy |
+| Black Marrow | Marrow Sword | 152 | Three Lights: one, may haunt |
+| Red Horn | Red Horn Axe | 158 | Red Rush: three |
+| Green Clasp | Clasp Knife | 154 | Green Rot: one, deadly poison, and howls more often |
+| King's Mane | Kingsmane Sword | 164 | King's Roar: everyone near, attack down |
+| Hob Iron | Hob Hammer | 170 | Hook and Hammer: one, defense down hard |
+| Deep Scale | Deep Rod | 158 | Low Tide: everyone near, may blind |
+| Thorned Tail | Thorn Axe | 176 | Burr Swing: three, deadly poison |
+| Gold Scale | Goldscale Sword | 182 | Old Gold: three, resistance down |
+
+## Runa counts them (built 30 December 2026; lines approved the same day)
+
+She sits by the notice board in Caer Vareth (`Runa_Talk`, `field/story_hunts.inc`) and counts the five hunts and the twelve rare monsters. Two: 2000 coins. Six: her whistle, and rare monsters come twice as often. Eleven: Runa's Coat (Defense 50, Agility +20, HP +40). All seventeen: Runa's Ring (weapons Unleash a fifth more often).
+
 ## The later four hunts (built 30 December 2026; lines approved by the author the same day)
 
 Each belongs to a town and to the person there who asks (`field/story_hunts.inc`), and each has one rule of its own (`battle/hunts.c`):
@@ -61,3 +84,7 @@ Each belongs to a town and to the person there who asks (`field/story_hunts.inc`
 - **The False Lamp**, off the Shoal-Market's pier, asked for by Berit once the Lockworks are drowned. Its lamp keeps two fifths of everything away; Mercury or Jupiter puts it out for four of its turns.
 - **Old Thatch**, top of High-Roost, asked for by Aja. A weapon does four tenths to it in the air; Venus or Jupiter brings it down for four of its turns.
 - **The Baker**, the bakery in the Lower Quays, asked for by the shopkeeper. Its flour hangs in the air, and any fire then burns everybody, itself most of all; Mercury or Jupiter lays the flour.
+
+## Bosses and the 9999 HP limit
+
+Every boss already grows with the party (`BattleUnit_Set`, game/party.c), up to level 99. HP stops at 9999, which only Vaelen, Persephone and Achlys reach. Past level 46 (Achlys, 56) they take less from each blow instead, by what the limit cut off (`Hunt_PastLimit`, hunts.c). Don't add a second scaler.

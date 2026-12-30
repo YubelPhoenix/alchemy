@@ -821,7 +821,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     // summon does; its figure needs the party's sprite memory.
     else if (abilityId >= ABILITY_UNDYING_GRUDGE && abilityId <= ABILITY_LAST &&
              (abilityId < ABILITY_SALTMAW_BRINE_BREATH || abilityId > ABILITY_KEEPER_BORE) &&
-             abilityId < ABILITY_MOTH_LAMP_DIVE)
+             (abilityId < ABILITY_MOTH_LAMP_DIVE || abilityId >= ABILITY_LONG_KICK))
       plan->staging = STAGING_SUMMON;
     else if (Ability_IsPsynergy(abilityId))
       plan->staging = STAGING_CAST;

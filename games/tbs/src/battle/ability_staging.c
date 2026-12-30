@@ -1268,5 +1268,17 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_IMPACT, // Swallow
     BATTLE_ANIM_PLANET_DIVER, // Nightfall
     BATTLE_ANIM_DEMON_FIRE, // Let Them Out
+    BATTLE_ANIM_LONG_KICK, // Long Kick
+    BATTLE_ANIM_FULL_BLOOM, // Full Bloom
+    BATTLE_ANIM_GRUMMS_CLUB, // Grumm's Club
+    BATTLE_ANIM_WRAPPED_UP, // Wrapped Up
+    BATTLE_ANIM_MARROW_LIGHTS, // Three Lights
+    BATTLE_ANIM_RED_RUSH, // Red Rush
+    BATTLE_ANIM_GREEN_ROT, // Green Rot
+    BATTLE_ANIM_KINGS_ROAR, // King's Roar
+    BATTLE_ANIM_HOOK_AND_HAMMER, // Hook and Hammer
+    BATTLE_ANIM_LOW_TIDE, // Low Tide
+    BATTLE_ANIM_BURR_SWING, // Burr Swing
+    BATTLE_ANIM_OLD_GOLD_FIRE, // Old Gold
 };
 // clang-format on

@@ -113,12 +113,17 @@
   ]
  },
  "Canyon": {
-  "map_sha256": "ab2706c763b5894c18d78b07ab8004791343cab732ffbaf17e859ca57365528f",
-  "reason": "the two squares at the head of the cut bridge, which the bridge opens",
+  "map_sha256": "70da47a08b459ef15ad8bf10c2a6ae0e1386ce4d93b141205fa6c4f52c747eda",
+  "reason": "firs, stones and posts block where they stand; overlay looked at 30 December, block now under the trunk",
   "reviewed": [
    "phantom 23,9",
    "phantom 24,9"
   ]
+ },
+ "Cathedral": {
+  "map_sha256": "580a78ff1b3c52220adc8590d5334590f93318423560b55264fc4dce65178640",
+  "reason": "kings, candles, flowers and buckets block; looked at on the overlay and walked in the game",
+  "reviewed": []
  },
  "Duskwatch": {
   "map_sha256": "febe28a2b6f0d72bc868c97029c6e2379559684fdd934d2a41c71cc02aa8315f",
@@ -311,6 +316,16 @@
    "same_level_wall 29,29,30,29",
    "same_level_wall 29,30,30,30",
    "same_level_wall 29,31,30,31"
+  ]
+ },
+ "FoundryHeart": {
+  "map_sha256": "5128c433f250e69e1596da652647d497b66336543f14a163a6736b2e1a4b70e1",
+  "reason": "crates and kegs block; looked at on the overlay and walked in the game",
+  "reviewed": [
+   "phantom 18,13",
+   "phantom 19,12",
+   "phantom 2,13",
+   "phantom 2,14"
   ]
  },
  "GaolArchive": {
@@ -683,12 +698,34 @@
   ]
  },
  "NorthroadCaerVareth": {
-  "map_sha256": "314d43b5b751e58534c5d9c0330d90210bbc6512a97ee63faa59a78c0109a313",
-  "reason": "looked at on the drawn map, 29 December: 28,3 is the stall's own square; 24 and 25,37 are the gate out",
+  "map_sha256": "45db63100d6441955456b429716d8187c1ea8695f3499874c6b1d9b36027dff7",
+  "reason": "looked at on the drawn map, 30 December: 28,3 is the stall's own square; 24 and 25,37 are the gate out; Brenna's door is new",
   "reviewed": [
    "phantom 28,3",
    "walk_off_edge 24,37",
    "walk_off_edge 25,37"
+  ]
+ },
+ "NorthroadCaerVarethForge": {
+  "map_sha256": "b7f52673146fc5ada189a0d853fb6cfa64b673264dc7f2fef2c0b460854f95c4",
+  "reason": "looked at on the drawn map, 30 December: every one is a square of the room's walls",
+  "reviewed": [
+   "phantom 10,8",
+   "phantom 10,9",
+   "phantom 12,8",
+   "phantom 3,10",
+   "phantom 3,2",
+   "phantom 3,3",
+   "phantom 3,4",
+   "phantom 3,5",
+   "phantom 3,6",
+   "phantom 3,7",
+   "phantom 3,8",
+   "phantom 3,9",
+   "phantom 4,1",
+   "phantom 5,12",
+   "phantom 6,12",
+   "phantom 7,12"
   ]
  },
  "NorthroadCaerVarethIn08": {

@@ -1,10 +1,11 @@
 /// @file
 /// Two of the party strike together (Ashfall; the author, 29 December 2026: "I
 /// did give you permission to take stuff from other jrpgs"; Chrono Trigger's).
-/// One of them has it in the Psynergy list and pays for it. It takes both their
-/// turns: the other's own command for the round is given up, and the two act one
-/// right after the other, when the slower of them would have. Each part is an
-/// attack of its own element, so together they answer two weaknesses. Without
+/// One of them has it in the Psynergy list and pays for it, and gives up a turn
+/// for it. The other joins in right after and still does what they were told to
+/// this round (the author, 30 December 2026: "it takes a way isaac turns. thats
+/// actually annoying"), so what they add is about three fifths of a spell. Each
+/// part is an attack of its own element: together they answer two weaknesses. Without
 /// the other, who may be down or have been made to join someone else, only the
 /// first part comes. In the ROM tail.
 #include "battle_internal.h"
@@ -33,44 +34,42 @@ static const struct Duo *Duo_Of(struct BattleAction *entry) {
 /// Whether an ability is the second part of one of these.
 s32 Duo_IsSecond(s32 abilityId) { return abilityId >= 197 && abilityId <= 202; }
 
-/// The round's actions are in order: whoever was called on gives up their own
-/// and stands next to the one who called.
-void Duo_PairUp(struct BattleAction *entries, s32 count) {
-  s32 i, j, k;
+/// The round's actions are in order: right behind whoever calls, the other's part
+/// is put in, one a round for each hero. Returns how many actions there are now.
+s32 Duo_PairUp(struct BattleAction *entries, s32 count) {
+  s32 i, k, joined = 0;
 
   if (gBattleWork->isLink != 0)
-    return;
-  for (i = 0; i < count; i++) {
+    return count;
+  for (i = 0; i < count && count < BATTLE_ACTION_CAPACITY - 1; i++) {
     const struct Duo *duo = Duo_Of(&entries[i]);
-    struct BattleAction first, second;
+    struct Unit *partner;
+    s32 unitId;
 
     if (duo == 0)
       continue;
-    for (j = 0; j < count; j++)
-      if (entries[j].unitId >= 0 && entries[j].unitId <= ALLY_MAX && Unit_GetFar(entries[j].unitId)->id == duo->partner &&
-          entries[j].command != COMMAND_NONE && !Duo_IsSecond(entries[j].command == COMMAND_PSYNERGY ? entries[j].parameter : 0))
+    for (unitId = 0; unitId <= ALLY_MAX; unitId++) {
+      for (k = 0; k < count; k++)
+        if (entries[k].unitId == unitId && entries[k].command != COMMAND_NONE)
+          break;
+      if (k < count && Unit_GetFar(unitId)->id == duo->partner)
         break;
-    if (j == count || Unit_GetFar(entries[j].unitId)->hp <= 0)
-      continue;
-    first = entries[i];
-    second = entries[j];
-    second.command = COMMAND_PSYNERGY;
-    second.parameter = duo->second;
-    second.target = first.target;
-    second.range = first.range;
-    if (i < j) {
-      for (k = i; k < j - 1; k++)
-        entries[k] = entries[k + 1];
-      entries[j - 1] = first;
-      entries[j] = second;
-      i--; /* what has moved up into its place has yet to be looked at */
-    } else {
-      for (k = j; k < i - 1; k++)
-        entries[k] = entries[k + 1];
-      entries[i - 1] = first;
-      entries[i] = second;
     }
+    if (unitId > ALLY_MAX || (joined & (1 << unitId)))
+      continue;
+    partner = Unit_GetFar(unitId);
+    if (partner->hp <= 0 || partner->sleep != 0 || partner->stun != 0)
+      continue;
+    joined |= 1 << unitId;
+    for (k = count; k > i + 1; k--)
+      entries[k] = entries[k - 1];
+    count++;
+    i++;
+    entries[i] = entries[i - 1];
+    entries[i].unitId = unitId;
+    entries[i].parameter = duo->second;
   }
+  return count;
 }
 
 /// The spells among them grow with whoever casts them.

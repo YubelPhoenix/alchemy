@@ -18,11 +18,12 @@ def test_every_building_is_whole():
     for x, z in ((15, 26), (16, 26), (5, 27), (6, 27), (35, 31), (36, 31)):
         assert any(len(set(q[::2])) == 1 or len(set(q)) <= 2 for q in [m.metatile(l, x, z) if hasattr(m, 'metatile') else (0, 0)  for l in (1, 2)])
 
-def test_all_nine_thresholds_and_stair_corridors():
+def test_all_ten_thresholds_and_stair_corridors():
     m = core.Map(str(ROOT), 'Field_FabCaerVareth')
     expected = {(46, 19): 6, (6, 21): 2, (15, 21): 3,
                 (29, 21): 4, (36, 21): 5, (46, 31): 10,
-                (15, 32): 8, (6, 33): 7, (29, 33): 9}
+                (15, 32): 8, (6, 33): 7, (29, 33): 9,
+                (36, 33): 11}                      # Brenna's forge
     actual = {(x, z): m.cell(x, z)['behavior']
               for z in range(m.gz0, m.gz1) for x in range(m.gx0, m.gx1)
               if 1 <= m.cell(x, z)['behavior'] < 240}

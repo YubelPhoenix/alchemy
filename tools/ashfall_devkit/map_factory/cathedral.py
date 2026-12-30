@@ -11,7 +11,7 @@ from PIL import Image
 import deepberth as D
 import cathedral_plan as P
 
-NAVE = P.Nave(P.PLAN); CW, CH = NAVE.w, NAVE.h; W, H = CW * 3, CH * 3
+NAVE = P.Nave(P.PLAN); STAND, PIECES = {}, {}; CW, CH = NAVE.w, NAVE.h; W, H = CW * 3, CH * 3
 art, recolour, over = D.art, D.recolour, D.over
 C = 48
 CHEST = (34, 28)                                                      # a square, in the south-east chapel
@@ -78,6 +78,30 @@ def beam(a, way):
     f = a[..., :3].astype(int); v = np.abs(np.arange(C) - 23.5); k = np.select([v < 6, v < 10, v < 13], [3, 2, 1], 0); k = np.broadcast_to(k[:, None] if way == 'x' else k[None], (C, C)); to = np.array((255, 208, 96)); w = np.array([0, .30, .58, .84])[k][..., None]; mix = f * (1 - w) + to * w + (f - f.mean((0, 1))) * w * .5; m = (k == 3) & (f.sum(-1) > 480); mix[m] = (255, 244, 192); a[..., :3] = (np.clip(mix, 0, 248)).astype(int) & 248
 
 
+def furniture():
+    """{(cell x, cell z, square x, square z): what stands there}. Only on the corner squares of a cell, so that the light, and whoever walks, keep the middle of it:
+    candles along the chapels' walls, the old kings on either side of the great door and of the way in, and winter flowers by the carpet."""
+    g, out = NAVE.g, {}; wall_ = lambda x, z: g.get((x, z), '#') == '#'
+    for (x, z), c in g.items():
+        if c != '.' or z == 5: continue
+        if wall_(x, z - 1) and x not in (4, 6, 8):
+            for s in (0, 2):
+                if x in (5, 7): out[x, z, s, 0] = 'king'
+                elif (x + s // 2 + z) % 2: out[x, z, s, 0] = 'candles'
+        if x == 5 and z != 3: out[x, z, 2, 2] = 'flowers'
+        if x == 7 and z != 8: out[x, z, 0, 2] = 'flowers'
+        if x in (1, 11) and wall_(x, z + 1): out[x, z, 0 if x == 1 else 2, 2] = 'bucket'
+    return out
+
+
+def pieces():
+    from tla_import import Place
+    from weighhouse import alone, piece
+    f = Place(191, 0, 0, 64, 64); winter = lambda h, l, s: (.62, min(1, l * 1.0), .22) if h < .2 and l > .6 or h > .8 or s < .2 else (.50, l * .60, .30) if .2 < h < .5 else (.70, l * .55, .25)
+    return {'king': recolour(alone(piece(f, 50, 23, 1, 4)), lambda h, l, s: (.62, min(1, l * 1.05 + .05), .24)), 'candles': recolour(alone(piece(f, 29, 3, 1, 4)), lambda h, l, s: (.13, min(1, l * 1.02), .9) if l > .68 else (.08, l * .75, .5)),
+            'flowers': recolour(alone(piece(f, 16, 26, 1, 3)), winter), 'bucket': recolour(alone(piece(f, 20, 4, 1, 2)), wood)}
+
+
 def compose(state):
     g = NAVE.g; low = np.zeros((H * 16, W * 16, 4), np.uint8); low[..., 3] = 255; low[..., :3] = (8, 8, 16); solid = lambda x, z: g.get((x, z), '#') == '#'; fl = recolour(np.tile(art(191, (9, 6, 10, 7)), (3, 3, 1)), floor); cell = lambda x, z: low[z * C:z * C + C, x * C:x * C + C]
     side = recolour(np.concatenate([art(191, (13, 5, 14, 8))], 0), stone)
@@ -90,6 +114,8 @@ def compose(state):
         a[:] = fl
         if x == 6: a[:, 6:42] = carpet()
         if solid(x, z - 1) or g.get((x, z - 1)) == 'X': a[:5, :, :3] = (a[:5, :, :3] * .6).astype(np.uint8)
+        for (X, Z, i, j), what in STAND.items():
+            if (X, Z) == (x, z): q = PIECES[what]; over_(low, q, x * C + i * 16 + 8 - q.shape[1] // 2, z * C + j * 16 + 14 - q.shape[0])
         if c == '=':
             if state == 2: beam(a, 'z')
             grille(a); continue
@@ -118,6 +144,7 @@ def events(state):
         q = np.s_[z * 3:z * 3 + 3, x * 3:x * 3 + 3]
         if c in '.S' or c == '*' and state: ev[q] = 0
         if c in '/\\\\': ev[q] = 60 + NAVE.mirrors.index((x, z))
+    for (X, Z, i, j) in STAND: ev[Z * 3 + j, X * 3 + i] = 255
     ev[:, 0] = 255; ev[CHEST[1], CHEST[0]] = 100; x, z = NAVE.start; ev[z * 3 + 2, x * 3:x * 3 + 3] = 1; x, z = NAVE.door
     if state == 3: ev[z * 3 + 2, x * 3 + 1] = 2
     return ev
@@ -141,6 +168,7 @@ def write():
 
 
 if __name__ == '__main__':
+    STAND.update(furniture()); PIECES.update(pieces())
     D.W, D.H = W, H; p = argparse.ArgumentParser(description=__doc__); p.add_argument('--png'); p.add_argument('--write', action='store_true'); a = p.parse_args()
     if a.write: write(); raise SystemExit
     o = Image.new('RGB', (W * 32 + 16, H * 32 + 16))

@@ -21,6 +21,7 @@
 #include "field/fx_work.h"
 #include "io_reg.h"
 #include "palbuf.h"
+#include "enemy_ids.h"
 #include "heart_campaign.h"
 #include "battle.h"
 #include "farcall/game.h"
@@ -1965,6 +1966,60 @@ void Veyra_Talk(void) {
 #undef Y
 #undef C
 #undef U
+
+/* Brenna's forge (docs/nereth-places-and-story.md): what a rare monster leaves, she makes a weapon of. It is done once a battle has been won. */
+#define B ACTOR_FIRST_PLACED
+static const struct {
+  u8 made, who, heavy;
+} sForge[] = {{ITEM_PLUME_RAPIER, G, 0}, {ITEM_BRIAR_STAFF, G, 1},   {ITEM_TUSK_MACE, V, 1},       {ITEM_LINEN_ANKH, M, 1}, {ITEM_MARROW_SWORD, V, 0}, {ITEM_RED_HORN_AXE, G, 0},
+              {ITEM_CLASP_KNIFE, V, 0},  {ITEM_KINGSMANE_SWORD, M, 0}, {ITEM_HOB_HAMMER, M, 1},   {ITEM_DEEP_ROD, V, 1},   {ITEM_THORN_AXE, G, 0},    {ITEM_GOLDSCALE_SWORD, M, 0}};
+#define FORGE_COUNT 12
+static void Brenna_Say(s32 message) {
+  Story_Speak(B, message, 0);
+  Portrait_CloseWindowFar(B); /* what she hands over is shown in the same place */
+}
+void Brenna_Talk(void) {
+  s32 i, had = 0, brought = -1;
+
+  Event_StartFar();
+  Actor_SetAngleTowardFar(B, ACTOR_PARTY_LEADER, 0);
+  for (i = 0; i < FORGE_COUNT; i++) {
+    if (GameFlag_GetFar(FLAG_FORGE_HAS(i))) had++;
+    else if (brought < 0 && PartyInventory_FindMemberFar(ITEM_LONG_PLUME + i) >= 0) brought = i;
+  }
+  if (had && GameFlag_GetFar(FLAG_FORGE_COOLED)) {
+    for (i = 0; i < FORGE_COUNT; i++) {
+      if (!GameFlag_GetFar(FLAG_FORGE_HAS(i))) continue;
+      Brenna_Say(sForge[i].heavy ? MsgBrennaHeavy : MsgBrennaReady);
+      if (PartyInventory_GiveItemFar(sForge[i].made, 0) == -1) {
+        Brenna_Say(MsgBrennaFull);
+        brought = -1;
+        break;
+      }
+      GameFlag_ClearFar(FLAG_FORGE_HAS(i));
+    }
+    had = -1;
+  }
+  if (brought >= 0) {
+    Brenna_Say(GameFlag_GetFar(FLAG_BRENNA_MET) ? MsgBrennaWhat : MsgBrennaSmell);
+    Story_Speak(sForge[brought].who, MsgBrennaThing00 + brought, 0);
+    Brenna_Say(MsgBrennaGive);
+    for (i = 0; i < FORGE_COUNT; i++)
+      if (PartyInventory_FindMemberFar(ITEM_LONG_PLUME + i) >= 0 && !GameFlag_GetFar(FLAG_FORGE_HAS(i))) { /* one of a kind at a time */
+        PartyInventory_RemoveFar(ITEM_LONG_PLUME + i);
+        GameFlag_SetFar(FLAG_FORGE_HAS(i));
+      }
+    GameFlag_ClearFar(FLAG_FORGE_COOLED);
+    Brenna_Say(MsgBrennaLater);
+  } else if (had > 0) Brenna_Say(MsgBrennaLater);
+  else if (had == 0) {
+    if (!GameFlag_GetFar(FLAG_BRENNA_MET)) Brenna_Say(MsgBrennaHello);
+    Brenna_Say(MsgBrennaNothing);
+  }
+  GameFlag_SetFar(FLAG_BRENNA_MET);
+  Event_EndFar();
+}
+#undef B
 
 /* The steward's office (docs/nereth-places-and-story.md): she is gone, and what she left says why. */
 #define R ACTOR_FIRST_PLACED
