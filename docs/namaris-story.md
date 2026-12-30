@@ -146,3 +146,18 @@ Reedhaven, once Bram's boat is ready and Keres has been met. Maelis was told to 
 Maelis: "Don't get in that boat." / Garet: "Who are you?" / Maelis: "Maelis. I was the king's steward." / Mia: "We read your letter." / Isaac: "The one you didn't finish." / Maelis: "I was told to let you come. I'm not going to." / Ivan: "Why not?" / Maelis: "There are six places. One of them is mine." / Garet: "Six places where?" / Maelis: "Burn the boat." / Isaac: "Leave it alone!" Battle: Maelis and two of the king's soldiers.
 After. Maelis: "Go on, then. Take it." / Isaac: "The registrar's still looking for you." / Maelis: "...Tell him to stop." / Isaac: "You tell him." She walks away along the beach.
 A light party talk for after the bridge, "One Shoe". Garet: "How do you lose one shoe?" / Ivan: "He was running." / Garet: "I run all the time. I've still got both." / Mia: "You lost a boot in Imil." / Garet: "That was snow!" / Isaac: "We should've given him a pair." / Mia: "He's gone, Isaac." / Isaac: "I know."
+
+## Part one, Duskwatch: the lines (drafted 29 December 2026, evening; "start namaris"; NOT yet approved)
+
+The ground is drafted in `map_factory/duskwatch.py`: a warm middle round the great vent, a colonnade where the warmth ends, two side streets blocked with furniture, dark houses under snow outside.
+
+**1. The gate.** They walk up from the boat through the shut streets. Nobody is there. Guard: "You're from outside?" / Isaac: "We came by boat." / Guard: "How many?" / Garet: "Four." / Guard: "Come in, quick! You're letting the heat out."
+
+**2. The warm room.** Two coats by the vent. Woman: "Sit down. You're blue." / Mia: "Thank you." / Garet: "This coat's frozen stiff." / Woman: "That's my son's. He's just across the street." / Garet: "Should we bring it to him?" / Woman: "They closed the street." / Isaac: "Who did?" / Woman: "Makaria. There wasn't enough heat for everyone." / Ivan: "Where is he now?" / Woman: "Somewhere warm. He hasn't written yet."
+
+**3. A man in the square** (the honest reason). Man: "My girls slept through the night. I'd close that street again." / Mia: "What about the people in it?" / Man: "I try not to think about it."
+
+**4. The gauge.** Melinoe: "It's warmer than yesterday!" / Ivan: "There's ice on it." / Melinoe: "You're the ones from the hill." / Mia: "Does anybody here know?" / Melinoe: "Please keep your voice down." / Isaac: "Tell them. Or I will." / Melinoe: "I can't let you." Battle: Melinoe alone.
+After; her book is on the ground. Ivan: "She's been counting days. There are four left." / Man: "Four days until what?" / Isaac: "Until the heat runs out." / Woman: "You said it was getting warmer!" / Melinoe: "I know. I'm sorry." / Garet: "Where does the heat come from?" / Melinoe: "The cathedral, past the forest. Nobody's come back from there." / Isaac: "Then we'll go."
+
+**5. Pim.** Guard: "He walked in by himself. He won't talk to anybody." Isaac gives him the doll. Pim: "She said she'd remember my name." / Ivan: "Tess." / Isaac: "We remember it. You're Pim." / Garet: "Is he staying here on his own?" / Woman: "He can have my son's bed."
