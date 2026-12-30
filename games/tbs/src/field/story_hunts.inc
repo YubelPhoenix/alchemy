@@ -115,7 +115,7 @@ static const struct HuntLine sHuntShopFound[] = {{G, (s16)(s32)MSGNO(MsgHuntBake
 static const struct HuntLine sHuntShopThanks[] = {{ASKS, (s16)(s32)MSGNO(MsgHuntShopWhere)}, {I, (s16)(s32)MSGNO(MsgHuntShopSea)}, {ASKS, (s16)(s32)MSGNO(MsgHuntShopFree)}, {0, 0}};
 static const struct HuntPlace sHuntPlaces[] = {
     {(s32)&ResourceId_NerethSaltBackdrop, (s32)&SceneId_Bleakwatch, FORMATION_SALTPAW, 8, 352, 124, 1500, ITEM_UNICORN_RING, 0, sHuntMaud, sHuntMaudFound, sHuntMaudThanks},
-    {(s32)&ResourceId_NerethShoreBackdrop, (s32)&SceneId_ShoalMarket, FORMATION_FALSE_LAMP, 6, 174, 604, 1500, ITEM_PSY_CRYSTAL, 0, sHuntBerit, sHuntBeritFound, sHuntBeritThanks},
+    {(s32)&ResourceId_NerethShoreBackdrop, (s32)&SceneId_ShoalMarket, FORMATION_FALSE_LAMP, 6, 200, 588, 1500, ITEM_PSY_CRYSTAL, 0, sHuntBerit, sHuntBeritFound, sHuntBeritThanks},
     {(s32)&ResourceId_NerethGroundBackdrop, (s32)&SceneId_HighRoost, FORMATION_OLD_THATCH, 9, 368, 84, 4000, 0, 0, sHuntAja, sHuntAjaFound, sHuntAjaThanks},
     {(s32)&ResourceId_NerethHouseBackdrop, (s32)&SceneId_LowerRooms, FORMATION_BAKER, 7, 816, 132, 1500, ITEM_POWER_BREAD, ITEM_COOKIE, sHuntShop, sHuntShopFound, sHuntShopThanks},
 };

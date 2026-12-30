@@ -565,20 +565,22 @@ s32 BossHelp_Places(struct Unit *unit) {
 static s32 Battle_StandsOverShadow(u32 animationId) {
   animationId &= 0xfff;
   return animationId == 649 || animationId == 650 ||
-         (animationId >= 669 && animationId <= 672);
+         (animationId >= 669 && animationId <= 672) || animationId == 775 || animationId == 776;
 }
 s32 Battle_FeetOffsetX(u32 animationId, s32 frame) {
-  static const s8 feet[6][20] = {
+  static const s8 feet[8][20] = {
       {6, -3, 6, -3, 6, -3, -1, 8, 12, -2, 4, -4, 4, -4, 4, -4, 0, 3, 6, -3}, // Achlys
       {10, -9, 10, -9, 10, -9, 10, -9, 17, -16, 4, -4, 4, -4, 4, -4, 14, -13, 10, -9}, // Lethe
       {12, -4, 12, -4, 12, -4, -5, -3, 5, -7, -1, -4, -1, -4, -1, -4, 3, -4, 12, -4}, // Makaria
       {0, -7, 0, -7, 0, -7, 4, -3, 7, -12, 4, -7, 4, -7, 4, -7, 2, -7, 0, -7}, // Keres
       {4, -4, 4, -4, 4, -4, 2, -2, 8, -7, -3, -4, -3, -4, -3, -4, 3, -4, 4, -4}, // Melinoe
       {6, -6, 6, -6, 6, -6, 0, -4, 8, -7, 1, -6, 1, -6, 1, -6, 2, -6, 6, -6}, // Alecto
+      {10, -8, 10, -8, 10, -8, -4, -8, 11, -13, 8, -8, 8, -8, 8, -8, 0, -4, 10, -8}, // Kaelen
+      {2, -2, 2, -2, 2, -2, -2, -4, 4, -4, 0, -4, 0, -4, 0, -4, 0, -4, 2, -2}, // Persephone: she hangs over hers
   };
   s32 who = animationId & 0xfff;
 
   if (!Battle_StandsOverShadow(animationId) || frame < 0 || frame >= 20)
     return 0;
-  return feet[who >= 669 ? who - 667 : who - 649][frame];
+  return feet[who >= 775 ? who - 769 : who >= 669 ? who - 667 : who - 649][frame];
 }

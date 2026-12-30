@@ -616,7 +616,9 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
             (battleObject->resource & SPRITE_ID_MASK) == 649 ||
             (battleObject->resource & SPRITE_ID_MASK) == 650 ||
             ((battleObject->resource & SPRITE_ID_MASK) >= 669 &&
-             (battleObject->resource & SPRITE_ID_MASK) <= 672)) {
+             (battleObject->resource & SPRITE_ID_MASK) <= 672) ||
+            (battleObject->resource & SPRITE_ID_MASK) == 775 || // Kaelen, Persephone
+            (battleObject->resource & SPRITE_ID_MASK) == 776) {
           // Body pose offsets must never move the ground shadow. Use the
           // existing independent projected shadow (also visible mid-leap).
           // Ash Jenna's and Kegare's rear slashes slide the body 18 and 8
