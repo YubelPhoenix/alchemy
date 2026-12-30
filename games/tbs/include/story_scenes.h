@@ -207,4 +207,10 @@ void Violet_ItsMe(void);
 void Violet_Found(void);
 void Violet_NotRunning(void);
 void Violet_Won(void);
+/* Solace-Terrace. */
+enum { ACTOR_SOLACE_NEMESIS = ACTOR_FIRST_PLACED };
+void Solace_NobodyHere(void);
+void Solace_Blankets(void);
+void Solace_HerQuestion(void);
+void Solace_Won(void);
 #endif

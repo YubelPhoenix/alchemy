@@ -1101,6 +1101,7 @@ enum {
   SPRITE_NERETH_DUSK_INNKEEPER = 0x2da,
   SPRITE_NERETH_COATS = 0x2db,
   SPRITE_NERETH_DUSKWATCH = 0x2dc,
+  SPRITE_NERETH_SOLACE = 0x2dd, ///< Solace-Terrace on the map
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

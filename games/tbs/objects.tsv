@@ -1145,6 +1145,9 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 68f	text	games/tbs/src/scene/entry/violet_forest
 68f	text	games/tbs/src/scene/violet_forest
 68f	text	games/tbs/src/scene/import/violet_forest
+69c	text	games/tbs/src/scene/entry/solace
+69c	text	games/tbs/src/scene/solace
+69c	text	games/tbs/src/scene/import/solace
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1244,6 +1247,8 @@ main	rom_tail_02	games/tbs/src/map/fab_rope_bridge/map
 main	rom_tail_02	games/tbs/src/map/fab_duskwatch/map
 main	rom_tail_02	games/tbs/src/map/fab_duskwatch_rooms/map
 main	rom_tail_02	games/tbs/src/map/fab_violet_forest/map
+main	rom_tail_02	games/tbs/src/map/fab_solace/map
+main	rom_tail_02	games/tbs/src/map/fab_solace_hut/map
 main	rom_tail_02	games/tbs/src/map/fab_laid_table/map
 main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map

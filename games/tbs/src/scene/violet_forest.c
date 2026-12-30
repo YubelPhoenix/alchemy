@@ -115,7 +115,7 @@ static const struct SceneEntrance sForestEntrances[] = {
     IN(VIOLET_BACK_TO_SECOND, 224, 568, FACING_NORTH), IN(VIOLET_FROM_FIGHT, 512, 152, FACING_SOUTH), {SCENE_TABLE_END},
 };
 static const u32 sForestExits[] = {
-    SCENE_EXITS(VioletForest), SCENE_EXIT(1, Duskwatch, 4), SCENE_EXIT(2, LowerWorld, LOWER_WORLD_FROM(LOWER_DUSKWATCH)),
+    SCENE_EXITS(VioletForest), SCENE_EXIT(1, Duskwatch, 4), SCENE_EXIT(2, Solace, 1),
     SCENE_EXIT(VIOLET_BACK_TO_FIRST, VioletForest, VIOLET_BACK_TO_FIRST), SCENE_EXIT(VIOLET_BACK_TO_SECOND, VioletForest, VIOLET_BACK_TO_SECOND), SCENE_EXITS_END,
 };
 static const struct ActorTemplate sForestActors[] = {

@@ -83170,3 +83170,87 @@ msgstr "She's getting away!{end_wait}"
 msgctxt "MsgVioletIsaacLet"
 msgid "16354"
 msgstr "Let her go. We've got four\ndays.{end_wait}"
+
+msgctxt "MsgSolaceName"
+msgid "16355"
+msgstr "Solace-Terrace"
+
+msgctxt "MsgSolaceHello"
+msgid "16356"
+msgstr "Hello?{end_wait}"
+
+msgctxt "MsgSolaceFires"
+msgid "16357"
+msgstr "The fires are cold.{end_wait}"
+
+msgctxt "MsgSolaceStreet"
+msgid "16358"
+msgstr "There's a street name on\nthis door. It's from\nDuskwatch.{end_wait}"
+
+msgctxt "MsgSolaceSon"
+msgid "16359"
+msgstr "That's where her son lived.\nThe woman with the coat.{end_wait}"
+
+msgctxt "MsgSolaceMakaria"
+msgid "16360"
+msgstr "Makaria sent them here. She\nthinks they're safe.{end_wait}"
+
+msgctxt "MsgSolaceBlankets"
+msgid "16361"
+msgstr "They all brought blankets.{end_wait}"
+
+msgctxt "MsgSolaceBoy"
+msgid "16362"
+msgstr "The boy from the market. Did\nhe make it to Duskwatch?{end_wait}"
+
+msgctxt "MsgSolacePim"
+msgid "16363"
+msgstr "Pim? That was you?{end_wait}"
+
+msgctxt "MsgSolaceTell"
+msgid "16364"
+msgstr "Did he tell them?{end_wait}"
+
+msgctxt "MsgSolaceTwoDays"
+msgid "16365"
+msgstr "He couldn't talk for two\ndays.{end_wait}"
+
+msgctxt "MsgSolaceGood"
+msgid "16366"
+msgstr "Good. Then you know.{end_wait}"
+
+msgctxt "MsgSolaceMiaPeople"
+msgid "16367"
+msgstr "These people didn't do\nanything to you.{end_wait}"
+
+msgctxt "MsgSolaceOwnTown"
+msgid "16368"
+msgstr "I did my own town first. My\nmother was in there. I heard\nher.{end_wait}"
+
+msgctxt "MsgSolaceNext"
+msgid "16369"
+msgstr "You're not going to the next\none.{end_wait}"
+
+msgctxt "MsgSolaceEnough"
+msgid "16370"
+msgstr "That's enough.{end_wait}"
+
+msgctxt "MsgSolaceWho"
+msgid "16371"
+msgstr "Who's going to tell that\nwoman about her son?{end_wait}"
+
+msgctxt "MsgSolaceIWill"
+msgid "16372"
+msgstr "I will.{end_wait}"
+
+msgctxt "MsgSolaceShut"
+msgid "16373"
+msgstr "It's shut. There's a street\nname on it.{end_wait}"
+
+msgctxt "MsgSolaceBed"
+msgid "16374"
+msgstr "The bed's made.{end_wait}"
+
+msgctxt "MsgSolaceSoup"
+msgid "16375"
+msgstr "The soup is frozen.{end_wait}"

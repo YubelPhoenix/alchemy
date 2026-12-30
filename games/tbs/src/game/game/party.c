@@ -139,7 +139,7 @@ static const u16 sNerethShare[][4] = {
     {200, 108, 118, 98}, // a soldier of the king's
     {1650, 164, 143, 132}, // Achlys
     {660, 118, 124, 142}, // Lethe
-    {950, 143, 138, 120}, // Nemesis
+    {680, 128, 126, 120}, // Nemesis
     {590, 88, 128, 122}, // Lamp Moth
     {90, 92, 84, 134}, // Soot Moth
     {600, 94, 124, 104}, // the Sepulcher's Royal Sentinel

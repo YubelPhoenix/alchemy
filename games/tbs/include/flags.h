@@ -4176,3 +4176,8 @@
 #define FLAG_VIOLET_WON 0xd52
 #define FLAG_VIOLET_CHEST_NEAR 0xd53
 #define FLAG_VIOLET_CHEST_FAR 0xd54
+/// Solace-Terrace: the party has called out at the cold fire and read the name on a door; Mia has seen the blankets; the fight with Nemesis is on; it is won.
+#define FLAG_SOLACE_READ 0xd55
+#define FLAG_SOLACE_BLANKETS 0xd56
+#define FLAG_SOLACE_PENDING 0xd57
+#define FLAG_SOLACE_WON 0xd58

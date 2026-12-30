@@ -1020,6 +1020,19 @@ Resource_DirectoryTable:
 	resource Field_FabVioletForest_TilesC, Field_FabVioletForest_TilesC
 	resource Field_FabVioletForest_TilesD, Field_FabVioletForest_TilesD
 	resource Overlay68F, Resource_Overlay68F @ the violet forest (scene/violet_forest.c)
+	resource Field_FabSolace, Field_FabSolace
+	resource Field_FabSolace_Palette, Field_FabSolace_Palette
+	resource Field_FabSolace_TilesA, Field_FabSolace_TilesA
+	resource Field_FabSolace_TilesB, Field_FabSolace_TilesB
+	resource Field_FabSolace_TilesC, Field_FabSolace_TilesC
+	resource Field_FabSolace_TilesD, Field_FabSolace_TilesD
+	resource Field_FabSolaceHut, Field_FabSolaceHut
+	resource Field_FabSolaceHut_Palette, Field_FabSolaceHut_Palette
+	resource Field_FabSolaceHut_TilesA, Field_FabSolaceHut_TilesA
+	resource Field_FabSolaceHut_TilesB, Field_FabSolaceHut_TilesB
+	resource Field_FabSolaceHut_TilesC, Field_FabSolaceHut_TilesC
+	resource Field_FabSolaceHut_TilesD, Field_FabSolaceHut_TilesD
+	resource Overlay69C, Resource_Overlay69C @ Solace-Terrace (scene/solace.c)
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

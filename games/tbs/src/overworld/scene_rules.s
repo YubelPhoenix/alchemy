@@ -365,6 +365,8 @@ gArea_NameRules:
 	scene_name Duskwatch, -1, 13827
 	scene_name DuskwatchRooms, -1, 13827
 	scene_name VioletForest, -1, 13882
+	scene_name Solace, -1, 13896
+	scene_name SolaceHut, -1, 13896
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33

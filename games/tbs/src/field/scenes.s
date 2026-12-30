@@ -383,6 +383,8 @@ gScenes:
 	scene Duskwatch, 0x688, 0x11, 2, 0x14e
 	scene DuskwatchRooms, 0x688, 0x11, 2, 0x14f
 	scene VioletForest, 0x68f, 0x11, 2, 0x150
+	scene Solace, 0x69c, 0x11, 2, 0x151
+	scene SolaceHut, 0x69c, 0x11, 2, 0x152
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

@@ -172,4 +172,13 @@ She walks a round in each of two stretches of trees. Whoever she sees goes back 
 
 Where the trees end she is waiting. **Isaac:** "We're not running." *Battle: Lethe alone.* **Lethe:** "Ow! All right, you win this one." She runs off. **Garet:** "She's getting away!" / **Isaac:** "Let her go. We've got four days."
 
-Until the emptied town is built, the way north comes out at Duskwatch on the world map.
+The way north comes out in Solace-Terrace.
+
+## Part three, built: the emptied town, Solace-Terrace (lines shown to the author 29 December 2026, 21:26; "continue", 22:24)
+
+A camp of round huts inside a fence of stakes, the fires out. At the fire. **Garet:** "Hello?" / **Ivan:** "The fires are cold." At the one open hut. **Isaac:** "There's a street name on this door. It's from Duskwatch." / **Garet:** "That's where her son lived. The woman with the coat." / **Mia:** "Makaria sent them here. She thinks they're safe." Inside, every bed is made and no two blankets are alike. **Mia:** "They all brought blankets."
+
+On the way out, Nemesis. "The boy from the market. Did he make it to Duskwatch?" / **Garet:** "Pim? That was you?" / **Nemesis:** "Did he tell them?" / **Ivan:** "He couldn't talk for two days." / **Nemesis:** "Good. Then you know." / **Mia:** "These people didn't do anything to you." / **Nemesis:** "I did my own town first. My mother was in there. I heard her." / **Isaac:** "You're not going to the next one." *Battle: Nemesis alone.* **Nemesis:** "That's enough." She walks off. **Garet:** "Who's going to tell that woman about her son?" / **Isaac:** "I will."
+
+Owed: Isaac telling the woman in the warm room, and telling Makaria. The town is on the world map once Nemesis has gone; before that the forest is the only way there.
+
