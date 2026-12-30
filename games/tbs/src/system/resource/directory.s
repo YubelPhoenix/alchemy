@@ -1118,6 +1118,12 @@ Resource_DirectoryTable:
 	resource KaelenSprites, Monster_KaelenSprites
 	resource PersephoneSprites, Monster_PersephoneSprites
 	resource IrisArenaBackdrop, Battle_IrisArenaBackdrop
+	resource Field_FabCrucible, Field_FabCrucible
+	resource Field_FabCrucible_Palette, Field_FabCrucible_Palette
+	resource Field_FabCrucible_TilesA, Field_FabCrucible_TilesA
+	resource Field_FabCrucible_TilesB, Field_FabCrucible_TilesB
+	resource Field_FabCrucible_TilesC, Field_FabCrucible_TilesC
+	resource Field_FabCrucible_TilesD, Field_FabCrucible_TilesD
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
