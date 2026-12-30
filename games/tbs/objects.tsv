@@ -464,6 +464,7 @@ main	rom_tail_02	games/tbs/src/battle_anim/called_spirits
 main	rom_tail_02	games/tbs/src/battle/mystery_backdrop
 main	rom_tail_02	games/tbs/src/battle/party_join
 main	rom_tail_02	games/tbs/src/battle/namaris_four
+main	rom_tail_02	games/tbs/src/battle/retarget
 main	rom_tail_02	games/tbs/src/battle/regenerate
 main	rom_tail_02	games/tbs/sound/songs/mus_fight_together	.rodata
 main	rom_tail_02	games/tbs/src/graphics/ui/ui

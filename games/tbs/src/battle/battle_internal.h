@@ -232,6 +232,7 @@ s32 PartyJoin_StepGloom(s32 *repaint);
 /// Ashfall's finished Regenerate (regenerate.c).
 void Regenerate_RunRoundEnd(s32 unitId);
 void Added_Clear(s32 unitId);
+void Retarget_FallenFoe(struct BattleAction *request, s32 targetMode); // retarget.c
 s32 Added_Heal(s32 unitId, s32 amount);
 s32 Added_Damage(s32 targetId, s32 amount, s32 spell);
 void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 abilityId, s32 damageDealt, s32 spell);
