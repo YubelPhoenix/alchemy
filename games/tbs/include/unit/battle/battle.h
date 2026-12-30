@@ -334,6 +334,7 @@ void BattleBackground_StepHighlightBlend(void);
 void Heart_StepBackdropGlow(void);
 void Mystery_StepBackdropGlow(void);
 void Mystery_StepIdleGhosts(void);
+void Battle_StepEvenSizes(void);
 void BattleHighlight_SetModes(u16 *selectedUnits, s32 mode);
 
 #ifdef UBFIX

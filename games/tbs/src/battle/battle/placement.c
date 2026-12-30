@@ -395,8 +395,8 @@ void BattlePlacement_LayoutEnemies(u16 *actorIds, s32 count, s32 *xPositions,
   if (count == 2 && !IS_PLACEHOLDER_ID(actorIds[0]) && !IS_PLACEHOLDER_ID(actorIds[1]) &&
       Unit_GetFar(actorIds[0])->id + Unit_GetFar(actorIds[1])->id == 160 + 173 &&
       (Unit_GetFar(actorIds[0])->id == 160 || Unit_GetFar(actorIds[0])->id == 173)) {
-    zPositions[0] += 10;
-    zPositions[1] -= 10;
+    zPositions[0] += 4;
+    zPositions[1] -= 4;
   }
 }
 
