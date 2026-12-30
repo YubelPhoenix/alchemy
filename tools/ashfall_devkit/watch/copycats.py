@@ -19,7 +19,8 @@ def furniture(P, name):
     for l in d['layers'][1:]:
         for z in range(H):
             for x in range(W):
-                c = d['cells'][((l[1]//2+z) % 128)*128+(l[0]//2+x) % 128]; t = tuple(e & 1023 for e in d['mt'][c[0] & 4095]); f.append(t if any(t) else None)
+                c = d['cells'][((l[1]//2+z) % 128)*128+(l[0]//2+x) % 128]; t = tuple(e & 1023 for e in d['mt'][c[0] & 4095]); f.append(t)
+        n = W*H; bare = collections.Counter(f[-n:]).most_common(1)[0][0]; f[-n:] = [None if t == bare else t for t in f[-n:]]      # the square a layer is mostly made of is nothing
     return f
 MAPS, SIZE = [], None
 def check():

@@ -205,3 +205,21 @@ The place: dark, and Isaac carries a lamp. With it lit the mirrors throw it back
 **Alecto:** "Don't come any closer." / **Isaac:** "You're taking the heat from the outer streets." / **Makaria:** "There isn't enough for everyone." / **Mia:** "So you picked." / **Makaria:** "Somebody had to." / **Ivan:** "What's she doing?" / **Alecto:** "Closing the outer line. For good." / **Garet:** "People still live out there!" / **Makaria:** "I'll send them south, with the others." / **Isaac:** "Don't send anyone else." / **Makaria:** "Keep going, Alecto. I'll hold them." *Battle: Makaria and Alecto.*
 
 After. **Makaria:** "Hate me if you want. They're warm." / **Isaac:** "No. They aren't." / **Makaria:** "I sent them to a town in the south. I counted them." / **Garet:** "We were there." / **Makaria:** "Then you saw them." Nobody answers. **Makaria:** "You saw them." / **Mia:** "The beds were made." / **Ivan:** "Who told you it was safe?" / **Makaria:** "...Vaelen did." Alecto puts the stove's heart down on the floor. **Alecto:** "I'll open the line."
+
+## Part seven, the fire comes back: the lines (shown to the author 30 December 2026, not built until he says yes)
+
+Changed from the plan above: the son is dead (part four), so he can't come in for his coat. Pim gets it.
+
+**The Foundry, right after "I'll open the line."** **Ivan:** "The pipe's still cold." / **Alecto:** "That's the sun. Somebody left something running up there."
+
+**The sun room.** Jezera stands in the ring Ash Jenna drew under the sun. **Jezera:** "Stand back." She breaks it. The sun gets brighter. **Garet:** "You broke it!" / **Jezera:** "It was wasting good fire. I want it." / **Mia:** "People are going to live because of that." / **Jezera:** "What people?" / **Isaac:** "Thank you." / **Jezera:** "Don't. I didn't do it for them." / **Ivan:** "Are you going to take it?" She looks up at the sun. **Jezera:** "...It's bigger than I thought." She leaves. (After Nythera she is without her cloak and says "There you are, Isaac. Stand back." Before it she is cloaked and nobody knows her name.)
+
+**Duskwatch, the streets open.** **Man:** "It's colder in here than it was." / **Guard:** "The street's open again." / **Man:** "...My girls have coats."
+
+**The warm room.** **Mia:** "Do you want a blanket?" / **Woman:** "Give it to Pim." She takes her son's coat down. **Woman:** "It's dry. Put it on." / **Pim:** "It's too big." / **Woman:** "It was too big for him, too."
+
+**The square.** Makaria reads out names. **Makaria:** "Orsa Vell. Tam Vell. Their girl, Lin." / **Garet:** "How long is she going to do that?" / **Melinoe:** "There are sixty-two." / **Isaac:** "We'll stay."
+
+**Alecto, by the gate, with the stove's heart.** **Alecto:** "I'm taking this back to the Infirmary." / **Mia:** "They might not let you in." / **Alecto:** "Then I'll leave it at the door."
+
+**Vaelen** comes next, with her approved lines. New at the start: **Makaria:** "You told me you'd take them in." / **Vaelen:** "I told you I'd take care of them."
