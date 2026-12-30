@@ -537,6 +537,18 @@ s32 Portrait_GetForSpeaker(u32 value) {
   if (value == SPRITE_ALDERWATCH_AJA)
     return 128 + 56;
 
+  /* The people of Nereth, icons 74 on (tools/ashfall_devkit/sprites/portraits/
+   * install_sheet.py). */
+  {
+    static const u16 below[] = {SPRITE_ACHLYS, SPRITE_LETHE,   SPRITE_NEMESIS, SPRITE_VAELEN,         SPRITE_MAKARIA, SPRITE_KERES,
+                                SPRITE_MELINOE, SPRITE_ALECTO, SPRITE_WRAITH_UNHOODED, SPRITE_MAELIS, SPRITE_VEYRA};
+    s32 i;
+
+    for (i = 0; i < (s32)(sizeof(below) / sizeof(below[0])); i++)
+      if (value == below[i])
+        return 128 + 58 + i;
+  }
+
   // The Vengeful Wraith's mugshot is icon 69, numbered 128 + 53 here.
   if (GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0)
     return 128 + 53;
