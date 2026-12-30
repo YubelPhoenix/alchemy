@@ -986,8 +986,8 @@
   ]
  },
  "NorthroadPortVeylan": {
-  "map_sha256": "1976fd8c0d543dabedd9401da629a14679882852726c212abe0cafba5a4c4773",
-  "reason": "walked in the game, 29 December: the leader stops at the map's edge between the trees and stays in the picture",
+  "map_sha256": "096f85c19039d8c9365609a3b86c56cf3923a9666f9ca8de8f4f358337e91cb1",
+  "reason": "the same squares as walked on 29 December: the leader stops at the map's edge between the trees; only the pier's planks are new",
   "reviewed": [
    "walk_off_edge 0,29",
    "walk_off_edge 0,30",

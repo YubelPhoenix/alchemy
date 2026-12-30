@@ -29,6 +29,8 @@ def nereth(key, k, c):
     n, row = key
     r, g, b = (int(v) for v in c)
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    if n == 126:                                                    # the docks, as in deepberth.py
+        return tint(c, .72, .45 if l < .42 else .8, .5, .5) if .45 < h < .75 and s > .35 else tint(c, .08, .80, .50)
     if n == 91 and row == 0:
         return tint(c, .725, .86, .50, .5)                          # the sea
     if n == 88 and (row == 1 or row in (3, 4) and k <= 7):          # stone
@@ -146,6 +148,21 @@ def town():
             for j in range(h):
                 if c.event[to_z + j, 22 + i] == 255 and c.tiles[0][(to_z + j) * 2, (22 + i) * 2]:
                     c.event[to_z + j, 22 + i] = 0
+    # It was a flat slab (30 December 2026): planks now, on posts, from the docks of map 126, the same the other harbours have. What stood on it stands where it stood.
+    q = Source(126)
+    def square(x, z, X, Z):
+        for l in (0, 1):
+            for j in (0, 1):
+                for i in (0, 1): c.tiles[l][Z * 2 + j, X * 2 + i] = q.tile(l, x * 2 + i, z * 2 + j)
+    for z in range(3, 14):
+        for i in range(5 if z < 8 else 3): square((7, 8, 9, 8, 9)[i], 44 + z % 2, 22 + i, z); c.shape[z][22 + i] = (0, 0, 0, 0)
+    # (map 91 comes last of the sources: the sea's moving pictures are on its sheet)
+    for x, z, what in ((25, 3, 'crate'), (26, 3, 'crate'), (25, 4, 'barrel'), (26, 4, 'crate'), (22, 5, 'barrel'), (22, 6, 'crate'), (23, 6, 'barrel'), (22, 10, 'crate')):
+        square(*{'crate': (21, 53), 'barrel': (21, 50)}[what], x, z); c.event[z, x] = 255
+    for x in (25, 26):
+        square(8, 48, x, 8); c.event[8, x] = c.event[9, x] = 255
+        for j in (18, 19):
+            for i in (0, 1): c.tiles[0][j, x * 2 + i] = laid[j, x * 2 + i]; c.tiles[1][j, x * 2 + i] = None
     # Woods: along the edges of the town, and a tree here and there inside it.
     wood = [(43, 17), (40, 18), (43, 21), (41, 24), (43, 27), (43, 36), (40, 37), (37, 36), (34, 38), (30, 38), (27, 37), (38, 23), (35, 23),
             (43, 39), (37, 39), (43, 33), (24, 39), (30, 39), (19, 38), (16, 38), (13, 38), (10, 38), (0, 38), (4, 39), (7, 40), (17, 31), (19, 27), (35, 7), (18, 12), (12, 20), (16, 25), (29, 23)]
@@ -167,7 +184,7 @@ def town():
     c.event[34, 11], c.event[35, 11] = 255, SMITHY
     for x in (22, 23, 24):
         c.event[3, x] = SAIL
-    return a, b, c, p
+    return a, b, q, c, p
 
 
 def out_of_sight():
@@ -180,10 +197,10 @@ def out_of_sight():
 
 
 if __name__ == '__main__':
-    a, b, c, p = town()
+    a, b, q, c, p = town()
     while True:
         print(pack(c, 'fab_port_veylan', 'Field_FabPortVeylan', 'Our own town, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/port_veylan.py',
-                   (a, b), sea=(b, 2), recolour=nereth, anims='games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz'))
+                   (a, q, b), sea=(b, 2), recolour=nereth, anims='games/tbs/src/map/fab_port_veylan/tileset_anims.script.lz'))
         hidden = out_of_sight()
         if not hidden:
             break

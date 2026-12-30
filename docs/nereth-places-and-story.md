@@ -211,6 +211,7 @@ author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still l
 - Somebody who appears in two places keeps one look (Orrin, Nell, the pilot, the lamp's mother and son).
 - Heart on the map (approved 23 December): straight pink hair, one curled horn on her right side, hair over the damaged left side of her face, blue jacket, black skirt and gloves, no mouth. Facing left she shows her left side: no horn.
 - ??? (approved): cap, long silver hair, black cape lined red, no halberd, no mouth. A black shape until she turns at the crack to Nereth.
+- In battle ??? holds her gun-blade and never strikes with it: she is holding back (the author, 30 December 2026: "with ??? she is holding back"). Her rifle attack and her dash are gone for good. Don't take the weapon out of her hands, and don't have her say why.
 - The Vengeful Wraith (approved): black torn cloak, red jewel, purple eyes shining in an empty hood; Karis's short white dress, dark stockings and white boots under it. Still a black shape where she is only glimpsed.
 - Menardi Atropos (approved): Menardi's own sprite in her battle colours, nothing redrawn.
 - All four: `tools/ashfall_devkit/sprites/story_people/build.py`.
