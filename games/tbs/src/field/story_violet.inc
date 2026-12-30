@@ -62,7 +62,8 @@ void Violet_Won(void) {
   Story_Walk(L, 512, 290);
   Story_Place(L, -64, -64);
   Story_Speak(G, MsgVioletGaretAway, 0);
-  Actor_SetAngleTowardFar(G, I, 10);
+  Actor_SetAngleTowardFar(G, I, 0);
+  Actor_SetAngleTowardFar(I, G, 10);
   Story_Speak(I, MsgVioletIsaacLet, 0);
   Lamp_Friends(0, 0);
   GameFlag_SetFar(FLAG_VIOLET_WON);

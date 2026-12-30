@@ -10,7 +10,7 @@ Usage: save_patch.py IN.sav OUT.sav --file 0 --scene SceneId_Bilibin --elf tbs-e
 import argparse, struct, subprocess, sys
 SECTOR, HDR, PAY, SUM_BYTES = 0x1000, 16, 0xff0, 0xfe8
 FLAGS_OFF, SAVEBLOCK_OFF = 0x40, 0x240
-SB = dict(sceneId=(448, 2), entrance=(450, 2), x=(476, 4), y=(480, 4), z=(484, 4), layer=(492, 2))   # same offsets as qt_driver.SAVE_FIELDS
+SB = dict(sceneId=(448, 2), entrance=(450, 2), x=(476, 4), y=(480, 4), z=(484, 4), layer=(492, 2), sequenceResult=(566, 2))   # same offsets as qt_driver.SAVE_FIELDS
 
 class Sav:
     def __init__(self, data): self.d = bytearray(data); assert len(self.d) >= 16 * SECTOR, 'need 64 KB flash image'

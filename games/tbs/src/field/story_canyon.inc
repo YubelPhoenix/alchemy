@@ -1,12 +1,18 @@
 /* Isaac keeps his word to the woman in the warm room, and Ropewalk Canyon, where Keres has cut the bridges (docs/namaris-story.md; the lines approved by the author,
  * 29 December 2026, 22:50). */
 #define W ACTOR_WARM_WOMAN
+static void Dusk_TheCoatFits(void);
 void Dusk_TalkToWoman(void) {
   static const s16 inTheRoom[3][2] = {{136, 124}, {144, 144}, {80, 142}};
   Event_StartFar();
+  if (GameFlag_GetFar(FLAG_FIRE_BACK) && GameFlag_GetFar(FLAG_SOLACE_TOLD) && GameFlag_GetFar(FLAG_DUSK_PIM) && !GameFlag_GetFar(FLAG_FIRE_COAT)) {
+    Dusk_TheCoatFits();
+    Event_EndFar();
+    return;
+  }
   if (!GameFlag_GetFar(FLAG_SOLACE_WON) || GameFlag_GetFar(FLAG_SOLACE_TOLD)) {
     Actor_SetAngleTowardFar(W, I, 10);
-    Story_Speak(W, GameFlag_GetFar(FLAG_SOLACE_TOLD) ? MsgTellGave : MsgDuskWomanAfter, 0);
+    Story_Speak(W, GameFlag_GetFar(FLAG_FIRE_COAT) ? MsgFireHimToo : GameFlag_GetFar(FLAG_SOLACE_TOLD) ? MsgTellGave : MsgDuskWomanAfter, 0);
     Event_EndFar();
     return;
   }

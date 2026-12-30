@@ -179,5 +179,1443 @@
    ]
   },
   "why_allowed": "Garet has turned his back on the news when Isaac says his name"
+ },
+ "fire-ring": {
+  "about": "Jezera breaks the ring under the false sun, cloaked",
+  "scene": "SunRoom",
+  "entrance": 1,
+  "at": [
+   168,
+   272
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON"
+  ],
+  "off": [
+   "FLAG_FIRE_BACK",
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_COAT",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO",
+   "FLAG_NYTHERA_CONTAINED"
+  ],
+  "keys": [
+   [
+    "UP",
+    30
+   ]
+  ],
+  "allow": {
+   "away": [
+    "12"
+   ]
+  },
+  "why_allowed": "she has turned away from them to look up at the sun"
+ },
+ "fire-ring-unveiled": {
+  "about": "the same, after Nythera",
+  "scene": "SunRoom",
+  "entrance": 1,
+  "at": [
+   168,
+   272
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_NYTHERA_CONTAINED"
+  ],
+  "off": [
+   "FLAG_FIRE_BACK",
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_COAT",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO"
+  ],
+  "keys": [
+   [
+    "UP",
+    30
+   ]
+  ],
+  "allow": {
+   "away": [
+    "12"
+   ]
+  },
+  "why_allowed": "she has turned away from them to look up at the sun"
+ },
+ "fire-street": {
+  "about": "Duskwatch: the man and the guard, with the streets open",
+  "scene": "Duskwatch",
+  "entrance": 1,
+  "at": [
+   222,
+   346
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "off": [
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_COAT",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO"
+  ],
+  "keys": [
+   [
+    "RIGHT",
+    10
+   ],
+   [
+    "A",
+    0
+   ]
+  ]
+ },
+ "fire-names": {
+  "about": "Makaria reads out the names",
+  "scene": "Duskwatch",
+  "entrance": 1,
+  "at": [
+   352,
+   336
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "off": [
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_COAT",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO"
+  ],
+  "keys": [
+   [
+    "UP",
+    16
+   ],
+   [
+    "A",
+    0
+   ]
+  ]
+ },
+ "fire-alecto": {
+  "about": "Alecto takes the stove's heart back",
+  "scene": "Duskwatch",
+  "entrance": 1,
+  "at": [
+   432,
+   326
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "off": [
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_COAT",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO"
+  ],
+  "keys": [
+   [
+    "DOWN",
+    12
+   ],
+   [
+    "A",
+    0
+   ]
+  ]
+ },
+ "fire-coat": {
+  "about": "Pim gets the coat",
+  "scene": "DuskwatchRooms",
+  "entrance": 2,
+  "at": [
+   88,
+   140
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "off": [
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_COAT",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO"
+  ],
+  "keys": [
+   [
+    "UP",
+    16
+   ],
+   [
+    "A",
+    0
+   ]
+  ]
+ },
+ "namaris-gate": {
+  "about": "Duskwatch: the guard counts them",
+  "scene": "Duskwatch",
+  "entrance": 1,
+  "at": [
+   352,
+   440
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE"
+  ],
+  "off": [
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ]
+ },
+ "namaris-coat": {
+  "about": "the frozen coat",
+  "scene": "DuskwatchRooms",
+  "entrance": 2,
+  "at": [
+   112,
+   152
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE"
+  ],
+  "off": [
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ]
+ },
+ "namaris-man": {
+  "about": "the man whose girls slept",
+  "scene": "Duskwatch",
+  "entrance": 1,
+  "at": [
+   440,
+   312
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE"
+  ],
+  "off": [
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK",
+   "FLAG_DUSK_MAN"
+  ],
+  "keys": [
+   [
+    "RIGHT",
+    10
+   ],
+   [
+    "A",
+    0
+   ]
+  ]
+ },
+ "namaris-gauge": {
+  "about": "Melinoe at the gauge",
+  "scene": "Duskwatch",
+  "entrance": 1,
+  "at": [
+   400,
+   356
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT"
+  ],
+  "off": [
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ]
+ },
+ "namaris-four-days": {
+  "about": "after the fight with Melinoe",
+  "scene": "Duskwatch",
+  "entrance": 5,
+  "at": [
+   392,
+   344
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_PENDING"
+  ],
+  "off": [
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ],
+  "result": 1
+ },
+ "namaris-pim": {
+  "about": "Pim gets his doll and a bed",
+  "scene": "Duskwatch",
+  "entrance": 1,
+  "at": [
+   280,
+   332
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_SHOAL_DOLL"
+  ],
+  "off": [
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    8
+   ],
+   [
+    "A",
+    0
+   ]
+  ]
+ },
+ "namaris-its-me": {
+  "about": "Lethe in the violet forest",
+  "scene": "VioletForest",
+  "entrance": 1,
+  "at": [
+   544,
+   932
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM"
+  ],
+  "off": [
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ],
+  "allow": {
+   "away": [
+    "1"
+   ]
+  },
+  "why_allowed": "he speaks to her past Isaac, and she stands too far off to count"
+ },
+ "namaris-not-running": {
+  "about": "Lethe, where the trees end",
+  "scene": "VioletForest",
+  "entrance": 4,
+  "at": [
+   512,
+   190
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING"
+  ],
+  "off": [
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ]
+ },
+ "namaris-lethe-runs": {
+  "about": "after the fight with Lethe",
+  "scene": "VioletForest",
+  "entrance": 5,
+  "at": [
+   512,
+   152
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_PENDING"
+  ],
+  "off": [
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ],
+  "result": 1
+ },
+ "namaris-cold-fire": {
+  "about": "nobody in Solace-Terrace",
+  "scene": "Solace",
+  "entrance": 1,
+  "at": [
+   320,
+   370
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON"
+  ],
+  "off": [
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ],
+  "allow": {
+   "away": [
+    "0"
+   ]
+  },
+  "why_allowed": "he is reading the door"
+ },
+ "namaris-blankets": {
+  "about": "every bed made",
+  "scene": "SolaceHut",
+  "entrance": 2,
+  "at": [
+   240,
+   212
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ"
+  ],
+  "off": [
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ]
+ },
+ "namaris-nemesis": {
+  "about": "Nemesis asks about the boy",
+  "scene": "Solace",
+  "entrance": 1,
+  "at": [
+   320,
+   230
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS"
+  ],
+  "off": [
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ]
+ },
+ "namaris-nemesis-goes": {
+  "about": "after the fight with Nemesis",
+  "scene": "Solace",
+  "entrance": 5,
+  "at": [
+   320,
+   200
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_PENDING"
+  ],
+  "off": [
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ],
+  "result": 1
+ },
+ "namaris-told": {
+  "about": "the woman is told about her son",
+  "scene": "DuskwatchRooms",
+  "entrance": 2,
+  "at": [
+   88,
+   140
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON"
+  ],
+  "off": [
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    16
+   ],
+   [
+    "A",
+    0
+   ]
+  ]
+ },
+ "namaris-keres": {
+  "about": "Keres and Melinoe across the canyon",
+  "scene": "Canyon",
+  "entrance": 1,
+  "at": [
+   384,
+   150
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_ROPE_MOVED",
+   3423
+  ],
+  "off": [
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ]
+ },
+ "namaris-eleven": {
+  "about": "after the fight with Keres and Melinoe",
+  "scene": "Canyon",
+  "entrance": 3,
+  "at": [
+   384,
+   116
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_PENDING"
+  ],
+  "off": [
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ],
+  "result": 2
+ },
+ "namaris-sun": {
+  "about": "Ash Jenna, Lethe and Nemesis under the false sun",
+  "scene": "SunRoom",
+  "entrance": 1,
+  "at": [
+   168,
+   272
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON"
+  ],
+  "off": [
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ],
+  "allow": {
+   "away": [
+    "8"
+   ]
+  },
+  "why_allowed": "Ash Jenna does not turn round for them"
+ },
+ "namaris-his-name": {
+  "about": "after the fight with Lethe and Nemesis",
+  "scene": "SunRoom",
+  "entrance": 5,
+  "at": [
+   168,
+   212
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_PENDING"
+  ],
+  "off": [
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ],
+  "result": 2,
+  "allow": {
+   "away": [
+    "11"
+   ]
+  },
+  "why_allowed": "Lethe calls after Nemesis, who has walked out"
+ },
+ "namaris-foundry": {
+  "about": "Makaria and Alecto by the works",
+  "scene": "FoundryHeart",
+  "entrance": 1,
+  "at": [
+   168,
+   256
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON"
+  ],
+  "off": [
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "UP",
+    40
+   ]
+  ],
+  "allow": {
+   "away": [
+    "9"
+   ]
+  },
+  "why_allowed": "Alecto does not look up from the line"
+ },
+ "namaris-beds": {
+  "about": "Makaria is told",
+  "scene": "FoundryHeart",
+  "entrance": 5,
+  "at": [
+   168,
+   200
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_PENDING"
+  ],
+  "off": [
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ],
+  "result": 2
  }
 }

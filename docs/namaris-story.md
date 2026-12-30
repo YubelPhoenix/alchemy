@@ -206,13 +206,13 @@ The place: dark, and Isaac carries a lamp. With it lit the mirrors throw it back
 
 After. **Makaria:** "Hate me if you want. They're warm." / **Isaac:** "No. They aren't." / **Makaria:** "I sent them to a town in the south. I counted them." / **Garet:** "We were there." / **Makaria:** "Then you saw them." Nobody answers. **Makaria:** "You saw them." / **Mia:** "The beds were made." / **Ivan:** "Who told you it was safe?" / **Makaria:** "...Vaelen did." Alecto puts the stove's heart down on the floor. **Alecto:** "I'll open the line."
 
-## Part seven, the fire comes back: the lines (shown to the author 30 December 2026, not built until he says yes)
+## Part seven, the fire comes back: the lines (shown to the author 30 December 2026, 01:32; "continue", 01:33; "What people?" taken out, 01:42, because it hid what she had done; built)
 
 Changed from the plan above: the son is dead (part four), so he can't come in for his coat. Pim gets it.
 
 **The Foundry, right after "I'll open the line."** **Ivan:** "The pipe's still cold." / **Alecto:** "That's the sun. Somebody left something running up there."
 
-**The sun room.** Jezera stands in the ring Ash Jenna drew under the sun. **Jezera:** "Stand back." She breaks it. The sun gets brighter. **Garet:** "You broke it!" / **Jezera:** "It was wasting good fire. I want it." / **Mia:** "People are going to live because of that." / **Jezera:** "What people?" / **Isaac:** "Thank you." / **Jezera:** "Don't. I didn't do it for them." / **Ivan:** "Are you going to take it?" She looks up at the sun. **Jezera:** "...It's bigger than I thought." She leaves. (After Nythera she is without her cloak and says "There you are, Isaac. Stand back." Before it she is cloaked and nobody knows her name.)
+**The sun room.** Jezera stands in the ring Ash Jenna drew under the sun. **Jezera:** "Stand back." She breaks it. The sun gets brighter. **Garet:** "You broke it!" / **Jezera:** "It was wasting good fire. I want it." / **Mia:** "The town won't freeze now." / **Isaac:** "Thank you." / **Jezera:** "Don't. I didn't do it for them." / **Ivan:** "Are you going to take it?" She looks up at the sun. **Jezera:** "...It's bigger than I thought." She leaves. (After Nythera she is without her cloak and says "There you are, Isaac. Stand back." Before it she is cloaked and nobody knows her name.)
 
 **Duskwatch, the streets open.** **Man:** "It's colder in here than it was." / **Guard:** "The street's open again." / **Man:** "...My girls have coats."
 

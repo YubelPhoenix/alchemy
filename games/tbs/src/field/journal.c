@@ -83,6 +83,7 @@ static const struct Goal sNereth[] = {
     {FLAG_DUSK_WON, 0, 0, MsgDuskName, MsgJournalGoalCathedral},
     {FLAG_SUN_WON, 0, 0, MsgSunName, MsgJournalGoalHeat},
     {FLAG_FOUNDRY_WON, 0, 0, MsgFoundryName, MsgJournalGoalVaelen},
+    {FLAG_FIRE_BACK, 0, 0, MsgSunName, MsgJournalGoalFire},
 };
 static const struct Request sRequests[] = {
     {FLAG_KALAY_DOCKS_CARRYING_MESSAGE, FLAG_TOLBI_DOCKS_MESSAGE_DELIVERED, 0, 0, MsgJournalWho0, MsgJournalAsk0},

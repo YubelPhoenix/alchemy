@@ -4204,3 +4204,10 @@
 #define FLAG_FOUNDRY_CHEST 0xd7c
 #define FLAG_FOUNDRY_PENDING 0xd7d
 #define FLAG_FOUNDRY_WON 0xd7e
+/// Ash Jenna's ring is broken and the sun is bright again. Then, in Duskwatch: the man has heard why it is colder; Pim has the coat; they have stayed for the names;
+/// Alecto has said where she is going.
+#define FLAG_FIRE_BACK 0xd7f
+#define FLAG_FIRE_STREET 0xd80
+#define FLAG_FIRE_COAT 0xd81
+#define FLAG_FIRE_NAMES 0xd82
+#define FLAG_FIRE_ALECTO 0xd83

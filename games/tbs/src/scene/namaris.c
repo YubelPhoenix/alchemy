@@ -42,6 +42,10 @@ static void Dusk_WarmRoom(void) { STORY_CALL(Dusk_TheCoat, (void))() STORY_CALL_
 static void Dusk_Man(void) { STORY_CALL(Dusk_TalkToMan, (void))() STORY_CALL_END; }
 static void Dusk_Woman(void) { STORY_CALL(Dusk_TalkToWoman, (void))() STORY_CALL_END; }
 static void Dusk_Pim(void) { STORY_CALL(Dusk_TalkToPim, (void))() STORY_CALL_END; }
+static void Dusk_Guard(void) { STORY_CALL(Dusk_TalkToGuard, (void))() STORY_CALL_END; }
+static void Dusk_Names(void) { STORY_CALL(Dusk_TheNames, (void))() STORY_CALL_END; }
+static void Dusk_Alecto(void) { STORY_CALL(Dusk_TalkToAlecto, (void))() STORY_CALL_END; }
+static void Dusk_PimInside(void) { STORY_CALL(Dusk_TalkToPimInside, (void))() STORY_CALL_END; }
 static void Dusk_Won(void) { STORY_CALL(Dusk_FourDays, (void))() STORY_CALL_END; }
 static void Dusk_Gauge(void) {
   s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
@@ -85,15 +89,35 @@ static void Dusk_RoomTask(void) {
   if (GameFlag_Get(FLAG_DUSK_COAT) || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
   gFieldWork->raisedTrigger = DUSK_WARM_ROOM;
 }
+/* The side streets, dug out: their pictures lie under the map (map_factory/duskwatch.py), both layers. */
+static void Dusk_OpenStreets(void) {
+  static const u8 streets[2][2] = {{9, 8}, {27, 9}}; /* from, wide */
+  s32 i, x, w;
+  for (i = 0; i < 2; i++) {
+    x = streets[i][0], w = streets[i][1];
+    MapGrid_CopyMetatileCellsRect(x, 42, w, 8, x, 20);
+    MapGrid_CopyCellAttributeRect(x, 42, w, 8, x, 20);
+    MapGrid_CopyMetatileCellsRect(44 + x, 42, w, 8, 44 + x, 20);
+  }
+}
 s32 Namaris_Initialize(void) {
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   if (IN_ROOMS) {
     if (GameFlag_Get(FLAG_DUSK_PIM)) Actor_SetPosition(ACTOR_WARM_PIM, PIXELS(152), PIXELS(120));
+    if (GameFlag_Get(FLAG_FIRE_BACK)) Import_ActorSetAnimation(ACTOR_WARM_COATS, GameFlag_Get(FLAG_FIRE_COAT) ? COATS_ONE : COATS_DRY);
     if (gSaveBlock.entrance == 2) Task_Add(Dusk_RoomTask, TASK_PASS_FRAME - 10);
     return 0;
   }
   if (gSaveBlock.entrance != DUSK_FROM_FIGHT || gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99) GameFlag_Clear(FLAG_DUSK_PENDING); /* the result counts the beaten */
-  if (GameFlag_Get(FLAG_DUSK_WON)) Actor_SetPosition(ACTOR_DUSK_MELINOE, PIXELS(-64), PIXELS(-64)); /* she has gone, and her book with her */
+  if (GameFlag_Get(FLAG_FIRE_BACK)) { /* everybody has come back to be looked at */
+    Dusk_OpenStreets();
+    Actor_SetPosition(ACTOR_DUSK_GUARD, PIXELS(272), PIXELS(350));
+    Actor_SetPosition(ACTOR_DUSK_MAN, PIXELS(240), PIXELS(350));
+    Actor_SetPosition(ACTOR_DUSK_MAKARIA, PIXELS(352), PIXELS(312));
+    Actor_SetPosition(ACTOR_DUSK_ALECTO, PIXELS(432), PIXELS(346));
+    Actor_SetPosition(ACTOR_DUSK_HEART, PIXELS(452), PIXELS(348));
+    Import_ActorSetAnimation(ACTOR_DUSK_HEART, 1);
+  } else if (GameFlag_Get(FLAG_DUSK_WON)) Actor_SetPosition(ACTOR_DUSK_MELINOE, PIXELS(-64), PIXELS(-64)); /* she has gone, and her book with her */
   if (GameFlag_Get(FLAG_DUSK_PIM)) Actor_SetPosition(ACTOR_DUSK_PIM, PIXELS(-64), PIXELS(-64));
   if (!GameFlag_Get(FLAG_DUSK_WON)) Task_Add(Dusk_Task, TASK_PASS_FRAME - 10);
   return 0;
@@ -110,7 +134,8 @@ static const u32 sTownExits[] = {
 static const u32 sRoomExits[] = {SCENE_EXITS(DuskwatchRooms), SCENE_EXIT(2, Duskwatch, 2), SCENE_EXIT(3, Duskwatch, 3), SCENE_EXITS_END};
 static const struct ActorTemplate sTownActors[] = {
     PERSON(SPRITE_NERETH_DUSK_GUARD, 328, 352, FACING_SOUTH), PERSON(SPRITE_NERETH_DUSK_MAN, 456, 312, FACING_WEST), KEEPS_FACING(SPRITE_NERETH_SHOAL_BOY, 280, 312, FACING_SOUTH),
-    KEEPS_FACING(SPRITE_MELINOE, 408, 306, FACING_NORTH), KEEPS_FACING(SPRITE_NERETH_DUSK_WOMAN, -64, -64, FACING_WEST), FRIENDS, {SCENE_TABLE_END},
+    KEEPS_FACING(SPRITE_MELINOE, 408, 306, FACING_NORTH), KEEPS_FACING(SPRITE_NERETH_DUSK_WOMAN, -64, -64, FACING_WEST),
+    KEEPS_FACING(SPRITE_MAKARIA, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_ALECTO, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_FIRE, -64, -64, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sRoomActors[] = {
     PERSON(SPRITE_NERETH_DUSK_WOMAN, 88, 116, FACING_SOUTH), KEEPS_FACING(SPRITE_NERETH_COATS, 128, 96, FACING_SOUTH), PERSON(SPRITE_NERETH_SHOAL_BOY, -64, -64, FACING_SOUTH),
@@ -120,14 +145,14 @@ static const struct Trigger sTownTriggers[] = {
     {TRIGGER_RAISED, DUSK_GATE, CONDITION_ALWAYS, EVENT(Dusk_Gate)}, {TRIGGER_RAISED, DUSK_TURNED_AWAY, CONDITION_ALWAYS, EVENT(Dusk_TurnedAway)},
     {TRIGGER_RAISED, DUSK_GAUGE, CONDITION_ALWAYS, EVENT(Dusk_Gauge)}, {TRIGGER_RAISED, DUSK_WON, CONDITION_ALWAYS, EVENT(Dusk_Won)},
     OUT(1), OUT(2), OUT(3), OUT(4),
-    TALK(ACTOR_DUSK_GUARD, FLAG_DUSK_WON, MSGNO(MsgDuskGuardIdle)), TALK(ACTOR_DUSK_GUARD, IF_FLAG_SET(FLAG_DUSK_WON), MSGNO(MsgDuskGuardAfter)),
-    TALK(ACTOR_DUSK_MAN, CONDITION_ALWAYS, EVENT(Dusk_Man)), TALK(ACTOR_DUSK_PIM, CONDITION_ALWAYS, EVENT(Dusk_Pim)), TALK(ACTOR_DUSK_MELINOE, CONDITION_ALWAYS, MSGNO(MsgDuskMelWarmer)),
+    TALK(ACTOR_DUSK_GUARD, CONDITION_ALWAYS, EVENT(Dusk_Guard)), TALK(ACTOR_DUSK_MAKARIA, CONDITION_ALWAYS, EVENT(Dusk_Names)), TALK(ACTOR_DUSK_ALECTO, CONDITION_ALWAYS, EVENT(Dusk_Alecto)),
+    TALK(ACTOR_DUSK_MAN, CONDITION_ALWAYS, EVENT(Dusk_Man)), TALK(ACTOR_DUSK_PIM, CONDITION_ALWAYS, EVENT(Dusk_Pim)), TALK(ACTOR_DUSK_MELINOE, FLAG_FIRE_BACK, MSGNO(MsgDuskMelWarmer)), TALK(ACTOR_DUSK_MELINOE, IF_FLAG_SET(FLAG_FIRE_BACK), MSGNO(MsgFireSixtyTwo)),
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, CONDITION_ALWAYS, MSGNO(MsgDuskGauge)}, {TRIGGERS_END},
 };
 static const struct Trigger sRoomTriggers[] = {
     {TRIGGER_RAISED, DUSK_WARM_ROOM, CONDITION_ALWAYS, EVENT(Dusk_WarmRoom)}, OUT(2), OUT(3),
     TALK(ACTOR_WARM_WOMAN, FLAG_DUSK_WON, MSGNO(MsgDuskWomanIdle)), TALK(ACTOR_WARM_WOMAN, IF_FLAG_SET(FLAG_DUSK_WON), EVENT(Dusk_Woman)),
-    TALK(ACTOR_WARM_PIM, CONDITION_ALWAYS, MSGNO(MsgDuskPimAfter)), TALK(ACTOR_DUSK_INNKEEPER, CONDITION_ALWAYS, EVENT(Dusk_Innkeeper)), {TRIGGERS_END},
+    TALK(ACTOR_WARM_PIM, CONDITION_ALWAYS, EVENT(Dusk_PimInside)), TALK(ACTOR_DUSK_INNKEEPER, CONDITION_ALWAYS, EVENT(Dusk_Innkeeper)), {TRIGGERS_END},
 };
 const struct SceneEntrance *Scene_GetEntrances(void) { return IN_ROOMS ? sRoomEntrances : sTownEntrances; }
 const u32 *Scene_GetExits(void) { return IN_ROOMS ? sRoomExits : sTownExits; }

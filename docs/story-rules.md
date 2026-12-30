@@ -13,4 +13,6 @@ The author, 29 December 2026: "Ok we need to make sure we don't slip up", about 
 
 Before a land is called finished, go through it with this list and write down, for each rule, the scene that keeps it, or what is missing.
 
+**The tools come first, every time** (the author, 30 December 2026: "the tools are mandaotry at all times going forward"; the same night the scene watcher found a room that locked the party in after a scene that had been played by hand and passed as fine). No scene is called done until `scenewatch.py` has played it and found nothing: its entry in `tools/ashfall_devkit/watch/scenes.json` is written together with the scene, for before and after a fight (`"result": 1`) and for each way it can go. No place is called done without `approve.py`, `offmap.py` and `leaveearly.py`. Before a build is asked for, `checkall.py`.
+
 **Plain voice, every time** (the author, again 29 December 2026: "Remember plain voice"). Before he sees a line, say it out loud as a tired person would. If it sounds like a saying, a riddle or the end of a trailer, write what the person means instead. Out: "She was a door. Now it's shut." In: "She had orders."

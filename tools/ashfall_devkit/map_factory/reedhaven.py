@@ -71,12 +71,19 @@ def item(t):
         for (x0, x1, z0, z1), tone in (((22, 26, 56, 92), (.98, .24, .34)), ((44, 48, 90, 124), (.55, .27, .22)), ((40, 44, 28, 58), (.36, .25, .18))):       # boards from somebody's red door, blue shutter, green gate
             w = np.s_[z0:z1, x0:x1]; v = a[w][..., :3].astype(float).mean(-1) / 255; col = np.array([[colorsys.hls_to_rgb(tone[0], tone[1] * (.6 + q_), tone[2]) for q_ in row] for row in v]); a[w][..., :3] = (col * 255).astype(int) // 8 * 8
         return a
+    if t in (POST, POST2): return stake(L.item(t))
     return L.item(t)
+
+
+def stake(a):
+    """wood dark enough to be seen on sand, with an edge round it: the posts here were once so near the sand's own colour that they were not seen, only walked into"""
+    a = np.pad(a, ((0, 1), (1, 1), (0, 0))); on = a[..., 3] > 0; a[on, :3] = (a[on, :3] * [.62, .52, .44]).astype(np.uint8) & 248
+    e = ~on & (np.pad(on, 1)[2:, 1:-1] | np.pad(on, 1)[:-2, 1:-1] | np.pad(on, 1)[1:-1, 2:] | np.pad(on, 1)[1:-1, :-2]); a[e] = (32, 24, 24, 255); return a[:, 1:-1] if a.shape[1] > 18 else a
 
 
 def compose():
     k, N = plan(); low = ground(k, N); high = np.zeros_like(low); boat = item(BOAT); bx, bz = BOAT_AT
-    roll = recolour(art(126, (13, 57, 17, 58)), D.timber)[2:7]       # she lies on rollers
+    roll = recolour(art(126, (13, 57, 17, 58)), D.timber)[2:7]; roll[..., :3] = (roll[..., :3] * .55).astype(np.uint8) & 248       # she lies on rollers
     for z in range(bz + 3, bz + 11, 2): over(low, np.concatenate([roll, roll[:, :32]], 1), bx * 16 - 6, z * 16 + 6)
     stand = [('hut' if t[0] in (HUT, TENT) else 'thing', item(t[0])[:, ::-1] if len(t) > 3 else item(t[0]), t[1], t[2]) for t in STAND] + [('boat', boat, bx, bz)]
     drawn = L.apart(stand + [('lamp', np.full((14, 10, 4), 255, np.uint8), x, z) for x, z in LAMPS])
@@ -140,6 +147,8 @@ if __name__ == '__main__':
     for q in soft: put(q, low)
     t = lambda a: a.reshape(H * 2, 8, W * 2, 8, -1).swapaxes(1, 2).reshape(H * W * 4, 8, 8, -1); light = np.zeros((H * 16, W * 16), bool); Z, X = np.mgrid[:H * 16, :W * 16]
     for x, z in LAMPS: light |= np.hypot(X - x * 16 - 8, (Z - z * 16 - 8) * 1.1) < 32
+    for t_, x, z, *_ in STAND:
+        if t_ in (POST, POST2): light[z * 16 - 16:z * 16 + 48, x * 16 - 4:x * 16 + 20] = True
     q = low.copy(); q[q[..., 3] == 0] = 0; low, high = D.balance(low, high, 1498, keep={v.tobytes() for v, g in zip(t(q), t(light)) if g.any()})
     c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high, 12)
     if a.png: im = D.picture(c, D.show((np.zeros_like(low),), a.png)); Image.fromarray(im).resize((W * 32, H * 32), 0).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1)

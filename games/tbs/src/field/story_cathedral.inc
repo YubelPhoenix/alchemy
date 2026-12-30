@@ -4,11 +4,11 @@
 #define L ACTOR_SUN_LETHE
 #define N ACTOR_SUN_NEMESIS
 #define D ACTOR_SUN_SITTING
-static const s16 sBeforeTheSun[3][2] = {{132, 214}, {204, 214}, {144, 236}}; /* Garet, Ivan, Mia */
+static const s16 sBeforeTheSun[3][2] = {{126, 188}, {210, 188}, {142, 200}}; /* Garet, Ivan, Mia */
 void Sun_OnceMore(void) {
   Event_StartFar();
-  Story_Walk(I, 168, 212);
-  FieldCamera_MoveWithinMapBoundsFar(PIXELS(168), -1, PIXELS(150), 1);
+  Story_Walk(I, 168, 190);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(168), -1, PIXELS(166), 1);
   FieldCamera_WaitForArrivalFar();
   Lamp_Friends(sBeforeTheSun, A);
   Actor_ArmCallbackFar(I, FACING_NORTH, 20);
@@ -56,8 +56,8 @@ void Sun_HisName(void) {
   Story_Speak(D, MsgSunDontKnow, 0);
   Story_Speak(G, MsgSunPim, 0);
   Event_WaitFramesFar(40);
-  Story_Walk(I, 168, 206);
-  FieldCamera_MoveWithinMapBoundsFar(PIXELS(168), -1, PIXELS(150), 1);
+  Story_Walk(I, 168, 190);
+  FieldCamera_MoveWithinMapBoundsFar(PIXELS(168), -1, PIXELS(166), 1);
   Actor_ArmCallbackFar(I, FACING_NORTH, 0);
   Actor_SetAngleTowardFar(G, A, 0);
   Actor_SetAngleTowardFar(V, A, 0);

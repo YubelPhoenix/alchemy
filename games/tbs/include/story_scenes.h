@@ -192,7 +192,7 @@ void Infirm_DoorOpened(void);
 void Infirm_TalkToKegare(void);
 void Infirm_TalkToWraith(void);
 /* Duskwatch, in Namaris: the city, and its two houses in one room. */
-enum { ACTOR_DUSK_GUARD = ACTOR_FIRST_PLACED, ACTOR_DUSK_MAN, ACTOR_DUSK_PIM, ACTOR_DUSK_MELINOE, ACTOR_DUSK_WOMAN };
+enum { ACTOR_DUSK_GUARD = ACTOR_FIRST_PLACED, ACTOR_DUSK_MAN, ACTOR_DUSK_PIM, ACTOR_DUSK_MELINOE, ACTOR_DUSK_WOMAN, ACTOR_DUSK_MAKARIA, ACTOR_DUSK_ALECTO, ACTOR_DUSK_HEART };
 enum { ACTOR_WARM_WOMAN = ACTOR_FIRST_PLACED, ACTOR_WARM_COATS, ACTOR_WARM_PIM, ACTOR_DUSK_INNKEEPER };
 void Dusk_TheGate(void);
 void Dusk_NotTonight(void);
@@ -219,11 +219,19 @@ void Canyon_BridgeClosed(void);
 void Canyon_Counted(void);
 void Dusk_TalkToWoman(void);
 /* The Cathedral of the Unsetting Flame, under the false sun. */
-enum { ACTOR_SUN_ASH = ACTOR_FIRST_PLACED, ACTOR_SUN_LETHE, ACTOR_SUN_NEMESIS, ACTOR_SUN_SITTING };
+enum { ACTOR_SUN_ASH = ACTOR_FIRST_PLACED, ACTOR_SUN_LETHE, ACTOR_SUN_NEMESIS, ACTOR_SUN_SITTING, ACTOR_SUN_JEZERA };
 void Sun_OnceMore(void);
 void Sun_HisName(void);
 /* The Mirror-Foundry, by the works. */
 enum { ACTOR_FOUNDRY_MAKARIA = ACTOR_FIRST_PLACED, ACTOR_FOUNDRY_ALECTO, ACTOR_FOUNDRY_HEART };
 void Foundry_NotEnough(void);
 void Foundry_TheBeds(void);
+/* The fire comes back. */
+void Sun_StandBack(void);
+void Sun_GoodFire(void);
+void Dusk_TalkToGuard(void);
+void Dusk_TheNames(void);
+void Dusk_TalkToAlecto(void);
+void Dusk_TalkToPimInside(void);
+enum { COATS_BOTH_WET = 0, COATS_DRY = 3, COATS_ONE = 4 };
 #endif

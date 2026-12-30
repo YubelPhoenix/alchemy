@@ -3,7 +3,7 @@
 #define K ACTOR_FOUNDRY_MAKARIA
 #define A ACTOR_FOUNDRY_ALECTO
 #define H ACTOR_FOUNDRY_HEART
-static const s16 sByTheWorks[3][2] = {{132, 208}, {204, 208}, {144, 228}}; /* Garet, Ivan, Mia */
+static const s16 sByTheWorks[3][2] = {{128, 204}, {208, 204}, {144, 216}}; /* Garet, Ivan, Mia */
 static void Foundry_Look(s32 x, s32 z) {
   FieldCamera_MoveWithinMapBoundsFar(PIXELS(x), -1, PIXELS(z), 1);
   FieldCamera_WaitForArrivalFar();
@@ -13,7 +13,7 @@ void Foundry_NotEnough(void) {
   Story_Walk(I, 168, 200);
   Lamp_Friends(sByTheWorks, K);
   Actor_ArmCallbackFar(I, FACING_NORTH, 0);
-  Foundry_Look(168, 166);
+  Foundry_Look(168, 188);
   Story_Speak(A, MsgFoundryCloser, 0); /* over her shoulder */
   Story_Speak(I, MsgFoundryTaking, 0);
   Actor_ArmCallbackFar(K, FACING_SOUTH, 30);
@@ -39,7 +39,7 @@ void Foundry_TheBeds(void) {
   Lamp_Friends(sByTheWorks, K);
   Actor_ArmCallbackFar(I, FACING_NORTH, 0);
   Actor_ArmCallbackFar(K, FACING_SOUTH, 20);
-  Foundry_Look(168, 166);
+  Foundry_Look(168, 188);
   Story_Speak(K, MsgFoundryWarm, 0);
   Story_Speak(I, MsgFoundryArent, 0);
   Story_Speak(K, MsgFoundryCounted, 0);
@@ -58,11 +58,15 @@ void Foundry_TheBeds(void) {
   Actor_ArmCallbackFar(A, FACING_SOUTH, 20);
   Sound_PlaySongFar(SE_SETTLE);
   Story_Place(H, 216, 176);
-  Actor_SelectAnimationFar(H, 1); /* its flame moves */
+  Actor_SelectAnimationFar(Actor_GetByIdFar(H), 1); /* its flame moves */
   Event_WaitFramesFar(50);
   Story_Speak(A, MsgFoundryOpen, 0);
   Story_Walk(A, 240, 124);
-  Actor_ArmCallbackFar(A, FACING_WEST, 20);
+  Actor_ArmCallbackFar(A, FACING_WEST, 60);
+  Story_Speak(V, MsgFireCold, 0);
+  Actor_ArmCallbackFar(A, FACING_SOUTHWEST, 20);
+  Story_Speak(A, MsgFireRunning, 0);
+  Actor_ArmCallbackFar(A, FACING_WEST, 0);
   Lamp_Friends(0, 0);
   GameFlag_SetFar(FLAG_FOUNDRY_WON);
   Event_EndFar();

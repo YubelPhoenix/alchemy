@@ -12,4 +12,5 @@
 	.set import.Sound_PlaySong, 1
 	.set import.MapGrid_CopyMetatileCellsRect, 1
 	.set import.MapGrid_CopyCellAttributeRect, 1
+	.set import.MapGrid_SetScreenShake, 1
 	.include "games/tbs/src/system/overlay.inc"

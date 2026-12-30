@@ -4,9 +4,9 @@
 @ Our own room, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/sun_room.py
 	.global Field_FabSunRoom
 Field_FabSunRoom:
-	map_header 0, 0, 42, 40, 2, 1, 3, 1, 1, 2, 0, 0
+	map_header 0, 0, 42, 40, 2, 1, 3, 1, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 42, 0, 16, 16, 0, 0, 255, 255
+	map_layer 84, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 40, 16, 16, 0, 0, 255, 255
 	map_offset Field_FabSunRoom, .LField_FabSunRoom_METATILES
 	map_offset Field_FabSunRoom, .LField_FabSunRoom_SHAPES

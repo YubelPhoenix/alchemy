@@ -7,7 +7,7 @@ Field_FabDuskwatch:
 	map_header 0, 0, 88, 84, 2, 1, 3, 1, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 88, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 84, 16, 16, 0, 0, 255, 255
+	map_layer 0, 100, 16, 16, 0, 0, 255, 255
 	map_offset Field_FabDuskwatch, .LField_FabDuskwatch_METATILES
 	map_offset Field_FabDuskwatch, .LField_FabDuskwatch_SHAPES
 	map_offset Field_FabDuskwatch, .LField_FabDuskwatch_GRID

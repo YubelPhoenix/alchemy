@@ -66,9 +66,16 @@ void Dusk_TheCoat(void) {
 }
 #undef W
 /* The honest reason: his girls slept. */
+static void Fire_StreetOpen(void);
 void Dusk_TalkToMan(void) {
   Event_StartFar();
   Actor_SetAngleTowardFar(ACTOR_DUSK_MAN, I, 6);
+  if (GameFlag_GetFar(FLAG_FIRE_BACK)) {
+    if (!GameFlag_GetFar(FLAG_FIRE_STREET)) Fire_StreetOpen();
+    else Story_Speak(ACTOR_DUSK_MAN, MsgFireGirls, 0);
+    Event_EndFar();
+    return;
+  }
   if (GameFlag_GetFar(FLAG_DUSK_WON)) Story_Speak(ACTOR_DUSK_MAN, MsgDuskManAfter, 0);
   else {
     Story_Speak(ACTOR_DUSK_MAN, MsgDuskManGirls, 0);

@@ -73,7 +73,7 @@ def pave(cold=False):
     s = art(190, (18, 9, 20, 11)); return recolour(s, (lambda h, l, s: (.62, l * .6, .24)) if cold else (lambda h, l, s: (.09, min(.9, l * .98), .34)))
 
 
-def ground():
+def ground(after=False):
     Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; n = np.random.default_rng(9); noise = lambda q: (lambda a: a / a.std())(gaussian_filter(n.standard_normal(X.shape), q)); slow, quick, fine = noise(26), noise(8), noise(1.8)
     t = lambda a: np.tile(a, (H, W, 1))[:H * 16, :W * 16]
     snow = t(art(199, (15, 10, 17, 11))); earth = t(recolour(art(190, (22, 21, 24, 22)), lambda h, l, s: (.075, l * .80, .26))); im = snow.copy()
@@ -82,11 +82,15 @@ def ground():
     rim = mid & (distance_transform_edt(mid) < 5) ; im[rim, :3] = (im[rim, :3] * .82).astype(np.uint8) & 248
     st = far(X, Z, STREETS) + quick * .1 + fine * .05 < 1.35; a = t(pave()); m = st & (Z < WALL + .5) & (a[..., 3] > 0); im[m] = a[m]
     co = far(X, Z, COLD) + quick * .32 + fine * .1 < 1.; a = t(pave(True)); m = co & (Z >= WALL + .5) & (a[..., 3] > 0) & (slow + quick * .7 < .9); im[m] = a[m]
+    if after:                                                        # the two streets, dug out: wet paving, and the snow going back from it
+        for x in HEAPS:
+            q = (Z > WALL - 3) & (Z < WALL + 2.6); e = np.abs(X - x) + quick * .10 + fine * .06; a = t(pave(True)); m = q & (e < 1.5) & (a[..., 3] > 0) & (Z >= WALL + 1.3 + quick * .35); im[m] = a[m]
+            a = t(pave()); m = q & (e < 1.5) & (a[..., 3] > 0) & (Z < WALL + 1.3 + quick * .35); im[m] = a[m]
     return im, mid
 
 
-def compose():
-    low, mid = ground(); high = np.zeros_like(low); stand = []
+def compose(after=False):
+    low, mid = ground(after); high = np.zeros_like(low); stand = []
     put = lambda a, x, z: stand.append((a, int(x * 16), int(z * 16)))
     h1, h2 = piece((33, 9, 38, 16), marble), piece((33, 9, 38, 16), frozen)
     for x, z in HOUSES: put(h1, x, z)
@@ -94,7 +98,7 @@ def compose():
     row = lambda how: piece((16, 34, 28, 39), how, 8, 69); c = row(marble); c[:, :][(c[..., 3] > 0) & False] = 0
     one = c[:, 32:]; span = lambda n: np.concatenate([c[:, :n * 32 + 16]], 1)
     for x, n in ((-1, 5), (14.6, 2), (24.4, 2), (33, 5)): put(capped(span(n), 4, int(x) + 3), x, WALL - 1.5)
-    for x in HEAPS:
+    for x in () if after else HEAPS:
         for q, dx, dz in ((L.item(D.CRATES), -1.9, 0), (L.item(D.CRATE), .2, .5), (L.item(L.BARREL), 1.1, .1), (L.item(L.WOODPILE), -1.2, 1), (L.item(D.CRATE), -.6, -.6), (L.item(L.BARREL), -2, 1.1)): put(capped(q, 2, int(x + dx * 5)), x + dx, WALL - .6 + dz)
     g = piece((16, 34, 18, 39), marble, 32, 69)[:, 2:18]; g[g[..., 3] > 0] = g[g[..., 3] > 0]; cap = np.zeros((10, 16, 4), np.uint8); cap[:] = (72, 64, 96, 255); cap[1:9, 1:15] = (216, 208, 184, 255); cap[3:8, 7:9] = (184, 56, 56, 255); cap[1:3, 1:15] = (200, 232, 248, 255); cap[3:5, (2, 5, 12)] = (200, 232, 248, 255); put(np.concatenate([cap, g]), GAUGE[0], GAUGE[1] - 2)   # ice on it
     fir = lambda: recolour(lifted(art(127, (20, 11, 23, 16))), lambda h, l, s: (.60, l * .8, .3) if l > .6 else (.47, l * .55, .4) if h > .3 else (.07, l * .6, .3))
@@ -122,13 +126,15 @@ def lamp(im):
     return np.clip(im[..., :3] * f, 0, 248).astype(np.uint8) & 248
 
 
-def walkable(high):
+def walkable(high, after=False):
     ev = np.full((H, W), 255)
     for z, x in np.ndindex(H, W):
         if (high[z * 16:z * 16 + 16, x * 16:x * 16 + 16, 3] > 0).mean() < .12: ev[z, x] = 0
     ev[[0, H - 1]] = 255; ev[:, [0, W - 1]] = 255
     ev[WALL - 1:WALL + 2] = 255                                      # what is between the columns is shut as well
     ev[WALL - 1:WALL + 2, 20:24] = 0
+    if after:
+        for x in HEAPS: ev[WALL - 1:WALL + 2, int(x - 1.1):int(x + 1.4)] = 0
     ev[14:18, 20:24] = 255                                           # the vent
     for n, (x, z) in DOOR.items(): ev[z, x - 1:x + 2] = 255; ev[z, x] = n; ev[z + 1, x] = 0; ev[z + 1, [x - 1, x + 1]] = 255
     for x in range(20, 25): ev[H - 1, x] = 1; ev[H - 2, x] = 0
@@ -144,12 +150,27 @@ def walkable(high):
     return ev
 
 
-if __name__ == '__main__':
-    from tla_pieces import Canvas, pack
-    p = argparse.ArgumentParser(description=__doc__); p.add_argument('--png'); p.add_argument('--draft', action='store_true'); p.add_argument('--write', action='store_true'); a = p.parse_args(); low, high, mid = compose(); ev = walkable(high)
-    if a.draft: im = low.copy(); over(im, high, 0, 0); im = lamp(im); Image.fromarray(im).resize((W * 32, H * 32), 0).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1); raise SystemExit
-    low, high = light(low), light(high); high[high[..., 3] == 0] = 0
+PATCH, ROWS = [(9, 17), (27, 36)], (20, 28)                              # the streets that are opened: columns, and rows (scene/namaris.c copies them over)
+
+
+def finished(after=False):
+    low, high, mid = compose(after); ev = walkable(high, after); low, high = light(low), light(high); high[high[..., 3] == 0] = 0
     for x, z in DOOR.values(): q = np.s_[z * 16 - 16:z * 16 + 16, x * 16:x * 16 + 16]; m = high[q][..., 3] > 0; low[q][m] = high[q][m]; high[q] = 0
-    D.sink(low, high, ev); low, high = D.balance(low, high, 1498); c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high, 13)
-    if a.png: im = D.picture(c, np.zeros((H * 16, W * 16, 3), np.uint8)); Image.fromarray(im).resize((W * 32, H * 32), 0).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1)
-    if a.write: print(pack(c, 'fab_duskwatch', 'Field_FabDuskwatch', 'Our own city, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/duskwatch.py', (D.Mixed, D.source(91)), recolour=lambda key, n, v: list(v), split=True))
+    D.sink(low, high, ev); return low, high, ev
+
+
+if __name__ == '__main__':
+    from tla_import import MAPS
+    from tla_pieces import Canvas, pack
+    p = argparse.ArgumentParser(description=__doc__); p.add_argument('--png'); p.add_argument('--write', action='store_true'); a = p.parse_args(); low, high, ev = finished(); lo2, hi2, ev2 = finished(True); n = ROWS[1] - ROWS[0]
+    if a.png:
+        im = lo2.copy(); over(im, hi2, 0, 0); Image.fromarray(im[..., :3]).resize((W * 32, H * 32), 0).save(a.png); D.overlay(im[..., :3], ev2, a.png.replace('.png', '_walk.png'), 1)
+    far_ = [(int(x), int(z)) for z, x in np.argwhere((np.abs(lo2.astype(int) - low).reshape(H, 16, W, 16, 4).max((1, 3, 4)) > 0) | (np.abs(hi2.astype(int) - high).reshape(H, 16, W, 16, 4).max((1, 3, 4)) > 0) | (ev != ev2)) if not (ROWS[0] <= z < ROWS[1] and any(x0 <= x < x1 for x0, x1 in PATCH))]; print('changed outside the patches', far_)
+    low, high = [np.concatenate([q, np.zeros((n * 16, W * 16, 4), np.uint8)]) for q in (low, high)]; low[H * 16:, :, 3] = 255; e = np.full((H + n, W), 255); e[:H] = ev
+    for x0, x1 in PATCH:                                             # the pictures of the open streets lie under the map
+        for q, b in ((low, lo2), (high, hi2)): q[H * 16:, x0 * 16:x1 * 16] = b[ROWS[0] * 16:ROWS[1] * 16, x0 * 16:x1 * 16]
+        e[H:, x0:x1] = ev2[ROWS[0]:ROWS[1], x0:x1]
+    D.H = H + n; low, high = D.balance(low, high, 1498); c = Canvas(W, H + n); c.event = e; c.tiles = D.tiles(low, high, 13)
+    if a.write:
+        print(pack(c, 'fab_duskwatch', 'Field_FabDuskwatch', 'Our own city, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/duskwatch.py', (D.Mixed, D.source(91)), recolour=lambda key, n, v: list(v), split=True))
+        q = MAPS / 'fab_duskwatch/map.s'; t = q.read_text(); h = f'map_header 0, 0, {2 * W}, {2 * (H + n)},'; assert h in t; q.write_text(t.replace(h, f'map_header 0, 0, {2 * W}, {2 * H},'))

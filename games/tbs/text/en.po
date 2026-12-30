@@ -83557,4 +83557,112 @@ msgstr "I'll open the line.{end_wait}"
 
 msgctxt "MsgJournalGoalVaelen"
 msgid "16451"
-msgstr "The line to the outer streets\nis open again. See how\nDuskwatch is doing."
+msgstr "The outer line is open, but the sun\nis still dim. Somebody left something\nrunning up in the cathedral."
+
+msgctxt "MsgFireCold"
+msgid "16452"
+msgstr "The pipe's still cold.{end_wait}"
+
+msgctxt "MsgFireRunning"
+msgid "16453"
+msgstr "That's the sun. Somebody\nleft something running up\nthere.{end_wait}"
+
+msgctxt "MsgFireStandBack"
+msgid "16454"
+msgstr "Stand back.{end_wait}"
+
+msgctxt "MsgFireThereYouAre"
+msgid "16455"
+msgstr "There you are, {actor_name:1}.\nStand back.{end_wait}"
+
+msgctxt "MsgFireBroke"
+msgid "16456"
+msgstr "You broke it!{end_wait}"
+
+msgctxt "MsgFireWasting"
+msgid "16457"
+msgstr "It was wasting good fire.\nI want it.{end_wait}"
+
+msgctxt "MsgFireTown"
+msgid "16458"
+msgstr "The town won't freeze now.{end_wait}"
+
+msgctxt "MsgJournalGoalFire"
+msgid "16459"
+msgstr "The sun is bright again. See how\nDuskwatch is doing."
+
+msgctxt "MsgFireThanks"
+msgid "16460"
+msgstr "Thank you.{end_wait}"
+
+msgctxt "MsgFireDont"
+msgid "16461"
+msgstr "Don't. I didn't do it for\nthem.{end_wait}"
+
+msgctxt "MsgFireTake"
+msgid "16462"
+msgstr "Are you going to take it?{end_wait}"
+
+msgctxt "MsgFireBigger"
+msgid "16463"
+msgstr "...It's bigger than I\nthought.{end_wait}"
+
+msgctxt "MsgFireColder"
+msgid "16464"
+msgstr "It's colder in here than it\nwas.{end_wait}"
+
+msgctxt "MsgFireStreet"
+msgid "16465"
+msgstr "The street's open again.{end_wait}"
+
+msgctxt "MsgFireGirls"
+msgid "16466"
+msgstr "...My girls have coats.{end_wait}"
+
+msgctxt "MsgFireBlanket"
+msgid "16467"
+msgstr "Do you want a blanket?{end_wait}"
+
+msgctxt "MsgFireGiveIt"
+msgid "16468"
+msgstr "Give it to Pim.{end_wait}"
+
+msgctxt "MsgFireDry"
+msgid "16469"
+msgstr "It's dry. Put it on.{end_wait}"
+
+msgctxt "MsgFireTooBig"
+msgid "16470"
+msgstr "It's too big.{end_wait}"
+
+msgctxt "MsgFireHimToo"
+msgid "16471"
+msgstr "It was too big for him,\ntoo.{end_wait}"
+
+msgctxt "MsgFireNames"
+msgid "16472"
+msgstr "Orsa Vell. Tam Vell.\nTheir girl, Lin.{end_wait}"
+
+msgctxt "MsgFireHowLong"
+msgid "16473"
+msgstr "How long is she going to do\nthat?{end_wait}"
+
+msgctxt "MsgFireSixtyTwo"
+msgid "16474"
+msgstr "There are sixty-two.{end_wait}"
+
+msgctxt "MsgFireStay"
+msgid "16475"
+msgstr "We'll stay.{end_wait}"
+
+msgctxt "MsgFireInfirmary"
+msgid "16476"
+msgstr "I'm taking this back to\nthe Infirmary.{end_wait}"
+
+msgctxt "MsgFireLetIn"
+msgid "16477"
+msgstr "They might not let you in.{end_wait}"
+
+msgctxt "MsgFireDoor"
+msgid "16478"
+msgstr "Then I'll leave it at the\ndoor.{end_wait}"

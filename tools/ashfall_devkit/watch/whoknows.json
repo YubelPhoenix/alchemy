@@ -106,5 +106,21 @@
  "MsgGateMeetGaret": {
   "of": "???",
   "why": "they fought her outside Venus Lighthouse, and she would not say who she is; now she does"
+ },
+ "MsgTessPimAsks": {
+  "of": "Lethe",
+  "why": "Pim has never seen her; she says Tess"
+ },
+ "MsgInfirmWomanName": {
+  "of": "Kegare",
+  "why": "a patient who has never seen her, and it is the first time that anybody asks"
+ },
+ "MsgLinnaName": {
+  "of": "Linna",
+  "why": "their first meeting"
+ },
+ "MsgStewardWho": {
+  "of": "Maelis",
+  "why": "they have read her letter and never seen her; she says who she is"
  }
 }

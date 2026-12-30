@@ -69,7 +69,7 @@ def judge(samples, allow=None):
                     else: runs[k] = 0
         prev = now
     tail = [s for s in samples if not s['busy']][-3:]
-    if samples and samples[-1]['busy']: say('no end', 'end', samples[-1]['t'], 'the scene never gives control back')
+    if samples and samples[-1]['busy'] and samples[-1].get('scene') == samples[0].get('scene'): say('no end', 'end', samples[-1]['t'], 'the scene never gives control back')
     elif len(tail) == 3 and all(s['windows'] for s in tail) and tail[-1]['scene'] == samples[0]['scene']: say('left up', 'window', tail[-1]['t'], 'a box or a face is still on the screen after the scene')
     return sorted(found.values(), key=lambda f: f[1])
 def look(g, t):
@@ -80,8 +80,9 @@ def look(g, t):
     return dict(t=round(t, 1), scene=g.scene(), busy=bool(g.busy()), windows=g.windows(), box=g.box(), speaker=g.speaker(), camera=g.camera(), people=people)
 def play(spec, frames=None, limit=240):
     """start one scene and sample it to its end: talk on whenever a box has been up long enough to look at"""
-    from play import Game
-    g = Game(spec['scene'], spec['entrance'], spec['at'], on=spec.get('on', ()), off=[0x160, *spec.get('off', ())], party=spec.get('party', (0, 1, 2, 3))); out = []
+    from play import Game, sp
+    after = (lambda b: sp.sb_put(b, 'sequenceResult', spec['result'])) if 'result' in spec else None      # a scene after a fight: how many were beaten
+    g = Game(spec['scene'], spec['entrance'], spec['at'], on=spec.get('on', ()), off=[0x160, *spec.get('off', ())], party=spec.get('party', (0, 1, 2, 3)), edit=after); out = []
     try:
         g.advance(1); out.append(look(g, 0))
         for k, n in spec.get('keys', ()): g.press('A', .3) if k == 'A' else g.advance(n) if k == 'wait' else g.hold([k], n)

@@ -40,7 +40,7 @@ struct GrottoFall { u8 left, top, floor, floorRows, foot; u16 stays; };
 #define LAMPS 3
 #define ICES (sizeof(sIce) / sizeof(sIce[0]))
 #define ACTOR_NAVE_LAMP ACTOR_FIRST_PLACED
-enum { SUN_MEET = 90, SUN_WON };
+enum { SUN_MEET = 90, SUN_WON, SUN_RING };
 /* The four pictures: dark, lit from west to east, lit from north to south, and the last, which is whatever is left over. */
 enum { PICTURE_DARK, PICTURE_ACROSS, PICTURE_DOWN, PICTURE_OTHER };
 static s8 sShown[NAVE_H][NAVE_W];
@@ -136,6 +136,23 @@ static void Nave_Turn4(void) { Nave_Turn(4); }
 static void Nave_Turn5(void) { Nave_Turn(5); }
 static void Nave_Turn6(void) { Nave_Turn(6); }
 
+/* Under the sun two pictures stand side by side: the ring whole and the sun dim, the ring broken and the sun bright (map_factory/sun_room.py). The sun is on the layer above. */
+static void Sun_ShowBroken(void) {
+  MapGrid_CopyMetatileCellsRect(21, 0, 21, 20, 0, 0);
+  MapGrid_CopyMetatileCellsRect(63, 0, 21, 20, 42, 0);
+}
+static void Sun_Ring(void) {
+  STORY_CALL(Sun_StandBack, (void))() STORY_CALL_END;
+  Sound_PlaySong(SE_CRACK);
+  Event_WaitFrames(24);
+  Sound_PlaySong(SE_THUNDER);
+  MapGrid_SetScreenShake(PIXELS(2), PIXELS(1), Q16_ONE);
+  Event_WaitFrames(8);
+  Sun_ShowBroken();
+  Event_WaitFrames(36);
+  MapGrid_SetScreenShake(0, 0, 0);
+  STORY_CALL(Sun_GoodFire, (void))() STORY_CALL_END;
+}
 static void Sun_After(void) { STORY_CALL(Sun_HisName, (void))() STORY_CALL_END; }
 static void Sun_Fight(void) {
   s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
@@ -156,11 +173,12 @@ static void Sun_Fight(void) {
   }
   Event_End();
 }
+static s32 Sun_JezeraIsHere(void) { return GameFlag_Get(FLAG_FOUNDRY_WON) && !GameFlag_Get(FLAG_FIRE_BACK); }
 static void Sun_Task(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
-  if (leader == NULL || GameFlag_Get(FLAG_SUN_WON) || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  if (leader == NULL || (GameFlag_Get(FLAG_SUN_WON) && !Sun_JezeraIsHere()) || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
   if (GameFlag_Get(FLAG_SUN_PENDING)) gFieldWork->raisedTrigger = SUN_WON;
-  else if (leader->z.part.pixel < 262) gFieldWork->raisedTrigger = SUN_MEET;
+  else if (leader->z.part.pixel < 262) gFieldWork->raisedTrigger = GameFlag_Get(FLAG_SUN_WON) ? SUN_RING : SUN_MEET;
 }
 s32 Cathedral_Initialize(void) {
   s32 i;
@@ -177,12 +195,14 @@ s32 Cathedral_Initialize(void) {
     Actor_SetPosition(ACTOR_SUN_NEMESIS, PIXELS(208), PIXELS(252));
   }
   if (GameFlag_Get(FLAG_SUN_WON)) Actor_SetPosition(ACTOR_SUN_ASH, PIXELS(-64), PIXELS(-64));
-  else Task_Add(Sun_Task, TASK_PASS_FRAME - 10);
+  if (Sun_JezeraIsHere()) Actor_SetPosition(ACTOR_SUN_JEZERA, PIXELS(168), PIXELS(156));
+  if (GameFlag_Get(FLAG_FIRE_BACK)) Sun_ShowBroken();
+  if (!GameFlag_Get(FLAG_SUN_WON) || Sun_JezeraIsHere()) Task_Add(Sun_Task, TASK_PASS_FRAME - 10);
   return 0;
 }
 
 static const struct SceneEntrance sNaveEntrances[] = {IN(1, 312, 504, FACING_NORTH), IN(2, 312, 60, FACING_SOUTH), {SCENE_TABLE_END}};
-static const struct SceneEntrance sSunEntrances[] = {IN(1, 168, 296, FACING_NORTH), IN(SUN_FROM_FIGHT, 168, 212, FACING_SOUTH), {SCENE_TABLE_END}};
+static const struct SceneEntrance sSunEntrances[] = {IN(1, 168, 296, FACING_NORTH), IN(SUN_FROM_FIGHT, 168, 190, FACING_SOUTH), {SCENE_TABLE_END}};
 static const u32 sNaveExits[] = {SCENE_EXITS(Cathedral), SCENE_EXIT(1, Canyon, 2), SCENE_EXIT(2, SunRoom, 1), SCENE_EXITS_END};
 static const u32 sSunExits[] = {SCENE_EXITS(SunRoom), SCENE_EXIT(1, Cathedral, 2), SCENE_EXITS_END};
 static const struct ActorTemplate sNaveActors[] = {
@@ -192,7 +212,8 @@ static const struct ActorTemplate sNaveActors[] = {
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sSunActors[] = {
-    KEEPS_FACING(SPRITE_ASH_JENNA, 168, 150, FACING_NORTH), KEEPS_FACING(SPRITE_LETHE, -64, -64, FACING_NORTH), KEEPS_FACING(SPRITE_NEMESIS, -64, -64, FACING_NORTH), KEEPS_FACING(SPRITE_LETHE_DOWN, -64, -64, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END},
+    KEEPS_FACING(SPRITE_ASH_JENNA, 168, 150, FACING_NORTH), KEEPS_FACING(SPRITE_LETHE, -64, -64, FACING_NORTH), KEEPS_FACING(SPRITE_NEMESIS, -64, -64, FACING_NORTH), KEEPS_FACING(SPRITE_LETHE_DOWN, -64, -64, FACING_SOUTH),
+    KEEPS_FACING(SPRITE_MOONLIGHT_BURGUNDY, -64, -64, FACING_NORTH), FRIENDS, {SCENE_TABLE_END},
 };
 #define TURNS(n) {EXAMINE_TRIGGER(EXAMINE_SILENT), MIRROR_FOOT + n, CONDITION_ALWAYS, EVENT(Nave_Turn##n)}
 static const struct Trigger sNaveTriggers[] = {
@@ -200,7 +221,7 @@ static const struct Trigger sNaveTriggers[] = {
     {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_NAVE_CHEST, FIND_ITEM(ITEM_PSY_CRYSTAL)}, {TRIGGERS_END},
 };
 static const struct Trigger sSunTriggers[] = {
-    {TRIGGER_RAISED, SUN_MEET, CONDITION_ALWAYS, EVENT(Sun_Fight)}, {TRIGGER_RAISED, SUN_WON, CONDITION_ALWAYS, EVENT(Sun_After)}, {TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1},
+    {TRIGGER_RAISED, SUN_MEET, CONDITION_ALWAYS, EVENT(Sun_Fight)}, {TRIGGER_RAISED, SUN_WON, CONDITION_ALWAYS, EVENT(Sun_After)}, {TRIGGER_RAISED, SUN_RING, CONDITION_ALWAYS, EVENT(Sun_Ring)}, {TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1},
     {TRIGGER_TALK, ACTOR_SUN_SITTING, CONDITION_ALWAYS, MSGNO(MsgSunComeBack)}, {TRIGGERS_END},
 };
 const struct SceneEntrance *Scene_GetEntrances(void) { return IN_SUN_ROOM ? sSunEntrances : sNaveEntrances; }
