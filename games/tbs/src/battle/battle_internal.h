@@ -237,6 +237,7 @@ void Regenerate_RunRoundEnd(s32 unitId);
 void Added_Clear(s32 unitId);
 s32 Added_Heal(s32 unitId, s32 amount);
 s32 Added_HealAgain(s32 unitId, s32 amount);
+void Retarget_FallenFoe(struct BattleAction *request, s32 targetMode); // retarget.c
 void Added_Howl(s32 unitId);
 s32 Added_HowlShare(s32 unitId, s32 amount);
 s32 Added_Damage(s32 targetId, s32 amount, s32 spell);

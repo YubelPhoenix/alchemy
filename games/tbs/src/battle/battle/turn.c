@@ -132,6 +132,8 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
       includeDowned = 1;
       break;
     }
+    // Ashfall: the foe the party aimed at may have fallen since (retarget.c).
+    Retarget_FallenFoe(request, mode);
     // No target mode, and the user alone: the aimed unit, as one target.
     switch (mode) {
     case ABILITY_TARGET_ONE:
